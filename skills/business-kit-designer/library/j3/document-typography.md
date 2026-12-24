@@ -21,7 +21,8 @@ tables.
    Run here: `doc-checks.mjs scale 10 1.25 --up 4 --down 2` gave 6.4,
    8, 10, 12.5, 15.6, 19.5, 24.4 pt; the 6.4 step is too small for text
    and is a footnote limit only.
-3. Line length 45 to 90 characters, or two to three alphabets [S7908].
+3. Line length 45 to 75 characters in print [judgment] (Butterick
+   allows to 90, or two to three alphabets [S7908]).
    Run here: 85 mm at 10 pt gave 48 characters (`cpl 85 10`); 170 mm
    gave 96, so split a full A4 width into two columns.
 4. Leading 120 to 145 per cent of the point size [S7910]; in Word set
@@ -48,9 +49,10 @@ columns on A4 [judgment].
 
 ## Arabic and mixed text
 
-Arabic needs more leading than Latin at the same size (add 10 to 15
-per cent) and a size 1 to 2 pt larger for the same visual weight
-[judgment]. Set numbers in Western digits unless the client's style
+Arabic paragraphs take 1.5 to 1.8 leading of the point size, and when
+both languages are equal, match the Arabic alef to the Latin capital
+height first; that is usually 5 to 10 per cent larger [judgment]. Set numbers in
+Western digits unless the client's style
 differs (see [UAE angle](../../uae.md)). Test every table in both
 directions before layout is final.
 
@@ -59,8 +61,9 @@ directions before layout is final.
 - Short-lived leaflets: larger body (11 to 12 pt) for reading on the
   move.
 - Legal or tender texts: the buyer's font and size win.
-- Small print: floor of 6.5 to 7 pt for a label; a card's 6 to 8
-  pt line is the minimum [S7909].
+- Small print: floor of 6.5 to 7 pt for a label; card lines follow
+  the card sizes: English details 6.5 to 8.5 pt, Arabic 7.5 to 9.5
+  [judgment] [S7909].
 
 ## Trap
 

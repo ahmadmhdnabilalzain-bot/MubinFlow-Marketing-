@@ -12,8 +12,9 @@ buy-out are in
 
 1. **Write the voice brief** before any audition: who speaks (brand,
    character, narrator), to whom, in which language and register, and
-   where the film plays. Arabic needs a choice: Gulf spoken Arabic,
-   Modern Standard Arabic or a mix; each is a different casting. The
+   where the film plays. Arabic is Modern Standard unless the client
+   asks a dialect (each is its own casting); no generated voice speaks
+   Emirati dialect in an ad. The
    `gulf-reader` pack judges a line's register [judgment].
 2. **Pick the audition script**: three short pieces from the real
    script: one with numbers and a price, one with the brand name and a
@@ -21,8 +22,8 @@ buy-out are in
    decides a voice more than a read of a greeting. [judgment]
 3. **Score** each read on a sheet: fit to brief, clarity of numbers,
    brand-name handling, stamina over three takes, direction response,
-   and rights clear. Score on a fixed scale; two listeners who do not
-   see the price.
+   and rights clear. Score on a fixed scale with two model readers who
+   do not see the price.
 4. **Ask rights before the final**: term, territory (UAE or wider),
    media, exclusivity and category conflict (a voice already known for a
    competitor), and whether the recording may train or clone a voice.
@@ -35,11 +36,10 @@ buy-out are in
 
 ## Human or generated
 
-A generated voice fits a draft, a scratch track, a long list of
-variants, or a client who has approved a licensed synthetic voice. A
-human fits a hero film, a character with feeling, and a name the brief
-wants known. A cloned real voice needs the person's written consent and
-a read of the tool's terms. [judgment]
+Our default voice is generated (Eleven v4). A human voice fits a hero
+film, a character with feeling and a name the brief wants known; it is
+paid talent, so the owner approves it first. A cloned real voice needs
+the person's written consent and a read of the tool's terms. [judgment]
 
 ## Trap
 

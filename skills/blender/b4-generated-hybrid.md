@@ -16,7 +16,8 @@ the product are in `playbook-generated.md`.
 No method here is a default. Read the brief, pick, then write why it
 fits and why the near alternatives do not (4gx).
 
-- **Luxury launch**: fits: Built product over a generated mood plate. Does not
+- **Luxury launch**: fits: Client's product model over a generated mood
+  plate. Does not
   fit: Generated product: fidelity risk.
 - **Playful social post**: fits: Generated plate or 2.5D parallax of a still.
   Does not fit: Long CG sim: slow for the gain.
@@ -30,8 +31,9 @@ fits and why the near alternatives do not (4gx).
 ## 1. Rule of the ladder: real first
 
 - **Rule**: the product, its label, its colour and its logo are never
-  generated; they are built (Blender), photographed (the client's own
-  picture) or composited. A changed shape, label or colour fails the
+  generated; they come from
+  the client's own picture or a supplied or scanned model, or are
+  composited. A changed shape, label or colour fails the
   attempt (`../generation-specialist/playbooks/composite-or-generate.md`).
 - Generated material is for what has no fidelity duty: skies, rooms,
   backgrounds, mood plates, custom patterns, secondary props.
@@ -85,9 +87,10 @@ fits and why the near alternatives do not (4gx).
 
 ## 4. Depth from generated stills: 2.5D parallax
 
-- **Method**: a depth map from a depth model gives a displaced plane
-  or layers; the camera moves a small distance and the still seems to
-  move in 3D. Blender does the camera move, light and depth of field.
+- **Method**: a depth map gives a displaced plane or layers (no depth
+  model is set up here, so split the layers by hand); the camera moves a
+  small distance and the still seems to move in 3D. Blender does the
+  camera move, light and depth of field.
 - **Build**: a plane subdivided finely with a Displace modifier from
   the depth image (or per-layer planes), UV-projected from the camera
   so the picture sits on the shape (the Displace modifier's
@@ -137,7 +140,7 @@ fits and why the near alternatives do not (4gx).
 - Generation costs are priced by the generation pack's tools; Blender's
   share is the same as any render (`render-engines-and-cost.md`).
 - The job note holds: which inputs are generated, model and version,
-  prompts, licence, the human or agent check of fidelity, and the
+  prompts, licence, the agent check of fidelity, and the
   disclosure line the compliance pack requires.
 
 ## 8. Gate

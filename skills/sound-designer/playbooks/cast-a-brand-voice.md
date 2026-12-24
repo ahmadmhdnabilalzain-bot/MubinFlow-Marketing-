@@ -85,9 +85,9 @@ on it." [judgment]
   settings.
 - A clone: only with written consent for language, use and term. Not
   for a famous voice, not for a staff voice without that paper.
-- Gulf register for a neighbour line; standard for a formal or
-  corporate film. When no Gulf voice passes the test, use the white
-  dialect and tell the Director; do not fake one.
+- Formal Arabic (MSA) by default; a dialect only when the client asked.
+  No generated voice speaks Emirati dialect in an advert. When no
+  dialect voice passes the test, use MSA and tell the Director.
 - Three voices tested on one line each is not enough: same two real
   lines for all, or the comparison is the sample's quality.
 

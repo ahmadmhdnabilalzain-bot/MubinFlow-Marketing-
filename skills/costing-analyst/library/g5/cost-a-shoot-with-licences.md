@@ -1,5 +1,8 @@
 # Playbook: cost a shoot and its licences, brief to hand-in
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Verified: 2026-12-13
 
 ## When to use, and when not
@@ -26,8 +29,9 @@ Do not use for an all-generated package: use
 7. Print and media: [print](print-runs-and-wastage.md), [OOH](
    ooh-press-net-from-card.md), [ad spend](ad-spend-rules.md).
 8. Write contingency by scope class; run `budget-check.mjs`.
-9. Hand in: sheet total at 5 x cost for API lines; every quote
-   line at cost apart; lapse dates; reconfirm date.
+9. Hand in: sheet cost in USD for API lines; every quote line apart
+   (outside talent and shoot at + 20%, 4hp; permits, licences and print
+   at cost); lapse dates; reconfirm date.
 
 ## Quality gate
 

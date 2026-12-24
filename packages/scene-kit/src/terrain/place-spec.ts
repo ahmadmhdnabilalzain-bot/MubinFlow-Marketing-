@@ -2,6 +2,7 @@
 import {
   CLASSES, MAKER_FPS, rateFault,
 } from '../../../../tools/lib/frame-rate.mjs';
+import { filmSizeProblem } from "../../../../org/film-sizes.mjs";
 import { type BBox, validateBBox } from "./geo";
 
 export type FlightKind = "orbit" | "line" | "spiral" | "reveal";
@@ -49,10 +50,13 @@ export function validatePlace(i: PlaceInput): PlaceSpec {
   const im = i.imagery ?? { kind: "drawn" as const };
   if (im.kind === "user" && !(im.path && im.licence))
     throw new Error("place: user imagery needs a path and a licence text");
+  const width = int(i.width ?? 1280, 160, 3840, "width");
+  const height = int(i.height ?? 720, 90, 2160, "height");
+  const big = filmSizeProblem(width, height);
+  if (big) throw new Error(`place: ${big}`);
   return { name: (i.name ?? "place").trim() || "place", bbox,
     cols: int(i.cols ?? 129, 17, 513, "cols"),
     rows: int(i.rows ?? 129, 17, 513, "rows"),
     exaggeration: i.exaggeration ?? 1, buildings: i.buildings ?? true,
-    imagery: im, flight: f, width: int(i.width ?? 1280, 160, 3840, "width"),
-    height: int(i.height ?? 720, 90, 2160, "height") };
+    imagery: im, flight: f, width, height };
 }

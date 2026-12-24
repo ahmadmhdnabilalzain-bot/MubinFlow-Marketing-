@@ -25,16 +25,11 @@ Run it yourself first. Each item passes or fails on evidence.
       `sizing` answer for its sum, dated, and inside what an account
       keeps. A tier with no publishing action names no piece and says
       what its sum buys.
-- [ ] Pieces are named as a client reads them, each with its price from
-      the product; services apart from content are lines of their own;
-      no model, provider or tool is named.
-- [ ] Each tier's content total is the sum of its priced lines, at or
-      under the sum the client entered, with a line on what is left
-      unspent where it is under.
-- [ ] Where a cost is not yet set, no price is stated and the tier says
-      its prices are to follow; where it is set, every line is priced.
-- [ ] Each tier says that work making no piece is priced by the
-      operator's price screen.
+- [ ] Pieces are named as a client reads them; no price per piece; no
+      model, provider or tool is named.
+- [ ] Only the two social packages carry a price (AED 5,000 for 16 pieces,
+      AED 8,000 for 30); every other price is held.
+- [ ] Nothing not sold is offered; extra work is a new order, paid first.
 - [ ] Each tier holds different actions and leaves out something.
 - [ ] Days 1 to 30 hold a foundations track and a growth track; growth
       starts in week one on work that needs no access and no unproved

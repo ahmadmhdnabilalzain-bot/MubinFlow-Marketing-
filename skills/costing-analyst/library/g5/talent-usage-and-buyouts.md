@@ -1,9 +1,12 @@
 # Talent, usage and buy-outs
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Verified: 2026-12-13
 
 Talent is paid twice: for the day (the session) and for what the
-client does with the result (the use). The two are separate lines
+client does with the result (the use). The two are separate lines.
 
 ## When to use, and when not
 
@@ -34,9 +37,8 @@ UAE talent-agency quotes and records them.
    diarises; the film then runs unlicensed. The check script
    flags a usage with no end or territory.
 3. **Territory rule.** A UAE client's film posted on a global
-   platform is seen worldwide. Start: price UAE and GCC, and state
-   that the platform shows it elsewhere. Depart: ask for
-   worldwide when paid media targets outside the UAE.
+   platform is seen worldwide. Start: price the UAE, and state that
+   the platform shows it elsewhere.
 4. **Buy-out rule.** A buy-out buys all terms for one price.
    A perpetual buy-out is priced well above a term fee, so ask
    the quote for both [judgment].

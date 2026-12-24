@@ -50,8 +50,8 @@ price); this file says what to ask and what it costs.
 90+ languages; v2 accepts a region tag only where a dialect is listed. Arabic
 has one dialect tag, `ar-EG`; English `en-AU`, `en-CA`, `en-GB`, `en-US`; Hindi
 `hi` and Urdu `ur` are listed [S44]. No Gulf dialect tag exists: Arabic dubbing
-is `ar` or `ar-EG`, and the attested-usage voice step decides whether it suits a
-UAE audience [S44][judgment].
+is `ar` (`ar-EG` only if the client asks for Egyptian), and the attested-usage
+voice step decides whether it suits a UAE audience [S44][judgment].
 
 ## Limits and behaviour
 
@@ -111,13 +111,13 @@ without; Dubbing Studio USD 0.50 and legacy [S11].
 ## Choosing
 
 - One 30-second spot into Hindi and Urdu with the same actors: dub,
-  after consent for each cloned voice, then a native review per
-  language (Q: cost is minutes times languages).
+  after consent for each cloned voice, then a transcript check per
+  language (cost is minutes times languages).
 - One voice-over made here, needing English and Arabic: re-generate
   from two scripts; dubbing adds a transcription and a cost for no
   gain.
 - A 90-minute interview in three languages: split by language and
   check the 3-concurrent-job limit; ask the owner before the spend.
 - A film that needs line-by-line control: not this tool on a plan;
-  Enterprise or a human dubbing studio.
+  Enterprise only; on a plan, re-generate from a corrected script.
 - Free tier: watermarked; never for client work.

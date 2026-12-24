@@ -5,7 +5,8 @@ An example for the fixture client Hayyak Fitness. Fictional.
 - Piece: five replies on a thread about a billing fault, version 1
 - Author: `community-manager`
 - Reviewer: `gulf-reader`
-- Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect)
+- Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect,
+  asked for by the client)
 - Reader: gym members in the UAE, phones, late evening
 - Market: the UAE
 - Thread: 1,150 comments in 6 themes; the client wants replies in 90
@@ -84,7 +85,8 @@ echo the reader's own noun, not their accent."
 
 ## Release order
 
-1. Holding line to F1 and F4 now (they wait for counsel).
+1. Fix lines to F1 and F4 now; the refund day and cause stay out, and
+   the client is told.
 2. F5 after the small fix.
 3. F2 after the editor applies the apology; a different reader reads it.
 4. F3 not posted.

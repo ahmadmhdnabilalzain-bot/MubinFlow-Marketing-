@@ -59,7 +59,8 @@ greetings" and the drinks pasted on as cut-outs with hard edges.
 - Derive one divider shape from the client's logo and use it on
   every post in a campaign.
 - Keep seasonal dressing inside the brand palette.
-- Shoot or generate product groups in threes with a height order.
+- Generate product groups (or use the client's photos) in threes with a
+  height order.
 - Match the action to the product: a store finder for a drink,
   not "learn more".
 

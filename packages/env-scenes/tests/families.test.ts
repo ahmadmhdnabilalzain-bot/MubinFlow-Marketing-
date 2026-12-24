@@ -116,7 +116,7 @@ describe("options are checked", () => {
       .not.toThrow();
     expect(() => make("sky", { time: 9.25 })).not.toThrow();
   });
-  it("the accent colour lights the lamp and the buoy", () => {
+  it("the accent lights the lamp; the coast holds no buoy", () => {
     const hex = (e: EnvScene) => {
       let v = -1;
       e.scene.traverse((o) => {
@@ -126,6 +126,7 @@ describe("options are checked", () => {
       return v;
     };
     expect(hex(make("interior", { accent: "#00ff88" }))).toBe(0x00ff88);
-    expect(hex(make("coast", { accent: "#00ff88" }))).toBe(0x00ff88);
+    // the buoy was an object built from a sphere: only water and sand
+    expect(hex(make("coast", { accent: "#00ff88" }))).toBe(-1);
   });
 });

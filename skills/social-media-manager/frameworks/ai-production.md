@@ -12,11 +12,13 @@ checks. Disclosure rules are in [brand safety](brand-safety.md).
 
 The app gives the agent these (see its product policy and operating
 protocol): generated pictures, clips, voice lines and music through the
-media tools, at most two attempts per step and a cost cap; renders of
-scenes made by code; no ability to watch or hear a finished file. A
-person (or the film-editor) uses desktop editors. Where an AI feature
-is only in a vendor's desktop tool, say "not available to the agent"
-and brief a person.
+media tools, at most two attempts per step and a cost cap (no
+generated music on a client piece until the Scale plan is in place); renders of
+scenes made by code; the agent cannot watch or hear
+a file, so sound is measured by code and heard by the listening tool.
+Desktop editing is the film-editor's. Where an AI feature is only in a
+vendor's desktop tool, say "not available to the agent" and use a tool
+the app gives.
 
 ## Uses, ranked by risk (lowest first)
 
@@ -24,7 +26,7 @@ and brief a person.
    the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`).
 2. Repurposing: long video into candidate clips (a tool proposes
-   moments; a person chooses). Treat the tool's list as a start.
+   moments; the agent chooses). Treat the tool's list as a start.
 3. Rough cut by a tool, finish by an editor.
 4. B-roll and abstract visuals: generated illustrations or
    backgrounds.
@@ -32,14 +34,15 @@ and brief a person.
    written consent; a synthetic voice is labelled where the platform
    asks.
 6. Product shots: generated only if the product is shown accurately;
-   otherwise film it.
+   otherwise
+   use the client's own photo or footage.
 7. People: never as a patient, customer, doctor or technician; never
    with a real person's face or voice without consent.
 
 ## Method
 
 1. Decide by the brief: is the shot true to life and a claim? If yes,
-   film it.
+   use the client's own photo or footage; we do no shoots.
 2. Run the pre-flight of the media-generation pack before each attempt.
 3. Look at every output: Arabic lettering, hands, product shape,
    cultural slips, brand colours, wrong text.

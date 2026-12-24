@@ -152,14 +152,11 @@ describe("network size", () => {
       { width: 1920, height: 1080, fourK: false });
     expect(fourK(yt)).toBe(false);
   });
-  it("4K only on YouTube with the client's flag, and no allowed model "
-    + "makes it: a reel at 4K is refused, not costed", () => {
-    expect(outputFor("youtube.long-film", true).fourK).toBe(true);
-    expect(() => costPiece(REEL, { ...yt, clientAsked4k: true }))
-      .toThrow(/4K film is not made/);
-    expect(fourK({ ...SET, clientAsked4k: true })).toBe(false);
-    expect(fourK({ ...SET, network: "instagram.feed-image",
-      clientAsked4k: true })).toBe(false);
+  it("refuses a 4K ask on every network (5ay)", () => {
+    for (const set of [yt, SET]) {
+      expect(() => costPiece(REEL, { ...set, clientAsked4k: true }))
+        .toThrow(/1080p or 720p/);
+    }
   });
   it("refuses an unknown network", () => {
     expect(() => outputFor("nowhere.feed")).toThrow(/no delivery/);

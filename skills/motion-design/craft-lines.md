@@ -69,7 +69,8 @@ entrance is a fault the reviewer marks.
   opacity, uniform scale, a mask or a light band clipped to the mark.
 - **MG-L3 Short in a piece.** In an advert a sting lasts 1 s: a
   12-frame reveal and an 18-frame hold. On an end card the hold is 30
-  frames or more after the hit; on a corner bug 15. [judgment]
+  frames or more after the hit (the card at least 2 s); corner bug 15.
+  [judgment]
 - **MG-L4 Quiet is allowed.** When the sheet bans animation, or the
   client is a clinic, a bank, a law firm or a government service, cut
   the mark on or dissolve it in 9 frames. This is the senior answer.
@@ -118,7 +119,7 @@ entrance is a fault the reviewer marks.
   change the viewer needs (a booking confirmed, a balance updated); the
   rest of the screen is still.
 - **MG-U2 Real screens only.** Screen content comes from a captured or
-  supplied screen, laid in a device frame; a model never draws the
+  supplied screen, plain or set into a pictured device; a model never draws the
   words on a screen. Made by `picture` and `overlay` over a capture.
 - **MG-U3 Touch is small and quick.** A tap highlight is 6 frames, a
   panel 9, a sheet 12; no overshoot on an interface (0 per cent).
@@ -194,8 +195,7 @@ entrance is a fault the reviewer marks.
   plate at about 60 per cent gain (the studio default), so the 4.5 to 1
   ground holds.
 - **MG-P6 Few particles, short.** Dust, liquid and sparks flicker in
-  Happy Wan: say fewer, or keep the shot short and let the studio's
-  `particles` make the rest.
+  Happy Wan: say fewer, or keep the shot short; code does not add them.
 
 ## Review (R)
 

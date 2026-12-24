@@ -36,7 +36,7 @@ rendering [judgment].
   size and space, not from another family; body 18 px minimum, leading
   1.7. [judgment]
 - **Editorial, magazine, long reading**: Inter 400 body at 18 to 20 px,
-  measure 60 to 75 characters (both scripts); Inter Display
+  measure 60 to 75 characters (Arabic 40 to 70); Inter Display
   for titles. Arabic body IBM Plex Sans Arabic 400.
 - **Health and education**: Inter 400 body 18 px, contrast 7:1 where
   space allows; Arabic IBM Plex Sans Arabic 400. [judgment]
@@ -71,8 +71,8 @@ rendering [judgment].
   hairlines disappear.
 - Condensed capitals (Bebas Neue, Anton, Staatliches) for sentences, or
   for Arabic labels beside them: sizes will not match.
-- Four or more families on a page, or three Arabic faces: pick one
-  Arabic body face and one Arabic title face at most.
+- More than two families on one piece, counting the Arabic one: never a
+  third per language.
 - A font picked because it is on the client's old print material:
   check the licence first ([licences](licences-in-practice.md)).
 
@@ -83,13 +83,12 @@ size and tone; the family stays as the font rule says. [judgment]
 
 - One pair for every page: Inter and IBM Plex Sans Arabic, which carry
   both scripts in one voice and keep the file budget small.
-- The client's own font: use it only where the owner's font rule allows
-  or the client owns the web and app licence and asks for it; show both
-  on a phone before they choose.
+- The client's own brand font: keep it (4lu), after checking that the
+  web and app licence covers the use; render it on a phone.
 - Variable against static files: variable fits a family used in three
   or more weights; static files fit one or two weights and are
   smaller. Measure the WOFF2 bytes before choosing.
 
 Phone check for every pick: render the price, the phone number and the
-longest Arabic word at 360 px; Arabic body is 16 px or larger with line
-height 1.6 and no tracking.
+longest Arabic word at 360 px; Arabic body is 16 px or larger (more for
+small-bodied faces) with line height 1.6 and no tracking.

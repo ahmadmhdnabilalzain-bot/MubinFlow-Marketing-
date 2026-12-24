@@ -1,5 +1,8 @@
 # 90-day roadmap (`roadmap-90d`)
 
+Note: email and WhatsApp sends are the client's own task (not sold);
+creator work is not sold until talent signs up.
+
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2027-03-01
 - Author: `marketing-strategist`
@@ -27,7 +30,7 @@ Seasonal and capacity-limited. Follows the
 | --- | --- | --- | --- | --- | --- |
 |M1|Call tracking on|`marketing-analyst`|2027-03-22|none|5 test calls seen|
 |M2|Ads rebuilt by city|`ppc-specialist`|2027-03-26|M1|no excluded spend|
-|M3|Reply rule in use|Mariam, dispatcher|2027-03-29|none|mystery call passes|
+|M3|Reply rule in use|Mariam, dispatcher|2027-03-29|none|client test call ok|
 |M4|Capacity table, throttle|`marketing-strategist`|2027-04-05|M1|Khalid agrees|
 |M5|Profiles updated|`social-media-manager`|2027-04-09|none|25 new reviews|
 |M6|Contract priced|`marketing-strategist`|2027-04-13|M4| Khalid, owner, signs |
@@ -41,7 +44,7 @@ Seasonal and capacity-limited. Follows the
 | Id | State that is true | Owner | Date | Depends | Test of done |
 | --- | --- | --- | --- | --- | --- |
 |M7|Search live|`ppc-specialist`|2027-04-14|M2|AED 11,000 a month|
-|M8|Contract offer sent|`crm-email-specialist`|2027-04-21|M6|consent confirmed|
+|M8|Contract offer sent|Khalid, owner|2027-04-21|M6|consent confirmed|
 |M9|Arabic, Urdu, Hindi pages|`web-developer`|2027-04-28|M7|pages live|
 |M10|Day-45 review held|`account-manager`|2027-04-28|M7|decisions logged|
 |M11|Remarketing, Maps ads|`ppc-specialist`|2027-05-05|M7|spend within plan|
@@ -72,7 +75,7 @@ Seasonal and capacity-limited. Follows the
 | --- | --- | --- | --- | --- | --- |
 |M12|Budget moved|`performance-lead`|2027-05-21|M10|report shows move|
 |M13|Throttle rule tested|`ppc-specialist`|2027-05-28|M4|pause logged|
-|M14|Renewal message|`crm-email-specialist`|2027-06-04|M8|message sent|
+|M14|Renewal message|Khalid, owner|2027-06-04|M8|message sent|
 |M15|Day-90 review, summer plan|`account-manager`|2027-06-10|M12|plan agreed|
 
 ## Calendar overlay

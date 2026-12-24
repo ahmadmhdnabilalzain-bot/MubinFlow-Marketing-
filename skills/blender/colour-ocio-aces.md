@@ -85,7 +85,7 @@ Two sources, two numbers (read 2026-12-13):
 
 So stills agree. A Blender video places the same white at 100 nits,
 about half the BT.2408 level (203 / 100 = the report's 2.03 scale
-factor [S4001]). Rule: for a broadcast-style HDR master, raise the
+factor [S4001]). Rule: for an HDR video meant to sit at that level, raise the
 exposure of a Blender HDR video by 2.03 times, about one stop, or
 regrade the white to 203 in the finishing tool; for web delivery to
 players that follow the 100-nit convention, leave it, and state which

@@ -30,7 +30,7 @@ test('the catalogue lists the new blocks and their choices', () => {
   }
   const scene = cat.get('env-scene').props.properties.family.enum;
   assert.deepEqual(scene, SCENE_FAMILIES);
-  assert.ok(scene.length >= 9);
+  assert.deepEqual(scene, ['sky', 'coast', 'dunes', 'terrain']);
   const style = cat.get('style-system').props.properties.style.enum;
   assert.deepEqual(style, STYLES);
   assert.ok(style.length >= 11);

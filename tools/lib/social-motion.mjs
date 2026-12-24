@@ -91,6 +91,9 @@ export async function motionRefusal(motion, files) {
     return [`the component "${component}" is not in the studio `
       + 'catalogue; use one the catalogue lists'];
   }
+  const { drawnRefusal } = await import(pkg('studio/src/drawn.ts'));
+  const drawn = drawnRefusal(component, props);
+  if (drawn) return [drawn];
   if (def.meta.family !== family) {
     return [`the component "${component}" belongs to the family `
       + `"${def.meta.family}", not "${family}"`];
@@ -114,7 +117,9 @@ export async function catalogueSummary() {
   const reg = await import(pkg('studio/src/registry.ts'));
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
+  const { REFUSED_COMPONENTS } = await import('./own-pieces.mjs');
   for (const c of reg.COMPONENT_LIST) {
+    if (REFUSED_COMPONENTS[c.meta.id]) continue;
     const given = SEAM_PROPS[c.meta.id] ?? [];
     const need = c.props.filter((s) => !isOptional(s)
       && !given.includes(s.name)).map((s) => s.name);
@@ -131,8 +136,9 @@ export async function catalogueSummary() {
     + 'component that takes a source takes that id. The family `made` '
     + 'is made for the order before the film: liquid-flow, scene-3d and '
     + 'pinned-label are drawn, shot or tracked by the order from the '
-    + 'props you give, and puppet-figure builds its own rig; never name '
-    + 'their source or track. Text props are '
+    + 'props you give; never name their source or track. No object is '
+    + 'drawn in code: scene-3d takes only subject text or file. Text '
+    + 'props are '
     + '{ text, lang } with lang "en" or "ar". Props outside what the '
     + 'component takes are refused.',
   ...[...by].map(([f, l]) => `\n### ${f}\n${l.join('\n')}`),
@@ -193,6 +199,9 @@ export async function renderClip(comp, dir) {
  * made first, in a work folder removed after. */
 export async function renderMotion({ motion, plate, id, dir, doors,
   files }) {
+  const { drawnRefusal } = await import(pkg('studio/src/drawn.ts'));
+  const drawn = drawnRefusal(motion.component, motion.props);
+  if (drawn) return { ok: false, message: drawn };
   const hash = createHash('sha256').update(plate).digest('hex')
     .slice(0, 16);
   const plates = path.join(studioDir, 'assets', 'plates');

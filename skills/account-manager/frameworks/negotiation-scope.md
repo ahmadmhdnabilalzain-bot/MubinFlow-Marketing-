@@ -33,9 +33,9 @@ first price was padded.
 - No discount for term or any other give: the price stays the owner's fixed
   price.
 - Scope for price: fewer deliverables, each package at its own fixed price.
-- Speed for premium: rush work is priced from its own fixed price.
+- Speed: no rush fee is sold; trade scope to keep a date.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
-- Payment extension for a cheque on file or a deposit.
+- Payment: paid in full before work; no extension, deposit or instalments.
 - Goodwill for a testimonial or a review, only if offered freely.
 
 Say it as a pair: "We can do X if you can do Y."
@@ -63,15 +63,14 @@ cost shows as hidden hours.
   cap per period
   on revisions.
 - Project: pays for a defined output. Protect with change control.
-- Performance fee: pays for results the agency does not control alone. Agree the
-  metric, the data source, the baseline, the cap and the dispute rule in writing
-  first. [judgment]
+- Performance fee: pays for results the agency does not control alone. We
+  offer none.
 
 ## Performance-fee design
 
-A performance fee pays for a result the agency does not control
-alone. Offer it only as a bonus over the owner's fixed price base, never as
-fee at risk.
+Not offered (LEDGER 4no): no results bonus on top of any price and no fee
+at risk. What follows only explains a design a client proposes; never offer,
+draft or agree it. Decline in one line.
 
 1. **Base**: the base fee is the owner's fixed price (see
    [account financials](account-financials.md)) and never falls when
@@ -94,7 +93,7 @@ fee at risk.
    the client's sponsor, then an agreed third party).
 7. **Terms**: no client notice period or cancellation right is traded
    (see [commercial basics](commercial-basics.md)).
-Never agree the structure in the room; the Managing Director prices.
+Never agree the structure; nobody prices it.
 
 ## Another country inside a UAE dispute
 
@@ -126,16 +125,15 @@ Never say "that is not in the contract" first. Lead with the path.
 
 ## Worked mini-example
 
-Tharwa's partner asks for a weekly LinkedIn newsletter on top of the agreed
-monthly one, at no extra cost. Interest: stay visible through tax season.
-Options: weekly during the filing weeks only (swap with two blog posts), or a
-paid newsletter add-on at AED 4,500 per period. She picks the swap
-for two periods;
+Tharwa's partner asks for a weekly LinkedIn post on top of the agreed
+pieces, at no extra cost. Interest: stay visible through tax season.
+Options: weekly during the filing weeks only (swap with two other posts), or a
+new content order, paid first. She picks the swap for two periods;
 the review decides after.
 
 ## Failure modes
 
-- Conceding to close the call. Detect: no "get" in the record.
+- Conceding to close the thread. Detect: no "get" in the record.
 - Anchoring on price when the client's interest is risk.
 - Gifting hours silently. Detect: hours burning above plan with no record.
 - Using the contract as a weapon in a relationship culture.
@@ -145,14 +143,11 @@ the review decides after.
 - Client wants more for the same fee: trade scope, timing or format;
   the rate does not move, and a longer term earns no lower fee (4ch).
 - Client wants a discount: decline with the reason in one sentence and
-  offer the nearest option: fewer deliverables at the same rate, or a
-  later start. The managing-director agent settles any exception.
-- Faster delivery: a rush price from the cost sheet, or reduced scope
-  at the same date.
-- Longer payment terms: the contract's terms stand; offer a dated
-  instalment plan inside them if the managing-director agent allows.
-- A performance-linked fee: only the design in the performance-fee
-  section, never an uncapped one.
+  offer the nearest option: the smaller package, or a later start. There is
+  no exception.
+- Faster delivery: reduced scope at the same date; no rush price.
+- Longer payment terms: none; work starts after payment in full.
+- A performance-linked fee: none; decline in one line (4no).
 
 ## Traps
 

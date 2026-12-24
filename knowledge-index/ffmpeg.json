@@ -2,18 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6ef4dcbe23",
+   "hash":"0765ab9881",
    "tags":[
-   "read","file","command","platform","ffmpeg","loudness","needs",
-   "output"
+   "read","file","command","film","platform","ffmpeg","loudness","needs"
   ],"sections":[
    [17,1,"FFmpeg"],
    [19,2,"What this pack is for"],
    [43,2,"Operating principles"],
-   [72,2,"Definition of done"],
-   [81,2,"Escalation"],
-   [89,2,"Acting alone"],
-   [102,2,"Router"]
+   [79,2,"Definition of done"],
+   [88,2,"Escalation"],
+   [96,2,"Acting alone"],
+   [109,2,"Router"]
   ]},
   {"file":
    "alpha-and-sequences.md",
@@ -52,7 +51,7 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"fbd7b12839",
+   "hash":"5e16e1d86f",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
@@ -86,19 +85,19 @@
   ]},
   {"file":
    "arabic-captions-libass.md",
-   "hash":"923c862373",
+   "hash":"1d9dc9db28",
    "tags":[
    "arabic","line","fonts","captions","libass","ffmpeg","test","text"
   ],"sections":[
    [1,1,"Arabic captions with libass"],
-   [32,2,"A first caption"],
-   [58,2,"Direction"],
-   [89,2,"Fonts"],
-   [115,2,"Bilingual stacking"],
-   [154,2,"Wrapping and length"],
-   [163,2,"Why not drawtext"],
-   [195,2,"Decision rules"],
-   [206,2,"Choosing"]
+   [33,2,"A first caption"],
+   [59,2,"Direction"],
+   [90,2,"Fonts"],
+   [116,2,"Bilingual stacking"],
+   [155,2,"Wrapping and length"],
+   [164,2,"Why not drawtext"],
+   [196,2,"Decision rules"],
+   [207,2,"Choosing"]
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
@@ -119,35 +118,35 @@
   ]},
   {"file":
    "audio-loudness.md",
-   "hash":"95dd6ecc9a",
+   "hash":"23dd34321f",
    "tags":[
-   "target","measuring","file","loudnorm","true","dynamic","input","json"
+   "target","measuring","file","true","loudnorm","dynamic","peak","input"
   ],"sections":[
    [1,1,"Audio loudness: loudnorm and ebur128"],
-   [26,2,"Four numbers"],
-   [40,2,"When loudnorm falls back to dynamic"],
-   [67,2,"Measure first"],
-   [84,2,"Two-pass loudnorm"],
-   [139,2,"The helper"],
-   [145,2,"ebur128 over time"],
-   [164,2,"Decision rules"],
-   [176,2,"Advanced: what the encode does to a target (2026-12-14)"],
-   [204,2,"Choosing"]
+   [27,2,"Four numbers"],
+   [41,2,"When loudnorm falls back to dynamic"],
+   [68,2,"Measure first"],
+   [85,2,"Two-pass loudnorm"],
+   [140,2,"The helper"],
+   [146,2,"ebur128 over time"],
+   [165,2,"Decision rules"],
+   [177,2,"Advanced: what the encode does to a target (2026-12-14)"],
+   [205,2,"Choosing"]
   ]},
   {"file":
    "audio-mixing-and-ducking.md",
-   "hash":"a7fdee7927",
+   "hash":"e9bf745263",
    "tags":[
    "ducking","voice","levels","amix","channel","ffmpeg","mono","music"
   ],"sections":[
    [1,1,"Mixing and ducking"],
    [13,2,"amix, amerge, join"],
    [42,2,"Ducking with sidechaincompress"],
-   [91,2,"Channel layouts"],
-   [112,2,"Voice-over on silent picture"],
-   [127,2,"Decision rules"],
-   [138,2,"Advanced: mixing traps that tests exposed (2026-12-14)"],
-   [162,2,"Choosing"]
+   [93,2,"Channel layouts"],
+   [114,2,"Voice-over on silent picture"],
+   [129,2,"Decision rules"],
+   [142,2,"Advanced: mixing traps that tests exposed (2026-12-14)"],
+   [166,2,"Choosing"]
   ]},
   {"file":
    "colour-conversion-and-tonemap.md",
@@ -218,7 +217,7 @@
   ]},
   {"file":
    "encoding-h264.md",
-   "hash":"205a9b14a5",
+   "hash":"6ebf2b8553",
    "tags":[
    "preset","size","file","default","grain","medium","tune","film"
   ],"sections":[
@@ -237,9 +236,9 @@
   ]},
   {"file":
    "encoding-h265.md",
-   "hash":"da113c254a",
+   "hash":"1d95cfac6b",
    "tags":[
-   "hevc","file","hvc1","x265","masters","medium","preset","color"
+   "hevc","hvc1","file","x265","masters","medium","preset","color"
   ],"sections":[
    [1,1,"Encoding H.265 (HEVC, libx265)"],
    [8,2,"When HEVC is the right choice"],
@@ -286,7 +285,7 @@
   ]},
   {"file":
    "filtergraphs.md",
-   "hash":"098a16318b",
+   "hash":"735bd514a8",
    "tags":[
    "filter","graph","complex","ffmpeg","output","files","scale","script"
   ],"sections":[
@@ -302,41 +301,41 @@
   ]},
   {"file":
    "frame-rate-conversion.md",
-   "hash":"46088f590f",
+   "hash":"4047ef124f",
    "tags":[
-   "frames","rate","motion","slow","film","source","convert","rules"
+   "frames","rate","slow","film","motion","source","drop","judgment"
   ],"sections":[
    [1,1,"Frame rate conversion"],
    [8,2,"Choosing one rate"],
-   [21,2,"fps: drop and duplicate"],
-   [40,2,"fps filter versus -r"],
-   [69,2,"Blend and interpolate"],
-   [88,2,"Slow motion"],
-   [100,2,"NTSC rates"],
-   [108,2,"Judder and pulldown"],
-   [116,2,"Decision rules"],
-   [125,2,"Advanced: the three ways to a new rate (2026-12-14)"],
-   [150,2,"Choosing"]
+   [24,2,"fps: drop and duplicate"],
+   [41,2,"fps filter versus -r"],
+   [70,2,"Blend and interpolate"],
+   [89,2,"Slow motion"],
+   [102,2,"NTSC rates"],
+   [110,2,"Judder and pulldown"],
+   [118,2,"Decision rules"],
+   [127,2,"Advanced: the three ways to a new rate (2026-12-14)"],
+   [151,2,"Choosing"]
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"42a33d485e",
+   "hash":"563fb0499e",
    "tags":[
-   "webp","avif","still","animated","looping","palette","size","colours"
+   "webp","avif","still","animated","looping","palette","video","dither"
   ],"sections":[
    [1,1,"GIF, WebP and AVIF"],
    [8,2,"When to use which"],
-   [23,2,"A good GIF: a palette"],
-   [47,2,"Animated WebP"],
-   [59,2,"WebP and AVIF stills"],
-   [74,2,"Animated AVIF"],
-   [85,2,"Decision rules"],
-   [94,2,"Advanced: sizes on one clip (2026-12-14)"],
-   [122,2,"Choosing"]
+   [25,2,"A good GIF: a palette"],
+   [51,2,"Animated WebP"],
+   [63,2,"WebP and AVIF stills"],
+   [78,2,"Animated AVIF"],
+   [89,2,"Decision rules"],
+   [98,2,"Advanced: sizes on one clip (2026-12-14)"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "hardware-encoders-and-licence.md",
-   "hash":"9b3bc2c1e4",
+   "hash":"208b0696f2",
    "tags":[
    "nvenc","build","encoders","hardware","ffmpeg","h264","licence","rule"
   ],"sections":[
@@ -351,7 +350,7 @@
   ]},
   {"file":
    "headless-at-scale.md",
-   "hash":"2a3d6c203e",
+   "hash":"8560ef9ca5",
    "tags":[
    "ffmpeg","thread","file","exit","jobs","nostdin","same","core"
   ],"sections":[
@@ -385,17 +384,17 @@
   ]},
   {"file":
    "judging-an-ffmpeg-output.md",
-   "hash":"e745a4cca8",
+   "hash":"3f4dfdb1e5",
    "tags":[
-   "check","file","measures","rate","frame","size","judging","loudness"
+   "check","file","frame","measures","rate","judging","agent","size"
   ],"sections":[
    [1,1,"Judging an FFmpeg output"],
-   [12,2,"Measured by the agent, and judged by a person"],
-   [26,2,"The hand-off check"],
-   [70,2,"Which fault is which"],
-   [88,2,"Reporting"],
-   [103,2,"Decision rules"],
-   [111,2,"Choosing"]
+   [12,2,"Measured by the agent, and judged by a reviewing agent"],
+   [30,2,"The hand-off check"],
+   [74,2,"Which fault is which"],
+   [92,2,"Reporting"],
+   [107,2,"Decision rules"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "overlays-and-logos.md",
@@ -431,22 +430,22 @@
   ]},
   {"file":
    "platform-handoff.md",
-   "hash":"335038c20f",
+   "hash":"015cb6a137",
    "tags":[
-   "file","platform","platform-specs","master","faststart","probe",
-   "rates","yuv420p"
+   "file","master","platform","platform-specs","rates","faststart",
+   "probe","yuv420p"
   ],"sections":[
    [1,1,"Platform hand-off"],
    [17,2,"What every platform does"],
-   [51,2,"Per-platform notes (how, not how much)"],
-   [77,2,"One master, many files"],
-   [96,2,"Checking before hand-off"],
-   [108,2,"Decision rules"],
-   [117,2,"Choosing"]
+   [54,2,"Per-platform notes (how, not how much)"],
+   [80,2,"One master, many files"],
+   [99,2,"Checking before hand-off"],
+   [111,2,"Decision rules"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"1c854ba186",
+   "hash":"ed81a93691",
    "tags":[
    "files","spec","platform","matrix","ad5s","every","json","master"
   ],"sections":[
@@ -454,12 +453,12 @@
    [8,2,"Trigger"],
    [15,2,"Inputs"],
    [21,2,"Steps"],
-   [73,2,"Decision points"],
-   [83,2,"Quality gate"],
-   [89,2,"Output"],
-   [93,2,"Failure modes"],
-   [100,2,"Effort"],
-   [105,2,"Choosing"]
+   [75,2,"Decision points"],
+   [85,2,"Quality gate"],
+   [91,2,"Output"],
+   [95,2,"Failure modes"],
+   [102,2,"Effort"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "playbook-archive-master.md",
@@ -482,14 +481,14 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"6db57a915e",
+   "hash":"8a44b9089a",
    "tags":[
-   "arabic","files","captions","burned","language","tracks","soft","both"
+   "arabic","files","captions","language","burned","tracks","both","soft"
   ],"sections":[
    [1,1,"Playbook: the bilingual captioned master"],
    [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [20,2,"Steps"],
+   [14,2,"Inputs"],
+   [21,2,"Steps"],
    [87,2,"Decision points"],
    [97,2,"Quality gate"],
    [103,2,"Output"],
@@ -499,7 +498,7 @@
   ]},
   {"file":
    "playbook-generated-assembly.md",
-   "hash":"6296ef3464",
+   "hash":"bf4c8fba68",
    "tags":[
    "clips","rates","generated","joining","sizes","colour","film","filter"
   ],"sections":[
@@ -507,16 +506,16 @@
    [9,2,"Trigger"],
    [14,2,"Inputs"],
    [20,2,"Steps"],
-   [80,2,"Decision points"],
-   [91,2,"Quality gate"],
-   [97,2,"Output"],
-   [102,2,"Failure modes"],
-   [110,2,"Effort"],
-   [114,2,"Choosing"]
+   [82,2,"Decision points"],
+   [93,2,"Quality gate"],
+   [99,2,"Output"],
+   [104,2,"Failure modes"],
+   [112,2,"Effort"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "playbook-podcast-audiogram.md",
-   "hash":"a2f0789a91",
+   "hash":"a9675124a5",
    "tags":[
    "audio","clips","episode","waveform","caption","file","audiogram",
    "metadata"
@@ -535,7 +534,7 @@
   ]},
   {"file":
    "playbook-social-cutdown.md",
-   "hash":"9207e60ff2",
+   "hash":"3e1442cdc7",
    "tags":[
    "files","captions","done","master","lengths","ratio","crop","loudness"
   ],"sections":[
@@ -543,19 +542,19 @@
    [9,2,"Trigger"],
    [15,2,"Inputs"],
    [23,2,"Steps"],
-   [78,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [93,2,"Output"],
-   [98,2,"Failure modes"],
-   [106,2,"Effort"],
-   [111,2,"Advanced: the set, measured (2026-12-14)"],
-   [127,2,"Choosing"]
+   [79,2,"Decision points"],
+   [88,2,"Quality gate"],
+   [94,2,"Output"],
+   [99,2,"Failure modes"],
+   [107,2,"Effort"],
+   [112,2,"Advanced: the set, measured (2026-12-14)"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"dc22d8e092",
+   "hash":"94b5da67bd",
    "tags":[
-   "rates","flavour","frame","table","proxy","target","bitrate","file"
+   "rates","flavour","frame","table","file","proxy","target","bitrate"
   ],"sections":[
    [1,1,"ProRes data rates and storage budgets"],
    [9,2,"Flavours and tags"],
@@ -563,11 +562,11 @@
    [50,2,"FFmpeg is not Apple's encoder"],
    [69,2,"Check a file's bitrate against its flavour"],
    [96,2,"Worked storage budget"],
-   [118,2,"Done when"]
+   [121,2,"Done when"]
   ]},
   {"file":
    "rate-control-and-gop.md",
-   "hash":"50028940a0",
+   "hash":"b7fd9c0b81",
    "tags":[
    "rate","file","size","two-pass","platform","capped","maxrate",
    "bufsize"
@@ -583,37 +582,37 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"a714465914",
+   "hash":"ee4da36fbf",
    "tags":[
    "crop","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[
    [1,1,"Reframing for 9:16, 1:1, 4:5 and 16:9"],
    [9,2,"The rule"],
    [29,2,"Sizes"],
-   [50,2,"Blurred fit (the social look)"],
-   [72,2,"Moving crops"],
-   [91,2,"Safe areas"],
-   [105,2,"Square and 4:5"],
-   [120,2,"Decision rules"],
-   [129,2,"Advanced: both reframes proven (2026-12-14)"],
+   [51,2,"Blurred fit (the social look)"],
+   [73,2,"Moving crops"],
+   [92,2,"Safe areas"],
+   [106,2,"Square and 4:5"],
+   [121,2,"Decision rules"],
+   [130,2,"Advanced: both reframes proven (2026-12-14)"],
    [151,2,"Choosing"]
   ]},
   {"file":
    "scaling-and-aspect.md",
-   "hash":"3a4d3243a5",
+   "hash":"7db56e541c",
    "tags":[
    "cropping","aspect","scale","flags","lanczos","ratio","file","size"
   ],"sections":[
    [1,1,"Scaling and aspect"],
    [9,2,"The scale filter"],
    [31,2,"Which algorithm"],
-   [49,2,"Aspect ratio: SAR and DAR"],
-   [65,2,"Fitting a picture into a frame"],
-   [96,2,"Cropping and detecting borders"],
-   [112,2,"Safe sizes"],
-   [119,2,"Decision rules"],
-   [128,2,"Advanced: scaler flags measured (2026-12-14)"],
-   [152,2,"Choosing"]
+   [51,2,"Aspect ratio: SAR and DAR"],
+   [67,2,"Fitting a picture into a frame"],
+   [98,2,"Cropping and detecting borders"],
+   [114,2,"Safe sizes"],
+   [121,2,"Decision rules"],
+   [130,2,"Advanced: scaler flags measured (2026-12-14)"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "seeking-and-keyframes.md",
@@ -729,9 +728,9 @@
   ]},
   {"file":
    "subtitles-soft-and-burned.md",
-   "hash":"ca4a8fe83d",
+   "hash":"521ff16b75",
    "tags":[
-   "captions","file","burned","soft","text","size","tracks","platform"
+   "captions","file","burned","soft","text","tracks","platform","size"
   ],"sections":[
    [1,1,"Subtitles: soft tracks and burned-in captions"],
    [12,2,"Soft or burned"],
@@ -756,20 +755,20 @@
   ]},
   {"file":
    "timestamps-and-variable-frame-rate.md",
-   "hash":"2e96f24795",
+   "hash":"2738bbf4e2",
    "tags":[
    "rate","frame","frames","file","audio","timestamps","duration","mode"
   ],"sections":[
    [1,1,"Timestamps and variable frame rate"],
    [9,2,"The two numbers that disagree"],
    [32,2,"Making it constant"],
-   [56,2,"Audio sync"],
-   [77,2,"Timestamps after a cut"],
-   [93,2,"Speed changes"],
-   [111,2,"Interlaced and odd sources"],
-   [118,2,"Decision rules"],
-   [128,2,"Advanced: a measured VFR file (2026-12-14)"],
-   [150,2,"Choosing"]
+   [59,2,"Audio sync"],
+   [80,2,"Timestamps after a cut"],
+   [96,2,"Speed changes"],
+   [114,2,"Interlaced and odd sources"],
+   [121,2,"Decision rules"],
+   [131,2,"Advanced: a measured VFR file (2026-12-14)"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "transitions-xfade-acrossfade.md",

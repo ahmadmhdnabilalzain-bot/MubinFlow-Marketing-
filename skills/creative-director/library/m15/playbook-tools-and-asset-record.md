@@ -37,7 +37,7 @@ list of outputs, any client tool mandate.
 - Each tool has a named owner of the file and a place to find it.
 - The review route says how notes reach the record.
 - Every asset in use has a five-field record row.
-- Paid items are listed as needs-the-owner; none assumed.
+- Paid items are listed for the managing-director agent; none assumed.
 - Free-plan limits are stated (boards, storage, projects).
 
 ## Worked example (invented)
@@ -46,10 +46,10 @@ Sahra Properties, a developer in Dubai (invented). A mandate: the
 client's legal team bans third-party cloud for unreleased plans. So
 boards stay on the studio's own drive; Excalidraw files are kept
 locally as `.excalidraw`; review of the render film goes by the client's
-own portal. Assets: a CC0 sand texture (record says no person, no
-landmark), a Standard stock skyline (a landmark: the release check is
-open until the client confirms), and one generated rough marked "not for
-release". Paid items: none.
+own portal. Assets: the client's own photograph of a sand surface
+(record says no person, no landmark), their own photograph of the
+skyline (a landmark: the release check is open until the client
+confirms), and one generated rough marked "not for release". Paid items: none.
 
 ## Choosing
 
@@ -66,6 +66,6 @@ job loses files and licence facts that are hard to recover at the end.
   work [S11424][S11426][S11428][S11429].
 - Keep Content Credentials on generated assets and record tool,
   version and date [S48].
-- An asset record with no licence line per asset (stock, font, music)
+- An asset record with no licence line per asset (font, music, client file)
   [S17][S18][S19].
 - One owner per tool account; a shared login is a risk.

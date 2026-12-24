@@ -36,8 +36,9 @@ quoting a limit to a client.
 
 - Shorts: up to 3 minutes, up to 1080p, title up to 100 characters;
   the default privacy for creators aged 13 to 17 is private. [S12000]
-- Thumbnails: ask for 3840 x 2160 (video) or 2160 x 3840 (Shorts),
-  minimum width 640 px (video) or minimum height 640 px (Shorts), JPG
+- Thumbnails: YouTube recommends 3840 x 2160 (video) or 2160 x 3840
+  (Shorts); make 1920 x 1080 unless the client asks in writing for more
+  (4dc). Minimum width 640 px (video) or minimum height 640 px (Shorts), JPG
   or PNG, under 50 MB. A vertical video with a 16:9 thumbnail is
   replaced by an auto 4:5 image on home, explore and subscriptions;
   the 16:9 still shows on the watch feed and non-mobile. There is a
@@ -82,8 +83,8 @@ own videos of the same length. [S153]
 
 1. Choose the role: search library (long-form, evergreen) or short-form
    discovery (Shorts). Done when written in the strategy.
-2. Write the title with the viewer's search phrase in Arabic or
-   English as the audience searches it; a thumbnail with one idea and
+2. Write the title with the viewer's search phrase, in the order's
+   language the audience searches in; a thumbnail with one idea and
    readable text at phone size. Done when both are signed off.
 3. Set the disclosures in YouTube Studio: paid promotion label for any
    sponsorship [S44]; "AI use" for realistic generated or altered
@@ -112,8 +113,8 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
 
 ## Decision points
 
-- Reach goal and a camera team: Shorts weekly plus one long-form a
-  month. No team: long-form only if it can be filmed in one session.
+- Reach goal: Shorts weekly. Add one long-form a month only where the
+  client films it itself, in one session.
 - Do not chase the Shorts partner threshold (1,000 subscribers and 10
   million qualified views in 90 days [S38]) for a local service
   business; it is not the goal.
@@ -137,7 +138,7 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
   titles show in the player and the transcript. [S12002]
 - Live as two products. Plan the 16:9 stream for the room and a
   9:16 layout for the feed; pick one hero framing that survives a
-  centre crop, or pay for the second stream key. [S12005]
+  centre crop, or use the second stream key. [S12005]
 - Shorts counting. Report "views" and "engaged views" apart: the
   first counts every start or replay, the second is the old rule. [S12000]
 
@@ -163,7 +164,7 @@ Pre-publish checklist plus title, thumbnail, captions, end screen.
 
 ## Failure modes
 
-- Landscape clips posted as Shorts with black bars: shoot vertical.
+- Landscape clips posted as Shorts with black bars: make vertical.
 - A 16:9 thumbnail on a vertical video: the feed shows a crop; test
   the 4:5 crop before upload. [S12001]
 - Disclosure missed on a sponsored video: repeated non-disclosure can

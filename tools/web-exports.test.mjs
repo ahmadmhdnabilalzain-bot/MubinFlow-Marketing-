@@ -89,8 +89,10 @@ const probe = (f) => JSON.parse(spawnSync('ffprobe', ['-v', 'error',
 
 test('scene-sequence with an export choice files each format in '
   + 'handoff/exports, probed', { skip: !have }, async () => {
-  const o = { dir: tmp(), files: [], exports: parseExports(
-    'mp4 and webm, 320 px wide, 60 fps') };
+  // A small size given directly, for speed; a client's words are only
+  // ever read as 1280 or 1920 (5ay).
+  const o = { dir: tmp(), files: [], exports: { format: 'both',
+    width: 320, fps: 30, words: 'mp4 and webm' } };
   const r = await assemble(page({ looks: ['jade-flute-glass-001',
     'ember-rays-011'], shotSeconds: 1, joinSeconds: 0.3, width: 320 }), o);
   assert.equal(r.ok, true, r.faults);

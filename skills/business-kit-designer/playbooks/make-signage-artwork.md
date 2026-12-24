@@ -19,13 +19,15 @@ authority notes.
    spot colours, file format. Done when each is written down. The
    vehicle maker's template governs the cut lines.
 2. Office: reception wall, door plates, wayfinding. Work from a dimensioned
-   photograph; note the viewing distance. Done when each sign has a size
-   and a reading distance.
+   photograph; note the viewing distance. Take 25 mm of letter
+   height per 3 m of reading distance, unless the maker's table says
+   otherwise (see [sign arithmetic](../frameworks/sign-arithmetic.md)).
+   Done when each sign has a size and a reading distance.
 3. Vehicle: sides, rear, bonnet; work on the maker's template. Done when
    every panel is placed and the text sits clear of door handles and
    seams.
-4. Arabic and English on a vehicle: decide which side the reader sees
-   first and the direction of travel; both languages must read
+4. Arabic and English on a vehicle, where both were chosen: decide which side
+   the reader sees first and the direction of travel; both languages must read
    correctly from outside. Phone numbers keep Western digits in both
    languages unless the client says otherwise. Done when a mock-up of
    each side is checked by script and by the automated read (the render
@@ -95,8 +97,8 @@ One to three days depending on panels and sites.
 
 ## Sourced figures and traps
 
-- Rule of thumb from the FHWA research page: about 30 ft of reading
-  distance per inch of letter height, up to 40 ft for good vision
+- A road-sign figure, not used for our sizes (25 mm per 3 m is): about 30 ft of
+  reading distance per inch of letter height, up to 40 ft for good vision
   [S78]. That is 1 mm of height per 0.36 m at 30 ft per inch;
   the sign maker's table wins [S78].
 - Trap: the rule is for road signs read at speed; a shop fascia read

@@ -183,7 +183,7 @@ Western digits. Event 3, shown 1.8 seconds: `هيل ٢٠٪ في القهوة ا�
   في القهوة حتى 15 رمضان` (30 characters, 17 a second); the picture
   already shows the roasted beans.
 - Break: one line fits; no break needed.
-- Person to confirm: that the Latin `%` does not jump to the left end in the
+- Machine render check: that the Latin `%` does not jump to the left end in the
   export; the date wording through the Arabic gate (4me).
 
 ## Method of a senior, in more detail

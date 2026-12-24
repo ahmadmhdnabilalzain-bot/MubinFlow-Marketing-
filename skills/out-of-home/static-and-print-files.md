@@ -22,8 +22,9 @@ specific to outdoor.
 
 1. Ask for the face size in millimetres and the printer's template.
 2. Build at 1:10 or the printer's scale; keep type in live area.
-3. Print a mock at A3 and stand 3 m away. The brevity test in the next
-   file is run on this print [S17].
+3. Render the face small, as it is seen from the far point, and run
+   the brevity test on that render ([Glance reading](glance-reading.md))
+   [S17].
 4. Ask the printer for a colour proof of brand colours; large flat
    areas show colour shifts clearly [judgment].
 

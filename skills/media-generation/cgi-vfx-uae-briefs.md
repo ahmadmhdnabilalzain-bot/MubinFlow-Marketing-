@@ -147,7 +147,8 @@ that fills and a pulse of light.
 **Decision.**
 
 - Route: code scene. The interface is built by the studio's own
-  layers (device frame, ui motion), never generated (M5 is excluded;
+  layers (the screen set into a pictured device, ui motion), never
+  generated (M5 is excluded;
   interface-animation.md and device-frames.md in the motion-design
   pack).
 - Effect: one soft light pulse behind the phone; a few particles from

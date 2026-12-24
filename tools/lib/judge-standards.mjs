@@ -4,6 +4,7 @@
 // same text as docs/standards/judge-standards.md. Everything here is
 // read from the contract, org/cd-rubric.json, the floor guidelines and
 // org/visual-evidence.json; nothing is written by hand.
+import { EYE_QUESTION } from './eye-question.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { filmIds } from './reference-index.mjs';
@@ -156,7 +157,8 @@ export function buildJudgeStandards(root = '.') {
     + 'to a business in that sector.', '', '## Craft, every piece', '',
   ...all.general.map((x) => `- ${x.id}: ${x.sentence}`), '', ...sectors])
     + '\n';
-  files['SKILL.md'] = skillFile(kinds);
+  files['SKILL.md'] = `${skillFile(kinds).trimEnd()}\n\n## First of all\n\n`
+    + `${wrap(EYE_QUESTION)}\n`;
   return files;
 }
 

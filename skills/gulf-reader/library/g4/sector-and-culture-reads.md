@@ -16,8 +16,9 @@ buyers and investors. Trade: property; culture: blessing as a tag.
 Grid: 1 a promise of a home; 2 yes, title and return claims; 3 no;
 4 yes, a blessing beside a price (sales tag); 5 no; 6 cannot say.
 
-Verdict: `unsure`, claim named (title status, return). Findings:
-F1 level 2, the blessing as a sales tag
+Verdict: `refused-risky` (the blessing is a sales tag); claim also
+named (title status, return). Findings:
+F1 level 1, the blessing as a sales tag
 ([sensitivities](../../frameworks/sensitivities.md)); F2 level 2, `عائد
 مضمون`, claim routed to the client's approver through the editor.
 Fix: `مشاريع على الخارطة بحساب ضمان مسجّل.` (registration to be

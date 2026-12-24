@@ -17,6 +17,9 @@ the `uae-market` pack: [dirham sign](../../uae-market/dirham-sign.md),
   weights).
 - Arabic body: Noto Kufi Arabic (7 sizes, 6 weights). Arabic headings
   and titles: Alexandria (7 sizes, 4 weights).
+- These faces are for a government client bound to this system only.
+  Otherwise Arabic stays IBM Plex Sans Arabic unless the client's brand
+  font says other.
 - Served from Google Fonts as compressed WOFF2, split by character
   set (Latin, Latin Extended, Arabic), so a page downloads only the
   subsets and weights it uses [S31005].

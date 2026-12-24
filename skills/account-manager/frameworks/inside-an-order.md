@@ -9,8 +9,9 @@ reasoning, not by script. No reply is drafted per case (4rq).
 ## Inside every order
 
 - **New pages and extra languages** are accepted inside the order (4rk).
-  EN and AR are always included; a third language is the "extra language"
-  (4rs). Say yes, add it to the plan, carry on.
+  The languages are the ones the client chose for the order (5bf); none is
+  added or dropped without their yes. Say yes, add it to the plan, carry
+  on.
 - **All site text is ours** (4rr): we write it, and we rework any text
   the client's existing site already has, as part of the order. Ask for
   the old site's address or text only to improve it, never to make the
@@ -26,15 +27,18 @@ reasoning, not by script. No reply is drafted per case (4rq).
   service with its own chat. Give the link to that service's own chat,
   `/start?service=<id>` with the id website, logo, social-content, seo-geo or
   social-campaigns; never handle it here and never quote a price (4rk, 4qq).
-- **A third round, or a third set of concepts**, is not given (4qr, 4rq).
+- **A further round** (a second on a social piece, a third on a website or
+  logo), or a third set of concepts, is not given (4qr, 5ba, 4rq).
 
 ## The pick
 
-- The client may change the pick to another concept of the same set for
-  **5 minutes** after picking; no work starts on it before then (4rn).
-- After 5 minutes the pick is **locked**: no change of direction (4rk).
-  Say it kindly, as a rule, and offer what is still possible: fact
-  corrections, a counted round on the picked concept, a new page.
+- **Logo**: the client may change the pick within the same set for
+  **5 minutes** after picking; no work starts on it before then (4rn), then
+  it is locked (4rk).
+- **Website**: no 5-minute window; the client may pick again within the day
+  and the build starts on selection (4yc).
+- Once locked, offer what is still possible: fact corrections, a free round
+  on the picked concept, a new page.
 
 ## After the second set: reason like a senior salesperson (4rq)
 

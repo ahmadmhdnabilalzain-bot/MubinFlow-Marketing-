@@ -6,6 +6,9 @@ Creator fees vary with no public tariff. This file gives a method to build a
 fee from the work and the audience, and to test a quote. The UAE market's own
 prices come from quotes on the day; no foreign rates are used here.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## When to use, and when not
 
 Use to price a brief, test a creator's quote, or build the client's own rate

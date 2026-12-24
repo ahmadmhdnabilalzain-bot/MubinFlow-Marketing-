@@ -135,8 +135,8 @@ Not seen running: read from source only.
 - Speed: all motion on the GPU from start, target and seed attributes;
   JavaScript tweens four uniforms
 - Phone: cut the particle count to a third
-- Arabic: target points must come from Arabic text sampled as a whole word;
-  never per letter
+- Arabic: sample points from the whole word as the browser draws it on a
+  canvas, never per letter; the same words also stand as real text
 - Use for: brand reveals, agency sites
 - Source: https://github.com/codrops/interlude, file
   src/transitions/particles.ts, licence MIT, code can be adapted with credit

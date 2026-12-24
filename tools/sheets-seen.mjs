@@ -2,10 +2,9 @@
 // How many sheets of a folder this session has truly looked at, and
 // which it must open again, at most eight in one go (LEDGER 5aj).
 //   node tools/sheets-seen.mjs <folder of sheets> [more folders]
-import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { addOpened, MOST, pictures, records, seen }
+import { addOpened, linesOf, MOST, pictures, records, seen }
   from './lib/visit/seen.mjs';
 
 const dirs = process.argv.slice(2).map((d) => path.resolve(d));
@@ -15,7 +14,7 @@ if (!dirs.length) {
 }
 const home = path.join(os.homedir(), '.claude/projects');
 const opened = new Map();
-for (const f of records(home)) addOpened(fs.readFileSync(f, 'utf8'), opened);
+for (const f of records(home)) addOpened(linesOf(f), opened);
 let left = 0;
 for (const dir of dirs) {
   const r = seen(pictures(dir), opened);

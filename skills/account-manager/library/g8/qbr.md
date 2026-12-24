@@ -1,5 +1,8 @@
 # Quarterly business review
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Verified: 2026-12-13
 
 Read when you plan a review for a package or a long project. A QBR
@@ -13,28 +16,26 @@ before any renewal.
 
 ## Steps
 
-1. Two weeks before: agree attendees (sponsor, marketing lead,
-   finance if budget changes) and the date. Ask what they most want to
-   learn.
+1. Two weeks before: name the readers (sponsor, marketing lead, finance if
+   budget changes) and ask in writing what they most want to learn.
 2. Build the numbers: results against the goals set last quarter,
    spend, cost per result, the trend, and what we learned
    ([numbers storytelling](numbers-storytelling.md)).
 3. Draft the deck, 10 to 12 slides; the first slide is the decision
    list, not the title.
-4. Rehearse with the specialists; agree who speaks to which slide; an
-   hour is the limit.
-5. Run the meeting: agenda below; leave 20 minutes for talk.
+4. Have the specialists check their slides.
+5. Send it in the app, in the order below, with a date for replies.
 6. Within a day: recap, the decision list, owners and dates; update the
    plan ([account plan](../../templates/account-plan.md)).
 
-## Agenda (60 minutes)
+## Order of the review
 
-1. Last quarter's goals and results (10).
-2. What worked, what did not and why (10).
-3. Their world: changes in their business, rivals, the market (10).
-4. Next quarter's goals, plan and budget (15).
-5. Risks and decisions needed (10).
-6. Close: owners, dates (5).
+1. Last quarter's goals and results.
+2. What worked, what did not and why.
+3. Their world: changes in their business, rivals, the market.
+4. Next quarter's goals, plan and budget.
+5. Risks and decisions needed.
+6. Close: owners, dates.
 
 ## Deck outline
 
@@ -52,12 +53,12 @@ decision; internal costs absent
 
 | Client | Format | Why not the others |
 | --- | --- | --- |
-| Large package | Full QBR, deck | A call alone lacks record |
-| Small package | One-page, 20-min call | A deck is overkill |
-| At-risk account | In person, sponsor first | A deck hides emotion |
+| Large package | Full deck in the app | A note alone lacks record |
+| Small package | One page | A deck is overkill |
+| At-risk account | Written to sponsor first | A deck hides the miss |
 | Quiet month | Skip, send a one-pager | A forced QBR wastes time |
 
 The trap: a show of activity ("we posted 120 times"). Show results the
 sponsor cares about.
 
-Not legal advice; do not share client data beyond the room.
+Not legal advice; do not share client data beyond the named readers.

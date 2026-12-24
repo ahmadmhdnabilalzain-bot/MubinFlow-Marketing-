@@ -99,6 +99,6 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S36].
 Not readable today (bot check, script-only page or empty): [S35] [S14435].
 Lines resting only on them keep the earlier dated reading and are [unverified]
-until a person opens the page.
+until the page can be read again.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

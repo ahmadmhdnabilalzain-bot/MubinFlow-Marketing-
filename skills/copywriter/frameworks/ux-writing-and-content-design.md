@@ -131,9 +131,9 @@ often skipped or rushed [S101].
 - **Google Sheets or a table in the copy-deliverable**: the string
   table. The agent writes it as Markdown; the client or developer
   imports it.
-- **Content inventories from a live site**: a crawl export (a tool
-  such as Screaming Frog, run by a person or the SEO Specialist) is
-  read as data; the agent writes the rows of the inventory from it.
+- **Content inventories from a live site**: read the client's pages with
+  web_fetch, or a crawl export the client supplies; the agent writes the
+  rows of the inventory from it.
 - **Readability checkers** (see [tools](../tools.md)): a smoke alarm,
   not a score to hit.
 

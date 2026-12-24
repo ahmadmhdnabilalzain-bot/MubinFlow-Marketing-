@@ -19,8 +19,8 @@ tone against the occasion, and states both in the finding.
 ## Map
 
 - The dates (read today), line 26; Hajj season and Arafah Day, 48; Eid Al
-  Adha, 78; Hijri New Year and the Prophet's birthday, 91; Fridays and
-  prayer, 103; Greeting table, 128; Choosing: post, stay silent or go quiet,
+  Adha, 77; Hijri New Year and the Prophet's birthday, 90; Fridays and
+  prayer, 102; Greeting table, 128; Choosing: post, stay silent or go quiet,
   140; Fixes, 162.
 
 ## The dates (read today)
@@ -66,9 +66,8 @@ another holiday [S5922]. Re-read the page the day the copy is read.
   going or returned [judgment][unverified]. A travel brand's Hajj line
   is a religious-service line: the client's sheet decides whether the
   brand may speak of it at all. A line congratulating or praying for
-  pilgrims uses the exact religious formulas; unsure wording is a
-  finding for the author to confirm with a native reader, never
-  guessed.
+  pilgrims uses the exact religious formulas; unsure wording is
+  `refused-risky`: left out, the client told, never guessed.
 - Charity: appeals go through licensed charities; route to
   [compliance](../../../compliance/SKILL.md) [judgment].
 - `الأضحية` (the sacrifice) is a rite. A butcher or delivery brand
@@ -121,9 +120,10 @@ another holiday [S5922]. Re-read the page the day the copy is read.
   prayer times in a place that closes for it.
 - Do not use a mosque, a call to prayer or prayer posture as a prop.
 - A sale called "Friday" is a reading question: see the retail part
-  of [sector word lists 2](sector-word-lists-2.md). "White Friday" is
-  fine as a sale name per the market files; do not link it to the
-  prayer.
+  of [sector word lists 2](sector-word-lists-2.md). Name a sale by
+  the retailer's own event name; a "White Friday" or "Black Friday"
+  name is allowed if the client asks, after the usage check, and is
+  never tied to the prayer.
 
 ## Greeting table
 

@@ -1,0 +1,354 @@
+[
+ [
+  "4rz",
+  "2026-12-20",
+  "we dont sell domains. we just guide how to h..",
+  "all",
+  5,
+  "skills/web-developer/playbooks/domains-dns-hosting.md",
+  "test"
+ ],
+ [
+  "4sa",
+  "2026-12-20",
+  "would 'meta' for example accept this app by ..",
+  "-",
+  0,
+  "",
+  "none"
+ ],
+ ["4sc","2026-12-20","at least something like this","-",0,"","none"],
+ [
+  "4sd",
+  "2026-12-20",
+  "all our agents should have this as a rule: B..",
+  "all",
+  15,
+  "packages/connect-zernio/src/rules.ts",
+  "test"
+ ],
+ [
+  "4se",
+  "2026-12-20",
+  "which 2 contradicts, pick what is better",
+  "-",
+  13,
+  "skills/seo-specialist/checklists/seo-geo-rubric.md",
+  "test"
+ ],
+ [
+  "4sf",
+  "2026-12-20",
+  "ARTWORK, ILLUSTRATION & MEDIA RULES (ZERO TO..",
+  "all",
+  9,
+  "packages/site-runtime/src/fx/path-scrub/block.ts",
+  "test"
+ ],
+ [
+  "4sg",
+  "2026-12-20",
+  "these guidelines i am sharing are not for th..",
+  "-",
+  15,
+  "skills/creative-director/library/m15/asset-libraries-and-ai.md",
+  "test"
+ ],
+ [
+  "4sh",
+  "2026-12-20",
+  "check these and add them as well to guidelin..",
+  "all",
+  29,
+  "skills/design-foundations/space/spacing-scale.md",
+  "test"
+ ],
+ [
+  "4si",
+  "2026-12-20",
+  "i am assuming when i say add stuff that in t..",
+  "-",
+  1,
+  "tools/lib/owner-path.mjs",
+  "test"
+ ],
+ [
+  "4sj",
+  "2026-12-20",
+  "for phone test we will find a tool online la..",
+  "-",
+  2,
+  "tools/lib/device-profiles.mjs",
+  "test"
+ ],
+ [
+  "4sk",
+  "2026-12-20",
+  "you have to make sure the wiring in the app ..",
+  "-",
+  17,
+  "apps/web/scripts/u5-chat-run.ts",
+  "test"
+ ],
+ [
+  "4sl",
+  "2026-12-20",
+  "you have seen the rivals i shared for every ..",
+  "-",
+  2,
+  "packages/pay-stripe/src/launch-gate.ts",
+  "test"
+ ],
+ [
+  "4sm",
+  "2026-12-20",
+  "we will lift the judging once you confirm th..",
+  "-",
+  29,
+  "apps/web/scripts/w-briefs-run.ts",
+  "test"
+ ],
+ [
+  "4sn",
+  "2026-12-20",
+  "there isnt a thing that they can do and we c..",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4so",
+  "2026-12-20",
+  "for domains and market outside UAE i am fine..",
+  "all",
+  19,
+  "skills/business-kit-designer/library/j3/image-rules.md",
+  "test"
+ ],
+ [
+  "4sp",
+  "2026-12-20",
+  "we serve all size. small, mid and big compan..",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4sq",
+  "2026-12-20",
+  "you see the quality that horizonx.so can gen..",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4sr",
+  "2026-12-20",
+  "its correct and feel free to upgrade it",
+  "-",
+  0,
+  "",
+  "none"
+ ],
+ [
+  "4ss",
+  "2026-12-20",
+  "(no quote) Owner showed two designs",
+  "-",
+  3,
+  "skills/seo-specialist/checklists/seo-geo-rubric.md",
+  "test"
+ ],
+ [
+  "4st",
+  "2026-12-20",
+  "i dont want similar issues to pop up later. ..",
+  "all",
+  1,
+  "tools/lib/done-gate.mjs",
+  "test"
+ ],
+ [
+  "4su",
+  "2026-12-20",
+  "its not just who makes the design. everyone ..",
+  "all",
+  7,
+  "skills/seo-specialist/checklists/seo-geo-rubric.md",
+  "test"
+ ],
+ [
+  "4sv",
+  "2026-12-20",
+  "summary is fine, just make sure all apps are..",
+  "-",
+  8,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4sw",
+  "2026-12-20",
+  "all those apps will be tailored systems that..",
+  "-",
+  2,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4sx",
+  "2026-12-20",
+  "marketing app should launch soon so keep it",
+  "-",
+  2,
+  "tools/lib/build-role.mjs",
+  "test"
+ ],
+ [
+  "4sy",
+  "2026-12-20",
+  "make sure the workflow has no gaps cause i a..",
+  "-",
+  9,
+  "apps/web/scripts/search-judge-run.ts",
+  "none"
+ ],
+ [
+  "4sz",
+  "2026-12-20",
+  "so again the agents skip the guidelines.",
+  "-",
+  5,
+  "packages/site-runtime/src/three-kit.ts",
+  "test"
+ ],
+ [
+  "4ta",
+  "2026-12-20",
+  "for logos guidelines: 150 THINGS TOP BRANDS ..",
+  "L",
+  23,
+  "skills/logo-designer/SKILL.md",
+  "test"
+ ],
+ [
+  "4tb",
+  "2026-12-20",
+  "for business cards: 100 THINGS TOP BRANDS NE..",
+  "L",
+  18,
+  "skills/business-kit-designer/frameworks/card-library.md",
+  "test"
+ ],
+ [
+  "4tc",
+  "2026-12-20",
+  "100 THINGS TOP BRANDS NEVER DO IN SEO & GEO ..",
+  "G",
+  50,
+  "skills/ai-search/content-that-gets-cited.md",
+  "test"
+ ],
+ [
+  "4td",
+  "2026-12-20",
+  "yes allow them to draft",
+  "-",
+  11,
+  "apps/web/scripts/decide-live-run.ts",
+  "test"
+ ],
+ [
+  "4te",
+  "2026-12-20",
+  "pages should have products and all apps shou..",
+  "-",
+  6,
+  "apps/web/src/app/sign/orders/[id]/page.tsx",
+  "test"
+ ],
+ [
+  "4tf",
+  "2026-12-20",
+  "its live of course. this repo has it https:/..",
+  "-",
+  3,
+  "tools/lib/order-materials.mjs",
+  "test"
+ ],
+ [
+  "4tg",
+  "2026-12-20",
+  "project management is half way built: https:..",
+  "-",
+  0,
+  "",
+  "none"
+ ],
+ [
+  "4th",
+  "2026-12-20",
+  "factories almost buitl https://github.com/[o..",
+  "-",
+  3,
+  "tools/lib/order-materials.mjs",
+  "test"
+ ],
+ [
+  "4ti",
+  "2026-12-20",
+  "figma is a competitor for us. of course we w..",
+  "-",
+  2,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4tj",
+  "2026-12-20",
+  "no ready made sites. the whole point is that..",
+  "W",
+  10,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4tk",
+  "2026-12-20",
+  "skip game assets",
+  "-",
+  2,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4tl",
+  "2026-12-20",
+  "i was texting w-w sub session by mistake ins..",
+  "-",
+  6,
+  "packages/media-gen/src/prices-fal.ts",
+  "part"
+ ],
+ [
+  "4tm",
+  "2026-12-20",
+  "but those apps are not just erp and crm. the..",
+  "W",
+  5,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4tn",
+  "2026-12-20",
+  "so again for the 3rd time they skip guidelines",
+  "-",
+  17,
+  "tools/lib/element-library.mjs",
+  "test"
+ ]
+]

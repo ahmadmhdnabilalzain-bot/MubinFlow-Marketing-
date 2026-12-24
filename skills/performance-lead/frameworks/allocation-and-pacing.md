@@ -13,7 +13,7 @@ plan through the month. Verified: 2026-12-06 for platform limits.
    channel a role (capture, create, convert, retain) and a share:
    - 55 to 70 per cent to demand capture (search, shopping, maps),
    - 20 to 35 per cent to demand creation (social, video),
-   - 5 to 15 per cent to a test budget,
+   - 10 to 15 per cent to a test budget,
    - the rest to retention work funded elsewhere.
    These ranges are starting points [judgment]; move them with data.
 3. **Percentage of target revenue.** Set media as a share of target
@@ -46,10 +46,10 @@ by role first ([channel roles](channel-roles.md)), then by curve
 
 1. Fund capture lines up to their ceiling, strongest marginal return
    first. Marketplace and retail-media search is capture at the shelf.
-2. Fund creation (social, connected TV, audio, out-of-home, creators)
-   as a block: the 20 to 35 per cent range above, inside which no
-   single route takes more than half unless a lift or geo test backs it
-   [judgment].
+2. Fund creation (social, connected TV, audio; out-of-home is advice only, 4vi;
+   creators not until talent signs up) as a block: the 20 to 35 per cent range
+   above, inside which no single route takes more than half unless a lift or geo
+   test backs it [judgment].
 3. Treat each route with no click evidence (out-of-home, audio, grocer
    and delivery-app media, creators) as a test line of 10 to 15 per cent
    of its block, with a pass line written before the flight
@@ -99,13 +99,12 @@ fee cannot be trimmed by 15 per cent, so decide in or out
 
 ## Worked example: Daleel Home Care
 
-Budget AED 18,000, 30 days, planned AED 600 a day. By day 14 spend is
-AED 6,300, planned AED 8,400: ratio 0.75. Diagnosis: the single
-campaign is limited by a AED 20 target CPA that the auction no
-longer clears in peak season. Action: raise target CPA to AED 38 in two
-steps, one per week; forecast month-end AED 15,700 to 17,300, not the
-full AED 18,000, and tell the client the unspent AED 700 to 2,300 is
-returned to the reserve.
+Budget AED 18,000, 30 days, planned AED 600 a day. By day 14 spend is AED 6,300,
+planned AED 8,400: ratio 0.75. Diagnosis: the single campaign is limited by a
+AED 30 target CPA that the auction no longer clears in peak season. Action:
+raise target CPA to AED 38 in two steps of at most 15 per cent, one per week;
+forecast month-end AED 15,700 to 17,300, not the full AED 18,000, and tell the
+client the unspent AED 700 to 2,300 is returned to the reserve.
 
 ## Failure modes
 

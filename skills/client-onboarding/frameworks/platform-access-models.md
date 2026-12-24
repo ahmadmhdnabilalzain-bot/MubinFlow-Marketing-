@@ -57,8 +57,6 @@ Content creation and scheduling service (posting)
   messages. Record the date it was given.
 - Every content client is connected: scheduling is part of the
   package, not a separate purchase (4ul).
-- All in one and all in one plus full rework connect once, with the
-  rights each of their services needs and no more.
 
 Google Ads
 - The agency manager account sends a link request to the client's
@@ -132,13 +130,12 @@ WordPress
   person, never a shared one.
 
 Domain and DNS
-- Ask for delegate or member access at the registrar or DNS host, not
-  the owner login. Cloudflare has DNS-only roles that can be scoped
-  to chosen domains [S16]; GoDaddy delegate access hides payment
-  methods and passwords from the delegate [S17].
+- We never edit DNS. Give the client or their administrator the records as
+  type, host and value and check the result. No delegate access is asked
+  for. Cloudflare DNS-only roles [S16] and GoDaddy delegate access [S17]
+  are for the client's own administrator.
 - The business should be the registrant and hold the registrar
-  account [judgment]. If the agency holds a domain, record it as an
-  exception and move it before the contract ends.
+  account [judgment]. We hold no domain (no hosting or domain sales).
 
 ## When the portfolio belongs to someone else
 
@@ -173,6 +170,6 @@ a new account under the agency. Read
   mailbox where the platform allows it.
 - Access granted at the wrong level and nobody checks. Always verify.
 - Pending invitations that expire (GoDaddy invitations expire in
-  days [S17]). Record request dates and chase on day 3.
+  days [S17]). Record request dates and remind every 24 hours.
 - The client's previous agency still holds admin. Ask for a list of
   existing users and managers; request their removal by the client.

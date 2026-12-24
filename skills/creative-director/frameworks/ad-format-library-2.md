@@ -13,7 +13,8 @@ Continues [formats 1 to 11](ad-format-library.md).
     they scan. Only earned press and real awards; no logo of an outlet
     that did not cover the client.
 14. **Big-type headline static.** One typeface on a plain or photo
-    ground. Make: write ten headlines under ten words, test the best
+    ground. Make: write ten headlines of seven words or fewer, test the
+    best
     three. Cheap and fast, so it is the first angle test.
 15. **News or billboard mock-up.** A headline placed on a billboard,
     magazine or shelf scene. Flag: a mock-up must not pass as real
@@ -40,8 +41,8 @@ Continues [formats 1 to 11](ad-format-library.md).
 
 Match the format to the stage [judgment]:
 
-- Cold (problem-aware): creator to camera, POV, meme, big-type
-  headline, illustration, explainer.
+- Cold (problem-aware): creator to camera (advice only), POV, meme,
+  big-type headline, illustration, explainer.
 - Warm (comparing): us versus them, review card, testimonial wall,
   demo, product in action, FAQ.
 - Hot (ready to buy): offer, bundle, price anchor, founder note,
@@ -53,7 +54,8 @@ call to action shown to a warm one wastes the click.
 ## UAE peaks replace US peaks
 
 The swipe file's seasonal ads were Thanksgiving and Prime Day. In the
-UAE plan Ramadan, Eid, White Friday, year-end and back to school
+UAE plan Ramadan, Eid, White Friday (a Friday-named sale needs a usage
+check), year-end and back to school
 ([Ramadan](../playbooks/ramadan-and-eid-creative.md)). The clone
 method: take the evergreen winner, change the date, the occasion cue
 and the offer, keep the angle and the brand assets. Check the date
@@ -110,8 +112,9 @@ Law and policy: [compliance](../../compliance/SKILL.md).
   offer card or a dated call. Near alternative, one format across the
   funnel: why not, it tires and reads as a promotion at every stage.
 - UAE peaks replace US peaks: use Ramadan, Eid, National Day, the white
-  Friday and summer period windows from the uae-market calendar, not a
-  US retail calendar; treat all dates as estimates until announced.
+  Friday (usage check first) and summer period windows from the uae-market
+  calendar, not a US retail calendar; treat all dates as estimates until
+  announced.
 - Automatic variants on (Advantage+ creative): fits a catalogue with
   neutral imagery. Off: fits regulated work and any asset where the
   words or the picture must not change [S86][S57].

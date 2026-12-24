@@ -79,9 +79,8 @@ measured. The sheet replaces the benchmark table in every proposal.
 - **Platform account averages** (the vendor's dashboard comparing you
   to its customers) fit a sense check only. Not for targets: the
   population is the vendor's.
-- **Peer comparison inside the agency's own accounts** fits a
-  structure question (does this flow type usually convert). It uses no
-  client names in a pushed file and never a client's figure for another.
+- **Peer comparison across client accounts** is not open: the agency
+  runs no client email or WhatsApp (4uf), so it holds no such figures.
 - **A purchased benchmark report** needs the managing-director agent and a UAE
   sample
   stated; skip when it does not state one.

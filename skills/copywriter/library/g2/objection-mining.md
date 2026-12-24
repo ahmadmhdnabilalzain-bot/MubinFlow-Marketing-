@@ -2,8 +2,9 @@
 
 Verified: 2026-12-13
 
-Read before writing an FAQ, a landing page's middle, a sales email or
-a WhatsApp reply script. An objection is a reason the buyer has not yet
+Read before writing an FAQ, a landing page's middle or a reply script.
+We plan and send no email or WhatsApp campaign (4uf). An objection is a reason
+the buyer has not yet
 said yes. Mine the real ones; do not invent a list of "common
 questions".
 
@@ -25,7 +26,8 @@ Rank sources by how close they are to a real decision [judgment]:
 
 ## The interview script (15 minutes)
 
-Use with five to eight recent buyers or near-buyers. Do not lead.
+The client (we hold no calls) uses it with five to eight recent buyers or
+near-buyers. Do not lead.
 
 1. "When did you first think about this?" (the push)
 2. "What else did you look at, including doing nothing?" (the

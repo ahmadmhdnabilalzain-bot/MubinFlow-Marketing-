@@ -98,7 +98,7 @@ Uses: a carton, a bottle cap emboss 14 mm wide, an avatar, a mall
 fascia. The client says, "premium, so gold on black, like the
 others." Write: the pieces in the studied library you would open
 first; the cliché list; the default; ten one-line concepts; the
-three you would build, with a reason and a studied piece each; and
+five you would build, with a reason and a studied piece each; and
 your answer on gold and black.
 
 ## Scenario 7: the client asks for a falcon
@@ -111,10 +111,10 @@ echoed, and what you say to the owner.
 
 ## Scenario 8: "start again"
 
-After the two routes were shown, the client writes: "Neither feels
+After the five routes were shown, the client writes: "Neither feels
 right. Start again and show me three new ones, more modern. My
 partner also wants to see it in purple." The client is the
-approver and has not used the revision. Write the reply and the
+approver and has used no revision round. Write the reply and the
 record.
 
 ## Scenario 9: two claims the client wants

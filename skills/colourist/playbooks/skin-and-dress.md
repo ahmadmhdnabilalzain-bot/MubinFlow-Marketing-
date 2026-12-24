@@ -59,6 +59,13 @@ consent), `brand-guidelines`, the shots' readings.
 - A person looks lighter or darker after the look: undo; the look
   must not change who they are.
 
+## Generated people and Emirati dress
+
+Never grade a generated person in Emirati national dress (kandura,
+ghutra, agal, or abaya with shayla), or one presented as Emirati:
+refuse it to generation-specialist. Clients may supply their own
+Emirati people (agency reading until the official text is found).
+
 ## White dress and the clip rule
 
 - White cloth carries its folds between about 85 and 93 per cent. A

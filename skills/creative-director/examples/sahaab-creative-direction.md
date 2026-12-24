@@ -59,7 +59,7 @@
 ## The story
 
 - 0 to 3 s: the patient's question as text over a close-up of a
-  clinic window; voice of the patient, no face.
+  clinic window, read by a voice-over; no face.
 - 3 to 22 s: Dr Reem answers to camera in Arabic with English
   subtitles; plain words, one reason, one caution.
 - 22 to 30 s: "اسألي طبيبتك" (Ask your doctor) and the booking line.
@@ -71,16 +71,15 @@
 | c0301 | Reels | vid | 9x16 | ar, en | Question by 2 s | WhatsApp book |
 | c0302 | Carousel | car | 4x5 | ar, en | Question | WhatsApp book |
 | c0303 | Profile post | img | 1x1 | ar, en | Question | Call or book |
-| c0304 | Broadcast | img | 1x1 | ar, en | Question | Reply to book |
+| c0304 | Stories | img | 9x16 | ar, en | Question | WhatsApp book |
 
 ## Arabic and English
 
-Arabic leads for the Arabic-speaking audience, written by the clinic's
-Arabic copy lead and checked by Dr Reem; English versions are separate
-writes. Lockups: the Arabic-first clinic mark on Arabic assets and the
-Latin-first mark on English ones. Digits are Western numerals in
-both. No letter-spacing on
-Arabic; subtitles at a 1.7 line height.
+Arabic leads for the Arabic-speaking audience, written by the `copywriter`,
+checked by the Arabic gate, and its claims by Dr Reem; English versions are
+separate writes. Lockups: the Arabic-first clinic mark on Arabic assets and
+the Latin-first mark on English ones. Digits are Western numerals in both.
+No letter-spacing on Arabic; subtitles at a 1.7 line height.
 
 ## Look and sound
 
@@ -114,21 +113,18 @@ Arabic; subtitles at a 1.7 line height.
   it runs [S29]; the account manager confirms the route with Faisal,
   operations manager, before production.
 - Cultural checks:
-  - Arabic read by the clinic's Arabic copy lead, 2026-12-16, no
-    concerns.
+  - Arabic passed the Arabic gate (4me), 2026-12-16, no concerns.
   - Dress and setting checked by `creative-director`, 2026-12-16:
     modest uniform, indoor clinic, no concerns.
   - Ramadan overlap checked by `account-manager`, 2026-12-17 (dates
     from the uae-market pack, as estimates): none in the first wave;
-    if scheduled in Ramadan, shoot indoors only.
+    if scheduled in Ramadan, film indoors only.
 
 ## Production and budget
 
-Two half-days at the clinic, one camera, one recordist; 20 answers
-recorded in 8 hours. Option A: six answers and templates. Option B:
-20 answers. Estimate: Not known: two written supplier quotes in AED are
-due 2027-01-08; Option A is expected to cost under Option B by the
-share of recording time saved.
+We sell no shoot: the clinic films Dr Reem's answers itself and sends
+the footage; we edit. Option A: six answers and templates. Option B:
+20 answers. Estimate: Not applicable: no price in a design job (4qq).
 
 ## Testing plan
 
@@ -146,7 +142,7 @@ share of recording time saved.
 | Item | Owner | Due |
 |---|---|---|
 | Sign each script (claim risk) | Dr Reem, medical director | 2027-01-10 |
-| Record answers in batches (doctor time) | `account-manager` | 2027-01-15 |
+| Ask for the clinic's footage (doctor time) | `account-manager` | 2027-01-15 |
 | Client approval, idea and Option A | Faisal, operations manager | 2027-01-20 |
 | Send scripts to the regulator | Faisal, operations manager | 2027-01-27 |
 
@@ -156,5 +152,5 @@ share of recording time saved.
 |---|---|---|
 | `copywriter` | Write 20 scripts, Arabic and English | 2027-01-10 |
 | `graphic-designer` | Build the question card and carousel | 2027-01-12 |
-| `social-media-manager` | Plan the calendar and WhatsApp sends | 2027-01-14 |
+| `social-media-manager` | Plan the calendar | 2027-01-14 |
 | `account-manager` | Prepare the direction for release | 2027-01-12 |

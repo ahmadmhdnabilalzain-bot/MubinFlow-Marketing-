@@ -43,7 +43,7 @@ test('our volume is made once and no other is touched', async () => {
   assert.equal((await volume(c.gql, yes)).name, VOLUME);
   await volume(c.gql, yes);
   assert.deepEqual(c.log.map((l) => l[0]), ['createNetworkVolume']);
-  assert.equal(c.log[0][1].size, 80);
+  assert.equal(c.log[0][1].size, 140);
 });
 
 test('the store machine: CPU, our volume, idle end, own name', async () => {

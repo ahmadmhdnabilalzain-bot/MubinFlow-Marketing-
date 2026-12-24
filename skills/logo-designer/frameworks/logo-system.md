@@ -53,7 +53,8 @@ that never bends so the others can.
    icons [S4]. Apple icons are assembled in the maker's tool from
    square unmasked layers [S6]; supply layers, not rounded corners.
 6. Colour roles: one primary, one dark, one light, and at most one
-   accent; the small form uses no more than two. Check contrast by the
+   accent. These are palette roles: a mark or a card face uses two at
+   most, and so does the small form. Check contrast by the
    brand kit's AA checks.
 7. Run the render set with `smallSizeCheck` (`packages/vector-kit`):
    it renders at 16, 24, 32 and 80 px and flags lost detail. Clean

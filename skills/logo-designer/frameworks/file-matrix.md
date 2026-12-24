@@ -105,8 +105,8 @@ From the web manifest reference, read 14 Dec 2026 [S13404]:
 ## Worked mini-example
 
 A Rimal Roastery delivery lists 74 files; the manifest shows no
-`.eps`, so the hand-over says "EPS: not included; use the PDF master
-for the sign shop" and the gap is logged.
+`.ai`, so the hand-over says "AI: not included; use the EPS or PDF
+master for the sign shop" (the kit writes SVG, EPS and PDF).
 
 ## Numbers
 

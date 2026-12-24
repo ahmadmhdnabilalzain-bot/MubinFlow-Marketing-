@@ -121,7 +121,8 @@ median Eleken site.
 1. Make the first frame the actual object (lit, real or rendered), and
    let the headline sit on or beside it, not above a screenshot.
 2. Set the headline at 150px or more on desktop, body at 14 to 20px,
-   and keep that scale on the phone.
+   and on a phone size it to fit 320 px with no sideways scroll
+   [judgement].
 3. Hold one accent colour for the whole page and let it carry every
    action and highlight; neutral everything else.
 4. Pick one repeated furniture device (mono coordinates, bracket

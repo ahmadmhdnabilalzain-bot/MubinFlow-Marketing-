@@ -40,8 +40,8 @@ sign-off and the client's release)
    stays as an optional second step.
 6. Consent banner in English and Arabic with equal buttons; analytics
    and ads wait.
-7. Arabic and Urdu or Hindi: Arabic page added; Urdu and Hindi
-   deferred to the copywriter's decision.
+7. Languages: as the client's order answer says (5bf): Arabic page
+   added; Urdu and Hindi not ordered, so not added.
 
 ## Test log (staging, 2026-12-05)
 

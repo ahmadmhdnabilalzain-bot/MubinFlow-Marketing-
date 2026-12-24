@@ -41,7 +41,8 @@ limits change; read the live page before relying on a limit.
 - Photoshop: raster, retouching, composites, PSD templates. Export As
   for web: JPEG quality 80 to 90 per cent, convert to sRGB on, metadata
   none [judgment]. Photoshop API v2 takes files to 5 GB, UXP scripting,
-  Generative Fill and Expand, remove background and autocrop [S50].
+  remove background and autocrop [S50]; its generative tools are not
+  used, because pictures come through fal only.
 - Illustrator: logos and icons; SVG with outlined text, PDF for print;
   scripts or actions batch artboard exports. API scripting model is not
   stated on its page [unverified].
@@ -80,7 +81,9 @@ limits change; read the live page before relying on a limit.
 
 ## AI image models
 
-- Pictures: Nano Banana 3 through fal only (4ud, 4pc, 4qi): up to 14
+- Pictures: through fal only, with Nano Banana 3, Flux 3.1 or Muse
+  Image 2, chosen by kind of picture (4ud, 4pc, 4qi); take Nano
+  Banana 3 where parts are lifted out. Nano Banana 3: up to 14
   reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
   4K or 8K output (4K or 8K only when the client's brief asks for it
   in writing, upscaled from an approved 1K or 2K master [S17630] (official)).
@@ -112,7 +115,7 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
@@ -268,7 +271,7 @@ decision: each gives a measurement or a draft that you look at.
   web design tool.
 - Animated banner or lower third: After Effects with a template
   for editors (see [After Effects](library/d39/after-effects-depth.md)).
-- Concept or texture image: Nano Banana 3 through fal (see
+- Concept or texture image: one of the three fal models by kind (see
   [AI images](playbooks/ai-images.md)). Not for logos.
 - A program must drive the tool: pick one with a documented API and
   read its rate limits today. Not a tool with no API.

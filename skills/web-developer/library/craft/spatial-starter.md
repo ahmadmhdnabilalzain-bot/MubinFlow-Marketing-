@@ -25,9 +25,10 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    `src/styles.css` (tokens). The nine modules stay as they are.
 3. Declare sections as depth stops in `STOPS`. One stop is one
    section, one camera point, one headline.
-4. Imagery the scene needs (textures, the still) comes from
-   `media_make`; replace the two stills in `public/stills/` with
-   shots of your own scene so the no-WebGL page matches it.
+4. Imagery the scene needs comes from the picture seat or the
+   client. The starter needs `public/stills/hero-phone.jpg` and
+   `hero-desktop.jpg`, shots of your own scene, so the no-WebGL page
+   matches it; the build stops until both are there.
 5. Act `build`, then `site_check` at eight widths, and fix what it
    reports. Also open the page with `?webgl=off`, `?motion=reduce`
    and `?lang=ar`: each must show a composed page.
@@ -45,11 +46,11 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
   arrives as a typeface file the agent makes with its own tools, kept
   in `public/fonts` with its licence file and set in `GLYPH_FONT`; if
   it cannot make one, keep the shipped face [S39606][S39607].
-- A logo or a model: replace `GlyphSubject` with a glTF mesh (see
-  [glTF assets](3d-gltf-assets.md)) or an `ExtrudeGeometry` from an
-  SVG outline; keep the material (`GlassMaterial` or `BrushedMetal`)
-  and the `useTilt` ref. The subject must be a designed form, never a
-  sphere, a torus or a blob (LEDGER 4ix).
+- A product or a thing: replace `GlyphSubject` with a supplied, scanned
+  or generated glTF model (see [glTF assets](3d-gltf-assets.md)); keep
+  the material (`GlassMaterial` or `BrushedMetal`) and the `useTilt`
+  ref. The subject is type from a font file or a model with a record,
+  never a shape built in code (LEDGER 4ix).
 - Another material: `preset="crystal" | "frosted" | "tinted"`; for
   anything else, tune `glassPresets` in `materials/glass.tsx`.
   `applyDisplacement` adds simplex-noise vertex motion to a
@@ -63,8 +64,9 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Performance budget
 
-Gate: 60 fps at 1440 x 900 on a mid laptop with integrated graphics,
-at the default `high` level, with the seeded scroll path. Software
+Gate: 30 to 60 frames a second, aiming at 60, at 1440 x 900 on a mid
+laptop with integrated graphics, at the default `high` level, with the
+seeded scroll path. Software
 rendering (headless checks) reports 1 to 10 fps and says nothing about
 real devices: judge frame time from the structure below, and check the
 shots rather than the fps.

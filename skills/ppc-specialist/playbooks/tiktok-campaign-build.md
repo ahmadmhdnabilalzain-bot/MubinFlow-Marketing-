@@ -118,8 +118,9 @@ issued, are on file; whether TikTok has a housing category is
   the UAE. Available locations differ by market [S4216].
 - Age: 18+ by default; under-18 targeting has limits for age-restricted
   products [S4216]. A minimum age of 18 to 25 is the Smart+ control.
-- Language: Arabic and English as separate ads with the language field
-  left open, so no reader is cut off
+- Language: the languages the client chose for the order, asked before
+  work (5bf), no default; one ad per language. Leave the language field
+  open, so no reader is cut off
   ([Arabic copy](../frameworks/arabic-ad-copy.md)).
 - Default: UAE or the emirate, 18+, all genders, language open.
 - Depart when: a women-only class or a sector age limit; write why.
@@ -153,12 +154,12 @@ issued, are on file; whether TikTok has a housing category is
   Set the highest bid you can accept; a high start beats a low one
   raised later; do not cut a bid the day CPA misses, since spend drops
   hard [S4202].
-- Under-spend on a cost cap means the bid is too low: raise it at least
-  20%, or move to Maximum Results [S4204][S4202].
+- Under-spend on a cost cap means the bid is too low: raise it, at most 15% per
+  learning period (TikTok says 20%), or move to Maximum Results [S4204][S4202].
 - Hybrid bidding: switch only after 5 conversions and 3 days; set the
   target to the last 3 days' average CPA [S4203].
-- After learning, raise the budget at least 20% at a time and expect a
-  higher cost [S4202].
+- After learning, raise the budget at most 20%, not more than once in
+  7 days (TikTok says at least 20% [S4202]; ours is the ceiling).
 - Default: Maximum Results for 7 days; then Target Cost per Result at
   the observed 3-day CPA, never below break-even from the plan.
 - Trap: a cost cap set from a hunch; delivery falls the next day.
@@ -179,8 +180,8 @@ issued, are on file; whether TikTok has a housing category is
 - Landing pages: working, mobile, price in AED, contact details,
   returns and privacy policy [S4213].
 - Hooks: a new hook every 5 to 7 days for a small audience [judgment].
-- Default: 4 different concepts, vertical, sound on, Arabic and English
-  captions as burned-in subtitles.
+- Default: 4 different concepts, vertical, sound on, captions burned in,
+  in the ad's language.
 - Trap: a repurposed horizontal ad; the safe zone hides the offer.
 
 ## 9. Lead generation and the reply process

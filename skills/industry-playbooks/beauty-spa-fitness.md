@@ -1,5 +1,9 @@
 # Beauty salons, spas and fitness
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-06. No fixture client sits here; the worked cases use
 stated assumptions, every one tagged [judgment] to be replaced by the
 client's own data by day 60.
@@ -186,8 +190,8 @@ Gym, using AED 28 per lead and 7.0 per cent lead to join:
 
 ## The first 90 days
 
-1. Weeks 1 to 2: fix Profile, booking path and tracked WhatsApp; photo
-   shoot; set price menu rules.
+1. Weeks 1 to 2: fix Profile, booking path and tracked WhatsApp; gather
+   the client's photos; set price menu rules.
 2. Weeks 3 to 8: run a first-visit offer and a rebooking nudge; track
    show rate.
 3. Weeks 9 to 12: measure retention; scale what rebooks, not what fills

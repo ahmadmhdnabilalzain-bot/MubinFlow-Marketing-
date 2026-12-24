@@ -1132,12 +1132,12 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S6222
 - title: Retention overview
 - publisher: Google Analytics Help
-- url: https://support.google.com/analytics/answer/9267568
+- url: https://support.google.com/analytics/answer/11004084
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: X
-- supports: retention and cohort reports (URL listed, not read)  (listed, not
-  read this session `[unverified]`)
+- supports: retention and cohort reports (report text not read
+  `[unverified]`; link checked 2026-12-24)
 
 ## S6223
 - title: Controlling the false discovery rate
@@ -1307,12 +1307,11 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S9615
 - title: DuckDB documentation
 - publisher: DuckDB
-- url: https://duckdb.org/docs/
+- url: https://duckdb.org/docs/stable/data/overview
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: files, SQL, Parquet (page returned no text this session
-  `[unverified]`)
+- supports: CSV, Parquet and JSON files are queried by file name
 
 ## S9616
 - title: Meridian source and install notes
@@ -1328,10 +1327,10 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - publisher: Google for Developers
 - url: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: purchase, items, value and currency parameters (listed, not read
-  this session `[unverified]`)
+- supports: ecommerce event names (view_item, add_to_cart, begin_checkout,
+  purchase, refund)
 
 ## S12400
 - title: Optimize query computation (BigQuery)
@@ -1386,7 +1385,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S12405
 - title: Audiences in GA4 (Google Analytics Help)
 - publisher: Google
-- url: https://support.google.com/analytics/answer/9267568
+- url: https://support.google.com/analytics/answer/9267572
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1759,7 +1758,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - url: https://en.wikipedia.org/wiki/Cohen%27s_kappa
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: P
+- tier: X
 - supports: agreement corrected for chance, Landis and Koch bands, magnitude
   guidelines contested, prevalence and number of codes affect kappa
 ## S14131
@@ -1799,7 +1798,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - url: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: P
+- tier: X
 - supports: step-down procedure controlling family-wise error rate, sorted
   p-values against alpha over m minus k, uniformly more powerful than
   Bonferroni, no independence needed

@@ -13,8 +13,8 @@ No maker page was read for these; model facts stay "not found" here
 and live in [model facts](model-facts.md).
 
 Ledger rules win over any line here: no draft, Flash, Lite, Mini or
-480p pass on client work (4db); no 4K unless the client asks in
-writing (4dc). A repository's draft-then-final route is not adopted.
+480p pass on client work (4db); films are 1080p or 720p only, never
+4K (5ay). A repository's draft-then-final route is not adopted.
 
 ## 1. Campaign style lock for still sets
 

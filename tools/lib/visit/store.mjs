@@ -5,7 +5,7 @@ import { API, bundle, capAt, clear, graphql, laneName, lookAgain, pods,
   Unsure } from './rent.mjs';
 
 export const VOLUME = 'mf-site-study';
-export const VOLUME_GB = 80;
+export const VOLUME_GB = 140;
 export const DATA_CENTRE = 'EU-RO-1';
 export const KEEPER = 'mf-site-study-keep-';
 /** Cheapest first: 2 or 4 cores are plenty to move files. */

@@ -1,0 +1,133 @@
+Launch and way back: stand-in hosts on one machine, 2026-12-23.
+No real host, account or network was used. Run at e120b228 plus this file.
+
+Stopped between every two steps, then tried again (launch-kill):
+cpanel | first launch | 120 stops | every next try ended on: Demo
+cpanel | second launch | 100 stops | every next try ended on: Two
+cpanel | way back | 36 stops | every next try ended on: old
+cpanel | way back to the first release | 42 stops | every next try ended on:
+    Demo
+cpanel | first launch, inner page at fault | 136 stops | every next try ended
+    on: old
+cpanel | second launch, inner page at fault | 122 stops | every next try ended
+    on: Demo
+netlify | first launch | 50 stops | every next try ended on: Demo
+netlify | second launch | 46 stops | every next try ended on: Two
+netlify | way back | 8 stops | every next try ended on: old
+netlify | way back to the first release | 8 stops | every next try ended on:
+    Demo
+netlify | first launch, inner page at fault | 58 stops | every next try ended
+    on: old
+netlify | second launch, inner page at fault | 54 stops | every next try ended
+    on: Demo
+vercel | first launch | 54 stops | every next try ended on: Demo
+vercel | second launch | 50 stops | every next try ended on: Two
+vercel | way back | 16 stops | every next try ended on: old
+vercel | way back to the first release | 16 stops | every next try ended on:
+    Demo
+vercel | first launch, inner page at fault | 70 stops | every next try ended on:
+    old
+vercel | second launch, inner page at fault | 66 stops | every next try ended
+    on: Demo
+
+site-deploy suite:
+ Test Files  58 passed (58)
+      Tests  366 passed (366)
+
+Planted faults (node scripts/plant-faults.mjs). The first block is the
+switch's; from 'a settle reads only the marker' on, each takes one mend
+out, and the tests that then fail are named under it:
+caught  1 writes outside our folder: 17 failed | 57 passed (74)
+caught  2 switches without proof: 4 failed | 70 passed (74)
+caught  3 writes over their file from an old read: 1 failed | 73 passed (74)
+caught  3 drops their lines when switching: 12 failed | 62 passed (74)
+caught  4 goes back to the kept copy, not to their file of now: 4 failed | 70
+    passed (74)
+caught  5 does not mend its own half write: 4 failed | 70 passed (74)
+caught  6 clears a folder that is not ours: 1 failed | 73 passed (74)
+caught  7 writes into a folder that was there: 14 failed | 60 passed (74)
+caught  releases: takes theirs off production: 6 failed | 68 passed (74)
+caught  releases: goes over a newer release: 3 failed | 71 passed (74)
+caught  redirects: takes a form their rules redirect: 9 failed | 65 passed (74)
+caught  releases: stays over theirs in silence: 4 failed | 70 passed (74)
+caught  releases: forgets the release before: 4 failed | 70 passed (74)
+caught  takes over a release on no record: 1 failed | 73 passed (74)
+caught  launches without approval: 1 failed | 73 passed (74)
+caught  publishes past a file it emptied: 2 failed | 72 passed (74)
+caught  counts a staged release as live: 1 failed | 73 passed (74)
+caught  a settle reads only the marker, on releases: 8 failed | 30 passed (38)
+    - launch-kill.test.ts > netlify > first launch, inner page at fault, stopped
+      between every two steps
+    - launch-kill.test.ts > vercel > first launch, inner page at fault, stopped
+      between every two steps
+    - launch-kill.test.ts > netlify > second launch, inner page at fault,
+      stopped between every two steps
+    - launch-kill.test.ts > vercel > second launch, inner page at fault, stopped
+      between every two steps
+    - mend-hosted.test.ts > netlify: an inner page at fault > a run stopped just
+      after go-live: never live, taken back
+    - mend-hosted.test.ts > netlify: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+    - mend-hosted.test.ts > vercel: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+    - mend-hosted.test.ts > vercel: an inner page at fault > a run stopped just
+      after go-live: never live, taken back
+caught  a settle reads only the marker, on files: 1 failed | 37 passed (38)
+    - mend-files.test.ts > cPanel > a run stopped just after go-live, inner page
+      at fault: taken out
+caught  e a release of theirs on top is taken down: 2 failed | 36 passed (38)
+    - mend-client-acts.test.ts > netlify: the client publishes later > a newer
+      one of theirs that stays: left up, not called ours
+    - mend-client-acts.test.ts > vercel: the client publishes later > a newer
+      one of theirs that stays: left up, not called ours
+caught  d an unchecked old record is called live: 1 failed | 37 passed (38)
+    - mend-files.test.ts > cPanel > an unread switch recorded without its checks
+      is not called live
+caught  b a failed way back is forgotten: 2 failed | 36 passed (38)
+    - mend-hosted.test.ts > netlify: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+    - mend-hosted.test.ts > vercel: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+caught  b a restored release still says it was not: 2 failed | 36 passed (38)
+    - mend-hosted.test.ts > netlify: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+    - mend-hosted.test.ts > vercel: an inner page at fault > a way back that
+      fails is said, kept, and tried again
+caught  b an asked way back drops the record first: 4 failed | 34 passed (38)
+    - mend-client-acts.test.ts > netlify: a failed build > is not put up by
+      itself after a way back
+    - mend-client-acts.test.ts > vercel: a failed build > is not put up by
+      itself after a way back
+    - mend-hosted.test.ts > netlify: an inner page at fault > an asked way back
+      that fails changes no record
+    - mend-hosted.test.ts > vercel: an inner page at fault > an asked way back
+      that fails changes no record
+caught  c a stopped way back is not known as ours: 1 failed | 37 passed (38)
+    - mend-files.test.ts > cPanel > a way back stopped with our block out: the
+      next one finishes
+caught  d a record with no way back is acted on: 1 failed | 37 passed (38)
+    - mend-files.test.ts > cPanel > a launch recorded with nothing to go back by
+      is left as it is
+caught  e netlify: no upper time: 1 failed | 37 passed (38)
+    - mend-client-acts.test.ts > netlify: the client publishes later > a newer
+      one of theirs, then back to ours: not put over ours
+caught  e vercel: no upper time: 1 failed | 37 passed (38)
+    - mend-client-acts.test.ts > vercel: the client publishes later > a newer
+      one of theirs, then back to ours: not put over ours
+caught  f vercel: builds with automatic domains off: 1 failed | 37 passed (38)
+    - mend-client-acts.test.ts > vercel: after their rollback nothing is built,
+      and it is said
+caught  g vercel: their promote is not read: 1 failed | 37 passed (38)
+    - mend-client-acts.test.ts > vercel: the client publishes later > promotes
+      their own older build during our call: theirs stays
+caught  g netlify: their publish is not read: 1 failed | 37 passed (38)
+    - mend-client-acts.test.ts > netlify: the client publishes later > promotes
+      their own older build during our call: theirs stays
+caught  h a failed build goes up after a way back: 3 failed | 35 passed (38)
+    - mend-client-acts.test.ts > netlify: a failed build > is not put up by
+      itself after a way back
+    - mend-client-acts.test.ts > vercel: a failed build > is not put up by
+      itself after a way back
+    - mend-files.test.ts > cPanel > a failed build is not put up by itself after
+      a way back
+32 planted, 0 survived

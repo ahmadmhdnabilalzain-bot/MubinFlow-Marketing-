@@ -15,9 +15,9 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 ## Parties and scope
 
 - [M] Who is the contracting party with each platform: the client's
-  own ad accounts (client owns the account and data) or the agency's
-  (agency re-bills). Prefer the client owning the accounts, with the
-  agency as an admin, so an exit is clean [judgment].
+  own ad accounts, where it pays on its own card. Ad spend is never
+  re-billed by us; an agency-owned account is a fault to flag, with the
+  agency as an admin so an exit is clean [judgment].
 - [M] Scope in plain words: channels, deliverables, rounds of
   revision, reports, meetings, response times, languages (Arabic
   and English), what is out of scope and how a new order is priced
@@ -41,8 +41,9 @@ performance-fee request goes to the account manager unchanged
 - [M] Media is billed at cost or with a stated mark-up; any rebate,
   volume discount, credit or incentive earned on the client's media is
   disclosed and who keeps it is written [S28][S29].
-- [M] VAT: the fee and re-billed media show VAT at the standard 5 per
-  cent where it applies, on a tax invoice [S19]; the client's finance
+- [M] VAT: where another party (not us) charges a fee or media, its tax
+  invoice shows 5 per cent VAT where it applies [S19]. We charge no VAT
+  and put no VAT wording on anything we issue. The client's finance
   function confirms the treatment of foreign platform invoices and
   whether electronic invoicing applies to them `[unverified]`; the
   tax rules are read from the Federal Tax Authority's own pages by
@@ -114,8 +115,8 @@ store revenue, ex VAT, after refusals. (2) Percentage of media rises
 with spend; add a cap at the AED 35,000 envelope and an approval
 above it. (3) Who owns the Meta ad account: the founder's, kept.
 (4) Credits earned on the client's media: disclosed to the client.
-(5) Auto-renew 12 months: change to 3 months, 60 days' notice. A
-person at the agency and the founder's adviser read the full text.
+(5) Auto-renew 12 months: change to 3 months, 60 days' notice. The
+founder's adviser reads the full text before signature.
 
 ## Failure modes
 

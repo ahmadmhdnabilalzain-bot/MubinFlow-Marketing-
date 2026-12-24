@@ -1,5 +1,11 @@
 # What the build changes, exactly
 
+Note (2026-12-24): dated study. There is no change order: extra work is a
+new order, paid first. Only the two social package prices are shown to a
+client. We never sell or host a site: the client gets a zip and set-up
+guides, and adds DNS records; the host access and go-live flow is not
+built as written.
+
 Nothing is changed by this study. Paths below were checked to exist on
 2026-12-11. `[unread]` marks a file whose inner workings this study did
 not read in full; the build lead reads it before editing.
@@ -183,7 +189,7 @@ in `packages/contract/src/` (by `npm run gen:org`).
 1. Option B (routes) over option A: yes (overview s3).
 2. Logo designer and business-kit designer report to the creative
    director: yes.
-3. Sold rounds: three concept routes + two refinements (logo), two
+3. Sold rounds: five concept routes + two refinements (logo), two
    rounds (profile, website): yes [judgment].
 4. Hosting plan, domain and renewal paid by the client direct: yes.
    This decides whether the product spends money for a client.

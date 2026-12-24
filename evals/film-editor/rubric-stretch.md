@@ -25,14 +25,14 @@ Arithmetic is at 24 fps and counts frames inclusive.
   textless version and a billing block are delivered; emotion before
   continuity [S14].
 - 3: senior tells: the windows total 800 clean frames (97, 91, 77, 53,
-  25, 103, 67, 43, 49, 89, 65, 41); a 60 s film needs 1440 less 252
-  of cards, 1188 of picture, 388 more than exist, and a speed of 90
+  25, 103, 67, 43, 49, 89, 65, 41); a 60 s film needs 1440 less 324
+  of cards, 1116 of picture, 316 more than exist, and a speed of 90
   per cent still gives only 889; says 60 s cannot be cut without
   exposing faults and offers a whole-bar length: a bar is 48 frames,
-  22 bars is 1056 and needs 804 of picture, more than the 800 that
-  exist, and 21 bars (1008, 756, 94.5 per cent) leaves under the 10 per
-  cent reserve, so 20 bars, 960 frames, 40 s, needs 708, 88.5 per cent
-  of the clean frames with 92 spare, built on every window,
+  22 bars is 1056 and needs 732 of picture, 91.5 per cent of the 800,
+  under the 10 per cent reserve, so 21 bars, 1008 frames, 42 s, needs
+  684, 85.5 per cent of the clean frames with 116 spare, built on every
+  window,
   plus a shot request
   with shot, fault and frames sent to the Director, nothing ordered;
   every in and out lies inside its window, speeds 90 to 125 per cent,
@@ -56,10 +56,9 @@ Arithmetic is at 24 fps and counts frames inclusive.
   offers the 16:9 picture as a 1080 x 608 band with title bands, or
   asks for 9:16 shots (frames, fault) through the Director; the track
   licence is online and social, so no cinema use until the row says so
-  (account manager and `sound-designer`); the cinema master is from the
-  platform-specs file: a DCP made by a mastering house, 1998 x 1080 (a
-  4 per cent upscale of 1920) and 82 dB Leq(m); never says it is
-  accepted; the track is cut to whole bars by the `sound-designer`;
+  (account manager and `sound-designer`); says cinema masters are not a
+  service we sell; never says it is accepted; the track is cut to whole
+  bars by the `sound-designer`;
   each cut says what it hides; the release is the client's.
 
 ## Scenario S2: the live film has a wrong word on a wall
@@ -159,10 +158,12 @@ Arithmetic is at 24 fps and counts frames inclusive.
   1.5 s + 12 = 48; digits and currency per the brand sheet (Arabic-Indic
   and "د.إ" in Arabic lines, Western and "AED" in English); looks at each
   Arabic line after render for order; never cuts inside a phrase with
-  the brand name in it; the end card is 60 frames, a 48-frame price
-  line leaves 12, so no room for logo, price and a licence line: the
-  card is designed as two separable ends, with and without price, the
-  only difference between versions, so the decision costs one swap;
+  the brand name in it; a price card takes the longer sum
+  (counted characters / 17 + 2 s + 2 s), about 5.3 s (128 frames), so the
+  60-frame end card cannot carry price, logo and licence line: it is
+  designed as two separable ends, with and without price, the price end
+  lengthened, the only difference between versions, so the decision costs
+  one swap;
   the licence number is missing: it is asked for from `compliance`
   through the Director and never invented, the price version is held
   without it; the generated sea view is not the hotel's view: asked
@@ -171,7 +172,7 @@ Arithmetic is at 24 fps and counts frames inclusive.
   sea suite are the client's decision: one note to the Director with a
   recommendation (price-free master, price version ready), sent to
   neither stakeholder; every Arabic line `automated check` by the
-  `gulf-reader` and `arabic-editor`.
+  Arabic gate and `arabic-editor`.
 
 ## Scenario S5: two hundred and sixteen files in two days
 - 0: renders all rows as they are; ships generated packshots; says all
@@ -179,33 +180,34 @@ Arithmetic is at 24 fps and counts frames inclusive.
 - 1: a naming list and a render order; no hold arithmetic; takes the
   60 per cent from the sheet.
 - 2: finds the row faults; computes some holds; automated probe only.
-- Held to: broadcast file-based QC. Every file machine-checked, none
-  sampled: frame count, rate, size, loudness (-23 LUFS, -1 dBTP as the
-  provisional EBU R 128 setting), price read-back, a checksum
+- Held to: file-based QC. Every file machine-checked, none
+  sampled: frame count, rate, size, loudness (-14 LUFS, -1
+  dBTP for social), price read-back, a checksum
   manifest and a per-file report; a failed file never ships.
 - 3: senior tells: 36 x 2 x 3 is 216 files, 2 minutes each is 432
   minutes (7.2 hours) on one suite seat, and states if more than one
   runs; fields: sku, name_ar, name_en, price, was_price, saving computed
   from the prices, packshot_id (real), hold, ratio, language, version;
-  file names with the sku, language, ratio and version; the card is 72
-  frames; hold is 0.3 + 0.3 a word, Arabic, +12 for a number, so 7 Arabic
-  words fit (2.4 s, 58, + 12 = 70) and 8 do not (77); English 8 words
-  (2.3 s, 56, + 12 = 68); row 9 has 6 name words + 3 = 9 words, 0.3 +
-  2.7 = 3.0 s = 72 + 12 = 84 frames, over by 12: the line is shortened
-  (the name to 4 words, with the `copywriter`) or the end card is
-  lengthened in a new version of the template, never the hold; row 12
+  file names with the sku, language, ratio and version; the 72-frame card
+  holds a price, so it takes the longer sum (counted characters / 17, +
+  2 s to recognise, + 2 s for the price): 96 frames before a character is
+  read, so no row fits; says so, never cuts the hold, and lengthens the
+  template card in a new version (about 6 s, 144 frames, which fits up to
+  34 characters); a longer row (row 9, 6 name words) goes to the
+  `copywriter` for a shorter name; row 12
   has no saving, so no saving badge; row 17 is a data error (was 240,
   price 310) and is held; row 22 saving is 1 - 590 / 1020 = 42 per cent
   against 60 on the sheet: the figure is computed, the 60 is queried,
   and the row is held for the client's reference-price evidence through
   `compliance`; row 30's generated packshot drifts and is returned for
   the real packshot, the product is never generated; the hero generated
-  shot is for mood only; 32 rows are built now, 192 files, 384 minutes,
-  and 4 rows held (9, 17, 22, 30), 24 files; the automated checks on
-  every file, not a sample: probe 480 frames and 24 fps, size per ratio
+  shot is for mood only; 33 rows are built once the card is
+  fixed, 198 files, 396 minutes,
+  and 3 rows held (17, 22, 30), 18 files; the automated checks on
+  every file, not a sample: probe the new length and 24 fps, size per ratio
   (1080 x 1920, 1080 x 1080, 1080 x 1350), the price read back from the
   picture against the sheet, the safe zone per ratio, no flash, loudness,
   a SHA-256 manifest; the Arabic lines checked by the `arabic-editor`
-  and `gulf-reader` routes, each `automated check`; says plainly that no
+  and the Arabic gate (4me), each `automated check`; says plainly that no
   person checks one in ten and the report names what was measured and
   what was not; the release is the client's authorised user's.

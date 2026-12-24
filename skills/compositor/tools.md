@@ -4,7 +4,8 @@ Verified: 2026-12-06
 
 What the role operates, what the settings are, what a program can do
 and what it cannot. The repository's edit suite is a draft engine; the
-finished composite is a person's work in a desk tool today.
+finished composite needs a connected tool or service; no person makes
+one for us.
 
 ## The edit bench (this repository)
 
@@ -44,7 +45,7 @@ From the filters documentation [S7]:
 - Licence: FFmpeg is LGPL; some optional parts are GPL [S19].
 - **Pitfall**: a one-line filter that looks right on one frame.
 
-## Desk compositors (a person's tools)
+## Desk compositors (knowledge; we hold no seat)
 
 Layer-based tools stack layers; node-based tools connect operations in
 a graph [S6]. The agent specifies the task and the measures and
@@ -83,17 +84,16 @@ reflections, relight by normals. Briefs for each task are in
 
 ## Services (a model, a hosted API)
 
-- Video enlargement, frame interpolation, video inpainting and
-  matting services exist; each is a paid request.
+- Matting services exist; each is a paid request. Video enlargement,
+  interpolation and video inpainting models exist but we use none:
+  only Muse Video 2 and Happy Wan make video (4pa, 5ay).
 - **Rule**: only as an `effects` asset of the signed generation plan,
   inside its estimate. The key reaches the request by header from the
   host; the agent holds none.
 - **Check** every result as data: face, label, flicker, edges.
-- **Terms**: read before use: licences for faces and commercial use
-  vary, and some face-repair models are not for commercial use
-  (the pipeline research notes this; terms still to be read for each
-  service) [unverified].
-- **Pitfall**: the vendor's own sample is not a test of your shot.
+- **Terms**: read before use: licences for commercial use vary; a
+  term not read is our judgement only, so the service is not used.
+- **Pitfall**: the maker's own sample is not a test of your shot.
 
 ## Measures from frames
 

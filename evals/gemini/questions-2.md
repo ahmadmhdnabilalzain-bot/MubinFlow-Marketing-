@@ -33,7 +33,7 @@ Which query settings does background execution require and which models
 support it?
 
 Expected answer: `store=true` (else 400); supported on Gemini 4, 3.8 Flash and
-managed agents; Omni is not listed.
+managed agents.
 File: `interactions-api.md`
 
 

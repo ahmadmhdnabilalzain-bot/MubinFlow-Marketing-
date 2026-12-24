@@ -1,5 +1,7 @@
 # Crew hierarchy, vendor shortlisting and running several desks
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T22, T23, T27. Role names follow the common
 shoot structure taught in production-management textbooks; the
 function matters more than the title. [judgment]

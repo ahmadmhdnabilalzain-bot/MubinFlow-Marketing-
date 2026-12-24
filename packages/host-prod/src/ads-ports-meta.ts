@@ -85,7 +85,11 @@ function specOf(client: string, order: string, p: AdsPlatformPlan,
   i: Extract<MetaInputs, { ok: true }>, ids: string[], key: string):
 MarketingCampaignSpec {
   const start = new Date(i.start);
-  const end = new Date(start.getTime() + p.days * DAY).toISOString();
+  // the last Gulf day's last second, whatever hour the first day began
+  const day = new Date(start.getTime() + 4 * 36e5).toISOString()
+    .slice(0, 10);
+  const end = new Date(Date.parse(`${day}T00:00:00+04:00`)
+    + p.days * DAY - 1000).toISOString();
   return { id: uuidOf("spec", key), client,
     period: `${i.start.slice(0, 10)}-${p.days}d`,
     statusAtCreation: "paused", common: { objective: i.objective,
@@ -117,8 +121,8 @@ export function metaCampaignPort(d: MetaAdsDeps): AdsCampaignPort {
   return {
     build: (client, order, p, creatives) => buildMeta(d, client, order, p,
       creatives),
-    start: (client, order, built, approval) => startMeta(d, client, order,
-      built, approval),
+    start: (client, order, built, approval, intent) => startMeta(d, client,
+      order, built, approval, intent),
   };
 }
 
@@ -181,13 +185,14 @@ async function notPaused(d: MetaAdsDeps, client: string, key: string,
 }
 
 async function startMeta(d: MetaAdsDeps, client: string, order: string,
-  built: AdsBuilt, approval: AdsMoneyApproval): Promise<void> {
+  built: AdsBuilt, approval: AdsMoneyApproval, intent = ""):
+Promise<void> {
   if (approval.how !== "client-signed-in"
     || !(approval.totalAed >= built.totalAed)) {
     throw new Error("no approval of the client for this campaign");
   }
   const r = await d.meta.activate(d.cap, client, { idempotencyKey:
-    uuidOf("start", client, order, built.campaignId),
+    uuidOf("start", client, order, built.campaignId, intent),
   campaignId: built.campaignId });
   if (!r.ok) throw new Error(`the Meta campaign did not start: ${r.message}`);
 }

@@ -1,0 +1,102 @@
+{
+ "topic": "creative",
+ "checked": "2026-12-24",
+ "rule": [
+  "Clashes found by the creative lane with no settled answer."
+ ],
+ "entries": [
+  {
+   "id": "sound-check-by-a-person",
+   "question": [
+    "May a pack leave a sound check to a person's ear?"
+   ],
+   "status": "open",
+   "answer": [
+    "Not settled. One side: sound is checked by ear by a person",
+    "(4kc, 4na). Other side: no meeting, call or human review, and no",
+    "person of ours releases work."
+   ],
+   "condition": [],
+   "authority": [
+    "ANSWERS.md, meetings and release entries; LEDGER 4kc, 4na"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/creative-director",
+     "file": "playbooks/review-decision.md",
+     "line": 139,
+     "says": [
+      "It cannot hear: sound is checked by ear by a person."
+     ],
+     "becomes": [
+      "Owner or lead to say who, if anyone, listens."
+     ]
+    },
+    {
+     "dir": "skills/video-editing",
+     "file": "dialogue-cleanup.md",
+     "line": 42,
+     "says": [
+      "`viewer-or-check` by ear that none are left."
+     ],
+     "becomes": [
+      "Follows the answer above."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "art-council-vendors",
+   "question": [
+    "Must an art council have two model vendors?"
+   ],
+   "status": "open",
+   "answer": [
+    "Not settled. The template asks for two vendors; the worked",
+    "example and the code accept another model of the same vendor."
+   ],
+   "condition": [],
+   "authority": [
+    "None found in ANSWERS.md"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/creative-director",
+     "file": "templates/council-record.md",
+     "line": 4,
+     "says": [
+      "At least three members on at least two model vendors"
+     ],
+     "becomes": [
+      "Template or example changes once the lead decides."
+     ]
+    },
+    {
+     "dir": "skills/creative-director",
+     "file": "examples/najma-council-record.md",
+     "line": 41,
+     "says": [
+      "Third vendor: another-model-same-vendor"
+     ],
+     "becomes": [
+      "Follows the answer above."
+     ]
+    },
+    {
+     "dir": "packages/contract/src",
+     "file": "marketing-art-council-record.ts",
+     "line": 50,
+     "says": [
+      "thirdVendor allows another-model-same-vendor"
+     ],
+     "becomes": [
+      "Code follows the answer above."
+     ]
+    }
+   ]
+  }
+ ],
+ "for_maker_lane": []
+}

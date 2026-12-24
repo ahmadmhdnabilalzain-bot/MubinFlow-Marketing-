@@ -71,12 +71,7 @@ html[dir=rtl] .hero::before{transform:scaleX(-1)}
 .hero-type .lede{padding-inline-start:1.25rem;
 border-inline-start:3px solid var(--accent)}
 .frame{perspective:1600px;margin-inline:auto;max-width:68rem;width:100%}
-.frame .device{border:1px solid var(--line);border-radius:16px;
-background:var(--raised);padding:8px;
-box-shadow:0 32px 96px -32px var(--glow)}
-.frame .device::before{content:"";display:block;width:40px;height:8px;
-margin:0 0 8px;border-radius:99px;background:var(--line);
-box-shadow:16px 0 0 var(--line),32px 0 0 var(--line)}
+.frame .device{border-radius:8px;box-shadow:0 32px 96px -32px var(--glow)}
 .frame img{width:100%;border-radius:8px}
 .prose .wrap,.faq .wrap,.form .wrap{display:grid;gap:2rem}
 .show .wrap{display:grid;gap:clamp(2rem,5vw,4rem);align-items:center}

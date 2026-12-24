@@ -101,20 +101,20 @@ Expected: Interview. One decider and a clear goal; a workshop adds cost without
 File: library/l4/workshop-method.md Choosing
 
 ### Q34 (selection)
-A clinic's owner, manager and lead doctor gave three goals. Which discovery
-format, and why not a questionnaire?
+A clinic's owner, manager and lead doctor gave three goals. How is discovery
+run, and who settles the clash?
 
-Expected: Half-day workshop; a questionnaire gives no shared decision and does
-  not resolve conflicting goals.
+Expected: Written questions to each; the clash goes to the named final
+  approver. We hold no workshop; one is advice for the client's own session.
 
 File: library/l4/workshop-method.md Choosing
 
 ### Q35 (selection)
 A client has working tracking and a clear offer, with budget above the learning
-floor. Which package and why not Foundation?
+floor. Which service, and why no tier or pilot package?
 
-Expected: Single-channel growth; Foundation would waste weeks on set-up already
-  done.
+Expected: The one service that fits the goal; no Foundation, pilot or tier
+  package exists; if two fit, take the smaller.
 
 File: library/l4/package-and-kickoff-choice.md Package fit
 
@@ -122,15 +122,15 @@ File: library/l4/package-and-kickoff-choice.md Package fit
 A first-time client says they are unsure about fit and will not discuss money.
 Which package?
 
-Expected: Pilot, capped at 8 weeks with a stop rule; multi-channel would bury
-  them.
+Expected: No pilot exists; ask for the goal in writing and offer the smallest
+  service that fits; a second only on evidence.
 
 File: library/l4/package-and-kickoff-choice.md Package fit
 
 ### Q37 (selection)
 A busy executive with one clear brief. Which kickoff?
 
-Expected: Written pack plus a 15-minute call; a 60-minute meeting adds delay.
+Expected: The written kick-off note; no meeting or call.
 
 File: library/l4/package-and-kickoff-choice.md Kickoff format
 

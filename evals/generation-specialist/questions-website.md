@@ -46,7 +46,7 @@ The brief asks for the headline and the price in the hero picture. What
 do you do, and what may a picture carry?
 
 Expected answer: refuse: words a visitor reads or clicks (headline,
-buttons, prices, legal lines) are live text in code, never pixels. A
-picture may carry a decorative word; each is listed and its spelling is
-checked.
+buttons, prices, legal lines) are live text in code, never pixels. No
+word goes into a picture prompt; a client pack's own print is held
+from their photograph.
 File: `website-pictures-from-concept.md`

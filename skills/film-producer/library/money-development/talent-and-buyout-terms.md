@@ -1,5 +1,7 @@
 # Casting, talent agreements, buy-outs and kill fees
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T20, T25, T64. No UAE collective agreement or
 published talent rate was found; terms below are a method and a list
 of questions. Fees come from the agent's written quote. Usage costing
@@ -59,12 +61,12 @@ A deal memo, then a contract. Each has the same points.
 
 ## Deposits and kill fees
 
-1. **Deposit rule.** Take a deposit on signing the estimate, as
-   the account manager's terms state, so spend is covered before it
-   starts. Start: a deposit that covers fixed costs already incurred
-   (holds, permits, deposits to suppliers). [judgment]
-2. **Kill-fee rule.** A kill fee is what the client pays if it
-   cancels after booking. Write it as steps by date: the nearer the
+1. **No client deposit.** The client pays the full price before work
+   starts (4qs). A deposit the agency pays a supplier or talent is a
+   different matter: name the supplier and the sum. [judgment]
+2. **Kill-fee rule.** A kill fee is what a supplier or talent charges
+   the agency if a booking is cancelled; the client's payment is final
+   and nothing is cancelled for them. Write it as steps by date: the nearer the
    shoot day, the more of the booked cost is owed. Start: three steps
    (early, mid, late) agreed in writing; amounts come from each
    supplier's own terms. Trap: a kill fee that is not in the

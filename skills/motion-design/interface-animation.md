@@ -28,7 +28,7 @@ production `software-demos.md`).
    keys, tokens, passwords, session addresses, card and account
    numbers, national identity numbers, phone numbers, email addresses,
    addresses and real faces in avatars. Remove it at the source:
-   rebuild the screen or recapture with demo data. A blur or box laid
+   recapture with demo data (in a film, never rebuild). A blur or box laid
    over a secret in a render is only acceptable when the flattened
    file contains no readable pixels there, which the agent verifies on
    sampled frames; a blind model viewer checks every frame of a capture that
@@ -49,6 +49,8 @@ production `software-demos.md`).
 - **Capture** is true to the product but carries every pixel of the
   live session; use only demo accounts. Zoom is limited by the
   capture's resolution: capture at the density of the device.
+- In a film, app screens are the client's own recording or capture (5bd),
+  never rebuilt; the rebuild below is for interfaces that are not a film.
 - **Rebuild in code** (vector screens, real fonts) stays sharp at any
   zoom, changes by prop (names, figures, language), and is the
   default for any zoom over 1.5 times. It carries the burden of staying

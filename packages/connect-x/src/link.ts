@@ -72,7 +72,8 @@ async function renew(ctx: XCtx, client: string):
     refresh_token: o.session.refresh }, app, at);
   // Only X refusing the grant lapses it; a fault on the way does not.
   if (!g.ok) return g.code === "platform-error"
-    && /^X said: HTTP 40[03]\b/.test(g.message)
+    && /^X said: HTTP 400\b/.test(g.message)
+    && !/invalid_client|unauthorized_client/.test(g.message)
     ? marketingRefuse("token-lapsed", g.message) : g;
   const c = await ctx.o.store.get(client, "connection", "x");
   if (!c.ok) return marketingRefuse("not-linked", "no link to X");
@@ -81,8 +82,10 @@ async function renew(ctx: XCtx, client: string):
     ...(g.expiresAt ? { expiresAt: g.expiresAt } : {}) };
   const sealed = await sealSession(ctx, client, s);
   if (!sealed.ok) return sealed;
-  const rec = { ...c.record, secretRef: sealed.ref, state: "linked",
-    ...(g.expiresAt ? { lapsesOn: day(g.expiresAt) } : {}),
+  // a grant that renews itself has no end X tells: the two hours are
+  // the token's alone, and are kept with it
+  const { lapsesOn: _end, ...was } = c.record;
+  const rec = { ...was, secretRef: sealed.ref, state: "linked" as const,
     updatedAt: await nowIso(ctx) };
   const out = await keep(ctx, client, rec, c.version);
   const gone = await forgetSecret(ctx, client, out.ok

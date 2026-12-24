@@ -43,9 +43,9 @@ Re-check dates each year; they move.
 1. Build a seasonal index per channel from last year: weekly spend,
    conversions, CPA indexed to a normal week at 1.00. Done when each
    week of the peak has an index.
-2. Set the peak target CPA from the allowable CPA
-   ([unit economics](unit-economics.md)) times the index, but never
-   above allowable. If the index pushes above allowable, the extra
+2. Set the peak target CPA at the normal week's CPA times the index,
+   never above the allowable CPA ([unit economics](unit-economics.md)).
+   If the index pushes above allowable, the extra
    demand is not worth buying at that price.
 3. Pre-agree budget changes with the client before the window
    ([peak-season plan](../playbooks/peak-season-plan.md)).

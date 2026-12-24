@@ -58,15 +58,15 @@ motion specification.
   the Arabic version mirrors direction, not just text.
 - **Data motion**: the chart must not mislead; see motion-design
   `animated-data.md`.
-- **Speed**: a motion specification keeps its rate (30 to 60) through
-  the finish; no retime.
+- **Speed**: motion graphics are built at 30 to 60 fps (24 for
+  cinematic only, 5ai) and keep that rate through the finish; no retime.
 
 ## Quality gate
 
 On-screen text equals the script by string comparison; brand colours
 sampled within tolerance; no banding on three gradient frames;
-sound loudness within target; the Arabic version reviewed by a
-person. Motion quality (weight, easing, rhythm) is
+sound loudness within target; the Arabic version passed by the
+Arabic gate (4me). Motion quality (weight, easing, rhythm) is
 `viewer-or-check`.
 
 ## Output
@@ -98,5 +98,5 @@ Deepened 2026-12-14.
   text swapped.
 - Charts: motion that does not mislead (the motion-design pack);
   not a decorative growth curve.
-- Near alternative: Remotion or HyperFrames for programmatic, many-
+- Near alternative: HyperFrames for programmatic, many-
   version motion; use Blender when the look is 3D.

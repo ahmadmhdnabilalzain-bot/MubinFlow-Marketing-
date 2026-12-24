@@ -1,5 +1,8 @@
 # Hybrid shoot: Sahil Surf School, two months
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Client: Sahil Surf School (fictional). Card read 2026-12-10, costed in
 USD. 1080p vertical; Arabic and English; ten active clients (share USD
 0.50).
@@ -34,11 +37,12 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
 - Month 1's cost if all 11 posts were pictures: USD 55.48; all films:
   USD 216.08.
 
-## Apart, at cost, not marked up
+## Apart from the sheet, at cost
 Each with its quote date 2026-12-11, valid 14 days, lapsing
 2026-12-25; the Account Manager reconfirms the day the proposal goes
 and again if the signature comes later. The lines, none of them in
-this file's totals:
+this file's totals. The client price of the shoot and of outside talent
+is the figure plus 20% (4hp); permits, access and licences carry none:
 - Production house, crew, camera, two days: the higher end of three
   dated sources; the supplier's own quote is one of them.
 - Drone permit: the issuer's published figure.
@@ -52,8 +56,8 @@ No contingency line on the sheet or in the proposal: an overrun is a
 new order against a quote. A shoot budget kept apart, if the client
 asks for one, may carry its own contingency line.
 
-No handling or production fee on the shoot lines either: nothing is
-added to a supplier's figure (4ml).
+No handling or production fee on the shoot lines either: nothing but
+the 20% above is added to a supplier's figure (4hp, 4ml).
 
 ## One figure?
 Declined on the sheet. The proposal shows what the agency makes, then

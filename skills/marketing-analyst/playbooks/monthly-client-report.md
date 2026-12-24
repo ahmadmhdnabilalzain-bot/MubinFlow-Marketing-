@@ -1,8 +1,10 @@
 # Playbook: write the monthly client report
 
 ## Trigger
-Working day three to five of the month (as the plan says), after the
-month's lagged outcomes have mostly landed.
+Content package: once per period, 48 hours after the period ends,
+compared with the period before the start. Ads management: a written
+report each month beside the live dashboard. Lagged outcomes still open
+are marked provisional.
 
 ## Inputs
 Four weekly `performance-report`s, the month's clean table, `paid-report`,
@@ -137,7 +139,8 @@ Half a day per client per month once weekly work is in place.
 4. **Name the unknown.** Every unexplained move is a line "not known,
    next check on <date>", never a story.
 5. **Arabic summary** is written from the English facts by a writer,
-   then read by a native reader; numbers are checked once in each
+   then run through the automated Arabic gate (no person); numbers are
+   checked once in each
    language ([digits and bidi](../../uae-market/digits-and-bidi.md)).
 
 ## Traps
@@ -154,9 +157,9 @@ Half a day per client per month once weekly work is in place.
 - Written report with a summary: fits a monthly review with a story to
   tell; does not fit a client who only checks numbers daily, where a
   dashboard fits.
-- Slide deck: fits a meeting where the client will decide live; a
-  written report fits a client who forwards it; do not send both with
-  different numbers.
+- Slide deck: fits a client who asks for slides to show inside their
+  own team; a written report fits a client who forwards it; do not send
+  both with different numbers.
 - Short note and scorecard: fits a quiet month with no decision;
   a full report fits a month with a miss, a test result or a budget
   decision.

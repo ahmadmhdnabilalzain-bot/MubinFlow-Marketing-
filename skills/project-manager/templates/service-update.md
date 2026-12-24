@@ -34,7 +34,8 @@ never a cost, model or price.
 - Document and who approves
 
 ## Rounds
-- Used and left, which together make the two rounds included
+- Used and left, which together make the rounds included (website or
+  logo 2, social piece 1)
 
 ## New orders
 - How many are open, a whole number

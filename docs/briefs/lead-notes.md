@@ -32,6 +32,16 @@ it true at every handover (LEDGER 4zr).
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
+## Line audit (5bg)
+
+- A reader's "0 faults" is a claim: re-read one long clean file per unit.
+  Both first tries missed something that way.
+- Rows: faults column a number, the faults file names full paths, every
+  last column its own. `check` before and after the join (a mended file's
+  hash only matches after it).
+- Study answers can be invented: compare them with data.json and the
+  caption, and look at the tokens in.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,
@@ -471,3 +481,192 @@ two approval lines, lines listed by w-comments and w-positioning.
 - r3: Messenger accepted (arrival, Begin, outfit, gesture tray, errand
   counts compared). Siena sent back: menu times name no recording and do
   not fit rec-117 or rec-014. Lando drift line still to be added.
+
+## 23 December, 21:45Z
+
+- 15 of 53 confirmed. Closed: r3, r9, r12, r18, r19, r22. Read whole,
+  still to be compared with the recordings: Oryzo (r10), Dioriviera and
+  Moncler (r23), Kriss and Terminal Industries (r11), Vibrant Wellness
+  and M2 Clinic (r13). Gucci Dive (r23): three stills, no film found.
+- The study store was full (error -122). Grown from 80 to 140 GB, about
+  USD 4 a month more; nothing deleted. A store machine rented before
+  the change still sees 80: stop it and rent a new one.
+- Fetch kept files one after another: 17 at once gave one file.
+- PROMISED TO THE OWNER: when mubinflow.ae is upgraded, it is also
+  tried on ordinary devices (a laptop without a graphics card, an
+  ordinary phone), not only on the graphics machines.
+- He asked how useful 13 public video repositories are. Read, not run,
+  nothing installed. Worth taking in, in our own words
+  and with the source named: Vincentwei1021/mg-styles-15 (styles and
+  jury sheet), bmz404/ReelCue (sound locked to the picture, sound
+  checks), alisadiq-ai/favstash (reading the style of a film). Second
+  line: tuzhechen2005/opus-video-skills, Melvynx/video-agent-skills,
+  0xS4N4TG/papercut-explainer. Skip the other seven; the four that let
+  Claude watch films break 4ox (no film frames to Claude).
+  Remotion needs a paid licence above a company size; HyperFrames not.
+- His answer (5ap): the three are taken in now, for the pool, only what
+  we lack and only what is free for commercial use. One worker:
+  docs/briefs/w-three-video-sources.md. The other ten are skipped.
+
+## 23 December, 21:55Z
+
+- 25 of 53 confirmed (20 visited, 5 from films). Closed: r2, r10, r11,
+  r13. Read whole, waiting for the picture comparison: Forge, Rivian
+  (r1), Anima, Seed (r14). ON Energy (r15) owes one hover.
+- Gucci Dive: two public films were found on its Awwwards page; r23
+  studies them. Google Cloud healthcare is offline: known from desktop
+  films only, so the pass tool now takes one film count, and only when
+  the study says "desktop films only; no phone film exists".
+- r14 does one short visit more for Anima (keyboard, sound off, cue).
+- Running: MF three video sources for the pool
+  (session_013JoX2dZYWt4hugkNqdZ2sF, branch claude/w-three-video-sources).
+
+## 23 December, 22:05Z
+
+- 28 of 53 confirmed: Forge, Rivian (r1, closed) and Seed (r14) match
+  their recordings. Anima matches too and owes one short visit (r14).
+- Polestar (r6) read whole and sent back for one short visit: the contest
+  winners, past contests and the concept cars' own pages, which are what
+  the owner listed the site for. Primland went to a fresh worker, r24
+  (session_013JoX2dcKx67EHgwNHTLBCd); its recordings are all in the store.
+- 31 of 53: Google Cloud healthcare (r14, films only), Floema (r21,
+  goes on with RSPCA) and Gucci Dive (r23, closed;
+  from two public films) match their recordings.
+- r15: ZettaJoule and ON Energy sent back. Their inner pages were told
+  from stills while the store holds a film of those pages nobody opened.
+  LESSON: before accepting, list the site's kept films and check that
+  the second look counts each one, not only the main walks.
+
+## 23 December, 22:15Z
+
+- 35 of 53: Star Atlas, Tracing Art (r4, closed), RSPCA (r21, closed)
+  and the ESA eclipse site (r20, goes on with ARTIS and Monet) match
+  their recordings. The ESA site now answers 403 to robots: no visits.
+- The rule from the lesson above is in w-study-close.md. Woken for one
+  pass over side recordings nobody had counted, from the store only, no
+  machine: r2, r9, r10, r13. Same pass asked of r14 (Seed, Anima) and
+  r17 (Santioni, Chartogne). Those already counted stay counted; Anima,
+  Santioni and Chartogne count when the pass is in and compared.
+- sheets-seen.mjs reads a session record piece by piece now (it broke on
+  records over 512 MB).
+- Pull request 68: every check passed on ea71290cb.
+
+## 23 December, 22:25Z
+
+- ZettaJoule (r15) matches its films; one short visit for what was never
+  pressed, together with ON Energy, then it counts.
+- The owner asked whether 37 repositories are useful (question only, in
+  the chat record). Already used: React, three.js, Motion, sharp, OpenCV,
+  shadcn/ui (charts use Recharts, so ECharts adds nothing now).
+  Worth taking: bradtraversy's design-resources list,
+  as a map of free sources (its own licence MIT; each source it names
+  needs its own licence check): queued behind the three video sources,
+  same test. Worth a trial at go-live, when we pay per use: Headroom
+  (Apache-2.0). React Bits stays reference only (MIT plus Commons Clause:
+  no selling or passing on the components). Not taken: animate.css
+  (Hippocratic licence, not plainly free), lux (downloads other people's
+  videos), crawlee (declined in packages/site-audit/README.md); the
+  other interface kits, helpers, foreign-language tools and link lists.
+
+## 23 December, 22:30Z
+
+- 36 of 53: Anima (r14, closed) matches its films.
+- Read whole and matching, one short visit each still out for what was
+  never pressed: ZettaJoule (r15), Lightship and Pebble (r5), ARTIS and
+  Monet (r20, phone only), Santioni and Chartogne-Taillet (r17).
+- Sent back to open the coarse recordings whole, then one visit:
+  Anduril, General Fusion, Hanwha (r16).
+- Being visited or written: ON Energy (r15), Polestar (r6), Explore
+  Primland (r24), both Cartier (r7), Montfort and Zentry (r8).
+- The extra pass over side recordings is done for r2, r9, r10, r13; all
+  stay counted. r2, r10, r14 closed. One more short visit asked of r9
+  (KPR holds and phone pages) and r13 (Vibrant panels, M2 stages).
+- Launch mends: dfae7a11 on claude/w-launch-mends; the independent
+  review runs in its own session on claude/w-review-launch-mends. Open
+  there: promote or rollback for the way back on Vercel, and a locked
+  deploy on Netlify, both to be read in the hosts' own pages.
+- The demo plan asked for the UTC day, so tests/demo-seed failed from
+  midnight to 04:00 in the UAE: mended in fe733d138, whose whole CI run
+  decides the merge of pull request 68.
+
+## 23 December, 22:50Z
+
+- 42 of 53: Lightship, Pebble (r5), ARTIS, Monet (r20) and both Cartier
+  (r7) match their films. r5, r7, r13 and r20 are closed.
+- The eleven left each have one short visit out: ON Energy, ZettaJoule
+  (r15), Santioni, Chartogne-Taillet (r17), Anduril, General Fusion,
+  Hanwha (r16), Polestar (r6), Explore Primland (r24), Montfort, Zentry
+  (r8). Montfort, Zentry, Polestar, Primland and ON Energy are read and
+  match; only the visit's new recordings are left to compare.
+- The chat record keeps the competitor he named (5aq): run
+  `chat-record.mjs` with the private word list and nothing after it.
+- Ads mends: 1e013086 on claude/w-ads-mends; the independent review runs
+  on claude/w-review-ads-mends.
+
+## 23 December, 23:05Z
+
+- 43 of 53: Explore Primland (r24, closed) matches its films.
+- Pull request 68 merged as 918e661a9 with all 30 checks green on
+  fe733d138; 67 closed, it held nothing more. Main builds a new
+  mf-gpu-studio image; the live endpoint is pinned to an older one and
+  was not touched.
+
+## 23 December, 23:15Z
+
+- The owner: "i have also downloaded a collection of videos which are
+  basically the standards for us in terms of the quality, editing, vfx,
+  sfx". Asked to put them in one Dropbox folder (that connector works;
+  his computer's folders are not offered to cloud sessions). When they
+  arrive: a ledger entry, then a study film by film (shots, cuts, effects,
+  sound), after the last website studies (5ag). The films are other
+  people's: study only, stored privately, never in this repository.
+
+## 23 December, 23:20Z: why our people look made (5as)
+
+The owner put a fashion film beside the refused carousel. Causes in code:
+
+- `people-cast.mjs`: a face is drawn by lot from four faces, four skins
+  and four marks; nobody casts for the brand or the role.
+- `social-people.mjs`: six plain outfits; no styling.
+- `people-brief.mjs`: asks for "an ordinary, particular person" in "a
+  used place"; nothing directs set, colour or attitude to a look.
+- Screens and objects are made blank and unmarked.
+- `people-judge.mjs` asks only "would a person scrolling take it for a
+  photograph"; never "is it as good as the bar". Every picture with a
+  verdict on file passed, with 4 to 10 faults listed.
+- Film: at most two people are held (`social-genfilm-refs.mjs`), from
+  one picture each; a spoken shot always looks at the camera.
+
+Mend: casting, styling, set, light and posing directed per brief; judge
+side by side with the bar; the cast kept with several views and
+outfits; then film. Modest dress stays.
+
+## 23 December, 23:47Z
+
+- Count studies against the owner's list by name, never by files: two
+  Dior files hid that Umami Land was missing.
+- A shallow clone says "unrelated histories": `git fetch --deepen=60`
+  both branches, then merge.
+- Test a join in its own worktree while suites run in the main tree;
+  remove the worktree after, `npm run org` reads it.
+- CI's "quick" stops at its first fault: run every later step here
+  before pushing the mend.
+- A bot check is a refusal: no second network, no other machine.
+
+## 24 December, 02:20Z
+
+- Readers waited 20 minutes on full test runs they did not need: the
+  brief now says the lead runs the suites. Look at what a session is
+  waiting for, not only that it runs.
+- An audit reader may cut a line a `landed` test asserts. After a join:
+  `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.
+
+## 24 December, 02:41Z
+
+- The pull request's own logs are the quickest full test run: list the red
+  tests with `gh api repos/<repo>/actions/jobs/<id>/logs`, and wait for all
+  eight shards before giving a number.
+- Two lanes may merge the same studies: name one branch to join, once.

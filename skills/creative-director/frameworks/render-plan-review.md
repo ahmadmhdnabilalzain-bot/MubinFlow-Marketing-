@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+**Advice only: not a service we sell.** Remotion stays out of our
+product; read this to check another studio's plan and to study ideas.
+
 ## When to use it
 
 Use it when a studio proposes to build a motion piece in code with

@@ -1,5 +1,7 @@
 # Launch send plan: Raha Kids, "School Week" (fictional)
 
+**Advice only: not a service we sell.**
+
 - Client: Raha Kids, UAE children's retailer (fictional)
 - Version: v1, 2027-07-12
 - Author: `crm-email-specialist`

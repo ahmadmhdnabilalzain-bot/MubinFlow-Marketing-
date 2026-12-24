@@ -33,7 +33,7 @@ line; the client approves; the client releases it as a machine class
 - Facebook Messenger
   - EN: Thank you for writing to <brand>. A person will reply by <time>.
   - AR: شكراً لمراسلتكم <brand>. سيرد عليكم أحد فريقنا قبل الساعة <time>.
-- WhatsApp
+- WhatsApp (the client's own team sends this, not us)
   - EN: Thank you for your message. Our team replies by <time>.
   - AR: شكراً لرسالتكم. يرد فريقنا قبل الساعة <time>.
 - TikTok comment
@@ -48,7 +48,7 @@ line; the client approves; the client releases it as a machine class
 - Google review: none; reply in the morning, per the reviews
   playbook.
 
-Instagram, Facebook and WhatsApp lines are automatic inside the window;
+Instagram and Facebook lines are automatic inside the window;
 TikTok, X and LinkedIn lines are public replies sent by a person or by a
 released class, never DMs to a stranger.
 

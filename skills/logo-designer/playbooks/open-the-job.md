@@ -86,8 +86,8 @@ scope, and hand off.
 ## A generated picture from the client
 
 A picture made by an image generator, sent as "refine this", is not a
-route and is never traced or refined. It may be a mood reference only
-after the client confirms in writing that they hold the rights to it.
+route and is never traced or refined. It is not a mood reference
+either: take the client's wishes in words.
 Say what the brief needs instead: the idea in a sentence, three marks
 the client likes and why, and what the picture says that they want
 kept. The mark is drawn as vector shapes from the idea.
@@ -116,9 +116,8 @@ The client's answers set the elapsed time.
 
 ## Choosing
 
-- Open with the brief call: fits a client who can say what the business
-  is. Near alternative, a questionnaire first: why not, answers come
-  back as taste words; use it only to save a call for a busy approver.
+- Open with written questions, no call: ask for facts and examples,
+  not taste words.
 - Scope as one mark: fits a startup with one use. Scope as a mark plus
   small form plus file set: fits a client with an app or a sign.
   Scope as the full package: the default; identity, cards,

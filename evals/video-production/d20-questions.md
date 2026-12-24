@@ -80,7 +80,7 @@ File: `camera-movement-and-lenses.md`
 ### V12
 (S) Lamps indoors with a phone?
 
-Expected answer: 25 fps at 1/50; not 30 fps at 1/60.
+Expected answer: 30 fps at 1/100; not 1/60, which bands.
 File: `camera-movement-and-lenses.md`
 
 ### V13

@@ -1,5 +1,8 @@
 # S4 scout SA, part 2: workflow-automation tools as a route
 
+Since ruled: not used. No workflow-automation tool (n8n, Activepieces,
+Make, Zapier, Pipedream) is built into the product (4aq).
+
 Read on 2026-12-06. The lead's addition to part SA. Continues
 `docs/research/s4-sa.md` (same status words: verified, reported, not
 found). No client is named. Nothing here says any route is compliant,

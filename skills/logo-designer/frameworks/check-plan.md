@@ -66,7 +66,7 @@ cup sleeve, 16 px favicon, an inbox avatar for her marketing email.
 | Name at 24 px | sheet | `najma-v2.svg` | 36/40 | built |
 | Arabic dots 16 px | Arabic check | `najma-v2.svg` | 0 fused | signed |
 | Text on ground | kit report | `palette.json` | AA | kit |
-| Sleeve, 1 colour | proof 60 mm | maker's sheet | 0.25 pt | hand-over |
+| Sleeve, 1 colour | proof 60 mm | maker's sheet | 1.5 pt | hand-over |
 | Inbox avatar | BIMI file | none yet | its owner | open item |
 
 - The last row has no file to check against yet: it goes into open

@@ -1,9 +1,8 @@
 # Playbook: the agency recommends, after assessing a client
 
-> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
-> held data, never quoted to a client; the amount is set later by the
-> owner, paid in full in advance with no deposit, and nobody sets or
-> adjusts a price by hand.
+> Only the two content packages' prices below are told; every other price
+> is held (LEDGER 4qq, 4wn). Paid in full in advance, no deposit; nobody
+> sets or adjusts a price by hand.
 
 Verified: 2026-12-14
 
@@ -13,28 +12,28 @@ the `research-dossier`, the four sold assessments, `competitor-watch`,
 `marketing-strategy`, `content-calendar` and the per-piece plans are
 signed before you write.
 **Inputs**: `client-brief`, `research-dossier`, `cost-model`,
-`marketing-strategy`, `content-calendar` (the 24-piece month),
+`marketing-strategy`, `content-calendar` (the 30-piece month),
 `competitor-watch`, and the chosen ones of `assessment-social`,
 `assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
 other services, the other five assessments the client bought).
 **Output**: `agency-recommendation`
-([template](../templates/agency-recommendation.md)): the quote. One
-reviewer (marketing-strategist), signed by the managing-director; the
-client then reads it, chooses a package and accepts. That one click
-is the only acceptance; it also approves the strategy, the guidelines
-and the calendar.
+([template](../templates/agency-recommendation.md)): the recommendation. One
+reviewer (marketing-strategist), signed by the managing-director; the client
+then reads it, chooses a package and pays on the order page. That payment is
+the only acceptance; it also approves the strategy, the guidelines and the
+calendar.
 
-This is the first thing the client sees of the whole agency, and it
-is a quote, not a promise of more planning to come. Everything is
+This is the first thing the client sees of the whole agency; it is
+not a promise of more planning to come. Everything is
 already planned, down to the final generation prompts; after the
 client accepts the agency only presses generate. Say so in the
 summary, in one line. There is no `proposal` and no `win-plan` on
 this path.
 
-## Social-media quote: two packages from one plan
+## Social media: two packages from one plan
 
 The calendar was planned once, for the 30-piece month. You do not
-re-plan. You offer two packages, counted per month, at fixed prices
+re-plan. You offer two packages, counted per period, at fixed prices
 (plain AED, no VAT is charged, LEDGER 4io, 4wn):
 
 - **Package 1, AED 5,000 per period, 16 pieces**: 4 static posts, 4
@@ -48,7 +47,7 @@ so nothing is re-planned. The price is not worked out per client:
 show the fixed price and what each package holds. The signed
 `cost-model` is made first because it checks the margin; if the
 costing analyst flags a plan whose cost passes half the price, the
-managing-director sees it before the quote goes out. Done when each
+managing-director sees it before the recommendation goes out. Done when each
 package lists its piece ids, its fixed price and what the client
 receives.
 
@@ -60,8 +59,9 @@ receives.
    assessment: what it found first, and what it could not judge. Done
    when each chosen assessment has its line and you could say each in
    a sentence aloud.
-2. **Refuse a gap.** If `cost-model` is not signed, wait: the quote
-   is made after it. If one assessment is not signed, or is signed but
+2. **Refuse a gap.** If `cost-model` is not signed, wait: the
+   recommendation is made after it. If one assessment is not signed, or is
+   signed but
    its `looked` rows are all `given`, do not write. Ask its maker's
    signer to return it, or write to the managing-director that the
    recommendation waits. A discipline with nothing to find still
@@ -140,21 +140,13 @@ receives.
     your own sum: it is the owner's price, never worked from cost, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
-    apart from content (SEO and GEO, website, conversion,
-    email, messaging) are lines of their own with their own monthly
-    price, never inside the content sum. Fixed prices (LEDGER 4ho to
-    4hv), plain AED, no VAT: SEO (search engine optimisation) and GEO
-    (generative engine optimisation, being named and cited in AI
-    answers) 1,500 a month; scheduling 800; paid ads management 3,000
-    a month with daily replies to comments and direct messages on the
-    client's yes (4hr; ad spend apart, 4hn); logo package 1,500
-    once: the logo, three business card drafts (the client picks one)
-    and the company stamp in blue and black as vector files; printing
-    and making the stamp are not included; website 2,000 once. We
-    never host a site: say that a client with a host has it connected
-    there, and one with none yet gets the site as a zip and we connect
-    it when they have one (4qt). WhatsApp and email marketing are not
-    offered now.
+    apart from content are named without a price: only the two social
+    packages' prices may be told (AED 5,000 for 16 pieces, AED 8,000 for
+    30); every other price is held. Scheduling is inside the content
+    package. We charge no VAT. Website orders: we never host; a client with
+    a host has it connected there, one with none yet gets the site as a zip
+    and we connect it later (4qt). Email and WhatsApp campaigns are not
+    offered.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier
@@ -225,7 +217,7 @@ content that makes no such claim does not wait.
 - Ad spend (LEDGER 4hn) is the client's own budget, never in our
   prices. At intake ask the monthly ad-spend figure and record it;
   tell the client to keep that amount available on their card. The
-  quote shows it as its own line, "paid by the client to the
+  recommendation shows it as its own line, "paid by the client to the
   platform", apart from the fees. The client sees one "Connect"
   button per integration and is asked nothing else.
 - The client's media budget is not stated: each tier's total is the

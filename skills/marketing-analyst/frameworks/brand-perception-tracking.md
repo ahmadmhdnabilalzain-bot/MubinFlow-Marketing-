@@ -96,7 +96,8 @@ relabel. Report both numbers.
 3. **Interval on every score.** Bootstrap the mean score by resampling
    mentions; a move inside the interval is not a move.
 4. **Sarcasm and dialect flag.** A mention flagged as sarcastic or in an
-   unlisted dialect is read by a human and excluded from the count.
+   unlisted dialect is excluded from the count and the number excluded
+   is reported.
 5. **Gap rule.** A gap above 0.3 against target for two quarters goes to
    the account manager `[judgment]`.
 
@@ -119,8 +120,8 @@ relabel. Report both numbers.
 - Word-count scales: fit a brand with hundreds of mentions a quarter;
   a survey item set ([brand measurement](brand-measurement.md)) fits a
   small brand.
-- Model readers for labelling: fit a first pass with a human check on
-  50; they do not replace the check.
+- Model readers for labelling: two label 50 mentions independently and
+  a third settles disagreements; agreement is checked, not assumed.
 - Kappa with raw agreement: fits an unbalanced label set; raw agreement
   alone fits a balanced one.
 Choose by mention volume, language mix and whether a survey exists.

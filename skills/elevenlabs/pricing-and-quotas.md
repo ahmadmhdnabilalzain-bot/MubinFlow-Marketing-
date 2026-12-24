@@ -66,20 +66,21 @@ person's own use of the same account is not starved [judgment].
 ## Costing a job (worked)
 
 For Rimal Roastery (fictional): a 30-second English reel voice-over of
-480 characters, 4 takes on Eleven v4: 4 x 480 = 1,920 characters, USD
-0.154 at 0.08 per 1,000 [S11]. A 20-second café ambience loop, 3 takes,
-if each is billed as a whole minute: 3 x 0.12 = USD 0.36 [S11]
-[judgment]. A 30-second instrumental, 2 takes at USD 0.15 a minute,
-whole minutes assumed: USD 0.30 [S11][judgment].
+480 characters, one call on Eleven v4: USD 0.038 at 0.08 per 1,000
+[S11]. A 20-second café ambience loop, one take billed as a whole
+minute: USD 0.12 [S11][judgment]. A 30-second instrumental at USD 0.15
+a minute, a whole minute assumed: USD 0.15 [S11][judgment]. A second
+take is added only for a named cause.
 
 AED figures use the dirham's fixed rate of 3.6725 per US dollar
 (Central Bank of the UAE, updated 10 Dec 2026): the voice job is about
-AED 0.57, the ambience AED 1.32 and the music AED 1.10. State both
+AED 0.14, the ambience AED 0.44 and the music AED 0.55. State both
 currencies to a client and say that the platform bills in dollars.
 
 ## Cost traps
 
-- Re-takes: each is billed like the first; budget three takes per line.
+- Re-takes: each is billed like the first; make one, and a second only
+  for a named cause.
 - Tags and markup count as characters [judgment].
 - Unset length on music and sound: the model chooses, and so does the
   bill; always set it [S5][S7].
@@ -94,14 +95,14 @@ currencies to a client and say that the platform bills in dollars.
 
 ## Choosing
 
-- A short reel voice-over, many takes, a calm read: v4 at USD 0.08 per
-  1,000 characters; the v4 Turbo price is half, so use it only for
-  drafts and client previews, and render the approved line on v4 [S11].
+- A short reel voice-over, a calm read: v4 at USD 0.08 per 1,000
+  characters. v4 Turbo is half the price, but the adapter refuses it
+  [S11].
 - A live or agent voice: v4 Turbo, Flash or v3 Conversational at USD
   0.04; the page quotes about 75 ms for Flash and 280 ms for v3
   Conversational [S11].
-- Long-form narration in a stable voice: Multilingual v2 at USD 0.08
-  with its 10,000 character limit per request; split the script [S11].
+- Long-form narration: v4, split at 10,000 characters a request; the
+  adapter offers no Multilingual v2 [S11].
 - A film with many languages: Dubbing v2 at USD 2.20 a minute a
   language only when voice and emotion must carry across; v1 at USD
   0.33 for a rough guide track in the 29 languages it covers [S11].

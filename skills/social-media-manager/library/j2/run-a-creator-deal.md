@@ -6,6 +6,9 @@ Follows the pack's [creator
 collaboration](../../playbooks/creator-collaboration.md) playbook and adds
 money and ad access.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## Trigger
 
 A campaign job names creators; budget approved in the split.

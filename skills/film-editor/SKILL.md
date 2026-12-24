@@ -128,7 +128,7 @@ Playbooks:
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut;
   [fine cut and lock](playbooks/fine-cut-and-lock.md): to trim, lock.
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): a voice
-  or a track.
+  or a track; [read a film's style](playbooks/read-a-films-style.md).
 - [Words and captions](playbooks/words-and-captions.md): read for text; for
   "captions", "Arabic on screen", "subtitles", "SRT", "digits", "separators",
   "caption file" open [caption check](checklists/caption-check.md) too.
@@ -161,7 +161,7 @@ Playbooks:
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
-  [smart-assisted post](playbooks/ai-assisted-post.md): an smart tool cut part;
+  [smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
   [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "empty frame".

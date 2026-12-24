@@ -81,12 +81,11 @@ File: `product-and-hook-frame.md`
 ### Q42
 How is a product drawn honestly in code?
 
-Expected answer: Prefer the client's own photograph cut out; otherwise draw
-from it: proportions within 2 per cent, sampled colours, label and mark placed
-from artwork, only real features, overlay test with intersection over union at
-least 0.92 and colour within 6 per cent, the client confirms
-(its own approval). A
-mark without a file is a labelled stand-in; ask for the file.
+Expected answer: It is not: code draws lettering only. Use the client's own
+photograph cut out, footage, or a shot generated from their pictures, with
+only real features; check it (overlap at least 0.92, colour within 6 per
+cent) and have the client confirm. A mark without a file is a labelled
+stand-in; ask for the file.
 File: `product-and-hook-frame.md`
 
 ### Q43

@@ -226,10 +226,10 @@ alone, and a subset keeps the licence file beside it.
 - Vazirmatn: the project calls itself a Persian and Arabic font
   [S41144]. Check an Arabic proof for the digits and for forms a
   Persian face draws differently, such as the kaf and yeh, before
-  you choose it for UAE copy [unverified].
+  you choose it for UAE copy [judgment].
 - Subset each by script as in section 1, keep the layout features,
   and serve woff2. Each is one more face; the two-weight limit still
-  holds. Measure the real file sizes [unverified].
+  holds. Measure the real file sizes [judgment].
 
 ## Failure modes
 

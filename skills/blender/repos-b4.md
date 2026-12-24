@@ -134,7 +134,7 @@ again today through the GitHub search API [S13922]; none differed
 from the verdicts above (repos-and-add-ons.md lists the check and
 the `NOASSERTION` meaning).
 
-- A GPL add-on that runs as a tool in a job (FLIP Fluids): use it;
+- A GPL add-on that runs as a tool in a job (LoopNoise): use it;
   never copy or ship its code (the rule above).
 - A repository with no licence on its record: study the method and
   write our own; not a copy.

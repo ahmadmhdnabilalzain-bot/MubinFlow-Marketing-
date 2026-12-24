@@ -7,9 +7,9 @@ Verified: 2026-12-14 (platform label pages re-read today; see the
 
 A brief needs imagery that cannot be shot or bought: backgrounds,
 textures, concept visuals, extensions, object removal or variations.
-For a new social-media client you write the final prompts before the
-quote ([before the quote](image-prompts-before-the-quote.md)); nothing
-is generated until the client accepts.
+For a new social-media client you write the final prompts after payment
+and intake ([image prompts](image-prompts-before-the-quote.md));
+pictures are made once the plan is approved. We send no quote.
 
 ## Inputs
 
@@ -19,19 +19,22 @@ licence rules from the client, platform labelling rules.
 ## Steps
 
 1. Decide if AI is right. Do not use AI for: the logo or core brand
-   asset (copyrightability is uncertain [S37]); photoreal people
+   asset (ownership of a raw generated mark is uncertain; `compliance`
+   says for the UAE); photoreal people
    shown as real customers, doctors or staff; evidence images
    (results, before and after); news-like scenes. Done when the use is
    recorded as background, texture, concept or edit.
-2. The tool is fixed: every generated picture is Nano Banana 3
-   through fal (owner, 4pc, 4ud, 4qi); the generation specialist runs
-   it. No other picture maker is used. No Arabic and no logo in any
+2. The tools are fixed: every generated picture is made through fal
+   with Nano Banana 3, Flux 3.1 or Muse Image 2, chosen by kind of
+   picture (Nano Banana 3 where parts are lifted out) (owner, 4pc,
+   4ud, 4qi); the generation specialist runs it. No other picture
+   maker is used. No Arabic and no logo in any
    image prompt (4qg, 4r).
 3. Write the prompt as a spec: subject, setting, composition and crop
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
 4. Keep consistency: reuse the same prompt skeleton, reference images
-   and, where supported, seeds [S51]. The model accepts up to 14
+   and, where supported, seeds. The model accepts up to 14
    reference images [S59]. Save every prompt, settings and output ID.
 5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
    the image, brand marks, distorted objects, culturally wrong details
@@ -70,8 +73,8 @@ that works, and log it.
 2. Repair a small area: inpaint only the hand or the letters, with the
    rest masked, at the picture's native size. Check the fixed area at
    100 per cent for seams, matching grain and light.
-3. Rebuild the part: paint or composite a clean hand from a licensed
-   source or a fresh generation, match colour and edge, blend.
+3. Rebuild the part: composite a clean hand from a fresh generation
+   (code draws none, 5bd), match colour and edge, blend.
 4. Regenerate the whole picture from the saved prompt and seed with
    the fault named in the negative terms; keep the pose and light you
    chose.
@@ -126,15 +129,16 @@ date read before acting.
 
 - Background, texture or concept image: generate, with the log. Not a
   logo, a real person shown as a customer, or an evidence picture.
-- The tool: Nano Banana 3 through fal, always; read its terms first.
-  Not a habit from the last job.
+- The tool: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal,
+  chosen by kind of picture; read its terms first. Not a habit from
+  the last job.
 - Brand-consistent set: one reference image or style code and a
   pinned version. Not a fresh prompt each time.
 - A flawed picture: the repair route (crop, inpaint, rebuild,
   regenerate, replace). Not a filter.
 - A client in a regulated sector: no synthetic people without the
-  Director and `compliance`. Near alternative: a real photograph;
-  it costs a shoot.
+  Director and `compliance`. Near alternative: the client's own real
+  photograph; we cannot yet order a shoot.
 
 ## Traps
 

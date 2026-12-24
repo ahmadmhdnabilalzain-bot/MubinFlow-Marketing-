@@ -15,7 +15,8 @@ Verified: 2026-12-13
 1. Name three roles in the hand-over notes [judgment]: who signs brand
    values (the graphic-designer), who maintains the semantic and
    component tokens (you), who approves a change (the client's
-   authorised user). Done when each role has one named person.
+   authorised user). Done when each role has one named owner: an agent or a
+   client contact.
 2. The design file may propose; the token file decides. Keep the
    design tool's variables and the code tokens as one list, moved by
    an exchange file (`.tokens.json`, a Community Group draft [S195]) or

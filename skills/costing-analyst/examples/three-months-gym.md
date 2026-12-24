@@ -1,5 +1,8 @@
 # Three periods: Sadaf Fitness, a new branch
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Client: Sadaf Fitness (fictional gym). Card read 2026-12-10, costed
 in USD. Vertical 1080p; Arabic and English; three platforms. The
 trap: a written "4K" for a network that compresses it, a screen with
@@ -55,8 +58,7 @@ films: 452 / 512 / 411.
 
 ## 7. Notes for the Managing Director
 - The cost varies by period; the client sees counts of pieces only.
-- 4K video has no published rate, so it is not costed: a network that
-  compresses it gains nothing from it.
+- A 4K film is not made (1080p or 720p only), so none is costed.
 - Periods 2 and 3 fall 30 days or more after the card: re-read the
   card before issuing each; the sheet is re-issued if the client
   count moves again.

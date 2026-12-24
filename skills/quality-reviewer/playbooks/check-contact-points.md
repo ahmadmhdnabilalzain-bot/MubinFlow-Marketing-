@@ -1,7 +1,7 @@
 # Playbook: check that phone numbers, URLs and QR codes resolve
 
 ## Trigger
-Any piece, film end card, design export, email or creator post that
+Any piece, film end card, design export or creator post that
 carries a phone number, a WhatsApp number, a web address, a short
 link, a QR code or a handle. Run it in the last step before a
 verdict, on the export that will be released, never the master.

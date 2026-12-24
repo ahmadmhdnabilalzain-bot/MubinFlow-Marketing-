@@ -22,20 +22,21 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * its still, and lets its WebGL context go; and again when each export
  * got its own id, so two on one page stay two; and again when a lost
  * context began to bring the still back; and again when each live
- * export got its pause button; and again when the loop began to draw
- * at most 60 a second on a faster screen (that line is the only change). */
+ * export got its pause button; and the card effects again when a card
+ * with no picture became flat colour instead of a drawn scene; and again
+ * when the loop began to draw at most 60 a second on a faster screen. */
 const HTML_BEFORE: Record<string, string> = {
   grain: "94907ee79644727b", mesh: "370051aba4cf4dbe",
   noise: "3025d15bd934dfdf", orb: "967975e586743041",
   blob: "e862bfbbe3d0b540", glass: "908d5d1dc24c72c4",
-  gallery: "696d1c9ed5e5d772", tunnel: "8afb01a67aa7afd0",
-  chroma: "704b384e192f101a", film: "029342b9784e3154",
-  tilt: "fa1602aaf1cd31b3", beams: "453e9efa0fee9eac",
-  marquee: "b211f1318650a8e5", wobble: "f807922f92958eea",
-  carousel: "0268e082884bb98a",
+  gallery: "4f76908533452790", tunnel: "281d3700e90404d0",
+  chroma: "c7344ff211773a67", film: "0e30be176c9373f3",
+  tilt: "bc239cccb3ebc7ba", beams: "453e9efa0fee9eac",
+  marquee: "252056a53cb4e46f", wobble: "207f045f64af4804",
+  carousel: "d3689d62ee32fbf0",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "c007161e2026cb7c", sculpt: "8b1153417f70ce72",
+  helix: "bc7de57a6322189f", sculpt: "8b1153417f70ce72",
   glow: "324ec8ea61a0a86c", star: "0464345fede69617",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>

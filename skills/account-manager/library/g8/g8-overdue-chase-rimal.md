@@ -1,5 +1,9 @@
 # Example: an overdue invoice (Rimal Roastery)
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+Nothing below is our practice: an unpaid order does not start.
+
 Invented client, invented figures. Rimal Roastery has two open invoices.
 Uses [chase payment](chase-payment.md) and
 [invoicing queries](invoicing-queries.md); the aging was run on
@@ -44,12 +48,12 @@ Not legal advice or tax advice.
 - Cause is ours (missing purchase order number): credit note and new
   invoice, agreed date. Not the formal letter: it would be wrong and
   would sour the account.
-- Cause unknown, client silent after 30 days: the call first, then the
-  formal letter. Not a third email.
+- Cause unknown, client silent after 30 days: a written message first, then
+  the formal letter.
 - Old, small, accepted work and a silent client: the managing-director
   agent settles; counsel is asked about a demand letter. Cost of action is
   weighed against the sum.
-- Client in cash trouble but engaged: a part-payment plan in writing.
+- Client in cash trouble but engaged: hold until paid; no part payment.
 
 ## Traps
 

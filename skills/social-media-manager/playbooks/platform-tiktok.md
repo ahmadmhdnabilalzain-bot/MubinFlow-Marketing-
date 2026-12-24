@@ -4,9 +4,9 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A consumer client with product or personality content to film weekly
-(Rimal has 6,300 followers). Not for a client that cannot film
-regularly, or that sits in a prohibited paid category (see below).
+A consumer client with product or personality content to show weekly in
+generated video or its own clips (Rimal has 6,300 followers). Check the
+prohibited paid categories (see below).
 
 ## What TikTok says drives recommendations
 
@@ -77,15 +77,14 @@ regularly, or that sits in a prohibited paid category (see below).
   two original sounds (voice, brand audio) per month so repeats do not
   trip the similarity check, and record the sound licence in the log.
 - Search-led captions. The caption states what the video is in the
-  viewer's words [S79]; Arabic and English each in own line.
+  viewer's words [S79]; each language of the order on its own line.
 - Comment replies as content. Reply to a question with a video only
   when three people asked it; log the question source.
 
 ## Choosing
 
-- Discovery of new buyers, a team that can film weekly: TikTok. Not a
-  client who cannot film regularly or sits in a prohibited paid
-  category.
+- Discovery of new buyers with weekly video: TikTok. Not a client in a
+  prohibited paid category.
 - A product with a visible use: show the use in frame one. Not a slide
   show of stills: a hook needs motion or a person [judgment].
 - A launch with a fixed date: a three-version hook test the week before.
@@ -132,7 +131,7 @@ Read 2026-12-10. The seller sign-up page of TikTok Shop lists the
 countries a seller can switch to. The UAE is not on it. [S151]
 Check the list again before
 promising a client any Shop feature, and refuse paid
-"registration services" for either country [judgment]. Until
+"registration services" [judgment]. Until
 confirmed, send UAE buyers to the client's site or marketplace link
 (see the ecommerce pack).
 
@@ -142,8 +141,8 @@ confirmed, send UAE buyers to the client's site or marketplace link
   the brand, see [trend monitoring](trend-monitoring.md).
 - Client wants to post the same file as Instagram with its watermark:
   export clean from the master. [S59]
-- Creator-led work: TikTok One is TikTok's channel for vetted creators
-  and agencies. [S93]
+- Creator-led work is not sold yet (4so); TikTok One is TikTok's channel
+  for vetted creators. [S93]
 
 ## Failure modes
 

@@ -16,7 +16,8 @@ privacy declarations.
 1. **Define success.** One goal event and a target cost per goal event
    from unit economics ([ecommerce](../ecommerce/SKILL.md) unit
    economics file). Done when cost per goal event has a number.
-2. **Listing ready.** English and Arabic listings, screenshots,
+2. **Listing ready.** Advise the client, who owns the store work (4vi):
+   English and Arabic listings, screenshots,
    preview, privacy forms ([store-listing](store-listing.md),
    [store-review-privacy](store-review-privacy.md)).
 3. **Measurement ready.** Partner SDK, event plan, iOS value map,
@@ -34,13 +35,14 @@ privacy declarations.
 7. **Scale**: add channels one at a time (Apple Ads brand and
    category, Google, Meta), each with its own custom page or
    listing. [judgment]
-8. **Messaging on**: welcome and first-value push, after consent
+8. **Messaging is the client's own task**: we sell no push or message
+   service; note in the plan that any welcome push needs consent
    ([push-and-in-app-messages](push-and-in-app-messages.md)).
 
-All spend, publishing and sends wait for the client's release (release level,
+All spend and publishing wait for the client's release (release level,
 LEDGER 4a; a standing release counts); the agent drafts and checks.
-Arabic text is checked by `packages/arabic-check` and
-`packages/reader-panel`.
+Arabic text passes the Arabic gate (`packages/arabic-check`, with its
+second model check).
 
 ## Audit checklist (pass or fail on evidence)
 

@@ -26,8 +26,9 @@ ten sections. [judgment]
 
 ## Premium brand heroes
 
-A brand or sales site builds the hero as a real WebGL scene over a
-designed poster, with the headline as text that paints first
+A brand or sales site builds the hero with depth (live 3D over a
+designed poster, film, or 3D made in advance), with the headline as text
+that paints first
 ([premium brand sites](../frameworks/premium-brand-sites.md)). Build
 two or three candidate heroes, review them cold, keep the best. The
 poster, the scene and the Arabic hero are each reviewed. Restraint

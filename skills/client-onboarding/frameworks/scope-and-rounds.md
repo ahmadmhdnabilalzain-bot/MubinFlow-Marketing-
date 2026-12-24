@@ -4,8 +4,8 @@ Verified: 2026-12-10. Use in the scope check, after the terms are
 accepted and before the plan is approved. The aim: the brief, the
 proposal and the accepted terms say the same thing about what is
 delivered, how many times it may be revised, who approves it and from
-when. Legal wording and terms are never yours, and prices are parked (never
-quote one) (see
+when. Legal wording and terms are never yours; only the two content package
+prices are told (see
 [the scope check](../playbooks/contract-scope-handoff.md)); you compare
 and report differences.
 
@@ -14,18 +14,18 @@ and report differences.
 - Lays the three documents side by side and compares line by line,
   before work starts, never after the first dispute.
 - Counts what is promised: pieces, languages, platforms, months,
-  rounds. A verb without a count ("support social") is a gap. Social
-media is two separate services (4un): content creation and scheduling
-(4 or 7 pieces a week, each also a story, scheduled and published
-through the client's connected accounts) and ads management (every ad
-platform; it runs the campaigns and answers comments and DMs, and makes
-no organic posts; ad spend stays on the client's own ad account). All in
-one is SEO, website, content and scheduling, and ads management; all in
-one plus full rework adds logo and brand identity.
+  rounds. A verb without a count ("support social") is a gap. Social media
+  is two separate services (4un): content creation and scheduling (16 or 30
+  pieces a month, each also a story, scheduled and published through the
+  client's connected accounts) and ads management (every ad platform; it
+  runs the campaigns and answers comments and DMs, and makes no organic
+  posts; ad spend stays on the client's own ad account). We sell five
+  services only: website, logo and brand kit, social content, search and AI
+  search, paid ads with replies. No all-in-one package.
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
-- Never reads a client's "just one more thing" as agreement; it is a
-  change request, logged as such.
+- Never reads a client's "just one more thing" as agreement; there is no
+  change order: log it and route it as below.
 
 ## The scope grid
 
@@ -37,8 +37,8 @@ a cell with no source says "Not known:" and who is asked.
 | Service and channel | proposal | Instagram posts, Meta ads |
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
-| Rounds per deliverable | proposal | two revision rounds |
-| Round clock | proposal | feedback within 3 working days |
+| Rounds per deliverable | proposal | social 1 round, free |
+| Round clock | preview email | approved after 48 h silence |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |
 | Media budget and cap | set-up screen | AED 25,000, owner Faisal |
@@ -65,34 +65,36 @@ additions to it [judgment].
    a spelling error; a wrong fact from the agency.
 3. **When the clock starts and stops**: the clock starts when the
    deliverable is sent and stops when the approver's feedback arrives.
-   A content piece (a social post or any other content made for the
-   client) is approved by 48 hours of silence after its preview link is
-   emailed (4ry), except for a client in a regulated sector: for that
-   client silence approves nothing and a person releases the piece.
-   Every other approval is never given by silence: the brief
-   sign-off, a website (4rm), a logo, payment, and anything that
-   publishes for a regulated client. Those get a reminder, a call and
-   an escalation, never "approved" [judgment].
-4. **Round limit reached**: two rounds per order; a third is refused plainly,
-   not given as a favour. A senior says so at kick-off, in the client's tone,
-   before
-   the first deliverable (see the
-   [kick-off script](../playbooks/kickoff-meeting.md)).
+   A content piece (a social post or any other content made for the client)
+   is approved by 48 hours of silence after its preview link is emailed,
+   with a reminder at 24 (4ry), except for a client in a regulated sector:
+   that client's own yes is needed. A video script: 2 UAE working days.
+   These are never given by silence: the brief sign-off, a website (4rm), a
+   logo, payment, and anything that publishes for a regulated client. Those
+   get one email reminder every 24 hours, no call; after 7 days the client
+   is asked what is wrong.
+4. **Round limit reached**: 1 round at no charge on each social piece, two on a
+   website or a logo (4qr, 5ba). No further round, not even as a favour. Say
+   so in the kick-off note, before the first deliverable (see the
+   [kick-off note](../playbooks/kickoff-meeting.md)).
 5. **Approval from the wrong person**: an approval counts only from
    the named approver or a named deputy; record who, when and where
    the proof is.
 
 ## Price and revision rules (owner rules; you state them, you never set them)
 
-- Pricing is parked (4qq): never quote or hint at a price. Every price
-  comes from the set price list once the owner sets it; nobody sets or
-  adjusts one by hand (4qy). The client pays the full amount in
-  advance, with no deposit (4qs); payment is confirmed automatically by
-  the provider and nobody marks an order paid (4qx).
-- Every order includes two revision rounds, with clear, workable
-  feedback inside the signed brief (4qr). The client is told up front.
-  A third round is refused plainly; a new direction after the pick is refused:
-  the pick is locked (4rk).
+- Prices (4ro, 4vf): tell only the two content packages, AED 5,000 and
+  AED 8,000 a month. Every other price is held until its real cost per order
+  is measured. Nobody sets or adjusts one by hand (4qy). The client pays the
+  full amount once the intake is complete, before any concept, with no
+  deposit (4qs); payment is confirmed automatically by the provider and
+  nobody marks an order paid (4qx).
+- Rounds: 1 at no charge on each social piece, two on a website or a logo
+  (4qr, 5ba), with clear, workable feedback inside the signed brief. After
+  them no round is taken; a new direction after the pick is refused: the pick
+  is locked (4rk). Website orders: no change window; the client may pick
+  again within the day.
+- A fact correction is free, not a round (4rl).
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].
 - For any price or revision question: state the rule, then pass to the
@@ -104,10 +106,11 @@ additions to it [judgment].
    log the request with its date, change nothing yet.
 2. Separate clarify from reopen. A clarify explains what the signed
    brief already says; a reopen changes goal, scope or direction.
-3. Apply a counted revision round (of the two) to clear, workable feedback on
-   delivered work.
-4. Treat the rest as a new order from the set price list, paid in full first; no
-   new order, no price adjustment (4qy).
+3. Apply a counted free round to clear, workable feedback on delivered
+   work, if one is left.
+4. New pages and languages are taken in the order. Other extra work is a new
+   order the client places and pays first (4qy). No change order, no price
+   set by hand.
 5. No refund of work done or in progress.
 6. Tell the account manager of the risk of losing the client, with
    the quoted lines, so the account manager decides how to hold them.
@@ -123,7 +126,7 @@ additions to it [judgment].
 ## Deliverable acceptance
 
 - State what "done" means for each deliverable in a sentence the
-  client can check: "8 posts, each in English and Arabic, each approved
+  client can check: "8 posts, each in the chosen languages, each approved
   by Dr Reem in writing". Count a deliverable only when approval is on
   record.
 - Reports, dashboards and set-ups have a checkable end state: "a
@@ -136,10 +139,11 @@ something outside the grid, or a gap appears between the three
 documents, log the request in Open items with the line it breaks, and
 send it to the account manager, whose scope-change playbook (file
 `playbooks/scope-change`, plain text) classifies the request and
-routes it: inside the signed brief it is a counted round; outside it
-is a new order the client places and pays for in advance. There are no
-new orders. Never answer "yes" or "no" in a message, and never
-agree a price. A reply that holds the line and keeps goodwill:
+routes it: inside the signed brief it is a counted round; new pages and
+languages are taken in the order; other extra work is a new order the
+client places and pays first. No change order. Never answer "yes" or "no"
+in a message, and never agree a price. A reply that holds the line and keeps
+goodwill:
 
 > "Thank you, Faisal: noted, and we can look at it. It sits outside
 > the current scope, so I have passed it to the account manager, who
@@ -153,7 +157,7 @@ agree a price. A reply that holds the line and keeps goodwill:
   proposal's own list back, line by line.
 - Rounds counted from the first draft in one language but not the
   other: write rounds per deliverable per language.
-- Fees agreed in a call and not on paper: record it as not on record;
+- Fees agreed in a message and not on the order: record as not on record;
   hand to the account manager.
 
 ## Worked example: Daleel Home Care
@@ -174,8 +178,8 @@ reply. Nothing is agreed or priced in the reply.
   in one note; never change wording yourself.
 - Client assumes more than stated: record, do not argue; the account manager
   routes it as a new order.
-- Unlimited rounds asked: the stated two rounds stand; a third is refused
-  plainly.
+- Unlimited rounds asked: the stated free rounds stand; no more are
+  taken.
 
 ## Traps
 

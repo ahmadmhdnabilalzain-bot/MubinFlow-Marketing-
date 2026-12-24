@@ -1,5 +1,8 @@
 # Negotiation moves
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-13
 
 Read before a price, scope, term or renewal negotiation. It adds the
@@ -20,12 +23,12 @@ Voss's method of mirrors, labels and calibrated questions [S6305].
 
 ## Moves
 
-- Anchor: the first number frames the range. State it with a reason
-  and a range around it, never a bare figure. Research on first offers
+- Anchor: the first number frames the range. Never for our price,
+  which is fixed; use it on dates and scope. Research on first offers
   is mixed, so do not rely on it alone; prepare the reason.
 - Concession pattern: smaller steps each time, never a free one; trade
-  "if... then...": "if payment is 50% on signing, we can include two
-  rounds". Never give a second concession before the first is traded.
+  "if... then...": "if the launch moves a week, we keep the full
+  scope". Never give a second concession before the first is traded.
 - Calibrated question: ask "how" and "what" to hand the problem back:
   "How would we make this work for the budget you have?" [S6305].
 - Label and pause: name the emotion, then be silent [S6305].
@@ -38,8 +41,8 @@ Voss's method of mirrors, labels and calibrated questions [S6305].
 
 ## UAE practice notes
 
-Bargaining is expected on price in many settings; a first price that
-leaves room is normal and honest if the reason is visible. Relationship
+Bargaining is expected on price in many settings; our price is fixed, so
+say so once and trade scope or timing. Relationship
 matters: do not make a final demand at the first meeting. A "yes" may
 mean "I hear you"; get it in writing before you rely on it.
 
@@ -48,7 +51,7 @@ mean "I hear you"; get it in writing before you rely on it.
 | Situation | Move | Why not the others |
 | --- | --- | --- |
 | Strong BATNA, price buyer | Hold, trade scope | Discount sets floor |
-| Weak BATNA, key client | Trade terms, not price | Price cuts stay forever |
+| Weak BATNA, key client | Trade timing, not price | Cuts stay forever |
 | Emotional, angry buyer | Label, then ask | Facts first inflame |
 | Many rounds, drift | Summarise, set a date | Open talk costs margin |
 

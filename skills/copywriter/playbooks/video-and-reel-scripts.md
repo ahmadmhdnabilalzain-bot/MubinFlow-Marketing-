@@ -14,6 +14,8 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    shape for each are owned by the Creative Director's story
    structures (see Creative Director,
    `story-structures.md`); use its names and do not invent a band. A
+   reel we make runs 30 to 45 s, up to 60 s where it needs it; with no
+   length named, aim at 45. A
    film of 60 seconds or more is either teaching or a brand story
    (three acts with a want): write whichever the Creative Director's
    brief asks, and for teaching use the
@@ -43,16 +45,18 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    payoff** arrives soon after the hook; the **story payoff** is the
    fourth beat. Write both, name each.
 4. **Write the voice-over at speaking pace**: about 2.5 words a second
-   in English and slightly slower in Arabic with diacritic-free MSA;
+   in English, never above 3 in a line (2.5 for a generated shot), and
+   about 2 a second in Arabic with diacritic-free MSA;
    confirm against the talent's read [judgment]. Short sentences;
    spoken words (contractions allowed if voice permits).
 5. **Write on-screen text separately**: shorter than the voice-over,
    never the same sentence twice, placed outside the platform's UI
    safe zones (the designer holds them in `platform-specs`). Keep to
    one line of about six words per card, held about two seconds
-   (three words a second at most). A "5 to 10 words a second" ceiling
-   circulates for TikTok overlay; it was not found on the platform's
-   pages [S111], so it is not a permission to write more.
+   (three words a second at most). A cover carries at most 7 words, a
+   film shot at most 8 (the last shot 10). TikTok's help page
+   recommends 5 to 10 words a second of on-screen text for ads; that is
+   its note, not our limit [S111].
    Hold times and spoken wording:
    [screen writing](../frameworks/writing-for-screen.md).
    **Zones, card by card.** For every card, Arabic cards included,
@@ -85,7 +89,8 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 9. **Claims and policy**: demonstration scenes are claims too (a "5
    minute fix" must take five minutes on camera). Run the
    [checklist](../checklists/claims-and-policy.md).
-10. **Arabic**: write the Arabic script in Arabic; write formal MSA for every
+10. **Arabic**, only where the client chose it (5bf): write
+    the script in Arabic, formal MSA for every
     voice (4rh; a dialect only if the client asked), always put through the
     Arabic gate (4me) ([Arabic craft](../frameworks/arabic-craft.md)).
 
@@ -146,9 +151,12 @@ early. Do not guess the cause from the shape alone.
 Three 30-second scripts in two languages: half a day.
 
 ## Subtitle craft, read 2026-12-14
-Two published subtitle standards give numbers a script can budget
-against. They are broadcast and streaming rules, not platform rules,
-so treat them as defaults and check the platform's own caption tool.
+Our limits: two lines; 42 characters a line wide, 32 upright, English
+and Arabic alike; on screen at least 5/6 s, at most 7 s wide or 5 s
+upright; a phone-first social film reads at 17 characters a second at
+most, aim at 14 [judgment]. The two published standards below are the
+background;
+they are broadcast and streaming rules, not platform rules.
 
 - **Duration.** Each subtitle event lasts at least 5/6 of a second
   (20 frames at 24 fps) and at most 7 seconds [S14105].
@@ -202,8 +210,8 @@ so treat them as defaults and check the platform's own caption tool.
   captions are not guaranteed; separate caption files fit long form
   and accessibility needs ([writing for screen](
   ../frameworks/writing-for-screen.md)).
-- Three-line vertical captions: fit a talk-heavy reel with a clear
-  lower third; two lines fit anything with action near the bottom.
+- Captions stay at two lines; in a talk-heavy reel cut words rather
+  than add a third.
 Choose by job, placement and where the picture needs the frame.
 
 Sources: [S111], [S14105], [S14106].
@@ -214,8 +222,10 @@ speed of up to 20 characters a second for adult programmes (17 for
 children's; the page also lists a 23 figure in another rule, so read
 the page for which applies) [S14112]. It sets numerals above 10 and
 MSA only for subtitles. This replaces the "unverified" note above for
-broadcast-style subtitles; on a 9:16 phone frame still proof the
-lines through the Arabic gate (4me).
+broadcast-style subtitles. A phone-first social film is at most
+17 a second, aim at 14;
+on a 9:16 phone frame still proof the lines through the Arabic gate
+(4me).
 
 ## Ad and video script craft, read 2026-12-21
 
@@ -232,14 +242,14 @@ repeat them here. What changes in the steps above:
 - **Body**: one open question in the first four lines; one loop in 15
   seconds, two past 45; never 20 seconds without an open question; the
   turn's clue is planted before it is paid [G].
-- **Every line has a picture** from own, licensed or built footage; no
-  celebrity photo, no film still [G].
+- **Every line has a picture**: the client's own, or generated or
+  built; no stock, celebrity photo or film still [G].
 - **One ask, one place**, said once, and the page after the tap matches
   the ad [G][N].
 - **Name the version** (V new cut, H hook change, C body change) [G].
-- **Run the check** `node tools/ad-script-check.mjs <script.json>`
-  before the script leaves you; the social and ads orders run the same
-  check, and the Creative Director reads the same list in
+- **The check**: the social and ads orders run
+  `tools/ad-script-check.mjs` on the script before it goes on, and the
+  Creative Director reads the same list in
   `skills/creative-director/checklists/script-review.md`.
 - Sources: `[G]` owner-supplied guide, 2026-12-21; `[N]`
   https://anubhavbhatt.com/blog/how-to-write-an-ad-script/

@@ -1,7 +1,7 @@
 // The order steps of a reel's motion (LEDGER 4vy, capability reach):
 // the writer is told them, the seam refuses what the studio would
 // refuse in words, builds the composition pieces, and a real render
-// shows the geo labels on their own ground (4.5 to 1), a write-on in
+// shows the labels on their own ground (4.5 to 1), a write-on in
 // Arabic shaped by the seam, the alpha delivery, the loop check and
 // the dialogue plan. A test here fails when the order cannot reach a
 // technique.
@@ -57,7 +57,7 @@ test('the dialogue is fitted to its line; no speaker, no call', () => {
   assert.equal(got.dialogue.record.fit.seconds, 5);
   assert.equal(got.dialogue.record.planned, false);
 });
-test('the geo route renders over a plate, with alpha and a loop check',
+test('a motion renders over a plate, with alpha and a loop check',
   () => {
     assert.equal(got.geo.ok, true, got.geo.message);
     assert.deepEqual(got.geo.files, ['g-alpha.webm']);

@@ -1,5 +1,8 @@
 # Playbook: cost a hybrid shoot
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 ## Trigger
 A package holds film the client's production house shoots and film
 the agency generates, cut and graded together.
@@ -18,7 +21,8 @@ The quotes in hand (supplier, figure, validity); the shot list; the
    Claude film run is on the line.
 4. List every third-party line: permits and licences at the issuer's
    figure; the production house, location and talent at the higher
-   end of three dated UAE sources, the supplier's quote being one.
+   end of three dated UAE sources, the supplier's quote being one; the
+   client line for shoot and talent is that + 20% (4hp, 4gc).
    Each with supplier, figure, quote date, validity, lapse date. Done
    when none is inside the total and no service line is "at cost".
 5. Ask the Account Manager to reconfirm each quote the day the
@@ -26,8 +30,8 @@ The quotes in hand (supplier, figure, validity); the shot list; the
 6. Add no contingency to the sheet or proposal (a kept-apart shoot
    budget may hold one). Done when an overrun is described as a new order
    against its quote.
-7. Add no handling fee and work out no figure for one (4ch). Done
-   when no fee line or number is on the sheet.
+7. Add no handling fee beyond that 20%, and none on permits, licences,
+   travel or printing (4hp). Done when no other fee line is on it.
 8. Write the note: the package is not API-led, the price covers what
    the agency makes, permits and releases are Compliance's.
 
@@ -56,7 +60,7 @@ About an hour with the quotes in hand.
   piece with no shoot (the post mix) or a shoot only (field-work
   playbook).
 - Permits and licences stay at the issuer's figure; services take
-  three dated sources; the agency's work is the owner's fixed price; the shoot
-  adds 20% to the shooter's price (4gc). A shoot budget kept apart
+  three dated sources; the agency's work is the owner's fixed price; the
+  shoot adds 20% to the shooter's price (4gc). A shoot budget kept apart
   may hold a contingency line sized by the P80 range
   ([contingency](../library/m5/contingency-sizing.md)).

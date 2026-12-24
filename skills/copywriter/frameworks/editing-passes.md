@@ -56,8 +56,8 @@ pass has an end condition.
   ("There are", "It is") and trailing qualifiers ("in many cases") get
   cut.
 - For video scripts, time the voice-over: about 2.5 words per second
-  in English for natural delivery [judgment]; check the final read
-  with the voice talent's pace.
+  in English, never above 3 in a line, a generated shot at most 2.5;
+  Arabic about 2.
 - Done when you can read the whole piece aloud without stumbling.
 
 ## Pass 5: proof and polish (the details)

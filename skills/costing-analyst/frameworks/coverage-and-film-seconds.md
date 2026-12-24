@@ -89,7 +89,7 @@ counts it once for the whole film.
    sheet beside the delivered seconds.
 3. Divide by 0.9, multiply by the rate, split into the two lines.
 4. State the classes in the mix block, so a change of class moves
-   the price from one place.
+   the cost from one place.
 
 ## Decision points
 - No storyboard: classify by the brief's subject (a product film is
@@ -130,4 +130,4 @@ language or a platform.
 - A film with no storyboard: use the assumed mix of classes, say so,
   and show the all-plates and all-people bounds.
 - Near alternative, a flat three takes a shot: simple, but plates are
-  overpriced a third and people underpriced a quarter.
+  overcounted by half and people undercounted a quarter.

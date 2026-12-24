@@ -75,7 +75,7 @@ copy no code), **reject**.
   the build; study for live pages (experimental).
 - **troika-three-text** 0.54.0. MIT. Last publish 2026-11-25. SDF text
   in the canvas. Verdict: use for Latin; test Arabic shaping by eye
-  before any use. [unverified]
+  before any use. [judgment]
 - **@pmndrs/uikit** 1.0.78. MIT-style text ("SEE LICENSE IN LICENSE").
   Last publish 2026-11-11. UI drawn inside the canvas. Verdict: study:
   canvas UI loses DOM accessibility and Arabic text layout is unproven.
@@ -89,7 +89,8 @@ copy no code), **reject**.
 - **leva** 0.10.1. MIT. Last publish 2025-10-31. Tweak panel for
   development. Verdict: use in development only; never ship.
 - **detect-gpu** 5.0.70. MIT. Last publish 2025-02-26. GPU tier from a
-  benchmark table fetched at run time [unverified]; self-host the table
+  benchmark table fetched at run time (our judgement, not checked); self-host
+  the table
   or use the tier probe in the three.js core file. Verdict: use with the
   table self-hosted.
 - **gltfjsx** 6.5.3. MIT. Last publish 2024-11-04. Turns a .glb into an
@@ -134,7 +135,8 @@ project: the dates above are a snapshot.
 - Core or R3F: three.js core for a single scene on a plain page; R3F
   and drei when the page around it is React.
 - Compression: Meshopt or Draco with KTX2 textures from glTF
-  Transform, self-hosted decoders; a model of 1.5 MB or less.
+  Transform, self-hosted decoders; 1.5 MB is a starting point for one
+  model, not a ceiling (the concept writes the scene's budget).
 - Shaders: hold back stale add-ons and any package with no licence
   text.
 - Trap: trusting the dates; they are a snapshot. Re-read the list

@@ -34,9 +34,9 @@ agent specifies and judges.
    [S174]. So caption everything, and use sound as the reward on the
    sound-on surfaces. No platform source gives a Gulf sound-off share:
    not found.
-6. Sound: voice clear first, music 15 to 25 per cent below voice
-   [judgment], sound effects only where they carry meaning; cleared
-   sources only (see [sonic branding](sonic-branding.md)).
+6. Sound: voice clear first, music 12 to 18 dB under speech, a social
+   film at -14 LUFS and -1 dBTP, sound effects only where they carry
+   meaning; cleared sources only (see [sonic branding](sonic-branding.md)).
 7. B-roll: cover every jump cut and every line of explanation with a
    proof shot; one B-roll of 1 to 3 seconds per claim.
 8. The end: finish on the payoff and one action; the rule for loop
@@ -76,9 +76,10 @@ Whether a gap is real is the noise rule in
 
 ## Tools and who operates them
 
-- Premiere Pro, CapCut, DaVinci Resolve, After Effects: used by a
-  person from your written edit brief; the agent reads results through
-  retention graphs and watches frames it is shown.
+- The film-editor agent cuts from your written edit brief with the
+  app's own tools; no person works inside agency steps, and a paid
+  editing tool needs the owner. You read results through retention
+  graphs and the frames you are shown.
 - Platform retention reports: YouTube's report is read as above; Instagram
   and TikTok show average watch time and a retention curve in their own
   insights (read them in the app; the pack states no figures).

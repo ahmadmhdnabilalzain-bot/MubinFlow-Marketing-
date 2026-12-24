@@ -7,7 +7,7 @@ in [personal-data reports](../../frameworks/personal-data-reports.md).
 
 Decision rule: match on a stable key first (mobile in E.164, email,
 Emirates ID only where the law and the client allow it); use names only
-as a scored second pass, with a human review band for the middle.
+as a scored second pass, with a second-model review band for the middle.
 
 ## Normalise the Arabic
 - Remove diacritics and tatweel; fold alef forms (أ إ آ to ا); ya and
@@ -36,7 +36,8 @@ keep a lookup.
 
 ## Scoring bands
 - Score 0.92 or above and one stable key agreeing: auto-merge.
-- 0.75 to 0.92: review queue, sample 50 weekly.
+- 0.75 to 0.92: a second model reads the pair; still unsure, keep
+  apart.
 - Below 0.75: keep apart.
 
 ## Traps

@@ -36,19 +36,19 @@ sign-in animation. TikTok and Instagram, paid.
   Dr Reem through the creative director before release.
 
 ## 4. Platform rows
-- TikTok ad: smart-made or significantly edited ad media must be
+- TikTok ad: AI-generated or significantly edited ad media must be
   labelled with the AIGC label or the advertiser's own disclaimer,
   caption, watermark or sticker; unlabelled risks rejection or
   restriction (see `ai-generated-content` in
   [compliance](../../compliance/SKILL.md)). Action: spoken-line
   disclosure is not enough; put the on-screen line and use the
   toggle. Set by the PPC specialist at set-up.
-- Instagram Reels ad: Meta's ad help page covers labels on smart-made ad
+- Instagram Reels ad: Meta's ad help page covers labels on AI-made ad
   images and not audio [S22]. Action: the on-screen line; the PPC
   specialist checks the Ads Manager screen for a setting.
 
 ## 5. Visible label
-Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "smart-made
+Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "AI-generated
 voice". Two lines, lower third, 9:16 safe area, 0.0 to 20.0 s (the
 voice runs the whole piece), 3.2 per cent of the short side, white on
 a teal bar, 4.5:1 or better [S1].

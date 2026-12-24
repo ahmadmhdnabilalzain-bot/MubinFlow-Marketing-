@@ -35,7 +35,9 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 1. Shot list with camera type (first person, over the shoulder, kill
    cam), length and action beat per shot. Done when the total length
    fits and each shot has one beat.
-2. Previz in EEVEE with a box level and a camera on a curve. Done when
+2. Previz in EEVEE with a box level and a camera on a curve (the
+   final level and props are supplied, scanned or generated models,
+   `LEDGER.md` 5bd). Done when
    the route shows no clipping and the FOV is set in degrees and mm
    ([shooter-style-action.md](shooter-style-action.md)).
 3. Build the packages: flash (3 frames), tracer, sparks, impact.
@@ -68,7 +70,7 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 18 \
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -crf 18 \
   -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 Add a short audio hit on every flash frame: cut the sound on the

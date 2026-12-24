@@ -10,18 +10,19 @@ address, time read, role that read it, SHA-256 of the page text, expiry
 (date + 30 days) ([keep the card honest](
 ../playbooks/refresh-rate-card.md)).
 Owner rules: best model for the kind of step (4db); platform delivery
-size, never 4K without a written brief (4dc).
+size; films 1080p or 720p only, never 4K (5ay).
 
 ## Claude (Anthropic API)
 - Claude Sonnet 5.6, per million tokens: input USD 2, output USD 10,
-  2026-12-21 [S1]. The model `org/runtime.json` gives every agent
-  except the Managing Director and the three that write generation
-  prompts (LEDGER 4hg).
+  2026-12-21 [S1]. The model `org/runtime.json` gives every agent it
+  does not put on Opus (LEDGER 4hg).
 - Claude Opus 5.6: input USD 4, output USD 20, 2026-12-21 [S1]. The
-  model of Managing Director, Generation Specialist, Sound
-  Designer, Graphic Designer.
+  model of Managing Director, Account Manager, Client Onboarding,
+  Creative Director, Generation Specialist, Sound Designer and
+  Graphic Designer (4hg, 4lf, 4na).
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
-  superseded: no agent runs it after LEDGER 4hg, never priced.
+  superseded: no agent runs it after LEDGER 4hg; kept only as the
+  worst-case ceiling shown in [service costs](service-costs.md).
 - 2026-12-14, reference, not used [S1]: Haiku 5.5 0.10 / 0.50 up to
   100,000 prompt tokens, 0.50 / 2.50 above. Fable cache writes 10 (5
   minutes) and 16 (1 hour), cache hit 0.20 (0.025 x); batch 50% off;
@@ -38,11 +39,12 @@ Sheets cost each kind on the dearer of the allowed models.
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
 - Nano Banana 3, 4K: USD 0.133 an image on fal (35.294 a million
   image tokens, 2026-12-18), the only route (4pc). Google's list is
-  0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
+  0.113 [S35494], still in the figures of [service
+  costs](service-costs.md); 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
-- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). 4K is never
-  priced without the client's brief. Failed and moderated requests
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). A 4K film is
+  never priced. Failed and moderated requests
   are not charged. Seconds billed are seconds generated: takes and
   the first-pass allowance are counted before the rate is applied
   ([coverage](coverage-and-film-seconds.md)).
@@ -81,9 +83,11 @@ Sheets cost each kind on the dearer of the allowed models.
 - DataForSEO Google SERP from USD 0.0006 a SERP, AI Mode included;
   the AI Overview add-on not read `[unverified]` [S35497].
 - Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
-- Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
+- Resend (unused: order mail goes through the owner's Microsoft
+  mailbox) Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
   10,000 outbound messages a month included, then USD 1 per 10,000
-  [S23]; WhatsApp UAE per message, 1 Oct 2026: marketing 0.0576,
+  [S23]; WhatsApp UAE per message in USD list rates,
+  1 Oct 2026: marketing 0.0576,
   utility 0.0157, authentication 0.0157, service 0.0157 [S35499]:
   reference only, WhatsApp marketing is not offered (LEDGER 4ho).
 - Cloudflare Pro USD 20 a month annual, 25 monthly, 2026-12-14 [S35500].
@@ -144,6 +148,7 @@ Sheets cost each kind on the dearer of the allowed models.
   100 figure beside it, once. Re-read at each refresh.
 
 ## WhatsApp messages (Meta, UAE numbers)
+Reference only: we send no WhatsApp campaign for anyone (4uf).
 - Per delivered message in AED, UAE (+971) row, read 2026-12-14 from
   Meta's own pricing page and its dirham workbook, effective 1 October 2026
   [S16900][S16901]: marketing 0.2115; utility 0.0576; authentication

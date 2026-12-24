@@ -51,7 +51,7 @@ self-disclosure on the organic row.
   shown at set-up, set by the PPC specialist. Meta's ad help page
   says it labels ad images made or significantly edited with
   generative AI as "AI info" [S22]; it speaks of images, so for a film
-  ad keep both the visible label and the person's check at set-up.
+  ad keep both the visible label and the check at set-up.
 - Earlier piece F1 (real footage only, class none) is not affected.
 
 ## 5. Visible label

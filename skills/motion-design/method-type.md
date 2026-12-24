@@ -98,7 +98,7 @@ For a line of `n` words, spoken or silent:
 - **Measure with the loaded font.** A fit-to-box measure made before
   the font loads gives widths that change once it does, so the line
   re-wraps mid-move
-  ([in-code.md](in-code.md), [tool-remotion.md](tool-remotion.md)).
+  ([in-code.md](in-code.md)).
 - **Fixed box, transform scale.** Animate scale on a fixed box, not
   font size: font size changes the line's width and wraps its
   neighbours.

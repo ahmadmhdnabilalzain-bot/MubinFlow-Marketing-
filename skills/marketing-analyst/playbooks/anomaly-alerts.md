@@ -15,9 +15,13 @@ Daily clean table, `measurement-plan` KPI map, spend caps from
 2. **Set the rule per metric** using control limits on the same weekday
    over 8 weeks ([signal vs noise](../frameworks/signal-vs-noise.md)).
    Done when each rule states window, limit, and minimum volume.
-3. **Add hard rules.** Spend above 120% of daily plan; zero outcomes
-   for 24 hours when 20 or more are normal; tracking event at zero for
-   6 hours; sudden spend with zero impressions rank. `[judgment]`.
+3. **Add hard rules.** Spend above what the platform's own design
+   allows (a Meta day over 175% of the daily budget or a week over 7
+   times it; a Google day over 2 times or a month over 30.4 times) is
+   an incident; a lower mid-day pace line is a look, not a pause.
+   Also, `[judgment]`: zero outcomes for 24 hours when 20 or more are
+   normal; tracking event at zero for 6 hours; sudden spend with zero
+   impressions.
 4. **Triage an alert.** Order: data fault (is the pull complete,
    lagged?), tracking fault (tag broke?), platform fault (disapproval,
    billing, outage), real change. Done when the class is named.
@@ -185,7 +189,8 @@ lowering the threshold.
 - Alerting on cost per outcome with a handful of outcomes.
 - A rule that ignores weekday and holiday shape.
 - Alert fatigue: a team that mutes the channel after ten false alarms.
-- Treating a restated history as a new fault ([Bayan example]).
+- Treating a restated history as a new fault ([Bayan
+  Clinic](../examples/setting-change-bayan.md)).
 - Raising an alert from a lagged day.
 
 ## Choosing

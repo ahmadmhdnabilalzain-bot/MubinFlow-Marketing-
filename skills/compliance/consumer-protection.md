@@ -182,9 +182,9 @@ Decision rules:
 - Law Art 26: consumer-facing data, advertisements and contracts must
   be in Arabic; other languages may be added. [S11]
 - Read this literally. An English-only consumer ad is exposed.
-  The pack assumes bilingual output for consumer ads. How a regulator
-  treats a single-language social post is not stated in the
-  text I read. Ask the client if they want English-only.
+  Our ads are English unless the brief asks Arabic (4yz): tell the
+  client in writing that Art 26 asks for Arabic and ask whether to add
+  it. Single-language social posts are not covered in the text read.
   [S11][judgment]
 - Penalty reach: Art 26 and Art 8 cl 4 breaches are in the law's
   AED 3,000 to 200,000 band. The annex fine for each is AED 100,000. [S11][S12]
@@ -262,7 +262,7 @@ or your money back."
    permit reference and dates; with none, nothing goes live. [S12]
 2. "Was" price: Omar confirms AED 138 was charged for the preceding
    30 days. Keep the proof. [judgment]
-3. Arabic: the paid-social creative needs the Arabic line. [S11]
+3. Arabic: tell Layla Art 26 asks Arabic; add the line if asked. [S11]
 4. "Free delivery": add the minimum basket if any, in the same view.
 5. "Fresh or money back": a warranty; state window and claim route
    (Reg Art 12). Put the roast-date promise in the terms. [S12]
@@ -281,14 +281,14 @@ Result: ad held until the permit number is in hand.
 - Health, food-grade, cosmetic or financial result claims.
 - Price rises on basic goods; price below cost claims.
 - The client is in a free zone and the audience is consumers.
-- The client wants Arabic left out of consumer material.
+- The client has not answered on Arabic in consumer material.
 - A regulator letter or complaint has arrived.
 
 ## Choosing
 
 Pick the strictness by the sale route, not the headline [judgment].
-- Platform or app sale: all-in price, period, conditions, Arabic
-  line, proofs on file; the operator may share the duty (1a).
+- Platform or app sale: all-in price, period, conditions, Arabic line
+  or written answer, proofs on file; the operator may share the duty (1a).
 - Own premises: price on item, permit reference for discounts (Art 31);
   lighter wording only here.
 - "Was/now": 30 days of real "was" price on file, else none [S12].

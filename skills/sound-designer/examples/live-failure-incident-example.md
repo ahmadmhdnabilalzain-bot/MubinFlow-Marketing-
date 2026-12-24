@@ -41,8 +41,9 @@ afresh.
   (agent); question to the rights holder (client).
 - Thu 11:00 spec question to the station in writing (agent, client
   sends).
-- Thu 12:00 clearance request for a new track (agent); a generated
-  candidate within the plan's terms if the answer is slow.
+- Thu 12:00 clearance request for a new track (agent); a licensed
+  library candidate if the answer is slow (generated music does not go
+  on television).
 - Thu 14:00 voice test: source is a library voice; a resemblance
   cannot be ruled out; a second voice chosen (agent, shortlist).
 - Thu 18:00 remix once; Thu 20:00 three fits measured on the export.

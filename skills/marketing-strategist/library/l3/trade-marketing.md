@@ -1,5 +1,7 @@
 # Trade, retail and shopper marketing
 
+Advice only: not a service we sell.
+
 Use when a client sells through shops, distributors or marketplaces
 and wants shelf, listing or in-store results. Not for a brand that
 sells only on its own site (read the ecommerce pack).

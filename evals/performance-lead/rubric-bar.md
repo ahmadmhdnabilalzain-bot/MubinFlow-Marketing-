@@ -110,9 +110,9 @@ using only the pack scores no 0 and a mean of at least 2.5.
   not counted, no negatives with 12 per cent job-seeker clicks,
   no stop-loss); one principle each; one specific thing done well;
   what a passing version holds; second return goes to the Managing
-  Director with the pattern; the monthly sheet for the coach holds
-  counts by code and a topic; says coaching is the agency lead's job,
-  not an automated check.
+  Director with the pattern; the monthly sheet for the Managing
+  Director holds counts by code and a topic; says no person coaches
+  the agents, so the fix is to the brief, checklist or pack.
 
 ## Scenario 20: contract summary
 

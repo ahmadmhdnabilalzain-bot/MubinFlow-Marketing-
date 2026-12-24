@@ -28,8 +28,8 @@ older Grease Pencil API in
   memory heavy.
 - An outline on a bendy character: fits inverted hull; does not fit Line Art,
   because thin parts flicker.
-- Stylised body animation on a budget: fits a cheap EEVEE look; does not
-  fit held drawings, because a repeated frame is refused at delivery.
+- Stylised body animation: fits ones at 30 fps or more; does not fit twos
+  (5ai).
 
 In the job note say why the chosen method fits this brief and why
 the near alternatives do not (LEDGER 4gx). Where none fits, say so.
@@ -51,9 +51,9 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 - **Inverted hull.** Decision rule: pick it for a bendy character. Starting
   point: Solidify with Flip Normals on [S755]. Depart when: thin parts and
   sharp corners. Trap: Flip Normals off puts the shell inside [S755].
-- **Frame rate.** Decision rule: every frame a new pose. Starting point:
-  30 for animation, 24 for a cinematic film. Depart when: never. Trap:
-  doubling frames to save render money.
+
+No twos, for any method: drawn and toon characters move at 30 to 60 new
+frames a second (5ai); never hold a pose for two frames to halve the render.
 
 ## Choose the technique
 
@@ -164,25 +164,22 @@ study-only.
 5. Eyes: large, with a flat highlight shape that does not move with
    the light; a separate eye object.
 6. Hair as thick, stylised clumps with a ramp, not strands.
-7. Animate every frame: a held drawing is a repeated frame.
+7. Animate every frame; no twos (5ai).
 
-## Every frame a new pose
+## Every frame, at 30 to 60
 
-Render every frame of a toon shot: 30 a second or more for
-animation, 24 for a cinematic film. Never render every second frame
-and let FFmpeg double it; the delivery check refuses repeated frames.
-Save render cost with EEVEE, a smaller test render and short shots.
+Render every frame; 30 to 60 new frames a second for drawn and toon
+characters, 24 only for cinematic film (5ai). No halved-render "twos".
 
 ## Cost on the rented GPU
 
 EEVEE with Shader to RGB is the cheapest route here: an example of 3
 seconds a frame, as in
 [render-engines-and-cost.md](../../render-engines-and-cost.md), gives a
-30-second 24 fps film (720 frames) of 2,160 seconds, 0.6 hours, about
-USD 0.65 on an L40S at USD 1.09 an hour, about AED 2.4. Line Art with
-many modifiers and Freestyle at 4K can add
-minutes a frame [judgment]. Time three frames; the numbers are
-examples.
+30-second 30 fps film (900 frames) of 2,700 seconds, 0.75 hours, about
+USD 0.82 on an L40S at USD 1.09 an hour, about AED 3. [judgment] Line Art with
+many modifiers and Freestyle at 4K can add minutes a frame [judgment]. Time
+three frames; the numbers are examples.
 
 ## FFmpeg finish
 
@@ -206,5 +203,5 @@ examples.
 ## Quality gate
 
 Hero frame in the final engine; ramp steps counted; outline on a
-dark and a light background; every frame a new pose;
+dark and a light background; every frame rendered;
 three timed frames; any open toon add-on listed with its licence.

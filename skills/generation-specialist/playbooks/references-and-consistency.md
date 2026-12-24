@@ -78,7 +78,8 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Chain from the last frame: two or three shots, then reset from a
   fresh approved still.
 - First and last frame fixed: where the end state is known.
-- Trained identity: a recurring mascot or person (see [mascot across
+- Accepted reference views on every shot: a recurring mascot or person;
+  no listed model trains an identity (see [mascot across
   clips](mascot-held-across-clips.md)).
 Near alternative: a longer prompt; it repairs the tail only and is not
 a consistency method.
@@ -139,8 +140,8 @@ fewest that cover the shot.
 
 ### Canonical references and accepted continuity
 
-Two kinds, never mixed up: canonical references (the sheet, the identity
-id, the client's picture) hold what never changes; the accepted last
+Two kinds, never mixed up: canonical references (the sheet, the reference
+views, the client's picture) hold what never changes; the accepted last
 frame of the previous shot holds only where the next shot opens (pose,
 light, position). A chained shot is written from what the accepted shot
 really ended on, not from what the plan expected; record the observed

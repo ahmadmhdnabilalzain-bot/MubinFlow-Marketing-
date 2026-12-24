@@ -54,8 +54,8 @@ File: frameworks/whatsapp-message-count-design.md
 ### D31b-Q7 (expert)
 How is classification quality checked?
 
-Expected: A second person classes 30 sampled items blind monthly; over one
-disagreement in ten means a definition is rewritten.
+Expected: A second independent agent pass classes 30 sampled items blind
+monthly; over one disagreement in ten means a definition is rewritten.
 
 File: frameworks/intent-classes.md
 

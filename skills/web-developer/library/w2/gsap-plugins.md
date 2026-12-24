@@ -9,8 +9,8 @@ method.
 
 Decision rule: each plugin earns its place only for the one job it
 does best, and each job has an open twin (CSS or Motion). Under LEDGER
-4dx the twin is the default; the GSAP version is how you read a
-reference site and how you work on a client site that holds GSAP.
+4dx we build only the twin; the GSAP version is how you read a
+reference site, and is never copied into a build.
 All plugins named here are inside the one free npm package. [S600]
 
 Verified: 2026-12-13. Each snippet was run in Chromium 158 with
@@ -224,8 +224,8 @@ bars. [S656] Verdict: do not use; native scroll stays
 
 ## Fits and does not fit
 
-Fits: Reading a reference site; one job per plugin on a client site that holds
-  GSAP (a drawn line, a flick-and-glide card, scroll intent).
+Fits: reading a reference site (a drawn line, a flick-and-glide card,
+  scroll intent).
 Does not fit: A job CSS does (dash offset, offset-path); a page whose plugin
   weight (up to 15 KB) buys one small effect; ScrollSmoother anywhere.
 Fallback when it does not fit: the CSS twin. Name why this choice fits the

@@ -16,6 +16,13 @@ import { type Image, type Layer, decodePng, encodePng, render }
 import { BLACK, WHITE, groundHex, hexOf } from "./svg";
 import type { Identity, LockupName } from "./types";
 
+/** Why the kit writes none of these scenes (5ad, 4sf, 4tn). */
+export const MOCKUP_REFUSED = {
+  reason: "these scenes are objects drawn in code, which no client gets",
+  next: "ask the picture seat for the mark on a real photograph of " +
+    "each object, or print it on a supplied 3D model",
+};
+
 /** Scenes a kit may carry: the job's image cap for mock-ups. */
 export const MOCKUP_CAP = 4;
 export const MOCKUP_W = 1600, MOCKUP_H = 1000;

@@ -29,11 +29,13 @@ what is Firm, then what is Plausible and testable.
 
 ## Days 46 to 75: off-site
 
-1. Pitch three to five sources from the audit's cited-domain list
-   ([third-party](../third-party-citations.md)).
+1. Draft pitches to three to five sources from the audit's
+   cited-domain list ([third-party](../third-party-citations.md)); the
+   client approves and sends each one.
 2. Launch one original data piece (survey, price index, case count).
-3. Ask satisfied customers for genuine reviews on the platforms buyers
-   use; no incentives that break platform rules.
+3. The client asks its own customers for genuine reviews on the
+   platforms buyers use (we contact no one and send nothing); no
+   incentives that break platform rules.
 
 ## Days 76 to 90: measure and decide
 

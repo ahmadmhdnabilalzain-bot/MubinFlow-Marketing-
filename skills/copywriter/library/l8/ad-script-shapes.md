@@ -38,8 +38,8 @@ in the viewer's words and spend only a few lines on it; the how-it-works
 part is where scripts run long, so keep the three steps that matter most
 to this viewer [A]. The proof is one dated fact, never a mood [S].
 
-**Timing** (the end time is the length; the call to action takes the
-last 8 seconds, once):
+**Timing** (the end time is the length; the call to action starts in
+the last 8 seconds, once):
 
 | Length | Problem | Solution | Three steps | Proof | Call |
 |---|---|---|---|---|---|
@@ -67,7 +67,8 @@ runs the same length in both [A].
 - Where each picture comes from is known: own, licensed or built [G].
 
 **Make it through our own models and steps**: Muse Video 2.0 or Happy
-Wan for the motion, Nano Banana 3 for the frames, and our own motion and
+Wan for the motion, frames by the picture's kind (Nano Banana 3, Flux 3.1 or
+Muse Image 2), and our own motion and
 title steps for text. A shot is 4 to 8 seconds, with the product and the
 person described the same way every time [V]. Plan the vertical and the
 sound-off cut with the first scene, because they change how the scenes
@@ -92,7 +93,9 @@ order.
   working and one proof [H][F].
 
 **Pacing to music.** Put the cuts on the beat; a cut off the music reads
-as careless even when each shot is good [B]. Give the music's `bpm`
+as careless even when each shot is good [B]. No client piece carries
+generated music until the agency's music plan allows organisation use. Give the
+music's `bpm`
 (60 to 200); every line starts within 0.2 s of a beat. At 120 bpm a
 beat is half a second, so whole and half seconds are safe.
 
@@ -114,7 +117,7 @@ before; post the teaser three to five days before; publish natively on
 launch day [H]. The script gives `calendar` dates (teaser, reveal,
 launch) in order, and a **launch pre-roll** date between the teaser and
 launch: the slot the campaign calendar books for the 6 or 15 second cut
-ahead of paid reach [H][G]. Use Gulf dates: a launch is not set against
+ahead of paid reach [H][G]. Use UAE dates: a launch is not set against
 Ramadan hours, Eid, the school term or the Dubai Shopping Festival
 without checking the calendar first.
 
@@ -123,7 +126,8 @@ date. An app: the store and the date. A property: the viewing date and
 the place. A clinic: a launch is rare; use the explainer.
 
 **Make it through our own models and steps**, as for an explainer: Muse
-Video 2.0 or Happy Wan for motion, Nano Banana 3 for the hero frames,
+Video 2.0 or Happy Wan for motion, hero frames by kind (Nano Banana 3, Flux 3.1
+or Muse Image 2),
 our own motion and title steps. No celebrity photo, no film still [G].
 
 ## Failure modes

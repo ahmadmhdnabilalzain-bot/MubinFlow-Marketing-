@@ -144,7 +144,7 @@ delivery files are in the `video-editing` pack.
   with a storage plan (a minute can run to gigabytes [S40]).
   [judgment]
 - The agent writes the format into the shot list as `Format: ProRes
-  422 HQ, 4K, 25 fps` only for a known model; otherwise "highest
+  422 HQ, 4K, 30 fps` only for a known model; otherwise "highest
   quality the phone offers, 10-bit if available". Card or storage size
   and a transfer plan are on the call sheet
   ([preproduction.md](preproduction.md)).

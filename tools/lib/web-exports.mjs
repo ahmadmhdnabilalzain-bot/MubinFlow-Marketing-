@@ -5,6 +5,7 @@
 // reads it into a format, a width and a frame rate. What the choice
 // costs (time, weight) is said in the intake question itself (4me).
 import { CLASSES } from './frame-rate.mjs';
+import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { overNote } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,10 +14,10 @@ import path from 'node:path';
 export const PAGE_CLIP = { format: 'mp4', width: 640,
   fps: CLASSES.animation.deliver };
 
-/** The widest export a client can choose. 4K stays built (3840 below)
- * but is not offered at the launch (4wf); raising this one constant to
- * 3840 turns it on again. */
-export const CLIENT_MAX_WIDTH = 1920;
+/** The widest export a client can choose. Films are 1080p or 720p
+ * only (5ay). The 4K entry below (3840) stays in the code, off. */
+export const CLIENT_MAX_WIDTH = FILM_SIZES.maxLongSide;
+const HD_WIDTH = 1280;
 const NO_4K = '4K is not offered yet; made at 1920';
 
 /** Widths the client's words name, in the order they are tried. */
@@ -36,7 +37,7 @@ export function parseExports(text) {
   const size = SIZES.find(([re]) => re.test(t));
   const px = /\b(\d{3,4})\s*(?:px|wide)\b/i.exec(t);
   const asked = size ? size[1] : px ? Number(px[1]) : 1920;
-  const width = Math.min(asked, CLIENT_MAX_WIDTH);
+  const width = asked <= HD_WIDTH ? HD_WIDTH : CLIENT_MAX_WIDTH;
   const rate = /\b(\d{2,3})\s*(?:fps|f\/s|frames|hz)/i.exec(t);
   const { min, max, deliver } = CLASSES.animation;
   const want = rate ? Number(rate[1]) : deliver;

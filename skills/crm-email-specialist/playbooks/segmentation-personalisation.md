@@ -1,5 +1,7 @@
 # Playbook: segmentation and personalisation
 
+**Advice only: not a service we sell.**
+
 Trigger: before a flow or campaign needs a different message for
 different people; or when one blast gives flat results.
 
@@ -39,9 +41,10 @@ consent data, `measurement-plan` events.
      adjectives (feminine "اطلبي", masculine "اطلب"); where the field is
      empty, use the plural or neutral form the style sheet allows,
      never masculine by default.
-   - Counted nouns: build the number rule into the token: 0 "صفر
-     نقاط", 1 "نقطة واحدة", 2 "نقطتان", 3 to 10 plural, 11 and above
-     singular. A test row exists for 0, 1, 2, 3, 11.
+   - Counted nouns: build all six Arabic forms into the token
+     ([merge fields](../library/e3/arabic-merge-fields.md)): 0 "لا نقاط",
+     1 "نقطة واحدة", 2 "نقطتان", 3 to 10 and 103 to 110 plural, 11 to
+     99 and 100 to 102 singular. Test rows: 0, 1, 2, 3, 11, 100, 103, 111.
    - Every token has a fallback (see step 6) and passes the empty test.
 8. Document each segment on the map: rule, size, refresh, owner.
 9. Run five acceptance tests on every proposed segment: measurable
@@ -73,9 +76,9 @@ consent data, `measurement-plan` events.
 
 - Segment under 1,000 for email tests: treat results as directional;
   see [testing](../frameworks/testing-small-lists.md).
-- Language: use stated preference, then browser or form language, then
-  name and phone-prefix guesses as last resort, never as the only
-  signal. Send bilingual only when the language is unknown.
+- Language: a stored choice; never from a name, a country code or a
+  guess. Unknown: the sign-up page's language, then the last reply,
+  then a one-tap link ([lifecycle map](lifecycle-map.md)).
 - Sensitive attributes (health, religion, finances): do not segment on
   inferred sensitive data; use only what the contact stated for this
   purpose. See [privacy duties](../frameworks/privacy-duties.md).

@@ -208,9 +208,9 @@ read client assurance.
 - [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Manar service levels](examples/service-levels-manar.md): read for a
-  tiered sheet with its remedy priced.
+  tiered sheet with its remedy stated.
 - [Wrong broadcast](examples/incident-wrong-post-sahaab.md): read for the first
-  30 minutes.
+  30 minutes (advice only: we send none).
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
 - [Najma capacity](examples/capacity-bias-abu-dhabi.md): read for the
@@ -235,7 +235,7 @@ read client assurance.
 - [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
   read to sign the web developer's assessment.
 - [Review: agency-recommendation](checklists/review-recommendation.md): read
-  to give the operations consult on the quote.
+  to give the operations consult on it.
 - [Access review](checklists/access-review.md): read monthly.
 - [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.

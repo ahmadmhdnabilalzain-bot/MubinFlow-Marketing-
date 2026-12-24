@@ -35,7 +35,8 @@ platform and length; budget in AED; compliance and safety notes
    are fixed.
 2. Previz with proxies: boxes and a plane in the rigid body world,
    EEVEE, 10 frames of smoke. Done when timing reads.
-3. Fracture the hero model ([destruction.md](destruction.md)): piece count
+3. Fracture the hero model (supplied, scanned or generated, 5bd;
+   [destruction.md](destruction.md)): piece count
    30 to 80; apply scale; mass from density; glue as breakable
    constraints. Done when frame 1 is still and stable.
 4. Gas: a 10-frame bake test in the full Blender binary
@@ -61,12 +62,12 @@ platform and length; budget in AED; compliance and safety notes
 - Engine: Cycles for the volumes in hero shots; EEVEE for debris and
   distant smoke.
 - Sound: a blast reaches the viewer after the picture (delay
-  about 7 frames per 100 m at 24 fps).
+  about 9 frames per 100 m at 30 fps).
 
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 17 \
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -crf 17 \
   -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 Use 16-bit PNG frames for the MP4: Blender applies the scene's view
@@ -126,7 +127,7 @@ a controlled dust cloud, then a tidy site and the logo.
   10 cm cells: that is 200 divisions, slower than the cost below.
 - Cost (example numbers): rigid body bake 3 s; dust bake 6.7 s a frame
   at 128 divisions, 150 frames = 17 min; Cycles 18 s a frame, 360
-  frames = 1.8 h; total about 2.1 h, USD 2.3, plus 20% = USD 2.8, about
+  frames = 1.8 h; total about 2.1 h, USD 2.3, plus 20% = USD 2.7, about
   AED 10. [judgment]
 - Why this fits: the strike must land on a beat, so pre-fracture with
   glue and an animated striker fits; a free collapse could not be timed,

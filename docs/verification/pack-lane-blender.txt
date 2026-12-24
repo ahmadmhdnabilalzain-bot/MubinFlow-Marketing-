@@ -1,0 +1,129 @@
+# Pack lane blender: files read and mended
+
+Every file of skills/blender and skills/gemini was read whole.
+
+- skills/blender/SKILL.md | whole | mended
+- skills/blender/arabic-and-uae.md | whole | mended
+- skills/blender/b4-abstract-loops.md | whole | mended
+- skills/blender/b4-daily-production-line.md | whole | mended
+- skills/blender/b4-generated-hybrid.md | whole | no change
+- skills/blender/b4-index.md | whole | no change
+- skills/blender/b4-liquids-and-sims.md | whole | no change
+- skills/blender/b4-logo-and-type-3d.md | whole | no change
+- skills/blender/b4-playbook-liquid.md | whole | no change
+- skills/blender/b4-playbook-logo.md | whole | mended
+- skills/blender/b4-playbook-loop.md | whole | no change
+- skills/blender/b4-playbook-product.md | whole | mended
+- skills/blender/b4-product-films.md | whole | no change
+- skills/blender/city-buildings-procedural.md | whole | mended
+- skills/blender/city-flythrough-camera.md | whole | no change
+- skills/blender/city-materials-at-scale.md | whole | no change
+- skills/blender/city-render-cost.md | whole | mended
+- skills/blender/city-scatter-and-instancing.md | whole | no change
+- skills/blender/city-sky-light-atmosphere.md | whole | no change
+- skills/blender/city-streets-blocks-terrain.md | whole | no change
+- skills/blender/city-traffic-and-crowds.md | whole | no change
+- skills/blender/colour-ocio-aces.md | whole | mended
+- skills/blender/compositor-keying-masks.md | whole | no change
+- skills/blender/compositor-nodes-alpha-math-filters.md | whole | no change
+- skills/blender/compositor-nodes-color.md | whole | no change
+- skills/blender/compositor-nodes-io.md | whole | no change
+- skills/blender/compositor-nodes-matte-transform.md | whole | no change
+- skills/blender/cycles-settings-measured.md | whole | no change
+- skills/blender/cycles-settings.md | whole | no change
+- skills/blender/delivery-and-export.md | whole | mended
+- skills/blender/eevee-and-layer-settings.md | whole | no change
+- skills/blender/effect-and-modifier-reference.md | whole | no change
+- skills/blender/encoding-and-colour-settings.md | whole | no change
+- skills/blender/engine-support.md | whole | no change
+- skills/blender/headless-troubleshooting.md | whole | no change
+- skills/blender/judging-a-finish.md | whole | mended
+- skills/blender/lens-and-finish-effects.md | whole | no change
+- skills/blender/library/characters/character-grease-pencil-2d.md | whole | mended
+- skills/blender/library/characters/character-hair-cloth-crowds.md | whole | mended
+- skills/blender/library/characters/character-lipsync.md | whole | mended
+- skills/blender/library/characters/character-looks-photoreal.md | whole | no change
+- skills/blender/library/characters/character-looks-toon-npr.md | whole | mended
+- skills/blender/library/characters/character-mocap-retarget.md | whole | no change
+- skills/blender/library/characters/character-modelling-retopo.md | whole | mended
+- skills/blender/library/characters/character-rigging-skinning.md | whole | no change
+- skills/blender/library/characters/index.md | whole | mended
+- skills/blender/library/characters/playbook-char-2d-mixed.md | whole | mended
+- skills/blender/library/characters/playbook-char-crowd-mocap.md | whole | mended
+- skills/blender/library/characters/playbook-char-lipsync-talker.md | whole | mended
+- skills/blender/library/characters/playbook-char-mascot-3d.md | whole | mended
+- skills/blender/library/characters/playbook-char-toon-anime.md | whole | mended
+- skills/blender/library/characters/repos-b3.md | whole | no change
+- skills/blender/library/vehicles-action/destruction.md | whole | no change
+- skills/blender/library/vehicles-action/fire-smoke-explosions.md | whole | no change
+- skills/blender/library/vehicles-action/index.md | whole | no change
+- skills/blender/library/vehicles-action/playbook-car-film.md | whole | mended
+- skills/blender/library/vehicles-action/playbook-destruction-explosion.md | whole | mended
+- skills/blender/library/vehicles-action/playbook-shooter-style.md | whole | mended
+- skills/blender/library/vehicles-action/repos-vehicles-action.md | whole | no change
+- skills/blender/library/vehicles-action/shooter-style-action.md | whole | no change
+- skills/blender/library/vehicles-action/sim-caches-and-cost.md | whole | no change
+- skills/blender/library/vehicles-action/speed-cues-and-camera.md | whole | no change
+- skills/blender/library/vehicles-action/vehicle-materials-lighting.md | whole | no change
+- skills/blender/library/vehicles-action/vehicle-modelling-rigs.md | whole | mended
+- skills/blender/library/vehicles-action/vehicle-motion-paths.md | whole | no change
+- skills/blender/playbook-3d-routes.md | whole | mended
+- skills/blender/playbook-city-and-environment.md | whole | mended
+- skills/blender/playbook-creator.md | whole | mended
+- skills/blender/playbook-generated.md | whole | mended
+- skills/blender/playbook-live-action.md | whole | no change
+- skills/blender/playbook-motion-led.md | whole | mended
+- skills/blender/playbook-product.md | whole | no change
+- skills/blender/python-headless.md | whole | no change
+- skills/blender/python-recipes.md | whole | no change
+- skills/blender/render-engines-and-cost.md | whole | mended
+- skills/blender/render-output-settings.md | whole | mended
+- skills/blender/repos-and-add-ons.md | whole | no change
+- skills/blender/repos-b4.md | whole | no change
+- skills/blender/scripts/alignment-cues.mjs | whole | no change
+- skills/blender/scripts/alignment-cues.test.mjs | whole | no change
+- skills/blender/scripts/b2-proofs.py | whole | no change
+- skills/blender/scripts/build-tower-block.py | whole | no change
+- skills/blender/scripts/build-tower-block.test.mjs | whole | no change
+- skills/blender/scripts/prove-city-methods.py | whole | no change
+- skills/blender/scripts/turntable-loop.mjs | whole | no change
+- skills/blender/scripts/turntable-loop.test.mjs | whole | no change
+- skills/blender/scripts/vehicle-path-rig.py | whole | no change
+- skills/blender/scripts/vehicle-path-rig.test.mjs | whole | no change
+- skills/blender/scripts/viseme-keys.mjs | whole | no change
+- skills/blender/scripts/viseme-keys.test.mjs | whole | no change
+- skills/blender/sound-in-blender.md | whole | mended
+- skills/blender/sources.md | whole | no change
+- skills/blender/strip-reference.md | whole | no change
+- skills/blender/three-d-animation-rigging.md | whole | mended
+- skills/blender/three-d-arabic-text.md | whole | no change
+- skills/blender/three-d-compositor-handoffs.md | whole | no change
+- skills/blender/three-d-geometry-nodes.md | whole | no change
+- skills/blender/three-d-grease-pencil.md | whole | no change
+- skills/blender/three-d-lighting-camera-choosing.md | whole | no change
+- skills/blender/three-d-lighting-camera.md | whole | no change
+- skills/blender/three-d-marketing.md | whole | no change
+- skills/blender/three-d-materials.md | whole | no change
+- skills/blender/three-d-modelling.md | whole | mended
+- skills/blender/three-d-simulations.md | whole | no change
+- skills/blender/tracking-and-stabilisation.md | whole | no change
+- skills/blender/vse-cutting.md | whole | no change
+- skills/blender/vse-proxies-sync-framerates.md | whole | mended
+- skills/blender/vse-versus-resolve-premiere.md | whole | no change
+- skills/blender/website-product-hero-scene.md | whole | mended
+- skills/gemini/SKILL.md | whole | mended
+- skills/gemini/boundaries.md | whole | mended
+- skills/gemini/errors-and-recovery.md | whole | no change
+- skills/gemini/figures-in-code.md | whole | no change
+- skills/gemini/files-api.md | whole | mended
+- skills/gemini/interactions-api.md | whole | no change
+- skills/gemini/long-media.md | whole | no change
+- skills/gemini/note-recipe.md | whole | no change
+- skills/gemini/platform-map.md | whole | mended
+- skills/gemini/reference-notes.md | whole | no change
+- skills/gemini/sources.md | whole | no change
+- skills/gemini/synthid.md | whole | mended
+- skills/gemini/terms-and-rights.md | whole | no change
+- skills/gemini/thinking-and-output.md | whole | mended
+- skills/gemini/viewer-method.md | whole | mended
+- skills/gemini/watch-and-hear.md | whole | no change

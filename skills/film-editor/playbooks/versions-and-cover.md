@@ -62,9 +62,10 @@ ceilings; the titles; the cover candidates.
     name beside delivered name in the hand-over note. Done when the
     script exits zero on the delivered names.
 11. A loop for a screen at another frame rate: choose by cost, in this
-    order, and write the choice. (a) Retime at the source's own rate
-    with frame blending or optical flow, with a judder check on the
-    pan. (b) Cut a shorter seamless loop that needs no conversion.
+    order, and write the choice. (a) Retime to the screen's rate by
+    speed, or with true in-between frames (optical flow, never blended or
+    repeated ones, 5ai), with a judder check on the pan.
+    (b) Cut a shorter seamless loop that needs no conversion.
     (c) A priced regeneration at the screen's rate and resolution.
     Dropping every nth frame is the last choice, never the first. State
     the choice; do not hand it to the Creative Director as an open
@@ -90,14 +91,15 @@ asir_c0004_loop_9x16_en_v2.mp4
 `safe-names.mjs` fails the first (space, reserved character, upper
 case) and proposes `asir_loop_final_mall_screen.mp4`; the table goes in
 the hand-over note. The second passes. The pan in shot 2 is the
-judder risk. Choice (a): converting 24 to 30 by repeating or blending
-frames is refused at delivery, and speeding the clip up to hide it is
-not allowed, so the shot is made again at 30. Shot 3 drifts at its end
-and will not loop: choice (b) fails because the shorter loop drops the
-product. Write the costed regeneration line: 1080 x 1920 at 30 fps,
-unit price AED 1.80 / 0.9 = AED 2.00, ours because the shot failed our
-own check; a client who asks for new content pays it as a new order,
-paid first.
+judder risk. Choice (a): retime 24 to 25 fps by speed, with no blended
+or repeated frames (a 4 per cent change,
+inside the 3 to 8 per cent range of [speed and
+time](../frameworks/speed-and-time.md)) and check the pan frame by
+frame: it passes. Shot 3 drifts at its end and will not loop: choice
+(b) fails because the shorter loop drops the product. Write the costed
+regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9
+= AED 2.00, ours because the shot failed our own check; a client who
+asks for new content pays it as a new order, paid first.
 
 ## Decision points
 

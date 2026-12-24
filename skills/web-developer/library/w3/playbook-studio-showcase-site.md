@@ -2,7 +2,8 @@
 
 Decision rule: build it DOM first so every case is HTML a crawler and a
 screen reader can read; add one canvas or one video layer where the
-idea needs it; keep the whole home page near 3 MB.
+idea needs it; start the home page's budget near 3 MB (no fixed ceiling:
+a rich page writes its own and measures it).
 
 Map: steps 1 to 3 positioning and plan; 4 to 6 build; 7 gate; worked
 example last.
@@ -24,7 +25,8 @@ HTML, the QA report with the gate.
 ## Steps
 
 1. **Write the positioning sentence** and pick the one thing a
-   visitor must do (call, brief, book a meeting). Done when the home
+   visitor must do (call, brief, book a meeting; the agency's own site
+   offers no call or meeting). Done when the home
    page's first screen says both.
 2. **Choose the layer**: none, one video, one canvas, or a world (rule
    in the method). The lightest studio pages in the teardown used no
@@ -43,7 +45,8 @@ HTML, the QA report with the gate.
 
 ## Quality gate
 
-- Home page 3 MB or less in total on desktop; stage 0 500 KB or less.
+- Home page inside its written budget (start at 3 MB on desktop), stage 0
+  500 KB or less.
 - Every case is a crawlable page: heading, text and image alt in the
   server HTML; no shell without a heading.
 - Language set on the root; Arabic alternates declared both ways.

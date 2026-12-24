@@ -11,6 +11,7 @@
   "`active` switches the doors to the cards: false until the",
   "live A/B (tools/door-ab.mjs run --split) passes; then",
   "node tools/door-split.mjs switch.",
+  "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
   "long entry that one card cannot hold."
  ],
@@ -43,7 +44,11 @@
   "4b": "lead",
   "4c": "lead",
   "4d": "lead",
-  "4e": "lead",
+  "4e": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4f": "lead",
   "4h": "lead",
   "4i": [
@@ -51,8 +56,15 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4j": "lead",
-  "4k": "lead",
+  "4j": [
+   "social-content"
+  ],
+  "4k": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4l": "lead",
   "4m": "lead",
   "4n": [
@@ -74,8 +86,13 @@
   "4y": "lead",
   "4z": "lead",
   "4aa": "lead",
-  "4ad": "lead",
-  "4ae": "lead",
+  "4ad": "all",
+  "4ae": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4af": "lead",
   "4ag": "lead",
   "4ah": "lead",
@@ -89,7 +106,7 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4ap": "all",
+  "4ap": "lead",
   "4aq": "lead",
   "4ar": "lead",
   "4as": [
@@ -103,23 +120,31 @@
   "4au": [
    "ugc-photo-video"
   ],
-  "4aw": "lead",
-  "4ax": "all",
+  "4aw": "all",
+  "4ax": [
+   "logo-and-identity",
+   "social-content",
+   "seo-geo",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4ay": "lead",
-  "4az": "lead",
-  "4ba": "lead",
+  "4az": [
+   "social-campaigns"
+  ],
+  "4ba": "all",
   "4bb": "lead",
-  "4bc": "lead",
+  "4bc": "all",
   "4bd": "lead",
   "4be": "lead",
   "4bf": "lead",
   "4bg": "lead",
-  "4bh": "lead",
+  "4bh": "all",
   "4bi": "lead",
   "4bj": "lead",
   "4bk": "lead",
-  "4bl": "lead",
-  "4bm": "all",
+  "4bl": "all",
+  "4bm": "lead",
   "4bn": "all",
   "4bo": "all",
   "4bp": "all",
@@ -149,7 +174,12 @@
   "4cp": [
    "social-content"
   ],
-  "4cq": "lead",
+  "4cq": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4cr": [
    "social-content",
    "ugc-photo-video"
@@ -162,8 +192,19 @@
   "4cx": "all",
   "4cy": "lead",
   "4cz": "lead",
-  "4da": "lead",
-  "4db": "lead",
+  "4da": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4db": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4dc": [
    "social-content",
    "social-campaigns",
@@ -179,7 +220,12 @@
   "4dg": "lead",
   "4dh": "lead",
   "4di": "lead",
-  "4dk": "lead",
+  "4dk": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4dl": "lead",
   "4dm": "lead",
   "4do": "lead",
@@ -189,7 +235,9 @@
   "4ds": "lead",
   "4dt": "lead",
   "4du": "lead",
-  "4dv": "lead",
+  "4dv": [
+   "logo-and-identity"
+  ],
   "4dw": "lead",
   "4dx": [
    "website"
@@ -210,8 +258,12 @@
   "4ej": "lead",
   "4ek": "lead",
   "4el": "lead",
-  "4en": "lead",
-  "4eo": "lead",
+  "4en": [
+   "website"
+  ],
+  "4eo": [
+   "website"
+  ],
   "4ep": [
    "website"
   ],
@@ -221,7 +273,11 @@
   "4eu": "lead",
   "4ev": "lead",
   "4ex": "lead",
-  "4ey": "lead",
+  "4ey": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4ez": "lead",
   "4fa": "lead",
   "4fb": "lead",
@@ -263,24 +319,43 @@
   "4gg": "lead",
   "4gh": "all",
   "4gi": "all",
-  "4gj": "lead",
-  "4gk": "lead",
-  "4gl": "lead",
-  "4gm": "lead",
+  "4gj": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "4gk": "all",
+  "4gl": [
+   "social-campaigns"
+  ],
+  "4gm": "all",
   "4gn": "lead",
   "4go": "lead",
   "4gp": "lead",
-  "4gq": "lead",
+  "4gq": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4gr": [
    "social-campaigns"
   ],
   "4gs": "lead",
   "4gt": "all",
-  "4gu": "lead",
+  "4gu": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4gv": [
    "website"
   ],
-  "4gw": "lead",
+  "4gw": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4gx": [
    "ugc-photo-video"
   ],
@@ -292,19 +367,26 @@
    "social-campaigns"
   ],
   "4hc": "lead",
-  "4he": "lead",
+  "4he": "all",
   "4hf": "lead",
   "4hg": "lead",
   "4hi": [
    "social-content"
   ],
   "4hj": "lead",
-  "4hl": "lead",
+  "4hl": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4hm": "lead",
   "4hn": [
    "social-campaigns"
   ],
-  "4ho": "lead",
+  "4ho": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4hp": [
    "ugc-photo-video"
   ],
@@ -357,12 +439,16 @@
   "4it": "lead",
   "4iu": "lead",
   "4iv": "lead",
-  "4iw": "lead",
+  "4iw": [
+   "website"
+  ],
   "4ix": [
    "website"
   ],
   "4iy": "lead",
-  "4iz": "lead",
+  "4iz": [
+   "website"
+  ],
   "4ja": [
    "website"
   ],
@@ -422,7 +508,9 @@
   "4kp": [
    "website"
   ],
-  "4kq": "lead",
+  "4kq": [
+   "website"
+  ],
   "4kr": "lead",
   "4ks": "lead",
   "4ku": [
@@ -442,8 +530,10 @@
   "4la": "lead",
   "4lb": "lead",
   "4lc": "lead",
-  "4ld": "lead",
-  "4le": "lead",
+  "4ld": [
+   "website"
+  ],
+  "4le": "all",
   "4lf": "lead",
   "4lg": [
    "seo-geo"
@@ -459,7 +549,9 @@
    "website"
   ],
   "4ln": "lead",
-  "4lo": "lead",
+  "4lo": [
+   "website"
+  ],
   "4lp": [
    "website"
   ],
@@ -494,7 +586,9 @@
    "website"
   ],
   "4mh": "lead",
-  "4mi": "lead",
+  "4mi": [
+   "website"
+  ],
   "4mj": "lead",
   "4ml": "lead",
   "4mm": "lead",
@@ -520,7 +614,7 @@
   "4nb": "lead",
   "4nc": "lead",
   "4nd": "lead",
-  "4ne": "lead",
+  "4ne": "all",
   "4nf": [
    "website"
   ],
@@ -537,7 +631,9 @@
   "4nk": [
    "logo-and-identity"
   ],
-  "4nl": "lead",
+  "4nl": [
+   "website"
+  ],
   "4nm": [
    "social-content"
   ],
@@ -548,9 +644,15 @@
    "ugc-photo-video"
   ],
   "4nr": "all",
-  "4ns": "lead",
+  "4ns": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4nt": "all",
-  "4nu": "lead",
+  "4nu": "all",
   "4nv": "lead",
   "4nw": "lead",
   "4nx": "lead",
@@ -564,7 +666,7 @@
   "4of": "lead",
   "4og": "all",
   "4oh": "all",
-  "4oi": "lead",
+  "4oi": "all",
   "4oj": "lead",
   "4ok": "lead",
   "4ol": "lead",
@@ -573,21 +675,45 @@
   "4oo": "lead",
   "4op": "lead",
   "4oq": "lead",
-  "4or": "lead",
-  "4os": "lead",
+  "4or": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4os": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4ot": "lead",
   "4ou": "lead",
   "4ov": "lead",
   "4ow": "lead",
   "4ox": "lead",
-  "4oy": "lead",
-  "4oz": "lead",
+  "4oy": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4oz": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pa": [
    "social-content",
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4pb": "lead",
+  "4pb": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pc": [
    "website",
    "logo-and-identity",
@@ -673,9 +799,7 @@
   "4rk": "all",
   "4rl": "all",
   "4rm": "all",
-  "4rn": [
-   "website"
-  ],
+  "4rn": "lead",
   "4ro": "all",
   "4rp": [
    "website"
@@ -686,9 +810,7 @@
   "4rr": [
    "website"
   ],
-  "4rs": [
-   "website"
-  ],
+  "4rs": "lead",
   "4rt": "lead",
   "4ru": "all",
   "4rv": "lead",
@@ -705,21 +827,27 @@
   "4sa": "lead",
   "4sc": "lead",
   "4sd": "all",
-  "4se": "lead",
+  "4se": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4sf": "all",
   "4sg": "lead",
-  "4sh": "all",
+  "4sh": "lead",
   "4si": "lead",
   "4sj": "lead",
   "4sk": "lead",
-  "4sl": "lead",
+  "4sl": "all",
   "4sm": "lead",
   "4sn": "all",
   "4so": "all",
   "4sp": "all",
   "4sq": "all",
   "4sr": "lead",
-  "4ss": "lead",
+  "4ss": "all",
   "4st": "all",
   "4su": "all",
   "4sv": "lead",
@@ -763,7 +891,7 @@
   "4tv": "lead",
   "4tw": "lead",
   "4tx": "lead",
-  "4ty": "lead",
+  "4ty": "all",
   "4tz": "lead",
   "4ua": "lead",
   "4ub": "lead",
@@ -807,7 +935,7 @@
   "4uz": "lead",
   "4va": "lead",
   "4vb": "lead",
-  "4vc": "lead",
+  "4vc": "all",
   "4vd": "lead",
   "4ve": "lead",
   "4vf": [
@@ -815,7 +943,7 @@
   ],
   "4vg": "lead",
   "4vh": "lead",
-  "4vi": "lead",
+  "4vi": "all",
   "4vj": "lead",
   "4vk": "all",
   "4vl": "lead",
@@ -831,14 +959,14 @@
   "4vv": "lead",
   "4vw": "lead",
   "4vx": "lead",
-  "4vy": "lead",
+  "4vy": "all",
   "4vz": [
    "website",
    "social-content",
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4wa": "lead",
+  "4wa": "all",
   "4wb": [
    "logo-and-identity"
   ],
@@ -856,17 +984,32 @@
    "ugc-photo-video"
   ],
   "4wg": "lead",
-  "4wh": "lead",
+  "4wh": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4wi": [
    "social-content",
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4wj": "lead",
-  "4wk": "lead",
-  "4wl": "lead",
-  "4wm": "lead",
-  "4wn": "lead",
+  "4wj": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4wk": "all",
+  "4wl": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "4wm": [
+   "social-content"
+  ],
+  "4wn": [
+   "social-content"
+  ],
   "4wo": "lead",
   "4wp": "lead",
   "4wq": "lead",
@@ -877,10 +1020,20 @@
   "4wv": "lead",
   "4ww": "lead",
   "4wx": "lead",
-  "4wy": "lead",
-  "4wz": "lead",
-  "4xa": "lead",
-  "4xb": "lead",
+  "4wy": [
+   "logo-and-identity"
+  ],
+  "4wz": [
+   "social-campaigns"
+  ],
+  "4xa": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "4xb": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4xc": "lead",
   "4xd": "lead",
   "4xe": "lead",
@@ -891,14 +1044,27 @@
   "4xj": "lead",
   "4xk": "lead",
   "4xl": "lead",
-  "4xm": "lead",
-  "4xn": "lead",
+  "4xm": [
+   "website",
+   "logo-and-identity",
+   "seo-geo",
+   "ugc-photo-video"
+  ],
+  "4xn": [
+   "website"
+  ],
   "4xo": "lead",
-  "4xp": "lead",
-  "4xq": "lead",
-  "4xr": "lead",
-  "4xs": "lead",
-  "4xt": "lead",
+  "4xp": [
+   "website"
+  ],
+  "4xq": [
+   "website"
+  ],
+  "4xr": [
+   "website"
+  ],
+  "4xs": "all",
+  "4xt": "all",
   "4xu": "lead",
   "4xv": "lead",
   "4xw": "lead",
@@ -907,18 +1073,28 @@
   "4xz": "lead",
   "4ya": "lead",
   "4yb": "lead",
-  "4yc": "lead",
+  "4yc": [
+   "website"
+  ],
   "4yd": "lead",
   "4ye": "lead",
   "4yf": "lead",
-  "4yg": "lead",
-  "4yh": "lead",
+  "4yg": [
+   "website"
+  ],
+  "4yh": [
+   "website"
+  ],
   "4yi": "lead",
-  "4yj": "lead",
-  "4yk": "lead",
+  "4yj": [
+   "website"
+  ],
+  "4yk": [
+   "website"
+  ],
   "4yl": "lead",
   "4ym": "lead",
-  "4yn": "lead",
+  "4yn": "all",
   "4yo": "lead",
   "4yp": "lead",
   "4yq": "lead",
@@ -929,49 +1105,162 @@
   "4yv": "lead",
   "4yw": "lead",
   "4yx": "lead",
-  "4za": "lead",
+  "4za": "all",
   "4zc": "lead",
-  "4yy": "lead",
+  "4yy": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4yz": "lead",
-  "4zb": "lead",
-  "4zd": "lead",
-  "4ze": "lead",
+  "4zb": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4zd": "all",
+  "4ze": "all",
   "4zf": "lead",
   "4zg": "lead",
-  "4zh": "lead",
-  "4zi": "lead",
-  "4zj": "lead",
-  "4zk": "lead",
-  "4zl": "lead",
-  "4zm": "lead",
+  "4zh": "all",
+  "4zi": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4zj": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4zk": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4zl": "all",
+  "4zm": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4zn": "lead",
-  "4zo": "lead",
-  "4zp": "lead",
-  "4zq": "lead",
+  "4zo": "all",
+  "4zp": "all",
+  "4zq": "all",
   "4zr": "lead",
   "4zs": "lead",
-  "4zt": "lead",
+  "4zt": "all",
   "4zu": "lead",
   "4zv": "lead",
   "4zw": "lead",
-  "4zx": "lead",
+  "4zx": [
+   "website"
+  ],
   "4zy": "lead",
   "4zz": "lead",
   "5aa": "lead",
   "5ab": "lead",
   "5ac": "lead",
-  "5ad": "lead",
+  "5ad": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "5ae": "lead",
-  "5af": "lead",
-  "5ag": "lead",
-  "5ah": "lead",
-  "5ai": "lead",
+  "5af": [
+   "website"
+  ],
+  "5ag": [
+   "website"
+  ],
+  "5ah": [
+   "website"
+  ],
+  "5ai": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "5aj": "lead",
   "5ak": "lead",
   "5al": "lead",
   "5am": "lead",
   "5an": "lead",
-  "5ao": "lead"
+  "5ao": "lead",
+  "5ap": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5aq": "lead",
+  "5ar": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5as": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5at": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5au": "lead",
+  "5av": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5aw": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5ax": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5ay": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "5az": "lead",
+  "5ba": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "5bb": [
+   "website"
+  ],
+  "5bc": "all",
+  "5bd": "all",
+  "5be": [
+   "logo-and-identity"
+  ],
+  "5bg": "lead",
+  "5bh": "lead",
+  "5bi": "lead",
+  "5bj": "lead",
+  "5bf": "all"
  },
  "card": {
   "3g": [
@@ -1008,9 +1297,6 @@
   "4ao": [
    "Make content fast, and make it earn attention."
   ],
-  "4ap": [
-   "Aim to be stronger than any agency in Dubai on every deliverable."
-  ],
   "4as": [
    "Set the bar for film at a studio's trailer."
   ],
@@ -1024,25 +1310,21 @@
    "Study the five leaders of the client's field in the city before",
    "any work starts."
   ],
-  "4bm": [
-   "Propose Arabic content only when the client's own pages already",
-   "carry Arabic posts or the client ticked \"consider Arabic for",
-   "content creation\"."
-  ],
   "4bn": [
    "Never show the client how the work was made: no agent counts, no",
    "costs."
   ],
   "4bo": [
-   "Show every option with its total price."
+   "Where a price may be told, show every option with its total;",
+   "otherwise tell no price."
   ],
   "4bp": [
    "Never ask the client what can be found: read their website and",
    "linked social pages first."
   ],
   "4bq": [
-   "Ask the client only the five set questions; never ask for figures",
-   "the client holds (enquiries, capacity, reply times)."
+   "Brief as an open talk, not a fixed list: ask who buys, what they",
+   "use today and what differs; never ask figures they hold."
   ],
   "4br": [
    "Offer the five set questions as tick boxes, not chat questions."
@@ -1108,8 +1390,8 @@
    "market or dialect."
   ],
   "4ft": [
-   "Treat silence on a preview as approval; clients sign in by email",
-   "and a one-time code, no password."
+   "Silence approves only where a rule sets its window; clients sign",
+   "in by email and a one-time code, no password."
   ],
   "4fu": [
    "Use the intake chat as the only chance to ask: judge what is",
@@ -1121,7 +1403,7 @@
   ],
   "4fz": [
    "Ask whether the client needs real footage or photos and has them;",
-   "if not, offer a shoot or make from what they have."
+   "offer no shoot until enough talent is registered."
   ],
   "4ga": [
    "Run UGC through real creators reviewing the product on camera,",
@@ -1165,8 +1447,8 @@
    "for it."
   ],
   "4hi": [
-   "Offer two weekly packages only; cost each on the dearest model of",
-   "each kind."
+   "Offer two social packages only, counted by the month; cost each on",
+   "the dearest model of each kind."
   ],
   "4hn": [
    "Keep ad spend a separate budget, never part of our prices; ask the",
@@ -1185,12 +1467,11 @@
    "they arrive."
   ],
   "4ht": [
-   "Give three business card drafts inside the logo package once the",
-   "logo is confirmed."
+   "Once the logo is confirmed, give three draft business card designs",
+   "inside the same logo package."
   ],
   "4hu": [
-   "Include the company stamp in the logo package: logo, business",
-   "cards and stamp are one package."
+   "Logo, business cards and company stamp are one package."
   ],
   "4hv": [
    "Ask the card's details before drafting (faces, QR code, language,",
@@ -1205,8 +1486,8 @@
    "pick taglines, wording or design."
   ],
   "4in": [
-   "Build premium sites: real 3D (Three.js), advanced animation, an",
-   "expensive look. Never claim a human review team."
+   "Build premium sites: 3D (live, filmed or made in advance),",
+   "advanced animation, modern tools, an expensive look."
   ],
   "4io": [
    "Charge no VAT."
@@ -1233,9 +1514,8 @@
    "spacing grid, editorial type, cursor and scroll craft."
   ],
   "4jh": [
-   "Write copy like an editorial director (2-4 word headlines, never",
-   "\"Learn more\"); apply the guide's light, glass, wayfinding and",
-   "media parts."
+   "Write copy like an editorial director: short headlines (2-4 words",
+   "is an aim, never a limit), never \"Learn more\"."
   ],
   "4jn": [
    "Follow the website designer manual in the packs, without GSAP."
@@ -1297,8 +1577,8 @@
    "client's current site, concepts, build, adjust, deploy."
   ],
   "4lp": [
-   "Give every council member the full website knowledge, do's and",
-   "don'ts and guidelines."
+   "Give every website seat, concept writers included, the full",
+   "website knowledge, do's, don'ts and guidelines."
   ],
   "4ls": [
    "Treat \"no website\" as a new-site job, not an upgrade; the",
@@ -1350,8 +1630,8 @@
    "Beat the filed social-media rivals in the work."
   ],
   "4no": [
-   "Give no credits or refunds on any service; revision rounds are",
-   "two."
+   "Give no credits or refunds on any service. Rounds of changes are as",
+   "4qr and 5ba set them."
   ],
   "4nq": [
    "Let a UGC client post one open request with criteria; release",
@@ -1417,8 +1697,8 @@
    "customer experience smoother."
   ],
   "4qr": [
-   "Include two revision rounds per order and no more; tell the client",
-   "up front and count them."
+   "A website or a logo carries two revision rounds and no more. Tell the",
+   "client up front and count them."
   ],
   "4qt": [
    "Never host client sites; deliver a zip and help with the link-up",
@@ -1456,10 +1736,6 @@
    "When 7 days pass after the last round with no approval, email the",
    "client and ask what the issue is."
   ],
-  "4rn": [
-   "Allow a concept change for 5 minutes after the pick; then lock it",
-   "and start work."
-  ],
   "4ro": [
    "Quote no price except the two social packages; every other price",
    "stays held until real cost is measured."
@@ -1473,10 +1749,6 @@
   ],
   "4rr": [
    "Write all text and rework existing site text as part of the order."
-  ],
-  "4rs": [
-   "Include English and Arabic in every website; a third language is",
-   "an extra language."
   ],
   "4ru": [
    "Show no VAT: no line, rate or wording."
@@ -1501,17 +1773,14 @@
    "Follow the zero-tolerance artwork rules: no hand-coded SVG art, no",
    "flat geometric art, no wireframe previews, no flat template cards."
   ],
-  "4sh": [
-   "Add the 200 banned patterns (layout, type, colour, artwork, icons,",
-   "motion, forms, copy, performance, brand polish) to the guidelines."
-  ],
   "4sn": [
    "Match every capability a filed rival offers; there is nothing they",
    "can do that we cannot."
   ],
   "4so": [
-   "Take no exception to 4sn except selling domains, hosting and",
-   "markets outside the UAE."
+   "The only exceptions to 4sn: selling domains or hosting, markets",
+   "outside the UAE, and UGC, influencer or shoots until talent",
+   "registers."
   ],
   "4sp": [
    "Serve UAE businesses of every size; never narrow our own audience",
@@ -1557,7 +1826,7 @@
   ],
   "4uk": [
    "Open the social content order with a form: platform tick-boxes",
-   "with logos and handles, preset goals, then one of two packages."
+   "with logos and handles, preset goals, then a package."
   ],
   "4ul": [
    "Include scheduling and publishing through the connected accounts",
@@ -1644,8 +1913,8 @@
    "other video model and no fallback."
   ],
   "4pc": [
-   "Plan pictures only for Nano Banana 3; there is no other picture",
-   "model."
+   "Plan pictures only on Nano Banana 3, Flux 3.1 or Muse Image 2,",
+   "chosen by the kind of picture."
   ],
   "4tj": [
    "Sell no ready-made or template sites: tailor every design to the",
@@ -1665,8 +1934,458 @@
   ],
   "4wi": [
    "A reel order can make a film of up to 60 seconds; 30 to 45 seconds",
-   "is the standard length. Spend stays capped per order and shown",
-   "before making."
+   "is the standard length."
+  ],
+  "4wj": [
+   "Take and deliver client video files of at least 500 MB."
+  ],
+  "4wk": [
+   "Every repeat order knows the client's earlier work and results,",
+   "and never repeats an earlier idea, hook or visual."
+  ],
+  "4wl": [
+   "A trait that wins or loses becomes that client's lesson once it",
+   "holds over enough posts; client data never enters shared",
+   "knowledge."
+  ],
+  "4wm": [
+   "Social order: ask the first publishing day; show each piece on the",
+   "client's profile with caption, hashtags, date and time."
+  ],
+  "4wn": [
+   "Package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package",
+   "2 (AED 8,000) is 30: 6 static, 8 carousels, 16 videos."
+  ],
+  "4wy": [
+   "The logo service makes no names, brand strategy, packaging or",
+   "digital cards or wallet passes; never offer them."
+  ],
+  "4wz": [
+   "The ads package has no monthly review call or other human call:",
+   "the client gets the live dashboard and a written monthly report."
+  ],
+  "4xa": [
+   "After payment show the month plan (date, time, hook, caption,",
+   "hashtags) and every video script; make video only from an approved",
+   "script."
+  ],
+  "4xb": [
+   "The first publishing day is at least 5 UAE working days after",
+   "payment; weekends and public holidays do not count."
+  ],
+  "4xm": [
+   "Outside social packages nothing waits on a clock or promises days:",
+   "work starts at payment or approval and runs straight through."
+  ],
+  "4xn": [
+   "Every built site meets each applicable point of the web checklist:",
+   "speed, security, SEO, accessibility, forms, analytics."
+  ],
+  "4xp": [
+   "Where a checklist point would lower the visuals (motion, 3D,",
+   "autoplay video, font or page size), the visuals win."
+  ],
+  "4xq": [
+   "Small metadata text rises from 30% to at least 55% (dark) and 60%",
+   "(light), so text meets 4.5:1."
+  ],
+  "4xr": [
+   "A home or company page concept carries the whole offer in the",
+   "brief; a feature of one product is never claimed for all."
+  ],
+  "4xs": [
+   "Every concept carries every item of the signed brief; a priority",
+   "sets emphasis (size, order, space), never scope."
+  ],
+  "4xt": [
+   "A concept reads as the client's real business at first glance; a",
+   "metaphor that suggests another sector is refused."
+  ],
+  "4yc": [
+   "Website concepts stay on the client's page; they select within the",
+   "day. No 5-minute lock; the build starts the moment they select."
+  ],
+  "4yg": [
+   "Concept path: a one-page concept sheet, three writers draft short",
+   "cards, gates and blind ranking keep five."
+  ],
+  "4yh": [
+   "Each concept preview is made by Nano Banana as one designed first",
+   "screen, with the client's real logo and screens."
+  ],
+  "4yj": [
+   "Rival study: the biggest companies worldwide in the client's kind",
+   "of service, whatever the client's size."
+  ],
+  "4yk": [
+   "Rivals give a visual look at the general outlook only (what is",
+   "shown first, how offers are found); never follow them."
+  ],
+  "4yn": [
+   "Each step the flow records (brief, amendments, concepts, pick,",
+   "pictures, build, reviews, approvals) shows in the client's",
+   "dashboard."
+  ],
+  "4yy": [
+   "Each product of a client has its own social set; no set mixes in",
+   "another product."
+  ],
+  "4za": [
+   "No limit refuses work unless something real breaks past it: a",
+   "platform maximum, a measured layout, access, safety, law."
+  ],
+  "4zb": [
+   "Start a piece from a real moment in the audience's day with",
+   "something at stake; open with a hook and leave a question."
+  ],
+  "4zd": [
+   "A piece speaks to the buyer: file who buys, what they use today,",
+   "what it costs them and what differs; no writer starts without it."
+  ],
+  "4ze": [
+   "Ask every client who buys, what they use today and why they",
+   "differ; research the buyer and market too."
+  ],
+  "4zh": [
+   "A client's comment mends the piece and is kept as their standing",
+   "wish for all later work; an app fault becomes a check."
+  ],
+  "4zi": [
+   "Whoever writes a picture or film prompt is handed the photography",
+   "and realism knowledge; generated-looking people are refused."
+  ],
+  "4zj": [
+   "People in pictures and films look as real as a filmed person; one",
+   "that looks made never reaches the client."
+  ],
+  "4zk": [
+   "Make a person in steps: cast, accept plain reference views, keep",
+   "them on file, then make scenes and films from them."
+  ],
+  "4zl": [
+   "No seat works from its own guess where the pool holds a guide: the",
+   "guide is handed over and the work says which it followed."
+  ],
+  "4zm": [
+   "Pictures: Nano Banana 3, Flux 3.1 or Muse Image 2 by the kind of",
+   "picture; Nano Banana 3 where parts are lifted out."
+  ],
+  "4zo": [
+   "A missing guide never stops an order: use the nearest guides,",
+   "research the gap, record it and put it into the pool."
+  ],
+  "4zp": [
+   "What a client gives for one service (documents, links, products)",
+   "is read and handed to every service's seats for them."
+  ],
+  "4zq": [
+   "Keep one client profile: documents, products, buyers, brand,",
+   "answers, comments, each with its source; every service reads it."
+  ],
+  "4zt": [
+   "Every seat call opens the guides of its step; work shown carries",
+   "the guides it was made and judged by, else it is not shown."
+  ],
+  "4zx": [
+   "Every step of a website order opens the guides of its own work;",
+   "the site is called ready only when a replay shows it."
+  ],
+  "5ad": [
+   "Our seats make every design with guides open, generated pictures",
+   "and the creative director's pass; no cheap drawn-in-code art."
+  ],
+  "5af": [
+   "Each site at least matches its sector's reference sites: depth by one of",
+   "the three ways of 5bb, directed camera, light, movement and sound."
+  ],
+  "5ag": [
+   "Every website call that plans, makes or judges opens the reference",
+   "study and says how it met it; below it is refused."
+  ],
+  "5ah": [
+   "Where a pool line conflicts with the website study, the study",
+   "wins, speed or size limits the references would fail included."
+  ],
+  "5ai": [
+   "Motion of every kind (logo, graphics, scroll, 3D, clips) shows 30",
+   "to 60 new frames a second; a cinematic film runs at 24."
+  ],
+  "5ap": [
+   "Anything taken into the work is free for commercial use: no",
+   "unlicensed sample pack, font, model weights or named person's",
+   "style."
+  ],
+  "5ar": [
+   "Every film meets the bar of the reference films for quality,",
+   "editing, VFX and sound; they are studied, never copied."
+  ],
+  "5as": [
+   "A person in a film passes when an ordinary viewer does not notice",
+   "AI: face, skin, eyes, hands, movement, acting and voice."
+  ],
+  "5at": [
+   "Before any film request: story, look, storyboard, cast, clothes,",
+   "places, props and a small test; no paid shot while one is missing."
+  ],
+  "5av": [
+   "No film model is fixed to a kind of shot: choose per shot from",
+   "kept side-by-side results, else test both on that shot."
+  ],
+  "5aw": [
+   "No paid film or picture is made with a model whose maker's guide",
+   "is not fully recorded and handed to the call."
+  ],
+  "5ax": [
+   "A film starts with a beat sheet, then blocking for space and",
+   "camera, character sheets, key pictures, shots, finishing."
+  ],
+  "5ay": [
+   "Films are made and delivered in 1080p and 720p only: no 4K",
+   "request, enlargement or export until that changes."
+  ],
+  "4e": [
+   "Edit every film as a senior editor: story and pacing, clean mixed",
+   "audio, matched colour, titles and captions, right delivery format."
+  ],
+  "4j": [
+   "Nothing unused carries over to the next month."
+  ],
+  "4k": [
+   "Write each generation request sharply enough to pass within two",
+   "attempts."
+  ],
+  "4ad": [
+   "Ask of every piece: would the top five brands of this field in the",
+   "world publish it? If not, it is not good enough."
+  ],
+  "4ae": [
+   "Judge render quality and smoothness, not only the subject; use",
+   "code tools (Three.js, Blender, shaders) where they beat a video",
+   "model."
+  ],
+  "4az": [
+   "Set up Meta campaigns fully, as a senior Meta expert would, with",
+   "audience and settings chosen wisely, never just a daily budget."
+  ],
+  "4bl": [
+   "Read the client's whole site, not only the landing page, and the",
+   "social links in its footer; name the top five competitors."
+  ],
+  "4cq": [
+   "Where no real person is available, an AI character may fill the",
+   "role; the client knows it is one."
+  ],
+  "4da": [
+   "Show the client's real product as their site shows it, and keep",
+   "people and products consistent across pieces."
+  ],
+  "4db": [
+   "Use the best model or tool for each kind of media, never a cheap",
+   "one."
+  ],
+  "4dk": [
+   "Never copy a prompt blindly: work out why it works and generalise",
+   "it to the piece in hand."
+  ],
+  "4dv": [
+   "Deliver the logo in every common business file format."
+  ],
+  "4en": [
+   "Master conversion UX, type scales, 8-point spacing, accessibility,",
+   "scroll choreography, interactive 3D and design tokens."
+  ],
+  "4eo": [
+   "A website we build is stronger and more capable than Lovable,",
+   "Figma and Wix combined; we build websites only."
+  ],
+  "4ey": [
+   "Plan each film as a director and director of photography would:",
+   "camera and lens language, coverage, takes and deliverables."
+  ],
+  "4gj": [
+   "Send people to the client's WhatsApp or booking link, the right",
+   "one on each reel, but never answer those chats."
+  ],
+  "4gk": [
+   "Clinics, finance, food and education are served: ask for the one",
+   "sector permit or ad approval that settles it, then carry on."
+  ],
+  "4gl": [
+   "Check and set up the client's profile and settings, then run",
+   "campaigns: ask if they have something in mind, else choose what to",
+   "boost."
+  ],
+  "4gm": [
+   "Every access is one Connect button; never ask the client to go",
+   "into Meta, add us as a partner or change settings."
+  ],
+  "4gq": [
+   "Scheduling puts posts, ours or the client's own, at the peak",
+   "interaction hours for UAE audiences."
+  ],
+  "4gu": [
+   "Use Blender with FFmpeg to do any scene professionally (cities,",
+   "cars, action); no scene is out of reach."
+  ],
+  "4gw": [
+   "Know the whole range of motion; use fonts free for commercial use;",
+   "check spacing, widths and the phone view of every piece."
+  ],
+  "4he": [
+   "Before any proposal, study the client's site and accounts (last 30",
+   "posts, what it sells, past strategy)."
+  ],
+  "4hl": [
+   "Nothing in a piece is random: script, picture, caption and",
+   "hashtags each have a reason; every piece hooks and aims to spread."
+  ],
+  "4ho": [
+   "Offer no WhatsApp marketing for now; Meta's message fees are the",
+   "client's own."
+  ],
+  "4iw": [
+   "Use advanced techniques: multi-plane 3D and parallax, sticky",
+   "storytelling, microinteractions, asymmetric and bento layouts."
+  ],
+  "4iz": [
+   "No CSS terms as copy, no flat SVG clip-art, no stacked colour",
+   "bands: give depth, grain and atmospheric light."
+  ],
+  "4kq": [
+   "Pictures are generated and edited first; then animation concepts",
+   "are proposed, checked and approved before they are applied."
+  ],
+  "4ld": [
+   "Clients select from five pictures, not written concepts."
+  ],
+  "4le": [
+   "Adapt to each client case by case when you talk to them; you",
+   "cannot work from an exact script."
+  ],
+  "4lo": [
+   "The client asks for minor adjustments in the chat and we fix them",
+   "before the site goes live."
+  ],
+  "4mi": [
+   "Take from references their layout, colour combinations, menus and",
+   "animation, not only their pictures."
+  ],
+  "4ne": [
+   "Show no owner's or other person's private details in any guide,",
+   "screen or picture a client sees."
+  ],
+  "4nl": [
+   "A site with a broken build or route, dead main action, severe",
+   "access fault, exposed secret or unproven integration fails."
+  ],
+  "4ns": [
+   "Visuals are far more important than text; a cheap-looking design",
+   "is refused."
+  ],
+  "4nu": [
+   "Never go below the studied references of the category: text,",
+   "visuals, motion, icons, texture, templates and menus."
+  ],
+  "4oi": [
+   "A piece the judge sends back returns to its maker with reasons,",
+   "shortfalls and director notes, and is judged again."
+  ],
+  "4or": [
+   "Judge motion from a full written watch of the video plus",
+   "code-measured figures, never from frames cut out of it."
+  ],
+  "4os": [
+   "A video description is 300 words or more, plus 150 per 10 s after",
+   "20 s: no timeline gap over 2 s, every section filled."
+  ],
+  "4oy": [
+   "Write each video's note as a sheet: opening and end frame, style,",
+   "time-coded action, camera and lens, type and assets, sound."
+  ],
+  "4oz": [
+   "Brief a video model with the sheet of its kind: anchor frames,",
+   "talent, performance, camera, timed action and speech, audio."
+  ],
+  "4pb": [
+   "Video models make live-action, UGC, cinematic and multi-shot work;",
+   "vector, UI and walkthrough motion is built with code tools."
+  ],
+  "4se": [
+   "If a viewer would guess it was made by AI in two minutes, remake",
+   "it: every design has a premium feel."
+  ],
+  "4sl": [
+   "Beat the rivals of the service in every aspect."
+  ],
+  "4ss": [
+   "Show no screen, page, document or picture until the code checker",
+   "passes and the maker carried every rule that binds it."
+  ],
+  "4ty": [
+   "Every generation, of any kind: open the service's pool, make, have",
+   "it reviewed, apply the changes, then make the final version."
+  ],
+  "4vc": [
+   "A reviewer or judge of a piece holds the same knowledge as its",
+   "maker."
+  ],
+  "4vi": [
+   "Offer website, logo and identity, social content, SEO, scheduling",
+   "and campaigns; UGC and photo or video shoots wait."
+  ],
+  "4vy": [
+   "No design or video type the leading studios make is beyond us;",
+   "build it by code first."
+  ],
+  "4wa": [
+   "Show no Arabic the check has not passed. No human reader checks it."
+  ],
+  "4wh": [
+   "Offer no trained characters, new-frame enlarging or relighting of",
+   "real footage yet; try relighting as a Muse regeneration."
+  ],
+  "4aw": [
+   "Before planning, read the client's company profile, trade licence",
+   "and website, and study competitors' content to lead the way."
+  ],
+  "4ba": [
+   "The rival study is for our own work: aim to be better than rivals,",
+   "never copy them."
+  ],
+  "4bc": [
+   "Compare like with like: rivals share the client's speciality and",
+   "grade (pizza with pizza, new cars not used), never just the",
+   "sector."
+  ],
+  "4bh": [
+   "Show the client what they get as totals by type (say 3 UGC videos",
+   "of 30 s), never model or tool names."
+  ],
+  "5ba": [
+   "Each social piece carries one free round of changes, told to the",
+   "client up front. Silence still approves it after 48 hours (4ry)."
+  ],
+  "5bb": [
+   "Pure black is free to use in any piece. A brand website carries",
+   "live 3D, film or 3D made in advance: pick one."
+  ],
+  "5bc": [
+   "What the owner has refused is blocked. Never use it and never look",
+   "for a way round the block: choose an allowed way or report it."
+  ],
+  "5bd": [
+   "Code may make lettering only (a letter logo, monogram, headline,",
+   "moving or 3D type), at top craft: a name merely typed in a font",
+   "fails."
+  ],
+  "5be": [
+   "A logo symbol is generated by our picture models from a written",
+   "idea, with no letters in it."
+  ],
+  "5bf": [
+   "Every order of every service asks the client which language or",
+   "languages, and which dialect if he wants one, before work",
+   "starts."
   ]
  },
  "more": {
@@ -1703,14 +2422,8 @@
   ],
   "4uk": [
    [
-    "Package 1 is four pieces a week (1 static post, 1 carousel, 2",
-    "reels); package 2 is seven (2 static posts, 2 carousels, 3",
-    "reels)."
-   ],
-   [
-    "Keep the order's sequence: form, public-profile study with a",
-    "rotating loading screen, briefing, prices last, payment on the",
-    "page, then account connection."
+    "Keep the order: form, public-profile study with a rotating loading",
+    "screen, briefing, prices last, payment, account connection."
    ],
    [
     "Show prices last: AED 5,000 and 8,000 a month, the same for any",
@@ -1726,17 +2439,19 @@
     "Publish a piece only once approved: by the client, or by 48",
     "hours of silence after its preview email; plan slots to allow",
     "that."
+   ],
+   [
+    "One free round of changes on each social piece (5ba)."
    ]
   ],
   "4bq": [
    [
-    "The five questions: prices or offers in the campaign? Leads to",
-    "WhatsApp or platform messages? The licence's emirate or the",
-    "whole UAE?"
+    "Still ask: prices or offers? Leads to WhatsApp or platform",
+    "messages? Which emirate or all UAE?"
    ],
    [
-    "And: who replies to messages, the agency or the client? Who",
-    "replies to comments, the agency or the client?"
+    "And ask who replies to messages and comments: the agency or the",
+    "client."
    ]
   ],
   "4pj": [
@@ -1783,10 +2498,6 @@
    [
     "Answer each comment or message when it arrives; replies are",
     "automated, not batched."
-   ],
-   [
-    "Paid ads management at AED 3,000 a month includes daily comment",
-    "and DM replies."
    ]
   ],
   "4hb": [
@@ -1797,16 +2508,15 @@
   ],
   "4fz": [
    [
-    "Without usable real footage, offer a shoot, or make the content",
-    "from what the client has (website, menu, photos)."
+    "Without real footage, make the content from what the client has",
+    "(website, menu, photos)."
    ],
    [
-    "Charge a shoot as stated, on top of the package, not multiplied by",
-    "5."
+    "Think as a real marketing agency would for every such case."
    ],
    [
-    "I cannot keep on mentioning case by case: the agency must think as",
-    "a real marketing agency would for every such case."
+    "When shoots open, a shoot is charged as stated on top of the",
+    "package, not x 5."
    ]
   ],
   "4ga": [
@@ -1901,12 +2611,8 @@
   ],
   "4hi": [
    [
-    "Package 1: 1 static post, 1 carousel, 2 reels; package 2: 2 static",
-    "posts, 2 carousels, 3 reels."
-   ],
-   [
     "The client picks the reel style: motion graphics, realism or",
-    "mixed; packages follow 4uk (4 and 7 pieces)."
+    "mixed."
    ]
   ],
   "4cp": [
@@ -1935,32 +2641,12 @@
     "settings to get the most from every budget."
    ]
   ],
-  "4hq": [
-   [
-    "Paid ads management is one service at AED 3,000 a month, daily",
-    "comment and DM replies included."
-   ]
-  ],
-  "4ht": [
-   [
-    "Once the client confirms the logo, give three draft business card",
-    "designs inside the same AED 1,500 logo package."
-   ]
-  ],
-  "4hu": [
-   [
-    "Logo, business cards and stamp are one package at AED 1,500."
-   ]
-  ],
   "4hw": [
    [
     "Standing rule: the owner will not list every detail."
    ]
   ],
   "4hz": [
-   [
-    "An extra name on the business cards is AED 10."
-   ],
    [
     "No paid footage test: the USD 120 test is off."
    ]
@@ -2331,9 +3017,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "Every other picture model, and every video model but the two of",
-     "4pa, is removed from code (adapters, routing, prices, prompt",
-     "dialects);"
+     "Every other picture or video model is removed from code (adapters,",
+     "routing, prices, prompts), not just blocked."
     ]
    },
    {
@@ -2343,7 +3028,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "a test fails if an off-list model is named in a generation path."
+     "A test fails if a model off the two lists is named in a generation",
+     "path."
     ]
    }
   ],
@@ -2359,26 +3045,620 @@
     ]
    }
   ],
-  "4so": [
+  "4wk": [
    {
     "services": [
-     "logo-and-identity",
      "social-content",
-     "seo-geo",
+     "social-campaigns"
+    ],
+    "text": [
+     "Each period states the figures to beat; the client's dashboard",
+     "compares it with the previous one."
+    ]
+   },
+   {
+    "services": [
+     "social-content",
+     "social-campaigns"
+    ],
+    "text": [
+     "When a period runs behind the last, plan a fix before it ends; the",
+     "report says plainly what fell and why."
+    ]
+   }
+  ],
+  "4wm": [
+   [
+    "Make the month plan, statics and carousels within 24 hours of",
+    "payment; the 48-hour review starts when they are shown."
+   ]
+  ],
+  "4wn": [
+   [
+    "The client chooses how package 2's 16 videos split between motion",
+    "and cinematic reels; 8 and 8 when they do not choose."
+   ]
+  ],
+  "4xa": [
+   [
+    "The client has 2 UAE working days to approve or edit a script;",
+    "unanswered counts as approved. Statics and carousels need no",
+    "script step."
+   ],
+   [
+    "Never date a video before its script deadline, its making and the",
+    "client's review; statics and carousels fill the first days."
+   ]
+  ],
+  "4xm": [
+   [
+    "Show the client a live progress bar: current step, steps done,",
+    "time left from measured step times."
+   ],
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "Aim to finish a website 30 to 60 minutes after the concept is",
+     "approved; flag a slower run."
+    ]
+   }
+  ],
+  "4xp": [
+   [
+    "Build such visuals cheaply: load late and give a reduced-motion",
+    "version. Never claim compliance."
+   ]
+  ],
+  "4xs": [
+   [
+    "Concepts differ by angle, look and structure, never by dropping",
+    "brief items."
+   ]
+  ],
+  "4xt": [
+   [
+    "Before concepts, study how leaders of the client's own sector",
+    "present that offer; each concept names the patterns it builds on."
+   ],
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "A reader with no brief must name the sector and offer from the",
+     "first screen, or the concept goes back."
+    ]
+   }
+  ],
+  "4yg": [
+   [
+    "Facts (names, licence, footer, actions) are slots code fills; the",
+    "full written concept and its gates run on the picked one."
+   ]
+  ],
+  "4yh": [
+   [
+    "Code never composes a preview: it supplies exact facts; a reader",
+    "checks names, licence, year, actions, Arabic with the records."
+   ],
+   [
+    "One remake with the corrections spelled out, then held if still",
+    "wrong."
+   ]
+  ],
+  "4yj": [
+   [
+    "Learn their layout, menus and page set-up; drop a rival with a",
+    "weak site; never copy or name one on the client's site."
+   ]
+  ],
+  "4yk": [
+   [
+    "Be far better than rivals (3D, motion graphics, advanced design);",
+    "our block library equals or beats the best template libraries."
+   ]
+  ],
+  "4yn": [
+   [
+    "It is a dated timeline in their language from the order's records,",
+    "never typed by hand; costs, seat names and review notes stay",
+    "internal."
+   ]
+  ],
+  "4za": [
+   [
+    "A length or count a writer aims for is told as an aim and never",
+    "refused."
+   ],
+   [
+    "A static ad or post picture carries a headline of 7 words at most."
+   ]
+  ],
+  "4zb": [
+   [
+    "Every object in the picture belongs to that moment and none stands",
+    "for something else."
+   ],
+   {
+    "services": [
+     "social-content",
+     "social-campaigns"
+    ],
+    "text": [
+     "A carousel tells a story in scenes, a product screen only as",
+     "proof; a stranger understands it from the cover."
+    ]
+   }
+  ],
+  "4zd": [
+   {
+    "services": [
+     "social-content",
      "social-campaigns",
      "ugc-photo-video"
     ],
     "text": [
-     "The only exceptions to 4sn: selling domains or hosting, markets",
-     "outside the UAE, and UGC, influencer and shoots until enough",
-     "talent is registered."
+     "A reader in the buyer's place checks that the piece makes them see",
+     "the difference, before a picture is paid for."
     ]
    }
+  ],
+  "4ze": [
+   [
+    "Show the client is stronger in a catchy way, never a feature list;",
+    "each strength rests on their answer or a source; name no rival."
+   ]
+  ],
+  "4zh": [
+   {
+    "services": [
+     "social-content",
+     "social-campaigns"
+    ],
+    "text": [
+     "The client picks a campaign direction from a few plain-words ideas",
+     "before anything is designed, once an order."
+    ]
+   }
+  ],
+  "4zk": [
+   [
+    "No scene of a person is made without an accepted person on file;",
+    "follow the written picture and film guides."
+   ]
+  ],
+  "4zm": [
+   {
+    "services": [
+     "website",
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Films are made only on Muse Video 2 or Happy Wan."
+    ]
+   }
+  ],
+  "5ad": [
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "A library design enters only when the client owner says yes; show",
+     "one finished design before starting a second."
+    ]
+   },
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "A count is never a reason to add a library design."
+    ]
+   }
+  ],
+  "5af": [
+   [
+    "Objects in 3D are real models with real materials and light, never",
+    "simple shapes."
+   ],
+   [
+    "Compare the finished site with the references side by side before",
+    "anyone sees it; they are studied, never copied."
+   ],
+   [
+    "Each concept says how it reaches the references; an unlisted",
+    "sector takes the nearest one."
+   ]
+  ],
+  "5ag": [
+   [
+    "Order: the study, then the client's brief, then media generated",
+    "for that brief, then the build."
+   ]
+  ],
+  "5ai": [
+   {
+    "services": [
+     "website",
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Keep Instagram limits: 23 to 60 frames, 9:16 advised, up to 1920",
+     "wide, 25 Mbps, 3 seconds to 15 minutes, 300 MB; story 60 s, 100",
+     "MB."
+    ]
+   },
+   {
+    "services": [
+     "website",
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "A low frame rate is fixed by true in-between frames, never",
+     "repeats, or the take is refused; measure the finished file."
+    ]
+   },
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "A real-time scene under 30 on a phone is made lighter until it",
+     "holds."
+    ]
+   },
+   [
+    "24 to 60 applies to all movement: cinematic film 24, else 30 to",
+    "60, drawn characters and GIFs too; prefer MP4 to GIF. A TV sheet",
+    "wins for its file."
+   ]
+  ],
+  "5as": [
+   [
+    "The same person in every shot; a larger size is no answer to",
+    "realism."
+   ]
+  ],
+  "5av": [
+   [
+    "Keep every film result with what made it look real or false."
+   ]
+  ],
+  "5ax": [
+   [
+    "One film has one shape, set by its platform, from the blocking on;",
+    "crop every reference to it first."
+   ],
+   [
+    "Sheet each character from several angles; name every reference",
+    "with its job: camera, first frame and light, face."
+   ],
+   [
+    "Test movement cheaply first; write shots by the clock with camera,",
+    "lens, sound and speech each on its own; no praise words."
+   ],
+   [
+    "One big action or camera move a beat; keep the line, eyelines and",
+    "light; vary shot lengths; one colour look and film grain."
+   ],
+   [
+    "Finish: trim 3 to 6 frames off both ends, cut on movement, sound",
+    "leads or trails by about 1 s, voices share one room."
+   ],
+   [
+    "Exact words, cards and titles are set in type or by code, never by",
+    "a picture or film model; use licensed fonts."
+   ],
+   [
+    "Never space out Arabic letters; use American cinema marks only",
+    "when true of the client's film."
+   ],
+   [
+    "Pick the film model per shot from kept results; where they do not",
+    "settle it, one small costed test of the exact movement, never",
+    "delivered."
+   ]
+  ],
+  "4jh": [
+   [
+    "Apply the guide's light, glass, wayfinding and media parts."
+   ]
+  ],
+  "4so": [
+   [
+    "Also excepted: logo names, strategy, packaging and digital cards;",
+    "human calls; 4K."
+   ]
+  ],
+  "4xb": [
+   [
+    "Inside it: plan and scripts at once, 2 working days to approve,",
+    "then videos, then the client's review before the first day."
+   ]
+  ],
+  "4xq": [
+   [
+    "Touch targets are 44 px with an 8 px gap; no preloader."
+   ]
+  ],
+  "4xr": [
+   [
+    "A statement is a concept's angle, never its scope."
+   ]
+  ],
+  "4zq": [
+   [
+    "What a client gives is never held by one order only."
+   ]
+  ],
+  "5ar": [
+   [
+    "The reference films are other people's: study only, never copied."
+   ]
+  ],
+  "5aw": [
+   [
+    "Each allowed model has a record of each page of its maker's guide;",
+    "each advice is in our guide or left out with a reason."
+   ]
+  ],
+  "4e": [
+   [
+    "Catch jump cuts, audio pops, typos and colour mismatches before",
+    "delivery; cut to make the story land."
+   ]
+  ],
+  "4bl": [
+   [
+    "Keep client reports short and commercial; options cover more",
+    "platforms than LinkedIn and Instagram, stories and variety",
+    "included."
+   ]
+  ],
+  "4en": [
+   [
+    "Aim for LCP under 2.5 s and INP under 200 ms; check the result in",
+    "a real browser."
+   ],
+   [
+    "Master 3D animation, UI/UX, visuals, fonts, motion graphics,",
+    "Three.js, WebGPU and HTML."
+   ]
+  ],
+  "4gj": [
+   [
+    "Reply to comments only if the client says yes, within confirmed",
+    "details; a general comment needs no reply."
+   ],
+   [
+    "The dashboard shows each service on its own, with its own chat and",
+    "choices."
+   ]
+  ],
+  "4gl": [
+   [
+    "Set the campaign's aim and where people are sent; show the",
+    "client's insights before we started and after."
+   ]
+  ],
+  "4he": [
+   [
+    "Every agent the service needs takes part before the proposal."
+   ],
+   [
+    "Any business comes in through the chat and picks a service."
+   ]
+  ],
+  "4hl": [
+   [
+    "Study the top five of the sector, Dubai as the bar: who leads,",
+    "why, their content and hooks, and how our client does better."
+   ],
+   [
+    "Where the emirate changes the work (legal offices and their",
+    "courts), study the top five in each emirate."
+   ]
+  ],
+  "4oz": [
+   [
+    "Keep speech to about 2.5 words a second; add realism rails and a",
+    "pre-flight checklist."
+   ]
+  ],
+  "4gq": [
+   [
+    "Scheduling connects with limited access: posting only, no deeper",
+    "rights."
+   ]
+  ],
+  "4ld": [
+   [
+    "The creative director is the final approver of the five; then they",
+    "are generated, then the client sees those five images."
+   ],
+   [
+    "Image prompts are written after payment and intake and checked;",
+    "pictures are made once the plan is approved."
+   ]
+  ],
+  "4ne": [
+   [
+    "Only masked copies of guides and screens reach a client."
+   ]
+  ],
+  "4oi": [
+   [
+    "Stop at the round limit and hold the piece for the operator."
+   ]
+  ],
+  "4se": [
+   [
+    "Every picture and page faces the question: would a viewer guess",
+    "this was generated? A yes fails it."
+   ]
+  ],
+  "5bb": [
+   [
+    "The speed score of 90 is an aim, not a pass mark, but no page is",
+    "slow: optimise each as far as it goes, inside the loading",
+    "limits."
+   ],
+   [
+    "Pick one depth for the idea and record it: live 3D, film, or 3D",
+    "made in advance from real models. A flat page with none of them",
+    "fails."
+   ],
+   [
+    "Keep main content within 2.5 s, layout shift 0.1, blocking 200 ms,",
+    "smooth scroll; search and accessibility scores stay at 90."
+   ]
+  ],
+  "5bd": [
+   [
+    "Objects, logo symbols and any other picture are never drawn by",
+    "code."
+   ],
+   [
+    "Small one-colour menu icons and bars or lines of real figures may",
+    "be drawn by code."
+   ],
+   [
+    "Lettering means a logo made of letters, a monogram, a headline,",
+    "moving or 3D type."
+   ]
+  ],
+  "5be": [
+   [
+    "The symbol is turned into a clean vector master, checked against",
+    "the picture, and set with the lettering code makes."
+   ],
+   [
+    "Claim nothing about registering or owning a mark beyond our terms."
+   ],
+   [
+    "Check the vector file against the generated picture before setting",
+    "the lettering with it."
+   ]
+  ],
+  "5bf": [
+   [
+    "His language answer rules every piece, page, ad and message of",
+    "that order; nothing of ours assumes, adds or drops a language."
+   ]
+  ],
+  "4in": [
+   [
+    "There is no human review team: never claim one."
+   ]
+  ],
+  "5bc": [
+   [
+    "A refused request, tool or piece is stopped before anything is",
+    "made, sent or shown."
+   ],
+   [
+    "Never soften his no, give it an exception or move it to another",
+    "tool."
+   ]
+  ],
+  "5ay": [
+   [
+    "720p in a 1080p film is enlarged by plain resize, never a",
+    "generation upscaler. Live footage may be shot larger; print stills",
+    "may be larger."
+   ]
+  ],
+  "4cq": [
+   {
+    "services": [
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Emirati dress is for citizens only: no generated person wears",
+     "kandura, ghutra and agal or abaya and shayla, or is shown as",
+     "Emirati."
+    ]
+   },
+   {
+    "services": [
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "No generated voice speaks Emirati dialect in an ad. A client may",
+     "supply their own Emirati people."
+    ]
+   }
+  ],
+  "4cr": [
+   [
+    "Use no generated music in a client piece until the music plan for",
+    "our team size is in place; film, TV and radio need enterprise",
+    "terms."
+   ],
+   [
+    "Keep music 12 to 18 dB below speech, never under 12. Audio peaks",
+    "at -1 dBTP; Spotify at -2."
+   ],
+   [
+    "Sound is checked by our agents, measured by code and heard by the",
+    "listening tool; no step waits for a person."
+   ]
+  ],
+  "4lu": [
+   [
+    "An existing brand keeps its fonts and its logo's colours; the logo",
+    "and font lists bind what we design."
+   ]
+  ],
+  "4jg": [
+   [
+    "Keep two fonts, no captured scroll, three or four header links, no",
+    "rows of equal cards."
+   ],
+   [
+    "A page opening is allowed if it can be skipped and holds nothing",
+    "back; no loading screen that makes the visitor wait."
+   ]
+  ],
+  "5ba": [
+   [
+    "No further round is taken after the free one; a new piece comes",
+    "only from what is left in the package or a new order."
+   ]
+  ],
+  "4wa": [
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "Arabic in a canvas or 3D texture only when the browser shapes it",
+     "and the same words are real page text; never draw body text."
+    ]
+   }
+  ],
+  "4uf": [
+   [
+    "Never say an email or WhatsApp campaign service is coming soon; a",
+    "strategy may name it as the client's own task, in one line."
+   ]
   ]
  },
  "first": [
   "4t",
-  "4ap",
   "4as",
   "4cm",
   "4cp",
@@ -2408,5 +3688,443 @@
   "4fq",
   "4oh",
   "4tq"
- ]
+ ],
+ "why": {
+  "4wo": "server capacity and set-up; no seat makes or says anything by it",
+  "4wp": "which past test verdicts count; a matter of our own test runs",
+  "4wq": "how our own test of the website service is run",
+  "4wr": "our own social test order; held on that order",
+  "4ws": "which publisher the product is wired to",
+  "4wt": "how knowledge search is tuned and measured",
+  "4wu": "tells the lead to add craft knowledge to the pool",
+  "4wv": "line length of code and files",
+  "4ww": "staging deploy of our app",
+  "4wx": "who makes our own app's screens",
+  "4xc": "keys and safety of our own live accounts",
+  "4xd": "order of the lead's work",
+  "4xe": "our own site order only; carried by its judgeBy setting",
+  "4xf": "a key kept in the environment",
+  "4xg": "a private address for our own site's form",
+  "4xh": "a host setting of our own site",
+  "4xi": "our own social accounts",
+  "4xj": "review window of one own order",
+  "4xk": "facts of our own site order only",
+  "4xl": "how our own site order is judged",
+  "4xo": "a sign-off recorded on one order",
+  "4xu": "our own site only; its pictures step is replaced by 4yg",
+  "4xw": "a spend cap since removed",
+  "4xx": "how the lead's units run; the repair flow is in code",
+  "4xy": "a session handover",
+  "4xz": "a session set-up",
+  "4ya": "the offer of our own site only",
+  "4yb": "our own brand brief; carried by that order's brief",
+  "4yd": "which session applies fixes",
+  "4ye": "a benchmark since withdrawn by 4yf",
+  "4yf": "order of the lead's proof work",
+  "4yi": "internal tool size ceilings",
+  "4yl": "a sign-off recorded on one order",
+  "4ym": "a review hold lifted for one step",
+  "4yo": "one order's concept pick",
+  "4yp": "model of worker sessions",
+  "4yq": "a review hold lifted for one order",
+  "4yr": "model settings in code",
+  "4ys": "money limits in our own runs",
+  "4yt": "the done check of our own units",
+  "4yu": "one test order of our own",
+  "4yv": "settings and holds of two own orders",
+  "4yw": "footer links of our own site",
+  "4yx": "how our own site order runs",
+  "4zc": "one headline of our own site",
+  "4zf": "our own brand position; belongs to our client profile",
+  "4zg": "how our own products are sold; belongs to our client profile",
+  "4zr": "handover of the repository",
+  "4zs": "refuses one piece of our own",
+  "4zu": "refuses our own earlier pieces",
+  "4zv": "dates of our debt list",
+  "4zw": "facts of our own site only",
+  "4zy": "the repository stays public",
+  "4zz": "money stops in our own scripts",
+  "5aa": "the lead's due dates",
+  "5ab": "order of the audit",
+  "5ac": "the look of our own app",
+  "5ae": "dates of the lead's units",
+  "5aj": "how the website study is made",
+  "5ak": "how the pool is measured and filled",
+  "5al": "how reference sites are recorded",
+  "5am": "order of the lead's work",
+  "5an": "a session handover",
+  "5ao": "one site dropped from the study list",
+  "5aq": "what the public chat record keeps",
+  "5au": "paid watching of reference films for study",
+  "5bg": "the line by line audit of the pool: how we work",
+  "5bh": "order of the lead's work; the tie rule stands in org/settled",
+  "5bi": "the offer of our own site only",
+  "5bj": "a spending approval for one order",
+  "5az": "the audit of the pool",
+  "4rn": "replaced by 4yc: websites have no change lock",
+  "4bm": "replaced: social by 4yz, websites by 4rs",
+  "4xv": "a sign-in setting of our staging app",
+  "1a": "session, delegation and worker rules for the lead",
+  "4an": "session, delegation and worker rules for the lead",
+  "4aq": "session, delegation and worker rules for the lead",
+  "4bw": "session, delegation and worker rules for the lead",
+  "4co": "session, delegation and worker rules for the lead",
+  "4ev": "session, delegation and worker rules for the lead",
+  "4fl": "session, delegation and worker rules for the lead",
+  "4fn": "session, delegation and worker rules for the lead",
+  "4fo": "session, delegation and worker rules for the lead",
+  "4fr": "session, delegation and worker rules for the lead",
+  "4ge": "session, delegation and worker rules for the lead",
+  "4gf": "session, delegation and worker rules for the lead",
+  "4gp": "session, delegation and worker rules for the lead",
+  "4gy": "session, delegation and worker rules for the lead",
+  "4gz": "session, delegation and worker rules for the lead",
+  "4ha": "session, delegation and worker rules for the lead",
+  "4jl": "session, delegation and worker rules for the lead",
+  "4md": "session, delegation and worker rules for the lead",
+  "4ub": "session, delegation and worker rules for the lead",
+  "4rc": "session, delegation and worker rules for the lead",
+  "4up": "session, delegation and worker rules for the lead",
+  "4uq": "session, delegation and worker rules for the lead",
+  "4uz": "session, delegation and worker rules for the lead",
+  "4vb": "session, delegation and worker rules for the lead",
+  "4vd": "session, delegation and worker rules for the lead",
+  "4ve": "session, delegation and worker rules for the lead",
+  "4vw": "session, delegation and worker rules for the lead",
+  "4ux": "session, delegation and worker rules for the lead",
+  "4nc": "session, delegation and worker rules for the lead",
+  "4af": "repository, public record, hand-over or ledger upkeep",
+  "4ag": "repository, public record, hand-over or ledger upkeep",
+  "4cb": "repository, public record, hand-over or ledger upkeep",
+  "4ct": "repository, public record, hand-over or ledger upkeep",
+  "4fs": "repository, public record, hand-over or ledger upkeep",
+  "4fw": "repository, public record, hand-over or ledger upkeep",
+  "4lr": "repository, public record, hand-over or ledger upkeep",
+  "4nw": "repository, public record, hand-over or ledger upkeep",
+  "4nx": "repository, public record, hand-over or ledger upkeep",
+  "4uh": "repository, public record, hand-over or ledger upkeep",
+  "4uw": "repository, public record, hand-over or ledger upkeep",
+  "4cg": "a test run, exam or judging hold of our own",
+  "4cy": "a test run, exam or judging hold of our own",
+  "4eq": "a test run, exam or judging hold of our own",
+  "4eu": "a test run, exam or judging hold of our own",
+  "4ex": "a test run, exam or judging hold of our own",
+  "4ez": "a test run, exam or judging hold of our own",
+  "4fb": "a test run, exam or judging hold of our own",
+  "4fc": "a test run, exam or judging hold of our own",
+  "4fd": "a test run, exam or judging hold of our own",
+  "4fe": "a test run, exam or judging hold of our own",
+  "4fg": "a test run, exam or judging hold of our own",
+  "4fh": "a test run, exam or judging hold of our own",
+  "4fi": "a test run, exam or judging hold of our own",
+  "4fj": "a test run, exam or judging hold of our own",
+  "4fk": "a test run, exam or judging hold of our own",
+  "4gd": "a test run, exam or judging hold of our own",
+  "4gs": "a test run, exam or judging hold of our own",
+  "4hc": "a test run, exam or judging hold of our own",
+  "4iv": "a test run, exam or judging hold of our own",
+  "4ob": "a test run, exam or judging hold of our own",
+  "4oc": "a test run, exam or judging hold of our own",
+  "4od": "a test run, exam or judging hold of our own",
+  "4oj": "a test run, exam or judging hold of our own",
+  "4ok": "a test run, exam or judging hold of our own",
+  "4om": "a test run, exam or judging hold of our own",
+  "4op": "a test run, exam or judging hold of our own",
+  "4pn": "a test run, exam or judging hold of our own",
+  "4pz": "a test run, exam or judging hold of our own",
+  "4sm": "a test run, exam or judging hold of our own",
+  "4td": "a test run, exam or judging hold of our own",
+  "4ts": "a test run, exam or judging hold of our own",
+  "4ua": "a test run, exam or judging hold of our own",
+  "4va": "a test run, exam or judging hold of our own",
+  "4vh": "a test run, exam or judging hold of our own",
+  "4vr": "a test run, exam or judging hold of our own",
+  "4wg": "a test run, exam or judging hold of our own",
+  "4bs": "how the lead builds, checks and proves the product",
+  "4kg": "how the lead builds, checks and proves the product",
+  "4lc": "how the lead builds, checks and proves the product",
+  "4ll": "how the lead builds, checks and proves the product",
+  "4ln": "how the lead builds, checks and proves the product",
+  "4lv": "how the lead builds, checks and proves the product",
+  "4lx": "how the lead builds, checks and proves the product",
+  "4mq": "how the lead builds, checks and proves the product",
+  "4mr": "how the lead builds, checks and proves the product",
+  "4mx": "how the lead builds, checks and proves the product",
+  "4oo": "how the lead builds, checks and proves the product",
+  "4pt": "how the lead builds, checks and proves the product",
+  "4rv": "how the lead builds, checks and proves the product",
+  "4si": "how the lead builds, checks and proves the product",
+  "4sk": "how the lead builds, checks and proves the product",
+  "4sy": "how the lead builds, checks and proves the product",
+  "4tn": "how the lead builds, checks and proves the product",
+  "4ur": "how the lead builds, checks and proves the product",
+  "4ut": "how the lead builds, checks and proves the product",
+  "4uv": "how the lead builds, checks and proves the product",
+  "4uy": "how the lead builds, checks and proves the product",
+  "4vv": "how the lead builds, checks and proves the product",
+  "4vx": "how the lead builds, checks and proves the product",
+  "4we": "how the lead builds, checks and proves the product",
+  "4cd": "money, keys or vendor accounts of our own",
+  "4cf": "money, keys or vendor accounts of our own",
+  "4ch": "money, keys or vendor accounts of our own",
+  "4cj": "money, keys or vendor accounts of our own",
+  "4cu": "money, keys or vendor accounts of our own",
+  "4cw": "money, keys or vendor accounts of our own",
+  "4do": "money, keys or vendor accounts of our own",
+  "4eg": "the lead's use of a key",
+  "4jf": "money, keys or vendor accounts of our own",
+  "4kk": "money, keys or vendor accounts of our own",
+  "4kr": "money, keys or vendor accounts of our own",
+  "4mf": "money, keys or vendor accounts of our own",
+  "4mv": "money, keys or vendor accounts of our own",
+  "4mz": "money, keys or vendor accounts of our own",
+  "4nd": "money, keys or vendor accounts of our own",
+  "4nv": "money, keys or vendor accounts of our own",
+  "4oe": "money, keys or vendor accounts of our own",
+  "4of": "money, keys or vendor accounts of our own",
+  "4pm": "money, keys or vendor accounts of our own",
+  "4qb": "money, keys or vendor accounts of our own",
+  "4qk": "money, keys or vendor accounts of our own",
+  "4ql": "money, keys or vendor accounts of our own",
+  "4ui": "money, keys or vendor accounts of our own",
+  "4us": "money, keys or vendor accounts of our own",
+  "4vj": "money, keys or vendor accounts of our own",
+  "4vl": "money, keys or vendor accounts of our own",
+  "4vm": "money, keys or vendor accounts of our own",
+  "1b": "build plan, order of work and launch date of the product",
+  "4dg": "build plan, order of work and launch date of the product",
+  "4di": "build plan, order of work and launch date of the product",
+  "4fv": "build plan, order of work and launch date of the product",
+  "4lh": "build plan, order of work and launch date of the product",
+  "4ri": "build plan, order of work and launch date of the product",
+  "4vt": "build plan, order of work and launch date of the product",
+  "4bt": "tooling, providers or models chosen by the lead",
+  "4bu": "tooling, providers or models chosen by the lead",
+  "4bv": "tooling, providers or models chosen by the lead",
+  "4cz": "tooling, providers or models chosen by the lead",
+  "4dl": "tooling, providers or models chosen by the lead",
+  "4dp": "tooling, providers or models chosen by the lead",
+  "4ds": "tooling, providers or models chosen by the lead",
+  "4eh": "tooling, providers or models chosen by the lead",
+  "4jc": "tooling, providers or models chosen by the lead",
+  "4jd": "tooling, providers or models chosen by the lead",
+  "4jt": "tooling, providers or models chosen by the lead",
+  "4ju": "tooling, providers or models chosen by the lead",
+  "4jv": "tooling, providers or models chosen by the lead",
+  "4kc": "tooling, providers or models chosen by the lead",
+  "4lf": "tooling, providers or models chosen by the lead",
+  "4ma": "tooling, providers or models chosen by the lead",
+  "4na": "tooling, providers or models chosen by the lead",
+  "4nb": "tooling, providers or models chosen by the lead",
+  "4pd": "tooling, providers or models chosen by the lead",
+  "4qi": "tooling, providers or models chosen by the lead",
+  "4ei": "our own app, site or brand; that order carries it",
+  "4ej": "our own app, site or brand; that order carries it",
+  "4ek": "our own app, site or brand; that order carries it",
+  "4du": "our own app, site or brand; that order carries it",
+  "4dz": "our own app, site or brand; that order carries it",
+  "4ib": "our own app, site or brand; that order carries it",
+  "4id": "our own app, site or brand; that order carries it",
+  "4if": "our own app, site or brand; that order carries it",
+  "4ih": "our own app, site or brand; that order carries it",
+  "4ii": "our own app, site or brand; that order carries it",
+  "4il": "our own app, site or brand; that order carries it",
+  "4im": "our own app, site or brand; that order carries it",
+  "4ir": "our own app, site or brand; that order carries it",
+  "4is": "our own app, site or brand; that order carries it",
+  "4jy": "our own app, site or brand; that order carries it",
+  "4ka": "our own app, site or brand; that order carries it",
+  "4kb": "our own app, site or brand; that order carries it",
+  "4km": "our own app, site or brand; that order carries it",
+  "4ko": "our own app, site or brand; that order carries it",
+  "4lk": "our own app, site or brand; that order carries it",
+  "4li": "our own app, site or brand; that order carries it",
+  "4my": "our own app, site or brand; that order carries it",
+  "4pl": "our own app, site or brand; that order carries it",
+  "4pq": "our own app, site or brand; that order carries it",
+  "4pr": "our own app, site or brand; that order carries it",
+  "4ps": "our own app, site or brand; that order carries it",
+  "4pv": "our own app, site or brand; that order carries it",
+  "4pw": "our own app, site or brand; that order carries it",
+  "4qa": "our own app, site or brand; that order carries it",
+  "4qc": "our own app, site or brand; that order carries it",
+  "4qd": "our own app, site or brand; that order carries it",
+  "4qu": "our own app, site or brand; that order carries it",
+  "4qv": "our own app, site or brand; that order carries it",
+  "4sa": "our own app, site or brand; that order carries it",
+  "4sc": "our own app, site or brand; that order carries it",
+  "4sr": "our own app, site or brand; that order carries it",
+  "4sv": "our own app, site or brand; that order carries it",
+  "4sw": "our own app, site or brand; that order carries it",
+  "4sx": "our own app, site or brand; that order carries it",
+  "4te": "our own app, site or brand; that order carries it",
+  "4tf": "our own app, site or brand; that order carries it",
+  "4tg": "our own app, site or brand; that order carries it",
+  "4th": "our own app, site or brand; that order carries it",
+  "4vs": "our own app, site or brand; that order carries it",
+  "4ck": "our own app, site or brand; that order carries it",
+  "4et": "feedback on one piece; its rule is carded elsewhere",
+  "4it": "feedback on one piece; its rule is carded elsewhere",
+  "4iu": "feedback on one piece; its rule is carded elsewhere",
+  "4iy": "feedback on one piece; its rule is carded elsewhere",
+  "4jo": "feedback on one piece; its rule is carded elsewhere",
+  "4jp": "feedback on one piece; its rule is carded elsewhere",
+  "4ks": "feedback on one piece; its rule is carded elsewhere",
+  "4kx": "feedback on one piece; its rule is carded elsewhere",
+  "4ky": "feedback on one piece; its rule is carded elsewhere",
+  "4sz": "feedback on one piece; its rule is carded elsewhere",
+  "4tl": "feedback on one piece; its rule is carded elsewhere",
+  "4tr": "feedback on one piece; its rule is carded elsewhere",
+  "4bx": "knowledge or study work for the pool, held by the packs",
+  "4by": "knowledge or study work for the pool, held by the packs",
+  "4ca": "knowledge or study work for the pool, held by the packs",
+  "4cc": "knowledge or study work for the pool, held by the packs",
+  "4cv": "knowledge or study work for the pool, held by the packs",
+  "4dd": "knowledge or study work for the pool, held by the packs",
+  "4dh": "knowledge or study work for the pool, held by the packs",
+  "4dm": "knowledge or study work for the pool, held by the packs",
+  "4ed": "knowledge or study work for the pool, held by the packs",
+  "4ee": "knowledge or study work for the pool, held by the packs",
+  "4ef": "knowledge or study work for the pool, held by the packs",
+  "4ji": "knowledge or study work for the pool, held by the packs",
+  "4nn": "knowledge or study work for the pool, held by the packs",
+  "4ny": "knowledge or study work for the pool, held by the packs",
+  "4nz": "knowledge or study work for the pool, held by the packs",
+  "4on": "knowledge or study work for the pool, held by the packs",
+  "4oq": "knowledge or study work for the pool, held by the packs",
+  "4pf": "knowledge or study work for the pool, held by the packs",
+  "4s": "knowledge or study work for the pool, held by the packs",
+  "4tk": "knowledge or study work for the pool, held by the packs",
+  "4tt": "knowledge or study work for the pool, held by the packs",
+  "4tu": "knowledge or study work for the pool, held by the packs",
+  "4tv": "knowledge or study work for the pool, held by the packs",
+  "4tw": "knowledge or study work for the pool, held by the packs",
+  "4tx": "knowledge or study work for the pool, held by the packs",
+  "4b": "a feature or operation of our app, built in code",
+  "4l": "a feature or operation of our app, built in code",
+  "4m": "a feature or operation of our app, built in code",
+  "4u": "a feature or operation of our app, built in code",
+  "4v": "a feature or operation of our app, built in code",
+  "4gn": "a feature or operation of our app, built in code",
+  "4go": "a feature or operation of our app, built in code",
+  "4ki": "a feature or operation of our app, built in code",
+  "4la": "a feature or operation of our app, built in code",
+  "4lb": "a feature or operation of our app, built in code",
+  "4lt": "a feature or operation of our app, built in code",
+  "4np": "a feature or operation of our app, built in code",
+  "4qw": "a feature or operation of our app, built in code",
+  "4qx": "a feature or operation of our app, built in code",
+  "4qz": "a feature or operation of our app, built in code",
+  "4ra": "a feature or operation of our app, built in code",
+  "4rd": "a feature or operation of our app, built in code",
+  "4rj": "a feature or operation of our app, built in code",
+  "4rt": "a feature or operation of our app, built in code",
+  "4ug": "a feature or operation of our app, built in code",
+  "4vn": "a feature or operation of our app, built in code",
+  "4vo": "a feature or operation of our app, built in code",
+  "4cn": "a feature or operation of our app, built in code",
+  "4cs": "carded under a later or fuller entry (4ro, prices)",
+  "4f": "carded under a later or fuller entry (4ro, prices)",
+  "4fx": "carded under a later or fuller entry (4ro, prices)",
+  "4gg": "carded under a later or fuller entry (4ro, prices)",
+  "4hg": "carded under a later or fuller entry (4ro, prices)",
+  "4ml": "carded under a later or fuller entry (4ro, prices)",
+  "4mm": "carded under a later or fuller entry (4ro, prices)",
+  "4po": "carded under a later or fuller entry (4ro, prices)",
+  "4qq": "carded under a later or fuller entry (4ro, prices)",
+  "4hs": "replaced by 4qt and 4rz: we do not host",
+  "4hj": "carded under a later or fuller entry (4ro, prices)",
+  "4c": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4d": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4h": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4q": "carded as 4ax: the competitor study",
+  "4w": "Arabic editor role; Arabic is now carded under 4wa",
+  "4x": "a specification read into the packs; carded as 4e",
+  "4r": "replaced: Arabic is checked by tool (4wa)",
+  "4ce": "replaced: Arabic is checked by tool (4wa)",
+  "4mn": "replaced: Arabic is checked by tool (4wa)",
+  "4vq": "how Arabic groups pass; the client side is carded as 4wa",
+  "4dt": "carded as 4zh and 4wl",
+  "4dw": "replaced by the higher sector bar of 5af",
+  "4el": "replaced by the higher sector bar of 5af",
+  "4iq": "replaced by the higher sector bar of 5af",
+  "4mj": "carded as 4mi and 5ag",
+  "4dy": "replaced by 4qt and 4rz: no access is taken to host",
+  "4de": "a condition on our own paid tests",
+  "4fa": "carded as 4he: the study of recent posts",
+  "4hf": "tells the lead not to fix agent work in code",
+  "4jj": "carded as 4db",
+  "4jr": "replaced by 4yh",
+  "4qf": "replaced by 4yh",
+  "4ni": "carded as 5ap",
+  "4oa": "carded as 4yk",
+  "4ol": "carded as 4vc",
+  "4ot": "carded in the services of 4or and 4os",
+  "4ou": "carded as 4os",
+  "4ov": "carded as 5ar",
+  "4ow": "carded as 5ar",
+  "4ox": "carded as 4or",
+  "4pe": "about our own test spend",
+  "4py": "carded as 4zq",
+  "4qs": "carded as 4re",
+  "4sg": "carded as 4se",
+  "4sj": "our own testing devices",
+  "4ti": "which tools we connect to",
+  "4tz": "carded as 4zt",
+  "4ud": "replaced by 4zm; video watching carded as 4or",
+  "4ue": "rival-comparison exceptions, carded as 4so",
+  "4vu": "a method on trial for concepts; 4yg holds",
+  "4rw": "replaced by 4vi",
+  "3a": "a lead's build call on the module or its packs, held in code",
+  "3b": "a lead's build call on the module or its packs, held in code",
+  "3c": "a lead's build call on the module or its packs, held in code",
+  "3e": "a lead's build call on the module or its packs, held in code",
+  "3f": "a lead's build call on the module or its packs, held in code",
+  "3i": "a lead's build call on the module or its packs, held in code",
+  "3j": "a lead's build call on the module or its packs, held in code",
+  "3k": "a lead's build call on the module or its packs, held in code",
+  "3l": "a lead's build call on the module or its packs, held in code",
+  "3m": "a lead's build call on the module or its packs, held in code",
+  "3n": "a lead's build call on the module or its packs, held in code",
+  "3o": "a lead's build call on the module or its packs, held in code",
+  "3p": "a lead's build call on the module or its packs, held in code",
+  "3q": "a lead's build call on the module or its packs, held in code",
+  "3r": "a lead's build call on the module or its packs, held in code",
+  "3s": "a lead's build call on the module or its packs, held in code",
+  "3t": "a lead's build call on the module or its packs, held in code",
+  "3u": "a lead's build call on the module or its packs, held in code",
+  "3v": "a lead's build call on the module or its packs, held in code",
+  "4a": "a lead's build call on the module or its packs, held in code",
+  "4y": "a lead's build call on the module or its packs, held in code",
+  "4z": "a lead's build call on the module or its packs, held in code",
+  "4aa": "a lead's build call on the module or its packs, held in code",
+  "4ah": "a lead's build call on the module or its packs, held in code",
+  "4ak": "a lead's build call on the module or its packs, held in code",
+  "4al": "a lead's build call on the module or its packs, held in code",
+  "4be": "a lead's build call on the module or its packs, held in code",
+  "4bf": "a lead's build call on the module or its packs, held in code",
+  "4bg": "a lead's build call on the module or its packs, held in code",
+  "4aj": "order of the lead's build work",
+  "4bb": "order of the lead's build work",
+  "4bd": "order of the lead's build work",
+  "4bj": "order of the lead's build work",
+  "4bk": "order of the lead's build work",
+  "4ic": "order of the lead's build work",
+  "4je": "order of the lead's build work",
+  "4vg": "order of the lead's build work",
+  "4vp": "order of the lead's build work",
+  "4mh": "order of the lead's build work",
+  "4mu": "order of the lead's build work",
+  "4ar": "carded as 4db",
+  "4ay": "carded as 4or",
+  "4bi": "replaced: no price is told (4ro)",
+  "4kj": "approval of one own site's copy",
+  "4lw": "no budget is set for each site; money limits are ours",
+  "4yz": "replaced by 5bf, whose card carries the language rule",
+  "4rs": "replaced by 5bf, whose card carries the language rule",
+  "4zn": "its rule stands in the card of 4zt: every call opens its guides",
+  "4ap": "the same bar stands in the card of 4qo, for every agent",
+  "4hm": "the same bar stands in the card of 4qo, for every agent",
+  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them"
+ }
 }

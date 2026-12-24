@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c7ae8c3597",
+   "hash":"e7bf594ed4",
    "tags":[
    "read","calls","places","field","quotas","data","figures","youtube"
   ],"sections":[
@@ -16,23 +16,24 @@
   ]},
   {"file":
    "adapter-today.md",
-   "hash":"64e10fdb9e",
+   "hash":"3fa6885b4b",
    "tags":[
-   "read","call","page","refuses","address","category","google","list"
+   "read","call","page","refuses","google","adapter","address","category"
   ],"sections":[
    [1,1,"The product's Google adapter today"],
    [6,2,"Use this when"],
-   [13,2,"The door"],
-   [45,2,"Places (maps source)"],
-   [78,2,"YouTube (public figures port)"],
-   [115,2,"PageSpeed"],
-   [134,2,"What to do when the adapter is not enough"]
+   [13,2,"What else the product has (re-read in code 2026-12-24)"],
+   [24,2,"The door"],
+   [57,2,"Places (maps source)"],
+   [90,2,"YouTube (public figures port)"],
+   [128,2,"PageSpeed"],
+   [147,2,"What to do when the adapter is not enough"]
   ]},
   {"file":
    "business-profile-performance-api.md",
-   "hash":"8a92099f17",
+   "hash":"416f035130",
    "tags":[
-   "business","clicks","impressions","call","metric","monthly","search",
+   "business","clicks","calls","impressions","monthly","metric","search",
    "counts"
   ],"sections":[
    [1,1,"Business Profile Performance API"],
@@ -94,21 +95,21 @@
   ]},
   {"file":
    "places-cost-and-quota.md",
-   "hash":"b61a70ab8a",
+   "hash":"74e4514664",
    "tags":[
    "enterprise","free","pages","search","monthly","quota","account",
    "cost"
   ],"sections":[
    [1,1,"Places cost, free caps and quota"],
    [5,2,"Use this when"],
-   [13,2,"How billing works"],
-   [31,2,"Price per request (first tier, USD)"],
-   [40,2,"Costing a run"],
-   [59,2,"Quota"],
-   [72,2,"Controls to set before any bulk run"],
-   [81,2,"Failure modes"],
-   [93,2,"Read again on 2026-12-14"],
-   [107,2,"Choosing"]
+   [14,2,"How billing works"],
+   [32,2,"Price per request (first tier, USD)"],
+   [41,2,"Costing a run"],
+   [60,2,"Quota"],
+   [73,2,"Controls to set before any bulk run"],
+   [82,2,"Failure modes"],
+   [94,2,"Read again on 2026-12-14"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "places-details-photos.md",
@@ -144,7 +145,7 @@
   ]},
   {"file":
    "places-fields-and-skus.md",
-   "hash":"fd618b91f4",
+   "hash":"21325d4f2f",
    "tags":[
    "places","fields","enterprise","search","free","atmosphere","tier",
    "details"
@@ -194,7 +195,7 @@
   ]},
   {"file":
    "places-recipes.md",
-   "hash":"8534063411",
+   "hash":"61215aed3d",
    "tags":[
    "places","query","category","arabic","district","name","page","sweep"
   ],"sections":[
@@ -210,10 +211,10 @@
   ]},
   {"file":
    "places-terms.md",
-   "hash":"1bca8229e9",
+   "hash":"03e46f9703",
    "tags":[
-   "places","content","reviews","terms","google","allows","attributing",
-   "client"
+   "places","content","terms","reviews","google","allows","maps",
+   "attributing"
   ],"sections":[
    [1,1,"Places terms: storing, showing and attributing"],
    [6,2,"Use this when"],
@@ -223,10 +224,10 @@
    [70,2,"Photos and reviews"],
    [84,2,"AI-powered summaries"],
    [92,2,"Training, ownership and commercial use"],
-   [104,2,"Failure modes"],
-   [111,2,"Read in the Terms themselves, 2026-12-14"],
-   [138,2,"Choosing"],
-   [150,2,"More traps"]
+   [101,2,"Failure modes"],
+   [108,2,"Read in the Terms themselves, 2026-12-14"],
+   [135,2,"Choosing"],
+   [147,2,"More traps"]
   ]},
   {"file":
    "places-text-search.md",
@@ -249,7 +250,7 @@
   ]},
   {"file":
    "places-types.md",
-   "hash":"3634913fe1",
+   "hash":"4945d8d94f",
    "tags":[
    "types","restaurant","table","places","primary","shopping","filter",
    "food"
@@ -264,7 +265,7 @@
   ]},
   {"file":
    "search-console-api.md",
-   "hash":"1fd34e4880",
+   "hash":"2acbb11652",
    "tags":[
    "query","property","page","data","filtered","search","date","grouped"
   ],"sections":[
@@ -369,42 +370,42 @@
   ]},
   {"file":
    "youtube-quota.md",
-   "hash":"52bd822e55",
+   "hash":"336bfcdc28",
    "tags":[
-   "list","units","cost","call","page","videos","quota","channels"
+   "list","units","cost","call","page","videos","channels","quota"
   ],"sections":[
    [1,1,"YouTube Data API v3: quota and cost planning"],
    [5,2,"Use this when"],
    [11,2,"The allowance"],
    [34,2,"Cost per method (units)"],
-   [49,2,"Planning arithmetic"],
-   [65,2,"Keys and OAuth"],
-   [79,2,"Quota extension and audits"],
-   [87,2,"Failure modes"],
-   [98,2,"Read again on 2026-12-14"],
-   [110,2,"Choosing"],
-   [126,2,"More traps"]
+   [50,2,"Planning arithmetic"],
+   [66,2,"Keys and OAuth"],
+   [81,2,"Quota extension and audits"],
+   [89,2,"Failure modes"],
+   [100,2,"Read again on 2026-12-14"],
+   [112,2,"Choosing"],
+   [128,2,"More traps"]
   ]},
   {"file":
    "youtube-recipes.md",
-   "hash":"609e899251",
+   "hash":"2e95edb220",
    "tags":[
-   "films","view","channel","median","public","read","window","comments"
+   "view","films","channel","median","read","client","public","window"
   ],"sections":[
    [1,1,"YouTube recipes: benchmarking a channel or a field"],
    [5,2,"Use this when"],
    [11,2,"1. One-channel snapshot"],
-   [31,2,"2. Compare a field of competitors"],
-   [45,2,"3. Cadence and consistency"],
-   [53,2,"4. Format and language mix"],
-   [64,2,"5. Reading a film that spiked"],
-   [73,2,"6. What the public API cannot tell you"],
-   [82,2,"7. The client's own channel"],
-   [88,2,"Failure modes"]
+   [33,2,"2. Compare a field of competitors"],
+   [48,2,"3. Cadence and consistency"],
+   [56,2,"4. Format and language mix"],
+   [67,2,"5. Reading a film that spiked"],
+   [76,2,"6. What the public API cannot tell you"],
+   [85,2,"7. The client's own channel"],
+   [94,2,"Failure modes"]
   ]},
   {"file":
    "youtube-search-comments.md",
-   "hash":"a853d76bfe",
+   "hash":"a51e7c4d13",
    "tags":[
    "list","search","comments","videos","reads","relevance","order",
    "pages"
@@ -413,28 +414,28 @@
    [6,2,"Use this when"],
    [12,2,"search.list"],
    [49,2,"commentThreads.list"],
-   [84,2,"Parts of the API the product cannot use"],
-   [103,2,"Failure modes"],
-   [112,2,"Read again on 2026-12-14"],
-   [126,2,"Choosing"],
-   [140,2,"Traps"]
+   [84,2,"Parts outside the public-figures adapter"],
+   [104,2,"Failure modes"],
+   [113,2,"Read again on 2026-12-14"],
+   [127,2,"Choosing"],
+   [141,2,"Traps"]
   ]},
   {"file":
    "youtube-terms-errors.md",
-   "hash":"9b550d81ff",
+   "hash":"00832626ab",
    "tags":[
    "data","read","days","s14337","youtube","client","count","date"
   ],"sections":[
    [1,1,"YouTube API terms, storage and errors"],
    [5,2,"Use this when"],
    [12,2,"Storage and refresh"],
-   [52,2,"Displaying data"],
-   [59,2,"Errors (reason, HTTP, what to do)"],
-   [90,2,"What to check first when results are wrong"],
-   [101,2,"Failure modes"],
-   [107,2,"Read again on 2026-12-14"],
-   [131,2,"Choosing"],
-   [142,2,"More traps"]
+   [53,2,"Displaying data"],
+   [60,2,"Errors (reason, HTTP, what to do)"],
+   [91,2,"What to check first when results are wrong"],
+   [102,2,"Failure modes"],
+   [108,2,"Read again on 2026-12-14"],
+   [132,2,"Choosing"],
+   [143,2,"More traps"]
   ]}
  ]}
 ]}

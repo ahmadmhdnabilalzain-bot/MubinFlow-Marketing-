@@ -5,8 +5,8 @@ Verified: 2026-12-14
 Read when a name, a word or a voice script could be read two ways, or
 when a layout shows vowel marks. Not for full vowelling of any text.
 
-Map: the rule, line 15; where marks belong, 22; vowel, reword or leave,
-44; layout notes, 79.
+Map: the rule, line 17; where marks belong, 24; vowel, reword or leave,
+47; layout notes, 114.
 
 ## What the standards say
 
@@ -69,8 +69,8 @@ this order and stop at the first yes [judgment]:
 
 For a voice script the rule is stricter: marks only on names and on a
 word that stays ambiguous after rewording, because the effect of a
-mark on a given voice is settled by a transcript read-back and a
-listener, never by the editor.
+mark on a given voice is settled by a transcript read-back under the
+Arabic gate (4me), never by the editor.
 
 Worked case (Sahaab Skin Clinic, fictional): a lettered title reads
 "جمال" alone. Beauty (جَمال) and camels (جِمال) are the two readings,
@@ -93,9 +93,9 @@ platform's own normalisation]
    depend on. Done when the pattern lists those code points, not a
    category.
 3. **Compare before and after** on a word list and report every
-   letter that changed:
-   `node skills/arabic-editor/scripts/strip-marks.mjs <words>`. Done
-   when the report is on the note.
+   letter that changed (the check of `scripts/strip-marks.mjs` runs
+   on your text). Done when the changed letters, or "none seen", are
+   on the note.
 4. **Work the cost of the opt-out.** A reader who opts out of
    stripping keeps exact matching but loses recall for unmarked
    queries; state both and who decides.

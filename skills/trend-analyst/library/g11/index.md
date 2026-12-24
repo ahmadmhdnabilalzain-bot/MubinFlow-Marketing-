@@ -25,6 +25,6 @@ Read this file to find the right culture method. Older files stay in
 
 ## Script
 
-`node skills/trend-analyst/scripts/check-culture-claims.mjs map.json`
+The check runs on your text (`scripts/check-culture-claims.mjs`): it
 checks that every claim has a source or a judgment tag, no sweeping
 group claim, dates sourced and generation claims given a base.

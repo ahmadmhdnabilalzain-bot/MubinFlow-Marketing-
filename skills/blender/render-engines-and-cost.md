@@ -45,9 +45,8 @@ and pricing a render on a rented graphics-card machine.
 - **Light paths**: fewer bounces for exteriors and graphics; clamp
   indirect light to kill fireflies rather than raising samples.
 - **Resolution**: render at the delivery size (1080 x 1920 for Reels
-  and Stories); render 4K only when the client's brief asks for it in
-  writing; cost scales with pixels, so 4K costs about four times
-  1080p. [judgment]
+  and Stories); no 4K film is rendered or exported (5ay). Stills for print
+  may be larger; 4K costs about four times 1080p. [judgment]
 
 ## EEVEE settings that matter
 
@@ -71,8 +70,8 @@ updated 10 Dec 2026, centralbank.ae exchange rates page); round up.
 Worked example (a 30-second, 30 fps packshot film, 900 frames, on an
 L40S at USD 1.09 an hour):
 - EEVEE at 3 s a frame: 2,700 s, 0.75 h, USD 0.82, about AED 3.
-- Cycles at 45 s a frame, denoised: 40,500 s, 11.3 h, USD 12.3, about
-  AED 46.
+- Cycles at 45 s a frame, denoised: 40,500 s, 11.25 h, USD 12.3, about
+  AED 46. [judgment]
 - Two full re-renders for notes triple it. Add 20% for boot, upload
   and failures. [judgment]
 The seconds-per-frame figures are examples; measure your scene.

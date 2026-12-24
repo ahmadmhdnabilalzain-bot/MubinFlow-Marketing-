@@ -4,6 +4,7 @@
 // checker's words.
 import type { RateClass } from "../../../tools/lib/frame-rate.mjs";
 import fs from "node:fs";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { checkFile, type CheckResult, type DeliveryProfile }
   from "@payroll/marketing-delivery-profiles";
 import { DEFAULT_EXPORT, type ExportSettings } from "./blender-job";
@@ -19,6 +20,9 @@ const first = (a?: readonly string[]) => a?.[0]?.toLowerCase();
 export function exportFromProfile(p: DeliveryProfile, t: Timeline):
 ExportSettings | Refused {
   const w = p.pixels?.deliver;
+  const big = filmSizeProblem(t.canvas.width, t.canvas.height);
+  if (big) return { ok: false, refusals: [{ where: "canvas",
+    message: big }] };
   if (w && (w.w !== t.canvas.width || w.h !== t.canvas.height)) {
     return { ok: false, refusals: [{ where: "canvas", message: `profile `
       + `${p.id} delivers ${w.w}x${w.h}; the film is ${t.canvas.width}x`

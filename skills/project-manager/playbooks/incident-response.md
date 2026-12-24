@@ -29,7 +29,7 @@ evidence while you do it [S32].
    escalation to the owner; nothing else is owed). Ask for pause, not delete;
    hold the send, not cancel it; leave unaffected items alone (the
    English ads). A missed 10-minute answer goes up to the Operations
-   Manager, by phone if there is no reply.
+   Manager, again by app and email if there is no reply.
 4. **If the Operations Manager is unreachable**, the emergency pause
    route is: the channel owner's own standing right to pause their
    channel for a factual error, logged with the reason. It releases

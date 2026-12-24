@@ -85,7 +85,7 @@ org chart.
 
 - Ad: roof or one pillar, one RTB.
 - Page: roof as headline, pillars as sections, RTB in each.
-- Email: one pillar per email in a sequence.
+- Email (advice only; we send none, 4uf): one pillar per email.
 - Check: every line of a deliverable maps to a roof, pillar or proof;
   a line that maps to none is cut or moved.
 

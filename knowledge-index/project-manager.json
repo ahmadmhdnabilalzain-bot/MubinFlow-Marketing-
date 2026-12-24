@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6f6979f20c",
+   "hash":"aeecbf6d17",
    "tags":[
    "read","playbooks","plan","frameworks","client","tasks","manager",
    "dates"
@@ -113,28 +113,28 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"a8e6bd9529",
+   "hash":"8f68cab31a",
    "tags":[
-   "working","plan","approvals","friday","client","days","dates",
+   "working","plan","approvals","client","friday","dates","days",
    "weekend"
   ],"sections":[
    [1,1,"The UAE in the schedule"],
    [10,2,"Weekend and working week"],
    [40,2,"Holidays that are confirmed late"],
-   [61,2,"Ramadan"],
-   [75,3,"A launch on the first day of Ramadan"],
-   [92,2,"Summer"],
-   [102,2,"Permits and reviews: lead times in the schedule"],
-   [146,2,"Client behaviour that changes plans [judgment]"],
-   [160,2,"Worked mini-example"]
+   [62,2,"Ramadan"],
+   [76,3,"A launch on the first day of Ramadan"],
+   [93,2,"Summer"],
+   [103,2,"Permits and reviews: lead times in the schedule"],
+   [147,2,"Client behaviour that changes plans [judgment]"],
+   [161,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "brief-coverage.md",
-   "hash":"9bbcfeecb9",
+   "hash":"2460e81b69",
    "tags":[
-   "plan","brief","line","counts","every","list","tiers","calendar"
+   "plan","brief","line","counts","creators","event","every","list"
   ],"sections":[
    [1,1,"Checklist: brief coverage"]
   ]},
@@ -153,10 +153,10 @@
   ]},
   {"file":
    "go-live.md",
-   "hash":"79edc67bf5",
+   "hash":"c2d9a7d08e",
    "tags":[
-   "launch","checked","date","line","tracking","working","approvals",
-   "assets"
+   "launch","checked","client","date","line","tracking","working",
+   "approvals"
   ],"sections":[
    [1,1,"Checklist: go-live"],
    [8,2,"Build and QA"],
@@ -182,7 +182,7 @@
   ]},
   {"file":
    "pre-delivery-gate.md",
-   "hash":"b0fde6c2eb",
+   "hash":"69c083a7aa",
    "tags":[
    "numbers","brief","posts","dates","fails","match","passes","signer"
   ],"sections":[
@@ -191,9 +191,9 @@
    [17,2,"Sign-off"],
    [23,2,"Facts"],
    [33,2,"Constraints"],
-   [48,2,"Readiness"],
-   [59,2,"Plan"],
-   [66,2,"Decision"]
+   [49,2,"Readiness"],
+   [60,2,"Plan"],
+   [67,2,"Decision"]
   ]},
   {"file":
    "review-recommendation.md",
@@ -217,22 +217,22 @@
   ]},
   {"file":
    "daleel-project-plan.md",
-   "hash":"92729a75a0",
+   "hash":"d97a04fa51",
    "tags":[
-   "account-manager","client","build","days","performance-lead","plan",
-   "operations-manager","sign-off"
+   "account-manager","client","days","build","plan","operations-manager",
+   "performance-lead","sign-off"
   ],"sections":[
    [1,1,"Project plan (project-plan)"],
    [12,2,"Objective and commitments"],
    [25,2,"Deliverables"],
-   [47,2,"Task schedule"],
-   [113,2,"Critical path and buffers"],
-   [127,2,"Calendar"],
-   [141,2,"Responsibility matrix"],
-   [154,2,"Capacity"],
-   [165,2,"Cadence and escalation"],
-   [177,2,"Open items"],
-   [189,2,"Hand-off"]
+   [45,2,"Task schedule"],
+   [107,2,"Critical path and buffers"],
+   [121,2,"Calendar"],
+   [135,2,"Responsibility matrix"],
+   [146,2,"Capacity"],
+   [157,2,"Cadence and escalation"],
+   [169,2,"Open items"],
+   [181,2,"Hand-off"]
   ]},
   {"file":
    "daleel-task-log.md",
@@ -248,17 +248,17 @@
   ]},
   {"file":
    "maisan-incident.md",
-   "hash":"af58a88b3a",
+   "hash":"0e074233be",
    "tags":[
-   "orders","hour","account","client's","manager","page","post","push"
+   "orders","account","hour","manager","client's","page","post","push"
   ],"sections":[
    [1,1,"Maisan Appliances: a wrong free-delivery threshold (inv…"]
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"94f078e62f",
+   "hash":"a1a628bc8e",
    "tags":[
-   "client","pages","site","events","live","owner","qa-report","tracking"
+   "client","pages","site","approval","events","live","owner","qa-report"
   ],"sections":[
    [1,1,"Website launch: go-live sign-off and client approval (w…"],
    [10,2,"Go-live"],
@@ -287,7 +287,7 @@
   ]},
   {"file":
    "rimal-status-report.md",
-   "hash":"c76ec257fd",
+   "hash":"e2e4c0e972",
    "tags":[
    "days","item","account-manager","amber","cent","decision","late",
    "page"
@@ -301,7 +301,7 @@
   ]},
   {"file":
    "sahaab-permit-chain.md",
-   "hash":"1fcd12a346",
+   "hash":"10b578a45b",
    "tags":[
    "february","days","january","filing","review","batch","claims","plan"
   ],"sections":[
@@ -312,24 +312,24 @@
   ]},
   {"file":
    "tamar-service-plan.md",
-   "hash":"6e656681dc",
+   "hash":"ab5f63e74a",
    "tags":[
    "client","paid","file","plan","mark","owner","price","print"
   ],"sections":[
    [1,1,"Service plan (service-plan)"],
    [13,2,"Scope"],
-   [24,2,"Milestones"],
-   [30,2,"Approvals"],
-   [38,2,"Price"],
-   [43,2,"Paid by the client"],
-   [50,2,"Open items"],
-   [56,2,"Hand-off"]
+   [25,2,"Milestones"],
+   [31,2,"Approvals"],
+   [39,2,"Price"],
+   [44,2,"Paid by the client"],
+   [51,2,"Open items"],
+   [57,2,"Hand-off"]
   ]},
   {"file":
    "tamar-service-update.md",
-   "hash":"38e3da81a8",
+   "hash":"3f46be4900",
    "tags":[
-   "route","client","routes","items","logo","next","open","update"
+   "routes","client","five","items","logo","next","open","route"
   ],"sections":[
    [1,1,"Service update (service-update)"],
    [13,2,"Headline"],
@@ -346,9 +346,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "budget-and-commercials.md",
-   "hash":"6bfd6dc5dd",
+   "hash":"6b408fd570",
    "tags":[
-   "days","costs","cent","forecast","planned","manager","budget","spend"
+   "days","costs","cent","forecast","planned","budget","spend","manager"
   ],"sections":[
    [1,1,"Budget, forecast and revenue recognition"],
    [11,2,"1. The project budget"],
@@ -356,19 +356,19 @@
    [43,2,"3. Thresholds [judgment]"],
    [55,2,"4. Media pacing"],
    [65,2,"5. Time recording and billing facts"],
-   [92,2,"6. Revenue recognition: what you hand over"],
-   [111,2,"7. Generation spend: ledger and re-runs"],
-   [138,2,"8. Forecast to completion, from work left"],
-   [158,2,"9. Contingency used up"],
-   [170,2,"10. Supplier quotes against a cap that includes VAT"],
-   [184,2,"Failures"],
-   [192,2,"Worked example (Sahaab Skin Clinic)"]
+   [86,2,"6. Revenue recognition: what you hand over"],
+   [105,2,"7. Generation spend: ledger and re-runs"],
+   [132,2,"8. Forecast to completion, from work left"],
+   [152,2,"9. Contingency used up"],
+   [164,2,"10. Supplier quotes against a cap that includes VAT"],
+   [178,2,"Failures"],
+   [186,2,"Worked example (Sahaab Skin Clinic)"]
   ]},
   {"file":
    "capacity-and-flow.md",
-   "hash":"ff1f0a6025",
+   "hash":"3334329d3b",
    "tags":[
-   "items","week","work","review","times","cent","days","agents"
+   "items","week","review","work","cent","times","agents","average"
   ],"sections":[
    [1,1,"Capacity and flow"],
    [3,2,"When to use it"],
@@ -377,9 +377,9 @@
    [36,2,"WIP limits and flow"],
    [54,2,"Sprints or flow"],
    [71,2,"Flow time with rework and blocked items"],
-   [101,2,"A part-time shared resource the tool cannot see"],
-   [129,2,"Worked mini-example"],
-   [138,2,"Failure modes"]
+   [101,2,"A client reviewer the tool cannot see"],
+   [127,2,"Worked mini-example"],
+   [136,2,"Failure modes"]
   ]},
   {"file":
    "critical-path-and-buffers.md",
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "documentation-standards.md",
-   "hash":"90f8d0b3e1",
+   "hash":"77fb164927",
    "tags":[
    "version","dates","change","decision","client","tracker","commitments",
    "document"
@@ -430,13 +430,13 @@
    [45,2,"Logs to maintain"],
    [54,2,"Dashboard"],
    [61,2,"Failure modes"],
-   [72,2,"Worked mini-example"],
-   [81,2,"Choosing"],
-   [94,2,"Traps"]
+   [73,2,"Worked mini-example"],
+   [82,2,"Choosing"],
+   [95,2,"Traps"]
   ]},
   {"file":
    "estimate-at-completion.md",
-   "hash":"a6c0dc5f93",
+   "hash":"807e5cf517",
    "tags":[
    "work","tcpi","forecast","bottom-up","earned","test","limits","range"
   ],"sections":[
@@ -455,22 +455,22 @@
   ]},
   {"file":
    "estimation-norms.md",
-   "hash":"6df034b56c",
+   "hash":"b8f212c093",
    "tags":[
-   "working","days","estimate","times","approval","norms","plan","client"
+   "working","days","estimate","times","approval","norms","plan","task"
   ],"sections":[
    [1,1,"Estimation and turnaround norms"],
    [8,2,"Three-point estimate"],
    [22,2,"Reference-class estimate"],
    [33,2,"Turnaround norms (working days, judgement)"],
-   [52,2,"Approval service levels and revision rounds"],
-   [69,2,"Known estimation errors"],
-   [78,2,"Worked mini-example"],
-   [86,2,"Choosing"]
+   [51,2,"Approval service levels and revision rounds"],
+   [68,2,"Known estimation errors"],
+   [77,2,"Worked mini-example"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "marketing-dependency-chains.md",
-   "hash":"a1175dca34",
+   "hash":"29b25af3b5",
    "tags":[
    "chains","client","approval","copy","filing","tracking","need",
    "permit"
@@ -483,16 +483,16 @@
    [64,2,"4. Site and landing-page chain"],
    [79,2,"5. Regulated advertising chain"],
    [104,2,"6. Creator posts: the permit gate"],
-   [124,2,"7. Content calendar chain"],
-   [134,2,"8. Client-supplied inputs"],
-   [142,2,"9. Email chain"],
-   [149,2,"Worked mini-example"],
-   [161,2,"Choosing"],
-   [177,2,"Traps"]
+   [126,2,"7. Content calendar chain"],
+   [136,2,"8. Client-supplied inputs"],
+   [144,2,"9. Email chain"],
+   [153,2,"Worked mini-example"],
+   [165,2,"Choosing"],
+   [181,2,"Traps"]
   ]},
   {"file":
    "methodology-choice.md",
-   "hash":"fa78310c8c",
+   "hash":"33e3f355eb",
    "tags":[
    "gate","plan","sprints","dates","three","work","linear","reviews"
   ],"sections":[
@@ -508,42 +508,42 @@
   ]},
   {"file":
    "person-in-the-room-routes.md",
-   "hash":"8d84e52dd6",
+   "hash":"8f491af685",
    "tags":[
-   "manager","account","client","venue","named","contact","on-site",
-   "client's"
+   "manager","account","client","venue","contact","named","on-site",
+   "pack"
   ],"sections":[
    [1,1,"Routes: work that needs a person in the room"],
-   [24,2,"1. On-site installation and live-event delivery"],
-   [61,3,"Fabrication chain and the venue file"],
-   [87,2,"2. Steering committee and executive presentation"],
-   [113,2,"3. Client relationship and growth"],
-   [127,2,"Failures"],
-   [136,2,"Worked example (Tharwa Advisory)"],
-   [145,2,"Choosing"],
-   [161,2,"Traps"]
+   [28,2,"1. On-site installation and live-event delivery"],
+   [65,3,"Fabrication chain and the venue file"],
+   [90,2,"2. Steering committee and executive presentation"],
+   [116,2,"3. Client relationship and growth"],
+   [130,2,"Failures"],
+   [139,2,"Worked example (Tharwa Advisory)"],
+   [148,2,"Choosing"],
+   [164,2,"Traps"]
   ]},
   {"file":
    "pmo-and-standards.md",
-   "hash":"06c317fd6a",
+   "hash":"944b705094",
    "tags":[
-   "manager","operations","project","playbooks","risk","portfolio",
+   "manager","operations","project","risk","playbooks","portfolio",
    "weeks","gates"
   ],"sections":[
    [1,1,"PMO practice, governance and standards"],
    [10,2,"1. What the PMO function holds"],
    [30,2,"2. The portfolio view"],
    [53,2,"3. Mapping the role to the APM standard"],
-   [80,2,"4. Issue log and risk register: the difference"],
-   [90,2,"5. Stage-gate governance"],
-   [99,2,"6. Failures"],
-   [107,2,"Worked example"]
+   [79,2,"4. Issue log and risk register: the difference"],
+   [89,2,"5. Stage-gate governance"],
+   [98,2,"6. Failures"],
+   [106,2,"Worked example"]
   ]},
   {"file":
    "progress-and-earned-value.md",
-   "hash":"8d7f0aa9b3",
+   "hash":"3d576c90e9",
    "tags":[
-   "acceptance","budget","cost","earned","work","planned","items","rule"
+   "acceptance","budget","cost","earned","work","planned","items","page"
   ],"sections":[
    [1,1,"Progress and earned value when acceptance is conditional"],
    [3,2,"When to use it"],
@@ -570,9 +570,9 @@
   ]},
   {"file":
    "risk-register.md",
-   "hash":"b2ed26f268",
+   "hash":"d3a349618b",
    "tags":[
-   "risk","trigger","review","date","client","response","score","weekly"
+   "risk","trigger","date","review","client","response","score","weekly"
   ],"sections":[
    [1,1,"Risk register"],
    [3,2,"When to use it"],
@@ -585,16 +585,16 @@
   ]},
   {"file":
    "run-sheet-and-venue-file.md",
-   "hash":"cba31ae27c",
+   "hash":"7d7b490b22",
    "tags":[
    "unknown","venue","gate","lead","pack","printed","site","floor"
   ],"sections":[
    [1,1,"Run-sheet and venue file"],
-   [6,2,"Venue file"],
-   [21,2,"Run-sheet (minute level)"],
-   [37,2,"Worked load-in night (invented: Hind Appliances, mall a…"],
-   [75,2,"Choosing"],
-   [88,2,"Traps"]
+   [8,2,"Venue file"],
+   [23,2,"Run-sheet (minute level)"],
+   [39,2,"Worked load-in night (invented: Hind Appliances, mall a…"],
+   [77,2,"Choosing"],
+   [90,2,"Traps"]
   ]},
   {"file":
    "status-and-alerts.md",
@@ -661,29 +661,28 @@
   ]},
   {"file":
    "event-delivery.md",
-   "hash":"a4620d5ac3",
+   "hash":"76570a6f20",
    "tags":[
    "venue","event","licence","file","times","lead","licenses","number"
   ],"sections":[
    [1,1,"Event and activation delivery"],
-   [5,2,"Trigger"],
-   [15,2,"Steps"],
-   [57,2,"Crowd arithmetic, a worked example"],
-   [72,2,"Quality gate"],
-   [84,2,"Choosing"]
+   [7,2,"Trigger"],
+   [17,2,"Steps"],
+   [59,2,"Crowd arithmetic, a worked example"],
+   [74,2,"Quality gate"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "g10-charter-tharwa.md",
-   "hash":"4742395e40",
+   "hash":"c2bf1d38ee",
    "tags":[
-   "manager","month","owner","partner","enquiries","sheet","webinar",
-   "content"
+   "manager","month","owner","partner","date","enquiries","page","sheet"
   ],"sections":[
    [1,1,"Example: charter for Tharwa Advisory"]
   ]},
   {"file":
    "g10-closure-noor.md",
-   "hash":"ba2b8ed9c2",
+   "hash":"359fe5f28e",
    "tags":[
    "orders","dates","supplier","change","manager","acceptance","access",
    "apartments"
@@ -697,19 +696,19 @@
   ]},
   {"file":
    "g10-event-rimal.md",
-   "hash":"318e79ceb0",
+   "hash":"57e1d75191",
    "tags":[
    "licence","event","file","mall","owner","venue","doors","number"
   ],"sections":[
    [1,1,"Example: Rimal tasting event, delivery extract"],
-   [9,2,"Authority and licence"],
-   [19,2,"Back-plan, working days before doors"],
-   [31,2,"Crowd"],
-   [37,2,"Risks logged"]
+   [11,2,"Authority and licence"],
+   [21,2,"Back-plan, working days before doors"],
+   [33,2,"Crowd"],
+   [39,2,"Risks logged"]
   ]},
   {"file":
    "g10-schedule-sim-rimal.md",
-   "hash":"80e6c40b2e",
+   "hash":"a1ef3cc4a7",
    "tags":[
    "runs","critical","page","brief","cent","copy","confidence","finish"
   ],"sections":[
@@ -722,7 +721,7 @@
   ]},
   {"file":
    "g10-website-sahaab.md",
-   "hash":"8b6dd8dc89",
+   "hash":"8c7a0c42f7",
    "tags":[
    "page","form","checks","open","against","arabic","phone","cases"
   ],"sections":[
@@ -733,9 +732,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"02bdd6d112",
+   "hash":"2b80e317c7",
    "tags":[
-   "planning","delivery","times","event","project","lead","closure",
+   "planning","delivery","advice","event","project","times","closure",
    "files"
   ],"sections":[
    [1,1,"Planning toolkit and delivery types: files (unit G10)"],
@@ -758,7 +757,7 @@
   ]},
   {"file":
    "lessons-register.md",
-   "hash":"dc1e9a4b01",
+   "hash":"f921a76bad",
    "tags":[
    "lessons","project","decision","reviewed","register","date","issue",
    "read"
@@ -772,7 +771,7 @@
   ]},
   {"file":
    "procurement.md",
-   "hash":"0e5ab85ddd",
+   "hash":"72206d941f",
    "tags":[
    "supplier","dates","orders","price","rules","client","risk","three"
   ],"sections":[
@@ -787,21 +786,21 @@
   ]},
   {"file":
    "production-coordination.md",
-   "hash":"c7f8565c50",
+   "hash":"743ec4df25",
    "tags":[
    "shoots","permits","plan","call","location","minutes","shot","sheets"
   ],"sections":[
    [1,1,"Production coordination: shoots, call sheets and wrap"],
-   [5,2,"Trigger"],
-   [13,2,"Steps"],
-   [51,2,"Day arithmetic, a worked example"],
-   [61,2,"Wrap report fields"],
-   [71,2,"Quality gate"],
-   [81,2,"Choosing"]
+   [7,2,"Trigger"],
+   [15,2,"Steps"],
+   [53,2,"Day arithmetic, a worked example"],
+   [63,2,"Wrap report fields"],
+   [73,2,"Quality gate"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "project-charter.md",
-   "hash":"b59ff66299",
+   "hash":"4e8a08cc14",
    "tags":[
    "benefits","project","date","charter","plan","client's","named",
    "owner"
@@ -817,21 +816,21 @@
   ]},
   {"file":
    "project-closure.md",
-   "hash":"0c68c0c307",
+   "hash":"3d4c2c516a",
    "tags":[
-   "records","closure","date","final","project","accepted","list",
-   "signed"
+   "records","closure","date","project","accepted","account","final",
+   "list"
   ],"sections":[
    [1,1,"Project closure, final account and hand-over"],
    [5,2,"Trigger"],
    [13,2,"What the standard asks"],
    [24,2,"Steps"],
-   [73,2,"Quality gate"],
-   [83,2,"Choosing"]
+   [72,2,"Quality gate"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "quality-plan.md",
-   "hash":"30b5a8520b",
+   "hash":"c8bd2aad62",
    "tags":[
    "fault","checks","gate","plan","found","claim","client","launch"
   ],"sections":[
@@ -844,7 +843,7 @@
   ]},
   {"file":
    "resource-levelling.md",
-   "hash":"668bf06857",
+   "hash":"bb3fb0c214",
    "tags":[
    "week","days","tasks","date","float","client","capacity","levelling"
   ],"sections":[
@@ -871,18 +870,18 @@
   ]},
   {"file":
    "website-delivery.md",
-   "hash":"ad486e5dbd",
+   "hash":"0070d14b1b",
    "tags":[
    "tested","page","live","staging","forms","signed","site","tracking"
   ],"sections":[
    [1,1,"Website and app delivery"],
    [5,2,"Trigger"],
    [16,2,"Steps"],
-   [51,2,"UAT: how to run it"],
-   [69,2,"Quality checks to schedule"],
-   [83,2,"DNS and rollback"],
-   [90,2,"Quality gate"],
-   [101,2,"Choosing"]
+   [52,2,"UAT: how to run it"],
+   [70,2,"Quality checks to schedule"],
+   [84,2,"DNS and rollback"],
+   [91,2,"Quality gate"],
+   [102,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m4","files":[
@@ -918,9 +917,9 @@
   ]},
   {"file":
    "time-tracking-kimai.md",
-   "hash":"ca69c79d5c",
+   "hash":"638f4fc0f5",
    "tags":[
-   "hours","project","rates","invoice","time","tools","customer","price"
+   "hours","project","rates","time","invoice","price","tools","customer"
   ],"sections":[
    [1,1,"Time tracking with Kimai, and timesheet reconciliation"],
    [11,2,"Kimai"],
@@ -944,9 +943,9 @@
   ]},
   {"file":
    "dubai-grocery-push-hour.md",
-   "hash":"99994b1015",
+   "hash":"8f6b3171d2",
    "tags":[
-   "tested","step","read","hours","orders","push","ramadan","send"
+   "step","tested","hours","orders","push","ramadan","read","send"
   ],"sections":[
    [1,1,"Example: Dubai grocery push in Ramadan (invented)"],
    [7,2,"Step 1: pull the client's own hours"],
@@ -957,12 +956,13 @@
   ]},
   {"file":
    "fujairah-change-batch.md",
-   "hash":"3f6092f871",
+   "hash":"a2d482d3f3",
    "tags":[
-   "item","noura","first","paid","poster","shop","written","agency's"
+   "item","noura","poster","shop","written","agency's","approve",
+   "approved"
   ],"sections":[
    [1,1,"Example: a Fujairah batch of four requests (invented)"],
-   [21,2,"The reply"]
+   [20,2,"The reply"]
   ]},
   {"file":
    "index.md",
@@ -975,9 +975,9 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"46e614517d",
+   "hash":"b4a488e51d",
    "tags":[
-   "days","april","preview","cost","date","film","hold","opens"
+   "days","april","preview","cost","date","film","client","hold"
   ],"sections":[
    [1,1,"Example: Ras Al Khaimah launch, a date that cannot hold…"],
    [8,2,"Step 1: back-plan and compare"],
@@ -997,9 +997,9 @@
   ]},
   {"file":
    "sharjah-furniture-earned-value.md",
-   "hash":"7dca73cbde",
+   "hash":"ae147a5646",
    "tags":[
-   "statics","accepted","counts","hour","agreed","preview","rule","sent"
+   "statics","accepted","counts","agreed","hour","preview","rule","sent"
   ],"sections":[
    [1,1,"Example: Sharjah furniture, earned value (invented)"],
    [8,2,"Step 1: the rule"],
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"44090e6292",
+   "hash":"142a45c89c",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1051,58 +1051,58 @@
   ]},
   {"file":
    "client-input-chasing.md",
-   "hash":"edd4024ebf",
+   "hash":"dbbd79fd0a",
    "tags":[
-   "date","client","contact","working","chase","days","inputs",
-   "approvals"
+   "date","client","inputs","chase","task","approvals","contact",
+   "message"
   ],"sections":[
    [1,1,"Chase blocked client inputs"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [17,2,"Steps"],
-   [46,2,"Decision points"],
-   [61,2,"Quality gate"],
-   [66,2,"Output"],
-   [71,2,"Failure modes"],
-   [79,2,"Effort"],
-   [84,2,"Choosing"],
-   [100,2,"Traps"]
+   [40,2,"Decision points"],
+   [54,2,"Quality gate"],
+   [59,2,"Output"],
+   [64,2,"Failure modes"],
+   [72,2,"Effort"],
+   [76,2,"Choosing"],
+   [90,2,"Traps"]
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"0d587f75dc",
+   "hash":"b9d6e63b57",
    "tags":[
-   "rounds","versions","brief","comments","account","batch","client",
-   "date"
+   "rounds","versions","brief","client","comments","account","batch",
+   "client's"
   ],"sections":[
    [1,1,"Consolidating feedback, rounds and versions"],
    [11,2,"Principles"],
    [24,2,"Steps"],
    [62,2,"Revisions in the package"],
-   [71,2,"Approver away, or two batches"],
-   [79,2,"The second-round rule"],
-   [87,2,"Arabic and English"],
-   [94,2,"Silence and WhatsApp approvals"],
+   [72,2,"Approver away, or two batches"],
+   [80,2,"The second-round rule"],
+   [88,2,"Arabic and English"],
+   [95,2,"Silence and approvals"],
    [106,2,"Failures"],
    [114,2,"Worked example (Tharwa Advisory)"]
   ]},
   {"file":
    "creator-waves.md",
-   "hash":"2bf5f658d4",
+   "hash":"c88d0275bb",
    "tags":[
    "waves","creator","posting","permits","date","checks","gate","read"
   ],"sections":[
    [1,1,"Launch with creator waves"],
-   [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [17,2,"Steps"],
-   [43,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [57,2,"Output"],
-   [61,2,"Failure modes"],
-   [67,2,"Effort"],
-   [71,2,"Choosing"],
-   [87,2,"Traps"]
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [19,2,"Steps"],
+   [45,2,"Decision points"],
+   [55,2,"Quality gate"],
+   [59,2,"Output"],
+   [63,2,"Failure modes"],
+   [69,2,"Effort"],
+   [73,2,"Choosing"],
+   [89,2,"Traps"]
   ]},
   {"file":
    "estimate-and-schedule.md",
@@ -1124,7 +1124,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"adc53da072",
+   "hash":"326d2530e3",
    "tags":[
    "channel","manager","nothing","orders","owners","account","item",
    "live"
@@ -1140,7 +1140,7 @@
   ]},
   {"file":
    "launch-runbook.md",
-   "hash":"dba9d26e5c",
+   "hash":"1ced8b2163",
    "tags":[
    "hour","launch","test","working","checks","live","time","done"
   ],"sections":[
@@ -1148,37 +1148,37 @@
    [7,2,"Trigger"],
    [12,2,"Inputs"],
    [21,2,"Steps"],
-   [91,2,"Early counts are small"],
-   [104,2,"Hand-in check"],
-   [113,2,"Decision points"],
-   [127,2,"Quality gate"],
-   [131,2,"Output"],
-   [136,2,"Failure modes"],
-   [143,2,"Effort"],
-   [148,2,"Choosing"]
+   [90,2,"Early counts are small"],
+   [103,2,"Hand-in check"],
+   [112,2,"Decision points"],
+   [126,2,"Quality gate"],
+   [130,2,"Output"],
+   [135,2,"Failure modes"],
+   [142,2,"Effort"],
+   [147,2,"Choosing"]
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"e807253a8c",
+   "hash":"c18f74335b",
    "tags":[
-   "round","date","meeting","needs","first","work","client","dissent"
+   "round","date","meeting","client","first","needs","work","dissent"
   ],"sections":[
    [1,1,"Playbook: chair the internal kickoff"],
-   [10,2,"Trigger"],
-   [20,2,"Who attends, and why"],
-   [36,2,"What to read first (put them in refs)"],
-   [43,2,"The agenda (at most 600 characters)"],
-   [50,2,"Round 1: blind"],
-   [62,2,"Round 2: read, then reconcile (use two rounds for 4+ at…"],
-   [70,2,"How you close (meetingclose)"],
-   [84,2,"Decision points"],
-   [94,2,"Quality gate"],
-   [102,2,"Output"],
-   [107,2,"Faults to avoid"],
-   [118,2,"Effort"],
-   [123,2,"Sources"],
-   [132,2,"Choosing"],
-   [146,2,"Traps"]
+   [11,2,"Trigger"],
+   [21,2,"Who attends, and why"],
+   [37,2,"What to read first (put them in refs)"],
+   [44,2,"The agenda (at most 600 characters)"],
+   [51,2,"Round 1: blind"],
+   [63,2,"Round 2: read, then reconcile (use two rounds for 4+ at…"],
+   [71,2,"How you close (meetingclose)"],
+   [85,2,"Decision points"],
+   [95,2,"Quality gate"],
+   [103,2,"Output"],
+   [108,2,"Faults to avoid"],
+   [119,2,"Effort"],
+   [124,2,"Sources"],
+   [133,2,"Choosing"],
+   [147,2,"Traps"]
   ]},
   {"file":
    "meeting-wip.md",
@@ -1223,10 +1223,10 @@
   ]},
   {"file":
    "multi-market-adaptation.md",
-   "hash":"4252e2fabc",
+   "hash":"79b7ba47be",
    "tags":[
-   "arabic","review","master","versions","dates","english","plans",
-   "language"
+   "arabic","review","master","versions","dates","language","plans",
+   "working"
   ],"sections":[
    [1,1,"Bilingual plans: Arabic and English for the UAE"],
    [18,2,"1. Master and language versions"],
@@ -1234,12 +1234,12 @@
    [46,2,"3. Calendar"],
    [52,3,"An approval window that is shorter than the chain"],
    [73,3,"Questions for the client, in both languages"],
-   [100,2,"4. Language reads and review time"],
-   [110,2,"5. Cost and effort"],
-   [116,2,"Failures"],
-   [123,2,"Worked example (Rimal Roastery)"],
-   [131,2,"Choosing"],
-   [150,2,"Traps"]
+   [101,2,"4. Language reads and review time"],
+   [111,2,"5. Cost and effort"],
+   [117,2,"Failures"],
+   [124,2,"Worked example (Rimal Roastery)"],
+   [132,2,"Choosing"],
+   [151,2,"Traps"]
   ]},
   {"file":
    "pre-delivery-gate.md",
@@ -1281,7 +1281,7 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"57ec44c7db",
+   "hash":"7f5dec9bee",
    "tags":[
    "plan","dates","start","tasks","work","client","days","rows"
   ],"sections":[
@@ -1331,7 +1331,7 @@
   ]},
   {"file":
    "run-cadence.md",
-   "hash":"1e05338e98",
+   "hash":"aba18fa5ff",
    "tags":[
    "week","tasks","client","report","hours","items","forecast",
    "status-report"
@@ -1341,68 +1341,68 @@
    [7,2,"Inputs"],
    [14,2,"Daily check (about 15 minutes, 09:00 Gulf Standard Time)"],
    [36,2,"Weekly planning (Monday, 45 minutes)"],
-   [60,2,"Friday close (15 minutes)"],
-   [65,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [83,2,"Hand-in check"],
-   [93,2,"Output"],
-   [99,2,"Failure modes"],
-   [113,2,"Effort"]
+   [61,2,"Friday close (15 minutes)"],
+   [66,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Hand-in check"],
+   [94,2,"Output"],
+   [100,2,"Failure modes"],
+   [114,2,"Effort"]
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"b8bb5711e4",
+   "hash":"a501e83604",
    "tags":[
-   "acceptance","client","baseline","scope","reviewed","accepts",
+   "acceptance","client","baseline","scope","accepts","reviewed",
    "against","assumptions"
   ],"sections":[
    [1,1,"Scope, requirements and acceptance"],
    [18,2,"1. Elicit before you plan"],
-   [36,2,"2. The baseline"],
-   [54,2,"3. Acceptance criteria that can be tested"],
+   [37,2,"2. The baseline"],
+   [55,2,"3. Acceptance criteria that can be tested"],
    [78,2,"4. Holding the line"],
-   [91,2,"Common failures and how to catch them"],
-   [102,2,"Worked example (Tharwa Advisory)"],
-   [117,2,"Choosing"]
+   [93,2,"Common failures and how to catch them"],
+   [104,2,"Worked example (Tharwa Advisory)"],
+   [119,2,"Choosing"]
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
-   "hash":"bd5d963df2",
+   "hash":"9b0a9387f5",
    "tags":[
-   "contact","client","minutes","date","decision","time","account",
+   "client","contact","date","minutes","decision","time","meeting",
    "stand-in"
   ],"sections":[
    [1,1,"Template: stakeholder map, agenda, minutes and contact …"],
-   [13,2,"1. Delivery stakeholder map (one per project)"],
-   [41,2,"2. Expectation settings at kick-off (written, in the mi…"],
-   [48,2,"3. Agenda (send 24 hours before)"],
-   [62,2,"4. Minutes and contact report (send within 24 hours)"],
-   [80,2,"5. Bilingual minutes"],
-   [86,2,"6. Internal contact note (after a client call the Accou…"],
-   [95,2,"Worked example (Sahaab Skin Clinic)"],
-   [104,2,"Choosing"],
-   [117,2,"Traps"]
+   [17,2,"1. Delivery stakeholder map (one per project)"],
+   [45,2,"2. Expectation settings at kick-off (written, in the mi…"],
+   [52,2,"3. Agenda (send 24 hours before)"],
+   [66,2,"4. Minutes and contact report (send within 24 hours)"],
+   [83,2,"5. Bilingual minutes"],
+   [89,2,"6. Internal contact note (after a client message)"],
+   [98,2,"Worked example (Sahaab Skin Clinic)"],
+   [107,2,"Choosing"],
+   [120,2,"Traps"]
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"8fc3c6aeca",
+   "hash":"cb60209757",
    "tags":[
-   "supplier","date","manager","brief","number","quote","booking",
+   "supplier","date","manager","brief","number","booking","quote",
    "operations"
   ],"sections":[
    [1,1,"Supplier and vendor booking"],
-   [26,2,"Steps"],
-   [86,2,"Quote against a cap with VAT"],
-   [94,2,"Events and installations: route"],
-   [100,2,"Failures"],
-   [109,2,"Worked example (Rimal Roastery)"]
+   [29,2,"Steps"],
+   [89,2,"Quote against a cap with VAT"],
+   [97,2,"Events and installations: route"],
+   [103,2,"Failures"],
+   [112,2,"Worked example (Rimal Roastery)"]
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"e1cfcd3813",
+   "hash":"ad80d478bb",
    "tags":[
-   "costing","days","work","managing","director","price","client",
-   "contingency"
+   "costing","days","work","managing","director","client","contingency",
+   "rounds"
   ],"sections":[
    [1,1,"Tender, RFP and bid costing"],
    [16,2,"1. Read the document for traps (first pass, 60 to 90 mi…"],
@@ -1436,15 +1436,15 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"d111cfe43d",
+   "hash":"a76e188d28",
    "tags":[
-   "yyyy-mm-dd","client","date","next","items","paid","counts","name"
+   "yyyy-mm-dd","client","date","next","items","paid","price","counts"
   ],"sections":[
    [1,1,"Template: service-plan"]
   ]},
   {"file":
    "service-update.md",
-   "hash":"b02915e8e6",
+   "hash":"044ab5dc79",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
    "least"
@@ -1470,9 +1470,9 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"bd6dc36806",
+   "hash":"aa64abd236",
    "tags":[
-   "yyyy-mm-dd","client","live","site","first","hour","times","approval"
+   "yyyy-mm-dd","client","approval","live","site","first","hour","times"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

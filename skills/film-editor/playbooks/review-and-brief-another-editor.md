@@ -48,10 +48,10 @@ words:".
    cannot see the picture, name what the measures show is right (a
    join on the beat, a hold that meets its floor) and write "not seen:
    the picture" for the rest; never invent praise.
-   Worked hook check: "ثلاثة أسابيع فقط" has 3 words (about 1.1 s,
-   33 frames at 30 fps) and 16 characters with spaces (16 / 14 =
-   1.14 s, 35 frames); the floor is 20. It holds the longest, 35. A
-   cut with 33 fails the character hold: must fix.
+   Worked hook check: "ثلاثة أسابيع فقط" has 3 words (0.3 + 0.3 x 3 =
+   1.2 s, 36 frames at 30 fps) and 16 characters with spaces (16 / 14 =
+   1.14 s, 35 frames); the floor is 20. It holds the longest, 36. A
+   cut with 33 fails the word hold: must fix.
 6. Cost each change before asking: a same-length swap is class A; a trim,
    reorder or new shot is class C ([change after lock](change-after-lock.md)).
 7. Return one numbered list, never a stream; set a date in Gulf time.
@@ -69,8 +69,9 @@ words:".
 5. What to hand back: the project or interchange file, a render with burned
    timecode, the captions, the changelog, the licence rows for anything
    they added. No asset without a licence row enters the cut.
-6. Deadline and change: two revision rounds per piece on clear feedback (4qr);
-   a third is a new order, refused plainly as a change (4qy).
+6. Deadline and change: tell the editor what the client gets: one free round
+   on a social piece (5ba), two on a website or logo (4qr); more is a new
+   order, never a change order (4qy).
 7. A test: ask for the first five seconds before the rest when the person is
    new, and judge those with the steps above.
 
@@ -83,13 +84,13 @@ ai-assisted-post.md).
 
 ## Fixture example
 
-A freelancer returns Daleel Home Care's 20 s cut. Checks: 484 frames
-against a plan of 480 (4 over, within half a second); the hook line holds
-33 frames where 29 are needed (pass); a flash at the join at frame 212
-(must fix, class C: trim 2 frames); the end card holds 18 frames, under
-the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
-than the room needs (should fix). Praise: the cut on the spoken word at
-frame 96. Two rounds are included; a third is a new order.
+A freelancer returns Daleel Home Care's 20 s cut. Checks: 484 frames against a
+plan of 480 (4 over, within half a second); the hook line holds 33 frames
+where 29 are needed (pass); a flash at the join at frame 212 (must fix, class
+C: trim 2 frames); the end card holds 18 frames, under the 2 s floor of 48
+frames (must fix). Taste: the second shot sits 41 frames longer than the room
+needs (should fix). Praise: the cut on the spoken word at frame 96. The
+client's one free round applies; more is a new order.
 
 ## Failure modes
 

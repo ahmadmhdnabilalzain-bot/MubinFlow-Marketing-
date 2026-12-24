@@ -40,7 +40,8 @@
   the number are set by the renderer, never asked of a model.
 - Voice-over in Arabic and in English: generated. One step each, one
   read each, two scripts timed separately.
-- Music bed: generated. One licensed-for-commercial-use track.
+- Music bed: one licensed library track. No generated music until the
+  music plan covers client work.
 
 ## Edit and motion
 
@@ -58,7 +59,7 @@ Mix sheet of c0231, rows M1 to M3.
 
 ## Steps
 
-- Piece estimate: 5500000
+- Piece estimate: 5000000
 - Steps:
 
 | Step id | Kind | Provider | Estimate | Request sheet |
@@ -69,7 +70,6 @@ Mix sheet of c0231, rows M1 to M3.
 | hook-b | generate | video-provider-a | 800000 | RS-c0231-hookb |
 | voice-ar | generate | voice-provider-a | 300000 | RS-c0231-var |
 | voice-en | generate | voice-provider-a | 300000 | RS-c0231-ven |
-| music-bed | generate | music-provider-a | 500000 | RS-c0231-music |
 
 ## Right size
 
@@ -88,9 +88,9 @@ Mix sheet of c0231, rows M1 to M3.
   the account folder. Reference: CONSENT-tech-2027-03.
 - The flat where the technician is filmed: release. Khalid arranges the
   tenant's release. Reference: Not known: signed on 2027-03-08.
-- Generated voices and music bed: licence. The providers' commercial
-  licences cover paid use; the plan holds their terms. Reference:
-  LIC-voice-a-2027, LIC-music-a-2027.
+- Generated voices and library music bed: licence. The providers'
+  commercial licences cover paid use; the plan holds their terms.
+  Reference: LIC-voice-a-2027, LIC-music-a-2027.
 - Brand typeface in the titles: licence. Held by the client. Reference:
   LIC-font-daleel.
 
@@ -100,7 +100,7 @@ Mix sheet of c0231, rows M1 to M3.
 |---|---|---|
 | Film the technician plate | person | Khalid, owner |
 | Cut, titles and mix | agent | `film-editor` |
-| Read the Arabic titles and voice script | person | Mariam, dispatcher |
+| Read the Arabic titles and voice script | agent | `arabic-editor` |
 | Release the finished files | person | Khalid, owner |
 
 ## Shoots
@@ -127,7 +127,7 @@ Not applicable: the owner films the plate; no shoot is booked.
   - cost, 7. Evidence: price is the owner's fixed price, in AED, with no
     discount and no margin floor; the figure comes from the host's
     estimate, not from this plan.
-    Raise it: get the quote for the filming half day.
+    Raise it: confirm the host's estimate.
   - risk, 7. Evidence: consent, release and a spare filming date listed.
     Raise it: name the fallback if the tenant withdraws.
 - Average: 7.4
@@ -138,7 +138,7 @@ Not applicable: the owner films the plate; no shoot is booked.
 | Item | Owner | Due |
 |---|---|---|
 | Tenant signs the location release | Khalid, owner | 2027-03-08 |
-| Re-score the cost line on the quote | `creative-director` | 2027-03-04 |
+| Re-score the cost line on the estimate | `creative-director` | 2027-03-04 |
 
 ## Hand-off
 

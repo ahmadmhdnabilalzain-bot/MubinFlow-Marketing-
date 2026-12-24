@@ -104,8 +104,8 @@ points. [judgment]
 - Test: input 13 luminance series swinging at the predicted beat
   frequency (about 4 Hz at 24 fps under 50 Hz mains); input 6 frame
   rate.
-- Fix: re-shoot at 25 fps or with a shutter that is a multiple of the
-  light's period (1/100 s); de-flicker pass; cut to another take.
+- Fix: re-shoot with a shutter that is a multiple of the light's period
+  (1/100 s), or at 50 fps; de-flicker pass; cut to another take.
   Whether flicker remains in motion is `viewer-or-check`.
 
 ## Judder and stutter
@@ -179,8 +179,8 @@ test pattern, 1.5 s black, 1 s with 30 px black bars top and bottom.
   exact even sizes). Crop with the result only after reading the rounding.
 - `freezedetect` and `scdet`: see the generated-media judging file for
   the numbers; the same tools apply to a cut.
-- A detector flags, a person judges: a deliberate black cut or a letterbox
-  is not a fault; compare with the brief.
+- A detector only flags: a deliberate black cut or a letterbox is not a
+  fault; compare with the brief.
 
 ## Choosing
 

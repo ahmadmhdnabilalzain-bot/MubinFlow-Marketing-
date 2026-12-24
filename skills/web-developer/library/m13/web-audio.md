@@ -18,6 +18,9 @@ Map: the policy from "Autoplay"; code from "Graph"; the choice from
   sources. [S11202]
 - Rule: the first screen is silent. Offer a sound toggle, default off,
   and remember the choice per visitor. [judgment]
+- Rule: sound starts only after a press on a control that names sound
+  (a plain first press or scroll is not consent), and a sound switch
+  stays visible on every screen, the phone included.
 - Rule: autoplay blocking applies to media with an active audio track;
   a video with no audio track, or a muted one, is not blocked. So the
   silent hero loop stays silent and sound starts only on a click.

@@ -9,16 +9,18 @@ a short H.264 or WebM video is usually the better answer.
 
 - Looping silent animation for the web: a short H.264 MP4 or WebM
   video that autoplays muted is smaller and smoother than a GIF, by a
-  large factor [judgment]. Use GIF only where a video tag is not
-  allowed: some email clients, chat apps.
+  large factor [judgment]. Prefer an MP4; use GIF only where a video
+  cannot be shown, such as some chat apps [judgment].
 - Animated WebP: smaller than GIF, supports alpha and more colours,
   widely supported in browsers.
 - Animated AVIF: smallest, with weaker support in email and apps.
 - Still images: WebP and AVIF replace JPEG and PNG on the web; keep
   PNG and JPEG for hand-offs.
 
-Rule: GIF for email and chat; WebP for the web; video for everything
-else.
+Rule: video first; WebP for the web; GIF only where nothing else
+shows. Every animation shows 30 to 60 new frames a second, GIFs
+included, so the source must already hold 30 fps or more; frames are
+never repeated to reach it [judgment].
 
 ## A good GIF: a palette
 
@@ -35,12 +37,14 @@ ffmpeg -t 3 -i in.mp4 -vf \
 ls -l out.gif | awk '{print $5}'
 ```
 
-`fps=30` and a width of 480 keep it small; `stats_mode=diff` builds
+A width of 480 keeps it small (`fps=30` here; the bench source is
+25 fps, so use a 30 fps or faster source for delivery);
+`stats_mode=diff` builds
 the palette from what moves; `dither=bayer` keeps edges clean (use
 `sierra2_4a` for smooth gradients, at a larger size) [S2]. `-loop 0`
-loops forever. Rule: 30 fps (the animation floor), width 480 or less,
-3 to 6 s; save weight by length, size and colours, never by rate. Check
-the size against the destination's limit.
+loops forever. Rule: 30 fps, width 480 or less, 3 to 6 s, and check
+the size against the destination's limit; if it is too big, send MP4
+[judgment].
 Trap: a GIF made without a palette step: banding and dithering noise
 on gradients and skin; the file is also bigger.
 
@@ -85,7 +89,7 @@ delivering: support is the question, not the encode.
 ## Decision rules
 
 - Rule: video first, WebP next, GIF last; palette always.
-- Default: `fps=30`, width 480, palettegen/paletteuse, loop 0.
+- Default: 30 fps, width 480, palettegen/paletteuse, loop 0.
 - Depart when: alpha needed: WebP, APNG or WebM (alpha-and-
   sequences.md), not GIF (1-bit transparency).
 - Trap: a GIF of a dark scene or a gradient: it bands; make a short
@@ -94,7 +98,8 @@ delivering: support is the question, not the encode.
 ## Advanced: sizes on one clip (2026-12-14)
 
 Deepened on `ffmpeg 6.1.1-3ubuntu5`. Clip: 3 s of `mandelbrot`,
-12 fps, 480 px wide, a detailed moving picture. Sizes:
+12 fps, 480 px wide, a detailed moving picture. The 12 fps run is for
+comparing formats only; we do not ship it. Sizes:
 
 | File | Size |
 |---|---|
@@ -104,8 +109,8 @@ Deepened on `ffmpeg 6.1.1-3ubuntu5`. Clip: 3 s of `mandelbrot`,
 | GIF, `palettegen` and bayer dither | 2.29 MB |
 
 - The MP4 was 17 times smaller than the GIF. A GIF is a fallback
-  for places that accept nothing else, such as some email clients;
-  everywhere else use MP4 or WebM with `autoplay muted loop
+  for places that accept nothing else; everywhere else use MP4 or
+  WebM with `autoplay muted loop
   playsinline`.
 - Dithering raised the GIF by 72% here: it buys smoother gradients
   at a size cost. Use `dither=none` for flat brand graphics and
@@ -123,8 +128,8 @@ looks worse than a 100 KB MP4.
 
 - A short loop on a web page: MP4 or WebM with the loop attributes;
   not a GIF.
-- An email campaign: a GIF only because mail clients need it;
-  keep it under 1 MB and flat in colour, with a still first frame.
+- A place that shows no video: a GIF, flat in colour, with a still
+  first frame (email campaigns are not a service we sell) [judgment].
 - A sticker or reaction with transparency: animated WebP or a PNG
   sequence; not a GIF, whose edge is one bit.
 - A still for the web: WebP or AVIF with a JPEG fallback; not PNG

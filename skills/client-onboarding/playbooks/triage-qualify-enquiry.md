@@ -100,6 +100,10 @@ Effort: 30 to 45 minutes per enquiry.
 
 - Coverage above 0.5, decision-maker known: qualify.
 - Coverage low but fixable: qualify with conditions.
-- Wrong service for the goal: redirect to the right service.
+- Wrong service for the goal: redirect to the right service we sell
+  (website, logo and brand kit, social content with scheduling, search and
+  AI search, paid ads with replies). We sell no email or WhatsApp campaigns,
+  hosting or domains, shoots, UGC or influencer work, naming, or
+  amendments to a paid order; say so plainly.
 - Decline: only for a rule the agency cannot bend, with the reason and
   the nearest alternative; the account manager sends it.

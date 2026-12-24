@@ -3,10 +3,7 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
-Read in full 2026-12-14 (S753 re-read) and the overlay line re-run on
-FFmpeg 6.1.1; arithmetic re-done 2026-12-23 at 30 fps (750 frames at 2 s is
-1,500 s, 0.42 h, USD 0.45, USD 0.55 with 20 per cent, AED 2.02); the playbook
-still has not been run end to end.
+Read in full 2026-12-14; the playbook has not been run end to end.
 
 Read for: a drawn or cut-out character, alone or placed in a 3D set,
 for an explainer or a social post. Files used:
@@ -37,15 +34,15 @@ a real person and a character copied from another work.
    materials.
 3. **Build.** Layers by job; cut-out parts parented to bones
    [S753]; onion skin on [S754].
-4. **Animate** every frame; mouth by the cue list
+4. **Animate** at 30 new frames a second, no twos; mouth by the cue list
    ([character-lipsync.md](character-lipsync.md)).
 5. **Set.** 3D set with a real camera; light to match drawn shadows;
    contact shadow.
 6. **Render** the 2D layer with alpha, the set separately.
 7. **FFmpeg finish.** Overlay the character on the set, add grain:
-   `ffmpeg -i set.mp4 -framerate 12 -i char/%05d.png -filter_complex
-   "[1:v]fps=25[c];[0:v][c]overlay=shortest=1" out.mp4` (run here,
-   24 fps variant); join as in
+   `ffmpeg -i set.mp4 -framerate 30 -i char/%05d.png -filter_complex
+   "[1:v]fps=30[c];[0:v][c]overlay=shortest=1" out.mp4` (a 24 fps
+   variant was run here); join as in
    [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
 
 ## Decision points
@@ -69,9 +66,9 @@ owl character, Bayan, shows the three steps of registering for
 corporate tax. English voice, Arabic captions. No claim of compliance
 or of savings; the managing partner confirms every statement before
 posting.
-- All 750 frames rendered; EEVEE at an example 2 seconds a frame:
+- 750 frames rendered; EEVEE at an example 2 seconds a frame:
   1,500 s, 0.42 hours, USD 0.45 on an L40S, plus 20 per cent USD 0.55,
-  about AED 3 after rounding up.
+  about AED 2 after rounding up.
 - The deadlines and rates shown come from the firm's own current
   advice; an agent does not state a tax rule from memory.
 

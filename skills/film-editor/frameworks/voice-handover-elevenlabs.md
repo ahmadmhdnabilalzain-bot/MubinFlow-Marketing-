@@ -30,8 +30,8 @@ and how to take it in without moving the locked picture.
    two.
 4. **Pronunciation.** Names, numbers, dates and Arabic names come with a
    pronunciation dictionary (up to 3 per request) or spelt-out text;
-   `apply_text_normalization` is `auto`, `on` or `off` [S14903]. Never rely
-   on the default for a date or a price read aloud.
+   the API's `apply_text_normalization` [S14903] is not sent by our adapter
+   (`packages/media-gen`), so write a date or a price out in words.
 5. **The seed, if you want a repeat.** A seed asks for the same result
    from the same text and settings, but the vendor says determinism is not
    guaranteed [S14903]. Keep the file; do not plan to regenerate it.
@@ -63,19 +63,23 @@ and how to take it in without moving the locked picture.
 The voice changer (speech to speech) keeps the timing and emotion of a
 recording and puts it in another voice [S14904]. Use it when a real
 performance already has the right pace, for example a scratch track read
-by the director, a dub actor, or a cast recitation that must not change
-timing. It has a `remove_background_noise` option that applies the audio
+by the director or a dub actor. Never put a recitation of scripture
+through it. It has a `remove_background_noise` option that applies the audio
 isolation model to the input [S14904]; leave it off for a clean studio
 take, because isolation can touch the breath and the consonants.
-`enable_logging` set to false asks for zero retention [S14904]; set it for
-any client voice that is not cleared for the vendor's history.
+Zero retention (`enable_logging` false [S14904]) is for Enterprise plans
+only and our adapter does not send it: a client voice not cleared for the
+vendor's history is not sent.
 
 ## UAE notes
 
-- Arabic is listed for the multilingual v2 and flash v2.5 models, and the
-  newer v4 family lists 90 or more languages [S14905]; the list says
-  nothing about Gulf dialect or diacritics. Read the line aloud with the
-  `arabic-editor` before a lock; see [arabic and
+- The default speech model is Eleven v4 (the adapter does not offer
+  Multilingual v2, which cannot name a language); plan a request to 10,000
+  characters at most, since the maker's pages disagree. The v4 family lists
+  90 or more languages [S14905]; the list says nothing about Gulf dialect
+  or diacritics. Arabic is formal Modern Standard unless the client asks
+  for a dialect; no generated voice speaks Emirati dialect in an ad. The
+  line passes the Arabic gate before a lock; see [arabic and
   gulf](../../elevenlabs/arabic-and-gulf.md).
 - A voice that resembles a real person needs the consent and rights in
   [terms and rights](../../elevenlabs/terms-and-rights.md); a recitation
@@ -94,9 +98,10 @@ any client voice that is not cleared for the vendor's history.
 ## Choosing
 
 - **Generate from the script (text to speech)** fits a narration with a
-  locked script and a free pace. It does not fit a line that must match a
-  mouth on screen: use a recording and the voice changer, or cut away
-  from the mouth.
+  locked script and a free pace. It does not fit a line a visible mouth
+  speaks: that is made in the shot by Muse Video 2 or Happy Wan with the
+  recorded voice, or the picture cuts away. No lip-sync tool runs on a
+  finished clip.
 - **Voice changer on a recorded take** fits a performance whose timing is
   already right. It does not fit a poor recording: noise and room carry
   into the result; re-record first.

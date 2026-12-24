@@ -28,8 +28,9 @@ event quality ([signals](../frameworks/conversion-signals.md)).
   optimise; no per-model rule was found on a Meta page, and trade claims
   about "entity" grouping or a creative-diversity score were not
   confirmed on a Meta page [unverified].
-- Replaces the old rule of "3 to 6 concepts per ad set": count concepts,
-  not ads, and plan them for the budget (below). Meta gives no ad count;
+- Replaces the old rule of "3 to 6 concepts per ad set": run several
+  different concepts together, counted and sized to the budget (below);
+  one concept per ad set only in a controlled A/B test. Meta gives no ad count;
   diversification, not iteration, is the lever. Batch sizing is in
   video-production performance-creative.md.
 
@@ -54,8 +55,9 @@ event quality ([signals](../frameworks/conversion-signals.md)).
    concepts; AED 150 to 500, 4 to 6; above, 6 to 10, each with two
    variants. More ads on a small budget starve each of data. Done when
    the plan lists concepts with their variants and the budget per window.
-5. Language: Arabic and English as separate concepts written natively,
-   not translated overlays; check right-to-left in every placement
+5. Language: English unless the brief asks for Arabic; then Arabic and
+   English are separate concepts written natively, not translated
+   overlays; check right-to-left in every placement
    ([Meta controls](../frameworks/meta-automation-controls.md)).
 6. Enhancements: decide per client and record, as in the controls file.
    Done when the build lists each enhancement as on or off.
@@ -70,9 +72,9 @@ event quality ([signals](../frameworks/conversion-signals.md)).
 Read at concept level, not ad level: group ads by concept in the export
 and compare week to week [judgment].
 
-- Signs of fatigue: a concept's frequency up and its click-through rate
-  down by 30% or more from its first full week, with cost per result up
-  by 25% or more over two weeks [judgment].
+- Fatigued: the concept's cost per result is worse and its frequency is
+  rising over 7 days. A frequency level or a falling click rate alone is
+  a warning to look, not proof.
 - Before calling it fatigue, rule out: a tracking fault, a landing page
   change, a price change, a seasonal shift (Ramadan, summer) and a
   creative disapproval ([optimisation](optimisation.md)).

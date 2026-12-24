@@ -28,7 +28,7 @@ const SIZES = { phone: { width: 390, height: 844 },
   desktop: { width: 1280, height: 900 } };
 
 describe.each(Object.entries(SIZES))("on a %s", (size, viewport) => {
-  it("connects, chooses the account, writes the ad", async () => {
+  it("connects and chooses the account", async () => {
     const ctx = await browser.newContext({ viewport,
       deviceScaleFactor: SHOTS ? 2 : 1 });
     const p = await ctx.newPage();
@@ -48,13 +48,7 @@ describe.each(Object.entries(SIZES))("on a %s", (size, viewport) => {
     }
     await p.goto(`${app.url}/client/connect/google-ads-account`);
     await p.check("input[value='2345678901']");
-    await p.fill("input[name=finalUrl]", "https://bakery.example/");
-    await p.fill("textarea[name=keywords]", "fresh bread dubai");
-    await p.fill("textarea[name=headlines]", "Fresh bread\nBaked at dawn\n"
-      + "Demo Bakery");
-    await p.fill("textarea[name=descriptions]", "Bread baked daily.\n"
-      + "Come and see us.");
-    await p.click("form:has([name=finalUrl]) button[type=submit]");
+    await p.click("form:has([name=customer]) button[type=submit]");
     await p.waitForURL(/r=ok/);
     await shot("google-account-saved");
     await p.goto(`${app.url}/client/setup?step=platforms`);
@@ -64,7 +58,7 @@ describe.each(Object.entries(SIZES))("on a %s", (size, viewport) => {
     await p.waitForSelector("html[dir=rtl]");
     await shot("threads-linked-ar");
     await p.goto(`${app.url}/client/connect/google-ads-account`);
-    expect(await mainText(p)).toContain("إعلانك في بحث");
+    expect(await mainText(p)).toContain("Your Google Ads account");
     await shot("google-account-ar");
     await ctx.close();
   }, 200_000);

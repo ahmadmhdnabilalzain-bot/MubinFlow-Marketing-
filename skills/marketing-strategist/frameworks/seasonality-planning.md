@@ -126,7 +126,7 @@ each with its action and owner. Gates that release a reserve are in
 - 24 months of orders available: build the index from orders, use Trends
   only to check the shape.
 - Under 12 months of data: use search shape as a proxy and label it.
-- Event-driven demand (Ramadan, back to school, White Friday): plan the
+- Event-driven demand (Ramadan, back to school, retail sales): plan the
   ramp weeks before and the tail after, not only the peak.
 - Weather- or tourism-led demand: size residents and visitors separately.
 - Moving dates: take them from the UAE market pack's calendar and plan

@@ -194,7 +194,7 @@ partial period). Estimates carry a range. Modelled values are labelled.
 - [Event limits in GA4](event-limits.md): read when naming events, checking
   length or count limits, or auditing near-duplicate names.
 - [GA4 and GTM build playbook](playbooks/gtm-ga4-build.md): read to build or
-  audit tracking; then run `scripts/check-tracking-plan.mjs`.
+  audit tracking; the check runs on your text.
 - [GA4 set-up](ga4-property-setup.md), [data settings](ga4-data-settings.md),
   [key events](ga4-conversions-audiences.md): read for GA4 Admin.
 - [Default channel group](ga4-default-channel-group.md): read when traffic

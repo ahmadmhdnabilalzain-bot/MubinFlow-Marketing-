@@ -14,8 +14,9 @@ sign-off note.
         falls in that week. Their review windows are counted as
         demand, and review windows sit inside their working days.
 6. [ ] The constraint stage has the lowest planned load.
-7. [ ] Client approval tasks exist with a stated service level (two
-       working days; see
+7. [ ] Client approval tasks exist with the client's rule (social 48 h
+       silence, video script 2 UAE working days, never by silence for a
+       regulated client; see
        [service levels](../playbooks/client-service-levels.md)) and a
        fallback.
 8. [ ] Review gates and sign-offs are tasks with owners and time.

@@ -18,17 +18,15 @@ from "Choosing".
   live. Target day 10 [judgment].
 - SEO: technical fixes shipped and tracked; rankings take months,
   so first value is the audit fix list shipped.
-- Email and CRM: first welcome flow live and one sent campaign with
-  clean delivery (see domain and email set-up).
 - Web build: staging link approved.
 - Content and video: first accepted deliverable.
-- Reporting: first report read in a call.
+- Reporting: first written report read by the client.
 Each is a [judgment] default; the brief overrides it with the client's
 word for value.
 
 ## Measure
 
-1. Start clock at signed contract.
+1. Start clock at payment.
 2. Stop clock at the first-value moment, confirmed by the client in
    writing (a message counts).
 3. Record days, blockers (access, assets, approvals), and who held

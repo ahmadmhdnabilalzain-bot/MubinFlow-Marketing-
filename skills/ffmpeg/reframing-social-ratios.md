@@ -22,9 +22,9 @@ Rule by shot, in this order:
 
 Default: cover crop centred for people and landscapes; blurred fit
 for graphics and products.
-Depart when: the film was shot with the vertical in mind (a 4K
-master framed with the safe centre): crop from 4K, which keeps
-detail.
+Depart when: the client's own live footage is larger than 1080p with
+the safe centre framed: crop from it, then export at 1080p or 720p
+[judgment].
 
 ## Sizes
 
@@ -44,8 +44,9 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
 
 The probe prints `1080,1920`. Trap: a 608-wide strip upscaled to
 1080 is a 1.78x enlargement; the result is soft. Cropping from a 1080p
-source gives a vertical file that is effectively 608x1080; say so, or
-use a 4K master.
+source gives a vertical file that is effectively 608x1080; say so, make
+the vertical natively at 1080x1920, or crop the client's larger footage.
+No generation upscaler is used [judgment].
 
 ## Blurred fit (the social look)
 
@@ -141,9 +142,8 @@ and the probe printed `1080,1920` for each [S13901]:
 
 Decision rule on what survives: if the key content is wider than
 608 px of the 1080-high frame (two people side by side, a wide
-product, a headline), crop loses it; fit or re-shoot. Plan the
-vertical version at the shoot (video-production capture-
-fundamentals and framing).
+product, a headline), crop loses it; fit or regenerate. Plan the
+vertical version in the shot plan.
 
 Trap: auto-reframe by centre crop on a film whose subject sits on a
 third. Check the first, middle and last frame of each shot.
@@ -156,5 +156,5 @@ third. Check the first, middle and last frame of each shot.
   cuts the product.
 - A subject that moves across the frame: a tracked crop box from
   the job sheet; not one fixed crop for the whole film.
-- A shoot not yet made: shoot 9:16 natively with a safe 16:9;
-  not a reframe afterwards.
+- A clip not yet made: generate 9:16 natively; not a reframe
+  afterwards (shoots are not a service we sell).

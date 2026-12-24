@@ -19,7 +19,8 @@ export type MarketingMediaRequest = {
   component: string; kind: MarketingMediaKind;
   provider: string; model: string;
   requestSheet: string; asked: MarketingOutputProfile;
-  /** True only when the client's brief asks for 4K in writing. */
+  /** True only when the client's brief asks for a 4K still in
+   * writing; films are 1080p or 720p only (5ay). */
   fourK?: boolean;
   /** How long the model thinks before a picture, where it takes it. */
   thinking?: "minimal" | "medium" | "high";

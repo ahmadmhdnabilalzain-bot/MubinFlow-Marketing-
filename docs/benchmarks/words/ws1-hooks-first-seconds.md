@@ -200,6 +200,8 @@ Meta and TikTok, not YouTube long-form (30 s) or Snap (6 s).
 
 ## What our packs lack
 
+These gaps are as found on the date above; read the pack before acting.
+
 - `skills/copywriter/frameworks/verbal-hooks-retention.md`, rule 3:
   "most viewers meet a post without sound" is stated for all
   platforms. YouTube and TikTok describe sound-on surfaces and Reels

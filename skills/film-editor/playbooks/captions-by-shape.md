@@ -122,7 +122,7 @@ Run: the same Arabic line, "مرحبا بكم في المتجر", burned on a
 
 - Default style: letters joined, order right to left, read correctly.
 - `force_style='Spacing=8'`: every letter detached, and the word
-  order lost in the spread. This is the failure of cause 1 below, made
+  order lost in the spread. This is the failure of cause 1 above, made
   on purpose. Never set `Spacing` on an Arabic style.
 
 Rules from the run: set `FontName` to a font with every glyph and

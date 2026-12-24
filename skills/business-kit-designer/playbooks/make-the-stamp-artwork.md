@@ -35,8 +35,9 @@ needs (ask the maker; the client names them).
    the licence number and the emirate, exactly as the licence states
    them. Done when each word is
    copied, not retyped from memory.
-3. Draw vector artwork in one colour, round or rectangular, with the
-   name in both languages, from the registered fonts, outlined after the
+3. Draw vector artwork in one colour, round, oval or rectangular, with
+   the name in both languages as the licence gives it, from the registered
+   fonts, outlined after the
    Arabic is final. Never trace a photo of a stamp. Done when the SVG
    passes the brand kit's checks for clean paths.
 4. Deliver two versions, a blue and a black, each as vector files
@@ -87,7 +88,7 @@ Two hours, plus the client's confirmation of wording.
 
 - Blue and black vector artwork: a stamp maker's order. Misfit: a request for a
   digital seal on a contract; that is a signing act, not artwork.
-- Round or rectangular by the existing stamp: a replacement. Misfit:
+- Round, oval or rectangular by the existing stamp: a replacement. Misfit:
   a new shape chosen for looks, which the client confirms first.
 - Spot colour: only on a maker's request. Misfit: a one-ink rubber
   stamp, which the maker inks from the blue or the black file.

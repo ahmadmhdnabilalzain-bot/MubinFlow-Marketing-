@@ -44,11 +44,11 @@ report, so treat them as brand spend until they show sales matched to
 exposed shoppers
 ([quick commerce](../../ecommerce/SKILL.md)).
 
-Out-of-home and screens (roadside, mall, Metro, airport, DOOH):
-creation, with a fixed price per face or per play. No click exists, so
-proof of play and a geo or time-based test are the evidence
-([screens and proof of play](../../uae-media-buying/SKILL.md),
-[buying procedure](../../uae-media-buying/SKILL.md)).
+Out-of-home and screens (roadside, mall, Metro, airport, DOOH; advice only, not
+on our list, 4vi): creation, with a fixed price per face or per play. No click
+exists, so proof of play and a geo or time-based test are the evidence ([screens
+and proof of play](../../uae-media-buying/SKILL.md), [buying
+procedure](../../uae-media-buying/SKILL.md)).
 
 Connected TV and streaming (YouTube on TV, MBC Shahid): creation at
 scale. It feeds search and direct traffic days later, so pair it with
@@ -60,7 +60,8 @@ language is the targeting choice, and an as-run log plus a unique number
 or code is the evidence
 ([audio and radio](../../uae-media-buying/SKILL.md)).
 
-Creators and influencers: creation, with a code or link that lets a
+Creators and influencers (advice only until talent signs up; we do not
+sell them): creation, with a code or link that lets a
 small part be counted as closing. Count codes and links as a floor, not
 the total [judgment]. Craft and disclosure rules are in
 the Social Media Manager pack and
@@ -78,8 +79,8 @@ creation otherwise ([app marketing](../../app-marketing/SKILL.md)).
 - Brand-building budget with no click evidence (outdoor, radio, TV): a
   fixed-price step the client can wait for, with a geo or time-based
   test and a floor on capture spend that can absorb the lift.
-- Creators: a floor from codes and links, plus brand search lift; never
-  fund on follower counts.
+- Creators (advice only, not sold yet): a floor from codes and links,
+  plus brand search lift; never fund on follower counts.
 - Small account: two channels only, one capture and one creation, and a
   written rule for when to add a third.
 

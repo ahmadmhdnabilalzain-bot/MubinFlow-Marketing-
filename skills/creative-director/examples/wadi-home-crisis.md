@@ -82,7 +82,7 @@ scheduled Eid reminder with no Arabic gate record).
 Method: hours 0 to 48 silent, 48 to 72 rebuild, both written down.
 
 Hours 0 to 48 no promotion, service notices only. Hours 48 to 72:
-real showroom and staff photography with consent forms, all Arabic
+the client's own showroom and staff photographs with consent forms, all Arabic
 set by hand, each piece with the Arabic gate record (4me). Labels
 and content credentials stay. The skipped check is recorded
 internally only.

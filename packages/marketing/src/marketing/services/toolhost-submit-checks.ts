@@ -16,6 +16,7 @@ import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck } from "./toolhost-cite";
 import { marketingPlanRatioCheck } from "./plan-ratios";
 import { marketingReviewCheck } from "./toolhost-review";
+import { marketingPackGateCheck } from "./toolhost-pack-gates";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 type Submit = MarketingArtifactSubmitInput;
@@ -42,6 +43,7 @@ export const MARKETING_SUBMIT_CHECKS: readonly { name: string;
   { name: "five", code: "not-ready", run: marketingFiveCheck },
   { name: "leaders", code: "not-ready", run: marketingLeadersCheck },
   { name: "targets", code: "not-ready", run: marketingTargetsCheck },
+  { name: "pack-scripts", code: "not-ready", run: marketingPackGateCheck },
 ];
 
 /** A refusal as a fault: its reason, and its words without the reason

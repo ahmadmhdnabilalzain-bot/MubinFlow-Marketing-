@@ -99,13 +99,14 @@ music, measured -19.4 LUFS, true peak -3.1 dBTP, PLR 16.3.
 
 - Target -14 LUFS (the client's feed,
   [loudness standards](../../../video-editing/loudness-standards.md)): gain
-  +5.4 dB puts the peak at +2.3 dBTP. The ceiling is -2 dBTP (the feed
-  re-encodes), so the limiter must take 4.3 dB at the highest peak; a
+  +5.4 dB puts the peak at +2.3 dBTP. The limit is -1 dBTP; the mix aims
+  -2 to leave room for the feed's re-encode, so the limiter must take
+  4.3 dB at the highest peak; a
   2 dB compressor stage goes first to keep the voice natural.
 - Result -14.2 LUFS, -2.1 dBTP, PLR 12.1; the ledger notes a lossy
   encode may add up to 1.7 dB (the 64 kbps mono run above).
 - The client asks for "louder than the other gym"; the answer shows
-  the platform turns a louder master down.
+  the platform may turn a louder master down.
 
 ## Hand-in and gate
 

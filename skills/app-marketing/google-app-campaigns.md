@@ -92,8 +92,8 @@ date read before acting.
 1. **Bid target from payback, not from a guess.** Set the target cost
    per action at no more than the margin per customer divided by the
    share who convert later; start 20 percent above the target and
-   step down only after 100 conversions [judgment, from the learning
-   rule in S25].
+   step down, at most 15 percent once per learning period, only after
+   100 conversions [judgment, from the learning rule in S25].
 2. **Asset rotation by role.** Keep a stable set of three headlines
    that carry the offer, and rotate only two slots each month, so a
    bad month is traceable to the slot changed [judgment].

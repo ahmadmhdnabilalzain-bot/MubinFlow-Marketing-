@@ -58,10 +58,12 @@ informs the director's decision; it never makes it.
 
 ## Checking an audience decision with real buyers
 
-Use it when the campaign was built on a data-led audience ("women 25
+Advice only: the agency runs no buyer calls or panels; it advises the
+client, who reads its own records and asks its own buyers. Use it when
+the campaign was built on a data-led audience ("women 25
 to 34") and someone on the client side says the people who pay are
 different. The decision stands until evidence beats it; this is the
-way to get evidence before the shoot.
+way to get evidence before the work is made.
 
 1. **State both claims as testable sentences** and the rule that
    settles them, before asking anyone: "if most of the last 30
@@ -85,9 +87,9 @@ way to get evidence before the shoot.
    minus 10 points.
 5. **Decide against the rule from step 1.** If records and buyers
    disagree, the records win on who pays and the buyers on why.
-6. **Protect the shoot:** while the check runs, plan the film so the
-   cast can change in the edit (a cast-neutral hook, a second cast on
-   the same day) rather than reshooting.
+6. **Protect the work:** while the check runs, plan the film so the
+   cast can change in the edit (a cast-neutral hook) rather than
+   remaking it.
 
 Worked case (Sahaab Skin Clinic, fictional): the data team says 25 to
 34 women; the clinic's front desk says men pay for partners. Rule

@@ -18,7 +18,7 @@ evidence.
 - [ ] Arabic you wrote yourself has zero flags on the machine Arabic
   check for stretched letters, Latin punctuation and invisible
   controls (see `tools.md`).
-- [ ] No placeholder text, no dummy copy, no real client names.
+- [ ] No placeholder text, no dummy copy, no other client's name.
 - [ ] Money is in AED; dates are written in full.
 - [ ] The client's regulated claims were confirmed by the client's
   expert and logged.
@@ -71,9 +71,11 @@ evidence.
 ## Brand guidelines
 
 - [ ] Every colour pair has a computed contrast ratio.
-- [ ] Arabic, English and bilingual logo versions exist.
+- [ ] Every logo version the client's name needs exists (Arabic and
+      bilingual only for an Arabic name the client already uses).
 - [ ] Each rule has a misuse example.
-- [ ] A freelancer test produced two on-brand assets out of three.
+- [ ] A fresh reader agent, given only the guidelines, produced two
+  on-brand assets out of three.
 
 ## Review decision
 

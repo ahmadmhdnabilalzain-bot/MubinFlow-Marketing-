@@ -41,7 +41,7 @@ the client's authorised person approves and orders before the 16:00
 cut-off. Reprint AED 780 plus a 50 per cent express uplift is AED
 1,170. Normal turnaround is two
 days and misses opening; express delivers Wednesday by 17:00. New QR
-decoded and scanned on two phones.
+decoded from the rendered proof.
 
 ## Remedy table
 

@@ -1,5 +1,7 @@
 # Lifecycle, CRM and retention strategy
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-10. The strategist decides the lifecycle plan; the
 CRM and email specialist builds it. Consent rules sit in the
 [measurement](../../measurement/SKILL.md) consent file and the
@@ -42,8 +44,8 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
    unit-economics file; cap spend on win-back by contribution; loyalty
    cost as a share of margin, not of revenue. Never state a margin the
    brief did not give ([figures not given](../checklists/figures-not-given.md)).
-7. **Write the brief to the CRM specialist** (what, who, when, which
-   consent basis, what success is). The specialist owns flows,
+7. **Write the note for the client's own team** (what, who, when, which
+   consent basis, what success is). The client's team owns flows,
    segmentation build, templates and deliverability. The strategist
    reviews the plan against the cohort numbers each quarter.
 8. **Measure with a holdout.** Keep 10 per cent of a segment out of a
@@ -109,4 +111,4 @@ Plan: a replenishment prompt at day 21 and 35 (whole beans last about that long:
 `[unverified]`, the founder confirms), a subscription offer after order two, a
 win-back at day 75 capped at the contribution of AED 53.59 an order. Holdout: 10
 per cent of the 6,100. The client approves sends (release level, LEDGER 4a). The
-CRM specialist builds the flows in Klaviyo.
+client builds and sends the flows in their own tool: we run none (4uf).

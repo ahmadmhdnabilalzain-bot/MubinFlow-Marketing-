@@ -25,7 +25,8 @@ from the control points):
 
 Write it on the title sheet as `motion: x from +60 to 0 px, 8 frames,
 cubic-bezier(0, 0, 0.2, 1)`. Frame lengths: in 6 to 12 frames, out 4 to
-8 at 24 to 30 fps.
+8, counted at 24 to 30 fps; double them at 60. A cinematic film runs
+at 24, all other movement at 30 to 60.
 
 ## Legibility numbers
 
@@ -59,7 +60,8 @@ Use one family with Arabic and Latin, or a pair designed together.
 Examples (check each licence for video use and for the client before
 using): a Noto Sans Arabic with Noto Sans pair; an IBM Plex Sans Arabic
 with IBM Plex Sans pair; a single family built for both scripts.
-[unverified]
+[unverified] Own work, and a client with no brand font: Inter with IBM
+Plex Sans Arabic. A client brand font is kept. Two families at most.
 
 Test string for every pair, rendered at the title size on a frame:
 `ليلى الرشيد Layla Al Rashid 2026 ٢٠٢٦ 50٪ AED`

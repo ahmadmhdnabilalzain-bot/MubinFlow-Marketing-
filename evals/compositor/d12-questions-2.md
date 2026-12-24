@@ -20,8 +20,8 @@ Brief: a 1920 x 1080 landscape clip must become a 9:16 vertical. Crop, paid
 enlargement or new take? Why not the others?
 
 Expected answer: Ask for a vertical take: the 608 x 1080 window scales up 1.78,
-past the limit. Crop alone is soft and an enlargement needs an asset in the
-plan. File: `frameworks/crop-arithmetic-phone-footage.md`.
+past the limit. Crop alone is soft and no upscaler is used. File:
+`frameworks/crop-arithmetic-phone-footage.md`.
 
 ### CD22 (core)
 Name the licence fields that must cover a cinema and online use of a fire plate.
@@ -161,7 +161,8 @@ write); a grade does not stop banding returning after the encode. File:
 ### CD43 (core)
 What factor usually survives enlargement?
 
-Expected answer: Up to 1.5 times; 2 times invents; over 2 is another shot. File:
+Expected answer: 720p into 1080p (1.5 times) by plain resize; never past
+1080p. File:
 `playbooks/brief-enlarge-and-repair.md`.
 
 ### CD44 (expert)

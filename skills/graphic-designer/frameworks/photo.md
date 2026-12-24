@@ -2,16 +2,15 @@
 
 ## When to use
 
-Use when selecting photos (shot, stock or client supplied) and when
+Use when selecting photos (client supplied or generated) and when
 editing them. Shoots are covered by `video-production`; this file is
 about what you accept, crop and change.
 
 ## Choosing
 
 1. Match the brief's one message, then the audience: whom do they
-   see themselves in? Use local, believable people and places; avoid
-   stock with obviously non-local settings when the brand claims local
-   roots [judgment].
+   see themselves in? Use local, believable people and places
+   [judgment]. No stock photograph is used anywhere (4sg).
 2. Technical pass: sharp at 100% on the subject, no clipped
    highlights on skin, no colour cast, resolution at least 1.5 times
    the largest crop you need [judgment].

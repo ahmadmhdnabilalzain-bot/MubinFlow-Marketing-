@@ -71,7 +71,7 @@ Setting, city default, and why:
   card memory, change card or cut content before the run, because
   a later frame (a closer camera, more windows in view) is heavier.
   [judgment]
-- **Trap**: an out-of-memory failure at frame 212 of 375, after hours
+- **Trap**: an out-of-memory failure at frame 212 of 450, after hours
   of paid time. Render the worst frame by number first, the one
   nearest the densest block, and check peak memory in the log.
 
@@ -135,11 +135,9 @@ estimate for a city.
 - The same dense night case on the RTX 4090 costs USD 12.02 (AED 45),
   on the A100 USD 28.22 (AED 104) at the same seconds per frame; the
   cards differ in speed too, so measure on the card chosen. [judgment]
-- At 4K (3840 by 2160) the cost scales with pixels: about four times,
-  so the dense case is about USD 59 (AED 217); render 4K only when the
-  brief asks in writing (render-engines-and-cost.md).
+- No 4K film is rendered (5ay, render-engines-and-cost.md).
 - Two reruns for notes triple the figure: the dense case is about AED
-  163 for three renders. [judgment]
+  165 for three renders. [judgment]
 - EEVEE at 3 s a frame for the same 450 frames costs about USD 0.49
   (AED 2): a blocking preview costs less than a coffee. [judgment]
 

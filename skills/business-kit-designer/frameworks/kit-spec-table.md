@@ -15,7 +15,8 @@ printer's sheet contradicts.
   400 gsm; matt or soft-touch lamination, spot UV, foil, edge paint;
   type sizes and margins per card bans (`docs/standards/card-bans.md`).
 - Letterhead: A4 210 x 297 mm; stock 100 to 120 gsm uncoated; usually no
-  finish; check laser-printer fit and the unprinted edge.
+  finish; keep text 10 mm from the edge for an office printer (5 mm for
+  a press run).
 - Envelope: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm; stock 100
   to 120 gsm; window optional; inside tint for privacy if wanted;
   dieline from the maker.
@@ -36,14 +37,15 @@ Arabic at the same point size looks smaller than Latin; set it larger.
 - Card type: see card bans (`docs/standards/card-bans.md`)
   (ruling 5); a legal line counts as a contact detail.
 - Body text on letterhead, brochure and profile: 9 pt minimum for
-  print, 10 pt for a long text; line space 1.5 times the size.
+  print, 10 pt for a long text; line space 1.5 to 1.8 times the size.
 - Foil or emboss on Arabic: large, thicker strokes only.
 - Check on the smallest item and the printer's proof, not on screen.
 
 ## Common rules
 
-- Bleed 3 mm and a 3 mm safe margin are the sheet floor for kit items
-  other than the business card; use the printer's own number. A
+- Bleed 3 mm and a 5 mm safe margin inside the trim for kit items other
+  than the business card (folds and stitched books keep the larger fold
+  and creep margins); the printer's own number wins. A
   business card keeps 6 to 8 mm from the trim to any text, icon or
   logo (card-bans 2).
 - Resolution: 300 dpi at final size for near view; large format follows
@@ -70,7 +72,8 @@ Arabic at the same point size looks smaller than Latin; set it larger.
 ## Proofs every item passes [judgment]
 
 - Contact details match the data sheet, character for character.
-- Both languages exist where the item shows text, set natively.
+- Every language the order chose exists where the item shows text,
+  set natively.
 - Colour on screen, in the PDF and in the printer's proof agree within the
   tolerance the printer states; CMYK values from the kit are a starting
   point, never exact.
@@ -80,8 +83,8 @@ Arabic at the same point size looks smaller than Latin; set it larger.
 ## Worked mini-example
 
 A 90 x 50 card ordered from a printer whose sheet says 85 x 55 and 2 mm
-bleed. The sheet wins: rebuild at 85 x 55 plus 2 mm bleed, move the QR
-to hold 20 mm, and re-run the type minimum on the shorter side.
+bleed. The sheet wins: rebuild at 85 x 55 plus 2 mm bleed, keep the QR
+at 14 mm or less, and re-run the type minimum on the shorter side.
 
 ## When the standard move is wrong
 
@@ -94,7 +97,7 @@ the die. Ask for the printer's template before touching the layout.
   Misfit: a printer whose sheet is already in hand; the sheet wins.
 - 90 x 50 card: a standard card. Misfit: a printer stocking 85 x 55
   only, where the sheet decides.
-- Saddle stitch: 4 to 12 page brochures. Misfit: more pages, which
-  need perfect binding.
+- Saddle stitch: up to 48 pages in multiples of four. Misfit: over 48
+  pages, which take the binding the printer's sheet confirms.
 - Arabic minimums: any small item. Misfit: none; check on the proof,
   not on screen.

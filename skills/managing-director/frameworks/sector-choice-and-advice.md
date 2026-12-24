@@ -81,7 +81,7 @@ What the Managing Director leads on, with the playbook for the craft:
 
 Write four lines: the recommendation, the reason in their terms, the
 risk if ignored, the date it needs deciding. Offer a smaller first
-step (a diagnostic, one capsule) when trust is new.
+step (one small order) when trust is new.
 
 ## Failure modes
 

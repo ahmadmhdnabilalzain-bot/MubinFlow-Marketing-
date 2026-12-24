@@ -7,15 +7,12 @@ Verified: 2026-12-14
 The client's funnel runs through WhatsApp, phone or an instant form
 (clinics, home services, property, most UAE small businesses).
 
-## Reply templates: Arabic and dialect
+## Reply templates
 
-Write the reply templates in formal Modern Standard Arabic (4rh). A
-request for another country's dialect (Egyptian, Levantine, Najdi,
-Moroccan) is declined on UAE only (4fq), whoever asks, the client's
-own manager included: that country's dialect is outside the agency.
-4rh lets a client ask for a dialect only where it is a UAE dialect,
-and it then goes through the Gulf reader's attested-usage check.
-Offer the templates in formal Arabic for UAE readers instead.
+The client's team answers the chats; the agency does not. Where the
+client wants templates in Arabic, write formal Modern Standard Arabic;
+a dialect only when the client asks, then any dialect asked (4rh, 4um).
+Every Arabic line passes the Arabic gate.
 
 ## Inputs
 
@@ -48,7 +45,7 @@ and data-use notes), the client's reply process
    promising it [S110].
    Reply path: the first reply must go out inside the 24-hour service
    window, and inside it a reply opens the free entry point window of up
-   to 7 days [S16900]. Done when the reply flow is built to answer in
+   to 7 days [S16900]. Done when the client's team is set to answer in
    under 5 minutes and the cost is priced in
    [WhatsApp message costs](../frameworks/whatsapp-message-costs.md).
 4. Instant forms: keep fields to name, phone and one qualifying
@@ -64,7 +61,7 @@ and data-use notes), the client's reply process
    opened a service window only. Re-contact after the window needs a
    template and a stated opt-in; record the opt-in wording and time in
    the lead row [S16900]. Done when no follow-up goes to a number with no
-   recorded opt-in.
+   recorded opt-in. We send no campaign or bulk message.
 8. Define the lead states in the client sheet: new, contacted,
    qualified, booked, attended, lost, junk. Import weekly.
 9. Cost control: set a cost per lead ceiling at stage CPA divided by
@@ -72,7 +69,8 @@ and data-use notes), the client's reply process
 
 ## Decision points
 
-- AI auto-replies: a third-party bot pays service-message rates (AED
+- AI auto-replies (the client's choice; we neither run nor answer
+  them): a third-party bot pays service-message rates (AED
   0.0576 past 1,000 a month a number, read 14 Dec 2026 [S16901]) plus its
   own fee; Meta's agent is charged per token even in the free window.
   Use one only after the reply-quality test below passes [S16900].
@@ -113,9 +111,9 @@ date read before acting.
 - A clinic or finance client's chat flow: sector rules still apply to
   what the bot may say
   ([regulated ads](../frameworks/regulated-ads-routing.md)).
-- Marketing template to a past-customer list: allowed only for numbers
-  with a recorded opt-in; priced per delivered message by category and
-  the +971 line of the rate card [S16900].
+- Marketing template to a past-customer list: we send none (4uf). If the
+  client sends its own, it needs a recorded opt-in and is priced per
+  delivered message by category, +971 line of the rate card [S16900].
 
 ## Spend guardrail
 

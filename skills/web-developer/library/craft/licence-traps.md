@@ -11,8 +11,9 @@ Rule: for each tool on a job, write the licence name, the date you read
 it, and the sentence that allows paid work, in the build notes. No
 sentence, no tool. [judgment]
 
-Pictures are made by Nano Banana 3 only, through fal (4pc, 4qi); no
-other picture or video generator is taught or used here.
+Pictures are made by Nano Banana 3, Flux 3.1 or Muse Image 2, by
+kind (4zm), with Nano Banana 3 where layers are lifted out; films by
+Muse Video 2 or Happy Wan. No other generator is taught or used here.
 
 ## Tools and repos with traps
 

@@ -50,7 +50,7 @@
   ]},
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"9465905407",
+   "hash":"f07c5bf121",
    "tags":[
    "arabic","page","language","english","facts","names","answers","brief"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "arabic-prompt-sets.md",
-   "hash":"002ad6c047",
+   "hash":"71ab12d42e",
    "tags":[
    "arabic","forms","prompt","answer","pages","colloquial","english",
    "intent"
@@ -78,15 +78,15 @@
    [19,2,"Build the set: 5 forms of one question"],
    [39,2,"Running it"],
    [53,2,"Reading the result"],
-   [68,2,"Product settings read 2026-12-14"],
-   [87,2,"Advanced methods"],
-   [105,2,"More Choosing"],
-   [114,2,"More traps"],
-   [125,2,"Choosing the set size"]
+   [69,2,"Product settings read 2026-12-14"],
+   [88,2,"Advanced methods"],
+   [106,2,"More Choosing"],
+   [115,2,"More traps"],
+   [126,2,"Choosing the set size"]
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"cffea522be",
+   "hash":"cd0813b997",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -96,9 +96,9 @@
    [21,2,"What research shows"],
    [35,2,"Writing rules for a citable page"],
    [59,2,"What Google says you can ignore"],
-   [86,2,"Choosing"],
-   [106,2,"What not to do"],
-   [117,2,"Checking a page before it is prepared for release"]
+   [82,2,"Choosing"],
+   [102,2,"What not to do"],
+   [113,2,"Checking a page before it is prepared for release"]
   ]},
   {"file":
    "crawlers-and-access.md",
@@ -119,7 +119,7 @@
   ]},
   {"file":
    "entity-and-brand-signals.md",
-   "hash":"0747dbe8ca",
+   "hash":"88f12ecd45",
    "tags":[
    "name","s12202","google","brand","profile","facts","licence","markup"
   ],"sections":[
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "evidence-table.md",
-   "hash":"0475ac43fe",
+   "hash":"4e92976f4b",
    "tags":[
    "firm","claims","google","hype","unproven","search","test","pages"
   ],"sections":[
@@ -266,7 +266,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0f3d10ee28",
+   "hash":"49ac4b45f3",
    "tags":[
    "supports","published","google","https","tiers","title","publisher",
    "retrieved"
@@ -372,7 +372,7 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"27a6884f1b",
+   "hash":"d8127acfdb",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
@@ -380,20 +380,20 @@
    [1,1,"Earning third-party citations"],
    [6,2,"Evidence base"],
    [18,2,"Method"],
-   [41,2,"Choosing"],
-   [57,2,"Roundups and comparison posts"],
-   [77,2,"Link and mention rules read from Google, 2026-12-14"],
-   [95,2,"Advanced methods"],
-   [114,2,"More Choosing"],
-   [126,2,"More traps"],
-   [133,2,"Rules"],
-   [142,2,"Failure modes"]
+   [42,2,"Choosing"],
+   [58,2,"Roundups and comparison posts"],
+   [78,2,"Link and mention rules read from Google, 2026-12-14"],
+   [96,2,"Advanced methods"],
+   [115,2,"More Choosing"],
+   [127,2,"More traps"],
+   [134,2,"Rules"],
+   [143,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"f605c9b764",
+   "hash":"b421483fbc",
    "tags":[
    "access","facts","page","search","check","steps","test","arabic"
   ],"sections":[
@@ -401,18 +401,18 @@
    [6,2,"Inputs"],
    [12,2,"Steps"],
    [48,2,"Settings and commands, read or run 2026-12-14"],
-   [71,2,"Advanced methods"],
-   [85,2,"More Choosing"],
-   [96,2,"More traps"],
-   [103,2,"Decision points"],
-   [111,2,"Quality gate"],
-   [116,2,"Output"],
-   [123,2,"Failure modes"],
-   [130,2,"Choosing the depth"]
+   [73,2,"Advanced methods"],
+   [87,2,"More Choosing"],
+   [98,2,"More traps"],
+   [105,2,"Decision points"],
+   [113,2,"Quality gate"],
+   [118,2,"Output"],
+   [125,2,"Failure modes"],
+   [132,2,"Choosing the depth"]
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"0ea9c41b3d",
+   "hash":"5c11a82603",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[
@@ -420,14 +420,14 @@
    [7,2,"Days 1 to 14: remove blockers"],
    [19,2,"Days 15 to 45: foundations"],
    [30,2,"Days 46 to 75: off-site"],
-   [38,2,"Days 76 to 90: measure and decide"],
-   [47,2,"Report settings read 2026-12-14"],
-   [65,2,"Advanced methods"],
-   [81,2,"More Choosing"],
-   [92,2,"More traps"],
-   [98,2,"Rules"],
-   [107,2,"Failure modes"],
-   [117,2,"Choosing what to do first"]
+   [40,2,"Days 76 to 90: measure and decide"],
+   [49,2,"Report settings read 2026-12-14"],
+   [67,2,"Advanced methods"],
+   [83,2,"More Choosing"],
+   [94,2,"More traps"],
+   [100,2,"Rules"],
+   [109,2,"Failure modes"],
+   [119,2,"Choosing what to do first"]
   ]},
   {"file":
    "snippet-format-test.md",
@@ -446,21 +446,21 @@
   ]},
   {"file":
    "wrong-facts.md",
-   "hash":"a743ebbf03",
+   "hash":"9f8dec98c6",
    "tags":[
-   "pages","source","facts","tool","correction","product","removals",
+   "pages","source","facts","tool","correct","product","removals",
    "search"
   ],"sections":[
    [1,1,"Playbook: wrong facts about a brand in AI answers"],
    [6,2,"Steps"],
-   [41,2,"Settings read 2026-12-14"],
-   [60,2,"Advanced methods"],
-   [78,2,"More Choosing"],
-   [90,2,"More traps"],
-   [96,2,"Decision points"],
-   [104,2,"Choosing the route"],
-   [118,2,"Quality gate"],
-   [123,2,"Failure modes"]
+   [42,2,"Settings read 2026-12-14"],
+   [61,2,"Advanced methods"],
+   [79,2,"More Choosing"],
+   [91,2,"More traps"],
+   [97,2,"Decision points"],
+   [105,2,"Choosing the route"],
+   [120,2,"Quality gate"],
+   [125,2,"Failure modes"]
   ]}
  ]}
 ]}

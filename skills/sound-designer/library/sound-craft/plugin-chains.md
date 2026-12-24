@@ -92,7 +92,7 @@ needed, light glue, limiter with a ceiling set from the destination.
 ## Paid suites (needs the owner)
 
 Waves, FabFilter, iZotope and similar suites: the agent names the
-stage and the numbers, and a person with the suite sets them. Nothing is
+stage and the numbers, and the client's own engineer sets them. Nothing is
 bought here. Name each stage by its function and give the figures above;
 do not name a preset.
 
@@ -100,7 +100,7 @@ do not name a preset.
 
 - FFmpeg filters fit batch work, a measured pass the agent runs, a
   render on the host; a Python host fits a chain that needs a
-  neural or custom stage and a listening script; a person's suite fits
+  neural or custom stage and a listening script; the client's own suite fits
   a hero film with subtle tonal work by ear.
 - A compressor fits a voice that varies in level within a line; clip
   gain fits one that varies between lines

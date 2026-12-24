@@ -112,7 +112,7 @@ Paid formats
 - [Google ads](ads/google-ads.md): read when writing search ads or
   building Performance Max, Demand Gen, YouTube or display assets.
 - [Meta placement sizes](ads/meta-placement-sizes.md): read when
-  choosing 1080 x 1920 or 1440 x 2560, safe zones or copy lengths for
+  choosing film or picture sizes, safe zones or copy lengths for
   Stories, Reels and Feed ads.
 - [Meta insights breakdowns](ads/meta-insights-breakdowns.md): read
   when pulling Meta reports by API: breakdown mixes, async jobs and

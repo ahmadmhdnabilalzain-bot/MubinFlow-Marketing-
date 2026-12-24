@@ -26,7 +26,8 @@ of executives who will post, with their consent in writing.
   4096 x 2304, ratio 1:2.4 to 2.4:1, 10 to 60 fps, 192 kbps to 30
   Mbps; MP4 among the supported types; AVI, QuickTime and MOV are
   not. The page says it was last updated 4 years ago, so test an
-  upload before promising a length. [S24]
+  upload before promising a length. [S24] A member post takes up to 15
+  minutes. Keep ours short.
 - Page posts can be scheduled from 1 hour to 3 months ahead; events,
   multi-photo posts, reshares, polls, jobs and service posts cannot
   be scheduled; only a super admin or content admin can schedule; and
@@ -121,15 +122,15 @@ rate window; read both. [judgment]
    posts what and each executive has approved their own posts as the
    client's approver.
 3. Choose the format by job: document post for teaching (one idea per
-   slide, 8 to 12 slides), text post for a view, video of 30 to 90
-   seconds for a person speaking, poll only when the answer will be
+   slide, 8 to 12 slides), text post for a view, video of 30 to 60
+   seconds for a person speaking (4wi), poll only when the answer will be
    used. Done when each post has a format reason in the calendar.
 4. Write the first two lines for the "see more" cut; check them on a
    phone. Done when the promise sits above the cut.
 5. Publish through the native scheduler or the approved tool. An
    executive's account is posted from by the executive or by an
    assistant with consent; never from a shared login. [S31]
-6. Comment on peers' posts as the executive for 15 minutes a day;
+6. Ask each executive to comment on peers' posts for 15 minutes a day;
    replies in the first hour carry the post (practice, [judgment]).
 7. Log it in the `publishing-log`. Done when the live URL is logged.
 

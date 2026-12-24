@@ -8289,7 +8289,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 26,
-        "playbooks": 34,
+        "playbooks": 35,
         "named": {
           "count": 2,
           "files": [
@@ -8621,7 +8621,7 @@
       "rules": {
         "checklists": 4,
         "frameworks": 23,
-        "playbooks": 25,
+        "playbooks": 26,
         "named": {
           "count": 1,
           "files": [

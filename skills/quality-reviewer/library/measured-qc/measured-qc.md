@@ -74,7 +74,7 @@ disagree on a flag; ffprobe is the one the script reads.
   can see but not count, `mpdecimate` and `freezedetect` give the
   duplicate runs; section 3.
 
-Choosing: a UAE social film (25 or 30 fps, progressive) needs only the
+Choosing: a UAE social film (24 to 60 fps, progressive) needs only the
 rate and field-order lines. A TV or cinema delivery adds `idet` and the
 pulldown read. Do not run pulldown checks on a pure phone file: the false
 alarm costs a re-encode for nothing.

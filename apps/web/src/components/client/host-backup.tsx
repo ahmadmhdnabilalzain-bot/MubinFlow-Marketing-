@@ -10,14 +10,16 @@ import { Badge, Card, CardHeader } from "../app";
 import { Submit } from "./submit";
 
 const REFUSED: Record<string, string> = { untick: "untick",
-  unknown: "unknown", failed: "failed", "nothing-waiting": "failed" };
+  unknown: "unknown", changed: "changed", failed: "failed",
+  "nothing-waiting": "failed" };
 
 export async function HostBackup({ card, job, outcome }: {
   card: BackupCard; job: string; outcome?: string | undefined }) {
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const say = (k: string) =>
     marketingClientLine(`host-backup.${k}`)[lang];
-  const why = outcome ? REFUSED[outcome] : undefined;
+  const why = outcome && Object.hasOwn(REFUSED, outcome)
+    ? REFUSED[outcome] : undefined;
   return <Card data-testid="host-backup" id="host-backup">
     <div dir="auto"><CardHeader level={2}
       title={say(card.confirmed ? "titleDone" : "title")}
@@ -37,6 +39,7 @@ export async function HostBackup({ card, job, outcome }: {
       {card.files && card.canConfirm ? <form action={confirmBackupAct}
         className="mt-4 grid gap-3">
         <input type="hidden" name="job" value={job} />
+        <input type="hidden" name="seen" value={card.seen} />
         <label className="app-t-body flex min-h-11 items-start gap-3">
           <input type="checkbox" name="made" required
             className="app-focus mt-1 size-5 shrink-0" />

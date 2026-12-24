@@ -1482,6 +1482,67 @@
   "actionFailed": "That could not be done."
  },
   "host-access": {
+    "waits-old": [
+      "Your host runs a version too old for us to publish ",
+      "safely. Ask your host to update it, or use the zip and ",
+      "its guide. Nothing was changed."
+    ],
+    "waits-folder": [
+      "The folder you gave is not the one your domain is ",
+      "served from. Give us the right folder below. Nothing ",
+      "was changed."
+    ],
+    "waits-other": "Publishing is waiting. Our team has been told.",
+    "waits-key": [
+      "Your host no longer accepts our key. Give us access ",
+      "again below."
+    ],
+    "waits-first": [
+      "The new site did not load correctly and there was no ",
+      "earlier version. Our team has been told."
+    ],
+    "copy-part": [
+      "We kept a copy of your site as it was before. Pictures, ",
+      "fonts and similar files may not be in it."
+    ],
+    "copy-none": [
+      "We could not take a copy of your site as it was before. ",
+      "None of your files was written over."
+    ],
+    "waits-nothing": [
+      "Your website was not published and nothing on your ",
+      "site was changed. Your host does not do something we ",
+      "need. Our team has been told. You can also use the zip ",
+      "and its guide."
+    ],
+    "waits-another-release": [
+      "Another release of your website went live while we ",
+      "prepared ours, so we did not publish over it. We will ",
+      "try again."
+    ],
+    "waits-theirs-live": [
+      "A newer release of your website went live while ours ",
+      "was being published. Yours is live and ours is not. ",
+      "Our team has been told."
+    ],
+    "waits-held": [
+      "Publishing failed several times, so it waits for one of ",
+      "our team. You do not need to do anything."
+    ],
+    "waits-not-restored": [
+      "We could not put your site back as it was before. Our ",
+      "team has been told. You can also restore it from your ",
+      "host's backup."
+    ],
+    "waits-back": [
+      "The new version did not load correctly, so your earlier ",
+      "site was put back. We are looking into it."
+    ],
+    "waits-domain": [
+      "Your hosting account does not serve your domain yet. ",
+      "Add the domain there, then set the DNS record it shows ",
+      "at your registrar. Nothing was changed."
+    ],
     "title": "Access to your hosting",
     "lead": [
       "We put your website live on your own hosting. Choose where ",

@@ -28,7 +28,8 @@ grade.
    inbound links; the pages holding strong links get the closest
    one-to-one match ([migration](migration-protection.md) step 2).
    Done when the top URLs are marked and the list is dated.
-2. Run the mapper on the full old list: `pnpm --filter
+2. Ask the web-developer to run the mapper (you have no shell) on the
+   full old list: `pnpm --filter
    ./packages/site-audit audit move <old-url> <new-url>` prints each
    old address, its new address, band and confidence. Keep the first
    match, the band, the confidence, its `why` and the `alternatives`.

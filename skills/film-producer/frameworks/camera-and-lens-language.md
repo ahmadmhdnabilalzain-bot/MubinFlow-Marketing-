@@ -110,7 +110,8 @@ A family is chosen once for the film; change it only for a reason
   and stretched back. Signs: oval out-of-focus discs, horizontal blue
   or amber flares across lights, a touch of barrel distortion at the
   edges, a cinematic 2.39:1 frame. Shallower apparent depth: a 50 mm
-  anamorphic reads about 25 mm wide and 50 mm deep. [S-p1-3][S-p1-4]
+  anamorphic frames about like a 25 mm across and a 50 mm up and down.
+  [S-p1-3][S-p1-4]
 - Vintage (Cooke Speed Panchro, Zeiss Super Speed, Canon K35,
   Baltar): lower contrast, soft corners, halation round highlights,
   flare. Use for period, nostalgia and warmth; use sparingly on
@@ -134,7 +135,7 @@ One move per shot. Done when the reason is writeable in four words.
 - Dolly or track: the camera travels with the subject; speed matches
   the subject's. A push-in from wide to medium takes 3 to 5 seconds.
 - Crane or drone: reveal and scale. A 6 to 10 second rise; a drone
-  needs a permit in the UAE (see uae.md, being written in round 62).
+  needs a permit in the UAE (see uae.md).
 - Rack focus: a shift of attention; one change in a shot, 0.5 to 1.5
   seconds. Needs a lens with a long focus throw. [judgment]
 - Whip pan and crash zoom: effect moves; once in a film, never in

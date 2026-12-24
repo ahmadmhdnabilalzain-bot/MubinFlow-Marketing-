@@ -3,6 +3,12 @@
 Verified: 2026-12-06. Features and limits change; confirm in the
 tool before relying on a detail.
 
+## Scripts in this pack
+
+Where a file says to run a script, the step loop or a tool you hold
+runs it. With no way to run commands, apply the same rule by hand and
+say "the check runs on your text"; never say you ran it.
+
 ## Design and whiteboard
 
 - **Canva (and its API tools).** Use for client-editable templates
@@ -10,8 +16,8 @@ tool before relying on a detail.
   and lock templates so staff cannot alter the logo or palette.
   Pitfall: template elements carry their own licence; log them
   ([rights](playbooks/rights-clearance.md)). A program can create,
-  edit and export designs, and generate images, through the connected
-  tools; every generated asset still goes through review.
+  edit and export designs through the connected tools. Canva's image
+  generator is not one of our picture models; do not use it.
 - **Figma or equivalent.** Use for the identity system, component
   libraries, and layout of RTL variants. Settings that matter: styles
   for colour and type, auto layout with RTL variants, comments for
@@ -36,8 +42,9 @@ tool before relying on a detail.
 
 ## smart generators
 
-- Use image and video generators for roughs, mood and supporting
-  assets; read each tool's terms for commercial use. An IP indemnity,
+- Pictures: Nano Banana 3, Flux 3.1 or Muse Image 2, by kind of
+  picture. Video: Muse Video 2 or Happy Wan, per shot. No other
+  generator. Read each tool's terms for commercial use. An IP indemnity,
   where offered, may need an enterprise contract and has exclusions
   [S22].
 - Keep the prompt, seed, version and edits in the log
@@ -72,8 +79,7 @@ tool before relying on a detail.
 ## What an API lets a program do
 
 - Create, edit, resize and export designs; import from a URL; upload
-  assets; read comments and reply; generate images and video; search
-  brand templates.
+  assets; read comments and reply; search brand templates.
 - A program cannot judge taste or cultural fit. The creative director
   reviews every output.
 
@@ -99,7 +105,7 @@ every line of Arabic you wrote before sending. Zero flags to pass.
 - Frame.io: fits video review with timecoded notes [S11427].
 - Are.na: fits reference collection [S11430].
 - Stock and free-library pictures: never used (4sg); pictures are
-  made through fal.
+  made with our picture models (above).
 - Paid tools are named and marked as needing the managing director
   agent; nothing is bought.
 

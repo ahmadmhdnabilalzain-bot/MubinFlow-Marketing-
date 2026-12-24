@@ -8,8 +8,9 @@ lockup, a sign, a pack front). General Arabic craft is in
 [Arabic craft](../../frameworks/arabic-craft.md); calques and
 surfaces in [calques](../../checklists/arabic-calques-and-surfaces.md).
 This file works for UAE audiences only (4fq); no other country's
-dialect or idiom is named. Write only Arabic and English. These are
-working methods [judgment]; a native editor decides.
+dialect or idiom is named. This file covers Arabic and English only.
+These are
+working methods [judgment]; the Arabic editor decides.
 
 ## Devices
 
@@ -33,11 +34,11 @@ working methods [judgment]; a native editor decides.
 
 ## Register
 
-Modern standard Arabic carries saj' best; a Gulf-flavoured line is
-acceptable only where the client's voice file allows it and a native
-editor confirms it. Keep diacritics off unless a word is ambiguous or
+Formal modern standard Arabic carries saj' best; a dialect line only
+where the client asked for it, and the Arabic editor confirms it. Keep
+diacritics off unless a word is ambiguous or
 the line is spoken aloud (voice-over) where a vowel changes the
-meaning; always show a diacritised copy to the voice artist.
+meaning; give a diacritised copy to the voice step.
 
 ## Bilingual lockups
 
@@ -55,9 +56,9 @@ A lockup is two languages fixed together as one design unit.
    English or above it. Confirm with the designer.
 5. Numerals and brand names: decide Latin or Arabic-Indic numerals per
    the house style; keep brand names as registered in each script.
-6. Test: a second Arabic reader who has not seen the English, and an
-   English reader who has not seen the Arabic, each say what the line
-   promises. If the answers differ, the lockup is not equivalent.
+6. Test: a fresh reader agent with only the Arabic, and another with
+   only the English, each say what the line promises. If the answers differ,
+   the lockup is not equivalent.
 
 ## Choosing
 
@@ -81,7 +82,7 @@ Arabic is left with a meaning nobody wrote.
 
 ## Quality gate
 
-- Native editor sign-off on every Arabic device.
+- Arabic editor sign-off on every Arabic device.
 - Both-way equivalence test passed; longest and short forms supplied.
 - Numerals, brand names and order set in the house style.
 

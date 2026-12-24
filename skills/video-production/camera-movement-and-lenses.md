@@ -13,7 +13,7 @@ phone and camera facts carry a source.
 Marker: `viewer-or-check` on a check means only eyes on motion
 or ears can judge it: the viewer's report (a model that watches and
 listens to a finished file) confirms it when it is sure, otherwise a
-person does. The agent never says it watched a clip.
+measured check does. The agent never says it watched a clip.
 
 ## What each move says
 
@@ -104,9 +104,10 @@ when the model is known. [judgment]
   [S28], HD or 4K, and PAL variants [S28]. Choose one frame rate
   for the whole project and use one throughout the timeline.
   [judgment]
-- 24 fps: film-like, soft motion; brand films and hospitality. 25 fps:
-  the PAL rate, matches 50 Hz mains. 30 fps: the default for social.
-  60 fps: fast action and slow motion to be conformed down.
+- 24 fps: film-like, soft motion; cinematic films. 30 fps: all other
+  movement (5ai); under 50 Hz mains use 1/100. 25 fps: the PAL rate,
+  only where a station's sheet asks. 60 fps: fast action and
+  slow motion to be conformed down.
   [judgment]
 - Shutter angle by name: the angle is the exposure time relative to the
   frame time: 360 degrees is exposure for the whole frame, 180
@@ -136,8 +137,9 @@ when the model is known. [judgment]
   a whole multiple of 1/60 (1/60 or 1/30 second) and shoot the screen as
   its own clip at 30 fps, apart from the lamps of the room. [judgment]
 - Slow motion is conformed: shoot at 120 or 240 fps and play the clip at
-  the project rate (24 to 30 fps), so each real second becomes 4 to 8
-  played seconds. Apple's Slo-mo defaults to 1080 HD at 240 fps on the
+  the project rate (30 fps; 24 in a cinematic film), so each real
+  second becomes 4 to 10 played seconds. Apple's Slo-mo defaults to 1080 HD at
+  240 fps on the
   back camera and 120 fps on the front [S27]. It needs strong light
   (the exposure is short). At 120 fps a frame lasts 1/120 second,
   shorter than the 1/100 second the flicker rule needs, so slow motion
@@ -211,7 +213,7 @@ Beat: the pour, shot as one slow-motion clip, separate from the
 talking beats. Locked phone on a clamp, 2x camera at 40 cm, 120 fps
 (a rate Apple lists for slo-mo [S27]) for the pour only, by the
 window with the lamps off (at 120 fps no exposure fits the 1/100 rule);
-the talking beats shot at the project rate (25 fps, 1/50, lamps on).
+the talking beats shot at the project rate (30 fps, 1/100, lamps on).
 The pour is conformed to the project rate in the edit. A push-in of
 5 per cent over 3 seconds is made in the edit only. Hold the last
 frame for half a second. Whether the stream is smooth:
@@ -253,8 +255,9 @@ mains lamps pulse at 100 Hz, so a clean exposure is a whole multiple
 of 1/100 s. The 180 degree shutter is 1/48 at 24 fps, 1/50 at 25 fps
 (clean), 1/60 at 30 fps (bands), 1/100 at 50 fps (clean), 1/120 at 60
 fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: 25
-or 50 fps at the 180 degree shutter, or any rate with 1/100 s or
-1/50 s fixed. Daylight and flicker-free lamps have no limit.
+or 50 fps at the 180 degree shutter, or a fixed 1/100 s at up to
+60 fps, or a fixed 1/50 s at up to 50 fps. Daylight and flicker-free lamps
+have no limit.
 
 ## Choosing
 
@@ -265,7 +268,7 @@ or 50 fps at the 180 degree shutter, or any rate with 1/100 s or
   edge and lock it; not autofocus, which hunts at 50 cm.
 - An interior with mixed distances: 24 mm at f/8 and focus at 3 m;
   not wide open.
-- Lamps indoors with a phone: 25 fps and 1/50; not 30 fps at
-  1/60, which bands under UAE mains.
+- Lamps indoors with a phone: 30 fps and 1/100; not 1/60, which
+  bands under UAE mains.
 - Near alternative: a rented cine lens or a gimbal with a larger
   sensor, when the brief needs real shallow focus on a person.

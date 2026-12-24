@@ -15,7 +15,8 @@ social or video placements.
 - Every Arabic line goes out with its English gloss and its Arabic
   gate record (4me), in formal Modern Standard Arabic (4rh). A line
   with no gloss or no record is not handed off.
-- Never invent a price or a discount: pricing is parked (4qq, 4qy).
+- Never invent a price or a discount: an ad carries only a price the
+  client holds. Our own prices are not ad copy.
 
 ## Inputs
 
@@ -112,7 +113,8 @@ shows no results or spend for commercial ads [S110].
   included, state the deadline; the "was" price must have been charged
   before, with dates on file. Real deadline, real stock, or silence
   [judgment]. For a percentage off a recommended price shown without
-  VAT: put every price on what the customer pays, with 5 per cent VAT.
+  VAT: put every price on what the customer pays, with the client's
+  5 per cent VAT where the client charges it.
   VAT applies to the selling price, never to the recommended price.
   Run `scripts/price-base.mjs` for the saving against the shelf price
   the customer would have paid. If that is a fraction of the headline
@@ -126,8 +128,9 @@ shows no results or spend for commercial ads [S110].
 - **Price in the ad**: include it when price is the objection and the
   client will honour it; add dates and conditions
   ([UAE](../uae.md) for permits).
-- **Superlatives**: replace with a fact unless the claims log holds
-  the ranking source. Google's misrepresentation policy bars
+- **Superlatives**: "best" or "first" may stand only with proof in the
+  claims log and its source; otherwise state the fact. Google's
+  misrepresentation policy bars
   inaccurate claims and improbable outcomes [S8]; TikTok restricts
   absolutes and before-and-after effect claims [S18]; LinkedIn
   requires factual support for claims [S20].

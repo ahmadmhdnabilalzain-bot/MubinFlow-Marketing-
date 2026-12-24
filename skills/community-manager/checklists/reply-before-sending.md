@@ -32,7 +32,7 @@ on what is on the screen or in the log.
       message 24 hours; private reply to a comment once, within 7 days
       of the comment (Instagram Live: only while the broadcast runs);
       WhatsApp 24 hours; otherwise a template or a call. TikTok and X:
-      not read for this pack; reply in public. Past the window on
+      our judgement: reply in public. Past the window on
       Messenger: [options](../frameworks/messaging-outside-the-window.md);
       the account-update, event and post-purchase tags are refused since
       2026-04-27.

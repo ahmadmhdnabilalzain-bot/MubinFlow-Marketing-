@@ -48,7 +48,8 @@
 
 ## Accessibility and language
 - Checks run and tools: automated scan (axe DevTools), keyboard pass,
-  200% zoom, VoiceOver on the form.
+  200% zoom; screen reader check by script
+  not run, so UNVERIFIED (a form label could read poorly).
 - Defects open: none.
 - hreflang en, ar and x-default to /laser/, reciprocal; Western digits
   in prices and phones, agreed with Faisal.
@@ -112,8 +113,8 @@
 - Renewal dates: domain 2027-03-02; certificate Not known: it renews
   itself and the host's certificate page shows the next date.
 - Hand-over notes: attached to this build, in English.
-- Standing release in force: None; Tier 1 fixes are prepared for a
-  person's release.
+- Standing release in force: None; Tier 1 fixes are prepared for the
+  client's release.
 
 ## Grade
 - Level: weekend.

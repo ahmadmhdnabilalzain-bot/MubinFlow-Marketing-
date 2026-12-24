@@ -1,5 +1,7 @@
 # Playbook: press releases and announcements
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -60,8 +62,8 @@ journalists and sending are not yours.
    quote could not be moved to another company's release.
 7. **Add the notes**: boilerplate of at most 60 words, contact
    channel, date, embargo line if the client set one.
-8. **Write the Arabic** from the facts and the same order; set the
-   address and register, then gloss it
+8. **Where the client chose Arabic (5bf), write it** from the facts and
+   the same order; set the address and register, then gloss it
    ([Arabic copy](arabic-copy-and-transcreation.md)).
 9. **Run the gates**: the claims gate
    (`packages/engine/src/marketing/preflight-claims.ts`),
@@ -101,8 +103,9 @@ confirms what a release needs.
    them in writing; never written by the agency and attributed unseen.
 4. **Embargo and timing.** Date and time in Gulf time; check against
    Ramadan hours and public holidays ([UAE calendar](../uae.md)).
-5. **Two languages.** English and Arabic releases from the same fact
-   box; the Arabic written, not translated, then read by a native.
+5. **Chosen languages.** One release per language the client chose
+   (5bf), from the same fact box; Arabic is written, not translated,
+   then run through the Arabic gate (4me).
 
 ## Decision rules
 1. No release without an approver and approval on file.

@@ -1,7 +1,7 @@
 # Motion, scroll and transitions: the W2 index
 
-Use when a site needs motion beyond a fade: a scroll story, smooth
-scroll, a page transition, animated type (English or Arabic), Rive or
+Use when a site needs motion beyond a fade: a scroll story, a page
+transition, animated type (English or Arabic), Rive or
 Lottie, a custom cursor, or when a duration or an ease must be set.
 This is the entry to the unit; read the file for the job, not all of
 them.
@@ -13,6 +13,9 @@ console checked, frame rate timed with `requestAnimationFrame`, motion
 allowed and reduced). Each file says what was measured.
 
 ## By job
+
+We build with no GSAP (4dx): the two GSAP files are for studying a
+reference that uses it. Build with the open twins.
 
 - A reveal, a pin, a Flip, a licence question about GSAP:
   [GSAP core](library/w2/gsap-core.md).

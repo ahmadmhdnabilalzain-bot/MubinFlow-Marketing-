@@ -3,10 +3,7 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
-Read in full 2026-12-14: arithmetic re-done on 2026-12-23 for every
-frame rendered (480 frames at 3 s is 1,440 s, 0.4 h, USD 0.44, USD 0.52
-with 20 per cent, about AED 2 rounded up); the playbook still has not
-been run end to end.
+Read in full 2026-12-14; the playbook has not been run end to end.
 
 Read for: a stylised explainer or story short with a flat or anime
 look. Files used: [looks](character-looks-toon-npr.md),
@@ -33,17 +30,18 @@ asks to copy a named game or series' character or shader.
 1. **Style sheet.** Tone ramp steps (2 or 3), shadow hue shift, rim
    colour, outline thickness range, eye design; one hero frame
    mocked on a plain model.
-2. **Model and rig** (see modelling and rigging files); face by shape
+2. **Model and rig** a generated, scanned or supplied model
+   (`LEDGER.md` 5bd; see modelling and rigging files); face by shape
    keys [S707]; hair as clumps.
 3. **Shader.** EEVEE: Shader to RGB plus a Color Ramp [S726]; Cycles:
    Toon BSDF [S722]. Outline by inverted hull or Line Art [S724].
-4. **Animate** every frame, body and camera alike
+4. **Animate** every frame at 30 to 60 fps, no twos (5ai)
    ([character-looks-toon-npr.md](character-looks-toon-npr.md)).
 5. **Test frames** in the final engine: close, wide, hardest.
-6. **Render** every frame at 24 (a cinematic film).
-7. **FFmpeg finish.** Join the shots as in
-   [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md)
-   (`ffmpeg -framerate 24 -i %05d.png`); use `-crf 14` for flat areas.
+6. **Render** every frame at 30 fps.
+7. **FFmpeg finish.** Encode and join as in
+   [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md);
+   use `-crf 14` for flat areas.
 
 ## Decision points
 
@@ -58,7 +56,7 @@ asks to copy a named game or series' character or shader.
 
 Ramp steps visible at phone size; outline holds on dark and light
 ground; no SSS or pass-based effect on Shader to RGB materials
-[S726]; no repeated frames; three timed frames; style
+[S726]; every frame rendered; three timed frames; style
 sheet filed.
 
 ## Worked example: Daleel Home Care
@@ -68,10 +66,11 @@ client): a cheerful cartoon technician, Saleh (invented, no real
 person), shows why air-conditioning is serviced before the April to
 September peak. Arabic voice-over (see
 [elevenlabs](../../../elevenlabs/SKILL.md)), English captions.
-- 1920 x 1080, 24 fps (a cinematic film), 480 frames, all rendered.
-  EEVEE at an example 3 seconds a frame is 1,440 s, 0.4 hours, USD
-  0.44 on an L40S, plus 20 per cent USD 0.52, about AED 2 after
-  rounding up.
+- 1920 x 1080, 30 fps, 600 frames, every one rendered. EEVEE at an
+  example 3 seconds a frame is 1,800 s, 0.5 hours, USD 0.55 on an L40S,
+  plus 20 per cent USD 0.65, about AED 3 after rounding up. [judgment]
+- The claims (response time, price) come only from Daleel's confirmed
+  terms; no figure is invented.
 
 ## Failure modes
 

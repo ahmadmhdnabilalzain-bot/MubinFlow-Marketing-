@@ -19,8 +19,9 @@ so it behaves unlike a real subscriber.
   one Gulf host, and read the folder and the headers
   (`Authentication-Results`). This pack's check script reads a saved
   raw message for the two unsubscribe headers.
-- Free dashboards: Google Postmaster Tools shows spam rate,
-  reputation and authentication for Gmail recipients only [S6119].
+- Free dashboards: Google Postmaster Tools shows spam rate
+  and authentication for Gmail recipients only [S6119]; its
+  reputation dashboards are being retired.
 - Paid placement tools (GlockApps, Litmus, Validity): needs the
   managing-director agent.
   Not run; no price was read.

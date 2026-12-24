@@ -2,6 +2,8 @@
 
 Verified: 2026-12-17 (the pack's own kit writer read; method only).
 
+A logo order makes no digital card page; the kit service may.
+
 Use when: a client asks for a card people can scan, tap or open on a
 phone instead of, or beside, the printed card. Not for: the printed
 card (see [guideline to kit](guideline-to-kit.md)) or a card that
@@ -34,15 +36,15 @@ file says whether the vCard fits.
 - Rule: write the MIME record when it fits, else the address, or a
   larger tag. The client writes the tag with a writer app; we sell
   and ship none.
-- Trap: a tag is written once in the field; read it back on an
-  iPhone and an Android phone before it is stuck on anything.
+- Trap: a tag is written once in the field; the client reads it back
+  on its own phones before it is stuck on anything.
 
 ## Proof
 
-Scan the QR with a phone and save the contact; open the page offline
-in both languages; tap the tag on two phones. The kit's own check
-decodes the QR from the written page and matches it to the button's
-vCard before the page is written.
+The kit's own check decodes the QR from the written page and matches it
+to the button's vCard before the page is written; open the page offline
+in each language. The client scans with its phones and taps the tag,
+else the hand-off says "not checked on a phone".
 
 ## Choosing
 

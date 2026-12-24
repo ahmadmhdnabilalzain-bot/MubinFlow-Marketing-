@@ -79,7 +79,7 @@ an SRT, 25 fps. Probe against `{"width":1080,"height":1920,"fps":25,
 planned fade; `freezedetect` clear; loudness I -15 LUFS against the
 client's -14 target: within the stated tolerance. Sync: 40 ms late on the
 voice-over, edit rule one frame at 25 fps: pass at the limit, noted.
-Timed text: 2 of 9 cues over 20 characters a second; fix list names cue
+Timed text: 2 of 9 cues over 17 characters a second; fix list names cue
 numbers 4 and 7. Verdict: return for tags and two cues; chosen route
 "floor plus text", rejected a VMAF run because Instagram re-encodes, and
 rejected the broadcast sync window because the file never airs.

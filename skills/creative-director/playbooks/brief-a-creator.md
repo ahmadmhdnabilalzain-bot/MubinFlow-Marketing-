@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+**Advice only: not a service we sell.** Influencers and UGC are not sold
+until talent signs up; nothing sends an agent to offer this.
+
 ## Trigger
 
 The strategy or the content calendar names creator content, or a client
@@ -131,7 +134,7 @@ or the client's own account). It adds to the steps above.
 
 ## Synthetic "creator" film
 
-A film where an smart-made person plays the creator, a spokesperson or a
+A film where a smart-made person plays the creator, a spokesperson or a
 customer is allowed only inside the compliance rules; read
 `ai-generated-content.md` and `people-consent-in-media.md` first.
 

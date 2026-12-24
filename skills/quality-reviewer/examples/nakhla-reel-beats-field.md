@@ -1,6 +1,6 @@
 # Example: Nakhla Nursery, a 24-second reel against six
 
-Invented baby-furniture shop in the UAE. Package: four posts a week.
+Invented baby-furniture shop in the UAE. Package: 16 pieces a month.
 The piece under review: reel 3 of week 1, a cot turning from day bed
 to cot, generated shots, English voice-over, Arabic captions.
 

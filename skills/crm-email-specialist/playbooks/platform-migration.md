@@ -1,5 +1,7 @@
 # Playbook: move to a new sending platform
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Trigger: the client changes email, SMS or WhatsApp platform (for
@@ -80,8 +82,8 @@ Small list: two days. Several flows and WhatsApp: two to four weeks.
 
 ## Choosing
 
-- Same domain, new platform: keep authentication, new IP ramp from step
-  2, suppressions first.
+- Same domain, new platform: keep authentication, new IP ramp from step 2
+  of the volume ramp, suppressions first.
 - New domain as well: full ramp; keep the old domain sending until the
   new one is green.
 - Contract ends in under 30 days: freeze flows, move suppressions and
