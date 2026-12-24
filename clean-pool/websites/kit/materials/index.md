@@ -22,5 +22,5 @@ looked at are listed (rule 5cs, 24 December).
 
 Judge a piece on the screen at 390 wide, not by name.
 
-No client photo yet: start from `studio_small_09`, `Travertine009` and one
-small prop, and ask for the photo.
+No client photo yet: stop and ask for it. No concept is drawn on a stand-in
+object.
