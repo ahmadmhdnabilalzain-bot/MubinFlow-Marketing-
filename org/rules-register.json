@@ -30934,6 +30934,29 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5cu",
+   "source": {
+    "ledger": "5cu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The agent picks the best font for the client\""
+   ],
+   "applies": [
+    "arabic",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The agent's picked pair is a filed choice; the build ships ",
+    "it and the check refuses any face that was not picked."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
