@@ -54,7 +54,7 @@ header.bar {
   border-bottom: 1px solid var(--hair); text-transform: uppercase;
   letter-spacing: .12em; font-size: .78rem;
 }
-.brand { font-weight: 700; }
+.brand { font-weight: 700; padding-block: 4px; }
 nav.menu { display: flex; gap: clamp(14px, 3vw, 44px); }
 nav.menu a, .snd {
   position: relative; display: inline-block; padding: 10px 2px;
