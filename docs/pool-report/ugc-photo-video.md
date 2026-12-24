@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-115 commits touched the pool's map, scope, cards or door in the last day:
+116 commits touched the pool's map, scope, cards or door in the last day:
+- Six bare approvals and asides print no rule; check it
 - Refreshed files after eight joins; handover
 - A type, and refreshed files after seven joins
 - Refresh generated files
@@ -18,7 +19,6 @@ measured.
 - Pool proof: claims are listed only; unreachable files given a road
 - Mend ten found faults, each with a test that fails if it returns
 - Keep the tested social rule; refresh generated files
-- Join the Muse Video 2 guide and the title kit
 
 Ingest journal: 402 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
