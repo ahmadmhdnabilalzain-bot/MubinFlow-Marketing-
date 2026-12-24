@@ -80,7 +80,7 @@ test('4 records: the Arabic gate, sources and cultural review', () => {
 });
 
 test('1 the judge reads the headline from the signed order only', () => {
-  const file = 'jobs/mubinflow-ae-site/order.json';
+  const file = 'jobs/fixtures-own-site/order.json';
   if (!fs.existsSync(file)) return;
   // the client took the first word off after signing (LEDGER 4zc): the
   // judge reads the words that stand now, never the ones replaced
