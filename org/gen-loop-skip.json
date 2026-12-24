@@ -485,6 +485,12 @@
    ]
   },
   {
+   "why": "a website brief's strategy and judge (5cm): metered; no work",
+   "files": [
+    "tools/lib/concept-wire-run.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"

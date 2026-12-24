@@ -7,8 +7,6 @@
 import fs from 'node:fs';
 import { ASPECTS, directionShapeFaults, directs, studies, studySha }
   from './picture-direction-check.mjs';
-import { gated, openFaults, openTask, ownStudies, studyList }
-  from './studies-choice.mjs';
 import { withoutHousekeeping } from './sector-bar-studies.mjs';
 
 export const MODEL = 'claude-sonnet-5-6';
@@ -52,6 +50,9 @@ const directTask = (ids, bodies, known, leading) => 'Direct this one '
  * `order`: the order, when the road has one; `leading`: two takes. */
 export async function directPicture({ ask, brief, order, leading = true,
   model = MODEL }) {
+  // loaded here: a static import closes a cycle back to the step loop
+  const { gated, openFaults, openTask, ownStudies, studyList }
+    = await import('./studies-choice.mjs');
   const calls = [];
   const step = async (_name, m, task) => {
     const r = await ask({ system: SYSTEM, task, model: m, director: true });
