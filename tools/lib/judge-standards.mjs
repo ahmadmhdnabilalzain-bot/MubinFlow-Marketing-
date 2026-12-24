@@ -135,7 +135,8 @@ function standardsFile(kind, guidelines, ev) {
     '', ...cdSection(kind).map((l) => l), '## Reference sites', '',
     `${refs.length} references are judged beside ${a} ${kind}, in `
     + `${sectors.length} sector${sectors.length === 1 ? '' : 's'}${
-      sectors.length ? ` (${sectors.join(', ')})` : ''}. Read only your job's sector in the [reference notes]`
+      sectors.length ? ` (${sectors.join(', ')})` : ''}. `
+    + "Read only your job's sector in the [reference notes]"
     + '(reference-notes.md), and for video the owner films; every '
     + 'reference there is studied, never a favourite few.', '']);
   return text;
