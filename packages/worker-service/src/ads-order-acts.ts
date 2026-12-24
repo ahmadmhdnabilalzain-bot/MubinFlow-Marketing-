@@ -84,8 +84,7 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   a: Extract<AdsAct, { kind: "edit" }>) {
   const search = a.search ? { search: a.search } : {};
   if (r.s.built[c.creative.platform] || r.s.money
-    || adWordsWhy({ en: a.en, ar: a.ar, ...search }, [],
-      c.creative.text?.ar !== "")) return;
+    || adWordsWhy({ en: a.en, ar: a.ar, ...search })) return;
   c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;
