@@ -41,3 +41,26 @@ Files: `docs/benchmarks/higgsfield/samples-pictures.md`, `-5`, `-6`, `-7`,
 - "Rules of the run" and "Total". Was: cites
   `skills/gemini/prices-and-quotas.md`, which does not exist. Now: removed.
 - "Total". Was: "upscaled in the edit". Now: resized.
+
+## `docs/benchmarks/logo-identity/`
+
+- `01-process.md`. Was: two routes, never more. Now: five, recommended first.
+- `01-process.md`. Was: three rounds with a price for each extra one. Now:
+  two, no third; a changed brief is a new order.
+- `01-process.md`. Was: no generated picture is ever the logo. Now: our
+  picture models draw the symbol, made a clean vector master.
+- `01-process.md`. Was: "why three" rounds section. Now: what a round is.
+- `02-arabic-english.md`. Was: a blind test of five people. Now: a
+  render-and-read check.
+- `02-arabic-english.md`, Fonts. Was: silent on the kit's Arabic face. Now:
+  IBM Plex Sans Arabic unless the brand has one.
+- `03-scale.md`. Was: one mark shape; SVG favicon, manifest and Android
+  layers missing. Now: names the files that write them.
+- `04-deliverables.md`. Was: status column shows files still to add. Now:
+  marked as studied; `file-matrix.ts` is current.
+- `05-format-capability.md`. Was: a native AI file on request, quoted. Now:
+  not written or offered.
+- `05-format-capability.md`. Was: build list and Illustrator purchase read as
+  open. Now: marked as studied; Illustrator dropped from owner decisions.
+- `README.md`. Was: two routes, AI note, missing formats read as current. Now:
+  "superseded in part" note, five routes, no AI file.
