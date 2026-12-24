@@ -13,6 +13,7 @@ import { oneRowPerMatter } from './lib/site-matters.mjs';
 import { pageRows } from './lib/site-rows.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { revised } from './lib/site-revise.mjs';
+import { readinessFaults } from './lib/readiness-mark.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const order = () => read('jobs/mubinflow-ae-site/order.json');
@@ -86,3 +87,14 @@ test('the writer of the answers is shown the envelope', async () => {
   for (const part of ['[ENVELOPE]', '"builtFrom"', '"openItems"',
     '"handOff"']) assert.ok(task.includes(part), part);
 });
+
+test('a product with no description is named, never marked ready',
+  async () => {
+    const facts = factsOf(order());
+    const bare = facts.products.map(({ about, ...p }) => p);
+    const rows = await pageRows({ ...facts, products: bare,
+      concept: { layout: [] } }, { order:
+      order(), seat: async () => '{}', cacheDir: fs.mkdtempSync(path.join(
+      os.tmpdir(), 'bare-')) });
+    assert.deepEqual(readinessFaults({ pages: rows }), []);
+  });
