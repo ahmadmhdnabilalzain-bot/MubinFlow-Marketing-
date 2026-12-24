@@ -17,17 +17,22 @@ import { barFor } from './lib/sector-bar.mjs';
 import { EventEmitter } from 'node:events';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-gaps-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
 const ORDER = { orderId: 'o-1', sector: 'software', signed: [] };
+// the bar holds the steps the clean pool does not (LEDGER 5cn): words
+const STEP = 'website-words';
 const STUDIES = /The studies of the sector's sites, whole/;
 
 /** One website call; `spec` adds to the command; returns what it saw. */
 async function call(role, spec = {}, { wrap = true } = {}) {
   const seen = [];
   const run = () => withUsage({ job: 'INT-gap', root, role,
-    step: spec.step ?? 'website-concept', service: 'website' },
+    step: spec.step ?? STEP, service: 'website' },
   () => gatedCommand({ provider: 'anthropic', estimateUsd: 0.1,
     model: 'claude-sonnet-5-6', query: 'the concept', ...spec },
   async (k) => {
@@ -61,7 +66,7 @@ test('the account manager gets the guides only and owes no point lines',
 
 test('planted: no order file fails and says what is missing', async () => {
   await assert.rejects(call('creative-director', {}, { wrap: false }),
-    /website-concept.*carries no order file.*withOrderFile/);
+    /website-words.*carries no order file.*withOrderFile/);
   const gone = path.join(root, 'none', 'order.json');
   await assert.rejects(withOrderFile(gone,
     () => call('creative-director', {}, { wrap: false })),
@@ -77,7 +82,7 @@ test('planted: no order file fails and says what is missing', async () => {
 test('an agent sign-off is judging and its no is recorded', async () => {
   const seen = [];
   await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-sign',
-    root, role: 'creative-director', step: 'website-design',
+    root, role: 'creative-director', step: STEP,
     service: 'website' }, () => gatedCommand({ provider: 'anthropic',
     estimateUsd: 0.1, model: 'claude-sonnet-5-6', barJudge: true,
     query: 'sign off the design' }, async (k) => {
@@ -134,7 +139,7 @@ test('the expected tokens and the estimate count the block', async () => {
   // the same call without the bar (the brief's own) and with it
   const expected = async (job, extra) => {
     await withSectorBar(() => ORDER, () => withUsage({ job, root, ...extra,
-      step: 'website-concept', role: 'copywriter', service: 'website' },
+      step: STEP, role: 'copywriter', service: 'website' },
     () => claudeAsk({ model: 'claude-sonnet-5-6', task: 'Write.' })));
     const file = path.join(root, `internal/${job}/usage.jsonl`);
     return JSON.parse(fs.readFileSync(file, 'utf8').trim().split('\n')
@@ -156,3 +161,17 @@ test('a command-line caller names its order with MF_ORDER_FILE', async () => {
     assert.match(seen[0].passageBlock, STUDIES);
   } finally { delete process.env.MF_ORDER_FILE; }
 });
+
+test('planted: a clean sign-off is judging and the cases must be beaten',
+  async () => {
+    let seen;
+    const a = await withUsage({ job: 'INT-sign-clean', root,
+      role: 'creative-director', step: 'website-design',
+      service: 'website' }, () => gatedCommand({ provider: 'anthropic',
+      estimateUsd: 0.1, model: 'claude-sonnet-5-6', barJudge: true,
+      query: 'sign off the design' }, async (k) => { seen = k;
+      return { costUsd: 0.01, text: `work${barAnswer(k, ['any'])}` }; }));
+    assert.match(seen.guides, /You judge/);
+    assert.equal(a.barAnswers['beats-cases'].yes, false);
+    assert.ok(seen.images.length >= 6);
+  });

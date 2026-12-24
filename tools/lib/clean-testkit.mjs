@@ -68,3 +68,14 @@ export function useTestPool() {
     ask: async () => JSON.stringify(choice) });
   return root;
 }
+
+/** What a true answer of a clean step adds: its taken lines, and the
+ * judge's blacklist block when the call asks for one. */
+export const cleanBlocks = (k, lost = false) => (k?.clean ? `\n${TAKEN}${
+  k.guides?.includes("<blacklist>") ? `\n<blacklist>\nbeats the cases: ${
+    lost ? "no" : "yes"} - seen plainly on the sheets\nnone\n</blacklist>`
+    : ""}` : "");
+
+/** The same, read from the words a model session was sent. */
+export const cleanBlocksFor = (sent) => cleanBlocks(sent.includes("<taken>")
+  ? { clean: true, guides: sent } : null);

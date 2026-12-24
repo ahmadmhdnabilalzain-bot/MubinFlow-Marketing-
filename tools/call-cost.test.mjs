@@ -20,6 +20,9 @@ import { handPlacedProblems, staticProblems }
   from './lib/cache-check-static.mjs';
 import { preflight } from './lib/cards-run.mjs';
 import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 const order = JSON.parse(fs.readFileSync(new URL(
   '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));

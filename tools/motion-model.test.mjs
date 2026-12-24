@@ -12,6 +12,9 @@ import { modelProblems, recordFile } from './lib/motion-model.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 import { dryRun, fakeRender, findBpy, orderCtx }
   from './lib/motion-model-testkit.mjs';
 

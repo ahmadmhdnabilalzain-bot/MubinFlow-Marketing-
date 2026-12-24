@@ -838,8 +838,8 @@ async function cleanCases(spec, c, k, dir) {
   const step = c.step;
   return casesFor({ family: k.clean, step, dir,
     task: k.cut(spec.query ?? ""),
-    judging: c.stepKind === "review" || c.askStep === "review"
-      || JUDGE_STEP.test(step),
+    judging: Boolean(c.barJudge) || c.stepKind === "review"
+      || c.askStep === "review" || JUDGE_STEP.test(step),
     ask: cleanSeams().ask ?? (async (task) => {
       const { claudeAsk } = await import("./claude-ask.mjs");
       return (await withUsage({ job: c.job, step: `${step}-case-choice`,

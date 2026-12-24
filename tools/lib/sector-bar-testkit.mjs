@@ -1,6 +1,7 @@
 // Tests only: short stand-in guides in a temporary root, so no test
 // waits on the studies and none of these stand-ins can reach a real
 // run. Importing it reads the bar from them.
+import { cleanBlocks } from './clean-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -70,7 +71,8 @@ export function barPassed(order, version, orderFile) {
 }
 
 /** The block a scripted seat adds for every point the door carried. */
-export const barAnswer = (k, no = []) => (k?.bar ? `\n<bar>\n${k.bar.points
+export const barAnswer = (k, no = []) => cleanBlocks(k, no.length > 0)
+  + (k?.bar ? `\n<bar>\n${k.bar.points
   .map((p) => `${p.id}: ${!k.bar.judging
     ? 'the work answers this point plainly' : no.includes(p.id)
       ? 'no (motion) - nothing moves on this screen'

@@ -137,10 +137,23 @@ test("planted: a broken blacklist line turns the review back", async () => {
   const c = await open(tmp(), { judging: true, step: "website-concept" });
   assert.match(c.into({}).guides, /blacklist by number/);
   const a = c.take({ text: `verdict: approved\n${TAKEN}\n<blacklist>\n`
+    + "beats the cases: yes - the movement is richer than theirs\n"
     + "B25: broken - the whole page sits still\n</blacklist>" });
   assert.equal(a.barAnswers.B25.yes, false);
+  assert.equal(a.barAnswers["beats-cases"], undefined);
   assert.throws(() => c.take({ text: `ok\n${TAKEN}` }), /no <blacklist>/);
 });
+
+test("planted: a judge must say whether the work beats the cases",
+  async () => {
+    const c = await open(tmp(), { judging: true });
+    const judged = (said) => ({ text: `verdict: approved\n${TAKEN}\n`
+      + `<blacklist>\n${said}\n</blacklist>` });
+    assert.throws(() => c.take(judged("none")), /beats the cases/);
+    const a = c.take(judged("beats the cases: no - theirs move, ours "
+      + "stands\nnone"));
+    assert.equal(a.barAnswers["beats-cases"].yes, false);
+  });
 
 const JOB = "INT-w-clean-door";
 const spec = (query) => ({ provider: "anthropic",

@@ -2,6 +2,7 @@
 // UAE order opened through `init`, and scripted model sessions that
 // act through the real tool host and the real product store, so that
 // nothing is paid and every gate is the real one.
+import { cleanBlocksFor } from './clean-testkit.mjs';
 import { plantBrief } from './brief-fixture.mjs';
 import './gate-testkit.mjs';
 import './sector-bar-testkit.mjs';
@@ -79,6 +80,9 @@ const END = { reason: 'finished', turns: 2, costMicros: 4200,
  * request's dispatch, as a model's tool calls would. */
 export const session = (script) => ({ async run(r) {
   await script(r);
+  // a clean step's session says what it took from its cases
+  const blocks = cleanBlocksFor(`${r.system ?? ''}\n${r.first ?? ''}`);
+  if (blocks) r.emit({ kind: 'message', text: blocks });
   return END;
 } });
 

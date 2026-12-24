@@ -24,6 +24,9 @@ import {
   jobDir, nowUae, usageContext, writeOrderId,
 } from './lib/usage.mjs';
 import { assertJudgingOpen } from './lib/judging-hold.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 const deps = { read, write, needsOf, refusals };
 const quiet = (fn) => {

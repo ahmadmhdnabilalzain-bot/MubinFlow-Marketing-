@@ -100,9 +100,10 @@ const casesBlock = (opened, root) => [
 
 const JUDGE = [
   "", "You judge. Hold the work against the blacklist by number and",
-  "against these cases by picture. Add a second block, one line for each",
-  "line of the blacklist or the cheap-look list broken, or none:",
-  "<blacklist>", "<B or C number>: broken - <what you saw>",
+  "against these cases by picture: it must beat them. Add a second block:",
+  "<blacklist>", "beats the cases: <yes or no> - <what you saw>",
+  "then one line for each broken blacklist or cheap-look line, as",
+  "<B or C number>: broken - <what you saw>, or the word none",
   "</blacklist>",
 ].join("\n");
 
@@ -133,13 +134,22 @@ export function takenFaults(said, opened) {
   return { rows: got, bad };
 }
 
-/** The blacklist lines a judge found broken, as the bar's answers are
- * shaped, so an approval with one is turned back. */
+const BEATS = /^beats the cases:\s*(yes|no)\s*-\s*(.{8,})$/i;
+
+/** What the judge found: the lines broken and a lost comparison, as the
+ * bar's answers are shaped, so an approval with one is turned back. */
 export function brokenOf(said) {
-  if (/^none\.?$/i.test(said)) return {};
+  const lines = said.split("\n").map((l) => l.trim()).filter(Boolean);
+  const beats = lines.map((l) => BEATS.exec(l)).find(Boolean);
+  if (!beats) throw new CleanRefusal("the judge does not say whether the "
+    + "work beats the cases");
   const out = {};
-  for (const l of said.split("\n").filter((x) => x.trim())) {
-    const m = /^([BC]\d+)\s*:\s*broken\s*-\s*(.{8,})$/i.exec(l.trim());
+  if (beats[1].toLowerCase() === "no") {
+    out["beats-cases"] = { yes: false, aspect: "concept", saw: beats[2] };
+  }
+  for (const l of lines.filter((x) => !BEATS.test(x))) {
+    if (/^none\.?$/i.test(l)) continue;
+    const m = /^([BC]\d+)\s*:\s*broken\s*-\s*(.{8,})$/i.exec(l);
     if (!m) throw new CleanRefusal(`the judge's line "${l}" names no `
       + "blacklist number");
     out[m[1].toUpperCase()] = { yes: false, aspect: "concept", saw: m[2] };

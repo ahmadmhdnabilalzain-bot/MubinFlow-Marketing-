@@ -28,6 +28,9 @@ import { standInReview, standInSession, submission }
   from './lib/cards-expand-standin.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 const JOB = path.join(ROOT, 'jobs/fixtures-own-site');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));

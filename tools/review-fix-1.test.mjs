@@ -22,6 +22,9 @@ import { judgementProblems } from './media-review.mjs';
 import { RuleBreach } from './lib/model-door.mjs';
 import { askAgain } from './lib/ask-again.mjs';
 import { gatedCommand, withUsage, writeCap } from './lib/usage.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 process.env.MAKE_TEST_UNCHECKED = '1';
 

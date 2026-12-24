@@ -15,14 +15,19 @@ import { barHttp, barless, takeBar, withSectorBar }
 import { gatedCommand, withUsage } from './lib/usage.mjs';
 import { barFirst, beaten } from './lib/sector-bar-wins.mjs';
 import { withNo } from './lib/sector-bar-concept.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
 
+useTestPool();
+
+// the bar holds the steps the clean pool does not (LEDGER 5cn): words
+const STEP = 'website-words';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-door-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
 const ORDER = { orderId: 'o-1', sector: 'software', signed: [] };
 
 /** One website call through the gateway; `answer(k)` scripts the seat. */
 const call = (order, answer, seen = []) => withSectorBar(() => order,
-  () => withUsage({ job: 'INT-bar', step: 'website-concept', root,
+  () => withUsage({ job: 'INT-bar', step: STEP, root,
     role: 'creative-director', service: 'website' }, () => gatedCommand(
     { provider: 'anthropic', model: 'claude-sonnet-5-6', estimateUsd: 0.1,
       query: 'write the concept' }, async (k) => {
@@ -92,7 +97,7 @@ test('an agent run is never run twice; what it says is kept, the rest '
     return { reason: 'finished' }; } }, said);
   const seen = [];
   await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-bar',
-    step: 'website-concept', root, role: 'creative-director',
+    step: STEP, root, role: 'creative-director',
     service: 'website' }, () => gatedCommand({ provider: 'anthropic',
     model: 'claude-sonnet-5-6', estimateUsd: 0.1, query: 'x' },
   async () => {
@@ -113,7 +118,7 @@ test('planted: a maker and a reviewer get the whole studies; the '
   await call(ORDER, fine, seen);
   assert.match(seen[0].passageBlock, /Recipe: a subject lit/);
   const judge = async (answer) => withSectorBar(() => ORDER,
-    () => withUsage({ job: 'INT-bar', step: 'website-concept-review', root,
+    () => withUsage({ job: 'INT-bar', step: `${STEP}-review`, root,
       role: 'creative-director', service: 'website' }, () => gatedCommand(
       { provider: 'anthropic', model: 'claude-sonnet-5-6',
         estimateUsd: 0.1, query: 'judge', stepKind: 'review' },
@@ -181,3 +186,34 @@ test('the study never wins over the owner, the brief or their choice',
     assert.match(got.passageBlock, /the client's brief/);
     assert.match(got.passageBlock, /their choice is not ours/);
   });
+
+/** One call of a clean step: what the seat was given. */
+const clean = async (step, answer) => {
+  let got;
+  const a = await withUsage({ job: 'INT-bar', step, root,
+    role: 'creative-director', service: 'website' }, () => gatedCommand(
+    { provider: 'anthropic', model: 'claude-sonnet-5-6', estimateUsd: 0.1,
+      query: 'write the concept' }, async (k) => { got = k;
+      return { costUsd: 0.01, text: answer(k) }; }));
+  return { a, k: got };
+};
+
+test('a clean step carries the cases whole, not the bar (5cn)',
+  async () => {
+    const { a, k } = await clean('website-concept', fine);
+    assert.equal(a.text, 'the work');
+    assert.equal(k.bar, undefined);
+    assert.match(k.guides, /# alpha\n## 1\. What it is/);
+    assert.equal(k.images.length, 6);
+    assert.doesNotMatch(k.prefix, /any-site\.md/);
+  });
+
+test('planted: the reviewer of a clean step must say yes or no', async () => {
+  const lost = (k) => `VERDICT: approved${barAnswer(k, ['any'])}`;
+  const got = await clean('website-concept-review', lost);
+  assert.equal(got.a.barAnswers['beats-cases'].yes, false);
+  assert.match(withNo(got.a.text, got.a.barAnswers),
+    /^VERDICT: changes-asked/);
+  await assert.rejects(clean('website-concept-review', (k) => barAnswer(k)
+    .replace(/beats the cases[^\n]*\n/, '')), /beats the cases/);
+});
