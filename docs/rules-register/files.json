@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ project.management (public, read only; demo data; ",
-    "never touch its online"
+    "(4zr). ⏎ (public, read only; never touch its online demo). ",
+    "That product still"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28363,6 +28363,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-pay-start.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/read-back-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one client's fault never stops the next client's order"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/read-back-order.test.ts",
+    "packages/host-prod/tests/review-today-read-back.test.ts"
    ]
   },
   {

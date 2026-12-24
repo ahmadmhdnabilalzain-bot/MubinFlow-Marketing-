@@ -1274,7 +1274,8 @@
   "5bv": "all",
   "5bw": "all",
   "5bx": "all",
-  "5by": "all"
+  "5by": "all",
+  "5bz": "all"
  },
  "card": {
   "3g": [
@@ -2431,6 +2432,10 @@
   "5by": [
    "The interview is an open conversation led by the agent: no stages,",
    "fixed order or script; it ends when the agent is sure it can build."
+  ],
+  "5bz": [
+   "A client's chat is never silent: a sign shows what is truly being",
+   "done, and the agent speaks again within 3 minutes."
   ]
  },
  "more": {
@@ -3800,6 +3805,15 @@
    [
     "An independent check by meaning agrees before the interview ends;",
     "behind a sign-in ask the client for screenshots, never an account."
+   ]
+  ],
+  "5bz": [
+   [
+    "A client who writes meanwhile is answered at once; no chat is ever",
+    "reset, lost or started again by itself."
+   ],
+   [
+    "Every chat is kept in the client's profile and the agent knows it."
    ]
   ]
  },

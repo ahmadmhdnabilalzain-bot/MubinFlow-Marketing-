@@ -1648,5 +1648,14 @@
    "packages/runner/src/intake-agents.ts"
   ],
   "why": "an agent leads the talk; the stages in code are coming out"
+ },
+ {
+  "id": "5bz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "why": "the chat is kept; the live signs are being built"
  }
 ]
