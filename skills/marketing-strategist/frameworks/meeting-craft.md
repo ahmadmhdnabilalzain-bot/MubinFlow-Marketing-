@@ -55,8 +55,8 @@ has a favourite idea; a board meets; a number is disputed.
   cost face. Raise hard points in private first [judgment, from
   [audience knowledge](audience-knowledge.md) and uae-market culture].
 - Meetings run long and decisions follow later; plan two touches.
-- Arabic and English: provide both versions of the one-page, and let
-  the Arabic Editor check the Arabic.
+- The one-page is in the language the client chose; let the Arabic
+  Editor check any Arabic.
 
 ## Worked meeting pack (regulated sector, filled)
 

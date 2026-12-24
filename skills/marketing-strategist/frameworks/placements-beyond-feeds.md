@@ -15,7 +15,8 @@ For every placement, answer these four before briefing a creator:
 where is the viewer and what are they doing; how long do they look;
 is there sound; what can they do next. Then add the lines below.
 
-- **App store listing** (product page): the viewer is deciding to
+- **App store listing** (product page; advice only, not a service we
+  sell): the viewer is deciding to
   install, comparing with other apps. The first two or three screenshots
   carry the story, because many people never scroll. [judgment] Text must read
   with sound off. Apple lets an app publish up to 70 extra product page

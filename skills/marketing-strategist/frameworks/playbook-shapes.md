@@ -61,7 +61,7 @@ first, then adjust. Splits are starting points. [judgment]
 - Mix: price and slots first (no media); of the spend, 50 to 60% on
   repeat customers and referral (gifts, packaging notes), 25 to 35% on
   the map listing, photos and reviews, 0 to 15% on a paid test, only in
-  month 2 and only with a waitlist. [judgment]
+  month 2 and only with free capacity (no waitlist). [judgment]
 - KPIs: orders a week against capacity, repeat share of orders, price
   paid, slots left, waitlist length, cost per new customer.
 - Traps: ads for a business at capacity; follower count; prize draws

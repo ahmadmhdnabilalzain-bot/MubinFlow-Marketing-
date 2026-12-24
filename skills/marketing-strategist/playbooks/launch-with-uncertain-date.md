@@ -83,8 +83,9 @@ the owner's and the manager's asks.
    inside Ramadan; push after Eid al-Fitr. Done when no push is dated
    inside the fasting month or inside the latest-date range.
 7. **Handle the list.** A sign-up list with no consent wording or no
-   timestamp is held. The only message the client may send it is a
-   one-line consent re-ask, after the Compliance owner confirms the basis
+   timestamp is held. It is never mailed, not even to ask for
+   consent; the client asks at the form, the till or on the page, after
+   the Compliance owner confirms the basis
    ([electronic marketing](../../compliance/electronic-marketing.md)).
    Done when the owner and the date for the consent answer are named.
 8. **Unit economics for a direct booking.** Contribution of a stay =

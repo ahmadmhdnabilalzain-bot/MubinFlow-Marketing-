@@ -31,9 +31,9 @@ Own run on 2026-12-13: `node scripts/sample-size.mjs 0.05` printed 385;
 4. Pew's worked case: 1,067 answers give plus or minus 3 for one
    share, but a subgroup of about 160 gives plus or minus 8, and the
    gap between two shares in it plus or minus 16 [S18306].
-5. A gap between two shares in one sample, or a shift between two
-   waves, carries about double the single margin; one wave pair
-   rarely proves change, a run of waves can [S18306].
+5. A gap between two shares in one sample carries about double the
+   single margin; a shift between two waves about 1.4 times. One wave
+   pair rarely proves change, a run of waves can [S18306].
 6. Weighting widens the margin (the design effect); report the margin
    after it, or say it was not adjusted [S18306]. The margin covers
    sampling error only, not wording, non-response or candour [S18306].

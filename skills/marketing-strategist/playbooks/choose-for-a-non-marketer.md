@@ -6,10 +6,10 @@ are not, or the client's choice does not fit the business.
 
 ## Inputs
 `client-brief`, the [derive-the-plan](../frameworks/derive-the-plan.md)
-framework, and the budget tick.
+framework, and the budget the client named.
 
 ## Steps
-1. Read the brief for customers, goal, offer and budget tick. Done when
+1. Read the brief for customers, goal, offer and budget. Done when
    each is a line or `assumed`.
 2. Choose platforms by customer behaviour. Done when each platform has
    a reason in the customer's words.

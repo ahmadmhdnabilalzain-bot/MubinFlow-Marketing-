@@ -4,7 +4,7 @@ Invented clients. Strategist's choice, with the one line. The piece
 counts show how a mix is chosen; a social content order is 16 or 30
 pieces a month (4wn).
 
-## Noor Bakery (12 pieces a month, low budget tick)
+## Noor Bakery (12 pieces a month, low budget)
 Platforms: Instagram, and WhatsApp-ready pictures for orders by
 message. Mix for orders and walk-ins: 5 pictures of cakes, 2 offer
 cards, 2 reels, 3 carousels. Media: the owner's sharp phone photos

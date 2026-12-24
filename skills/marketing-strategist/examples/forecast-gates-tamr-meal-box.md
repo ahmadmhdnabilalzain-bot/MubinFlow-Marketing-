@@ -52,7 +52,7 @@ set before the moon is sighted. Reserve 20 per cent, AED 11,340.
 | Cost per customer, 7 days, 30+ sales | AED 100 or less | 1 Feb | Perf. Lead |
 | Repeat share of new boxes | 35% or more | 1 Feb | Account Manager |
 
-Bands for cost per customer (base-case plan 120, weekly standard error 6):
+Bands for cost per customer (base-case plan 120, weekly standard deviation 6):
 green 108 to 132, amber to 144, red above. Red: pause the reserve.
 
 ## Effective date against the peak calendar (10)

@@ -31,8 +31,8 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    Done when each has a one-line reason for inclusion.
 
    **For a client whose work is social media** the set is the top five
-   UAE rivals in the same line of business, each with a verified
-   Instagram account, chosen by evidence:
+   rivals in the client's city in the same line of business, each with a
+   verified Instagram account, chosen by evidence:
    1. Write the product kind in one line from the client's own site
       (what is sold, to whom). Same line means the same product kind,
       not merely the same audience: for a baby furniture shop the set is
@@ -40,8 +40,8 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    2. Collect candidates from evidence, not memory: the first page of
       five head queries in English and Arabic, marketplace and map
       listings for the product kind, each ad library, and the client's
-      own named rivals. Keep only businesses that sell in the UAE (AED
-      prices, a UAE phone or address, delivery in the UAE).
+      own named rivals. Keep only businesses that sell in the client's city
+      (AED prices, a UAE phone or address, delivery there).
    3. Rank by evidence and write the numbers: first-page presence,
       review count and rating, brand-term search interest, the count of
       active ads, and the count of listings. The top five by that

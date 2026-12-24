@@ -60,6 +60,7 @@ one (said so where it was).
 - marketing-strategist/examples/offline-plan-daleel-home-care.md
 - marketing-strategist/examples/pillars-tharwa-advisory.md
 - marketing-strategist/examples/plan-for-a-non-marketer-noor-bakery.md
+  (put right later: see stretch 5)
 - marketing-strategist/examples/replan-lamsa-pilates.md
 - marketing-strategist/examples/roadmap-daleel-home-care.md
 - marketing-strategist/examples/strategy-rimal-roastery.md

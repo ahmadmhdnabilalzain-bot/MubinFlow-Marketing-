@@ -6,7 +6,7 @@ mix](choosing-channel-mix.md), [choosing levers](choosing-levers.md)
 and [the growth ladder](growth-ladder.md). Hand-in:
 `channel-mix-decision`, a document a client can sign.
 
-## Brief (from the client, written)
+## Brief (from the intake talk; gaps are marked assumed)
 
 1. The business goal, the date and the monthly media budget in AED.
 2. What the client sells, to whom, and where the buyer starts

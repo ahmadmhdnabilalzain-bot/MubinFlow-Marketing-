@@ -30,7 +30,7 @@ runs interviews, surveys and pretests; the agent writes the guide.
 - The instrument was piloted in each language.
 - The report states margins and non-response.
 - Consent and storage follow the client's rules; the agency contacts no
-  one without the client's release.
+  one.
 
 ## Failure modes
 

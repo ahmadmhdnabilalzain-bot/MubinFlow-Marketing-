@@ -109,8 +109,8 @@ series ("send us your sound, we tell you the cause") stays organic.
   without context.
 - Small budget: put it where intent is highest (search, maps), and keep
   organic for proof and help.
-- No Search Console access: ask the client to add the agency; plan
-  nothing organic from guesses.
+- No Search Console access: ask the client to connect it in one click,
+  or for screenshots; plan nothing organic from guesses.
 
 ## More traps
 

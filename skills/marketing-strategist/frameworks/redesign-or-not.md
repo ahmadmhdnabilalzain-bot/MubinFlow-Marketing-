@@ -17,7 +17,7 @@ assessment.
 5. Can people find it (search, maps, AI answers)?
 
 A "no" to any is a reason to fix that first, and possibly to rebuild.
-All "yes" and a wish for a new look is a branding request: price it
+All "yes" and a wish for a new look is a branding request: treat it
 as one and say so.
 
 ## Wrong and right reasons

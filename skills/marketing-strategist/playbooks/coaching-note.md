@@ -1,8 +1,8 @@
 # Playbook: a coaching note for the Account Manager
 
-The agent coaches no one: it has no team, and the Account Manager leads
-people. This note equips that person to coach juniors in strategy
-thinking, using the agent's work as the teaching material.
+The agent coaches no one. Where a client asks how to coach their own juniors
+in strategy thinking, this note equips the client's lead, using the agent's
+work as the teaching material.
 
 ## Trigger
 
@@ -40,16 +40,15 @@ praise line.
    [pre-handoff checklist](../checklists/pre-handoff.md) and the
    [kernel](../frameworks/strategy-kernel.md).
 2. Pick the one habit with the largest effect on the client's money.
-3. Write the note in plain words, in the Account Manager's name field
-   as "prepared for"; it goes in writing to the client's own lead.
+3. Write the note in plain words, with the client's lead in the
+   "prepared for" field; it goes in writing to the client's own lead.
 4. Record the pattern in the learning log so the next review checks
    whether it recurred.
 
 ## Limits
 
 The agent does not appraise a person, set a rating or comment on
-conduct. Hiring, pay and performance are the managing director's and the
-operations manager's.
+conduct. Hiring, pay and performance are the client's own.
 
 ## Worked example
 

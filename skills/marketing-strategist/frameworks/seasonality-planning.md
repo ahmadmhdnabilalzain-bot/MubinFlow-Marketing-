@@ -105,9 +105,9 @@ No appeal is launched on the strength of a trend. See
 
 Set bands per metric before the peak, from the client's own weekly
 noise, in three bands (green, amber, red): about twice the
-weekly standard error each side of the target
-(the standard error is the standard deviation of the weekly reads
-over the square root of the weeks in the sample).
+weekly standard deviation each side of the
+target (the spread of single weekly reads, not the error of their
+mean).
 
 - Green: inside twice the standard error. Hold; no change.
 - Amber: between two and four times. Read the next week; no change
@@ -115,7 +115,7 @@ over the square root of the weeks in the sample).
 - Red: beyond four times, or amber twice running. Act: move the
   reserve gate, cap the line or pause it, as the roadmap says.
 
-Worked: cost per customer target AED 120, weekly standard error
+Worked: cost per customer target AED 120, weekly standard deviation
 AED 6. Green AED 108 to 132; amber to AED 144; red above it. One
 band set per metric (cost per customer, new customers, repeat share),
 each with its action and owner. Gates that release a reserve are in

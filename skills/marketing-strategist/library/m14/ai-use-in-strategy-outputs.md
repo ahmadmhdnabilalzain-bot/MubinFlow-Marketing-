@@ -50,7 +50,7 @@ interviews; reusing a client's output text for another client.
 ## Depart when
 
 The client bars AI use in its contract or data policy: follow the
-client's rule, do the work by hand, and record the exception.
+client's rule, say that we cannot do the work without AI, and record it.
 
 ## Choosing
 

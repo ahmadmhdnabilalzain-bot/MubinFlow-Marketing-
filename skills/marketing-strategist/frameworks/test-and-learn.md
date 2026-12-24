@@ -121,7 +121,7 @@ can show a large gap (about 50% relative or more) but not a 20% lift.
 Guardrail: refusal rate on cash on delivery at or under the current
 14%. Decision rule: adopt the gift page for the gifting season if it
 shows a large gap and no guardrail breach; call a smaller gap
-inconclusive and retest with email traffic.
+inconclusive and retest with the client's own email traffic (we send nothing).
 
 ## Failure modes
 

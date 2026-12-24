@@ -22,10 +22,10 @@ of two, weighted by list prices.
    list price is not what anyone paid. It is an estimate, graded
    inferred.
 2. Do not write "dominate". Write "ahead of Brand A on this tool".
-3. Rebuild on a set that covers the category: the client and five or
-   more rivals in one search-interest query, twelve months, both
-   languages ([media planning](media-planning.md)). A move under 3
-   points is noise.
+3. Rebuild on a set that covers the category: the client and up to four
+   rivals in one search-interest query (five terms is the limit; further
+   queries repeat the client), twelve months, both languages ([media
+   planning](media-planning.md)). A move under 3 points is noise.
 4. Done when the claim names its set, its measure and its grade.
 
 ## Survivors in a CRM profile
@@ -69,8 +69,9 @@ A promise that needs a person at set hours (a weekend order phone,
 night replies, an on-call) is a cost.
 
 1. Count hours: days times hours a day times weeks.
-2. Price from the agreed rate card, read that day; no rate means "rate
-   not known: asked of the Account Manager", never a figure.
+2. Price it for the client's own people from the client's rate, read
+   that day; no rate means "rate not known: asked of the client",
+   never a figure.
 3. Write the three choices: fund it; narrow the promise (Monday
    confirmation with a stated cut-off); drop it.
 4. We take no change orders: added paid work is a new order, paid

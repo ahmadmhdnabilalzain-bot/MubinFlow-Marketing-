@@ -8,8 +8,9 @@ whoever asks. Say no on paper, name the rule, offer the lawful route.
 
 1. **Engagement pods and exchange groups.** Groups that trade likes or
    comments. Platforms treat inauthentic engagement as a breach and
-   remove the signals [S68][S69]. Offer instead: real creator
-   partners, saves-led content ([creator programme](creator-programme.md)).
+   remove the signals [S68][S69]. Offer instead: saves-led
+   content; creator work is advice only ([creator
+   programme](creator-programme.md)).
 2. **Follow and unfollow loops, automation that likes or comments.**
    Same policy family; accounts risk loss of reach or removal.
    Offer instead: collaboration posts, search-led content.

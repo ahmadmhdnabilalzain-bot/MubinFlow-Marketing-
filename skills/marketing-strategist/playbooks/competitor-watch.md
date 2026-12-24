@@ -69,7 +69,7 @@ date read before acting. See [compliance](../../compliance/SKILL.md).
 ## Steps
 
 1. **Fix the set watched.** For a social-media client the set is the
-   five UAE rivals chosen by evidence in the same line of business
+   five rivals in the client's city chosen by evidence in the same line
    (same product kind, not merely the same audience), each with a
    verified Instagram account, by the method in
    [competitor analysis](competitor-analysis.md), step 1; re-rank them
@@ -222,7 +222,7 @@ time for a new rival's first reading. Send it for review the same week.
   list of active ads and start dates.
 - Branded-content check: fits a rival who works with creators; the
   library shows active paid-partnership content [S19610].
-- Log in before judging a regulated rival: ads for alcohol or gambling
-  are hidden when logged out [S19610]; say which view you saw.
+- Ads for alcohol or gambling are hidden when logged out [S19610]; say
+  which view you saw before judging a regulated rival.
 - Skip the watch for a client with no rival active on paid channels.
 Why not the others: a screenshot without date and view misleads.

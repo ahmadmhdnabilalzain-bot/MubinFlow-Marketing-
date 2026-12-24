@@ -13,8 +13,8 @@ built on a claim that cannot run is a rebuild.
 1. **Name the regulator.** Rule: list who licenses the client and who
    reviews its advertising. Examples by sector (confirm on the day):
    health, the emirate's health authority or the federal ministry;
-   finance, the Central Bank, the Securities and Commodities
-   Authority, or the free-zone regulator; education, the emirate's
+   finance, the Central Bank, the Capital Market Authority
+   (successor to the SCA), or the free-zone regulator; education, the emirate's
    education authority; property, the emirate's real-estate regulator.
    Start: ask the client for its licence and any approval letters.
    Trap: assuming one regulator for all emirates.

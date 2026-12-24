@@ -30,7 +30,7 @@ Trap: asking only existing customers; they overstate fame.
 2. A change of an asset needs a reason in writing and a plan to carry
    the old one for one season.
 3. Check each channel for drift once a quarter: put twelve live
-   pieces side by side and ask a stranger if one brand made them.
+   pieces side by side; the client asks a stranger if one brand made them.
 
 ## Choosing
 
