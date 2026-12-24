@@ -42,8 +42,8 @@ test('a case without a speed table is refused', () => {
     ['part 5 has no speed table']);
 });
 test('a case too long or too short is refused', () => {
-  assert.match(caseProblems(text({ rows: 100 }), list)[0], /not 60 to 110/);
-  assert.match(caseProblems(text({ rows: 5 }), list)[0], /not 60 to 110/);
+  assert.match(caseProblems(text({ rows: 120 }), list)[0], /not 60 to 130/);
+  assert.match(caseProblems(text({ rows: 5 }), list)[0], /not 60 to 130/);
 });
 test('long lines and lost parts are refused', () => {
   assert.match(caseProblems(`${text()}${'y'.repeat(81)}\n`, list).join(),

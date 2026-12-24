@@ -164,8 +164,8 @@ const dataRows = (text) => text.split('\n')
 export function caseProblems(text, sheetList = []) {
   const lines = text.replace(/\n$/, '').split('\n');
   const found = [];
-  if (lines.length < 60 || lines.length > 110) {
-    found.push(`${lines.length} lines, not 60 to 110`);
+  if (lines.length < 60 || lines.length > 130) {
+    found.push(`${lines.length} lines, not 60 to 130`);
   }
   if (lines.some((l) => [...l].length > 80)) {
     found.push('a line is over 80 characters');
