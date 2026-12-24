@@ -120,3 +120,48 @@
   person builds the file". Now the client or its developer.
 - skills/graphic-designer/frameworks/wcag-22-design.md, example: "the audit
   by a person is listed as open". Now the client's own audit.
+- skills/graphic-designer/frameworks/micro-interaction.md: the two "person
+  builds it" lines, mended as described above.
+- skills/graphic-designer/frameworks/sector-government.md: the missing-file
+  line and "ask the lead", mended as described above.
+- skills/graphic-designer/frameworks/sector-hospitality.md: the photographer
+  hand-off, mended as described above.
+
+- Relative paths in library/f1 written as `../X` for another pack or
+  `../frameworks/` pointed nowhere. Now `../../../X` or
+  `../../frameworks/`. Files:
+  skills/graphic-designer/library/f1/email-design.md
+  skills/graphic-designer/library/f1/geometric-pattern.md
+  skills/graphic-designer/library/f1/illustration.md
+  skills/graphic-designer/library/f1/image-craft.md
+  skills/graphic-designer/library/f1/marjan-pattern-and-mockup.md
+  skills/graphic-designer/library/f1/retouching.md
+  skills/graphic-designer/library/f1/rimal-share-sticker-email.md
+  skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md
+  skills/graphic-designer/library/f1/share-image-matrix.md
+  skills/graphic-designer/library/f1/stickers.md
+  skills/graphic-designer/library/f1/tools-canva-depth.md
+- skills/graphic-designer/library/f1/daleel-free-tool-brochure.md, open items:
+  "a person approves", "checked by the owner". Now the client does both.
+- skills/graphic-designer/library/f1/email-design.md, "Client quirks": told the
+  agent to send test mail. Now the client sends it; we send no campaigns.
+- skills/graphic-designer/library/f1/illustration.md and
+  skills/graphic-designer/library/f1/marjan-pattern-and-mockup.md: planned a
+  commissioned artist and a vector build by us. Now the picture models make
+  illustrations (5bd); the artist route is the client's own.
+- skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md: a logo mark
+  simplified by the designer. Now the logo designer supplies it (5bd).
+- skills/graphic-designer/library/f1/image-craft.md and
+  skills/graphic-designer/library/f1/retouching.md: said to reshoot. Now ask the
+  client for a new picture; no shoot is orderable.
+- skills/graphic-designer/library/f1/photo-direction.md: briefed a shoot with no
+  word that none can be ordered. Line added.
+- skills/graphic-designer/library/f1/rimal-share-sticker-email.md: "a person
+  releases". Now the client releases.
+- skills/graphic-designer/library/f1/slide-design.md:
+"bring the original; test on the venue's computer". Now the file is sent and the
+  client tests.
+- skills/graphic-designer/library/f1/tools-canva-depth.md,
+"Connector": said a Canva connector was listed and to use it. The app gives the
+  agent none; now the
+  agent specifies and the client's staff build."

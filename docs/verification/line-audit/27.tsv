@@ -50,7 +50,7 @@ skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTu
 skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
 skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
 skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors
-skills/graphic-designer/SKILL.md	250	d883ebc91100	283e9b83992f	1	route a design task to the right playbook or framework
+skills/graphic-designer/SKILL.md	250	d883ebc91100	dacb7f6e5edf	1	route a design task to the right playbook or framework
 skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
@@ -114,3 +114,32 @@ skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md	130	ee6aff1343ec	
 skills/graphic-designer/frameworks/variations.md	97	27a0cf13d2d3	-	0	build single-variable test sets with creative ids
 skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	-	0	fix shape, icon, illustration and finish choices
 skills/graphic-designer/frameworks/wcag-22-design.md	143	5505ff20b841	12e6d79cb42f	1	run the design-side WCAG 2.2 tests honestly
+skills/graphic-designer/library/d13/index.md	21	a16912b4b8ac	-	0	point colour-critical print jobs to the depth files
+skills/graphic-designer/library/d13/print-inks-and-pdfx.md	132	81637790c15e	-	0	choose a PDF/X flavour and set blacks correctly
+skills/graphic-designer/library/d39/adobe-express-depth.md	69	8af400d405fd	-	0	set up Express brands and know its limits
+skills/graphic-designer/library/d39/after-effects-depth.md	147	a4a76d93890b	-	0	build editor-safe After Effects templates and renders
+skills/graphic-designer/library/d39/index.md	18	7667a7a21fd4	-	0	choose the Express or After Effects depth file
+skills/graphic-designer/library/d78/index.md	10	69a3686f0f3f	-	0	find vendor figures the playbooks cite
+skills/graphic-designer/library/d78/vendor-reads.md	71	7c9cda9ef06a	-	0	quote dated vendor and standard figures for checks
+skills/graphic-designer/library/f1/daleel-free-tool-brochure.md	84	4d0826cbed9b	17bb97e6b9dd	1	copy a free-tool brochure route with its gates
+skills/graphic-designer/library/f1/density-and-rhythm.md	91	0066d0a974ce	-	0	budget content and whitespace on a page
+skills/graphic-designer/library/f1/email-design.md	92	43763422fc31	d0cbb5b71eb2	2	design an email look as advice only
+skills/graphic-designer/library/f1/free-tool-route.md	118	6c0ac26f6805	-	0	deliver a job without any paid design suite
+skills/graphic-designer/library/f1/geometric-pattern.md	93	2f6f2fcbed4b	5e5ca0151d44	1	construct and test a repeating geometric tile
+skills/graphic-designer/library/f1/grids.md	112	f5200cdfc6f7	-	0	choose print or screen grids before placing elements
+skills/graphic-designer/library/f1/iconography.md	88	1905efff3ece	-	0	build a consistent icon set and app icons
+skills/graphic-designer/library/f1/illustration.md	85	97807797005f	bc2aec8a67df	2	choose an illustration style and brief it
+skills/graphic-designer/library/f1/image-craft.md	120	b6b4191a834d	776d4f951d3f	2	take a picture from job line to hand-in
+skills/graphic-designer/library/f1/index.md	69	d9287d773796	-	0	choose the image, layout or tool file to read
+skills/graphic-designer/library/f1/layout-craft.md	111	49c5ff39e58f	-	0	take multi-page layouts from grid to hand-in
+skills/graphic-designer/library/f1/long-documents.md	94	23544a9df0e6	-	0	set styles, masters and binding for long documents
+skills/graphic-designer/library/f1/marjan-pattern-and-mockup.md	80	f6c1451647c0	16b7623a7ad3	2	follow a gift box pattern and mockup case
+skills/graphic-designer/library/f1/mockups.md	95	1c0713a55fc8	-	0	show artwork on surfaces honestly, never as proof
+skills/graphic-designer/library/f1/photo-direction.md	109	d8b5d2eab1ea	36e7c4b5265b	1	brief and select photographs that leave layout room
+skills/graphic-designer/library/f1/retouching.md	112	2ddf3b91ac9e	4c5ec92dc42b	2	retouch, composite and grade in the right order
+skills/graphic-designer/library/f1/rimal-share-sticker-email.md	91	e95a38bca205	c3169bc266a3	2	follow one launch across share image and stickers
+skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md	85	0ede6baa3e03	04ebe44a4f8e	2	follow honest portrait retouch and app icon case
+skills/graphic-designer/library/f1/share-image-matrix.md	90	58d7ba6a90e2	8396db0ee1df	1	size and test link preview images
+skills/graphic-designer/library/f1/slide-design.md	93	25de2e1eec46	573adef1355f	1	structure decks with one idea per slide
+skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	b927f32a6157	1	make sticker packs within messenger limits
+skills/graphic-designer/library/f1/tools-canva-depth.md	86	ca1d08d83975	a50572dc26ea	2	specify Canva templates for a client's staff
