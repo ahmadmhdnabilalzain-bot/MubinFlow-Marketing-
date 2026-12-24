@@ -77,7 +77,7 @@ brand wordmark alphabet, a small display font, or a symbol font.
   only if the licence allows modification; otherwise ask the foundry
   or use a fallback font (`font-governance.md`).
 - Web delivery: convert to WOFF2 with a standard tool and subset to
-  the characters used (`../web-library/SKILL.md`).
+  the characters used (`../../../web-library/SKILL.md`).
 
 ## Traps
 
