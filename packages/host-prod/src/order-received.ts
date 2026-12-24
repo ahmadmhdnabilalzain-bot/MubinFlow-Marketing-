@@ -8,6 +8,8 @@ import { pgRecords } from "./kv";
 
 export async function tellReceived(h: ProdHost, client: string,
   order: string): Promise<void> {
+  // a host with no database keeps no thread
+  if (!h.db) return;
   await queueClientMessage({ host: { ports: h.ports },
     records: pgRecords(h.db, h.time.iso) }, { client,
     key: `order/${order}/received`, kind: "stage", at: h.time.iso(),

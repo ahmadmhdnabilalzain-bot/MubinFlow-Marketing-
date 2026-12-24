@@ -22,7 +22,6 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
-import { readBackStep } from "./read-back-order";
 import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
@@ -201,7 +200,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,
       ...(comments ? { comments } : {}) },
     campaigns: adsMachine(ads.ports, ads.env),
-    watches: [ads.watch], steps: [ads.step, readBackStep(h, readBack)],
+    watches: [ads.watch], steps: [ads.step],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools, makers: { ...made?.makers,
         ...(env.MARKETING_SITE_STAGING_ACCOUNT_ID
