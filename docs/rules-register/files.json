@@ -76686,12 +76686,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
-    "account's ⏎ piece, cropped or extended, never a new idea ",
-    "per platform. Done"
+    "account's ⏎ 10. Where both are chosen (5bf), compose the ",
+    "Arabic, never mirrored"
    ],
    "check": "review",
    "reasonKey": "guidance",

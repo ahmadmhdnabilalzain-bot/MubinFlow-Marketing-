@@ -39,6 +39,12 @@ export const HELD = [
     + '\\b[^.;]{0,30}\\b(e-?mail|whatsapp)( marketing)? (campaigns?|'
     + 'marketing|broadcasts?)|(e-?mail|whatsapp)\\b[^.;]{0,40}\\bcoming '
     + 'soon)\\b', 'i') },
+  {
+    id: 'both-built',
+    says: 'only the languages the order chose are built (5bf)',
+    bad: new RegExp('(?<![a-z] )\\b(build|write|make)\\b[^.;]{0,30}'
+      + '\\bArabic (and|beside the) English\\b', 'i'),
+  },
   { id: 'package-count', says: 'we sell 16 or 30 pieces a month (4wn)',
     bad: /\bwe sell\b[^.;]{0,40}\b(?!16\b|30\b)\d+ (pieces|posts)\b/i },
 ];

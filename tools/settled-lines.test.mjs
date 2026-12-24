@@ -18,6 +18,7 @@ const WRONG = {
   'pure-black': 'Never use pure black as a ground.',
   'language-default': 'Write the captions in English by default.',
   'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'both-built': 'Build Arabic and English versions of each template.',
   'package-count': 'We sell 12 posts a month to small shops.',
 };
 

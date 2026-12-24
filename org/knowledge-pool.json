@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637822
+   "bytes": 15637830
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194509
+   "bytes": 11194517
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873366
+   "bytes": 12873376
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836952
+   "bytes": 13836990
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11241521
+   "bytes": 11241537
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122054
+   "bytes": 6122049
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502247
+   "bytes": 10502270
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562451
+   "bytes": 6562472
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148069
+   "bytes": 11148090
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145887
+   "bytes": 10145882
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424502
+   "bytes": 5424510
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487759
+   "bytes": 4487772
   },
   "social-content/rules": {
    "files": 32,
@@ -13286,9 +13286,9 @@
     "push-and-in-app-messages.md": [
      "Push notifications and in-app messages",
      "Advice only: not a service we sell. No agent of...",
-     "aeda4b5577ae2665",
+     "c07a901b82b00997",
      "craft",
-     5266
+     5274
     ],
     "retention-uninstalls.md": [
      "Retention, uninstalls and stability",
@@ -13328,9 +13328,9 @@
     "uae-app-sectors.md": [
      "The UAE's app-first sectors",
      "Verified: 2026-12-14.",
-     "9410b6f67a487c39",
+     "985b324db5bb67d5",
      "craft",
-     4398
+     4416
     ]
    },
    "arabic-editor": {
@@ -17148,9 +17148,9 @@
      "voice-by-brand.md": [
       "Voice by brand: sounding like the client, not l...",
       "Use when setting the voice in `community-rules`...",
-      "f537137994363cdf",
+      "32885d670298e096",
       "studies",
-      4634
+      4652
      ],
      "whatsapp-economics-and-policy.md": [
       "WhatsApp economics and policy: what a reply cos...",
@@ -17162,9 +17162,9 @@
      "whatsapp-message-count-design.md": [
       "Design for message count: fast first reply, Ara...",
       "Rates here come from [WhatsApp economics](whats...",
-      "adab8fe631356c33",
+      "d515e241caa3f3fa",
       "studies",
-      6782
+      6789
      ]
     },
     "library": {
@@ -17751,9 +17751,9 @@
     "comparative-and-endorsements.md": [
      "Comparative advertising, testimonials, reviews...",
      "Verified: 2026-12-06",
-     "cbcc114112f71cac",
+     "e2818e23ced580be",
      "craft",
-     10551
+     10537
     ],
     "consumer-protection.md": [
      "Consumer protection: claims, prices, offers, gu...",
@@ -19556,9 +19556,9 @@
       "push-and-chatbot-copy.md": [
        "Playbook: push, in-app messages and chatbot scr...",
        "Advice only: not a service we sell.",
-       "cadcf2844e6e4acf",
+       "50462f0a04d67ce7",
        "studies",
-       3694
+       3700
       ],
       "rhetoric-and-rhythm.md": [
        "Rhetoric and rhythm",
@@ -20677,9 +20677,9 @@
      "sahaab-creative-direction.md": [
       "Creative direction (`creative-direction`)",
       "2027-01-20; proof will be his written reply in...",
-      "27e31a8e31977896",
+      "8e514570e1b38652",
       "studies",
-      6644
+      6646
      ],
      "tharwa-creative-brief.md": [
       "Creative brief (`creative-brief`)",
@@ -28059,9 +28059,9 @@
      "build-a-modular-kit.md": [
       "Playbook: build a modular kit",
       "Verified: 2026-12-14",
-      "64993d6a074e434f",
+      "d9774878f2eae688",
       "craft",
-      6260
+      6269
      ],
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
@@ -28115,9 +28115,9 @@
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
       "Verified: 2026-12-14",
-      "4779a365b95a4866",
+      "7caf38f2f3a26ff8",
       "craft",
-      5940
+      5942
      ],
      "plan-a-media-piece.md": [
       "Playbook: review a media plan for a still piece",
@@ -28185,16 +28185,16 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "0ac651d467ab87b3",
+      "c4e5a72799ade37b",
       "craft",
-      7793
+      7795
      ],
      "template-system.md": [
       "Playbook: brand template system",
       "Verified: 2026-12-14",
-      "c4ce81e36076c1aa",
+      "bc45e7409e3df825",
       "craft",
-      4197
+      4202
      ],
      "usability-check.md": [
       "Playbook: usability check of your own design",
@@ -28213,9 +28213,9 @@
      "web-visuals.md": [
       "Playbook: landing page and web visuals",
       "Verified: 2026-12-14 (LCP 2.5 s read on web.dev...",
-      "18ecd7ba47624a72",
+      "335e92c0dbd2ce64",
       "craft",
-      3614
+      3628
      ]
     },
     "sources.md": [
@@ -35645,9 +35645,9 @@
      "sahaab-plan.md": [
       "Paid media plan (`paid-media-plan`)",
       "a booked consultation.",
-      "6a7de7a5b12d6540",
+      "0b5176d8cfab2d6b",
       "studies",
-      8816
+      8821
      ],
      "tharwa-linkedin.md": [
       "Paid media plan (`paid-media-plan`)",
@@ -39443,9 +39443,9 @@
      "assessment-social-sahaab.md": [
       "Social assessment (`assessment-social`)",
       "Fictional client, made-up profiles: Sahaab Skin...",
-      "d45b801fb19b738f",
+      "175409ac1cfa4df2",
       "studies",
-      6816
+      6818
      ],
      "content-calendar-rimal.md": [
       "Content calendar (`content-calendar`)",

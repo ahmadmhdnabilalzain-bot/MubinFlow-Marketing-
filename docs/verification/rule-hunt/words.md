@@ -113,3 +113,26 @@ tell an agent to do what a rule may refuse, whatever words they use:
 package, claim, send, language, person, replies. A reader judges each
 line; the finder drops nothing and fails nothing.
 
+
+## Proof by planted breaks (step 7)
+
+- First reader: 3 of 5. The candidate finder was then added.
+- Second reader, five new breaks: 5 of 5.
+
+## Left for the lead
+
+- Price figures in pages and owner terms while 5ca is being built.
+- The open owner question `consumer-ad-arabic` and card 4yz, against 5bf.
+- A fictional price and cut-down scope in
+  managing-director/frameworks/pricing-models.md, and a "starter" option
+  in managing-director/playbooks/pricing-and-packaging.md, against 4wn.
+- Swapping posts for explainers inside an order in
+  account-manager/examples/request-routing-tharwa.md, against 4wn.
+- No rule text was found for "no client customer lists" beyond 4uf, 4ho.
+
+## Not covered
+
+- Candidates were judged from the matching lines and their context; not
+  every candidate page was read whole.
+- The finder's claim and replies lists were read through word filters.
+- Banned stock words were not searched afresh.
