@@ -240,7 +240,7 @@ Documents: service-plan, service-update.
 
 #### `motion-is-moving`
 Row: website-build needs website-motion (signed-off).
-When: the client chose 3D or animated.
+When: the client chose a film or made 3D.
 Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`

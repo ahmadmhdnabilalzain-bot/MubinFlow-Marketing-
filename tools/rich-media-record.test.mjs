@@ -85,3 +85,11 @@ test('the design seat is asked, and a bad answer refuses the step',
     const bad = await askRich({ name: 'x' }, answer('{"routes":[]}'));
     assert.match(bad.refusal, /names none/);
   });
+
+test('5bb: the design carries what the client chose', () => {
+  const site = temp();
+  const order = { motion: { motion: 'film' },
+    records: [design('live-3d')] };
+  assert.match(planFromRecords(order, site).problems.join('\n'),
+    /the client chose film and the design does not name it/);
+});

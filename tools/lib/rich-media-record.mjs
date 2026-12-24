@@ -96,6 +96,12 @@ export function planFromRecords(order, dir) {
   const choice = designRich(order);
   const bad = richProblems(choice);
   if (bad.length) return { problems: bad };
+  const chosen = order.motion?.motion;
+  if (KINDS.includes(chosen)
+    && !choice.routes.some((r) => r.kind === chosen)) {
+    return { problems: [`website-build: the client chose ${chosen} and the `
+      + 'design does not name it'] };
+  }
   const made = madeMedia(order);
   const all = walk(dir);
   const built = all.filter((f) => FILM.test(f) || STILL.test(f))

@@ -219,7 +219,7 @@
   ]},
   {"file":
    "owner-guide.md",
-   "hash":"3e14cde903",
+   "hash":"40beff67d1",
    "tags":[
    "site","concept","every","agent","client","design","look","shows"
   ],"sections":[
@@ -227,8 +227,8 @@
    [9,2,"1. The standard"],
    [46,2,"2. Rules the agents follow"],
    [67,2,"3. Intake, money and the order"],
-   [100,2,"4. Concepts and pictures"],
-   [126,2,"Sources"]
+   [99,2,"4. Concepts and pictures"],
+   [125,2,"Sources"]
   ]},
   {"file":
    "premium-brand-site.md",

@@ -46,7 +46,7 @@ fs.writeFileSync(file, JSON.stringify({ client: 'own', ownSite: true,
     signedBy: 'creative-director' }, sector: 'consultancy',
   intake: { standIn: true }, standIn: { file: brief },
   payments: [{ order: 'o1', paid: true }], signed, pictures: 5,
-  motion: { motion: 'animated' }, logoJob: { file: png },
+  motion: { motion: 'film' }, logoJob: { file: png },
   shortlist: ['c1'], picks: [{ pick: 'c1', concept: 'c1', order: ['c1'],
     by: { role: 'owner' } }],
   records: [...signed

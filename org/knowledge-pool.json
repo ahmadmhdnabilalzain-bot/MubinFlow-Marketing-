@@ -617,23 +617,23 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14724810
+   "bytes": 14724797
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11299222
+   "bytes": 11299209
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12960935
+   "bytes": 12960922
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900646
+   "bytes": 13900633
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11372062
+   "bytes": 11372043
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -681,27 +681,27 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289454
+   "bytes": 289457
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5553493
+   "bytes": 5553480
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4619330
+   "bytes": 4619317
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263561
+   "bytes": 263564
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205550
+   "bytes": 205553
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 228374
+   "bytes": 228377
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241366
+   "bytes": 241369
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 205243
+   "bytes": 205246
   },
   "website/taste": {
    "files": 95,
@@ -11574,9 +11574,9 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Contact a client or regulator",
-     "3afb5cd20b247200",
+     "772f9675f49f6757",
      "rules",
-     8956
+     8959
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
@@ -12080,9 +12080,9 @@
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
       "Website motion choice (`website-motion-choice`)",
-      "5b4edccb8d7d3b1f",
+      "abcda89f0dfd882d",
       "studies",
-      921
+      908
      ],
      "najma-website-brief.md": [
       "Website brief: goals, pages, audience, proof, l...",
@@ -12756,10 +12756,10 @@
      ],
      "website-motion-choice.md": [
       "Template: website-motion-choice",
-      "The client's choice of motion for the website (...",
-      "a9b6898a558aa87f",
+      "The client picks one of three for the website (...",
+      "38e3074882c19499",
       "craft",
-      1656
+      1664
      ],
      "work-request.md": [
       "Template: work-request",
@@ -47547,9 +47547,9 @@
     "owner-guide.md": [
      "The owner's website guide: all that is in force...",
      "Verified: 2026-12-24. Every website ask of the...",
-     "60c9b24df932e706",
+     "d358ca8fe75ea878",
      "craft",
-     6785
+     6758
     ],
     "premium-brand-site.md": [
      "Premium brand site checklist",

@@ -17,7 +17,7 @@ import { addLive3d } from './lib/rich-media-fixture.mjs';
 import { intakeProblems } from './lib/intake-gate.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
-  motionChoiceProblems, onlyWhenProblems, payProblems, shortlistOf,
+  motionChoiceProblems, motionOf, onlyWhenProblems, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,15 +69,15 @@ test('a council needs three members, two models, five, five minutes',
       .draftedBy]; })[0], /no drafter and backer/);
   });
 
-test('motion is made only for 3D or animated, never for static', () => {
+test('5bb: a film or pre-made 3D has motion to make, live 3D does not', () => {
   const row = life['website-motion'];
   assert.match(onlyWhenProblems('website-motion', row, {})[0],
     /skipped by rule/);
-  for (const m of ['static']) {
+  for (const m of ['live-3d']) {
     assert.equal(onlyWhenProblems('website-motion', row,
       { motion: { motion: m } }).length, 1);
   }
-  for (const m of ['3d', 'animated']) {
+  for (const m of ['made-3d', 'film']) {
     assert.deepEqual(onlyWhenProblems('website-motion', row,
       { motion: { motion: m } }), []);
   }
@@ -87,11 +87,11 @@ test('motion is made only for 3D or animated, never for static', () => {
 
 test('the build needs the motion only when the client chose it', () => {
   const row = life['website-build'];
-  assert.ok(!heldNeeds(row, { motion: { motion: 'static' } })
+  assert.ok(!heldNeeds(row, { motion: { motion: 'live-3d' } })
     .includes('website-motion'));
-  assert.ok(heldNeeds(row, { motion: { motion: '3d' } })
+  assert.ok(heldNeeds(row, { motion: { motion: 'made-3d' } })
     .includes('website-motion'));
-  assert.ok(heldNeeds(row, { motion: { motion: 'static' } })
+  assert.ok(heldNeeds(row, { motion: { motion: 'live-3d' } })
     .includes('website-motion-choice'));
 });
 
@@ -116,11 +116,11 @@ test('the director\'s shortlist gates what the client may pick', () => {
 
 test('the motion choice follows the pick and its chooser', () => {
   const order = { job: 'client', picks: [{ pick: 'a' }] };
-  const ok = { motion: 'animated', by: { role: 'client' } };
+  const ok = { motion: 'film', by: { role: 'client' } };
   assert.deepEqual(motionChoiceProblems(ok, order), []);
   assert.match(motionChoiceProblems(ok, { job: 'client' })[0], /pick comes/);
   assert.match(motionChoiceProblems({ ...ok, motion: 'x' }, order)[0],
-    /not static, 3d or animated/);
+    /not live-3d, film or made-3d/);
   assert.match(motionChoiceProblems({ ...ok, by: { role: 'owner' } },
     order)[0], /the client chooses/);
   assert.match(motionChoiceProblems(ok, { ...order, job: 'agency-only' })[0],
@@ -242,7 +242,7 @@ test('4lm: the whole order is walked in order, both cases', () => {
     assert.ok(intakeProblems({ job, ...(own ? {} : { intake: 'none.json' }) })
       .length > 0, `${label}: no intake opens nothing`);
     // 5 pick, 6 motion: chosen by the client; on our own site the owner
-    const choose = { motion: 'animated', by: { role: own ? 'owner'
+    const choose = { motion: 'film', by: { role: own ? 'owner'
       : 'client' } };
     assert.deepEqual(motionChoiceProblems(choose, { job,
       picks: [{ pick: 'a' }] }), [], label);
@@ -255,4 +255,12 @@ test('4lm: the whole order is walked in order, both cases', () => {
       : { orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
     assert.deepEqual(payProblems(row, ok), [], label);
   }
+});
+
+test('5bb: a stored "static" is no choice: the client is asked again', () => {
+  const old = { motion: { motion: 'static' } };
+  assert.equal(motionOf(old), undefined);
+  assert.equal(motionOf({ motion: { motion: 'film' } }), 'film');
+  assert.match(motionChoiceProblems({ motion: 'static',
+    by: { role: 'owner' } }, { picks: [1] })[0], /not live-3d, film/);
 });

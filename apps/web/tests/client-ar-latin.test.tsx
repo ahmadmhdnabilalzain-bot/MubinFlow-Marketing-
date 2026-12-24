@@ -181,7 +181,7 @@ vi.mock("../src/server/data/mine-job", () => ({
 // the motion card is open, so its Arabic words are held to the test too
 vi.mock("../src/server/data/mine-motion", () => ({
   motionCard: async () => ok({ open: true, chosen: null,
-    offered: ["static", "3d", "animated"], motionOffered: false,
+    offered: ["live-3d", "film", "made-3d"], motionOffered: false,
     canChoose: true }) }));
 // the scene chat is open, so its Arabic words are held to the test too
 vi.mock("../src/server/data/mine-scene", () => ({
