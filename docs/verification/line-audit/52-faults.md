@@ -254,3 +254,14 @@
 - Outside this unit: `skills/creative-director/frameworks/
   small-budget-ideas.md` lines 27, 91 keep a flat 10 per cent reserve while
   `production-budgets.md` says the reserve is listed attempts, not a share.
+- `evals/crm-email-specialist/questions-bar.md` Q12: build reached a platform
+  through an "agency operator"; now client's operator or partner (no person of
+  ours).
+- `evals/crm-email-specialist/rubric-bar.md` head: scored planning client sends
+  with no 4uf note; now says marks are for advice and refusals only.
+- `evals/crm-email-specialist/rubric-bar.md` S25: "a person delivers the live
+  sessions"; now the client's own person (no person of ours runs sessions).
+- `evals/crm-email-specialist/rubric-cu.md` head: same missing 4uf note; added.
+- `evals/crm-email-specialist/rubric-dl.md` head: same missing 4uf note; added.
+- `evals/crm-email-specialist/rubric-stretch.md` head: same missing 4uf note;
+  added.
