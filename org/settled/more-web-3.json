@@ -1,0 +1,39 @@
+{
+ "items": [
+  {
+   "id": "arabic-canvas-texture",
+   "kind": "clash",
+   "question": [
+    "May Arabic text be drawn into a canvas or texture in a 3D scene?"
+   ],
+   "answer": [
+    "Open. Line left in both files."
+   ],
+   "places": [
+    {
+     "file": "skills/web-developer/library/",
+     "name": "w3/bilingual-and-crawlable-rich-sites.md",
+     "says": [
+      "Never draw Arabic into a texture or on the canvas: shaping and",
+      "bidirectional order break."
+     ],
+     "becomes": [
+      "Unchanged until ruled."
+     ]
+    },
+    {
+     "file": "skills/web-developer/library/",
+     "name": "w1/3d-shaders-glsl-tsl.md",
+     "says": [
+      "HTML over the canvas, or a canvas texture drawn with the browser's",
+      "text engine (which shapes and joins letters), or an MSDF atlas.",
+      "w1/index says this is untested and labels stay HTML."
+     ],
+     "becomes": [
+      "Unchanged until ruled."
+     ]
+    }
+   ]
+  }
+ ]
+}

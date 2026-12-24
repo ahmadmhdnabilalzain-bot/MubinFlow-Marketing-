@@ -76,8 +76,8 @@ We add no script that moves the visitor's scroll, so no GSAP snap; where
 panels must settle, CSS scroll-snap with `proximity`
 ([smooth scroll](smooth-scroll.md)).
 
-The snap trap in a reference, measured: by default ScrollTrigger snap projects where
-a fast flick would end (inertia), so one 500 px wheel step jumped the
+The snap trap in a reference, measured: by default ScrollTrigger snap projects
+where a fast flick would end (inertia), so one 500 px wheel step jumped the
 scroll from 500 to 3,209 px, past two panels. With `inertia: false`
 it snapped to the nearest panel after scrolling rested (1,280 px, one
 panel). The `inertia` and `directional` options are read from

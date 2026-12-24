@@ -52,7 +52,8 @@ drop the GPU bill. [S701]
    variants are separate nodes toggled by visibility; repeated parts
    (bolts, spokes) use instancing in the build [S715].
 3. Compress with Meshopt or Draco and KTX2 textures in the build [S715];
-   self-host decoders [S721][S722]. Model 1.5 MB or less.
+   self-host decoders [S721][S722]. Model near 1.5 MB to start; the
+   scene's written budget decides, measured.
 4. One small environment map for reflections; bake what does not move.
 5. Four camera presets (front, side, wheel, interior) plus orbit with
    limits; free orbit must not go under the floor. The forum
