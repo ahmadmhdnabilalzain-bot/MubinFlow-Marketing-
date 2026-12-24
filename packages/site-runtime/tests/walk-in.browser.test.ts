@@ -185,6 +185,39 @@ describe("other ways in", () => {
   });
 });
 
+describe("how the leaves move", () => {
+  const leaves = async (p: Page) => (await state(p)).leaves;
+  const still = () => window.walkIn!.stage!.state().leaves
+    .every((l) => l.turn < 0.01);
+  it("opens the outer leaves on arrival, once in a visit", async () => {
+    const { page } = await open();
+    const [left, middle, right] = await leaves(page);
+    expect(Math.min(left!.turn, right!.turn)).toBeGreaterThan(0.05);
+    expect(middle!.turn).toBeLessThan(0.01);
+    await page.waitForFunction(still);
+    await page.reload();
+    await ready(page);
+    for (const l of await leaves(page)) expect(l.turn).toBeLessThan(0.01);
+  });
+  it("turns a focused leaf to face and grows it a little", async () => {
+    const { page } = await open();
+    await page.waitForFunction(still);
+    await page.getByRole("link", { name: "Product a" }).focus();
+    await page.waitForFunction(() => {
+      const [a, b] = window.walkIn!.stage!.state().leaves;
+      return a!.scale > 1.035 && a!.turn > 0.1 && b!.scale < 1.001;
+    });
+  });
+  it("stands at rest at once under reduced motion", async () => {
+    const { page } = await open("", { ...LAPTOP,
+      reducedMotion: "reduce" });
+    for (const l of await leaves(page)) {
+      expect(l.turn).toBeCloseTo(0, 3);
+      expect(l.scale).toBeCloseTo(1, 6);
+    }
+  });
+});
+
 describe("the release bar", () => {
   it("draws nothing while still, under reduced motion", async () => {
     const { page } = await open("", { ...LAPTOP,

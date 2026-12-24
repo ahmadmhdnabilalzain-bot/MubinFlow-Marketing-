@@ -24,7 +24,8 @@ export interface Leaf {
   recess: number;
   /** 0 shows the close crop in the glass, 1 the page's own picture. */
   open(t: number): void;
-  light(level: number): void;
+  /** `edge` lifts the metal alone, over the screen's own level. */
+  light(level: number, edge: number): void;
 }
 
 /** The screen's picture. Where a close crop runs past its foot, the
@@ -136,8 +137,10 @@ async function leafOf(root: Object3D, i: number, from: Screen,
   open(0);
   return { group, open, recess: h, home: group.position.clone(),
     turned: group.quaternion.clone(), surface: surfaceOf(mark, w, h),
-    light: (level) => [...metal, glass].forEach((m) =>
-      m.color.setScalar(level)) };
+    light: (level, edge) => {
+      glass.color.setScalar(level);
+      metal.forEach((m) => m.color.setScalar(level * edge));
+    } };
 }
 
 /** Where the model was pictured from, and the folio's frame. */

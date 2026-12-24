@@ -11,24 +11,25 @@ State: "built" is in the code now; "still" is in the Blender still only;
 
 | Move, with figures | From | Our place | State |
 |---|---|---|---|
-| Focused leaf faces you, grows 1.04 | Zentry card | `motion.ts` | planned |
-| Lean with pointer, 8 deg most | Cartier, one camera | `rig.ts` | planned |
-| Lean settles about 0.3 s behind | Montfort cursor ring | `rig.ts` | planned |
-| Others dim: in 0.17 s, out 0.15 s | Oryzo nav hover | `motion.ts` | planned |
-| Edge brightens within 0.2 s | Igloo crystal mesh | `motion.ts` | planned |
+| Focused leaf faces you, grows 1.04 | Zentry card | `motion.ts` | built |
+| Lean with pointer, 8 deg most | Cartier, one camera | `rig.ts` | built |
+| Lean settles about 0.3 s behind | Montfort cursor ring | `rig.ts` | built |
+| Others dim: in 0.17 s, out 0.15 s | Oryzo nav hover | `motion.ts` | built |
+| Edge brightens within 0.2 s | Igloo crystal mesh | `motion.ts` | built |
 | Warm right, cool left light | Autopilot, Terminal | `hero_light.py` | still |
 | Screen is the brightest thing | Igloo inner light | `hero_light.py` | still |
 | Pressed screen is the page opening | Oryzo, one object | `mount.ts` | built |
 | Walk has its own pace, 0.9 s | Autopilot, Kriss | `trip.ts` | built |
 | Surroundings fall away, screen stays | Cartier, 1.3 s | `motion.ts` | built |
 | Back returns by the same way | Cartier mask back | `mount.ts` | built |
-| Phone drift, 7 s loop, no sensor | Igloo idle 6.7 s | `rest.ts` | planned |
+| Phone drift, 7 s loop, no sensor | Igloo idle 6.7 s | `rest.ts` | built |
 | Phone: same object, one leaf large | Kriss, Cartier | `rest.ts` | built |
 
 ## Figures where built differs from planned
 
-- Today on hover the other leaves dim to 0.72 and the chosen one lifts
-  forward, eased with a 140 ms time constant (`motion.ts`).
+- On hover the other leaves dim to 0.72; the chosen one turns part way
+  to face, grows 1.04, comes forward and its metal brightens by 1.4,
+  eased with a 140 ms time constant (`motion.ts`).
 - The walk is 900 ms (`trip.ts`), under the 2 s ceiling for a change.
   Kriss takes about 2 s and Cartier 1.3 to 1.8 s; ours is shorter so a
   buyer is not kept waiting.

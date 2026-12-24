@@ -161,7 +161,9 @@ export async function createStage(o: StageOptions) {
     /** For the proof: what the scene is doing. */
     state: () => ({ inside: s.inside, frames: s.frames,
       travelling: s.trip !== null, facing: s.facing, hovered: s.hovered,
-      memory: { ...b.renderer.info.memory } }),
+      memory: { ...b.renderer.info.memory },
+      leaves: b.leaves.map((l) => ({ scale: l.group.scale.x,
+        turn: l.group.quaternion.angleTo(l.turned) })) }),
     destroy() {
       cancelAnimationFrame(s.raf);
       return b.destroy();

@@ -57,7 +57,8 @@ export function leafMotion(leaves: Leaf[], calm: boolean, folded: boolean) {
       lift[i]! += (goal.lift - lift[i]!) * k;
       dim[i]! += (goal.light - dim[i]!) * k;
       pose(l, calm ? 0 : lift[i]!, fold.x);
-      l.light(dim[i]! * (1 - 0.6 * Math.max(0, fold.x)));
+      l.light(dim[i]! * (1 - 0.6 * Math.max(0, fold.x)),
+        1 + 0.4 * Math.max(0, lift[i]!));
     });
   };
 }

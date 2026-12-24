@@ -39316,7 +39316,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-runtime/tests/web-b-keys.test.ts"
+    "packages/site-runtime/tests/walk-in-core.test.ts",
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
    ]
   },
   {
@@ -39842,6 +39843,77 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/units.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/README.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "## What a product page must have (`pages.ts`, refused ",
+    "otherwise)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/checks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// What must hold at the end of a walk and on the way ",
+    "back, asked of a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/input.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// never the motion sensor, and a finger does not lean the ",
+    "folio"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/pose.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// scene must land exactly where the product page draws ",
+    "the same ⏎ /** The part a screen of `aspect` shows, never ",
+    "stretched: the close crop"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/spec.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A page of this site: a plain file name, never an ",
+    "anchor. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts",
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
    ]
   },
   {
