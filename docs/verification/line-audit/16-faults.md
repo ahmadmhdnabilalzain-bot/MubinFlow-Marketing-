@@ -51,3 +51,6 @@ Line numbers are those of the text as read.
 - skills/client-onboarding/examples/g1-setup-zaitoon-bakery.md
   lines 5-6. Said: our plan sends a weekly newsletter. Now: the client
   sends its own. Why: email campaigns are not sold.
+- skills/client-onboarding/frameworks/qualification-and-budget-ratios.md
+  lines 65-66. Said: add CRM re-engagement to cover the lead gap. Now: the
+  client works their own referrals. Why: email campaigns are not sold.

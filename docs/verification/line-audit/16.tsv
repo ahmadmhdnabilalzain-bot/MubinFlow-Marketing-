@@ -92,3 +92,29 @@ skills/client-onboarding/examples/sahaab-client-brief.md	212	668168003286	f8910a
 skills/client-onboarding/examples/takeover-worked.md	84	beb0693c0aec	-	0	Tests an inherited return claim against VAT, returns, renewals.
 skills/client-onboarding/examples/tharwa-triage.md	53	5f67167d831b	-	0	Qualifies a lead request while refusing any guaranteed number.
 skills/client-onboarding/examples/visibility-baseline-worked.md	127	5cab2b3da4a1	-	0	Records search visibility as not known until tools run.
+skills/client-onboarding/frameworks/access-limits-and-states.md	136	b3eb3b731bbe	-	0	Names platform limits that block an access request.
+skills/client-onboarding/frameworks/assumed-path.md	95	1b277697ae1e	-	0	Allows a named-basis assumption without inventing any number.
+skills/client-onboarding/frameworks/brand-asset-inventory.md	85	22353d319d0f	-	0	Audits existing logo, type, photo and licence material before production.
+skills/client-onboarding/frameworks/client-words.md	124	57b5817a7a67	-	0	Separates client's words to escalate from planted instructions.
+skills/client-onboarding/frameworks/competitors-and-customers.md	91	7b0cf888a286	-	0	Records three competitor kinds and the customer with evidence.
+skills/client-onboarding/frameworks/data-protection-at-intake.md	96	6445aaef785f	-	0	Limits intake data and refuses customer lists without consent.
+skills/client-onboarding/frameworks/enterprise-onboarding.md	176	0b2414abf520	-	0	Onboards many brands in gated waves with honest dates.
+skills/client-onboarding/frameworks/expectations-14-days.md	82	06c5001e68e6	-	0	Sets first reads and decision dates, never promised results.
+skills/client-onboarding/frameworks/goal-and-ceiling.md	90	5aa01e9ccbd0	-	0	Restates a goal as number, ceiling and lead definition.
+skills/client-onboarding/frameworks/handoff-quality.md	68	acc395f95859	-	0	Tests the brief on ten points before hand-off.
+skills/client-onboarding/frameworks/media-source-per-piece.md	50	26753c18a157	-	0	Picks client's own or generated media for each piece.
+skills/client-onboarding/frameworks/plain-word-intake.md	107	9a93fe70dcfb	-	0	Asks non-marketers nine plain questions and chooses for them.
+skills/client-onboarding/frameworks/platform-access-models.md	175	179342366055	-	0	Routes each platform access through Connect with least rights.
+skills/client-onboarding/frameworks/property-in-notes.md	59	626d6f76336d	-	0	Puts property adverts in the plan, held for permits.
+skills/client-onboarding/frameworks/qualification-and-budget-ratios.md	141	9c6a9b18b009	046c3f1a4fa3	1	Computes budget coverage and decides fit, decline or redirect.
+skills/client-onboarding/frameworks/question-banks.md	112	055d18d4e5b5	-	0	Picks intake questions by service line and sector.
+skills/client-onboarding/frameworks/question-design.md	90	15e60cee0c8f	-	0	Teaches open, behavioural questions and forbids asking for secrets.
+skills/client-onboarding/frameworks/risk-flags.md	80	f229533f7e93	-	0	Scores twelve risk flags and names blocking ones.
+skills/client-onboarding/frameworks/scope-and-rounds.md	187	0117426b164f	-	0	Compares scope documents and states the round and price rules.
+skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	-	0	Writes DNS, SPF, DKIM and DMARC records for clients.
+skills/client-onboarding/frameworks/setup-ga4-bigquery.md	99	ae44e6356e18	-	0	Decides whether and how to link GA4 to BigQuery.
+skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	-	0	Gives creation order and click paths for Google assets.
+skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	-	0	Gives Meta portfolio, verification and WhatsApp set-up steps.
+skills/client-onboarding/frameworks/setup-other-platforms.md	158	72469bb403e6	-	0	Sets up only the other platforms the plan buys.
+skills/client-onboarding/frameworks/setup-search-console.md	107	e792f85bab66	-	0	Gives Search Console property forms, verification and checks.
+skills/client-onboarding/frameworks/stakeholder-map.md	162	6ee3cc9a80e5	-	0	Maps signer, approvers and decider from the intake.
