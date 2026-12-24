@@ -75,7 +75,7 @@ Technique only; never copy a site's code, design or assets.
   [Microinteractions](cap-micro.md),
   [Motion choreography](layout-motion.md). No recipe yet for
   authored vector state machines.
-- To match it, our agent needs: a photo set shot or generated
+- To match it, our agent needs: a photo set supplied or generated
   and graded as one series; a marquee and kinetic-type recipe;
   our transition recipe; simple CSS or SVG hover replies in
   place of the authored animation files (flag as weaker).
@@ -127,7 +127,8 @@ Technique only; never copy a site's code, design or assets.
   [Phone](layout-phone.md).
 - To match it, our agent needs: a window and Dock component
   with focus order and keyboard close; a backdrop image
-  (generated); app icons drawn as SVG; a phone fallback that
+  (generated); app icons generated or supplied as files; a phone
+  fallback that
   becomes a plain list; a crawlable text version for search.
 - Grade: weekend. All of it is DOM, CSS and a small script;
   the risk is accessibility and phone, not art.

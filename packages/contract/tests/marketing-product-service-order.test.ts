@@ -7,7 +7,7 @@ const id = (n: number) => `00000000-0000-4000-8000-${String(n)
   .padStart(12, "0")}`;
 const owner = { userId: "u1", name: "Sam", role: "client-owner" };
 const estimate = { sheetDate: "2026-12-11", rateDate: "2026-12-11",
-  price: "1200.00", roundsSold: 1, roundsPrice: "200.00",
+  price: "1200.00", roundsSold: 2, roundsPrice: "200.00",
   lines: [{ label: "logo routes", count: 2 }] };
 const base = { id: id(1), client: "demo-cafe", route: "logo",
   inquiry: "brief-1", openedAt: "2026-12-11T08:00:00Z" };
@@ -38,9 +38,9 @@ describe("service order", () => {
     const { terms: _t, ...noTerms } = paid;
     expect(MarketingServiceOrder.safeParse(noTerms).success).toBe(false);
   });
-  it("only one revision round is sold", () => {
+  it("only two revision rounds are sold", () => {
     expect(MarketingServiceOrder.safeParse({ ...base, state: "estimated",
-      estimate: { ...estimate, roundsSold: 2 } }).success).toBe(false);
+      estimate: { ...estimate, roundsSold: 1 } }).success).toBe(false);
   });
   it("the rounds line is part of the price", () => {
     expect(MarketingServiceOrder.safeParse({ ...base, state: "estimated",

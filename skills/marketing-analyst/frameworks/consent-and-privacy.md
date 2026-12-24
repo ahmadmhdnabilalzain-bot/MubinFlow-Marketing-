@@ -41,8 +41,10 @@ client asks why analytics shows fewer users than ad platforms.
    desktop least.
 4. Compare with a consent-independent anchor (orders, CRM leads). If the
    anchor did not drop, the business did not drop; the measurement did.
-5. Check that tags fire before the banner decision (advanced mode) and
-   that the banner does not block the whole page on mobile.
+5. Check that no tag loads before a yes (basic mode, our default;
+   advanced only with the client's lawyer accepting the cookieless
+   pings in writing) and that the banner does not block the whole page
+   on mobile.
 
 ## What to do
 - Report the ratio break with its date and restate trend lines in
@@ -99,9 +101,10 @@ the CPA on CRM bookings.
   decides; the client's adviser confirms what the law asks of them.
 
 ## Decision rules
-1. **Pick the mode with the adviser, not alone.** Basic fits a client
-   whose adviser wants no Google contact before consent; advanced fits
-   one that accepts cookieless pings and wants modelled gaps.
+1. **Basic is the default.** No tag loads before a yes until the
+   client's lawyer accepts the cookieless pings in writing; then
+   advanced is allowed and suits a high-traffic site. Visitors must
+   agree before analytics, advertising and recording tags.
 2. **Check modelling eligibility before promising it.** Use the
    threshold in the first section (1,000 events a day denied for 7
    days and 1,000 daily users granted on 7 of 28 days) and assume no
@@ -128,9 +131,8 @@ the CPA on CRM bookings.
 - Basic consent mode: fits a client with a strict reading of consent,
   a small account that would not reach modelling anyway, or a regulated
   sector; costs observed data.
-- Advanced consent mode: fits a client with enough volume for modelling
-  and adviser approval; does not fit one whose adviser rejects any
-  pre-consent ping.
+- Advanced consent mode: fits a high-traffic site whose lawyer
+  accepted the pings in writing; never without that.
 - Server-side or CRM outcomes: fit any client for the primary KPI;
   they do not replace the site data for path questions.
 - Enhanced conversions: fit paid search and shopping with a lawful

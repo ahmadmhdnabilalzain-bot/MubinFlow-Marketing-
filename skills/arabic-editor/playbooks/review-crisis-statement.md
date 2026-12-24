@@ -111,7 +111,7 @@ minus 1 hour 30 minutes they go to the Account Manager.
 ## Quality gate
 
 Every size counted, every claim matched to the English, the holding
-line written, and the list of what only a person or render settles.
+line written, and the list of what only the client or a render settles.
 
 ## Output
 

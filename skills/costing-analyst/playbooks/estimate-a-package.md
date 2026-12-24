@@ -34,34 +34,33 @@ durations, periods); the client's plan of post types if one exists; the
    is shorter than a period or crosses periods. Done when the share
    names its basis and each line its kind and period count.
 7. Total and convert ([formula](../frameworks/method-and-formula.md)),
-   then show the owner's fixed price, the margin and the half-price
-   flag. Done when the sheet shows USD, AED, the price and the margin.
-8. List the apart lines at cost. Done when each is quoted or "none".
+   then, for one of the two social packages only, show its told price
+   ([price rule](../frameworks/price-rule.md)); work no margin. Done
+   when the sheet shows USD, AED and the price or "price held".
+8. List the apart lines at cost, outside talent + 20% (4hp). Done
+   when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
    [field-work card](../frameworks/field-work-card.md); done when each
    such line is its own line, outside the fixed-price total.
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
-## Bundles: all in one, and all in one plus full rework
-(LEDGER 4gq)
-- **All in one** = SEO, website, scheduling, content, campaigns.
-  **All in one plus full rework** = all in one plus logo and brand
-  identity (a full rebrand).
+## Several services at once
+No bundle is sold: five services only, each its own order (4rw, 4vi);
+scheduling is inside the content package (4ul).
 - Cost each service on its own sheet at its own formula
-  ([service lines](../frameworks/service-route-lines.md)); each
-  service's price is its own fixed price; the bundle price is the sum
-  of those prices. No bundle discount (LEDGER 4cl, 4ml).
-- **Campaigns are ads management** (LEDGER 4un, 4uo): the price is not
-  set, it is quoted, with the daily replies, never worked from the
-  campaigns service's cost lines (profile audit, build, launch, optimise,
-  report). Those lines are our cost, shown with the margin.
+  ([service lines](../frameworks/service-route-lines.md)); only the
+  social packages have a told price, every other one is held (4ro).
+  No discount (LEDGER 4cl, 4ml).
+- **Campaigns are ads management** (LEDGER 4un, 4uo): one service with
+  the daily replies; its price is held until cost is measured (4ro),
+  never worked from its cost lines (profile audit, build, launch,
+  optimise, report).
 - Ad spend is the client's own money on its own ad account and never
   appears on the agency's invoice. Other pass-throughs stay at cost,
   outside the sum ([apart](../frameworks/pass-through-lines.md)).
 - A client who wants less is sold fewer services, never a lower
-  price. Done when the bundle sheet lists each service, its
-  price, and the sum, and the sum equals the parts.
+  price. Done when each service has its own sheet and cost.
 
 ## Decision points
 - The plan was chosen by the agent, not the client: cost that plan;
@@ -71,7 +70,7 @@ durations, periods); the client's plan of post types if one exists; the
 - Mix not given: use the assumed mix in the examples, say so at the
   top, and show the all-pictures and all-films prices.
 - An unverified rate above 10% of the total: tell the Operations
-  Manager, who tells the Managing Director before the quote goes anywhere.
+  Manager, who tells the Managing Director before the sheet goes anywhere.
 - The client asks for a lower price: change the package (fewer films,
   shorter, fewer languages); never the price.
 
@@ -97,7 +96,7 @@ About forty minutes for a new package, ten for a mix change.
 - A client who states a ceiling: [fit to a budget](
   fit-a-package-to-a-budget.md), not a discount here.
 - Near alternative, a rate per post: quick to quote, wrong because a
-  film costs about five times a picture; not chosen
+  film costs several times a picture; not chosen
   ([mix](cost-the-post-mix.md)).
 - Costing the plan the agent chose against the plan the client asked
   for: the client's clear request wins (LEDGER 4fy).

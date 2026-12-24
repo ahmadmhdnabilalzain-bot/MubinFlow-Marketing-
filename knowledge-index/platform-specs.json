@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f7183a1116",
+   "hash":"970890bb1d",
    "tags":[
    "read","organic","limits","building","file","posts","page","video"
   ],"sections":[
@@ -16,26 +16,26 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"7711a037bb",
+   "hash":"feae3a1600",
    "tags":[
-   "posts","limits","page","hours","account","read","carousel","access"
+   "posts","limits","page","hours","account","read","access","publish"
   ],"sections":[
    [1,1,"API, scheduling and account limits"],
    [10,2,"Re-read 2026-12-14 [S14486]"],
    [19,2,"Publishing rate limits"],
-   [46,2,"Scheduling windows"],
-   [54,2,"Text limits quoted elsewhere"],
-   [62,2,"WhatsApp account limits"],
-   [69,2,"Account and search limits"],
-   [80,2,"Not covered: not read on a platform page"],
-   [92,2,"Advanced methods"],
-   [103,2,"Choosing"],
-   [110,2,"Traps"],
-   [116,2,"Read log 2026-12-14"]
+   [48,2,"Scheduling windows"],
+   [56,2,"Text limits quoted elsewhere"],
+   [64,2,"WhatsApp account limits"],
+   [71,2,"Account and search limits"],
+   [82,2,"Not covered: not read on a platform page"],
+   [93,2,"Advanced methods"],
+   [104,2,"Choosing"],
+   [111,2,"Traps"],
+   [117,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "delivery-ceilings.md",
-   "hash":"245f240c74",
+   "hash":"99e0030f3b",
    "tags":[
    "master","files","ceilings","size","instagram","destination",
    "judgment","linkedin"
@@ -43,44 +43,44 @@
    [1,1,"Delivery ceilings: the rule for choosing an output"],
    [12,2,"The rule: a procedure"],
    [43,2,"Choosing"],
-   [53,2,"What going above a ceiling costs"],
-   [67,2,"What going below a ceiling costs"],
-   [79,2,"Generated media"],
-   [99,2,"Worked table"],
-   [104,3,"1. Square post: Instagram and Facebook"],
-   [110,3,"2. Vertical short: Instagram, TikTok, YouTube, Snapchat"],
-   [123,3,"3. Landscape video: YouTube and LinkedIn"],
-   [132,3,"4. Carousel: Instagram and LinkedIn"],
-   [139,3,"5. Story: Instagram, Facebook and Snapchat"],
-   [148,2,"When the rule is wrong"],
-   [156,2,"Traps"],
-   [162,2,"Read log 2026-12-14"]
+   [52,2,"What going above a ceiling costs"],
+   [66,2,"What going below a ceiling costs"],
+   [78,2,"Generated media"],
+   [98,2,"Worked table"],
+   [103,3,"1. Square post: Instagram and Facebook"],
+   [109,3,"2. Vertical short: Instagram, TikTok, YouTube, Snapchat"],
+   [122,3,"3. Landscape video: YouTube and LinkedIn"],
+   [131,3,"4. Carousel: Instagram and LinkedIn"],
+   [138,3,"5. Story: Instagram, Facebook and Snapchat"],
+   [147,2,"When the rule is wrong"],
+   [154,2,"Traps"],
+   [160,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "email.md",
-   "hash":"52a0a31352",
+   "hash":"45570fc7b1",
    "tags":[
    "gmail","html","clipping","light","sender","test","blocks","dark"
   ],"sections":[
    [1,1,"Email: widths, weights, client quirks, dark mode"],
-   [5,2,"Re-read 2026-12-14 [S14485]"],
-   [14,2,"Size and clipping"],
-   [32,2,"Sender threshold that changes format duties"],
-   [40,2,"Gmail CSS rules [S48]"],
-   [53,2,"Outlook desktop"],
-   [63,2,"Dark mode"],
-   [76,2,"Width and images [judgment]"],
-   [87,2,"Deliverability limits that shape format"],
-   [91,2,"Advanced methods"],
-   [102,2,"Choosing"],
-   [111,2,"Traps"],
-   [117,2,"Read log 2026-12-14"]
+   [7,2,"Re-read 2026-12-14 [S14485]"],
+   [16,2,"Size and clipping"],
+   [34,2,"Sender threshold that changes format duties"],
+   [42,2,"Gmail CSS rules [S48]"],
+   [55,2,"Outlook desktop"],
+   [65,2,"Dark mode"],
+   [78,2,"Width and images [judgment]"],
+   [89,2,"Deliverability limits that shape format"],
+   [93,2,"Advanced methods"],
+   [104,2,"Choosing"],
+   [113,2,"Traps"],
+   [119,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "encoding-settings.md",
-   "hash":"da177a30b7",
+   "hash":"237702a066",
    "tags":[
-   "rate","frame","file","youtube","reels","mbps","judgment","linkedin"
+   "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
    [1,1,"Encoding settings: bit rate, keyframes, frame rate"],
    [12,2,"Re-read 2026-12-14 [S14487]"],
@@ -89,17 +89,17 @@
    [68,2,"2. Keyframe interval"],
    [108,2,"2b. Recorded footage: keep the native frame rate"],
    [141,2,"2c. Conform a variable or non-standard frame rate"],
-   [170,2,"3. Frame rate of a piece drawn in code"],
-   [215,2,"Choosing"],
-   [225,2,"Traps"],
-   [231,2,"Read log 2026-12-14"]
+   [171,2,"3. Frame rate of a piece drawn in code"],
+   [217,2,"Choosing"],
+   [227,2,"Traps"],
+   [233,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "quick-reference.md",
-   "hash":"9ab73a8f0e",
+   "hash":"2ebf7bcdea",
    "tags":[
-   "video","files","page","headline","image","instagram","linkedin",
-   "platform"
+   "video","files","page","headline","first","image","instagram",
+   "judgment"
   ],"sections":[
    [1,1,"Quick reference: the sizes that cover most work"],
    [8,2,"Re-read 2026-12-14"],
@@ -107,15 +107,15 @@
    [27,2,"Choosing the output"],
    [32,2,"Safe margins on 9:16"],
    [39,2,"Copy that must not be cut"],
-   [52,2,"Weights and lengths"],
-   [65,2,"Display banners that cover most buys"],
-   [68,2,"Decision rules"],
-   [72,2,"Traps"],
-   [78,2,"Read log 2026-12-14"]
+   [53,2,"Weights and lengths"],
+   [68,2,"Display banners that cover most buys"],
+   [71,2,"Decision rules"],
+   [75,2,"Traps"],
+   [81,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "refresh-procedure.md",
-   "hash":"a4982d19c3",
+   "hash":"efe065b4a7",
    "tags":[
    "pages","file","readings","figure","specs","every","help","organic"
   ],"sections":[
@@ -133,19 +133,19 @@
   ]},
   {"file":
    "sms-segments.md",
-   "hash":"214ad7c3d2",
+   "hash":"e3ba9fde83",
    "tags":[
    "characters","message","part","arabic","counts","ucs2","s825","text"
   ],"sections":[
    [1,1,"SMS: characters per message, joined messages, Arabic"],
-   [10,2,"Which standard says what"],
-   [25,2,"The numbers"],
-   [37,2,"Which alphabet a message uses"],
-   [51,2,"Choosing"],
-   [59,2,"Counting rules to apply"],
-   [72,2,"Worked case (fictional)"],
-   [80,2,"Traps"],
-   [86,2,"Read log 2026-12-14"]
+   [12,2,"Which standard says what"],
+   [27,2,"The numbers"],
+   [39,2,"Which alphabet a message uses"],
+   [53,2,"Choosing"],
+   [61,2,"Counting rules to apply"],
+   [74,2,"Worked case (fictional)"],
+   [82,2,"Traps"],
+   [88,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "sources.md",
@@ -485,76 +485,76 @@
   ]},
   {"file":
    "amazon-ads.md",
-   "hash":"327b35df59",
+   "hash":"1e2430a9d5",
    "tags":[
    "video","mbps","pages","seconds","brands","minimum","creative","files"
   ],"sections":[
    [1,1,"Amazon ads: sponsored, display, video, streaming TV and…"],
    [10,2,"Re-read 2026-12-14 [S14477]"],
    [18,2,"Sponsored Brands video [S93]"],
-   [37,2,"Responsive eCommerce creative (display) [S89]"],
-   [57,2,"Amazon DSP display, uploaded creative"],
-   [67,2,"Online video and streaming TV (DSP)"],
-   [85,2,"Audio ads [S92]"],
-   [96,2,"When the standard move is wrong"],
-   [103,2,"Advanced methods"],
-   [114,2,"Choosing"],
-   [123,2,"Traps"],
-   [128,2,"Read log 2026-12-14"]
+   [38,2,"Responsive eCommerce creative (display) [S89]"],
+   [58,2,"Amazon DSP display, uploaded creative"],
+   [68,2,"Online video and streaming TV (DSP)"],
+   [86,2,"Audio ads [S92]"],
+   [97,2,"When the standard move is wrong"],
+   [104,2,"Advanced methods"],
+   [115,2,"Choosing"],
+   [124,2,"Traps"],
+   [129,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "audio-ads.md",
-   "hash":"32331bde61",
+   "hash":"a8df2cd851",
    "tags":[
-   "seconds","peak","file","lufs","page","spotify","audio","anghami"
+   "seconds","peak","lufs","page","spotify","audio","file","anghami"
   ],"sections":[
    [1,1,"Audio ads: Spotify, Anghami and Amazon"],
    [9,2,"Re-read 2026-12-14 [S14479]"],
    [19,2,"Spotify (Ads Manager and direct IO) [S111][S112]"],
-   [43,2,"Anghami"],
-   [57,2,"Amazon (Alexa, Twitch, Fire TV) [S92]"],
-   [63,2,"Mastering table"],
-   [73,2,"When the standard move is wrong"],
-   [82,2,"Advanced methods"],
-   [94,2,"Choosing"],
-   [102,2,"Traps"],
-   [107,2,"Read log 2026-12-14"]
+   [44,2,"Anghami"],
+   [58,2,"Amazon (Alexa, Twitch, Fire TV) [S92]"],
+   [64,2,"Mastering table"],
+   [74,2,"When the standard move is wrong"],
+   [83,2,"Advanced methods"],
+   [95,2,"Choosing"],
+   [103,2,"Traps"],
+   [108,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "broadcast-cinema-and-anghami.md",
-   "hash":"902125f7be",
+   "hash":"82c152e87f",
    "tags":[
-   "cinema","file","read","house","lufs","page","unverified","audio"
+   "file","cinema","read","house","lufs","page","sales","unverified"
   ],"sections":[
    [1,1,"Masters for UAE TV, cinema and Gulf audio"],
    [10,2,"Re-read 2026-12-14 [S14481]"],
-   [22,2,"UAE TV: no published channel spec was found"],
-   [42,2,"UAE cinema"],
-   [70,2,"Radio stations and Anghami"],
-   [89,2,"When the standard move is wrong"],
-   [100,2,"Advanced methods"],
-   [112,2,"Choosing"],
-   [120,2,"Traps"],
-   [125,2,"Read log 2026-12-14"]
+   [21,2,"UAE TV: no published channel spec was found"],
+   [41,2,"UAE cinema"],
+   [68,2,"Radio stations and Anghami"],
+   [87,2,"When the standard move is wrong"],
+   [98,2,"Advanced methods"],
+   [110,2,"Choosing"],
+   [118,2,"Traps"],
+   [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "ceilings-ads.md",
-   "hash":"fad859f57c",
+   "hash":"7107974cd0",
    "tags":[
-   "size","block","recommended","pages","video","ceilings","accepts",
+   "size","block","pages","recommended","video","ceilings","accepts",
    "image"
   ],"sections":[
    [1,1,"Paid delivery ceilings"],
    [16,2,"Re-read 2026-12-14 [S14490]"],
    [22,2,"Meta ads ([accepts](meta-ads.md))"],
-   [45,2,"Google ads ([accepts](google-ads.md))"],
-   [59,2,"LinkedIn ads ([accepts](linkedin-ads.md))"],
-   [73,2,"TikTok and Snapchat ads ([accepts](tiktok-snap-ads.md))"],
-   [83,2,"Pinterest ads ([accepts](../organic/pinterest-threads.m…"],
-   [89,2,"Display banners ([accepts](display-banners.md))"],
-   [98,2,"Choosing"],
-   [105,2,"Traps"],
-   [109,2,"Read log 2026-12-14"]
+   [44,2,"Google ads ([accepts](google-ads.md))"],
+   [58,2,"LinkedIn ads ([accepts](linkedin-ads.md))"],
+   [72,2,"TikTok and Snapchat ads ([accepts](tiktok-snap-ads.md))"],
+   [82,2,"Pinterest ads ([accepts](../organic/pinterest-threads.m…"],
+   [88,2,"Display banners ([accepts](display-banners.md))"],
+   [97,2,"Choosing"],
+   [104,2,"Traps"],
+   [108,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "display-banners.md",
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "linkedin-tiktok-forms-audiences.md",
-   "hash":"c89021245d",
+   "hash":"e2d91a6ffe",
    "tags":[
    "budgets","campaign","accounts","name","linkedin","tiktok","forms",
    "audience"
@@ -661,14 +661,14 @@
    [41,2,"Audience minimums"],
    [69,2,"URL tracking"],
    [96,2,"TikTok budgets and the learning phase"],
-   [124,2,"Spark Ads [S30242][S30243]"],
-   [146,2,"Not found on LinkedIn today"]
+   [126,2,"Spark Ads [S30242][S30243]"],
+   [148,2,"Not found on LinkedIn today"]
   ]},
   {"file":
    "meta-ads.md",
-   "hash":"8a64067e73",
+   "hash":"df5308a932",
    "tags":[
-   "feed","reels","video","text","placements","pages","second",
+   "feed","reels","video","text","pages","placements","second",
    "instagram"
   ],"sections":[
    [1,1,"Meta ads: Facebook and Instagram placements"],
@@ -678,16 +678,16 @@
    [52,2,"Instagram Feed video"],
    [59,2,"Instagram Stories ads"],
    [69,2,"Instagram Reels ads"],
-   [81,2,"Facebook Feed image"],
+   [82,2,"Facebook Feed image"],
    [89,2,"Facebook Feed video"],
-   [100,2,"Carousel (all placements)"],
-   [113,2,"Safe zones"],
-   [131,2,"Text limits and truncation"],
-   [139,2,"When the standard move is wrong"],
-   [151,2,"Advanced methods"],
-   [166,2,"Choosing"],
-   [178,2,"Traps"],
-   [186,2,"Read log 2026-12-14"]
+   [101,2,"Carousel (all placements)"],
+   [114,2,"Safe zones"],
+   [132,2,"Text limits and truncation"],
+   [140,2,"When the standard move is wrong"],
+   [152,2,"Advanced methods"],
+   [167,2,"Choosing"],
+   [179,2,"Traps"],
+   [187,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "meta-advantage-creative.md",
@@ -740,21 +740,21 @@
   ]},
   {"file":
    "meta-placement-sizes.md",
-   "hash":"63f606e97f",
+   "hash":"4c8abfdd56",
    "tags":[
-   "reels","stories","facebook","instagram","text","minimum","second",
+   "reels","facebook","instagram","stories","text","minimum","second",
    "headline"
   ],"sections":[
    [1,1,"Meta ads: sizes, safe zones and copy lengths per placem…"],
    [10,2,"Two sizes for 9:16: which to export"],
-   [31,2,"Per placement (Ads Guide, read 2026-12-14)"],
-   [69,2,"Safe zones"],
-   [83,2,"Copy lengths and the fit rule"],
-   [109,2,"Traps"]
+   [29,2,"Per placement (Ads Guide, read 2026-12-14)"],
+   [67,2,"Safe zones"],
+   [81,2,"Copy lengths and the fit rule"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "microsoft-apple-ads.md",
-   "hash":"e9d2ff56d0",
+   "hash":"9fbd68d8ed",
    "tags":[
    "pages","search","apple","microsoft","image","text","audience",
    "character"
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "noon-talabat-careem.md",
-   "hash":"db6dd0d68e",
+   "hash":"ca3a13d5ec",
    "tags":[
    "brand","banner","page","noon","careem","logo","name","read"
   ],"sections":[
@@ -792,9 +792,9 @@
   ]},
   {"file":
    "tiktok-snap-ads.md",
-   "hash":"c8f72e1326",
+   "hash":"a05a450f27",
    "tags":[
-   "seconds","characters","snaps","caption","page","post","sponsored",
+   "seconds","characters","snaps","caption","post","page","sponsored",
    "spark"
   ],"sections":[
    [1,1,"TikTok and Snapchat ads"],
@@ -803,9 +803,9 @@
    [40,2,"Snapchat ads [S37]"],
    [67,2,"When the standard move is wrong"],
    [73,2,"Advanced methods"],
-   [89,2,"Choosing"],
-   [99,2,"Traps"],
-   [107,2,"Read log 2026-12-14"]
+   [90,2,"Choosing"],
+   [100,2,"Traps"],
+   [108,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "youtube-ctv.md",
@@ -842,44 +842,44 @@
   ]},
   {"file":
    "ceilings-organic.md",
-   "hash":"c9370697b7",
+   "hash":"0f286f2a6f",
    "tags":[
-   "page","unverified","judgment","video","accepts","deliver","size",
-   "published"
+   "page","unverified","judgment","video","accepts","deliver","published",
+   "size"
   ],"sections":[
    [1,1,"Organic delivery ceilings"],
    [13,2,"Re-read 2026-12-14 [S14489]"],
    [22,2,"Instagram ([accepts](instagram.md))"],
-   [50,2,"Facebook ([accepts](facebook.md))"],
-   [68,2,"TikTok ([accepts](tiktok.md))"],
-   [80,2,"YouTube ([accepts](youtube.md))"],
-   [100,2,"LinkedIn ([accepts](linkedin.md))"],
-   [115,2,"X ([accepts](x.md))"],
-   [131,2,"Snapchat ([accepts](snapchat.md))"],
-   [139,2,"Pinterest and Threads ([accepts](pinterest-threads.md))"],
-   [149,2,"WhatsApp ([accepts](whatsapp.md))"],
-   [157,2,"Google Business Profile ([accepts](google-business-prof…"],
-   [163,2,"Choosing"],
-   [170,2,"Traps"],
-   [174,2,"Read log 2026-12-14"]
+   [48,2,"Facebook ([accepts](facebook.md))"],
+   [66,2,"TikTok ([accepts](tiktok.md))"],
+   [78,2,"YouTube ([accepts](youtube.md))"],
+   [98,2,"LinkedIn ([accepts](linkedin.md))"],
+   [113,2,"X ([accepts](x.md))"],
+   [128,2,"Snapchat ([accepts](snapchat.md))"],
+   [136,2,"Pinterest and Threads ([accepts](pinterest-threads.md))"],
+   [146,2,"WhatsApp ([accepts](whatsapp.md))"],
+   [154,2,"Google Business Profile ([accepts](google-business-prof…"],
+   [160,2,"Choosing"],
+   [169,2,"Traps"],
+   [173,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "creator-partnerships.md",
-   "hash":"3a53778f05",
+   "hash":"8a8b97b753",
    "tags":[
-   "post","brand","partnerships","code","creator","instagram","tiktok",
+   "post","brand","creator","partnerships","code","instagram","tiktok",
    "boost"
   ],"sections":[
    [1,1,"Paid creator partnerships: Instagram and TikTok"],
-   [10,2,"One post, one disclosure"],
-   [18,2,"Instagram"],
-   [55,2,"TikTok"],
-   [73,2,"Brand rights per post"],
-   [91,2,"Method"]
+   [13,2,"One post, one disclosure"],
+   [21,2,"Instagram"],
+   [58,2,"TikTok"],
+   [76,2,"Brand rights per post"],
+   [94,2,"Method"]
   ]},
   {"file":
    "facebook.md",
-   "hash":"df31fdd18f",
+   "hash":"011f505227",
    "tags":[
    "page","reels","cover","stories","posts","picture","profile",
    "publishing"
@@ -896,7 +896,7 @@
   ]},
   {"file":
    "google-business-profile.md",
-   "hash":"361b96f3a5",
+   "hash":"356d0258a8",
    "tags":[
    "posts","dates","photos","offer","shows","time","upload","business"
   ],"sections":[
@@ -911,9 +911,9 @@
   ]},
   {"file":
    "hashtags-and-handles.md",
-   "hash":"955a6449e9",
+   "hash":"3f990ab5c5",
    "tags":[
-   "arabic","page","caption","unverified","judgment","read","tags",
+   "arabic","page","caption","read","unverified","judgment","tags",
    "hashtags"
   ],"sections":[
    [1,1,"Hashtags, handles and caption search: Arabic"],
@@ -924,12 +924,12 @@
    [66,2,"Handles"],
    [80,2,"TikTok caption as search text"],
    [100,2,"Choosing"],
-   [109,2,"Traps"],
-   [114,2,"Read log 2026-12-14"]
+   [110,2,"Traps"],
+   [115,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "instagram.md",
-   "hash":"a20f17fc7f",
+   "hash":"d6095bd248",
    "tags":[
    "stories","caption","reels","carousel","covers","polls","publishing",
    "read"
@@ -940,54 +940,54 @@
    [74,2,"Carousel [S38][S16604]"],
    [82,2,"Reels"],
    [103,2,"Stories [S38][S14400]"],
-   [131,2,"Insights, links and Highlights"],
-   [143,2,"Safe zones for organic 9:16"],
-   [149,2,"Profile"],
-   [156,2,"Failure modes"],
-   [163,2,"API publishing limits [S14400]"],
-   [187,2,"Traps"],
-   [198,2,"Choosing"],
-   [215,2,"Read log 2026-12-14"]
+   [132,2,"Insights, links and Highlights"],
+   [144,2,"Safe zones for organic 9:16"],
+   [150,2,"Profile"],
+   [157,2,"Failure modes"],
+   [164,2,"API publishing limits [S14400]"],
+   [188,2,"Traps"],
+   [199,2,"Choosing"],
+   [217,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "linkedin.md",
-   "hash":"81d992a1d4",
+   "hash":"8ebe5947f7",
    "tags":[
    "page","posts","admin","manager","image","roles","content","link"
   ],"sections":[
    [1,1,"LinkedIn: posts, documents, video, articles, company pa…"],
    [5,2,"Photo posts [S22][S14409]"],
    [19,2,"Video posts [S21]"],
-   [28,2,"Page admin roles [S37236][S39411]"],
-   [55,2,"Document (carousel) posts [S24]"],
-   [62,2,"Articles"],
-   [66,2,"Company page images [S23]"],
-   [79,2,"Text limits"],
-   [92,2,"Traps"],
-   [105,2,"Choosing"],
-   [118,2,"Read log 2026-12-14"]
+   [29,2,"Page admin roles [S37236][S39411]"],
+   [56,2,"Document (carousel) posts [S24]"],
+   [63,2,"Articles"],
+   [67,2,"Company page images [S23]"],
+   [80,2,"Text limits"],
+   [93,2,"Traps"],
+   [106,2,"Choosing"],
+   [119,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "pinterest-threads.md",
-   "hash":"8341e53587",
+   "hash":"d0146613f3",
    "tags":[
    "pinterest","post","video","characters","seconds","text","threads",
-   "arabic"
+   "counting"
   ],"sections":[
    [1,1,"Pinterest and Threads"],
    [5,2,"Pinterest image Pins [S33]"],
-   [20,2,"Pinterest video Pins [S33]"],
-   [26,2,"Pinterest ads in brief [S34]"],
-   [36,2,"Threads [S36]"],
-   [56,2,"Traps"],
-   [68,2,"Choosing"],
-   [78,2,"Read log 2026-12-14"]
+   [21,2,"Pinterest video Pins [S33]"],
+   [27,2,"Pinterest ads in brief [S34]"],
+   [37,2,"Threads [S36]"],
+   [57,2,"Traps"],
+   [69,2,"Choosing"],
+   [79,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "snapchat.md",
-   "hash":"707ddceff2",
+   "hash":"ab2435ccad",
    "tags":[
-   "spotlight","judgment","seconds","upload","snapchat","snaps",
+   "judgment","spotlight","seconds","upload","snapchat","snaps",
    "accepted","chat"
   ],"sections":[
    [1,1,"Snapchat: Snaps, Spotlight, public profile"],
@@ -1001,7 +1001,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"dec357e805",
+   "hash":"73926e28f8",
    "tags":[
    "posting","video","caption","chunks","read","judgment","photo","file"
   ],"sections":[
@@ -1016,31 +1016,31 @@
    [65,2,"API publishing limits [S14401][S14403]"],
    [75,2,"Traps"],
    [84,2,"Choosing"],
-   [95,2,"Read log 2026-12-14"]
+   [96,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"4a45ec2254",
+   "hash":"dba137b411",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
    "hour","templates"
   ],"sections":[
    [1,1,"WhatsApp: templates, media, Status and Channels"],
-   [12,2,"Template components [S46]"],
-   [24,2,"Template buttons [S46]"],
-   [36,2,"Limited-time offer templates [S30020]"],
-   [59,2,"Template category and time to live [S30021][S30023]"],
-   [82,2,"Media sizes [S47]"],
-   [94,2,"Messaging limits and throughput"],
-   [126,2,"Dates that change what you can send"],
-   [148,2,"Session messages are not templates"],
-   [157,2,"Arabic and character counts"],
-   [163,2,"Status and Channels"],
-   [173,2,"Re-read 2026-12-14 [S14484]"],
-   [183,2,"Advanced methods"],
-   [198,2,"Choosing"],
-   [209,2,"Traps"],
-   [215,2,"Read log 2026-12-14"]
+   [16,2,"Template components [S46]"],
+   [28,2,"Template buttons [S46]"],
+   [40,2,"Limited-time offer templates [S30020]"],
+   [63,2,"Template category and time to live [S30021][S30023]"],
+   [86,2,"Media sizes [S47]"],
+   [98,2,"Messaging limits and throughput"],
+   [129,2,"Dates that change what you can send"],
+   [151,2,"Session messages are not templates"],
+   [160,2,"Arabic and character counts"],
+   [166,2,"Status and Channels"],
+   [176,2,"Re-read 2026-12-14 [S14484]"],
+   [186,2,"Advanced methods"],
+   [201,2,"Choosing"],
+   [212,2,"Traps"],
+   [218,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "x-listening-api.md",
@@ -1058,28 +1058,28 @@
   ]},
   {"file":
    "x.md",
-   "hash":"2d095c81e8",
+   "hash":"ee663f3f6b",
    "tags":[
-   "posts","read","videos","pages","search","matched","photos","premium"
+   "posts","read","videos","pages","search","matched","premium","photos"
   ],"sections":[
    [1,1,"X: posts, media, profile"],
    [10,2,"Post text [S32]"],
    [20,2,"Photos and GIFs [S28]"],
    [27,2,"Conflict settled 2026-12-14 [S16600][S16601]"],
    [38,2,"Video [S16601]"],
-   [62,2,"X API: search and monitoring [S30015][S30016][S30017][S…"],
-   [109,2,"X API pricing [S30019]"],
-   [139,2,"Profile [S31]"],
-   [144,2,"Failure modes"],
-   [151,2,"Traps"],
-   [162,2,"Choosing"],
-   [172,2,"Read log 2026-12-14"]
+   [61,2,"X API: search and monitoring [S30015][S30016][S30017][S…"],
+   [108,2,"X API pricing [S30019]"],
+   [138,2,"Profile [S31]"],
+   [143,2,"Failure modes"],
+   [150,2,"Traps"],
+   [161,2,"Choosing"],
+   [171,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "youtube.md",
-   "hash":"388839f1a2",
+   "hash":"674b3ba15d",
    "tags":[
-   "shorts","upload","file","thumbnails","mbps","recommended","youtube",
+   "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"
   ],"sections":[
    [1,1,"YouTube: video, Shorts, thumbnails, channel art"],
@@ -1088,12 +1088,12 @@
    [47,2,"Shorts [S45]"],
    [77,2,"Thumbnails [S2]"],
    [88,2,"Upload API [S30006][S30007][S30008][S30009]"],
-   [111,2,"Channel branding [S42]"],
-   [120,2,"Failure modes"],
-   [125,2,"Reading note for 2026-12-14 [S14409]"],
-   [132,2,"Traps"],
-   [142,2,"Choosing"],
-   [155,2,"Read log 2026-12-14"]
+   [110,2,"Channel branding [S42]"],
+   [119,2,"Failure modes"],
+   [124,2,"Reading note for 2026-12-14 [S14487]"],
+   [131,2,"Traps"],
+   [141,2,"Choosing"],
+   [154,2,"Read log 2026-12-14"]
   ]}
  ]}
 ]}

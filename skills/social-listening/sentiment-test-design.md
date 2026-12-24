@@ -57,8 +57,8 @@ posts gives a rough per-class figure only; state the count beside it.
 
 ## Labelling
 
-1. Two labellers read each post blind to the tool's label: the gulf-reader and
-   Claude Opus as an Emirati reader; dialect words are attested as in the
+1. Two labellers read each post blind to the tool's label: the gulf-reader and a
+   second blind reader agent (Gulf only); dialect words are attested as in the
    gulf-reader's attested-usage check
    (`../gulf-reader/frameworks/attested-usage.md`). Done when both have labelled
    all 200.

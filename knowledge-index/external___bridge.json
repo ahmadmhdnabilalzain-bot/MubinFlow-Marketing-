@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6b84941818",
+   "hash":"8216f2e659",
    "tags":[
-   "page","skills","render","never","name","sounds","tools","write"
+   "page","skills","never","render","sounds","checks","name","nothing"
   ],"sections":[
    [12,1,"Bridge to the brought-in motion skills"],
    [16,2,"What you are and are not"],
@@ -12,7 +12,8 @@
    [46,2,"The page"],
    [67,2,"What goes into a page"],
    [86,2,"Which skill for which brief"],
-   [96,2,"What stays as it is"]
+   [96,2,"Where our rules win"],
+   [115,2,"What stays as it is"]
   ]}
  ]}
 ]}

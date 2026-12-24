@@ -53,7 +53,7 @@ of any change and compare like with like.
    percentile 45 days and a 30-day window, about 10 per cent of sales
    to the right of the window are never credited.
 Worked: a dental clinic, 60 sales: median 6 days, 80th 19 days, 95th 41
-days. A 30-day window credits about 90 per cent; the 7-day default
+days. A 30-day window credits about 90 per cent; a 7-day window
 credits about half and starves the optimiser of sale signals, so the
 campaign is judged on leads, with sales imported on the 30-day setting.
 
@@ -84,11 +84,12 @@ campaign is judged on leads, with sales imported on the 30-day setting.
   the visitor's choice [S5605].
 - `ad_storage` controls Google Ads cookies and IDs; denying it stops
   their use [S5604].
-Starting point for a UAE client with a banner: advanced mode, because
-modelling needs the pings and the extra data costs the client nothing.
-Depart to basic when the client's counsel wants no data to leave
-before consent. The notice and legal basis are the compliance pack's
-([cookies and tracking](../../../compliance/cookies-and-tracking.md)).
+Starting point for a UAE client with a banner: basic consent mode.
+Move to advanced only once the client's lawyer accepts cookieless pings
+in writing [judgment]. Opt-in comes before analytics, ad and recording
+tags (our reading, not legal advice). The notice and legal basis are the
+compliance pack's ([cookies and
+tracking](../../../compliance/cookies-and-tracking.md)).
 Trap: a banner that stores a choice but never updates the tags. Test:
 deny, reload, and watch the network calls.
 

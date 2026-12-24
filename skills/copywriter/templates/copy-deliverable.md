@@ -29,13 +29,14 @@ releases itself.
   or Not known: how it will be found
 
 ## Brief
-- Job: one of the ten playbooks, by name.
+- Job: the playbook used, by file name.
 - Reader: one sentence: who, where, doing what.
 - Awareness stage: one of unaware | problem | solution | product |
   most aware; the evidence for the call follows on the same line.
 - Single action: one verb phrase a tracker can count; no reasoning.
-- Language and address: English | Arabic (MSA; dialect only if asked) | both;
-  the Arabic form of address from the voice guide and why.
+- Language and address: the languages the client chose (5bf); for
+  Arabic, MSA (dialect only if asked) and the form of address from the
+  voice guide, and why.
 - UTM: utm_source, utm_medium, utm_campaign, utm_content values per the
   measurement pack; Not applicable: if the asset has no link.
 - Names: campaign, ad group or flow, and file names per the measurement
@@ -52,7 +53,8 @@ releases itself.
   measurement pack's file pattern; the language is its own field.
 - Placement: platform, format and field names; limits source, counts
   achieved and any pinning rule.
-- Language: en | ar | both.
+- Language: the language code (en, ar, or another the client chose,
+  marked "not Arabic-checked" beyond English and Arabic).
 - Headline: the final words, with count against the limit.
 - Body: the final words exactly as pasted; Arabic with an English gloss.
 - Arabic register, digits and route: MSA | dialect (client asked); Western |
@@ -135,7 +137,7 @@ Conflicts between the copy and the client's operating facts, numbered
 | `graphic-designer` | lay out to counts, breaks, order | YYYY-MM-DD |
 | `social-media-manager` | prepare posts and tags | YYYY-MM-DD |
 | `ppc-specialist`, `seo-specialist` | prepare fields and tracking | date |
-| `crm-email-specialist` | build the flow from templates | YYYY-MM-DD |
+| `crm-email-specialist` | advise the client on its own flow | YYYY-MM-DD |
 | `web-developer` | set lang, direction, links | YYYY-MM-DD |
 | `film-editor` | time words on screen to the cut | YYYY-MM-DD |
 | `creative-director` | sign off or return | YYYY-MM-DD |

@@ -39,9 +39,10 @@ shape only [S33]; the judgements and the Arabic are ours.
    kept for a stated reason.
 3. Build the five ([build the five routes](build-the-routes.md)).
    Each becomes a vector: construction on a module, optical
-   correction, and Arabic and Latin drawn in one pass in the manner
-   of the studied UAE marks. Done when each of the five is an SVG
-   of filled paths with both scripts.
+   correction, a symbol designed first by a picture model (5be), and
+   where the brand has both names (4pu) Arabic and Latin drawn in one
+   pass in the manner of the studied UAE marks. Done when each of the
+   five is an SVG of filled paths with each script the brand has.
 4. Test each ([the test sheet](size-test-sheet.md)). One sheet a
    mark from `testSheet` in `packages/vector-kit`: 16, 24, 32 and
    80 px; one colour; reversed; blurred; on a shelf beside the
@@ -109,7 +110,7 @@ needs. Write the answer in the job record before step 1.
 - Rebuild an existing mark (redraw, clean, file set): only when the
   client asks to keep or refresh a mark they own. A logo order
   otherwise makes a new mark (4lu).
-- Wordmark only: fits a short name, a small fee, a small-size need; the
+- Wordmark only: fits a short name, a small-size need; the
   concept step is shorter, the small-size test still runs.
 - Symbol plus wordmark: fits a brand that needs an avatar and a sign;
   both are built and both are tested at 16 px.

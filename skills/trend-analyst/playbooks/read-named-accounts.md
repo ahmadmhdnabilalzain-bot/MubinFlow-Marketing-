@@ -8,8 +8,8 @@ counts and measures for the note's `figures`.
 
 ## Inputs
 
-The five leaders and the nearest-field accounts from
-`research-dossier`; the client's account; the span.
+The five leaders named in the client's `research-dossier` (the city
+field) and its nearest-field accounts; the client's account; the span.
 
 ## Steps
 
@@ -30,7 +30,8 @@ The five leaders and the nearest-field accounts from
 
 Replies and creator posts are read as themes and counts: see
 [listen to replies](listen-to-replies.md). Ad libraries are read
-through ScrapeCreators ([read the Ad Library](read-ad-library.md)):
+on the public pages with `web_read`
+([read the Ad Library](read-ad-library.md)):
 the agent notes address, first seen, hook and offer in the agency's
 working paper.
 

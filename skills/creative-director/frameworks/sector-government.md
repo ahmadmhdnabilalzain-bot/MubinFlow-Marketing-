@@ -77,7 +77,8 @@ Sign language for service videos [S38911][S38913]:
 3. Beside it, not instead of it: captions (1.2.2, A), audio
    description (1.2.5, AA) and a transcript.
 4. The interpreter is a person fluent in the signing language of the
-   audience; a Deaf reviewer approves the cut. The policy and the
+   audience, filmed by the client; a Deaf reviewer the client arranges
+   approves the cut. The policy and the
    source give no minimum frame size or length: say "not stated".
 5. Packaging: allow a picture-in-picture area that stays clear of
    captions and the logo; deliver a clean version and a signed version.
@@ -135,10 +136,10 @@ audiences at once: the public, and a chain of senior reviewers.
    never makes a custom portrait or smart likeness of a leader.
 5. **People of Determination.** Use the official term. Show people as
    themselves in ordinary roles; no pity music, no "overcoming"
-   frame, no actor playing a disability, no one as a "before". Consult
-   a person with the experience before concept, and give them a voice
-   in the edit. Make the creative itself accessible: captions, audio
-   description or plain text equivalents, high contrast, large
+   frame, no actor playing a disability, no one as a "before". Ask the
+   client to consult a person with the experience before concept. Make the
+   creative itself accessible: captions, audio description or plain text
+   equivalents, high contrast, large
    targets, sign language where the service offers it.
 6. **Approval chains shape the timeline.** Typical path: entity comms,
    legal, protocol, the entity head, sometimes a government media
@@ -152,8 +153,9 @@ audiences at once: the public, and a chain of senior reviewers.
 
 ## Arabic and audience
 
-- Arabic leads: official copy is written in Modern Standard Arabic
-  and reviewed by an Arabic editor; English follows. The English is
+- Ask the entity which languages it wants (5bf). Where Arabic is one,
+  it leads: official copy is written in Modern Standard Arabic and
+  reviewed by an Arabic editor, and English follows. The English is
   not a literal translation; see the copywriter sector file.
 - The audience is the whole resident base: Emiratis, long-term Arabic speakers,
   and large Asian and Western communities. Service campaigns often need Urdu,
@@ -161,7 +163,8 @@ audiences at once: the public, and a chain of senior reviewers.
   list and test each language by the attested-usage method (two blind reads, a
   back-translation, two dated public sources per phrase) [judgment].
 - Older and lower-literacy audiences: voice, symbols and short
-  steps beat text. Test in a place they use, not a meeting room.
+  steps beat text. Ask the client to test in a place they use (we run no user
+  test).
 - Gender and dress in imagery follow national custom; avoid
   stereotype. See the cultural review checklist.
 
@@ -170,7 +173,7 @@ audiences at once: the public, and a chain of senior reviewers.
 - Creative that edits or recolours the entity's identity. Detect by
   overlaying the logo against the master file.
 - A "celebrating the nation" retail promotion; stop.
-- A leader's face as a hook or in an smart mock-up; stop and escalate.
+- A leader's face as a hook or in a smart mock-up; stop and escalate.
 - Pity framing of People of Determination; ask who was consulted.
 - Slang or a meme format that the entity head would not say aloud.
 - The deadline missed because one approver was never listed.

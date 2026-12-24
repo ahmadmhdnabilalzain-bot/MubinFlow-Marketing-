@@ -1,22 +1,21 @@
 # Our live effects library
 
-Use when a site wants a live shader object, a curved card gallery, a
-tunnel, a film strip or an edge blur. Take it from here. Do not buy a
+Use when a site wants a curved card gallery, a tunnel, a film strip,
+light beams or an edge blur. Take it from here. Do not buy a
 kit, copy one, or re-skin a rival's effect (LEDGER 4ng, 4mt).
 
 Verified: 2026-12-17
 
 ## What is in it
 
-`packages/site-shaders` holds twelve effects, written by us in WebGL
-(no GSAP, no three.js): `orb` (plasma orb), `blob` (soft metal blob),
-`glass` (chromatic glass sphere), `gallery` (curved 3D card gallery),
-`tunnel` (fold tunnel slider), `chroma` (gallery with chromatic blur
-at the edges) and `film` (film-thumbnail cards); and five card and
-light effects: `tilt` (3D tilt card), `beams` (light beams), `marquee`
-(3D marquee), `wobble` (wobble card) and `carousel` (cards carousel).
-The last five are our own versions of effects Aceternity UI shows; we
-copy nothing of it (LEDGER 4ni).
+`packages/site-shaders` holds effects written by us in WebGL (no
+GSAP, no three.js): `gallery` (curved 3D card gallery), `tunnel` (fold
+tunnel slider), `chroma` (gallery with chromatic blur at the edges),
+`film` (film-thumbnail cards), `tilt` (3D tilt card), `beams` (light
+beams), `marquee` (3D marquee), `wobble` (wobble card) and `carousel`
+(cards carousel). The card effects show the client's own pictures. The
+last five are our own versions of effects Aceternity UI shows; we copy
+nothing of it (LEDGER 4ni).
 
 ## How to use one
 
@@ -27,7 +26,7 @@ copy nothing of it (LEDGER 4ni).
 4. Export with `marketingExportEffect`: one snippet, no library, no
    request. It carries its still.
 5. Check the still, the reduced-motion stop, the low-power fallback
-   and the frame budget on a phone before the page goes to the client.
+   and the frame budget on an emulated phone before the page goes to the client.
 
 ## Rules built in
 

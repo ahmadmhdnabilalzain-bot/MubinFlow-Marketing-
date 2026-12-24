@@ -29,14 +29,15 @@ scene rung, a beacon and a launch record.
 ## Steps
 
 1. **Write the option model first**, as data: parts, options, price
-   in AED including VAT, exclusions ("ruby paint not with matte
+   in AED, VAT shown as the client's tax position requires, exclusions ("ruby
+   paint not with matte
    wheels"). One file feeds the page, the 3D scene, the price line and
    the structured data. Done when a spreadsheet of every valid
    configuration can be generated from it and the client signs it.
-2. 2. **Write the five-line budget** ([scroll and frame
+2. **Write the five-line budget** ([scroll and frame
    budgets](../../frameworks/scroll-and-frame-budgets.md)) and the tier row from
    [threads and budgets](threads-and-budgets.md), section 5. Done when it is in
-   the build file, with the phone to test on named.
+   the build file, with the phone profile to test named.
 3. **Map the URLs**: home, one page per product line (bike, car), a
    page per ready-made build, quote, contact, in both languages. A
    configuration is a state, not a URL; a ready-made build is a URL.
@@ -46,27 +47,28 @@ scene rung, a beacon and a launch record.
    the live price), then the scene. Show the client the form version
    first; it must already be sellable. Done when the client approves
    the form and the poster.
-5. 5. **Brief the model** with the limits: draw calls, triangles, textures in
+5. **Brief the model** with the limits: draw calls, triangles, textures in
    resident MB, largest texture ([threads](threads-and-budgets.md)); one
    material per option swap, not one model per colour. Done when the first test
    model passes the checker below.
-6. 6. **Build the page shell** with the load order from [loading
+6. **Build the page shell** with the load order from [loading
    order](loading-order.md): HTML, poster, one font file, tier module, scene on
    idle. Configurator route: the scene starts at `load`. Done when the throttled
    run shows the poster before any scene byte.
-7. 7. **Build controls as HTML** ([accessibility](accessibility-3d-motion.md),
+7. **Build controls as HTML** ([accessibility](accessibility-3d-motion.md),
    section 2): radio groups, rotate buttons, a status line for the price, canvas
    `role="img"` with the current state in its label. Done when the whole
    purchase path works by keyboard.
-8. 8. **Add the beacon** ([field measurement](field-measurement.md)) with a rung
+8. **Add the beacon** ([field measurement](field-measurement.md)) with a rung
    field and a tap-to-frame number. Done when a test visit writes one beacon.
 9. **Arabic**: right-to-left mirror of the layout, the Arabic subset
    font, text in the scene drawn after the face loads, option names in
    both languages from the same data. Done when the Arabic page passes
    every check the English page passes.
-10. **Run the checks** (gate below) on the real phone and on emulated
-    low tier; record each in the `qa-report`.
-11. 11. **Launch** behind the usual [staging and
+10. **Run the checks** (gate below) on the emulated phone and low tier
+    (no real-device tool exists; say it is emulated); record each in the
+    `qa-report`.
+11. **Launch** behind the usual [staging and
     rollback](../../frameworks/staging-and-rollback.md); keep the previous page
     one switch away for a week.
 12. **After two weeks**: read the beacon per rung at the 75th
@@ -80,13 +82,13 @@ All must hold; write the evidence beside each:
 - Poster rung: LCP 2.5 s or less at the 75th percentile in the field;
   layout shift 0.1 or less; every option, price and link in HTML.
 - Scene rung: INP 200 ms or less at the 75th percentile; median frame
-  time under 33 ms on the target phone; no `webglcontextlost` in a
-  ten-minute session; draw calls, triangles and texture MB inside the
-  tier row.
+  time under 33 ms on the emulated target phone, labelled so; no
+  `webglcontextlost` in a ten-minute session; draw calls, triangles
+  and texture MB inside the tier row.
 - The rich-site rules (read `scripts/rich-site-check.mjs`) hold on
   every template, and on the scene manifest for each tier.
 - Keyboard only completes a quote request; reduced motion shows no
-  easing; a real screen reader pass is done or marked "not run".
+  easing; the screen reader line reads "not run".
 - Raw HTML of each URL names the product, the price from, the city and
   the call to action; JSON-LD parses and matches the page.
 - Both languages pass the same list.
@@ -104,7 +106,8 @@ Invented figures throughout; replace with the client's.
 - URLs: `/bikes/`, `/cars/`, `/builds/desert-sand/`, `/quote/`, and
   `/ar/` equivalents.
 - Budget (mid tier): 100 draw calls, 150,000 triangles, 96 MB of
-  textures; the bike model arrives with 5 textures of 2048 square.
+  textures (starting points, not ceilings; write and measure the scene's
+  own); the bike model arrives with 5 textures of 2048 square.
   Checker on a manifest of those five as raw RGBA: 106.7 MB, over; as
   ASTC 4 by 4 (KTX2): 26.7 MB, passes. The model is sent back for
   compression, not cut.

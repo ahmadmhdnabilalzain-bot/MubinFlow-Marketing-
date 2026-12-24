@@ -66,4 +66,4 @@ State in the brief why the choice fits and why the nearest does not.
 ## Quality gate
 
 Identifiers listed; key and match rules written; merge log exists;
-consent unaffected by merges; sample of 100 read by a person.
+consent unaffected by merges; sample of 100 read by eye.

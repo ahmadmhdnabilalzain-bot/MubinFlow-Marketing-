@@ -42,7 +42,7 @@ and tracking that reaches the CRM.
 ## Quality gate
 
 - N and the cap are written before launch.
-- Creative exists in Arabic and English where the audience needs it.
+- Creative exists in every language the client chose (5bf).
 - Tracking tested with a real event.
 - Sector rules checked; nothing is promised.
 - The test cannot take budget from the best channel.

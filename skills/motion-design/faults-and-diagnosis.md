@@ -50,9 +50,9 @@ input it could touch. Thresholds are starting points. [judgment]
   Arabic, video-editing `rhythm-by-format.md`).
 - Change: extend the hold to the reading time; if the beat cannot
   grow, cut words; never speed the exit to buy time.
-- Opposite fault: a hold with `d` = 0 longer than 3 seconds in a piece
-  of fast format: add the planned small movement or cut the beat
-  ([restraint.md](restraint.md)).
+- Opposite fault: a hold with `d` = 0 past 15 frames at 30 fps: add
+  ambient movement or cut the beat
+  ([holds-and-ambient-motion.md](holds-and-ambient-motion.md)).
 
 ## Overshoot that clips the safe zone
 
@@ -138,7 +138,7 @@ the share of the frame changed. Looking at it is `viewer-or-check`.
 
 1. File data against the spec. 2. Difference series. 3. Luminance
 series. 4. Bursts at the flagged events. 5. Crops at 100 per cent.
-6. Person. Write each fault as: id, frames, input, measured, spec,
+6. Blind model viewer. Write each fault as: id, frames, input, measured, spec,
 cause, exact change ([feedback-notes.md](feedback-notes.md)).
 
 ## Failure modes of diagnosing

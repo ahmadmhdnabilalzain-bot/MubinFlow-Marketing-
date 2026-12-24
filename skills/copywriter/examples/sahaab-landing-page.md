@@ -16,7 +16,7 @@
 
 ## Brief
 - Job: landing page copy, with the WhatsApp reminder template its
-  confirmation promises.
+  confirmation promises; the client sends it from its own account.
 - Reader: a woman of 24 to 45 in Dubai comparing clinics, worried about
   safety and price.
 - Awareness stage: product; she searches the service with a place and a
@@ -93,7 +93,7 @@
 - Title and description: title tag "Laser Hair Removal in Jumeirah, Dubai
   | Sahaab Skin Clinic"; meta description "Laser hair removal in
   Jumeirah, planned by a doctor. Book a consultation to have your skin
-  assessed and the plan and price explained first."
+  assessed, with the plan and price explained before you decide." (153)
 - Variant: `sah_c0305`; control; single version.
 
 ### sah_c0305_doc_ar_v1
@@ -198,6 +198,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 | Doctor | fact | Not known: Open items | needs document | Dr Reem, director |
 | Licence | fact | Not known: Open items | needs document | Dr Reem, director |
 | 15 min | fact | Not known: Open items | needs document | Faisal, operations |
+| VAT | price | Not known: Open items | needs document | Faisal, operations |
 
 ### Claim checks
 - Doctor: none held; licence listing not yet seen; 2026-12-06; uncertain; ask
@@ -205,6 +206,8 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - Licence: none held; number not yet supplied; 2026-12-06; uncertain; ask for
   approval.
 - 15 min: none held; clinic timing not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- VAT in price: none held; price sheet not seen; 2026-12-06; uncertain; ask
   for approval.
 
 ## Policy and compliance
@@ -245,6 +248,6 @@ Every Arabic hook below goes through the Arabic gate (4me).
 |---|---|---|
 | `web-developer` | Set lang, direction and hreflang per page | - |
 | `seo-specialist` | Check title, description and headings | - |
-| `crm-email-specialist` | Submit the reminder template | - |
+| `crm-email-specialist` | Advise the client, who submits the template | - |
 | `graphic-designer` | Mirror the Arabic order; button text | - |
 | `creative-director` | Sign off or return | - |

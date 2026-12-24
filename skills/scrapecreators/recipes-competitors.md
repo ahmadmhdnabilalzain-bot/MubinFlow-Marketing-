@@ -12,7 +12,7 @@ Fits: a new client, "who are we up against".
 1. Profile for followers, following, bio, link, verification (1).
 2. First feed page: posts or reels with `trim=true` (1).
 3. Ad library check for the same page id, status ACTIVE, country AE
-   (ad-libraries.md) (1 direct, 9 on Adyntel).
+   (ad-libraries.md) (1 credit).
 4. Compute: followers; posts in the last 30 days; median likes,
    comments and plays of the last 9 to 12; ads active; formats seen.
 5. Output: a row per rival with each figure labelled (platform, day,
@@ -52,7 +52,7 @@ year compared with today's follower count flatters or punishes it.
 
 ## Recipe 4: creator and partnership map
 
-Who works with a rival.
+Who works with a rival. Study only: influencer work is not sold.
 
 1. Tagged posts (Instagram `user/tagged-posts` by numeric user id)
    and paid-partnership flags on the rival's feed. [S3]
@@ -72,7 +72,8 @@ Worked example, fictional: Rimal Roastery vs three Dubai roasters,
 last 28 days, Instagram. Posts: Rimal 11, A 20, B 8, C 14. Plays on
 reels (public): 61k, 180k, 22k, 95k. Share of public plays: Rimal
 17 per cent. Read: Rimal posts a decent amount and loses on reach per
-post (about 5.5k median against A's 9k); the cause is a hypothesis
+post (about 5.5k plays a post on average against A's 9k); the cause
+is a hypothesis
 (format mix, sounds) to test, not a finding.
 
 ## Recipe 6: ad creative watch (weekly)
@@ -104,15 +105,15 @@ post (about 5.5k median against A's 9k); the cause is a hypothesis
 
 ## Choosing
 
-- A first meeting with a new client: recipe 1 (about 3 credits a rival,
+- A new client's first report: recipe 1 (about 3 credits a rival,
   three rivals); do not open with the others.
 - A monthly report: recipe 2 for the same peer set and window each
   month, so changes are comparable; add recipe 6 weekly only for a
   client running paid campaigns.
 - "Why did their post work": recipe 3, written as hypotheses with the
   evidence beside them; never a cause.
-- A partnership plan: recipe 4, then the client's own release before
-  any contact; the agency does not contact creators on its own.
+- Who a rival partners with: recipe 4; any contact needs the
+  client's own release; the agency does not contact creators on its own.
 - "Are we winning": recipe 5's honest version, with the peer set and
   window named; refuse the word "share of voice" without them.
 - Not suited: private or deleted content, follower lists of

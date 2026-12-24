@@ -98,7 +98,7 @@ you report each G id. Every item binds.
 
 ### G32. Seamless page transitions
 - Do: intercept link clicks so the browser never hard-reloads: client
-  routing (Next.js App Router or an SPA router) with the View
+  routing (an SPA router in the Vite build) with the View
   Transitions API (`document.startViewTransition`, or cross-document
   `@view-transition`); the 3D canvas and any audio sit outside the
   routed content and persist. Move focus to the new `h1`, update the
@@ -117,8 +117,9 @@ you report each G id. Every item binds.
   condition, set by script when the custom cursor is live. Never on
   touch or under reduced motion; the native cursor stays on form
   fields and links.
-- Check: read the CSS (no `site_check` id): every `cursor: none` sits
-  inside the media condition; phone picture shows no custom cursor.
+- Check: `site_check` `cursor` (native pointer on touch and reduced
+  motion); read the CSS: every `cursor: none` sits inside the media
+  condition; phone picture shows no custom cursor.
 
 ### G34. Magnetic controls
 - Do: primary buttons and nav links pull toward the pointer inside a
@@ -130,7 +131,8 @@ you report each G id. Every item binds.
 ### G35. Audio: Web Audio, muted by default
 - Do: optional low-volume clicks or an ambient hum through the Web
   Audio API (not Howler). Muted at load; the audio context starts only
-  on the visitor's tap; a visible sound toggle in the header (button,
+  after the visitor presses a control that names sound (a plain first
+  press or scroll is not consent); a visible sound toggle in the header (button,
   `aria-pressed`, a label) that remembers its state; low master gain in
   one named constant; audio persists across page transitions (G32).
 - Check: read the code (no `site_check` id): first-load still shows the
@@ -140,13 +142,16 @@ you report each G id. Every item binds.
 
 ### G36. No preloader curtain
 - Do: shaders, fonts and textures never pop in unstyled, and no
-  preloader, counter or curtain holds the page (4sh item 117). The
-  headline text and the poster are in the first paint (T5); the scene
+  preloader, counter or curtain holds the page (4sh item 117); a short
+  opening that can be skipped and delays neither the headline nor the
+  main action is allowed.
+  The headline text and the poster are in the first paint (T5); the scene
   compiles (`renderer.compileAsync`) and `document.fonts.ready` resolves
   behind the poster, and the scene fades in over it when ready, within
-  the page budget (LCP within 1 s unthrottled).
-- Check: code: no full-screen loading layer; `site_check` timing: the
-  poster and headline paint first; a curtain or counter fails.
+  the page budget (LCP 2.5 s or less on a throttled phone; 1 s
+  unthrottled is the target for text and poster).
+- Check: code: no loading layer that makes the visitor wait; `site_check`
+  timing: the poster and headline paint first; a counter fails.
 
 ### G37. Visual pacing
 - Do: alternate dense, high-energy interactive 3D moments with quiet,
@@ -155,6 +160,8 @@ you report each G id. Every item binds.
   alternates; pictures agree.
 
 ### G38. The 60 fps GPU budget
+- Aim at 60 frames a second and never below 30; a scene under 30 on a
+  phone is made lighter until it holds.
 - Do: `renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))`
   (lower on a low-end phone); dispose geometries, materials, textures
   and render targets when the scene unmounts; pause the loop off screen.
@@ -201,7 +208,7 @@ Guide item: never-list id.
 - No generic SaaS templates: 3-column icon grid L1; centred headline
   with two buttons over a static image L2; alternating rows L3.
 - No default UI styling: default shadows S1; neon purple and blue
-  gradients S2; pure `#000` and `#fff` S7 (new).
+  gradients S2; pure `#fff` S7 (new).
 - No static motion: static scroll M1; lazy `transition: all` fades M7
   (new) and M2; animated layout properties M4.
 

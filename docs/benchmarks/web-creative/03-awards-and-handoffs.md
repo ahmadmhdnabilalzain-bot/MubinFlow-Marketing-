@@ -118,8 +118,8 @@ the arabic-editor and gulf-reader, with the attested-usage rule
 1. A creative-web framework file for the web-developer pack: when to
    use 3D at all (the four jobs of motion), and the lightest route
    first (CSS, then video, then three).
-2. The licence table of `01-stack-and-licences.md`, with GSAP as an
-   owner decision and the Motion, Lenis, three, R3F stack as default.
+2. The licence table of `01-stack-and-licences.md`, with GSAP and
+   smooth scroll not used and Motion, three, R3F as default.
 3. A 3D asset playbook: glb, Meshopt or Draco, KTX2, the budgets and
    the gltf-transform run, with a script-free checklist.
 4. A device and frame budget with tiering, DPR cap, on-demand render,
@@ -131,13 +131,13 @@ the arabic-editor and gulf-reader, with the attested-usage rule
 7. Canvas accessibility and SEO rules: content in HTML, labelled
    canvas, HTML controls, real URLs, scene as enhancement.
 8. Arabic-in-scene rules: texture or shaped geometry, never raw
-   text objects; person review; mirrored layouts.
+   text objects; Arabic gate and editor; mirrored layouts.
 9. The media request sheet and the per-type specs above, wired to
    the generation-specialist, film-editor, sound-designer, arabic
    and copy roles, with licence and fallback on every row.
 10. An awards note: what the judges weigh, no promised score, and
     the client owning the submission and its fee.
 
-Also for the lead: reconcile the GSAP verdict in
-`skills/motion-design/tool-motion-libraries.md` once the owner
-decides.
+Also for the lead: the owner's no to GSAP covers every site; the
+verdict for rendered pieces in `skills/motion-design/
+tool-motion-libraries.md` should be read against it.

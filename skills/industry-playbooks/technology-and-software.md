@@ -1,5 +1,9 @@
 # Technology and software
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-16. Covers B2B software, AI products and platforms
 sold to UAE businesses. No fixture client sits here; Tharwa Advisory
 is the buyer in the worked case, and the vendor is an invented,

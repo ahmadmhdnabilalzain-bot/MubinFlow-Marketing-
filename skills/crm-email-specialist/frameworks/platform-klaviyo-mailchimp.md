@@ -51,7 +51,7 @@ Rimal is the fixture case.
   every row has consented [S98]. For Rimal: import the 6,100 with
   consent and their source and date; do not import the 3,300 marketplace
   contacts as subscribed. Load them as never subscribed or keep them out
-  until the re-permission series
+  until they give consent at the checkout or a form; never mail to ask
   ([consent](../playbooks/consent-and-preferences.md)).
 - Do not put backdated consent timestamps in a file used to resubscribe
   people [S98].
@@ -205,9 +205,8 @@ mailbox domains cannot be authenticated [S104].
 The agent does not log into either platform. It produces a spec: each
 setting named with its value, why, the evidence to send back and the
 done-when. The client's operator builds it. The agent then reads the screenshots
-and exports against the spec. A tool the app gives it for sending is
-`message_send` (signed campaign, named customers, consent read per
-customer); it is not a platform builder.
+and exports against the spec. The agency sends no campaign for a
+client (email and WhatsApp campaigns are not sold, 4uf).
 
 ## Worked example: Rimal's first Klaviyo import
 

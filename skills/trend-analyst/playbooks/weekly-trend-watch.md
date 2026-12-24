@@ -8,7 +8,7 @@ manager signs it before Monday's planning. Output: `trend-watch`
 
 ## Inputs
 
-`research-dossier` (the five leaders, the audience, the language);
+`research-dossier` (its five city leaders, the audience, the language);
 `content-calendar` (open slots; the pillars); last week's
 `trend-watch`; the client's brand guidelines and strategy as the
 dossier cites them; the client's own account through `public_read`.
@@ -49,7 +49,7 @@ dossier cites them; the client's own account through `public_read`.
   window; the rest go to `watch` in the window section.
 - No thing passes: say so. "Nothing rising fits this client this
   week" is a finding. Never fill the page.
-- A row that needs a person's release: prepare it so release is one
+- A row that needs the client's release: prepare it so release is one
   action; never post.
 
 ## Quality gate

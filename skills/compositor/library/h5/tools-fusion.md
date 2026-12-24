@@ -15,7 +15,7 @@ rendering and no third-party plug-ins [S7228]; the free Resolve has
 no Magic Mask or film grain tool, which the Studio edition adds
 [S7227, whose text lists Studio extras]. LEDGER names Resolve free as
 a reserve route (4bv). Nothing was run: Fusion is not installed here.
-Needs the owner: the Studio licence if a Studio-only tool is wanted.
+Resolve Studio is not bought (settled 24 December).
 
 ## What is free
 
@@ -47,7 +47,7 @@ Needs the owner: the Studio licence if a Studio-only tool is wanted.
 - Fits a short clip with a screen replacement, a plane track, a
   simple key and a grade: Fusion free. Not Nuke.
 - Fits a team that already cuts in Resolve: Fusion saves a round trip.
-- Fits a long matte job with a model-made matte: Natron or a Nuke
-  artist; the matte comes from the model, not the app.
+- Fits a long matte job with a model-made matte: Natron; the matte
+  comes from the model, not the app.
 - Does not fit: a pipeline that needs a script run on a server.
 - Names of tools are a vendor's, not standards.

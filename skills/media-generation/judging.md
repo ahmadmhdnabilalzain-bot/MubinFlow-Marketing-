@@ -50,8 +50,8 @@ report that is unsure, or absent, holds the piece.
 Two are machine-checked even when the viewer is sure, unless the brand
 sheet the client confirmed covers the exact word: cultural
 correctness of dress and setting for a UAE audience, and whether an
-Arabic name is said correctly. Write the confirming person's role on
-the sheet.
+Arabic name is said correctly. Write on the sheet which check
+confirmed it.
 
 ## Step 1: hard gates (any failure: not accepted)
 
@@ -141,8 +141,8 @@ A sign the samples cannot show and no report confirms is
 ## Step 3: the verdict
 
 - Accept: all gates pass; checks pass or fail only in ways editing
-  can fix (trim, crop, level, cover a corner); every viewer or person
-  item is confirmed.
+  can fix (trim, crop, level, cover a corner); every viewer or reader
+  panel item is confirmed.
 - Retry (attempt 1 only): a gate or check fails, one cause in
   second-attempt.md, one change, and the piece's ceiling and header
   allow it. Write cause, change, why.
@@ -168,8 +168,8 @@ Check, input used, what it showed, verdict.
 4. Voice transcript reads "three hundred and fifty" for "three
    hundred and fifteen": ask for the viewer's report or the reader panel on
    what was said. If confirmed, the script already had words, so the
-   cause is the model: attempt 2 on Multilingual v2, script unchanged
-   (voice.md).
+   cause is the model's reading: attempt 2 on v4 with the figure
+   split or added to the pronunciation dictionary (voice.md).
 5. A music file with true peak over the limit: gate fail, however
    good it sounds; and a file only too quiet passes the gate and is
    levelled in the edit.

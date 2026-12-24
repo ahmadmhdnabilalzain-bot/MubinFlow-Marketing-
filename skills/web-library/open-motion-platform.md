@@ -19,7 +19,7 @@ Speed, Phone and Arabic lines are advice for our build.
   slide-in keyframes; direction is chosen by a transition type
 - Built with: View Transitions, plain CSS
 - Speed: no library; the browser takes the two snapshots
-- Phone: same code; keep durations under 300 ms
+- Phone: same code; keep durations under 300 ms [judgment]
 - Arabic: swap the slide direction under dir=rtl with a logical
   variable, not two keyframe sets
 - Use for: catalogues, listings, step flows
@@ -211,6 +211,8 @@ Speed, Phone and Arabic lines are advice for our build.
 - Use for: premium restaurant, retail and portfolio sites
 
 ### Smooth scroll that stands down (github.com/REALAVAT/ember-saffron)
+- Studied only: our builds keep native scroll and use no Lenis (4sh
+  item 103).
 - Source: https://github.com/REALAVAT/ember-saffron, no licence file,
   technique only
 - Sector: restaurant
@@ -224,7 +226,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: lerp 0.1; one shared instance, not one per component
 - Phone: leave native momentum scroll on touch
 - Arabic: horizontal sections must read the direction
-- Use for: any Lenis-based build
+- Use for: reference only; our builds keep native scroll
 
 ### Arabic font weight and size pairing (github.com/REALAVAT/ember-saffron)
 - Source: https://github.com/REALAVAT/ember-saffron, no licence file,
@@ -240,5 +242,5 @@ Speed, Phone and Arabic lines are advice for our build.
 - Built with: next/font, CSS variables, :lang(ar)
 - Speed: Arabic font preload off, so Latin visitors never fetch it
 - Phone: Arabic body a step larger than Latin at the same size
-- Arabic: this is the entry; test the pair in the proof gallery
+- Arabic: this is the entry; test the pair on the built page
 - Use for: bilingual brand sites

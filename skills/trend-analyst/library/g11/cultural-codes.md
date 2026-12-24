@@ -55,7 +55,7 @@ Score each test 0 or 1 and write the evidence line.
    serves this group, funds this craft)? Evidence: a fact, not a
    claim.
 2. Invited: would a member of the group, shown the piece cold, say
-   "that is ours" or "that is for us"? Test with three people.
+   "that is ours" or "that is for us"? Test with the model readers.
 3. Specific: does the piece name a place, person, dish or craft
    that exists? Mood words fail.
 4. Reversible: if the group objects, can the brand stop, apologise
@@ -74,8 +74,8 @@ Any fail on "Invited" overrides the score.
   Misfit: the brand's own long-held code.
 - Panel read by the gulf-reader: any Arabic line; this file does not
   replace it.
-- Why not "just ask the agency's Emirati colleague": one person is
-  not a panel and carries the burden of the whole.
+- Why not "just ask one Emirati": one person is not a panel and
+  carries the burden of the whole.
 
 ## Quality check
 

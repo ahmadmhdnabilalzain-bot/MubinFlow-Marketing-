@@ -34,7 +34,7 @@ Done when the motion designer could build a reveal without asking
 us a question, and the final frame matches the signed mark to the
 unit.
 
-## What is a separate quote
+## What is not in the order
 
 - The reveal animation: storyboard, timing, easing, sound.
 - A loop, a bumper, an end card.
@@ -47,7 +47,7 @@ unit.
 The Account Manager takes the request with: the signed mark, the
 list of motions asked, the lengths, the formats, the deadline, who is
 the motion designer. We write in the reply that this is not part of
-the order and is a new order.
+the order. No quote and no offer follows.
 
 ## Rules for the master
 
@@ -79,7 +79,7 @@ Rules read on 14 Dec 2026, to hand over with the master:
 ## Choosing
 
 - Still master only: fits most logo sales; a mark that never moves
-  needs nothing more. Why not add motion: it is a new order.
+  needs nothing more. Why not add motion: it is not in the order.
 - Motion-ready master (this file): fits a client who knows a reveal
   is coming. Near alternative, a finished reveal: it is the motion
   designer's work, not ours.
@@ -90,7 +90,7 @@ Rules read on 14 Dec 2026, to hand over with the master:
 
 Sakan Homes (invented): the master has 9 named parts of one repeated
 cut, the pivot of each marked, the three-line rules, and a clear-space
-drawing. The reveal film and a per-district version are new orders;
+drawing. The reveal film and a per-district version are outside it;
 the founder's wish is recorded and routed.
 
 ## Failure modes

@@ -6,6 +6,7 @@
 // .mjs). This is the free part: what the ask must hold, the words it
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
+import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
 import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
@@ -89,7 +90,10 @@ export function filmRefusal(film) {
   if (lines > 1) return ['a film carries one spoken line: the voice is '
     + 'made once and fitted to one shot'];
   const lang = film.speaker?.voice?.language;
-  const out = [...speakerFaults(film.speaker, spoken),
+  const sized = film.size === undefined
+    || FILM_SIZES.names.includes(film.size);
+  const out = [...(sized ? [] : ['size is 1080p or 720p only; nothing '
+    + 'was spent']), ...speakerFaults(film.speaker, spoken),
     ...camRefusal(film.craft),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
@@ -153,16 +157,17 @@ export function planShots(film) {
         : 'image-to-video' };
   });
   return { shots, total: shots.reduce((a, s) => a + s.seconds, 0),
-    guest: film.guest !== undefined, craft: craftOf(film) };
+    guest: film.guest !== undefined, craft: craftOf(film),
+    size: film.size ?? '720p' };
 }
 
 /** The film's cheapest honest price in USD millionths, from the table
- * `rate` (millionths a second at 480p) and the speech and picture
+ * `rates` (millionths a second at the size asked) and the speech and picture
  * prices; shown to the order's cap check, never charged by this. */
-export const RATE = 50_000;
+export const RATES = { '720p': 100_000, '1080p': 200_000 };
 /** ElevenLabs music, micros a minute (media-gen prices-eleven). */
 export const MUSIC_MICROS = 150_000;
-export function priceOf(plan, { rate = RATE, speech = 100,
+export function priceOf(plan, { rate = RATES[plan.size], speech = 100,
   picture = 57_000, chars = 0 } = {}) {
   const speaker = plan.shots.some((s) => s.spoken) ? picture : 0;
   return (plan.total + sourceSeconds(plan)) * rate + chars * speech
@@ -172,7 +177,8 @@ export function priceOf(plan, { rate = RATE, speech = 100,
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
 export function shotPrompt(shot, speakerLook) {
-  const tail = ' Vertical film, no text on screen.';
+  const tail = `${shot.said ? ` ${shot.said}` : ''} Vertical film, no `
+    + 'text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

@@ -16,9 +16,9 @@ lines, the file manifest.
 1. Start from the kit's `guide.html`; it already draws clear space,
    minimum sizes and variants with values. Done when the draft opens
    and its numbers equal the decision data.
-2. Write page 1: the mark and its idea in three sentences, with both
-   scripts. Done when the blind viewers of the machine stranger test place the
-   sector and the idea.
+2. Write page 1: the mark and its idea in three sentences, with each
+   script the name has (4pu). Done when the blind viewers of the machine
+   stranger test place the sector and the idea.
 3. Write page 2: the variants (primary, stacked, horizontal, icon
    only, Arabic only, one colour, reversed, black) with when to use
    each. Done when each variant has a use rule.
@@ -30,8 +30,8 @@ lines, the file manifest.
    colour the nearest Pantone reference, labelled "confirm on the
    swatch book" (colour and print framework). Done when no match is
    claimed.
-6. Write page 5: type for Latin and Arabic with the licence line for
-   each face, and the numerals choice recorded once.
+6. Write page 5: type for each language the brand uses (5bf) with the licence
+   line for each face, and the numerals choice recorded once.
 7. Write page 6: do and do not, each as a spec with a figure:
    stretching, recolouring, effects, busy grounds, cropping.
 8. Write page 7: the file index with names and hashes, and what each

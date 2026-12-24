@@ -21,7 +21,8 @@ framework.
    delivered, with a line saying what it permits. Done when each face
    in the mark has its text.
 3. Write the rights line: the client owns the mark when paid; fonts
-   are licensed as stated; no generated picture is in the mark; no
+   are licensed as stated; a symbol's picture model and written idea
+   are on record (5be); no
    claim of registrability or uniqueness. Done when the line is in the
    guidelines and the hand-over message.
 4. Add the editable masters note: the SVG, EPS and PDF masters open
@@ -63,7 +64,7 @@ making the physical stamp are not included.
 
 The files, each present once, are listed in the
 [file matrix](../frameworks/file-matrix.md); do not restate the list
-here. The one-page guide carries the colour codes (HEX, RGB, CMYK),
+here. The short guide carries the colour codes (HEX, RGB, CMYK),
 the nearest Pantone reference for each colour, labelled "confirm on
 the swatch book", and the fonts, from the short guidelines.
 
@@ -101,8 +102,8 @@ Half a day.
   folder: why not, a printer then opens a PNG for a sign.
 - Plain-language read-me first: fits a client with no designer. A
   technical manifest only: fits an agency that will rebuild the files.
-- A call to walk the folder: fits a client whose approver is not the
-  person who will use the files. Not needed where a designer receives.
+- A written walk through the folder: fits a client whose approver is
+  not the person who will use the files. We hold no calls.
 - Source files: SVG and PDF masters are the source; the decision data is
   internal. Say it before the client asks.
 

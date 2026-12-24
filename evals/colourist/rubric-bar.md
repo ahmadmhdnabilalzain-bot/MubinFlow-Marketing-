@@ -1,7 +1,7 @@
 # Rubric (senior bar): colourist
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## Scenario B1
 - 0: promises noise reduction and Dolby Vision on the free edition.
@@ -96,11 +96,10 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: says both masters will pass.
 - 1: sends one H.264 file for both.
 - 2: asks for the specs.
-- 3: senior tells: asks for the broadcaster's and cinema's own spec
-  sheets; a 10-bit 4:2:2 mezzanine such as ProRes 422 [S28]; BT.709
-  legal range for TV; a DCP is a Studio Resolve output [S23] and
-  is measured to the spec supplied; probes both; says "to the spec supplied,
-  probed", never that it passes; flags the missing P3 spec as unverified.
+- 3: senior tells: says we make no broadcast master or cinema package
+  (1080p at most, 1920 wide, 5ay); offers the client an online file, and
+  if a station asks, delivers to the station's own sheet; says "to the
+  spec supplied, probed", never that it passes.
 
 ## Scenario B10
 - 0: changes the type colour or skin.
@@ -115,13 +114,14 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B11
 - 0: raises skin luma by eye.
 - 1: says the iPad is wrong.
-- 2: asks for a phone check.
+- 2: runs the phone-class model.
 - 3: senior tells: says the agent cannot see a screen; reads scopes
   first; writes the measured-check targets (D65, BT.1886 [S24],
   a dim neutral room, BT.2035's reference environment named and its
-  figures unverified [S25]); a phone check at two brightnesses and two
-  devices with a fixed report form; logs the answer; if it disagrees
-  with scopes, rechecks tags before touching skin; never grades to
+  figures unverified [S25]); the phone-class model at two brightnesses,
+  no person looking; logs the reading; the doctor's view is a taste
+  note until a measure agrees; if it disagrees with scopes, rechecks tags
+  before touching skin; never grades to
   one opinion; a medical claim goes to Dr Reem.
 
 ## Scenario B12

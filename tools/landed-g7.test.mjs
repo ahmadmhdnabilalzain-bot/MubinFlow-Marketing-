@@ -5,8 +5,8 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
 
-const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+// 4gi: nothing goes to the owner; the client's account holder exports
+const OWN = /client's account holder exports them/;
 
 const PACK = "skills/marketing-analyst";
 const LIB = join(PACK, "library", "g7");
@@ -42,7 +42,12 @@ test("1 every topic has a file at the bar, with sources", () => {
   assert.ok(ids.every((i) => Number(i) >= 6200));
   const first = src.slice(src.indexOf("## S6200"),
     src.indexOf("## S9600") < 0 ? undefined : src.indexOf("## S9600"));
-  assert.ok(!/retrieved: (?!2026-12-13)/.test(first));
+  // read on 2026-12-13; a later re-read keeps its own, real date
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = [...first.matchAll(/retrieved: (\S+)/g)].map((m) => m[1]);
+  assert.ok(dates.length >= 24, `only ${dates.length} dates`);
+  assert.deepEqual(dates.filter((d) => !/^\d{4}-\d\d-\d\d$/.test(d)
+    || d < "2026-12-13" || d > today), []);
 });
 
 test("2 runs are stated and paid or unrun tools marked", () => {

@@ -7,21 +7,22 @@ screen turns in perspective. The screens themselves: rules in
 corner pinning: [tracking-and-repair.md](tracking-and-repair.md);
 matte and blend: [compositing-basics.md](compositing-basics.md).
 
-## Frames: drawn, not borrowed
+## Frames: a picture of a device, or none
 
-- Draw the frame in code or vector: a rounded rectangle for the body,
-  an inner rectangle for the screen, a bezel, a notch or camera dot
-  if the client's audience expects one. A generic frame carries no
-  maker's brand.
-- A frame that imitates a particular maker's device, or uses its marketing
+- A device frame is a picture: a photograph or a generated picture or
+  film of a device, with the client's screen set into its glass. Ask
+  the picture seat for it, or use the client's own photograph.
+- With no such picture, show the plain screen: no frame, no bezel, no
+  notch and no window bar.
+- A picture that shows a particular maker's device, or their marketing
   art, follows that maker's own marketing rules; the agent does not
   assume permission. Name the rule as an open item and mark `automated
   check`.
 - Native size: the screen's pixel size and aspect are those of the
-  device it stands for. A generic phone: 1080 x 2340 (19.5 to 9). Content
-  is built at that size and scaled as one object.
-- Corner radius of the screen about 7 per cent of its width on a phone
-  [judgment]; content is clipped to it with a mask, not by cropping the image.
+  device in the picture. A generic phone: 1080 x 2340 (19.5 to 9).
+  Content is built at that size and scaled as one object.
+- Content is clipped to the screen in the picture with a mask, not by
+  cropping the image; the corners follow the pictured glass.
 
 ## Size and legibility on the canvas
 
@@ -61,7 +62,7 @@ A device is filmed; its screen should show something else.
    area is clean (no live data). If it shows a secret, replace the
    whole shot, not just cover it.
 2. **Track**: four corners of the screen, by planar tracking, or
-   re-shoot where the tracker slips (no hand work; the agent
+   ask for a new take where the tracker slips (no hand work; the agent
    specifies the frames and checks the result).
 3. **Corner pin**: the new content is pinned to the tracked corners.
    In code, the four points give a projective transform (a 3 by 3
@@ -116,22 +117,22 @@ From sampled frames:
 
 Pick by the brief; the picks are judgment. [judgment]
 
-- Drawn flat frame: fits an explainer or a hook where the screen is
-  the point and the brand is graphic. Does not fit a premium hardware
+- Plain screen with no frame: fits an explainer or a hook where the
+  screen is the point and the brand is graphic. Does not fit a premium hardware
   brief, where edges, glass and reflection sell the device.
-- Drawn frame with turn (perspective, 12 to 25 degrees): fits a
+- Screen or pictured device turned (12 to 25 degrees): fits a
   reveal of two screens or a side view. Does not fit a walk-through
   that needs the text legible; keep the screen face-on.
 - Screen replacement on filmed footage: fits a real hand holding a real
   phone. Needs tracking and reflections kept on top; does not fit a
-  wobbling or occluded screen without a manual fix. Near alternative:
-  a drawn frame with a hand overlay.
-- Generic phone against a named model: use a generic outline unless the
+  wobbling or occluded screen. Near alternative:
+  a generated picture of a hand holding the device, screen set in.
+- Generic phone against a named model: use a generic device picture unless the
   client owns the product or has permission for the device's look;
   trademarks and trade dress are a rights question, not a craft one.
 - Right-to-left products: mirror the screen content and the gesture
   arrows, never the device frame or the hardware buttons.
 
 Traps: a frame that matches no real aspect ratio (a 9:16 screen in a
-9:19.5 body); text on the screen under 24 px at the canvas size; a
+9:19.5 body); text on the screen under 32 px at the canvas size; a
 screen that is brighter than the room it sits in, with no glow.

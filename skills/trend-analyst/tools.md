@@ -78,19 +78,21 @@ product's research lists what could not be confirmed.
   time, with trendline and regional popularity [S7]; the Commercial
   Music Library lists sounds [S8]. Neither has a read the product may
   use: say "not read" for the industry list and for sounds.
-- Nearest read: TikTok `get-trending-feed` with `region`, hashtag and
-  keyword search, and `song/videos` for a sound's use, through
-  [ScrapeCreators](../scrapecreators/SKILL.md) (`tiktok.md`,
-  `recipes-trends.md`). It is a feed, not the industry list: label it.
+- Nearest read: public pages first, with `web_read`, dated.
+  [ScrapeCreators](../scrapecreators/SKILL.md) is held (4ic): no call.
+  Once the hold lifts, its TikTok `get-trending-feed`, keyword search
+  and `song/videos` (`tiktok.md`, `recipes-trends.md`) give a feed, not
+  the industry list: label it.
 - Limits: whether the UAE is offered is [unverified].
 - Pitfall: a popular sound may not be in the business library [S8].
 
 ## Ad libraries
 
-- Use: for each rival, address, first seen, hook, offer, read through
-  [ScrapeCreators](../scrapecreators/SKILL.md) (`ad-libraries.md`):
-  the Meta Library by Page id, Google's Ads Transparency Center by
-  domain. Steps in [read the Ad Library](playbooks/read-ad-library.md).
+- Use: for each rival, address, first seen, hook, offer, read on the
+  public pages with `web_read`: the Meta Library by Page, Google's Ads
+  Transparency Center by domain. ScrapeCreators (`ad-libraries.md`) is
+  held (4ic) until the hold lifts. What a page does not show is "not
+  read". Steps in [read the Ad Library](playbooks/read-ad-library.md).
 - Branded content with a paid-partnership label is in the Library for
   content from 17 August 2023, searched by Page or Instagram profile
   [S34605].
@@ -100,13 +102,14 @@ product's research lists what could not be confirmed.
 
 ## Social search bars and platform analytics
 
-- Use: the client's terms go to TikTok `search/suggestions` and
-  YouTube typeahead through ScrapeCreators; Instagram `search/popular`
-  reads what ranks ([social search](frameworks/social-search.md)). The
-  account's own retention and watch time come from its exports in the
-  client's account, for the ride review.
-- Limits: no read of the apps' own search bars; suggestions and ranks
-  come from those routes, dated, with `notRead` kept.
+- Use: try the client's terms on public pages with `web_read` first
+  ([social search](frameworks/social-search.md)). ScrapeCreators is held
+  (4ic): its TikTok `search/suggestions`, YouTube typeahead and
+  Instagram `search/popular` wait for the hold to lift. The account's own
+  retention and watch time come from its exports in the client's account,
+  for the ride review.
+- Limits: no read of the apps' own search bars; what a public page does
+  not show is "not read", dated, with `notRead` kept.
 - Pitfall: a suggestion is not a measured volume.
 
 ## Internal documents
@@ -146,6 +149,7 @@ promise.
 
 - Official route available: use it; a licensed reseller second; "not
   read" third.
-- A feed through ScrapeCreators: label it a feed, never a measure.
+- A feed through ScrapeCreators, once its hold (4ic) lifts: label it a
+  feed, never a measure.
 - A page needing a log-in or a browser: record "not read" with the
   day.

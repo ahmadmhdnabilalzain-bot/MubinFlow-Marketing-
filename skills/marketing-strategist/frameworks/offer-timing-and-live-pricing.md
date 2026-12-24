@@ -41,7 +41,7 @@ winner from fewer than the sample the test plan named.
    The date must be real.
 3. Cancelling takes no more steps than joining. State renewal terms
    before payment ([S71], [S62]).
-4. Hand the flow to the CRM specialist as a brief, with a stop rule.
+4. Note the flow as the client's own task, with a stop rule.
 
 ## 4. Live or dynamic pricing
 

@@ -2614,10 +2614,28 @@ The owner's words are in
 - **4ns** (2026-12-17) Owner, on our sample digital card page: "extremely cheap
   design. are you checking the references i am sharing?", "i seriously feel like
   you dont actually check", and "visuals are far more important than text".
-- **4nt** (2026-12-17) Owner: "from now on never generate or build for me
-  anything that has visuals below any of the whole reference list that i shared.
-  its totally un acceptable. and the agents should also thinking like
-  beginners". Meaning: 1.
+- **4nt** (2026-12-17) Owner: "from now on never generate or build
+  for me anything that has visuals below any of the whole reference
+  list that i shared. its totally un acceptable. and the agents
+  should also thinking like beginners". Read as: the agents think
+  like beginners now, and must not. Meaning:
+  1. The floor is the whole reference list, not three sites: every
+     rival and reference site the owner has named (website design,
+     SEO, logo and business kit, social, HorizonX), grouped by the
+     kind of work. Every visual piece we make (page, concept, logo,
+     kit file, card page, post, story, ad, report, deck, guide,
+     email) is judged beside the references of its kind and must be
+     at or above every one of them (4mg rules: every point at least
+     the best reference; aesthetics, usability and originality above
+     it by the margin).
+  2. Nothing visual is shown to the owner or a client, or delivered,
+     without a passing verdict; this holds for the lead too.
+  3. Every agent that makes or reviews visual work thinks and checks
+     as the senior practitioner the references show: it names the
+     references it is measured against before it starts, compares
+     its draft to them before hand-off, and rejects its own
+     beginner-level work (plain lists, default type, stock layouts,
+     no imagery, weak hierarchy).
 - **4nu** (2026-12-17) Owner: "once you finish a category i need a confirmation
   that i has been studied fully from aspects including text, visuals, motion,
   icons, texture, templates, menus,,,etc and now its fully injected to the code
@@ -2704,22 +2722,25 @@ The owner's words are in
 - **4oq** (2026-12-18) Owner: "fix the business sector label. it will save
   tokens". Rule: every reference carries its sector, and agents and judges look
   references up by kind, sector and aspect instead of reading them all.
-- **4or** (2026-12-18) Owner: Gemini Flash "should watch all the videos and
-  mention a detailed description of them so that opus can read them", once for
-  the reference library when it is complete, and for every client video a
-  project involves; "frames for me dont make sense". Rule: motion is judged by
-  Opus from Gemini Flash's written description plus figures measured by code
-  (frame rate, duration, dropped frames);
+- **4or** (2026-12-18) Owner: Gemini Flash "should watch all the
+  videos and mention a detailed description of them so that opus can
+  read them", once for the reference library when it is complete, and
+  for every client video a project involves; "frames for me dont make
+  sense". Rule: motion is judged by Opus from Gemini Flash's written
+  description plus figures measured by code (frame rate, duration,
+  dropped frames); Gemini judges nothing. A narrow exception to 4na.
+  Unit w-motion-notes.
 - **4os** (2026-12-18) Owner: "you need to set a minimum length". Rule: a
   description has at least 300 words, plus 150 for every 10 seconds after the
   first 20; its timeline leaves no gap over 2 seconds; every fixed section is
   filled.
 - **4ot** (2026-12-18) Owner: the 4or and 4os rule "applies to anything we have
   in videos no matter what service it is".
-- **4ou** (2026-12-18) Owner: the description is "literally a full breakdown of
-  the video ... length with caption, hooks, transition details, effects, sfx,
-  vfx, literally everything". Rule: every note carries the full section list
-  (unit w-motion-notes);
+- **4ou** (2026-12-18) Owner: the description is "literally a full
+  breakdown of the video ... length with caption, hooks, transition
+  details, effects, sfx, vfx, literally everything". Rule: every note
+  carries the full section list (unit w-motion-notes); the word none only
+  where code confirms it; Arabic words are read by Claude, not Gemini.
 - **4ov** (2026-12-18) Owner, on the second test video (a product launch film,
   kept in the private repo as lab/owner-tests/videos/gpt-astra-intro.mp4): "gpt
   astra video is a very good reference for the quality". Rule: it joins the
@@ -2728,16 +2749,35 @@ The owner's words are in
 - **4ow** (2026-12-18) Owner, on a third film (a 28 s product film, kept in the
   private repo as lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is
   also good for test with google and as a reference".
-- **4ox** (2026-12-18) Owner: "since google is used for videos study, make sure
-  sonnet or opus are not wasting tokens by splitting into frames". Rule: no
-  Claude call receives frames cut from a video;
-- **4oy** (2026-12-18) Owner, on what the Gemini note hands to Opus or Sonnet:
-  first six parts (format and style anchor, colour and lighting, time-coded
-  choreography, camera and lens, typography and assets, synced sound), then
-  "actually this way better even", a seven-part sheet that replaces them: (1)
-  visual anchors: opening frame, end frame, style and texture; Rule: every
-  motion note is written as this sheet, on top of the 4ou sections; figures
-  (aspect, duration, cuts, loudness) stay measured by code;
+- **4ox** (2026-12-18) Owner: "since google is used for videos study,
+  make sure sonnet or opus are not wasting tokens by splitting into
+  frames". Rule: no Claude call receives frames cut from a video;
+  Claude reads the Gemini note and the code-measured figures only.
+  One narrow exception, from 4na: a cropped still of each on-screen
+  Arabic caption, so Claude, not Gemini, reads the Arabic words.
+  Every frame path (claude-ask filmFrames, floor-run, viewer-av,
+  ig-study, beat-gate) is removed or routed to notes, and a test
+  fails if any Claude input carries video frames. Unit w-motion-notes.
+- **4oy** (2026-12-18) Owner, on what the Gemini note hands to Opus
+  or Sonnet: first six parts (format and style anchor, colour and
+  lighting, time-coded choreography, camera and lens, typography and
+  assets, synced sound), then "actually this way better even", a
+  seven-part sheet that replaces them: (1) visual anchors: opening
+  frame, end frame, style and texture; (2) canvas and delivery: aspect
+  ratio, safe zones (critical action in the centre 70%), duration and
+  tempo; (3) locked art direction: background, surface and one accent
+  colour as hex, material and lighting physics, environment; (4)
+  second-by-second choreography: hook 0-2 s, core action, settle and
+  lock-up in the last 2 s, with motion physics verbs; (5) virtual
+  camera: rig and move kept apart from object motion, lens and depth;
+  (6) typography: exact on-screen words in quotes, entry and exit,
+  words baked in versus overlay space left; (7) audio: impact cues
+  with timestamps, music bed tempo (BPM) and instruments. Rule: every
+  motion note is written as this sheet, on top of the 4ou sections;
+  figures (aspect, duration, cuts, loudness) stay measured by code;
+  Arabic words stay with Claude (4na). The same sheet is the brief
+  our video makers hand to a video model, so judge and makers share
+  it (4ol). Unit w-motion-notes (notes); maker brief: w-video-brief.
 - **4oz** (2026-12-18) Owner: the 4oy sheet is "for motion graphics. and these
   could also be used for other types", giving a universal pre-production sheet
   for live-action, UGC and cinematic video: archetype; continuity anchors (start
@@ -2854,14 +2894,19 @@ The owner's words are in
   receives the same order context, built by one function: the signed client
   brief with its deliverables, the onboarding website study and the business
   read.
-- **4py** (2026-12-18) Owner: "in regular case scenario, the conversation itself
-  would carry on all that. Everything should be registered ... there might be a
-  client who want to upgrade and as well adjust some stuff in his website, add
-  products, remove previous products, whatever ... your role is basically to
-  make sure that this is programmable and going in the right direction for any
-  future inquiries." Rule: (a) everything a client says about an order is
-  registered in that order (intake, transcript, reintake), never only in the
-  ledger or the lead's chat;
+- **4py** (2026-12-18) Owner: "in regular case scenario, the
+  conversation itself would carry on all that. Everything should be
+  registered ... there might be a client who want to upgrade and as
+  well adjust some stuff in his website, add products, remove previous
+  products, whatever ... your role is basically to make sure that this
+  is programmable and going in the right direction for any future
+  inquiries." Rule: (a) everything a client says about an order is
+  registered in that order (intake, transcript, reintake), never only
+  in the ledger or the lead's chat; (b) an upgrade order records a
+  change list against the current site, each product, page and
+  service marked keep, change, remove or add, with names; concepts
+  and builds are checked against it; (c) the onboarding transcript
+  is part of the shared order context (4px).
 - **4pz** (2026-12-18) Owner: "there's no need to run another client now because
   we want to finish this one ... all the way up to I see the new website ... it
   seems like we would find a lot of issues along the way, so there's no point of
@@ -3096,13 +3141,17 @@ The owner's words are in
   Rule: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- **4rw** (2026-12-20) Owner, the services of the module: "website / logo
-  including (business cards, email signatures, stamps) / social media content
-  creation / SEO, GEO AND RELATED SERVICES / social media scheduling and
-  campaigns management. for UGC, photography and videography, we will need to
-  start a campaign to collect talents and influencers first then we can launch
-  it". Rule: five services launch together (4ri): website; logo with business
-  cards, email signatures and stamps; social media content creation;
+- **4rw** (2026-12-20) Owner, the services of the module: "website /
+  logo including (business cards, email signatures, stamps) / social
+  media content creation / SEO, GEO AND RELATED SERVICES / social media
+  scheduling and campaigns management. for UGC, photography and
+  videography, we will need to start a campaign to collect talents and
+  influencers first then we can launch it". Rule: five services launch
+  together (4ri): website; logo with business cards, email signatures
+  and stamps; social media content creation; SEO, GEO and related
+  services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later,
+  after a talent and influencer recruiting campaign.
 - **4rx** (2026-12-20) Owner: "for the zip file it includes the full delivery
   along with the guide for all possible domains in terms of the set up guide".
   Rule: the delivery zip holds the full delivery and a set-up guide that covers
@@ -3115,8 +3164,8 @@ The owner's words are in
   Rule: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment.
-  Rule: silence on social posts approves after 48 hours. Revision rounds are
-  two (4qr).
+  Rule: silence on social posts approves after 48 hours. One free round of
+  changes on each piece (5ba).
 - **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how to host".
   Rule: we never sell, register or resell domains, and never host (4qt); our
   help with going live is guidance only: the zip guides (4rx) and answers in the
@@ -3283,7 +3332,7 @@ The owner's words are in
   professionally about every product. for content written, the agents should
   upgrade." Lead's reading: the site gets a Products section listing the seven
   tailored products (all but Marketing), each with its own detailed,
-  professionally written page reached from it;
+  professionally written page reached from it.
 - **4tf** (2026-12-20) Owner, on whether Insurance Brokers is live: "its live of
   course. this repo has it
   https://github.com/ahmadmhdnabilalzain-bot/MubinFlow".
@@ -3358,19 +3407,36 @@ The owner's words are in
   audit it fully for conflicts and upgrades. and once its done, you will give me
   a confirmation that is perfect". Rule: the pool (4tt, 4tu) is the one home for
   knowledge.
-- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont want this
-  way. split the pool as per our services breakdown". Rule: the pool's top level
-  is the services of 4rw: website; logo and identity (business cards, email
-  signatures, stamps); social media content creation;
+- **4tw** (2026-12-20) Owner, on the lead's 13-section map: "no i dont
+  want this way. split the pool as per our services breakdown". Rule:
+  the pool's top level is the services of 4rw: website; logo and
+  identity (business cards, email signatures, stamps); social media
+  content creation; SEO, GEO and related; social media scheduling and
+  campaign management; and UGC, photography and videography (later
+  launch, held). Each service section holds everything for that
+  service in the same segments: rules and bans, craft, taste, studies
+  and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's
+  entry points to the shared segments it uses (links, never copies).
 - **4tx** (2026-12-20) Owner, on the shared section of 4tw: "and if the same
   thing applies on multiples services then you duplicate it". Rule: no shared
   section.
-- **4ty** (2026-12-20) Owner, the workflow before any generation: "1- prior any
-  generation, the agent will go the related part of pool 2- generate on sonnet
-  3- review by opus 4- apply adjustment 5- final version generated. this applies
-  to every type of generation wether it was media or text or whatever". Rule:
-  every generation, of any kind, runs one loop in code: (1) the seat opens its
-  service's pool segments (4tt-4tx) and the call carries them;
+- **4ty** (2026-12-20) Owner, the workflow before any generation: "1-
+  prior any generation, the agent will go the related part of pool 2-
+  generate on sonnet 3- review by opus 4- apply adjustment 5- final
+  version generated. this applies to every type of generation wether
+  it was media or text or whatever". Rule: every generation, of any
+  kind, runs one loop in code: (1) the seat opens its service's pool
+  segments (4tt-4tx) and the call carries them; (2) Sonnet writes the
+  draft, or for media the full plan and prompt the media model renders
+  from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet
+  applies every adjustment; (5) the final version is made from the
+  adjusted draft or plan. No step can be skipped; a generation that
+  did not pass all five is refused and not delivered. Media models
+  stay as approved per kind (Nano Banana 3 for pictures, 4sg); the
+  pre-make gate (4tp) runs before any spend; the 4tr pause and the
+  4ts judging hold stay until the owner lifts them.
 - **4tz** (2026-12-20) Owner: "so every agent has to refer to the pool prior
   doing any action". Rule: not only generation (4ty) but every agent action (a
   chat reply, a read-back, a triage, an approval, a plan, a report, a message to
@@ -4976,3 +5042,95 @@ The owner's words are in
   the shape follows the platform, and where a maker's page or an earlier
   decision of his differs the guide's last part says which holds
   (`docs/briefs/attachments/owner-film-guide.md`).
+- **5ay** (2026-12-23) Owner, asked 4K or the current size: "yea no 4k.
+  1080p and 720p". Rule: films are made and delivered in 1080p and 720p
+  only; no 4K request, enlargement or export until he says so (4vz
+  stands, without its month).
+- **5az** (2026-12-23) Owner: "seems like we have to audit the pool.
+  clearly there are many issues"; "the problem is i have been sharing alot
+  for the past 2 weeks. i cant remember everything"; "so lets start with
+  conflicts first". Rule: the whole pool is audited, conflicts first, topic
+  by topic across all packs; every question has one answer with its
+  authority on file; everything he said or shared is traced to where it
+  stands and he is given that list, never asked to recall it.
+- **5ba** (2026-12-24) Owner, asked how many free rounds of changes a
+  client gets on each social post, one or two: "1". Rule: each social
+  piece carries one free round of changes; a website or a logo keeps two
+  (4qr). Silence still approves a social piece after 48 hours (4ry).
+- **5bb** (2026-12-24) Owner, on three website rules his 53 sites would
+  fail: "black is not a rule. relax for 3d but eventually he need to pick
+  one of the 3 options. live 3d, film or 3d made in advance. doesnt have to
+  be exact but cant be slow so we optimize as much as possible". Rule: pure
+  black is free to use, in any piece, and no check fails for it (replaces
+  the black part of 4jg and 4sh-44); a brand website carries one of three:
+  live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is
+  slow: each is optimised as far as it goes and stays inside the loading
+  limits (changes 4nj).
+- **5bc** (2026-12-24) Owner: "when i say no to something then it should be
+  enforced so no agent can use it". Rule: every no of his is a block in
+  code, not only a line of text: the request, the tool or the piece is
+  refused before anything is made, sent or shown. All his noes stand in one
+  list, each with its block and a real attempt that was refused; a no
+  without both fails the checks. A no he takes back leaves the list and its
+  block together (5bb).
+- **5bd** (2026-12-24) Owner: "when its a text like a logo for example i dont
+  mind doing it by code but it has to be extremely done well with advanced
+  code language. but objects or anything else is a no". Rule: code may make
+  lettering only (a logo made of letters, a monogram, a headline, moving or
+  3D type), and only at top craft: a name merely typed in a font fails.
+  Objects and every other picture are never drawn by code, a logo's symbol
+  included. His own 4sf keeps the small one-colour icons of a menu; bars and
+  lines of real figures are data, not pictures. Sharpens 5ad and 5bc.
+- **5be** (2026-12-24) Owner, asked how a logo symbol is made if not by code
+  (generate it and turn it into a clean file, or letter logos only):
+  "generate the symbol". Rule: a logo symbol is designed by one of our
+  picture models, from a written idea for this brand, one colour first and
+  without letters; it is then turned into a clean vector master, checked
+  against the picture, and set with the lettering code makes (5bd). This
+  replaces "no image model touches a logo" and "no trace is ever a master"
+  in our guides and tools.
+- **5bf** (2026-12-24) Owner, asked whether paid ads should carry an Arabic
+  line because UAE law asks for Arabic in adverts to consumers: "language is
+  always a question asked to the client. whatever he decides will apply".
+  Rule: every order of every service asks the client which language or
+  languages (and which dialect, where he wants one) before work starts; his
+  answer rules every piece, page, ad and message of that order, and nothing
+  of ours assumes, adds or drops a language. For ads the question also tells
+  him what the law says. Replaces the defaults of 4rs and 4yz.
+- **5bg** (2026-12-24) Owner, told that the first reading of the pool was not
+  finished and had been sampled only: "so you didnt audit the pool basically"
+  and "i want a full audit line by line for the pool". Rule: every file of
+  the pool (its own list, `org/knowledge-pool.json`: guides, studies,
+  standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file. Until then he is told what
+  share is read, never that the pool is audited.
+- **5bh** (2026-12-24) Owner, before sleeping: "Finish the full audit of the
+  pool, remove conflicts by picking the higher standards specially in
+  visuals. Then start injecting the study of websites we did, double check
+  conflicts again for websites after adding them. Confirm agents are having
+  full access and utilizing the pool perfectly, then start upgrading my
+  website \"mubinflow.ae\"". Rule: this is the order of work, each step
+  finished before the next is called done. Where two lines of the pool
+  clash and no word of his settles it, the higher standard holds, in
+  visuals above all; his own decisions stand, and no no of his is loosened
+  by it (5bc).
+- **5bi** (2026-12-24) Owner: "i am adding one more product to it. I have
+  attached a reference so the agents know everything about the product."
+  Rule: mubinflow.ae shows three live products: MubinFlow - Insurance
+  Brokers, MubinFlow - Marketing and MubinFlow - Projects (one live record
+  of a building project, for developers, consultants and main contractors
+  in the UAE). The agents read
+  `docs/briefs/site-v3-client/projects.md`, our own words from his ten-page
+  specification; the PDF is not committed, its example names and figures
+  are never shown as real, and no compliance claim is made. Its action is
+  "Book a walkthrough" (4xk, 4yb). Amends 4ya for this order: three
+  products, still nothing marked as coming.
+- **5bj** (2026-12-24) Owner: "I am granting you approval to generate
+  pictures with nano banana 3 for my website". Rule: pictures for
+  mubinflow.ae (order mubinflow-ae-site) may be paid for and made with Nano
+  Banana 3 without asking again, each call logged. It covers pictures for
+  this site only: no film, no other picture model, no other order. The site
+  still goes live only after his yes, its opening shown to him first (5ad).

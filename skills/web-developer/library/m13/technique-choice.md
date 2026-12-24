@@ -6,8 +6,9 @@ Use when: a brief says "something moving", "a 3D feel" or "like that
 award site" and you must pick the cheapest technique that does the job.
 Whether the effect is justified at all:
 `../../frameworks/open-motion-stack.md`. Default tools are open
-(Motion; LEDGER 4dx, 4sh); GSAP only under the client's licence.
-A brand or sales site starts at the top rung: LEDGER 4in,
+(Motion; LEDGER 4dx, 4sh). GSAP is never used on a site we build;
+studying a reference that uses it is fine.
+A brand or sales site has depth (live 3D, film or 3D made in advance):
 `../../frameworks/premium-brand-sites.md`.
 
 Map: the ladder from "The ladder"; per-brief picks from "Choosing";
@@ -15,10 +16,11 @@ traps from "Traps".
 
 ## The ladder
 
-- Rule: a brand or agency site that must sell a premium service starts
-  at the TOP (rungs 7 and 8, with 3 for scroll, and a designed
-  fallback). A client asking for 3D or "advanced" gets it; never
-  downgrade on taste. Content-heavy, form-heavy or very-low-budget
+- Rule: a brand or agency site that must sell a premium service takes
+  one of live 3D (rungs 7 and 8), film or 3D made in advance (rung 4),
+  picked for the idea and recorded (5bb), with 3 for scroll and a
+  designed fallback. A client asking for 3D or "advanced" gets it;
+  never downgrade on taste. Content-heavy, form-heavy or very-low-budget
   work starts at the first rung that meets the brief and climbs only
   for a reason you can write down. Never ask the owner which. [judgment]
   1. Still image or photograph, art-directed:
@@ -42,9 +44,9 @@ traps from "Traps".
 ## Choosing
 
 - "Make the hero feel premium": for a brand or sales site, a live
-  three.js or R3F scene, lazy, over a designed poster, with scroll
-  choreography. A video or still plus CSS reveal is the fallback
-  rung, or the pick only for the restrained cases above.
+  three.js or R3F scene, a film, or a sequence made from real models,
+  picked for the idea, lazy, over a designed poster. A still plus CSS
+  reveal is only the fallback or the pick for restrained cases above.
 - "Show the product from all sides": model-viewer. Not R3F unless the
   page around it is also 3D.
 - "Let people build their own": R3F configurator
@@ -61,7 +63,7 @@ traps from "Traps".
   the look at rung 2 to 7, or use the export only if the owner accepts
   its licence; Spline's runtime package showed no licence field
   (`../w1/3d-engine-choice.md`). Unicorn Studio was not read here; read
-  its licence and plan on the day, paid tiers need the managing-director agent.
+  its licence and plan on the day, paid tiers need the owner.
   [judgment]
 - "Particles and glow": a short video first; shaders only if it must
   react to the pointer.

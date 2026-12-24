@@ -74,16 +74,15 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 
 ### AM03. Scope change and request routing
 
-- Mastery: prices added work, nets credits, holds the line on rounds,
-  and keeps the client's goodwill.
-- Proof task: take the tharwa request-routing record and run one that adds a
-  platform after sign-off, and one that cuts a piece.
-- Measured by: engine proposal-change tests; the request-routing template.
-- Pass line: added work is netted against the credit to the fil; a
-  change under the floor is refused; every change has a signed order.
+- Mastery: routes added work to a new order the client places and pays
+  first, holds the line on rounds, and keeps the client's goodwill.
+- Proof task: take the tharwa request-routing record and answer one request
+  that adds a platform after sign-off, and one that cuts a piece.
+- Measured by: engine proposal tests; the request-routing template.
+- Pass line: added work becomes a new order, paid first; there is no change
+  order and no price set or adjusted by hand; fact corrections are free.
 - State: partly built
-- Backed by: packages/engine/src/marketing/proposal-change.ts,
-  packages/engine/tests/marketing/proposal.test.ts,
+- Backed by: packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
   skills/account-manager/templates/request-routing.md
 - Taught in: the order of steps in `scope-change.md`; trades in
@@ -91,7 +90,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   `request-routing-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
   `marketingChangeOrderPrice` is called by no service or agent tool,
-  only by tests, so a client change cannot reach it yet.
+  only by tests. The settled answer has no change order, so
+  `proposal-change.ts` does not match it.
 
 ### AM04. Feedback rounds and translation
 
@@ -112,10 +112,11 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 
 ### AM05. Client updates and reports
 
-- Mastery: a weekly update and a monthly report a client reads in two
-  minutes: result, cause, next step, and one ask.
-- Proof task: write the sahaab update and a monthly report from the
-  figures; run the report checklist.
+- Mastery: a written report a client reads in two minutes: result, cause,
+  next step, one ask. Content: once per period, 48 hours after it ends; ads:
+  monthly, with the live dashboard. A weekly read stays internal.
+- Proof task: write the sahaab period report from the figures; run the
+  report checklist.
 - Measured by: client-report-review checklist; figures tests for the
   numbers shown.
 - Pass line: every number ties to a source; no claim of cause without
@@ -172,12 +173,12 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 ### AM08. Stakeholders and negotiation
 
 - Mastery: maps who decides, who blocks and who signs, and negotiates
-  scope and price without losing the account.
+  scope without losing the account.
 - Proof task: map the stakeholders of the daleel plan and write the
-  negotiation note for a 20 percent price cut ask.
+  note answering a 20 percent price cut ask.
 - Measured by: a second reader; evals rubric.
 - Pass line: reader finds the decider and the blocker named; the note
-  trades scope for price and holds the floor; rubric level 3.
+  changes no price, offers only a smaller order; rubric level 3.
 - State: partly built
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md,
   skills/account-manager/frameworks/negotiation-scope.md,

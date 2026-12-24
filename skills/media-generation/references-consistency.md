@@ -73,8 +73,8 @@ to reuse; an image cannot be added to it later.
 2. A real person or voice: only with consent on file
    (`video-production/permits-and-consent.md`).
 3. A character who is not a real person: make one reference set,
-   have it accepted (by the viewer's report if sure, otherwise a
-   person), and attach it to every later piece. Do not describe the
+   have it accepted (by the viewer's report if sure, otherwise the
+   reader panel), and attach it to every later piece. Do not describe the
    character afresh each time. The agent cannot accept it alone.
 4. Reference by position or label, consistently: bind each subject
    to an asset with a label and use the same label every time; bind
@@ -119,11 +119,12 @@ All of these are craft thresholds [judgment]:
   only where the host's list gives one. A seed narrows variation;
   never promise an identical
   result.
-- Keep the same model between pieces of one series: a different
-  model changes the face. [judgment]
+- Keep the same model between pieces of one series where you can: a
+  different model changes the face. Two models in one film are allowed
+  with an identity check on the frames. [judgment]
 - Series look: one style sentence, reused word for word. [judgment]
-- A trained character of a real person's images is that person's
-  likeness: consent first; never train one without it.
+- A reference set made from a real person's images is that person's
+  likeness: consent first; never make one without it.
 
 ## Continuity between shots: clothing, proportions, places, props
 
@@ -141,8 +142,9 @@ craft practice [judgment].
    environment, the character set (headshot plus full body),
    and a still of the props in place. Reuse the same files in every
    shot of the sequence.
-3. Shots that share a scene start from one accepted still or from the
-   last frame of the previous shot, so positions carry over; a last
+3. Shots that share a scene start from one accepted still; only a
+   planned continuous join starts from the last frame of the previous
+   shot, so positions carry over; a last
    frame that becomes the next start frame is a still and not a new
    generation.
 4. Write each shot's `start_state` and `end_state` on the sheet and
@@ -172,8 +174,8 @@ apply to the shot; the sequence is not retried as a whole.
 - One piece, one subject: a plain reference set of one to three clean
   views beats a large set; add images only for a fault the frames show.
 - A character across a series: the same model, seed where it exists,
-  reference set and style sentence; a trained character only with the
-  person's consent on file.
+  reference set and style sentence; a real person only with their
+  consent on file.
 - A place or prop that must repeat: a real photograph composited, not
   a reference; references hold a look, not an exact object.
 - Choose the reference route by what the model accepts: Muse Video 2.0

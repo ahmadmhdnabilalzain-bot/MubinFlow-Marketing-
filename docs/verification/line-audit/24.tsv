@@ -1,0 +1,117 @@
+skills/cro-specialist/library/j8/prioritisation-models.md	85	835e73e77a22	-	0	choose a scoring model and rank the test backlog by it
+skills/cro-specialist/library/j8/programme-management.md	77	8888586beaa6	-	0	run many tests: traffic lanes, cadence, holdouts and the log
+skills/cro-specialist/library/j8/programme-review-sidra-logistics.md	42	b7ac1f46fd0a	-	0	shows a quarterly programme review for a logistics client, figures checked
+skills/cro-specialist/library/j8/programme-review.md	54	7f59decdd380	-	0	write the periodic review of tests run, wins and next steps
+skills/cro-specialist/library/j8/saas-activation.md	63	0ebfa09b01f6	b8c99883b75f	3	find where new software sign-ups stall before first value
+skills/cro-specialist/library/j8/sample-ratio-diagnosis.md	80	20434e6e307c	-	0	test the split with chi-square and void results that fail
+skills/cro-specialist/library/j8/sequential-testing.md	79	8537a3da5299	-	0	pick a stopping method when the client will look early
+skills/cro-specialist/library/j8/statistics-readout.md	58	0f4347482537	40824e493865	1	state the interval, guardrails and decision when reading a result
+skills/cro-specialist/library/j8/stats-readout-souq-fresh.md	40	20917d595f14	4070595c8ead	3	shows a worked grocery read-out ending in a decision
+skills/cro-specialist/library/m14/choosing-research-method.md	98	4d31957c337b	-	0	match the question to a research method the agency can run
+skills/cro-specialist/library/m14/consent-and-test-branches.md	93	fe722a11fb51	3544cb45adc2	2	size a test for consent loss and gate tags on opt-in
+skills/cro-specialist/library/m14/example-hadaf-training-prototype.md	38	34bfdc800bc4	-	0	shows a blind prototype round for a training enquiry path
+skills/cro-specialist/library/m14/example-zahra-beauty-consent-test.md	39	06e73a577aa2	-	0	shows sizing a beauty store test after consent loss
+skills/cro-specialist/library/m14/index.md	45	c3ac8e572bfc	-	0	route a research or prototype task to the right file
+skills/cro-specialist/library/m14/playbook-prototype-round.md	63	987ac5331222	5fc371208bf2	2	plan, pilot, run and report one round on a prototype
+skills/cro-specialist/library/m14/prototype-tests.md	63	64073f7287a2	c16331334788	3	set tasks and pass marks for a clickable prototype test
+skills/cro-specialist/library/m14/test-platform-reference.md	243	2a3215362da8	b46c55d75342	3	set snippet, consent and statistics options on named test platforms
+skills/cro-specialist/library/m14/uae-benchmarks-refresh.md	68	c5060cc18caf	ae61588f2e90	1	quote only sourced UAE figures and say which are missing
+skills/cro-specialist/playbooks/ai-referred-visitors.md	101	4e4b31a02248	-	0	find visitors sent by AI assistants and judge their pages
+skills/cro-specialist/playbooks/arabic-reader-review.md	136	504024ab20fe	e5eaeaf4cc01	1	send Arabic pages through the gate without asking any person
+skills/cro-specialist/playbooks/assess-from-outside.md	139	602457c85ddb	e4f0ded91a15	1	judge a new client's site from public pages alone
+skills/cro-specialist/playbooks/b2b-software-demo-funnel.md	125	247dc1008196	175d3bf5c7e7	9	map and improve a business software demo request path
+skills/cro-specialist/playbooks/clarity-settings.md	141	c820619cb7f8	c7d9e9754f47	2	set up Clarity masking, consent call and recording review
+skills/cro-specialist/playbooks/cro-audit.md	121	46fca08bc544	462570a152f0	3	produce the ranked audit of a page or funnel
+skills/cro-specialist/playbooks/cro-tool-build.md	75	41294bbffabb	a01ce8218794	3	specify a calculator or checker page that earns enquiries
+skills/cro-specialist/playbooks/experiment-plan.md	259	b0d90caae27f	e8700aa1d75f	3	write a test plan with sample, stop rule and guardrails
+skills/cro-specialist/playbooks/forms-and-lead-flows.md	169	85909c83269b	1c9c5a6d1dc7	4	cut and order form fields and the contact hand-off
+skills/cro-specialist/playbooks/funnel-analysis.md	160	96739f989dd1	891014d7d6c7	1	count each step and name the biggest leak by segment
+skills/cro-specialist/playbooks/heuristic-evaluation.md	157	9082b07e0567	-	0	walk pages against ten heuristics and rate each problem
+skills/cro-specialist/playbooks/hypotheses-and-backlog.md	186	caca00840c15	682801ecd206	4	turn findings into valued hypotheses, one live test per page
+skills/cro-specialist/playbooks/landing-page-spec.md	104	dc521ec299ee	d0f8d100cdfe	3	write build requirements a developer can follow without asking
+skills/cro-specialist/playbooks/low-traffic-pages.md	166	cc09ebebb1ed	91845f875b2c	2	choose fixes and measures when a test cannot reach numbers
+skills/cro-specialist/playbooks/rollout-and-learning.md	72	af687a542f3d	0f54d858a738	2	ramp a winner, hold some back and log what was learned
+skills/cro-specialist/playbooks/site-audit-fix-list.md	53	2f6a892cf9fd	-	0	turn the site tool's findings into an owned fix list
+skills/cro-specialist/playbooks/small-scale-personalisation.md	101	aee5f061d34a	-	0	decide whether a segment version is worth its sample cost
+skills/cro-specialist/playbooks/store-conversion.md	111	67907644f16d	3621b00ff26a	1	improve product, basket and checkout steps of an online shop
+skills/cro-specialist/playbooks/test-platform-statistics.md	164	f30449c3887b	5d956752d0ca	3	configure each testing engine's thresholds, or refuse to test
+skills/cro-specialist/playbooks/usability-tests-and-interviews.md	192	06b8a79a7309	00b04bb8a2ed	4	run task-visitor runs and write up what failed
+skills/cro-specialist/playbooks/user-research.md	133	05c2eca1677d	28241240bbf4	3	gather questions from data, recordings and the client's own surveys
+skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	d91f99fafb10	c9d4405c327a	1	write page structure and component states as text for builders
+skills/cro-specialist/sources.md	3105	4d9c44e3b6e1	-	0	look up the page behind every source tag in this pack
+skills/cro-specialist/templates/assessment-conversion.md	89	9df9481fb35b	-	0	fill the outside-look conversion assessment for a new client
+skills/cro-specialist/templates/cro-audit.md	88	2bdeca3d5738	69f4a5f94bc4	1	fill every field of the conversion audit artifact
+skills/cro-specialist/templates/experiment-plan.md	116	0b0a26cbf7d7	c4286937e26b	1	fill the test plan artifact before anything launches
+skills/cro-specialist/templates/landing-page-spec.md	131	40cbaead5bb1	c6aa4fd4805b	3	fill the landing page requirements artifact for the builder
+skills/cro-specialist/tools.md	204	75dfbf369dbe	31fa86835a47	6	pick analytics, recording and testing tools and keep their limits
+skills/cro-specialist/uae.md	234	b1113ef67b12	2b91e77b9ca9	5	keep conversion work to UAE buyers, law, channels and calendar
+skills/design-foundations/SKILL.md	170	0b74003c982f	5672fad0fb98	1	load shared type, space and phone rules, then pick a file
+skills/design-foundations/experience/architecture-and-flows.md	115	ab70a2e5fea0	4c9d53912057	2	plan a sitemap or booking flow and cut its friction
+skills/design-foundations/experience/feedback-and-trust.md	95	0ed7461a1e61	d38967468a88	2	choose feedback per event and put real proof near actions
+skills/design-foundations/experience/heuristics.md	109	3e7d4664bb16	460adc567a38	3	score top tasks against ten heuristics and explain fixes
+skills/design-foundations/experience/senior-page-review.md	95	54a07d332978	-	0	run nine pass-or-fail passes before handing a page over
+skills/design-foundations/fonts/catalogue-arabic-display-serif.md	136	813d2b37b946	e1d74e9e7f67	1	pick an Arabic headline or Naskh face from measured families
+skills/design-foundations/fonts/catalogue-arabic-sans.md	140	3ca6b0cae951	85755df0d13e	2	pick an Arabic body or interface sans from measured families
+skills/design-foundations/fonts/catalogue-latin-sans.md	213	f396c5e04c39	febf2d28332f	3	pick a Latin sans by sector fit and known weakness
+skills/design-foundations/fonts/catalogue-latin-serif-display.md	246	89ca14ee50b3	0caa9640d4f1	1	pick a Latin serif, display, script or mono face
+skills/design-foundations/fonts/choose-by-register.md	94	f06b180ed2ee	-	0	set weight and size by sector within the ruled faces
+skills/design-foundations/fonts/google-fonts-read.md	67	c2c6ba2cf5ab	1475b1dfee9f	3	say when licences were checked and which names are reserved
+skills/design-foundations/fonts/licences-in-practice.md	147	d2f09d54541a	0ec0d2bd6a80	2	answer whether a font may be used and record the licence
+skills/design-foundations/fonts/pairings-tested.md	197	a4dd417fd0dd	26c42e086d79	2	apply a tested Arabic and Latin pair with its size adjustment
+skills/design-foundations/fonts/phone-sizes-arabic.md	70	135305be6f53	-	0	set Arabic body size and leading for each family on phones
+skills/design-foundations/fonts/phone-sizes-latin.md	102	012e85b32b07	b05045e49a7e	1	set Latin body size for each family on a phone
+skills/design-foundations/interface/buttons-and-forms.md	146	56f7f001e945	2cb5a785fa4a	2	size and state every button, field and choice control
+skills/design-foundations/interface/colour-roles-dark-focus.md	105	efb2d52d0f71	c8628349f14b	1	name colours by role, build dark mode and keep focus visible
+skills/design-foundations/interface/icons-shadows-radii-borders.md	109	38f236d8a680	6e1c7fbc4a76	1	keep icon, radius, shadow and border sizes consistent
+skills/design-foundations/interface/modals-and-states.md	100	97441eb21da6	81e54b061445	1	decide when to interrupt and write empty, loading, error states
+skills/design-foundations/interface/navigation-cards-tables.md	144	dc7b3a42b36c	244073207494	3	build headers, menus, cards, lists and tables that stay usable
+skills/design-foundations/interface/uae-design-system.md	158	2c930906b4b9	-	0	apply the federal design system only for government-bound clients
+skills/design-foundations/phone/desktop-to-phone.md	87	ce41b2e1628a	92d1ff456833	1	rebuild a desktop layout for a phone around its main job
+skills/design-foundations/phone/forms-and-keyboards.md	123	57226d2071e6	fae1899d55ca	2	choose phone fields, keyboards and error messages that finish
+skills/design-foundations/phone/safe-areas-and-viewport.md	111	1df375421b1c	7ea0a359f37b	1	stop bars and heroes being hidden by notches or keyboards
+skills/design-foundations/phone/thumb-zones-and-targets.md	116	cb732323df84	7d891f704e46	1	place and size touch targets for one-handed use
+skills/design-foundations/sources.md	1265	9a353f8d9a49	-	0	look up the page behind each design tag
+skills/design-foundations/space/breakpoints-and-containers.md	111	2d8dfca4a559	c4e18935f8b3	1	set breakpoints where the layout breaks and query containers
+skills/design-foundations/space/density-alignment-optical.md	102	9825935c9d0c	-	0	pick row density and centre labels by measured ink
+skills/design-foundations/space/grids-and-widths.md	112	6a74103df566	1ffd4ab755fb	1	choose columns, content width and card grids
+skills/design-foundations/space/rtl-mirroring.md	99	bcb4bf1ad668	210e432b45a5	1	decide what flips in Arabic and build it once
+skills/design-foundations/space/spacing-scale.md	130	c564669d77ba	6bd3bf6fdf9c	2	space everything from one scale and check off-scale values
+skills/design-foundations/space/widths-and-dimensions.md	93	5f3b84cebdeb	-	0	look up test widths, component widths and image sizes
+skills/design-foundations/type/arabic-latin-pairing.md	105	fa9118c5f31f	17967881adfb	2	pair Arabic with Latin and size them to match
+skills/design-foundations/type/hierarchy-and-numerals.md	142	a84a99a4615e	964bef35933b	3	build reading order and pick one digit set and dirham form
+skills/design-foundations/type/measure-leading-tracking.md	107	c61344f86512	3515d57a931f	1	set line length, line height and letter spacing by script
+skills/design-foundations/type/type-scales.md	137	c8b6a53e09be	b3581b517553	1	choose the sizes a page may use and how they scale
+skills/design-foundations/type/variable-fonts-and-loading.md	117	6e25bd2096dd	b56d7c2817fc	2	choose font files and load them without layout shift
+skills/document-shapes/SKILL.md	43	74097e0a528b	-	0	open the matching shape file before submitting any artifact body
+skills/ecommerce/SKILL.md	98	dd72e1099c81	-	0	route an online store question to its file and act within limits
+skills/ecommerce/amazon-ads.md	131	6d7ba10f5aff	35017ff9a383	2	choose Amazon ad products and read attribution for a seller
+skills/ecommerce/checkout.md	135	73e7428989b0	61164d70feb4	2	design and audit checkout states and find the losing step
+skills/ecommerce/customer-service.md	142	b177a53b6929	3c0d36d3ec4e	3	set service targets and WhatsApp costs for a client's staff
+skills/ecommerce/delivery-returns.md	121	f7316aaa57ba	-	0	set delivery promises, carriers and a returns policy
+skills/ecommerce/marketplace-advertising.md	118	30c0fb2b7d28	-	0	plan marketplace campaigns from each product's break-even cost
+skills/ecommerce/marketplace-listings.md	128	a31105da8daf	c5c5c1ec4210	2	cost and write a marketplace listing before it goes live
+skills/ecommerce/noon-ads.md	133	aa2ce4e9773f	-	0	bid, budget and read noon ads with its own rules
+skills/ecommerce/payments.md	129	f1f109462457	40a0c18bcff4	1	choose payment methods by net margin, not conversion
+skills/ecommerce/pricing-promotions.md	117	3df1f6fb5419	6ccb22429d6c	1	work out the volume a discount must add to pay
+skills/ecommerce/product-feeds.md	130	262a18612534	-	0	fix feed attributes and disapprovals before shopping ads run
+skills/ecommerce/product-page.md	127	2f532c1efa6d	2600f98e51dd	1	audit a product page so buyers can decide at once
+skills/ecommerce/quick-commerce-retail-media.md	113	a401f43ef919	a076507fa984	3	buy unpriced retail networks only with measurement written down
+skills/ecommerce/referral-and-affiliate.md	178	76bd7255b013	a4cff0fe3218	2	size a referral or affiliate reward from first-order margin
+skills/ecommerce/retail-media-measurement.md	144	9fe2eecfbac7	-	0	pick which return to trust and test that ads add sales
+skills/ecommerce/retention.md	110	dc722044d2ab	6e6ecf8f1738	1	set repeat-purchase and churn targets for a client's own flows
+skills/ecommerce/reviews-ugc.md	113	e2c9f23b79c6	-	4	collect and answer reviews honestly within marketplace rules
+skills/ecommerce/seasonal-playbooks.md	137	1caa05864fd4	d053a8b9aef4	2	back-plan Ramadan, Eid and sale season work by date
+skills/ecommerce/sources.md	776	1b5f1ed62a45	-	0	look up the page behind each commerce tag
+skills/ecommerce/store-platforms.md	117	fde93afe4de5	-	0	choose Shopify or WooCommerce on total cost and fit
+skills/ecommerce/store-structure.md	133	717c7bf500e8	08de426b602c	2	structure menus, search, filters and home page
+skills/ecommerce/uae-landscape.md	101	0ba4849e7b3d	-	0	pick own store, marketplace, quick commerce or social routes
+skills/ecommerce/unit-economics.md	98	5af5dde6a1c4	-	0	compute contribution, break-even and acquisition cost per order
+skills/elevenlabs/SKILL.md	123	818fe9caee1d	-	0	route an audio job to its file and gate paid calls
+skills/elevenlabs/adapter-and-gaps.md	147	35e4163655d2	d8cec6bdccbf	1	know what the product's audio adapter does and refuses
+skills/elevenlabs/arabic-and-gulf.md	140	85c1b2c84eac	b50115774374	1	write Arabic scripts, pick a voice and check delivery
+skills/elevenlabs/audio-isolation-and-effects.md	124	fe2c363a03c7	fd0fb9ac7b76	1	clean a recording, change a voice or add room sound
+skills/elevenlabs/dialogue.md	100	2c4f3c6f1a54	-	0	write and call two-voice audio within its limits
+skills/elevenlabs/dubbing.md	123	b4668a740b95	581c991bec34	1	scope and price a dub before any language run
+skills/elevenlabs/errors-and-recovery.md	96	58a6e2449ddb	1f26439e1b7f	1	handle each audio API error without paying twice
+skills/elevenlabs/judging-output.md	111	65772f8420ee	261565540f55	2	measure and read back each clip before passing it
+skills/elevenlabs/models-and-limits.md	101	63407e9fe1f0	-	0	name the model, its limits and price before calling

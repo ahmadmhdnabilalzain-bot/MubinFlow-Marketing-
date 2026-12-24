@@ -1,8 +1,7 @@
 # Playbook: WhatsApp marketing
 
-**Not offered for now (LEDGER 4ho).** The agency sells no WhatsApp
-marketing; Meta's fees are the client's own. Kept for reference only; do
-not plan or quote a WhatsApp send until the owner says otherwise.
+**Advice only: not a service we sell.** (4uf) No campaign or bulk send
+is planned, quoted or sent for anyone.
 
 Verified: 2026-12-10; limits, pacing, pausing, throughput,
 interactive limits and the API sunset re-read 2026-12-14 [S17900] to
@@ -81,8 +80,8 @@ status, `budget-allocation` (message spend and pacing).
    WhatsApp promotions: they cover messages on social apps, so screen
    against the Do Not Call register and schedule promotional sends
    between 09:00 and 18:00 UAE time as the agency's working rule; a
-   wider window is not confirmed, so the shorter one is the safe
-   default [judgment]; see its electronic marketing
+   wider window applies only once the client confirms it in writing
+   [judgment]; see its electronic marketing
    file ([compliance](../../compliance/SKILL.md)).
 10. Pass the [pre-send checklist](../checklists/pre-send.md). The client
    releases (release level, LEDGER 4a) every one-off broadcast, and any

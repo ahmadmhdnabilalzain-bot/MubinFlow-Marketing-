@@ -15,8 +15,8 @@ Verified: 2026-12-13. Method files:
 **Trigger**: a client wants a launch microsite, a brand story or a
 world-style scroll site; or a reference like the award sites is named.
 **Inputs**: the object or place, the one-sentence idea, a Blender
-model or a shoot, copy in both languages, the single action (pre-order,
-enquiry), the date, the budget.
+model or the client's photographs or footage, copy in both languages, the
+single action (pre-order, enquiry), the date, the budget.
 **Output**: the site in the `landing-page-build`, the staged ledger,
 the fallback set, the QA report.
 
@@ -45,11 +45,12 @@ the fallback set, the QA report.
 
 - Idea sentence reads with the 3D off.
 - Stage 0 500 KB or less; stage 1 5 MB or less on desktop, 3 MB on a
-  phone; no PNG textures; model 1.5 MB or less. [judgment]
+  phone; no PNG textures; model near 1.5 MB (a starting point; the
+  scene's written budget decides, measured). [judgment]
 - LCP (the poster) 2.5 s or less and the scene's first-frame mark
   reported, on the phone profile [S1]; layout shift 0.1 or less.
-- No gate unless sound or a large download needs it; if there is one it
-  has a skip link and a timeout.
+- No gate or wait holds the content; an opening can be skipped and delays
+  neither the headline nor the action.
 - Reduced motion shows the end state; the action works with script off.
 - The page in Arabic is equal, composition mirrored, no text in the
   canvas; server HTML holds the words.
@@ -64,7 +65,8 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
 - Kind: one object. Screens: 6 (bottle, material, scent notes, craft,
   edition, pre-order). One glb of 1.2 MB (glass, brass, a smoked-glass
   cap) with one 1024 KTX2 set; a 90 KB poster per width.
-- Stack: Astro shell, React Three Fiber on the first screen only, Motion
+- Stack: static HTML shell built with
+  Vite, React Three Fiber on the first screen only, Motion
   for type, CSS scroll timelines for reveals (the camera is not
   scroll-driven).
 - Staging: stage 0 about 350 KB; the scene loads on idle; screens 3 to 6
@@ -93,9 +95,8 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
   is on weak phones or in-app browsers, or the object has no options.
   Near alternative: live scene, which only pays when the visitor
   controls something.
-- **Smooth-scroll library on** only when the camera is scroll-driven;
-  off when it is not. It adds weight and can disturb anchor links and
-  keyboard scrolling. [judgment]
+- **No smooth-scroll library**: native scroll is read, never taken over;
+  a scroll-driven camera damps its own number.
 - Decide by what the visitor does: watch means video, look around
   means scene, choose means configurator (its own playbook). [judgment]
 

@@ -144,7 +144,7 @@ export function marketingLlmsTxt(s: MarketingSite,
   "## Tools (inputs are in the manifest and llms-full)",
   ...MARKETING_TOOL_DOCS.map(line), "", "## Install into a project",
   `- [Registry](${at(s, "/r/registry.json")}): \`npx shadcn@latest add `
-    + `${at(s, "/r/effect-orb.json")}\` (any name from the catalogue)`,
+    + `${at(s, "/r/effect-beams.json")}\` (any name from the catalogue)`,
   `- [Registry page](${at(s, "/r")}): every effect and its command`,
   `- [Open source](${at(s, "/open-source")}): the registry, the plugin `
     + "and a twelve-point checklist for briefing an agent", "",

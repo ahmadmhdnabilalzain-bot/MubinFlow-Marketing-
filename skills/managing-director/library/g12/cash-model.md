@@ -32,8 +32,9 @@ Opening cash (bank balances only, not credit). Then, per week:
    payment, until someone leaves.
 3. Fixed costs: rent, software seats, licence fees, insurance
    instalments, loan repayments, each on its real debit date.
-4. Media and pass-through: platform charges that the agency pays
-   before the client repays (see [banking](banking-and-credit.md)).
+4. Media and pass-through: none today (the client pays the platform);
+   otherwise platform charges paid before the client repays (see
+   [banking](banking-and-credit.md)).
 5. Tax: VAT payable on the filing and payment date, and corporate tax
    nine months after the period end [S6701]. See
    [UAE agency tax](uae-agency-tax.md).
@@ -69,9 +70,9 @@ breach. It was run on the worked case in
 ## What to do on a breach
 
 In order: pull receipts forward (invoice now, chase the largest
-overdue, offer a small early-pay term only if the margin allows); delay
+overdue, never a discount); delay
 discretionary spend; move a supplier date by agreement; draw on
-credit (see [banking](banking-and-credit.md)); last, defer a hire.
+credit (see [banking](banking-and-credit.md)); last, defer a planned cost.
 Never delay wages: staged action by the labour ministry starts soon
 after the due date [S6702].
 

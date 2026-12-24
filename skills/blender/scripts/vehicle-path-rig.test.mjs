@@ -24,6 +24,11 @@ test('every argument is declared with its default', () => {
   assert.match(src, /"--shutter", type=float, default=0\.5/);
 });
 
+test('30 frames a second by default; 24 only by choice', () => {
+  assert.match(src, /"--fps", type=int, default=30/);
+  assert.match(src, /--fps N \(30; 24 for cinematic\)/);
+});
+
 test('the method is present: path, driven wheels, linear distance', () => {
   for (const k of ['FOLLOW_PATH', 'use_fixed_location', 'driver_add',
     '-dist /', 'LINEAR', 'motion_blur_shutter', 'motion_blur_position',

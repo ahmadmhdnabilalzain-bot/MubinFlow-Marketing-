@@ -118,7 +118,8 @@ April would seem to start with a fall.
 
 ## Setup in the first week
 
-1. Verify a domain property (DNS) so all protocols and subdomains are
+1. Verify a domain property (the client or their administrator adds
+   the DNS record we supply) so all protocols and subdomains are
    included; add URL-prefix properties for `/ar/` and `/en/` folders
    to read languages separately.
 2. Link Search Console to analytics.

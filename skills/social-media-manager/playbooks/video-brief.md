@@ -70,26 +70,23 @@ location, client approver for claims.
    frame offset; list a missing cover as an issue (vertical cutdowns,
    "Reel cover"). Reels conform: probe first;
    re-mux (`-c copy`) only when the rate is already 23 to 60 and
-   constant and the container is wrong; repeat or drop frames
-   (re-encode) when the rate is variable or outside 23 to 60.
-   Frame rate: keep the source's native rate through every cut-down
-   and export. Change it only where the platform needs it: Instagram
-   reels list 30 fps minimum on the help page, TikTok accepts 23 to
-   60 fps. [S38004][S84]
+   constant and the container is wrong; re-encode to a
+  constant rate when it varies. Under 23, make true in-between frames or
+  refuse the take.
+   Frame rate: a cinematic film runs at 24, all other motion at 30 to
+   60 (5ai); keep the source's rate through every cut-down and export.
+   Instagram and TikTok accept 23 to 60 fps. [S38004][S84]
 9. Run the [brief review checklist](../checklists/video-brief-review.md);
    send to the Creative Director. Done when sign-off is logged.
 
 ## Decision points
 
-- Creator or in-house talent: in-house costs time and shows
-  authenticity for a clinic or technician; a creator buys reach and
-  needs permit and disclosure work
-  ([creator playbook](creator-collaboration.md)).
+- Who is on screen: a generated person, or the client's own staff in
+  clips they film. Creators and shoots are not sold yet (4so).
 - A trend format: only when the message survives the format; if the
   brand has to bend, skip it.
 - Medical content: the client's doctor approves the script before the
-  shoot,
-  not after.
+  film is made, not after.
 
 ## Quality gate
 
@@ -109,10 +106,8 @@ One to two hours per brief.
 
 ## Platform facts to put in the spec (read 2026-12-14)
 
-- The length that reaches non-followers on Instagram is up to 3
-  minutes; third-party sources report longer upload ceilings that
-  differ (15 to 20 minutes), so the brief states 3 minutes as the
-  reach length and checks the upload limit in the app on the day.
+- Instagram Reels of 3 minutes or less reach non-followers; the API
+  takes 3 s to 15 min. These are platform limits, not our length.
 - Realistic AI picture, voice or footage in the brief means a label on
   YouTube and TikTok [S15006][S15007]; say so in the brief and log it.
 - Do not plan a trial reel for a verdict; it shows a test audience
@@ -139,5 +134,5 @@ before the shoot, not after the first cut.
 - A talking head with a claim: a script check by the approver before
   the shoot. Not after the cut.
 - A product demo: show the use in frame one. Not a teaser.
-- A length question: shorter than 60 seconds unless the story needs
-  more. Not padding to reach 3 minutes.
+- A length question: 30 to 45 seconds, up to 60 where it needs it; with
+  none named, aim at 45 (4wi). Not padding to reach 3 minutes.

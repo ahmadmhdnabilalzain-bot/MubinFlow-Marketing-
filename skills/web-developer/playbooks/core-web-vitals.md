@@ -19,8 +19,9 @@ when a page's conversion is the reason.
 
 LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
 percentile of real visits, mobile and desktop separately. [S1][S2] That
-is Google's floor. Our bar is LCP within 1 s unthrottled and pages under
-2 MB (judge floor). [judgment] Search
+is Google's floor and our throttled pass line; our target is LCP within
+1 s unthrottled. No whole-page weight ceiling: plain booking and buying
+pages without 3D keep the landing and store budgets. [judgment] Search
 Console's report uses real-user data and lets you start a 28-day
 validation after a fix. [S145]
 
@@ -100,7 +101,7 @@ sub-parts by share and act on the largest:
 Invented case: origin LCP 3.0 s = first byte 1.2, load delay 0.2, load
 time 1.0, render delay 0.6. First byte is 40%: first fix is edge caching
 of the HTML with a Dubai location, measured by first byte under 0.6 s
-from a UAE phone. Second: ask for page-level data for the three
+in field data from UAE visitors. Second: ask for page-level data for the three
 templates. Third in rank: load time, an image-size pass.
 
 ## LCP

@@ -97,6 +97,9 @@ every client's agents until the month turns [S14]. Project it:
 
 ## Send steps: idempotency and delivery checks
 
+We send no email or WhatsApp campaigns: this is for order service mail and
+for advice on a client's own sends.
+
 A timeout on a send is unknown, not failed: the provider may have accepted
 it. Never retry a send on a timeout alone [S90][S91].
 
@@ -121,7 +124,8 @@ send, and report both to the account manager.
 
 - Caps per run, per agent per day and per client per month, enforced
   before the call, not only alerted.
-- Alerts at 70 per cent go to a named on-call phone, not a shared
+- Alerts at 70 per cent go to a named on-call agent by app alert and
+  email, not a shared
   mailbox (see [watch rules](../playbooks/watch-rules.md)).
 - The 100 per cent stop is a kill switch: the run stops by itself.
 - Retry only transient, idempotent steps; backoff with jitter; stop
@@ -183,7 +187,9 @@ The client's switch sets the level; the default is level 1.
 
 - **Level 0:** agents draft only; nothing leaves the agency.
 - **Level 1:** agents prepare; the client's authorised user makes every
-  release (the review button is the release level, LEDGER 4a).
+  release (the review button is the release level, LEDGER 4a). Social
+  content is also released by 48 hours of silence after the preview
+  email, never for a regulated client.
   Standing releases are allowed for flows the client signed.
 - **Level 2:** agents act alone inside standing releases with
   limits (budget, rates, templates, a maintenance mandate). Needs a

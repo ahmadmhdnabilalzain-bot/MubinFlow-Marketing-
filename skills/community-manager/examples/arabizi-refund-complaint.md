@@ -20,9 +20,8 @@ abgha fulousi raja3 3ajil wallah"
    "نعتذر عن ذلك. نتحقق من الأمر وسيتواصل معكم عمر بشكل خاص قبل الساعة
    ١٦:٠٠. يمكنكم أيضاً الاتصال على <number>."
    No refund promised, no cause named, spelling not copied back.
-4. The full reply waits for the Arabic Editor's next duty start; both
-   times are logged. The client's authorised user releases any refund
-   wording.
+4. The Arabic Editor reads the full reply at any hour; it waits only for
+   the client's release of any refund wording; both times are logged.
 5. The client asks: "Who reads the Arabic?" Answer: "The Arabic Editor
    agent and the automated check read it. No person does, and we do not
    claim one." No reader is invited, and no named person becomes a gate.

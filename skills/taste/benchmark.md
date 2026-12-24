@@ -33,6 +33,9 @@ charging habit. Target: the "fifteen minutes, one karak" route.
 
 ## Rules
 
+- A website order also studies the biggest companies worldwide in
+  the same kind of service as rivals; weak sites are dropped, and
+  none is copied or named.
 - Use public work only; name patterns, not brands, in client files.
 - Do not copy a competitor's idea; the benchmark is a floor to beat.
 - A benchmark older than 90 days is re-done. [judgment]
@@ -62,7 +65,8 @@ the "common look, tone and sound" in step 3 for any Gulf social brief.
 - Arabic type shows in 13 per cent of pieces; a brand that sets true,
   signed Arabic type is already above most of the set.
 - Never copy a named person, a hit song or a licensed clip; invent an
-  AI character, make an original bed, keep a rights log.
+  AI character, keep a rights log, and use an original music bed (a
+  generated one only once the plan that covers client use is held).
 - Counts are keyword counts on viewer records, not an audit. [judgment]
 
 ## Why this step is ours

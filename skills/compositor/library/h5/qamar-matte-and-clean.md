@@ -28,7 +28,7 @@ customer must come out of the cafe plate.
 2. Edge: edge extend of 2 px, despill is not needed (no screen), light
    wrap from the warm wall at sigma 8 px and strength 0.25, eroded
    mask.
-3. Clean plate: the shoot gave 4 s without the customer; locked camera,
+3. Clean plate: the client's footage had 4 s with no customer; locked,
    so the patch is placed with no track. Grain matched.
 4. The sign: small, flat, on a wall; classical inpaint after a 4 px
    dilate (a 6 by 6 spot gave a mean error of 3 of 255 in the test).

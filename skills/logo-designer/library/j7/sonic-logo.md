@@ -1,5 +1,7 @@
 # Framework: the sonic logo
 
+Advice only: not a service we sell. No agent offers it.
+
 Verified: 2026-12-14
 
 ## When to use
@@ -45,8 +47,7 @@ Rule: the sound is designed to the places it plays, not to the mood.
    from a library sample needs a licence that allows a logo use
    [judgment]; the rights are in
    [music and broadcast rights][mr].
-   The sound designer agent builds the final audio; the logo designer
-   writes the brief, picks the motif and signs the test.
+   The client has the sound made elsewhere; this page is advice for it.
 
 Depart: drop the motif and keep a voice tag where speech runs over the
 sound (a call hold, a podcast open); drop the long version for a phone

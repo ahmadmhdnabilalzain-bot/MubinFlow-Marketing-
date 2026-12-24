@@ -13,6 +13,9 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 
 ## What was run, and what was not
 
+You have no command line: these commands are run by the host. Ask for
+their output; with none, the row is `held for machine check`.
+
 - SSIM and PSNR: run here, on a 10 s 1280x720 clip encoded at three
   quality settings. Numbers below are real.
 - VMAF: not run. The FFmpeg on this host lists no `libvmaf` filter

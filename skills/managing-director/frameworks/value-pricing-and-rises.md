@@ -26,36 +26,29 @@ client's numbers and compare it with the price.
    price (the owner's fixed price), media excluded.
 5. Decision: ratio at or above 3 at the low end of the range `[judgment]`
    goes forward as proposed. Between 1 and 3, offer a smaller scope or a
-   longer measurement window. Below 1, say so and propose a paid
-   diagnostic; selling a package that cannot pay for itself ends in
+   longer measurement window. Below 1, say so and propose a smaller
+   order; selling a package that cannot pay for itself ends in
    churn.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
-full package costs AED 16,000 per period (AED 192,000 over 12 periods); the
-plan expects 6 to 12 extra patients a month. Yearly incremental gross
-profit: low end 6 x 12 x 2,400 = AED 172,800, ratio 0.9; high end 345,600,
+full package costs AED 8,000 per period (AED 96,000 over 12 periods); the
+plan expects 3 to 6 extra patients a month. Yearly incremental gross
+profit: low end 3 x 12 x 2,400 = AED 86,400, ratio 0.9; high end 172,800,
 ratio 1.8. The low end is under 1, so the full package is not sold as it
-stands. The costing analyst sheets a smaller package at AED 6,000 a
-month (AED 72,000 a year): low-end ratio 2.4, in the band that goes
-forward with a six-month measurement date. [judgment]
+stands. The smaller package at AED 5,000 a period (AED 60,000 a year)
+gives a low-end ratio of 1.4, so it goes forward with a smaller scope and
+a six-month measurement date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.
 
-## Fees tied to results
+## Fees tied to results: not offered
 
-Existing guidance holds ([pricing models](pricing-models.md)): base fee
-from the owner's fixed price, a bonus on a tiered target, a cap, a locked
-definition, window and data source. Add three checks:
-
-- The data source is the client's own system (a booked job), written
-  into the SOW with the extraction date.
-- The bonus is paid on results the agency can influence; stock, price
-  and sales-team follow-up are the client's. Take them out of the target
-  or the client's failure becomes the agency's loss.
-- A regulated sector never carries an outcome promise in marketing copy
-  or in the SOW wording the regulator could read as one
-  ([compliance](../../compliance/SKILL.md)).
+No results bonus and no results-linked fee on top of a price: the price
+is the catalogue's and paid in advance. Report the result against the
+client's own data; more work is a new order.
+A regulated sector never carries an outcome promise
+([compliance](../../compliance/SKILL.md)).
 
 ## Willingness to pay
 
@@ -75,16 +68,16 @@ Gabor-Granger and conjoint, with a script). Three rules:
 
 ## Price rises
 
-Rule: a price moves only when its sheet moves (a rate on the card, a
-count in the package). The rise is communicated as a new sheet.
+Rule: a price moves only when the owner changes it (never because a
+cost moved). The rise is told as old and new scope and price.
 
-1. **Trigger**: the costing analyst's refresh shows a changed rate on a
-   line, or the package changed.
-2. **New sheet and price**: the owner's fixed price on the new sheet; the
-   percentage rise follows from it and is not set first.
+1. **Trigger**: the owner changes the price, or the package changes. A
+   changed rate on the sheet is only a margin flag.
+2. **New sheet and price**: the owner's fixed price; the percentage rise
+   follows from it and is not set first.
 3. **Notice**: at least 60 days before renewal `[judgment]`, with the old
-   and new sheets side by side, the cause line by line (a model price, a
-   permit fee), and two alternatives: the same price with a smaller
+   and new scope and price side by side (the sheet stays internal), and
+   two alternatives: the same price with a smaller
    scope, or the same scope at the new price.
 4. **Term**: a rise applies at renewal, which is a new agreement; the
    fixed term holds its price. A mid-term pass-through clause covers
@@ -106,12 +99,6 @@ the answer is the smaller scope, never a smaller price.
 ## Choosing
 
 - **Package at the owner's fixed price with a value test**: fits most briefs.
-  Misfit: a client with no baseline; run a diagnostic first.
-- **Base plus tiered bonus**: fits a client with a trusted data source
-  and a sales process that converts. Misfit: seasonal or regulated
-  business.
-- **Value share** (a percentage of incremental contribution): the
-  existing pricing-models file allows it only after six months of data
-  and a package base. Misfit: any new account.
+  Misfit: a client with no baseline; get the baseline first.
 - **Fixed project fee**: fits a defined end product. Misfit: ongoing
   optimisation.

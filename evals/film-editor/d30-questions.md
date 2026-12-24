@@ -47,10 +47,10 @@ script with a free pace. A noisy recording is re-recorded first.
 
 ### D8 (selection) Fifty clips need the same lower third with new names.
   Timeline or code?
-Code (Remotion or HyperFrames) when the layout is fixed and versions
+Code (HyperFrames) when the layout is fixed and versions
 exceed about ten; a timeline when footage is chosen by eye or versions are
 few. Judgment, not measured.
-`film-editor/frameworks/code-rendered-video.md` [S14906][S14907]
+`film-editor/frameworks/code-rendered-video.md` [S14906]
 
 ### D9 (expert) A code-rendered animation drifts between two renders. Cause?
 It is driven by wall-clock time, not the frame number; drive every
@@ -98,8 +98,8 @@ children, 5/6 s minimum and 7 s maximum.
 
 ### D17 (selection) A short vertical Arabic film: use the 20 characters a
   second ceiling?
-No: it is a television ceiling. Hold at 14 characters a second or less
-for a phone with sound off.
+No: it is a television ceiling. On a phone aim at 14 characters a
+second and never pass 17.
 `film-editor/frameworks/reading-time.md` [S12701]
 
 ### D18 (expert) A crop of a generated clip made at 720 pixels, delivered at
@@ -194,8 +194,9 @@ Hide the mouth, match key mouth shapes, then ask for a lip-sync pass.
 `film-editor/frameworks/picture-side-of-a-dub.md`
 
 ### D34 (selection) Who builds a custom logo reveal, and what comes back?
-A person with an After Effects seat (the agency has none); the agent
-writes the spec; a render with alpha, named and probed, returns.
+Our agents, from the `motion-design` pack's numbers; the agency has no
+After Effects seat and no step waits for a person. A render with alpha,
+named and probed.
 `film-editor/frameworks/after-effects-and-capcut-routes.md`
 
 ### D35 (expert) A generated clip arrives with no attempt number. Take it in?

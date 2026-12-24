@@ -26,12 +26,12 @@ to check floors. Write the why-not for each channel left out.
 - Paid social: fits reach, offers and retargeting; misfit a buyer who
   searches first and needs proof. Floor: budget to pass the platform's
   learning needs (check the performance-lead scripts).
-- Creators: fit trust-led categories (beauty, food, family); misfit
-  regulated claims without control of the script. Floor: enough
-  posts to read; one post proves nothing.
-- Email, SMS, WhatsApp (CRM): fit an owned list; misfit no list or no
-  consent (see the consent notes in the CRM pack). Floor: a list
-  large enough to test.
+- Creators (not sold until talent signs up): fit trust-led categories (beauty,
+  food, family); misfit regulated claims without control of the script. Floor:
+  enough posts to read; one post proves nothing.
+- Email, SMS, WhatsApp (client's own task): fit an owned list; misfit no list
+  or no consent (see the consent notes in the CRM pack). Floor: a list large
+  enough to test.
 - Outdoor, radio, cinema: fit a broad local reach with a date;
   misfit a niche audience and a tight tracking need. Floor: the
   minimum a seller will schedule.
@@ -52,9 +52,9 @@ to check floors. Write the why-not for each channel left out.
 Divide the monthly media budget by the smallest floor among the
 channels you want; the integer is the number of channels you can read
 [judgment]. Starting point: one channel under about AED 10,000 a
-month, two between that and about AED 40,000, three above, with the
-last holding at most a quarter of spend as a test. The figures are
-a start; the floors from the platforms decide.
+month, two between that and about AED 40,000, three above; a channel
+run as a test sits inside the test share, 10 to 15 per cent of media.
+The figures are a start; the floors from the platforms decide.
 
 ## Traps and when to depart
 

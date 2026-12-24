@@ -58,13 +58,11 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (41): aero-arrow, custom-pointer, y2k-arrow,
-  y2k-heart-arrow, bit-arrow, bit-pencil, bit-heart, y2k-star, y2k-bunny,
-  y2k-cherry, kitty, peepers, ghost, silky, swirl, stardust, pixel-trail,
-  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web, rope,
-  spring-chain, squish, cloth, fluid-smoke, ink-fluid, ascii-field,
-  magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
-  liquid-glass, liquid-glass-trail, variable-type, butterfly, eyes
+- cursor:string="silky", one of (29): aero-arrow, custom-pointer, bit-arrow,
+  ghost, silky, swirl, stardust, pixel-trail, dot-trail, text-flag,
+  click-burst, shockwave, flashlight, particle-web, rope, squish, cloth,
+  fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp, crosshair,
+  dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -109,8 +107,7 @@ takes. A value outside a list is refused.
 
 ## env-scene
 
-- family:string="sky", one of (13): sky, coast, terrain, interior, abstract,
-  dunes, skyline, studio, arcade, oasis, creek, fort, gallery
+- family:sky|coast|dunes|terrain="sky"
 - time:dawn|noon|dusk|night="noon"
 - accent:string="#2b3fff"
 - rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"
@@ -127,11 +124,6 @@ takes. A value outside a list is refused.
 - stagger:number=0.5
 - mode:pin|pass="pin"
 
-## fx-piece
-
-- name:string="blob", one of (9): tunnel, helix, tilt, blob, glass, sculpt,
-  star, beams, orb
-
 ## gallery-fx
 
 - mode:masonry|expand|panels="masonry"
@@ -140,15 +132,6 @@ takes. A value outside a list is refused.
 - maxColumns:integer=4
 - duration:integer=320
 - single:boolean=true
-
-## globe
-
-- lang:en="en"
-- labels:boolean=true
-- zoom:number=1
-- tilt:number=14
-- sway:number=4
-- period:integer=24000
 
 ## glow-surfaces
 
@@ -202,23 +185,6 @@ takes. A value outside a list is refused.
 - depth:number=0.05
 - pose:upright|flat="upright"
 - stage:post-grade|atmos-hero="post-grade"
-
-## mockup-still
-
-- recipe:string="device", one of (46): device, phone-duo, rock-phone, hand,
-  fold, wide-fold, laptop, night-laptop, slim-laptop, rock-laptop, tablet,
-  rock-tablet, slate-tablet, daylight, desktop, home-display, smart-display,
-  watch, credit-card, card, dune-card, id-badge, lanyard, glass-tile, cube-box,
-  ajar-box, open-box, gable-box, matchbox, shipping-box, carrier, mailer,
-  chips-bag, coffee-bag, coffee-pouch, coffee-bean-bed, tote-bag, t-shirt, cap,
-  billboard, signboard, banner, stage, vial, lighter, chopsticks
-- design:string="design.png"
-- pose:string="standing", one of (28): hero, front, angled, side, back, top,
-  overhead, high, low, standing, leaning, tilt, table, tabletop, flat, studio,
-  turned, held, cover, lifted, corner, above, close-up, wide, photo, full, cap,
-  patch
-- frame:4:5|1:1|9:16|16:9="4:5"
-- longEdge:number=1000
 
 ## msdf-text
 
@@ -296,28 +262,6 @@ takes. A value outside a list is refused.
 - videoPhone:string="/media/screen-s.mp4"
 - poster:string="/media/screen.png"
 - sway:number=0
-
-## sdf-solid
-
-- shape:sphere|torus|gem|blob|star|link|ribbon="sphere"
-- material:clay|lacquer|metal|glass|matcap="clay"
-- colour0:string="#111111"
-- colour1:string="#2b3fff"
-- colour2:string="#7d8cff"
-- colour3:string="#f7c948"
-- colour4:string="#f4f6f8"
-- size:number=1
-- spin:number=0.4
-- tilt:number=0.3
-- twist:number=0
-- bend:number=0
-- taper:number=0
-- light:number=0.6
-- ior:number=1.45
-- dispersion:number=0.03
-- steps:number=48
-- maxDpr:number=1.5
-- transparent:boolean=false
 
 ## shader-extra
 
@@ -474,16 +418,6 @@ takes. A value outside a list is refused.
 - colour:string="currentColor"
 - height:integer=3
 - radius:integer=28
-
-## strands-hair
-
-- count:integer=2000
-- points:integer=8
-- length:number=1
-- width:number=0.01
-- root:string="#3a2a20"
-- tip:string="#c9a27a"
-- seed:integer=1
 
 ## style-system
 

@@ -32,14 +32,14 @@ when one is used, and an at-risk flag before the date.
 
 ## Second routes by failure
 
-- **Client has not given host access**: build and deliver on our
-  staging with a full hand-over pack and a call to add the records
-  together; the job stays open until go-live.
-- **Registrar offers no scoped access**: the client adds our record
-  list while we watch, then we test.
+- **Client has no host yet or has not added the records**: deliver the
+  zip and guide; the client makes each change in their own account and
+  we answer in the chat. We never sign in.
+- **Client is unsure at the registrar**: they follow our record list
+  in the guide, then we test.
 - **Payment gateway application delayed**: ship the site with
-  WhatsApp or bank-transfer ordering and a second gateway
-  (Stripe checkout) ready; add the first gateway on approval.
+  WhatsApp or bank-transfer ordering; add the gateway on
+  approval.
 - **3D model fails the model check or a render comes back weak**: fix
   the named cause and re-run the free checks; use the poster and
   video-loop fallback for launch; the scene follows on the same job.
@@ -63,8 +63,8 @@ when one is used, and an at-risk flag before the date.
 
 - Weak work is not shipped to hit a date; the date moves, the client
   hears early, the managing director knows.
-- A refund or cancellation is not offered by an agent: terms belong to the
-  account-manager, and the managing-director agent settles any change.
+- A refund or cancellation is not offered by an agent: the owner's
+  terms are final ([owner terms](../owner-terms.md)).
 - A stuck job is not left silent for a night.
 
 ## Failure modes
@@ -87,8 +87,9 @@ when one is used, and an at-risk flag before the date.
   client the day you know.
 - **Escalate to the operations-manager, or to the managing-director
   agent**: a stuck step goes to the operations-manager the same day;
-  a change in scope, price or terms goes to the managing-director
-  agent, who settles it. A decline always names an alternative.
+  a change in scope goes to the managing-director agent; price and
+  terms are the owner's and do not change. A decline always names an
+  alternative.
 - **Chase the client, or use the default**: dated reminders each
   working day, then the default stated in the first reminder.
 - **Trap**: a second route that is the same route. It must change the

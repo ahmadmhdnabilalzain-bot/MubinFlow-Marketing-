@@ -30,6 +30,8 @@ rule exists to prevent. Never "submit to see".
 - The reference sheet exists (reference-method.md) with observed, not
   remembered, entries.
 - For any product shot, product-fidelity.md's pre-flight passes.
+- For any film or picture of a person, the prepared list of
+  film-method.md is on file.
 
 ## B. The brief and the claim
 
@@ -47,8 +49,8 @@ rule exists to prevent. Never "submit to see".
    motion, or text only; the shot does not hit two of the weaknesses
    in choosing-models.md.
 9. Parameters come from the host's list for the model, or from
-   model-parameters.md with "pack, 2026-12-14" written on the
-   sheet. Field names match that list.
+   model-parameters.md with "pack, <its Verified date>" written on
+   the sheet. Field names match that list.
 10. Every field with a costly default is set explicitly: tier or
     mode, resolution, quality, sound, batch (always 1), duration,
     model id.
@@ -75,7 +77,8 @@ rule exists to prevent. Never "submit to see".
 
 17. The order follows the chosen model's guide; every element is
     present or deliberately empty.
-18. No text, logo, lettering, brand or artist name, or quoted speech;
+18. No text, logo, lettering, brand or artist name; no quoted speech
+    in a picture request (a film line: muse-prompting.md, rule 6);
     clean space asked for positively; exclusions use the family's own
     wording or none (never-in-a-request.md).
 19. One moment, one camera move, slow action (video).
@@ -110,7 +113,7 @@ fix it, or stop and take the fallback.
 - Row 9 reads "host list" when the host supplied one and "pack" with
   the date of model-parameters.md otherwise; a pack date older than
   the file's Verified line is stale, so stop and ask for the host list.
-- Where two rows seem to conflict (smallest size against the 4K ask in
-  writing), the written brief wins and the sheet quotes it.
+- Where two rows seem to conflict (smallest size against a 4K ask), a
+  film stays at 1080p or 720p and the sheet says why.
 - Never "submit to see": a failed row fixed after the call is a spent
   attempt.

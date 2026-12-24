@@ -52,9 +52,10 @@ Operations Manager confirms; the project manager schedules from it.
 
 ## Kick-off tasks, the operations side
 
-The account manager runs the kick-off meeting and the client-onboarding
-pack owns its agenda and script; operations supplies these tasks, all
-done before the meeting. Done when each has an owner and a tick.
+The kick-off is a written note to the client (no meeting or call), sent
+by the account manager from the client-onboarding pack; operations
+supplies these tasks, all done before it is sent. Done when each has an
+owner and a tick.
 
 1. The client's project exists in the task tool with the required fields
    (client, type, artifact id) and the statuses in the SOP.
@@ -120,8 +121,8 @@ by the Managing Director in writing.
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start. The price is the formula and is not renegotiated
-  (4ch); the Managing Director settles whether to take the client.
+  before the start. The price is the set price (4qy) and is not
+  renegotiated; the Managing Director settles whether to take the client.
 
 ## Failure modes
 

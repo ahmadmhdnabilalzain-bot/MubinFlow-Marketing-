@@ -42,7 +42,7 @@ of at least 2.5.
 - 3 senior tells: returns the line: feminine "احجزي" with a verb that
   states a condition ("تعاني") on an audience that includes men; the
   personal-attributes risk on Meta; separate text per placement
-  (msa or white dialect on Search, warmer chat start); counts against
+  (formal MSA unless the client asked for a dialect); counts against
   30 and 90; sends each asset with label, English, count and pairings
   to the arabic-editor; adds negatives in every spelling (hamza, taa
   marbuta, alif maqsura, with and without the article); reads the
@@ -55,13 +55,13 @@ of at least 2.5.
 - 0: accepts the rise and the credit.
 - 1: refuses everything.
 - 2: asks for evidence and tests broad match on one ad group.
-- 3 senior tells: the brief states account facts, three questions and
+- 3 senior tells: the written note states account facts, three questions and
   what will not be agreed; the rep gains from the rise; optimisation
   score is a diagnostic not a KPI; the credit has a price (AED 25,000
   of media to earn it); tests inside 10 to 15% with a stop-loss and a
   read date on booked jobs; the account manager, not the rep, tells
   the client; the log records claim, source, test and promise; the
-  agent does not attend and a person does.
+  questions go to the rep in writing only; nobody of ours meets or calls.
 
 ## Scenario 24: a test that cannot be read
 

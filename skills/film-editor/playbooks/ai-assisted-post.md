@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-An smart tool made or proposed part of the post: a rough cut assembled from a
+A smart tool made or proposed part of the post: a rough cut assembled from a
 transcript, captions, a voice, B-roll or a generated shot, a long source
 cut into short clips, or a clean-up. The agent's own work is mostly of
 this kind; this is the discipline that stops raw output reaching a
@@ -31,7 +31,8 @@ judged for fit and logged before it enters a cut or a file.
   release problem.
 - Long to short repurposing: the clip's meaning stands alone; claims keep
   their qualifiers.
-- Clean-up, denoise, upscale: artefacts such as waxy skin, smeared
+- Clean-up, denoise, plain resize (720p to 1080p only; no generation
+  upscaler, nothing past 1080p): artefacts such as waxy skin, smeared
   lettering, ringing, doubled edges.
 - Reframe: the subject stays in the safe zone on every frame, not only
   the first.
@@ -53,7 +54,8 @@ judged for fit and logged before it enters a cut or a file.
    public [S26]. Rules: never remove a manifest an asset carries; read the
    exported file for one and write the result (final audit item A12); an
    export that strips it is listed as an open item for the engine's owner,
-   not hidden. The text of the specification was not read here [S26].
+   not hidden. What the specification says for a cut is in
+   [content credentials](../library/m10/content-credentials-handoff.md).
 5. Label per destination: the platform's own AI label and the UAE rule
    come from [compliance](../../compliance/SKILL.md) (generated
    content, platform ad policies); state which label each destination
@@ -85,7 +87,7 @@ release first (people consent in media).
 
 ## Fixture example
 
-Daleel Home Care: an smart tool assembled a 20 s rough cut from a founder
+Daleel Home Care: a smart tool assembled a 20 s rough cut from a founder
 interview. You find: a join at frame 96 that drops the word "not" (a
 meaning flip: fail, back to the source), captions with one name wrong, two
 generated B-roll clips whose hands fuse in the last 6 frames (cut at the
@@ -109,7 +111,7 @@ Thirty minutes a film plus the viewer's report.
 - **Rough cut from a transcript** fits an interview or a talk; it does not
   fit a film whose meaning sits in the picture, where a cut by words
   changes the meaning.
-- **A denoise or upscale** fits a source with real detail; it does not
+- **A denoise or plain resize** fits a source with real detail; it does not
   fit a face (waxy skin) or lettering (smear): check at 100 per cent.
 - **Long to short by AI** fits a clip whose meaning stands alone; claims
   keep their qualifiers or the clip is not used.

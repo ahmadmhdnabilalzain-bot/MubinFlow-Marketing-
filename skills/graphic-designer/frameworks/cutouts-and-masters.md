@@ -16,9 +16,9 @@ from `platform-specs`.
 Method:
 1. Choose the right source. A subject shot against a plain,
    contrasting background cuts cleanly; hair, glass, smoke and
-   fur on a busy background do not. Ask the shoot (`video-production`)
-   for a clean plate or a second frame with the background alone
-   when the cut-out is planned.
+   fur on a busy background do not. When the client takes the
+   photograph, ask for a clean plate or a second frame with the
+   background alone (we cannot yet order a shoot).
 2. Make the selection non-destructively: a layer mask, not an eraser,
    so edges can be refined later. Keep the original untouched in the
    source folder (photography framework).
@@ -48,7 +48,8 @@ When a real photograph is needed instead:
 - the placement is a claim (a delivered product, a real place, a
   real person's result): use the real photograph (photography
   framework; `compliance`).
-In these cases ask for a shoot, or a new frame on a clean background.
+In these cases ask the client for a new photograph on a clean
+background.
 
 ## Resizing and sharpening
 
@@ -145,8 +146,8 @@ shows at real size: find which step caused it before redoing the file.
 ## Choosing
 
 - Clean subject on a plain ground: a mask-based cut-out. Not an eraser.
-- Hair, glass or smoke on a busy ground: ask for a clean plate (see the
-  shoot); near alternative is a rebuilt edge, which costs time and
+- Hair, glass or smoke on a busy ground: ask the client for a clean
+  plate; near alternative is a rebuilt edge, which costs time and
   often looks hand-made.
 - Needs transparency on the web: PNG or WebP with alpha, or an SVG for
   flat shapes. Not a JPEG on a white box.

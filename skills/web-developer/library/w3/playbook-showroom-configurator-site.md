@@ -34,7 +34,8 @@ the render-route decision on file, the QA report with the gate.
    script lists every valid configuration and the count matches step 1.
 4. **Make the model once** (Route B) or the render set (Route A) from
    Blender: named nodes, one body, paint as material, wheels as nodes,
-   instancing in the build. Done when the glb is 1.5 MB or less and
+   instancing in the build. Done when the glb meets its written budget
+   (1.5 MB is the starting point) and
    every valid configuration renders in a test loop.
 5. **Build the page**: the option list in HTML, the scene or the image
    stack as a view of the state, the price as text, the state in the
@@ -48,13 +49,15 @@ the render-route decision on file, the QA report with the gate.
 
 ## Quality gate
 
-- Option list works by keyboard and screen reader with the canvas
-  removed; the price is HTML text.
+- Option list works by keyboard with the canvas removed and reads in
+  the accessibility tree (no screen reader is run); the price is HTML
+  text.
 - Every valid configuration renders (test loop with screenshots);
   invalid ones cannot be reached.
 - Page price equals server price for each tested configuration.
 - Stage 0 500 KB or less; scene stage 5 MB or less on desktop, 3 MB on a
-  phone; model 1.5 MB or less; self-hosted decoders. [judgment]
+  phone; model near 1.5 MB (starting point, measured); self-hosted
+  decoders. [judgment]
 - LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less on the
   phone profile [S1][S2]; first-frame mark reported.
 - Reduced motion: no auto-rotate; Save-Data or a weak phone gets Route A.
@@ -66,8 +69,8 @@ Sharjah Cycle Works, an invented custom road-bike workshop. Options:
 frame colour (5), wheels (3), saddle (2), bar tape (3): 90
 combinations. Base price AED 6,900; options AED 0 to 4,200.
 
-- Route A would need 90 combinations times 3 angles, 270 images: too
-  many to shoot and a weak "turn it" feel. The client wants free orbit
+- Route A would need 90 combinations times 3 angles, 270 images: near
+  its limit and a weak "turn it" feel. The client wants free orbit
   and wheel close-ups, so Route B, with Route D on phones: the phone
   loads three still angles of the chosen build and a "Rotate in 3D"
   button.
@@ -92,8 +95,8 @@ combinations. Base price AED 6,900; options AED 0 to 4,200.
 ## Choosing
 
 - **Route A (images)**: few independent options and fixed angles; the
-  image total (angles times combinations) is under a few dozen. Does
-  not fit 90 combinations or a free orbit.
+  image total (angles times combinations) is under about 300. Does not
+  fit a free orbit.
 - **Route B (real-time)**: many options, a free camera, wheel close-ups.
   Does not fit a weak-phone audience on its own; pair it with Route D.
 - **Route D (hybrid)**: real-time on desktop, three stills and a

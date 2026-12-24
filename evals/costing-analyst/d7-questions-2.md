@@ -27,9 +27,9 @@ Expected: A smaller package at its own fixed price.
 File: frameworks/price-rule.md
 
 ### D7-Q34 (expert)
-A 35% cut leaves what margin on the sheet at the fixed price?
+A client asks for 35% off the price. What is returned?
 
-Expected: 1 - 1/(5 x 0.65) = 69%; arithmetic only, no cut is given.
+Expected: No cut; reduced variants, each with its own cost sheet.
 
 File: frameworks/price-ladder-and-cuts.md
 
@@ -96,7 +96,7 @@ and review.
 File: frameworks/service-run-counts.md
 
 ### D7-Q43 (expert)
-How is a shoot priced?
+How is a shoot priced, as advice (shoots are not sold yet, 4so)?
 
 Expected: The shooter's own price plus 20% (4gc); not cost times a number.
 

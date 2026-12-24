@@ -1,5 +1,8 @@
 # Worked example: replay classification (a Dubai clinic's nudges)
 
+Advice only: not a service we sell. The nudges are the client's own tool; we
+send no bulk messages. Read it for the replay count.
+
 Invented clinic, invented figures. Use it with "Replay after an
 outage" in [incident response](../playbooks/incident-response.md).
 

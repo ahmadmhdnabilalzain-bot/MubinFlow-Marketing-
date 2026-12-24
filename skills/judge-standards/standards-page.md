@@ -56,9 +56,9 @@ Floor guidelines, each met or not met:
   action.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
-- img-own-art: Pictures are the client's own product, place or people, not
-  stock or unedited generated images, and real people are shown only with the
-  client's approval.
+- img-own-art: A real product, place or person is shown from the client's own
+  photograph, with approval for people; other scenes may be generated and
+  checked, never stock.
 - img-one-style: Product pictures share one tinted or flat ground and one
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
@@ -85,12 +85,14 @@ Floor guidelines, each met or not met:
   source named.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 1 s or less on desktop and on the phone size,
-  measured on an unthrottled test link.
+- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
+  measured on an unthrottled test link; 1 s is the aim and missing it alone
+  fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first page weighs under 2 MB on the phone size,
-  measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -147,9 +149,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 

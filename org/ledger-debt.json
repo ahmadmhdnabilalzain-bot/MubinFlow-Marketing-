@@ -1070,5 +1070,160 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5az",
+  "grade": "partial",
+  "unit": "w-pool-conflicts",
+  "plan": [
+   "One settled answer per question, filed by topic with its authority;",
+   "a check fails when a pack line says otherwise again."
+  ],
+  "files": [
+   "org/knowledge-map.json"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "5ba",
+  "grade": "partial",
+  "unit": "w-settled-code",
+  "plan": [
+   "The order flow counts one round on a social piece, two on a website",
+   "or a logo; tests on each."
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bb",
+  "grade": "partial",
+  "unit": "w-site-rules",
+  "plan": [
+   "No check fails for black; one of three depths on a brand site;",
+   "score reported, loading limits kept; tests on each."
+  ],
+  "files": [
+   "tools/lib/site-vitals.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bc",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "The list, its blocks and the check are in (org/owner-noes). The",
+   "noes listed there as gaps still want a block by their dates."
+  ],
+  "files": [
+   "org/owner-noes",
+   "tools/check-owner-noes.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bd",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "Code-drawn pictures and logo symbols refused on every road;",
+   "lettering passes only through the craft gate."
+  ],
+  "files": [
+   "tools/lib"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5be",
+  "grade": "partial",
+  "unit": "w-logo-symbol",
+  "plan": [
+   "The logo order generates its symbol, makes the clean master and",
+   "checks it; guides and refusals follow."
+  ],
+  "files": [
+   "packages/vectorise"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bf",
+  "grade": "partial",
+  "unit": "w-language-asked",
+  "plan": [
+   "No order starts without the client's language answer;",
+   "every gate reads that answer instead of a default."
+  ],
+  "files": [
+   "org/intake"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bg",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Every pool file and exam read whole by a second reader, a row each;",
+   "tools/line-audit.mjs fails while a file has no row."
+  ],
+  "files": [
+   "org/knowledge-pool.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bh",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Audit, conflicts, website studies, conflicts again, proof that the",
+   "agents use the pool, then mubinflow.ae."
+  ],
+  "files": [
+   "org/settled/README.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bi",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "The order's own amendment adds the third product to the signed brief;",
+   "a test fails when a page set of the site leaves it out."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bj",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Record the go on the order through its own path, for pictures by",
+   "Nano Banana 3 only; a film or another model stays refused."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

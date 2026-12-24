@@ -7,13 +7,13 @@ Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
-- the job a move does: line 18
-- how much motion one screen can carry: line 50
-- invented UAE examples by business: line 79
-- what works together and what clashes: line 115
-- Arabic and right to left: line 145
-- no technique is a default: line 158
-- the review before a motion goes out: line 166
+- the job a move does: line 21
+- how much motion one screen can carry: line 54
+- invented UAE examples by business: line 83
+- what works together and what clashes: line 120
+- Arabic and right to left: line 148
+- no technique is a default: line 161
+- the review before a motion goes out: line 169
 
 Numbers here are [judgment] unless a source tag is given. The catalogue's own
 ranges are in `scripts/catalogue-ranges.mjs` and are what the checker reads.
@@ -33,15 +33,15 @@ Name the job first, then take the technique from that row.
 - Show that content moved: FLIP list reorder (20), grid filter (21), card
   expand (22), accordion height (7). 240 to 600 ms.
 - Explain in order: sticky pin with steps (30), text fill scrub (31),
-  horizontal scroll (33), GSAP pin and scrub (41), image sequence (34).
+  horizontal scroll (33), image sequence (34).
   Scroll-linked; there is no duration to set.
 - Wait honestly: skeleton shimmer (12), progress ring (13). Tie
   progress to real work, never to a timer. No preloader (26) on our
   sites.
 - Make one moment memorable: clip-path image reveal (35), shader hover warp
   (68), turntable orbit (71), logo wipe reveal (76). Once per page.
-- Add a quiet atmosphere: noise gradient (70), marquee (40), particle field
-  (67), gradient sweep text (58). Slow, low contrast, off for reduced motion.
+- Add a quiet atmosphere: noise gradient (70), marquee (40), gradient sweep
+  text (58). Slow, low contrast, off for reduced motion.
 
 Frequency decides length: the more often a person sees a move, the shorter
 and quieter it must be; a control used fifty times a day gets 100 to 200 ms
@@ -74,7 +74,8 @@ Budget in bytes and frames on a phone:
   handlers cannot [S913].
 - One WebGL canvas per page for hover warps; 30 fps is enough for a
   background shader; render at half size and scale up.
-- No more than 50 particles; no blur filter on blocks over 2 lines.
+- Particles only over a real picture, never forming one; no blur filter on
+  blocks over 2 lines.
 - Lottie: icons 30 KB or less, hero 100 KB or less; above 250 KB use video
   ([reduced motion and Lottie weight](../reduced-motion-and-lottie-weight.md)).
 - Touch has no hover: the hover-only techniques (1, 3, 15, 55, 63, 66, 68, 72,
@@ -95,10 +96,11 @@ Fictional businesses. Techniques are named by catalogue number.
   shimmer (12) only on the booking calendar. No scroll pins, no cursor
   effects; people are anxious and want to book quickly.
 - A Dubai South car workshop configurator: Pointer tilt card (63) for models,
-  turntable orbit (71) with drag, shared element morph (17) from model tile
+  turntable orbit (71) on the client's supplied model or photographs only,
+  with drag, shared element morph (17) from model tile
   to detail, count-up (25) never for the price (the price changes with
-  options and is shown at rest), burst on success (73) after a booked slot.
-  Skip kinetic rows; the vehicle is the point.
+  options and is shown at rest). Skip burst on success (code draws no
+  pieces) and kinetic rows; the vehicle is the point.
 - An Abu Dhabi property developer's launch page: image sequence (34) of one
   building turning (48 frames), sticky pin with steps (30) for three claims,
   horizontal scroll (33) for floor plans on desktop only, scroll path draw
@@ -140,7 +142,7 @@ Clashes:
 - Curtain wipe (18) with the View Transition cross-fade (16): two page
   transitions; the curtain should replace the cross-fade, not follow it.
 - Marquee (40) beside a kinetic type row (56): two drifting rows in view.
-- Particle field (67) behind body text: low contrast and constant motion.
+- A moving picture behind body text: low contrast and constant motion.
 - Any hover technique as the only way to reach content: keyboard and touch
   users cannot hover.
 

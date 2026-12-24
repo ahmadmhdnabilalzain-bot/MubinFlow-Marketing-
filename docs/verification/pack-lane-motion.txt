@@ -1,0 +1,122 @@
+Motion lane: every pack file, read whole or not, and what was mended.
+"mended +a -d" counts lines changed against claude/adoring-rubin-ijyjx6.
+
+skills/motion-design:
+- SKILL.md: whole; mended +1 -1
+- animated-data.md: whole; no change needed
+- callouts-and-highlights.md: whole; no change needed
+- catalogue/canvas-and-3d-1.md: whole; mended +9 -4
+- catalogue/canvas-and-3d-2.md: whole; mended +11 -6
+- catalogue/choosing.md: whole; mended +9 -8
+- catalogue/index.md: whole; mended +10 -10
+- catalogue/interface-controls-1.md: whole; no change needed
+- catalogue/interface-controls-2.md: whole; no change needed
+- catalogue/routes-and-lists-1.md: whole; mended +3 -32
+- catalogue/routes-and-lists-2.md: whole; no change needed
+- catalogue/scroll-1.md: whole; mended +2 -1
+- catalogue/scroll-2.md: whole; mended +5 -67
+- catalogue/scroll-3.md: whole; no change needed
+- catalogue/type-1.md: whole; no change needed
+- catalogue/type-2.md: whole; no change needed
+- catalogue/vendor-reads.md: whole; mended +7 -7
+- catalogue/video-1.md: whole; mended +9 -6
+- catalogue/video-2.md: whole; mended +12 -9
+- character-and-rigs.md: whole; mended +4 -5
+- choreography.md: whole; no change needed
+- code-or-generation.md: whole; mended +41 -50
+- compositing-basics.md: whole; mended +1 -1
+- craft-faults-and-fixes.md: whole; mended +1 -1
+- craft-grid-and-timing.md: whole; mended +2 -2
+- craft-lines.md: whole; mended +3 -3
+- craft-plates-by-model.md: whole; mended +2 -3
+- depth-and-richness.md: whole; mended +10 -8
+- device-frames.md: whole; mended +4 -4
+- easing-and-springs.md: whole; no change needed
+- end-cards.md: whole; mended +1 -1
+- faults-and-diagnosis.md: whole; mended +1 -1
+- feedback-notes.md: whole; no change needed
+- holds-and-ambient-motion.md: whole; mended +5 -5
+- ideas-then-builds.md: whole; no change needed
+- in-code.md: whole; mended +2 -1
+- interface-animation.md: whole; no change needed
+- keying-and-roto.md: whole; mended +3 -0
+- kinetic-type.md: whole; no change needed
+- logo-reveals.md: whole; mended +2 -1
+- measuring-a-render.md: whole; mended +1 -1
+- method-arabic-and-gulf.md: whole; mended +2 -2
+- method-routes-and-faults.md: whole; mended +3 -2
+- method-type.md: whole; mended +1 -1
+- method.md: whole; mended +1 -1
+- motion-html-templates.md: whole; no change needed
+- motion-judgement.md: whole; no change needed
+- motion-specification.md: whole; mended +4 -4
+- principles-as-numbers.md: whole; no change needed
+- product-and-hook-frame.md: whole; mended +18 -20
+- recipes-hook-product.md: whole; no change needed
+- recipes-proof-list-offer.md: whole; no change needed
+- recipes-transition-end-arabic.md: whole; no change needed
+- recipes.md: whole; no change needed
+- reduced-motion-and-lottie-weight.md: whole; no change needed
+- repo-patterns.md: whole; mended +1 -1
+- restraint.md: whole; no change needed
+- sample-patterns.md: whole; no change needed
+- scoring-sheet.md: whole; no change needed
+- scripts/catalogue-ranges.mjs: whole; no change needed
+- scripts/check-motion-spec.mjs: whole; no change needed
+- scripts/check-motion-spec.test.mjs: whole; no change needed
+- sources.md: whole; no change needed
+- studied-motion.md: whole; no change needed
+- templates-and-systems.md: whole; no change needed
+- three-d-literacy.md: whole; mended +4 -0
+- tool-canvas-frameworks.md: whole; mended +1 -1
+- tool-canvas-svg-webgl.md: whole; mended +9 -5
+- tool-ffmpeg-assembly.md: whole; mended +6 -6
+- tool-hyperframes.md: whole; mended +6 -11
+- tool-lottie-rive.md: whole; mended +2 -1
+- tool-motion-libraries.md: whole; mended +5 -5
+- tool-remotion.md: whole; mended +15 -17
+- toolbox.md: whole; mended +14 -19
+- tracking-and-repair.md: whole; mended +3 -0
+- transition-timings.md: whole; no change needed
+- transitions.md: whole; no change needed
+- transparency-and-delivery.md: whole; no change needed
+- two-candidates.md: whole; no change needed
+- type-led-pieces.md: whole; no change needed
+- vertical-composition.md: whole; mended +3 -0
+- worked-decisions-2.md: whole; no change needed
+- worked-decisions.md: whole; mended +9 -13
+
+skills/website-guide:
+- SKILL.md: whole; no change needed
+- anti-patterns-2.md: whole; mended +7 -5
+- anti-patterns.md: whole; mended +11 -5
+- concept-lessons.md: whole; mended +4 -2
+- master-guide-2.md: whole; mended +12 -6
+- master-guide-3.md: whole; mended +9 -3
+- master-guide.md: whole; mended +4 -3
+- minimum-bar.md: whole; mended +8 -4
+- premium-brand-site.md: whole; mended +5 -2
+- sources.md: whole; no change needed
+
+Exams mended (expected answers that showed the old ruling):
+- evals/motion-design/catalogue-questions-2.md: +5 -4
+- evals/motion-design/catalogue-questions.md: +6 -8
+- evals/motion-design/d41-questions.md: +2 -3
+- evals/motion-design/d41b-questions.md: +2 -2
+- evals/motion-design/d6b-questions.md: +1 -1
+- evals/motion-design/questions-2.md: +5 -6
+- evals/motion-design/questions-3.md: +2 -2
+- evals/motion-design/questions.md: +3 -2
+- evals/motion-design/rubric-4k.md: +5 -5
+- evals/motion-design/rubric.md: +12 -14
+- evals/motion-design/scenarios-4k.md: +1 -1
+
+What was mended, by ruling:
+- Remotion is not used; its pages stay for their ideas only.
+- GSAP is never used; its catalogue entries (21, 41, 42) say so.
+- No 4K film; social loudness -14 LUFS, -1 dBTP; no "on twos".
+- Code draws lettering, menu icons and figure bars only (5bd).
+- No shoot is sold; agents do the checks; end card at least 2 s.
+
+Exams not read whole: searched for the old answers only.
+Open questions: org/settled/more-motion.json.

@@ -116,6 +116,9 @@ messaging features lean on it.
 
 ## 6. WhatsApp: app and platform
 
+We run no WhatsApp campaigns and answer no WhatsApp chats: set this up only
+where the client's ads open WhatsApp.
+
 Two different products: the free WhatsApp Business app on a phone, and
 the WhatsApp Business Platform (Cloud API) for a system or a vendor.
 - App: a phone number that can receive the code, a profile, catalogue,
@@ -171,8 +174,8 @@ Costs and message categories: ppc-specialist `whatsapp-message-costs`.
 Existing portfolio with a clean user list: audit and add. Portfolio on
 a staff member's profile: add the owner as admin, then move assets.
 No portfolio: owner creates it, two admins, two-factor, then assets.
-A client who wants only WhatsApp messages: Embedded Signup path; skip
-the ad account until ads are bought.
+A client who wants only WhatsApp messages: not a service we sell;
+advise only.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

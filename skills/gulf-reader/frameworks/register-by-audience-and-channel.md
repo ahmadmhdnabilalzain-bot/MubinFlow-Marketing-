@@ -26,24 +26,27 @@ reader matters most and say so.
 ## Step 2: the register the channel expects
 
 [judgment] unless tagged. Test against these defaults when the sheet is
-silent; the sheet always wins.
+silent; the sheet always wins. Arabic is formal Modern Standard
+everywhere, voice included, unless the client asked for a dialect.
 
 - **Government, legal, health, finance, tax**: Modern Standard. A Gulf
   word reads as careless to the reader and may read as a promise.
 - **Website body and formal print**: Modern Standard as an Arabic
-  newspaper writes it; no dialect, no accent (ledger 4ke). Dialect is
-  each client's social media decision. On a website page a dialect
+  newspaper writes it; no dialect, no accent (ledger 4ke), unless the
+  client asked for one (4rh). On a website page an unasked dialect
   marker is a finding, and the read is for culture, not dialect: see
   [read a business website](../playbooks/read-a-business-website.md).
-- **Social caption, reel text**: white dialect; one or two Gulf words
-  where the persona is Gulf and the sheet lists them.
-- **Replies and WhatsApp**: warm white dialect; a Gulf greeting is
-  welcome, a long Gulf sentence from a brand reads as acting.
+- **Social caption, reel text**: Modern Standard; white dialect or
+  Gulf words only where the client asked and the sheet lists them.
+- **Comment and direct-message replies**: formal but warm Modern
+  Standard; white dialect only where asked. A long Gulf sentence from
+  a brand reads as acting.
 - **Voice-over and radio**: the hardest. Text cannot show how a Gulf
   line sounds; return `unsure`; the voice step of the attested-usage
   check (Scribe transcript; accent not verified) is the hearing.
-- **Paid ad headline**: white dialect; Gulf only with a persona
-  on the brand sheet, because an ad speaks for the brand to strangers.
+- **Paid ad headline**: Modern Standard; white dialect or Gulf only
+  where the client asked and the sheet has the persona, because an ad
+  speaks for the brand to strangers.
 
 ## Step 3: the four tests
 
@@ -68,8 +71,8 @@ its reason.
 
 ## MSA where dialect is wanted, and the reverse
 
-- MSA where dialect is wanted: `يسعدنا الإعلان عن إطلاق` on a reel.
-  Reads like a press release. Suggest a white-dialect turn:
+- MSA where the client asked for dialect: `يسعدنا الإعلان عن إطلاق`
+  on a reel. Reads like a press release. Suggest a white-dialect turn:
   `جاهزين نطلق`, glossed "ready to launch". [judgment]
 - Dialect where MSA is wanted: a Gulf future `بـ` or `الحين` on a
   clinic's claim page. Reads as casual about a serious claim. Return
@@ -85,8 +88,9 @@ its reason.
 - A Gulf voice is wrong for a Gulf brand whose persona is an expat
   technician or a global chain; the reader would hear acting. Read the
   persona, not the geography.
-- A mixed audience of UAE residents beats a local voice: prefer
-  white dialect and test any Emirati marker against the sheet.
+- A mixed audience of UAE residents beats a local voice: keep Modern
+  Standard (white dialect only if the client asked) and test any
+  Emirati marker against the sheet.
 
 ## Worked mini-example
 
@@ -111,9 +115,9 @@ bilingual page is the baseline).
    Modern Standard, whatever the channel. A promise in dialect can be
    read as looser than the one in the contract.
 2. **Reader.** One reader group or many? A mixed audience of
-   residents gets white dialect: understood by all, owned by none.
-   An Emirati-only audience (a heritage campaign, a national-day
-   post) may carry tabled Emirati markers.
+   residents gets Modern Standard; white dialect only if the client
+   asked. Emirati markers, for an Emirati-only audience, also need the
+   client to have asked.
 3. **Speaker.** Who is "I"? A brand speaking to strangers (an ad)
    stays plain; a person on camera may speak as they speak, if the
    voice was approved by the sheet.
@@ -149,13 +153,13 @@ bilingual page is the baseline).
 ## Choosing
 
 - Government, legal, health, finance, tax line: Modern Standard.
-  Near alternative, white dialect: only for a warm outer line (a
-  greeting), never for the claim.
-- Caption or reel for a mixed audience: white dialect with at most two
-  tabled words; the plain line if the persona is not Gulf.
+  Near alternative, white dialect where the client asked: only for a
+  warm outer line (a greeting), never for the claim.
+- Caption or reel for a mixed audience: Modern Standard; where the
+  client asked for white dialect, at most two tabled words.
 - Heritage, national or family-brand piece for Emiratis: tabled
   Emirati markers, attested twice ([attested usage](attested-usage.md)).
-- A reply to a complaint: warm white dialect with the apology in
-  plain words; formal Arabic reads as a legal letter.
+- A reply to a complaint: formal but warm Modern Standard with the
+  apology in plain words; stiff wording reads as a legal letter.
 - Voice-over: return `unsure` and send to the voice step; text alone
   cannot show how it sounds.

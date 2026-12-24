@@ -58,8 +58,8 @@ whether it earns a place; the specialist pack holds the method.
 - Buyer researches by question (clinic, school, advisory): AI search and
   help content; test with a monthly question audit. Does not fit: a
   product bought on impulse.
-- Existing customer list with consent: WhatsApp and email lifecycle; pilot
-  with a template and a holdout.
+- Existing customer list with consent: advise the client's own WhatsApp
+  and email lifecycle, piloted with a holdout. We send nothing.
 - No list, no consent: do not start a WhatsApp broadcast line; build opt-in
   first.
 - Trend channel with no client buyer evidence: a pilot at no more than 10

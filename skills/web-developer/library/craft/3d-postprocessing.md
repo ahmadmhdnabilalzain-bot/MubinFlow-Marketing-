@@ -63,8 +63,9 @@ useful); a backdrop that turns grey under tone mapping.
 
 ## Phone version
 
-As the low list above. Measure on a mid-range phone; the lab used
-software GL for shots, so it gives no frame times [judgment].
+As the low list above. Measure on a mid-range phone if one is held,
+else a throttled profile labelled as such; the lab's software GL gave
+no frame times [judgment].
 
 ## Sources
 

@@ -29,6 +29,9 @@ Both, or neither, is refused.
 - `widths`: any of 320, 375, 414, 768, 1024, 1280, 1440, 1920; all
   eight by default. Never-list item L8 names all eight, so check all
   eight before you call a page done.
+- The standard widths are 320, 390, 768, 1024, 1440, 1920 and a phone
+  held sideways. These `widths` lack 390 and sideways: take 390 with
+  `web_capture` `phoneOnly`, and report sideways as not checked.
 - `film`: `{ references? }`. Also films the page, and up to three
   public `https` reference pages, see below.
 

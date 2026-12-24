@@ -97,7 +97,7 @@ plan.
 - hreflang without return links, or pointing to redirected URLs.
   Detect: crawler hreflang report.
 - Arabic titles in English text boxes; mirrored punctuation. Detect:
-  render check in browser and snippet preview.
+  `site_look`; snippet preview by the client's team.
 - Both languages on one URL with toggle. Detect: one URL, two
   languages in the rendered text.
 

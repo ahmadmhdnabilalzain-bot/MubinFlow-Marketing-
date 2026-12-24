@@ -86,9 +86,8 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 - file: skills/media-generation/product-fidelity.md
 - level: basic
 
-### Q14. Grok Image 2.0 reference limits?
-- answer: Up to 10 image references, one image returned, quality low or
-  medium, 1k or 2k.
+### Q14. Nano Banana 3 reference limits?
+- answer: Up to 14 references with an optional hard mask.
 - file: skills/media-generation/references-consistency.md
 - level: basic
 
@@ -131,6 +130,7 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 ### Q21. A 20 s bed under speech: route and fields?
 - answer: Prompt route, model music_v2_5, music_length_ms 20,000,
   force_instrumental true; force_instrumental works only with a prompt.
+  No client piece until the plan covering agency use is in place.
 - file: skills/media-generation/sound-and-music.md
 - level: expert
 - kind: selection

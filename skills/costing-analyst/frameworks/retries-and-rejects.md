@@ -21,22 +21,19 @@ Claude and Gemini text runs are counted once from their steps
   ([media generation](../../media-generation/SKILL.md)); the 90% plan
   sits inside that cap.
 
-## A counted round: on the agency, never a line (LEDGER 4gg)
-Every piece carries one free minor revision. It is on the agency:
-the owner's fixed price is what covers it. So the sheet and the quotation hold
-no revision line and no allowance for it. Do not add
-it to the 1 / 0.9 allowance either: that stays as the pass-rate plan
+## Included rounds: on the agency, never a line (LEDGER 4gg)
+A website or logo carries two rounds, each social piece one free minor
+one. They are on the agency, so the sheet holds no revision line and
+no allowance for them. Do not add
+them to the 1 / 0.9 allowance either: that stays as the pass-rate plan
 for the first delivery. The agency's job is to avoid the revision
 (`skills/creative-director/frameworks/first-time-right.md`);
 a reshoot is never in it, it is a new order, paid first.
 
-## Paid revision rounds beyond the free one
-If the package sells more rounds, add a line per round type
-with its own count: rounds x the runs and generations a round
-repeats, priced like the original. Default sheets show "none". The
-default of two rounds in a proposal is a package term; when it is
-sold, the sheet carries it as its own line. Only a sold round is a
-line; the free one never is.
+## No round beyond these
+No further round is sold (4rk, S01). A fact correction is not a round
+(4rl). A new piece is made only from what is left in the package, or by
+a new order the client places and pays first.
 
 ## When the standard move is wrong
 - A hard subject (food, hands, crowds) with a measured pass rate under
@@ -47,8 +44,8 @@ line; the free one never is.
 ## Failure modes
 - Applying 1.11 to text runs, which double counts.
 - Folding revision rounds into the allowance.
-- Wrong answer: "a free-revision line on the sheet". The two rounds are on the
-  agency, covered by the fixed price; a line, a factor or
+- Wrong answer: "a free-revision line on the sheet". The included rounds
+  are on the agency, covered by the fixed price; a line, a factor or
   a quotation row for it is a mistake.
 
 ## Reading a measured rate
@@ -59,7 +56,7 @@ line; the free one never is.
 - Depart: a measured rate under 85% on 20 or more generations is
   raised as a readiness issue: send the Operations Manager and the
   Generation Specialist the subject, the count, the rate and the
-  month's extra cost. It never changes the price, the price or
+  month's extra cost. It never changes the price or
   the sheet's 1 / 0.9 (price rule, LEDGER 4ch). Over 95% does not
   lower a quote: the plan stays 90% so the margin is not spent in
   advance `[judgment]`.

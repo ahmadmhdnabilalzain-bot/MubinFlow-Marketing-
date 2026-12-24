@@ -5,6 +5,7 @@ list read for structure. Licence is stated per entry; "technique only"
 means no code may be taken. Not seen running.
 
 ### DOM-synced WebGL scroll rig (https://github.com/14islands/r3f-scroll-rig)
+- Its inertia scroll (Lenis) is studied only; keep native scroll.
 - Sector: agency, portfolio
 - Idea: real page images and text are replaced by WebGL planes that scroll in
   lockstep
@@ -41,7 +42,7 @@ means no code may be taken. Not seen running.
 - Sector: any
 - Idea: a set of ready noise functions for shaders
 - Techniques: shader-background, particles
-- Built with: GLSL chunks for Three.js or OGL
+- Built with: GLSL chunks for Three.js
 - Speed: pick the cheap noise (value) on phones, gradient noise on desktop
 - Phone: fewer octaves
 - Arabic: no dependency
@@ -61,7 +62,7 @@ means no code may be taken. Not seen running.
 - Speed: a few KB; keeps native scrollbars, find-in-page and anchors
 - Phone: native touch kept by default
 - Arabic: horizontal mode needs a sign flip for right-to-left
-- Use for: every scroll-led site
+- Use for: reference only; our builds keep native scroll
 - Source: https://github.com/darkroomengineering/lenis, licence MIT, code can be
   adapted with credit
 - Key code idea: Lerp a virtual scroll toward the native target each frame and
@@ -186,7 +187,8 @@ means no code may be taken. Not seen running.
 - Built with: troika-three-text
 - Speed: glyph atlas built in a worker; preload characters
 - Phone: unchanged
-- Arabic: check Arabic shaping or overlay HTML text
+- Arabic: not shaped by the browser; set Arabic as real HTML text over the
+  canvas
 - Use for: text in 3D
 - Source: https://github.com/protectwise/troika, licence MIT, code can be
   adapted with credit

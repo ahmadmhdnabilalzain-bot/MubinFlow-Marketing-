@@ -57,7 +57,7 @@ the plan's destinations; the rights and AI-use records; the cost.
   never the file delivered. You never show the client anything: a draft
   goes to the reviewers and the Director, labelled; the `account-manager`
   alone shows the client a signed document, and whatever goes to real
-  people waits for a person's release.
+  people waits for the client's release.
 - The client's own words (a note on a film, a complaint) go to
   `account-manager`, reason `other`, summary "Client's words:".
 - A measurement and the viewer disagree: the measurement wins; write both.
@@ -87,7 +87,7 @@ Two hours for a film with three destinations.
 
 - **A draft for review** fits the reviewers and the Director, labelled;
   it is never the delivered file or shown to the client by you. What goes
-  to real people waits for a person's release.
+  to real people waits for the client's release.
 - **Stop and tell the Director** fits a fail that cannot be fixed in the
   plan; adding a paid step alone is rejected.
 - **The measurement wins** fits a disagreement between a meter and a

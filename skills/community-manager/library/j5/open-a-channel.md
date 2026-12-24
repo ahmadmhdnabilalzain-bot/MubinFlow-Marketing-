@@ -1,5 +1,7 @@
 # Playbook: open a members' channel on a platform
 
+> Advice only: not a service we sell. Do not offer it.
+
 Trigger: a client has agreed a community (see
 [building a community](../../frameworks/building-a-brand-community.md))
 and the platform is chosen. Opening it is public, so it is prepared
@@ -12,8 +14,8 @@ for the client's release and never started alone.
    [Slack](slack-communities.md), [forum](forums-discourse.md) or
    [WhatsApp](whatsapp-business-setup.md). Write one line on why
    and one on why not the others. Done when the client has both.
-2. Safety layer from the file; screenshot every setting. Done when a
-   second person can read the list and find nothing open.
+2. Safety layer from the file; screenshot every setting. Done when the
+   client has the list and nothing is open.
 3. Rules ([template](../../templates/community-rules.md)) in Arabic and
    English; welcome post; pinned.
 4. Moderation settings by platform

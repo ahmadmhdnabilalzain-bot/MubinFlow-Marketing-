@@ -2,6 +2,9 @@
 
 ## When to use it
 
+**Advice only: shoots, talent and creators are not a service we sell.**
+Use this to advise a client who books them.
+
 Use it when a job needs a person or a company outside the agency's own
 makers: a director or DOP, a motion or 3D studio, a photographer, an
 illustrator, a type designer, a voice actor, on-camera talent, a
@@ -125,9 +128,9 @@ Send the `creative-brief` plus a vendor sheet:
 
 ## Manage the work through the stages
 
-1. **Kick-off.** Read the brief aloud to the vendor (or send a short
-   video from a person), including the proposition. Done when the
-   vendor restates the idea and the audience correctly.
+1. **Kick-off.** Send the brief in writing, the proposition first,
+   and ask the vendor to restate it. Done when the vendor restates the
+   idea and the audience correctly.
 2. **Concept gate.** Judge fit to the idea, not polish.
 3. **Rough gate.** Judge on the actual cut or layout, not a description
    ([signoff review](../checklists/signoff-review.md)).

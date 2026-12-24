@@ -1,8 +1,8 @@
 # Heavy 3D hero starter: poster first, budgeted, freed on exit
 
 A page that paints a still first and brings a live 3D scene in behind
-it without moving anything. Seed it, then replace the stand-in object,
-the two posters and the copy.
+it without moving anything. Seed it, then add the supplied model, the two
+posters and the copy. No stand-in object is drawn.
 
 ## What it does
 
@@ -22,8 +22,8 @@ the two posters and the copy.
 
 1. Replace `public/poster-wide.webp` (16:10) and `poster-tall.webp`
    (about 390x844) with stills of your real scene.
-2. Set `MODEL` in `src/scene.js` to a meshopt + KTX2 `.glb`. Until then
-   a stand-in object keeps the page runnable.
+2. Put a supplied meshopt + KTX2 `.glb` at `public/models/product.glb`
+   (the `MODEL` path in `src/scene.js`). Without it the poster stays.
 3. Install, build and preview with `site_workspace`; check widths with
    `site_check`. Add `?tier=low` or `?tier=poster` to see each path.
 

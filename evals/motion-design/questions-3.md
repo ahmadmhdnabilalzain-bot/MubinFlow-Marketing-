@@ -62,8 +62,8 @@ bytes). Remotion is free only for an individual, a
 for-profit of up to 3 people or a non-profit; otherwise a company licence
 ($0.01 a render with a $100 monthly minimum for code that calls the render
 commands, as read 2026-12-06), also for `@remotion/transitions`,
-`@remotion/lottie` and `@remotion/media`: the owner's decision before use
-in the product. Not legal advice.
+`@remotion/lottie` and `@remotion/media`: decided not to use it in the
+product. Not legal advice.
 Files: `toolbox.md`, `tool-motion-libraries.md`, `tool-remotion.md`
 
 ### Q48
@@ -87,15 +87,15 @@ cheap. Name three settings that change how it looks, with the measured
 effect of each.
 
 Expected answer: Easing: linear moved a constant 60 px a frame, an
-ease-out (`power3.out`) 212 px at the first step settling in 12 frames.
-Motion blur: `data-motion-blur="on"` with `data-motion-blur-shutter="180"`
-took the fastest-frame edge from 3 px to 148 px (360 gave 271); without
-built-in blur render at 8x the rate and average 4 sub-frames (172 px,
-nearly smooth) because 2 samples show two ghost edges. Colour: only
-HyperFrames tags BT.709 limited range; untagged output decoded as another
-matrix moved a patch by up to 7 levels. Pacing: render at 30; a 24 fps
-render converted to 30 repeats every fifth frame.
-File: `tool-hyperframes.md`, `tool-ffmpeg-assembly.md`
+ease-out (quartic, anime.js `outQuart`) 212 px at the first step settling in 12
+frames. Motion blur: `data-motion-blur="on"` with
+`data-motion-blur-shutter="180"` took the fastest-frame edge from 3 px to 148 px
+(360 gave 271); without built-in blur render at 8x the rate and average 4
+sub-frames (172 px, nearly smooth) because 2 samples show two ghost edges.
+Colour: only HyperFrames tags BT.709 limited range; untagged output decoded as
+another matrix moved a patch by up to 7 levels. Pacing: render at the delivery
+rate; a 24 fps render converted to 30 repeats every fifth frame. File:
+`tool-hyperframes.md`, `tool-ffmpeg-assembly.md`
 
 ### Q50
 Which route draws Arabic correctly in FFmpeg, and what must never be done

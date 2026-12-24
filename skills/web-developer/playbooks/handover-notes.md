@@ -39,7 +39,7 @@ you, attached to the `landing-page-build`.
        ../library/craft/review-loop.md)).
 3. **Test the notes** by following them yourself on staging from
    the top. Done when every step works as written.
-4. **Hand over** in a call or message; confirm the client has the
+4. **Hand over** in a written message; confirm the client has the
    logins in their own password manager (never in the notes
    themselves or in chat).
 
@@ -68,8 +68,7 @@ you, attached to the `landing-page-build`.
   the page holds only what the staff do.
 - **Renewal dates**: always on the page: domain, certificate, plugin
   licences, the hosting plan.
-- **Does not fit**: a site the agency keeps maintaining under a signed
-  mandate with no client staff edits; there a short owner-and-access
-  list is enough.
+- **Does not fit**: a site no client staff will edit; there a short
+  owner-and-access list is enough.
 - **Trap**: notes tested only by their author. Hand them to someone who
   did not build the page and watch where they stop.

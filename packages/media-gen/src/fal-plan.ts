@@ -3,6 +3,8 @@
 // against the endpoint's schema. The functions a sheet cannot carry
 // (a source film, layers, segment, upsample, ...) are typed operations
 // in `fal-run.ts`. A model not on org/gen-models.json is refused.
+import { promptFaults } from "../../../tools/lib/pre-make.mjs";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
@@ -44,15 +46,15 @@ Record<string, unknown> | Failure {
     + "21:9, 16:9, 4:3, 1:1, 3:4 and 9:16");
   const body: Record<string, unknown> = { prompt: sheet.prompt,
     aspect_ratio: ratio[0], duration: Math.ceil(len - 1e-9) };
+  const tooBig = filmSizeProblem(w, h);
+  if (tooBig) return refuse(tooBig);
   const short = Math.min(w, h);
   if (model === "muse_video_2_0") {
     if (short > 720) return refuse("muse_video_2_0 makes 720p at most: "
       + "ask for happy_wan for a larger film");
     body.resolution = "720p";
   } else {
-    if (short > 1080) return refuse("happy_wan makes 1080p at most");
-    body.resolution = short <= 480 ? "480p" : short <= 720 ? "720p"
-      : "1080p";
+    body.resolution = short <= 720 ? "720p" : "1080p";
     body.audio = sheet.sound === true;
   }
   const pics = refs.filter(isPic).map(uri);
@@ -92,6 +94,8 @@ function pictureBody(fn: string, r: MarketingMediaRequest, sheet: Sheet,
     + "height");
   const size = pickNb3Size(w, h);
   if (!size) return refuse(`no ratio of Nano Banana 3 holds ${w}x${h}`);
+  if (size.tier === "4K") return refuse("4K is not made until the owner "
+    + `says so (4vz): ${w}x${h} needs it, ask for 2048 pixels or less`);
   const body: Record<string, unknown> = { prompt: sheet.prompt,
     aspect_ratio: size.ratio, resolution: size.tier,
     num_images: sheet.images ?? 1,
@@ -121,6 +125,9 @@ const recordOf = (fn: string, model: string, kind: string) =>
         .digest("hex") };
   };
 
+// the owner's banned looks, held on this road as on the others (4sd)
+const LOOKS = ["neon", "stock", "emoji"];
+
 /** The plan of a request, or why it cannot be made. */
 export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   refs: Ref[], roles: (string | undefined)[]): FalPlan | Failure {
@@ -129,6 +136,9 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     "fal makes pictures and film only");
   const off = whyNotAllowed(kind, r.model);
   if (off) return refuse(off);
+  const banned = promptFaults({ kind, prompt: sheet.prompt })
+    .filter((x) => LOOKS.includes(x.rule));
+  if (banned.length) return refuse(banned.map((x) => x.why).join("; "));
   const model = genModelOf(kind, r.model)!;
   const named = FAL_ENDPOINTS[r.model]?.fn;
   const used = refs.filter((x) => x.role !== "mask");

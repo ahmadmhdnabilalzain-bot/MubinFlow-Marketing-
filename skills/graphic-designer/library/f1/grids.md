@@ -59,7 +59,7 @@ sizes; give captions a leading that is half a baseline (6 pt steps).
 - Start: 12 columns, 24 px gutter, 1,200 px container: each column is
   (1200 - 11 x 24) / 12 = 78 px. A spacing scale of 4 or 8 px steps.
 - Depart when: content is a single reading column (an article):
-  limit the line to 45 to 75 characters [judgment], not a grid.
+  limit the line to 60 to 75 characters [judgment], not a grid.
 - Trap: a grid that ignores the Arabic line's greater length; test
   both languages at the same width.
 
@@ -98,7 +98,7 @@ sizes; give captions a leading that is half a baseline (6 pt steps).
 ## Sourced figures and traps
 
 - Butterick: a line of 45 to 90 characters (2 to 3 alphabets) reads
-  well [S17200]; the 45 to 75 above is a stricter [judgment] for
+  well [S17200]; the 60 to 75 above is a stricter [judgment] for
   narrow columns, so a column below 45 or above 90 is the fault.
 - Leading: 120 to 145 per cent of the point size for most text
   [S17201]. 10 on 12 is 120 per cent, the floor of that range.

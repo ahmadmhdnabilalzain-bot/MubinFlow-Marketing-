@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14.
 
+Advice only: not a service we sell. Affiliates and creator
+deals wait until talent signs up; never offer them.
+
 Read when a store wants customers or outside partners to bring new
 buyers for a reward. The one-line referral lever is in
 [retention](retention.md); this file designs the programme. Margin
@@ -58,13 +61,14 @@ before other marketing. [judgment]
 - **One tap to share**: a WhatsApp share with a prefilled message and
   a personal link or code. In the UAE, WhatsApp is where a
   recommendation travels; email and a long form lose most senders.
-  Pre-fill in the customer's language; offer both Arabic and English.
+  Pre-fill in the customer's language; offer each language the client
+  chose.
 - **The invited buyer's page**: show who recommended them if the
   referrer agrees, state the reward and its terms in one line, and
   keep the code applied through checkout. Check on a phone.
 - **Terms in plain words**: who qualifies, what counts as a new
   customer, the minimum order, the expiry, what happens on return.
-  Put the terms next to the reward, in both languages.
+  Put the terms next to the reward, in every language the client chose.
 
 ## Run an affiliate programme
 

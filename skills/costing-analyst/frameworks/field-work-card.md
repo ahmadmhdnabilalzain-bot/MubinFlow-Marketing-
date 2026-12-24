@@ -1,5 +1,11 @@
 # Field-work card: shoots and other real-world services
 
+> Advice only for shoots, drone, talent, UGC and creators: not a
+> service we sell until enough talent is registered (4wc). The client
+> price of a shoot will then be the shooter's price plus 20% (4gc),
+> and so will any other outside talent's (4hp);
+> this file records cost only. Permits, printing and licences apply.
+
 Use when a piece needs real footage, real photos or any service done
 by a person or an authority in the real world (LEDGER 4fz, 4gc). Do
 not use for the agency's own API calls. Pricing is parked (4qq, 4qy):
@@ -22,7 +28,7 @@ number.
   sources (LEDGER 4bh).
 
 ## Other real-world services (owner, 4fz)
-Models, presenters, voice-over artists, food or prop stylists, drone,
+Models, presenters, food or prop stylists, drone,
 travel outside Dubai, extra hours or sessions, a second location,
 items beyond the set, printing and any other bought-in service.
 - Cost = the higher end of at least three current UAE sources, each
@@ -60,8 +66,7 @@ booked.
 ## Worked (invented figures)
 Mina Grill, one 2-hour Dubai Marina session, photo and video. Three
 sources dated today, in USD: 410, 490, 440. The cost line is 490, the
-higher end, nothing added. A voice-over artist, 30 s Khaleeji Arabic:
-three dated sources, the higher end as its own line, nothing added. A
+higher end, nothing added. A
 filming permit: the authority's page, read today, gives the figure;
 the line carries it, issuer and date named; no second or third source,
 nothing added.

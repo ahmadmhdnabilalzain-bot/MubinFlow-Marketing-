@@ -11,7 +11,7 @@ Tags: [S#] source; [judgment] pack rule; [unverified] not read.
 
 ## What was read and not read
 
-- Read today: the Google Ads policy overview page (four broad areas,
+- Read 2026-12-14: the Google Ads policy overview page (four broad areas,
   enforcement, appeals) [S7507]; the TikTok advertising policies index
   (the page is dated "Last updated: August 2025" and lists 20 policy areas
   (and two Pangle sets) and the resource articles) [S7508].
@@ -138,8 +138,9 @@ and compliance; it is not a per-piece finding.
 - **A regulated sector (health, money, property finance):** compliance
   agent first, then this method; the platform's category approval is a
   held row.
-- **A creator brief:** the platform's branded-content rules and the UAE
-  disclosure duty; check the creator's post, not only the brief.
+- **A creator brief** (advice only: we sell no creator work yet): the
+  platform's branded-content rules and the UAE disclosure duty; check the
+  creator's post, not only the brief.
 - **A shopping feed:** the destination layer dominates; price, stock and
   the business name must match the shop.
 - Rejected here: a stored checklist of "banned words". Policies change and

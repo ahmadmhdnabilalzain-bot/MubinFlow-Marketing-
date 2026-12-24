@@ -104,6 +104,32 @@ describe("the report names seasons only when they apply", () => {
     expect(r.map((s) => s.id)).toEqual(expect.arrayContaining(["ramadan",
       "eid"]));
   });
+  it("marks Ramadan and Eid as estimates until announced", () => {
+    const r = marketingSeasonsOver("2027-02-01", "2027-03-14");
+    const by = (id: string) => r.find((s) => s.id === id)!;
+    expect(by("ramadan").estimate).toBe(true);
+    expect(by("eid").estimate).toBe(true);
+    expect(marketingSeasonsOver("2026-07-01", "2026-07-30")[0]!.estimate)
+      .toBe(false);
+  });
+  it("drops the mark once the UAE announcement is recorded", () => {
+    const said = (event: "ramadan-start" | "eid-al-fitr", date: string) => ({
+      country: "ae" as const, event, hijriYear: 1448, date,
+      source: "invented announcement", announcedOn: "2027-02-07" });
+    const r = marketingSeasonsOver("2027-02-01", "2027-03-14", [
+      said("ramadan-start", "2027-02-08"),
+      { ...said("eid-al-fitr", "2027-03-09"), announcedOn: "2027-03-08" }]);
+    expect(r.filter((s) => s.id === "ramadan" || s.id === "eid")
+      .map((s) => s.estimate)).toEqual([false, false]);
+  });
+  it("the report says a moving date is an estimate", () => {
+    const c = marketingComparePeriods([...days("2027-01-01", 30, 100),
+      ...days("2027-02-15", 30, 80)], "reach", "2027-03-16", 30);
+    const [l] = marketingPeriodReport([{ platform: "instagram",
+      compare: c }]);
+    expect(l!.cause).toContain("an estimate until the official UAE "
+      + "announcement");
+  });
   const fell = marketingComparePeriods([...days("2026-09-01", 30, 100),
     ...days("2026-10-01", 30, 80)], "reach", "2026-10-30", 30);
   it("never invents a cause", () => {

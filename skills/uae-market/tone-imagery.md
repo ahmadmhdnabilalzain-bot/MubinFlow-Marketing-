@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Read when writing or reviewing copy, visuals, video or influencer
-briefs. The reasons are in [culture and values](culture.md).
+Read when writing or reviewing copy, visuals or video. The reasons are in
+[culture and values](culture.md).
 
 ## Right and wrong
 
@@ -42,9 +42,10 @@ briefs. The reasons are in [culture and values](culture.md).
 - Light, playful, wordplay-led: fits food, retail and entertainment
   with a younger audience; never on religion, nationality or gender,
   and never in Ramadan daytime imagery.
-- Emirati dialect line: fits only where the brand sheet confirms it
-  and the client's Arabic reader has agreed; not a fit for mixed
-  audiences, where standard or white-dialect Arabic reads as neutral.
+- Dialect line: written copy is formal Arabic unless the client asks
+  for a dialect; never a generated Emirati voice in an ad.
+- Arabic: when the client chose it for the order (5bf), on every
+  service; the order's languages are never assumed.
 - Flag, portrait or skyline: skyline for place, brand colours for
   National Day; the flag guide (read 2026-12-14, see the national
   symbols file in compliance) bars use on disposables and edibles.

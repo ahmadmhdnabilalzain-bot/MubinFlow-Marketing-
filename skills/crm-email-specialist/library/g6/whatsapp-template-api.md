@@ -120,8 +120,8 @@ card). Consent and opt-in come first: see
 
 ## Run here
 
-Not run: no WhatsApp account was available and no message is sent
-without the owner's go-ahead. The field limits come from Meta's page
+Not run: no WhatsApp account was available, and the agency sends no
+campaign message (4uf). The field limits come from Meta's page
 of 2026-12-13, with template fundamentals checked again on
 2026-12-14 (page dated 2026-12-11).
 

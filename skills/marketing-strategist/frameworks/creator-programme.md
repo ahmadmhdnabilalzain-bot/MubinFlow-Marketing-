@@ -1,5 +1,7 @@
 # Creator programme: tiers, budget, contract, measures
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-10. The Meta, TikTok and visitor-permit pages were
 read; the resident permit page and start date could not be opened and
 stay `[unverified]`.
@@ -87,8 +89,8 @@ screenshots. Done when each shortlisted creator has those four items.
   production, tracking and permits. [judgment]
 - Hold 20 per cent of the programme budget uncommitted until the first
   four posts are read. Done when the plan shows a held line.
-- Where the agency's own creators are not used, an agency or talent
-  management fee is added; ask for it as a line, not inside the fee.
+- Where creators are booked through an agency or talent manager, its
+  fee is added; ask for it as a line, not inside the creator's fee.
 
 ## Contract clauses (the senior list)
 
@@ -98,8 +100,9 @@ contract template; the strategist lists what the programme needs and why.
 1. Permit: the creator's advertiser permit number and validity on
    file, matched to the posting account. Rules, who is exempt and how
    to check: [compliance](../../compliance/SKILL.md), permits file.
-   A visiting creator's permit costs AED 500 and is stated to take 3
-   working days [S54]. The NMA's initiative page says the permit is
+   A visiting creator's permit is listed at AED 500 (unverified;
+   check before quoting); 3 working days to decide is stated [S54],
+   plan 21 working days [judgment]. The NMA's initiative page says the permit is
    needed to advertise on social media, paid or not; it lasts one
    year for citizens and residents and three months for visitors,
    and holders must show the permit number on the account [S57].
@@ -125,8 +128,8 @@ contract template; the strategist lists what the programme needs and why.
 6. Exclusivity: category and period only (for example the same
    category for 30 days around the campaign). Wide exclusivity costs
    more; price it. Competitors named, not "similar brands".
-7. Approval: two rounds of agency-made work (4qr); a third round is refused
-   plainly. For a creator: one
+7. Approval: one free change on each agency-made social piece (5ba);
+   a second is refused plainly. For a creator: one
    script or storyboard check and one cut check, each with a
    two-working-day response, and a fee only if the brand changes
    scope. A creator's voice is why they were booked; approve

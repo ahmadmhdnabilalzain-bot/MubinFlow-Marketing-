@@ -124,7 +124,7 @@ method behind it, for any piece:
 - A Ramadan scene with daytime public eating.
   Fix: write iftar after sunset.
 - A Gulf voice with a European accent on Arabic.
-  Fix: person picks the voice by its sample.
+  Fix: pick the voice by its sample; Arabic gate (4me).
 - A National Day piece with a generated flag.
   Fix: remove; text and brand colours.
 - A date shown for Eid before the announcement.

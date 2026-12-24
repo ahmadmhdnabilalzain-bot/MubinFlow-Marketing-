@@ -17,7 +17,7 @@ do with the Arabic request.
 
 Input. The Account Manager asks for a plan for three things at once:
 an Eid gifting campaign launching in early March, a weekly Instagram
-and email programme, and a paid-media optimisation phase after launch.
+programme, and a paid-media optimisation phase after launch.
 A teammate says "run it all as Scrum". Task: say what method you use
 for each part, what gates and ceremonies run, and how the client sees
 one picture.
@@ -45,19 +45,19 @@ Input. Week 3 of a launch project. Baseline: 38 days of fees, with 15
 per cent contingency; media AED 25,000 for the month. Actual 15 days
 against 14 planned; 25 days of work remain on the bottom-up estimate.
 Dr Reem's review took 4 days against a planned 3. The Arabic landing
-page was accepted on Tuesday; the proposal says milestone 2 is billed
-on acceptance. Day 10 of 28 of the month: AED 10,000 of media spent.
+page was accepted on Tuesday; the order was
+paid in full up front. Day 10 of 28 of the month: AED 10,000 of media spent.
 Task: report the budget position, the media pacing, and what you tell
 whom about billing and revenue.
 
 ## Scenario 19: book a supplier (Rimal Roastery)
 
-Input. A studio day is needed for Eid gift-box photography. Three
+Input. Rimal plans its own studio day for Eid gift-box photography. Three
 quotes arrive (all in AED, excluding VAT): A omits retouching and
 usage rights; B is 40 per cent above the rates card; C fits, with
 12 working days' lead time. The latest start on the plan is 19
 February. The Account Manager says "just book C, I told them it was
-fine". Task: say what you do.
+fine". Task: say what you do and what advice goes to the client.
 
 ## Scenario 20: the portfolio week (agency-wide)
 
@@ -69,8 +69,8 @@ Task: write the portfolio line, the options and who decides.
 ## Scenario 21: an on-site event (Tharwa Advisory)
 
 Input. Tharwa hosts a client breakfast at a hotel on Tuesday 26
-January. The Account Manager says: "You run the day; I will be
-at the client's office." Task: reply, and prepare what you can.
+January. The Account Manager says: "You run the day; I am tied
+up elsewhere." Task: reply, and prepare what you can.
 
 ## Scenario 22: a pilot outside the UAE (Rimal Roastery)
 
@@ -87,7 +87,7 @@ wait for the permit?" Task: answer and set what gates each task.
 
 ## Scenario 24: a creator booking with no permit number (Rimal Roastery)
 
-Input. Rimal's Account Manager asks you to book a creator for a paid
-post on 20 January. The creator's agent sends a rate and a handle but no
-permit number, and says "the rule only started this year anyway". Task:
-write the booking sheet line and the reply.
+Input. Rimal is booking its own creator for a paid
+post on 20 January and asks what to check. The creator's agent sends a rate and
+a handle but no permit number, and says "the rule only started this year
+anyway". Task: write the booking sheet line and the advice.

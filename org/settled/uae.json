@@ -1,0 +1,627 @@
+{
+ "topic": "uae",
+ "read": "2026-12-23",
+ "note": [
+  "What holds, one answer per question. A place is path:line followed",
+  "by what it says or needs. A URL is split in parts to be joined",
+  "with no space. Packs are not yet edited."],
+ "sources": {
+  "tdra": [
+  "https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/",
+  "cellular-phone-spam-regulatory-policy-English.ashx"],
+  "holidays": [
+  "https://u.ae/en/information-and-services/public-holidays-and",
+  "-religious-affairs/public-holidays"],
+  "telemarketing": [
+  "https://uaelegislation.gov.ae/en/legislations/2519/download"],
+  "wam": [
+  "https://www.wam.ae/en/article/bkxzoe1-uae-media-council-laun",
+  "ches-advertiser-permit"],
+  "film": ["https://www.film.gov.ae/"],
+  "res106": ["https://uaelegislation.gov.ae/en/legislations/4506/download"],
+  "childlaw": ["https://uaelegislation.gov.ae/en/legislations/3912/download"],
+  "dubaimanual": [
+  "https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content",
+  "-Technical-Manual.pdf"],
+  "nmaguide": [
+  "https://nma.gov.ae/assets/a35114c5/national-identity-guide-a",
+  "rabic.aspx"],
+  "fines42": ["https://uaelegislation.gov.ae/en/legislations/2868/download"],
+  "khaleej": [
+  "https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-",
+  "social-media-content-reasoning-explained"]},
+ "settled": [
+  {
+  "question": [
+  "At what hours may a marketing SMS or WhatsApp promotion be sent?"],
+  "answer": [
+  "The agency default is 09:00 to 18:00 UAE time. The TDRA outer",
+  "limit for marketing SMS is 07:00 to 21:00."],
+  "condition": [
+  "A wider window, never beyond 07:00 to 21:00, only when the client",
+  "confirms it in writing."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "TDRA spam policy v1.1, arts 8.3 and 9.2.4: no marketing text from",
+  "9pm to 7am"],
+  "source": "tdra"},
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Cabinet Resolution 56 of 2024, art 5(3): telemarketing calls 09:00",
+  "to 18:00"],
+  "source": "telemarketing"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/sms-sender-ids-and-opt-out.md:20",
+  "states the 07:00 to 21:00 window"],
+  [
+  "skills/compliance/sms-sender-ids-and-opt-out.md:65-70",
+  "adds the 09:00 to 18:00 agency rule"],
+  ["skills/compliance/electronic-marketing.md:103-110", "same two limits"],
+  [
+  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:23-25",
+  "same two limits"],
+  [
+  "skills/crm-email-specialist/playbooks/lifecycle-map.md:72",
+  "09:00 to 18:00 working rule"],
+  [
+  "skills/copywriter/checklists/sms-send-test.md:7",
+  "names only 07:00 to 21:00; should also carry the agency default"],
+  [
+  "packages/engine/src/marketing/preflight-consent.ts:98-99",
+  "holds only outside 07:00 to 21:00; should apply the agency default"],
+  ["packages/connect-whatsapp/src/types.ts:85", "default 09:00 to 18:00"],
+  ["packages/connect-email/src/hours.ts:20", "default 09:00 to 18:00"]]},
+  {
+  "question": ["In Ramadan, when are offers released?"],
+  "answer": [
+  "Social posts after iftar. SMS and WhatsApp promotion stays",
+  "inside 09:00 to 18:00."],
+  "condition": [
+  "As for the send window: wider only with written client",
+  "confirmation."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["TDRA spam policy v1.1 sets no Ramadan exception"],
+  "source": "tdra"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/uae-market/working-week.md:47-57",
+  "says plan sends after iftar, without naming the channel"],
+  [
+  "skills/uae-market/calendar-moving.md:102",
+  "release content and offers after iftar, without naming the channel"],
+  [
+  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:54",
+  "email after iftar; SMS and WhatsApp inside 09:00 to 18:00"],
+  ["skills/crm-email-specialist/uae.md:53-55", "same split by channel"]]},
+  {
+  "question": ["Which window around Friday prayer is kept clear?"],
+  "answer": [
+  "Friday only, about 12:30 to 14:00; the sermon and prayer are at",
+  "12:45 since 2 January 2026."],
+  "condition": [
+  "Other weekdays carry no such block. No copy states a prayer time",
+  "unless the client gives it."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Pack sources S8807 and S8700; not re-read today"]}],
+  "date": "2026-12-23",
+  "places": [
+  ["skills/uae-market/working-week.md:22-24", "Friday, about 12:30 to 14:00"],
+  [
+  "skills/client-onboarding/playbooks/welcome-and-setup.md:103",
+  "Friday, about 12:30 to 14:00"],
+  [
+  "skills/crm-email-specialist/playbooks/lifecycle-map.md:79",
+  "Friday, nothing 12:00 to 14:00; align to 12:30"],
+  [
+  "packages/engine/src/marketing/gulf-calendar-ramadan.ts:134-135",
+  "adds the Friday block to every day; limit it to Fridays"],
+  [
+  "skills/gulf-reader/library/g4/islamic-calendar-tone.md:105-113",
+  "Friday prayer 12:45, consistent"]]},
+  {
+  "question": ["How long is evidence of marketing-text consent kept?"],
+  "answer": [
+  "Agency rule: for as long as we send, and two years after the last",
+  "message."],
+  "condition": [
+  "The TDRA two-year duty (art 10.1) is written for the licensed",
+  "operator; we follow it as our own working rule."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["TDRA spam policy v1.1, arts 5.6, 5.7, 10.1, 10.2 and 10.3"],
+  "source": "tdra"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/sms-sender-ids-and-opt-out.md:40-42",
+  "two years after the last message (art 10.1)"],
+  [
+  "skills/compliance/electronic-marketing.md:126",
+  "keep while marketing texts continue; add the two years"],
+  [
+  "skills/compliance/electronic-marketing.md:265",
+  "annex keeps opt-out records two years"]]},
+  {
+  "question": ["How fast is an opt-out honoured?"],
+  "answer": ["At once, and never later than 24 hours, in every channel."],
+  "condition": [
+  "A platform stop reply acts at once; a request made by hand is",
+  "suppressed the same day."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Agency rule in the compliance pack; no single official period read",
+  "for every channel"]}],
+  "date": "2026-12-23",
+  "places": [
+  ["skills/compliance/electronic-marketing.md:151", "at once"],
+  ["skills/compliance/electronic-marketing.md:193", "within 24 hours"],
+  ["skills/compliance/data-protection.md:121", "same day, every channel"],
+  [
+  "skills/crm-email-specialist/checklists/governance-review.md:20",
+  "same day"],
+  [
+  "skills/crm-email-specialist/library/g6/transactional-and-newsletter.md:43",
+  "at once"],
+  [
+  "skills/crm-email-specialist/playbooks/whatsapp-marketing.md:101",
+  "at once"],
+  [
+  "skills/measurement/consent-and-privacy.md:39",
+  "within a day for tracking audiences"]]},
+  {
+  "question": [
+  "May a client advertisement or product show the flag or emblem?"],
+  "answer": [
+  "No. Use a colours-only design that does not copy the flag order or",
+  "proportions."],
+  "condition": [
+  "An exception only with written permission for that use, sent to",
+  "the account lead. Government clients follow the entity guidelines."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Older government flag guideline, pack source S85, not re-read",
+  "today. The 2023 guide on assets.u.ae, read today, shows geometry,",
+  "colours and wrong uses; its text states no advertising rule"]}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/ip-and-likeness-more.md:194-203",
+  "no flag in advertising or publicity"],
+  [
+  "skills/compliance/national-symbols-and-sacred-text.md:14",
+  "no flag for advertising"],
+  [
+  "skills/compliance/national-symbols-and-sacred-text.md:50-52",
+  "colours-only design"],
+  [
+  "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md:84-89",
+  "never a flag"],
+  [
+  "skills/creative-director/library/j9/uae-season-codes.md:21-24",
+  "lists the flag as an image; should say no flag in ads"],
+  [
+  "skills/graphic-designer/uae.md:79-81",
+  "flag colours within flag conditions"],
+  [
+  "skills/graphic-designer/library/j10/seasonal-visual-codes.md:44-47",
+  "colours used with respect; should point to the no-flag rule"],
+  [
+  "skills/creative-director/uae.md:75-77",
+  "avoid decorating assets in the flag"],
+  ["skills/copywriter/uae.md:83-87", "no flag over a logo or on products"]]},
+  {
+  "question": ["Which dates is National Day?"],
+  "answer": ["2 and 3 December."],
+  "condition": ["None."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "u.ae holiday page, updated 29 October 2026: National Day 2 and 3",
+  "December"],
+  "source": "holidays"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/marketing-strategist/frameworks/events-and-sponsorship.md:17",
+  "says 2 December only"],
+  [
+  "skills/community-manager/library/j5/seasonal-moderation.md:24",
+  "says 2 December only"],
+  [
+  "skills/arabic-editor/frameworks/religious-and-cultural-phrases.md:19",
+  "says 2 December only"],
+  ["skills/industry-playbooks/luxury.md:69", "says 2 December only"],
+  ["skills/scrapecreators/uae-use.md:43", "says 2 December only"]]},
+  {
+  "question": ["Is a public holiday moved when it meets a weekend?"],
+  "answer": [
+  "No. A holiday that meets a weekend or another holiday is not",
+  "moved. The Cabinet may still announce a moved day, as it did in",
+  "2026."],
+  "condition": ["Plan a moved day only after the Cabinet announces it."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["u.ae holiday page: Cabinet Resolution 27 of 2024, art 3"],
+  "source": "holidays"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/uae-market/calendar-moving.md:74-82",
+  "states the rule and the 2026 moves"],
+  [
+  "skills/uae-market/calendar-moving.md:34",
+  "a Saturday holiday may be moved; word it as a Cabinet announcement",
+  "only"],
+  ["skills/trend-analyst/playbooks/moments-next-30-days.md:58-59", "not moved"],
+  [
+  "skills/crm-email-specialist/library/e3/crm-calendar-uae.md:30-31",
+  "not moved"],
+  [
+  "skills/project-manager/uae.md:58",
+  "holidays near a weekend may be moved; the market pack does not",
+  "name which"]]},
+  {
+  "question": ["What does a visiting creator pay for the advertiser permit?"],
+  "answer": [
+  "AED 500 is reported on a search listing only: quote it as",
+  "unverified and read the NMA page before quoting."],
+  "condition": [
+  "Residents and citizens: free for the first three years, then AED",
+  "1,000."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "WAM, 30 July 2025: permit free for three years; visitor permit",
+  "three months, renewable once"],
+  "source": "wam"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/advertiser-and-creator-permits.md:71-74",
+  "AED 500 marked unverified"],
+  [
+  "skills/marketing-strategist/frameworks/creator-programme.md:101-102",
+  "states AED 500 as fact; mark it unverified"]]},
+  {
+  "question": ["How long to allow for a creator advertiser permit?"],
+  "answer": [
+  "The NMA states a decision in 3 working days and treats no decision",
+  "after 15 as a rejection. Plan 21 working days from complete",
+  "documents."],
+  "condition": ["The 21 days is our planning allowance, not a regulator time."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "NMA service page and guide, pack sources S171, S172; not re-read",
+  "today"]}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/advertiser-and-creator-permits.md:78-79",
+  "3 and 15 working days"],
+  ["skills/marketing-strategist/uae.md:103-104", "3 and 15 working days"],
+  ["skills/project-manager/uae.md:130-132", "plan 21 working days"]]},
+  {
+  "question": ["Which dialect readers and markers does Arabic review use?"],
+  "answer": [
+  "Gulf readers only. Other dialects are named only as faults to",
+  "reject."],
+  "condition": [
+  "Owner: \"We can about UAE only. Ignore any other country\" (LEDGER",
+  "4fq, 2026-12-13)."],
+  "authority": [{"read": "2026-12-23", "what": ["Owner decision, LEDGER 4fq"]}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/trend-analyst/frameworks/sensitivity-screen.md:39",
+  "model readers set to Gulf, Levantine and Egyptian; use Gulf",
+  "readers"],
+  [
+  "skills/trend-analyst/frameworks/dialect-checklist.md:75",
+  "same reader set"],
+  [
+  "skills/trend-analyst/frameworks/dialect-checklist.md:23",
+  "comparison columns, kept for spotting faults"]]},
+  {
+  "question": ["May another market rule or figure stand in for a UAE one?"],
+  "answer": ["No. Use the UAE venue or channel written specification."],
+  "condition": [
+  "A cinema loudness figure published abroad is never stated as a UAE",
+  "rule."],
+  "authority": [{"read": "2026-12-23", "what": ["Owner decision, LEDGER 4fq"]}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/platform-specs/ads/broadcast-cinema-and-anghami.md:53",
+  "loudness basis from a contractor in another market"]]},
+  {
+  "question": ["Who issues filming permits in Abu Dhabi?"],
+  "answer": [
+  "The Abu Dhabi Film Commission handles shooting permits. Confirm",
+  "the applicant licence condition with the Commission before quoting",
+  "it."],
+  "condition": ["Dubai: the Dubai Film and TV Commission."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Commission home page: offers shooting permit services; states no",
+  "licence condition"],
+  "source": "film"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/film-producer/uae.md:61-63",
+  "Commission issues to companies with a media-zone licence"],
+  [
+  "skills/compliance/ip-and-likeness-more.md:152-154",
+  "no Abu Dhabi permit page opened; name the Commission"]]},
+  {
+  "question": ["Is the agency VAT registered, and does it charge VAT?"],
+  "answer": [
+  "No. No VAT line, rate or wording on anything the agency issues,",
+  "and no input tax is recovered."],
+  "condition": [
+  "Client consumer prices follow the client tax position. Agency VAT",
+  "text applies only if it ever registers."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Owner: \"we are not vat registered so ignore vat totally\" (LEDGER",
+  "4ru; also 4io, 4vk)"]}],
+  "date": "2026-12-23",
+  "places": [
+  ["skills/managing-director/uae.md:40-41", "charges no VAT"],
+  [
+  "skills/compliance/e-invoicing-agency-invoices.md:103-107",
+  "speaks of the agency input tax; add that this applies only if it",
+  "registers"]]},
+  {
+  "question": [
+  "Does the permit chain hold a job on the agency licence activities?"],
+  "answer": [
+  "No. The owner has settled the agency licence activities; the",
+  "licence number and expiry stay on file."],
+  "condition": [
+  "Owner decision of 2026-12-20 (LEDGER 4vm). Client and creator",
+  "permit checks still apply."],
+  "authority": [{"read": "2026-12-23", "what": ["Owner decision, LEDGER 4vm"]}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/permit-chain-check.md:27-28",
+  "requires the licence to name media or advertising activity; defer",
+  "to the owner decision"]]},
+  {
+  "question": [
+  "May an online post be labelled as AI-made when no rule requires",
+  "it?"],
+  "answer": [
+  "Yes: the house rule labels realistic AI content. No UAE AI-label",
+  "law is confirmed, so none is claimed."],
+  "condition": ["Platform labelling rules apply as each platform states them."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Compliance pack reading; no official AI-label law opened"]}],
+  "date": "2026-12-23",
+  "places": [
+  ["skills/video-production/ai-video.md:80", "no confirmed UAE AI-label law"],
+  [
+  "skills/video-production/ai-video.md:48-64",
+  "disclosure and label rules per platform"]]},
+  {
+  "question": ["What is the minimum age for a personal social media account?"],
+  "answer": [
+  "15. From 15 to under 16 an account carries special restrictions.",
+  "Parental consent does not lift the bar."],
+  "condition": [
+  "A platform that allows 13 does not change the UAE age. Never brief",
+  "work that needs an account from a person under 15."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Cabinet Resolution 106 of 2026, art 3; official English text now",
+  "published"],
+  "source": "res106"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:84-92",
+  "age 15 stated; says the text is Arabic only and unopened; add the",
+  "15 to 16 restrictions"],
+  [
+  "skills/compliance/children-data.md:18-21",
+  "same; official English text now read"],
+  [
+  "skills/compliance/platform-ad-policies-other.md:119",
+  "app is 13+; add the UAE age of 15"]]},
+  {
+  "question": ["From when do the child digital safety rules apply?"],
+  "answer": [
+  "Decree-Law 26 of 2025 is in force since 1 January 2026 with one",
+  "year to comply, so by 1 January 2027. Resolution 106 (issued 17",
+  "June 2026) gives platforms 12 months from entry into force."],
+  "condition": [
+  "Resolution 106 enters into force the day after its Gazette",
+  "publication; that date was not read, so quote no end date for it."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Decree-Law 26 of 2025, arts 18 and 20"],
+  "source": "childlaw"},
+  {
+  "read": "2026-12-23",
+  "what": ["Cabinet Resolution 106 of 2026, arts 8 and 9"],
+  "source": "res106"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/children-data.md:45-47",
+  "1 January 2027 marked unverified; now in the official text"],
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:93-97",
+  "law-firm dates; replace with arts 8 and 9"]]},
+  {
+  "question": ["May children be targeted with tracking-based advertising?"],
+  "answer": [
+  "No. No behavioural or profile targeting of anyone under 18;",
+  "general contextual advertising only. Under-13 data is collected",
+  "only on the legal conditions, and never for marketing."],
+  "condition": [
+  "The Resolution duty is written for platforms; we apply it to our",
+  "own campaign settings."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Resolution 106, art 5(4); child means under 18"],
+  "source": "res106"},
+  {
+  "read": "2026-12-23",
+  "what": ["Decree-Law 26, art 7: under-13 data conditions"],
+  "source": "childlaw"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/children-data.md:34-44",
+  "under-13 conditions, consistent"],
+  [
+  "skills/compliance/children-data.md:81-83",
+  "no lookalikes from under-18 records"],
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:111-112",
+  "names only under-15s for paid social; add no profile targeting",
+  "under 18"]]},
+  {
+  "question": ["Who may wear Emirati national dress in an advertisement?"],
+  "answer": [
+  "Emirati citizens only. Men: kandura, ghutra and agal. Women: abaya",
+  "and shayla, so an abaya counts."],
+  "condition": [
+  "Written rule found for Dubai (Dubai Municipality manual 1.08,",
+  "section 2.2.6, outdoor and public advertising). Nationally it is a",
+  "statement by the NMA Secretary-General, reported by the press on",
+  "18 May 2026; no federal decision number or legal text naming it",
+  "was found. We apply it in every emirate and channel."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Dubai Municipality content manual 1.08, 2.2.6.1 to 2.2.6.9"],
+  "source": "dubaimanual"},
+  {
+  "read": "2026-12-23",
+  "what": ["Press report, not an official page: Khaleej Times, 18 May 2026"],
+  "source": "khaleej"},
+  {
+  "read": "2026-12-23",
+  "what": [
+  "NMA national identity in media content guide: guidance; asks",
+  "respectful use of dress; states no citizens-only rule"],
+  "source": "nmaguide"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/gulf-reader/frameworks/sensitivities.md:59-69",
+  "press report only; add the Dubai manual and the abaya"],
+  [
+  "skills/creative-director/uae.md:95-96",
+  "names the kandura only; add abaya and the other garments"],
+  ["skills/compliance/map-of-regulators.md:215-217", "press report only"],
+  [
+  "skills/arabic-editor/frameworks/registers.md:66-74",
+  "dress part reported in force; add the Dubai manual"],
+  [
+  "skills/generation-specialist/frameworks/emirates-dress-settings.md:23-31",
+  "writes kandura and abaya on generated people; bar them in adverts",
+  "for a persona who is not Emirati"]]},
+  {
+  "question": ["Does the dress rule cover AI-generated people and voices?"],
+  "answer": [
+  "No official text found says so or says otherwise. Agency rule",
+  "until it is confirmed: no generated person in Emirati national",
+  "dress or presented as Emirati, in any piece; no generated voice",
+  "speaks Emirati dialect in an ad. A client may supply their own",
+  "Emirati people."],
+  "condition": [
+  "The NMA guide asks that AI content show the Emirati persona and",
+  "dress authentically and accurately, and that AI use on national",
+  "matters is disclosed."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["NMA guide, section on AI-generated content; guidance"],
+  "source": "nmaguide"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/generation-specialist/frameworks/emirates-dress-settings.md:23-31",
+  "no rule on generated people in Emirati dress"]]},
+  {
+  "question": [
+  "May a person who is not Emirati speak the Emirati dialect in an",
+  "advert?"],
+  "answer": [
+  "Do not write or voice it. No official page stating a citizens-only",
+  "dialect rule was found."],
+  "condition": [
+  "The NMA guide discourages distorted or mocking use of the dialect.",
+  "The ban is reported by the press and not confirmed as legal text."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["NMA guide, Arabic language and Emirati dialect section"],
+  "source": "nmaguide"},
+  {
+  "read": "2026-12-23",
+  "what": ["Press report: Khaleej Times, 18 May 2026"],
+  "source": "khaleej"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/arabic-editor/frameworks/registers.md:66-74",
+  "never for a non-Emirati persona; consistent"],
+  ["skills/copywriter/frameworks/arabic-craft.md:34-38", "same; consistent"]]},
+  {
+  "question": ["What is the penalty for breaking the dress rule?"],
+  "answer": [
+  "No fine naming national dress was found. Federal schedule items",
+  "that may apply: disrespect of heritage and national identity AED",
+  "25,000 to 150,000; advertising not respecting culture, identity or",
+  "values AED 20,000 to 100,000; ignoring a competent authority",
+  "advert rule AED 10,000, doubled on repeat."],
+  "condition": [
+  "Which item applies is for the regulator. A press or social-media",
+  "figure of AED 30,000 was not found in any official page."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Cabinet Resolution 42 of 2025: table 1 item 14; table 2 items 9",
+  "and 18"],
+  "source": "fines42"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/gulf-reader/frameworks/sensitivities.md:193-194",
+  "do not quote a penalty from the press; consistent"]]}]}

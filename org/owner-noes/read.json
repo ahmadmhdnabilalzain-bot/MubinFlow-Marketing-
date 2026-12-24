@@ -1,0 +1,9 @@
+{
+ "note": [
+  "The ledger is read for noes up to this entry. A later entry is",
+  "either in the list or named under none, within three days of its",
+  "date (LEDGER 5bc)."
+ ],
+ "upTo": "5bg",
+ "none": ["5bf", "5bg"]
+}

@@ -1,5 +1,8 @@
 # Hybrid shoot, third-party quotes and fees
 
+> Advice only for the shoot: not a service we sell until talent
+> registers (4wc). Generated film is sold.
+
 Use when a package holds live footage a production house shoots and
 film the agency generates, cut together. A shoot the agency arranges
 through its own shooters is priced on the
@@ -61,11 +64,10 @@ The costing desk adds no fee, leaves no line for one and works out no
 figure for one. A client who asks why: those lines are passed on at
 cost. The sheet stays the owner's fixed price.
 
-The one exception is the shoot the agency arranges through its own
-shooters: the owner's rule is the shooter's price + 20% (LEDGER 4gc),
-set out in the [field-work card](field-work-card.md). It is the
-owner's rule, not the desk's, and nothing else gets a margin: no
-other real-world service, no supplier quote, no permit.
+The one exception is a shoot or other outside talent: the owner's rule
+is their price + 20% (LEDGER 4gc, 4hp), set out in the [field-work
+card](field-work-card.md). It is the owner's rule, not the desk's, and
+nothing else gets a margin: no other supplier quote, no permit.
 
 ## One price on the sheet
 The sheet is internal and the price is the owner's fixed price. The
@@ -75,10 +77,9 @@ put third-party money into a fixed-price total or hide it; it is declined,
 and the proposal shows the two parts.
 
 ## What to tell the Managing Director and the owner
-- The package is not API-led: say the share worked from the sheet,
-  agency price / (agency price + apart lines), not a stock fraction.
-  It is 14% in the surf example (8,860 of 62,760); the rest is the
-  supplier quotes at cost.
+- The package is not API-led: once the owner has set the price, say the
+  share worked out, agency price / (agency price + apart lines), not a
+  stock fraction. The rest is the supplier lines.
 - The price covers only what the agency makes; the shoot lines are
   quotes that lapse; the permit and releases are Compliance's.
 - No handling fee is added; the price rule has none.

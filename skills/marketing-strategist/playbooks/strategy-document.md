@@ -15,9 +15,9 @@ Artifacts consumed: `client-brief`, `research-dossier`; `measurement-plan`
 v1 only where it is already signed.
 
 `client-brief` and `research-dossier`; all earlier playbook outputs. For a
-social-media client the strategy is made before the quote, so no
-`measurement-plan` exists yet: state the measures you need and leave the
-events to the analyst. `measurement-plan` follows acceptance.
+social-media client the strategy is made after payment and intake,
+before any `measurement-plan` exists: state the measures you need and leave the
+events to the analyst. `measurement-plan` follows plan approval.
 
 ## Steps
 
@@ -63,8 +63,9 @@ events to the analyst. `measurement-plan` follows acceptance.
 7. **Edit for the reader.** Short sentences; define every term on
    first use; AED amounts; dates in full; tables only for numbers.
    Done when the owner could read it on a phone.
-8. **Route reviews.** Brand direction to the Creative Director; the
-   channel plan to the Performance Lead ([team briefing](team-briefing.md));
+8. **Route reviews.** The review goes to the Creative Director; the
+   channel plan goes to the Performance Lead in the hand-off
+   ([team briefing](team-briefing.md));
    then the checklist ([pre-handoff](../checklists/pre-handoff.md)) and
    the Account Manager. Done when comments are answered in the file.
 

@@ -30,8 +30,6 @@ export type FirstShotDeps = {
   { registry: Registry; shots: ShotIn[] } | undefined;
   /** The best route for this kind (4db), as the route table holds it. */
   best?: (s: ShotSpec) => { provider: string; model: string } | undefined;
-  /** Whether the client's brief asks for 4K in writing (4dc). */
-  written4k?: (client: string, s: ShotSpec) => boolean;
   /** The id of the client's brief this job is paid for (4bt). Unset,
    * or an empty answer: the job is refused. */
   brief?: (client: string, s: ShotSpec) => string | undefined;
@@ -74,8 +72,8 @@ string[] {
       out.push(`a prompt without ${i.code}: ${i.message}`);
     }
   }
-  const g = clientWorkGuard({ model: s.model, ...(s.size ? { size: s.size }
-    : {}) }, d.written4k?.(client, s) ?? false);
+  const g = clientWorkGuard({ model: s.model, film: gen === "video",
+    ...(s.size ? { size: s.size } : {}) });
   if (g && !g.ok) out.push(g.message);
   const rq = d.rules?.(s);
   const v = rq ? checkRules(rq) : undefined;

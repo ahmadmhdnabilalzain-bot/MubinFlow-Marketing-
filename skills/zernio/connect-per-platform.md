@@ -55,9 +55,9 @@ pickers.
 ## LinkedIn
 
 - Personal profiles and organisation pages connect through the same
-  account. Pages get full analytics, 30-minute video and the
-  comments API; personal profiles get limited analytics and 10 minutes
-  of video [S27].
+  account. Pages get full analytics and the comments API; personal
+  profiles get limited analytics [S27]. Video lengths are in
+  [other platforms](other-platforms-posting.md).
 - If the member administers an organisation, a `select_organization`
   step follows [S2]. A brand page is the client's company page, not
   the owner's own profile: pick it on purpose [judgment].
@@ -83,8 +83,8 @@ pickers.
   `twitter_passthrough` [S33]. X calls are passed through at X's
   rate: a post is $0.015, or $0.20 with a link [S5][S33].
 - Default for UAE SME clients: do not connect X unless the client
-  already posts there; a link post costs more than a month of a
-  low-band account [judgment].
+  already posts there; each link post costs $0.20 on top of the
+  account fee [S5][judgment].
 
 ## Pinterest, Snapchat, Google Business Profile
 

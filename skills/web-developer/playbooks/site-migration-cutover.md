@@ -46,13 +46,13 @@ protected pages. [S209]
 - **T-14 d** (you): baseline, map, staging crawl; verify the old and
   new sites in Search Console.
 - **T-7 d** (you): capacity check, as crawling rises after a move
-  [S209]; tell the host.
-- **T-72 h** (you): content freeze; lower DNS time to live to 300 s;
-  final crawl diff.
+  [S209]; the client tells the host.
+- **T-72 h**: you freeze content and run the final crawl diff; the
+  client lowers DNS time to live to 300 s.
 - **T-24 h** (operations-manager): go or no-go; rollback owner named;
   ads frozen.
-- **T-1 h** (you): full backup of the old site; the client's DNS export
-  copied.
+- **T-1 h** (client's user): full backup of the old site; their DNS
+  export copied.
 - **T0** (client's user): switch at the client's own provider with the
   owner's approval.
 - **T+15 min** (you): smoke test home, forms, checkout, login,
@@ -93,10 +93,11 @@ that comes before any date is fixed. [judgment]
 ## Rollback
 
 Write: the trigger list, the decision time (T+2 h for hard faults),
-who decides (operations-manager), and the steps. Hard triggers: 5xx
+who decides (operations-manager), and the steps (the client makes any
+DNS change). Hard triggers: 5xx
 over 2 % of requests for 15 minutes, redirect test under 99 %, forms
 or checkout failing, `noindex` or a block found live. Steps: restore
-the old DNS records from the export (300 s time to live makes this
+the old DNS records from the export (the client) (300 s time to live makes this
 minutes), re-enable the old host, post a status note, keep the new
 site on staging. Keep the old site running, read-only, for 30 days.
 A traffic dip is not a hard trigger: rankings move for weeks after a
@@ -141,7 +142,7 @@ are kept for at least 12 months. [S209]
   back when a revenue path fails and the fix is not understood within
   15 minutes.
 - **DNS first, or content first**: content on the new host verified by
-  a hosts-file test, then DNS, then redirects; keep the old host for a
-  week.
+  a hosts-file test, then DNS, then redirects; keep the old host,
+  read-only, for 30 days.
 - **Does not fit**: a move with no list of old URLs; build the list first.
 - **Trap**: moving name servers and web host on the same day.

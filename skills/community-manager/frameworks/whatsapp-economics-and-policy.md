@@ -1,5 +1,8 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
+> Advice only. We do not answer WhatsApp chats; we direct people to the
+> client's WhatsApp or booking link.
+
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Verified: 2026-12-14. Read on Meta's own pages (sources S18 to S23,
@@ -173,7 +176,9 @@ answers.
 
 Method: take the classes in [intent classes](intent-classes.md); for
 each, write what the agent may do alone, who gets the rest, and the
-clock. Set the person hours first: a call centre on duty 08:00 to
+clock. We do not answer WhatsApp: this map is for the client's own agent
+and people, and its windows and after-hours lines are theirs. Set the
+person hours first: a call centre on duty 08:00 to
 22:00 (invented) means from 22:00 the agent sends only the approved
 holding line, which names the hour a person answers; it answers no
 class itself after hours except by that line, and it never invents a
@@ -182,9 +187,9 @@ new line at night.
 - Fact question: alone, from the dated FAQ. Hands up: none. Clock:
   within the window; after hours, the same FAQ line.
 - Price question: alone, from the public price list only; a quote is
-  not a price. Hands up: sales contact. Clock: 2 hours in duty hours.
+  not a price. Hands up: sales contact. Clock: 15 minutes.
 - Buying intent: collects name, area, date in one message; hands up
-  to sales. Clock: 60 minutes in duty hours; after hours, the holding
+  to sales. Clock: 15 minutes; after hours, the holding
   line with the hour sales answers.
 - Complaint: acknowledges with a named person and a time; never
   decides a remedy. Hands up: client contact. Clock: acknowledge in
@@ -194,8 +199,8 @@ new line at night.
   Manager copied. Clock: 4 hours in duty hours; after hours, the
   holding line.
 - Injury in store or harm to a person: never answers; one calm line;
-  no cause, no fault. Hands up by phone: Account Manager and the
-  client's named person. Clock: 15 minutes, any hour; it ignores the
+  no cause, no fault. Hands up: urgent alert to the Account Manager
+  and the client's named person. Clock: 15 minutes, any hour; it ignores the
   call-centre hours.
 - Medical, legal, tax or money advice: never; refer
   ([matters of law](matters-of-law.md)). Hands up: client contact.
@@ -219,7 +224,7 @@ and a test chat in each class reaches the right person.
   message (rate card read that day). The
   agent's cost sits on top of the message charge, not instead of it. [judgment]
 - Decision rule: use it only when the client wants it and the client
-  signs the cost; our own drafting costs the client no tokens. [judgment]
+  signs the cost. [judgment]
 
 ## Billing lapse: can a client's agent stop silently?
 
@@ -227,14 +232,14 @@ Meta states it: with no payment method, service messages are delivered
 inside the free 1,000 and not after it. [S18] Other message categories
 have their own rules; treat any silent failure as possible billing.
 
-1. At onboarding, record who owns the payment method on the client's
+Advise the client to do this:
+
+1. At set-up, record who owns the payment method on the client's
    Meta business portfolio and its expiry month. Done when both are in
-   the client file.
-2. Each month, a week before the expiry or before the 1,000 mark, tell
-   the Account Manager. Done when the message is logged.
-3. If delivery fails with no error in the inbox, stop sending, check
-   Billing Hub with the client contact, and log a safe stop
-   ([SKILL](../SKILL.md)). Done when a person confirms billing.
+   their own file.
+2. Each month, check before the expiry month and before the 1,000 mark.
+3. If delivery fails with no error in the inbox, stop sending and check
+   Billing Hub.
 
 ## Failure modes
 

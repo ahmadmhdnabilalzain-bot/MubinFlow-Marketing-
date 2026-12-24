@@ -443,8 +443,8 @@ where it is taught; neither has a proof that has run.
 - Measured by: the spec read against the playbook's quality gate and
   the finish tests.
 - Pass line: every node names its space and its job; every move the
-  engine refuses is listed with the person it goes to. Reference: the
-  published Resolve and ACES documentation.
+  engine refuses is listed with where it goes (never a person of ours,
+  4er). Reference: the published Resolve and ACES documentation.
 - State: partly built
 - Backed by: skills/colourist/playbooks/resolve-node-finishing.md,
   skills/colourist/playbooks/secondary-grading.md,
@@ -456,7 +456,8 @@ where it is taught; neither has a proof that has run.
 
 ### C20. The shoot brief, the hook and the variants
 
-- Mastery: footage arrives gradeable because the shooter was briefed;
+- Mastery: footage the client films arrives gradeable because it was
+  briefed (we book no shoot, 4so);
   the first frame and the cover read on a phone; one grade serves
   several ratios and a same-day event.
 - Proof task: write a shoot brief, grade a hook and a cover, and

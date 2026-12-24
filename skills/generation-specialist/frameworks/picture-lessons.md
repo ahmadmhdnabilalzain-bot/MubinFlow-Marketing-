@@ -13,8 +13,8 @@ No maker page was read for these; model facts stay "not found" here
 and live in [model facts](model-facts.md).
 
 Ledger rules win over any line here: no draft, Flash, Lite, Mini or
-480p pass on client work (4db); no 4K unless the client asks in
-writing (4dc). A repository's draft-then-final route is not adopted.
+480p pass on client work (4db); films are 1080p or 720p only, never
+4K (5ay). A repository's draft-then-final route is not adopted.
 
 ## 1. Campaign style lock for still sets
 
@@ -92,25 +92,18 @@ The release side of this sits in
 
 ## 4. Text contracts for pictures that carry words
 
-Source: wuyoscar and buluslan notes in RP3. The picture model draws
-words; it does not typeset. Write the words as a contract.
+Source: wuyoscar and buluslan notes in RP3. Words a visitor reads
+(headline, price, button, legal line) and any Arabic are never asked of a
+model: leave the space empty and set them outside it
+([rule](arabic-in-images.md), `LEDGER.md` 4qg). Only incidental Latin
+lettering, such as a plate number on a prop, is written as a contract:
 
-1. Name the artifact: "a shelf talker", "a poster", "a menu board".
-2. Fix its zones: "headline top third, price bottom right".
-3. Quote every string exactly, in the case it must appear in. Write
-   the exact words, never a description of them.
-4. Spell any odd name letter by letter in the same prompt.
-5. Add "no extra words" so the model adds no invented labels.
-6. Number each reference picture in an edit and list what must not
-   change.
-7. Check the output against the quoted strings, character by
-   character, before it goes on. Arabic is checked by an Arabic
-   reader: joining, direction and dots.
-8. Fall-back: if the words fail after two honest rounds, generate the
-   picture with the space empty and set the type outside the model in
-   a design tool. This is the route for Arabic headlines, logos and
-   prices that must be exact [judgment]. The words are then ours, not
-   the model's, and the client approves the typeset result.
+1. Name the artifact and fix where the lettering sits.
+2. Quote the string exactly, in its case; spell an odd name by letters.
+3. Add "no extra words" so the model adds no invented labels.
+4. Number each reference picture in an edit and list what must not change.
+5. Check the output against the quoted string, character by character.
+6. If it fails after two rounds, leave the space empty.
 
 The model-side tips for each picture model sit in
 [model families](model-facts.md) and the maker files.

@@ -138,7 +138,7 @@
 - checks:
   - the box matches the client's own box in shape and label
   - GLB under 1.5 MB and the poster under 120 KB
-- licence: modelled from the client's box; modelled from the client's box only
+- licence: the client's supplied box model; the client's own only
 
 ### Asset services-icons
 - id: services-icons
@@ -148,7 +148,7 @@
 - route: graphic
 - prompt: six line icons for the services list, one stroke weight, brand
   green on transparent, square, no words inside the icon
-- model: vector drawing, SVG
+- model: vector drawing, SVG (small one-colour menu icons)
 - size: 64 x 64 grid, scalable
 - format: SVG
 - alt: Not applicable: decorative, the service name sits beside each icon

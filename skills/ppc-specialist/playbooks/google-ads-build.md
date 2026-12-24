@@ -15,7 +15,8 @@ spend (4gr).
 ## Inputs
 
 Intake answers, break-even cost per lead or sale, monthly cap, the
-`keyword-map`, Arabic and English copy, live pages, tracking status,
+`keyword-map`, copy in the languages the client chose (5bf), live
+pages, tracking status,
 verified legal name ([verification](google-policy-and-verification-uae.md)).
 Sectors: cafes, salons, clinics, retail, fitness, education, home
 services, B2B, property. A specific-property campaign is held until its
@@ -96,6 +97,8 @@ permit number, and the QR code where issued, are on file
   consent banner, so Google tags follow each visitor's choice; the
   banner and wording are the client's and the
   [measurement pack](../../measurement/SKILL.md).
+  Use basic mode (no tag loads before a yes) until the client's lawyer
+  accepts cookieless pings in writing.
 - Hash on the client's side where the tag can; never send health data
   from a clinic form.
 - Trap: a lead export with no GCLID; nothing can be matched.

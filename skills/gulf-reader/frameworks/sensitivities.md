@@ -50,23 +50,27 @@ Fines are stated by the source; this pack states none.
    wife or a father is read harder in the Gulf than in many markets.
    [judgment]
 
-## Three published rules [S26][S27][S25]
+## Three published rules [S26][S27][S41101]
 
 For each: level, source type, what to avoid. None is a clearance:
 the read never says a line complies with these rules.
 
 1. **National dress in promotion.** Level 2 (a persona or national
-   symbol misused; level 1 if it mocks). Source type: press report of
-   a statement by the National Media Authority [S25]: the Emirati
-   kandura is reserved for Emirati citizens in advertising and paid
-   social content; it is aimed at promotion, not at ordinary wear.
-   [unverified] against the authority's own post, not read. Avoid: a
-   non-citizen model or persona in the Emirati national dress in an
-   ad, and a broken Emirati accent used to sell. Fix: an unmarked
-   outfit, or a citizen cast on the client's written confirmation.
-   Say: "reserved to citizens in promotional content, per a press
-   report; the client confirms casting in writing." Trigger words:
-   "kandura", "national dress".
+   symbol misused; level 1 if it mocks). Only Emirati citizens wear it
+   in an advert: men kandura, ghutra and agal; women abaya and shayla,
+   so an abaya counts. Source types: the written Dubai Municipality
+   content manual 1.08, section 2.2.6, for outdoor and public
+   advertising [S41101]; nationally, a statement by the National Media
+   Authority's Secretary-General reported by the press on 18 May 2026
+   [S41102], with no decision number found (also [S25]). We apply it in every
+   emirate and channel. No generated person wears it or is presented
+   as Emirati, and no generated voice speaks the Emirati dialect in an
+   ad; this strict reading is ours, as no official text covers
+   generated people. A client may supply its own Emirati people. Avoid:
+   a non-citizen or generated persona in the dress, and a broken
+   Emirati accent used to sell. Fix: an unmarked outfit, or the
+   client's own Emiratis, confirmed in writing. State no fine for
+   dress. Trigger words: "kandura", "abaya", "national dress".
 2. **Eating in public in Ramadan.** Level 4 (level 2 if mocking a
    faster). Source type: the UAE government portal [S12]: fasting
    from dawn to dusk is required of capable Muslims, non-Muslims need
@@ -75,19 +79,14 @@ the read never says a line complies with these rules.
    the read states none. Avoid: a picture or line of daytime eating
    or drinking in an open public place; aim the offer after sunset or
    at pickup. [judgment]
-3. **Conflicting counts of mandatory standards.** Level 3 where a
-   figure is written into copy or a checklist. Source types: the
-   federal media law text lists 15 standards in Article 17, with room
-   for more by regulation [S27]; press and the authority's list say
-   20 [S11]. The two differ because the 20 is reported to add five from
-   the regulation [unverified]; the reader holds the figure
-   as "15 in the law, 20 in the authority's list" and never writes
-   one number from memory. The agent uses 20 when a figure is
-   needed, saying where it comes from, because it is the list a
-   client meets; and states 15 where the law is the point. In a
-   health-advertising rule, two packs cite the 2007 Cabinet
-   resolution as No. 4 and No. 7: cite neither, ask the client for the
-   authority. [unverified] Trigger: "how many standards".
+3. **Counts of media content standards.** Level 3 where a figure is
+   written into copy or a checklist. Name the standard by its subject
+   and state no number. If a number is unavoidable, give both: 15 in
+   the law (Article 17, which leaves room for more) [S27] and 20 in
+   the authority's list [S11]. In a health-advertising rule, two packs
+   cite the 2007 Cabinet resolution as No. 4 and No. 7: cite neither,
+   ask the client for the authority. [unverified] Trigger: "how many
+   standards".
 
 ## Everyday wish or sales tag: five tests
 
@@ -157,7 +156,7 @@ in the report, with the span, and the client is told.
 ## Worked mini-example
 
 Tharwa Advisory greeting for the UAE National Day: `كل عام والإمارات
-بخير` ("every year and the UAE well"). Fine. A version with the
+بخير` ("every year and the UAE well"). Fine. A version with
 another country's colours in the image is a level 2 finding of
 symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.

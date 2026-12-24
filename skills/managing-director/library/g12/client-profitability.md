@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Read at the monthly review, before a renewal price, and when deciding
-to keep, reprice or end a client. Not tax or legal advice.
+to keep, rescope or end a client. Not tax or legal advice.
 
 ## Rule
 
@@ -38,10 +38,12 @@ Revenue 1,000; shared cost 240 allocated by direct cost.
 
 Reading: A carries the agency and is 60% of revenue, so the
 concentration risk is high (squared-share sum 0.46); B and C lose
-money after shared cost. Actions in order: reprice B at renewal to
-reach the target margin; fix scope on C (the cost is over revenue
-before any shared cost, so scope or price is wrong); open a plan to
-bring A below 40% of revenue within 12 months [judgment].
+money after shared cost. Actions in order: at renewal B's order is cut
+to what the catalogue price covers, or ends; fix scope on C (the cost is
+over revenue
+before any shared cost, so scope or price is wrong); write a plan within
+90 days to bring A to the 25% cap ([agency economics](
+../../frameworks/agency-economics.md)) [judgment].
 
 ## When to depart
 

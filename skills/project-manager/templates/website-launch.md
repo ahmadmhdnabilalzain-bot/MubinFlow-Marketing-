@@ -1,8 +1,8 @@
 # Template: website-launch
 
 Artifact id `website-launch`. Producer: Project Manager. Sign-off:
-Operations Manager. The client approves it, and only a person releases it:
-the site goes live on no one else's say. Needs `website-build` and
+Operations Manager. The client approves it, then code releases it: the
+site goes live on no one else's say. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
 ```
@@ -21,7 +21,7 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Go-live
 - When: YYYY-MM-DD HH:MM (UAE time)
 - What goes live: the pages, forms and features, in a few lines
-- Released by: the named person who switches it live
+- Released by: code, on the client's approval (name the approval)
 
 ## Signed versions
 - Build: `website-build` v<n>
@@ -42,8 +42,8 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Post-launch watch
 | When | What is checked | Owner |
 |------|-----------------|-------|
-| First hour | What is checked | agent id |
-- Rows cover the first 48 hours; at least three
+| First hour | What is checked | the client's person |
+- Rows are the client's own checks (we keep no watch); at least three
 
 ## Open items
 | Item | Owner | Due |
@@ -55,8 +55,8 @@ the site goes live on no one else's say. Needs `website-build` and
 | To | What they do next | By |
 |----|-------------------|----|
 | `account-manager` | tell the client the site is live | YYYY-MM-DD |
-| `web-developer` | keep the rollback point for 48 hours | YYYY-MM-DD |
-| `seo-specialist` | watch indexing after go-live | YYYY-MM-DD |
-| `marketing-analyst` | confirm tracking on the live site | YYYY-MM-DD |
-| `performance-lead` | read the first 48 hours | YYYY-MM-DD |
+| `web-developer` | give the client the rollback steps | YYYY-MM-DD |
+| `seo-specialist` | put indexing checks in the guide | YYYY-MM-DD |
+| `marketing-analyst` | list tracking checks for them | YYYY-MM-DD |
+| `performance-lead` | note the launch for any ads order | YYYY-MM-DD |
 ```

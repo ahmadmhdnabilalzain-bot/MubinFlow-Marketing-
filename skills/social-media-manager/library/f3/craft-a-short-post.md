@@ -35,7 +35,8 @@ transcript and the speaker's contact.
    [accessibility settings](accessibility-settings.md).
 5. **If a clip.** Cut by the
    [audio clips](audio-clips.md) method, get the
-   speaker's written approval, and vary the first line per platform.
+   speaker's written approval, and keep one first line on every
+   platform.
 6. **Check the law and the calendar.** UAE content rules in
    [uae.md](../../uae.md), permits for creators and shoots, no joke on a
    solemn day; then the [pre-publish list](../../checklists/pre-publish.md).

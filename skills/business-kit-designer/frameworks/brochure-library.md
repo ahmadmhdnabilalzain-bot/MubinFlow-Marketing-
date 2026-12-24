@@ -34,7 +34,7 @@ one design.
 
 ## Formats (codes used in every pattern)
 
-- BF: bi-fold, A4 flat opening to A3, closed A5.
+- BF: bi-fold, one fold: A3 flat closing to A4, or A4 to A5.
 - TF: tri-fold roll, A4 landscape, three panels. Panels are unequal so
   the inside flap closes: 97, 100, 100 mm on 297 mm, the flap 2 mm
   shorter [S63]. On the
@@ -43,7 +43,8 @@ one design.
 - ZF: Z-fold, three equal panels that open like a concertina [S62].
 - GF: gate fold, two short flaps that meet in the middle [S62].
 - BK: saddle-stitched booklet, A4 or A5 portrait, 8 to 48 pages.
-- PB: perfect-bound profile, A4 portrait, over 48 pages [judgment].
+- PB: perfect-bound profile, A4 portrait, usually over 48 pages; under
+  48 only when the printer's sheet confirms it [judgment].
 - LP: landscape A4 bound profile, 12 to 32 pages.
 - DP: digital PDF profile, landscape 16:9 or A4, under 10 MB.
 - OS: one sheet, two sides, A4.
@@ -51,7 +52,8 @@ one design.
 ## Print classes (the print line of each pattern names one)
 
 - P1, any piece: bleed 3 mm (the printer's own sheet wins) [S60].
-  Live type 3 mm inside trim at least [S60].
+  Live type 5 mm inside the trim unless the printer's sheet says
+  otherwise (3 mm is the page's floor [S60]).
 - P2, folded pieces (BF, TF, ZF, GF): keep text 5 mm from any fold
   and never centre a rule, logo or butt two flat colours on a
   fold; a folding machine is only good to about 1.5 mm [S60]. Score stock
@@ -62,7 +64,7 @@ one design.
   at 32 and 1.5 mm at 64 on a middle-weight text stock [S61]. Keep live
   content 6 mm inside trim and 9.5 mm at the fore edge above 32 pages;
   page numbers there too [S61]. A planner recommends no more than 80
-  pages stitched [S64].
+  pages stitched [S64]; our default is up to 48.
 - P4, perfect bound (PB, LP): ask for the spine width from the printer's
   paper and page count; no creep, but a 10 to 12 mm gutter allowance and
   a spine text only above about 5 mm of spine [judgment].
@@ -75,7 +77,7 @@ The four options in [bilingual options](bilingual-options.md), made
 concrete for a brochure. Every Arabic line goes through
 the Arabic gate (4me); this library prints no
 Arabic wording and every pattern passes the Arabic checks (OCR
-read-back, shaping, a panel of model readers: no person reads).
+read-back and shaping; no person reads).
 
 - A1, two editions: the Arabic edition is built from the same grid; the
   page order, the fold order and the binding edge reverse. The spine and
@@ -90,7 +92,8 @@ read-back, shaping, a panel of model readers: no person reads).
 
 For a roll or Z-fold in Arabic, mirror the whole panel plan, cover on the
 right outside, flap order reversed, and prove it with a hand-folded dummy
-from the printed template. Numbers, charts and logos do not mirror.
+from the printed template. Numbers and logos do not mirror; a chart's
+time axis does (data-charts.md).
 
 ## Rules
 

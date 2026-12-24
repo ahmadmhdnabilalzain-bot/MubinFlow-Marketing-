@@ -1171,22 +1171,30 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4oq: every reference carries its sector, and agents and judges look references
   up by kind, sector and aspect instead of reading them all.
 - 4or: motion is judged by Opus from Gemini Flash's written description plus
-  figures measured by code (frame rate, duration, dropped frames);
+  figures measured by code (frame rate, duration, dropped frames); Gemini judges
+  nothing. A narrow exception to 4na. Unit w-motion-notes.
 - 4os: a description has at least 300 words, plus 150 for every 10 seconds after
   the first 20; its timeline leaves no gap over 2 seconds; every fixed section
   is filled.
 - 4ot: the 4or and 4os rule "applies to anything we have in videos no matter
   what service it is".
-- 4ou: every note carries the full section list (unit w-motion-notes);
+- 4ou: every note carries the full section list (unit w-motion-notes); the word
+  none only where code confirms it; Arabic words are read by Claude, not Gemini.
 - 4ov: it joins the reference floor for every video kind (story, ad,
   video-deliverable), with its motion note (4or) as its evidence, so every video
   we make is judged beside it.
 - 4ow: Owner, on a third film (a 28 s product film, kept in the private repo as
   lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also good for test
   with google and as a reference".
-- 4ox: no Claude call receives frames cut from a video;
+- 4ox: no Claude call receives frames cut from a video; Claude reads the Gemini
+  note and the code-measured figures only. One narrow exception, from 4na: a
+  cropped still of each on-screen Arabic caption, so Claude, not Gemini, reads
+  the Arabic words.
 - 4oy: every motion note is written as this sheet, on top of the 4ou sections;
-  figures (aspect, duration, cuts, loudness) stay measured by code;
+  figures (aspect, duration, cuts, loudness) stay measured by code; Arabic words
+  stay with Claude (4na). The same sheet is the brief our video makers hand to a
+  video model, so judge and makers share it (4ol). Unit w-motion-notes (notes);
+  maker brief: w-video-brief.
 - 4oz: a note names the archetype and writes the matching sheet (both for a
   mixed film, by time range); makers brief video models with the same sheet.
 - 4pa: video is made only by Muse Video 2.0 and Happy Wan (not Prime), enforced
@@ -1251,6 +1259,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   also shared with everybody involved.
 - 4py: (a) everything a client says about an order is registered in that order
   (intake, transcript, reintake), never only in the ledger or the lead's chat;
+  (b) an upgrade order records a change list against the current site, each
+  product, page and service marked keep, change, remove or add, with names;
+  concepts and builds are checked against it; (c) the...
 - 4pz: "there's no need to run another client now because we want to finish this
   one ... all the way up to I see the new website ...
 - 4qa: the live products keep the names in the signed brief ("MubinFlow for
@@ -1363,13 +1374,16 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
 - 4rw: five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation;
+  email signatures and stamps; social media content creation; SEO, GEO and
+  related services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later, after a
+  talent and influencer recruiting campaign.
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment. Rule: silence on social posts
-  approves after 48 hours. Revision rounds are two (4qr).
+  approves after 48 hours. One free round of changes on each piece (5ba).
 - 4rz: we never sell, register or resell domains, and never host (4qt); our help
   with going live is guidance only: the zip guides (4rx) and answers in the
   chat.
@@ -1489,9 +1503,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4tv: the pool (4tt, 4tu) is the one home for knowledge.
 - 4tw: the pool's top level is the services of 4rw: website; logo and identity
   (business cards, email signatures, stamps); social media content creation;
+  SEO, GEO and related; social media scheduling and campaign management; and
+  UGC, photography and videography (later launch, held).
 - 4tx: no shared section.
 - 4ty: every generation, of any kind, runs one loop in code: (1) the seat opens
-  its service's pool segments (4tt-4tx) and the call carries them;
+  its service's pool segments (4tt-4tx) and the call carries them; (2) Sonnet
+  writes the draft, or for media the full plan and prompt the media model
+  renders from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4)...
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.
@@ -2126,3 +2145,53 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ax: both are our film agents' method, the shape follows the platform, and
   where a maker's page or an earlier decision of his differs the guide's last
   part says which holds (`docs/briefs/attachments/owner-film-guide.md`).
+- 5ay: films are made and delivered in 1080p and 720p only; no 4K request,
+  enlargement or export until he says so (4vz stands, without its month).
+- 5az: the whole pool is audited, conflicts first, topic by topic across all
+  packs; every question has one answer with its authority on file; everything he
+  said or shared is traced to where it stands and he is given that list, never
+  asked to recall it.
+- 5ba: each social piece carries one free round of changes; a website or a logo
+  keeps two (4qr). Silence still approves a social piece after 48 hours (4ry).
+- 5bb: pure black is free to use, in any piece, and no check fails for it
+  (replaces the black part of 4jg and 4sh-44); a brand website carries one of
+  three: live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is slow:
+  each is optimised as far as it goes and stays inside the...
+- 5bc: every no of his is a block in code, not only a line of text: the request,
+  the tool or the piece is refused before anything is made, sent or shown. All
+  his noes stand in one list, each with its block and a real attempt that was
+  refused; a no without both fails the checks. A no he takes back leaves the
+  list and its block together (5bb).
+- 5bd: code may make lettering only (a logo made of letters, a monogram, a
+  headline, moving or 3D type), and only at top craft: a name merely typed in a
+  font fails. Objects and every other picture are never drawn by code, a logo's
+  symbol included. His own 4sf keeps the small one-colour icons of a menu; bars
+  and lines of real figures are data, not pictures.
+- 5be: a logo symbol is designed by one of our picture models, from a written
+  idea for this brand, one colour first and without letters; it is then turned
+  into a clean vector master, checked against the picture, and set with the
+  lettering code makes (5bd). This replaces "no image model touches a logo" and
+  "no trace is ever a master" in our guides and tools.
+- 5bf: every order of every service asks the client which language or languages
+  (and which dialect, where he wants one) before work starts; his answer rules
+  every piece, page, ad and message of that order, and nothing of ours assumes,
+  adds or drops a language. For ads the question also tells him what the law
+  says. Replaces the defaults of 4rs and 4yz.
+- 5bg: every file of the pool (its own list, `org/knowledge-pool.json`: guides,
+  studies, standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file.
+- 5bh: this is the order of work, each step finished before the next is called
+  done. Where two lines of the pool clash and no word of his settles it, the
+  higher standard holds, in visuals above all; his own decisions stand, and no
+  no of his is loosened by it (5bc).
+- 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
+  MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
+  project, for developers, consultants and main contractors in the UAE).
+- 5bj: pictures for mubinflow.ae (order mubinflow-ae-site) may be paid for and
+  made with Nano Banana 3 without asking again, each call logged. It covers
+  pictures for this site only: no film, no other picture model, no other order.
+  The site still goes live only after his yes, its opening shown to him first
+  (5ad).

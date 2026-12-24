@@ -129,7 +129,7 @@ the way to weigh any of them is below the notes.
 
 Reject nothing by reflex. When the claimed lever lines up with your
 own diagnosis (for example you already see lost share to budget on
-the best campaigns), a rep's call can save a month. The test is
+the best campaigns), a rep's written advice can save a month. The test is
 cheap; blind rejection is not.
 
 ## Choosing
@@ -148,7 +148,7 @@ cheap; blind rejection is not.
 ## More traps
 
 - Taking the optimisation score as a goal.
-- Agreeing in the meeting; reply in writing with your conditions.
+- Agreeing on the spot; reply in writing with your conditions.
 - Letting the rep contact the client directly about budget.
 
 ## Failure modes

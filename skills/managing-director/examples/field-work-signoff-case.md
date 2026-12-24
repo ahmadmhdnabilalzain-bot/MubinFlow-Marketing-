@@ -1,7 +1,8 @@
 # Example: sign-off of a plan with field work (invented clients)
 
 Run with [plan and field-work checks](
-../checklists/plan-and-field-work-checks.md).
+../checklists/plan-and-field-work-checks.md). Shoots are advice only:
+not sold until talent signs up.
 
 ## Mina Grill: returned, then signed
 First pass. Four pieces; two have no media source; the shoot line is

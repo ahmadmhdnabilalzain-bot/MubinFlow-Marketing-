@@ -7,6 +7,7 @@ import { render } from "../build-pool.mjs";
 import { digestOf } from "./ledger-digest.mjs";
 import { loadScope, mapServices, scopeFaults } from "./ledger-scope.mjs";
 import { MAP_FILE, loadMap, sha16, walkKnowledge } from "./pool-map.mjs";
+import { splitFile, wholeFile } from "./pool-ingest-paths.mjs";
 
 export const INGESTS = "org/pool-ingests.json";
 export const BASELINE = "org/pool-baseline.json";
@@ -41,11 +42,12 @@ export const jsonOf = (o) => JSON.stringify(o, null, 1).split("\n")
 const write = (root, rel, o) => fs.writeFileSync(path.join(root, rel),
   `${jsonOf(o)}\n`);
 
-export const loadIngests = (root) => read(root, INGESTS)?.ingests ?? [];
+export const loadIngests = (root) => (read(root, INGESTS)?.ingests ?? [])
+  .map(wholeFile);
 
-export function addRecord(root, rec) {
+export function addRecord(root, ...recs) {
   const old = read(root, INGESTS);
-  write(root, INGESTS, shape([...(old?.ingests ?? []), rec]));
+  write(root, INGESTS, shape([...(old?.ingests ?? []), ...recs]));
 }
 
 /** The file's content for a list of records. */
@@ -53,7 +55,7 @@ export const shape = (ingests) => ({ note: [
   "Every file that entered the knowledge pool after its baseline:",
   "where, when, and the audit counts before and after (LEDGER 4uv).",
   "Written by node tools/pool.mjs ingest and ingest-generated."],
-ingests });
+ingests: ingests.map(splitFile) });
 
 /** The generated sources whose generator exists in the repo. */
 export const liveSources = (root, sources = GENERATED_SOURCES) =>

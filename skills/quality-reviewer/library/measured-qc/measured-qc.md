@@ -13,6 +13,10 @@ Related: [video metrics](video-metrics.md), [artefacts](artefact-guide.md),
 Tags: [S#] is a source in [sources](../../sources.md); [judgment] is the
 pack's own rule; [run here] means the command was executed in this unit.
 
+You have no command line: these commands are run by the
+host or by someone with the tools. Ask for their output; with none,
+the row is `held for machine check`, never a pass.
+
 ## 1. Read the file before you read the picture (ffprobe, MediaInfo)
 
 Rule: write the container facts first, from a probe, never from the
@@ -74,7 +78,7 @@ disagree on a flag; ffprobe is the one the script reads.
   can see but not count, `mpdecimate` and `freezedetect` give the
   duplicate runs; section 3.
 
-Choosing: a UAE social film (25 or 30 fps, progressive) needs only the
+Choosing: a UAE social film (24 to 60 fps, progressive) needs only the
 rate and field-order lines. A TV or cinema delivery adds `idet` and the
 pulldown read. Do not run pulldown checks on a pure phone file: the false
 alarm costs a re-encode for nothing.

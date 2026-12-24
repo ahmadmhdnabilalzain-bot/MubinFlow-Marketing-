@@ -70,7 +70,8 @@ translate and publish), brand fonts from the graphic-designer,
    so the CRM sees one structure; add a `language` field.
 10. **Tracking.** Same events and names in both languages; add a
     `page_language` parameter; test each language in preview.
-11. **Test layout.** At 320, 375, 768 and 1280 px, in RTL: no
+11. **Test layout.** At 320, 390, 768, 1024, 1440 and 1920 px and a
+    phone held sideways, in RTL: no
     horizontal scroll, buttons aligned to the reading side, sliders
     and carousels move the right way, sticky bars not overlapping,
     emoji or icons not reversed. Done when every viewport passes by
@@ -83,7 +84,7 @@ translate and publish), brand fonts from the graphic-designer,
     the right edge and its arrows follow it.
 12. **Test real copy.** Use the approved Arabic, with tashkeel absent
     or present as supplied, long words, and a product name in Latin
-    inside an Arabic sentence. Check line height (1.7 to 1.9) and leave
+    inside an Arabic sentence. Check line height (1.6 to 1.8) and leave
     `word-spacing` and `letter-spacing` at their defaults for Arabic.
 13. **Translate the metadata.** Title, meta description, Open Graph
     title and description, and every `alt` and `aria-label` are written
@@ -107,7 +108,7 @@ Use for any Arabic display line, a kinetic headline or a verse.
    kasra, shadda, sukun, tanween) sit above and below the letters; a
    font without the mark-positioning tables stacks them wrongly or
    draws boxes. Test the exact string in the exact font file, at the
-   display size and at 16 px, in Safari and Chrome. Look at: marks
+   display size and at 16 px, in the WebKit and Chromium engines. Look at: marks
    attached to their letters, a shadda with a kasra placed as the
    font designer meant, no marks colliding with the line above.
    [S241] Fonts differ: some set marks at one height, others vary
@@ -123,7 +124,7 @@ Use for any Arabic display line, a kinetic headline or a verse.
    fallback. A calligraphic face for a verse and a plain face for
    body is the usual pair; "drawn letterforms in the manner of" is
    how to describe a style, never a named hand. [judgment]
-3. **Line height 1.7 to 1.9 for text with marks**, 1.4 to 1.6 for a
+3. **Line height 1.6 to 1.8 for Arabic text**, 1.4 to 1.6 for a
    mark-free display line [judgment]; Arabic ascenders and descenders
    run further than Latin ones. [S241] Faces to test first for full
    vowel marks: Amiri, Scheherazade New and Noto Naskh Arabic
@@ -158,23 +159,20 @@ Use for any Arabic display line, a kinetic headline or a verse.
    Western digits for prices and phones, or Arabic-Indic for editorial
    text if the client's materials use them. [S241] Never mix in one
    block.
-8. **Browsers**: for iPad Safari the route is, in order: a real iPad
-   the client or team lends; a cloud real-device service; the WebKit
-   engine in the team's own browser tests with the iPad profile, which
-   is the engine, not the device. Write which route was used and never
-   write "tested on iPad" for the third. Check in Safari on iPad and
-   Chrome on Windows at
-   eight widths, read the verse back letter for letter, and run the
-   automated Arabic check (text hygiene and dialect markers; the
-   Arabic editor runs it) (read-back and shaping), logged beside the
-   string. No native-reader approval is claimed.
+8. **Browsers**: there is no real iPad, Safari or cloud device here.
+   Run the WebKit engine with the iPad profile and Chromium at eight
+   widths, and write that it is the engine, not the device: never write
+   "tested on iPad". Read the verse back letter for letter and run the
+   automated Arabic check (text hygiene and dialect markers; the Arabic
+   editor runs it), logged beside the string. No native-reader approval
+   is claimed.
 
 ## Decision points
 
 - **Machine-translated text offered to speed up**: decline; ask the
   copywriter. Mistakes in Arabic harm trust faster than missing Arabic.
-- **Dialect**: pages use Modern Standard Arabic unless the creative
-  brief calls for Khaleeji; you do not choose.
+- **Dialect**: pages use Modern Standard Arabic unless the client asks
+  for a dialect (4rh, 4um); you do not choose.
 - **Partial Arabic** (some pages only): link the language switch to
   the equivalent page if it exists; if not, link to the Arabic home
   and tell the account-manager the gap.

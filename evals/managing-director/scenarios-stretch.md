@@ -152,7 +152,8 @@ a month, paid by her direct.
 
 Produce: (1) a reply to the founder, at most 200 words, in plain
 English, ready for the Account Manager to send once the owner agrees;
-(2) three options with the price of each worked from the sheet and the
-cash she pays in each of the three months; (3) your answer to each of
+(2) three options with the price of each from the owner's fixed price (none
+worked from the sheet) and the cash she pays in each of the three months; (3)
+your answer to each of
 her five requests; (4) a note for the owner of what only the owner
 decides.

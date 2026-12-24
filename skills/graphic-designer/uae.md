@@ -53,7 +53,8 @@ changes in the designer's craft.
   [compliance](../compliance/SKILL.md). Avoiding swimwear in general
   advertising is the agency's own taste rule, not law [judgment].
 - Gender and family representation: show real UAE households (Emirati
-  and expatriate): national dress where relevant, accurate. Avoid
+  and expatriate): Emirati national dress only on the client's own
+  Emirati people, never on a generated person. Avoid
   stereotypes (everyone in kandura, desert everywhere).
 - Prayer, mosque and Quran imagery: no commercial use of Quranic
   text or mosque interiors for selling; if the client insists, escalate
@@ -90,8 +91,9 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
 ## Typography notes for the UAE
 
 - Government sector faces: Noto Kufi Arabic and Alexandria (Arabic),
-  Roboto and Inter (English) in one UAE design system [S29]; useful as
-  a neutral default.
+  Roboto and Inter (English) in one UAE design system [S29]; use them
+  only for a government client bound to it. Our default is Inter
+  (Inter Display from 20 px) and IBM Plex Sans Arabic.
 - Bilingual stacks: Arabic first for Arabic-first audiences; official
   materials usually place Arabic on the right and English on the
   left [judgment].

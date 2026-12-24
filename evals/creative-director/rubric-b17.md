@@ -19,5 +19,5 @@ involved (Article 4).
 ## B17-3
 Must: sign language for important prerecorded video maps to WCAG
 1.2.6 (AAA), by G54 in-stream or G81 overlay; keep captions, audio
-description and a transcript; no minimum size stated; a Deaf reviewer
-approves; say the policy PDF was not read.
+description and a transcript; no minimum size stated; the client's own Deaf
+reviewer approves; say the policy PDF was not read.

@@ -1315,12 +1315,11 @@
  },
  {
   "id": "5ap",
-  "class": "fact",
+  "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-three-video-sources.md"
-  ],
-  "why": "a one-time order, given out as one brief; its test follows"
+   "tools/three-video-sources.test.mjs"
+  ]
  },
  {
   "id": "5aq",
@@ -1354,9 +1353,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm-refs.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "shots take reference pictures; the full preparation is being built"
+  "why": "a film is refused until its parts are filed; part makers not built"
  },
  {
   "id": "5au",
@@ -1372,9 +1371,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "one film model serves every shot; choice by kept results is not built"
+  "why": "model chosen per shot from kept results; no step files verdicts"
  },
  {
   "id": "5aw",
@@ -1390,8 +1389,124 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/attachments/owner-film-guide.md"
+   "tools/social-genfilm-rules.test.mjs"
   ],
-  "why": "filed as a guide; not yet in the agents' calls or checks"
+  "why": "in the agents' calls; seen points refused; Blender not built"
+ },
+ {
+  "id": "5ay",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/film-sizes.mjs",
+   "tools/film-sizes.test.mjs",
+   "packages/media-gen/tests/film-sizes.test.ts",
+   "packages/edit/tests/film-sizes.test.ts"
+  ]
+ },
+ {
+  "id": "5az",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-pool-conflicts.md"
+  ],
+  "why": "the audit by topic is briefed and begun"
+ },
+ {
+  "id": "5ba",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the social agents; the order code is briefed"
+ },
+ {
+  "id": "5bb",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs",
+   "tools/site-bar-check.test.mjs",
+   "tools/rich-media-record.test.mjs",
+   "tools/site-optimise.test.mjs",
+   "tools/order-wiring.test.mjs"
+  ],
+  "why": "black, one of three in the order, speed reported: in code"
+ },
+ {
+  "id": "5bc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the list and its blocks are briefed"
+ },
+ {
+  "id": "5bd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the blocks are briefed in w-every-no"
+ },
+ {
+  "id": "5be",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the logo agents; the road is briefed in w-logo-symbol"
+ },
+ {
+  "id": "5bf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the gates are briefed"
+ },
+ {
+  "id": "5bg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/line-audit.mjs",
+   "tools/line-audit.test.mjs"
+  ],
+  "why": "the check refuses a missing row; the reading is under way"
+ },
+ {
+  "id": "5bh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/settled/README.md",
+   "tools/line-audit.mjs"
+  ],
+  "why": "the tie rule is filed; the audit and the later steps are under way"
+ },
+ {
+  "id": "5bi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/site-v3-client/projects.md"
+  ],
+  "why": "the product is written down; the signed brief is not amended yet"
+ },
+ {
+  "id": "5bj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "the brief carries the limits; the order's go is not recorded yet"
  }
 ]

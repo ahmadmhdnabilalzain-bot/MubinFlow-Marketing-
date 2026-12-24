@@ -20,17 +20,18 @@ rules only: it holds no copy of any piece.
   named in words
 - Arabic gate (4me): passed, <YYYY-MM-DD>,
   rewrites <0 to 2>
-- Sign-off: `creative-director`, <YYYY-MM-DD>, after the panel passed
+- Sign-off: `creative-director`, <YYYY-MM-DD>, after the gate passed
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: the client releases (release level, LEDGER 4a): <name>,
   <YYYY-MM-DD>, level <n> |
   standing release <name>
 
 ## Register
-One block per channel the client uses (site, social, paid, email,
-WhatsApp, voice-over, print), each with:
+One block per channel the client uses (site, social, paid, comment
+and direct-message replies, voice-over, print), each with:
 - Channel.
-- Register: msa by default; gulf or emirati only if the client asked (4rh).
+- Register: msa by default; gulf or emirati only if the client
+  asked (4rh). No generated voice speaks Emirati dialect in an advert.
 - Where and why: who reads or hears it there, and why this register.
 - Sample line: one Arabic line in that register, with gloss.
 Then:
@@ -84,7 +85,7 @@ One block per word or phrase:
 ## Client confirmation
 - Confirmed by: the client (name and role), or "Not known:" and how it will be
   found.
-- Method: how each entry was confirmed (call, message, document).
+- Method: how each entry was confirmed (written message or document).
 - Only the client or the Arabic gate (4me) can settle: the entries and
   questions the agent cannot close, one line each.
 

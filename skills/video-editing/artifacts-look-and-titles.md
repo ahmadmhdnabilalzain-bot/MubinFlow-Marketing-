@@ -4,8 +4,9 @@ Verified: 2026-12-14 (ITU pages read: BT.709-6 and BT.1886 in force)
 
 Read when writing grade notes or a title sheet. Each is exact enough
 for a renderer or a person in any editor to rebuild it. Examples use the
-fictional Daleel Home Care and Rimal Roastery. An automated check confirms the
-look on a calibrated screen and reads any Arabic.
+fictional Daleel Home Care and Rimal Roastery. Blind model viewers and the
+scopes check the look (no screen is claimed calibrated); an automated check
+reads any Arabic.
 
 ## Grade notes
 
@@ -65,7 +66,7 @@ or group: exposure, white balance, secondary; the `look` block once
 `reference frames` (frame ids); `do not touch`.
 
 ```
-Grade notes  Daleel Home Care  spot 16:9, 25 fps
+Grade notes  Daleel Home Care  spot 16:9, 24 fps
 space in: BT.709 primaries and transfer, limited range (phone files,
   tagged); working: same; out: BT.709, limited range, 4:2:0 H.264
 shots 01-04 (interior, hero frame F-01-0120):
@@ -106,8 +107,8 @@ control points (motion-numbers.md); `safe zone` result.
 
 ```
 Title sheet  Rimal Roastery  canvas 1080 x 1920, 24 fps
-arabic size ratio and line heights: from the brand's guidelines (here
-  Arabic about 6 per cent larger; line height Latin 1.4, Arabic 1.7)
+arabic size and line heights: the measured match of the pair (here
+  line height Latin 1.4, Arabic 1.7)
 safe zone: the destination's margins from platform-specs (here the
   vertical-ad margins of 14 per cent top, 35 bottom, 6 sides, which on
   this canvas leave x 65-1015, y 269-1248); numerals Western
@@ -138,8 +139,8 @@ one; see arabic-titles.md). Bilingual files take the language token `bi`.
 - Grade values with no unit or operation: "+10 contrast" cannot be
   rebuilt; say the factor and the pivot.
 - A title row with no direction per line.
-- Sizes that disagree with arabic-titles.md: Arabic at about 15 per
-  cent above its Latin partner in the same row pair.
+- Sizes that disagree with arabic-titles.md: the Arabic-to-Latin ratio
+  changes from one row pair to the next, or ignores the guidelines.
 
 ## Choosing
 

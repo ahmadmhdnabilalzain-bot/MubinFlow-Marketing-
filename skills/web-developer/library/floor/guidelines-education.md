@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## Sector: education
 
@@ -35,9 +35,9 @@ A changed study file makes this stale: rerun the step. Study hash:
   first screen beside the apply button, not only inside a menu.
   Gate: page-capture. Sites: lewagon.com, nyuad.nyu.edu.
 
-- **edu-imagery-real-learners** (imagery): Photographs show the institution's
-  own students, staff and rooms, shot for the page, and never stock; real people
-  appear only with their approval.
+- **edu-imagery-real-learners** (imagery): Students, staff and rooms shown as
+  the institution's own come from its photographs, with approval; a generated
+  scene is never presented as theirs; never stock.
   Gate: picture. Sites: nyuad.nyu.edu, lewagon.com.
 
 - **edu-layout-programme-cards** (layout): Each programme is a card that links

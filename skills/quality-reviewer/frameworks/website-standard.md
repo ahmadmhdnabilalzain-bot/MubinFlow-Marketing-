@@ -81,20 +81,20 @@ the ten lines.
 3. **Motion.** Every move has a purpose; one set of curves; scroll and
    page changes are smooth; reduced motion shows the end state. 3:
    purposeful and consistent. 2: decorative. 4: motion carries the idea.
-4. **3D or rendered depth.** Where used, it serves the idea and is the
-   lightest route that does ([3D ladder](
-   ../../web-developer/frameworks/award-techniques.md)). N/A when the
-   idea needs none; never added as padding. 3: one piece, well made,
-   with a poster and a fallback.
+4. **3D or rendered depth.** A brand website has depth: live 3D, a
+   film, or pre-made 3D (stills or a sequence), the lightest route
+   that serves the idea ([3D ladder](
+   ../../web-developer/frameworks/award-techniques.md)). A flat page
+   or none scores 0. 3: one piece, well made, with a poster.
 5. **Type.** Two faces at most, a clear scale, correct rendering,
    readable at 200% zoom. 3: a pairing chosen for the brand.
 6. **Detail.** States for hover, focus and press; forms, empty and
    error states; microcopy; a 404; a visible sound switch where there
    is sound. 3: nothing left at a default.
 7. **Performance (measured).** On the throttled phone profile: LCP
-   2.5 s or less, INP 200 ms or less, CLS 0.1 or less, hero 1 MB or
-   less, first load 3 MB or less, the lazy scene on its own written
-   budget. 4: all met with room. 2: one missed. 0: two or more.
+   2.5 s or less, INP 200 ms or less, CLS 0.1 or less; for the first
+   view, hero 1 MB or less and 3 MB or less in all; the lazy scene on
+   its own written budget. 4: all met with room. 2: one missed. 0: two or more.
    [judgment]
 8. **Accessibility (measured).** WCAG 2.2 AA checked; keyboard path
    complete; reduced motion honoured; anything moving over five seconds
@@ -107,7 +107,7 @@ the ten lines.
    follow" is a 0 where the client asked for Arabic; N/A only where
    the client asked for none.
 10. **Mobile.** A 390 by 844 load has no sideways scroll, the first
-    screen holds the idea, targets are 44 px or more, the budget holds
+    screen holds the idea, main targets are 44 px or more, the budget holds
     on the throttled profile. 4: a composition of its own, not a shrink.
 
 ## The pass line
@@ -183,8 +183,8 @@ live in, and the two disagree.
 - Pre-launch review of a client site: all ten lines, three runs, the
   stops, one second reviewer. Near alternative, a Lighthouse score
   alone: it measures lines 7 and part of 8 and nothing else.
-- A one-page campaign microsite for a short window: lines 1 to 3 and
-  7 to 10; skip 4 where no 3D was promised.
+- A one-page campaign microsite for a short window: lines 1 to 4 and
+  7 to 10; depth (line 4) is still judged.
 - A rival or gallery benchmark: lines 1 to 6 only, by observation;
   measures need the same profile on both pages.
 - A weekly check of a live site: lines 7 and 8 on the same script and

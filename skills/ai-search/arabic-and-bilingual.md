@@ -17,8 +17,8 @@ search; most rules below are judgment and say so.
 
 ## Practical rules [judgment]
 
-1. **Write real Arabic pages**, not machine-translated copies. Use Modern
-   Standard Arabic, with Gulf phrasing where the audience is local. Put every
+1. **Write real Arabic pages**, not machine-translated copies. Use formal
+   Modern Standard Arabic; a dialect only when the client asks. Put every
    page through the gulf-reader's attested-usage check
    (`../gulf-reader/frameworks/attested-usage.md`).
 2. **Parity of facts**: the same price, hours, licence and services in
@@ -96,9 +96,9 @@ Arabic ad language listed by Google today; see
 - Brief: UAE clinic with Arabic and English patients. Real Arabic
   pages, parity table, four query forms. Why not an auto-translate
   plugin: facts drift and the wording is unnatural.
-- Brief: tourism brand with many nationalities. Add languages the
-  buyers use, one URL each; do not add languages without a reader to
-  check them.
+- Brief: tourism brand with many nationalities. Add the languages the
+  client chooses (5bf), one URL each; do not add languages that cannot be
+  checked before release.
 - Brief: B2B firm, English-only buyers. Keep Arabic brand names for
   entity matching, not a full Arabic site. Why not a full site: no
   demand to serve.

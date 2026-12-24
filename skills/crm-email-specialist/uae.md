@@ -50,8 +50,8 @@ for this craft.
   adjust copy tone; avoid daytime food imagery in consumer sends.
   [judgment]
 - Ramadan channel and time table [judgment, test per client]:
-  - Email: after iftar, about 20:30 to 22:30 UAE time; a second
-    window shortly before suhoor is a test, not a default.
+  - Email: after iftar, about 20:30 to 22:30 UAE time; nothing after
+    22:30.
   - WhatsApp promotion: inside the 09:00 to 18:00 working rule, for
     example 15:30; never 10:00 for every channel at once.
   - SMS promotion: the same window as WhatsApp.
@@ -74,9 +74,8 @@ for this craft.
   compliance pack's electronic marketing file (consent, sender names,
   the Do Not Call register, the windows). Working rule here: promotional
   SMS and WhatsApp between 09:00 and 18:00 UAE time. A wider window
-  is not confirmed unless the client's own written material or an
-  automated check confirms it; the shorter window is the safe
-  default [judgment]; screen every promotional list against
+  applies only once the client confirms it in writing [judgment];
+  screen every promotional list against
   the register. Gateways add their own sender registration steps [S66].
 - Details and the playbook: [SMS](playbooks/sms-marketing.md).
 
@@ -92,9 +91,11 @@ for this craft.
   the client's regulated systems. Sector rules (healthcare advertising
   approval) come from [compliance](../compliance/SKILL.md).
 - Hosting: Zoho opened UAE data centres in Dubai and Abu Dhabi in
-  2026 [S82][S33]; Salesforce offers UAE storage on Hyperforce [S84];
-  HubSpot has no UAE region [S8904]; Bitrix24's UAE site is hosted
-  outside the UAE [S8905]. Platform detail in the
+  2026 [S82][S33] (CRM data residency there is not confirmed, so
+  promise none; see the [Zoho reference](library/g6/zoho-reference.md));
+  Salesforce offers UAE storage on Hyperforce [S84]; HubSpot has no UAE
+  region [S8904]; Bitrix24's UAE site is hosted outside the UAE
+  [S8905]. Platform detail in the
   [UAE CRM framework](frameworks/crm-platforms-uae.md).
 
 ## WhatsApp specifics

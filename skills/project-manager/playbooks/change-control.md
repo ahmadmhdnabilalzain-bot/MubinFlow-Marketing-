@@ -66,11 +66,11 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
-- Revisions: two rounds with clear, workable feedback; a new direction after the
-  pick is refused: the pick is locked (4rk)
-  (4qr). Work that spends starts only after payment.
-- The second revision round on one asset: a new order,
-  paid first (4qr); two rounds are all the price includes.
+- Revisions: two rounds on a website or logo and one free round on each
+  social piece (4qr), no further round. A new direction after the pick
+  is refused: the pick is locked (4rk). Factual corrections are free and
+  are not a round (4rl). A new piece comes only from what is left in the
+  package or a new order. Work that spends starts only after payment.
 - Urgent client request on the critical path: do it only with the
   trade-off agreed; urgency does not remove cost.
 - "Small" changes that add up: three small changes to one deliverable
@@ -99,7 +99,7 @@ the supplier implements a change only once the buyer authorises it
   question for the Account Manager.
 - **Classify the vague request.** Split it into readings, each with a
   count: inside the baseline (same pieces, different tone, inside the
-  round cap), or new pieces (priced change). Ask the client which they
+  round cap), or new pieces (a new order). Ask the client which they
   mean, in writing, before work. Until answered, do neither.
 - **Acknowledge, do not agree.** One line: "received, we will confirm
   scope and cost by Tuesday". This acknowledgement does not agree to
@@ -119,8 +119,8 @@ Work item by item:
 2. An item outside that person's authority waits for the right
    approver, in writing; the other items go on.
 3. Work the agency did wrongly is remade at the agency's cost.
-4. Two clear revision rounds are included. A third round, or a new direction
-   after the pick, is refused plainly (4qr, 4rk).
+4. A website or logo has two clear rounds, each social piece one free (5ba).
+   No further round, nor a new direction after the pick (4qr, 4rk).
 5. Answer in one reply that lists each item and its treatment.
 
 Worked case: [Fujairah batch](

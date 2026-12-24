@@ -10,18 +10,23 @@ each turns a brief into checked job data, then runs one script in
 `packages/edit/engines/blender/tpl_*.py`. Product truth, claims and
 fonts go through [compliance](../compliance/SKILL.md).
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## Trigger
 
-A client model (GLB, OBJ, FBX) or enough pictures to make a simple one;
+A client, scanned or generated model (GLB, OBJ, FBX);
 the brand colour sheet; for jewellery the stone count and setting; for a
-tower the developer's model or elevations, the title in Arabic and the
-brand font file. Delivery size is the platform size, never 4K unless the
-client asks (`allow4k`).
+tower the developer's model, the title in Arabic and the
+brand font file. Delivery size is the platform size. No 4K film is asked,
+enlarged or exported (5ay): the job refuses anything over 1080p.
 
 ## Engine today
 
-- The templates run Cycles on CPU or GPU. EEVEE needs a GPU: on a
-  machine without one the template says so and stops.
+- The templates run Cycles on CPU or GPU. EEVEE needs a graphics
+  library (a GPU, or Mesa in software: eevee-and-layer-settings.md);
+  with neither the template says so and stops.
 - A render is a still set (`stills`) or the whole film (mp4 from
   Blender's own encoder); the sequence is then cut and finished by the
   usual engine ([three-d-compositor-handoffs.md](
@@ -32,31 +37,30 @@ client asks (`allow4k`).
 ## Steps
 
 1. **Pick the template and refuse early.** `turntableJob`, `gemsJob` and
-   `towerJob` return refusals before Blender starts: odd size, 4K not
-   asked for, a turn under 6 s, no height for a picture, stones that
-   cannot sit on the arc, no Arabic title picture. Done when the job
+   `towerJob` return refusals before Blender starts: odd size, a size over
+   1080p, a turn outside 6 to 14 s, a side picture or no model (5bd),
+   no Arabic title picture. Done when the job
    data is accepted.
-2. **Turntable.** Give a model or one side picture on a plain or
-   transparent ground, plus the real height in metres. A picture is
-   lathed: radius and colour per row, so it makes bottles, cans, jars
-   and caps. It is a stand-in shape, never the exact product; tell the
-   client, and ask for the model or a scan where shape is the sale.
-   One whole turn over a whole number of frames (`seconds x fps`); the
-   last frame is the one before the first, so it loops. 8 to 12 s for a
-   hero.
-3. **Jewellery macro.** Give the stone count, stone radius, the arc the
-   stones span and the lens. The job refuses a count that does not fit
-   without touching (gap under 2.15 radii). The scene then counts the
-   stones the lens can see: a ray from the camera to each stone, and the
-   stone must fall inside the frame. The run stops, with the count it
-   found, if that is not the brief. Stones are glass at index 2.42 with
-   dispersion (Abbe 55); they need something to refract, so the world is
-   dark to the lens and a lit dome to everything else. Camera clip start
-   is set to 5 mm, because the default 0.1 m cuts a ring held 0.1 m
-   away. Depth of field at f/16 keeps the row sharp.
-4. **Tower reveal.** Give the model, or take the stand-in (a twisted
-   stack of floors). Floors grow in from the base over the first 62% of
-   the film; the camera climbs and turns; the sky is the multiple
+2. **Turntable.** Give a client, scanned or generated model. A side
+   picture is refused: lathing it would draw the object in code (5bd).
+   No model: ask the client for one or a scan, or give the piece to
+   the picture seat as a generated film. One whole turn over a whole
+   number of frames (`seconds x fps`); the last frame is the one before
+   the first, so it loops. 8 to 12 s for a hero.
+3. **Jewellery macro.** Give the client's ring or stone model
+   (`model`): it is turned in macro and its stones are its own, so
+   count them on the frame against the brief. Without a model
+   `gemsJob` refuses: a band and stones built from shapes are drawn in
+   code (5bd). What the test scene (`tpl_gems.py`) does, for a camera
+   plan or a supplied model's materials: it counts by ray the stones
+   the lens sees; stones are glass at index 2.42 with dispersion (Abbe
+   55), with a world dark to the lens and a lit dome to everything
+   else to refract; clip start is 5 mm, because the default 0.1 m cuts
+   a ring held 0.1 m away; f/16 or smaller keeps the row sharp.
+4. **Tower reveal.** Give the model; the stand-in stack of floors is
+   refused (5bd). It is shown whole. The camera climbs and turns, set
+   from `floors` x `floorHeightM`, so make those match the model's
+   height; the sky is the multiple
    scattering sky with a sun that sets shadow direction and warmth. The
    Arabic title is a picture made by Pillow with raqm (HarfBuzz) from the
    client's font by `makeTitle`, laid on a plane in front of the camera
@@ -69,16 +73,16 @@ client asks (`allow4k`).
 
 ## Decision points
 
-- **Model or picture**: a client model always wins. The picture route is
-  for a draft the client approves, or for round products only.
+- **No model**: the picture route is refused (5bd), for a draft too.
+  Ask for a model or a scan, or make a generated film.
 - **Stones fewer or more than the brief**: change the brief, never the
   render. A different count is a different product.
 - **Sparkle**: a dark room makes glass invisible. Light the dome, not
   the stones; add dispersion only for gems and thick glass.
 - **Engine**: Cycles for glass, gems, sky and shadows; EEVEE only on a
   GPU machine, for previews and matte work.
-- **Tower model supplied**: shown whole, no floor reveal; say so in the
-  storyboard.
+- **Tower**: the model is shown whole, with no floor reveal; say so in
+  the storyboard.
 
 ## Quality gate
 
@@ -105,9 +109,9 @@ are not committed.
   nearest object.
 - Black stand-in text on a bright floor: the fade multiplies alpha, not
   strength; check frame 1.
-- EEVEE refuses on a CPU-only box: switch to Cycles or move to a GPU
-  machine (`libEGL` in the log).
-- A picture lathe upside down: Blender pixel rows run from the bottom.
+- EEVEE refuses on a box with no graphics library (`libEGL` in the
+  log): switch to Cycles, install Mesa, or move to a GPU machine.
+
 
 ## Effort
 
@@ -121,8 +125,8 @@ run before promising a price.
 Deepened 2026-12-14; the engine measurements are in
 cycles-settings.md.
 
-- A client model exists: build from it (GLB, OBJ, FBX); not the
-  picture route, which is for round products and drafts.
+- A client model exists: build from it (GLB, OBJ, FBX). None
+  exists: ask for it or a scan; never the refused picture route (5bd).
 - Glass, gems, a skyline: Cycles; not EEVEE, whose screen-space
   effects miss what is off screen.
 - A tower with a supplied model: show it whole; not an invented

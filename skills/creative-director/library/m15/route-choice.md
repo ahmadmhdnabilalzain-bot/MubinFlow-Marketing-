@@ -17,8 +17,8 @@ them: from a brief to one route, with the misfits written down.
 Rule: answer five questions in order; the first "must" decides the
 route and the rest only trim it.
 1. Exact? Must the product, a price, a face or a place be exact? If
-   yes, the real thing is shot or composited from a shot; a generated
-   frame is never the product frame
+   yes, hold the client's own photograph and generate the scene
+   round it (5ad); never draw their product from words
    ([honest picture](../../frameworks/honest-picture.md),
    [hero film](../../frameworks/hero-film-craft.md)).
 2. Where is it seen, and with sound? A vertical short with sound off
@@ -29,9 +29,10 @@ route and the rest only trim it.
    campaign kit ([campaign systems](../../frameworks/campaign-systems.md));
    20 or more versions of the same layout is a template and data job
    ([dynamic creative](../j9/dynamic-creative.md)) [judgment].
-4. How many days to air? Starting point: under 3 working days leaves
-   no shoot; choose motion graphics from the client's own assets or a generated
-   rough for internal use (no stock, 4sg) [judgment].
+4. How many days to air? Starting point: under 3 working days: choose
+   motion graphics from the client's own assets, or generated scenes
+   round their photographs (no stock, 4sg; we sell no shoot)
+   [judgment].
 5. Is the budget small? Read
    [small budgets](../../frameworks/small-budget-ideas.md) first. Use
    `scripts/budget-gap.mjs` to see what a plan leaves after cuts.
@@ -40,19 +41,18 @@ route and the rest only trim it.
 
 | Brief shape | Route | Misfit |
 |---|---|---|
-| Exact product, long life | Shoot, then cut-downs | generated only |
-| New idea, no assets, 3 days | Motion graphics, own assets | a shoot |
+| Exact product, long life | Client photo held, scene generated | words only |
+| New idea, no assets, 3 days | Motion graphics, type, scenes | await photos |
 | Many SKUs, one layout | Template plus data | hand cut per item |
-| Voice of a real person | Creator brief, real face | a generated face |
+| Voice of a real person | Own photo or film, with consent | generated face |
 | Mood, rough, pitch | Generated stills, labelled | final media |
-| Roadside | Static, 3-second read | video loop with small text |
+| Roadside (advice only) | Static, 3-second read | small-text video |
 | Lobby, cinema | Sound and slow pace | a social cut projected |
-| Real set, impossible scene | Hybrid: shot product, built set | all generated |
+| Real product, impossible scene | Their photo, generated set | all words |
 
 Each row names the nearest alternative and why not: the misfit column.
-The creator brief is in [brief a creator](../../playbooks/brief-a-creator.md);
-the hybrid and the labels in
-[smart assets](../../frameworks/ai-asset-direction.md).
+We sell no shoot and no creator work until talent signs up. The hybrid and the
+labels in [smart assets](../../frameworks/ai-asset-direction.md).
 
 ## Starting points
 
@@ -64,8 +64,8 @@ the hybrid and the labels in
 
 ## Depart
 
-A client mandate (their own studio, their own library, an in-house
-shoot) beats the table; record the mandate and cover the misfit with a
+A client mandate (their own library, their own in-house
+photography) beats the table; record the mandate and cover the misfit with a
 check, for example a hero-film review where generated images are banned.
 
 ## Run here

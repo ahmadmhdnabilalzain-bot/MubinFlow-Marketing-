@@ -21,10 +21,11 @@ one figure and counts of pieces.
 - Host type: website plans only (shared, managed WordPress, own server, other)
 
 ## Scope
-- Languages: ar, en or both
+- Languages: those the client chose (5bf)
 - Deliverables: kind, count, note; counts only
-- Rounds sold: 1 (two rounds of clear, workable feedback)
-- Exclusions: what is not sold; more rounds or routes are a new order
+- Rounds sold: 2 on a website or logo, 1 on each social piece
+- Exclusions: what is not sold; no further round; a new piece or route
+  is from what is left in the package or a new order
 
 ## Milestones
 - Milestone and date (YYYY-MM-DD), in date order; at least two
@@ -33,8 +34,10 @@ one figure and counts of pieces.
 - Document, who approves (client or client owner), what they approve
 
 ## Price
-- Amount in AED with two decimals, sheet date, paid in full before any
-  paid work, date the terms were shown (on or after the sheet date)
+- One of the two social packages: its price in AED, sheet date. Any other
+  service: "price not set yet", and the order waits (4ro, 4vf)
+- Paid in full before any paid work, date the terms were shown (on or
+  after the sheet date)
 
 ## Paid by the client
 - Items the client pays direct, never through us: host, domain,

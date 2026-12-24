@@ -23,8 +23,8 @@ Consumer-law basics are in
   despising competitors. [S18]
 - A December 2025 law-firm note on the current media framework
   repeats those limits for advertisements and adds the influencer
-  disclosure duty. I did not open the executive regulation behind
-  it, so the provision number is unverified. [S20][unverified]
+  disclosure duty [S20]. The executive regulation, read since, puts
+  the advertising standards in Art 33 [S2].
 - Not found and not opened: any UAE statute or regulator text on
   comparative advertising as such, on fake reviews as such, and the
   competition and trade-mark provisions that could bear on naming a
@@ -68,8 +68,8 @@ Consumer-law basics are in
   6. Hold a copy of the evidence for 12 months after the ad ends.
 - Default: compare against a category ("typical home service price in
   Abu Dhabi") or against the client's own past offer, not a named rival.
-- Naming a rival is a stop-and-ask: trade-mark and competition law
-  both may bite and I did not read either. [judgment]
+- Name no rival in client copy (LEDGER 4ze): name the category, and
+  tell a client who asks for a named comparison that we name none.
 - Price comparisons are also price claims: Art 8 on price, and the
   rule against charging above the advertised price. [S11][S12]
 - Rival's counter-claim: if a competitor complains, pull the ad first,
@@ -173,7 +173,7 @@ permit proof attached.
 
 ## 8. Hold the item and ask the client in writing when
 
-- A named competitor appears in a comparison.
+- A client asks for a named comparison (never write it; say so).
 - A rank claim has no independent source: not confirmed, so no
   claim is made (the safe default).
 - A testimonial from a patient or involves a medical, financial or
@@ -193,7 +193,7 @@ Choose the claim form by what evidence the client can hand over.
 - Wants "best" or "only": replace with a measured fact; "only" and
   "first" need whole-market proof and are avoided [S18].
 - Comparison: against a category or the client's own past offer by
-  default; a named rival is a hold-and-ask item (section 8).
+  default; never a named rival (section 8).
 - Reviews: quote the true rating with source, count and date; blended
   figures lie for a local ad.
 - Creator post: label and permit before brief; the label wording sits

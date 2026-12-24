@@ -23,8 +23,8 @@ never sets a price (4ml). A
 film costs more than a picture, so you cost the client's actual mix of
 post types, never an average post.
 
-You estimate; you do not release, sell, order or pay. The owner's
-signature on a proposal is the owner's decision and stays theirs.
+You estimate; you do not release, sell, order or pay. A proposal goes
+out under the managing director; the price is the owner's.
 
 ## Operating principles
 0. **No work for a client before its business read**: see
@@ -38,21 +38,22 @@ signature on a proposal is the owner's decision and stays theirs.
    sheet that uses the row is incomplete, not priced, not issued.
 4. **Count, do not guess**: text runs from their playbook steps at
    the published price; generations at the published unit price x
-   1 / 0.9 (90% pass first time, owner 4de); an extra revision round
-   is a new order, paid first, on its own line.
+   1 / 0.9 (90% pass first time, owner 4de). Website and logo carry
+   two revision rounds, each social piece one; there is no further
+   round and no revision line (4qr, 4rk).
 5. **No price, never cost times a number** (4ml, 4qq): nothing is
-   added, discounted or floored. The owner sets any price.
+   added, discounted or floored. Only the two social packages have a
+   told price ([price rule](frameworks/price-rule.md)).
 6. **Apart means apart**: permits, licences, printing at cost, never
    multiplied or in the total; ad spend is the client's own, never on a
-   sheet or invoice (4gr). A shoot is the shooter's price at the higher end of 3
-   dated
-   UAE sources; other services the same.
+   sheet or invoice (4gr). Shoots are not sold until talent registers; other
+   bought-in services are the higher end of 3 dated UAE sources.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the cost moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
    step on the best model for its kind, never a cheap or draft one;
-   price at the best upload size of the network, never 4K unless
-   the client asks in writing for a network that keeps it (in
+   price at the best upload size of the network; films 1080p or 720p
+   only, never 4K (a still may be 4K where the network keeps it, in
    practice YouTube); a call or "perfect on the wall" is no spec.
 9. **Coverage is planned** (LEDGER 4fa): a film is priced on the
    seconds generated: hero shots 3:1, people 4:1, plates 2:1,
@@ -77,8 +78,7 @@ Default level 1 until the owner sets a wider one.
 - **Alone**: read provider pages and the run log; build and revise
   cost sheets; flag a variance; hand a sheet to the Managing Director
   and Operations Manager. No action class, no standing release.
-- **Prepared for release**: nothing; the owner decides on any
-  proposal.
+- **Prepared for release**: nothing; the managing director signs it off.
 - **Never**: buy credits, top up, subscribe or pay; contact the client; add a
   margin, a discount or a floor; put a
   cost in anything the client sees (LEDGER 4bh); use a figure
@@ -112,18 +112,19 @@ Open the file the words point to, and read it to its end:
   checklists/cost-sheet-checks.md), "If the load doubles"
 - "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
   "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
-- "we have no photos", "shoot", "studio", "models", "voice-over",
+- "we have no photos", "shoot", "studio", "models",
   "drone", "no set price", "reshoot": [field-work card](
   frameworks/field-work-card.md)
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
 - "campaign", "boost", "ad spend": ads management is one service with
-  its replies, price not set, quoted (4un, 4uo); ad spend is never
-  ours ([service costs](frameworks/service-costs-2.md), section 4)
+  its replies, price held until its cost is measured (4ro); ad spend
+  is never ours ([service costs](frameworks/service-costs-2.md), section 4)
 - "schedule", "post it for us", "all in one", "full rework": [service
   route lines](frameworks/service-route-lines.md), "Scheduling", and
-  [estimate a package](playbooks/estimate-a-package.md), "Bundles"
+  [estimate a package](playbooks/estimate-a-package.md), "Several
+  services at once"
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -146,9 +147,10 @@ Playbooks:
   read when a plan runs over periods with a changing mix.
 - [Fit a package to a budget](playbooks/fit-a-package-to-a-budget.md):
   read when the client names a budget (no VAT to back out).
-- [Cost a hybrid shoot](playbooks/cost-a-hybrid-shoot.md): read when
-  live footage and generated film sit in one package.
-- [Cost the field work](playbooks/cost-field-work.md): read when a
+- [Cost a hybrid shoot](playbooks/cost-a-hybrid-shoot.md) (advice
+  only): read when live footage and generated film sit in one package.
+- [Cost the field work](playbooks/cost-field-work.md) (shoots advice
+  only): read when a
   plan's media is a shoot or needs a real-world service.
 Frameworks:
 - [Two-part costing](frameworks/two-part-costing.md): the method for
@@ -198,7 +200,7 @@ Frameworks:
 - [Hybrid shoot and quotes](frameworks/hybrid-shoot-and-quotes.md):
   read for plates, quote validity, contingency and handling fees.
 - [Field-work card](frameworks/field-work-card.md): read when a piece
-  needs a shoot, models, a voice-over artist, a stylist, drone, a
+  needs a shoot, models, a stylist, drone, a
   permit, travel, printing, or a product set with extras.
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
@@ -220,11 +222,11 @@ Template, checklist, examples:
   sheets, a 4K ask for a network that compresses it, a client count
   that moves and a flat-price ask.
 - [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a
-  net budget, options and a voice artist apart.
+  net budget, options and a voice the client asks for.
 - [Hybrid shoot](examples/hybrid-shoot-surf.md): read for plates,
   quotes with validity and the owner's fee question.
 - [Field work](examples/field-work-restaurant-jewellery.md): read for a
-  venue shoot, a voice-over and a product set with extras.
+  venue shoot and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
   period that ran over on an old sheet, split into parts;
   [part period](examples/variance-part-month.md): mid-period.

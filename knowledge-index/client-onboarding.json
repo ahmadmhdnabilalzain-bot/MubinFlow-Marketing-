@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ad26b5797d",
+   "hash":"9db82bce93",
    "tags":[
-   "frameworks","read","playbooks","client","access","brief","examples",
-   "baseline"
+   "frameworks","read","playbooks","client","access","brief","client's",
+   "examples"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [33,2,"Two checks before you write"],
-   [46,2,"Task words, then file"],
-   [74,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [104,2,"Acting alone"],
-   [124,2,"Escalate"],
-   [133,2,"Router"]
+   [35,2,"Two checks before you write"],
+   [47,2,"Task words, then file"],
+   [75,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [105,2,"Acting alone"],
+   [126,2,"Escalate"],
+   [135,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -144,10 +144,10 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"9fc3a25f00",
+   "hash":"2661e2f784",
    "tags":[
-   "pitfalls","tools","client's","forms","reading","sharing","folder",
-   "screens"
+   "client's","pitfalls","tools","forms","reading","sharing","folder",
+   "product"
   ],"sections":[
    [1,1,"Tools for client onboarding"],
    [9,2,"Forms (Typeform or a comparable form tool)"],
@@ -157,14 +157,14 @@
    [48,2,"Project tool (Asana or similar)"],
    [55,2,"Dashboards (Looker Studio)"],
    [63,2,"Messaging (WhatsApp, email)"],
-   [71,2,"Platform admin screens"],
-   [84,2,"Failure modes"]
+   [72,2,"Platform admin screens"],
+   [85,2,"Failure modes"]
   ]},
   {"file":
    "uae.md",
-   "hash":"8280cf018a",
+   "hash":"9f6b1a58d5",
    "tags":[
-   "arabic","licence","name","contact","record","date","file","packs"
+   "arabic","licence","name","contact","record","client","date","file"
   ],"sections":[
    [1,1,"The UAE angle for client onboarding"],
    [8,2,"Legal entity and licence"],
@@ -177,13 +177,13 @@
    [147,2,"Calendar and hours"],
    [163,2,"Money and invoicing details to capture"],
    [180,2,"Messaging norms"],
-   [187,2,"Platforms and data"]
+   [188,2,"Platforms and data"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "onboarding-metrics.md",
-   "hash":"487706562f",
+   "hash":"ea36266cda",
    "tags":[
    "client","days","times","first","manager","working","account","items"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"eaed25c699",
+   "hash":"f8a59b5119",
    "tags":[
    "evidence","event","test","platforms","shows","click","consent","data"
   ],"sections":[
@@ -239,9 +239,9 @@
  {"dir":"examples","files":[
   {"file":
    "blocked-account-worked.md",
-   "hash":"fee44d1767",
+   "hash":"6e9222e855",
    "tags":[
-   "account","owner","record","manager","maryam","month","tariq's",
+   "account","owner","record","maryam","manager","month","tariq's",
    "admin"
   ],"sections":[
    [1,1,"Example: Barari Fitness Studios, blocked account (ficti…"],
@@ -252,19 +252,20 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"40619494aa",
+   "hash":"74c6908351",
    "tags":[
-   "owner","khalid","agency","status","platform","account","asset","care"
+   "owner","khalid","agency","status","platform","record","account",
+   "asset"
   ],"sections":[
    [1,1,"Access checklist (access-checklist)"],
    [11,2,"Rules for this client"],
    [18,2,"Platform access"],
-   [88,2,"Assets"],
-   [100,2,"Not available"],
-   [104,2,"Exceptions"],
-   [109,2,"Offboarding"],
-   [114,2,"Open items"],
-   [124,2,"Hand-off"]
+   [87,2,"Assets"],
+   [99,2,"Not available"],
+   [103,2,"Exceptions"],
+   [108,2,"Offboarding"],
+   [113,2,"Open items"],
+   [123,2,"Hand-off"]
   ]},
   {"file":
    "g1-setup-marsa-dental.md",
@@ -283,7 +284,7 @@
   ]},
   {"file":
    "g1-setup-zaitoon-bakery.md",
-   "hash":"efcd30652e",
+   "hash":"2d3de188cc",
    "tags":[
    "store","events","order","plan","records","tiktok","account","dmarc"
   ],"sections":[
@@ -296,16 +297,16 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"34facd0fa5",
+   "hash":"8e3d309361",
    "tags":[
-   "photos","cake","line","pictures","videos","customers","instagram",
+   "photos","cake","pictures","asked","customers","instagram","line",
    "orders"
   ],"sections":[
-   [1,1,"Example: a plain-word intake (Noor Bakery, Mina Grill, …"],
+   [1,1,"Example: a plain-word intake (Noor, Jabal, Mina, Zahra)"],
    [5,2,"Noor Bakery: \"you decide\""],
-   [19,2,"Jabal Accounting: wrong request, then a clear one"],
-   [26,2,"Mina Grill: no footage"],
-   [33,2,"Zahra Jewels: a product set"]
+   [20,2,"Jabal Accounting: wrong request, then a clear one"],
+   [27,2,"Mina Grill: no footage"],
+   [36,2,"Zahra Jewels: a product set"]
   ]},
   {"file":
    "property-permit-ask-worked.md",
@@ -321,9 +322,9 @@
   ]},
   {"file":
    "regulated-launch-worked.md",
-   "hash":"71c328c408",
+   "hash":"3ec1902121",
    "tags":[
-   "licence","agency","account","client","number","date","first",
+   "licence","account","agency","client","number","date","first",
    "manager"
   ],"sections":[
    [1,1,"Example: a licence-gated launch for Sidra Dental (ficti…"],
@@ -340,38 +341,38 @@
   ]},
   {"file":
    "rimal-onboarding-pack.md",
-   "hash":"64ed99f5c5",
+   "hash":"cfbb59750f",
    "tags":[
-   "layla","access","founder","part","confirm","ends","omar","operations"
+   "layla","founder","part","access","confirm","ends","set-up","arabic"
   ],"sections":[
    [1,1,"Onboarding pack (onboarding-pack)"],
    [11,2,"Part A. Welcome message"],
    [42,2,"Part B. Set-up walk-through"],
    [67,2,"Part C. Project setup"],
-   [80,2,"Part D. Agreed response times"],
-   [89,2,"Part E. Onboarding timeline"],
-   [100,2,"Part F. First 14 days"],
-   [107,2,"Open items"],
-   [113,2,"Hand-off"]
+   [78,2,"Part D. Agreed response times"],
+   [86,2,"Part E. Onboarding timeline"],
+   [96,2,"Part F. First 14 days"],
+   [103,2,"Open items"],
+   [108,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"dc13d1a363",
+   "hash":"e872ee1c28",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
   ],"sections":[
    [1,1,"Client brief (client-brief)"],
    [16,2,"1. Snapshot"],
-   [36,2,"2. People"],
-   [46,2,"3. Business goal"],
-   [52,2,"4. Goal, target, ceiling, lead definition"],
-   [67,2,"5. Budget"],
-   [81,2,"6. Customers"],
-   [93,2,"7. Competitors"],
-   [100,2,"8. Offer and sales process"],
-   [118,2,"9. Brand and assets"],
-   [132,2,"10. Channels and history"],
+   [37,2,"2. People"],
+   [47,2,"3. Business goal"],
+   [53,2,"4. Goal, target, ceiling, lead definition"],
+   [68,2,"5. Budget"],
+   [82,2,"6. Customers"],
+   [94,2,"7. Competitors"],
+   [101,2,"8. Offer and sales process"],
+   [119,2,"9. Brand and assets"],
+   [133,2,"10. Channels and history"],
    [144,2,"11. Baseline"],
    [155,2,"12. Constraints and permits"],
    [167,2,"13. Questions for the client"],
@@ -394,22 +395,22 @@
   ]},
   {"file":
    "tharwa-triage.md",
-   "hash":"f7a02c9e54",
+   "hash":"e99e8e6a4e",
    "tags":[
-   "leads","qualified","conditional","hessa","month","consent","decision",
-   "emailed"
+   "leads","qualified","referrals","conditional","hessa","month",
+   "decision","emailed"
   ],"sections":[
    [1,1,"Example: triage note for Tharwa Advisory (fictional)"],
    [6,2,"What they asked"],
    [12,2,"Observed"],
    [20,2,"Fit scorecard"],
    [34,2,"Flags"],
-   [41,2,"Reasoning"],
-   [50,2,"Reply sent"]
+   [40,2,"Reasoning"],
+   [48,2,"Reply sent"]
   ]},
   {"file":
    "visibility-baseline-worked.md",
-   "hash":"9dd8446a7e",
+   "hash":"5f0de17c8f",
    "tags":[
    "search","tool","prompt","terms","client","date","read","arabic"
   ],"sections":[
@@ -444,39 +445,39 @@
   ]},
   {"file":
    "assumed-path.md",
-   "hash":"35741ae8be",
+   "hash":"95b031c899",
    "tags":[
    "client","assumed","fields","target","baseline","budget","date",
    "value"
   ],"sections":[
    [1,1,"The assumed path: a truthful brief that does not stop t…"],
    [11,2,"What may be assumed"],
-   [20,2,"The basis: a source with a date"],
-   [40,2,"What follows from an assumption"],
-   [55,2,"Every open field has a route"],
-   [63,2,"Stock"],
-   [70,2,"Failure modes"],
-   [79,2,"Choosing"],
-   [90,2,"Traps"]
+   [21,2,"The basis: a source with a date"],
+   [41,2,"What follows from an assumption"],
+   [56,2,"Every open field has a route"],
+   [64,2,"Stock"],
+   [71,2,"Failure modes"],
+   [80,2,"Choosing"],
+   [91,2,"Traps"]
   ]},
   {"file":
    "brand-asset-inventory.md",
-   "hash":"fca0cf90d5",
+   "hash":"89989fdbad",
    "tags":[
    "licence","arabic","asset","brand","checks","file","fonts","logo"
   ],"sections":[
    [1,1,"Brand asset inventory"],
    [7,2,"Inventory table"],
    [30,2,"Thresholds and lead times"],
-   [45,2,"Quality checks"],
-   [53,2,"Decision points"],
-   [63,2,"Failure modes"],
-   [70,2,"Choosing"],
-   [79,2,"Traps"]
+   [46,2,"Quality checks"],
+   [54,2,"Decision points"],
+   [65,2,"Failure modes"],
+   [72,2,"Choosing"],
+   [81,2,"Traps"]
   ]},
   {"file":
    "client-words.md",
-   "hash":"6fed052432",
+   "hash":"5686ddb400",
    "tags":[
    "client's","words","escalate","note","account-manager","intake","item",
    "client"
@@ -509,7 +510,7 @@
   ]},
   {"file":
    "data-protection-at-intake.md",
-   "hash":"45826d261a",
+   "hash":"f1599a0c43",
    "tags":[
    "client","collect","customer","data","list","email","fields","account"
   ],"sections":[
@@ -548,17 +549,17 @@
   ]},
   {"file":
    "expectations-14-days.md",
-   "hash":"ab5cf661bc",
+   "hash":"8b37c26492",
    "tags":[
-   "weeks","first","judgment","decision","read","budget","client","dates"
+   "weeks","first","decision","judgment","budget","client","dates","read"
   ],"sections":[
    [1,1,"Expectations and the first 14 days"],
    [8,2,"What platforms say about timing"],
    [16,2,"Turning that into a promise"],
    [25,2,"Channel timelines to state (judgment ranges)"],
-   [43,2,"The first 14 days"],
-   [64,2,"Decision points to date in the set-up"],
-   [72,2,"Failure modes"]
+   [42,2,"The first 14 days"],
+   [63,2,"Decision points to date in the set-up"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "goal-and-ceiling.md",
@@ -593,53 +594,49 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"6185d8f954",
+   "hash":"af37a6b649",
    "tags":[
-   "piece","client","client's","photos","costed","needed","product",
-   "shoot"
+   "piece","client's","client","photos","real","check","rights","fail"
   ],"sections":[
    [1,1,"Media source for each piece, and the field-work questio…"],
    [6,2,"Map"],
-   [11,2,"Three sources"],
-   [22,2,"Check the client's own"],
-   [32,2,"Field-work questions (plain words)"],
-   [46,2,"The set"],
-   [52,2,"Mix for a product set, and a service with no set price"],
-   [63,2,"Failure modes"],
-   [69,2,"Choosing"],
-   [79,2,"Traps"]
+   [10,2,"Two sources"],
+   [25,2,"Check the client's own"],
+   [35,2,"Failure modes"],
+   [41,2,"Choosing"],
+   [47,2,"Traps"]
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"f9089a0375",
+   "hash":"221090f99c",
    "tags":[
-   "clients","know","never","line","don't","questions","answer","plain"
+   "clients","know","line","never","questions","don't","answer","plain"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
-   [13,2,"Map"],
-   [17,2,"The rule"],
-   [25,2,"The questions (plain words)"],
-   [40,2,"\"I don't know\" and wrong answers"],
-   [51,2,"A clear request wins"],
-   [58,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [77,2,"The plan is what is costed"],
-   [82,2,"Worked"],
-   [89,2,"Failure modes"],
-   [95,2,"Choosing"],
-   [102,2,"Traps"]
+   [12,2,"Map"],
+   [16,2,"The rule"],
+   [24,2,"The questions (plain words)"],
+   [42,2,"\"I don't know\" and wrong answers"],
+   [53,2,"A clear request wins"],
+   [60,2,"The package offer (LEDGER 4hi, 4hj)"],
+   [78,2,"The plan is what is costed"],
+   [83,2,"Worked"],
+   [90,2,"Failure modes"],
+   [96,2,"Choosing"],
+   [105,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"a7c97f1b9c",
+   "hash":"adae755624",
    "tags":[
    "account","client","admin","manager","agency","owner","page","request"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [143,2,"When the portfolio belongs to someone else"],
-   [151,2,"When a client offers a password"],
-   [169,2,"Failure modes"]
+   [142,2,"When the portfolio belongs to someone else"],
+   [150,2,"When a client offers a password"],
+   [168,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -655,9 +652,9 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"09d281c0c9",
+   "hash":"56d0387eac",
    "tags":[
-   "revenue","budget","client","goal","spend","return","lead","media"
+   "client","revenue","budget","goal","spend","return","lead","media"
   ],"sections":[
    [1,1,"Budget ratios and fit"],
    [7,2,"The decision-maker test"],
@@ -672,23 +669,23 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"0f796baa9f",
+   "hash":"853b73902c",
    "tags":[
-   "question","clients","first","content","margin","sector","form",
+   "question","clients","first","content","margin","sector","banks",
    "permit"
   ],"sections":[
    [1,1,"Question banks"],
    [7,2,"Core (all clients)"],
    [19,2,"By service line"],
-   [55,2,"By sector"],
-   [90,2,"Sensitive questions: phrasing"],
-   [99,2,"Failure modes"],
-   [105,2,"Choosing"],
-   [111,2,"Traps"]
+   [54,2,"By sector"],
+   [89,2,"Sensitive questions: phrasing"],
+   [97,2,"Failure modes"],
+   [103,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "question-design.md",
-   "hash":"71072f80db",
+   "hash":"f3eb530b6c",
    "tags":[
    "number","question","customer","first","last","answer","enquiries",
    "know"
@@ -720,46 +717,45 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"4d77f9ac2e",
+   "hash":"1536ce7aa9",
    "tags":[
-   "rounds","accounts","client","counts","proposal","brief","manager",
-   "never"
+   "rounds","client","accounts","counts","brief","manager","order",
+   "proposal"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [12,2,"What a senior does, and refuses"],
    [30,2,"The scope grid"],
    [51,2,"Revision rounds: definitions to confirm"],
-   [85,2,"Price and revision rules (owner rules; you state them, …"],
-   [101,3,"A new decision-maker reopens a signed brief"],
-   [115,2,"Regulated-sector rounds"],
-   [123,2,"Deliverable acceptance"],
-   [132,2,"Scope changes: pointer"],
-   [148,2,"Common failures and how to catch them"],
-   [159,2,"Worked example: Daleel Home Care"],
-   [170,2,"Choosing"],
-   [180,2,"Traps"]
+   [84,2,"Price and revision rules (owner rules; you state them, …"],
+   [103,3,"A new decision-maker reopens a signed brief"],
+   [118,2,"Regulated-sector rounds"],
+   [126,2,"Deliverable acceptance"],
+   [135,2,"Scope changes: pointer"],
+   [152,2,"Common failures and how to catch them"],
+   [163,2,"Worked example: Daleel Home Care"],
+   [174,2,"Choosing"],
+   [184,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"665e64cce3",
+   "hash":"cbe68e8ade",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","client's",
-   "hosting"
+   "domain","records","dmarc","sending","dkim","report","mail","sender"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
-   [36,2,"2. DNS: records you meet"],
-   [49,2,"3. SPF"],
-   [101,2,"4. DKIM"],
-   [115,2,"5. DMARC"],
-   [171,2,"6. What Gmail and Yahoo require of bulk senders"],
-   [192,2,"7. CMS and store roles"],
-   [211,2,"8. Tests to run after each change"],
-   [220,2,"9. Choosing, in one place"]
+   [35,2,"2. DNS: records you meet"],
+   [48,2,"3. SPF"],
+   [100,2,"4. DKIM"],
+   [114,2,"5. DMARC"],
+   [170,2,"6. What Gmail and Yahoo require of bulk senders"],
+   [191,2,"7. CMS and store roles"],
+   [210,2,"8. Tests to run after each change"],
+   [219,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-ga4-bigquery.md",
-   "hash":"10ab577eef",
+   "hash":"37bdcbe88b",
    "tags":[
    "events","link","data","export","streaming","daily","project","s37806"
   ],"sections":[
@@ -791,10 +787,10 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"932dc2ae0a",
+   "hash":"1863514ed9",
    "tags":[
-   "portfolio","business","events","names","page","whatsapp","account",
-   "assets"
+   "portfolio","business","events","names","page","whatsapp","assets",
+   "client"
   ],"sections":[
    [1,1,"Set-up: Meta business portfolio, assets, verification, …"],
    [14,2,"1. The business portfolio"],
@@ -803,9 +799,9 @@
    [67,2,"4. Domain and pixel"],
    [91,2,"5. Business verification"],
    [117,2,"6. WhatsApp: app and platform"],
-   [150,2,"7. A system user for server events"],
-   [160,2,"8. What fails in practice"],
-   [169,2,"9. Choosing, in one place"]
+   [153,2,"7. A system user for server events"],
+   [163,2,"8. What fails in practice"],
+   [172,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-other-platforms.md",
@@ -838,7 +834,7 @@
   ]},
   {"file":
    "stakeholder-map.md",
-   "hash":"14bfc19d99",
+   "hash":"b177a1b228",
    "tags":[
    "approver","contact","claims","copy","day-to-day","licence","manager",
    "name"
@@ -847,22 +843,22 @@
    [13,2,"What a senior does, and refuses"],
    [23,2,"The nine roles to look for"],
    [48,2,"Method"],
-   [69,2,"The map table (write this into the brief's stakeholder …"],
-   [79,2,"Risks the map exposes"],
-   [103,2,"UAE specifics"],
-   [119,2,"Tools"],
-   [128,2,"Worked example: Sahaab Skin Clinic"],
-   [141,2,"Common failures and how to catch them"],
-   [150,2,"Choosing"],
-   [158,2,"Traps"]
+   [70,2,"The map table (write this into the brief's stakeholder …"],
+   [80,2,"Risks the map exposes"],
+   [104,2,"UAE specifics"],
+   [120,2,"Tools"],
+   [129,2,"Worked example: Sahaab Skin Clinic"],
+   [142,2,"Common failures and how to catch them"],
+   [151,2,"Choosing"],
+   [159,2,"Traps"]
   ]}
  ]},
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"731737a5e5",
+   "hash":"f1627af7c2",
    "tags":[
-   "client","site","brief","questions","logo","never","list","read"
+   "client","site","never","brief","questions","logo","list","read"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [14,2,"First question: what the business does"],
@@ -876,40 +872,40 @@
   ]},
   {"file":
    "new-site.md",
-   "hash":"30d6b3d5e5",
+   "hash":"271cb22f18",
    "tags":[
-   "client","page","site","business","customers","know","legal","makes"
+   "client","page","site","business","customers","domain","hosting",
+   "know"
   ],"sections":[
    [1,1,"Discovery for a new site: the client has none"],
    [9,2,"What to bring out"],
-   [28,2,"Watch for"]
+   [29,2,"Watch for"]
   ]},
   {"file":
    "site-types.md",
-   "hash":"8dd79c3ec4",
+   "hash":"98acc9f849",
    "tags":[
    "client","photos","booking","visitor","work","needs","prices",
    "products"
   ],"sections":[
    [1,1,"What each type of site needs from the discovery"],
    [9,2,"E-commerce (a shop)"],
-   [19,2,"Services and professional (for example a law firm)"],
-   [27,2,"Bookings (for example a salon or clinic)"],
-   [34,2,"Portfolio (a studio, an artist, a freelancer)"],
-   [38,2,"Restaurant or cafe"],
-   [42,2,"Other"]
+   [20,2,"Services and professional (for example a law firm)"],
+   [28,2,"Bookings (for example a salon or clinic)"],
+   [35,2,"Portfolio (a studio, an artist, a freelancer)"],
+   [39,2,"Restaurant or cafe"],
+   [43,2,"Other"]
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"06965213e6",
+   "hash":"ee9c69ce01",
    "tags":[
-   "client","questions","record","line","list","service","words",
-   "answers"
+   "client","questions","record","line","list","never","service","words"
   ],"sections":[
    [1,1,"Staged questions: the owner's set for each service"],
    [10,2,"How you ask"],
    [28,2,"Guardrails"],
-   [50,2,"Local details"]
+   [51,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",
@@ -926,15 +922,15 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"9f5f3afa4b",
+   "hash":"cdb025e17a",
    "tags":[
-   "licence","fonts","needs","score","keep","logo","claims","rebuild"
+   "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[
    [1,1,"Brand audit: logo, voice, claims, gaps and licences"],
    [14,2,"The score"],
    [29,2,"Licence checks"],
-   [49,2,"Verdict"],
-   [55,2,"Choosing"]
+   [50,2,"Verdict"],
+   [56,2,"Choosing"]
   ]},
   {"file":
    "client-due-diligence.md",
@@ -950,22 +946,22 @@
   ]},
   {"file":
    "client-education.md",
-   "hash":"1d849fd192",
+   "hash":"5913d27c43",
    "tags":[
-   "client","rounds","feedback","guide","call","agency","comments",
+   "rounds","client","feedback","guide","agency","check","comments",
    "frameworks"
   ],"sections":[
    [1,1,"Client education: how the agency works and how to give …"],
    [15,2,"The guide"],
-   [31,2,"The call"],
-   [38,2,"Review rounds: teaching good feedback"],
-   [49,2,"Choosing"]
+   [32,2,"The check"],
+   [39,2,"Review rounds: teaching good feedback"],
+   [50,2,"Choosing"]
   ]},
   {"file":
    "competitor-baseline.md",
-   "hash":"fc6a60c27f",
+   "hash":"296aa4ef2d",
    "tags":[
-   "search","brand","libraries","share","tool","date","client","record"
+   "search","brand","libraries","tool","share","date","client","record"
   ],"sections":[
    [1,1,"Competitor and market baseline: share of search and ad …"],
    [14,2,"Share of search"],
@@ -988,50 +984,51 @@
   ]},
   {"file":
    "customer-discovery-inputs.md",
-   "hash":"c54aa5d177",
+   "hash":"bbac426808",
    "tags":[
-   "review","customer","interviews","client","first","language","mining",
-   "counts"
+   "review","customer","interviews","language","mining","client","counts",
+   "first"
   ],"sections":[
    [1,1,"Customer discovery inputs: client-customer interviews a…"],
    [14,2,"Interviews"],
-   [32,2,"Review mining"],
-   [45,2,"Synthesis"],
-   [52,2,"Choosing"]
+   [34,2,"Review mining"],
+   [47,2,"Synthesis"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "data-migration.md",
-   "hash":"a1bbd779f2",
+   "hash":"9832b50538",
    "tags":[
-   "email","lists","consent","client","imported","load","rows","basis"
+   "email","lists","client","consent","loads","cleaning","imported",
+   "rows"
   ],"sections":[
    [1,1,"Legacy data migration: lists, CRM and past results"],
-   [14,2,"Before the file"],
-   [31,2,"Cleaning"],
-   [48,2,"Loading"],
-   [61,2,"Choosing"]
+   [18,2,"Before the file"],
+   [35,2,"Cleaning"],
+   [52,2,"Loading"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "discovery-workshop.md",
-   "hash":"8d5c831634",
+   "hash":"cd1ee1e123",
    "tags":[
    "done","decider","decision","workshop","brief","output","person",
    "brand"
   ],"sections":[
    [1,1,"Playbook: run a half-day discovery workshop"],
-   [9,2,"Inputs"],
-   [16,2,"Steps"],
-   [39,2,"Decision points"],
-   [49,2,"Quality gate"],
-   [58,2,"Hand-in"],
-   [63,2,"Failure modes"],
-   [69,2,"Choosing"]
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [42,2,"Decision points"],
+   [52,2,"Quality gate"],
+   [61,2,"Hand-in"],
+   [66,2,"Failure modes"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "government-vendor-registration.md",
-   "hash":"e157721004",
+   "hash":"5215344648",
    "tags":[
-   "supplier","entity","register","stages","terms","work","authority",
+   "entity","supplier","register","stages","terms","work","authority",
    "data"
   ],"sections":[
    [1,1,"Government and semi-government onboarding: vendor regis…"],
@@ -1055,20 +1052,20 @@
   ]},
   {"file":
    "intake-risk-najma-jewellery.md",
-   "hash":"eca5340a2b",
+   "hash":"2e5d902346",
    "tags":[
    "jewellery","list","online","budget","checked","goal","licence",
    "month"
   ],"sections":[
    [1,1,"Worked example: intake risk screen, Najma Jewellery (in…"],
    [7,2,"The enquiry"],
-   [13,2,"Diligence record"],
-   [28,2,"Conflicts"],
-   [33,2,"Budget"],
-   [43,2,"Data"],
-   [53,2,"Flags and decision"],
-   [60,2,"Choosing"],
-   [68,2,"Traps"]
+   [14,2,"Diligence record"],
+   [29,2,"Conflicts"],
+   [34,2,"Budget"],
+   [45,2,"Data"],
+   [55,2,"Flags and decision"],
+   [62,2,"Choosing"],
+   [70,2,"Traps"]
   ]},
   {"file":
    "intake-risk-screen.md",
@@ -1087,7 +1084,7 @@
   ]},
   {"file":
    "nda-dpa-clause-set.md",
-   "hash":"1a0c944e39",
+   "hash":"776d01683e",
    "tags":[
    "data","terms","client","customer","lists","access","agency","claim"
   ],"sections":[
@@ -1098,22 +1095,22 @@
   ]},
   {"file":
    "package-and-kickoff-choice.md",
-   "hash":"5323280ecc",
+   "hash":"6a4908aa64",
    "tags":[
-   "kickoff","channel","client","package","budget","choosing","clear",
-   "deciders"
+   "kickoff","package","choosing","client's","format","goal","budget",
+   "call"
   ],"sections":[
    [1,1,"Choosing the package and the kickoff format"],
    [14,2,"Package fit"],
-   [32,2,"Kickoff format"],
-   [43,2,"Choosing: why not the others"]
+   [22,2,"Kickoff format"],
+   [27,2,"Choosing: why not the others"]
   ]},
   {"file":
    "pulse-check.md",
-   "hash":"d3ade1c2c6",
+   "hash":"917e5c5a67",
    "tags":[
-   "questions","call","reading","client","days","working","choosing",
-   "flag"
+   "questions","reading","client","days","three","working","write",
+   "choosing"
   ],"sections":[
    [1,1,"Pulse check at day 14 and day 45"],
    [13,2,"Questions"],
@@ -1122,9 +1119,9 @@
   ]},
   {"file":
    "sector-budget-norms.md",
-   "hash":"1966e8d6ae",
+   "hash":"4a0528a230",
    "tags":[
-   "budget","goal","floors","rate","sector","clicks","minimum","cost"
+   "budget","floors","goal","rate","sector","clicks","minimum","cost"
   ],"sections":[
    [1,1,"Budget realism by sector and minimum viable spend"],
    [14,2,"The formula"],
@@ -1134,7 +1131,7 @@
   ]},
   {"file":
    "sector-onboarding-variants.md",
-   "hash":"6e0b69321a",
+   "hash":"2f16719742",
    "tags":[
    "collect","hours","inputs","kickoff","rule","trap","variants","brand"
   ],"sections":[
@@ -1147,7 +1144,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"91670460e7",
+   "hash":"f015976303",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[
@@ -1162,7 +1159,7 @@
   ]},
   {"file":
    "success-plan-sama-travel.md",
-   "hash":"cbcda42f20",
+   "hash":"7f3726d12b",
    "tags":[
    "client","booked","first","tour","gate","goal","agency","days"
   ],"sections":[
@@ -1177,62 +1174,63 @@
   ]},
   {"file":
    "time-to-value.md",
-   "hash":"ae56320c89",
+   "hash":"32a88cb1cc",
    "tags":[
    "first","client","value","service","judgment","measure","report",
    "time"
   ],"sections":[
    [1,1,"Time to value: the first-value moment per service"],
    [13,2,"First value, by service line"],
-   [29,2,"Measure"],
-   [43,2,"Choosing"]
+   [27,2,"Measure"],
+   [41,2,"Choosing"]
   ]},
   {"file":
    "workshop-clinic-tala.md",
-   "hash":"01cd0b997b",
+   "hash":"21eefea853",
    "tags":[
    "goals","patients","three","claim","owner","workshop","first",
    "manager"
   ],"sections":[
    [1,1,"Worked example: discovery workshop, Tala Family Clinic …"],
-   [6,2,"Why a workshop"],
-   [13,2,"Format and date"],
-   [19,2,"What ran"],
-   [36,2,"Outputs"],
-   [44,2,"Customer inputs"],
-   [51,2,"Choosing"],
-   [64,2,"Traps"]
+   [8,2,"Why a workshop"],
+   [15,2,"Format and date"],
+   [21,2,"What ran"],
+   [38,2,"Outputs"],
+   [46,2,"Customer inputs"],
+   [53,2,"Choosing"],
+   [66,2,"Traps"]
   ]},
   {"file":
    "workshop-method.md",
-   "hash":"d7019cbe74",
+   "hash":"736016a496",
    "tags":[
    "goals","outputs","decision","workshop","brand","first","interview",
    "claims"
   ],"sections":[
    [1,1,"Discovery workshop method: agenda, exercises and outputs"],
-   [16,2,"Shape"],
-   [30,2,"Exercises"],
-   [45,2,"Outputs"],
-   [52,2,"Choosing"]
+   [18,2,"Shape"],
+   [32,2,"Exercises"],
+   [47,2,"Outputs"],
+   [54,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "baseline-snapshot.md",
-   "hash":"e2e3213cd9",
+   "hash":"844f0f53cb",
    "tags":[
-   "ceiling","baseline","done","months","number","search","floor","known"
+   "ceiling","baseline","done","months","number","search","recorded",
+   "first"
   ],"sections":[
    [1,1,"Playbook: take the baseline snapshot"],
    [13,2,"Data windows to know"],
    [23,2,"Steps"],
-   [74,2,"Takeover from another agency"],
-   [80,2,"Decision points"],
-   [113,2,"The Not known: register (one row per item)"],
-   [128,2,"Quality gate"],
-   [136,2,"Worked case: two lead lists that overlap"],
-   [148,2,"Failure modes"]
+   [75,2,"Takeover from another agency"],
+   [81,2,"Decision points"],
+   [114,2,"The Not known: register (one row per item)"],
+   [129,2,"Quality gate"],
+   [137,2,"Worked case: two lead lists that overlap"],
+   [149,2,"Failure modes"]
   ]},
   {"file":
    "blocked-account-recovery.md",
@@ -1254,7 +1252,7 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"c0d4e86b81",
+   "hash":"8723278a60",
    "tags":[
    "client","accounts","access","connect","done","manager","platform",
    "assets"
@@ -1262,16 +1260,16 @@
    [1,1,"Playbook: collect access and assets"],
    [25,2,"Steps"],
    [56,2,"The reply sheet (ads management service, LEDGER 4uo)"],
-   [84,2,"Check the limits before you ask"],
-   [104,2,"When a client offers a password"],
-   [112,2,"Decision points"],
-   [127,2,"Quality gate"],
-   [132,2,"Failure modes"],
-   [141,2,"Choosing"]
+   [85,2,"Check the limits before you ask"],
+   [105,2,"When a client offers a password"],
+   [113,2,"Decision points"],
+   [128,2,"Quality gate"],
+   [133,2,"Failure modes"],
+   [142,2,"Choosing"]
   ]},
   {"file":
    "contract-scope-handoff.md",
-   "hash":"953bee6cbb",
+   "hash":"40c68e52c1",
    "tags":[
    "terms","account","manager","accepted","confirmed","scope","stated",
    "done"
@@ -1287,18 +1285,18 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"263a0a5271",
+   "hash":"3bd72a4fdb",
    "tags":[
-   "client","questions","intake","answer","brief","done","client's",
+   "client","questions","intake","done","answer","brief","client's",
    "accounts"
   ],"sections":[
    [1,1,"Playbook: read the intake and list what it must answer"],
    [14,2,"Steps"],
-   [53,2,"When an answer is missing"],
-   [78,2,"Decision points"],
-   [93,2,"Quality gate"],
-   [102,2,"Failure modes"],
-   [111,2,"Choosing"]
+   [58,2,"When an answer is missing"],
+   [83,2,"Decision points"],
+   [98,2,"Quality gate"],
+   [107,2,"Failure modes"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1316,28 +1314,27 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"3e662e2e16",
+   "hash":"5b4d02744f",
    "tags":[
-   "note","dates","client","call","first","agent","client's","time"
+   "dates","note","client","first","pack","confirm","answers","approver"
   ],"sections":[
-   [1,1,"Playbook: the kick-off note and the client's optional c…"],
-   [12,2,"Who does what"],
-   [25,2,"Order of work"],
-   [45,2,"The preparation pack (one page plus the script)"],
-   [68,2,"Agenda (45 minutes; adjust to the client's patience)"],
-   [82,2,"The script (the note's words, or the call's; tune to th…"],
-   [106,2,"Reading the room and the nervous client"],
-   [128,2,"Hybrid and remote cases"],
-   [136,2,"Quality gate"],
-   [142,2,"Failure modes"],
-   [150,2,"Worked example: Sahaab Skin Clinic"],
-   [163,2,"Choosing"]
+   [1,1,"Playbook: the kick-off note"],
+   [8,2,"Who does what"],
+   [17,2,"Order of work"],
+   [33,2,"The preparation pack (one page)"],
+   [56,2,"The note, in order"],
+   [67,2,"The note's words (tune to the reader)"],
+   [90,2,"The nervous client"],
+   [112,2,"Quality gate"],
+   [118,2,"Failure modes"],
+   [126,2,"Worked example: Sahaab Skin Clinic"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"97707272c8",
+   "hash":"8edd3edbb3",
    "tags":[
-   "client","done","intake","plan","words","answer","piece","questions"
+   "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
    [1,1,"Playbook: lead a client who is not a marketer"],
    [3,2,"Trigger"],
@@ -1352,37 +1349,37 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"432518d3ba",
+   "hash":"52782e6e68",
    "tags":[
-   "platform","done","client","frameworks","asset","audit","plan","read"
+   "done","platform","client","frameworks","asset","audit","plan","read"
   ],"sections":[
    [1,1,"Playbook: platform set-up and tracking audit, brief to …"],
    [17,2,"Steps"],
-   [62,2,"Onboarding checks for Search Console, BigQuery and Link…"],
-   [85,2,"Decision points"],
-   [99,2,"Choosing the route (brief to route)"],
-   [114,2,"Quality gate"],
-   [120,2,"Failure modes"],
-   [129,2,"Effort"]
+   [64,2,"Onboarding checks for Search Console, BigQuery and Link…"],
+   [87,2,"Decision points"],
+   [101,2,"Choosing the route (brief to route)"],
+   [116,2,"Quality gate"],
+   [122,2,"Failure modes"],
+   [131,2,"Effort"]
   ]},
   {"file":
    "project-setup.md",
-   "hash":"19270ffd7b",
+   "hash":"293ad6cdc6",
    "tags":[
-   "client","days","manager","done","date","hours","account","folders"
+   "client","days","manager","date","done","hours","account","folders"
   ],"sections":[
    [1,1,"Playbook: set up the project"],
    [10,2,"Steps"],
-   [66,2,"Worked case: Wadi Print Works"],
-   [78,2,"Folder tree and naming"],
-   [98,2,"Decision points"],
-   [105,2,"Quality gate"],
-   [110,2,"Failure modes"],
-   [118,2,"Choosing"]
+   [68,2,"Worked case: Wadi Print Works"],
+   [80,2,"Folder tree and naming"],
+   [100,2,"Decision points"],
+   [107,2,"Quality gate"],
+   [112,2,"Failure modes"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch-path.md",
-   "hash":"890abf639d",
+   "hash":"1086034332",
    "tags":[
    "date","permit","worked","days","step","path","gate","number"
   ],"sections":[
@@ -1391,12 +1388,12 @@
    [32,2,"The rule that governs everything"],
    [40,2,"Step 1: write the gates as dated rules"],
    [68,2,"Step 2: build the path backward from the public date"],
-   [93,2,"Step 3: move the wished date, in words"],
-   [107,2,"Step 4: the deputy rule for an absent approver"],
-   [119,2,"Step 5: the access and data rows that feed the path"],
-   [134,2,"Step 6: the risk register"],
-   [143,2,"The one message"],
-   [150,2,"Failure modes"]
+   [94,2,"Step 3: move the wished date, in words"],
+   [108,2,"Step 4: the deputy rule for an absent approver"],
+   [120,2,"Step 5: the access and data rows that feed the path"],
+   [135,2,"Step 6: the risk register"],
+   [144,2,"The one message"],
+   [151,2,"Failure modes"]
   ]},
   {"file":
    "remove-a-former-agency.md",
@@ -1433,10 +1430,10 @@
   ]},
   {"file":
    "triage-qualify-enquiry.md",
-   "hash":"1e5450afc3",
+   "hash":"f57ba2a150",
    "tags":[
    "client","done","account","property","qualify","manager","notes",
-   "permits"
+   "reply"
   ],"sections":[
    [1,1,"Playbook: triage and qualify an enquiry"],
    [10,2,"Steps"],
@@ -1447,33 +1444,33 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"9b32bab2ea",
+   "hash":"b02809d6d3",
    "tags":[
-   "client","welcome","account","done","message","set-up","ends",
-   "manager"
+   "client","welcome","account","set-up","connect","done","ends",
+   "message"
   ],"sections":[
    [1,1,"Playbook: welcome sequence and set-up walk-through"],
-   [13,2,"The welcome sequence"],
-   [48,2,"The set-up walk-through (Part B of the pack)"],
-   [72,2,"The Arabic welcome and the forward-ready summary"],
-   [96,2,"Relationship norms"],
-   [114,2,"Decision points"],
-   [123,2,"Quality gate"],
-   [128,2,"Failure modes"],
-   [137,2,"Choosing"]
+   [12,2,"The welcome sequence"],
+   [45,2,"The set-up walk-through (Part B of the pack)"],
+   [69,2,"The Arabic welcome and the forward-ready summary"],
+   [92,2,"Relationship norms"],
+   [110,2,"Decision points"],
+   [119,2,"Quality gate"],
+   [124,2,"Failure modes"],
+   [133,2,"Choosing"]
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"8451a712e1",
+   "hash":"031f41c5bf",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
    [20,2,"Steps"],
-   [114,2,"Decision points"],
-   [125,2,"Quality gate"],
-   [131,2,"Failure modes"],
-   [140,2,"Choosing"]
+   [115,2,"Decision points"],
+   [126,2,"Quality gate"],
+   [132,2,"Failure modes"],
+   [141,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1487,17 +1484,17 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"88e617d86a",
+   "hash":"7114d90664",
    "tags":[
-   "client","name","source","customers","date","yyyy-mm-dd","known",
+   "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"
   ],"sections":[
   ]},
   {"file":
    "onboarding-pack.md",
-   "hash":"46d305239b",
+   "hash":"0a286873e9",
    "tags":[
-   "parts","yyyy-mm-dd","client","set-up","agent","date","name","owner"
+   "parts","client","yyyy-mm-dd","set-up","agent","date","name","owner"
   ],"sections":[
   ]}
  ]}

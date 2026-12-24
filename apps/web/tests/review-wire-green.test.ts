@@ -29,7 +29,7 @@ describe("the motion choice over an unreadable order file", () => {
   });
   it("refuses the choice instead of throwing", async () => {
     const env = { MARKETING_ORDERS_DIR: brokenOrder() };
-    const r = await chooseMotion(w.owner, CLIENT, w.job, "static", env);
+    const r = await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env);
     expect(r).toMatchObject({ ok: false, code: "no-order" });
   });
 });

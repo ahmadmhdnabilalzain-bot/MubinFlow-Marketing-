@@ -1,11 +1,13 @@
 # Depth and richness in a drawn piece
 
-Read when a piece is drawn in code with no footage and its shapes read
-as clip-art: flat fills, hard edges, no light. This is for
-illustration, where the brand's documented style is illustration, and
-for layout animatics. A product film needs more than vector depth: its
-light, shadow and material come from a lit model, the client's
-photographs or footage, or shots built on them
+**Code draws lettering only**, never an illustration or object. Use
+these moves for lettering, on supplied or generated artwork composited in
+code, and for layout animatics that are never delivered; the pictures
+themselves are generated or supplied. Read when artwork reads as
+clip-art: flat fills, hard edges, no light. A product film needs more
+than vector depth: its
+light, shadow and material come from the client's photographs or
+footage, or shots built on them
 ([code-or-generation.md](code-or-generation.md)). Pushing a flat
 illustration toward depth is a set of small, numbered moves. Shape
 language and finish for stills are the graphic designer's
@@ -65,8 +67,8 @@ line with the same contrast, nothing is lit.
 7. **Texture and grain.** Film-like grain: noise at 2 to 4 per cent
    opacity over the whole frame, 1 to 1.5 px grain, renewed every
    frame from a seeded generator that takes the frame number
-   ([in-code.md](in-code.md)); on a sub-24 look, renew every second
-   frame. Paper or print texture: 4 to 8 per cent, multiplied, only on
+   ([in-code.md](in-code.md)). Paper or print texture: 4 to 8 per cent,
+   multiplied, only on
    large flat areas. Grain also hides banding in gradients
    ([compositing-basics.md](compositing-basics.md)).
 8. **Atmosphere.** Far objects are lighter and lower in contrast by 15
@@ -120,10 +122,10 @@ render matches. Each filter costs render time: count them
   contact shadow and one offset shadow, and no gradients on the logo.
 - Never add depth to the logo: it is used as supplied.
 
-## Worked example (an illustration or a layout animatic)
+## Worked example (a layout animatic, never delivered)
 
-The bean below is drawn: use it for an illustrated brand, or as the
-first pass that a lit model or photograph of the product finishes.
+The bean below is drawn, so it is a layout animatic only; a delivered
+piece uses supplied or generated artwork.
 
 Rimal Roastery, the case's bean (a flat sage ellipse). Rebuilt as a
 layered hero, 880 x 1200 px, key light top left at 35 degrees:

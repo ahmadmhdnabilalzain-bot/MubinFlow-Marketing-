@@ -29,7 +29,7 @@ or fails on evidence.
 - [ ] Recommendations ranked, with owner role, AED range, deadline.
 - [ ] Gaps named with estimated size (phone, WhatsApp, consent).
 - [ ] British spelling; metric defined at first use; Arabic summary
-      supplied where the client reads Arabic.
+      supplied where the client asked for Arabic.
 
 ## Safety
 - [ ] No names, phone numbers, emails or medical details in the file.

@@ -91,8 +91,8 @@ showed stacked and the bar was full width, because the CSS default
 is the end state. That is the right fallback.
 
 Depart when: a beat needs another beat's progress (a sequence of
-overlapping tweens with labels). A timeline with labels is where
-GSAP earns its place; a second `scroll()` per beat, as above, is
+overlapping tweens with labels). That needs a timeline with labels
+(Theatre.js, never GSAP); a second `scroll()` per beat, as above, is
 fine to about four beats. Trap: two `scroll()` calls on one wrapper
 with different offsets is the Motion way to stagger beats; do not
 read `scrollY` yourself in a scroll listener.
@@ -149,16 +149,15 @@ with no sideways overflow. The frame rate held at 60.
 anime.js is a second open option for SVG morph and path draw; the
 registry lists 5.0.1 as latest and 4.5.0 is the version the stack
 pins until a build tests the new one. [S607][S637] Not run in this
-unit.
+unit, and not on the `site_workspace` install allowlist.
 
 ## Fits and does not fit
 
 Fits: Any new build under 4dx; list staggers; a sticky-pinned story of up to
   about four beats.
-Does not fit: Overlapping beats that need labels and shared progress; a client
-  site already built on GSAP (leave it).
-Fallback when it does not fit: GSAP only if the client holds it. Name why this
-  choice fits the
+Does not fit: overlapping beats that need labels and shared progress.
+Fallback when it does not fit: fewer beats, or Theatre.js for a sequence
+with labels; never GSAP. Name why this choice fits the
 brief and why the near alternatives do not; no technique here is a
 default (LEDGER 4gx).
 

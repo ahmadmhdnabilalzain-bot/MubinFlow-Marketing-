@@ -127,8 +127,8 @@ The executive regulation adds, by article [S5911]:
   licence's spelling of Latin names in Arabic letters. The editor
   never re-transliterates it; see
   [names](../../frameworks/transliteration-of-names.md).
-- The authority's rules for naming a business were not read for this
-  file [unverified]; ask the client for the licence.
+- A mainland trade name takes its legal form (LLC, EST) and respects
+  public morals and order (u.ae excerpt, 2026-12-24); ask for licence.
 - An advert may not shorten a legal form (`ذ.م.م`) out of a contract
   or a notice; in a headline the short name is fine.
 

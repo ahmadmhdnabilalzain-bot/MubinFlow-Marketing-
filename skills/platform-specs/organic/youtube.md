@@ -76,9 +76,9 @@ unverified projects, from "Upload API".
 
 ## Thumbnails [S2]
 - Videos: 3840 x 2160 recommended by YouTube, 640 px minimum width;
-  16:9. Make 1920 x 1080 unless the client's brief asks for 4K.
+  16:9. Make 1920 x 1080 unless the client asks in writing (4dc).
 - Shorts: 2160 x 3840 recommended by YouTube, 640 px minimum height;
-  9:16. Make 1080 x 1920 unless the client's brief asks for 4K.
+  9:16. Make 1080 x 1920 unless the client asks in writing (4dc).
 - Podcast playlists: 1:1.
 - JPG or PNG; up to 50 MB on desktop, 10 MB for podcast on mobile.
 - A vertical video with a 16:9 custom thumbnail is replaced by an
@@ -105,8 +105,7 @@ unverified projects, from "Upload API".
   100 MiB with 413 [S30008].
 - Upload quota: 1 unit a call from a separate upload bucket, with
   100 uploads a day and 100 a minute per project by default
-  [S30006]. This replaces the unverified "100 uploads a day" in
-  the API limits file.
+  [S30006].
 
 ## Channel branding [S42]
 - Profile picture: JPG, GIF, BMP or PNG, up to 15 MB, renders at
@@ -120,9 +119,9 @@ unverified projects, from "Upload API".
 ## Failure modes
 - A logo placed outside the 1235 x 338 safe area is cut on phones
   and desktop [S42].
-- A 4K file at 8 Mbps looks soft; use the 4K bitrate [S44].
+- We export no 4K film: 1080p at 8 Mbps (12 at 60 fps) [S44].
 
-## Reading note for 2026-12-14 [S14409]
+## Reading note for 2026-12-14 [S14487]
 Google's help pages now fold the size tables behind headings that a
 text render does not open. The figures above for thumbnails, encoding
 bitrates and banner are kept from the 2026-12-06 reading and are not
@@ -134,8 +133,8 @@ hours) and the Shorts text were re-read and match.
   for new channels, which looks like a bug [S2].
 - A custom Shorts thumbnail is recommended at 9:16; what happens to a
   16:9 file is not stated, so supply 9:16 [S2].
-- Uploading 4K at 1080p bitrate is the commonest quality loss; set
-  the bitrate from the table above [S44].
+- Uploading 1080p below 8 Mbps loses quality; set the bitrate from
+  the table above [S44].
 - Reusing a 16:9 ad as a Short loses the sides; re-frame, do not
   scale [judgment].
 
@@ -146,7 +145,7 @@ hours) and the Shorts text were re-read and match.
   1080p at 8 Mbps, custom 16:9 thumbnail with a face and under six
   words [judgment]. Add subtitles as a track, not burned in, so
   captions can be edited.
-- A product film for a showroom screen: 4K at 35 to 45 Mbps, but
+- A product film for a showroom screen: 1080p at 8 Mbps, but
   deliver the file through the client, not YouTube, if it will play
   offline [judgment].
 - Music or sports clip with licensed content: expect a claim at
@@ -155,6 +154,6 @@ hours) and the Shorts text were re-read and match.
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S43] [S44]
-[S45] [S2] [S42] [S14409].
+[S45] [S2] [S42] [S14487].
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

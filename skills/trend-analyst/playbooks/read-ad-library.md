@@ -23,9 +23,9 @@ fit for `trend-watch` or a creative brief.
 - Anyone can search it by term, name or Page, and download searches
   when logged in to Facebook and agreeing to its terms [S22].
 - Ads with age-restricted content, such as alcohol or gambling, are not
-  shown to people who are underage or logged out [S22]. Log in as an
-  adult account, and say so in the note.
-- The report and the API cover social-issue, election and political ads
+  shown to people who are underage or logged out [S22]. The agent does
+  not log in: say in the note that these may be missing.
+- The report and the API cover social-issue, election and political
   ads [S22]; a UAE commercial ad has
   no reach or spend figure there. State this at the top of every note:
   "ads seen running, not ads that won".
@@ -39,7 +39,9 @@ Page, the audience and the month.
 
 1. List three to five rivals plus one adjacent brand outside the
    sector. Done when each has a Page name and a Page link.
-2. Search each Page and the sector's key terms in Arabic and English.
+2. Search each Page and the sector's key terms in Arabic and English,
+   on the public pages with `web_read`
+   (ScrapeCreators is held, 4ic).
    Done when the date and the search terms are recorded.
 3. Record each ad with: start date, platforms, format, hook (first line
    or first three seconds), offer, call to action, language, and the

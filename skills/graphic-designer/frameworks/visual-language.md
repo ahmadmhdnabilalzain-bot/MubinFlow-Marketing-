@@ -47,7 +47,7 @@ Rules:
    it. Safe without a label: phone, location pin, calendar, heart
    [judgment]. Everything else gets a word beside it.
 3. Draw to the pixel grid at the size shown; test at 24 px and at the
-   smallest placement. An icon that needs a thin line below 2 px at
+   smallest placement. An icon that needs a line under 1 px at
    its smallest size gets a simpler drawing, not a thinner line.
 4. Icons are non-text content: meaningful ones need a text twin and
    at least 3:1 contrast against their background [S1].
@@ -85,9 +85,8 @@ literal image and the audience reads it the same way you do.
 
 1. State it in one sentence: "X is shown as Y because Z." No Z, no
    metaphor.
-2. Test it on someone outside the project: show it for three seconds
-   and ask what it is about. If they do not say something close, use
-   the literal image.
+2. Test it on a fresh model reader with no brief: show it and ask what
+   it is about. If the answer is not close, use the literal image.
 3. Avoid metaphors that carry the wrong claim: a shield promises
    protection, a bridge promises connection, a rocket promises speed.
    A finance firm that cannot promise returns does not show a rising

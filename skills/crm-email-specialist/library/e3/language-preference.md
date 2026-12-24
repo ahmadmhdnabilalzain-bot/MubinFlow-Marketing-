@@ -54,7 +54,7 @@ no consent for that channel. It is a message; consent first.
 4. A language the client cannot serve (a Urdu reply to an Arabic
    and English team): reply in English with one line offering a
    named person who can; log `needs_language` for the team. No bot
-   translation of anything commercial without the client's reader
+   translation of anything commercial without the Arabic editor
    ([chatbots](chatbot-voice-callback.md)).
 5. Transactional and service messages follow the same field; a
    receipt in the wrong language is a support ticket.

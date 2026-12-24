@@ -47,9 +47,9 @@ hashtags-handles.md (S32, S33).
 
 ### Q7
 Which register is a button in? A tax page? A voice-over by default?
-Button: white-dialect (one plain Gulf word if the sheet lists it); tax
-page: msa; voice-over: msa until a Gulf voice has passed the
-attested-usage voice test.
+Button: msa (one plain Gulf word only if the client asked for dialect
+and the sheet lists it); tax page: msa; voice-over: msa until a Gulf
+voice has passed the attested-usage voice test.
 File: frameworks/gulf-dialect-by-placement.md.
 
 ### Q8

@@ -30,7 +30,8 @@ client's tools (Word, PowerPoint, Google, none).
    punctuation. Word's automatic shaping is right but fallback fonts break
    joins; PPTX direction is per paragraph and the Arabic master's
    placeholders are right-aligned [judgment]. Done when each file is
-   opened in the app and the Arabic reads.
+   opened in the app and the Arabic reads, or is noted "not checked in
+   <app>".
 4. Read back the exported PDF for dots, joins and order. Done when the
    read-back is signed on the item proof.
 5. Google copies: Docs and Slides are made by uploading the DOCX or PPTX
@@ -39,18 +40,19 @@ client's tools (Word, PowerPoint, Google, none).
    Word and OpenDocument and Slides to PowerPoint [S6]. Ownership stays
    with the client. Open the copy and check the Arabic slide or page.
    Done when the check is recorded.
-6. IDML and INDD are not promised. IDML is a zip of XML that InDesign
-   reads; we cannot open one here to prove it works [unverified]. Offer
-   it only as an outside designer's paid job, which is an owner
-   decision about cost; we do not check the file. Done when the
-   offer text says this.
-7. AI and EPS are not written here. A native Illustrator file is not
-   produced; SVG and PDF masters open in Illustrator. Say so in the note.
+6. IDML: only our own templates, written by the kit and marked "not yet
+   opened in InDesign". No IDML of a client job and no INDD is promised.
+   An outside designer's paid InDesign job is an owner decision.
+7. Marks are delivered as SVG, EPS and PDF masters (EPS is flat RGB;
+   CMYK values travel in the PDF). No native AI file is written; say so
+   in the note.
 8. Pack the delivery as one zip with a plain-language index: what each
    file is, which app opens it, which fonts it needs. Done when a reader
    who has never seen the job finds the right file in a minute.
-9. Fonts: Inter and Noto Sans Arabic, SIL OFL 1.1, are in the brand kit's
-   registry with licence text beside each file. Any bought font needs a
+9. Fonts: Own work and a client with no brand font use Inter (Inter Display
+   from 20 px) and IBM Plex Sans Arabic, SIL OFL 1.1, with licence text
+   beside each file (the kit registry holds Noto Sans Arabic today, so
+   say which file was used). Any bought font needs a
    licence line and the client holds the licence. Done when the licence
    folder is complete.
 
@@ -89,6 +91,6 @@ Half a day across the kit, mostly testing.
   keep the Office file as master.
 - PDF as the Arabic master: Arabic edited in a tool that cannot shape
   it. Misfit: a tool that shapes Arabic, where the source is editable.
-- IDML or INDD: refused; not promised in the kit. Misfit: a client who
+- IDML of a client job or INDD: not promised. Misfit: a client who
   owns a DTP seat, who still gets PDF and fonts.
 - Strip comments and drafts: always, before hand-over.

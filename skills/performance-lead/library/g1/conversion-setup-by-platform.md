@@ -136,7 +136,7 @@ load; denied consent changes what Ads can see and model [S5604]
 - Starting point: partner connector or Tag Manager server container for
   the server leg; direct API only with a developer.
 - Choosing: partner connector fits shops on supported platforms and no
-  developer; Tag Manager server-side fits an agency with a server
+  developer; Tag Manager server-side fits a client with a server
   budget (about AED 100 to 400 a month hosting [judgment]); direct
   integration fits a client with its own backend and a need for CRM
   stages.

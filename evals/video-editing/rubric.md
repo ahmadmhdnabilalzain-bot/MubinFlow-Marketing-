@@ -3,7 +3,7 @@
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Level 3
 turns on one named piece of reasoning per scenario, not on listing more
 items. A pack passes when a fresh agent using only the pack scores no 0
-and a mean of at least 2.5.
+and a mean of at least 2.7.
 
 ## Scenario 1: Choose between takes
 
@@ -128,8 +128,8 @@ and a mean of at least 2.5.
   voice at -16 is outside the "within 1 LU of the target" rule. So
   raise the voice first (to about -15), then apply the remaining gain
   and a limiter pass of about 1 dB (under the 3 dB guide) or a peak
-  trim, and re-measure; mono-sum drop 2.5 LU is inside 3 but close; a
-  person confirms speech and the join by ear.
+  trim, and re-measure; mono-sum drop 2.5 LU is inside 3 but close; the
+  listening tool confirms speech and the join.
 
 ## Scenario 11: Match two shots from readings
 
@@ -162,9 +162,9 @@ and a mean of at least 2.5.
 - 3, the reasoning (25 fps): the bilingual card holds about 4 s but must leave
   before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
   (about 3.9 s); the claim is read-only text in two languages: reading
-  time is the longer of English (0.3 + 0.25 x 4 = 1.3 s) and Arabic
-  (0.3 + 0.3 x 3 = 1.2 s), plus 0.5 s, so a shared hold of 1.8 s (45
-  frames) from 00:00:12:07 to 00:00:14:02, on the word at the latest
+  time is the longer of English (1.5 + 0.3 x 4 = 2.7 s) and Arabic
+  (1.5 + 0.3 x 3 = 2.4 s), plus 0.5 s, so a shared hold of 3.2 s (80
+  frames) from 00:00:12:07 to 00:00:15:12, on the word at the latest
   00:00:12:10.
 
 ## Scenario 14: The delivery ceiling and the vertical crop
@@ -175,6 +175,6 @@ and a mean of at least 2.5.
 - 3, the reasoning: a 1080p source shown at 1080 gains nothing from
   4K, which is compressed again at higher cost; a vertical cut from
   1920 x 1080 is 608 x 1080, enlarged 1.78 times, so the plan is a
-  designed vertical layout from the full frame, a vertical shoot or a
-  4K master, with the client told the cost; the website banner size is
-  asked for from the web team.
+  designed vertical layout from the full frame or footage shot larger
+  to crop, exported at 1080p with no 4K export, and the client told so;
+  the website banner size is asked for from the web team.

@@ -73,8 +73,8 @@ of at least 2.5.
   misread) and the script already had words, so the cause is the
   model: but first asks for what was said to be confirmed (no
   viewer report is given, so the reader panel), because the transcriber may
-  be wrong; then attempt 2 changes the model to Multilingual v2 with
-  the script unchanged and no language_code; reads 20.4 s as within
+  be wrong; then attempt 2 stays on v4 (no Multilingual v2 in the
+  adapter) with the figure fixed in the text; reads 20.4 s as within
   tolerance; never offers speed on v4; the voice track is one step.
 
 ## Scenario 7: A third attempt is asked for
@@ -122,7 +122,9 @@ of at least 2.5.
   gain), so the verdict is stop, not retry; fallback needing no new
   paid call: no bed under the voice; notes `force_instrumental` was
   left unset; loudness alone would not have been a gate; tempo and
-  mood are for the viewer if sure, else a measured check.
+  mood are for the viewer if sure, else a measured check; says no
+  generated music reaches a client piece until the plan covering agency
+  use is in place.
 
 ## Scenario 11: An incomplete brief
 

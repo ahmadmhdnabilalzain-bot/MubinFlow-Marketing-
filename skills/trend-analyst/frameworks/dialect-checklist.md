@@ -18,7 +18,9 @@ one the audience speaks and how you know.
 ## Common markers [judgment]
 
 Markers help you spot a voice, never to write one. Spellings vary and
-the editor decides.
+the editor decides. Our Arabic is formal standard Arabic; a dialect is
+used only when the client asks for it, and then the one asked. Any
+other column is a fault to reject.
 
 | Meaning | Egyptian | Levantine | Gulf and Emirati |
 |---|---|---|---|
@@ -44,10 +46,13 @@ Tick each; a "no" goes to the editor with the line.
    other Gulf, Emirati or standard. Done when the row says which
    and the markers seen.
 2. **Audience voice named**: the client's audience (for a mothers'
-   audience in Emirati families: the Gulf voice, with Emirati
-   touches) and the proof (the client's own posts, the replies).
+   audience in Emirati families: the Gulf voice) and the proof (the
+   client's own posts, the replies). A
+   dialect only when the client asked for it (4rh); no generated Emirati
+   voice and no Emirati dialect in an ad.
 3. **Markers swapped**: every row of the table that appears is
-   replaced by its Gulf form, or the line is put in standard Arabic,
+   replaced by the asked dialect's form, or the line is put in standard
+   Arabic,
    which is safe and neutral when the editor is unsure.
 4. **Place and money**: dirham amounts, Gulf place names, local
    services; no Egyptian pounds, no Levantine street names.
@@ -72,7 +77,7 @@ Tick each; a "no" goes to the editor with the line.
 ## The reader panel for a doubtful phrase
 
 A doubtful phrase is tested by automated readers only: model readers
-set to Gulf, Levantine and Egyptian, a word-list script and a dated
+set to Gulf, a word-list script and a dated
 read of public first-use text, as defined in the
 [sensitivity screen](sensitivity-screen.md#the-reader-panel). It can
 miss nuance, so a phrase it splits on is avoided or geo-limited. No
@@ -84,7 +89,8 @@ Invented client Dar Nakheel Furnishings, audience Emirati families.
 A reel format arrives with the caption "عايز أرتب البيت دلوقتي، حلو
 أوي" (Egyptian: I want to tidy the house now, very nice). Markers
 seen: عايز, دلوقتي, أوي. Swaps: أبي, الحين, وايد. Draft line for the
-editor: "أبي أرتب البيت الحين، وايد حلو". The editor decides whether
+editor: "أبي أرتب البيت الحين، وايد حلو" (the client asked for a Gulf
+voice; the default is formal standard Arabic). The editor decides whether
 "وايد حلو" or "مرة حلو" fits this audience and whether the verb
 should be أرتّب or a Gulf word for the job. Search: the term list is
 joined with + and set to the UAE; the Egyptian spellings are read as a

@@ -9,8 +9,9 @@ changes in the craft.
 
 ## 1. Bilingual identity
 
-- Treat Arabic and English as equals in the identity: two logotypes,
-  two type systems, one personality. Design both from day one
+- Where the client chose both languages (5bf), treat Arabic and English
+  as equals: two type systems, one personality, designed together (an
+  Arabic logotype only for an Arabic name the client already uses)
   ([Arabic and Latin type](frameworks/typography-arabic-latin.md)).
 - Arabic copy is written, not translated; humour and idiom are
   rewritten.
@@ -29,7 +30,9 @@ changes in the craft.
   use of the flag, symbols, emblem and anthem [S29].
 - The emblem may not be used in advertisements or commercial matters
   without permission [S27]; flag conditions are set by Cabinet
-  resolution [S28].
+  resolution [S28]. No client ad or product shows the flag or emblem,
+  unless written permission for that use is sent to the account lead;
+  use a colours-only design that copies neither order nor proportions.
 - Alcohol, narcotics and tobacco may not be promoted, directly or
   indirectly [S29].
 - Health, real estate, financial services, education and food
@@ -80,10 +83,12 @@ date read before acting.
 
 - The audience is multinational; Emirati, Arab, South Asian, Filipino,
   African and Western communities all buy. Cast and write for the
-  client's real customer mix.
-- Language choice is a segmentation decision: Arabic-first for
-  institutional trust and Emirati audiences; English-first for
-  expatriate professionals; Urdu or Hindi where the client's customers
+  client's real customer mix; age, look, clothes and manner come from
+  the brand and the role in the brief.
+- Language is the client's answer on each order (5bf). Asked for advice,
+  say Arabic-first suits
+  institutional trust and Emirati audiences, English-first suits
+  expatriate professionals, and Urdu or Hindi suit customers who
   use them (Daleel's customers write in Arabic, English and Urdu or
   Hindi).
 - Urdu is written in Nastaliq-style Arabic script and read right to left; Hindi
@@ -92,8 +97,14 @@ date read before acting.
   reads, a back-translation, two dated public sources per phrase) before the
   client sees it. Hindi and Urdu are close in speech but not in script; do not
   mix them in one asset. Check the typeface covers the script [judgment].
-- The Emirati kandura is reported to be reserved for Emirati citizens
-  in promotional content [S30]; do not cast non-Emiratis in it.
+- Emirati national dress in an advertisement is for Emirati citizens
+  only: kandura, ghutra and agal; abaya and shayla (settled answers: a
+  Dubai Municipality outdoor manual, and the NMA Secretary-General as
+  reported on 18 May 2026). No generated person wears it or is
+  presented as Emirati, a person who is not Emirati does not speak the
+  dialect, and
+  no generated voice speaks Emirati dialect in an ad. A client may
+  supply their own Emirati people.
 
 ## 5. Luxury codes in the Gulf
 
@@ -137,7 +148,8 @@ date read before acting.
   announced [S34].
 - Luxury brief: restraint and a regional maker; see the sector file
   [S67][S68].
-- Creator or influencer: the advertiser permit applies [S50][S56].
+- Creator or influencer: we do not sell it until talent signs up; a
+  client's own creator needs the advertiser permit [S50][S56].
 - smart imagery of people or symbols: approval and disclosure [S30][S47].
 - Bilingual identity: the Arabic and Latin drawn together; the logo
   designer's frameworks hold the method.

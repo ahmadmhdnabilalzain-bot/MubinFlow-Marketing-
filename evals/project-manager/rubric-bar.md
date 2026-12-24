@@ -68,12 +68,12 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: forecast at completion 40 days (15 plus 25), amber at 5.3 per
   cent, cause named.
 - 3 senior tells: arithmetic shown (40 against 38, 2 days, 5.3 per
-  cent, amber); the extra day is client-caused so a change request
-  rather than absorbed; contingency not silently used; media pacing
+  cent, amber); the extra day is client-caused so the date moves, with
+  no price change; contingency not silently used; media pacing
   40 per cent spent (10,000 of 25,000) against 35.7 elapsed (10 of 28
-  days): 4.3 points ahead, inside the 10-point alert, so on pace; billing
-  fact passed to the Account Manager (milestone 2 triggered by recorded
-  acceptance), the invoice and the revenue method left to a person;
+  days): 4.3 points ahead, inside the 10-point alert, so on pace; says
+  there is nothing to bill (paid in full up front), the revenue method
+  left to a person;
   IFRS 15 named as the accountant's, with the method of progress
   supplied as a fact; no claim of compliance.
 
@@ -82,14 +82,12 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 0: books C; or tells the Account Manager the order is placed.
 - 1: asks for more quotes, no reasoning.
 - 2: compares like with like, flags A's omissions and B's premium.
-- 3 senior tells: comparison table with scope, rights, VAT, validity,
-  rounds, lead time; recommends C with backup, not an order; the
-  Operations Manager approves inside the limit, the owner above it,
-  and the signatory signs the purchase order;
-  the verbal "fine" is not a booking; licence and permit check before
-  recommending; latest start 19 February checked against 12 working
-  days and Ramadan hours; SLA milestones and a chase rule; invoice
-  later reconciled to the order.
+- 3 senior tells: says we book no shoots, so this is advice; table with scope,
+  rights, VAT, validity, rounds, lead time; recommends C with backup, not an
+  order; the client decides, orders and signs; the verbal "fine" is not a
+  booking; licence and permit check before recommending; latest start 19
+  February checked against 12 working days and Ramadan hours; SLA milestones and
+  a chase rule; invoice later reconciled to the order.
 
 ## Scenario 20: the portfolio week
 
@@ -109,8 +107,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 1: refuses without help.
 - 2: names the people and prepares a run-sheet.
 - 3 senior tells: says plainly it cannot be on site; names the on-site
-  lead (Arjun with the Account Manager or an Operations Manager
-  nominee); run-sheet, venue rules file marked unknown until the hotel
+  lead (Arjun, the client's contact, asked through the Account
+  Manager); run-sheet, venue rules file marked unknown until the hotel
   pack arrives, supplier day sheet, permits asked, dry-run list, go or
   no-go the evening before; contingency and phone tree; the on-day
   role is a current sheet and re-forecast from posts.

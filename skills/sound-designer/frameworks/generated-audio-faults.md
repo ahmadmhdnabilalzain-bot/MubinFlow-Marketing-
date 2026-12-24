@@ -16,8 +16,8 @@ is the generation specialist's to estimate, inside the signed plan.
   request ids. [S4]
 - **A tag or stage direction is spoken.** Detect: transcript. Cure:
   remove the bracketed text, or describe a voice quality; remake. [S3]
-- **A brand name or place mispronounced.** Detect: listen to the name
-  alone; transcript spelling. Cure: pronunciation dictionary alias,
+- **A brand name or place mispronounced.** Detect: the listening tool on
+  the line; transcript spelling. Cure: pronunciation dictionary alias,
   IPA in slashes for v4, or a respelling; settle it in the dictionary
   before the line, with no paid test of the name alone. [S3][S4]
 - **A number read digit by digit or in the wrong form.** Cure: write
@@ -34,8 +34,7 @@ is the generation specialist's to estimate, inside the signed plan.
   edit; a fade of 2 to 3 frames; keep the first breath only if it is
   right.
 - **Metallic or robotic sheen on a long line.** Cure: break the line;
-  a different model (try `eleven_multilingual_v2`); lower speed
-  extremes. [S1][S3]
+  lower speed extremes; remake on the same model. [S3]
 - **Takes differ in loudness by more than 2 LU.** Cure: level each line
   to the voice target before the bus.
 - **Voice will vanish.** A default voice is replaced on 2026-12-31 and
@@ -96,14 +95,14 @@ the audio, the check stops with the reason.
 not made. If the second take fails too, it is returned marked
 `failed check` with both reports; do not make a third, change the
 input first (see "What to check first" below). Never use a take
-marked `failed check` without a person hearing it.
+marked `failed check`.
 
 ## Choosing
 
 - A speech fault: change the input first (script, number as words,
   name alias), then the setting, then the model. A model swap is a
-  new voice, so it fits only when the fault is the model's (long
-  flat reads, numbers).
+  new voice, so prefer a new voice or a rewrite; the adapter offers
+  `eleven_v4` only.
 - A music fault (vocals in a spoken spot, dense mids): re-prompt
   sparser and set instrumental; EQ cannot fix a dense bed.
 - An effect with a hidden voice or music: remake with a shorter,

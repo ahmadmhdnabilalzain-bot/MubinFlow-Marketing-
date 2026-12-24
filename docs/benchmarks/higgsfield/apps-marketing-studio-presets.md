@@ -56,6 +56,10 @@ paging 649 entries.
 
 ## How we use them (verdicts)
 
+Not routed: these presets choose their own model, and client film is Muse
+Video 2 or Happy Wan and client pictures Nano Banana 3, Flux 3.1 or Muse
+Image 2 only. Study them as looks.
+
 - Pick when: a quick social set from one packshot where the look is
   more important than exact geometry: product_shots for stills,
   hypermotion or 2d_motion for a six-second hook.

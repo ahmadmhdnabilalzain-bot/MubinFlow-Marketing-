@@ -1,5 +1,7 @@
 # Store listing: fields, limits and assets
 
+Advice only: app store work is not a service we sell (4vi).
+
 Verified: 2026-12-14. Limits change with each console release; open the
 cited page before a listing goes to a client.
 
@@ -85,8 +87,8 @@ variants and tests are in
 - A rejected update because screenshots show features the build does
   not have. Check against the build before submitting.
 - Listing in Arabic that is a machine translation of the English
-  title: run it through `packages/arabic-check` and the reader panel
-  (`packages/reader-panel`), checked by automated readers
+  title: run it through the Arabic gate (`packages/arabic-check`, with
+  its second model check)
   ([uae-market](../uae-market/SKILL.md) languages file).
 - A new device size missing, so screenshots look scaled. Re-read S1.
 

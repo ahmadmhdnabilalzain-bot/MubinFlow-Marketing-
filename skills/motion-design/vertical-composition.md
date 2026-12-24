@@ -8,6 +8,10 @@ use the whole frame once they are known. The case behind it: a drawn
 15-second advert kept everything inside the zone, so the lower third to
 half of every frame was empty and the hero was small.
 
+**Code draws lettering only**, plus plain colour fields, gradients and
+wipes as layout. Floors, shadows and shapes that picture a thing come
+from a photograph, footage, generation or a supplied file.
+
 ## Two kinds of content
 
 - **Reading content**: text, logo, price, call to action, the identifying
@@ -94,9 +98,10 @@ than 3 per cent (a "content share"). A band under 3 per cent is empty.
 
 ## Where the hook goes when the zone and the grid crop both apply
 
-A profile grid shows the centre 1:1 of the frame (y 420 to 1500 on
-1080 x 1920; sizes in platform-specs). If the piece can appear in a
-grid, the hook block lies wholly inside that crop and the zone's top
+A profile grid crops the frame: 3:4 or 4:5 in some grids (film-editor
+cover frame), a square in others. This pack keeps the stricter centre
+1:1 (y 420 to 1500 on 1080 x 1920) [judgment]. If the piece can appear
+in a grid, the hook block lies wholly inside that crop and the zone's top
 margin (y 269) is not where it starts: the hook's top edge is at y 440
 or lower. In the "words up" recipe the band between 269 and 440 holds
 picture content and the mark only. If no destination crops to a grid,

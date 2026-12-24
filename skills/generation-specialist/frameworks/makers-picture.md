@@ -2,8 +2,9 @@
 
 Verified: 2026-12-20
 
-The one picture model of this pack (`LEDGER.md` 4ud, 4pc), called through
-fal (4qi). Detail in
+One of the three picture models of this pack (`LEDGER.md` 4zm; Flux 3.1
+and Muse Image 2 are the others), the one for lifted layers, called
+through fal (4qi). Detail in
 [makers-picture-nano-banana.md](makers-picture-nano-banana.md).
 "Not found" means the maker's pages do not say; never fill the gap from
 memory.
@@ -17,7 +18,8 @@ memory.
   decoded alpha channel, not the preview [S3].
 - Vector artwork: layered SVG with live text; treat it as a draft for a
   designer, never as a final logo [S3].
-- Very large or upscaled output: up to 8K, direct upscale. Allow 300
+- Very large or upscaled stills for print: up to 8K, direct upscale (no
+  film goes past 1080p, 5ay). Allow 300
   seconds or more at 4K and 8K on high thinking [S3].
 - A new photoreal person, a series, a place or a product still: generate
   from references and a plain English prompt

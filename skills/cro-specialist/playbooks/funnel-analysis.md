@@ -119,7 +119,7 @@ cause; next step recordings of the form on mobile.
 - Closed versus open gives different top-step counts: quote which one,
   or two analysts will disagree on the same data.
 - If one step's loss is under 5 percentage points of the funnel's total
-  loss, leave it; fix the step that holds most of the lost value.
+  loss [judgment], leave it; fix the step that holds most of the lost value.
 
 ## Failure modes
 

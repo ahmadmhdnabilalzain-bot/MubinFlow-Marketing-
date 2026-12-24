@@ -77,6 +77,7 @@
    ]
   ],
   "film-write": [
+   ["skills/media-generation/film-method.md"],
    [
     "skills/generation-specialist/frameworks/prompt-method.md",
     "Layer 1: intent",
@@ -121,6 +122,7 @@
    ]
   ],
   "film-judge": [
+   ["skills/media-generation/film-method.md"],
    [
     "skills/media-generation/judging.md",
     "People and movement: the performance signs",
@@ -385,7 +387,7 @@
     "skills/generation-specialist/playbooks/trailer-plates.md",
     "skills/generation-specialist/playbooks/website-pictures-from-concept.md",
     "skills/graphic-designer/frameworks/photo.md",
-    "skills/graphic-designer/playbooks/image-prompts-before-the-quote.md",
+    "skills/graphic-designer/playbooks/image-prompts-after-intake.md",
     "skills/media-generation/never-in-a-request.md",
     "skills/media-generation/product-fidelity.md",
     "skills/media-generation/reference-method.md",

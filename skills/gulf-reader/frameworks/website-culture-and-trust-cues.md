@@ -47,7 +47,8 @@ UAE details that serve those four (what to look for, then who settles):
 
 ## Arabic as a first-class language
 
-Parity is a trust cue and a respect cue [judgment]:
+The client chooses the languages of the order, with no default. Where
+both are chosen, parity is a trust cue and a respect cue [judgment]:
 
 - An Arabic page for every English page, with the same claims, prices and calls
   to action.
@@ -61,8 +62,8 @@ Parity is a trust cue and a respect cue [judgment]:
   nor old-fashioned [S40303].
 
 A site whose Arabic lags the English reads, to an Arabic reader, as a site that
-is not for them. Finding level 3 where it is missing, level 4 where it is only
-thinner.
+is not for them. Finding level 3 where a chosen page is missing, level 4 where
+it is only thinner.
 
 ## Pictures
 
@@ -146,10 +147,10 @@ same goes for a leader's picture.
   health line presented as settled.
 - Level 2: a cold or demeaning line about a group; an image that breaches the
   sector's dress or family norms.
-- Level 3: Arabic missing or thin on a key page; no licence or contact line
+- Level 3: a chosen Arabic page missing or thin; no licence or contact line
   where the sector needs one; a form that breaks a UAE pattern in a way that
   blocks use.
-- Level 4: a dialect marker, an old-fashioned or chatty register, a
+- Level 4: an unasked dialect marker, an old-fashioned or chatty register, a
   non-preferred word, a missing language switcher label; a stock picture with a
   foreign sign; a retail endearment (`زبوننا الغالي`) or a segmenting welcome
   (`المقيمين الأجانب`) on a business page; a promise that runs ahead of what is

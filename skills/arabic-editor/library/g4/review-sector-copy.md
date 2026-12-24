@@ -30,11 +30,12 @@ it for a sector piece.
 
 1. **Name the sector and the kind of piece.** Done when both are
    written at the top of the review.
-2. **Run the scan.** `node scripts/sector-claims-scan.mjs piece.txt`;
-   add `--islamic` for a sharia product and `--takaful` for a
-   takaful one. Done when the output is pasted and each hit is a
-   finding or a reason it stands. The scan finds words; it does not
-   know the product.
+2. **The scan.** The check runs on your text
+   (`scripts/sector-claims-scan.mjs`, with its sharia and takaful
+   lists); you run nothing. Where no output is in front of you, read
+   for the sector words yourself and write "scan not seen". Done when
+   each hit is a finding or a reason it stands. The scan finds words;
+   it does not know the product.
 3. **Source every sector word.** For each term of the trade, the
    source rank in the finance file applies: sheet, product document,
    regulator's Arabic, glossary, dictionary. Done when each term has
@@ -50,9 +51,9 @@ it for a sector piece.
    verbs of obligation, the defined terms, agreement with the English.
    Done when the Arabic and English match clause by clause.
 7. **Choose and record.** Where a term has more than one acceptable
-   form, record the form chosen, the others rejected and why, in the
-   sheet's why-not field. Done when no term stands with a bare
-   "preferred".
+   form, record the form chosen in the sheet's Names and terms, and each
+   rejected form under Words not used with its Reason and Use instead.
+   Done when no term stands with a bare "preferred".
 8. **Send claims on.** A finding that is a claim question goes to the
    client's compliance reader, medical director or adviser through the
    account manager, with the English and the concern. Done when each
@@ -82,7 +83,7 @@ The piece does not leave the editor until all are true:
 ## Output
 
 The review in the pack's severity levels, with the scan output, a
-source line for each sector term, the why-not record and the list of
+source line for each sector term, the rejected forms and why, and the list of
 claims sent on. Example: [sector copy reviews](sector-copy-reviews.md).
 
 ## Failure modes

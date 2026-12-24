@@ -33,8 +33,8 @@ data, platform audience reports, sales or front-desk conversations.
    message ([UAE](../uae.md)). Check whether conversion, value or
    repeat rate differs; if not, do not split. Done when each split is
    backed by a number or dropped.
-4. **Interview.** After the client releases the outreach (LEDGER 4a), speak to 8
-   to 12 customers, including two lost ones and two high-value ones; 25 minutes
+4. **Interview.** The client (not an agent) speaks to 8 to 12 customers from
+   our guide, including two lost ones and two high-value ones; 25 minutes
    each. Done when you have quotes for the trigger event, the alternatives
    considered, the anxieties and the decision criteria.
 5. **Find category entry points.** From interviews, search queries and
@@ -123,4 +123,4 @@ are stated per segment.
 ## Effort
 
 One to two days with data in hand; interviews add a week of elapsed
-time. Start booking them on day one.
+time. Ask the client to start booking them on day one.

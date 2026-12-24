@@ -8,10 +8,10 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - card expand to panel: line 16
-- stagger list entry: line 48
-- drag to dismiss with spring back: line 75
-- number count-up: line 111
-- preloader counter: line 141
+- stagger list entry: line 50
+- drag to dismiss with spring back: line 78
+- number count-up: line 116
+- preloader counter: line 148
 
 ## 22. Card expand to panel
 

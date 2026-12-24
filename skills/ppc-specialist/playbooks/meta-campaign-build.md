@@ -58,7 +58,8 @@ permit number, and the QR code where issued, are on file;
   or bid strategy reset it [S4]. Check: daily x 7 / target cost >= 50;
   write which cost it is (goal, estimate or last month's actual).
 - Default: one campaign, one ad set, one budget, until 50 results a
-  week are reached; a goal-based cost needs daily >= 5 x goal [S155].
+  week are reached; the cost-goal minimum (only) is daily >= 5 x goal
+  [S155].
 - Depart when: two languages need separate budgets, or an offer is
   restricted; then two ad sets, funded each to 50.
 - Trap: three ad sets at AED 30 a day each: none leaves learning.
@@ -122,9 +123,9 @@ permit number, and the QR code where issued, are on file;
   gone, so aim at residents by language, offer and district, not by
   the toggle [judgment].
 - Tourist-facing (a beachfront cafe, a hotel spa, an event): the
-  emirate, English first, recent visitors welcome. Residents'
-  business (a clinic, a gym, home services): districts or radius,
-  Arabic and English.
+  emirate, recent visitors welcome. Residents'
+  business (a clinic, a gym, home services): districts or radius;
+  the languages the client chose (5bf).
 - Minimum audience: run `check-meta-build.mjs`; it flags a pool too
   small for the budget (reach at 3 views a week must use under half).
 - Default: radius = catchment + 20%; a delivery shop uses the delivery
@@ -140,9 +141,9 @@ permit number, and the QR code where issued, are on file;
 - Why narrowing costs more: a smaller pool lifts the cost per
   thousand and starves learning; the system finds buyers outside the
   band anyway [judgment].
-- Language: the UAE is bilingual in practice. Write Arabic and
-  English as separate ads and leave the language field open, so no
-  reader is cut off [judgment]
+- Language: ads are in the languages the client chose (5bf), one
+  language per ad. Leave the language field open, so no reader is cut
+  off [judgment]
   ([Arabic copy](../frameworks/arabic-ad-copy.md)).
 - Default: 18+, all genders, language open.
 - Depart when: a women-only salon or class or a sector age limit;
@@ -177,8 +178,8 @@ permit number, and the QR code where issued, are on file;
   stable within 20%; then a cost goal at or under break-even.
 - Frequency: read, do not cap, on Leads and Sales; a cap exists on
   reach buys ([frequency](../frameworks/frequency-placements.md)).
-- Attribution: write it (7-day click is the default) and judge with it
-  all campaign; it is set per ad set [S5][S173].
+- Attribution: choose it and write it (we use 7-day click; Meta names
+  no default) and judge with it all campaign; it is set per ad set [S5][S173].
 - Spend limit: account limit = the agreed cap itself; reset diarised
   [S156][S40500].
 - Depart when: 50 or more results a week; then a cost goal.
@@ -187,14 +188,15 @@ permit number, and the QR code where issued, are on file;
 ## 9. Creative
 
 - Decision rule: three or more different concepts, not recolours
-  ([Andromeda](meta-andromeda.md)); Arabic and English separate.
+  ([Andromeda](meta-andromeda.md)); Arabic ads, if asked, separate.
 - Advantage+ creative options switch on one by one [S178]. Default:
   keep fit-to-placement and relevant comments; switch off text
   rewrites, translation, background generation and expanded images
   for any brand with a fixed voice, any Arabic type or logo, and every
   clinic. AI-edited images get an AI label [S130].
 - Call to action by destination: WhatsApp "Send message"; booking
-  "Book now"; shop "Shop now"; profile "Learn more"; call "Call now"
+  "Book now"; shop "Shop now"; profile the most specific preset (not "Learn
+  more"); call "Call now"
   [unverified]. Same words as the page
   ([message match](../frameworks/message-match.md)).
 - Special ad category: housing, employment, financial products and

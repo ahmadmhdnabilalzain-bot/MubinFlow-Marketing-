@@ -33,7 +33,7 @@ a loss against a card to the Managing Director as a pricing question.
    Estimate = (best + 4 x likely + worst) / 6 (a three-point estimate)
    [judgment]. Done when each task has hours and a name.
 3. **Add the invisible hours**: project management and account time
-   (10 to 15 per cent), the two rounds of clear feedback,
+   (10 to 15 per cent), the free rounds (one social, two website or logo),
    approvals waiting, and client-owned inputs [judgment]. Never zero.
 4. **Send the hours to the costing analyst**; the price is the owner's
    (AED, no discount); the sheet shows cost and margin. Never multiply hours by
@@ -57,11 +57,9 @@ Specialists replace these with their own numbers; they are not rates.
 | Deliverable | Typical hours |
 |---|---|
 | Static social post, with Arabic and English | 2 to 4 |
-| Short reel from supplied footage, 15 to 30 s | 6 to 10 |
+| Short reel from supplied footage, 30 to 45 s | 6 to 10 |
 | Landing-page copy, one page, two languages | 5 to 8 |
 | Monthly report with commentary | 6 to 10 |
-| Email, one send, both languages | 4 to 6 |
-| Media-owner outdoor artwork set, three sizes | 6 to 9 |
 
 ## Triage when the team is full
 
@@ -72,16 +70,18 @@ the queue; show the order.
 ## Worked example: Daleel annual-contract page, phased
 
 Ask: new landing page, quote form rebuild, Arabic and Urdu versions and
-an email series. Specialists' likely hours: 40 for page and form, 12
-for Arabic, 10 for Urdu, 18 for emails; account and PM time 12.
-Total 92 hours (range 78 to 110). Phase 1: page, short form, Arabic
+an email series (not sold: the client's own task). Specialists' likely
+hours: 40 for page and form, 12 for Arabic, 10 for Urdu; account and PM
+time 12.
+Phase 1: page, form and Arabic
 (52 plus 6 account hours = 58); measure: form completion; decision in
-four weeks. Phase 2: Urdu and emails. Khalid sees the order and the
+four weeks. Phase 2: Urdu; the emails stay the client's own task. Khalid sees
+the order and the
 gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 
 ## Failure modes
 
-- A fixed price on a vague scope. Detect: no counts in the quote.
+- A fixed price on a vague scope. Detect: no counts in the order.
 - No hours for waiting on the client. Detect: dates with no approval time.
 - Phase 1 that is not shippable alone. Detect: it needs Phase 2 to work.
 
@@ -92,10 +92,9 @@ gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
   range.
 - Team full: apply the triage; drop or defer scope, never compress
   review.
-- Client wants a fixed price on unknown scope: offer a discovery phase
-  first at the cost sheet price.
-- Rush: priced by the cost sheet's own rule for faster delivery; not
-  absorbed.
+- Client wants a fixed price on unknown scope: offer the nearest fixed
+  service; no discovery phase is sold or priced by hand.
+- Rush: no rush fee is sold; give the earliest date that holds.
 
 ## Traps
 

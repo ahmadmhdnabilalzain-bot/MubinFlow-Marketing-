@@ -1,7 +1,7 @@
 # Design review checklist
 
 Run on rendered work only: a hero, a staging page, or a design from
-a junior, the `graphic-designer` or a client's designer. It filters
+the `graphic-designer` or a client's designer. It filters
 what exists; it is never read before an idea exists. Each item
 passes or fails on evidence written beside it. The reasons behind
 the items are in
@@ -89,7 +89,7 @@ the page unscored, so build to them:
       measurement beside it. This file carries no copy of the items.
 - [ ] The reviewer opened the closest atlas reference at the same
       viewport and judged the work beside it (I3).
-- [ ] Eight-width pictures in both languages: zero sideways scroll,
+- [ ] Eight-width pictures in each order language: zero sideways scroll,
       no clipped text, headline and action in the first paint with
       the scene and film blocked ([eight widths](
       ../playbooks/eight-widths.md)).
@@ -105,17 +105,17 @@ the page unscored, so build to them:
 
 - [ ] Each finding states where, what, why and the fix.
 - [ ] What works is named, with why, so it survives the fixes.
-- [ ] No more than two review rounds; decisions logged with the
-      date.
+- [ ] No more than two review rounds (a premium review loop runs
+      three); decisions logged with the date.
 
 ## Choosing
 
 - **Design review, or pre-handoff**: this one on rendered design work
-  from a junior, the graphic-designer or a client's designer; the
+  from the graphic-designer or a client's designer; the
   [pre-handoff checklist](pre-handoff.md) on a build.
 - **Idea first, then the never list**: if the idea fails, do not
   polish the rest.
-- **Cold reviewer, or self-review**: a fresh agent (the lead or
-  orchestrator starts it) shown only the pictures for the idea test;
+- **Cold reviewer, or self-review**: a fresh reviewer seat the flow
+  assigns (4qp), shown only the pictures for the idea test;
   self-review is not a cold read.
 - **Does not fit**: exploring directions. Use it only on what exists.

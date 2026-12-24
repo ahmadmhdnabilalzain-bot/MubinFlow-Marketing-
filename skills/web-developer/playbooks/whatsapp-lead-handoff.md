@@ -5,7 +5,8 @@ well as, or instead of, a form. This covers the website side: the
 button, the opt-in on the form, what you may promise, and the fields a
 CRM needs. Wiring the WhatsApp Business Platform itself (templates,
 webhooks, sender numbers) belongs to the crm-email-specialist; do not
-build it without their request. Basic link syntax is in [forms, CRM and
+build it without their request. We sell no WhatsApp campaigns: this is
+for enquiries and their replies. Basic link syntax is in [forms, CRM and
 WhatsApp](forms-crm-whatsapp.md).
 
 ## Two different things
@@ -60,7 +61,7 @@ WhatsApp](forms-crm-whatsapp.md).
    person can edit it, so it is a hint. [judgment]
 3. The button is a real link (`<a href>`), reachable by keyboard, with
    an accessible name in the page language. On desktop it opens
-   WhatsApp Web or the app; test both.
+   WhatsApp Web or the app; check the link; the client tries both.
 4. Count a click as an event named `whatsapp_click`, not as a lead.
    A lead exists when the first message arrives; your counts will
    differ, so report both and do not force them to match. [judgment]

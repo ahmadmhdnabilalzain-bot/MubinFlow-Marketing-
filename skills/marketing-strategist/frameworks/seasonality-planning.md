@@ -88,7 +88,7 @@ Air-conditioning work peaks April to September. Booked jobs now 380 a
 month, goal 600 by the end of summer at no more than AED 45 per job.
 Index assumed 0.8 in January to March, 1.0 in April, 1.3 in June to
 August (from the dispatcher's spreadsheet). With 60 technicians
-the capacity cap is near 700 jobs in peak. Plan: pre-peak push in
+the capacity cap is near 600 jobs in peak. Plan: pre-peak push in
 March for annual contracts (revenue that smooths the troughs); throttle
 paid search by capacity from June; shift July spend to contract
 renewals, not new one-off jobs.
@@ -126,7 +126,7 @@ each with its action and owner. Gates that release a reserve are in
 - 24 months of orders available: build the index from orders, use Trends
   only to check the shape.
 - Under 12 months of data: use search shape as a proxy and label it.
-- Event-driven demand (Ramadan, back to school, White Friday): plan the
+- Event-driven demand (Ramadan, back to school, retail sales): plan the
   ramp weeks before and the tail after, not only the peak.
 - Weather- or tourism-led demand: size residents and visitors separately.
 - Moving dates: take them from the UAE market pack's calendar and plan

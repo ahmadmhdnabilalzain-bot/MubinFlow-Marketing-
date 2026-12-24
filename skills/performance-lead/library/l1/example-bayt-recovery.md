@@ -8,9 +8,9 @@ recovery](account-recovery.md), [billing](billing.md).
 
 All campaigns stopped on a Thursday morning. The in-account notice
 named a billing suspension: a card payment failed twice and the
-balance was unpaid. The agency's single login belonged to a former
-specialist; the card was the owner's personal card, expired the month
-before. The only admin had left the agency.
+balance was unpaid. The single login belonged to a former contractor
+of the client; the card was the owner's personal card, expired the
+month before. The only admin had left.
 
 ## Steps taken
 

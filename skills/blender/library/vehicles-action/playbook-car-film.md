@@ -1,8 +1,8 @@
 # Playbook: car and vehicle film, brief to FFmpeg
 
 Verified: 2026-12-14 (read in full; arithmetic re-done: 12 s of 3D at
-25 fps is 300 frames, 6,600 s is 1.83 h, USD 2.00 at 1.09, USD 2.40
-with 20 per cent, AED 8.8; the encode flags run on FFmpeg 6.1.1).
+30 fps is 360 frames, 7,920 s is 2.2 h, USD 2.40 at 1.09, USD 2.88
+with 20 per cent, AED 10.6; the encode flags run on FFmpeg 6.1.1).
 
 Read for: a car, van, bus or bike film for a client: a rental or
 dealer reel, a launch teaser, a chase, a road-trip ad. All vehicles
@@ -39,7 +39,8 @@ coast or city road); audio plan; budget in AED; compliance notes
    render EEVEE stills. Done when every shot's framing is approved
    and the wheel check passes
    ([vehicle-motion-paths.md](vehicle-motion-paths.md)).
-3. Build the hero car ([vehicle-modelling-rigs.md](vehicle-modelling-rigs.md))
+3. Take a supplied, scanned or generated hero car (5bd) and rig it
+   ([vehicle-modelling-rigs.md](vehicle-modelling-rigs.md))
    and look ([vehicle-materials-lighting.md](vehicle-materials-lighting.md)).
    Done when a still in a dark studio shows clean reflection lines.
 4. Time three frames in Cycles (first, hardest, last) and price per
@@ -63,17 +64,15 @@ coast or city road); audio plan; budget in AED; compliance notes
 - Path or physics: path unless the car must crash (hand-off trick).
 - Real HDRI or built sky: Poly Haven CC0 HDRI for studio and road
   reflections [S615]; built sky for Dubai-style sunset hero shots.
-- 24 or 25 fps: follow the brief; take the rate from the
-  broadcaster's own delivery sheet, which this pack has not read
-  (UAE TV masters are commonly 25 fps [judgment]; a broadcaster's own
-  delivery page could not be read on 2026-12-14, so this stays
-  [unverified]); social 24 to 30.
+- Frame rate: 24 only for a cinematic film; 30 to 60 for all other
+  movement (5ai). We make no broadcast master; a TV station sheet
+  wins for its file only.
 
 ## FFmpeg finish
 
 Image sequence to a delivery file:
 ```
-ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 18 \
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -crf 18 \
   -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 Add sound as a second input with `-c:a aac -b:a 192k -shortest`.
@@ -113,17 +112,17 @@ about 2 to 4 hours of machine time. [judgment]
 ## Worked example (invented client)
 
 Sahra Auto Rental, a fictional Dubai car-rental company. Brief: a
-15 s vertical reel, Instagram, 1080 x 1920, 25 fps; its invented
+15 s vertical reel, Instagram, 1080 x 1920, 30 fps; its invented
 "Sahra GT" SUV on a coast road at golden hour; end card in
 Arabic and English.
-- Shots (375 frames): 1 low front wheel pass (2 s); 2 chase camera,
+- Shots (450 frames): 1 low front wheel pass (2 s); 2 chase camera,
   90 km/h (3 s); 3 side tracking (2 s); 4 drone orbit (3 s); 5 rear
   with heat shimmer (2 s); 6 end card (3 s, 2D).
 - Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, HDRI sunset,
   shake from Camera Shakify [S623]. Sample timing 22 s a frame on an
-  L40S (an example; measure yours): 300 3D frames x 22 s = 6,600 s,
-  1.83 h, USD 2.0, plus 20% = USD 2.4, about AED 9; two re-renders
-  triple it to about AED 27. [judgment]
+  L40S (an example; measure yours): 360 3D frames x 22 s = 7,920 s,
+  2.2 h, USD 2.40, plus 20% = USD 2.88, about AED 11; two re-renders
+  triple it to about AED 33. [judgment]
 - End card text: "سيارتك جاهزة. الطريق مفتوح." (Your car is ready.
   The road is open.) Arabic set outside Blender or per
   [three-d-arabic-text.md](../../three-d-arabic-text.md).

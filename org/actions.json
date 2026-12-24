@@ -34,6 +34,8 @@
    "makes": ["text", "picture", "website", "social"],
    "why": "the owner's bar: a person reads as photographed (4zi)",
    "craft": {"work": "picture-write", "people": true},
+   "guides": [["skills/media-generation/film-method.md"]],
+   "judgeGuides": [["skills/media-generation/film-method.md"]],
    "signals": [
     {
      "join": [
@@ -169,11 +171,12 @@
    "makes": ["text", "film", "social"],
    "why": "the owner: a scenario must open storyline and hooks (4zn)",
    "guides": [
+     ["skills/media-generation/film-method.md"],
      ["@words/ws5-creator-founder-scripts.md"],
     ["@copy/frameworks/hook-starter-bank.md"],
     [
      "@copy/frameworks/ad-script-craft.md",
-     "4. The hook (about 1.5 seconds)",
+     "4. The hook (landed by 2 seconds)",
      "5. The lead and the stakes",
      "6. The body loop",
      "7. The call to action",
@@ -195,6 +198,7 @@
     "\\b(storyboard|spoken lines|beats? of the (film|reel))\\b"
    ],
    "judgeGuides": [
+    ["skills/media-generation/film-method.md"],
     ["@copy/frameworks/ad-script-craft.md", "Failure modes"],
     ["@taste/great-hook-script-story.md"],
     ["@judge/standards-story.md"]
@@ -207,12 +211,118 @@
    "guides": [
     ["@motion/method.md"],
     ["@motion/holds-and-ambient-motion.md"],
-    ["@motion/recipes-hook-product.md"]
+    ["@motion/recipes-hook-product.md"],
+    ["@motion/library/styles/index.md"]
    ],
    "signals": ["\\b(motion[- ]graphics?|kinetic type|motion spec)"],
    "judgeGuides": [
     ["@motion/motion-judgement.md"],
     ["@motion/craft-faults-and-fixes.md"]
+   ]
+  },
+  "motion-style-flat": {
+   "is": "a named motion style: flat, line and geometry",
+   "makes": ["text", "film", "social"],
+   "why": "a style named with no recipe comes out generic",
+   "follows": ["motion-script"],
+   "guides": [["@motion/library/styles/flat-and-line.md"]],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "flat vector|continuous[- ]line|line[- ]art|shape morph",
+       "|geometric grid|pictogram",
+       ")\\b"
+      ]
+     }
+   ]
+  },
+  "motion-style-drawn": {
+   "is": "a named motion style: hand-drawn, paper and print",
+   "makes": ["text", "film", "social"],
+   "why": "a style named with no recipe comes out generic",
+   "follows": ["motion-script"],
+   "guides": [["@motion/library/styles/drawn-and-paper.md"]],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "line boil|paper collage|cut[- ]paper|whiteboard",
+       "|paper pop[- ]?up|pop[- ]up book|risograph",
+       ")\\b"
+      ]
+     }
+   ]
+  },
+  "motion-style-depth": {
+   "is": "a named motion style: depth, material and light",
+   "makes": ["text", "film", "social"],
+   "why": "a style named with no recipe comes out generic",
+   "follows": ["motion-script"],
+   "guides": [["@motion/library/styles/depth-and-material.md"]],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "isometric|soft 3D|liquid motion|frosted glass",
+       "|soft gradient|tilt[- ]?shift",
+       ")\\b"
+      ]
+     }
+   ]
+  },
+  "motion-style-type": {
+   "is": "a named motion style: type, screens and eras",
+   "makes": ["text", "film", "social"],
+   "why": "a style named with no recipe comes out generic",
+   "follows": ["motion-script"],
+   "guides": [["@motion/library/styles/type-and-screen.md"]],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "reaction captions?|sticker explainer|retro neon",
+       "|pixel art|interface overlay|dark keynote",
+       "|swiss (type )?grid",
+       ")\\b"
+      ]
+     }
+   ]
+  },
+  "motion-style-information": {
+   "is": "a named motion style: information",
+   "makes": ["text", "film", "social"],
+   "why": "a style named with no recipe comes out generic",
+   "follows": ["motion-script"],
+   "guides": [["@motion/library/styles/information.md"]],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "blueprint|teardown|data story|map explainer",
+       ")\\b"
+      ]
+     }
+   ]
+  },
+  "film-style-read": {
+   "is": "reading a reference film's editing style",
+   "makes": ["text", "film", "social"],
+   "why": "grammar is learned, never the words or characters",
+   "follows": ["film-script", "motion-script"],
+   "guides": [
+    ["skills/film-editor/playbooks/read-a-films-style.md"]
+   ],
+   "signals": [
+     {
+      "join": [
+       "\\b(",
+       "(edit|cut|make) it like",
+       "|reference (film|video|reel|cut)",
+       "|editing style",
+       ")\\b"
+      ]
+     }
    ]
   },
   "voice-over": {
@@ -242,7 +352,8 @@
    "guides": [
     ["@media/sound-and-music.md"],
     ["@sound/playbooks/music-for-the-piece.md"],
-    ["@sound/frameworks/sound-prompt-patterns-by-model.md"]
+    ["@sound/frameworks/sound-prompt-patterns-by-model.md"],
+    ["@sound/playbooks/tie-sound-to-picture.md"]
    ],
    "signals": ["\\b(music|sound effects?|sfx) (prompt|brief|bed)\\b"],
    "judgeGuides": [["@sound/checklists/sound-craft-review-bar.md"]]
@@ -353,6 +464,8 @@
    "why": "layout is where a page looks machine-made",
    "guides": [
     ["skills/website-guide/minimum-bar.md"],
+    ["skills/website-guide/owner-guide.md"],
+    ["skills/website-guide/owner-guide-2.md"],
     ["@web/frameworks/page-patterns-from-teardown.md"],
     ["@design/space/grids-and-widths.md"],
     [

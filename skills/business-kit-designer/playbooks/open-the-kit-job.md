@@ -42,9 +42,9 @@ client's licence documents and logo files, if any.
    Ask before any card draft, by
    [the card questions](make-the-business-card.md); before the stamp,
    ask for the trade licence ([stamp](make-the-stamp-artwork.md)).
-4. Choose the languages: two editions, each designed in its own
-   language, is the default
-   ([bilingual options](../frameworks/bilingual-options.md)). Done when
+4. Take the languages from the order: the client is asked before work
+   starts (5bf); none is added or dropped. Where both were chosen, see
+   [bilingual options](../frameworks/bilingual-options.md). Done when
    each item has its edition type recorded.
 5. Fix the order of work: data sheet, confirm gate, copy, profile, then
    the kit as a set, so items reuse the profile's approved colours, type
@@ -89,8 +89,9 @@ client's licence documents and logo files, if any.
 - Client wants an item this pack has no playbook for (a calendar, a
   menu): it is a design job, not a kit item; ask the Creative Director
   whether the graphic designer takes it.
-- Client wants IDML or INDD: not promised; offer PDF, SVG, DOCX, PPTX,
-  fonts and licences ([editable sources](deliver-editable-sources.md)).
+- Client wants IDML of their job or INDD: not promised; offer PDF, SVG,
+  EPS, DOCX, PPTX, our own IDML templates, fonts and licences ([editable
+  sources](deliver-editable-sources.md)).
 
 ## Escalating
 
@@ -143,4 +144,4 @@ Set by the kit list and the client's answers.
 - New order for extras: items beyond the plan. Misfit: a
   client who drops an item; swap, never add free.
 - PDF, SVG, DOCX, PPTX, fonts and licences: the promised sources.
-  Misfit: IDML or INDD, which are not promised.
+  Misfit: IDML of a client job or INDD, which are not promised.

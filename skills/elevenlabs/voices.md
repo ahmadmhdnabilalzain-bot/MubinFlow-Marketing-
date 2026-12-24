@@ -64,12 +64,12 @@ either [S10]. This governs Arabic: see
    `packages/audio-check` and a captions read-back.
 3. Generate the same 15-second excerpt on each, same model and seed;
    include one line with a number, one with a brand name and one in
-   Arabic if Arabic is needed [judgment].
+   Arabic if Arabic is needed; each excerpt is a declared step in the
+   estimate [judgment].
 4. Score each 1 to 5 on: naturalness, fit to brand, clarity on
    numbers and names, steadiness over 30 seconds [judgment].
-5. Check the winner against the longest line in the script (free
-   preview and transcript) before approval; the first paid line is the
-   delivery line.
+5. Before release, check the winner's delivery take against the longest
+   line in the script by transcript.
 6. Record the voice id, name, model and settings in the job notes. Check
    that the voice's licence allows commercial use for this client; where
    the library page says nothing, refuse the voice [unverified].

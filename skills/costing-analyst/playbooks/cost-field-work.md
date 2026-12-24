@@ -1,8 +1,13 @@
 # Playbook: cost the field work of a package
 
+> Advice only for shoots, drone, talent, UGC and creators: not a
+> service we sell until enough talent is registered (4wc). The client
+> price of a shoot will then be the shooter's price plus 20% (4gc);
+> this file records cost only. Permits, printing and licences apply.
+
 ## Trigger
 The plan has a piece whose media is a shoot, or a real-world service
-(models, voice-over, stylist, drone, permit, travel, printing).
+(models, stylist, drone, permit, travel, printing).
 
 ## Inputs
 The intake's media source per piece; the field-work answers (venue,
@@ -17,8 +22,9 @@ items, hours, 360, location); the [field-work card](
 3. Compare with the earlier sources where the shape matches. Done
    when a far quote carries a note, and is not forced.
 4. Add each other service as its own line at the higher end of three
-   dated sources; no cost times a number, no margin. Done when each shows its
-   sources.
+   dated sources; outside talent (models, stylist) + 20%
+   (4hp), permits, licences, travel and printing with nothing added.
+   Done when each shows its sources.
 5. Items beyond the set, extra 360 videos, extra hours or a second
    location: own lines at the shooter's per-unit price + 20%.
 6. If a price cannot be read, stop the quotation for that line and
@@ -33,13 +39,14 @@ items, hours, 360, location); the [field-work card](
   Account Manager for a second quote if it is far above.
 - Client asks for one all-in figure: the proposal shows the agency
   price and the field-work lines; no cost times a number on the second, because
-  the owner's rule for those lines is the source price (+ 20% on a shoot).
+  the owner's rule for those lines is the source price (+ 20% on a shoot
+  and outside talent, 4hp).
 - Two quotes for one set: never take the cheaper without a reason;
   the shooter's price is the higher end until the sign-up exists.
 
 ## Quality gate
 Every field-work line has a spec, three dated sources (or a shooter's
-lines), the +20% only on a shoot, no cost times a number, and a booking date.
+lines), +20% only on a shoot and outside talent, and a booking date.
 
 ## Output
 The sheet's field-work section, in the

@@ -12,12 +12,12 @@
 
 ## Headline
 
-Two logo routes are ready and waiting for your choice.
+Five logo routes are ready and waiting for your choice.
 
 ## Done
 
 - Brief confirmed: 2027-02-05
-- Two routes drawn and tested at 16 pixels and up: 2027-02-12
+- Five routes drawn and tested at 16 pixels and up: 2027-02-12
 
 ## Next
 
@@ -25,7 +25,7 @@ Two logo routes are ready and waiting for your choice.
 
 ## Needed from you
 
-- Choose route one or route two: 2027-02-15
+- Choose one of the five routes: 2027-02-15
 
 ## Approvals waiting
 
@@ -33,7 +33,7 @@ Two logo routes are ready and waiting for your choice.
 
 ## Rounds
 
-- Used 0, left 1.
+- Used 0, left 2.
 
 ## New orders
 

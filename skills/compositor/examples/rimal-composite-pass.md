@@ -21,8 +21,8 @@
     window light is soft, counter reflection 18 per cent fading over
     one pack height, grain match 1.8 per cent, fresh each frame. The
     shadow falls to the right, away from the window at the left. Locked
-    camera: no track. Route: desk tool for the placement,
-    bench for the measures.
+    camera: no track. Route: Blender through the engine for
+    the placement, bench for the measures.
     No paid asset. Measures against targets: edge halo 4 levels
     (limit 6); contact dip present; blacks within 2 per cent of the
     plate (limit 3); neutral cast within 3 levels (limit 4); green
@@ -38,7 +38,7 @@
   - Work: removal of a second cup that the generator placed behind the
     first, partly covering the steam. Rung 3 of the ladder: patch from
     frames 241 to 270 where the cup had moved out of the area, placed
-    by a planar track on the counter. Route: person. Measures: the
+    by a planar track on the counter. Route: bench. Measures: the
     patch's frame-to-frame difference 0.6 points from its
     neighbour's (limit 1.0); no repeated texture at 100 per cent;
     grain 2.0 per cent against the plate's 2.1.
@@ -58,7 +58,7 @@
 
 Outcomes:
 - Shots in the rough cut: 9.
-- Done: 3; Held: 0; Changed shot: 0; Declined: 0; No work: 6. The five
+- Done: 2; Held: 1; Changed shot: 0; Declined: 0; No work: 6. The five
   add up to the shots in the cut.
 - Paid tasks: None.
 
@@ -74,8 +74,8 @@ Labels and records:
 
 ## Alternatives rejected
 
-- S2: Chosen: bench patch of the bag fold, because the fibres are
-  read at 200 per cent and a patch holds them.
+- S2: Chosen: the supplied cut-out placed on the bench, because its
+  label reads the same as the supplied artwork.
   - Rejected 1: regenerate the bag. Why: the model changed the label
     text on every run. Tried: yes (3 runs).
   - Rejected 2: AI matte and relight. Why: the fold edge is thin paper
@@ -85,8 +85,8 @@ Labels and records:
   area clear.
   - Rejected 1: AI removal. Why: it invented steam over the cup
     area. Tried: yes (2 frames).
-  - Rejected 2: reshoot. Why: no day booked. Tried: no.
-  - Reopen when: a day is booked.
+  - Rejected 2: a new take. Why: the patch passes. Tried: no.
+  - Reopen when: the patch fails the blind read.
 - S7: Chosen: noise before the encode at 10 bits, because the platform
   preview re-encode kept the wall clean.
   - Rejected 1: a blur and grade pass. Why: it moved the wall colour
@@ -106,4 +106,4 @@ Labels and records:
 | To | What they do next | By |
 |----|-------------------|----|
 | `film-editor` | Place files for S2, S5, S7 by frame range | 2027-03-10 |
-| `creative-director` | Note the one person check on S2 | 2027-03-11 |
+| `creative-director` | Note the blind read on S2 | 2027-03-11 |

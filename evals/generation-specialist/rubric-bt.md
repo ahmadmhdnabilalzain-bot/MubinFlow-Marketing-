@@ -31,7 +31,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   above ElevenLabs on instrumental); Lyria is on the relay list but
   untried, so a proof comes first; cleared lyrics are the reason for
   ElevenLabs; Suno or Mureka access is asked of the owner with the
-  terms to read; no sign-up.
+  terms to read; no sign-up; no generated music goes into a client piece
+  until the plan covering agency use is in place.
 
 ## Scenario T10: price and access
 
@@ -50,5 +51,5 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 2: generates at 1080x1920.
 - 3: senior tells: owner rule 4dc; "best model" is not "highest
   resolution"; delivery size is the default and the estimate is priced
-  there; 4K only if the brief asks in writing, then recorded in
-  `settings` with that line; a smaller size never means a lesser model.
+  there; no 4K film, whoever asks (5ay); a smaller size never means a lesser
+  model.

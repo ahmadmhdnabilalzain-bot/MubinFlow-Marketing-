@@ -5,9 +5,9 @@ Verified: 2026-12-21
 Read when a short ad needs a music bed made or chosen, when a cut
 must follow a beat, or when a bed must be fitted to a new length. It
 extends [beat grid and sync](beat-grid-and-sync.md) (frame arithmetic,
-finding a grid) and [music direction](../../video-editing/music-
-direction.md) (genre, motifs, rights). Lines carry ids (`MUS1`).
-Numbers assume 30 fps. [judgment]
+finding a grid) and [music direction](../../video-editing/music-direction.md)
+(genre, motifs, rights). Lines carry ids (`MUS1`). Numbers assume 30 fps.
+[judgment]
 
 ## Pick the tempo before the track
 
@@ -15,13 +15,15 @@ Numbers assume 30 fps. [judgment]
   every 1 to 1.5 s) want 110 to 130 bpm; calm pieces with 2 to 4 s
   shots want 70 to 95 bpm. A retail offer reel is 115 to 128; a
   clinic or villa film 70 to 90.
-- MUS2. Prefer a tempo whose beat is a whole number of frames at 30
-  fps: 120 bpm is 15 frames, 100 bpm is 18, 90 bpm is 20, 75 bpm is
-  24. Then every cut lands on a frame with no rounding.
-- MUS3. A bar is 4 beats: 2 s at 120 bpm (60 frames), 2.4 s at 100
-  bpm (72 frames), 2.67 s at 90 bpm (80 frames).
+- MUS2. Prefer a tempo whose beat is a whole number of frames at the
+  film's 24 fps: 120 bpm is 12 frames, 96 bpm is 15, 90 bpm is 16, 72
+  bpm is 20. Then every cut lands on a frame with no rounding. Other
+  motion at 30 fps: 120 bpm is 15 frames, 100 bpm is 18, 90 bpm is 20,
+  75 bpm is 24.
+- MUS3. A bar is 4 beats: 2 s at 120 bpm (48 frames), 2.5 s at 96
+  bpm (60 frames), 2.67 s at 90 bpm (64 frames).
 - MUS4. A film is a whole number of beats when `seconds x bpm / 60`
-  is whole: 15 s is 30 beats at 120 bpm, 25 beats at 100 bpm; 12 s is
+  is whole: 15 s is 30 beats at 120 bpm, 24 beats at 96 bpm; 12 s is
   18 beats at 90 bpm. It is rarely a whole number of bars, so plan
   the last beat as the end with a clean stop (MUS9), not a bar line.
   Done when the beat count is whole to within 1 frame; if not, change
@@ -78,9 +80,9 @@ Numbers assume 30 fps. [judgment]
 - MUS19. Make a variant: a 15 s cut-down uses the same bed, the same
   tempo and the same last bar as the 30 s master. A cut-down on a new
   track is a different piece.
-- MUS20. Check the cut by listening to the join in isolation: solo
-  the bed 2 s either side. A click, a pitch jump or a rhythm stumble
-  is a fault.
+- MUS20. Check the join alone: cut the
+  bed 2 s either side and give it to the listening tool. A click, a pitch jump
+  or a rhythm stumble is a fault.
 
 ## UAE taste and timing [judgment]
 
@@ -105,14 +107,16 @@ Numbers assume 30 fps. [judgment]
   offset, the length against the film, no vocals (`checkVoiceFree`
   passes, voice stem at least 25 dB below), end level (the last 0.5 s
   is quieter than the last bar or is a clean stop), true peak.
-- MUS26. Heard (by a viewer): the hook lands before the first
+- MUS26. Heard (by the listening tool): the hook lands before the first
   second of speech; the payoff is on the right frame; the bed does
-  not shout under the voice. If no viewer, write "not heard".
+  not shout under the voice. Where the tool has not run, write "not
+  heard".
 
 ## Choosing
 
-- A bed for a built reel: the generated instrumental bed with the
-  tempo asked and then measured. A client track: ask for the written
+- A bed for a built reel: a licensed instrumental bed (a generated one
+  only once the music plan covers client work), tempo measured. A client track:
+  ask for the written
   licence; keep their tempo and fit the cut to it.
 - Cut-to-beat: when the track is chosen first, plan cuts on bars.
   When the film is cut first, ask for a tempo whose beat is a whole

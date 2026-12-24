@@ -6,7 +6,8 @@ Answer from the pack alone. Each shows the expected answer and file.
 What default split of slots between reach, trust and action does the
 pack use, and what caps the action posts?
 
-Expected: 40, 40 and 20 per cent as a starting rule; at most one in
+Expected: 40, 40 and 20 per cent as a starting rule (50, 30, 20 under
+20,000 followers); at most one in
 five posts is action.
 
 File: frameworks/funnel-content.md

@@ -1,10 +1,15 @@
 # Playbook: write the weekly performance report and act on it
 
+The weekly read is internal and is not sent. A content-package client
+gets one report per period, 48 hours after it ends, compared with the
+period before the start; an ads management client gets the written
+monthly report and the live dashboard (4wz).
+
 ## Trigger
 
 Every Monday for the week before. Output: `social-report`, no sign-off
-step; it goes to the Account Manager, who prepares it for release to
-the client.
+step; it goes to the Account Manager. The period's client report is
+built from the weekly reads.
 
 ## Inputs
 

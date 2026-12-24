@@ -121,9 +121,9 @@ read each week from the competent authority's timetable [S189]
   Eid variants stated.
 - Numerals: one style in each post, Western or Arabic-Indic, never
   mixed in a line.
-- Hours: private-sector hours may be cut by two hours; shorten the
-  community cover window, say so in the bio ("replies 10:00 to 16:00,
-  and after iftar on request"), and brief the community manager.
+- Hours may be cut by two. A client answering its own inbox says so in its
+  bio ("replies 10:00 to 16:00"); our ads reply window does not change (4uo).
+
 - Charity: a charity appeal needs its authority; a brand that gives is
   quiet about it; no sale wrapped in giving ([brand safety](
   frameworks/brand-safety.md)).
@@ -274,8 +274,8 @@ date read before acting.
   working-week file). Sprout's best-time study was not built on the UAE week,
   so do not copy its times. [S12] Test slots on the
   account's data.
-- Friday midday prayer time: avoid scheduling promotional posts in the
-  hour around it [judgment]; the audience is moving.
+- Friday: schedule no promotional post from about 12:30 to 14:00
+  (Friday prayer at 12:45 since 2 January 2026).
 - Name days and religious greetings: use the greeting the audience
   uses, in Arabic, set by the Copywriter and attested by the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).

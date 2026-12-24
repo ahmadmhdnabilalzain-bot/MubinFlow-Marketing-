@@ -15,10 +15,11 @@ source and note the date read before acting.
   lines for the time they take.
 - The register is decided in the `arabic-brand-sheet`. Where it is
   silent, use formal Arabic (MSA); a dialect only when the client
-  asked for it (4rh).
+  asked for it (4rh). No generated voice speaks Emirati dialect in an
+  advert; a client may supply their own Emirati speaker.
   ([registers](frameworks/gulf-and-standard-arabic.md))
 - An accent chosen for one emirate is tested for the audience of the
-  next: run the voice test (read-back and automated rating) for the
+  next: run the voice test (read-back) for the
   emirate the film plays in. A task for another country is outside the
   agency's scope: say so and pass it to the account manager.
 - Arabic films carry an Arabic review by the `arabic-editor`, and while
@@ -56,7 +57,7 @@ source and note the date read before acting.
   is 320.2 Hz, 200 cents is 329.6 Hz. The gap from 311 to 320 is 9
   Hz and is heard.
 - So: the oud line of a bayati identity is recorded by a player
-  (a person), with the generated version held as the sketch. A
+  the client engages, with the generated version held as the sketch. A
   quarter-tone line is never sent as final from a generated file.
 - Recitation (the Quran, a supplication, a call to prayer) is not
   part of a brand mnemonic or a bed: it would be cut to 2 seconds,

@@ -1,15 +1,19 @@
 # Fit to a budget: Sidr Bakehouse
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Client: Sidr Bakehouse (fictional). Card read 2026-12-10, costed in
 USD. 1080p vertical; Arabic and English. The trap: a
 budget stated before VAT (none is charged), a film with a faces
-shot, and a named voice artist the client wants.
+shot, and a human voice artist the client asks for.
 
 ## 1. The brief as written
 Arabic, Arabic-Indic digits: ٥ صور، ٣ كاروسيل (٥ شرائح)، ٨ أفلام
 مدة كل فيلم ٢٠ ثانية؛ الميزانية ٦٬٠٠٠ درهم غير شاملة الضريبة؛
 ونريد معلّقاً صوتياً بعينه للأفلام. Read: 5 pictures, 3 carousels,
-8 films of 20 s, a stated budget (excluding VAT), one named voice.
+8 films of 20 s, a stated budget (excluding VAT), one named voice
+the client asks for.
 A film is one people shot (the baker's hands and face), one hero
 and two plates.
 Method: read each digit and unit; "غير شاملة" puts VAT outside the
@@ -45,24 +49,20 @@ The brief as written. It keeps every film whole, with its faces shot.
 The model, the pass rate and the Claude runs are as for the brief.
 Method: recommend on what the client keeps, in one sentence.
 
-## 6. The voice artist
-An artist's fee is apart, at the artist's own quote from the
-Account Manager, `[unverified]` until it arrives, outside the
-budget, and the client is told now. The generated voice line is
-USD 0.06 a film, too small to move a price either way: the sheet
-keeps it unless the client drops generated voice by agreement.
-Method: a third-party fee is a quote, not an estimate, and never
-sits in a service line.
+## 6. The voice asked for
+We hire no voice artist. The films carry a generated voice (the line is
+USD 0.06 a film), or the client's own recording file, supplied by the
+client. Method: say so plainly; never cost a person we do not hire.
 
 ## 7. The line for the Account Manager
 ```
-نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
-ولا نحتسب ضريبة قيمة مضافة. أتعاب المعلّق الصوتي تُدفع بشكل
-منفصل بحسب عرضه.
+نقترح لكم باقة من ١٦ منشوراً: ٥ صور، و٣ كاروسيل (٥ شرائح)،
+و٨ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
+ولا نحتسب ضريبة قيمة مضافة. الصوت مولَّد آلياً، أو من ملف صوتي
+تزوّدوننا به.
 ```
-We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
+We propose 16 posts: 5 pictures, 3 carousels (5 slides) and 8 short
 films of 20 seconds each, in Arabic and English, and we charge no VAT.
-The voice artist's fee is paid separately at the artist's quote.
+The voice is generated, or comes from an audio file you supply.
 Method: counts from the proposal digit for digit, no VAT, apart lines
 apart; see [the Arabic line](../frameworks/arabic-client-line.md).

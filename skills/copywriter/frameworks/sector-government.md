@@ -70,15 +70,16 @@ not a substitute for the instruction [judgment].
 ## Arabic and audience
 
 The public is Emirati, Arab and expatriate; services must work in
-Arabic and English at least, and often Urdu, Hindi and others per the
-entity's audience data.
+Arabic and English at least. Write the languages the client chose for
+the order (5bf); Urdu, Hindi or another beyond English and Arabic is
+marked "not Arabic-checked" (4rk).
 
 - **Which leads:** Arabic leads. Write the Arabic first, from the
   entity's legal or service text, then the English; do not translate
   English into Arabic for official lines.
-- **Register:** formal MSA for notices, forms, laws and fees; a
-  softer MSA with Gulf warmth for awareness social posts; dialect only
-  where the entity's brand sheet allows it ([Arabic craft](arabic-craft.md)).
+- **Register:** formal MSA for notices, forms, laws, fees and
+  awareness posts (warmer in tone, not in dialect); a dialect only when
+  the entity asks ([Arabic craft](arabic-craft.md)).
 - **Terms of art:** use the entity's established Arabic names for
   services and bodies; ask the Arabic Language Editor to confirm each.
   Example: خدمة تجديد تسجيل المركبة (vehicle registration renewal)

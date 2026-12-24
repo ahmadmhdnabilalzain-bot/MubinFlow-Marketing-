@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: a client threatens to leave, complains about results, money or
 conduct; a team flags a quality or legal risk; a platform bans an
 account; an agent breaches a limit.
@@ -53,13 +56,11 @@ Account Manager and stay behind them. [judgment]
 
 ## Remedies by class
 
-- Service failure, small: redo free and say so; no credit.
-- Service failure, large: redo, plus a credit up to 25% of one month's
-  fee, once. [judgment]
+- Service failure, small or large: our fault, so we do the work again
+  at no charge and say so in writing. No service credit, no money.
 - Result miss: show the diagnosis, reset the plan with the client,
-  extend the review window; credit only if the agency broke its own
-  process.
-- Money dispute: stand on the contract; propose a payment plan; ask
+  extend the review window; no credit.
+- Money dispute: stand on the contract (the price is paid in advance); ask
   Operations to hold non-contractual work only after written notice.
 - Conduct or legal: stop, preserve records, involve counsel, write the
   four-line decision record (decision, reason, who is told, reversal
@@ -85,8 +86,8 @@ evidence.
   authorised user releases any statement.
 - The channel owner acts on the channel (Performance Lead: paid;
   Social Media Manager: organic). You ask, you do not touch.
-- You settle anything public, legal or involving a credit above the
-  Account Manager's limit under the standing rules, and write the
+- You settle anything public, legal or involving a claim for money under the
+  standing rules, and write the
   four-line decision record the same day (4gi).
 
 ### The first hour
@@ -113,12 +114,12 @@ evidence.
 - Hour 2 to 12: facts only (what ran, where, who saw it, which check
   was skipped). Tell the client the process failure plainly if it is
   the agency's. Do not blame a person, an agent or a tool in public.
-- Before the client call: a message of at most 120 words with the
+- To the client, in writing: a message of at most 120 words with the
   recommendation.
 - Hour 12 to 48: the client decides on restart, a follow-up post and
   any apology wording; the agency supplies options and the check
   sheet. Restart is the client's release.
-- Hour 48: written timeline, exposure against cap, credit position.
+- Hour 48: written timeline, exposure against cap, the free redo.
 
 ### A cultural error in a sensitive season
 
@@ -126,9 +127,9 @@ Use when a live item breaks a norm in Ramadan, around Eid, the National
 Day or a period of mourning (daytime food shown in Ramadan, music or a
 joke in a mourning week, a greeting with the wrong occasion).
 
-The first contact is a call from the managing director within the hour,
-in the client's language (Arabic or English), then a short note that
-repeats what was said. A note alone is not the first contact.
+The first contact is a written message from the managing director within
+the hour, in the client's language (Arabic or English), in the client's
+app and email. No call.
 
 1. Unpublish at once through the organic owner; check the queue and any
    paid boost for the same item or its siblings. Done when none is live.
@@ -154,26 +155,25 @@ Treat as the agency's failure: say so plainly, once. Unpublish. Size the
 offer: units claimed times unit cost, with the cap. Give the client three
 options with sums: honour as posted, honour only for those already in the
 queue then correct, or end now with a correction. The client decides how
-guests are treated; any credit is yours to settle under the credit
-rule, later. The same
+guests are treated; we give no credit, and our fault is redone free. The same
 hour, reset the release level and look back 30 days (next heading).
 Worked case: [senior method](../frameworks/senior-method.md), section 2.
 
 ### A wrong offer sent to a prospect
 
-An agent sent a prospect an offer below the rule price, or promising
+An agent sent a prospect an offer below the owner's price, or promising
 work outside the catalogue. The prospect has it in writing.
 
-1. Call the same day, in the prospect's language. Own the error in one
-   sentence and say what the agency will do. Done when the call is
+1. Write the same day, in the prospect's language. Own the error in one
+   sentence and say what the agency will do. Done when the message is
    logged.
 2. Never write or say that the offer was unauthorised, and never
    disown the agent. The agency made the offer; the agency settles it.
 3. Settle the offer yourself under the price rule: the price is the
-   the owner's fixed price and does not move (4ml). Offer the nearest workable
-   alternative in the same call: a smaller scope on a new sheet that
-   lands at the figure, or the rule price with the first month's
-   scope widened by what the sheet allows. Confirm in a short note.
+   owner's fixed price and does not move (4ml). Offer the nearest workable
+   alternative in the same message: a smaller scope on a new sheet that
+   lands at the figure, or the full scope at the full price. Confirm in a
+   short note.
 4. Reset the agent's limit and look back 30 days as below. Done when
    the record has the four lines.
 
@@ -182,21 +182,22 @@ work outside the catalogue. The prospect has it in writing.
 Case A: Sharjah furniture retailer, fasting month. A scheduled post
 shows a family lunch at midday and has been live four hours.
 1. Unpublish through the organic owner; check the queue.
-2. Call the client's marketing lead within the hour, in Arabic.
-3. Note afterwards, the same hour, repeating the call.
+2. Write to the client's marketing lead within the hour, in the order's
+   language, no call (4wd).
+3. Note afterwards, the same hour, what was sent.
 4. Account plan gains the rule "no food or drink shown in daylight
    hours in the fasting month" and a posting window of after sunset.
 5. Fourteen scheduled items re-checked against rule and window: nine
    pass, four move to after sunset, one is replaced.
-Call script: "This is the managing director. A post of ours showed a
+Message: "This is the managing director. A post of ours showed a
 daytime meal in the fasting month. It is down. We have checked every
 scheduled item and will send you the revised plan today."
-Note: "As discussed, the post is unpublished (11:20). Fourteen items
+Follow-up: "The post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
 Case B: Dubai gym prospect sent an offer of AED 4,000 per period where the
-owner's price is AED 6,200 (sheet AED 1,240 of cost).
-1. Call the same day. Script: "This is the managing director. The
+owner's price is AED 6,200.
+1. Write the same day: "This is the managing director. The
    offer you received was our mistake. The price for that scope is
    AED 6,200 per period. I can offer the same scope with fewer
    languages on a new sheet, or the full scope at AED 6,200."
@@ -209,10 +210,9 @@ owner's price is AED 6,200 (sheet AED 1,240 of cost).
 When the item went out under the client's release (a standing release
 or any level), the same hour:
 
-1. Drop that client to release level 0 and stop autonomous mode
-   there. The client climbs back by the rule in
-   [AI-operated agency](../frameworks/ai-operated-agency.md): 60 days
-   at 85% first-time approval with no reportable error.
+1. Pause the service (release level 0) and stop autonomous mode
+   there. The client sets the level again; advise level 2 only by the
+   rule in [AI-operated agency](../frameworks/ai-operated-agency.md).
 2. Review the last 30 days of that agent's output for the same
    fault, and list each item with a verdict. Method: if any item
    shares the fault, the incident is wider than one post.
@@ -229,13 +229,12 @@ or any level), the same hour:
   involves a possible claim. Written acceptance of blame waits for the
   root cause and your recorded decision.
 
-### Credit rule
+### Money rule
 
-A large service failure caused by the agency's own process earns a
-credit up to 25% of one period's price, once (AED 64,000 per period gives AED
-16,000). A demand up to the contract cap is settled by you on the record,
-not conceded in the first hours and not accepted in writing before the
-root cause is known.
+No service credit and no refund, by anyone, at any size. A failure that
+is ours is done again at no charge, said in writing. A demand for money
+is answered on the record after the root cause is known, with no written
+acceptance of blame before it.
 
 ### Press line
 
@@ -244,8 +243,9 @@ office; the agency has no comment." Nothing more, to anyone.
 
 ## Decision rights
 
-You authorise credits above the Account Manager's limit
-([decision rights](../frameworks/decision-rights.md)), exceptions to the
+Nobody authorises a credit or concedes money
+([decision rights](../frameworks/decision-rights.md)). You decide
+exceptions to the
 contract, and any exit. Refunds of media money are the platform's to
 give, not the agency's.
 
@@ -257,13 +257,13 @@ root-cause note exist and are filed.
 ## Failure modes
 
 - Defending before diagnosing: the client hears excuses.
-- Over-compensating: a large credit teaches the client to escalate.
-- Delegating silently: the client asked for you; show up.
+- Compensating in money: none is given; redo the work instead.
+- Delegating silently: the client asked for you; reply in your name.
 - Hiding an agent error: say so, with the fix.
 
 ## Effort
 
-One to three hours the first day; a short call weekly until closed.
+One to three hours the first day; a written update weekly until closed.
 
 ## Choosing
 
@@ -272,12 +272,12 @@ tone [judgment].
 
 - **A service slip, no money or claim involved**: Account Manager fixes, you
   hear. Why not the others: Joining makes the client think it is graver.
-- **A concession beyond a limit, a contract term, a price**: You decide, one
+- **A demand for money, a contract term, a price**: You decide, one
   reply. Why not the others: Waiting loses the day the client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
-- **A client threat to leave**: You call, with an alternative ready. Why not
-  the others: A written reply alone reads as a shutter.
+- **A client threat to leave**: You write at once, with an alternative ready.
+  Why not the others: A late or bare reply reads as a shutter.
 
 - Step in fits a limit breach, a request for you by name, or a top
   three account. It does not fit a first complaint the Account Manager

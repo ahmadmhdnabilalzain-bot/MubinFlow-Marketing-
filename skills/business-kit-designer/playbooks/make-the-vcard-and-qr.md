@@ -21,8 +21,9 @@ confirmed, the item the code sits on.
    and `LANGUAGE` (see "Bilingual names" below), because `FN` may repeat and
    those two parameters mark alternative representations [S2]. Phones
    may drop the second `FN`; also put the Arabic form in `NICKNAME`, and
-   test on iOS and Android [judgment]. Done when both phones show a
-   sensible name. Sorting: see below.
+   ask the client to open it on
+   their phones [judgment]; if nobody did, write "not checked on
+   phones". Sorting: see below.
 3. Fold lines at 75 octets and use CRLF line ends [S2]. The limit is
    in octets (bytes), not letters: in UTF-8 an Arabic letter is two
    octets, a space or a Western digit one, and the property name and
@@ -50,10 +51,11 @@ confirmed, the item the code sits on.
    14 mm (card-bans 92), so a short link only
    ([print arithmetic](../frameworks/print-arithmetic.md)) [judgment].
    Done when the code is written as SVG.
-7. Scan-back gate: decode the written file in code and compare the text
-   to the payload; then scan the printed proof on two phones. Done when
-   both agree and the log shows the phones. A failing code returns to
-   step 6; it never ships on a guess.
+7. Scan-back gate: decode the written file and the rendered proof in
+   code and compare the text to the payload. Done when both agree and
+   the log is saved. The client may also scan the printed proof; a scan
+   nobody did is written "not checked on phones". A failing code returns
+   to step 6; it never ships on a guess.
 8. Never recolour or round a code to match the brand without a scan test;
    a logo in the middle needs level Q or H and a fresh test.
 9. No tracking links in a code: the link goes to its plain address.
@@ -143,9 +145,9 @@ it a sorting algorithm can file the card in the wrong place
    One rule: a document with legal effect takes the passport form; the
    card, email signature and vCard take the card form; Arabic items take
    the Arabic form. Never merge the three or fix one from another.
-5. Test on iOS and Android with a contact whose name starts with the
-   article: write down which readers file it by the key and which
-   ignore it. Whether a phone's contacts app honours `SORT-AS` is
+5. Ask the client to try a contact whose name starts with the
+   article on their own phones, and write down what they report. Whether a
+   phone's contacts app honours `SORT-AS` is
    `[unverified]`; no primary page was read. If a reader ignores it,
    the card is still correct; say so in the hand-off note.
 
@@ -159,13 +161,13 @@ it a sorting algorithm can file the card in the wrong place
 
 ## Quality gate
 
-Decode equals payload; two phones scan the proof; destination confirmed;
-vCard opens on both phone families; Arabic name present in a form each
+Decode equals payload from the rendered proof; destination confirmed;
+the vCard passes a strict reader; Arabic name present in a form each
 phone keeps.
 
 ## Output
 
-SVG code, `.vcf` file, and the scan log, delivered with the item.
+SVG code, `.vcf` file, and the decode log, delivered with the item.
 
 ## Failure modes
 
@@ -176,12 +178,12 @@ SVG code, `.vcf` file, and the scan log, delivered with the item.
 
 ## Effort
 
-An hour per person set; the scan test is the slow part.
+An hour per person set; the decode check is the slow part.
 
 ## Choosing
 
-- vCard 4.0 file on the QR: a card where the person's contact is the
-  point. Misfit: a long payload on a small card; use a short link.
+- vCard 4.0 file on the QR: a sign or page where the contact is the
+  point. Misfit: a printed card, which takes a short link.
 - Short link to a contact page: a card or roll-up needing a large
   margin of error. Misfit: a page that does not exist yet; never a
   placeholder.

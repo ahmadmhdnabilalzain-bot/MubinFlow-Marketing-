@@ -74,10 +74,10 @@ roaming on and have each person paste the template once.
   keep layout in tables with inline styles and test, not as today's
   support list [unverified].
 - Apple Mail: how a signature is installed was not sourced today
-  [unverified]; how it renders is in the support tables [S38304]. Test
-  on a Mac and an iPhone.
-- Rule: the same file is never assumed to render the same; the test is
-  the proof (see the script and the checklist).
+  [unverified]; how it renders is in the support tables [S38304]. The
+  client checks its own Mac and iPhone.
+- Rule: the same file is never assumed to render the same. We render it
+  in code and send no test mail; the client checks its mail apps.
 - Starting point: a two-column table (logo, text), inline styles, no
   background images, no web fonts, a system font stack with the Arabic
   font as a fallback list [judgment].
@@ -107,9 +107,8 @@ client was run here.
 Khaleej Legal, a Sharjah firm, has 12 staff. One template, fields from
 the data sheet: name, title, phone, firm, an Arabic line. The HTML
 passes the script (4.2 KB, 520 px wide, alt on the logo). The client
-pastes it into Gmail and Outlook with us watching; Apple Mail is
-checked by a screenshot from the partner's iPhone. The legal footer is
-the firm's own text, placed not written.
+pastes it into Gmail, Outlook and Apple Mail and sends screenshots back. The
+legal footer is the firm's own text, placed not written.
 
 ## Choosing
 
@@ -125,5 +124,6 @@ the firm's own text, placed not written.
 
 ## Quality gate
 
-The script passes; each client tested with a screenshot on file;
-both modes checked; Arabic block right to left; footer client-owned.
+The script passes; the file rendered in code at both widths and in
+both modes; the client's screenshots filed, else "not checked in <app>"; Arabic
+block right to left; footer client-owned.

@@ -23,10 +23,10 @@ The brief period by period; the written spec lines (sizes, 4K); the
    built once on the summed cost can differ by a few cents; show it as
    a note for the Managing Director, say which is used (the sum) and
    why.
-6. Show for each period the price if all posts are pictures and if all
+6. Show for each period the cost if all posts are pictures and if all
    are films.
-7. Phasing is the three period prices. The client sees counts and
-   the period price, never the cost or a sheet.
+7. Phasing is the three period costs. The client sees counts and the
+   told package price, never a cost or a sheet.
 8. Date the card on every sheet. A period that falls 30 days after
    the card is re-read before it is issued
    ([refresh](refresh-rate-card.md)); say which periods.
@@ -49,16 +49,16 @@ The brief period by period; the written spec lines (sizes, 4K); the
 - Client count changes: the shared share changes; re-issue.
 
 ## Quality gate
-Each period's price equals the owner's fixed price; the sum of
-periods equals the package figure; every spec is written or costed at
+Each period's price is a told social package price or "held"; the sum of
+period costs equals the package cost; every spec is written or costed at
 the default; the apart lines are listed or "none named", and asked.
 
 ## Output
-One sheet a period, a one-page summary of mix and prices by period, and
+One sheet a period, a one-page summary of mix and costs by period, and
 a note to the Managing Director on rounding and unverified lines.
 
 ## Failure modes
-One average price for the whole period; the period prices averaged;
+One average cost for the whole package; period figures averaged;
 4K priced from a call; a discount given at all.
 
 ## Effort

@@ -27,7 +27,7 @@ Re-read today: 2026-12-14 [S15711][S15712][S15714][S15717].
   after a significant edit [S3]. Conversions API accepts website,
   app, offline and CRM events [S24], and messaging events for
   click-to-WhatsApp ads [S11][S12]. Pitfall: default windows include
-  1-day view [S13].
+  1-day view [S13]. Read the ad set; do not assume.
 - **Other channels.** LinkedIn Campaign Manager, TikTok Ads Manager
   and marketplace consoles: pull spend, qualified outcomes and
   creative data weekly; the rules in this pack apply unchanged.

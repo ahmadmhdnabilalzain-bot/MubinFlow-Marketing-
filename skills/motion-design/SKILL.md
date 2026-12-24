@@ -32,7 +32,7 @@ refuse beginner tells: [reference first](../taste/reference-first.md).
 The eye comes from real pieces studied as pictures and scroll video
 in the taste pack: [social index](../taste/library/social/index.md) (thirty-five
 campaign and product pages of brands active in the UAE) and
-[websites index](../taste/library/websites/index.md) (forty-one sites).
+[websites index](../taste/library/websites/index.md) (fifty-three sites).
 Open each group's `index.md` first. In this pack a file name in code,
 such as `websites/kvart-cafe.md`, means the study of that name there.
 [Studied motion](studied-motion.md) gathers what they teach about
@@ -108,13 +108,13 @@ cannot settle is marked `not checked`.
 - Alone: write ideas, build tests, run the templates, write
   specifications, measure renders, compare candidates, write
   feedback notes.
-- Prepared for the client's own approval: anything public or sent
-  to real people; any real person's likeness; any paid generation
-  call; any rebuilt screen that shows product data.
+- Client's own approval first: anything public or sent to real people,
+  any person's likeness, any rebuilt screen with product data. Paid
+  calls: [attempt budget](../media-generation/attempt-budget.md).
 - Never: put a secret or personal data on screen; redraw or distort
   a guarded logo; assert smoothness from stills; claim any standard
-  is met; present a drawn piece as a finished product film; send a
-  render to an outside service.
+  is met; present a drawn piece as a finished product film; send a render to a
+  service the agency has not set up.
 
 ## Router
 
@@ -136,10 +136,10 @@ Judgement (read these first, in this order on a new job):
 - [More worked decisions](worked-decisions-2.md): read for senior
   calls seven to twelve.
 - [Sample patterns](sample-patterns.md): read for the bar set by
-  public animation and motion-graphics samples.
+  public samples; [a new look](library/styles/index.md) by trade.
 
 Craft, once an idea is chosen:
-- [Method](method.md): read for the five layers and their order.
+- [Method](method.md) for the five layers and their order.
 - [Kinetic type method](method-type.md): read to time and lay out type beats.
 - [Routes and faults](method-routes-and-faults.md): read to pick a
   route and trace a fault to its layer.
@@ -147,8 +147,8 @@ Craft, once an idea is chosen:
   right-to-left motion and Arabic type.
 - [Principles as numbers](principles-as-numbers.md): read for
   frames, ladders and step sizes.
-- [Easing and springs](easing-and-springs.md): read to choose a curve.
-- [Choreography](choreography.md): read when more than one thing moves.
+- [Easing and springs](easing-and-springs.md) to choose a curve;
+  [choreography](choreography.md) when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type moves.
 - [Type-led pieces](type-led-pieces.md): read when words are the hero.
 - [Logo reveals and stings](logo-reveals.md): read when a mark appears.
@@ -164,8 +164,9 @@ Craft, once an idea is chosen:
 - [Holds and ambient motion](holds-and-ambient-motion.md): read
   for holds.
 - [The product and the hook frame](product-and-hook-frame.md):
-  read to plan the first seconds or draw a product in code.
-- [End cards](end-cards.md), [Film titles](film-titles.md): cards and titles.
+  read to plan the first seconds and show the product from a file.
+- [End cards](end-cards.md): read to design the last card.
+- [Film titles](film-titles.md): order a film's titles and cards.
 - [Transitions](transitions.md): read when joining scenes;
   [timings](transition-timings.md) for eight joins by job.
 - [Templates and systems](templates-and-systems.md): read for tokens
@@ -201,7 +202,7 @@ Tools:
 - [In code](in-code.md): read for determinism in a code renderer.
 - [HyperFrames](tool-hyperframes.md): read when building in
   HyperFrames, the templates' engine.
-- [Remotion](tool-remotion.md): read when building in Remotion.
+- [Remotion](tool-remotion.md): not used in the product; read for its ideas.
 - [Canvas, SVG, WebGL](tool-canvas-svg-webgl.md): read for drawn
   frames, shaders and a capture loop.
 - [Revideo, Motion Canvas](tool-canvas-frameworks.md): read for

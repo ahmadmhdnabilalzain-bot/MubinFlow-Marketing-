@@ -3,7 +3,8 @@
 Verified: 2026-12-14
 
 Both clients are invented. Times are Gulf Standard Time (UTC plus 4).
-Prices use the owner's fixed price (4ml); the ladder is [S5].
+The client pays the owner's package price (4uk); the figures below
+are the agency's cost on the ladder [S5].
 
 ## Example 1: Sidra Roastery, Dubai (café)
 
@@ -17,9 +18,9 @@ links, each `scopes=posting`, `welcome=true`, `handoff=true` for
 Instagram and TikTok. Threads connects through the Instagram login.
 Facebook's picker shows the Page; the owner is an Admin [S2][S23].
 Google Business has no scope trim; a location picker follows
-[S2][S31]. Analytics were not asked for: the owner said no to the
-monthly report, so no own-hours method; the grid stays on starting
-hours [S2].
+[S2][S31]. The café refused read access to its numbers, so there is
+no own-hours method; the grid stays on starting hours and the period
+report is posted against planned only [S2].
 
 **Captions.** The reel caption is 640 characters in English, 590 in
 Arabic. Threads is over its 500 limit, so each Threads entry carries
@@ -49,19 +50,16 @@ Response `201`, `scheduledFor` read back as `15:30:00Z` and `16:00:00Z`
 [S8][S10]. A dry run on the TikTok entry returned `canPublish: true`
 [S26].
 
-**Cost.** Five new accounts at positions 6 to 10: $30, AED 110, price
-AED 551. The checker flags `cost` as an error (over 500). The costing
-analyst reports the ladder position; the managing director settles it
-(cut Threads, a second account for the same audience, or accept).
-Dropping Threads leaves four accounts at positions 6 to 9: $24, AED
-88, price AED 441 [S5][judgment].
+**Cost.** Five new accounts at positions 6 to 10: $30, AED 110 [S5].
+The checker prints no cost flag: it is far under half the smaller
+package price (AED 2,500). The package price does not change.
 
 **Trap caught.** The first plan had the queue left on UTC; the
 checker's `timezone` flag showed it before any post was made [S8].
 
 ## Example 2: Al Noor Dental Clinic, Sharjah (clinic)
 
-Brief: scheduling for February 2027, three posts a week on Instagram,
+Brief: scheduling for February 2027, 16 pieces a month on Instagram,
 Facebook and Google Business. Health content is educational only; the
 compliance pack's rules on claims and patient images apply, and the
 clinic's own regulator-facing approvals are the client's to confirm
@@ -72,7 +70,8 @@ reception wants replies to comments and messages: that is the ads
 management service (4uo), a separate order with its own form. The
 content service never asks for `comments` or `messaging`. Health
 questions, prices and complaints go to the clinic and the account
-manager, unanswered. Google reviews are not part of this service [S2].
+manager, unanswered. Google reviews are not part of this service
+[judgment].
 
 **Links.** The clinic's booking link cannot go in an Instagram
 caption as a link, and a posting-only account cannot post a first
@@ -96,9 +95,7 @@ has one a week at the same slot; each has one image and a
 ```
 
 **Cost.** Three accounts with a workspace of 12 before: positions 13 to
-15 at $3, so $9, AED 33, price AED 165 [S5]. The checker prints no
-cost flag (below the AED 300 expectation); the note says the owner's
-range assumes five platforms [judgment].
+15 at $3, so $9, AED 33 [S5]. The checker prints no cost flag.
 
 **Trap caught.** A "before and after" smile photo was in the files;
 the pre-publish check returns it to the client with the reason (the
@@ -127,10 +124,10 @@ hours 7 am to 11 pm daily, and the address.
   the client's WhatsApp link, once, and no more.
 - Not done: no private reply unless the client named it; no hide or
   delete without the owner's say; no reply to a complaint, which goes
-  to the owner's queue the same day.
-- Why not a queue of replies for the agency to approve each day: the
-  owner asked for answers inside the hour; a rule on two confirmed
-  details is safer than free text.
+  to the client and the account manager the same day.
+- Why not a queue of replies to approve each day: the service answers
+  within 15 minutes, any hour, from the confirmed reply sheet; a rule
+  on two confirmed details is safer than free text.
 - Check at month end: replies sent, each against the confirmed text;
   zero outside it.
 

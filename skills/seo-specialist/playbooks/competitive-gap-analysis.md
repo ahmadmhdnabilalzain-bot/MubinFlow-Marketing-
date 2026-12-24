@@ -62,7 +62,7 @@ every keyword a rival ranks for.
 ## Step 4: technical and experience teardown
 
 Use only public data. For each rival and the client compare:
-- Rendering mode and indexability (view source, `curl`; see the
+- Rendering mode and indexability (`web_fetch`; see the
   [JavaScript playbook](javascript-rendering-diagnostics.md)).
 - Field Core Web Vitals by origin from the CrUX API or PageSpeed
   Insights (28-day data, mobile and desktop). [S45][S79]
@@ -90,7 +90,7 @@ what each shows, not what it claims, from public pages only, with no
 contact. Verified: 2026-12-17.
 
 1. Read each rival's services, method, results and price pages with
-   `node tools/web.mjs map|read|crawl`; file notes with the date. A
+   `web_read` (map, read, crawl); file notes with the date. A
    page that returns 404 is "not public", not a guess.
 2. Build a capability matrix: one row per capability any rival shows,
    which rivals hold it, and where we hold it (pack file, code). A row
@@ -125,17 +125,18 @@ ranked list with the reason for each, handed to the `keyword-map` and
 - Rival tool data is a model: traffic and keyword estimates are
   directional. State the tool and date; never quote a rival's traffic
   as fact.
-- Never name a rival's weakness in a public client document without
-  checking the comparative-advertising rules in compliance
-  (`comparative-and-endorsements.md`).
+- Client copy never names a rival: name the category of alternative.
+  Rival names stay in the internal gap sheet; a client who asks for a
+  named comparison is an owner question
+  (`comparative-and-endorsements.md` in compliance).
 
 ## Tools and how this agent gets the result
 
-- Semrush, Ahrefs, Sistrix, Similarweb: the client's or the agency's
-  licence; a person exports; the agent reads the files. The agent does
-  not hold a licence. [tools](../tools.md)
+- Semrush, Ahrefs, Sistrix, Similarweb: the client's licence, or one the
+  owner approves; the client's team exports; the agent reads the files. The
+  agent does not hold a licence. [tools](../tools.md)
 - Screaming Frog or Sitebulb on a rival: not run by the agent; for a
-  teardown a person runs the crawler within the tool's terms and rate
+  teardown the web-developer runs the crawler within the tool's terms and rate
   limits, from the agent's spec; the agent reads the export.
 - `web_search` and `web_fetch`: public results pages, sitemaps and
   public pages.

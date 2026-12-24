@@ -21,7 +21,8 @@ Read this file to find the right method. Older files stay in
 - [Meme anatomy](meme-anatomy.md): template, slot, remix, decay.
 - [Formats, paid boost and search capture](trend-formats-and-paid.md):
   what to make and when to spend.
-- [Creator partnership](creator-trend-partnership.md): playbook.
+- [Creator partnership](creator-trend-partnership.md): playbook
+  (advice only, not a service we sell until talent signs up).
 - [Trend effect and category map](trend-effect-and-category-map.md):
   what counts as proof; the rivals' map.
 - [From trend to insight](trend-to-insight.md): playbook.
@@ -42,6 +43,7 @@ Read this file to find the right method. Older files stay in
 
 ## Script
 
-`node skills/trend-analyst/scripts/check-trend-signal.mjs series.json`
-prints a verdict (rising, watch, noise, tiny-base, insufficient) with
+The check runs on your text (`scripts/check-trend-signal.mjs`): it
+gives a verdict (sign, early-sign, watch, noise, tiny-base,
+insufficient) with
 z, ratio, EWMA, limit and CUSUM.

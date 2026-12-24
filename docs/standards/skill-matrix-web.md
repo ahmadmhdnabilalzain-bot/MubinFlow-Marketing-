@@ -93,12 +93,12 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W03. 8-point spacing
 
-- Mastery: all space is a multiple of 8 (4 for fine detail), so the rhythm is
+- Mastery: all space is on a 4 px base and a 4 and 8 scale, so the rhythm is
   visible and tokens are few.
 - Proof task: build a page and list every margin, padding and gap.
 - Measured by: site-judge computed-style read; a test over the tokens.
-- Pass line: 100 percent of spacing values are multiples of 4 and 95 percent are
-  multiples of 8.
+- Pass line: 100 percent of spacing values are on the 4 and 8 scale (multiples
+  of 4).
 - State: not built
 - Taught in: frameworks/design-system-and-tokens.md,
   frameworks/responsive-layout.md
@@ -161,8 +161,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   pinned section, on phone and desktop.
 - Measured by: packages/scroll-kit probe and budget; site-judge frame rate
   during scroll; reduced-motion form checked by test.
-- Pass line: at least 50 frames a second on the scroll recording at desktop, 30
-  on the phone preset; transfer under the kit budget.
+- Pass line: at least 30 new frames a second (at most 60) on the scroll
+  recording at desktop and on the phone preset; transfer under the kit budget.
 - State: partly built
 - Taught in: frameworks/award-techniques.md (motion),
   frameworks/motion-design.md, frameworks/open-motion-stack.md,
@@ -188,8 +188,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   under the byte budget, on phone and desktop.
 - Measured by: packages/scene-kit model checks; site-judge for first paint,
   frame rate and WebGL memory.
-- Pass line: model under 1.5 MB, poster painted first, 45 frames a second on
-  desktop, 30 on the phone preset, no console errors.
+- Pass line: model within the budget the concept writes (1.5 MB is a starting
+  point), poster painted first, at least 30 frames a second on desktop and the
+  phone preset, no console errors.
 - State: partly built
 - Taught in: frameworks/3d-asset-rules.md,
   frameworks/scene-craft-techniques.md, frameworks/award-techniques.md (3D
@@ -212,7 +213,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   (full, phone, reduced motion, no WebGL).
 - Measured by: a browser test of each form; site-judge frame rate.
 - Pass line: all four forms render without error for all three shaders; full
-  form holds 50 frames a second on desktop.
+  form holds at least 30 new frames a second (at most 60) on desktop.
 - State: partly built
 - Taught in: frameworks/scene-craft-techniques.md,
   frameworks/award-techniques.md (open tools for effects),
@@ -224,7 +225,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Gap: Eight shader modules (flow field, fluid gradient, iridescent, film,
   distortion, ripple, reveal masks, post) with a fallback module, browser-tested
   for desktop, phone tier, reduced motion, no WebGL and right to left (pass).
-  The 50 fps line is not readable on software GL.
+  The frame rate line is not readable on software GL.
 
 ### W09. WebGPU with fallback
 
@@ -277,8 +278,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Proof task: take a built site, change one block, and have the check name the
   changed block and nothing else.
 - Measured by: site-judge screenshots and diff; packages/site-look.
-- Pass line: all pages captured at 390, 768 and 1440 px, English and Arabic; an
-  unchanged page differs by under 0.1 percent of pixels.
+- Pass line: all pages captured at 320, 390, 768, 1024, 1440 and 1920 px and
+  on a phone held sideways, in the client's languages; an unchanged page
+  differs by under 0.1 percent of pixels.
 - State: partly built
 - Taught in: playbooks/eight-widths.md, playbooks/pre-launch-qa.md,
   playbooks/automated-ux-checks.md
@@ -369,11 +371,10 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   with its own scale, numerals chosen, no broken joins.
 - Proof task: the same site in English and Arabic from one source, with logical
   properties and bidi-safe numbers and links.
-- Measured by: site-judge in both languages; a reader-panel pass; a test for
+- Measured by: site-judge in both languages; the Arabic gate (4me); a test for
   physical left and right in CSS.
 - Pass line: zero physical left or right in layout CSS; no clipped or
-  overlapping text in Arabic at three widths; the three-Arabic gate (4me)
-  passes.
+  overlapping text in Arabic at three widths; the Arabic gate (4me) passes.
 - State: partly built
 - Taught in: playbooks/bilingual-rtl-pages.md,
   frameworks/scene-fallbacks-and-rtl.md, frameworks/studied-sites.md (Gulf and
@@ -394,7 +395,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Proof task: take the site through the phone preset and the throttled phone
   profile with touch, checking every control and effect.
 - Measured by: site-judge phone run; a tap-target test.
-- Pass line: every target at least 44 px; no horizontal scroll at 360 px; LCP
+- Pass line: every target at least 44 px; no horizontal scroll at 320 px; LCP
   under 2.5 s on the phone preset on slow 4G.
 - State: partly built
 - Taught in: frameworks/responsive-layout.md, frameworks/award-techniques.md
@@ -404,7 +405,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   packages/site-judge/src/run.ts
 - Gap: site-judge records sideways scroll (none on all proof runs) and a
   throttled phone run. No target-size scan except the clinic's primary action;
-  no 360 px width.
+  no 320 px width.
 
 ### W18. Design files and prototype (Figma's part)
 
@@ -425,9 +426,11 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W19. Hosting
 
-- Mastery: staging, the live site, the domain, certificates, rollback and a
-  backup, run without a developer.
-- Proof task: stage a site, go live on a test domain, break it, roll it back.
+- Mastery: guides the client to stage, go live, set the domain and
+  certificates, roll back and back up on their own host, without a
+  developer. We never host or sell a domain (4rz).
+- Proof task: write the zip and set-up guides for staging, go-live and
+  rollback, and follow them on a test host: break the site, roll it back.
 - Measured by: packages/site-deploy tests; a live check of the URL.
 - Pass line: staging, go-live and rollback each finish in under 10 minutes in
   the test, with the previous version served after rollback.
@@ -552,13 +555,14 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W26. Domains, DNS and migration
 
-- Mastery: a launch that moves the domain, mail and redirects without a break,
-  with the old zone kept.
-- Proof task: move a test domain to staging then live, leave mail records alone,
-  then restore the zone.
+- Mastery: a launch guide that moves the domain and redirects without
+  breaking mail, with the old zone kept; the client makes every DNS change
+  (4rz).
+- Proof task: write each record as type, host and value to move a test domain
+  to staging then live, leave mail records alone, then restore the zone.
 - Measured by: packages/site-deploy dns, registrar and golive tests.
-- Pass line: all web records change only on the owner's release; mail records
-  need their own release; the zone restores exactly (1 of 1 trials).
+- Pass line: only web records change, and the client makes the change; no mail
+  record changes; the zone restores exactly (1 of 1 trials).
 - State: partly built
 - Taught in: playbooks/domains-dns-hosting.md,
   playbooks/host-and-domain-setup.md, frameworks/structured-data-redirects.md
@@ -663,8 +667,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Taught in: playbooks/eight-widths.md, playbooks/automated-ux-checks.md (a
   real phone is not available to the agent)
 - Backed by: packages/site-judge/src/browser.ts
-- Gap: only Chromium is installed here (/opt/pw-browsers). iPhone Safari is
-  common in the UAE, so this stops a real client. Size M.
+- Gap: `tools/device-run.mjs` opens pages in WebKit and mobile Chromium in
+  the check run and reads sideways scroll only: no Firefox, no console
+  errors, no real phone. iPhone Safari is common in the UAE. Size M.
 
 ### W33. Information architecture and wireframes
 

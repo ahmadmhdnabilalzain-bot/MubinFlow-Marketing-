@@ -32,10 +32,10 @@ where one exists, consent on file for any real face or voice, the
    front-facing and well lit: profiles go uncanny under lip sync [judgment].
    Done when the shape is written.
 3. Fix the words first. The script is final before any film: a changed word
-   is a new asset. Cut each line to what one breath carries; Arabic
-   runs about 2.5 to 3 words a second in speech, so 20 words fill about 7 to
-   8 seconds [judgment]. Done when each line fits its clip with a half
-   second of silence at each end.
+   is a new asset. Cut each line to what one breath carries; plan
+   Arabic at about 2 words a second, so 15 words fill about 7 to 8
+   seconds, then time the real take [judgment]. Done when each line
+   fits its clip with a half second of silence at each end.
 4. Choose the route.
    - Route A, voice first: make the speech as its own `voice` asset
      and accept it by its transcript (a transcript-diff against the
@@ -48,7 +48,7 @@ where one exists, consent on file for any real face or voice, the
      still as an image reference and the voice as an audio reference, when
      the picture must follow the sound's pace rather than match each word.
      A first frame and an audio reference may not share one request on
-     Muse Video 2.0, which has no start frame [S31]. Accept by transcript
+     Muse Video 2.0, which has no start frame field [S31]. Accept by transcript
      and by lip check; do not promise word-exact lips.
    - Route B, in the same pass: write the dialogue inside the film prompt in
      braces, with the language and the manner reinforced before it [judgment].

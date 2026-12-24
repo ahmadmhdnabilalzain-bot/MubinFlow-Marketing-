@@ -30,6 +30,7 @@ import { inStep, orderIdOf } from './generation-lift.mjs';
 import { onCardPath } from './card-path.mjs';
 import { fillCardPictures } from './card-concept-pictures.mjs';
 import { forgetPaid } from './website-paid.mjs';
+import { writePlan } from './rich-media-record.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -137,6 +138,17 @@ export async function runBound(step, ctx) {
   if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
+  // 5bb: the built folder's plan comes from the order's records, or the
+  // step is refused
+  const dir = step === 'website-build' && made.records?.find((r) =>
+    r.buildDir)?.buildDir;
+  if (dir) {
+    const bad = writePlan(order, path.resolve(path.dirname(file), dir));
+    if (bad.length) {
+      forgetPaid(file, step);
+      return fail('failed', bad.join('; '));
+    }
+  }
   const r = await fileMade(step, made, ctx);
   if (r.ok) passThrough(file, step);
   return r;

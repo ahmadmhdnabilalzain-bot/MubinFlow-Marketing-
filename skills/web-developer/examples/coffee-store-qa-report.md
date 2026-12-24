@@ -17,27 +17,27 @@
   collection).
 - URLs tested: /collections/gift-boxes, 3 product pages, cart,
   checkout, and the Arabic versions.
-- Not tested: live card payment; one refunded order is planned after a
-  person releases the theme.
+- Not tested: live card payment; the client places and refunds one
+  order after releasing the theme.
 
 ## Result
-- Pass with accepted defects.
+- Pass: every defect fixed.
 - Defects: 0 blocker, 1 major, 3 minor.
 
 ## Devices and browsers
 | Device | Browser | Width (px) | Result | Evidence |
 |--------|---------|------------|--------|----------|
-| iPhone 15 | Safari | 375 | pass | shots/iphone-375.png |
-| Android mid-range | Chrome | 360 | pass | shots/android-360.png |
-| iPad | Safari | 768 | pass | shots/ipad-768.png |
-| Desktop | Chrome | 1280 | pass | shots/desk-chrome.png |
-| Desktop | Safari | 1280 | pass | shots/desk-safari.png |
+| iPhone profile, emulated | WebKit | 390 | pass | shots/iphone-390.png |
+| Android profile, emulated | Chrome | 320 | pass | shots/android-320.png |
+| iPad profile, emulated | WebKit | 768 | pass | shots/ipad-768.png |
+| Desktop | Chrome | 1440 | pass | shots/desk-chrome.png |
+| Desktop, emulated | WebKit | 1920 | pass | shots/desk-webkit.png |
 
 ## Links and buttons
 - Crawl summary: 214 links checked, 0 broken.
-- Manual checks: the footer tel link opens the dialler on iPhone and
-  Android: pass; the WhatsApp link opens with the pre-filled text on
-  both: pass.
+- Link targets: the footer tel link and the WhatsApp link with its
+  pre-filled text are correct: pass. Opening them on a real phone:
+  UNVERIFIED (none is held).
 
 ## Forms
 | Case | Result | Record seen | Seconds |
@@ -72,12 +72,12 @@
 
 ## Speed
 - Method: throttled mobile profile, 2026-12-05.
-- LCP 2900 ms; LCP target 2500 ms.
+- LCP 2300 ms after the hero fix (2900 ms before); target 2500 ms.
 - CLS 0.04; 61 requests.
 - Interaction: total blocking time 140 ms.
-- Weight 1433 KB against a budget of 1500 KB.
-- Main cause and proposed fix: a 310 KB JPEG hero; convert to AVIF at
-  about 70 KB.
+- Weight 1193 KB against a budget of 1500 KB.
+- Main cause and fix: a 310 KB JPEG hero, converted to AVIF at 70 KB
+  and retested.
 - Field status: Not known: read the three vitals after a week of
   traffic.
 
@@ -130,7 +130,7 @@
 ## Defects
 | Id | Severity | Where | Evidence | Owner | Status |
 |----|----------|-------|----------|-------|--------|
-| D1 | major | hero | LCP 2900 ms | `web-developer` | accepted |
+| D1 | major | hero | LCP 2900 ms | `web-developer` | fixed |
 | D2 | minor | Ads tag | helper log | `web-developer` | fixed |
 | D3 | minor | alt text | scan | `web-developer` | fixed |
 | D4 | minor | sticky bar | keyboard | `web-developer` | fixed |
@@ -143,8 +143,7 @@
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| D1 hero to AVIF at 70 KB, accepted | `web-developer` | 2026-12-07 |
-| Real card test, one refunded order | `web-developer` | 2026-12-06 |
+| Real card test, one order placed and refunded | `client` | 2026-12-07 |
 
 ## Hand-off
 | To | What they do next | By |

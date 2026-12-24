@@ -23,8 +23,8 @@ design or assets.
   [Motion choreography](layout-motion.md), [Micro](cap-micro.md),
   [Type signatures](layout-type-signature.md),
   [Video-led pages](../../frameworks/video-led-pages.md).
-- To match it, our agent needs: a consistent illustration set (order a
-  commissioned set, or generate and select one style); transparent PNG
+- To match it, our agent needs: a consistent illustration set (generate
+  one set and select one style, or use the client's own); transparent PNG
   or SVG cut-outs; CSS drift and entrance keyframes with
   reduced-motion off-switch; muted looping screen recordings with
   posters; phone and right-to-left checks.
@@ -51,7 +51,7 @@ design or assets.
   [Video-led pages](../../frameworks/video-led-pages.md).
 - To match it, our agent needs: one strong object metaphor and a
   matching illustrated or photographed object set; hand-drawn doodle
-  loops (commission an illustrator); graded stills via the imagery
+  loops (generated, or the client's own); graded stills via the imagery
   recipe; a serif plus handwriting font pair with licences; poster
   fallbacks for every loop; reduced-motion and phone checks.
 - Grade: agency-scale; the weight is bespoke art direction and
@@ -76,8 +76,8 @@ design or assets.
   [3D poster fallback](3d-poster-fallback.md),
   [Video-led pages](../../frameworks/video-led-pages.md),
   [Micro](cap-micro.md), [Motion choreography](layout-motion.md).
-- To match it, our agent needs: a Blender-style hero diorama rendered
-  to a short seamless loop via the GPU studio route; character art set;
+- To match it, our agent needs: a hero diorama as a short seamless
+  loop (generated film, or renders of supplied models); character art;
   lazy-loaded muted recordings with posters; CSS idle loops;
   a small interactive demo built in plain JS; weight and phone checks.
 - Grade: weekend, for the page with a rendered-loop hero (the article
@@ -101,7 +101,7 @@ design or assets.
   [DOM-to-GL](cap-domgl.md), [Physics](cap-physics.md),
   [Micro](cap-micro.md), [Imagery](cap-imagery.md).
 - To match it, our agent needs: a set of 20 to 30 consistent
-  vector animal portraits (commission or generate then trace to SVG);
+  vector animal portraits (generate, then trace to SVG);
   a crowd layout that thins on phones; hover and tap response with a
   touch fallback; a calm foreground card; frame-rate and weight checks.
 - Grade: weekend, if the portrait set can be generated and cleaned as
@@ -152,7 +152,8 @@ design or assets.
   inline frame and a full frame; a type-led intro sequence; a sound
   toggle that is off by default; reduced-motion version; phone check.
 - Grade: weekend, because the intro is type, a still and a transition
-  that our recipes hold; the photographs must be supplied or shot.
+  that our recipes hold; the photographs must come from the client or
+  be generated.
 - Source: [S41106]
 
 ### Agent Card (https://www.agentcard.sh)
@@ -175,8 +176,8 @@ design or assets.
   [poster fallback](3d-poster-fallback.md).
 - To match it, our agent needs: for the gaze effect, one portrait plus
   an eye-region cut-out or a few pre-rendered gaze frames, switched by
-  pointer angle; for the object field, a set of rendered 3D objects
-  (ordered via the GPU studio route) drawn on a canvas; a still
+  pointer angle; for the object field, a set of generated pictures of
+  objects, or renders of supplied models, drawn on a canvas; a still
   fallback; touch and reduced-motion handling.
 - Grade: agency-scale, because the current hero depends on an authored
   3D object set; the older gaze portrait alone would be weekend.

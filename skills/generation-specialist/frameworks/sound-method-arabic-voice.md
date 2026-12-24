@@ -46,8 +46,8 @@ our own test, never a promise.
    by the `audio-check` package and the Arabic gate; see
    `../../sound-designer/playbooks/dub-an-arabic-film.md` and
    `../../elevenlabs/dubbing.md`.
-4. A spokesperson whose lips must match: make the voice first and keep the
-   mouth out of frame or closed on the cut ([speech to
+4. A spokesperson whose lips must match: make the voice first; Muse Video 2
+   or Happy Wan speaks it in the shot, or the mouth is out of frame ([speech to
    camera](../playbooks/speech-to-camera.md)). Lip-sync to Arabic phonemes
    is not stated by any page [not found]; read the delivery clip's mouth
    on the long vowels, the emphatic consonants and the pharyngeal sounds
@@ -97,7 +97,7 @@ A voice that sounds right on English demo text proves nothing.
 6. Remake one change at a time (script, then voice, then model).
 
 Done when the proof has a transcript with zero wrong numbers and names,
-an accent rating for the market, and the reviewer's name on it; the full
+the accent written "not verified", and the reviewer's name on it; the full
 run starts only then.
 
 ## Gulf and national settings in sound
@@ -143,10 +143,10 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
   is called direct [judgment].
 - Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
   the speaker and can carry the source accent into the new language, so
-  an English accent can ride into the Arabic. Lower it, then listen.
+  an English accent can ride into the Arabic. Lower it and check again.
 - Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
-  (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until a native
-  listener passes it.
+  (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until the
+  Arabic gate (4me) passes it.
 
 ## When the standard method is wrong
 
@@ -174,7 +174,7 @@ Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
 separate voice, formal Arabic;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
-s checked by transcript and accent rating; the Arabic editor attests the
+s checked by transcript, accent noted unverified; the Arabic editor attests the
 line; the film goes to the client for release (LEDGER 4a) only after the
 automated readers have listened.
 

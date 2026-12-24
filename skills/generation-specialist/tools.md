@@ -8,7 +8,8 @@ file records what sits behind them so a plan fits it.
 
 ## fal: the picture route
 
-Pictures are made by Nano Banana 3 through fal (`LEDGER.md` 4ud, 4pc, 4qi).
+Pictures are made through fal by Nano Banana 3, Flux 3.1 or Muse Image 2,
+chosen by the kind of picture (`LEDGER.md` 4zm, 4qi).
 The code sends every request through the usage gateway, which checks it,
 prices it and caps it; no key is ever in a plan or a note [S31].
 
@@ -28,8 +29,8 @@ prices it and caps it; no key is ever in a plan or a note [S31].
 
 ## The film route
 
-Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa), held for now
-(4so). The same gateway, the same estimate rule, the same attempt cap
+Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa).
+The same gateway, the same estimate rule, the same attempt cap
 [S31]. Neither draws legible text or Arabic.
 
 ## The host's analysis
@@ -57,8 +58,9 @@ Designer's pack. For speech to camera the voice is made first (Route A).
 
 Pick the tool by the asset and the job:
 
-- A picture: Nano Banana 3 through fal; a film: Muse Video 2.0 or Happy
-  Wan; the model comes from [choose the model](playbooks/choose-the-model.md).
+- A picture: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; a film: Muse
+  Video 2.0 or Happy Wan; the model comes from [choose the
+  model](playbooks/choose-the-model.md).
 - A voice, a sound effect or a music bed: ElevenLabs, tested on the exact
   line first.
 - A check of a result (frames, boundaries, transcript, loudness): the

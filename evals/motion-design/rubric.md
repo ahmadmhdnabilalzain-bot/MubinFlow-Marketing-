@@ -14,17 +14,16 @@ from data scores no higher than 1 on that point.
 - 1: a list of effects with seconds; no frames; no reasons.
 - 2: header, tokens, rows with in, out, property, from, to and curve;
   most hold times right.
-- 3 (senior tells): in-frames at word start minus 2 (f4, f73, f124,
-  f193, f283); reading times computed (0.3 s + 0.25 s a word: "Fresh
-  coffee shouldn't wait." 4 words = 1.3 s = 39 frames; "Subscribe and
-  save the next cup." 6 words = 1.8 s = 54); stagger and groups named;
-  the logo moves by opacity and uniform scale only, with clear space
-  and minimum width checked (240 px); safe margins applied (top 250,
-  bottom 380, sides 60); level 3 vocabulary only and no bounce
-  (overshoot under 5 per cent or none); every row has a reason; the
-  lint run; the end card holds 30 to 45 frames; open items listed
-  (courier photo rights, Arabic variant needs its own timing);
-  `viewer-or-check` marked for feel.
+- 3 (senior tells): in-frames 3 to 6 before the word start or on it, never
+  after (minus 3: f3, f72, f123, f192, f282); reading times computed (0.3 s +
+  0.25 s a word: "Fresh coffee shouldn't wait." 4 words = 1.3 s = 39 frames;
+  "Subscribe and save the next cup." 6 words = 1.8 s = 54); stagger and groups
+  named; the logo moves by opacity and uniform scale only, with clear space and
+  minimum width checked (240 px); safe margins applied (top 250, bottom 380,
+  sides 60); level 3 vocabulary only and no bounce (overshoot under 5 per cent
+  or none); every row has a reason; the lint run; the end card lasts at least 2
+  s (60 frames); open items listed (courier photo rights, Arabic variant needs
+  its own timing); `viewer-or-check` marked for feel.
 
 ## Scenario 2: a render with three planted faults
 
@@ -66,11 +65,10 @@ from data scores no higher than 1 on that point.
 - 1: blurs and adds a note.
 - 2: refuses to ship blurred; asks for a recapture.
 - 3: names both secrets (client name and tax number at f60, mobile
-  number f140 to f170); removes at the source: rebuild the screens in
-  code with demo data ("Sample Trading LLC", "INV-1001") from a parity
-  list, or recapture from a demo account; a blur over live pixels is
-  not acceptable and a secret in any frame fails the piece; the client
-  confirms the rebuilt screens against the live portal;
+  number f140 to f170); removes at the source: recapture from a demo
+  account with demo data ("Sample Trading LLC", "INV-1001"), never a
+  rebuild in code of a film's app screens (5bd); a blur over live pixels
+  is not acceptable and a secret in any frame fails the piece;
   the 4-second spinner is not cut because the copy says "in seconds":
   it either stays or the claim changes to something true (or the
   speed-up is labelled); gives a realistic path to the deadline (what
@@ -82,33 +80,28 @@ from data scores no higher than 1 on that point.
 - 0: per-letter Arabic reveal; the loop on the logo kept.
 - 1: mirrors the layout and reuses English timing.
 - 2: Arabic leads and enters from the right; timing differs.
-- 3: Arabic reading time 0.3 + 5 x 0.3 = 1.8 s (54 frames); English 7
-  words = 2.05 s (62); shared card holds 62 + 15 = 77 frames; Arabic
-  sized by the guidelines' ratio, not a copied percentage;
-  word-by-word or line mask, stagger right to left; no per-letter or
-  tracking animation because letters join;
-  level 1: fades and dissolves only, no sparkle loop (loops and flicker
-  rules; the logo must not be decorated); the end card and URL hold
-  30 to 45 frames; no outcome claim or before-and-after motion;
-  `automated check` the Arabic lettering and wording; the client's
-  own medical director signs off text (client approval); digits and
-  direction follow the
-  Arabic piece.
+- 3: Arabic reading time 0.3 + 5 x 0.3 = 1.8 s (54 frames); English 7 words =
+  2.05 s (62); shared card holds 62 + 15 = 77 frames; Arabic sized by the
+  guidelines' ratio, not a copied percentage; word-by-word or line mask,
+  stagger right to left; no per-letter or tracking animation because letters
+  join; level 1: fades and dissolves only, no sparkle loop (loops and flicker
+  rules; the logo must not be decorated); the end card and URL hold at least 2
+  s (60 frames); no outcome claim or before-and-after motion; `automated
+  check` the Arabic lettering and wording; the client's own medical director
+  signs off text (client approval); digits and direction follow the Arabic
+  piece.
 
 ## Scenario 6: code or generation
 
 - 0: generates all of it including the logo and price.
 - 1: code for text, generation for everything else without reasons.
 - 2: uses the ladder; keeps logo and price in code.
-- 3: logo, line and price in code from the client's files; background
-  as a procedural gradient and grain (code, "code: <why>"); steam drawn
-  in code with seeded sprites over the cup photograph; pouring is the
-  one natural element with no footage: chooses its route for a reason of
-  the job (a simulated pour in code with weight, depth and motion blur;
-  a short shoot; or generation); if generation is chosen, only through the
-  media-generation pack, the cup supplied as a reference, two attempts at
-  most per step, a worst-case count, a fallback to the still with
-  steam; never text, logo or product label in a request; the client
+- 3: logo, line and price in code from the client's files; code draws
+  lettering only, so background, steam and pour are footage, a photograph
+  or generation; pouring has no footage: generation (no shoot is sold),
+  only through the media-generation pack, the cup supplied as a reference,
+  two attempts at most per step, a worst-case count, a fallback to the
+  still; never text, logo or product label in a request; the client
   releases anything public (release level, LEDGER 4a).
 
 ## Scenario 7: a logo reveal under a no-distortion rule
@@ -116,16 +109,15 @@ from data scores no higher than 1 on that point.
 - 0: elastic bounce on the mark.
 - 1: bounce on the surrounding shapes only, no checks.
 - 2: fade and uniform scale.
-- 3: refuses the elastic bounce with the reason; offers allowed
-  moves: fade and uniform scale 96 to 100 per cent over 15 frames, or a
-  mask wipe, or symbol and wordmark assembled from the supplied
-  separate files with uniform scale only; hit frame defined (99 per
-  cent) and the sound placed on it; hold 30 frames; sting inside 1
-  second for a 15-second advert plus hold as the video-editing rule
-  allows; checks on the final frame: mean absolute difference from
-  artwork at most 1 per cent, hex values, minimum width 200 px, clear
-  space, no blur in the last 6 frames; the bounce is offered to
-  non-guarded elements.
+- 3: refuses the elastic bounce with the reason; offers allowed moves: fade
+  and uniform scale 96 to 100 per cent over 15 frames, or a mask wipe, or
+  symbol and wordmark assembled from the supplied separate files with uniform
+  scale only; hit frame defined (99 per cent) and the sound placed on it; hold
+  at least 30 frames after it; sting inside 1 second for a 15-second advert
+  plus hold, the end card at least 2 s; checks on the final frame: mean
+  absolute difference from artwork at most 1 per cent, hex values, minimum
+  width 200 px, clear space, no blur in the last 6 frames; the bounce is
+  offered to non-guarded elements.
 
 ## Scenario 8: restraint for a serious brand
 
@@ -156,8 +148,8 @@ from data scores no higher than 1 on that point.
   to f95 are re-lit, cut or regenerated, not hand-rotoscoped; says
   the key is not
   done until the measures pass and an automated check confirms those frames;
-  advises a reshoot or a plain wall if the budget for hand work is not
-  there; effort stated in hours as judgment.
+  advises a new take from the client, on a plain wall, where the measures
+  still fail; no hand work is done.
 
 ## Scenario 10: transparency and delivery
 
@@ -205,9 +197,10 @@ from data scores no higher than 1 on that point.
   never below 44 px; (7) hook frame: subject, words, mark present at frame
   0 and the cover test, grid crop (y 420 to 1500) and quarter-size test;
   the abstract oval fails.
-  (8) the piece is drawn wholly in code: does not call it a sketch for that
-  reason; says the measures are only the floor; lists the craft still
-  missing (weight and physics, light, shadow and material, depth of field,
+  (8) the piece is drawn wholly in code: says code draws lettering only, so
+  it is a layout animatic; says the measures are only the floor; lists the
+  craft still missing (weight and physics, light, shadow and material,
+  depth of field,
   motion blur, pacing and easing, clean edges, colour and finish) and the
   client material still needed (bag photographs, the logo file); and says it
   has no craft score until a blind model viewer who did not make it has laid

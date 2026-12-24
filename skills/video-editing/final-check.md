@@ -5,8 +5,9 @@ re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>`, `viewer-or-check` or `not applicable:
-<reason>`, with evidence. An item is `not applicable` only when its reason
+`not checked: <missing input>`, `viewer confirmed`, `held for machine
+check`, `automated check` or `not applicable: <reason>` (inputs.md),
+with evidence. An item is `not applicable` only when its reason
 is stated and checked from an input (for example "no audio stream",
 input 6 channel layout); an applicable item with no input is `not
 checked`. See "Which items apply" below.
@@ -75,8 +76,8 @@ never delivered.
    a designed onset, not a fault (music-led-and-synthesised-sound.md).
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
-10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
-    at 25 fps, 42 ms at 24 fps); over that is a fail. [judgment] Lip
+10. **Sync**: input 9 within 1 frame of the project frame rate (42 ms
+    at 24 fps, 33 ms at 30 fps); over that is a fail. [judgment] Lip
     sync by eye is `viewer-or-check`.
 11. **Loudness**: measured on the exported file against the target
     (loudness-standards.md): integrated, true peak, and for adverts
@@ -84,9 +85,9 @@ never delivered.
 12. **Silence**: head under 0.4 s and tail under 1 s unless planned
     (input 5). [judgment]
 13. **Speech over music**: the gap between voice and ducked music
-    stems while speech is present, from input 12, at least 12 dB, or
-    the 8 to 10 dB of a music-led advert recorded as such in the mix
-    sheet (mixing-and-loudness.md). [judgment] Without input 12:
+    stems while speech is present, from input 12, at least 12 dB,
+    music-led adverts too (mixing-and-loudness.md). [judgment] Without
+    input 12:
     `not checked`.
 14. **Mono**: input 8, the dual-mono fold-down M = (L + R) / 2 on
     both channels, against the stereo mix of the same file: stereo
@@ -187,7 +188,7 @@ where the reason holds and an input shows it.
   (skin) are `not applicable: no camera footage` (or no people); item 1
   (jump cuts) is `not applicable: hard cuts by design`, replaced by cue
   frames. Item 3 follows the hold rule. Items 2, 4, 6, 7, 17 to 24 and 26
-  to 33 apply. Replacements that mean something here:
+  to 34 apply. Replacements that mean something here:
   - **Palette values at a pixel**: sample the exported frame (input 7 or
     a pixel read on a lossless frame) at the listed positions and compare
     with the brand hex values; difference per channel within 3 codes on

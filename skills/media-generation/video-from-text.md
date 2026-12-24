@@ -6,7 +6,8 @@ Use text to video only when no picture of the scene exists and none
 should (mood plates, abstract motion, atmosphere, b-roll with no
 product). A product, dish, place or person the client owns starts
 from a picture (video-from-image.md). Fields and defaults:
-model-parameters.md.
+model-parameters.md. Any paid film request, this one too, waits for the
+prepared list of [film-method.md](film-method.md).
 
 ## The anatomy
 
@@ -46,8 +47,8 @@ style, length, exclusions; then reorder to the chosen model's guide.
    say the sound in words (fal page, 2026-12-22); else set the flag
    explicitly; the usual setting is off, with voice and music made
    separately (sound-and-music.md).
-9. Speech inside a clip is not used for client words
-   (never-in-a-request.md).
+9. Words the client needs said exactly use the recorded voice, in
+   the shot or off screen (never-in-a-request.md).
 
 ## Parameters that matter
 
@@ -73,8 +74,8 @@ on top; no people, no product. One piece, one step; worst case two
 paid calls. Size: the vertical master (model-parameters.md, sizes),
 so tier 1080p.
 
-- Model: Happy Wan text to video; duration 4; resolution 1080p;
-  aspect ratio 9:16; audio off (Muse Video 2.0 stops at 720p).
+- Model: chosen from kept results, here Happy Wan text to video;
+  duration 4; resolution 1080p; aspect ratio 9:16; audio off.
 - Request: "Slow fixed shot of a bright empty living room floor with
   pale tiles. Warm morning sunlight enters from a window on the left
   and the patch of light drifts slowly to the right across the
@@ -109,9 +110,10 @@ the reviewer reads
 - No picture of the scene exists and none should: mood plates,
   abstract motion, atmosphere. Anything with the client's product or
   premises goes through video-from-image.md instead.
-- Which model: Muse Video 2.0 for live action, UGC and cinematic work
-  at 720p; Happy Wan when the shot needs 1080p, a start or end frame
-  or more than 30 seconds.
+- Which model: a hard limit decides first (Happy Wan for an end frame
+  or more than 30 seconds; 720p may be resized to 1080p). Otherwise
+  Muse Video 2.0 or Happy Wan per shot from kept results, else one
+  small costed test of the exact movement, never delivered (5av, 5at).
 - A 15-second need: shots on paper, one action each, then separate
   clips (video-from-image.md sets the count).
 - Never borrow an uncallable model's field names; the one-moment habit

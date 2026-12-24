@@ -27,6 +27,9 @@ export type StudioMediaOptions = {
   /** The caller says Blender is installed; only then may a shot ask
    * for it. */
   blenderInstalled?: boolean;
+  /** A folder of supplied models and fonts used in place of the studio's
+   * own; the order's files are read through `files` as well. */
+  shotAssets?: string;
   /** The shot engine; "blender" is honoured only when installed, and
    * "runpod-blender" only when the host gives `runpodBlender`. */
   shotEngine?: "three" | "blender" | "runpod-blender";
@@ -63,6 +66,8 @@ export type RouteRefused = { ok: false; message: string };
 /** The common input of the three routes. */
 export type RouteInput = {
   work: string;
+  /** Whose order files the route may read. */
+  client: string;
   source: string;
   files: { path: string; text: string }[];
   mode: "stills" | "draft" | "final" | "model";

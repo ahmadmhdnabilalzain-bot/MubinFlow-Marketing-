@@ -6,6 +6,8 @@ site names one. Each entry has the licence read from the project's
 own LICENSE file (or, where the file was not found, from the npm
 registry field, and said so), the last activity, what it gives, and a
 verdict. Nothing is vendored: we install from the registry and pin.
+A verdict of use is about the licence: `site_workspace` installs only
+its allowlist, so report any other package as not built.
 
 Verdicts: **use** (commercial use allowed, kept up, fits the stack);
 **study only** (read it for method, do not ship it, or ship only
@@ -22,15 +24,16 @@ Method files: [index](../../w2-index.md).
   licence; free for commercial use, bars no-code animation builders
   that compete with Webflow. [S600][S607] Last activity 2026-12-11.
   Gives: timelines, ScrollTrigger, SplitText, Flip, MorphSVG and more.
-  Verdict: study only under LEDGER 4dx; use on a client site that
-  already runs it. See [GSAP core](gsap-core.md).
+  Verdict: study only (LEDGER 4dx); not used in any build.
+  See [GSAP core](gsap-core.md).
 - **Lenis** (lenis 1.3.30). MIT, LICENSE read. [S609] Last activity
   2026-12-01. Gives: smooth scroll on native scroll, anchors,
-  nested-scroll handling, snap package. Verdict: **use**, for
-  camera-led pages. Run. [S608]
+  nested-scroll handling, snap package. Verdict: **reject** for our
+  builds: native scroll only ([smooth scroll](smooth-scroll.md), LEDGER
+  4sh item 103). Run for study. [S608]
 - **Locomotive Scroll** (5.1.2). MIT, LICENSE read. [S638] Last
   activity 2026-12-02. Gives: Lenis plus parallax helpers; depends on
-  Lenis 1.3.27. [S607] Verdict: study only; Lenis alone is enough.
+  Lenis 1.3.27. [S607] Verdict: study only, like Lenis.
 - **Motion** (motion 15.0.2). MIT, LICENSE read. [S636] Last activity
   2026-12-08. Gives: `animate`, `stagger`, `scroll`, `inView`,
   springs, layout animation in React. Verdict: **use**. Run. [S610]
@@ -128,6 +131,6 @@ See also the [open motion stack](../../frameworks/open-motion-stack.md).
 - Barba, Swup or View Transitions: View Transitions for same-page
   and same-origin changes where supported; Swup or Barba only where a
   multi-page site needs one transition on every browser.
-- Rive, or Lottie: Rive when art reacts to state; dotLottie for a
-  flat loop.
+- Rive, or Lottie: Rive when art reacts to state; the Lottie light
+  build for a flat loop.
 - Trap: adding a package before opening its LICENSE file.

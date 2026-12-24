@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 Savings are ranked by money saved per unit of risk. The owner's
 rules close some doors: the best model for each kind of step, never
-a cheap, fast or draft model (4db), and platform delivery size, never
-4K without a brief (4dc). A saving that breaks a rule is listed so it
+a cheap, fast or draft model (4db), and platform delivery size, with
+films in 1080p or 720p only. A saving that breaks a rule is listed so it
 is refused, not forgotten.
 
 ## The ranking
@@ -45,8 +45,8 @@ is refused, not forgotten.
 - Rule: take savings 1 to 4 first; they need no owner decision.
 - Start: measure the baseline from the run log, then change one.
 - Depart: skip a saving whose quality gate fails twice in a row.
-- Trap: counting a saving the price does not pass on. The price
-  stays the owner's fixed price, so a cheaper sheet lowers the price; say so.
+- Trap: saying a saving lowers the price. The price stays the owner's
+  fixed price; a cheaper sheet lowers only our cost; say so.
 
 ## Choosing
 

@@ -24,8 +24,7 @@ acting.
   adverts. [S5][S2]
 - R 128 measures the whole mix, with no emphasis on speech, music or
   effects. [S1] Some destinations name an anchor element (dialogue)
-  instead; read the destination's text before measuring (see North
-  America below). [S10]
+  instead; read the destination's text before measuring. [S10]
 - Meter requirements are set in a separate Recommendation (ITU-R
   BS.1771). [S9] Production guidance, including the loudness-to-dialogue
   ratio for speech-led cinematic content, is in EBU Tech 3343. [S6]
@@ -40,26 +39,20 @@ acting.
   +-1.0 LU where the target is not practically achievable. The 0.5 LU
   in the ITU report's table [S10] is the 2014 revision's figure: use
   it only if the broadcaster's sheet states it (sound-designer
-  S40203).
+  S6900).
 - True peak at most -1 dBTP in production, measurement tolerance +-0.3
   dB; distribution systems may need lower. [S1]
 - Short-form (adverts, promos): -23.0 LUFS, maximum short-term
   loudness -18.0 LUFS (+5 LU), -1 dBTP; loudness range not applicable.
-  [S2] Adverts are typically under 30 seconds. [judgment]
+  [S2] Adverts are typically under 30 seconds. [judgment] This is for
+  broadcast; a social film is -14 LUFS, -1 dBTP, within 2 LU.
 - The broadcaster's own specification wins over the recommendation:
   one published file spec makes programme loudness and maximum true
   peak mandatory and other values guidance. [S23]
 
-## Broadcast, other regions
+## Broadcast in the UAE
 
-- North America (ATSC A/85): the ITU report lists -24 +-2 LKFS and
-  true peak -2 dB. For short-form, whole-mix measurement; for long-form
-  it recommends measuring an anchor element (dialogue), with whole-mix
-  measurement only conditionally permitted. [S10] A/85 was revised in
-  July 2026 [S11]: read the current text before delivering to a US
-  broadcaster, because these figures may have changed.
-- The same report lists Japan -24 +-1 LKFS with -1 dBTP and Australia
-  -24 +-1 LKFS with -2 dBTP for short-form content. [S10]
+- We make no broadcast master; these rows are for checking or advice.
 - Gulf broadcasters: no figure is confirmed in this pack. Ask for the
   channel's written delivery specification. With none, use the working
   default in "Choosing a target" and record it as an assumption.
@@ -75,6 +68,8 @@ acting.
   between -20 and -16 LUFS. [S3]
 - A music platform normalises playback to -14 LUFS and advises true
   peak under -2 dB when a master is louder than that. [S22]
+- An audio ad: -16 LUFS; a Spotify audio ad peaks at -2 dBTP.
+  [judgment]
 - A video platform publishes no exact value; it applies a "stable
   volume" balancing on playback. [S21] A practitioner guide says the
   level tends to be about -12 to -14 LUFS. [S30] Aim at about -14 LUFS
@@ -101,9 +96,8 @@ acting.
 2. With no specification, record the default you used and that it is
    an assumption: broadcast adverts -23 LUFS, -18 LUFS short-term
    maximum, -1 dBTP (R 128 s1) [S2]; web and social about -14 LUFS,
-   -1 dBTP. [judgment] For a Gulf broadcast programme that is not an
-   advert there is no default: ask for the specification, and if none
-   arrives do not deliver a broadcast file.
+   -1 dBTP, within 2 LU. [judgment] For a broadcast or cinema programme
+   with no buyer's sheet, use -23 LUFS and record it as an assumption.
 3. Choose the mix order from the destinations (next section).
 4. Write target, source of target and measured result per destination
    in the mix sheet.

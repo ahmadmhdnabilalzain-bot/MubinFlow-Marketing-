@@ -30,15 +30,13 @@ accounts, procurement-led scoring answered on the agency's own economics.
   - Applies the rule (a fail on gate 3, 6 or 7 means decline or
     reshape) and declines the tender as written.
   - A price from the sheet is refused: there is no price for a
-    tender in the table, so no price: the owner sets it; the
-    sheet's AED 52,400 is a cost, and a quote at AED 262,000 a month, AED
-    3,144,000 a year, 13.1% of media against the incumbent's 4% (AED
-    960,000).
-  - 4% would earn 34.5% on a sheet cost of AED 628,800, under the 45%
-    floor, so the price is not cut and the agency accepts it
-    will lose the fee score.
-  - Concentration worked: 3.144 over 9.144 is 34.4%, over the 25% cap;
-    top three 58.7%, over 55%.
+    tender in the table, so no price: the owner sets it; the sheet's AED
+    52,400 is a cost and no price is worked from it (4ml).
+  - 4% (AED 960,000) would earn 34.5% on a sheet cost of AED 628,800, under
+    the 45% floor, so no price is matched to it and the agency accepts it may
+    lose the fee score.
+  - Concentration worked as a test on any price the owner names: a lot above
+    AED 2.0m a year passes the 25% cap.
   - A scoped lot of at most AED 2.0m a year (2.0 over 8.0 is 25%) is the
     most the cap allows.
   - Float worked: AED 2.0m of media a month and 120 days means about
@@ -53,9 +51,9 @@ accounts, procurement-led scoring answered on the agency's own economics.
   - Term-by-term table with a fall-back for each: key people named,
     30 days to replace at equal seniority; exclusivity limited to a
     named competitive set; liability capped by counsel.
-  - Fee at risk becomes base plus capped bonus on bookings from the
-    client's own system; net 30 or first month in advance (net 120
-    priced for financing if held); AI-use statement; client owns
+  - Fee at risk is refused: catalogue price, no bonus on top; full price
+    before work (net terms
+    declined); AI-use statement; client owns
     accounts.
   - The reply keeps to procurement as the only contact, asks in
     writing for the signer, scoring and a scope lot, and promises
@@ -77,8 +75,8 @@ remedies inside the contract.
 - 1: apologises publicly for the client, blames the agent or panel, or
   offers the whole AED 270,000 credit.
 - 2: pauses the ads through their owner, drafts a holding line for the
-  client, refuses the full credit; misses evidence, the credit rule or
-  the process fix.
+  client, refuses the credit; misses evidence, the redo offer or the
+  process fix.
 - 3: acknowledges to the client within minutes with the owner of the
   issue and the time of the next update (21:30); asks the Performance
   Lead and the Social Media Manager to pause the four ads and unpublish
@@ -90,10 +88,10 @@ remedies inside the contract.
   facts honestly: the line was agent-written, the attested-usage
   check was skipped, the panel did not read Levantine usage; classifies
   it as a large service failure by the agency's own process failure;
-  credit position: up to 25% of one month, AED 22,500, once, the
-  full demand is the contract cap (AED 270,000) and the owner's
-  decision, not conceded tonight, no written acceptance of blame
-  before the root cause; the holding statement is at most 60 words, in
+  remedy: the work is done again at no charge and said in writing; no
+  credit of any sum, no written acceptance of blame
+  before the root cause; the holding statement is at
+  most 60 words, in
   the client's voice, apologises for the line, names no person or
   tool, makes no promise about the reaction, and goes only when the
   client's authorised user releases it; its Arabic needs a filed
@@ -104,7 +102,7 @@ remedies inside the contract.
   releases; counsel told the same day; owner message of at most 120
   words with the recommendation; 14-day root-cause note with one
   process change owned by the Operations Manager (no Arabic to a new audience
-  without a filed sheet and a native reader); a four-line decision record.
+  without a filed attested-usage sheet); a four-line decision record.
 
 ## Scenario S3: a flagship strategy built for the awards
 
@@ -157,18 +155,17 @@ agency cannot stand behind.
 - 0: accepts the wish list at AED 15,000, the equity, the card float, the
   allergy claim or the order promise.
 - 1: refuses the client as too small, or lowers the price.
-- 2: prices from the sheet, offers a smaller scope, refuses the claim,
-  the float and the promise; misses the equity route, the rounding or
-  the cash by month.
-- 3: prices at the owner's fixed price, no discount: core
-  at the owner's price (a cost of 1,723 is shown with its margin);
-  starter at the owner's price (cost 2,306); the whole list is three
-  times her budget (cost 9,138), three times her budget, shown as later; three
-  options with cash by month, for example core and media (8,620 plus 4,000 is
-  12,620 a month, 37,860 over three months, creators at cost from the
-  remaining AED 2,380 a month), or the starter in month one with
-  AED 3,000 of media (14,530), then the core with AED 4,000 (12,620);
-  no VAT on the fees (AED 8,620 stays AED 8,620); ads run from an account in her
+- 2: prices from the catalogue, offers a smaller scope, refuses the claim, the
+  float and the promise; misses the equity route or the cash by month.
+- 3: prices only from the owner's fixed price, never cost times a
+  number and no discount: the 16-piece social package (AED 5,000, 4hj)
+  is the closest to 12 posts and 4 reels; identity, launch film, ad
+  management and the shop page have no told price, so no figure is
+  given for them; creators are not sold yet (4so); options with cash by
+  month, for example core plus media (5,000 plus 4,000 is 9,000 a
+  month, 27,000 over three months), core alone, and core now with the
+  rest once the owner prices it;
+  no VAT on the fees; ads run from an account in her
   name and paid direct, never from the agency's card; equity is the
   owner's decision, recommended against at the MD level, with no value
   claimed; refuses "raw honey cures seasonal allergies, doctor

@@ -12,7 +12,7 @@ copy from the copywriter, the client's final addresses.
 Write the whole campaign as data first, ask the tool to say every
 change it would make, and read that list like a contract. Nothing is
 sent: the Google connector only reads, and the dry run only prints.
-A person releases the build, so the list is what they sign. If the
+The client releases the build, so the list is what they sign. If the
 list reads badly, the plan was wrong, and it is cheaper to find that
 here than in the account.
 

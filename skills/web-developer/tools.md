@@ -187,8 +187,8 @@ fetch, and artifacts.
 - Use: design files, variables as tokens, components, prototypes; Dev
   Mode gives developers measurements, code and ready statuses. [S196]
   [S197][S198] Figma also lists Make (prompt to code) and Sites.
-- Agent: the client's or agency designer works the file from the
-  agent's token table, wireframe outline and component specs; the
+- Agent: the client's designer or the `graphic-designer` works from
+  the agent's token table, wireframe outline and component specs; the
   agent reviews exported screens. See
   [design system](frameworks/design-system-and-tokens.md).
 
@@ -271,8 +271,9 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 - **Prefer what exists**: use an existing tool or platform feature;
   add another only with a written reason: the job, and why the
   current tools fail it. [judgment]
-- **Free first**: use free tiers and open tools; a paid tool is named
-  and settled by the managing-director agent before use.
+- **Free first**: use free tiers and open tools; a new paid tool or
+  plan is named with its cost; buying it is the owner's decision, never
+  a step of an order.
 - **Lab or field**: lab tools find causes; field data decides whether
   there is a problem.
 - **Does not fit**: logged-in or paid-media accounts the agent cannot

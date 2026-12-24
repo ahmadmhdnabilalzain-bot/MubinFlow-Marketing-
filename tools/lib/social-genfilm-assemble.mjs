@@ -7,6 +7,7 @@
 // number is a measure; none is a verdict on how the film looks. Every
 // call is a port of `d` (./social-genfilm-assemble-ports.mjs): a port
 // that is absent means the step is not run, and the record says so.
+import { FPS } from './social-genfilm-rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -15,7 +16,6 @@ import path from 'node:path';
  * (packages/edit beat-check). `minShot`: no shot is cut shorter. */
 export const BEAT = { within: 0.25, maxWithin: 0.35, limitMs: 40, need: 0.9,
   minShot: 1.5 };
-const FPS = 30;
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const frame = (t) => Math.round(t * FPS) / FPS;
 const tried = async (fn) => {

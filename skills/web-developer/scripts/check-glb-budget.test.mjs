@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkGlb, imageSize, parseGlb, BUDGET }
+import { checkGlb, imageSize, parseGlb, sceneBudget, BUDGET }
   from './check-glb-budget.mjs';
 
 // Builds a GLB in memory from a JSON object and an optional binary.
@@ -88,4 +88,16 @@ test('image sizes are read from PNG and KTX2 headers', () => {
   assert.deepEqual(imageSize(k), { w: 1024, h: 2048, kind: 'ktx2' });
   assert.equal(imageSize(Buffer.from('plain text file')), null);
   assert.equal(BUDGET.maxSide, 2048);
+});
+
+test('a written scene budget replaces the starting figures', () => {
+  const budget = sceneBudget({ triangles: 0 });
+  assert.equal(budget.drawCalls, BUDGET.drawCalls);
+  const r = checkGlb(glb(triangle()), budget);
+  assert.deepEqual(r.findings, ['triangles: 1 > 0']);
+});
+
+test('edge: an unknown or non-numeric budget key is refused', () => {
+  assert.throws(() => sceneBudget({ triangle: 5 }), /unknown budget key/);
+  assert.throws(() => sceneBudget({ triangles: '5' }), /must be a number/);
 });

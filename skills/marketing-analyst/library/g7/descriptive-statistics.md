@@ -24,7 +24,7 @@ written reason and a count.
   normal data [S6205]; the plain z-score is unsafe because the outlier
   itself inflates the mean and standard deviation (masking) [S6203].
 - Starting point: 3.5 for 30 or more points; below 12 points use the
-  IQR fence (Q1 - 1.5 IQR, Q3 + 1.5 IQR) and read each point by hand.
+  IQR fence (Q1 - 1.5 IQR, Q3 + 1.5 IQR) and read each point.
 - Depart: for skewed money, take the log first, then apply the rule;
   on the raw scale the rule flags honest big orders.
 - Trap: removing a flagged point because it is inconvenient. A 15,000

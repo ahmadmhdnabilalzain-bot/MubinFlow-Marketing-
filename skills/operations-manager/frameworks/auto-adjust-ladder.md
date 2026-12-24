@@ -14,8 +14,8 @@ internal work, spends nothing and changes no promise to a client.
 - Reorder a queue within one person's list by due date and priority.
 - Move a task to another owner of the same role who has headroom
   (below 70 per cent load [judgment]) and the same access.
-- Send a reminder or nudge at the agreed day (day 1 of a late
-  client approval).
+- Send the reminder email to the sign-up address at the agreed time (every
+  24 hours of a waiting client approval; at 24 hours for social).
 - Re-run a failed automation once, after reading the error.
 - Hold new starts at a stage's WIP cap once the cap is set.
 - Adopt an `sop` the managing director has signed off.

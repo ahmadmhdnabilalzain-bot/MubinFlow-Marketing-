@@ -6,7 +6,7 @@
  "products": [
   "Insurance Brokers",
   "Marketing",
-  "Projects Management",
+  "Projects",
   "Legal",
   "F&B",
   "Event Management",
@@ -16,7 +16,7 @@
  "arabicForms": [
   "وسطاء التأمين",
   "التسويق",
-  "إدارة المشاريع",
+  "المشاريع",
   "القانونية",
   "إدارة الفعاليات",
   "إدارة المرافق",
@@ -25,7 +25,7 @@
  "arabicNames": {
   "وسطاء التأمين": "Insurance Brokers",
   "التسويق": "Marketing",
-  "إدارة المشاريع": "Projects Management",
+  "المشاريع": "Projects",
   "القانونية": "Legal",
   "إدارة الفعاليات": "Event Management",
   "إدارة المرافق": "Facilities Management",

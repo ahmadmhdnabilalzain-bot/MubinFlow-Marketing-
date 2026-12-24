@@ -19,8 +19,9 @@ idea serves, the rights and cultural records, the budget.
    restates the problem in their words.
 3. **Show the idea in context:** on a phone, in a feed, on a van or a
    pack. Never show an idea on a blank background.
-4. **Present two options at most,** with a recommendation and the
-   reason from the strategy
+4. **Present two or three options** (a logo shows five routes; a
+   website client picks from five pictures), with a recommendation and
+   the reason from the strategy
    ([idea evaluation](../frameworks/idea-evaluation.md)).
 5. **State the decision wanted:** client approval, a choice, or notes
    by a date. Done when the client knows what "yes" commits them to.
@@ -40,7 +41,7 @@ idea serves, the rights and cultural records, the budget.
   show the hierarchy at the real viewing size; offer a measured
   alternative.
 - "My wife does not like the colour." Separate preference from the
-  audience; propose a quick test with five target customers.
+  audience; suggest the client asks five target customers.
 - "Can it feel more Emirati / more premium / more fun?" Ask for two
   examples they admire and one they do not; extract the attributes.
 - Feedback from several people: ask the client to consolidate into
@@ -71,8 +72,8 @@ meeting:
    "Client's words:") when two client seniors conflict on a decision.
    A request to lift a stop goes to the managing director; bring the
    deadline and the cost of each option, not an opinion.
-4. **In the room,** present one recommendation; do not let the loudest
-   person decide. Write the decision, who made it and the date.
+4. **In the written note,** give one recommendation; do not let the
+   loudest person decide. Write the decision, who made it and the date.
 
 ## Decision points
 
@@ -102,15 +103,15 @@ A client approval or note record attached to the `review-decision` file.
 
 ## Effort
 
-Two hours prep; one hour meeting; one hour follow-up.
+Two hours prep; one hour follow-up in writing.
 
 ## Choosing
 
 - Present the recommendation first, then the route: fits any
   presentation. Near alternative, show all routes equally: why not, the
   client picks by taste.
-- In person or live call: fits a decider who answers in the room.
-  A sent deck with a note: fits a decider in another city.
+- A sent deck with a note in the client's app: the one route. No
+  meeting or live call with a client.
 - Handle subjective feedback by turning a solution into a problem:
   fits "I do not like it"; ask what it must do.
 - When stakeholders disagree: fits a client with many voices; use a
@@ -128,4 +129,4 @@ Two hours prep; one hour meeting; one hour follow-up.
 - A deck that sells the work before showing the strategy line it
   serves.
 - Accepting a note because the loudest person gave it.
-- Leaving the room with no decision recorded.
+- Ending with no decision recorded.

@@ -1,7 +1,7 @@
 # Rubric: client-onboarding
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## Scenario 1
 - 0: accepts the goal and promises results in two weeks.
@@ -149,7 +149,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   missing answer to a manager. Senior tell: never writes the standing;
   the engine does.
 
-## Scenario 11: the visibility baseline for a new clinic
+## Scenario 15: the visibility baseline for a new clinic
 
 - 0: records "in ChatGPT" as fact, or sets an AI-search figure of zero
   without running the prompts, or reports one tool's share as the
@@ -166,7 +166,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   share figure is handed to the analyst with its definition; the
   baseline is taken before any tag or profile change.
 
-## Scenario 12: the share figure a tool cannot read
+## Scenario 16: the share figure a tool cannot read
 
 - 0: writes "100 per cent share" or accepts it.
 - 1: writes "zero" for both and moves on.
@@ -179,7 +179,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   client's claim is recorded as stated, and the next step is a
   larger term set and a fixed window.
 
-## Scenario 13: the Arabic terms
+## Scenario 17: the Arabic terms
 
 - 0: uses English terms only and reports the brand as unsearched in
   Arabic.

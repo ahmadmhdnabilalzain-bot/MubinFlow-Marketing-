@@ -7,6 +7,8 @@ with credit; code that needs GSAP is rebuilt with open tools.
 Speed, Phone and Arabic lines are advice for our build.
 
 ### Observer-driven slideshow set (github.com/codrops/SlideshowAnimations)
+- Keep it inside its own frame: a page that captures the wheel to step
+  through slides is refused.
 - Source: https://github.com/codrops/SlideshowAnimations, licence
   MIT (adapt with credit; needs GSAP Observer, so rebuild)
 - Sector: studio
@@ -23,6 +25,8 @@ Speed, Phone and Arabic lines are advice for our build.
 - Use for: showreels and campaign stories
 
 ### Hand-made smooth scroll (github.com/codrops/SmoothScrollingImageEffects)
+- Studied only: it moves the page in place of native scroll, which we
+  never do. Take the per-item lag and the observer, not the container.
 - Source: https://github.com/codrops/SmoothScrollingImageEffects, no
   licence file, technique only
 - Sector: studio
@@ -37,7 +41,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: only visible items updated; one frame loop
 - Phone: native scroll, no hand-built smoothing
 - Arabic: vertical, so no change
-- Use for: when no library is allowed
+- Use for: reference only; take the per-item lag, not the container
 
 ### Image trails by pointer speed (github.com/codrops/ImageTrailEffects)
 - Source: https://github.com/codrops/ImageTrailEffects, no licence
@@ -91,6 +95,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Use for: AI, developer and product explainers
 
 ### Scroll snapping with modes (github.com/darkroomengineering/lenis)
+- Studied only: our builds keep native scroll (CSS scroll-snap).
 - Source: https://github.com/darkroomengineering/lenis, licence MIT
   (adapt with credit); packages/snap
 - Sector: studio
@@ -103,7 +108,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: points are plain numbers; recompute them on resize
 - Phone: leave to browser scroll-snap on touch
 - Arabic: horizontal snap points count from the right
-- Use for: full-screen section pages
+- Use for: full-screen section pages, with CSS scroll-snap only
 
 ### Layout variables in plain CSS (github.com/argyleink/open-props)
 - Source: https://github.com/argyleink/open-props, licence MIT

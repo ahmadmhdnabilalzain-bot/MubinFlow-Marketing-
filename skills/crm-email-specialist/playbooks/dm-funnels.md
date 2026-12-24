@@ -1,5 +1,9 @@
 # Playbook: social commerce and DM funnels
 
+**Advice only for funnels and campaigns: not a service we sell.** Comment
+and DM replies are sold inside paid ads: within 15 minutes, any hour,
+from the client's reply sheet. WhatsApp chats are not answered.
+
 Verified: 2026-12-10
 
 Trigger: a client wants comments, story replies, ads or link-in-bio to

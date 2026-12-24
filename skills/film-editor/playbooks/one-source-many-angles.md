@@ -39,8 +39,9 @@ angles and must join as one place.
 
 ## Decision points
 
-- A crop that would be an upscale: refuse it; use the shot's own scale,
-  or ask for an enlarged version once the service is connected [S19].
+- A crop that would be an upscale: refuse it and use the shot's own scale.
+  No generation upscaler is used and nothing is requested past 1080p
+  (5ay); only a plain 720p to 1080p resize is allowed.
 - A person's face from two angles generated separately: the face will
   not match; never cut between them. Keep one person to one angle per
   scene, or use a character reference in the plan.
@@ -70,8 +71,7 @@ asked-for shot.
 ## Choosing
 
 - **Crop at the shot's own scale** fits a source at or above delivery
-  size; **ask for an enlarged version** fits a crop that would upscale,
-  when the service is connected [S19].
+  size; a crop that would upscale is refused.
 - **One person, one angle per scene** fits a face; cutting between two
   separately generated angles of a face is never chosen.
 - **A true long take** fits a "long take" feel; cutting to hide drift is

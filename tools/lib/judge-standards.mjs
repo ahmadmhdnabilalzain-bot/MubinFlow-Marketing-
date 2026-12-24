@@ -4,6 +4,7 @@
 // same text as docs/standards/judge-standards.md. Everything here is
 // read from the contract, org/cd-rubric.json, the floor guidelines and
 // org/visual-evidence.json; nothing is written by hand.
+import { EYE_QUESTION } from './eye-question.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { filmIds } from './reference-index.mjs';
@@ -110,8 +111,12 @@ function cdSection(kind) {
     'Deductions, in points off the total: '
     + Object.entries(c.MARKETING_CD_DEDUCTIONS).map(([k, v]) =>
       `${k} ${v}`).join(', ') + '. Buzzwords, passive calls to action '
-    + 'and focal points are counted by code and cannot be disputed. A '
-    + `headline of more than ${c.MARKETING_CD_HEADLINE_FAIL} words fails. `
+    + 'and focal points are counted by code and cannot be disputed. '
+    + (['page', 'card-page'].includes(kind)
+      ? 'A website headline aims at 2 to 4 words; no word count alone '
+        + 'refuses it. '
+      : `A headline of ${c.MARKETING_CD_HEADLINE_FAIL} words or more `
+        + 'fails. ')
     + 'Every verdict gives a critique per aspect, the score math and '
     + 'three notes (concept, copy, art direction).', ''];
 }
@@ -156,7 +161,8 @@ export function buildJudgeStandards(root = '.') {
     + 'to a business in that sector.', '', '## Craft, every piece', '',
   ...all.general.map((x) => `- ${x.id}: ${x.sentence}`), '', ...sectors])
     + '\n';
-  files['SKILL.md'] = skillFile(kinds);
+  files['SKILL.md'] = `${skillFile(kinds).trimEnd()}\n\n## First of all\n\n`
+    + `${wrap(EYE_QUESTION)}\n`;
   return files;
 }
 

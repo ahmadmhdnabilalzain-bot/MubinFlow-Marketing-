@@ -1,5 +1,7 @@
 # Example: Hayat Bakeries rebuilds its points card
 
+Advice only: not a service we sell.
+
 Invented business: Hayat Bakeries, six shops in Sharjah and Dubai.
 Invented figures; none are market data.
 
@@ -15,7 +17,8 @@ sales. Is it working?"
 3. Members are 60 percent of sales but most were regular buyers
    before the card. A 10 percent random holdout for one cycle shows
    members offered the card buy only 4 percent more, so the card is
-   paying 5 percent to win 4 percent: a loss on margin of 30 percent.
+   paying 5 percent of member sales to win 4 percent more sales: a
+   loss at any margin.
 4. Liability: 3,000,000 points outstanding, AED 0.01 each, 80 percent
    expected to be redeemed: `liability 3000000 0.01 0.8` printed 24000
    (AED). Finance confirms the method with its adviser.

@@ -16,7 +16,9 @@ read example 1 fully, then skim.
 11. Property brokerage
 12. Nursery and school
 
-All clients are fictional. Each pair gives the flat route, why it is
+All clients are fictional. Where a picture needs a real person or
+place, it comes from the client's own photographs or footage (we sell
+no shoot). Each pair gives the flat route, why it is
 flat, the ambitious route, what the picture is and what the second
 pass checks. Square brackets mark a fact the client must supply.
 
@@ -84,7 +86,8 @@ Second pass: delivery dates from the production plan.
 ## 8. EV charging network (Wadi Charge)
 
 Before: "Power your journey."
-After: "Fifteen minutes. Long enough for a karak." Out-of-home at the
+After: "Fifteen minutes. Long enough for a karak." Out-of-home (advice
+only: we sell no outdoor) at the
 forecourts, a cup of tea next to the charger.
 Picture: the cup and the charger in one frame.
 Second pass: charger counts and speeds from the network list.

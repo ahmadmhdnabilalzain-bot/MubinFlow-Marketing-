@@ -2,8 +2,8 @@
 
 Verified: 2026-12-20
 
-The one picture model of this pack, called through fal (`LEDGER.md` 4qi,
-4ud). Fields are read from the typed endpoints in code
+One of the three picture models of this pack (`LEDGER.md` 4zm), called
+through fal (4qi). Fields are read from the typed endpoints in code
 (`packages/media-gen`, read 2026-12-18) [S31]; the maker's prompting
 advice is Google's guide [S3]. A fact the pages do not state is "not
 found". Back to [makers-picture.md](makers-picture.md).
@@ -11,8 +11,9 @@ found". Back to [makers-picture.md](makers-picture.md).
 ## Use it for / avoid it for
 
 - Use it for: a photographic still, an exact-area edit (hard mask), a
-  transparent PNG, a direct upscale, 4K and 8K output, up to 14
-  references, a layer split, a layered SVG draft [S31].
+  transparent PNG, a direct upscale, 4K and 8K output (stills for print
+  only; films stay 1080p at most, 5ay), up to 14 references, a layer
+  split, a layered SVG draft [S31].
 - Avoid it for: any Arabic or logo in the picture
   ([rule](arabic-in-images.md)), exact image counts (the model does not
   always give the number asked for) [S3].
@@ -81,9 +82,9 @@ Official means fal's page [S17631] unless another source is named.
 - `aspect_ratio`: `auto` and 14 fixed ratios, 8:1 to 1:8. Check the
   returned width and height against the tier set. A test saw portrait
   files with 16:9 set (reported) [S17633].
-- `thinking_level`: minimal, medium, high. `high` is the default and the
-  advice for layers and perception, and for segment runs of several
-  objects.
+- `thinking_level`: minimal, medium, high. Our code's default is medium,
+  high for layers and depth maps [S31]; fal's page advises high for those
+  and for segment runs of several objects.
 - `background` transparent needs `output_format` png and gives a true RGBA
   PNG. Full-range alpha allows a soft contact shadow if asked for.
 - `limit_generations` is on by default: one image a round, any count in
@@ -105,6 +106,26 @@ Official means fal's page [S17631] unless another source is named.
 - Queue: use the queue with a webhook for batches; a crashed request is
   re-run up to 10 attempts; `X-Fal-Request-Timeout` sets a deadline;
   output links expire: copy approved files out.
+
+## Google's developer guide (read 24 Dec 2026)
+
+Only what the sections above do not already say [S17640].
+
+- Transparent request: never write "checkerboard" or "white
+  background" in the prompt, and never pair it with JPEG. When cutting
+  a sprite sheet apart, treat alpha below 16 as empty.
+- Layers in one request: ask for layer 0 as an opaque backdrop and
+  layers 1 onward as transparent, each at its exact canvas place and
+  scale ("do not re-centre, enlarge or crop any layer"). Leave
+  `background` unset so layer 0 stays opaque.
+- Hard mask: the base picture is between 512 by 512 and 2K, no
+  narrower than 8 to 1, and the mask has at least one white pixel;
+  otherwise the call is refused.
+- Marking what to take out: send the clean original as image 1 and a
+  copy with a red box as image 2, so the red ink never reaches the
+  result.
+- Upscale turn: no words and no aspect ratio; an 8K target starts from
+  2K or larger.
 
 ## Choosing
 

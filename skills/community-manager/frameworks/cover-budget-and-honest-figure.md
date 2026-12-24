@@ -2,6 +2,9 @@
 
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
+This file is for the client's own people alone: our agents answer comments
+and DMs within 15 minutes, at any hour.
+
 ## When to use
 
 Use when a client funds a few hours of cover a week and asks for a
@@ -67,7 +70,7 @@ and protect the shortest windows first.
 4. Keep blocks of at least 30 minutes; shorter ones are lost to reading.
 5. Keep one block at the evening peak on the heaviest days; do not
    spread the hours thin across all seven.
-6. Emergencies: a phone route to a named person, or the client does not
+6. Emergencies: an alert route to a named person, or the client does not
    offer an emergency window. A block does not make an emergency class.
 7. Outside the blocks, the approved holding line inside the platform's
    window, naming a person and a time, stops a complaint's clock; it is
@@ -90,9 +93,9 @@ A few funded hours are a design, not a thinner copy of full cover.
    when the weekly figure is written.
 2. Design the staffed band: the funded hours, in blocks (section 4).
    Done when each block has a day, a time and a class.
-3. Add an on-call phone route for the urgent classes (emergency,
-   regulated, fraud, law): the client's named person, two numbers, 15
-   minutes, any hour. Done when both numbers are on the page.
+3. Add an on-call alert route for the urgent classes (emergency,
+   regulated, fraud, law): the client's named person and a cover, app alert
+   and email, 15 minutes, any hour. Done when both names are on the page.
 4. Add a weekend check: one 30-minute look at the inbox on the first
    weekend day, even when no block falls there. Done when it has a time.
 5. Name the gap: the hours with no route get the approved holding line
@@ -110,9 +113,9 @@ the log) counted inside those funded hours.
 
 1. Write "<n> agent(s)" once, from the rounded-up seats in section 6.
 2. The check steps are inside the funded hours; do not add one for them.
-3. Moving the checks to the agents costs more, so it is a separate
-   lever with its own cost line ([price](../uae.md)): it is offered
-   after the headline, never inside it.
+3. Offer no separate lever and quote no price: extra work is a new
+   order, placed and paid first. Comments and DMs are answered by our
+   agents within 15 minutes, any hour.
 4. Never write "X, or X plus one". Done when the report has one number.
 
 Worked case: [Nadra Optics](../examples/cover-hours-nadra-optics.md).

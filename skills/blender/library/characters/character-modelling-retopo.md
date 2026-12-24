@@ -14,7 +14,11 @@ crowd member) whose mesh will bend cleanly under a rig. Rigging is in
 look in [character-looks-photoreal.md](character-looks-photoreal.md)
 and [character-looks-toon-npr.md](character-looks-toon-npr.md). Only
 invented characters: no real person's likeness, no real brand's
-character (4fq).
+character.
+
+A client piece's body comes from a generated, scanned or supplied
+model (`LEDGER.md` 5bd): where this file says sculpt, it means shaping
+and cleaning that model, never building a body by script.
 
 ## Choosing
 
@@ -165,10 +169,9 @@ scale (1, 1, 1).
 ## Characters for a UAE audience
 
 All of this is [judgment]; the client's own guidance wins.
-- Dress is part of the design: a kandura and ghutra with igal, an
-  abaya and shayla, or business and uniform wear. Model each as a
-  separate piece so it can be swapped, and give long garments the
-  cloth treatment in
+- No generated character wears a kandura, ghutra and agal, or an
+  Emirati abaya and shayla, or is presented as Emirati. Use business
+  or uniform wear. Long garments take the cloth treatment in
   [character-hair-cloth-crowds.md](character-hair-cloth-crowds.md).
 - Keep a modest, friendly default for mascots and guides; ask the
   client before showing hair, arms or legs in a way their audience

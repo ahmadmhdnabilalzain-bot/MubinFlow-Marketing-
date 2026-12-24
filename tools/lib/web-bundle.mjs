@@ -109,13 +109,24 @@ export async function bundle(source) {
   return build(source, [linesPlugin(used)], used, true);
 }
 
-async function build(source, extra, used, keep) {
+/** Our own source files that end up (some bytes of them, after tree
+ * shaking) in the script of `source`. */
+export async function bundleInputs(source) {
+  const meta = await build(source, [], new Set(), false, true);
+  const out = Object.values(meta.outputs)[0].inputs;
+  return Object.entries(out).filter(([f, v]) => v.bytesInOutput > 0
+    && !/node_modules|^stub:|^<|^\(/.test(f)).map(([f]) =>
+    path.resolve(f));
+}
+
+async function build(source, extra, used, keep, meta = false) {
   const esbuild = createRequire(path.join(RT, 'package.json'))('esbuild');
   const list = pkgs();
   const r = await esbuild.build({ stdin: { contents: source,
     resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: keep,
   format: 'iife', write: false, platform: 'browser', target: 'es2022',
-  logLevel: 'error', plugins: [stubs, plainViewer, oneThree, ...extra],
+  logLevel: 'error', metafile: meta,
+  plugins: [stubs, plainViewer, oneThree, ...extra],
   legalComments: 'none',
   alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
     ...Object.fromEntries(list.map((p) => [`@pk/${p}`,
@@ -124,5 +135,5 @@ async function build(source, extra, used, keep) {
     .filter((p) => fs.existsSync(p)).concat(`${RT}/node_modules`),
   define: { 'process.env.NODE_ENV': '"production"', 'process.env': '{}' },
   loader: { '.glsl': 'text' } });
-  return Buffer.from(r.outputFiles[0].contents);
+  return meta ? r.metafile : Buffer.from(r.outputFiles[0].contents);
 }

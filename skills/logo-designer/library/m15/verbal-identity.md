@@ -31,12 +31,12 @@ tone with the reader's state of mind [S11400]. So the card holds both.
 4. Write five sample lines in the voice: a button, an error, a
    greeting, a sign-off, a caption. Done when a stranger can tell which
    of two unlabelled lines is ours.
-5. Write Arabic and English as two originals. A voice that works in
-   English by wit will not survive word-for-word translation. Keep
-   sentences short and active, repeat verbs rather than join them, and
-   run the Arabic through the machine check and say so, because formal
-   and informal forms are not interchangeable [S11402]; it is a
-   machine read, never a native one.
+5. Write each language the client chose (5bf) as its own original. A voice that
+   works in English by wit will not survive word-for-word translation. Keep
+   sentences short and active, repeat verbs rather than join them, and run the
+   Arabic through the machine check and say so, because formal and informal
+   forms are not interchangeable [S11402]; it is a machine read, never a native
+   one.
 6. Put the Arabic and Latin lockup rules in the logo file, not in the
    voice card ([lockups](../j7/naming-and-tagline-lockups.md)).
 7. List what the voice never says: boastful claims ("hottest ever")
@@ -48,7 +48,7 @@ tone with the reader's state of mind [S11400]. So the card holds both.
 
 - Card: one page, under 250 words [judgment].
 - Voice traits: three, not five; more than three blur.
-- Sample lines: five, two of them Arabic-first.
+- Sample lines: five, in the client's languages (5bf).
 
 ## Depart
 
@@ -71,7 +71,7 @@ tone with the reader's state of mind [S11400]. So the card holds both.
 - One-page voice card: fits a mark job that adds a strapline and
   sample lines; does not fit a rebrand with a campaign (needs the
   creative director's platform). Nearest alternative: a full verbal
-  identity; not here because it needs research a logo fee does not hold.
+  identity; not here: the logo order does not include that research.
 - Four-spectrum scoring: fits a client who cannot say what they sound
   like; does not fit one with an existing guide, where a check against
   the guide is quicker.

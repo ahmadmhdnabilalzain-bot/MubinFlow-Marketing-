@@ -36,8 +36,9 @@ the sizes and windows below were read today.
    targeting.
 3. Retargeting windows [judgment]:
    - Cart or booking abandoners: 7 days, high bid.
-   - Product or service page visitors: 30 days.
-   - All visitors and video viewers: 60 to 90 days, cheap frequency.
+   - Product or service page viewers: 14 or 30 days, by sales cycle.
+   - All visitors and video viewers: 60 to 90 days, cheap frequency
+     (a long B2B cycle may use 90).
    - Beyond 90 days: treat as prospecting.
 4. Exclusions: always exclude converters from acquisition campaigns
    (booked patients, purchasers in the last 30 days), employees where

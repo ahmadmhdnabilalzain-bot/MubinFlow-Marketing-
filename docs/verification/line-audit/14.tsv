@@ -1,0 +1,116 @@
+skills/arabic-editor/checklists/review-titles-and-graphics.md	18	3f68cc8ad727	-	0	Tick each on-screen Arabic row against the stills before passing
+skills/arabic-editor/checklists/review-transcreated-advert.md	21	8d6cb471016c	-	0	Label, check claims and limits on an advert adapted from English
+skills/arabic-editor/checklists/review-voice-script.md	22	19a6ea59d08f	-	0	Pass or fail a speech script before any audio is made
+skills/arabic-editor/checklists/review-written-copy.md	35	ea4d771d74f4	-	0	Run pass or fail items on captions, adverts and page text
+skills/arabic-editor/examples/assessment-arabic-rimal.md	158	17a9eec5a5ce	33a226ee5be5	2	Shows a finished outside assessment of a roaster's Arabic
+skills/arabic-editor/examples/crisis-recall-review.md	66	2604ca63f0aa	-	0	Shows how a two-language recall statement is reviewed under time
+skills/arabic-editor/examples/daleel-bilingual-advert-review.md	73	330b2000e4a2	-	0	Shows findings on a bilingual home-care advert and its fixes
+skills/arabic-editor/examples/rimal-arabic-brand-sheet.md	198	378c5e535339	ff464a2719e5	3	Shows a filled brand sheet for a coffee roaster
+skills/arabic-editor/examples/sahaab-arabic-brand-sheet.md	166	06d61819d4d2	-	0	Shows a filled brand sheet for a skin clinic with claim limits
+skills/arabic-editor/examples/volume-review-plan.md	56	6755b0bae58b	-	0	Plans a 380-line review inside a fixed number of hours
+skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md	219	8996bbfb4f8f	-	0	Check Arabic keyword variants, hashtags and account names in a piece
+skills/arabic-editor/frameworks/arabic-web-typography.md	148	0295246620a2	1c7b78ebea5e	1	Report web layout faults in Arabic text for the designer
+skills/arabic-editor/frameworks/checklist-marks.md	11	1734f75ade87	-	0	Read the two checklist marks and what each demands
+skills/arabic-editor/frameworks/diacritics.md	185	cf30b3ebab7e	306449cdbbce	1	Add only the vowel marks that stop a wrong reading
+skills/arabic-editor/frameworks/gender-and-address.md	129	06c87f4e0d4e	-	0	Choose verb and pronoun forms for readers and named people
+skills/arabic-editor/frameworks/gulf-dialect-by-placement.md	160	96b2c0fe6502	7a9aea477e8f	4	Decide where an asked-for dialect fits and where MSA stays
+skills/arabic-editor/frameworks/machine-and-translated-arabic.md	266	4a43ce41de82	-	0	Name translation-like faults and decide to edit or return
+skills/arabic-editor/frameworks/machine-made-phrasing.md	110	d8926ac7a2cb	-	0	Spot fluent but empty Arabic phrasing and replace it
+skills/arabic-editor/frameworks/mixed-direction-lines.md	259	9a8c3bc1af4d	f7d0a322a397	1	Keep names, numbers and links in order inside Arabic lines
+skills/arabic-editor/frameworks/numerals-dates-currency.md	163	1caa5b7a3ea2	-	0	Write figures, dates, prices and phone numbers to the sheet
+skills/arabic-editor/frameworks/punctuation-and-marks.md	155	9e302d58cc0e	-	0	Use Arabic punctuation and remove stretched or stray marks
+skills/arabic-editor/frameworks/registers.md	106	09eabd869049	-	0	Judge which kind of Arabic suits the reader and channel
+skills/arabic-editor/frameworks/religious-and-cultural-phrases.md	166	9eac732b9026	-	0	Check blessings, greetings and occasion phrases before they run
+skills/arabic-editor/frameworks/samples-and-panels.md	261	6031aea0908f	9b34b484e0e9	1	Turn a partial check into an honest verdict or decline it
+skills/arabic-editor/frameworks/sector-vocabulary.md	181	44f38982d313	4b6892e134e2	1	Avoid costly near-synonyms in health, finance, tax and food
+skills/arabic-editor/frameworks/severity-ranking.md	157	9b31f3fb5ac6	-	0	Rank each finding in five levels and set the result
+skills/arabic-editor/frameworks/spelling-agreement-grammar.md	162	d49690dd497b	-	0	Proof agreement, number, hamza and common spelling slips
+skills/arabic-editor/frameworks/term-base.md	137	db23d94525d4	0f4477e476ee	1	Keep a cross-client list of Arabic terms with sources
+skills/arabic-editor/frameworks/transliteration-of-names.md	179	708ad0667a73	f6dd3f221286	1	Carry names between scripts and keep display and match forms
+skills/arabic-editor/frameworks/uae-address-format.md	109	3188a7e78041	-	0	Set UAE addresses correctly in Arabic and English copy
+skills/arabic-editor/frameworks/verse-and-poetry.md	115	e334f18f39d3	-	0	Check quoted verse and keep attribution honest or drop it
+skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md	162	b563c413c6eb	977010ebadb9	2	Take menu, button and insurance words from sourced lists only
+skills/arabic-editor/frameworks/writing-for-the-ear.md	140	57746c142c1e	c4671105e71f	1	Judge spoken-script text for sentence shape and number agreement
+skills/arabic-editor/library/g4/index.md	31	a22007438fb3	-	0	Route a sector term question to its source file
+skills/arabic-editor/library/g4/legal-notice-arabic.md	151	386b0ac3e669	19316154611b	0	Write notices, consent lines and labels in exact formal Arabic
+skills/arabic-editor/library/g4/review-sector-copy.md	129	1a15f06860d0	142cb21bbb2e	2	Review regulated-sector Arabic step by step with a claims scan
+skills/arabic-editor/library/g4/sector-copy-reviews.md	140	f24380bd437b	d73619c5393c	1	Shows four worked sector reviews with fixes for invented clients
+skills/arabic-editor/library/g4/terms-finance.md	186	b640ff4b0323	5efe3dba195f	2	Word finance, takaful and tax lines without promising outcomes
+skills/arabic-editor/library/g4/terms-health.md	148	48012d832271	2a39f05573f0	3	Place health words on a claim ladder before approval
+skills/arabic-editor/library/g4/terms-property-retail.md	165	397eae63a209	7bb45f6ee122	0	Choose sourced words for property, offers, hotels, food and schools
+skills/arabic-editor/library/g4/terms-technology.md	146	8539acca0024	013f011aadcf	1	Pick attested technology, data and telecom words over coinages
+skills/arabic-editor/library/m1/arabic-search-rules.md	114	001f8bdd2a32	a7f7b2a5b278	2	Normalise Arabic spellings so search and name matching work
+skills/arabic-editor/library/m1/back-translation.md	100	a4a979a04d9f	656a4875bf50	1	Back-translate costly lines and sort the differences found
+skills/arabic-editor/library/m1/formal-case-endings.md	128	45329ca62ccc	6b57b673c1ad	2	Get case endings and the article on names right formally
+skills/arabic-editor/library/m1/greetings-table.md	89	7428d3e2ad38	5fee895b0588	1	Match each reply to the greeting that was received
+skills/arabic-editor/library/m1/index.md	48	8caf5f92011d	-	0	Route to the editor's deeper grammar, tooling and playbook files
+skills/arabic-editor/library/m1/m1-examples.md	90	263ab2e4818f	7f1061e7f360	3	Shows three worked cases using the deeper editor files
+skills/arabic-editor/library/m1/mqm-and-iso-17100.md	120	9e7b47aa5bb1	4ffe45d0c2d5	1	Score a review by error points when a number is asked
+skills/arabic-editor/library/m1/name-form-choice.md	113	d0ca02b58d74	3eccb455a599	4	Decide transliterate or translate a name and record why
+skills/arabic-editor/library/m1/nlp-tools-and-corpora.md	98	bc705295b037	-	0	Use free corpora and tools to test attested usage
+skills/arabic-editor/library/m1/official-titles.md	111	912258f7228b	-	0	Copy titles and the state's name exactly, never add honorifics
+skills/arabic-editor/library/m1/play-culture-and-name-check.md	54	2470e8ab60b5	acdcbc04ebec	1	Run form and risk checks on greetings, jokes and names
+skills/arabic-editor/library/m1/play-formal-copy-review.md	59	421642c879e3	-	0	Review, score and hand in a formal notice or terms
+skills/arabic-editor/library/m1/play-strings-and-print-proof.md	60	db71ac180a2b	-	0	Proof a strings file, a built screen and a PDF
+skills/arabic-editor/library/m1/sentence-order-and-readability.md	127	9db615f471c1	e48e1fc770e4	2	Measure sentence length and reorder English-shaped Arabic
+skills/arabic-editor/library/m1/slang-and-youth-arabic.md	106	1ded9d5b63ed	c1c31a1bba3f	2	Read slang and Arabizi and limit where they may go
+skills/arabic-editor/library/m1/speech-phoneme-hints.md	116	8a1fe2eaf37f	1dcfb66cec85	3	Fix ambiguous words for speech engines, cheapest method first
+skills/arabic-editor/library/m1/terms-to-avoid.md	115	1d9dca9458b7	-	0	Flag risky labels, double meanings and jokes before release
+skills/arabic-editor/library/m1/translation-memory-and-cat.md	99	a7d185cf59f8	c0c47b273175	1	Keep approved sentence pairs without spreading unchecked drafts
+skills/arabic-editor/library/m1/ui-strings-and-print-proof.md	150	784c22a5a558	-	0	Handle plurals, mirroring and embedded fonts in app and print
+skills/arabic-editor/library/m1/verbs-and-prepositions.md	155	205eed5d296b	689fb43e0750	4	Correct verb moods, verb forms and prepositions after verbs
+skills/arabic-editor/playbooks/assess-new-client.md	198	b9d119ee39e1	6de45b19e8fa	2	Assess a new client's public Arabic and state what was unread
+skills/arabic-editor/playbooks/build-arabic-brand-sheet.md	166	b85424f671ca	f1da74b399e2	2	Build a client's brand sheet from brief to sign-off
+skills/arabic-editor/playbooks/coach-authors-on-recurring-faults.md	156	452ab365770a	-	0	Send authors one note when a fault keeps returning
+skills/arabic-editor/playbooks/handle-disagreement-with-author.md	106	ff545db89e92	b7982a6ddba5	1	Settle a disputed finding by evidence and who decides
+skills/arabic-editor/playbooks/maintain-term-base.md	79	969b08d28174	-	0	Add, merge and retire shared terms with dates
+skills/arabic-editor/playbooks/review-at-volume.md	162	057188c624ca	-	0	Order a large review by risk and refuse sample passes
+skills/arabic-editor/playbooks/review-bilingual-equivalence.md	158	fe3f844e4f17	-	0	Compare both languages claim by claim and report gaps
+skills/arabic-editor/playbooks/review-crisis-statement.md	173	098504b46c10	-	0	Review an urgent recall or apology across three lengths
+skills/arabic-editor/playbooks/review-generated-speech.md	98	e1386b93054b	87c50572b135	2	Judge generated speech from transcript and listening report only
+skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md	224	136d416f407a	-	0	Check moving Arabic type and subtitle timing on stills and files
+skills/arabic-editor/playbooks/review-replies-and-community.md	98	9c2cdfb7da0e	-	0	Review reply templates and house rules before they post
+skills/arabic-editor/playbooks/review-timed-text.md	100	0f84c3aef1d2	-	2	Check Arabic subtitle files against reading speed and length limits
+skills/arabic-editor/playbooks/review-titles-and-graphics.md	109	e7d05450b6f9	-	0	Read on-screen Arabic from stills and return exact fixes
+skills/arabic-editor/playbooks/review-transcreated-advert.md	111	a85e8bf0648c	-	0	Test an Arabic advert against the English and platform policy
+skills/arabic-editor/playbooks/review-voice-script.md	101	0023cbc07b65	14f23a3cfac8	5	Review a speech script and list what stays unconfirmed
+skills/arabic-editor/playbooks/review-website-arabic.md	147	2a95a37d112c	5cd982be8bf5	1	Test every website string for marked dialect and faults
+skills/arabic-editor/playbooks/review-written-copy.md	183	8fdae853e760	6bd62c0bd8ef	3	Read every line of written copy and rank the findings
+skills/arabic-editor/playbooks/run-the-arabic-gate.md	159	7863e56d2206	af982c4cab6e	4	Run the two-model gate that replaces a native reviewer
+skills/arabic-editor/playbooks/site-audit-fix-list.md	87	e4a651b398b6	-	0	Turn a site audit file into a ranked Arabic fix list
+skills/arabic-editor/playbooks/voice-lexicon-and-normalisation.md	70	f98208791b80	8bca6597bc03	2	Build a pronunciation list and normalise text before speech
+skills/arabic-editor/sources.md	1309	11c3053e3c76	-	0	Look up the dated source behind each cited identifier
+skills/arabic-editor/templates/arabic-brand-sheet.md	113	605ddfbf7f5d	0577dafa41cb	4	Fill the fields every client brand sheet must hold
+skills/arabic-editor/templates/assessment-arabic.md	100	54994f56b089	-	0	Fill the outside assessment that feeds the recommendation
+skills/arabic-editor/tools.md	131	cccd4dae773b	74be2b520156	3	Use the seven tools for review within their limits
+skills/arabic-editor/uae.md	102	337c4fc7df04	37863f7ff155	1	Apply UAE language facts to names, voices and readers
+skills/blender/SKILL.md	211	c7ece0846900	-	0	Load the finishing rules, limits and route into Blender files
+skills/blender/arabic-and-uae.md	118	ec1dc0bfe58f	304ec7affa30	1	Set Arabic outside Blender and mirror right-to-left films
+skills/blender/b4-abstract-loops.md	183	df0337d67e36	c8662bd8727f	1	Build loops whose maths closes exactly at the seam
+skills/blender/b4-daily-production-line.md	182	bddd6b960e92	8820cc0fba76	1	Run a templated daily film with budget, checks and recovery
+skills/blender/b4-generated-hybrid.md	162	7ed43585aab0	918a0c808d0e	4	Mix generated plates and textures without faking the product
+skills/blender/b4-index.md	46	1d6ee9d5e435	-	0	Find the product, loop, logo and daily line files
+skills/blender/b4-liquids-and-sims.md	249	743fea46450a	d91a9e050c80	2	Choose solver, resolution and cache for liquid and smoke shots
+skills/blender/b4-logo-and-type-3d.md	171	c7923d391b48	01b8b55f77a3	2	Turn vector logos into exact 3D stings with alpha
+skills/blender/b4-playbook-liquid.md	106	6599bc44824c	e27f74a86d2e	3	Follow the steps from liquid brief to finished pour film
+skills/blender/b4-playbook-logo.md	94	4fa9c70139bb	4fbaf0c89fda	2	Follow the steps to a short logo sting with alpha
+skills/blender/b4-playbook-loop.md	95	e943997d2efe	b829ff785a96	4	Follow the steps to a seamless music-timed loop
+skills/blender/b4-playbook-product.md	112	17e1a7eee6ff	92d012c09684	2	Follow the steps to a product film from supplied models
+skills/blender/b4-product-films.md	205	ab84b22417df	60498a61583f	3	Light, turn, explode and shoot macros of glossy products
+skills/blender/city-buildings-procedural.md	185	a94738fb8498	403cd13d4443	2	Build test towers from node groups with seeded variation
+skills/blender/city-flythrough-camera.md	167	4dbca0de965e	41914ab62acd	3	Plan a flythrough shot table, lens, blur and clip distances
+skills/blender/city-materials-at-scale.md	181	d60aa14303fe	-	0	Share few materials across a skyline within texture memory
+skills/blender/city-render-cost.md	183	a57c0ce8cc91	b4b94f84158e	6	Set Cycles for a city and price the flythrough run
+skills/blender/city-scatter-and-instancing.md	149	d2c984c06f0e	-	0	Instance repeats and watch memory before rendering a city
+skills/blender/city-sky-light-atmosphere.md	171	cfadaed9bde1	-	0	Light a city by sky, haze, fog and night windows
+skills/blender/city-streets-blocks-terrain.md	169	2ce9dff9da0b	-	0	Lay out invented or mapped streets, terrain and water
+skills/blender/city-traffic-and-crowds.md	146	9c3af7991a3c	5c1dbe951cfa	1	Move cars and crowds cheaply along curves without simulation
+skills/blender/colour-ocio-aces.md	136	3ace3c436c62	-	0	Keep one colour pipeline and pick the view by content
+skills/blender/compositor-keying-masks.md	107	3c6abd2a243d	5936c1d4d921	1	Choose key or roto and check matte edges by numbers
+skills/blender/compositor-nodes-alpha-math-filters.md	300	6f0999a0f7ad	-	0	Look up alpha, maths, blur and glare node inputs
+skills/blender/compositor-nodes-color.md	209	cf8c0d5715c0	-	0	Look up grade node inputs and colour space choices
+skills/blender/compositor-nodes-io.md	150	1a546d93af23	-	0	Look up image input, file output and utility node settings
+skills/blender/compositor-nodes-matte-transform.md	282	d99f2530e2ec	-	0	Look up keying, mask and transform node inputs
+skills/blender/cycles-settings-measured.md	85	70e05afef182	bb045f368315	2	Pick samples and denoising from measured time against error
+skills/blender/cycles-settings.md	295	e769d77bbf35	-	0	Look up every Cycles property with default and range
+skills/blender/delivery-and-export.md	136	9f569b4fdf2d	-	0	Choose codec and tags and check the exported file

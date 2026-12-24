@@ -1,5 +1,7 @@
 # Template: assessment-lifecycle
 
+**Advice only: not a service we sell.**
+
 Artifact `assessment-lifecycle`: what the owned channels specialist saw of a new
 client from outside, before any access. Produced by `crm-email-specialist`,
 signed by the `performance-lead`. Run it through [the assessment

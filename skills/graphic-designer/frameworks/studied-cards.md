@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Use for any small piece that is handed over and kept: a voucher, a loyalty
 card, a swing tag, an invitation, a menu card, a thank-you slip. The
 studies live in the shared taste pack at `skills/taste/library/cards/`,
-46 cards by business category, with `index.md` holding the ten
+57 cards by business category, with `index.md` holding the ten
 patterns and a guide by category [S108]. Reach them through
 [taste](../../taste/SKILL.md). File names below are in that folder.
 

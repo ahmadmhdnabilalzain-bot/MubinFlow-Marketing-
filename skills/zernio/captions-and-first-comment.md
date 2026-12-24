@@ -38,11 +38,14 @@ of 10 per cent [judgment].
   that the client uses, then a short `customContent` for each lower
   platform. A platform with no `customContent` receives the shared
   `content` and fails if it is over its limit [S29][S33].
-- Write each caption per language the client signs off (Arabic,
-  English or both). Send the language version to its own entry, not
-  both stacked, when the platform's limit is short [judgment].
-- Hashtags: TikTok photo titles strip hashtags [S26]; the Instagram
-  and TikTok caption hashtags count toward the limit.
+- Social captions are written in the languages the client chose
+  for the order (5bf): language is asked every order and there is no
+  default. Each language has its own caption. Send each to its own
+  entry, not both stacked, when the platform's limit is short
+  [judgment].
+- Hashtags: three to five on Instagram (its app help page allows 5 at
+  most) and on TikTok (house rule). TikTok photo titles strip them
+  [S26]; caption hashtags count toward the limit.
 - Mentions: LinkedIn uses `@[address]` syntax in the caption or the
   first comment [S27].
 

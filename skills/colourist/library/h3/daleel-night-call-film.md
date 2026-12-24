@@ -13,8 +13,8 @@ air conditioning fails in the evening, a technician arrives at night
 and the house cools. Shot in one afternoon in daylight because the
 location was free only until 5 pm; two shots (the van arriving, the
 technician at the gate) must read as night. Delivery: SDR vertical and
-16:9 for social; phone-first. The film is generated for three shots
-and shot for six.
+16:9 for social; phone-first. Three shots are generated; the
+client filmed six (we book no shoot, 4so).
 
 ## Colour script
 
@@ -40,7 +40,7 @@ patches: sand 78,73,63 (sat 0.20), sky 42,61,96, skin 72,59,54 (sat
 0.25), white wall 98,104,111 at 13.7 per cent luma.
 - Not setting C (-3 stops, 50 per cent, blue 1.3): sand went to a
   neutral grey 61,60,60 and the villa wall lost its place.
-- Not reshooting: the location window had closed.
+- Not asking for a re-film: the location window had closed.
 - Not generating the two shots at night: the generated faces in the
   other shots were already at the limit of consistency
   (`../../playbooks/grade-generated-footage.md`).
@@ -77,7 +77,7 @@ action "اتصل بنا الآن" (call us now) is white on the dark night blue
 
 - Look chosen: night call by setting B plus the colour script; rejected:
   setting C (sand lost), a global teal look (sand and skin),
-  reshoot and generation (time and consistency).
+  a re-film and generation (time and consistency).
 - Pipeline: display-referred Rec. 709 route with 16-bit intermediates;
   not ACES, since all nine shots are SDR Rec. 709 sources
   (`aces-transforms.md`, "Choosing").
@@ -88,8 +88,9 @@ action "اتصل بنا الآن" (call us now) is white on the dark night blue
 Use this route when a film has one or two day shots that must read as
 night and the rest is at its true hour.
 - Few shots, a closed location window: day-for-night at setting B with
-  the sky gradient and soft shadows. Not a reshoot you cannot book.
-- Many night shots or a hero night scene: shoot or generate at night.
+  the sky gradient and soft shadows. Not a re-film the client cannot give.
+- Many night shots or a hero night scene: generate at night, or ask the client
+  to film at night.
   Not setting C at scale: sand goes grey, as the example measured.
 - Brand colour present (the teal): let it carry the cool beats. Not a
   global teal-and-orange look.

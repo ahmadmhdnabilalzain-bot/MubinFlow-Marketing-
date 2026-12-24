@@ -54,9 +54,9 @@ File: library/l9/platform-trend-lists.md
 ### Q6
 State the rule for calling a signal rising.
 
-Expected: Base above the floor, last-week z of 3 or more over a moving
-  baseline, EWMA past its control limit, and a ratio of at least 1.25 on the
-  baseline; else watch or noise.
+Expected: A ratio of 2.0 or more with a second kind of source agreeing. From
+  1.25, with z of 3 or more over a base above the floor and EWMA past its
+  limit, an early sign: watched, never sold as rising; else watch or noise.
 
 File: library/l9/trend-statistics.md
 
@@ -64,7 +64,8 @@ File: library/l9/trend-statistics.md
 Why does the script require a ratio of 1.25 as well as a z-score?
 
 Expected: A tiny baseline spread makes small changes give a huge z; the
-  ratio keeps practical size in view. A 12% rise read 'watch', not 'rising'.
+  ratio keeps practical size in view. A 12% rise read 'watch', not an early
+  sign.
 
 File: library/l9/trend-statistics.md
 

@@ -43,8 +43,8 @@ tracking and targeting problem, not a creative one [judgment].
   campaigns when keywords, offers or landing pages differ, so budget
   and learning do not mix.
 - Urdu, Hindi and other languages matter for home services and
-  retail (Daleel): test as small separate lines, judged on booked
-  jobs.
+  retail (Daleel): where the order names them, test as small separate
+  lines, judged on booked jobs.
 - Allocate by language on marginal return, not by population share.
 - Arabic copy is written natively and checked by automated means
   (the Arabic gate, 4me, and back-translation); parity of the landing page
@@ -108,6 +108,8 @@ returns, so:
   clients; use Monday to Sunday for reporting and note it.
 
 ## Creators, consent and price claims
+
+Creators are advice only until talent signs up; we do not sell them.
 
 - Anyone advertising on social media in the UAE, paid or unpaid, needs
   an Advertiser Permit from the National Media Authority (formerly the

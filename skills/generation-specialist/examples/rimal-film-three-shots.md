@@ -14,6 +14,11 @@ the example, in USD micros, and stand for the host's own estimate calls.
 
 ## Assets
 
+The films' prepared lists, story to test take, are filed before any film
+request (`LEDGER.md` 5at) and are not shown here. The music bed
+(rr-music-1) is made only once the music plan for client work is in place
+(`org/settled/README.md`); until then the film runs without music.
+
 ### Asset rr-still-1
 - id: rr-still-1
 - purpose: S1 start frame, the real Ramadan box on a stone counter at dusk
@@ -81,7 +86,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
     a tall window at dusk, holding a small finjan cup in both hands.
-    She wears a plain closed black abaya and a plain black shayla. The
+    She wears a plain long-sleeved dark dress and a plain headscarf. The
     room is a modern living room with a low table; the city lights are
     soft and out of focus. Soft side light, shallow depth of field,
     natural colour, editorial style. Her face is not visible.

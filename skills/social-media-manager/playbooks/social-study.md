@@ -30,6 +30,9 @@ public read of accounts and its video reader, the sizing.
 3. Cite the entry and the studied post ids; re-read a rival post only
    where the client's gap needs it. Write the client's gap against
    the five, not a new rival search.
+   When the client is the agency itself, also read Altara
+   (https://altarasocial.ae), the direct rival the owner named on 23
+   December 2026: public facts only, and no rival is named on a page.
 
 ## Download the last 30 posts of each account
 
@@ -43,15 +46,15 @@ recorded. Files are for study and comparison only, never republished.
 
 ## A report per piece
 
-Each downloaded piece is watched once and gets its own report, kept by
-file fingerprint so nothing is watched twice: the reference (account,
+Each downloaded piece is read once and gets its own report, kept by
+file fingerprint so nothing is read twice: the reference (account,
 post address, date, fingerprint, stills at timecodes); what it is;
 shot-by-shot structure; effects; sound (track, voice, effects,
 loudness); text on screen; hook; cover; caption; visible results; what
 works, what is weak, and the direction to beat it. Planning comes from
 these reports, before anything is generated.
 
-## Read everything, watch everything
+## Read everything, videos included
 
 For each account, over its last 30 posts (and for a rival post you
 re-read, the same way):
@@ -59,11 +62,11 @@ re-read, the same way):
 1. Read every post: date, format (reel, motion graphic, carousel,
    picture, story highlight), caption language, hook, call to action,
    product shown, visible counts, paid label.
-2. Watch every video through the host's video reader: a Gemini Flash
+2. Read every video through the host's video reader: a Gemini Flash
    note plus code-measured figures; no frames go to Claude (4or, 4ox). Where a
    video was not read, write "not
-   watched" and count it. Never write a quality verdict on an
-   unwatched video.
+   read" and count it. Never write a quality verdict on an unread
+   video.
 3. Take stills: the cover, the first frame, one mid frame and the last
    frame of each reel; slide 1 and slide 2 of each carousel; each
    picture. Name the file by account, date and kind.
@@ -138,7 +141,7 @@ write a bar for a type the account will not make.
 
 - Five rivals taken from the stored list, its `asOf` within 45 days;
   the client's 30 posts read in full or the "not read" count stated.
-- Every video watched or marked "not watched".
+- Every video read or marked "not read".
 - Stills named and attached; faults tied to a still.
 - A bar for every content type in the plan.
 - The plan never claims reach, saves or results for a rival.

@@ -9,7 +9,7 @@ platform or client that asks for HEVC.
 
 HEVC needs about half the bit rate of H.264 for similar quality, but
 it encodes much slower and plays on fewer browsers [S13]. The agency
-uses it for: HDR or 10-bit deliverables, 4K web files, a client who
+uses it for: HDR or 10-bit deliverables, a client who
 asks for it, and masters where size matters (an alternative to
 ProRes).
 
@@ -127,8 +127,8 @@ and 12 bit build). Source: 6 s of `mandelbrot`, 1280x720, 25 fps.
   scales are not equal, so the figures cannot be matched by number
   [S13902]. Match by SSIM, then compare size.
 - x265 chose `Main profile, Level-3.1` for 720p25 by itself; a
-  level too low for a 4K file raises the rate silently, so set it
-  for 4K and 60 fps with `-x265-params level-idc=5.1`.
+  level too low raises the rate silently, so check it for 1080p60
+  (level 4.2) [judgment].
 - Encode time is the cost: x265 at medium ran at about 45 fps on
   four cores for 720p, a bulk render of long files needs `fast`.
 - Keep `-tag:v hvc1` on every MP4: without it Apple players reject
@@ -142,8 +142,8 @@ reaches the viewer; the risk (a player that cannot decode) does.
 
 - Upload to a social platform: H.264 master file; not HEVC, the
   platform transcodes it anyway.
-- A 4K or HDR delivery the client plays on a TV: HEVC 10-bit with
-  `hvc1`; not H.264 8-bit, which cannot carry HDR10.
+- An HDR delivery (1080p) the client plays on a TV: HEVC 10-bit with
+  `hvc1`; not H.264 8-bit, which cannot carry HDR10 [judgment].
 - A very large archive of review copies: HEVC at CRF 26 to 28 to
   save storage; not on any file an editor will open.
 - Near alternative: AV1 saves more (encoding-vp9-av1.md) but plays

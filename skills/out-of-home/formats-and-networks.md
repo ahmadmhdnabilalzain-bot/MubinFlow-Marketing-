@@ -27,6 +27,8 @@ advertising in Dubai is permitted through Mada Media's platform [S3].
 - These specs agree with the IAB primer sheet in platform-specs
   ads/dooh.md: the same HD pair, silent by default, H.264 MP4 or MOV.
   Where figures differ (30 fps here, 29.97 there), the owner's sheet wins.
+- We make no film above 1080p and enlarge none past it, so for a UHD
+  face ask the owner to accept a 1080p file [judgment].
 - Vertical 720 x 1280 and horizontal 1280 x 720 also appear on place-based
   lists [S27]. A Dubai seller lists roads, airports, metro stations and
   malls among its screen sites [S22].
@@ -42,7 +44,7 @@ advertising in Dubai is permitted through Mada Media's platform [S3].
   static JPG or PNG at 72 ppi [S14]. A UAE reseller says typical
   digital screens take MOV or MP4 at native resolution, 30 fps, no
   audio, and mall LEDs need H.264 at exact panel size [S21].
-- Network ceilings vary widely: one Swedish list shows 2 Mbit/s with 15
+- Network ceilings vary widely: one non-UAE list shows 2 Mbit/s with 15
   MB video caps on some owners and 5 to 20 second spots on others
   [S15]. Never carry one owner's ceiling to another.
 

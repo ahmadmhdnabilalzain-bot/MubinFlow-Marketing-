@@ -2,7 +2,8 @@
 
 Fictional client from `docs/standards/fixture-clients.md`. All numbers
 and licence patterns are invented and visibly fake. The profile is a
-standard band (14 pages) in two editions.
+standard band (14 pages in the file; a stitched print takes 16) in two
+editions, because the client chose Arabic and English (5bf).
 
 ## The job note
 
@@ -85,7 +86,8 @@ not made until the titles are `confirmed by client`.
 10. Credentials page: the facility licence line shown only after the
     confirm; no certification implied.
 11. Contact: address, phone, WhatsApp, QR to booking.
-12 to 14. The Arabic edition runs the same pages from the right.
+The Arabic edition, a separate file, runs the same plan from the
+right. Pages 12 to 14 are not set out in this extract.
 
 Cut and why: the results gallery (no regulator approval route on file),
 the "best clinic" line (a superlative claim; `compliance` first), and
@@ -107,7 +109,7 @@ gate (4me).
 ## Checks run
 
 Contact lines matched the sheet by the automated second pass; QR decoded
-and scanned on two phones; Arabic pages rendered and read back by
+from the rendered proof; Arabic pages rendered and read back by
 `packages/arabic-check`, passed at every size; wording checked by
 automated readers; thumbnail sheet matches the pace plan; the web PDF
 under 10 MB; DOCX source opened in Word and Google Docs; preflight

@@ -88,8 +88,6 @@ it.
 - **One accent colour.** Bend when the product itself is many
   colours and the interface goes neutral (`likuid-studio.md`,
   `shaky.md`).
-- **Two type families at most.** Bend for a display face with a
-  meaning in the client's field, used on a few words (`factura.md`).
 - **The headline is in the first screen, large.** Bend when strong
   film carries the first second and the headline shrinks and widens
   (`sail-racing.md`), or the poster is the door
@@ -101,13 +99,14 @@ it.
 - **Proof beside the promise.** Bend when the page is one idea on
   one screen and the product alive is the proof (`cat-labs.md`,
   `lexis-world.md`).
-- **No gate before the content.** Bend only where mood is the
-  product and search traffic is not the plan
-  (`colors-la-garriga.md`); the cost is named to the client first.
+- **No gate before the content.** Waits, counters and gates that hold
+  the content are refused. A short designed opening that delays neither
+  headline nor action, and can be skipped, is allowed. An age gate
+  stays where the client's trade needs one.
 - **3D only with a job.** Bend for a small object that also says
   something (`cat-labs.md`). Ornament with no meaning stays out.
-- **No preloader, ever.** Not a bend: no counter, curtain or mark
-  stands before the content on any site we build.
+- **No preloader that holds content.** Not a bend: no counter or curtain
+  may delay the headline or the action on any site we build.
 - **Sections in the usual order** (promise, proof, offer, action).
   Bend when the product is quick to try and becomes the home page
   (`airtix.md`), with one line before it that says what is different.
@@ -119,9 +118,9 @@ it.
   on the first screen removes the fear of the meter
   (`kohen-avocats.md`, `xql-group.md`), when the client agrees.
 - **Page weight and motion budgets** in the
-  [performance budget](performance-budget.md). Bend a line only with
-  the client's acceptance in writing and a poster that tells the
-  story alone.
+  [performance budget](performance-budget.md). Bend a first-view line
+  only with the client's acceptance in writing and a poster that tells
+  the story alone.
 
 ## Who decides, and how a decision goes up
 
@@ -172,9 +171,8 @@ risk note before anything ships. It holds:
    give if it goes wrong ("it was tested", "it is safe", "we
    approved it"). Writing them now stops a later reply from
    rewriting history.
-5. **Support scope**: who supports what, until when, and what is
-   outside (for example "fixes to the animation until day 14; a
-   redesign is a new order").
+5. **Support scope**: what happens after delivery, stated plainly (no
+   access, no watch; a later change is a new order).
 6. **A closing line**: "this record does not protect: ..." naming the
    loss it cannot cover (lost sales while the page is down, a
    visitor's bad first visit, a client's own brand harm).
@@ -191,12 +189,13 @@ product page today:
 the Falcon Bags product page today; asked by the client's owner.
 Guardrails: behind a flag; off for reduced motion and on phones under
 the gate; trace run on one mid-range phone before launch or UNVERIFIED.
-Day one: watch add-to-cart rate and frame times hourly; roll back if
-add-to-cart falls 15% against the last week or any frame passes 100 ms.
+Day one: the client watches add-to-cart rate and frame times hourly and
+rolls back if add-to-cart falls 15% against the last week or any frame
+passes 100 ms.
 Refused lines: "it was tested"; "it is safe on every phone"; "the
 agency approved it".
-Support: fixes and rollback until 2026-12-27; new motion or a redesign
-is a new order.
+Support: none after delivery (no access, no watch); new motion or a
+redesign is a new order.
 This record does not protect: sales lost while the page is slow, a
 buyer's first bad visit, or the client's own brand harm.
 ```

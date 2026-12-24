@@ -36,8 +36,8 @@ What this means for measurement:
 2. Keep proof of consent with the contact record: time, source, wording.
 3. Send identifiers to an ad platform only where the person's consent
    covers advertising use.
-4. Honour opt-outs in tracking audiences and server events within a day
-   [judgment].
+4. Honour opt-outs in tracking audiences and server events at once, never
+   later than 24 hours [judgment].
 5. Minimise: collect the fields the measurement plan needs.
 
 Guidance for marketers, not legal advice; check the primary source and note the
@@ -45,6 +45,11 @@ date read before acting.
 
 ## Consent banners and the data gap
 
+- A UAE visitor opts in before analytics, advertising and recording tags
+  load; strictly necessary storage needs no consent. This is our reading,
+  not legal advice [judgment].
+- Use basic consent mode until the client's lawyer accepts cookieless
+  pings in writing; after that advanced mode is allowed [judgment].
 - A banner that blocks tags until consent produces missing data for
   declined or ignored visitors. No authoritative figure for the share
   was found; measure your own: compare analytics purchases or leads with
@@ -133,6 +138,8 @@ date read before acting.
 
 ## Messaging and email measurement
 
+Advice only: not a service we sell. The client runs its own lists.
+
 - Keep a clean, consented list; record source and time (see the legal
   frame above). Keep suppression lists permanent.
 - Open rate is not a consent-safe or reliable KPI (above). Measure
@@ -172,5 +179,4 @@ date read before acting.
 - Email metrics under Apple Mail Privacy Protection: judge by clicks
   and conversions, not opens [S34].
 - A client who wants opens for send times: decline and offer click
-  time; the managing-director agent settles any dispute under the
-  standing rules.
+  time; a dispute goes to the account manager.

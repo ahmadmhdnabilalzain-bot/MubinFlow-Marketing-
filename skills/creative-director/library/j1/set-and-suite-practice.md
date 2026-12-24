@@ -1,5 +1,8 @@
 # Framework: directing a shoot and an edit suite
 
+Shoot and on-set parts: advice only: not a service we sell. The edit
+suite steps apply to the films we make.
+
 Verified: 2026-12-14
 
 ## When to use
@@ -42,7 +45,8 @@ tools.
   priority; never "make it pop".
 - Lock list before the grade: picture lock, titles in both scripts,
   legal lines, super sizes, then the colourist.
-- Review the grade on a calibrated monitor and on a phone.
+- Check the grade on captured frames (levels, skin, blacks), and ask the
+  client to view it on a phone before release.
 
 ## Run here
 

@@ -19,8 +19,8 @@ The client's staff notes are separate: see [hand-over notes](handover-notes.md).
    [design system](../frameworks/design-system-and-tokens.md); each
    with states and the Arabic behaviour.
 3. **Per template:** the blocks in order, content source per block,
-   limits (words, image ratio), breakpoint behaviour (at 390, 768,
-   1200 and 320), RTL mirror notes.
+   limits (words, image ratio), breakpoint behaviour (at 320, 390, 768,
+   1024, 1440 and 1920), RTL mirror notes.
 4. **States:** default, hover, focus, active, disabled, loading, error,
    empty, success for every control; the motion spec if any. See
    [motion design](../frameworks/motion-design.md).
@@ -50,7 +50,8 @@ The client's staff notes are separate: see [hand-over notes](handover-notes.md).
 
 ## Review of the build (design QA)
 
-1. Open staging at 390, 768 and 1280 px, in English and Arabic.
+1. Open staging at 320, 390, 768, 1024, 1440 and 1920 px and a phone
+   held sideways, in English and Arabic.
 2. Compare with the spec section by section; record deltas as
    page, element, expected, actual, severity.
 3. Run the keyboard path, zoom to 200%, and a speed reading

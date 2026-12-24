@@ -106,23 +106,28 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 ## Image and font sources
 
-- Registered fonts: Inter and Noto Sans Arabic, SIL OFL 1.1, with
-  licences beside each file. Bought fonts and pictures need a licence
-  line and the client holds the licence.
+- Default faces for our own work and a client with no brand font: Inter
+  (Inter Display from 20 px) and IBM Plex Sans Arabic. The registry
+  holds Inter and Noto Sans Arabic today, SIL OFL 1.1, with licences
+  beside each file; a client's brand font is kept. Bought fonts and pictures
+  need a licence line and the client holds the licence.
 - Generated pictures: only where the client has none, with a disclosure
   record and `compliance` for people.
 
 ## Client apps
 
 - Word, PowerPoint, Google Docs and Slides, Gmail, Outlook, Apple Mail.
-  Test in them; we never hold the client's mailbox. A Google copy is made
+  The client tries the files in them; write what was not opened. We
+  never hold the client's mailbox. A Google copy is made
   by uploading to the client's own Drive with access they grant through
   the secure form [S6].
 
 ## What the role does not use
 
-- InDesign, Canva and Figma, unless the client supplies the account;
-  IDML is not promised. LibreOffice, Scribus and sharp are not used.
+- InDesign, Canva and Figma, unless the client supplies the account. No
+  IDML of a client job is promised (our own IDML templates only). LibreOffice
+  and sharp are not used; Scribus only as
+  [DTP tools](library/m7/dtp-tools-and-dielines.md) says.
 
 ## IDML templates (`packages/business-kit/src/idml`)
 

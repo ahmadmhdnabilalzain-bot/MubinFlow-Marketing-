@@ -10,8 +10,9 @@ digital and a CMYK EPS for print
 
 ## The file matrix
 
-Status: W = written by our package today, A = add in our own code,
-O = open tool needed, P = paid or owner decision. See `05`.
+Status as studied: W = written then, A = add in our own code, O = open
+tool needed, P = paid or owner decision. See `05`. The current status is
+`packages/brand-kit/src/file-matrix.ts`; a native AI file is not written.
 
 | File | Use | Spec | Status |
 |---|---|---|---|

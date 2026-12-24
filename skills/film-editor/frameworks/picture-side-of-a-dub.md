@@ -5,12 +5,13 @@ Verified: 2026-12-14
 Read when a signed film needs an Arabic version (or an English one from an
 Arabic film) with a new voice: conforming the picture to the new voice,
 syncing any visible mouth, and timing subtitles and on-screen text. The
-voice side is the `sound-designer`'s: casting, register (Gulf or standard),
+voice side is the `sound-designer`'s: casting, register (formal Modern
+Standard Arabic; a dialect only when the client asks, never a generated
+Emirati dialect in an ad, 5az),
 direction, performance and mix, delivered as a `sound-pass`. You take its
 stems and phrase table; you do not direct, re-time or speed the voice.
-A line of Arabic on screen is checked by `packages/arabic-check`, the reader
-panel and the
-`arabic-editor` pack before release.
+A line of Arabic on screen passes the Arabic gate with its Opus second
+check before release (4me, 4mn); no panel of readers passes a line.
 
 ## When to use it, and when not
 
@@ -28,9 +29,11 @@ back to the `copywriter`.
   film. Start here.
 - **B. A visible speaker, mouth readable.** Sync matters. Choose in order:
   (1) hide the mouth in the dubbed cut (a cutaway, a back or side view, a
-  hand over mouth, a product in front); (2) match key mouth shapes; (3)
-  ask the `generation-specialist`, through the Creative Director, for a
-  lip-sync pass, naming the shot, frames and the phrase.
+  hand over mouth, a product in front); (2) match key mouth shapes by
+  where the phrase sits; (3) ask the `generation-specialist`, through the
+  Creative Director, for the shot made again with the speech made in it by
+  Muse Video 2 or Happy Wan with the recorded voice (a new `rough-cut`
+  version). No lip-sync tool moves a mouth on a finished clip.
 - **C. A real person on camera, dubbed with another voice or a generated
   voice.** A person's face with a voice they did not speak is a likeness
   question first. Stop and ask the Creative Director to rule with
@@ -89,7 +92,8 @@ end 40. Overruns: +12, minus 4, +18, +4.
   the fit, not the sum: state both numbers in the `video-deliverable`.
 - If P3 had run 100 frames, it would end at 300; the end line would start
   at 306 and end at 346, 10 frames past its limit of 336. Ask the
-  `sound-designer` for a read at most 8 per cent faster (92 frames), then
+  `sound-designer` for a read at most 8 per cent faster (93 frames: it
+  would still end 3 past), then
   the `copywriter` for a shorter line. Moving the end card is the last
   resort and a new version.
 
@@ -164,7 +168,7 @@ otherwise.
   picture, pays; send back, do not accept.
 - Titles that stay at the source's frames and vanish before the Arabic is
   read.
-- A subtitle that covers the mouth in a lip-sync shot.
+- A subtitle that covers the mouth in a speaking shot.
 - An English number or brand word read wrongly by the voice: note it for
   the `sound-designer`; do not patch in the cut.
 - A mirrored shot to "feel right-to-left".
@@ -184,8 +188,8 @@ date read before acting.
 - **Case A (voice-over, no visible speaker)** fits most generated film:
   conform cuts and titles to the new phrases; no lip-sync.
 - **Case B (visible mouth)**: hide the mouth first (a cutaway, a back
-  view, a hand, a product), match key mouth shapes second, ask for a
-  lip-sync pass third.
+  view, a hand, a product), match key mouth shapes second, ask for the
+  shot made again with its speech in it third.
 - **Case C (a real person's face, another voice)** is a likeness question
   first: stop, and ask the Creative Director to rule with `compliance`;
   written consent is on record before anything is cut.

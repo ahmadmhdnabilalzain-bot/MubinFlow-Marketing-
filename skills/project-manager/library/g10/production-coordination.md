@@ -1,5 +1,7 @@
 # Production coordination: shoots, call sheets and wrap
 
+Advice only: not a service we sell (no shoots until talent signs up).
+
 Verified: 2026-12-13
 
 ## Trigger
@@ -66,7 +68,7 @@ damage or loss; releases collected; backup check; pick-ups needed;
 cost against the order ([budget](../../frameworks/budget-and-commercials.md)).
 
 Trap: leaving releases and permits until the morning of the shoot, when
-the only fix is to cancel. Depart from the chain on stock or AI work.
+the only fix is to cancel. Depart from the chain on AI work.
 
 ## Quality gate
 
@@ -85,11 +87,11 @@ the only fix is to cancel. Depart from the chain on stock or AI work.
 - Multi-day or location-heavy shoot: add a recce and a weather plan.
 - AI-generated imagery instead of a shoot: no permits or call sheet;
   keep the consent and rights checks (likeness) and the review rounds.
-- Stock or existing footage: licence check and the review rounds only.
+- The client's own footage: rights check and the review rounds only.
 
 Why not the others: a recce for a studio day wastes a day; a studio
 chain on a desert location misses permits and heat; running a shoot
-chain on stock work invents tasks.
+chain on client footage invents tasks.
 
 Guidance for planning, not legal advice; permits, releases and
 safety rules are confirmed with the authority and the client's

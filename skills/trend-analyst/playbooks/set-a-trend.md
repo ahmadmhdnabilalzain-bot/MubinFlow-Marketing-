@@ -20,9 +20,10 @@ claims record.
   rhythm that only this brand can do (a place, a person, a craft, a
   question). A stable format, 4 to 10 weeks of life
   ([trend life](../frameworks/trend-life.md)).
-- **Creator collaboration**: a creator, a brief and a format that the
+- **Creator collaboration** (advice only until talent signs up):
+  a creator, a brief and a format that the
   creator's audience can adopt and remake.
-- **Standing lane**: a format a person has released in advance with
+- **Standing lane**: a format the client has released in advance with
   limits, an owner and an end date
   ([speed and timing](../frameworks/speed-and-timing.md)).
 - **Moment owned**: a date the brand marks each year, in its voice.
@@ -43,8 +44,8 @@ claims record.
 5. For a collaboration, check the creator: permit number on file, the
    posting account, the paid-partnership label, fit of audience and
    voice, no clash with the client's rivals, and the sound or music
-   rights. The agency's relationship holder (the account manager)
-   approaches; the analyst never contacts the creator. Done when the
+   rights. The client approaches (we sell no influencer work until
+   talent signs up); the analyst never contacts the creator. Done when the
    checks are recorded.
 6. Size the make: hours for episode 1 and for each after, the number of
    episodes (3 to start), and who. Done when the make chain fits the
@@ -64,7 +65,7 @@ client's maker. A 20-second reel:
 | Part | Episode 1 | Each later one |
 |---|---|---|
 | Frame, script, shot list | 3 hours | 0.5 hour |
-| Shoot | 3 hours | 2 hours |
+| Shoot (client's own maker) | 3 hours | 2 hours |
 | Edit and captions, two languages | 4 hours | 2 hours |
 | Language and rights check | 2 hours | 1 hour |
 | Total | 12 hours | 5.5 hours |
@@ -76,7 +77,8 @@ hours a week than the later figure, the rhythm is fortnightly.
 ## Decision points
 
 - The format needs a person on camera who is not the client's own:
-  a creator or a presenter route; say who and with what permit.
+  a creator or presenter route, the client's to arrange (advice
+  only); say who and with what permit.
 - Paid support: the sound or music must be cleared for paid use.
 - A regulated client: the format cannot imply an outcome.
 - The same space is taken this month: wait or change the angle.
@@ -93,15 +95,16 @@ hours a week than the later figure, the rhythm is fortnightly.
 
 Rimal Roastery. The leaders post pour-over and gear reviews; none
 posts the roast-to-door five-day story or Arabic brewing in plain
-Gulf speech (counts: 0 of 40 posts read for each). Owned format:
+Arabic speech (counts: 0 of 40 posts read for each). Owned format:
 "Day 5", a weekly 20-second reel following one batch from roast to
 door, in Arabic and English, shot by Omar's team (12 hours for
 episode 1, 5.5 after, one a week). Search interest in the Arabic
 for "قهوة مختصة" is read next to the English; replies ask
 how fresh the beans are. Test: 3 episodes, the median to beat 1.5
 times Rimal's own reel median. Collaboration: one Dubai creator with a
-permit on file brews a batch and remakes the frame; the account manager
-asks. `by Thu 2026-12-17 15:00 Gulf` for the strategist's answer.
+permit on file brews a batch and remakes the frame; the client asks
+(advice only). `by Thu 2026-12-17 15:00 Gulf` for the strategist's
+answer.
 
 ## Traps
 

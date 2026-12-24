@@ -56,8 +56,8 @@ out.files = { ids: Object.keys(files).sort(), once: Object.keys(files)
   text: filesText(files).split('\n').length - 2,
   none: filesText({}) };
 
-const geo = { family: 'geo', component: 'geo-route', props: { from:
-  'dubai', to: 'abu-dhabi', lang: 'en', duration: 60 } };
+const geo = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
 const q = (m, f = files) => motionRefusal({ ...geo, ...m }, f);
 out.refusals = {
   lottieOk: await q({ lottie: { file: 'tick-mark' } }),
@@ -88,7 +88,8 @@ const run = async (id, m) => {
     dir, `${id}.mp4`)), frames: r.measures?.framesWritten };
 };
 const jobs = { lottie: ['l', { ...geo, lottie: { file: 'tick-mark' } }],
-  rive: ['r', { ...geo, rive: { file: 'my-bird',
+  // the bird's art is light: it sits under the words, not behind them
+  rive: ['r', { ...geo, rive: { file: 'my-bird', at: { y: 0.75 },
     inputs: { dance: true } } }],
   glb: ['g', { family: 'made', component: 'scene-3d',
     props: { subject: 'file', file: 'cube', flight: 'orbit' } }],

@@ -76,8 +76,8 @@ escape rate under 10 per cent [judgment].
 
 ## Decision points
 
-- Repeated error from one person: coach privately; a process fix will
-  not help.
+- Repeated error from one person: check the process first (step 2),
+  then coach privately.
 - Repeated error from an agent: change its instructions or tests, and
   demote its autonomy until the test passes.
 - Tight deadline: do not skip a gate; reduce scope or move the date.

@@ -6,7 +6,9 @@ Verified: 2026-12-14
 
 Poster first, live scene behind it, budgeted by pixels. Start from
 the starter `templates/cap-perf-starter/` (seed it with
-`site_workspace`, then write your own scene and posters). Pieces:
+`site_workspace`; supply `public/models/product.glb`, a record-bearing
+model, and `public/poster-wide.webp` and `poster-tall.webp`, stills of
+it; the build stops until all three are there). Pieces:
 
 1. `tier.js` classifies the GPU before three.js exists (poster, low,
    high; software GL gets the poster only).
@@ -149,8 +151,10 @@ time: a lost context cannot be reused.
   change. [judgment]
 - Do not scale a bitmap on every frame: scale with CSS transforms
   where you can, and draw layers to separate canvases. [S45513]
-- Move heavy 2D drawing to an `OffscreenCanvas` in a worker when the
-  main thread is busy; a context can be handed over once. [S812][S813]
+- On a client site outside our builder (which refuses 2D canvas code,
+  5ad), move heavy 2D drawing to an `OffscreenCanvas` in a worker when
+  the main thread is busy; a context can be handed over once.
+  [S812][S813]
 - Pause the loop when the canvas is off screen (`IntersectionObserver`)
   or the tab is hidden; start it again on return. Cleanup: stop the
   loop, disconnect observers, remove listeners, dispose resources.

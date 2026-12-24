@@ -33,26 +33,13 @@
     },
     {
       "id": "send-proposal-price-or-contract-term",
-      "what": "Send a proposal, price, discount or contract term",
+      "what": "Send a proposal, price or contract term",
       "owner": "managing-director",
       "kind": "sent-to-client",
       "level0": "person",
       "level1": "person",
       "level2": "person",
       "standing": null,
-      "person": "operator",
-      "inProduct": false,
-      "from": ["skills/managing-director/SKILL.md"]
-    },
-    {
-      "id": "send-invoice-reminder",
-      "what": "Invoice reminder on the chase ladder to day 15",
-      "owner": "managing-director",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "person",
-      "level2": "standing",
-      "standing": "invoice-chase-release",
       "person": "operator",
       "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]

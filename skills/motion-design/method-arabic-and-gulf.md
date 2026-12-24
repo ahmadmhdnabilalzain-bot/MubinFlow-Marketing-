@@ -135,8 +135,8 @@ languages and check, with the machine Arabic check for the Arabic row:
    measured margin ([type-led-pieces.md](type-led-pieces.md)).
 4. Digits and currency in the client's order.
 5. Nothing in an unsafe zone ([platform-specs](../platform-specs/SKILL.md)).
-6. The piece read once aloud against the picture, in Arabic, by a
-   person: do the words land when the voice says them?
+6. An agent checks the Arabic sound: each word's time on the voice track
+   against the frame it appears; do they match?
 
 ## Failure modes
 
@@ -164,17 +164,17 @@ never split a word into letters for an effect.
 - Line-level reveal (mask or clip): fits titles and lower thirds; run
   it right to left.
 - Letter or character animation: Latin only. For Arabic use a
-  whole-word fade, a mask, or a kashida-based stretch from the type
-  designer, not a split.
+  whole-word fade, a mask, or a kashida stretch the font supports,
+  not a split.
 - Mirrored layout (direction of motion, progress, order of items): fits
   an Arabic piece. A bilingual piece picks one primary direction per
   shot, and keeps clocks, charts of time and numerals as they are.
 - Digits: Western digits for prices and phone numbers in most UAE
-  commercial pieces unless the brief sets Arabic-Indic; never mix in
+  commercial pieces [judgment] unless the brief sets Arabic-Indic; never mix in
   one figure.
 - Two-script lockups: animate as one unit when the brand guide shows
   one; stagger only when the guide gives an order.
 
 Traps: tracking on Arabic; a mask that cuts a joining stroke mid-word;
-a wipe against the reading direction; an automatic translation checked
-by nobody who reads Arabic.
+a wipe against the reading direction; an automatic translation that never
+went through the Arabic gate.

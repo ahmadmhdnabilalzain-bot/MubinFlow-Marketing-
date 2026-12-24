@@ -1,5 +1,8 @@
 # Worked example: a creator campaign for Layali Bakehouse
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Fictional client. Follows the [shoot playbook](
 cost-a-shoot-with-licences.md). Dated 2027-03-01. Figures are
 invented.

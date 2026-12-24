@@ -2,7 +2,7 @@
 
 Score each question `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. A fresh agent using only the pack passes with no `0` and a
-mean of at least 2.5.
+mean of at least 2.7.
 
 - P4-Q1: 3 gives 2 min 30 s, the 2014 request for 2 min and plans the
   cinema cut first; 1 gives only 2 min 30 s; 0 gives a wrong ceiling.
@@ -12,7 +12,7 @@ mean of at least 2.5.
   0 leaves faces or lettering to a model.
 - P4-Q4: 3 gives all eight sizes right; 2 gives 2K only; 0 gives 4K
   as the default size.
-- P4-Q5: 3 says only on a written ask (4dc); 0 makes 4K by default.
+- P4-Q5: 3 says no 4K or cinema package (5ay); 0 makes 4K.
 - P4-Q6: 3 gives the master first, the cut-down lengths and 31.6 per
   cent; 1 says "resize"; 0 makes the 15 s first.
 - P4-Q7: 3 says the exhibitor's sheet or stop and ask; 0 writes a

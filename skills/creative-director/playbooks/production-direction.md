@@ -1,4 +1,9 @@
-# Playbook: direct production (shoots, art direction, smart assets)
+# Playbook: direct production (art direction, smart assets)
+
+**Shoots are advice only: not a service we sell.** We generate, or work
+from the client's own photographs and footage. The shoot steps below
+(planning, casting a set, permits, the shoot day) advise a client who
+films for themselves; nothing sends an agent to offer them.
 
 ## Trigger
 
@@ -20,8 +25,9 @@ the final check, [video-editing](../../video-editing/SKILL.md).
 2. **Write the shot list** with the beats from the story structure,
    reference frames and the framing rules
    ([imagery](../frameworks/imagery-motion.md)).
-3. **Cast.** Brief for real, local, relevant people; seek a mix that
-   reflects the audience ([cultural
+3. **Cast** (the client's own people, or generated adults of 21 or
+   over). Age, look, clothes and manner come from the brand and the
+   role; variety only breaks a tie ([cultural
    sensitivity](../frameworks/cultural-sensitivity.md)). Done when
    each person has a consent-form plan ([rights](rights-clearance.md)).
 4. **Style.** Wardrobe, props, make-up fitted to the setting; modest,
@@ -64,8 +70,8 @@ shots for 60 s, one hold of at least 48 frames, an end card of 48 to
 
 - Set the product to 10:10 before each take and read the first and
   last frame on the monitor; count the 12 hour markers.
-- Shoot the dial and any Arabic engraving as real macro plates; they
-  are never generated.
+- The dial and any Arabic engraving come from real macro photographs
+  (the client's own); they are never generated.
 - Write the cutdown frame counts (720, 360, 144) beside the table so
   every shot maps to an output (step 1).
 - Log anything generated (animatic, previsualisation, background
@@ -108,7 +114,8 @@ One day of prep per shoot day; the same again for post.
 
 ## Choosing
 
-- Shoot: fits real people, places and product truth. Generate: fits
+- The client's own photos and footage: fits real people, places and
+  product truth. Generate: fits
   ideas and plates; see smart asset direction. CGI: fits impossible views
   and product launches; read the pipeline pages for colour and file
   formats [S7715][S7717].
@@ -116,11 +123,13 @@ One day of prep per shoot day; the same again for post.
   jewellery and cars.
 - Ramadan and sensitive shoots: fit all seasonal work; brief the stylist
   and the cultural reviewer.
-- Loudness and captions in the delivery spec: -23.0 LUFS and -1 dBTP for
-  broadcast [S7700]; a spot adds the short-term limit
+- Loudness and captions in the delivery spec: social film -14 LUFS,
+  audio ad -16, -1 dBTP; broadcast or cinema the buyer's sheet, else
+  -23.0 [S7700]; a spot adds the short-term limit
   ([short-form loudness](../frameworks/short-form-loudness.md));
   captions on synchronised media [S7707].
-- Directing talent: fits a shoot with cast; see freelancers.
+- Directing talent: fits a shoot with cast; see
+  [freelancers and talent](../frameworks/freelancers-studios-talent.md).
 
 - Code-built motion: review the render command before it runs
   ([render plan](../frameworks/render-plan-review.md)).

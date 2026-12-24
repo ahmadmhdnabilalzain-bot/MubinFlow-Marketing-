@@ -113,8 +113,8 @@ for p in sorted(pathlib.Path("spots").glob("*.wav")):
 ## Choosing
 
 - FFmpeg fits a measured, scripted job on one file or a folder; Python
-  fits analysis (offset, bands, pitch) and a custom report; an open DAW
-  fits a human edit with a screen and ears; none replaces a dubbing mixer
+  fits analysis (offset, bands, pitch) and a custom report; the client's own
+  engineer may edit in an open DAW; none replaces a dubbing mixer
   on a feature.
 - pyloudnorm fits a batch table; `ebur128` fits a one-off and a
   true-peak read; `loudnorm` fits a delivery file.

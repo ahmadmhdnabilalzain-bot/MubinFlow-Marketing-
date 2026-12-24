@@ -51,8 +51,8 @@ Steps:
   not open the CBUAE insurance conduct or advertising rules.
   [unverified]
 
-If two regulators could apply, apply the stricter wording and ask a
-person. [judgment]
+If two regulators could apply, apply the stricter wording and ask
+the client in writing. [judgment]
 
 ## 3. Intake: obtain these from the client before drafting
 
@@ -155,7 +155,7 @@ otherwise. [judgment]
 ## 8. Decision rules: when to hold the item and ask the client in writing
 
 Stop and send the question, with the draft and the licence documents,
-to the client's compliance officer and the agency lead when:
+to the client in writing, for its compliance officer, when:
 - The client cannot show a licence for the exact product and zone.
 - The product is described as "a platform", "a community", "signals"
   or "education" but sells access to trading or tokens.
@@ -204,8 +204,8 @@ Check first: licence scope vs product, audience geography, and the
 latest dated version of the rule. VARA's page lists the October 2024
 version as current; the regimes file says what I could not confirm.
 [S62] If a regulator contacts the client or the agency, stop all
-publication on that product, preserve records and escalate to a
-person. [judgment]
+publication on that product, preserve records and tell the client in
+writing. [judgment]
 
 ## Choosing
 

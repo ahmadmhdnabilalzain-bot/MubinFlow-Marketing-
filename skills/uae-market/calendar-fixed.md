@@ -50,7 +50,7 @@ break and Eid breaks drive family travel and leisure offers.
 ## Summer
 
 - Outdoor midday work is banned 15 Jun to 15 Sep, 12:30 to 15:00 [S16].
-  Relevant to delivery, field activation and shoot schedules.
+  Relevant to delivery, field activation and filming.
 - Dubai government ran a flexible summer pattern 29 Jun to 10 Sep 2026
   [S14]; expect slower B2B response in July and August [judgment].
 - Many residents travel in July and August [unverified]; test local
@@ -101,7 +101,7 @@ Pick the plan date by the kind of day, not by the habit of last year
 - Festival or retail season: the Dubai 2027 calendar [S17]; a season
   with no published date (White Friday, 3-Day Super Sale) is a task,
   not a date.
-- Trade show: the organiser's page; GITEX 2027 is unconfirmed.
+- Trade show: the organiser's page; GITEX 2027 is announced, re-check it.
 - Outdoor, delivery or field work in summer: midday ban 15 June to
   15 September, 12:30 to 15:00 [S16].
 

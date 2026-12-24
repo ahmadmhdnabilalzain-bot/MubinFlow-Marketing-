@@ -161,6 +161,7 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
     noteCheck: d.noteCheck ?? motionNoteCheck(d.ownNotes
       ? { own: d.ownNotes } : {}), keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
+    musicPlanInPlace: m.elevenlabs?.musicPlanInPlace ?? false,
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 
@@ -183,7 +184,7 @@ export function buildVendors(d: VendorDeps): Vendors {
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
   const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
-  const firstShot = hostFirstShot(locks, undefined, {
+  const firstShot = hostFirstShot(locks, {
     store: d.ports.store, ...(d.shotDeps ? { deps: d.shotDeps } : {}) });
   const out: Vendors = { publicFigures: figures(d, found), firstShot,
     locks,

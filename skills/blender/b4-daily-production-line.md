@@ -128,7 +128,8 @@ All ordered by effect per cost [judgment unless cited]:
 - Keep a log; never repeat the same pair of axes within 10 days.
 - Series for UAE brands: local objects and places only in invented
   forms (a dallah-shaped vessel, mashrabiya patterns, a skyline of
-  invented towers), no real tower or brand copied
+  invented towers), no real tower or brand copied, as
+  generated or supplied models; no object is built by code
   (`arabic-and-uae.md`).
 
 ## 6. Batch rendering and recovery
@@ -155,7 +156,7 @@ All ordered by effect per cost [judgment unless cited]:
 3. Brand colour and logo exact, if any (`b4-logo-and-type-3d.md`).
 4. No fireflies, banding or shimmer at 100% and in the phone crop.
 5. Safe areas for the platform; text legible on a phone.
-6. Sound licensed or generated with a record
+6. Sound licensed with a record (no generated music in client pieces yet)
    (`../elevenlabs/music-craft.md`); loudness set in the finish.
 7. No claim of approval, licence or result; generated parts disclosed
    as the compliance pack requires.

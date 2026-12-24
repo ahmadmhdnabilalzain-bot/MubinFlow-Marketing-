@@ -113,7 +113,7 @@ Which duck reached an 8 LU gap for a description line, and what is the
 rule?
 
 Expected: threshold 0.005 ratio 20, programme -30.3 under a -22.2 line
-(an 18 dB duck); rule: programme 10 LU under the line, measured per line.
+(an 18 dB duck); rule: programme 12 LU under the line, measured per line.
 
 File: library/hearing-accessibility/audio-description.md
 
@@ -154,8 +154,9 @@ File: library/sound-craft/music-sources.md
 ### Q43 (selection)
 A sonic logo: a free CC BY track, or a commissioned cue?
 
-Expected: commission or generate: a free track is available to anyone and
-exclusivity matters; CC BY fits a bed with a credit line.
+Expected: commission (or generate, once the plan covering client work is
+in place): a free track is available to anyone and exclusivity matters;
+CC BY fits a bed with a credit line.
 
 File: library/sound-craft/music-sources.md
 
@@ -187,9 +188,9 @@ File: library/sound-craft/chant-and-singing.md
 
 ### Q47 (selection)
 Which fits a hero film with a Fairlight-cut picture: the agent's FFmpeg
-pass or a person's DAW?
+pass or the client's engineer?
 
-Expected: a person's workstation (here Fairlight in Resolve) with the
+Expected: the client's engineer (Fairlight in Resolve here) with the
 session sheet; FFmpeg and Python fit a spot, a social cut or a batch.
 
 File: library/sound-craft/daw-handover-reference.md

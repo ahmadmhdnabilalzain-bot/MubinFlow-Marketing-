@@ -5,11 +5,11 @@ Verified: 2026-12-16
 ## Trigger
 
 A website build round comes with films of the page (a scroll, a menu, a
-form, the Arabic edition), and a seeing model judges the English ones
-(the creative director's Claude Opus review, from frames,
-`LEDGER.md` 4kc, 4na; the quality reviewer does not call Gemini). The
-Arabic edition's films never go to Gemini (`LEDGER.md` 4mn): Claude Opus
-(the `arabic-second` seat) judges them, from frames and the page text.
+form, the Arabic edition). No Claude call receives frames cut from a
+film (`LEDGER.md` 4ox): a film is read by the Gemini note, and Claude
+judges the note, the measures and stills of the page. The Arabic
+edition's films never go to Gemini (`LEDGER.md` 4mn): Claude Opus (the
+`arabic-second` seat) judges stills of the page and the page text.
 Read [review a website](review-a-website.md)
 and the [website sheet](../checklists/website-sheet.md) first: they set
 the gates and the lines. This file says what a film can settle, how to
@@ -20,8 +20,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - Settles: first-screen read, hierarchy, overlap and clipped text,
   motion (easing, jumps, a hero that pops in), scroll continuity,
-  sticky bars covering content, Arabic direction and alignment (by
-  Claude Opus, not Gemini), and whether any sound plays.
+  sticky bars covering content, and whether any sound plays. Arabic
+  direction and alignment are read on stills (Claude Opus, not Gemini).
 - Does not settle: speed, shift and responsiveness numbers, contrast
   ratios, keyboard order, headers, SEO. Those come from the meters
   ([web QA](../library/measured-qc/web-qa.md)). Responsiveness is
@@ -34,12 +34,13 @@ shoot it, and how to keep a model's reading honest. The flow is in
    load and wait three seconds; scroll in even steps with a pause at
    each section; open the menu; tab to the first button and the form;
    resize nothing. Four films at least: phone (390 by 844) and laptop
-   (1440 by 900), English and Arabic [judgment]; the Arabic ones go to
-   Claude Opus only. One more with the
+   (1440 by 900), English and Arabic [judgment]; from the Arabic
+   ones only stills of the page reach Claude Opus. One more with the
    browser asking for reduced motion: the page must keep its meaning
    and stop non-essential motion [S40907].
-2. Shoot at a size the judge can read. The capture's scroll film is a
-   slow scroll top to bottom (`tools/capture.mjs --video`). A recording
+2. Shoot at a size the judge can read. `site_check` with `film` makes a
+   slow scroll film top to bottom; other films are supplied by the
+   builder. A recording
    made by Playwright defaults to the viewport scaled to fit 800 by 800
    and is saved only when the context is closed [S40903]; set the
    size to the viewport so a phone's small type and Arabic dots survive.
@@ -55,11 +56,12 @@ shoot it, and how to keep a model's reading honest. The flow is in
    craft, motion, type, detail, Arabic, mobile), each with a time in
    `MM:SS` and the words it read off the screen [S40902]. A finding
    with no time and no quoted words is dropped.
-5. Check before you cite. A model's reading is a claim. Pull the frame
-   at each timestamp it gives (the viewer tool) and look; a finding the
-   frame does not show is struck, and the strike is counted in the
-   judge's record. Never write that you watched or heard: write "model
-   read, frame checked" (or "not checked").
+5. Check before you cite. A model's reading is a claim. Check each
+   timestamp it gives against the measures and a still of the page in
+   that state (the viewer refuses a film, 4ox); a finding neither shows
+   is struck, and the strike is counted in the judge's record. Never
+   write that you watched or heard: write "model read, checked" (or
+   "not checked").
 6. Calibrate once per site before the first score counts: run the judge
    on a film you know is clean and one with a seeded fault (Arabic
    joins cut, a clipped headline, a layout jump), per
@@ -82,7 +84,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - Script: add a dwell of two seconds on the idle hero, then even scroll
   steps with a one-second pause through the scene, then one step back.
-  Reach the Arabic edition with `capture.mjs --lang ar`. Add a
+  Give `site_check` the Arabic edition's own address. Add a
   reduced-motion film in Arabic on a phone when the budget allows.
 - Page-specific questions go beside the standing ones: counts (how many
   panels, any hidden), what moves and what must stay still, where a trail
@@ -92,7 +94,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
   seconds) and for the scene's moving part; a fixed pair of rates is the
   reviewer's call [judgment], and each costs tokens in proportion.
 - Counts, colour share and a region that must stay flat are measured on
-  pulled frames with the pixel meters, not read from the model.
+  page stills with the pixel meters, not read from the model.
 - Also take stills with WebGL off and with script off: the fallback.
 - A film made on a machine with no graphics card cannot judge motion:
   write `held for machine check`
@@ -108,7 +110,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - One film per language and device, short, over one long film: a long
   film hides a fault in sampling and costs more tokens.
-- Arabic films go to the machine Arabic check and the panel as well; the
+- Arabic page words go to the machine Arabic check and the panel; a
   model's Arabic reading is an extra, never the pass.
 - A page the film shows loading for ten seconds is a speed finding, but
   the number comes from a lab run.
@@ -116,7 +118,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
 ## Accept rows
 
 - Four films plus the reduced-motion film exist for the round.
-- Every kept finding has a time, quoted words and a checked frame.
+- Every kept finding has a time, quoted words and a check behind it.
 - No number in the verdict came from the model's reading.
 - The judge's calibration is on record and in date.
 
@@ -124,6 +126,6 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - Scoring responsiveness from a film.
 - One film, laptop, English only.
-- A finding repeated from the model with no frame looked at.
+- A finding repeated from the model with no still or measure behind it.
 - Comparing two films once, in one order.
 - Reading the model's Arabic as the Arabic check.

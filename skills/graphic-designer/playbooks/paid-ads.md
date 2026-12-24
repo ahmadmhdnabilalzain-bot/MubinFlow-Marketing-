@@ -107,7 +107,7 @@ Worked example: `examples/fujairah-dive-leads.md`.
   wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
   photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
   down [S18707]. A larger file is
-  compressed back down, so it only adds weight. 4K only on the
+  compressed back down, so it only adds weight. A 4K still only on the
   client's written request, for a network that keeps it (in practice
   YouTube); never for LinkedIn or Instagram.
 - Before building, put the client's last posts and the five nearest

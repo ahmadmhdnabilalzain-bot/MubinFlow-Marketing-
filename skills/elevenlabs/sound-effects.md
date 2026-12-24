@@ -46,7 +46,8 @@ the pages:
 - Simple: "Glass shattering on concrete".
 - Sequence: "Footsteps on gravel, then a metallic door opens".
 - Musical: "90s hip-hop drum loop, 90 BPM"; "Atmospheric synth pad with
-  subtle modulation".
+  subtle modulation". Either one is generated music: no client piece
+  carries it before the music plan is in place [judgment].
 - Wording matters: "a couple arguing in French" worked better than
   "fighting"; an exact repeat count ("triangle hit 4 times") is not
   always followed [S6].
@@ -59,20 +60,21 @@ the pages:
    soft glass tick", 1.0 s, no loop [judgment].
 2. Café ambience under a voice-over: "Quiet specialty coffee shop, low
    chatter, espresso machine hiss, ceramic cups", 20 s, `loop: true`,
-   lowered 18 to 24 dB under speech in the mix [judgment].
+   lowered 18 to 24 dB under speech in the mix (an ambience level, not the
+   music rule of 12 to 18 dB) [judgment].
 3. UI tap for an app demo: "Single crisp soft tap on glass screen", 0.5
    s [judgment].
 4. Arrival chime for a lift or door: "Gentle two-note chime, warm,
    no reverb tail", 1.5 s [judgment].
 
-Generate three takes of any effect and keep the one that sits in the mix
-without masking speech.
+Make one take from a precise prompt; a second only for a named cause,
+such as masking speech [judgment].
 
 ## Checks
 
 - Duration within 10 per cent of the request; otherwise discard [judgment].
 - Peak below -1 dBFS and no clipping on bright sounds [judgment].
-- A loop: place the clip back to back and listen at the seam; a click or
+- A loop: place the clip back to back and measure the seam; a click or
   level step means a re-take or a short crossfade [judgment].
 - No unexpected voice or music in an effect that should be plain.
 - The sound pages state no AI marking or watermark; assume none and
@@ -89,8 +91,8 @@ without masking speech.
   the speech route; the reference lists regional servers (US, EU,
   India, Singapore) and none in the UAE [S14616].
 - `prompt_influence` high to force a literal result also removes
-  variety: three takes at 0.3 give a choice, three at 0.9 give nearly
-  one sound.
+  variety. The adapter does not set it, and a step takes two attempts at
+  most, so put the variety in the wording of the prompt.
 
 ## Choosing
 

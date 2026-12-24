@@ -8,8 +8,8 @@ set on a graphic. The decisions are recorded in the Names and terms
 section of the Arabic brand sheet; this framework says how to check
 them and what to do when an entry is missing.
 
-Map: why names are risky, line 12; Arabic to Latin, 25; Latin to Arabic,
-42; display form and match key, 57; checks, 105.
+Map: why names are risky, line 14; Arabic to Latin, 27; Latin to Arabic,
+44; display form and match key, 60; checks, 108.
 
 ## Why names are the highest-risk words
 
@@ -117,12 +117,12 @@ shared phone number settles it.
   the full name or a neutral greeting.
 - Joining characters: a name on the sheet holds no tatweel U+0640 and
   no ZWJ or ZWNJ unless the sheet says so; a layout that stretches
-  names does it by justification, never in the string. Scan with
-  `scripts/joining-scan.mjs` ([punctuation](punctuation-and-marks.md),
-  "Joining and stretching").
+  names does it by justification, never in the string. The joining
+  check runs on your text (`scripts/joining-scan.mjs`;
+  [punctuation](punctuation-and-marks.md), "Joining and stretching").
 - In a voice script, the name carries a mark where it can be read two
-  ways, and the transliteration the voice reads is confirmed by a
-  person; the agent cannot hear it.
+  ways, and the transliteration the voice reads is confirmed by the
+  client or the Arabic gate (4me); the agent cannot hear it.
 
 ## Worked mini-example
 

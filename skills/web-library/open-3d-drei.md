@@ -3,8 +3,8 @@
 Written from the source of pmndrs/drei, whose licence file is MIT, so
 code can be adapted with credit. Each entry is one component read for
 the technique it uses. drei needs React; a vanilla port of several
-pieces exists in pmndrs/drei-vanilla (also MIT) for sites without
-React. Not seen running: read from source only.
+pieces exists in pmndrs/drei-vanilla (also MIT, not on the install
+allowlist: adapt its code). Not seen running: read from source only.
 
 ### Transmission glass (https://github.com/pmndrs/drei)
 - Sector: product, jewellery, beauty
@@ -234,8 +234,8 @@ React. Not seen running: read from source only.
 - Speed: signed distance fields built in a worker; preload the fonts and
   characters
 - Phone: unchanged
-- Arabic: check the engine shaping support for Arabic, or use HTML text over the
-  canvas
+- Arabic: this engine is not the browser shaper, so set Arabic as real HTML
+  text over the canvas
 - Use for: type-led brand heroes
 - Source: https://github.com/pmndrs/drei, file src/core/Text.tsx, licence MIT,
   code can be adapted with credit

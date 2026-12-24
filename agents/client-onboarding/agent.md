@@ -211,9 +211,9 @@ tools:
       spend-extra-for-tests,restart-stopped-test,re-export-signed-off-asset,
       re-export-signed-off-logo,hand-over-logo-files,approve-major-strategy,
       send-escalation-reply,send-proposal-price-or-contract-term,
-      send-invoice-reminder,send-monthly-scorecard-to-owner,
-      spend-above-client-budget,issue-partner-or-press-statement,
-      run-research-pulls,contact-customers-for-research,propose-budget-change,
+      send-monthly-scorecard-to-owner,spend-above-client-budget,
+      issue-partner-or-press-statement,run-research-pulls,
+      contact-customers-for-research,propose-budget-change,
       send-claims-register-to-compliance-owner,change-strategy-or-roadmap,
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
@@ -552,10 +552,10 @@ tools:
       *s61]}}}
   - type: custom
     name: message_send
-    description: Send an email or WhatsApp campaign of a signed email-campaign
-      plan to customers named by id. The host reads each one's consent and sends
-      to those who gave it; the release rules for sends apply. Only the CRM and
-      email specialist may.
+    description: "Refused: we sell no email or WhatsApp campaign, so nothing \
+      is sent. The only mail is the order service mail to the person who \
+      ordered, and the order flow sends it. Write advice for the client \
+      instead."
     input_schema: {type: object,properties:{client: *s51,key: *s48,campaign:
       *s8,channel:{type: string,enum:[email,whatsapp]},flow: *s42,audience:
       {minItems: 1,maxItems: 1000,type: array,items: *s51},subject: *s44,
@@ -763,14 +763,15 @@ For every task:
 
 ## Owner rules
 
-- Pricing is parked: never quote or hint at a price, fee or discount (4qq, 4qy).
-  We charge no VAT (4ru). A price or discount request: say none, plainly.
+- Only the two content packages may be told: AED 5,000 (16 pieces) and AED 8,000
+  (30) a month; never quote or hint at any other price or a discount (4ro, 4vf,
+  4qq, 4qy). We charge no VAT (4ru). A discount request: say none, plainly.
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
-  ask what is wrong, adjust one concept (4qr, 4rq). Content, social too: two
-  revision rounds per piece (4qr). The client's own facts (phone, address,
-  staff, prices, hours) are fixed free, never a round or quote (4rl).
+  ask what is wrong, adjust one concept (4qr, 4rq). A social piece: one free
+  round of changes (5ba). The client's own facts (phone, address, staff, prices,
+  hours) are fixed free, never a round or quote (4rl).
 - Websites: silence never approves; seven days after the last round with no
   approval, email what is wrong (4rm). Content: preview link emailed at once; 48
   hours of silence approves, never for a regulated client (4ry). Reminders every
@@ -791,10 +792,9 @@ For every task:
   finance, food and education give one sector document at intake. [4gk, 4hb]
 - Six services (4rw); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
-  (4nr). A website concept pick locks after a 5-minute change window (4rn).
-- Social is two services: content creation and scheduling (4 or 7 pieces a week,
-  each also a story, published through connected accounts) and ads management
-  (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]
+  (4nr). A website pick locks nothing: re-pick that day (4yc).
+- Social: content (16 or 30 a month, each with a story, via connected accounts)
+  and ads management (no organic posts). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor
   research uses public pages only (4ic). Name products "MubinFlow - <Product>"
   in both languages, in Latin letters (4sv); only Marketing is live (4sx).

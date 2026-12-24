@@ -1,0 +1,172 @@
+Lane cro: every file of skills/cro-specialist and skills/ai-search.
+Columns: file | read | what was mended (lines added/removed).
+Kinds: A Arabic gate and formal Arabic; R no recruiting, contact or
+calls (task-visitor, client records, written reviews); S client sends
+its own messages, no campaigns; C consent; N script runs; O other.
+
+ai-search/SKILL.md | whole | no change
+ai-search/access-decision.md | whole | no change
+ai-search/ai-agent-readiness.md | whole | no change
+ai-search/arabic-and-bilingual.md | whole | mended A +4/-4
+ai-search/arabic-prompt-sets.md | whole | mended A +3/-2
+ai-search/content-that-gets-cited.md | whole | no change
+ai-search/crawlers-and-access.md | whole | no change
+ai-search/entity-and-brand-signals.md | whole | no change
+ai-search/evidence-table.md | whole | no change
+ai-search/geo-decision-test.md | whole | no change
+ai-search/how-ai-search-works.md | whole | no change
+ai-search/measurement.md | whole | no change
+ai-search/paid-in-answers.md | whole | no change
+ai-search/playbooks/audit.md | whole | mended N +2/-0
+ai-search/playbooks/first-90-days.md | whole | mended S +6/-4
+ai-search/playbooks/snippet-format-test.md | whole | no change
+ai-search/playbooks/wrong-facts.md | whole | no change
+ai-search/products.md | whole | no change
+ai-search/shopping-and-local.md | whole | no change
+ai-search/signposts.md | whole | no change
+ai-search/sources.md | whole | no change
+ai-search/third-party-citations.md | whole | mended S +2/-1
+SKILL.md | whole | mended A N +3/-3
+checklists/pre-handoff.md | whole | no change
+checklists/test-readout-review.md | whole | no change
+examples/cro-audit-daleel-home-care.md | whole | mended O +1/-1
+examples/experiment-plan-rimal-roastery.md | whole | mended O +3/-3
+examples/landing-page-spec-rawda-open-day.md | whole | mended O +4/-3
+examples/landing-page-spec-sahaab-skin-clinic.md | whole | no change
+examples/low-traffic-plan-falak-pottery.md | whole | mended O +7/-7
+examples/low-traffic-plan-tharwa-advisory.md | whole | no change
+examples/sahaab-assessment-conversion.md | whole | no change
+examples/switchback-plan-bayt-fix.md | whole | no change
+frameworks/accessibility-for-conversion.md | whole | mended O +3/-3
+frameworks/analytics-for-cro.md | whole | mended C +3/-3
+frameworks/arabic-rtl-evidence.md | whole | mended A +5/-3
+frameworks/behaviour-models-and-evidence.md | whole | no change
+frameworks/benchmarks-and-lead-quality.md | whole | no change
+frameworks/bilingual-experiment-design.md | whole | mended O +3/-3
+frameworks/business-models-compared.md | whole | no change
+frameworks/calls-to-action.md | whole | no change
+frameworks/chat-attribution-and-answered-rate.md | whole | mended O +2/-2
+frameworks/claims-cross-check.md | whole | no change
+frameworks/conversion-counting.md | whole | no change
+frameworks/form-design-evidence.md | whole | no change
+frameworks/friction-and-anxiety.md | whole | no change
+frameworks/gated-content-decisions.md | whole | no change
+frameworks/marketplace-and-interference-tests.md | whole | no change
+frameworks/message-match-and-first-screen.md | whole | no change
+frameworks/microcopy-and-ux-writing.md | whole | mended O +7/-8
+frameworks/motion-and-3d-hero-testing.md | whole | mended O +3/-4
+frameworks/offers-and-dark-patterns.md | whole | mended O +2/-2
+frameworks/page-speed-and-mobile.md | whole | no change
+frameworks/prompts-and-overlays.md | whole | no change
+frameworks/ratio-metrics-delta-method.md | whole | no change
+frameworks/seo-split-tests.md | whole | no change
+frameworks/session-replay-and-privacy.md | whole | mended O +2/-2
+frameworks/survey-design.md | whole | mended O +7/-5
+frameworks/test-statistics.md | whole | no change
+frameworks/trust-and-social-proof.md | whole | no change
+frameworks/wallet-and-bnpl-tests.md | whole | no change
+library/examples/cro-tooling-clinic.md | whole | no change
+library/examples/cro-tooling-gym.md | whole | no change
+library/examples/cro-tooling-shop.md | whole | no change
+library/examples/index.md | whole | no change
+library/f5/card-sorting-and-tree-tests.md | whole | mended R +9/-6
+library/f5/channel-scent.md | whole | no change
+library/f5/experiment-qa.md | whole | no change
+library/f5/feature-flags.md | whole | no change
+library/f5/first-click-and-five-second.md | whole | mended R +8/-3
+library/f5/growthbook-decisions-bandits-holdouts.md | whole | no change
+library/f5/growthbook-rollouts-and-ramps.md | whole | no change
+library/f5/growthbook-setup.md | whole | no change
+library/f5/headline-and-value-prop.md | whole | mended R +2/-1
+library/f5/index.md | whole | no change
+library/f5/jtbd-and-language-mining.md | whole | mended R +10/-3
+library/f5/merchandising-tests.md | whole | no change
+library/f5/multivariate-and-bandits.md | whole | no change
+library/f5/page-craft-brief.md | whole | mended R +1/-1
+library/f5/page-craft-lamsa-fitness.md | whole | mended R +3/-2
+library/f5/pricing-page-tests.md | whole | no change
+library/f5/research-led-model.md | whole | mended R +2/-2
+library/f5/research-sprint-noor-dental.md | whole | mended R +6/-5
+library/f5/research-sprint.md | whole | mended R +13/-11
+library/f5/segmentation.md | whole | no change
+library/f5/shipping-and-delivery-messaging.md | whole | mended R +1/-1
+library/f5/site-search-analysis.md | whole | no change
+library/f5/subscription-flows.md | whole | mended R +4/-2
+library/f5/test-build-and-launch.md | whole | no change
+library/f5/test-build-marsa-furniture.md | whole | no change
+library/f5/test-engineering.md | whole | no change
+library/f5/video-on-page.md | whole | mended R +3/-2
+library/j8/b2b-pages.md | whole | mended R +3/-2
+library/j8/bayesian-reading.md | whole | no change
+library/j8/cart-recovery-on-site.md | whole | mended S +1/-0
+library/j8/cuped-worked.md | whole | no change
+library/j8/index.md | whole | no change
+library/j8/listing-tests.md | whole | mended O: marked advice only +2/-0
+library/j8/prioritisation-models.md | whole | no change
+library/j8/programme-management.md | whole | mended R +3/-2
+library/j8/programme-review-sidra-logistics.md | whole | no change
+library/j8/programme-review.md | whole | mended R +1/-1
+library/j8/saas-activation.md | whole | no change
+library/j8/sample-ratio-diagnosis.md | whole | no change
+library/j8/sequential-testing.md | whole | no change
+library/j8/statistics-readout.md | whole | no change
+library/j8/stats-readout-souq-fresh.md | whole | no change
+library/m14/choosing-research-method.md | whole | mended R +11/-11
+library/m14/consent-and-test-branches.md | whole | mended R +1/-1
+library/m14/example-hadaf-training-prototype.md | whole | mended R +8/-8
+library/m14/example-zahra-beauty-consent-test.md | whole | no change
+library/m14/index.md | whole | no change
+library/m14/playbook-prototype-round.md | whole | mended R +13/-14
+library/m14/prototype-tests.md | whole | mended R +7/-8
+library/m14/test-platform-reference.md | whole | no change
+library/m14/uae-benchmarks-refresh.md | whole | no change
+playbooks/ai-referred-visitors.md | whole | no change
+playbooks/arabic-reader-review.md | whole | mended A +5/-4
+playbooks/assess-from-outside.md | whole | mended R +2/-2
+playbooks/b2b-software-demo-funnel.md | whole | mended O +2/-1
+playbooks/clarity-settings.md | whole | mended C N R +8/-7
+playbooks/cro-audit.md | whole | no change
+playbooks/cro-tool-build.md | whole | mended N +2/-2
+playbooks/experiment-plan.md | whole | mended A +2/-2
+playbooks/forms-and-lead-flows.md | whole | no change
+playbooks/funnel-analysis.md | whole | no change
+playbooks/heuristic-evaluation.md | whole | mended R O +8/-6
+playbooks/hypotheses-and-backlog.md | whole | no change
+playbooks/landing-page-spec.md | whole | no change
+playbooks/low-traffic-pages.md | whole | mended R +4/-4
+playbooks/rollout-and-learning.md | whole | no change
+playbooks/site-audit-fix-list.md | whole | no change
+playbooks/small-scale-personalisation.md | whole | no change
+playbooks/store-conversion.md | whole | no change
+playbooks/test-platform-statistics.md | whole | no change
+playbooks/usability-tests-and-interviews.md | whole | mended R +9/-9
+playbooks/user-research.md | whole | mended C R +7/-7
+playbooks/wireframe-and-component-rules.md | whole | mended R +1/-1
+scripts/audit-stats.test.mjs | whole | no change
+scripts/check-cro-tooling.mjs | whole | no change
+scripts/check-cro-tooling.test.mjs | whole | no change
+scripts/check-experiment-stats.mjs | whole | no change
+scripts/check-experiment-stats.test.mjs | whole | no change
+scripts/check-test-build.mjs | whole | no change
+scripts/check-test-build.test.mjs | whole | no change
+scripts/consent-reach.mjs | whole | no change
+scripts/consent-reach.test.mjs | whole | no change
+scripts/score-tree-test.mjs | whole | no change
+scripts/score-tree-test.test.mjs | whole | no change
+sources.md | whole | no change
+templates/assessment-conversion.md | whole | no change
+templates/cro-audit.md | whole | no change
+templates/experiment-plan.md | whole | mended O +3/-3
+templates/landing-page-spec.md | whole | mended O +1/-1
+tools.md | whole | mended A C S R N +10/-9
+uae.md | whole | mended A +2/-2
+
+Files: 156, all read whole; 57 mended.
+Exams: not all read whole; searched for old answers, then mended:
+  evals/cro-specialist/d38-questions-2.md
+  evals/cro-specialist/d38-questions-3.md
+  evals/cro-specialist/d62-questions-2.md
+  evals/cro-specialist/f5-questions-2.md
+  evals/cro-specialist/f5-questions.md
+  evals/cro-specialist/m14-questions.md
+  evals/cro-specialist/rubric-stretch.md

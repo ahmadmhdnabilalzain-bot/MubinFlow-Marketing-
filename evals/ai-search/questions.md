@@ -138,10 +138,10 @@ File: entity-and-brand-signals.md
 ### Q16
 Is Google's UCP checkout available to a UAE merchant today?
 
-Expected: No; Google's help page limits eligibility to the United States, Canada
-and Australia for select merchants.
+Expected: No; Google's checkout terms list the United States, Canada,
+Australia and the United Kingdom, and not the UAE.
 
-File: shopping-and-local.md
+File: ai-agent-readiness.md
 
 ### Q17
 What must a retailer do to upload product feeds to ChatGPT?

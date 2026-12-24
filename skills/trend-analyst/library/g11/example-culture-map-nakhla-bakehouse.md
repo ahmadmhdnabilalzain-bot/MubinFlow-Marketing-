@@ -19,7 +19,8 @@ register, and when?
 - Working parents: school-run routine; trust reviews and group
   chats [judgment].
 - Heritage-bread curious: want Emirati and Levantine breads; need an
-  Emirati voice, not a borrowed one.
+  Emirati voice, not a borrowed one: the client's own people, never a
+  generated voice or person.
 
 ## Language and life stage
 
@@ -46,8 +47,9 @@ family weighs heavily in big decisions; a loaf is small, so test].
 
 ## Trends
 
-- AI: customers expect fast replies; offer a WhatsApp ordering
-  assistant. Source for AI use: [S6607]. Verdict: plan, with Arabic
+- AI: customers expect fast replies; the client may choose its own
+  WhatsApp ordering assistant (we sell no chat answering).
+  Source for AI use: [S6607]. Verdict: plan, with Arabic
   checked.
 - Social commerce: Instagram and WhatsApp for ordering; TikTok for
   recipes [S6606]. Verdict: plan Instagram; watch TikTok.
@@ -55,4 +57,4 @@ family weighs heavily in big decisions; a loaf is small, so test].
 ## Gate result
 
 Passed: one question, three groups, codes scored, dates sourced,
-Arabic read. Open: test "invited" with three customers.
+Arabic read. Open: test "invited" with the model readers.

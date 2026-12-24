@@ -36,11 +36,11 @@ a life, a return and trust in the developer [judgment].
 What the client buys: showroom visits, test drives, finance leads.
 
 - Rule 1: the hero is the car's shape in a place the audience uses
-  it; film with real driving only where permitted (see compliance
-  outdoor and site permits).
+  it; real driving footage is the client's own, filmed where permitted
+  (see compliance outdoor and site permits).
 - Rule 2: price, finance and "from" claims need the small print on
-  screen long enough to read; check [minimum line widths]
-  (../../frameworks/minimum-line-widths.md).
+  screen long enough to read; check
+  [minimum line widths](../../frameworks/minimum-line-widths.md).
 - Rule 3: no unsafe-driving imagery or speed as the claim; keep within
   road-safety norms and the platform policies.
 - Rule 4: accurate specs (range, horsepower, consumption) must be the

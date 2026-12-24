@@ -79,7 +79,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned" | "script";
+  check?: "todo" | "passed" | "returned" | "script"
+    | "unprepared";
   reasons?: string[]; checkedAt?: string;
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
@@ -236,7 +237,7 @@ export interface SocialOrderPorts {
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;
-  /** The revision the client asked for (two rounds, 4qr). */
+  /** The revision the client asked for (one round, 5ba). */
   revise(client: string, order: string, p: SocialPiece, request: string):
   Promise<SocialPiece & {
     /** A video whose words or scenes changed: not rendered; the client

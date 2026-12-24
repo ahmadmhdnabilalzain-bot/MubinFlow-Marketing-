@@ -87,8 +87,8 @@ rule; this file holds the habit of asking for the proof.
    - qualified: **qualify**, with the qualifier written in the log;
    - uncertain: **ask for approval**, or remove if no answer comes by the
      due date; never run it meanwhile;
-   - unsupported: **remove**, or **ask for approval** only when the client's
-     authorised signatory accepts the risk in writing.
+   - unsupported: **remove**; the client's acceptance of the risk does not
+     put it back.
 6. If proof is missing, soften to what you can prove, remove, or mark
    "needs client document" and keep the draft out of the hand-off until
    it is supplied.
@@ -166,8 +166,8 @@ speed claim.
    position is in [comparative and endorsements](
    ../../compliance/comparative-and-endorsements.md).
 6. Count claims ("10,000 customers") need a dated figure on file.
-7. Photos of the reviewer must be of that reviewer; a stock photo is
-   acceptable only where the testimony is genuine [judgment].
+7. Photos of the reviewer must be of that reviewer, supplied by the
+   client with consent; we use no stock photos.
 8. No health professional or celebrity endorsing a medicine; check the
    sector file in `compliance` for the UAE position.
 9. Before and after: proof the images are genuine and typical, or the
@@ -222,7 +222,7 @@ to run belongs to the client's approver, not to you.
 1. No claim without a log row: type, source, date, approver.
 2. The weaker proof sets the wording: "customers report" when only
    reviews exist, never "proven".
-3. A comparison names the category, not a rival, unless cleared.
+3. A comparison names the category, never a rival.
 4. A testimonial is printed only with consent for this use and period.
 5. A claim the client cannot show on demand is removed, whatever the
    client says.

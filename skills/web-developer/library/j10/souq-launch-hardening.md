@@ -15,15 +15,15 @@ developer asks for a CSP, fast pages and an accessibility pass.
 2. Secrets: the payment key was in a front-end variable. It moved to
    the server and was rotated; `.env.example` added.
 3. CSP: nonce plus `strict-dynamic` from the storefront server; the
-   chat widget loaded through the tag manager. Report-only for 7 days;
-   two old tags were removed. `csp-check.mjs` passed, one warning
-   (reporting kept on) explained.
+   chat widget loaded through the tag manager. Report-only for 7 days
+   (their existing site); two old tags were removed.
+   `csp-check.mjs` passed, one warning (reporting kept on) explained.
 4. Caching: assets a year and `immutable`; public category pages 5
    minutes at the edge; `/cart`, `/checkout`, `/account` bypassed. The
    session cookie was removed from the public pages so they cached.
-5. Screen reader: NVDA with Chrome and VoiceOver on iPhone found an
-   unnamed basket icon button and a dialog that left focus behind;
-   both fixed. JAWS not run (needs the managing-director agent).
+5. Tree print and keyboard pass found an unnamed basket icon button
+   and a dialog that left focus behind; both fixed. No screen reader
+   was run.
 
 ## Why the near options were not used
 
@@ -34,8 +34,8 @@ developer asks for a CSP, fast pages and an accessibility pass.
 
 ## Result and gap
 
-Passes the gate. Gap listed: JAWS untested; the audience's device mix
-was not known.
+Passes the gate. Gap listed: no screen reader run; the audience's
+device mix was not known.
 
 ## Choosing
 
@@ -45,7 +45,7 @@ was not known.
 - **Cache public pages, or none**: cache category and content pages at
   the edge; bypass cart, checkout and account; remove the session
   cookie from public pages so they can cache.
-- **Scan only, or add a screen reader**: add one; a scanner misses lost
+- **Scan only, or add a keyboard pass**: add it; a scanner misses lost
   focus and unnamed buttons.
 - **Does not fit**: a brochure site on a builder that cannot set
-  headers; run the inventory, secrets and screen-reader steps only.
+  headers; run the inventory, secrets and keyboard steps only.

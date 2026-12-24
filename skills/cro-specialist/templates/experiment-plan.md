@@ -49,8 +49,8 @@ found, or "Not applicable:" and why.
 - Traffic excluded: staff, bots and any other group.
 - Split: percentage to each variant; reason for any uneven split.
 - Tool and method: client-side | server-side | redirect; flicker plan.
-- Holds: campaign changes for `ppc-specialist` and sends for
-  `crm-email-specialist`, each with dates YYYY-MM-DD to YYYY-MM-DD.
+- Holds: campaign changes for `ppc-specialist` and the client's own
+  sends, each with dates YYYY-MM-DD to YYYY-MM-DD.
 
 ## Metrics
 - Decision metric: one, written before launch, with its event name
@@ -89,7 +89,8 @@ found, or "Not applicable:" and why.
 - Segments read afterwards, and the caution on them.
 
 ## Quality assurance
-- Variant checked on phone and desktop, in Arabic and English.
+- Variant checked on phone and desktop, in every language the client
+  chose.
 - Events fire in both arms.
 - Consent: events fire only after consent, as in `measurement-plan`.
 
@@ -109,7 +110,7 @@ found, or "Not applicable:" and why.
 |----|-------------------|----|
 | `web-developer` | builds and checks variant, split, events | date |
 | `ppc-specialist` | holds ad and budget changes on tested pages | date |
-| `crm-email-specialist` | holds sends that touch the test | date |
+| `crm-email-specialist` | notes the client's own sends on tested pages | date |
 | `marketing-analyst` | confirms events; runs sample-ratio check | date |
 | `copywriter` | writes the variant copy | date |
 | `graphic-designer` | makes the variant design | date |

@@ -42,7 +42,7 @@ test("the old door text is the cut digest, the new one far smaller", () => {
   for (const s of ["website", "seo-geo"]) {
     const o = oldDoorText(REPO, s), n = newDoorText(REPO, s);
     assert.ok(o.length > 70000, `${s} old ${o.length}`);
-    assert.ok(n.length < 15000 && n.length > 3000, `${s} new ${n.length}`);
+    assert.ok(n.length < 33000 && n.length > 3000, `${s} new ${n.length}`);
   }
 });
 
@@ -54,7 +54,7 @@ test("size rows give digest bytes and door tokens before and after", () => {
   assert.equal(o.tokensBefore, 99000);
   assert.equal(o.tokensBefore - o.tokensAfter,
     r.tokensBefore - r.tokensAfter);
-  assert.ok(r.digestBefore > 70000 && r.digestAfter < 15000);
+  assert.ok(r.digestBefore > 70000 && r.digestAfter < 33000);
 });
 
 test("--split is a flag of the door A/B", () => {

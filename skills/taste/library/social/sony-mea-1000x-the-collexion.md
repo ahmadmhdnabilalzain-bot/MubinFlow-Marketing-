@@ -59,8 +59,8 @@ decibel charts.
 
 ## Lessons for our agent
 
-- Shoot wearables in profile and dress the model to the product
-  colour.
+- Picture wearables in profile, the person dressed to the product
+  colour (generated, or the client's own photos).
 - Show two variants with two people in one frame.
 - Give each benefit a location.
 - Pick a background hue the category does not use.

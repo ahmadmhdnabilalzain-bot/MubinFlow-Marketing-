@@ -68,7 +68,8 @@ Signs:
 - The voice has breath, pace changes and an accent that fits the
   character, with stress on the right words in both languages.
 - No stock "epic" riser on every cut.
-- Levels meet the platform loudness spec.
+- Levels meet the target: social film -14 LUFS integrated, -1 dBTP
+  true peak (our choice); broadcast follows the buyer's sheet.
 - A cloned or synthetic voice is licensed and, where required,
   labelled ([compliance](../compliance/SKILL.md)).
 

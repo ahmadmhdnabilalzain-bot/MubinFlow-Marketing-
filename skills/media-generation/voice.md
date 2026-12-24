@@ -25,7 +25,8 @@ first call: two calls per step.
 ## Choosing the model
 
 - Eleven v4 (`eleven_v4`): 90+ languages including Arabic, up to
-  100,000 characters per request, audio tags, IPA. The maker calls it
+  100,000 characters per request on the maker's page (plan to 10,000:
+  the adapter refuses more), audio tags, IPA. The maker calls it
   a net upgrade over v3 in almost every case [S1][S6]. On v4 the Style
   and Speed controls are not available and SSML is not supported
   [S2]. `language_code` takes ISO 639-1 codes [S2].
@@ -36,9 +37,9 @@ first call: two calls per step.
   supported for multilingual_v2 models [S9].
 - Flash v2.5: 32 languages, 40,000 characters, smaller and faster,
   reads symbols and numbers worse [S1][S6]. Not for client scripts.
-- Default: v4. Change to Multilingual v2 when the cause of a failure
-  is the model (numbers misread, long-form drift), and then set no
-  `language_code` (second-attempt.md).
+- Use v4. The adapter does not offer Multilingual v2, because a
+  request on it cannot name a language: fix a misread or drift in the
+  script or pronunciation dictionary (second-attempt.md).
 
 ## Choosing the voice
 
@@ -143,7 +144,7 @@ has to be set and then measured.
    from the measured values: more than about 1 LU between parts is a
    level fault to fix in the mix, not by a new read [judgment]. "Sounds
    older" cannot be measured: the viewer's report if sure, otherwise
-   hold the part and compare it blind against a good one.
+   hold the part until a viewer's report sets it beside a good one.
 4. Change one thing in the odd part: restore the pinned model and
    settings, then re-read. A pace fault on v4 is cured in the script
    (shorter or longer sentences, pauses), never by a speed value the

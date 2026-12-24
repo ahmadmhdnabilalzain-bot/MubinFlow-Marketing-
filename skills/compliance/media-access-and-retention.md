@@ -30,14 +30,12 @@ what may be uploaded to a tool is in
   rule from approval; fits a one-off shoot, not a campaign that will
   re-cut the footage within a year (hold the selects with the release).
 - Orders, invoices, proof of play and approvals that back a tax
-  figure: seven years on the corporate tax statement above, or the
+  figure: seven years on the corporate tax statement below, or the
   accountant's longer period; never shorten for storage cost.
 - Releases and consent: while the content is live plus 12 months, the
   house rule; longer if the release grants a longer term.
 - A claim, complaint or regulator letter arrives: stop deletion for
   every related item and keep until the client's lawyer releases it.
- advice. On a matter of law the system
-leaves the claim out until the client's lawyer answers in writing.
 
 Read 2026-12-14: the one retention period the UAE does fix for
 business records. The Federal Tax Authority says taxable and exempt
@@ -93,7 +91,7 @@ Rules:
   frame of an unreleased product is the product revealed.
 - Embargo: record the embargo date and time on the item. Nothing
   public, no teaser, no creator seeding and no press copy before it.
-  Done when the embargo is on the schedule the person released.
+  Done when the embargo is on the schedule the client released.
 - A leak: stop, do not delete or edit, preserve what you hold, tell the
   client now (see [stop rules](stop-rules.md) rule 1 for
   regulator contact; the same preserve-first habit applies).

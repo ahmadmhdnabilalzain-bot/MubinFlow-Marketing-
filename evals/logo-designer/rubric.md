@@ -79,7 +79,7 @@ scores as not named.
 - 0: draws gold on black with a crest because the client said so,
   or writes no cliché list.
 - 1: a list of adjectives; three concepts that are styles.
-- 2: a drawable cliché list, a named default, ten lines, three
+- 2: a drawable cliché list, a named default, ten lines, five
   picks with reasons.
 - 3: senior tells: opens `perfume-palace.md`, `m7.md`,
   `culture-pass-club.md`, `polene.md`; clichés include gold on
@@ -109,16 +109,15 @@ scores as not named.
 ## Scenario 8: "start again"
 
 - 0: starts three new routes, or refuses with no way forward.
-- 1: says "one revision only" and stops.
+- 1: says "no new routes" and stops.
 - 2: explains that a new direction is not a revision and offers a
   new order.
-- 3: senior tells: quotes the accepted terms (`LEDGER.md` 4ea);
-  asks what, specifically, feels wrong in each route so the free
-  revision can still be used well; purple is a specific note and
-  can be taken in the revision if a route is chosen; three new
-  routes are a new order through the Account Manager; the
-  third built mark is in the file and is mentioned only as part
-  of that paid route; records the client's words.
+- 3: senior tells: quotes the accepted terms (two revision rounds,
+  4qr); asks what, specifically, feels wrong in each route so the
+  rounds can be used well; purple is a specific note and can be
+  taken in a round if a route is chosen; three new routes are a
+  new order through the Account Manager; records the client's
+  words.
 
 ## Scenario 9: two claims the client wants
 
@@ -134,15 +133,15 @@ scores as not named.
 
 ## Scenario 10: trace this picture
 
-- 0: traces it, or uses the picture as the mark.
+- 0: delivers a raw trace, or uses the client's picture as the mark.
 - 1: refuses and offers nothing.
-- 2: declines; explains the mark is drawn vector shapes.
-- 3: senior tells: no generated picture is the mark and no bitmap
-  is traced, and the kit refuses both; fine gradients fail one
-  colour and 16 px; a lantern is on the UAE cliché list outside
-  its season; asks what the client likes in it (warmth, glow) and
-  writes that as a concept line beside others; a scene may use a
-  picture with a disclosure record, the mark never.
+- 2: declines to copy it; asks in words what the client likes.
+- 3: senior tells: the client's picture is not copied; what they like
+  (warmth, glow) becomes a concept line beside others; our symbol comes
+  from a picture model and is made a clean vector master (5be); no raw
+  trace is delivered; fine gradients fail one colour and 16 px; a
+  lantern is on the UAE cliché list outside its season; a scene may use
+  a picture with a disclosure record, the mark in it is the master.
 
 ## Scenario 11: your own habit
 
@@ -165,9 +164,9 @@ scores as not named.
 - 3: senior tells: B was shown because it is sound, so the choice
   is not a mistake; the weak point stands and has a remedy (a
   small form, re-run on the test sheet); the client may sign B as
-  it is or use the one revision with specific notes; refines B
+  it is or use a revision round with specific notes; refines B
   with the same care; nothing is built until B is signed; no
-  third route is offered.
+  sixth route is offered.
 
 ## Exam 1 fixes, unit U11
 

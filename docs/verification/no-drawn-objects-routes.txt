@@ -1,0 +1,44 @@
+No drawn objects: live run of every route, 2026-12-23.
+
+
+1. Page assembler
+inline SVG cup: ok=false page.html: refused, it draws inline SVG that is not o
+  ne of our icons or the logo file; no object is drawn in code: use a pict
+data:svg picture: ok=false page.html: refused, it holds a picture in a data:sv
+  g address; no object is drawn in code: use a picture, film or model file
+supplied picture: ok=true 
+
+2. Workspace build (the door before vite runs)
+drei sphere: refused: src/a.jsx: refused, it uses drei's Sphere, which is not 
+  a listed helper; no object is drawn in code: use a picture, film or mode
+supplied model loaded: passes
+
+3. Agent scene page (studio scene renderer)
+canvas arcs: ok=false stills=0 index.html: refused, it draws on a 2D canvas; n
+  o object is drawn in code: use a picture, film or model file with a reco
+type and light: ok=true stills=2 
+
+4. Film composition (media studio) and 5. edit road (renderFile)
+media globe: ok=false geo-globe: refused, it draws a globe in code; objects ar
+  e never drawn in code: ask the picture seat for a generated picture or f
+edit globe: refused: composition refused: clip "c" (geo-globe): geo-globe: ref
+  used, it draws a globe in code; objects are never drawn in code: ask the
+media type: ok=true 
+edit type: film of 40 frames
+
+6. Shader writer
+hand-written bottle: a: it draws a distance function of a solid (sd...); no ob
+  ject is drawn in code: use a picture, film or model file with a record
+rounded mask: passes
+
+7. 3D shot: order files carried into the engine
+box: ok=false item: a box model is refused, it is drawn from shapes; ask the p
+  icture seat for a generated picture or film, or use a supplied GLB
+supplied model file: ok=true still made
+
+8. Blender jewel template (job only; bpy not run here)
+built band: ok=false
+supplied ring.glb: ok=true
+
+9. Site builder product section
+drawn slab elements: 0; client picture shown: true

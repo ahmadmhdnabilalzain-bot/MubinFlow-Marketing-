@@ -59,8 +59,8 @@ reader will look for it.
 4b. Reconcile the figures before the estimate. (1) Recompute every
    total from its lines. (2) List differences beside the budget, never
    as budget lines. (3) Client ad spend, permits, third-party licences
-   (music, stock, fonts, creator rights) and printing are separate
-   quote lines at what they cost the agency: not marked up, no
+   (music, fonts, creator rights) and printing are separate
+   lines at what they cost the agency: not marked up, no
    margin (4ml). A licence line appears only when the client asks for
    something that needs one. Every paid service the agent uses is inside
    the owner's fixed price (`../tools.md`). No padding line.
@@ -102,9 +102,8 @@ reader will look for it.
 
 ## Decision points
 
-- Average under the sheet's bar, or a line at 3 or below: the plan is
-  returned to you; fix that line first. The pass mark is 90 for every
-  piece, and the recorded score is the
+- Average under 9 of 10, or a line under 8: the plan is returned to you;
+  fix the lowest line first and score again. The recorded score is the
   `creative-director`'s, not yours.
 - The host gives no estimate: stop and ask; do not guess one.
 - Steps sum above the estimate: cut a class's shots or ask the
@@ -156,8 +155,8 @@ a day for a campaign's pieces planned together.
 
 ## Choosing
 
-- **Return to you** fits an average under the bar or a line at 3 or
-  below; **sign off** fits a score of 90 or more, for every piece.
+- **Return to you** fits an average under 9 or a line under 8; **sign
+  off** fits 9 or more with no line under 8.
 - **Cut a class's shots or change the estimate** fits steps above the
   estimate; trimming attempts below a class's need is rejected because it
   moves the cost into rework.

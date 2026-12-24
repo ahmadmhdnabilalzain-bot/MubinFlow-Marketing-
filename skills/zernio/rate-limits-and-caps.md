@@ -43,9 +43,11 @@ class `job` counts 5 [S13].
 
 - 25 posts per hour per account. A post over the hourly cap is held
   and posted automatically, not rejected [S12].
-- Daily caps per account: Instagram 100, Facebook 250, Threads 250,
-  X 50, Pinterest 25, TikTok 15 videos and 15 photos on Business-app
-  connections, and 50 for every other platform [S12].
+- Daily caps per account: Facebook 250, Threads 250, X 50,
+  Pinterest 25, TikTok 15 videos and 15 photos on Business-app
+  connections, and 50 for every other platform [S12]. Zernio allows
+  Instagram 100, but Instagram's own API limit of 50 binds
+  ([Instagram](instagram-posting.md)).
 - A daily cap or an account cooldown still returns `429` with the
   cooldown in the message [S12].
 - Facebook Reels: 30 per Page in a rolling 24 hours [S12][S24].
@@ -86,15 +88,16 @@ Zernio retries a platform `429` or `5xx` up to 3 times; a reset under
 
 - Parallel analytics loops across clients; the workspace shares one
   analytics cap in 30-second windows [S12].
-- Hard-coding 100 or 600 from a doc; the limits vary by plan and
+- Hard-coding 50 or 600 from a doc; the limits vary by plan and
   rise with accounts [S12].
 - Treating a held post as failed and re-creating it; it posts by
   itself, and the duplicate posts twice [S12][S10].
 
 ## Where the comment limits sit
 
-No comment-only limit is published. Replies and reads draw on the
-request budget above; Reddit's 1,000 requests per 10 minutes per user,
+Replies and reads draw on the request budget above, and comment, ad
+comment and review reads by key are capped at 1,800 an hour (read
+2026-12-24); Reddit's 1,000 requests per 10 minutes per user,
 Instagram's own private-reply refusal, the one-private-reply rule
 and the DM allowance are in [comments](comments-api.md) [S14603].
 
@@ -111,4 +114,4 @@ and the DM allowance are in [comments](comments-api.md) [S14603].
 - Many clients in one workspace: the budget is shared, so stagger the
   nightly jobs by client rather than firing them together.
 - Not suited: raising the plan for headroom the agency does not use;
-  cost decisions go to the owner.
+  the managing director settles cost questions (4gi).

@@ -40,19 +40,20 @@ playbook covers the build phases between.
    blocker remains and the client signs.
 8. Pre-launch: lower the domain's DNS time-to-live, back up, write
    the rollback, freeze the content, set the launch window.
-9. Go-live: switch, then run the live checks (below); keep the old site
-   reachable until the checks pass.
-10. Hypercare: daily checks for the first week; errors, forms received,
-    tracking events seen, speed measured on live.
-11. Handover: access, documentation, backup routine, support terms, the
-    renewal dates for domain, hosting and certificate ([project
+9. Go-live: we do not host or sell domains. The client's administrator
+   makes the switch from our hand-over zip and set-up guide; then run the
+   live checks (below) with the old site still reachable.
+10. No hypercare: the guide tells the client what to check in week one
+    (errors, forms, tracking, speed); we keep no watch and hold no access.
+11. Handover: documentation, the set-up guide; domain, hosting
+    and certificate renewals are the client's own ([project
     closure](project-closure.md)).
 
 ## UAT: how to run it
 
 - Entry: staging complete, internal test passed, test accounts ready.
 - Cases: 15 to 30 written steps for the main journeys: find the page,
-  read in Arabic and English, fill the form, pay or book, receive the
+  read in each chosen language, fill the form, pay or book, receive the
   confirmation, reach the thank-you page where the tag fires. Each
   has an expected result.
 - Who: the client's named testers, on their own phones and laptops;
@@ -82,10 +83,10 @@ tests what they like and finds the rest after launch.
 
 ## DNS and rollback
 
-Lower the time-to-live to a few minutes at least 48 hours before the
-switch [judgment]; keep the old server for 14 days; write the
-rollback as numbered steps with the person who executes each. A
-switch with no rollback is a bet.
+The client's administrator lowers the time-to-live to a few minutes at
+least 48 hours before the switch and keeps the old server for 14 days
+[judgment]; our guide writes the rollback as numbered steps. A switch
+with no rollback is a bet.
 
 ## Quality gate
 
@@ -95,8 +96,8 @@ switch with no rollback is a bet.
 - Redirect list tested; tracking tested on live within an hour of
   switch.
 - Rollback written and walked through.
-- Domain, hosting and certificate renewal dates recorded with an
-  owner.
+- The guide says the client owns domain, hosting and certificate
+  renewals.
 
 ## Choosing
 

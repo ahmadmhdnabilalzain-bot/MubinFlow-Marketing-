@@ -8,6 +8,8 @@ not read. "Seen on" counts the 41 sites of the
 teardown (`docs/benchmarks/web-award-sites/libraries-seen.md`).
 Verdicts: use where commercial use is allowed; study only; reject.
 Sites' own code is never copied.
+A verdict of use is about the licence: `site_workspace` installs only
+its allowlist, so report any other package as not built.
 
 ## three.js (mrdoob/three.js)
 - Licence: MIT [S730]
@@ -65,14 +67,15 @@ Sites' own code is never copied.
 - Latest, released: 1.3.30, 2026-12-01
 - Seen on: 11
 - Gives: smooth scroll with a raf hook, small
-- Verdict: use where commercial use is allowed
+- Verdict: reject for our builds: native scroll only, never taken over
+  (LEDGER 4sh item 103)
 
 ## Locomotive Scroll 5
 - Licence: MIT [S738]
 - Latest, released: 5.1.2, 2026-12-02
 - Seen on: not matched
 - Gives: smooth scroll and scroll triggers on Lenis
-- Verdict: use where commercial use is allowed
+- Verdict: reject for our builds, as Lenis
 
 ## Motion (motion.dev)
 - Licence: MIT [S739]
@@ -93,17 +96,16 @@ Sites' own code is never copied.
 - Latest, released: 3.15.1, 2026-11-04
 - Seen on: 22 text, 18 ScrollTrigger
 - Gives: timelines, ScrollTrigger, Flip, SplitText
-- Verdict: study only: owner rule 4dx keeps it out of our builds; the licence
-  page now reads as permissive, the lead may revisit; open map in gsap-to-open-
-  map.md
+- Verdict: study only: owner rule 4dx keeps it out of every build,
+  whatever the licence says; open map in gsap-to-open-map.md
 
 ## OGL
 - Licence: Unlicense [S740]
 - Latest, released: 1.0.11, 2025-01-27
 - Seen on: not matched
 - Gives: tiny WebGL library for shader-led pages
-- Verdict: use where commercial use is allowed; Unlicense, no licence file at
-  the repository root
+- Verdict: study only: our builds use three.js here (website guide G41);
+  Unlicense, no licence file at the repository root
 
 ## PixiJS
 - Licence: MIT [S741]
@@ -156,8 +158,8 @@ Sites' own code is never copied.
 - Latest, released: 2.10.3, 2024-08-12
 - Seen on: 1
 - Gives: page transitions on multi-page sites
-- Verdict: use where commercial use is allowed; last release 2024; view
-  transitions are the default now [S712]
+- Verdict: study only: view transitions replace it (website guide G32)
+  [S712]; last release 2024
 
 ## Swup
 - Licence: MIT [S748]
@@ -228,7 +230,8 @@ Sites' own code is never copied.
 - Latest, released: 2.2.4, 2023-09-19
 - Seen on: 3
 - Gives: audio sprites and playback
-- Verdict: use where commercial use is allowed; last release 2023
+- Verdict: study only: our builds use Web Audio (website guide G35);
+  last release 2023
 
 ## Tone.js
 - Licence: MIT [S756]
@@ -272,13 +275,14 @@ Sites' own code is never copied.
 ## By verdict
 
 - Use: three.js, React Three Fiber, drei, postprocessing, Rapier,
-  cannon-es, Theatre.js, Lenis, Locomotive Scroll, Motion, anime.js,
-  OGL, PixiJS, Babylon.js, PlayCanvas, Rive, lottie-web, dotLottie,
-  Barba, Swup, glTF Transform, meshoptimizer, Draco, gltfjsx,
-  lil-gui, Tweakpane, three-mesh-bvh, troika-three-text, Howler,
-  Tone.js, r3f-scroll-rig, three-globe.
-- Study only: GSAP (owner rule 4dx), Spline runtime.
-- Reject: LYGIA for client work.
+  cannon-es, Theatre.js, Motion, anime.js,
+  PixiJS, Babylon.js, PlayCanvas, Rive, lottie-web, dotLottie, Swup,
+  glTF Transform, meshoptimizer, Draco, gltfjsx, lil-gui, Tweakpane,
+  three-mesh-bvh, troika-three-text, Tone.js, r3f-scroll-rig, three-globe.
+- Study only: GSAP (owner rule 4dx), Spline runtime, and OGL, Barba
+  and Howler (website guide G41).
+- Reject: LYGIA for client work; Lenis and Locomotive Scroll in any
+  build (they take over scroll).
 
 Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
 
@@ -288,9 +292,8 @@ Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
   read, whose last release is recent and whose gzipped size fits the
   budget; study only GSAP and the Spline runtime; reject LYGIA for
   client work.
-- **Engine by idea**: three.js or R3F for a scene; OGL when only a
-  shader quad is needed; PixiJS for 2D; Babylon.js or PlayCanvas only
+- **Engine by idea**: three.js or R3F for a scene, a lone shader
+  quad included; PixiJS for 2D; Babylon.js or PlayCanvas only
   when the client's team already works in them.
 - **Physics**: Rapier for a visitor-driven pile; none for fixed motion.
-- **Trap**: citing "seen on" counts as quality. They show use, not fit.
-  Re-read each licence before a new project.
+- **Trap**: "seen on" shows use, not quality. Re-read each licence.

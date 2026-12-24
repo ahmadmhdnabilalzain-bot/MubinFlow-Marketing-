@@ -2,9 +2,9 @@
 
 Verified: 2026-12-15
 
-Site pictures are made by Nano Banana 3 only, as
-[Art ordering](art-ordering.md) says. There is no other picture model
-and no fallback.
+Picture models are Nano Banana 3, Flux 3.1 and Muse Image 2, chosen
+by the kind of picture. Site pictures whose layers are lifted out go
+to Nano Banana 3, as [Art ordering](art-ordering.md) says.
 
 When you need a real photograph-grade picture or a real 3D render for
 a page, read "Choose the tool", then the section of the tool you
@@ -30,8 +30,8 @@ review.
   recipes).
 - A diagram, chart, logo, icon or any words: neither. Use HTML, an
   SVG you can justify as a diagram, or the client's own file.
-- A real person's likeness or a real brand's logo: neither; ask the
-  owner.
+- A real person's likeness is never generated: use the client's own
+  photograph of them. A real brand's logo: the client's own file.
 
 Hand-drawn placeholder art is banned in every lab, recipe and build
 (owner, 4iy): no CSS or SVG blobs, arches, suns, waves, or label-only
@@ -47,8 +47,9 @@ The real path, step by step:
    is not configured, `media_make` for a site picture is refused in
    words and nothing is spent: say so in your report and ask for the
    picture to be supplied, never draw a stand-in.
-2. A signed generation plan exists for your piece. Today the
-   generation specialist writes and signs it, and it lists each site
+2. A signed generation plan exists for your piece. The generation
+   specialist writes it, the Creative Director signs it, and it lists
+   each site
    picture as an asset of kind `picture` with the setting
    `need: site-imagery` (that setting sends it to Nano Banana 3, and so
    does `need: people`). You do not write the plan yourself.
@@ -132,8 +133,9 @@ recipes say.
 - The provenance record of each picture carries the model and the
   seed. Keep both with the file.
 - Blender 5.3.1 is the renderer [S39656]. Blender is GPL software;
-  whether that covers images it renders is not verified here
-  [unverified]. Check with the lead before a client delivery.
+  its licence page says what you create with it is yours to use,
+  renders included (blender.org/about/license, read 2026-12-24). Assets
+  and add-ons brought into a scene keep their own licences.
 - Nothing is delivered as "photographed": a generated picture is made,
   and the provenance record says so. Keep that wording in any client
   note.
