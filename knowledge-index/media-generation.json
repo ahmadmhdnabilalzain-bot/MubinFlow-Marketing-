@@ -107,18 +107,18 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"6a040511fa",
+   "hash":"cb81fdd368",
    "tags":[
-   "shot","change","effects","cause","checks","plate","single","typical"
+   "change","shot","effects","cause","checks","plate","single","typical"
   ],"sections":[
    [1,1,"CGI and effects: the review bar, failures and gaps"],
    [14,2,"The bar: ten checks, each pass or fail"],
    [45,2,"Scoring in four bands"],
    [58,2,"Failures and fixes, in one index"],
    [82,2,"Routes when a model is the cause"],
-   [88,2,"The line plan: what a plan names"],
-   [103,2,"Gaps: tools and models we lack"],
-   [133,2,"Sources"]
+   [89,2,"The line plan: what a plan names"],
+   [104,2,"Gaps: tools and models we lack"],
+   [134,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
@@ -314,9 +314,9 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"05f51f4716",
+   "hash":"f5f5b6cc55",
    "tags":[
-   "reference","product","shot","frame","character","keeping","model",
+   "reference","product","frame","shot","character","keeping","model",
    "real"
   ],"sections":[
    [1,1,"References and consistency"],
@@ -328,8 +328,8 @@
    [97,2,"Quality of a reference (check before attaching)"],
    [110,2,"Consistency across pieces"],
    [129,2,"Continuity between shots: clothing, proportions, places…"],
-   [165,2,"Failure modes"],
-   [172,2,"Choosing"]
+   [166,2,"Failure modes"],
+   [173,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",

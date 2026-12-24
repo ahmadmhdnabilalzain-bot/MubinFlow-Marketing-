@@ -45,7 +45,8 @@ Continuity is therefore planned before the first call, not fixed after.
 
 - Last frame to first frame: Happy Wan can start a shot from the
   last frame of the one before ([recipe](recipe-happy-wan.md)); use it
-  where the same subject continues [S31].
+  only to carry one unbroken movement on, at most two joins in a row;
+  who a person is comes from the original reference pack [S31].
 - Reference pictures: both film models take references by role; the
   person or product reference is attached to every shot that shows
   them ([reference roles](reference-roles.md)) [S31].

@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674506
+   "bytes": 15674575
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,35 +832,35 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12883691
+   "bytes": 12883760
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846276
+   "bytes": 13846345
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11242699
+   "bytes": 11243623
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129441
+   "bytes": 6129728
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10516979
+   "bytes": 10517903
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570480
+   "bytes": 6570767
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11160787
+   "bytes": 11161711
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10159214
+   "bytes": 10160078
   },
   "website/order-steps": {
    "files": 61,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432193
+   "bytes": 5432262
   },
   "seo-geo/studies": {
    "files": 814,
@@ -912,7 +912,7 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527457
+   "bytes": 1527512
   },
   "logo-and-identity/review-bar": {
    "files": 250,
@@ -920,7 +920,7 @@
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514693
+   "bytes": 1514748
   },
   "seo-geo/review-bar": {
    "files": 257,
@@ -928,11 +928,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561795
+   "bytes": 1561850
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487494
+   "bytes": 1487549
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -25501,9 +25501,9 @@
      "drive-the-edit-suite.md": [
       "Playbook: drive the edit suite",
       "Verified: 2026-12-14",
-      "2f8fbca70587190b",
+      "d2cf2fd02405c038",
       "craft",
-      3248
+      3188
      ],
      "fine-cut-and-lock.md": [
       "Playbook: fine cut and lock",
@@ -26448,9 +26448,9 @@
      "craft-continuity.md": [
       "Craft: continuity across generated shots",
       "Verified: 2026-12-21",
-      "4436d15ec70b1427",
+      "212b4c5526c06591",
       "craft",
-      5365
+      5457
      ],
      "craft-cutting-rhythm.md": [
       "Craft: cutting rhythm for generated shots",
@@ -26623,9 +26623,9 @@
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
       "Verified: 2026-12-23",
-      "932ab579e4f80c03",
+      "d7149b1a524ea8e1",
       "craft",
-      6944
+      7077
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
@@ -26736,16 +26736,16 @@
      "after-a-refusal.md": [
       "Playbook: after a refused attempt",
       "Verified: 2026-12-06",
-      "534603d553f1e4a1",
+      "abb5b5c1ce022216",
       "craft",
-      5956
+      6051
      ],
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
       "Verified: 2026-12-10 (film study added)",
-      "a889b6f0f981f266",
+      "645db7e95b378d27",
       "craft",
-      7192
+      7330
      ],
      "audit-first-attempt.md": [
       "Playbook: audit the first-attempt rate",
@@ -26911,9 +26911,9 @@
      "queues-and-limits.md": [
       "Playbook: queues, refusals and limits",
       "Verified: 2026-12-20",
-      "9ecb6440c605489f",
+      "1fc6e44a18ce67b6",
       "craft",
-      5803
+      5869
      ],
      "read-the-tool-first.md": [
       "Playbook: read the tool's minimums and defaults...",
@@ -26925,16 +26925,16 @@
      "references-and-consistency.md": [
       "Playbook: references and consistency",
       "Verified: 2026-12-10 (film study added)",
-      "c16c9b13d22a68c5",
+      "97e431c6d3712ab4",
       "craft",
-      8989
+      9074
      ],
      "series-identity-drift.md": [
       "Playbook: a character that drifts across a series",
       "Verified: 2026-12-13",
-      "105bdfc48f12638c",
+      "3cc33b306b3b1952",
       "studies",
-      5576
+      5645
      ],
      "settings-and-cost.md": [
       "Playbook: settings and the estimate",
@@ -32894,9 +32894,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "15bbf2a224ca48d0",
+     "f1e50bc7aa5c6b48",
      "review-bar",
-     6351
+     6406
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
@@ -32985,9 +32985,9 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "59055a36b7b66f49",
+     "65dbaa74851e02c4",
      "craft",
-     8956
+     9018
     ],
     "request-sheet.md": [
      "The request sheet",
@@ -33404,9 +33404,9 @@
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
        "Read when the piece needs a named look built fr...",
-       "f32bf31378b1163b",
+       "25abe1d2d39ed884",
        "craft",
-       4753
+       4978
       ],
       "index.md": [
        "Which style",
@@ -33560,9 +33560,9 @@
     "sample-patterns.md": [
      "Sample patterns: animation and motion graphics",
      "Verified: 2026-12-10",
-     "8cc0be29b2eb3a48",
+     "f04a222491bf1470",
      "craft",
-     6951
+     6979
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a motion specification or a r...",

@@ -133,8 +133,10 @@ Pick the route by length and cast:
 
 - Quick cuts of about 1.5 s that a kept result shows stay in order, up
   to 45 s in one call: Happy Wan. Otherwise one call a shot.
-- A stitched 45 s from separate clips: the reference route, with the
-  first and last frame of each clip as the joint.
+- A stitched 45 s from separate clips: the reference route. Who a person
+  is comes from the original reference pack, never from a last frame. A
+  last frame may start the next clip only to carry one unbroken movement
+  on, at most two joins in a row.
 - Joining clips already made: `video_extend`, one join at a time.
 - Under 15 s, one shot without an end frame: choose from kept
   results; Muse Video 2.0 only where a person's realism is not in question.

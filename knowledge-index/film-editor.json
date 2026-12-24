@@ -1559,18 +1559,18 @@
   ]},
   {"file":
    "drive-the-edit-suite.md",
-   "hash":"54b778e131",
+   "hash":"68ae1f59f3",
    "tags":[
-   "draft","look","final","note","watching","change","edit","source"
+   "draft","look","final","edit","note","watching","change","source"
   ],"sections":[
    [1,1,"Playbook: drive the edit suite"],
    [5,2,"Trigger"],
    [10,2,"Steps"],
-   [42,2,"Decision points"],
-   [51,2,"Quality gate"],
-   [57,2,"Failure modes"],
-   [63,2,"Effort"],
-   [67,2,"Choosing"]
+   [41,2,"Decision points"],
+   [50,2,"Quality gate"],
+   [56,2,"Failure modes"],
+   [62,2,"Effort"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "fine-cut-and-lock.md",

@@ -25,7 +25,7 @@ skills/generation-specialist/frameworks/camera-and-motion-words.md	105	1bb6da2d0
 skills/generation-specialist/frameworks/craft-camera-colour-index.md	87	b894fe24b9b1	-	0	Indexes numbered camera, light, colour and cut lines.
 skills/generation-specialist/frameworks/craft-camera-moves-by-model.md	128	1f1cd55b83bd	-	0	Picks a camera move with a reason, worded per model.
 skills/generation-specialist/frameworks/craft-colour-and-looks.md	126	c6d312f762b9	3965f2692465	6	Asks for gradable footage and matches shots to one look.
-skills/generation-specialist/frameworks/craft-continuity.md	116	4436d15ec70b	-	0	Keeps people, props and light the same across shots.
+skills/generation-specialist/frameworks/craft-continuity.md	116	4436d15ec70b	212b4c5526c0	1	Keeps people, props and light the same across shots.
 skills/generation-specialist/frameworks/craft-cutting-rhythm.md	139	55901a053ba2	9c1dde90148b	1	Sets held seconds, cut points and end hold for reels.
 skills/generation-specialist/frameworks/craft-light-setups.md	119	9b212345f636	-	0	Words lighting set-ups and checks them on the clip.
 skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	525d4b72357d	-	0	Picks shot size and lens look for each frame.
@@ -50,7 +50,7 @@ skills/generation-specialist/frameworks/prompt-method-2.md	202	3a3561608497	f463
 skills/generation-specialist/frameworks/prompt-method.md	228	a2e7ee4c8b86	360f0abd75e0	6	Builds intent, beats and shot spec before any prompt.
 skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	-	0	Records provenance actions when text is set over a picture.
 skills/generation-specialist/frameworks/ramadan-back-schedule.md	66	af7987f2861a	2c0dca1ceff3	2	Counts production days back from the estimated first day.
-skills/generation-specialist/frameworks/recipe-happy-wan.md	151	44ebdc04b701	932ab579e4f8	4	build Happy Wan prompts and pick the route by length
+skills/generation-specialist/frameworks/recipe-happy-wan.md	148	932ab579e4f8	d7149b1a524e	1	build Happy Wan prompts and pick the route by length
 skills/generation-specialist/frameworks/recipes-cars-fashion.md	135	fbb0e4196195	85af7a44b4fe	6	Keeps real cars and garments exact in generated scenes.
 skills/generation-specialist/frameworks/recipes-food-and-interiors.md	132	87910764bc14	-	0	Lists safe food and interior shots and when to composite.
 skills/generation-specialist/frameworks/recipes-fragrance.md	84	8924aa8fda4e	5d3cc976cb7b	5	Generates liquid and smoke around a real photographed bottle.
@@ -65,7 +65,7 @@ skills/media-generation/cgi-compositing-and-plates.md	207	debb11cee123	-	0	Join 
 skills/media-generation/cgi-product-shots.md	176	9488c94d4e6d	cf7a9b8350ad	13	Light, frame and check a product hero shot
 skills/media-generation/cgi-simulation-looks.md	198	1d9a4ef55ae9	7ddd6c862a37	15	Ask for believable liquid, smoke, cloth and particles
 skills/media-generation/cgi-vfx-method.md	147	06d931e323c4	c652658eba51	3	Pick the cheapest effect route that reads real
-skills/media-generation/cgi-vfx-review-bar.md	139	db67baeef00a	-	2	Pass or fail an effect shot on ten checks
+skills/media-generation/cgi-vfx-review-bar.md	135	15bbf2a224ca	f1e50bc7aa5c	1	Pass or fail an effect shot on ten checks
 skills/media-generation/cgi-vfx-uae-briefs.md	173	2a1a0e023247	83f84368822d	3	Copy worked effect decisions for UAE client briefs
 skills/media-generation/choosing-models.md	142	c98d34c6493e	4c7e4a0cecfe	2	pick route, picture or film model and mode per shot
 skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
@@ -77,7 +77,7 @@ skills/media-generation/photographed-people.md	86	3bc803003e6e	-	0	write photogr
 skills/media-generation/preflight.md	116	6badf7e2c6a8	55553d2a80c8	3	Check 25 items before any paid attempt
 skills/media-generation/product-fidelity.md	109	27dd102eae67	59a101bd1eb9	11	Hold the client product true in generated media
 skills/media-generation/reference-method.md	81	3758e50563c3	-	0	Compare the piece beside named leading references
-skills/media-generation/references-consistency.md	185	587f1bd5b70e	d48128cbdc6a	1	Keep product, character and look across pieces
+skills/media-generation/references-consistency.md	185	59055a36b7b6	65dbaa74851e	1	Keep product, character and look across pieces
 skills/media-generation/request-sheet.md	154	8669b41c77aa	4ef61405c186	4	Record each attempt on one sheet per piece
 skills/media-generation/route-decision.md	175	abd10ba49326	129c3c3dba1a	1	Choose a route from what client files show
 skills/media-generation/scoring-sheet.md	166	0f1b5d0660ad	df349699d30f	21	Score a result per line from real inputs
@@ -93,8 +93,8 @@ skills/generation-specialist/library/d35/vector-animation-lottie.md	132	8e8c2166
 skills/generation-specialist/library/open-generation/generation-metrics.md	102	4b5a38413267	1db0fcdcc16f	5	Read model benchmark metrics with care before trusting a score
 skills/generation-specialist/owner-terms.md	38	70357ee11de3	-	1	Apply the generated owner terms that bind this seat
 skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md	92	c13800157aef	f86f3efe7a2d	2	Make aerial and time-lapse shots from client plates, never invented landmarks
-skills/generation-specialist/playbooks/after-a-refusal.md	133	da160da67705	534603d553f1	3	Recover from a refused asset within two attempts and stop numbers
-skills/generation-specialist/playbooks/ai-characters-across-shots.md	147	f9286c0549f0	a889b6f0f981	7	Keep one generated character identical across shots with a sheet
+skills/generation-specialist/playbooks/after-a-refusal.md	129	534603d553f1	abb5b5c1ce02	1	Recover from a refused asset within two attempts and stop numbers
+skills/generation-specialist/playbooks/ai-characters-across-shots.md	144	a889b6f0f981	645db7e95b37	1	Keep one generated character identical across shots with a sheet
 skills/generation-specialist/playbooks/audit-first-attempt.md	104	33c12f961ce9	98c1cf176025	1	Measure monthly first-attempt acceptance and find the failing causes
 skills/generation-specialist/playbooks/batch-variants-and-localisation.md	104	46c068edbe3c	-	0	Produce language and size variants of one accepted asset in batches
 skills/generation-specialist/playbooks/blender-scene-then-render.md	270	4b768de2e233	-	0	Block a scene in Blender, then render it with a model
@@ -118,10 +118,10 @@ skills/generation-specialist/playbooks/picture-prompt.md	90	0cb4e32817e5	-	0	Wri
 skills/generation-specialist/playbooks/place-same-room-and-walkthrough.md	91	cd4c17ec12ab	-	0	Keep one room consistent across shots and walk-throughs
 skills/generation-specialist/playbooks/plan-a-month-in-one-run.md	81	e8c6ebbf611e	-	0	Plan a month of one kind of piece in one run
 skills/generation-specialist/playbooks/product-and-place-fidelity.md	143	6239c6981747	bdfe7d9bf5ed	2	Keep real products, labels and places true in every frame
-skills/generation-specialist/playbooks/queues-and-limits.md	134	e1a5f6ef5971	-	0	Handle queued, rejected, moderated and limited paid requests
+skills/generation-specialist/playbooks/queues-and-limits.md	132	9ecb6440c605	1fc6e44a18ce	1	Handle queued, rejected, moderated and limited paid requests
 skills/generation-specialist/playbooks/read-the-tool-first.md	49	3837c686ea80	-	0	Read tool minimums and defaults before any command or render
-skills/generation-specialist/playbooks/references-and-consistency.md	193	2db76f5ecfba	c16c9b13d22a	6	Build anchor references so products and characters stay the same
-skills/generation-specialist/playbooks/series-identity-drift.md	110	105bdfc48f12	-	0	Measure and fix a character drifting across a series
+skills/generation-specialist/playbooks/references-and-consistency.md	192	c16c9b13d22a	97e431c6d371	3	Build anchor references so products and characters stay the same
+skills/generation-specialist/playbooks/series-identity-drift.md	110	105bdfc48f12	3cc33b306b3b	1	Measure and fix a character drifting across a series
 skills/generation-specialist/playbooks/settings-and-cost.md	115	a612f38bb83b	1744c7ddd743	1	Set every costly field and estimate inside the reserve
 skills/generation-specialist/playbooks/shot-plan-from-reports.md	70	4a33a5f5ef7d	-	0	Give every shot a reason found in competitor and client reports
 skills/generation-specialist/playbooks/small-budget-film.md	71	2be3979365a7	d72a571a2868	1	Make a film on a small reserve by cutting scope

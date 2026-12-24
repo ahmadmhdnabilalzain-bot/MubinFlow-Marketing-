@@ -492,19 +492,19 @@
   ]},
   {"file":
    "craft-continuity.md",
-   "hash":"4339c5932a",
+   "hash":"dbd80fb839",
    "tags":[
-   "shots","same","reference","light","right","keep","left","person"
+   "shots","reference","same","light","person","right","keep","left"
   ],"sections":[
    [1,1,"Craft: continuity across generated shots"],
    [11,2,"Why generated shots drift"],
    [17,2,"Rules of the lines (ids CAM-CT)"],
    [44,2,"Tools in our flow"],
-   [60,2,"Prompt patterns per model"],
-   [76,2,"Checks a reviewer can apply"],
-   [87,2,"Failures and fixes"],
-   [100,2,"UAE example (fictional client)"],
-   [107,2,"Choosing"]
+   [61,2,"Prompt patterns per model"],
+   [77,2,"Checks a reviewer can apply"],
+   [88,2,"Failures and fixes"],
+   [101,2,"UAE example (fictional client)"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "craft-cutting-rhythm.md",
@@ -886,10 +886,10 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"c1c63c0f10",
+   "hash":"d686b302c8",
    "tags":[
-   "shot","clip","reference","judgment","ratio","references","cause",
-   "field"
+   "shot","clip","reference","judgment","ratio","join","references",
+   "cause"
   ],"sections":[
    [1,1,"Recipe: Happy Wan"],
    [17,2,"Settings"],
@@ -899,7 +899,7 @@
    [103,2,"Faults seen and fixes"],
    [117,2,"Joining clips: extend-video"],
    [130,2,"Choosing"],
-   [144,2,"Decision rule"]
+   [146,2,"Decision rule"]
   ]},
   {"file":
    "recipes-cars-fashion.md",
@@ -1125,39 +1125,39 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"02fed21499",
+   "hash":"40a899fb8c",
    "tags":[
-   "shot","attempt","change","failing","fault","model","refusal","cause"
+   "shot","attempt","change","failing","fault","model","prompt","refusal"
   ],"sections":[
    [1,1,"Playbook: after a refused attempt"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [50,2,"Stop numbers from the rate in the failure"],
-   [78,2,"When to change the shot instead of trying again"],
-   [87,2,"Choosing"],
-   [99,2,"Decision points"],
-   [110,2,"Quality gate"],
-   [115,2,"Output"],
-   [120,2,"Failure modes"],
-   [127,2,"Effort"]
+   [52,2,"Stop numbers from the rate in the failure"],
+   [80,2,"When to change the shot instead of trying again"],
+   [89,2,"Choosing"],
+   [101,2,"Decision points"],
+   [112,2,"Quality gate"],
+   [117,2,"Output"],
+   [122,2,"Failure modes"],
+   [129,2,"Effort"]
   ]},
   {"file":
    "ai-characters-across-shots.md",
-   "hash":"31eb524857",
+   "hash":"244da19042",
    "tags":[
-   "shots","characters","face","anchor","sheet","every","film","never"
+   "shots","characters","face","anchor","sheet","every","never","film"
   ],"sections":[
    [1,1,"Playbook: generated characters held across shots"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Choosing"],
    [32,2,"Steps"],
-   [86,2,"Film-length practice (a character in many shots)"],
-   [117,2,"Decision points"],
-   [129,2,"Output"],
-   [134,2,"Failure modes"],
-   [142,2,"Effort"]
+   [88,2,"Film-length practice (a character in many shots)"],
+   [119,2,"Decision points"],
+   [131,2,"Output"],
+   [136,2,"Failure modes"],
+   [144,2,"Effort"]
   ]},
   {"file":
    "audit-first-attempt.md",
@@ -1578,7 +1578,7 @@
   ]},
   {"file":
    "queues-and-limits.md",
-   "hash":"4ac5ba9b90",
+   "hash":"2648a2c03d",
    "tags":[
    "request","wave","time","judgment","minutes","model","rounds","asset"
   ],"sections":[
@@ -1588,13 +1588,13 @@
    [17,2,"What the queue does"],
    [31,2,"Steps"],
    [63,2,"Choosing"],
-   [74,2,"Decision points"],
-   [81,2,"A model blocked or retired"],
-   [86,2,"Time for a batch"],
-   [113,2,"Quality gate"],
-   [119,2,"Output"],
-   [123,2,"Failure modes"],
-   [130,2,"Effort"]
+   [75,2,"Decision points"],
+   [82,2,"A model blocked or retired"],
+   [87,2,"Time for a batch"],
+   [114,2,"Quality gate"],
+   [120,2,"Output"],
+   [124,2,"Failure modes"],
+   [131,2,"Effort"]
   ]},
   {"file":
    "read-the-tool-first.md",
@@ -1610,9 +1610,9 @@
   ]},
   {"file":
    "references-and-consistency.md",
-   "hash":"e23e317684",
+   "hash":"0d2ed954b1",
    "tags":[
-   "shots","reference","anchor","assets","accepted","still","judgment",
+   "shots","reference","anchor","assets","accepted","judgment","still",
    "light"
   ],"sections":[
    [1,1,"Playbook: references and consistency"],
@@ -1625,30 +1625,30 @@
    [94,3,"The continuity sheet"],
    [117,3,"Held identity"],
    [125,3,"First and last frame chaining"],
-   [143,3,"Canonical references and accepted continuity"],
-   [154,3,"Light, lens and grade"],
-   [165,3,"Limits"],
-   [172,2,"Quality gate"],
-   [177,2,"Output"],
-   [181,2,"Failure modes"],
-   [190,2,"Effort"]
+   [144,3,"Canonical references and accepted continuity"],
+   [155,3,"Light, lens and grade"],
+   [166,3,"Limits"],
+   [173,2,"Quality gate"],
+   [178,2,"Output"],
+   [182,2,"Failure modes"],
+   [191,2,"Effort"]
   ]},
   {"file":
    "series-identity-drift.md",
-   "hash":"faa30aed63",
+   "hash":"8e7c95001f",
    "tags":[
-   "episode","episodes","first","model","anchor","character","chaining",
-   "clips"
+   "episode","episodes","first","model","anchor","character","clips",
+   "every"
   ],"sections":[
    [1,1,"Playbook: a character that drifts across a series"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [22,2,"Steps"],
-   [71,2,"Decision points"],
-   [82,2,"Choosing"],
-   [95,2,"Quality gate"],
-   [101,2,"Failure modes"],
-   [108,2,"Effort"]
+   [72,2,"Decision points"],
+   [83,2,"Choosing"],
+   [96,2,"Quality gate"],
+   [102,2,"Failure modes"],
+   [109,2,"Effort"]
   ]},
   {"file":
    "settings-and-cost.md",

@@ -50,7 +50,8 @@ character sheet; the accepted still of each scene.
    re-anchored on its own drift. Restore the approved sheet.
 5. Fix at the source: open each shot on the accepted still of its scene
    (the anchor), never on the previous clip's last frame; carry the pose
-   across in words; reset the chain after two or three shots at most;
+   across in words; identity comes from the original pack; a last
+   frame carries one unbroken movement only, at most two joins in a row;
    attach the same reference set every time; pin the model and version
    in the record. Done when every shot row names its anchor.
 6. Redo only what is past the first bad episode. Worked case, "Sami the

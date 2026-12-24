@@ -73367,7 +73367,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/craft-continuity.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read when a film of several shots must feel like one place ",
@@ -73794,7 +73794,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Each shot is its own call. One call holds several shots ",
@@ -74043,7 +74043,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/after-a-refusal.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "The `quality-reviewer` refuses an attempt against its ",
@@ -74062,7 +74062,7 @@
     "skills/generation-specialist/playbooks/ai-characters-acr",
     "oss-shots.md"
    ],
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "film or set; the sheet's descriptor goes in whole, never ",
@@ -74476,7 +74476,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/queues-and-limits.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "and stills first, because they gate the rest through ",
@@ -74511,7 +74511,7 @@
     "skills/generation-specialist/playbooks/references-and-co",
     "nsistency.md"
    ],
-   "rules": 8,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A real product must stay true, a character must be the ",
@@ -85859,7 +85859,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-review-bar.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "(M20); never a third try. ⏎ If the same fault returns on ",
@@ -86065,7 +86065,7 @@
   },
   {
    "id": "skills/media-generation/references-consistency.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "for files it stores; the agent never uploads a client's ",

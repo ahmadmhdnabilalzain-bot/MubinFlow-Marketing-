@@ -1193,3 +1193,10 @@ Left for the lead (not about video frames, shoots or 4K):
 - drive-the-edit-suite: whether "the person" is only the client's.
 - the invented worked example of the court programme shows a price
   table and review minutes.
+
+The lead ruled on the clashes and the pages are mended: no object,
+figure or scene in a flat or line style is drawn by code; who a person
+is comes from the original reference pack and a last frame carries one
+unbroken movement only, at most two joins; a refused unpaid prompt gets
+at most two rewrites while paid makes stay two; the editing seat is a
+seat, not a person.

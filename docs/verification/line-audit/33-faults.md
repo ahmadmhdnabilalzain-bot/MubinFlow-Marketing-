@@ -566,3 +566,11 @@ One line a fault: file, line after mending, said, now, why.
 - skills/motion-design/scoring-sheet.md
   lines 5, 81, 98, 107, 115, 119, 149, 157, 171, 184: mended to the owner's
   rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the lead rulings
+
+- skills/motion-design/library/styles/flat-and-line.md
+  lines 7, 38, 56, 74, 90: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/sample-patterns.md
+  lines 126: mended to the owner's rules; see page-reading/reading-1.md.

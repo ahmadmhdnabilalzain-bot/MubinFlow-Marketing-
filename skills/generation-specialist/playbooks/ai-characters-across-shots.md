@@ -64,8 +64,10 @@ rows.
    The rule for the opening of every shot: open on the accepted
    still of that scene (the anchor), never on the last frame of the
    shot before. The pose is carried across in words: write the last
-   pose of one shot as the opening pose of the next. The last frame
-   is used only when the plan chooses the chain (see
+   pose of one shot as the opening pose of the next. Who a person
+   is always comes from the original reference pack, never from a last
+   frame. A last frame may start the next clip only to carry one unbroken
+   movement on, at most two joins in a row (see
    [make a full film](make-a-full-film.md)). Reason: a last frame
    holds the previous clip's drift and each hand-over adds more; the
    anchor resets the face every time [judgment].

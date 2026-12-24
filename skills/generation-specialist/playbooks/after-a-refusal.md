@@ -35,7 +35,9 @@ rules for the second attempt:
      is the right move whenever the same fault would recur: hands, text,
      fast action, crowds, a long take, an exact count.
    - Model: no fall-back to a second film model that nobody asked for.
-     The coded road is one remake, two rewrites, then another shot.
+     A refused prompt that was not paid for is no make: at
+     most two rewrites, then the director changes the idea. Paid makes of
+     a shot stay two at most.
 4. Say what you changed and why in the asset's note. Done when the reviewer
    can see the hypothesis: "the product slid because the camera moved
    and the product was not named as fixed; now: locked frame, product

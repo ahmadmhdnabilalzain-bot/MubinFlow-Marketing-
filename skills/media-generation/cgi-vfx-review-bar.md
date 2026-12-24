@@ -82,8 +82,9 @@ in the motion-design pack for the method).
 ## Routes when a model is the cause
 
 If the same fault returns on the second attempt, do not fall back to
-a second film model that nobody asked for. The coded road: one remake,
-two rewrites, then another shot, or composite the cut-out (M3).
+a second film model that nobody asked for. A refused, unpaid
+prompt is no make: at most two rewrites, then the director changes the
+idea. Paid makes stay two; or composite the cut-out (M3).
 
 ## The line plan: what a plan names
 

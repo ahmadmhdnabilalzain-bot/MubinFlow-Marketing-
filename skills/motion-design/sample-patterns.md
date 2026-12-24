@@ -123,8 +123,9 @@ product-motion templates) [S81][S82]:
 
 ## Choosing
 
-- Code or a film model: code for type, charts, product screens and
-  anything that must be exact and repeated; a film model for
+- Code or a film model: code for type and charts from real figures, the
+  client's own screen captures, and anything that must be exact; a film model
+  for
   atmosphere, camera moves and stylised film the brand cannot
   draw by hand ([code-or-generation.md](code-or-generation.md)).
 - Which pattern: pick the one whose subject, motion and length match

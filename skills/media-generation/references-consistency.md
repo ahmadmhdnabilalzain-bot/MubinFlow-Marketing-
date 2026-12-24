@@ -142,9 +142,10 @@ craft practice [judgment].
    environment, the character set (headshot plus full body),
    and a still of the props in place. Reuse the same files in every
    shot of the sequence.
-3. Shots that share a scene start from one accepted still; only a
-   planned continuous join starts from the last frame of the previous
-   shot, so positions carry over; a last
+3. Shots that share a scene start from one accepted still; only one
+   unbroken movement starts from the previous last frame (at most two
+   joins in a row; who a person is comes from the original pack), so positions
+   carry over; a last
    frame that becomes the next start frame is a still and not a new
    generation.
 4. Write each shot's `start_state` and `end_state` on the sheet and

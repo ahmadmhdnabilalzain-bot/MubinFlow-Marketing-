@@ -77,8 +77,8 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Anchor set plus words: a short series (one to three shots).
 - Anchor as an asset with a frozen constants block: any series of
   four or more.
-- Chain from the last frame: two or three shots, then reset from a
-  fresh approved still.
+- Chain from the last frame: one unbroken movement, at most two joins
+  in a row; identity from the original pack.
 - First and last frame fixed: where the end state is known.
 - Accepted reference views on every shot: a recurring mascot or person;
   no listed model trains an identity (see [mascot across
@@ -124,15 +124,16 @@ fewest that cover the shot.
 
 ### First and last frame chaining
 
-1. A shot may start from the previous shot's last frame: the character,
-   the light and the position carry over the cut. Done when the row
+1. A shot may start from the previous shot's last frame only to carry
+   one unbroken movement on. Who a person is comes from the original
+   reference pack, never from that frame. Done when the row
    names the previous shot in `after`.
 2. Where both ends are known (the still the shot must reach), use first
    and last frame and let the model bridge them; check the middle, which
    is where the bridge fails, in the Gemini watching note.
 3. Extension continues from the previous clip's final second; use it for
    a longer establishing shot, not for action.
-4. Chain two or three shots, then reset from a fresh approved still;
+4. At most two joins in a row, then reset from a fresh approved still;
    the small errors add up, and the last frame carries them.
 5. Start each scene from its own storyboard still, so a scene change
    resets the chain without a visible jump.

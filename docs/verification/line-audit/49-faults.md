@@ -541,3 +541,25 @@ One entry a fault. Line numbers are those before the mend.
 - skills/media-generation/shot-library-products.md
   lines 3, 26, 34, 39, 43, 47, 49, 62, 82, 107: mended to the owner's rules;
   see page-reading/reading-1.md.
+
+## Page reading reading-1, the lead rulings
+
+- skills/generation-specialist/frameworks/craft-continuity.md
+  lines 48: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/frameworks/recipe-happy-wan.md
+  lines 136: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/after-a-refusal.md
+  lines 38: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/ai-characters-across-shots.md
+  lines 67: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/queues-and-limits.md
+  lines 69: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/references-and-consistency.md
+  lines 80, 127, 135: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/playbooks/series-identity-drift.md
+  lines 53: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/media-generation/cgi-vfx-review-bar.md
+  lines 85: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/media-generation/references-consistency.md
+  lines 145: mended to the owner's rules; see page-reading/reading-1.md.

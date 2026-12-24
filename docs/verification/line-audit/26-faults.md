@@ -455,3 +455,8 @@
 - skills/film-producer/playbooks/dialogue-and-action-coverage.md
   lines 5, 74, 81, 95, 115, 174: mended to the owner's rules; see page-
   reading/reading-1.md.
+
+## Page reading reading-1, the lead rulings
+
+- skills/film-editor/playbooks/drive-the-edit-suite.md
+  lines 35, 39: mended to the owner's rules; see page-reading/reading-1.md.

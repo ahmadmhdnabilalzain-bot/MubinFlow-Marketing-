@@ -4,9 +4,10 @@ Read when the piece needs a named look built from shapes and lines.
 [Which style](index.md) says which to pick. Each entry is a recipe to
 start from, never a copy of a studied piece.
 
-Code draws lettering only: a figure, drawing, object or texture named
-here is made by a picture model or supplied, and code only moves it. Plain
-colour fields, gradients, wipes and bars of real figures may be code.
+These are looks. No object, figure or scene in them is drawn by code
+(5bd): the drawing comes from a picture model or is a supplied vector.
+Code sets type, rules and plain panels (gradients, wipes and bars of real
+figures too), and moves what it is given.
 
 ## Flat vector
 
@@ -35,8 +36,9 @@ colour fields, gradients, wipes and bars of real figures may be code.
 - Recognised by: one line weight, one or two colours, the line never
   stops: the tail of one figure starts the next; a fill at the end.
   [S50001]
-- Build: SVG path with dash offset (`write-on` for a word,
-  `gfx-stroke` for a shape); plan the whole path first; a camera that
+- Build: the line drawing is from a picture model or a supplied vector;
+  code reveals it (`gfx-stroke` dash offset; `write-on` for a word); plan
+  the whole path first; a camera that
   tracks the drawing point, then pulls back to the full drawing. [S50001]
 - Timing: draw speed cubic-bezier(0.65, 0, 0.35, 1), slower at
   corners; 2 to 4 px at 1080 wide, round caps; finished segments fall to
@@ -53,8 +55,9 @@ colour fields, gradients, wipes and bars of real figures may be code.
   distortion. [judgment]
 - Recognised by: one hero shape that becomes six to eight meaningful
   icons on the beat, each through a simple middle shape. [S50001]
-- Build: `path-morph`; give both paths the same point count and the
-  same start corner; morph A to circle, circle to B. [S50001]
+- Build: the shapes and icons are supplied vectors or model drawings;
+  `path-morph` moves between them: same point count, same start corner; morph A
+  to circle, circle to B. [S50001]
 - Timing: 8 to 12 frames each half; cubic-bezier(0.7, 0, 0.3, 1) with
   3 frames of rest at both ends; 10 to 15 per cent squash. [S50001]
 - Faults: knots at the midpoint; check every midpoint in the Gemini watching
@@ -71,8 +74,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   grid, a few primary colours with black on cream, mechanical moves on
   the beat, the poster settles at the end and pushes in
   from 1.00 to 1.05. [S50001]
-- Build: rectangles and arcs on modules of one size; every move is a
-  whole number of modules and lands on a grid line. [S50001]
+- Build: the shapes are a model drawing or a supplied vector on modules of
+  one size; code moves them by whole modules that land on grid lines. [S50001]
 - Timing: 120 bpm, one move a beat (15 frames at 30 fps); ease in and
   out or linear, no overshoot; pivots alternate between own centre,
   corner and frame centre. [S50001]
@@ -87,8 +90,9 @@ colour fields, gradients, wipes and bars of real figures may be code.
   Not for: a brand that sells through faces and feeling. [judgment]
 - Recognised by: figures made of the same head circle and limb bars,
   one colour on a calm ground, actions read in silhouette. [S50003]
-- Build: `puppet` parts rotating on fixed pivots; reuse one figure and
-  change only its pose. [judgment]
+- Build: figures from a picture model or a supplied vector; `puppet`
+  rotates their parts on fixed pivots; reuse one figure, change its pose.
+  [judgment]
 - Timing: a pose change in 6 to 8 frames, hold 12 to 18 so it reads;
   ease out, no bounce. [judgment]
 - Faults: limbs detaching at the pivot; two figures moving at once.
