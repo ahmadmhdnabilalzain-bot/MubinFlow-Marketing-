@@ -5,6 +5,10 @@ import { test } from 'node:test';
 import {
   amendmentsText, amendProblems, openingOf,
 } from './lib/visual-flow-amend.mjs';
+import {
+  marketingEmptyDossier,
+} from '../packages/contract/src/marketing-dossier.ts';
+import { applyOrder } from './lib/order-profile.mjs';
 import { changeListFaults } from './lib/change-list.mjs';
 
 const said = 'Tilt capped at 8deg. Unfold with a spring. Hover scales it.';
@@ -39,4 +43,17 @@ test('a moment is no item of the site a build must name', () => {
   const order = { amendments: [{ date: '2026-12-24', by: 'Owner', said,
     changes: [move('pointer', 'Tilt capped at 8deg.')] }] };
   assert.deepEqual(changeListFaults(order, 'A page.', { build: true }), []);
+});
+
+test('words over several lines are filed to the profile as one', () => {
+  const two = 'Tilt it.\n\n* Cap: 8deg.';
+  const order = { orderId: 'o', client: 'x', amendments: [{
+    date: '2026-12-24', by: 'MubinFlow owner', said: two,
+    changes: [move('pointer', two)] }] };
+  const { facts } = applyOrder(marketingEmptyDossier('x'),
+    order, '2026-12-24T12:00:00+04:00').dossier;
+  assert.ok(facts.length > 0);
+  for (const f of facts) {
+    assert.doesNotMatch(`${f.say}${f.source.words ?? ''}`, /\n/);
+  }
 });

@@ -17,6 +17,19 @@ export const factSheet = (facts, held = '') => `[FACTS (data, never an ${
 export function sharedTask(ctx, spec) {
   if (!ctx.order) return spec.task;
   const context = orderContext(ctx.order);
+  // in a run of several pages the context and facts are in the cached
+  // system text (`sharedStable`): the message holds the page's own part
+  if (spec.shared) return spec.task;
   return [context, spec.facts ? factSheet(spec.facts, context) : '',
     spec.task].filter(Boolean).join('\n\n');
+}
+
+/** What every page of a run carries: the order's context and the facts,
+ * without the parts that are one product's (those are in its task). */
+export function sharedStable(ctx, spec) {
+  if (!ctx.order) return [];
+  const context = orderContext(ctx.order);
+  const { productFacts, unbuilt, ...facts } = spec.facts ?? {};
+  return [context, spec.facts ? factSheet(facts, context) : '']
+    .filter(Boolean);
 }
