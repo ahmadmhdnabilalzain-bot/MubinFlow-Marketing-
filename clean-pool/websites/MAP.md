@@ -22,7 +22,11 @@ A row names a folder and its pages: `blacklist/` colour is
 | (more) | `motion/` words |
 | live 3D: light, materials, models, shaders | `3d/` model |
 | films, stills, models made in advance | `blender/` |
-| Nano Banana 3: prompts, edits, people | `pictures/` |
+| Nano Banana 3: prompts, edits, people | `pictures/` index layers |
+| (more) | `pictures/` before-you-pay edits faults left-out |
+| (more) | `pictures/` light-lens our-road people phone products-places |
+| (more) | `pictures/` prompt references sizes styles words-in-pictures |
+| (more) | `pictures/` worked-1 worked-2 |
 | copywriting, English and Arabic | `words/` |
 | tools, libraries, ready materials | `kit/` |
 | loading, caching, streaming | `speed/` first-content |

@@ -1,6 +1,6 @@
 # Sources: making pictures with Nano Banana 3
 
-Pages: `clean-pool/websites/make-pictures.md` and `make-pictures-2.md`.
+Pages: now `clean-pool/websites/pictures/`.
 Written 24 December 2026. No picture was generated and no model that makes
 pictures was called.
 
@@ -91,7 +91,7 @@ out, save views from several angles (P5).
 
 ## The fresh reader
 
-A Sonnet sub-agent with only make-pictures.md, make-pictures-2.md and
+A Sonnet sub-agent with only the guide (then two files, now `pictures/`) and
 how-to-think.md. Invented business: a tailoring and alterations shop in
 Sharjah. It opened those three files only. Its prompt, as written:
 
@@ -149,3 +149,12 @@ the owner's sentence and their own photos are what make it theirs.
 After its report the page gained: 9:16 against 4:5, phone words, one
 reference line not two, unknown light, unnamed hands, drafts and png, and
 the lower thinking level. The reader was not run again.
+
+## Moved into pictures/ (5ct, 5cv)
+
+The two files were split by script into `clean-pool/websites/pictures/`,
+section by section, with only file pointers reworded. Added after:
+`layers.md` and the maker-only realism steps in `people.md`, both untried.
+The stacking script in `layers.md` ran on made-up 2-pixel layers: a right
+stack 0.00 % differing, a wrong one 50.00 %. No prompt was run, so no page
+is filed as tried.

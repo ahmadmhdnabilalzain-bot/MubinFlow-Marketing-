@@ -1812,10 +1812,9 @@
   },
   {
    "path": "clean-pool/websites/MAP.md",
-   "sha256": "f3ef8f9982a77a55e87806ed4644a9a7de584b6b46dfbb87bc2d3abe07b2cb92",
+   "sha256": "159b2a67b6e1d52d9f3dded375ba5269f654fe293cfabeed85d1f1925731b5a1",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
    "tried": null,
    "used": null,
