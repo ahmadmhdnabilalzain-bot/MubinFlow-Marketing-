@@ -13,7 +13,8 @@ skills/elevenlabs holds the longer working notes.
   sound; match tags to the voice and test them on it.
 - Official: ellipses add a pause, capitals add stress; a narrative,
   script-like style steers tone and pace.
-- Official: speed 0.7 to 1.2, default 1.0; extremes hurt quality.
+- Official: speed 0.7 to 1.2 (default 1.0) on older models only;
+  extremes hurt quality. v4 has no speed setting.
 - Official: write numbers, dates, money, phones, links and units as they
   are spoken; normalisation is on by default but smaller models miss.
 - Official: fix a name with IPA between slashes on v4, or a phoneme or
