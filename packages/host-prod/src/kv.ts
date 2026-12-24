@@ -1,8 +1,11 @@
 // The host's small key-value area in the database: the alert book's
 // storage and the worker service's records, for every process.
 import type { KeyValue } from "@payroll/marketing-watch";
-import type { ServiceRecords } from "@payroll/marketing-worker-service";
+import {
+  profileStore, type ServiceRecords,
+} from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
+import { filingApprovals } from "../../../tools/lib/client-dossier.mjs";
 
 /** One area of `host_kv` as the watch package's key-value port. */
 export function pgKeyValue(db: SqlRunner, area: string,
@@ -27,11 +30,13 @@ export function pgKeyValue(db: SqlRunner, area: string,
 /** The worker service's records, in the database. `putIfAbsent` is the
  * compare-and-set of a once-only record: one insert wins, the rest
  * are told no, whatever process they run in. */
-export function pgRecords(db: SqlRunner, now: () => string):
+export function pgRecords(db: SqlRunner, now: () => string,
+  env: Readonly<Record<string, string | undefined>> = process.env):
 ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
   Promise<boolean> } {
   const kv = (c: string) => pgKeyValue(db, `svc/${c}`, now);
-  return {
+  const plain: ServiceRecords & { putIfAbsent(c: string, k: string,
+    v: unknown): Promise<boolean> } = {
     get: async <T>(c: string, k: string) => {
       const v = await kv(c).get(k);
       return v === undefined ? undefined : JSON.parse(v) as T;
@@ -67,4 +72,6 @@ ServiceRecords & { putIfAbsent(c: string, k: string, v: unknown):
         value: JSON.parse((await kv(c).get(key))!) as T })));
     },
   };
+  // an approval a service writes is on the client's profile at once
+  return filingApprovals(plain, profileStore(env, () => plain));
 }

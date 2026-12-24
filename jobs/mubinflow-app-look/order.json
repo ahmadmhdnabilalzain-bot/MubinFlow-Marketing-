@@ -2,6 +2,10 @@
  "client": "mubinflow-app-look",
  "kind": "app-look",
  "ownSite": true,
+ "profile": {
+  "file": "jobs/mubinflow-ae-site/client-profile.json",
+  "client": "mubinflow"
+ },
  "job": "INT-mubinflow-app-look",
  "orderVersion": 1,
  "signed": [

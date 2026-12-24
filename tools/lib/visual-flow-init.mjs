@@ -16,6 +16,7 @@ import {
 import { rowFor } from './sector-bar.mjs';
 import { CARD_MARK } from './card-path.mjs';
 import { languageFlagProblems } from './scope-languages.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -172,7 +173,7 @@ export function init(file, opts) {
     }
     kept = keepSuperseded(file);
   }
-  write(file, withClientRecord(r.order, file));
+  write(file, keepOrderFile(file, withClientRecord(r.order, file)));
   if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }
