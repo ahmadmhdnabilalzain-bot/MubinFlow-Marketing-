@@ -61,8 +61,9 @@ Content creation and scheduling service (posting)
   service needs and no more.
 
 Google, LinkedIn and TikTok, below: the named-user route is only for a
-platform with no Connect button yet. Where there is one, the client
-presses it and is asked to accept nothing and add nobody (4gm).
+platform with no Connect button yet, and the message to the client says
+that this is why. Where there is one, the client presses it and is asked
+to accept nothing and add nobody (4gm).
 
 Google Ads
 - The agency manager account sends a link request to the client's

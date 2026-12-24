@@ -428,20 +428,20 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-limits-and-states.md",
-   "hash":"c256a6b848",
+   "hash":"51741a334f",
    "tags":[
    "manager","account","owner","request","user","clients","access",
-   "agency"
+   "cannot"
   ],"sections":[
    [1,1,"Access limits and states, by platform"],
    [8,2,"Google Ads manager account [S36200][S36201][S36202]"],
    [41,2,"Tag Manager [S36203]"],
    [54,2,"Search Console [S36204]"],
    [72,2,"Shopify collaborator access [S36205]"],
-   [96,2,"Meta business login [S36206]"],
-   [112,2,"Business Profile [S36207]"],
-   [123,2,"Worked case"],
-   [133,2,"Elsewhere"]
+   [99,2,"Meta business login [S36206]"],
+   [115,2,"Business Profile [S36207]"],
+   [126,2,"Worked case"],
+   [136,2,"Elsewhere"]
   ]},
   {"file":
    "assumed-path.md",
@@ -627,16 +627,16 @@
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"01277a823c",
+   "hash":"96059dea9e",
    "tags":[
    "client","account","admin","manager","agency","owner","page","connect"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [146,2,"When the portfolio belongs to someone else"],
-   [154,2,"When a client offers a password"],
-   [172,2,"Failure modes"]
+   [147,2,"When the portfolio belongs to someone else"],
+   [155,2,"When a client offers a password"],
+   [173,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -738,9 +738,9 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"c7cf5fb6aa",
+   "hash":"a82e7d0215",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","mail","sender"
+   "domain","records","dmarc","sending","dkim","report","client","mail"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
@@ -750,8 +750,8 @@
    [114,2,"5. DMARC"],
    [170,2,"6. What Gmail and Yahoo require of bulk senders"],
    [191,2,"7. CMS and store roles"],
-   [210,2,"8. Tests to run after each change"],
-   [219,2,"9. Choosing, in one place"]
+   [205,2,"8. Tests to run after each change"],
+   [214,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-ga4-bigquery.md",
@@ -787,21 +787,21 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"1863514ed9",
+   "hash":"a1718aaa3e",
    "tags":[
    "portfolio","business","events","names","page","whatsapp","assets",
-   "client"
+   "meta"
   ],"sections":[
    [1,1,"Set-up: Meta business portfolio, assets, verification, …"],
    [14,2,"1. The business portfolio"],
-   [42,2,"2. Security first"],
-   [53,2,"3. The four assets"],
-   [67,2,"4. Domain and pixel"],
-   [91,2,"5. Business verification"],
-   [117,2,"6. WhatsApp: app and platform"],
-   [153,2,"7. A system user for server events"],
-   [163,2,"8. What fails in practice"],
-   [172,2,"9. Choosing, in one place"]
+   [41,2,"2. Security first"],
+   [52,2,"3. The four assets"],
+   [66,2,"4. Domain and pixel"],
+   [90,2,"5. Business verification"],
+   [116,2,"6. WhatsApp: app and platform"],
+   [152,2,"7. A system user for server events"],
+   [162,2,"8. What fails in practice"],
+   [171,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-other-platforms.md",
@@ -1349,18 +1349,18 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"52782e6e68",
+   "hash":"6ad0da6a8b",
    "tags":[
-   "done","platform","client","frameworks","asset","audit","plan","read"
+   "platform","done","client","frameworks","asset","audit","plan","read"
   ],"sections":[
    [1,1,"Playbook: platform set-up and tracking audit, brief to …"],
    [17,2,"Steps"],
-   [64,2,"Onboarding checks for Search Console, BigQuery and Link…"],
-   [87,2,"Decision points"],
-   [101,2,"Choosing the route (brief to route)"],
-   [116,2,"Quality gate"],
-   [122,2,"Failure modes"],
-   [131,2,"Effort"]
+   [65,2,"Onboarding checks for Search Console, BigQuery and Link…"],
+   [86,2,"Decision points"],
+   [100,2,"Choosing the route (brief to route)"],
+   [115,2,"Quality gate"],
+   [121,2,"Failure modes"],
+   [130,2,"Effort"]
   ]},
   {"file":
    "project-setup.md",

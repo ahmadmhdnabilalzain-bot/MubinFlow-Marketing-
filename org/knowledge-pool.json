@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11241205
+   "bytes": 11241031
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121746
+   "bytes": 6121572
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502016
+   "bytes": 10501842
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562218
+   "bytes": 6562044
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147715
+   "bytes": 11147541
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145705
+   "bytes": 10145531
   },
   "website/order-steps": {
    "files": 61,
@@ -15670,9 +15670,9 @@
      "access-limits-and-states.md": [
       "Access limits and states, by platform",
       "Verified: 2026-12-14 [S36200 to S36207]. Read b...",
-      "b3eb3b731bbe2cbb",
+      "dd2be8c8c3bfea2f",
       "craft",
-      6975
+      7123
      ],
      "assumed-path.md": [
       "The assumed path: a truthful brief that does no...",
@@ -15754,9 +15754,9 @@
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "19d4db0411f3ea65",
+      "27f99342dde6b3a5",
       "craft",
-      8945
+      8998
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15803,9 +15803,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "9d241b6f5db92133",
+      "3710618a8c30e617",
       "craft",
-      13173
+      12885
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -15824,9 +15824,9 @@
      "setup-meta.md": [
       "Set-up: Meta business portfolio, assets, verifi...",
       "Verified: 2026-12-13; portfolio, people and dom...",
-      "e4cf222d8dc6346d",
+      "285b3bb29ce7f479",
       "craft",
-      9426
+      9383
      ],
      "setup-other-platforms.md": [
       "Set-up: TikTok, Snapchat, LinkedIn, app stores",
@@ -16112,9 +16112,9 @@
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
       "Verified: 2026-12-13. Trigger: the client brief...",
-      "fccf4dd511674b90",
+      "c258c2a14dc3a96b",
       "craft",
-      6893
+      6849
      ],
      "project-setup.md": [
       "Playbook: set up the project",

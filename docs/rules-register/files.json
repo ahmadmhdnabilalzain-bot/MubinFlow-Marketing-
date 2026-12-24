@@ -51939,7 +51939,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-domain-email.md",
-   "rules": 21,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "client's domain, site login or email must be set up or ",
@@ -51986,7 +51986,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-meta.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "repaired, or a screen must be described step by step. The ",
