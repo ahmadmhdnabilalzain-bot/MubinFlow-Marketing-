@@ -28,7 +28,7 @@
   ]},
   {"file":
    "g2-index.md",
-   "hash":"5732bd34d7",
+   "hash":"0df885e239",
    "tags":[
    "library","price","script","offer","framed","brief","marketplace",
    "advice"
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"0b28fa44f9",
+   "hash":"8b4ec224e5",
    "tags":[
    "library","copy","craft","language","email","file","script","store"
   ],"sections":[
@@ -355,7 +355,7 @@
   ]},
   {"file":
    "arabic-text-hygiene.md",
-   "hash":"7cc07f8d99",
+   "hash":"97c0026c19",
    "tags":[
    "string","step","checks","form","list","arabic","becomes","copy"
   ],"sections":[
@@ -525,7 +525,7 @@
   ]},
   {"file":
    "fragrance-test-rule.md",
-   "hash":"286d7467d6",
+   "hash":"58aae4c9c2",
    "tags":[
    "order","control","click","variant","budget","cost","step","cent"
   ],"sections":[
@@ -539,10 +539,9 @@
   ]},
   {"file":
    "furniture-offer-vat.md",
-   "hash":"3e3a9e5230",
+   "hash":"2522b1294c",
    "tags":[
-   "price","cent","shelf","client","november","offer","paid",
-   "recommended"
+   "price","cent","shelf","applies","client","november","offer","paid"
   ],"sections":[
    [1,1,"Worked example: VAT applies to the selling price (inven…"],
    [8,2,"The arithmetic"],
@@ -586,7 +585,7 @@
   ]},
   {"file":
    "laundry-typical-figure.md",
-   "hash":"b2f9781cf2",
+   "hash":"840309d657",
    "tags":[
    "orders","delivered","hours","fortnight","october","placed","steps",
    "every"
@@ -858,7 +857,7 @@
   ]},
   {"file":
    "arabic-craft.md",
-   "hash":"556cb4f46d",
+   "hash":"0478518686",
    "tags":[
    "arabic","dialect","line","names","latin","words","client","emirati"
   ],"sections":[
@@ -1308,7 +1307,7 @@
   ]},
   {"file":
    "specificity-proof-claims.md",
-   "hash":"fb438ed046",
+   "hash":"25b724dbbd",
    "tags":[
    "claims","proof","client","date","figure","judgment","needs",
    "customer"
@@ -1357,7 +1356,7 @@
   ]},
   {"file":
    "testing-copy.md",
-   "hash":"8ad639541e",
+   "hash":"eeaa3992d2",
    "tags":[
    "testing","clicks","reading","rules","send","rate","cent","copy"
   ],"sections":[
@@ -1757,9 +1756,9 @@
   ]},
   {"file":
    "insight-and-tension.md",
-   "hash":"5494b1aa45",
+   "hash":"a24921f980",
    "tags":[
-   "insight","buyer","category","codes","tension","want","break","brief"
+   "insight","buyer","category","codes","tension","want","break","read"
   ],"sections":[
    [1,1,"Insight, tension and category codes"],
    [10,2,"Fact, observation, insight"],
@@ -1803,7 +1802,7 @@
   ]},
   {"file":
    "marketplace-copy.md",
-   "hash":"80562c5427",
+   "hash":"0a18f2bd65",
    "tags":[
    "title","words","bullets","listings","brand","facts","product",
    "buyers"
@@ -1906,7 +1905,7 @@
   ]},
   {"file":
    "app-store-copy.md",
-   "hash":"464430ba9c",
+   "hash":"6993023b3e",
    "tags":[
    "name","apple","keywords","bytes","characters","description","listing",
    "store"
@@ -2123,7 +2122,7 @@
   ]},
   {"file":
    "l8-store-listing-rasid.md",
-   "hash":"d88195a7f9",
+   "hash":"caa61a5a1c",
    "tags":[
    "name","bill","rasid","characters","fields","keywords","bytes","split"
   ],"sections":[
@@ -2442,7 +2441,7 @@
   ]},
   {"file":
    "landing-page-copy.md",
-   "hash":"b54f159c16",
+   "hash":"42403c76ef",
    "tags":[
    "page","words","proofs","language","arabic","price","write","done"
   ],"sections":[
@@ -2545,9 +2544,9 @@
   ]},
   {"file":
    "paid-ad-copy.md",
-   "hash":"9289df3c38",
+   "hash":"0ed249ecac",
    "tags":[
-   "price","assets","line","headline","read","write","claims","condition"
+   "price","assets","line","read","headline","write","claims","condition"
   ],"sections":[
    [1,1,"Playbook: paid ad copy with a variant matrix"],
    [5,2,"Trigger"],
@@ -2607,9 +2606,9 @@
   ]},
   {"file":
    "radio-copy.md",
-   "hash":"790269e8cd",
+   "hash":"0ccf6a7637",
    "tags":[
-   "words","seconds","line","spot","names","arabic","read","idea"
+   "words","seconds","line","spot","names","arabic","reading","idea"
   ],"sections":[
    [1,1,"Playbook: radio copy, 30 and 15 seconds"],
    [5,2,"Trigger"],

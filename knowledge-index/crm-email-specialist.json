@@ -1203,7 +1203,7 @@
   ]},
   {"file":
    "uae-content-rules-playbook.md",
-   "hash":"62a65f0525",
+   "hash":"10c964e916",
    "tags":[
    "arabic","fields","language","calendar","gender","merge","baseline",
    "client"
@@ -1235,9 +1235,9 @@
   ]},
   {"file":
    "build-and-test-an-email.md",
-   "hash":"33f2ba010e",
+   "hash":"98e5490770",
    "tags":[
-   "test","build","arabic","clients","email","checked","file","layout"
+   "test","build","arabic","clients","email","file","checked","layout"
   ],"sections":[
    [1,1,"Playbook: build, test and hand in an email"],
    [12,2,"When to use, and when not"],

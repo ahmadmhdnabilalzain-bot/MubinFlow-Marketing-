@@ -773,9 +773,9 @@
   ]},
   {"file":
    "matte-job.md",
-   "hash":"9cda2b58be",
+   "hash":"f1eadb1e26",
    "tags":[
-   "frame","matte","edge","model","screen","hair","licence","read"
+   "frame","matte","edge","model","screen","read","hair","licence"
   ],"sections":[
    [1,1,"Playbook: a matte job, brief to hand-in"],
    [5,2,"Trigger"],
@@ -1079,7 +1079,7 @@
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
-   "hash":"b23af035c2",
+   "hash":"c1400e3f64",
    "tags":[
    "frames","frame","flash","plate","first","light","shot","effects"
   ],"sections":[
@@ -1087,13 +1087,13 @@
    [5,2,"When to use"],
    [13,2,"What the bench can and cannot do"],
    [22,2,"Step 1: judge the plate before any effect"],
-   [44,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
-   [71,2,"Step 3: the explosion, as numbers"],
-   [109,2,"Step 4: light on the world (not a glow layer)"],
-   [126,2,"Step 5: smaller effects"],
-   [141,2,"Step 6: routes, hours, order"],
-   [162,2,"Landmarks and credentials"],
-   [169,2,"Failure modes"]
+   [45,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
+   [72,2,"Step 3: the explosion, as numbers"],
+   [110,2,"Step 4: light on the world (not a glow layer)"],
+   [127,2,"Step 5: smaller effects"],
+   [142,2,"Step 6: routes, hours, order"],
+   [163,2,"Landmarks and credentials"],
+   [170,2,"Failure modes"]
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
@@ -1112,7 +1112,7 @@
   ]},
   {"file":
    "brief-the-desk.md",
-   "hash":"7c9403f0ce",
+   "hash":"337f60d369",
    "tags":[
    "brief","shot","hand","hour","plate","works","frame","hair"
   ],"sections":[

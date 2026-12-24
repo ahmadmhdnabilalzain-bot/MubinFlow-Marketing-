@@ -327,7 +327,7 @@
   ]},
   {"file":
    "capacity-bias-abu-dhabi.md",
-   "hash":"77108a1ed8",
+   "hash":"cfe7c0e8a6",
    "tags":[
    "hours","cent","load","estimate","mean","planning","ratios","step"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"b95adf96dc",
+   "hash":"68c294dea2",
    "tags":[
    "cost","hours","scope","price","orders","client","out-of-scope",
    "owner's"
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "kappa-dubai-agency.md",
-   "hash":"0828630ccf",
+   "hash":"51aa3ff507",
    "tags":[
    "brief","copy","items","publish","build","codes","data","design"
   ],"sections":[
@@ -427,7 +427,7 @@
   ]},
   {"file":
    "replay-dubai-clinic.md",
-   "hash":"af19e25feb",
+   "hash":"21f690a7d6",
    "tags":[
    "replay","appointment","nudges","time","valid","items","tool","hand"
   ],"sections":[
@@ -464,7 +464,7 @@
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"12e5a96d84",
+   "hash":"57d4afef02",
    "tags":[
    "hours","sign-off","draw","freelance","step","agent-drafted","cent",
    "colourist"
@@ -855,7 +855,7 @@
   ]},
   {"file":
    "restore-and-recovery-drill.md",
-   "hash":"535d612327",
+   "hash":"7211247dc6",
    "tags":[
    "restic","backups","restore","copy","drill","password","repository",
    "check"
@@ -970,7 +970,7 @@
   ]},
   {"file":
    "l5-example-spc.md",
-   "hash":"358523f1fa",
+   "hash":"337997c9bc",
    "tags":[
    "hours","weekly","limit","data","inside","json","promise","baseline"
   ],"sections":[
@@ -1023,7 +1023,7 @@
   ]},
   {"file":
    "spc.md",
-   "hash":"4ea46184f5",
+   "hash":"f982923089",
    "tags":[
    "limits","charts","point","week","measure","baseline","means","cause"
   ],"sections":[
@@ -1064,7 +1064,7 @@
   ]},
   {"file":
    "m4-example-backup-status.md",
-   "hash":"4218b07a25",
+   "hash":"845d9a1052",
    "tags":[
    "backup","drill","status","client","inside","minutes","restore",
    "server"
@@ -1132,7 +1132,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"aefcd46c21",
+   "hash":"1f01277418",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1230,7 +1230,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"17f809bc16",
+   "hash":"02aa24a751",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1289,7 +1289,7 @@
   ]},
   {"file":
    "quality-system.md",
-   "hash":"d1c0aa010e",
+   "hash":"4f97928588",
    "tags":[
    "error","cause","client","gates","review","items","check","code"
   ],"sections":[

@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b4013421f5",
+   "hash":"049e9016dc",
    "tags":[
-   "frameworks","playbooks","read","pages","checklists","library","never",
-   "build"
+   "frameworks","playbooks","read","pages","checklists","library","build",
+   "never"
   ],"sections":[
    [13,1,"Web Developer"],
    [27,2,"Step one: the never list"],
@@ -13,8 +13,8 @@
    [53,2,"Operating principles"],
    [81,2,"Definition of done"],
    [90,2,"Escalate"],
-   [101,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [116,2,"Router"]
+   [102,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
+   [117,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
