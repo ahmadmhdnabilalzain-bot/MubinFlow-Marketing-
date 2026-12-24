@@ -1,4 +1,4 @@
-# Sources and figures: make-3d-live.md and make-3d-live-2.md
+# Sources and figures: clean-pool/websites/3d/
 
 Run 2026-12-24. No model that makes pictures or film was called.
 
