@@ -12,6 +12,12 @@
       "by": "account-manager",
       "date": "2026-12-24"
     },
+    "clientApproval": {
+      "name": "owner",
+      "role": "owner",
+      "date": "2026-12-24",
+      "proof": "typed \"confirmed\" at 2026-12-24T14:20:44.810+04:00 through the signoff command"
+    },
     "openItems": [
       {
         "item": "The brief does not say what makes a buyer look for a system, or what they use today; the trigger is Not known with no question in section 13. Research both per product in the rival scan, and put anything that cannot be found to the account manager as one plain question for the client.",
