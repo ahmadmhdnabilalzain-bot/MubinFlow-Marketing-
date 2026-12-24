@@ -313,7 +313,7 @@ the tests in a table.
 - Principle: put a short patient-style story before the technical list.
 - Recipe: a low-detail body with a glass shader; separate organ meshes that
   glow; fixed camera positions per area with 0.5 to 1 s eased moves; dots
-  anchored in 3D with HTML labels; animated gradient sky; text in HTML
+  anchored in 3D with HTML labels; a plain colour gradient behind; text in HTML
   cards; rendered or generated short loops for processes; one quiet track
   off by default. The client supplies reviewed medical content, the list of
   services and their facts, and approval of every picture of the body.

@@ -48,7 +48,7 @@ your own. Models and failure modes:
    three-period minimum.
 7. **Offer the two social-media packages** (LEDGER 4hi, 4wn): package 1,
    16 pieces in the period; package 2, 30 pieces (the client picks the
-   videos); no VAT charged. No price is set yet (5ca): ask the owner and
+   videos). No price is set yet (5ca): ask the owner and
    state no figure. You do not work out a price per client for these; a
    discount or a change to the price is the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
@@ -135,8 +135,8 @@ Worked (fictional juice maker): the core is social package 1. The whole
 list adds search work and paid ads management. No price is set yet (5ca),
 so show no figure for any of them; show later work as "later". With a
 budget of AED 12,000 a period and AED 2,500 of media, AED 9,500 is left
-for fees: compare it with the price table once the owner has set it. No
-VAT is charged (4io). Method: the owner's price; add media; compare with
+for fees: compare it with the price table once the owner has set it.
+Method: the owner's price; add media; compare with
 the budget period by period.
 
 ### Equity for fees
@@ -168,7 +168,7 @@ for the rest, without apology.
 
 Sheet attached and dated, price = the owner's fixed price; media shown
 separately; every deliverable counted; no
-VAT or tax line; term and notice stated; AED currency; arithmetic re-run
+tax line; term and notice stated; AED currency; arithmetic re-run
 by the cost-sheet check, not the author.
 
 ## Output

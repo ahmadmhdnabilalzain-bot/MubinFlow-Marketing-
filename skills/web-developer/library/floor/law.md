@@ -29,8 +29,8 @@ Merged from the three sections below.
 4. **Proof that can be checked**: years in practice, named case
    types or results, peer or ranking marks, client words with the
    source named. Each claim is one the firm can back.
-5. **Practice areas as a scannable set**: six or fewer cards or a
-   list, each with a one-line answer and a link.
+5. **Practice areas as a scannable set**: six or fewer, as a list or blocks of
+   unequal size, each with a one-line answer and a link.
 6. **Contact is always one step away**: a call and a form button in
    the header on every screen; an intake path that works on a phone.
 7. **No trap on arrival**: a pop-up or video widget has a visible
@@ -42,7 +42,7 @@ Merged from the three sections below.
 
 On the other points of the ten (LEDGER 4mi):
 
-- Menus: six top links and a phone button; on the phone one icon opens a panel
+- Menus: four top links and a phone button; on the phone one icon opens a panel
   with the same links and the call button first; a footer with offices, phone
   and practice groups.
 - Colour: navy or dark text on white or pale ground at 11:1 or better; buttons
@@ -148,7 +148,7 @@ On the other points of the ten (LEDGER 4mi):
 - Floor for this page type:
   1. Case or matter cards that each show a type, a figure and a link.
   2. Phone number as a button in the header and the hero.
-  3. Six practice areas as cards with an icon and one line each.
+  3. Six practice areas as a list, one line each; no row of equal cards.
   4. A "50 years"-style experience band stated in numbers.
   5. Layout shift under 0.1.
 - Never take: its case results, firm name, tag lines, the wedge
@@ -197,7 +197,7 @@ On the other points of the ten (LEDGER 4mi):
 - Floor for this page type:
   1. One tint per picture so a set of images reads as one family.
   2. A pause control on every slider and film.
-  3. Practice groups as a row of flat colour blocks, five or fewer.
+  3. Practice groups as flat colour blocks of unequal size, five or fewer.
   4. A "why us" accordion with seven or fewer points.
   5. Ranking and anniversary marks used as proof, with their source.
 - Never take: the animal and elephant pictures, headline, badge,

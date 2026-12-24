@@ -50,8 +50,8 @@ and a script font from the system menu.
   its flag.
 - Keep the card to name, facts and one blind detail when the rest of the kit
   is ornate.
-- For UAE venues an Arabic side or lockup would be needed; this
-  one has none, so plan the second script from the start.
+- This one has no Arabic side. Where the client chose Arabic, plan that
+  side or lockup from the start.
 - Draw seals and crests to order.
 
 ## Suits and does not suit

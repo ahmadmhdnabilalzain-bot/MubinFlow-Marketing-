@@ -20,7 +20,7 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 495 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -33,7 +33,7 @@ Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | craft | 1495 | 9914 KB |
 | taste | 41 | 131 KB |
 | studies | 966 | 5301 KB |
-| review-bar | 268 | 1452 KB |
+| review-bar | 268 | 1453 KB |
 | order-steps | 36 | 254 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,11 +45,11 @@ Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
+1796 sources (10657 KB) are common to every service and copied into this one;
 835 (5268 KB) are shared with some services; 203 (1344 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (122 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/marketing-analyst/sources.md (67 KB)

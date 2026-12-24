@@ -191,3 +191,29 @@ terminal-industries, the-great-harvest, tracing-art, umami-land,
 varazdin-novogradnja, ventra-marketing, vibrant-wellness, weflash-studio,
 wf-flipcards, wf-glassmorphism, wf-samples, wf-web-elements,
 wix-studio-agency, woodbase, xql-group, zentry, zettajoule
+
+## Second round (from the lead)
+
+Mended: page, what it says now, rule.
+
+- Study pages under skills/taste/library (casa-momo, vibrant-wellness,
+  ventra-marketing, wix-studio-agency, topshelf-reports,
+  formulate-hermes-retreats, omakase-room, philip-attar, talor-jorgen,
+  little-italy-amman, culture-pass-club, the four gulf cards): a study
+  says what is good and what to beat; no carried-over layout; no hired
+  maker; no code-drawn field or shape; Arabic only where the client
+  chose it (4tj, 5bd, 5bf, qp).
+- Floor study lines and guidelines: three or four header links; blocks
+  of unequal size, not equal cards; second language only where chosen;
+  brand's own accent allowed; prices and proof only as the client
+  supplies them; pictures from the models, not code; no sign-up or
+  newsletter; film or 3D in reach (4jg, 5bf, 4lu, 5ca, 5bd, 4uf, 5bb).
+  The interiors and software header lines were already mended.
+- design-foundations/experience/senior-page-review.md: the Arabic pass
+  runs only where the client chose Arabic (5bf).
+- skills/zernio/pricing-and-cost.md: says no price figure is told (5ca).
+- managing-director/playbooks/pricing-and-packaging.md: three tax words
+  out (4ru). client-onboarding/SKILL.md: rewrapped to 249 lines.
+
+Re-read: four fresh readers over all 66 mended pages, two planted
+faults each; 8 of 8 found. Their real findings are mended above.

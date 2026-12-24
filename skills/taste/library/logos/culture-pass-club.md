@@ -53,8 +53,8 @@ photo of a majlis.
 
 ## Lessons for our agent
 
-- A square-grid Arabic or bilingual monogram is a strong route
-  for UAE clients; keep stroke and gap equal.
+- Where the client chose Arabic, a square-grid Arabic or bilingual monogram
+  is a strong route; keep stroke and gap equal.
 - Use metallics matt and small.
 - Take frame outlines from the mark's angles.
 - When a source page gives no brief, say so and study only what

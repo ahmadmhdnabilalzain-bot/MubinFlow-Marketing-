@@ -12,34 +12,34 @@
   ]},
   {"file":
    "guidelines.md",
-   "hash":"8ad3a697c6",
+   "hash":"766d9db3c1",
    "tags":[
    "first","page","show","button","screen","phone","every","products"
   ],"sections":[
    [1,1,"Floor guidelines"],
    [7,2,"Craft, every piece"],
-   [89,2,"automotive"],
-   [115,2,"beauty-salons"],
-   [135,2,"construction"],
-   [159,2,"consultancy"],
-   [180,2,"consumer"],
-   [205,2,"education"],
-   [226,2,"events"],
-   [255,2,"fashion-jewellery"],
-   [278,2,"finance"],
-   [300,2,"fitness-wellness"],
-   [318,2,"food-drink"],
-   [341,2,"hardware"],
-   [370,2,"health"],
-   [402,2,"home-services"],
-   [420,2,"hotels-hospitality"],
-   [443,2,"industrial"],
-   [463,2,"interiors-architecture"],
-   [483,2,"law"],
-   [514,2,"logistics"],
-   [540,2,"property"],
-   [561,2,"software"],
-   [589,2,"travel-tourism"]
+   [90,2,"automotive"],
+   [116,2,"beauty-salons"],
+   [136,2,"construction"],
+   [160,2,"consultancy"],
+   [181,2,"consumer"],
+   [207,2,"education"],
+   [228,2,"events"],
+   [256,2,"fashion-jewellery"],
+   [279,2,"finance"],
+   [301,2,"fitness-wellness"],
+   [319,2,"food-drink"],
+   [342,2,"hardware"],
+   [371,2,"health"],
+   [403,2,"home-services"],
+   [421,2,"hotels-hospitality"],
+   [445,2,"industrial"],
+   [465,2,"interiors-architecture"],
+   [485,2,"law"],
+   [516,2,"logistics"],
+   [542,2,"property"],
+   [563,2,"software"],
+   [592,2,"travel-tourism"]
   ]},
   {"file":
    "reference-notes.md",
@@ -78,22 +78,22 @@
   ]},
   {"file":
    "standards-card-page.md",
-   "hash":"47bde080dd",
+   "hash":"386ff0ddf9",
    "tags":[
    "every","button","first","phone","picture","action","show","text"
   ],"sections":[
    [1,1,"Standards for a card-page"],
-   [109,2,"The creative director's rubric"],
-   [141,2,"Reference sites"]
+   [110,2,"The creative director's rubric"],
+   [142,2,"Reference sites"]
   ]},
   {"file":
    "standards-concept.md",
-   "hash":"a541e0d49f",
+   "hash":"0730cdfb6c",
    "tags":[
    "every","button","first","phone","picture","show","text","page"
   ],"sections":[
    [1,1,"Standards for a concept"],
-   [118,2,"Reference sites"]
+   [119,2,"Reference sites"]
   ]},
   {"file":
    "standards-deck.md",
@@ -147,13 +147,13 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"f64b2ebd09",
+   "hash":"33c61c864d",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[
    [1,1,"Standards for a page"],
-   [125,2,"The creative director's rubric"],
-   [157,2,"Reference sites"]
+   [126,2,"The creative director's rubric"],
+   [158,2,"Reference sites"]
   ]},
   {"file":
    "standards-post.md",

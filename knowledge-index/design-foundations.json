@@ -206,9 +206,9 @@
   ]},
   {"file":
    "senior-page-review.md",
-   "hash":"5f4879dcc3",
+   "hash":"d3210faccc",
    "tags":[
-   "pass","page","arabic","phone","sizes","type","order","checks"
+   "pass","arabic","page","order","phone","sizes","type","checks"
   ],"sections":[
    [1,1,"The checks a senior reviewer runs on a page"],
    [11,2,"Order"],
@@ -217,8 +217,8 @@
    [40,2,"Phone"],
    [51,2,"Interface"],
    [60,2,"Arabic"],
-   [70,2,"Sign-off"],
-   [81,2,"Choosing"]
+   [72,2,"Sign-off"],
+   [83,2,"Choosing"]
   ]}
  ]},
  {"dir":"fonts","files":[

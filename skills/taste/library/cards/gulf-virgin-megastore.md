@@ -40,8 +40,8 @@ set shown is English only and could be from any country.
 ## Lessons for our agent
 
 - Applying a logo neatly is the floor, not the work.
-- A regional office of a global brand still needs its Arabic name on
-  the card it hands out here.
+- Where the client chose Arabic, a regional office of a global brand puts
+  its Arabic name on the card it hands out.
 - Short spoken lines ("Hello!") are a cheap way to add voice.
 - Use this piece as the benchmark of "tidy but anywhere".
 

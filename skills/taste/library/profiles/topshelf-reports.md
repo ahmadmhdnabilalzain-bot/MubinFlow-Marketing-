@@ -45,7 +45,7 @@ client's colours and keeps the content orderly.
 ## Where the top work goes further
 
 These reports are sound, orderly work and a fair picture of
-what the category ships, so they serve as our benchmark. The
+what the category ships. Our work must beat them. The
 strongest pieces in this folder add three things on top of the
 same base: a single device that links cover to chart, imagery
 made for the report, and a change of pace between sections.

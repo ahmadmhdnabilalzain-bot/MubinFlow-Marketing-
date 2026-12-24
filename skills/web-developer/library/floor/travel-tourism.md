@@ -79,7 +79,7 @@ no kept site gave a reason to set a limit.
   2. Tabs that answer "where" and "what kind of trip", with a "from" price on
      every card.
   3. A thin serif display with tracked caps labels on warm paper.
-  4. Tall portrait destination cards, three across, swipeable on the phone.
+  4. Tall portrait destination pictures of unequal size, swipeable on phones.
 - Never take: The wordmark, pictures, journey names, claims, copy.
 - Honest grade: At the owner's level on type, imagery and speed (largest paint
   0.7 s); heavy media.

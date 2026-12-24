@@ -2,8 +2,8 @@
 
 > The content creation and scheduling service has two packages, 16 and 30
 > pieces a month, paid in full in advance, no deposit, no VAT (4uk, 4uo,
-> 4qs, 4ru). No price is set yet (5ca): ask the owner; state no figure to
-> anyone. Nobody sets or adjusts a price by hand.
+> 4qs, 4ru). No price is set yet (5ca): ask the owner. No price figure is
+> told to anyone. Nobody sets or adjusts a price by hand.
 
 Verified: 2026-12-13
 

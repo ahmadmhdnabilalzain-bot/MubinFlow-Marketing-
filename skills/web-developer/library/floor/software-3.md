@@ -54,8 +54,8 @@ criteria (LEDGER 4mg).
 - Phone experience: Headline 32 px, body 14 px; the pill is 44 px tall; the bar
   is sticky; the cookie card sits low and small.
 - The floor:
-  1. One real film or photograph with human warmth carries the first screen, and
-     it is licensed or shot for the page.
+  1. One film or photograph with human warmth carries the first screen,
+     generated or the client's own.
   2. A glass card with a real sample reply ties the picture to the product.
   3. Consent with a refuse button, small and low on the screen.
   4. Each later band names one capability in plain words.
@@ -102,7 +102,7 @@ criteria (LEDGER 4mg).
 - The floor:
   1. A prompt or task box is the first action.
   2. Example chips make the product concrete in the first screen.
-  3. Free credit and setup time are stated near the button.
+  3. Setup time, and any trial terms the client supplies, sit by the button.
   4. One voice through the page, in first person if chosen.
   5. Scenario panels show an outcome, not a feature list.
   6. A labelled prompt box; a full-width action under it on the phone.
@@ -146,7 +146,7 @@ criteria (LEDGER 4mg).
 - Phone experience: Body 20 px, headline 48 px; both hero buttons are full width
   and 48 px tall; the bar is not fixed; one small target.
 - The floor:
-  1. A mascot or character gives the brand a face at low cost.
+  1. A mascot or character from the picture model, never drawn in code.
   2. A logo grid with borders sits right under the hero.
   3. A maturity or stage ladder explains where the buyer is.
   4. Full-width buttons on the phone.
@@ -193,8 +193,8 @@ criteria (LEDGER 4mg).
 - Phone experience: Body 18 px, headline 40 px; the "try for free" button is 32
   px tall; the blue bar is dismissible.
 - The floor:
-  1. A drawing of the mechanism, not a screenshot, when the idea is
-     collaboration.
+  1. A generated picture of the mechanism with real figures set on it, not a
+     screenshot, when the idea is collaboration.
   2. A quote carousel with name, role and company, with controls.
   3. A count of customers beside a logo row.
   4. One face for quotes, one for labels, one for headings.
@@ -240,10 +240,10 @@ criteria (LEDGER 4mg).
 - The floor:
   1. Two logo rows inside the first screen when the audience is engineers.
   2. A mono face gives the page its tooling feel.
-  3. A single generated art piece, calm and slow, behind the headline.
+  3. One art piece from the picture or film model, calm, behind the headline.
   4. Tabs by lifecycle stage explain the product.
   5. Light weight type only when contrast stays above the body rule.
-  6. An email subscribe form in the footer with a label.
+  6. A footer with the links and the contact a buyer needs.
 - Never take: its dot-cloud piece, wording, name, logo set.
 - Source: [S46134] home page read with our capture tool, 2026-12-17.
 

@@ -108672,12 +108672,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-home-services.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ but never poses as their people; ",
-    "no stock."
+    "files, never by hand. ⏎ blocks of unequal size, never ",
+    "equal cards, each linking to its service."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108823,7 +108823,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/hardware.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",
@@ -108870,12 +108870,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/hotels-hospitality.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "- Never take: The wordmark, films, photographs, property ",
-    "names, copy. ⏎ - Never take: The name, the gem, the ",
-    "wordmark, press quotes, pictures."
+    "close mark, and a language selector only if the client ",
+    "chose a language. ⏎ - Never take: The wordmark, films, ",
+    "photographs, property names, copy."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108997,7 +108997,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/software-3.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",
@@ -109029,7 +109029,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/software.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",

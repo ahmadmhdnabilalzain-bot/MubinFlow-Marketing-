@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
+88cdb14ebbd81c5065fb393b88eaabdc3cc7a719071ec3e18bc90caf07861d12
 
 ## Sector: software
 
@@ -22,7 +22,7 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 - **software-logo-proof-two-screens** (content): Within two screens the page
   shows twelve or more named customer logos, or a customer count beside a named
-  quote.
+  quote, only as the client supplies them.
   Gate: page-capture. Sites: granola.ai, baseten.co, dust.tt, voiceflow.com.
 
 - **software-named-quotes** (content): Each customer quote carries the person's

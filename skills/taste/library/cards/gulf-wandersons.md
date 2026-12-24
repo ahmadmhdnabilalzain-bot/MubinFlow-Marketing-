@@ -51,8 +51,8 @@ A glossy card with a photograph of a bottle and ten coffee-cup icons.
 - Say "from here" with coordinates, a district or a date, not a
   landmark.
 - A shaped edge is a cheap die and a strong memory.
-- English only; a ruled form is an easy place to add Arabic field
-  labels, which this set does not do.
+- English only; where the client chose Arabic, a ruled form is an easy
+  place to add its field labels.
 
 ## Suits and does not suit
 

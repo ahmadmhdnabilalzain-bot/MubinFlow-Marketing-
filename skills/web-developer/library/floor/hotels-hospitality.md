@@ -21,9 +21,9 @@ median. Why every other candidate was dropped: the w-floor-c candidate record.
    control, a poster that paints in 2.5 s or less, and still under reduced
    motion.
 3. Type and colour: a serif display with a small sans body; ivory and charcoal,
-   or black and white; no accent colour; text column about 800 px.
+   or black and white; no accent but a brand's own; text column about 800 px.
 4. Menu: full screen, every section (stay, dining, wellbeing, offers, events), a
-   language selector and a close mark.
+   close mark, and a language selector only if the client chose a language.
 5. Proof: a loyalty programme, a numbers band or a press quote; a list of
    destinations.
 6. Media: films load after first view; no page ceiling (5bb).
@@ -69,11 +69,11 @@ no kept site gave a reason to set a limit.
 - Phone: No sideways scroll; hero and Reserve fit; 4 small header targets.
 - The floor from this site:
   1. Reserve is a dark button in the header on every screen, desktop and phone.
-  2. Ivory and charcoal with photography as the colour; no accent.
+  2. Ivory and charcoal with photography as the colour; brand accent only.
   3. Serif headings, sans body, caps eyebrows; text columns near 800 px.
   4. Full-screen phone menu with every section and a close mark.
-  5. A language selector in the header (Arabic page to be built and checked by
-     us).
+  5. A language selector only where the client chose a second language
+      (5bf).
 - Never take: The wordmark, films, photographs, property names, copy.
 - Honest grade: At the owner's level on type, colour and speed (largest paint
   1.0 s); heavy on bytes. The UAE reference of the sector.

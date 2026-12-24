@@ -23,12 +23,12 @@ measured.
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 
-Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 616 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3602 sources, 19157 KB.
+3602 sources, 19158 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | craft | 900 | 5986 KB |
 | taste | 141 | 394 KB |
 | studies | 2247 | 10936 KB |
-| review-bar | 250 | 1377 KB |
+| review-bar | 250 | 1378 KB |
 | order-steps | 34 | 228 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -48,11 +48,11 @@ Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
+1796 sources (10657 KB) are common to every service and copied into this one;
 1476 (6937 KB) are shared with some services; 330 (1587 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (122 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/marketing-analyst/sources.md (67 KB)

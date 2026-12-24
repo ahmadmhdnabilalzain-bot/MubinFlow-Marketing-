@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
+88cdb14ebbd81c5065fb393b88eaabdc3cc7a719071ec3e18bc90caf07861d12
 
 ## Sector: events
 
@@ -30,9 +30,9 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   Gate: page-capture. Sites: offforum.com, c2montreal.com,
   wedding.jongjeonglee.com.
 
-- **evt-navigation-language-toggle** (navigation): Where the audience is
-  bilingual, a language toggle sits in the header corner and switches the whole
-  page, not only the menu.
+- **evt-navigation-language-toggle** (navigation): Where the client chose a
+  second language, a language toggle sits in the header corner and switches the
+  whole page, not only the menu.
   Gate: page-capture. Sites: c2montreal.com, offforum.com,
   wedding.jongjeonglee.com.
 
@@ -41,9 +41,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   never shows a countdown at zero.
   Gate: page-capture. Sites: c2montreal.com.
 
-- **evt-interact-signup-order** (interaction): A newsletter sign-up is optional
-  and sits in the footer, and where there are several events it lets people
-  choose which one to follow.
+- **evt-interact-signup-order** (interaction): No newsletter sign-up is built;
+  where there are several events, the footer links to each one.
   Gate: page-capture. Sites: offforum.com.
 
 - **evt-motion-sound-still** (motion): Sound is off by default with a visible

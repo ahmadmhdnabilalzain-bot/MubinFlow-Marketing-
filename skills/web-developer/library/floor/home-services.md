@@ -21,8 +21,8 @@ record.
 2. The first control is an area or service search.
 3. State the review rating and its count in the first headline, with three short
    promises and a press-logo row.
-4. A service tile grid right under the hero; a figures band (jobs, reviews,
-   rating) and review cards lower down.
+4. Service blocks of unequal size under the hero; lower down the client's own
+   figures (jobs, reviews, rating) and the review quotes it supplies.
 5. Cookie choices with equal Reject and Accept buttons; one accent colour for
    every action.
 6. Real staff photographed on real jobs; a bold sans headline of 36 px or more;
@@ -120,7 +120,7 @@ no kept site gave a reason to set a limit.
 - The floor from this site:
   1. State the review rating and count in the first headline.
   2. Three short promises, one button, one press-logo row.
-  3. A service tile grid right under the hero.
+  3. Service blocks of unequal size right under the hero.
   4. Cookie choices with equal Reject and Accept buttons.
   5. One accent colour for every action.
 - Never take: The name, the diagonal staff crop, counters, copy.

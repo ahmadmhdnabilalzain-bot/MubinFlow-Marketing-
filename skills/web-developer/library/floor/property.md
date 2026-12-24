@@ -42,8 +42,8 @@ Merged from the three sections below.
 
 On the other points of the ten (LEDGER 4mi):
 
-- Menus: seven top links (sale, rent, new developments, buy, sell, valuation,
-  about), a phone button and search; on the phone a panel with call and
+- Menus: three or four top links (sale, rent, buy), the rest behind a menu
+  button, a phone button and search; on the phone a panel with call and
   WhatsApp as actions; a footer of areas and popular searches (Agent Frank,
   Compass).
 - Colour: dark on ivory or white at 15:1; no loud accent, the photographs

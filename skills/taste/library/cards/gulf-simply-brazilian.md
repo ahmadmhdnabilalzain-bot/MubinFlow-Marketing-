@@ -42,8 +42,8 @@ The flag, a coffee sack and a script font.
 
 - Signal a foreign origin through colour and pattern, not emblems.
 - Carry the front's colour into the type on the back.
-- English only on a card used in the UAE; a yellow back this open has
-  room for an Arabic name line.
+- English only; a yellow back this open has room for a second name line
+  where the client chose a second language.
 
 ## Suits and does not suit
 

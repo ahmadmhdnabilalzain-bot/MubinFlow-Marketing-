@@ -12,8 +12,8 @@ Verified: 2026-12-13
 
 1. First glance (5 seconds): what is it, for whom, what next.
 2. Type pass. 3. Space pass. 4. Phone pass. 5. Interface pass.
-6. Arabic and RTL pass. 7. Accessibility pass. 8. Speed pass.
-9. Experience pass.
+6. Arabic and RTL pass (only where the client chose Arabic).
+7. Accessibility pass. 8. Speed pass. 9. Experience pass.
 
 Record each as pass or fail with the evidence (screenshot or value).
 
@@ -59,6 +59,8 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 ## Arabic
 
+Only where the client chose Arabic for the order (5bf).
+
 - `lang` and `dir` set; flow-relative CSS; arrows flipped; logos not
   [S21][S59].
 - Arabic leading, size match and zero tracking (pairing (
@@ -81,8 +83,8 @@ models and scripts, not users. Say so in the report.
 ## Choosing
 
 - Full nine-pass review or a short pass: the full order before a
-  hand-over; passes 1, 4 and 6 (first glance, phone, Arabic and RTL)
-  alone for a small change to a live page.
+  hand-over; passes 1 and 4 (first glance, phone), and 6 where Arabic
+  was chosen, alone for a small change to a live page.
 - Evidence: a value or a screenshot for each pass; "looks fine" is not
   a pass.
 - Fix order: first glance and phone first (they decide most visitors),

@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
+88cdb14ebbd81c5065fb393b88eaabdc3cc7a719071ec3e18bc90caf07861d12
 
 ## General: every site
 
@@ -52,8 +52,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   clear sequence.
   Gate: picture. Sites: linear.app, clay.com.
 - **layout-card-facts** (layout): Product, trip or service cards show the same
-  facts in the same order, including a price or a "from" price, in one picture
-  ratio.
+  facts in the same order, including the client's own price or "from" price
+  where given, in one picture ratio.
   Gate: page-capture. Sites: turo.com, lucidmotors.com, intrepidtravel.com,
   abercrombiekent.com.
 
@@ -133,7 +133,7 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   arcteryx.com.
 - **content-proof-near-offer** (content): Proof sits in the first screen near
   the first button: a review score with its count, or a row of press names, with
-  the source named.
+  the source named; only proof the client supplies.
   Gate: picture. Sites: fantasticservices.com, agentfrank.ae.
 - **content-price-terms** (content): Prices, delivery or booking terms and any
   offer end date are shown before the visitor commits, not hidden behind a

@@ -234,8 +234,9 @@ wide-angle pictures, star icons and many buttons.
   layered planes with scroll-driven scale; running footer. No 3D engine
   is needed. The client supplies photographs, a few objects shot cleanly,
   room facts, reviews with permission and a booking link.
-- A small client's site can use this almost whole in structure, with a
-  faster intro and prices shown.
+- Good: rooms as slides with one picture and one line each. Beat it with a
+  faster intro and a layout built from the client's own facts, never this
+  one carried over.
 - Never copy the name treatment's drawing or the sentences.
 
 ## Second look

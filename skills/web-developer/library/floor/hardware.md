@@ -28,8 +28,8 @@ criteria (LEDGER 4mg).
 4. A belief before the spec: a manifesto or founder line, then named people
    (artist, founder, customer), then a plain specification band.
 5. Story chapters may be long (18,000 to 34,000 px here) but each has a still
-   for phone and reduced motion; film and 3D scenes are agency-scale only with
-   assets (Seasats, Nothing).
+   for phone and reduced motion; a film or a 3D scene carries a chapter
+   well (Seasats, Nothing).
 6. Industrial B2B proof: dated news, named partners and a case grid filtered by
    customer type (Shift5, Seasats).
 7. No modal over the first screen: consent small, region switch a thin strip
@@ -40,7 +40,7 @@ criteria (LEDGER 4mg).
 9. Colour pairs: a near-monochrome base with one signal colour (yellow 13 to 1
    on black, orange 8.5 to 1, red 5.2 to 1); text on pictures sits on a dark or
    softened area.
-10. Menu: a fixed floating bar with at most six items and icons for cart and
+10. Menu: a fixed floating bar with three or four links and icons for cart and
    account on consumer pages; a tile or word menu on the phone with a full-width
    order bar (Daylight), or numbered tiles (Seasats); no menu bar at all is
    allowed only with a large MENU label (Shift5).

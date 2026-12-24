@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"feb8884b37",
+   "hash":"e61c9cff8d",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [35,2,"Two checks before you write"],
-   [47,2,"Task words, then file"],
-   [75,2,"Operating principles"],
-   [98,2,"Definition of done"],
-   [105,2,"Acting alone"],
-   [126,2,"Escalate"],
-   [135,2,"Router"]
+   [34,2,"Two checks before you write"],
+   [46,2,"Task words, then file"],
+   [74,2,"Operating principles"],
+   [97,2,"Definition of done"],
+   [104,2,"Acting alone"],
+   [125,2,"Escalate"],
+   [134,2,"Router"]
   ]},
   {"file":
    "g1-index.md",

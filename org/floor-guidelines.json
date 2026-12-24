@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "fe174168860865a0eaee81e9d687e259",
-  "7ca810fea1922d8d5bb002686b9f7a6f"
+  "88cdb14ebbd81c5065fb393b88eaabdc",
+  "3cc7a719071ec3e18bc90caf07861d12"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -510,8 +510,8 @@
    "point": "layout",
    "sentence": [
     "Product, trip or service cards show the same facts in the",
-    "same order, including a price or a \"from\" price, in one",
-    "picture ratio."
+    "same order, including the client's own price or \"from\" price",
+    "where given, in one picture ratio."
    ],
    "sites": [
     "turo.com",
@@ -743,7 +743,7 @@
    "sentence": [
     "Proof sits in the first screen near the first button: a",
     "review score with its count, or a row of press names, with",
-    "the source named."
+    "the source named; only proof the client supplies."
    ],
    "sites": [
     "fantasticservices.com",
@@ -1440,8 +1440,9 @@
      "id": "content-footer-region-payment",
      "point": "content",
      "sentence": [
-      "The footer groups links into columns and carries a country",
-      "or language picker, payment marks and a sign-up field."
+      "The footer groups links into columns and carries payment",
+      "marks, and a language picker only where the client chose a",
+      "second language."
      ],
      "sites": [
       "eng.polene-paris.com",
@@ -1629,9 +1630,9 @@
      "id": "evt-navigation-language-toggle",
      "point": "navigation",
      "sentence": [
-      "Where the audience is bilingual, a language toggle sits in",
-      "the header corner and switches the whole page, not only the",
-      "menu."
+      "Where the client chose a second language, a language toggle",
+      "sits in the header corner and switches the whole page, not",
+      "only the menu."
      ],
      "sites": [
       "c2montreal.com",
@@ -1657,9 +1658,8 @@
      "id": "evt-interact-signup-order",
      "point": "interaction",
      "sentence": [
-      "A newsletter sign-up is optional and sits in the footer, and",
-      "where there are several events it lets people choose which",
-      "one to follow."
+      "No newsletter sign-up is built; where there are several",
+      "events, the footer links to each one."
      ],
      "sites": [
       "offforum.com"
@@ -2429,8 +2429,9 @@
      "id": "home-service-tiles",
      "point": "layout",
      "sentence": [
-      "The services appear under the first screen as tiles or",
-      "columns that each link to their service."
+      "The services appear under the first screen as blocks of",
+      "unequal size, never equal cards, each linking to its",
+      "service."
      ],
      "sites": [
       "fantasticservices.com",
@@ -2533,8 +2534,8 @@
      "point": "colour",
      "sentence": [
       "The interface is ivory and charcoal, or black and white,",
-      "with no accent colour; the photography and film supply all",
-      "other colour."
+      "with no accent colour but the client brand's own; the",
+      "photography and film supply all other colour."
      ],
      "sites": [
       "jumeirah.com",
@@ -2561,7 +2562,8 @@
      "sentence": [
       "The phone menu is a full-screen list that shows every",
       "section (stay, dining, wellbeing, offers, events), a close",
-      "mark and a language selector."
+      "mark, and a language selector only where the client chose a",
+      "second language."
      ],
      "sites": [
       "jumeirah.com",
@@ -2917,8 +2919,8 @@
      "point": "interaction",
      "sentence": [
       "No pop-up, chat window or banner over the first screen; a",
-      "consent box may, if small, even-handed and clear of the",
-      "headline and the main action."
+      "small, even-handed consent box clear of the headline and the",
+      "main action is the one exception."
      ],
      "sites": [
       "alhlaw.com"
@@ -3240,7 +3242,8 @@
      "point": "content",
      "sentence": [
       "Within two screens the page shows twelve or more named",
-      "customer logos, or a customer count beside a named quote."
+      "customer logos, or a customer count beside a named quote,",
+      "only as the client supplies them."
      ],
      "sites": [
       "granola.ai",
@@ -3829,6 +3832,611 @@
      "new": [
       "as a working calculator or form, or a supplied card or",
       "screen capture"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "three or four links in a header"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/hardware.md:43",
+     "old": [
+      "at most six items"
+     ],
+     "new": [
+      "three or four links"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/health.md:43",
+     "old": [
+      "five to six"
+     ],
+     "new": [
+      "three or four"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/law.md:45",
+     "old": [
+      "six top links"
+     ],
+     "new": [
+      "four top links"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/property.md:45",
+     "old": [
+      "- Menus: seven top links (sale, rent, new developments, buy,",
+      "sell, valuation,"
+     ],
+     "new": [
+      "- Menus: three or four top links (sale, rent, buy), the rest",
+      "of the list behind"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:59",
+     "old": [
+      "13. Desktop menu: at most seven top items, one solid action",
+      "and one quiet action"
+     ],
+     "new": [
+      "13. Desktop menu: three or four top links, one solid action",
+      "and one quiet one"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "no rows of equal cards"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/health.md:206",
+     "old": [
+      "2. Four life-stage or service cards, each with a photograph."
+     ],
+     "new": [
+      "2. Four life-stage or service blocks of unequal size, each",
+      "with a photograph."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:24",
+     "old": [
+      "4. A service tile grid right under the hero; a figures band",
+      "(jobs, reviews,"
+     ],
+     "new": [
+      "4. Service blocks of unequal size under the hero; lower down",
+      "the client's own"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:25",
+     "old": [
+      "rating) and review cards lower down."
+     ],
+     "new": [
+      "figures (jobs, reviews, rating) and the review quotes it",
+      "supplies."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:123",
+     "old": [
+      "3. A service tile grid right under the hero."
+     ],
+     "new": [
+      "3. Service blocks of unequal size right under the hero."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/law.md:32",
+     "old": [
+      "5. **Practice areas as a scannable set**: six or fewer cards",
+      "or a"
+     ],
+     "new": [
+      "5. **Practice areas as a scannable set**: six or fewer, as a",
+      "list or blocks of"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/law.md:33",
+     "old": [
+      "list, each with a one-line answer and a link."
+     ],
+     "new": [
+      "unequal size, each with a one-line answer and a link."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/law.md:151",
+     "old": [
+      "3. Six practice areas as cards with an icon and one line",
+      "each."
+     ],
+     "new": [
+      "3. Six practice areas as a list, one line each; no row of",
+      "equal cards."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/travel-tourism.md:82",
+     "old": [
+      "4. Tall portrait destination cards, three across, swipeable",
+      "on the phone."
+     ],
+     "new": [
+      "4. Tall portrait destination pictures of unequal size,",
+      "swipeable on phones."
+     ]
+    },
+    {
+     "at": "home-service-tiles",
+     "old": [
+      "as tiles or columns that each link to their service."
+     ],
+     "new": [
+      "as blocks of unequal size, never equal cards, each linking",
+      "to its service."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "asked of every client on every order"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:25",
+     "old": [
+      "4. Menu: full screen, every section (stay, dining,",
+      "wellbeing, offers, events), a"
+     ],
+     "new": [
+      "4. Menu: full screen, every section (stay, dining,",
+      "wellbeing, offers, events), a"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:26",
+     "old": [
+      "language selector and a close mark."
+     ],
+     "new": [
+      "close mark, and a language selector only if the client chose",
+      "a language."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:75",
+     "old": [
+      "5. A language selector in the header (Arabic page to be",
+      "built and checked by"
+     ],
+     "new": [
+      "5. A language selector only where the client chose a second",
+      "language"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:76",
+     "old": [
+      "us)."
+     ],
+     "new": [
+      "(5bf)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/industrial.md:24",
+     "old": [
+      "5. Phone menu opens as a list with sub-lists, search and a",
+      "language"
+     ],
+     "new": [
+      "5. Phone menu opens as a list with sub-lists, search and a",
+      "language switch"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/industrial.md:25",
+     "old": [
+      "switch where the market needs one (English and Arabic in the",
+      "UAE)."
+     ],
+     "new": [
+      "only where the client chose a second language (5bf)."
+     ]
+    },
+    {
+     "at": "hotel-full-menu",
+     "old": [
+      "mark and a language selector."
+     ],
+     "new": [
+      "mark, and a language selector only where the client chose a",
+      "second language."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "keeps its fonts and its logo's colours"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:24",
+     "old": [
+      "or black and white; no accent colour; text column about 800",
+      "px."
+     ],
+     "new": [
+      "or black and white; no accent but a brand's own; text column",
+      "about 800 px."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:72",
+     "old": [
+      "2. Ivory and charcoal with photography as the colour; no",
+      "accent."
+     ],
+     "new": [
+      "2. Ivory and charcoal with photography as the colour; brand",
+      "accent only."
+     ]
+    },
+    {
+     "at": "hotel-no-accent",
+     "old": [
+      "with no accent colour;"
+     ],
+     "new": [
+      "with no accent colour but the client brand's own;"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "Never show a price or proof the client did not supply"
+   ],
+   "changes": [
+    {
+     "at": "layout-card-facts",
+     "old": [
+      "including a price or a \"from\" price,"
+     ],
+     "new": [
+      "including the client's own price or \"from\" price where",
+      "given,"
+     ]
+    },
+    {
+     "at": "content-proof-near-offer",
+     "old": [
+      "the source named."
+     ],
+     "new": [
+      "the source named; only proof the client supplies."
+     ]
+    },
+    {
+     "at": "software-logo-proof-two-screens",
+     "old": [
+      "beside a named quote."
+     ],
+     "new": [
+      "beside a named quote, only as the client supplies them."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "objects are never drawn by code"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:57",
+     "old": [
+      "1. One real film or photograph with human warmth carries the",
+      "first screen, and"
+     ],
+     "new": [
+      "1. One film or photograph with human warmth carries the",
+      "first screen,"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:58",
+     "old": [
+      "it is licensed or shot for the page."
+     ],
+     "new": [
+      "generated or the client's own."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:149",
+     "old": [
+      "1. A mascot or character gives the brand a face at low cost."
+     ],
+     "new": [
+      "1. A mascot or character from the picture model, never drawn",
+      "in code."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:196",
+     "old": [
+      "1. A drawing of the mechanism, not a screenshot, when the",
+      "idea is"
+     ],
+     "new": [
+      "1. A generated picture of the mechanism with real figures",
+      "set on it, not a"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:197",
+     "old": [
+      "collaboration."
+     ],
+     "new": [
+      "screenshot, when the idea is collaboration."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:243",
+     "old": [
+      "3. A single generated art piece, calm and slow, behind the",
+      "headline."
+     ],
+     "new": [
+      "3. One art piece from the picture or film model, calm,",
+      "behind the headline."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:29",
+     "old": [
+      "sample content, cropped so it still reads on a phone; or a",
+      "drawn mechanism"
+     ],
+     "new": [
+      "sample content, cropped so it still reads on a phone; or a",
+      "generated picture"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:30",
+     "old": [
+      "with live-looking numbers (Baseten, Dust)."
+     ],
+     "new": [
+      "of the mechanism with real figures set on it (Baseten,",
+      "Dust)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:43",
+     "old": [
+      "generated mechanism or mascot are weekend-grade; authored 3D",
+      "(Clay) and a"
+     ],
+     "new": [
+      "generated mechanism or mascot, or a film or 3D made in",
+      "advance (Clay,"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:44",
+     "old": [
+      "shot film (Sierra) are agency-scale and only with the",
+      "assets."
+     ],
+     "new": [
+      "Sierra)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:180",
+     "old": [
+      "3. A drawn mechanism of the product in the first screen,",
+      "with numbers on it."
+     ],
+     "new": [
+      "3. A generated picture of the product mechanism first, real",
+      "figures on it."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "none on any channel"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:246",
+     "old": [
+      "6. An email subscribe form in the footer with a label."
+     ],
+     "new": [
+      "6. A footer with the links and the contact a buyer needs."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "asked of every client on every order"
+   ],
+   "changes": [
+    {
+     "at": "content-footer-region-payment",
+     "old": [
+      "carries a country or language picker, payment marks and a",
+      "sign-up field."
+     ],
+     "new": [
+      "carries payment marks, and a language picker only where the",
+      "client chose a second language."
+     ]
+    },
+    {
+     "at": "evt-navigation-language-toggle",
+     "old": [
+      "Where the audience is bilingual,"
+     ],
+     "new": [
+      "Where the client chose a second language,"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "none on any channel"
+   ],
+   "changes": [
+    {
+     "at": "evt-interact-signup-order",
+     "old": [
+      "A newsletter sign-up is optional and sits in the footer, and",
+      "where there are several events it lets people choose which",
+      "one to follow."
+     ],
+     "new": [
+      "No newsletter sign-up is built; where there are several",
+      "events, the footer links to each one."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "no rows of equal cards"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/law.md:200",
+     "old": [
+      "3. Practice groups as a row of flat colour blocks, five or",
+      "fewer."
+     ],
+     "new": [
+      "3. Practice groups as flat colour blocks of unequal size,",
+      "five or fewer."
+     ]
+    },
+    {
+     "at": "law-decline-popup",
+     "old": [
+      "a consent box may, if small, even-handed and clear of the",
+      "headline and the main action."
+     ],
+     "new": [
+      "a small, even-handed consent box clear of the headline and",
+      "the main action is the one exception."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "objects are never drawn by code"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/hardware.md:31",
+     "old": [
+      "for phone and reduced motion; film and 3D scenes are",
+      "agency-scale only with"
+     ],
+     "new": [
+      "for phone and reduced motion; a film or a 3D scene carries a",
+      "chapter"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hardware.md:32",
+     "old": [
+      "assets (Seasats, Nothing)."
+     ],
+     "new": [
+      "well (Seasats, Nothing)."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "three or four links in a header"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/property.md:45",
+     "old": [
+      "- Menus: three or four top links (sale, rent, buy), the rest",
+      "of the list behind"
+     ],
+     "new": [
+      "- Menus: three or four top links (sale, rent, buy), the rest",
+      "behind a menu"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/property.md:46",
+     "old": [
+      "about), a phone button and search; on the phone a panel with",
+      "call and"
+     ],
+     "new": [
+      "button, a phone button and search; on the phone a panel with",
+      "call and"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "Never show a price or proof the client did not supply"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software-3.md:105",
+     "old": [
+      "3. Free credit and setup time are stated near the button."
+     ],
+     "new": [
+      "3. Setup time, and any trial terms the client supplies, sit",
+      "by the button."
      ]
     }
    ]

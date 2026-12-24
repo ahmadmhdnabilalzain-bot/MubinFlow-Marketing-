@@ -28,7 +28,8 @@ sector.
   picture and no more than two sentences, so the page reads as a clear
   sequence.
 - layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
+  same order, including the client's own price or "from" price where given, in
+  one picture ratio.
 - nav-phone-menu: The phone menu opens in one tap, leads with the main action,
   and shows a visible close mark.
 - nav-main-action-header: The main action (book, buy, enquire or search) stays
@@ -64,7 +65,7 @@ sector.
   headline, subline or picture within five seconds.
 - content-proof-near-offer: Proof sits in the first screen near the first
   button: a review score with its count, or a row of press names, with the
-  source named.
+  source named; only proof the client supplies.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
 - speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
@@ -200,7 +201,8 @@ sector.
 - motion-product-film: A hero or product film has a visible pause control and
   stops on a still picture when reduced motion is set.
 - content-footer-region-payment: The footer groups links into columns and
-  carries a country or language picker, payment marks and a sign-up field.
+  carries payment marks, and a language picker only where the client chose a
+  second language.
 
 ## education
 
@@ -236,15 +238,14 @@ sector.
 - evt-content-practical-facts: The date or status, the place where it applies
   and a contact route sit in readable page text, not only in pictures or
   films.
-- evt-navigation-language-toggle: Where the audience is bilingual, a language
-  toggle sits in the header corner and switches the whole page, not only the
-  menu.
+- evt-navigation-language-toggle: Where the client chose a second language, a
+  language toggle sits in the header corner and switches the whole page, not
+  only the menu.
 - evt-content-holding-page: When the event is over or paused, the page says
   what is paused, when to look again and a plain mail contact, and never shows
   a countdown at zero.
-- evt-interact-signup-order: A newsletter sign-up is optional and sits in the
-  footer, and where there are several events it lets people choose which one
-  to follow.
+- evt-interact-signup-order: No newsletter sign-up is built; where there are
+  several events, the footer links to each one.
 - evt-motion-sound-still: Sound is off by default with a visible toggle, and
   any animated mark, film or 3D scene shows a still picture under reduced
   motion.
@@ -406,8 +407,8 @@ sector.
   bar or at the foot of the menu.
 - home-zip-first-control: An area or price-check control sits in the first
   screen, so the visitor can start without opening a menu.
-- home-service-tiles: The services appear under the first screen as tiles or
-  columns that each link to their service.
+- home-service-tiles: The services appear under the first screen as blocks of
+  unequal size, never equal cards, each linking to its service.
 - home-estimate-line: The main button or a line beside it states the cost
   route: an estimate and any deposit, or a price check, so cost is known
   before the visitor starts.
@@ -428,12 +429,13 @@ sector.
   capital eyebrows, and the body is a small sans face on a generous line
   height.
 - hotel-no-accent: The interface is ivory and charcoal, or black and white,
-  with no accent colour; the photography and film supply all other colour.
+  with no accent colour but the client brand's own; the photography and film
+  supply all other colour.
 - hotel-text-column: Text sits in a centred column of about 720 to 800 px,
   with pictures in three- or four-up rows or a mosaic around it.
 - hotel-full-menu: The phone menu is a full-screen list that shows every
-  section (stay, dining, wellbeing, offers, events), a close mark and a
-  language selector.
+  section (stay, dining, wellbeing, offers, events), a close mark, and a
+  language selector only where the client chose a second language.
 - hotel-proof-band: One proof band carries a loyalty programme, a band of
   numbers or a press quote.
 - hotel-language-arabic: A language selector sits in the header and phone menu
@@ -502,8 +504,8 @@ sector.
 - law-call-in-header: A phone number or call button sits in the desktop
   header, so the firm can be called without scrolling.
 - law-decline-popup: No pop-up, chat window or banner over the first screen; a
-  consent box may, if small, even-handed and clear of the headline and the
-  main action.
+  small, even-handed consent box clear of the headline and the main action is
+  the one exception.
 - law-slider-pause-reduced: Every slider or founder video has a pause control
   and stops under the reduced-motion setting; the page shows a still picture
   instead.
@@ -567,7 +569,8 @@ sector.
   a prompt box with example chips, or the sign-in the buyer already uses, not
   only a bare button.
 - software-logo-proof-two-screens: Within two screens the page shows twelve or
-  more named customer logos, or a customer count beside a named quote.
+  more named customer logos, or a customer count beside a named quote, only as
+  the client supplies them.
 - software-named-quotes: Each customer quote carries the person's name, role
   and company.
 - software-face-jobs: At most two font families appear; a mono face for

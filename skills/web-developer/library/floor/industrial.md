@@ -21,8 +21,8 @@ says "not checked".
    clean ground, with strong contrast.
 4. Facts are shown: scale, products, locations, standards named in
    plain words without claims we cannot back.
-5. Phone menu opens as a list with sub-lists, search and a language
-   switch where the market needs one (English and Arabic in the UAE).
+5. Phone menu opens as a list with sub-lists, search and a language switch
+   only where the client chose a second language (5bf).
 6. Largest paint at or under 2 seconds on both sizes, as little layout
    jump as possible; heavy film must not block the first paint.
 

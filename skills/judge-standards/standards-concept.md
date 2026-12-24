@@ -40,7 +40,8 @@ Floor guidelines, each met or not met:
   picture and no more than two sentences, so the page reads as a clear
   sequence.
 - layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
+  same order, including the client's own price or "from" price where given, in
+  one picture ratio.
 - nav-phone-menu: The phone menu opens in one tap, leads with the main action,
   and shows a visible close mark.
 - nav-main-action-header: The main action (book, buy, enquire or search) stays
@@ -76,7 +77,7 @@ Floor guidelines, each met or not met:
   headline, subline or picture within five seconds.
 - content-proof-near-offer: Proof sits in the first screen near the first
   button: a review score with its count, or a row of press names, with the
-  source named.
+  source named; only proof the client supplies.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
 - speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,

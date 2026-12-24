@@ -549,9 +549,9 @@
   ]},
   {"file":
    "gulf-nasab.md",
-   "hash":"e0653490fe",
+   "hash":"900c16c2e3",
    "tags":[
-   "name","card","lines","crease","meet","page","suits","arabic"
+   "name","card","lines","crease","meet","page","suits","charcoal"
   ],"sections":[
    [1,1,"Nasab: folds pressed into the card"],
    [15,2,"What you see"],
@@ -595,9 +595,9 @@
   ]},
   {"file":
    "gulf-simply-brazilian.md",
-   "hash":"57301b270c",
+   "hash":"a33f60e19b",
    "tags":[
-   "back","colour","cards","patterns","yellow","suits","coffee","origin"
+   "back","colour","patterns","yellow","cards","suits","coffee","origin"
   ],"sections":[
    [1,1,"Simply Brazilian: three patterns, one yellow back"],
    [14,2,"What you see"],
@@ -641,9 +641,9 @@
   ]},
   {"file":
    "gulf-virgin-megastore.md",
-   "hash":"7c7c9b02e3",
+   "hash":"9722185f09",
    "tags":[
-   "idea","suits","white","brand","card","global","gulf","hello"
+   "idea","suits","white","arabic","brand","card","global","gulf"
   ],"sections":[
    [1,1,"Virgin Megastore, Gulf: red set (an average one)"],
    [15,2,"What you see"],
@@ -656,7 +656,7 @@
   ]},
   {"file":
    "gulf-wandersons.md",
-   "hash":"7642bc4f03",
+   "hash":"110b157bf7",
    "tags":[
    "card","loyalty","stamp","brand","business","design","drinks","form"
   ],"sections":[
@@ -764,9 +764,9 @@
   ]},
   {"file":
    "little-italy-amman.md",
-   "hash":"cdc6544ad5",
+   "hash":"c5f4f96e11",
    "tags":[
-   "seals","crest","navy","restaurant","script","blind","cards","paper"
+   "seals","crest","navy","restaurant","blind","cards","paper","script"
   ],"sections":[
    [1,1,"Little Italy, Amman: navy, red and a blind crest"],
    [11,2,"What you see"],
@@ -888,7 +888,7 @@
   ]},
   {"file":
    "omakase-room.md",
-   "hash":"291f0b124e",
+   "hash":"6a839b109d",
    "tags":[
    "paper","card","suits","counter","guests","layered","small","tiny"
   ],"sections":[
@@ -964,9 +964,9 @@
   ]},
   {"file":
    "philip-attar.md",
-   "hash":"54e0a1c17d",
+   "hash":"0c09f173c0",
    "tags":[
-   "arabic","name","card","sides","suits","designer","emblem","engraved"
+   "arabic","name","card","sides","suits","clients","emblem","engraved"
   ],"sections":[
    [1,1,"Philip Attar: engraved name, blind Arabic mark"],
    [16,2,"What you see"],
@@ -1130,10 +1130,10 @@
   ]},
   {"file":
    "talor-jorgen.md",
-   "hash":"8311a96b89",
+   "hash":"dcd269449a",
    "tags":[
-   "coffee","suited","cards","cast","fronts","illustration","backs",
-   "category"
+   "coffee","cards","suited","cast","characters","fronts","illustration",
+   "backs"
   ],"sections":[
    [1,1,"Talor&Jørgen: characters at a party"],
    [13,2,"What you see"],
@@ -1239,7 +1239,7 @@
   ]},
   {"file":
    "culture-pass-club.md",
-   "hash":"1e6dccee05",
+   "hash":"32d1706141",
    "tags":[
    "frames","gold","monogram","page","pattern","pictures","small",
    "stroke"
@@ -1872,7 +1872,7 @@
   ]},
   {"file":
    "formulate-hermes-retreats.md",
-   "hash":"943188b805",
+   "hash":"00114b4a7b",
    "tags":[
    "brochure","covers","illustration","page","rate","cards","suits",
    "travel"
@@ -2258,7 +2258,7 @@
   ]},
   {"file":
    "topshelf-reports.md",
-   "hash":"17a51c638c",
+   "hash":"8ebc627dd7",
    "tags":[
    "report","chart","cover","idea","suit","gallery","green","layouts"
   ],"sections":[
@@ -3332,7 +3332,7 @@
   ]},
   {"file":
    "casa-momo.md",
-   "hash":"7ac8b744f6",
+   "hash":"7960a4b3ef",
    "tags":[
    "page","book","dark","apartments","name","words","line","phone"
   ],"sections":[
@@ -3358,8 +3358,8 @@
    [206,2,"19. The owner's words"],
    [214,2,"20. Why it feels expensive"],
    [224,2,"21. For our agents"],
-   [241,2,"Second look"],
-   [268,2,"Where this stands"]
+   [242,2,"Second look"],
+   [269,2,"Where this stands"]
   ]},
   {"file":
    "cat-labs.md",
@@ -5275,7 +5275,7 @@
   ]},
   {"file":
    "ventra-marketing.md",
-   "hash":"ef70ef0175",
+   "hash":"8a11ee7e1b",
    "tags":[
    "agency","emblem","capitals","case","trades","brand","italic","like"
   ],"sections":[
@@ -5290,7 +5290,7 @@
   ]},
   {"file":
    "vibrant-wellness.md",
-   "hash":"770216d730",
+   "hash":"a1e1eec82d",
    "tags":[
    "sound","overview","organs","right","opens","panel","body","phone"
   ],"sections":[
@@ -5395,9 +5395,9 @@
   ]},
   {"file":
    "wix-studio-agency.md",
-   "hash":"ebce204c09",
+   "hash":"5cd9b0fb6a",
    "tags":[
-   "cubes","platform","screen","agency","glass","page","site","suits"
+   "cubes","platform","screen","agency","page","site","suits","action"
   ],"sections":[
    [1,1,"Wix Studio for Agency (Japan)"],
    [13,2,"What you see"],

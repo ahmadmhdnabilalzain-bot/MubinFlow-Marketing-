@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
+88cdb14ebbd81c5065fb393b88eaabdc3cc7a719071ec3e18bc90caf07861d12
 
 ## Sector: consultancy
 

@@ -58,7 +58,7 @@ back page, stock icons for amenities and text over every photo.
 - Design the opening sequence, not only the pages.
 - Put anything that changes (rates, dates) on separate cards.
 - Specify one tactile material and one metallic, no more.
-- Commission or generate one original illustration per set.
+- Make one original illustration per set with the picture model.
 
 ## Suits and does not suit
 

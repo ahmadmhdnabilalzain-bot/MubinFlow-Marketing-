@@ -57,7 +57,7 @@ at a whiteboard.
 
 - Pick one 3D object that stands for the product and reuse it in several
   roles.
-- Pass a glass or lens shape over a statistic to reveal it.
+- Reveal a statistic with a plain wipe over the figure.
 - Keep the single action fixed in one corner.
 - Make sure the first screen draws something before the 3D loads: a blank
   first paint was captured here.

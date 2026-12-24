@@ -46,7 +46,7 @@ Kraft paper, a coffee bean or cup-ring stain, a stamp-style logo and the word
 
 ## Lessons for our agent
 
-- Commission one illustrator and build a cast.
+- Build one cast of characters in a single hand and reuse it.
 - Put the product in the picture as a prop.
 - Calm an illustrated front with a flat-colour back.
 - Go to the opposite end of the category's palette.
@@ -55,7 +55,7 @@ Kraft paper, a coffee bean or cup-ring stain, a stamp-style logo and the word
 
 - Suits: a coffee or food brand with an illustrator-built cast opposite the
   category palette
-- Does not suit: a firm with no one to commission; the cast needs one
-  illustrator for the set
+- Does not suit: a set where one cast cannot be kept consistent from
+  card to card
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

@@ -56,7 +56,7 @@ start-ups.
 ## Lessons for our agent
 
 - Style the agency to the client sector's own visual world.
-- Make a metaphor literal with a simple 3D field.
+- Make a metaphor literal with one made picture, film or 3D model.
 - End a capital headline on one italic serif word.
 - Show work for ordinary businesses proudly.
 - Small paper-tag labels are a cheap way to add facts (place, year, service)

@@ -40,7 +40,7 @@ Merged from the sections below (four seen, one not seen).
 
 On the other points of the ten (LEDGER 4mi):
 
-- Menus: five to six top links, a utility row for appointments, portal and
+- Menus: three or four top links, a utility row for appointments, portal and
   billing on hospital pages; on the phone the panel leads with the action
   (book, verify insurance, find a clinic); a footer of 25 links or more in
   four columns (Tia, Parsley, Northwestern).
@@ -203,7 +203,7 @@ On the other points of the ten (LEDGER 4mi):
   headline and two buttons stay in the first screen.
 - Floor for this page type:
   1. A strip for the person who gets care through an employer.
-  2. Four life-stage or service cards, each with a photograph.
+  2. Four life-stage or service blocks of unequal size, each with a photograph.
   3. Outcome numbers as rings or large figures, each qualified.
   4. An audience list so each visitor finds their entry.
   5. A dismissible top strip and a visible assistant entry.

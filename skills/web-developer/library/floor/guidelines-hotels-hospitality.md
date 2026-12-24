@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
+88cdb14ebbd81c5065fb393b88eaabdc3cc7a719071ec3e18bc90caf07861d12
 
 ## Sector: hotels-hospitality
 
@@ -24,8 +24,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   Gate: picture. Sites: jumeirah.com, editionhotels.com.
 
 - **hotel-no-accent** (colour): The interface is ivory and charcoal, or black
-  and white, with no accent colour; the photography and film supply all other
-  colour.
+  and white, with no accent colour but the client brand's own; the photography
+  and film supply all other colour.
   Gate: picture. Sites: jumeirah.com, editionhotels.com.
 
 - **hotel-text-column** (layout): Text sits in a centred column of about 720 to
@@ -33,8 +33,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   Gate: page-capture. Sites: jumeirah.com, editionhotels.com.
 
 - **hotel-full-menu** (navigation): The phone menu is a full-screen list that
-  shows every section (stay, dining, wellbeing, offers, events), a close mark
-  and a language selector.
+  shows every section (stay, dining, wellbeing, offers, events), a close mark,
+  and a language selector only where the client chose a second language.
   Gate: page-capture. Sites: jumeirah.com, 1hotels.com.
 
 - **hotel-proof-band** (content): One proof band carries a loyalty programme, a

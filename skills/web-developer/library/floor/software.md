@@ -26,8 +26,8 @@ criteria (LEDGER 4mg).
    or the sign-in the buyer already uses beats a bare button (Voiceflow, Lindy,
    Decagon, Cal.com).
 3. The real product is in the first screen or just under it, with believable
-   sample content, cropped so it still reads on a phone; or a drawn mechanism
-   with live-looking numbers (Baseten, Dust).
+   sample content, cropped so it still reads on a phone; or a generated picture
+   of the mechanism with real figures set on it (Baseten, Dust).
 4. Proof inside two screens: 12 or more named customer logos, or a count with a
    named quote (name, role, firm), or a third-party rating with its source.
    Later: cases and a review or quote band.
@@ -40,8 +40,8 @@ criteria (LEDGER 4mg).
    sentences; a closing band that repeats the first action; FAQ or pricing
    before the footer.
 8. Imagery matches what we can make: product UI from the client's capture, a
-   generated mechanism or mascot are weekend-grade; authored 3D (Clay) and a
-   shot film (Sierra) are agency-scale and only with the assets.
+   generated mechanism or mascot, or a film or 3D made in advance (Clay,
+   Sierra).
 9. Overlays: no consent panel, pop-up or store switch covers the headline or
    action on either size, and consent offers refuse and accept with equal weight
    (Glean and Clay offer no refuse in view; Gorgias covers half of the first
@@ -56,7 +56,7 @@ criteria (LEDGER 4mg).
    (the set ran 4.3 to 21 to 1; Attio and Dust sit just under on grey text or a
    light-blue button); a bright accent colour that fails 4.5 on the ground is
    used for fills and art, never for small text (Baseten, Linear).
-13. Desktop menu: at most seven top items, one solid action and one quiet action
+13. Desktop menu: three or four top links, one solid action and one quiet one
    at the right. Product items open a panel in columns, each entry a name and
    one line, with a picture tile or promo only where it earns it (Voiceflow,
    Sierra, Attio, LangChain).
@@ -177,7 +177,7 @@ criteria (LEDGER 4mg).
 - The floor:
   1. A headline of one claim, 5 to 10 words, at 80 px or more.
   2. Two actions: one solid, one outline, both visible without scroll.
-  3. A drawn mechanism of the product in the first screen, with numbers on it.
+  3. A generated picture of the product mechanism first, real figures on it.
   4. Customer tiles in the first two screens, square grid, same size.
   5. A mono face for labels so the page reads as technical.
   6. A closing band that repeats both actions.
