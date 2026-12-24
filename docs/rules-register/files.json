@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "> WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 ",
-    "dollars at most); ⏎ The owner must never repeat himself ",
-    "(4zr). Everything he said and decided"
+    "> NEVER file a new entry `lead` when it binds client work. ",
+    "⏎ > dialect only when asked (4rh, 4um), Arabic posts and ",
+    "ads only when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16896,6 +16896,159 @@
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
     "\"First concepts must arrive in 2 to 3 minutes after\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/README.md",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "authority, and the places that must agree. Where a pack, ",
+    "card or check says ⏎ results; where they do not settle it, ",
+    "one small costed test of the exact"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/design.json",
+   "rules": 35,
+   "kinds": "all",
+   "words": [
+    "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
+    "short\", ⏎ \"becomes\": \"QR at most 14 mm, short link\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/films.json",
+   "rules": 22,
+   "kinds": "all",
+   "words": [
+    "\"Upscale past master only if the brief asks for 4K.\" ⏎ \"4K ",
+    "only if the brief asks.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"2 UAE working days. Brief, website, logo, payment: ",
+    "never\", ⏎ \"Packs add: silence never approves for a ",
+    "regulated client. That\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/people.json",
+   "rules": 28,
+   "kinds": "all",
+   "words": [
+    "\"I don't mind if you use Muse 2 as well, and even Flux\", ⏎ ",
+    "\"both where they do not settle it.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/platforms.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"Five at most; write three to five. The publishing API ",
+    "page still\", ⏎ \"connector do not send one.\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/service.json",
+   "rules": 11,
+   "kinds": "all",
+   "words": [
+    "\"roundsSold must equal 1\", \"2\"], ⏎ \"roundsSold must equal ",
+    "1\", \"2\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/uae.json",
+   "rules": 8,
+   "kinds": "all",
+   "words": [
+    "\"A wider window, never beyond 07:00 to 21:00, only when ",
+    "the client\", ⏎ \"answer\": [\"At once, and never later than ",
+    "24 hours, in every channel.\"],"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/websites.json",
+   "rules": 21,
+   "kinds": "website",
+   "words": [
+    "\"No fixed whole-page ceiling. Budget what must arrive ",
+    "before the first\", ⏎ \"How fast must the largest paint be?\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/words.json",
+   "rules": 31,
+   "kinds": "all",
+   "words": [
+    "\"At most 7 words. A platform's own character field\", ⏎ ",
+    "\"says\": \"at most 7\","
    ],
    "check": "review",
    "reasonKey": "guidance",
