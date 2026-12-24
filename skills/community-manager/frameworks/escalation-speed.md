@@ -40,8 +40,9 @@ this file gives the rule for choosing the level.
 Hand the matter over at once, marked urgent. The client's named person
 gets an alert in the app and an email in the same minute, repeated every
 15 minutes until answered. Our replies in that thread and the next
-planned posts wait. A person in danger is asked, in the public reply, to
-call the emergency number. The times of each level stay.
+planned posts wait; one holding line may stand, in the client's released
+wording. A person in danger is asked, in the public reply, to call the
+emergency number at once. The times of each level stay.
 
 ## Press watch: hostile post that tags the news
 
@@ -59,13 +60,6 @@ them, is a press watch even when no journalist has written. Rules:
 - Abuse of a group by nationality is law-adjacent (online content):
   hand it up for a person to read; do not judge the law
   ([matters of law](matters-of-law.md)).
-
-At levels 3 and 4 nobody phones. The item is handed over at once,
-marked urgent; the client's named person gets an alert in the app and an
-email in the same minute, repeated every 15 minutes until answered. Our own
-replies in that thread and the next planned posts wait; one holding line
-may stand, in the client's released wording. A person in danger also gets
-the emergency-number line at once.
 
 ## Rule for choosing the level
 
