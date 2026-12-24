@@ -223,7 +223,7 @@ export const RULES = [
     'packages/business-kit/src/', 'tools/lib/ambition-gate.mjs',
     'tools/lib/read-back.mjs', 'tools/lib/read-back-facts.mjs',
     'tools/lib/product-names.mjs', 'org/product-names.json',
-    'tools/lib/brief-arabic.mjs',
+    'tools/lib/brief-arabic.mjs', 'tools/lib/readiness-mark.mjs',
     'tools/no-hosting-scan.mjs'],
   'lexicons, detectors, normalisers and shaping code'),
   M(['packages/engine/src/marketing/',
