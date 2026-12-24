@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
-    "> takes a day: do NOT run `npm run gen:text` before it ",
-    "lands; use ⏎ > NEVER file a new entry `lead` when it binds ",
-    "client work."
+    "> full audit line by line for the pool\"). Never say the ",
+    "pool is audited ⏎ > takes a day: do NOT run `npm run ",
+    "gen:text` before it lands; use"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110893,8 +110893,8 @@
    "kinds": "website",
    "words": [
     "binds, like the [never list](anti-patterns.md). Part 2 ( ⏎ ",
-    "- Do: never `#000`, `#fff`, `black`, `white`, `rgb(0 0 0)` ",
-    "or lightness"
+    "- Do: never `#fff`, `white` or lightness 1 as an opaque ",
+    "fill, text or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110905,7 +110905,7 @@
   },
   {
    "id": "skills/website-guide/minimum-bar.md",
-   "rules": 11,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "The [never list](anti-patterns.md) and [part ",

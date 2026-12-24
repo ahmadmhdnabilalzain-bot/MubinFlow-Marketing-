@@ -27620,44 +27620,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:68",
+   "id": "docs/standards/automated-review.md:71",
    "file": "docs/standards/automated-review.md",
-   "line": 68,
+   "line": 71,
    "words": [
     "- Legal, religious, royal, national and health wording is ",
     "never"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:77",
-   "file": "docs/standards/automated-review.md",
-   "line": 77,
-   "words": [
-    "series; the silhouette must survive (perceptual hash ",
-    "against the"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:78",
-   "file": "docs/standards/automated-review.md",
-   "line": 78,
-   "words": [
-    "256 px reference) and must not be confused with a plain ",
-    "generic"
    ],
    "kinds": "all",
    "check": "review",
@@ -27672,6 +27640,38 @@
    "file": "docs/standards/automated-review.md",
    "line": 80,
    "words": [
+    "series; the silhouette must survive (perceptual hash ",
+    "against the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:81",
+   "file": "docs/standards/automated-review.md",
+   "line": 81,
+   "words": [
+    "256 px reference) and must not be confused with a plain ",
+    "generic"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:83",
+   "file": "docs/standards/automated-review.md",
+   "line": 83,
+   "words": [
     "- The name must read back by OCR at each size."
    ],
    "kinds": "all",
@@ -27683,9 +27683,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:85",
+   "id": "docs/standards/automated-review.md:88",
    "file": "docs/standards/automated-review.md",
-   "line": 85,
+   "line": 88,
    "words": [
     "placed by at least 3 of 5."
    ],
@@ -27698,9 +27698,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:107",
+   "id": "docs/standards/automated-review.md:110",
    "file": "docs/standards/automated-review.md",
-   "line": 107,
+   "line": 110,
    "words": [
     "one, and the result never says it was."
    ],
@@ -27713,28 +27713,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:115",
+   "id": "docs/standards/automated-review.md:118",
    "file": "docs/standards/automated-review.md",
-   "line": 115,
+   "line": 118,
    "words": [
     "clipped or off-screen; targets are at least 44 by 44 CSS ",
     "px; no"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:126",
-   "file": "docs/standards/automated-review.md",
-   "line": 126,
-   "words": [
-    "- Each must complete the task. Record the time, the number ",
-    "of"
    ],
    "kinds": "all",
    "check": "review",
@@ -27749,6 +27733,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 129,
    "words": [
+    "- Each must complete the task. Record the time, the number ",
+    "of"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:132",
+   "file": "docs/standards/automated-review.md",
+   "line": 132,
+   "words": [
     "- Pass: at least 4 of 5 complete the task, and none stalls ",
     "at the"
    ],
@@ -27761,27 +27761,11 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:146",
+   "id": "docs/standards/automated-review.md:149",
    "file": "docs/standards/automated-review.md",
-   "line": 146,
+   "line": 149,
    "words": [
     "never published on the machine's say-so."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:168",
-   "file": "docs/standards/automated-review.md",
-   "line": 168,
-   "words": [
-    "- It resumes only when the client supplies the answer in ",
-    "writing. The"
    ],
    "kinds": "all",
    "check": "review",
@@ -27796,6 +27780,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 171,
    "words": [
+    "- It resumes only when the client supplies the answer in ",
+    "writing. The"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:174",
+   "file": "docs/standards/automated-review.md",
+   "line": 174,
+   "words": [
     "- The client is the only person in the loop. The system ",
     "never judges"
    ],
@@ -27808,9 +27808,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:172",
+   "id": "docs/standards/automated-review.md:175",
    "file": "docs/standards/automated-review.md",
-   "line": 172,
+   "line": 175,
    "words": [
     "a matter of law, never contacts a regulator, court or ",
     "lawyer, and"
@@ -27824,9 +27824,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:173",
+   "id": "docs/standards/automated-review.md:176",
    "file": "docs/standards/automated-review.md",
-   "line": 173,
+   "line": 176,
    "words": [
     "never gives legal advice. A regulator's or lawyer's letter ",
     "goes to"
@@ -27840,9 +27840,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:192",
+   "id": "docs/standards/automated-review.md:195",
    "file": "docs/standards/automated-review.md",
-   "line": 192,
+   "line": 195,
    "words": [
     "- A default is never a claim that the rule was checked or ",
     "met."
@@ -27856,9 +27856,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:196",
+   "id": "docs/standards/automated-review.md:199",
    "file": "docs/standards/automated-review.md",
-   "line": 196,
+   "line": 199,
    "words": [
     "- Never write or say that a person, a native speaker, a ",
     "calligrapher,"
@@ -38925,6 +38925,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38938,6 +38939,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38951,6 +38953,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38964,6 +38967,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38977,6 +38981,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38990,6 +38995,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39003,6 +39009,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39016,6 +39023,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39029,6 +39037,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39042,6 +39051,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39055,6 +39065,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39068,6 +39079,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39081,6 +39093,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39094,6 +39107,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39107,6 +39121,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39120,6 +39135,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39133,6 +39149,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39146,6 +39163,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39159,6 +39177,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39172,6 +39191,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39185,6 +39205,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39198,6 +39219,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39211,6 +39233,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39224,6 +39247,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39237,6 +39261,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39250,6 +39275,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39263,6 +39289,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39276,6 +39303,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39289,6 +39317,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39302,6 +39331,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39315,6 +39345,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39328,6 +39359,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39341,6 +39373,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39354,6 +39387,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39367,6 +39401,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39380,6 +39415,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39393,6 +39429,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39406,6 +39443,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39419,6 +39457,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39432,6 +39471,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39445,6 +39485,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39458,6 +39499,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39471,6 +39513,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39484,6 +39527,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39497,6 +39541,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39510,6 +39555,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39523,6 +39569,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39536,6 +39583,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39549,6 +39597,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39562,6 +39611,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39575,6 +39625,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39588,6 +39639,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39601,6 +39653,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39614,6 +39667,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39627,6 +39681,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39640,6 +39695,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39653,6 +39709,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39666,6 +39723,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39679,6 +39737,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39692,6 +39751,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39705,6 +39765,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39718,6 +39779,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39731,6 +39793,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39744,6 +39807,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39757,6 +39821,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39770,6 +39835,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39783,6 +39849,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39796,6 +39863,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39809,6 +39877,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39822,6 +39891,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39835,6 +39905,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39848,6 +39919,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39861,6 +39933,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39874,6 +39947,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39887,6 +39961,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39900,6 +39975,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39913,6 +39989,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39926,6 +40003,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39939,6 +40017,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39952,6 +40031,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39965,6 +40045,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39978,6 +40059,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39991,6 +40073,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40004,6 +40087,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40017,6 +40101,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40030,6 +40115,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40043,6 +40129,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40056,6 +40143,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40069,6 +40157,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40082,6 +40171,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40095,6 +40185,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40108,6 +40199,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40121,6 +40213,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40134,6 +40227,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40147,6 +40241,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40160,6 +40255,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40173,6 +40269,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40186,6 +40283,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40199,6 +40297,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40212,6 +40311,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40225,6 +40325,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40238,6 +40339,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40251,6 +40353,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40264,6 +40367,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40277,6 +40381,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },

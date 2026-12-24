@@ -29910,6 +29910,9 @@
     "row each; tools/line-audit.mjs fails while a file has no ",
     "row."
    ],
+   "also": [
+    "tools/line-audit.test.mjs"
+   ],
    "kinds": "all"
   },
   {

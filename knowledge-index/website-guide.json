@@ -13,9 +13,9 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"e850a2c6b8",
+   "hash":"01d61a8870",
    "tags":[
-   "rules","checked","instead","motion","page","copy","scene","scroll"
+   "rules","checked","instead","motion","page","copy","scroll","arabic"
   ],"sections":[
    [1,1,"The web never list (part 2: Motion, Copy, Tech, 2D SaaS…"],
    [10,2,"Motion and interaction"],
@@ -45,7 +45,7 @@
    [162,3,"D4. Rounded rectangular cards as the content unit"],
    [170,3,"D5. HTML boxes on dark standing in for an experience"],
    [176,2,"Added from the master guide (LEDGER 4jg)"],
-   [183,3,"S7. Pure black or pure white"],
+   [183,3,"S7. Pure white"],
    [193,3,"M7. transition: all and unnamed fades"],
    [201,3,"C7. Generic fluff or labels"],
    [211,3,"I7. Media off the site's grade"]
@@ -153,41 +153,41 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"09d9770a00",
+   "hash":"63cd2964d5",
    "tags":[
-   "check","token","text","colour","every","read","fail","accent"
+   "check","text","token","colour","every","fail","read","accent"
   ],"sections":[
    [1,1,"The master guide (part 1: colour, spacing, type)"],
    [25,2,"Colour"],
    [27,3,"G1. 60-30-10 balance"],
-   [35,3,"G2. No pure black or white"],
-   [48,3,"G3. Tinted neutrals"],
-   [54,3,"G4. Contrast ratio"],
-   [63,3,"G5. Three text tones"],
-   [72,3,"G6. Semantic colours only for feedback"],
-   [84,3,"G7. Saturation and harmony"],
-   [90,3,"G8. Palette size"],
-   [96,3,"G9. OKLCH in the CSS"],
-   [104,3,"G10. 3D light over flat fills"],
-   [113,2,"Spacing"],
-   [115,3,"G11. The spacing scale, in rem"],
-   [123,3,"G12. Proximity"],
-   [130,3,"G13. Fluid spacing and gutters"],
-   [137,3,"G14. Buttons"],
-   [143,3,"G15. Paragraph measure"],
-   [149,3,"G16. Negative space"],
-   [155,3,"G17. Gap over margins; optical alignment"],
-   [162,2,"Typography"],
-   [164,3,"G18. Extreme scale contrast"],
-   [181,3,"G19. Tight display tracking"],
-   [187,3,"G20. Kinetic split-text reveals"],
-   [200,3,"G21. At most two typefaces"]
+   [35,3,"G2. No pure white"],
+   [46,3,"G3. Tinted neutrals"],
+   [52,3,"G4. Contrast ratio"],
+   [61,3,"G5. Three text tones"],
+   [70,3,"G6. Semantic colours only for feedback"],
+   [82,3,"G7. Saturation and harmony"],
+   [88,3,"G8. Palette size"],
+   [94,3,"G9. OKLCH in the CSS"],
+   [102,3,"G10. 3D light over flat fills"],
+   [111,2,"Spacing"],
+   [113,3,"G11. The spacing scale, in rem"],
+   [121,3,"G12. Proximity"],
+   [128,3,"G13. Fluid spacing and gutters"],
+   [135,3,"G14. Buttons"],
+   [141,3,"G15. Paragraph measure"],
+   [147,3,"G16. Negative space"],
+   [153,3,"G17. Gap over margins; optical alignment"],
+   [160,2,"Typography"],
+   [162,3,"G18. Extreme scale contrast"],
+   [179,3,"G19. Tight display tracking"],
+   [185,3,"G20. Kinetic split-text reveals"],
+   [198,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"c0105ee1fe",
+   "hash":"313bb0034f",
    "tags":[
-   "sets","item","site","apple","screen","siri","fail","first"
+   "sets","site","first","item","screen","apple","fail","real"
   ],"sections":[
    [1,1,"Minimum bar: beat the showcases"],
    [14,2,"First screen"],
@@ -198,8 +198,9 @@
    [67,2,"Micro-interactions"],
    [75,2,"Phone and Arabic parity"],
    [84,2,"Speed"],
-   [93,2,"Scoring rule"],
-   [104,2,"Gates in code"]
+   [93,2,"Rich media (5bb): one of three, and fast"],
+   [113,2,"Scoring rule"],
+   [124,2,"Gates in code"]
   ]},
   {"file":
    "premium-brand-site.md",
