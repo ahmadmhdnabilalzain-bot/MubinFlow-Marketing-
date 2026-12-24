@@ -109,6 +109,13 @@ export function briefOfBook(h: ProdHost) {
     const asked = await askedLanguages(h, c, o,
       forms ? (await readSocialForm(forms, c, o))?.answers : undefined,
       doc.body);
+    // 5bf: no social work starts until the client has said which
+    // language (the ads order answers on its own form)
+    const order = await h.ports.store.get(c, "signup-order", o);
+    if (!asked && order.ok && order.record.service === SOCIAL_SERVICE) {
+      throw new Error(`order ${o}: the client has not said which `
+        + "language they want; ask before any work starts");
+    }
     return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
         ...(asked ? { languages: asked } : {}) }, o);
