@@ -16,3 +16,5 @@ C99. **Never** the menu a plain list on bare white; **instead** a designed sheet
   in the brand [eye]
 C100. **Never** the rich part dropped with nothing in its place; **instead** a
   phone version of the moment [eye] (B25)
+B61. **Never** refuse a screen size or ask the visitor to turn the phone;
+  **instead** a composed page at every width and both ways up [code] [5cq]

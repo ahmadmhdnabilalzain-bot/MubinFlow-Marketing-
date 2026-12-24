@@ -1,7 +1,9 @@
 # Banned: type
 
 B10. **Never** Arial, system type or over two families; **instead** the brand's
-  fonts, else self-hosted Inter and IBM Plex Sans Arabic [4sd, 4sh, 4lu, 4xq]
+  fonts, else a self-hosted pair picked for this client, English and Arabic
+  together, with the reason on file; no pair is a default [4sd, 4sh, 4lu, 4xq,
+  5cu]
 B11. **Never** faint text, body text of 12 px or less, or justified text;
   **instead** 4.5:1 contrast, 60-75 characters a line [4jg, 4se, 4sh]
 C20. **Never** more than seven text sizes or four weights in one page;
@@ -20,7 +22,8 @@ C25. **Never** wide-tracked lowercase headlines, capitals with no tracking, or
   body lines crushed together (free: a short display setting that stays
   readable); **instead** tight display, 1.4+ body [code]
 C26. **Never** default or system fonts (Arial, Times, Roboto, Segoe, system-ui
-  as the face); **instead** the brand's, else Inter and Plex Arabic [code] (B10)
+  as the face); **instead** the brand's, else the pair picked for this client
+  [code] (B10)
 C27. **Never** a browser-faked bold or italic; **instead** load the real weight
   [code]
 C28. **Never** one word alone on a headline's last line (free: a short whole
@@ -30,3 +33,6 @@ C29. **Never** text laid over a busy part of a picture (free: the words stay
   [eye]
 C30. **Never** gradient, outlined or shadowed words (one outlined mark set as an
   object in a scene is free); **instead** solid ink or paper [code] (B6)
+B62. **Never** words on the first screen left pale, hidden or unfinished until a
+  scroll or a wait (free: later words that arrive as they are reached);
+  **instead** readable from the first frame [code] [5cq]

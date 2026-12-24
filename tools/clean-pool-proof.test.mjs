@@ -81,3 +81,11 @@ test('outside a repository the check stops loudly', () => {
   fs.rmSync(path.join(root, '.git'), { recursive: true });
   assert.throws(() => check(root), /git/);
 });
+test('a page beside the fetched pictures is a file of the pool', () => {
+  const root = pool();
+  enter(root);
+  put(root, 'clean-pool/websites/pictures/prompts.md', '# Prompts\n');
+  put(root, 'clean-pool/websites/pictures/zentry/notes.md', 'fetched\n');
+  assert.equal(check(root),
+    'clean-pool/websites/pictures/prompts.md: no row');
+});

@@ -39,7 +39,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/arabic.md",
-   "sha256": "083bf71ba749f5289598de6622c5b66a92120544ba14c835dcbd025326903e50",
+   "sha256": "30f615eb4bb9b89e6d44eee745d4706d789ea3d868441906adb96f168746aead",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -81,7 +81,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/components.md",
-   "sha256": "49918fdb09eae7b705c037cfdf4f2fa3ae736dc0b011a133af931273b64ebb66",
+   "sha256": "98ab72f3bd79d424cc3863dfa19d6b7eee24ef208cd5ae63c9b579ceeb418980",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -137,7 +137,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/index.md",
-   "sha256": "0dca0aead1ae219f5a8769b309eddf12ae44db80283a7b03b29b4476d609c885",
+   "sha256": "13e985bcd09732bca8cc99b4413864afc85ea693c0208397a0c4d0e360c18755",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -201,7 +201,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/phone.md",
-   "sha256": "e558535e36d5f05d2c8d971d850fa42f4846fcd607d929f6b973176323e26cda",
+   "sha256": "5f2630cf88d567be2b04485bf253b109fb284cdd29648b2e567db74be5b1edf3",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -215,7 +215,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/pictures.md",
-   "sha256": "b449e4cb1aef9831c53ae4b8c4cabc6805728d2d483e5b9817b357f07b9153c1",
+   "sha256": "ee6b996b272fccf31cae00d5e40b7d6bb033157f15d76143c17e055ee9a9a952",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -303,7 +303,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/type.md",
-   "sha256": "970ced001fc13b2933f9178ad7f7f8bad8b40c29dcf9e7b288752d5a78d28d04",
+   "sha256": "a2c8ccd1c0d1e8565b2c211286ea3eaa4735e2cd6ff754931f993895b55be369",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -317,7 +317,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/whole-page.md",
-   "sha256": "c8350992a63608020c4a028dd5d0be93fad99406e2bc0d6dc08077041ac9620e",
+   "sha256": "dc227ce725c7f904fe5cc50379997c87d94a0d8a32d8bf788f1b5581f5b7631a",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -331,7 +331,7 @@
   },
   {
    "path": "clean-pool/websites/blacklist/words.md",
-   "sha256": "85d20ed0e2ee9b06395ef044df429cca23a3a6bc5f3e5f96a146abdcdc320ebe",
+   "sha256": "167cd101c8279a94e7d856322deef44320f9b33c3304bd18a97518536c9e46f7",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
@@ -368,7 +368,7 @@
   },
   {
    "path": "clean-pool/websites/build/base.md",
-   "sha256": "cddc7ee3ff6218a90867fbc009c8f210f9b544b3ce6eb2f60fba856c8f91f9be",
+   "sha256": "c161840ff22cae3809b1c346f643e5ff0b4deb27046a64a03cb799ff259eecc1",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
@@ -456,18 +456,26 @@
    "path": "clean-pool/websites/build/index.md",
    "sha256": "20ff990bb1a4eca4584c990d059c82528d81f1d6496c924e9b67c4f49ee39f44",
    "writer": [
+    "session_013JoX2frjvC9Vsj5nDnysax",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   },
    "spent": [
     "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b"
    ],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
    "outSha": ""
   },
   {
@@ -520,9 +528,9 @@
    "path": "clean-pool/websites/build/scroll-scene.md",
    "sha256": "66d4dcaedc423fce742b69bd68903eedd065bca6264a7795cb68c95a9e8bbc5e",
    "writer": [
+    "session_013JoX2frjvC9Vsj5nDnysax",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": null,
    "used": null,
@@ -852,10 +860,10 @@
   },
   {
    "path": "clean-pool/websites/cases/finder.md",
-   "sha256": "d2bc106fa126e40b8b630515eb3c7a8b68b12c000e35e89ca12146c9745e4e36",
+   "sha256": "d8cc214a35ec15697a1e49decf249f29b47639a99996c1fd0d4f4b87e941ef24",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2frjvC9Vsj5nDnysax",
+    "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
    "tried": null,
    "used": null,
@@ -1555,18 +1563,26 @@
    "path": "clean-pool/websites/concept/concepts.md",
    "sha256": "2802354282bfe3e8783be3716414c3475dfbec2d22891af59ce642d7a4446025",
    "writer": [
+    "session_013JoX2frjvC9Vsj5nDnysax",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   },
    "spent": [
     "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803"
    ],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
    "outSha": ""
   },
   {
@@ -1718,11 +1734,11 @@
   },
   {
    "path": "clean-pool/websites/concept/story.md",
-   "sha256": "cf36f5d95314d13a14919eaa4f1d338e8ebc778ebda1d8968311a3c73f1af149",
+   "sha256": "a74634165e5b2baf3674005d0ea7c9758d965973b913cda472a4c6d60a0dcac1",
    "writer": [
+    "session_013JoX2frjvC9Vsj5nDnysax",
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": null,
    "used": null,
@@ -1750,8 +1766,8 @@
    "path": "clean-pool/websites/MAP.md",
    "sha256": "593aa570936a965ff66d851ef26b90e413b47b0e8a56064752872d6f0f7dcd94",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2frjvC9Vsj5nDnysax",
+    "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
    "tried": null,
    "used": null,
@@ -1808,14 +1824,22 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   },
    "spent": [
     "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b"
    ],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
    "outSha": ""
   },
   {
@@ -1824,12 +1848,20 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   },
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
    "outSha": ""
   },
   {
@@ -2678,8 +2710,8 @@
    "path": "clean-pool/websites/standard/rules.md",
    "sha256": "cb95fc9089aa0aaf49576025d899bb4cb82a585b7bcbac60001d8a651d92734c",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2frjvC9Vsj5nDnysax",
+    "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
    "tried": null,
    "used": null,

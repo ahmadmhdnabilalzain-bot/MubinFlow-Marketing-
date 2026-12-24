@@ -24,3 +24,5 @@ C93. **Never** a coloured word in every heading (free: the brand's own two-voice
   type system); **instead** size and weight [code]
 C94. **Never** title case on every heading; **instead** sentence case; names
   keep their capitals [code]
+B67. **Never** tell a visitor a message was sent when it was only handed to
+  WhatsApp; **instead** say it opens in WhatsApp and they press send [eye]
