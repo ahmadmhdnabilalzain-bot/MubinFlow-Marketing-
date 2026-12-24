@@ -104,9 +104,9 @@ channel too [S14117].
 - Treating a clean-looking chart as checked.
 
 ## Choosing
-- Model drafts the query, human runs it: fits any table question;
-  the near alternative is a hand-written query for a join the model
-  has got wrong twice.
+- Model drafts the query, a run of it proves the figure: fits any table
+  question; the near alternative is a hand-written query for a join the
+  model has got wrong twice.
 - Model summarises free text: fits themes in reviews or comments with
   a count check; does not fit a decision that needs exact counts.
 - Model drafts insight text: fits wording from numbers already

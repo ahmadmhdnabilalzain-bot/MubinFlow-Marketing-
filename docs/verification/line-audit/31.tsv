@@ -1,0 +1,32 @@
+skills/marketing-analyst/frameworks/llm-assisted-analysis.md	119	272d019d8dc7	aada5844b96e	1	Numbers come from code; model text is checked first.
+skills/marketing-analyst/frameworks/media-mix-incrementality.md	140	7e9c3c80a4fe	-	0	Judge incremental effect by lift, geo test or mix model.
+skills/marketing-analyst/frameworks/mix-model-spec.md	143	cf20eaf111d7	7c018aa09acb	1	Specify a mix model and check it before showing results.
+skills/marketing-analyst/frameworks/opportunity-sizing.md	158	e329e632d6b5	e05eec4e8923	1	Size a prize in AED with range, confidence and score.
+skills/marketing-analyst/frameworks/personal-data-reports.md	125	73c41c4f5316	-	0	Keep personal data out of every report and export.
+skills/marketing-analyst/frameworks/platform-vs-analytics.md	102	76b1d0d0fe37	3f54a4a6904e	1	Reconcile platform, analytics and order counts in order.
+skills/marketing-analyst/frameworks/report-completeness.md	112	c53ce2d4972a	1c65b259c131	2	Answer every brief KPI, pacing and test in the report.
+skills/marketing-analyst/frameworks/reporting-apis.md	195	a6d98d56445c	-	0	Plan API pulls within limits, delays and quotas.
+skills/marketing-analyst/frameworks/reporting-tool-limits.md	192	276e0bfb8a44	-	0	Build reports within tool limits; run case check.
+skills/marketing-analyst/frameworks/retired-metrics.md	96	a3da9e731b37	-	0	Replace retired metrics with current measures.
+skills/marketing-analyst/frameworks/signal-vs-noise.md	102	e0b43446e085	-	0	Test whether a change is real before saying so.
+skills/marketing-analyst/frameworks/spreadsheet-methods.md	115	14dba9b0e7e9	-	0	Build tidy, checked sheets within Sheets limits.
+skills/marketing-analyst/frameworks/sql-and-bigquery.md	212	bd0faf13971e	-	0	Write BigQuery SQL the client runs, then check results.
+skills/marketing-analyst/frameworks/staged-budget-format.md	85	2f88ca5e73c3	23ee7157225f	1	Set break-even, stages and stop-loss for a test budget.
+skills/marketing-analyst/frameworks/stakeholder-challenge.md	134	023a0e90b821	cc47d897e060	1	Decline unproven claims; offer what the data bears.
+skills/marketing-analyst/library/g7/anomaly-detection.md	54	a9a9926e93f6	-	0	Alert only on robust z and a business floor.
+skills/marketing-analyst/library/g7/app-cohorts.md	46	af24acc4b245	-	0	Judge app acquisition by cohort retention and revenue.
+skills/marketing-analyst/library/g7/arabic-name-matching.md	68	e74585e3a59c	-	0	Match customer lists across Arabic and Latin spellings.
+skills/marketing-analyst/library/g7/arabic-reporting.md	62	a2e5a775a09c	-	0	Lay out Arabic reports: numerals, RTL, charts.
+skills/marketing-analyst/library/g7/basket-analysis.md	49	86cafb08b9b4	-	0	Read order value and product association by lift.
+skills/marketing-analyst/library/g7/bayesian-reading.md	53	6b6ae07779e6	d83e34a950b7	1	Report probability, expected loss and lift interval.
+skills/marketing-analyst/library/g7/causal-methods.md	56	e27a44affcc6	-	0	Choose DiD, synthetic control or before-and-after.
+skills/marketing-analyst/library/g7/descriptive-statistics.md	63	db065da152b5	-	0	Report median with spread; flag outliers, keep record.
+skills/marketing-analyst/library/g7/example-causal-readout-sharjah-cafes.md	28	20d26c5c1444	-	0	Model a causal readout with controls and placebo.
+skills/marketing-analyst/library/g7/example-rfm-najm-pharmacy.md	32	ca1460ddaeb9	bd87b35121bf	1	Model customer groups, holdout and hand-over list.
+skills/marketing-analyst/library/g7/example-stats-readout-zahra-home.md	29	e631d0385a08	-	0	Model a skewed-revenue test readout.
+skills/marketing-analyst/library/g7/index.md	65	2b49335ede8b	062db3c8c88e	1	Route statistics and customer-analytics questions.
+skills/marketing-analyst/library/g7/multiple-comparisons.md	57	a44ccdea3f1a	-	0	Correct many cuts with Holm or BH.
+skills/marketing-analyst/library/g7/organic-analytics.md	50	308a6eb94978	-	0	Read organic search with Search Console and GA4.
+skills/marketing-analyst/library/g7/playbook-causal-readout.md	92	14804f0a4840	-	0	Run a causal readout through a quality gate.
+skills/marketing-analyst/library/g7/playbook-customer-analytics.md	94	397471c9aba0	-	0	Deliver segments and lists with holdout and consent.
+skills/marketing-analyst/library/g7/playbook-statistics-readout.md	87	d3831fcdd211	-	0	Check a finding before it reaches a client.
