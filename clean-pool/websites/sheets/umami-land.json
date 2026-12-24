@@ -1,0 +1,45 @@
+{
+ "site": "umami-land",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 918, "stills": [
+   {"video": "title.png", "t": 0},
+   {"video": "greet.png", "t": 0},
+   {"video": "rice.png", "t": 0},
+   {"video": "a.mp4", "t": 1.5},
+   {"video": "b.mp4", "t": 3.5},
+   {"video": "b.mp4", "t": 5.5},
+   {"video": "b.mp4", "t": 8.0},
+   {"video": "a.mp4", "t": 4.0},
+   {"video": "a.mp4", "t": 6.5},
+   {"video": "a.mp4", "t": 11.0},
+   {"video": "a.mp4", "t": 17.5},
+   {"video": "gift.png", "t": 0}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "a.mp4", "t": 1.6},
+   {"video": "a.mp4", "t": 1.9},
+   {"video": "a.mp4", "t": 2.1},
+   {"video": "a.mp4", "t": 2.3},
+   {"video": "a.mp4", "t": 2.6},
+   {"video": "a.mp4", "t": 3.0},
+   {"video": "a.mp4", "t": 3.5},
+   {"video": "a.mp4", "t": 4.6},
+   {"video": "a.mp4", "t": 5.2},
+   {"video": "a.mp4", "t": 5.5},
+   {"video": "a.mp4", "t": 5.8},
+   {"video": "a.mp4", "t": 6.3},
+   {"video": "a.mp4", "t": 6.8},
+   {"video": "a.mp4", "t": 7.0},
+   {"video": "a.mp4", "t": 7.3},
+   {"video": "a.mp4", "t": 7.8},
+   {"video": "b.mp4", "t": 4.0},
+   {"video": "b.mp4", "t": 4.2},
+   {"video": "b.mp4", "t": 4.4},
+   {"video": "b.mp4", "t": 4.6},
+   {"video": "b.mp4", "t": 6.2},
+   {"video": "b.mp4", "t": 6.6},
+   {"video": "b.mp4", "t": 7.0},
+   {"video": "b.mp4", "t": 7.4}
+  ]}
+ ]
+}

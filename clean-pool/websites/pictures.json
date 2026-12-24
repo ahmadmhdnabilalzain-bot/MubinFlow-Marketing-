@@ -100,5 +100,29 @@
     "stored": "20261224-202029-d-springs-3-phone.webp"
    }
   ]
+ },
+ "umami-land": {
+  "sheets": [
+   {
+    "file": "umami-land-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "2e07a65178c4027ef7eef2addd71444ef1aab4455c7da580129b852e649473fa",
+    "bytes": 546830,
+    "stored": "20261224-202255-d-umami-land-1-visit.webp"
+   },
+   {
+    "file": "umami-land-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "e47e037a7993c829c0412c5fcbcee3fb13538646bd710b9beb2fee665d792c92",
+    "bytes": 338542,
+    "stored": "20261224-202259-d-umami-land-2-motion.webp"
+   }
+  ]
  }
 }
