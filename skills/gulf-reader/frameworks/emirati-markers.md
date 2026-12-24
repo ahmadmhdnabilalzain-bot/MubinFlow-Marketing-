@@ -170,7 +170,8 @@ named: attested-usage sheet, two dated sources; no replacement line."
 - Sheet says white dialect, line has one Emirati marker: level 4,
   swap one word; near alternative, move the sheet if the client wants
   the voice, a decision for the editor.
-- Persona who is not Emirati: white dialect; never Emirati markers.
+- Persona who is not Emirati: Modern Standard, white dialect only if
+  asked; never Emirati markers.
 - Word on no table: `unsure` and the attested-usage sheet with two
   dated sources; never a rewritten line.
 

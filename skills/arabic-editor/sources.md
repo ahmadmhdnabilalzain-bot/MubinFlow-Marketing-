@@ -1297,3 +1297,13 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: section 2.2.6.1, Emirati national dress in outdoor and public
   advertising is for citizens
+
+## S5928
+- title: حماية ودعم ومساعدة أصحاب الهمم (u.ae, Arabic)
+- publisher: UAE Government portal
+- url: https://u.ae/ar/information-and-services/social-affairs/Priority-groups/people-of-determination/protection-support-and-assistance-of-people-of-determination
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the official Arabic term `أصحاب الهمم` with `ذوي الإعاقة` in
+  brackets

@@ -49,9 +49,9 @@ names no one out: no finding.
 3. **Mixed greetings.** `رمضان كريم` on a post before the month is
    called is early; wait for the announcement. Same for Eid.
    [judgment]
-4. **Religious wording.** A verse, hadith or prayer in an ad goes to a
-   person (see [sensitivities](sensitivities.md)); a plain greeting
-   does not.
+4. **Religious wording.** A verse, hadith or prayer in an ad is
+   `refused-risky`: avoid it or leave it out (see
+   [sensitivities](sensitivities.md)); a plain greeting is not.
 5. **Gifting and giving.** A sales line that turns charity or zakat
    into a promotion is a level 1 or 2 finding. [judgment]
 6. **National days.** The UAE National Day is the day in scope;
@@ -84,10 +84,10 @@ client's option, and the automated panel stands without it.
 
 ## Two published rules touching a seasonal set
 
-- **National dress**: the Emirati kandura in a promotion is reserved
-  for citizens, per a press report of the authority's statement; a
-  non-citizen in it is a level 2 finding. See [sensitivities](
-  sensitivities.md), "Three published rules". [S25] [unverified]
+- **National dress**: Emirati dress in an advert is for citizens only
+  (men: kandura, ghutra, agal; women: abaya and shayla); anyone else
+  in it is a level 2 finding. See [sensitivities](sensitivities.md),
+  "Three published rules". [S41101][S41102]
 - **Standards count**: say "15 in the media law, 20 in the authority's
   list", never one number from memory. [S27][S11]
 

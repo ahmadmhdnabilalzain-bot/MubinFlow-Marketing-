@@ -61,7 +61,8 @@ read.
 - A line that a rule would flag but a Gulf reader finds natural (a
   correct masculine imperative on a button): no finding.
 - Two reader groups in the brief that disagree (Emirati and another
-  resident group): prefer white dialect and name the trade-off.
+  resident group): keep Modern Standard (white dialect only if the
+  client asked) and name the trade-off.
 - Any legal, religious, royal, national or health line: whatever the
   verdict, mark it `refused-risky` with its span; it is avoided or
   left out, never passed.
@@ -157,7 +158,8 @@ judge by text. [judgment]
   the verdict cannot be a clean pass.
 - Piece with a legal, religious, royal, national or health line:
   `refused-risky` with its span whatever else passes.
-- Two reader groups disagree: white dialect, trade-off named.
+- Two reader groups disagree: the plain Modern Standard line,
+  trade-off named.
 
 ## Traps
 

@@ -58,6 +58,9 @@ adds a row only with a source in `sources.md`. شو is not a marker here: it is
 also heard in the UAE (gulf-reader pack, `emirati-markers`). A word on no table
 stays `unsure` with the Arabic gate (4me).
 
+The script not flagging شو does not clear it: in Modern Standard copy
+it is still a finding, which the editor reads for.
+
 Dialect models are not used: Lahja (MARBERT) is non-commercial,
 the CAMeL-Lab NADI model is unstable on short Gulf lines, and neither
 has published UAE accuracy; the Gumar corpus is research-only.
