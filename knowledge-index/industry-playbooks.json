@@ -176,7 +176,7 @@
   ]},
   {"file":
    "fmcg.md",
-   "hash":"9f2dd4d26e",
+   "hash":"84ad14f323",
    "tags":[
    "cent","retail","sampling","judgment","buyers","media","pack",
    "ramadan"
@@ -188,12 +188,12 @@
    [62,2,"Sampling and in-store activation"],
    [76,2,"Many-language audiences"],
    [88,2,"Measures and benchmarks"],
-   [106,2,"Rules to check"],
-   [119,2,"Worked case (fictional): Hayat Dairy Labneh"],
-   [136,2,"What a budget buys [judgment]"],
-   [144,2,"The first 90 days"],
-   [151,2,"How it goes wrong"],
-   [163,2,"Hand-offs"]
+   [107,2,"Rules to check"],
+   [120,2,"Worked case (fictional): Hayat Dairy Labneh"],
+   [137,2,"What a budget buys [judgment]"],
+   [145,2,"The first 90 days"],
+   [152,2,"How it goes wrong"],
+   [164,2,"Hand-offs"]
   ]},
   {"file":
    "food-and-delivery.md",
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "government.md",
-   "hash":"7270faf75b",
+   "hash":"4c9b79af1a",
    "tags":[
    "entity","service","national","renewal","federal","campaigns",
    "frameworks","weeks"
@@ -230,15 +230,15 @@
    [30,2,"How agencies get on the list"],
    [56,2,"The journey: approval chains and lead times"],
    [71,2,"Channels and their roles"],
-   [85,2,"Accessibility"],
-   [96,2,"National occasions and seasons"],
-   [110,2,"Measures and benchmarks"],
-   [125,2,"Rules to check"],
-   [138,2,"Worked case (fictional): Wadi Roads Authority renewal d…"],
-   [154,2,"What a budget buys [judgment]"],
-   [163,2,"The first 90 days"],
-   [171,2,"How it goes wrong"],
-   [181,2,"Hand-offs"]
+   [86,2,"Accessibility"],
+   [97,2,"National occasions and seasons"],
+   [111,2,"Measures and benchmarks"],
+   [126,2,"Rules to check"],
+   [139,2,"Worked case (fictional): Wadi Roads Authority renewal d…"],
+   [155,2,"What a budget buys [judgment]"],
+   [164,2,"The first 90 days"],
+   [172,2,"How it goes wrong"],
+   [182,2,"Hand-offs"]
   ]},
   {"file":
    "healthcare-aesthetics.md",
@@ -264,9 +264,9 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"d332c0f827",
+   "hash":"3d4f9b6434",
    "tags":[
-   "cent","jobs","booked","cleaning","judgment","contract","leads","call"
+   "jobs","cent","booked","cleaning","judgment","contract","leads","call"
   ],"sections":[
    [1,1,"Home services: maintenance, cleaning and moving"],
    [10,2,"Who buys, the trigger, the decision time"],
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "real-estate.md",
-   "hash":"d2e4d22338",
+   "hash":"1bf3842413",
    "tags":[
    "lead","permit","judgment","viewing","cent","costs","listing",
    "off-plan"
@@ -436,11 +436,11 @@
    [127,2,"Creative angles and proof buyers want"],
    [137,2,"The funnel and its KPIs"],
    [179,2,"What a monthly budget buys [judgment]"],
-   [198,2,"Seasonality"],
-   [214,2,"Regulatory flags"],
-   [251,2,"The first 90 days"],
-   [263,2,"How it goes wrong"],
-   [280,2,"Lead platforms"]
+   [199,2,"Seasonality"],
+   [215,2,"Regulatory flags"],
+   [252,2,"The first 90 days"],
+   [264,2,"How it goes wrong"],
+   [281,2,"Lead platforms"]
   ]},
   {"file":
    "retail-and-online-stores.md",

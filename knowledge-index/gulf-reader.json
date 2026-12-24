@@ -279,7 +279,7 @@
   ]},
   {"file":
    "emirati-markers.md",
-   "hash":"8f316241a0",
+   "hash":"f366048c58",
    "tags":[
    "word","emirati","markers","sheet","gulf","reads","table","line"
   ],"sections":[
@@ -289,11 +289,11 @@
    [34,2,"A reading table for an Emirati voice (marker, shade, ri…"],
    [60,2,"Counting markers: is the voice steady"],
    [72,2,"What to do with a marker"],
-   [84,2,"When the standard move is wrong"],
-   [95,2,"Untabled words"],
-   [134,2,"A word that is not on the table"],
-   [152,2,"Traps"],
-   [166,2,"Choosing"]
+   [85,2,"When the standard move is wrong"],
+   [96,2,"Untabled words"],
+   [135,2,"A word that is not on the table"],
+   [153,2,"Traps"],
+   [167,2,"Choosing"]
   ]},
   {"file":
    "humour-and-wordplay.md",
@@ -381,7 +381,7 @@
   ]},
   {"file":
    "register-by-audience-and-channel.md",
-   "hash":"5992af0a3a",
+   "hash":"804204e9b7",
    "tags":[
    "read","reader","line","standard","dialect","gulf","modern","emirati"
   ],"sections":[
@@ -435,7 +435,7 @@
   ]},
   {"file":
    "website-culture-and-trust-cues.md",
-   "hash":"837577c5e1",
+   "hash":"23b23f2d9c",
    "tags":[
    "arabic","page","levels","read","words","name","lines","first"
   ],"sections":[
@@ -472,9 +472,9 @@
  {"dir":"library/g11","files":[
   {"file":
    "example-read-nakhla-eid-adha.md",
-   "hash":"3cdc85fe78",
+   "hash":"a2fbb30c67",
    "tags":[
-   "level","date","days","time","coffee","family","findings","first"
+   "level","date","days","findings","time","coffee","family","first"
   ],"sections":[
    [1,1,"Example: reading Nakhla Bakehouse's Eid al-Adha post (i…"],
    [8,2,"The piece"],
@@ -495,9 +495,9 @@
   ]},
   {"file":
    "playbook-read-a-culture-line.md",
-   "hash":"85b34b62ae",
+   "hash":"f3b90a7edd",
    "tags":[
-   "read","date","level","calendar","heritage","findings","unsure",
+   "read","date","calendar","heritage","level","findings","unsure",
    "check"
   ],"sections":[
    [1,1,"Playbook: read a culture line (heritage, values, calend…"],
@@ -606,9 +606,9 @@
   ]},
   {"file":
    "sector-word-lists-2.md",
-   "hash":"8f74e7defd",
+   "hash":"30bd993ac1",
    "tags":[
-   "read","line","word","luxury","claims","register","sale","name"
+   "read","line","word","claims","luxury","register","sale","name"
   ],"sections":[
    [1,1,"Sector word lists 2: retail, tourism, cars and luxury, …"],
    [12,2,"Map"],
@@ -707,14 +707,14 @@
   ]},
   {"file":
    "translated-and-light-fixes.md",
-   "hash":"f27d5ad6d0",
+   "hash":"877ff0d439",
    "tags":[
-   "line","words","finding","fits","english","arabic","author's","flags"
+   "line","words","finding","fits","english","arabic","read","text"
   ],"sections":[
    [1,1,"Translated-sounding Arabic, and fixes that keep the aut…"],
    [11,2,"1. Reading translated-sounding Arabic"],
-   [30,2,"2. The fix that keeps the voice"],
-   [59,2,"Choosing"]
+   [31,2,"2. The fix that keeps the voice"],
+   [60,2,"Choosing"]
   ]},
   {"file":
    "usage-check-recipes.md",
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "worked-reads.md",
-   "hash":"07a60b18a8",
+   "hash":"256d82af73",
    "tags":[
    "reads","line","rejected","arabic","latin","readers","method",
    "voice-over"
@@ -785,9 +785,9 @@
   ]},
   {"file":
    "read-a-crisis-reply-set.md",
-   "hash":"ad0b1f2826",
+   "hash":"e23f063c65",
    "tags":[
-   "reply","level","claim","lines","read","hold","reader","client"
+   "reply","level","lines","claim","read","hold","reader","client"
   ],"sections":[
    [1,1,"Read a crisis reply set"],
    [3,2,"Trigger"],

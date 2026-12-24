@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -58280,11 +58280,12 @@
   },
   {
    "id": "skills/copywriter/examples/laundry-typical-figure.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website social-content seo-geo",
    "words": [
     "Hours from order to return. Two orders were never ",
-    "delivered (cancelled"
+    "delivered (cancelled ⏎ Of 20 orders 3 were never ",
+    "delivered; 9 in 10 of the other 17 came"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58370,11 +58371,12 @@
   },
   {
    "id": "skills/copywriter/examples/rimal-ramadan-emails.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website social-content seo-geo",
    "words": [
-    "- Client must hold: consent on record for the 6,100 ",
-    "addresses."
+    "held until operations confirm it (claims log), is never a ",
+    "countdown, and ⏎ - Client must hold: consent on record for ",
+    "the 6,100 addresses."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58479,12 +58481,12 @@
   },
   {
    "id": "skills/copywriter/frameworks/arabic-craft.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "website social-content seo-geo",
    "words": [
     "2. **A dialect** (never Emirati in an ad) is written only ",
-    "when the client ⏎ check the nationality mix in the brief. ",
-    "Never on a website: website"
+    "when the client ⏎ say it with no method. So never write ",
+    "\"dialect performs better\" in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58543,7 +58545,7 @@
   },
   {
    "id": "skills/copywriter/frameworks/copy-patterns-at-scale.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "website social-content seo-geo",
    "words": [
     "languages and audiences) and you must supply the words for ",
@@ -59331,7 +59333,7 @@
    "kinds": "website social-content seo-geo",
    "words": [
     "need a seller account we do not have, so our judgement is ",
-    "to use the ⏎ client's seller account for them. Done when ",
+    "to ask the ⏎ client for screenshots of them. Done when ",
     "limits and banned characters"
    ],
    "check": "review",
@@ -59404,7 +59406,7 @@
   },
   {
    "id": "skills/copywriter/library/l8/ad-script-shapes.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website social-content seo-geo",
    "words": [
     "the beat rules of two shapes. A piece that names a shape ",
@@ -59454,7 +59456,7 @@
    "rules": 3,
    "kinds": "website social-content seo-geo",
    "words": [
-    "client's decision, never the writer's alone. Where fees or ",
+    "and the client's, never the writer's alone. Where fees or ",
     "entry rules ⏎ - Work with neither: do not enter; spend the ",
     "time on the next piece."
    ],
@@ -59801,9 +59803,9 @@
    "rules": 8,
    "kinds": "website social-content seo-geo",
    "words": [
-    "you never say; what would you say to a customer who is ",
-    "wrong; what ⏎ do competitors say that you refuse to. Done ",
-    "when you hold at least"
+    "questions: listen for what they never say, what they would ",
+    "tell a ⏎ customer who is wrong, what they refuse to copy. ",
+    "Done when you hold"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59970,7 +59972,7 @@
   },
   {
    "id": "skills/copywriter/playbooks/micro-budget-business.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website social-content seo-geo",
    "words": [
     "services and products; it must not hold links, promotions, ",
@@ -60064,7 +60066,7 @@
   },
   {
    "id": "skills/copywriter/playbooks/seasonal-copy.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website social-content seo-geo",
    "words": [
     "Never \"Happy Ramadan\": Ramadan is a month of observance, ",
@@ -60080,12 +60082,12 @@
   },
   {
    "id": "skills/copywriter/playbooks/seo-article.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website social-content seo-geo",
    "words": [
-    "stage, usually a guide download or a call booking, never a ",
-    "hard ⏎ and process, never outcomes; add \"last reviewed\" ",
-    "and a line telling"
+    "never a fixed list: what clients get wrong, what changed ",
+    "recently, what ⏎ stage, usually a guide download or a call ",
+    "booking, never a hard"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77429,12 +77431,12 @@
     "skills/gulf-reader/frameworks/website-culture-and-trust-",
     "cues.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "uses them [S40304]. If the firm has no UAE address, the ",
-    "page must not imply ⏎ messages or jokes, and never ",
-    "attached to service promises or deadlines,"
+    "page must not imply ⏎ - **Real, never stock.** We use no ",
+    "stock photos. Real photographs of the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77460,12 +77462,12 @@
   },
   {
    "id": "skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "claim must cite the authority. Fix: drop the time. ⏎ ",
-    "Revise, not refuse. No level 1 cue. Open: the client ",
-    "confirms the"
+    "claim must cite the authority. Fix: drop the time. ⏎ - ",
+    "**Do not copy its levels:** a promotion tied to a holy day ",
+    "is level 3"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77743,12 +77745,12 @@
   },
   {
    "id": "skills/gulf-reader/playbooks/read-a-crisis-reply-set.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "the Arabic Language Editor, never you. A manager asks for ",
-    "speed, and ⏎ examples, [judgment], never sent without the ",
-    "client's authorised"
+    "speed, and ⏎ client has not signed. It is one line, never ",
+    "one per reply. Choices,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78030,7 +78032,7 @@
   },
   {
    "id": "skills/industry-playbooks/fmcg.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "shaped 2026; do not extrapolate it. ⏎ We do not sell ",
@@ -78091,7 +78093,7 @@
   },
   {
    "id": "skills/industry-playbooks/home-services.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "booked jobs. Goal: 380 to 600 booked jobs a month at no ",
@@ -82626,10 +82628,12 @@
     "skills/marketing-strategist/examples/launch-uncertain-da",
     "te-marjan-dunes.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "reserve held to a named date; the lines must sum."
+    "reserve held to a named date; the lines must sum. ⏎ 900 ",
+    "names held. They are never mailed, not even to ask for ",
+    "consent: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84448,7 +84452,7 @@
     "skills/marketing-strategist/playbooks/launch-with-uncert",
     "ain-date.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "2026-12-14): do not rely on the builder's own view alone. ",
@@ -84749,8 +84753,8 @@
    "kinds": "all",
    "words": [
     "the agency's own working paper: **never shown to a ",
-    "client**, and no leader is ⏎ (stated as an aim, never a ",
-    "promised result); Rests on (figure or"
+    "client**, and no leader is ⏎ Discipline; What we will do ",
+    "(stated as an aim, never a promised result);"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103134,7 +103138,7 @@
   },
   {
    "id": "skills/trend-analyst/library/g11/generations.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "the work must say what that changes. Not a replacement for ",
@@ -104133,11 +104137,12 @@
   },
   {
    "id": "skills/uae-market/tone-imagery.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "with a younger audience; never on religion, nationality or ",
-    "gender, ⏎ and never in Ramadan daytime imagery."
+    "- Use \"Ramadan Kareem\" once the month is announced (never ",
+    "on a ⏎ with a younger audience; never on religion, ",
+    "nationality or gender,"
    ],
    "check": "review",
    "reasonKey": "guidance",

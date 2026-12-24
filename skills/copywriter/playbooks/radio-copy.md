@@ -163,16 +163,14 @@ line read last.
   recognisable. Do not write more than two until the first has aired.
 - **A client who wants the address and phone number**: one contact
   only; the rest is on the landing page.
-- **Ramadan and Eid flights**: step 11a; calendar rules in
-  [UAE market](../../uae-market/SKILL.md).
+- **Ramadan and Eid flights**: step 11a and the `uae-market` calendar rules.
 
 ## Worked example: Daleel Home Care, :30, English and Arabic (fictional)
 
-Master idea (creative director): "The technician has a name." The
-action: send the WhatsApp message. One scene, two voices: the technician
+Master idea (creative director): "The technician has a name." Action: send
+the WhatsApp message. One scene, two voices: the technician
 at the door, then the announcer. The number "800 DALEEL" is fictional.
-Claims to confirm with Khalid before airing: a call before arrival, and a
-one-hour arrival window; log both.
+Confirm with Khalid and log first: the call and the one-hour window.
 
 English, :30, 67 words, Abu Dhabi station:
 
@@ -181,8 +179,8 @@ SFX: doorbell, 1.5 seconds.
 TECHNICIAN: Good morning. Saeed, from Daleel. I called ten minutes ago,
   I'm at your door, and I brought shoe covers.
 ANNOUNCER: Daleel Home Care. When your air conditioning stops, you get
-  a name, a one-hour arrival window, and a call before we knock.
-  WhatsApp Daleel.
+  a name, a one-hour arrival window, and a call before we knock. WhatsApp
+  Daleel.
 TECHNICIAN: Now. Where is the unit?
 ANNOUNCER: Daleel. Air conditioning, plumbing, electrical and
   cleaning, in Abu Dhabi and Al Ain. WhatsApp Daleel. Daleel Home Care.
@@ -202,18 +200,18 @@ SFX: جرس الباب، ثانية ونصف.
   على واتساب: دليل. دليل للصيانة المنزلية.
 ```
 
-Gloss: the technician says he is Saeed from Daleel, called ten minutes
-ago, is at the door and has shoe covers. The announcer: Daleel Home
-Care; if your AC breaks you get a technician with a name, an arrival
-time within an hour and a call before he knocks. The technician: where
-is the unit? The announcer lists the services, the two cities and the
-WhatsApp action. The Arabic is shorter in words and written for the
-ear; both speak standard Arabic, as no dialect was asked.
+Gloss: the technician says he is Saeed from Daleel, called ten minutes ago,
+is at the door and has shoe covers. The announcer: Daleel Home Care; if your
+AC breaks you get a technician with a name, an arrival time within an hour
+and a call before he knocks. The technician: where is the unit? The
+announcer lists the services, the two cities and the WhatsApp action. The
+Arabic is shorter in words and written for the ear; both speak standard
+Arabic, as no dialect was asked.
 
-:15 cut, 35 words (English): `TECHNICIAN: Good morning. Saeed, from
-Daleel. I called ten minutes ago, and I'm at your door. ANNOUNCER:
-Daleel Home Care. A name, a one-hour window, a call before we knock.
-WhatsApp Daleel. WhatsApp Daleel.` The scene stays; the services list goes.
+:15 cut, 35 words (English): `TECHNICIAN: Good morning. Saeed, from Daleel.
+I called ten minutes ago, and I'm at your door. ANNOUNCER: Daleel Home Care.
+A name, a one-hour window, a call before we knock. WhatsApp Daleel. WhatsApp
+Daleel.` The scene stays; the services list goes.
 
 ## Award-level craft, real voices and spec work
 

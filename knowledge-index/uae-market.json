@@ -84,7 +84,7 @@
   ]},
   {"file":
    "calendar-moving.md",
-   "hash":"1776b0f8ec",
+   "hash":"80311b778c",
    "tags":[
    "holidays","ramadan","date","forecast","announcements","estimate",
    "year","al-fitr"
@@ -98,10 +98,10 @@
    [69,2,"Rules for the holiday itself"],
    [86,2,"Planning around late confirmation"],
    [100,2,"Release timing in Ramadan"],
-   [107,2,"Choosing the plan for a moving date"],
-   [119,2,"Case: an offer window against Ramadan and holidays"],
-   [127,2,"Failure modes"],
-   [139,2,"Sentences to quote"]
+   [106,2,"Choosing the plan for a moving date"],
+   [118,2,"Case: an offer window against Ramadan and holidays"],
+   [126,2,"Failure modes"],
+   [138,2,"Sentences to quote"]
   ]},
   {"file":
    "calendar-sport-culture.md",
@@ -220,10 +220,10 @@
   ]},
   {"file":
    "money.md",
-   "hash":"3954dc4ab5",
+   "hash":"b7a1e13cfc",
    "tags":[
-   "showing","compliance","dirham","rule","central","prices","read",
-   "symbol"
+   "showing","compliance","dirham","central","prices","symbol","asks",
+   "bank"
   ],"sections":[
    [1,1,"Money"],
    [21,2,"The dirham symbol and how to write it"],
@@ -290,10 +290,10 @@
   ]},
   {"file":
    "scope.md",
-   "hash":"1d59c59d15",
+   "hash":"e77f904dee",
    "tags":[
-   "foreign","country","scope","strike","line","request","element",
-   "price"
+   "foreign","country","scope","strike","line","request","client",
+   "element"
   ],"sections":[
    [1,1,"Scope: UAE only"],
    [8,2,"The rule"],
@@ -431,16 +431,16 @@
   ]},
   {"file":
    "tone-imagery.md",
-   "hash":"0b206c7f17",
+   "hash":"64c97295e3",
    "tags":[
-   "arabic","compliance","right","wrong","flag","national","portrait",
-   "ramadan"
+   "arabic","compliance","right","wrong","flag","national","never",
+   "portrait"
   ],"sections":[
    [1,1,"Tone and imagery"],
    [8,2,"Right and wrong"],
    [30,2,"Tone dials [judgment]"],
-   [38,2,"Choosing the register"],
-   [55,2,"Done when"]
+   [39,2,"Choosing the register"],
+   [56,2,"Done when"]
   ]},
   {"file":
    "working-week.md",

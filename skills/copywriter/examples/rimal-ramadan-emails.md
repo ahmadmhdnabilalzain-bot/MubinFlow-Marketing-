@@ -57,8 +57,7 @@
   > Many of you told us you drink your coffee after iftar. So this month
   > we've made a roast for the evening. Our roaster's tasting note:
   > smooth, low in bitterness, good with dates. It's in a box of two bags,
-  > roasted the week you
-  > order, with the roast date on each bag.
+  > roasted the week you order, with the roast date on each bag.
   >
   > **Order the Ramadan evening box**
   >
@@ -68,8 +67,7 @@
 - Call to action: Order the Ramadan evening box
 - Form text, title and description: Not applicable: no form; every email carries
   an unsubscribe line; not a video or an article.
-- Variant: `rim_flow_ramadan_e1`; the subject, greeting against specific, is the
-  one variable.
+- Variant: `rim_flow_ramadan_e1`; the one variable is the subject (above).
 
 ### rim_flow_ramadan_e1_ar
 - Asset id: `rim_flow_ramadan_e1_ar`
@@ -83,8 +81,8 @@
   >
   > أخبرنا كثيرون منكم أنهم يشربون القهوة بعد الإفطار، فحمّصنا هذا الشهر
   > تحميصة للأمسيات. ووصف محمّصنا لمذاقها: ناعمة، قليلة المرارة، تناسب
-  > التمر. تجدونها في علبة
-  > من كيسين، تُحمَّص في أسبوع طلبكم، وعلى كل كيس تاريخ التحميص.
+  > التمر. تجدونها في علبة من كيسين، تُحمَّص في أسبوع طلبكم، وعلى كل
+  > كيس تاريخ التحميص.
   >
   > **اطلبوا علبة سهرة رمضان**
   >
@@ -272,15 +270,14 @@ Every Arabic hook below goes through the Arabic gate (4me).
   [S21][S22], which the `crm-email-specialist` sets in the headers. Subject
   lines promise nothing the body omits. No false scarcity: the Eid cut-off is
   held until operations confirm it (claims log), is never a countdown, and
-  follows the announced Eid date [S75]. The
-  Ramadan greeting is used from the day the month is announced [S77].
+  follows the announced Eid date [S75]. The Ramadan greeting is used from the
+  day the month is announced [S77].
 - Sector rules: Not applicable: roast coffee has no sector advertising rule
   here; consent and sender rules are in the compliance pack.
 - Client must hold: consent on record for the 6,100 addresses.
 
 ## Test plan
-- Hypothesis: if the subject names the evening roast instead of the greeting,
-  clicks rise, because buyers asked for an after-iftar coffee.
+- Hypothesis: a subject naming the evening roast lifts clicks (buyers asked).
 - Metric and source: click-to-order rate, from the measurement pack; one
   variable, the subject of email 1; random split of the 6,100 with consent.
 

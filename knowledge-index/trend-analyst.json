@@ -127,7 +127,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"10162c2279",
+   "hash":"46eb067256",
    "tags":[
    "dates","read","trend","account","another","country","foreign",
    "source"
@@ -136,11 +136,11 @@
    [7,2,"Who the audience is"],
    [18,2,"Language"],
    [24,2,"The week and the day"],
-   [35,2,"The calendar"],
-   [49,2,"Rules that bind trends"],
-   [64,2,"What changes in the craft"],
-   [78,2,"Another country"],
-   [105,2,"Data and honesty notes"]
+   [36,2,"The calendar"],
+   [50,2,"Rules that bind trends"],
+   [65,2,"What changes in the craft"],
+   [79,2,"Another country"],
+   [106,2,"Data and honesty notes"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -189,7 +189,7 @@
   ]},
   {"file":
    "ramadan-quarter-sidra.md",
-   "hash":"5574915fff",
+   "hash":"7549698583",
    "tags":[
    "ramadan","february","gardens","hour","opens","weeks","window","above"
   ],"sections":[
@@ -202,39 +202,39 @@
   ]},
   {"file":
    "trend-watch-rimal.md",
-   "hash":"edabf84e0d",
+   "hash":"17cceef5b7",
    "tags":[
    "posts","accounts","read","gift","days","rising","seen","slots"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
-   [37,2,"Rising"],
-   [84,2,"Passed"],
-   [96,2,"Slots"],
-   [110,2,"Moments"],
-   [123,2,"Open items"],
-   [130,2,"Hand-off"]
+   [38,2,"Rising"],
+   [85,2,"Passed"],
+   [97,2,"Slots"],
+   [111,2,"Moments"],
+   [124,2,"Open items"],
+   [131,2,"Hand-off"]
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"f6cde06ec2",
+   "hash":"685ac0c26a",
    "tags":[
    "read","slot","posts","ramadan","none","days","accounts","arabic"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
-   [34,2,"Rising"],
-   [62,2,"Passed"],
-   [75,2,"Slots"],
-   [88,2,"Moments"],
-   [107,2,"Open items"],
-   [114,2,"Hand-off"]
+   [35,2,"Rising"],
+   [63,2,"Passed"],
+   [76,2,"Slots"],
+   [89,2,"Moments"],
+   [108,2,"Open items"],
+   [115,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "answer-a-senior.md",
-   "hash":"1c2d14e4d1",
+   "hash":"4648105d9d",
    "tags":[
    "rule","ride","sign","read","boost","move","accounts","never"
   ],"sections":[
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "language-and-search.md",
-   "hash":"a873996b30",
+   "hash":"83183b260f",
    "tags":[
    "arabic","read","language","search","audience","captions","english",
    "spelling"
@@ -384,7 +384,7 @@
   ]},
   {"file":
    "reading-public-figures.md",
-   "hash":"8481b531f9",
+   "hash":"884f71275d",
    "tags":[
    "post","accounts","reading","median","views","followers","kind",
    "likes"
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"6c9bca6cd3",
+   "hash":"1e5a4b3998",
    "tags":[
    "read","stop","post","reader","clears","compliance","hour","screen"
   ],"sections":[
@@ -440,9 +440,9 @@
   ]},
   {"file":
    "series-join-and-post-mortem.md",
-   "hash":"cef211eb40",
+   "hash":"1375bc56f7",
    "tags":[
-   "rides","export","read","query","series","week","join","window"
+   "export","rides","read","query","series","week","join","window"
   ],"sections":[
    [1,1,"Read a changed series, time the join, learn from past r…"],
    [8,2,"When you need X, read from the line of Y"],
@@ -452,14 +452,14 @@
    [81,2,"Use the supplied table for an expiry before the format …"],
    [88,2,"Hand-in checklist for a series read"],
    [107,2,"Time the join"],
-   [134,2,"Post-mortem and the fund"],
-   [161,2,"Saving the series: export and citation, read 2026-12-14…"],
-   [168,2,"Traps"],
-   [175,2,"Choosing"]
+   [135,2,"Post-mortem and the fund"],
+   [162,2,"Saving the series: export and citation, read 2026-12-14…"],
+   [169,2,"Traps"],
+   [176,2,"Choosing"]
   ]},
   {"file":
    "social-search.md",
-   "hash":"eab81147c5",
+   "hash":"1762a830cd",
    "tags":[
    "search","term","read","line","caption","first","tests","post"
   ],"sections":[
@@ -473,7 +473,7 @@
    [89,2,"Worked example"],
    [99,2,"Read from the vendor today, 2026-12-14"],
    [113,2,"Traps"],
-   [121,2,"Choosing"]
+   [122,2,"Choosing"]
   ]},
   {"file":
    "sources-and-limits.md",
@@ -528,7 +528,7 @@
   ]},
   {"file":
    "what-rising-means.md",
-   "hash":"663d3279e4",
+   "hash":"38754a4fce",
    "tags":[
    "days","posts","rule","rising","counts","accounts","ratio","means"
   ],"sections":[
@@ -539,16 +539,16 @@
    [74,2,"Worked mini-example"],
    [84,2,"Worked near-floor example (two rules, thin, or watch)"],
    [106,2,"A watch row names its one figure"],
-   [114,2,"When the standard move is wrong"],
-   [137,2,"When counts are gone"],
-   [158,2,"First check when the signal looks wrong"],
-   [170,2,"Choosing"]
+   [115,2,"When the standard move is wrong"],
+   [138,2,"When counts are gone"],
+   [159,2,"First check when the signal looks wrong"],
+   [171,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g11","files":[
   {"file":
    "consumer-trends-uae.md",
-   "hash":"f668dfc170",
+   "hash":"03816dcb31",
    "tags":[
    "read","check","report","trends","changing","plan","sales","social"
   ],"sections":[
@@ -556,9 +556,9 @@
    [13,2,"Reading a trend report"],
    [28,2,"Technology and AI"],
    [44,2,"Social commerce"],
-   [60,2,"Other consumer shifts to check, not to assume [judgment]"],
-   [68,2,"Choosing"],
-   [80,2,"Quality check"]
+   [61,2,"Other consumer shifts to check, not to assume [judgment]"],
+   [69,2,"Choosing"],
+   [81,2,"Quality check"]
   ]},
   {"file":
    "cultural-codes.md",
@@ -605,9 +605,9 @@
   ]},
   {"file":
    "generations.md",
-   "hash":"7dc02cfa78",
+   "hash":"a62b112004",
    "tags":[
-   "youth","family","check","decision","emirati","generations","group",
+   "youth","check","family","decision","emirati","generations","group",
    "read"
   ],"sections":[
    [1,1,"Generations in the UAE"],
@@ -719,7 +719,7 @@
   ]},
   {"file":
    "horizon-scanning.md",
-   "hash":"005350733d",
+   "hash":"05beb9712b",
    "tags":[
    "scanning","watch","items","scenarios","pestle","planning","worlds",
    "alternative"
@@ -746,7 +746,7 @@
   ]},
   {"file":
    "meme-anatomy.md",
-   "hash":"9d5a62a4f7",
+   "hash":"c53b33e23c",
    "tags":[
    "meme","brand","post","remix","turn","slot","brand's","first"
   ],"sections":[
@@ -812,7 +812,7 @@
   ]},
   {"file":
    "trend-effect-and-category-map.md",
-   "hash":"2ad4691eba",
+   "hash":"a4130f2041",
    "tags":[
    "post","trend","ride","against","branded","category","lift","read"
   ],"sections":[
@@ -839,7 +839,7 @@
   ]},
   {"file":
    "trend-formats-and-paid.md",
-   "hash":"c2023b4549",
+   "hash":"18e9a36dd9",
    "tags":[
    "post","trend","fits","boost","page","search","misfit","needs"
   ],"sections":[
@@ -847,7 +847,7 @@
    [13,2,"Format by platform"],
    [40,2,"Paid boost rules"],
    [71,2,"Search capture"],
-   [94,2,"Choosing"]
+   [95,2,"Choosing"]
   ]},
   {"file":
    "trend-statistics.md",
@@ -885,19 +885,19 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-pile-on.md",
-   "hash":"afe64ac869",
+   "hash":"6c6c4a4ecf",
    "tags":[
-   "hour","posts","read","client's","hold","items","replies","alert"
+   "hour","posts","hold","read","client's","replies","alert","items"
   ],"sections":[
    [1,1,"Playbook: the brand is the pile-on"],
    [3,2,"Trigger"],
    [13,2,"Inputs"],
    [20,2,"Steps"],
-   [71,2,"What you will not do, with the reason"],
-   [80,2,"Failure modes"],
-   [88,2,"Effort"],
-   [96,2,"Traps"],
-   [102,2,"Choosing"]
+   [72,2,"What you will not do, with the reason"],
+   [81,2,"Failure modes"],
+   [89,2,"Effort"],
+   [97,2,"Traps"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "brief-sites-72-hours.md",
@@ -1004,25 +1004,25 @@
   ]},
   {"file":
    "moments-next-30-days.md",
-   "hash":"5761192e9b",
+   "hash":"2396feaa0b",
    "tags":[
-   "date","announced","moments","page","calendars","window","days",
+   "date","page","announced","moments","calendars","window","days",
    "holiday"
   ],"sections":[
    [1,1,"Playbook: the Emirates' next 30 days"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [14,2,"Steps"],
-   [33,2,"Decision points"],
-   [41,2,"Failure modes"],
-   [47,2,"Effort"],
-   [51,2,"UAE official holiday list, read 2026-12-14 [S12905]"],
-   [66,2,"Method notes"],
-   [81,2,"Choosing"]
+   [34,2,"Decision points"],
+   [42,2,"Failure modes"],
+   [48,2,"Effort"],
+   [52,2,"UAE official holiday list, read 2026-12-14 [S12905]"],
+   [67,2,"Method notes"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "new-client-baseline.md",
-   "hash":"3e8445d6f8",
+   "hash":"180db0ed23",
    "tags":[
    "first","client's","accounts","read","client","done","leaders","list"
   ],"sections":[
@@ -1030,11 +1030,11 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"Steps"],
-   [35,2,"Decision points"],
-   [42,2,"Failure modes"],
-   [47,2,"Effort"],
-   [51,2,"Traps"],
-   [57,2,"Choosing"]
+   [36,2,"Decision points"],
+   [43,2,"Failure modes"],
+   [48,2,"Effort"],
+   [52,2,"Traps"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "ramadan-quarter.md",
@@ -1055,7 +1055,7 @@
   ]},
   {"file":
    "read-ad-library.md",
-   "hash":"15612cc326",
+   "hash":"bba5027926",
    "tags":[
    "rivals","page","library","read","format","date","done","branded"
   ],"sections":[
@@ -1090,20 +1090,20 @@
   ]},
   {"file":
    "read-search-interest.md",
-   "hash":"95d6b11bb8",
+   "hash":"98f4b4f07d",
    "tags":[
-   "term","arabic","groups","query","search","days","read","season"
+   "term","query","arabic","groups","search","days","read","season"
   ],"sections":[
    [1,1,"Playbook: read search interest for a client"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [13,2,"Steps"],
-   [33,2,"Decision points"],
-   [41,2,"Failure modes"],
-   [47,2,"Effort"],
-   [51,2,"Settings and limits, read 2026-12-14 [S12900][S12901]"],
-   [82,2,"Traps"],
-   [91,2,"Choosing"]
+   [34,2,"Decision points"],
+   [42,2,"Failure modes"],
+   [48,2,"Effort"],
+   [52,2,"Settings and limits, read 2026-12-14 [S12900][S12901]"],
+   [83,2,"Traps"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "refresh-category-rivals.md",
