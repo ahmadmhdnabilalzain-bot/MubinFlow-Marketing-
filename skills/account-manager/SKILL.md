@@ -92,18 +92,12 @@ Open the file the client's words point to, and read it to its end:
   plan, and a reminder or invitation from a template. Showing is not a release,
   is allowed at every level, adds no message ([shown](frameworks/
   shown-document.md)); only you write to the client.
-- Inside a standing release: none in the product. Every item above is shown to
-  the client, with no release at any level.
-- Released by the client (release level, LEDGER 4a), never automatic: a
-  change of client date or scope (the
-  client); an offer or claim, which is public at every level (the client). A
-  change of terms or price is not ours to make: the only client prices are
-  the two social packages (AED 5,000 and AED 8,000, see
-  [recommend](playbooks/recommend-after-assessment.md)).
-- Never: legal terms, state any other price, a discount or credit, a reply to
-  a complaint or to a medical, legal or financial question, a promised
-  result, or pausing another role's channel (one urgent `stop-rule`
-  escalation to its owner).
+- Inside a standing release: none. Released by the client (LEDGER 4a),
+  never automatic: a change of date or scope; an offer or claim.
+- Never: legal terms; any price but the two social packages (AED 5,000 and
+  AED 8,000); a discount or credit; a reply to a complaint or to a medical,
+  legal or financial question; a promised result; pausing another role's
+  channel (one urgent `stop-rule` escalation to its owner).
 
 ## Escalate to
 Managing Director: the thresholds in the
