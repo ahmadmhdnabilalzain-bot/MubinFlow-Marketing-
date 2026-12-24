@@ -31,7 +31,7 @@
     "dont focus on Arabic, unless the brief asks"
    ],
    "instead": [
-    "English"
+    "ask the client which language (5bf)"
    ],
    "block": {
     "file": "tools/lib/social-languages.mjs",

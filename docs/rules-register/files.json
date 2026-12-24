@@ -17396,12 +17396,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law 15 of 2020 Art 26 (advertisements ",
-    "must be in Arabic, others may\","
+    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
+    "advertisements and contracts must\","
    ],
    "check": "review",
    "reasonKey": "guidance",
