@@ -406,6 +406,12 @@
 "line": 193,
 "says": "1.5 to 1.8 pt",
 "becomes": "holds (print)"
+},
+{
+"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"line": 51,
+"says": "Arabic leading 10 to 15 per cent over Latin.",
+"becomes": "Print paragraphs: 1.5 to 1.8 of point size."
 }
 ]
 },
@@ -440,6 +446,12 @@
 "line": 37,
 "says": "+5 to +10",
 "becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/library/j3/document-typography.md",
+"line": 52,
+"says": "Arabic 1 to 2 pt larger than the Latin.",
+"becomes": "Match alef to capital height; same answer as above."
 }
 ]
 },
@@ -974,6 +986,18 @@
 "line": 28,
 "says": "850 x 2000",
 "becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/library/f2/make-exhibition-graphics.md",
+"line": 114,
+"says": "The maker page hides about 70 to 100 mm.",
+"becomes": "Keep as source; the maker template governs."
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"line": 31,
+"says": "850 x 2,000 mm, bottom 200 mm free.",
+"becomes": "No change."
 }
 ]
 },
@@ -1283,6 +1307,12 @@
 "line": 100,
 "says": "Foil line at least 0.34 mm, against a maker floor of 0.3 mm.",
 "becomes": "Same floor, and the maker figure governs."
+},
+{
+"file": "skills/business-kit-designer/library/f2/finishes-reference.md",
+"line": 22,
+"says": "Foil type 8 pt up, 7 pt the floor.",
+"becomes": "Latin only; Arabic 8 pt or more."
 }
 ]
 },
@@ -1563,6 +1593,18 @@
 "line": 138,
 "says": "A second printer: 8 to 60 pages, 100 at most.",
 "becomes": "Keep as the source; the printer sheet decides."
+},
+{
+"file": "skills/business-kit-designer/library/f2/make-diaries.md",
+"line": 26,
+"says": "Saddle stitch up to about 64 pages.",
+"becomes": "Stitch to 48; above, as the printer confirms."
+},
+{
+"file": "skills/business-kit-designer/library/f2/imposition.md",
+"line": 108,
+"says": "Stitching is for under about 64 pages.",
+"becomes": "Keep as the limit; 48 is our default."
 }
 ]
 },
@@ -1609,6 +1651,57 @@
 "line": 77,
 "says": "IDML or INDD is refused.",
 "becomes": "Refused for a client job only."
+},
+{
+"file": "skills/business-kit-designer/playbooks/open-the-kit-job.md",
+"line": 92,
+"says": "IDML or INDD not promised.",
+"becomes": "Refused for a client job only; our templates are IDML."
+}
+]
+},
+{
+"question": "How close to the paper edge may a letterhead footer sit?",
+"answer": [
+"Keep text at least 10 mm from the edge when the client prints",
+"it on an office printer; 5 mm is for a press run."
+],
+"condition": "An office printer cannot print the outer strip.",
+"authority": "Stationery playbook trap note",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/business-kit-designer/playbooks/make-the-stationery.md",
+"line": 37,
+"says": "Check a 5 mm unprinted edge.",
+"becomes": "10 mm when printed in house."
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-the-stationery.md",
+"line": 111,
+"says": "A footer inside 10 mm fails to print.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "May a company stamp be oval?",
+"answer": "Yes, when the client asks for it: round, oval or rectangular.",
+"condition": "Vector artwork only; the maker fits the die.",
+"authority": "Stamp playbook inputs (4hw)",
+"date": "2026-12-13",
+"places": [
+{
+"file": "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md",
+"line": 20,
+"says": "Ask the shape: round, oval or rectangular.",
+"becomes": "No change."
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md",
+"line": 38,
+"says": "Draw round or rectangular artwork.",
+"becomes": "Draw the shape chosen, oval included."
 }
 ]
 }
