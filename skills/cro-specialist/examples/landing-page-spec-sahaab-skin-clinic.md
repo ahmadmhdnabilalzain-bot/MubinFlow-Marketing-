@@ -9,7 +9,7 @@
 - Sign-off: `performance-lead`, 2026-12-06
 - Client approval: Dr Reem (medical director), 2026-12-07, written
   approval filed in the client folder
-- Release: Faisal (client operations manager), 2026-12-06, level 1
+- Release: Faisal (client operations manager), 2026-12-07, level 1
 
 ## Purpose
 - Offer: a doctor's consultation for laser hair removal, in English and
@@ -50,8 +50,8 @@
 ## Page structure
 Section 1: First screen.
 - Visitor question: "Can I book this quickly, and can I trust it?"
-- Content required: headline up to 12 words; support line up to 15
-  words; buttons; rating; licence line.
+- Content required: headline (2 to 4 words is the aim; no count refuses
+  an approved one); support line up to 15 words; buttons; rating; licence line.
 - Owner: `copywriter`.
 - Component notes: sticky WhatsApp button on scroll; buttons 48 px.
 
@@ -100,10 +100,9 @@ Section 7: Booking.
 
 ## First screen
 - Headline: English "Laser hair removal in Jumeirah, with a doctor's
-  consultation first" (10 words, limit 12); Arabic as in Message
-  match (limit 12).
+  consultation first" (10 words); Arabic as in Message match.
 - Support line: "Book in minutes on WhatsApp; a doctor sees you first."
-  (11 words, within the limit of 15).
+  (10 words, within the limit of 15).
 - Main action, proof and image: "Book on WhatsApp" (Arabic "احجزي عبر
   واتساب"), buttons 48 px high; proof "4.3 from 212 Google reviews",
   linked; image of the clinic reception, no models promising results,
@@ -150,7 +149,7 @@ Section 7: Booking.
   hours; out of hours an automatic note gives the next reply time
   [judgment].
 - Thank-you behaviour: English "We will message you on WhatsApp within
-  15 minutes"; Arabic "سنراسلك على واتساب خلال ١٥ دقيقة"; the clinic's
+  15 minutes"; Arabic "سنراسلك على واتساب خلال 15 دقيقة"; the clinic's
   number to save.
 - Consent line under the form: "We use your number only to reply about
   your booking" with a link to the privacy notice; Arabic version in
