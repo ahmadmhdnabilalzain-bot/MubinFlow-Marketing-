@@ -1,49 +1,52 @@
-# Own site order: rehearsal, 24 December 2026 (third run)
+# Own site order: rehearsal, 24 December 2026 (fourth run)
 
 Run on a scratch copy of the order's folder, with a stand-in pick
 (card-b-1), stand-in seats, pictures, planning agents and owner verdicts,
 the real builder and page checks, and reviews open in the test
 configuration only. No paid call, nothing live. Network to any paid host
 was cut. Driver: `lab/w-own-rehearsal/tests/rehearse.mjs` (run it only in
-a scratch copy).
+a scratch copy). No check was stepped over.
+
+## State (paused by the lead, 18:22 UTC)
+
+- **Runs free:** from the stand-in pick to the client's approval, with no
+  check stepped over.
+- **Left:** the client's approval, hosting, launch; the Arabic home's
+  opening; the card's "why"; the two copy lines below.
+- **Price still to pay, as known:** about 55 to 60 US dollars; up to about
+  18 more if Brokers and Marketing are rewritten.
 
 ## Steps
 
 Cost is what the same step was logged at on this order's earlier runs
 (US dollars, retries included). A new run may differ.
 
-| Step | Result | Estimate |
+| Step | Result | Still to pay |
 |---|---|---|
 | concept cards, preview, pick | filed earlier; stand-in pick | 0 |
-| website-concept (review at 90) | ran | 4 |
+| website-concept (review at 90) | signed on the real order | 0 |
 | website-concept-pictures | ran with a stand-in opening still | 0 |
 | website-visuals (Nano Banana 3) | ran | 3 |
 | measurement-plan | ran | 3 |
 | website-brief | ran | 10 |
 | arabic-brand-sheet | ran | 14 |
-| website-copy | ran | 46 |
+| website-copy | ran | 5 to 10 (below) |
 | one client approval of the three | stops, as meant | 0 |
 | website-design | ran | 5 |
-| website-interaction (live-3D plan) | ran | not logged |
-| website-build | **stops**: the planned opening is not on the page | 15 |
-| website-build, live-3D check stepped over | ran, every page check | 0 |
-| build-match, bar-compare (stand-in owner) | ran | 0 |
-| approve (stand-in word, scratch only) | recorded | 0 |
-| hosting | waits for where the client hosts | 0 |
-| launch | lists what is open (below) | 0 |
+| website-build (opening on real 3D) | ran, every page check | 15 |
+| build-match, bar-compare (stand-in) | ran | 0 |
+| approve | stops, the client's move | 0 |
+| hosting, launch | not run here | 0 |
 
-The steps after the build were reached only with
-`MF_REHEARSE_NO_OPENING=1`, which steps over the live-3D browser check.
-Without it the build stops: the site is composed by code, and nothing
-places the planned opening (a ready part, or the hook a written one mounts
-into). The home page also weighed 1.3 MB on desktop and 1.0 MB on a phone
-before any scene, against the stand-in plan's 900 KB.
+About 55 to 60 in all, without the Arabic headline check and the
+reviewer's judge, which have no logged figure. A live-3D plan is no longer
+paid for: an order that holds its own opening plans none.
 
-`launch` leaves open: hosting record, live check on the domain, site bar
-check, and frame rate on a graphics card.
-
-Total about 100, without the live-3D planning, the Arabic headline check
-or the 3D opening, none of which is in a logged figure.
+Copy: a page filed and passing today's checks is taken as it stands.
+Projects passes. Insurance Brokers and Marketing each fail one check (a
+filed line left out; an order rule of ours), so they are rewritten, at
+roughly 6 to 9 each, unless their two lines are edited first, which is
+free. The other pages are the 5 to 10 above.
 
 ## Faults of ours found and mended, each with a test
 
@@ -69,12 +72,15 @@ or the 3D opening, none of which is in a logged figure.
 | The demo label printed the design notes after it | `demo-label` |
 | A redirect on load crashed the live-3D check | `interaction-weight` |
 | `launch` did not tell the hold which order it was | `hold-job` |
+| Nothing placed the opening on a composed site | `place-opening` |
+| The stand-in Arabic page had fewer sections | run above |
+| A tap under a site header did not open a panel | `walk-in.browser` |
 
-For every client as well: a reviewer now judges the built page before
-approval and no typed page verdict is taken; what a client changes after
-signing reaches every reader (`amendments-held`); a missing materials
-clone is made and the screens list is written by the step; an opening's
-panel must reach that thing's own full page (`opening-panels`).
+For every client as well: after a website pick the creative director, not
+the client, approves the film script; the client's page says in one line
+how each concept moves; a reviewer judges the built page before approval;
+what a client changes after signing reaches every reader; an opening's
+panel reaches that thing's own full page.
 
 ## What waits for the owner
 
@@ -82,24 +88,24 @@ panel must reach that thing's own full page (`opening-panels`).
    model judges our own site.
 2. **Approval** of the delivered site, then where it is hosted.
 
-The lead ruled that the heading "What is MubinFlow?" stands: the naming
-rule is about products. The text gate does not yet know that; the brief's
-rows say "the company" meanwhile.
-
 ## What the real run still needs
 
-- The opening's still (`order.openingStill`): no step writes it yet; the
-  walk-in work has been asked to.
-- The directed walk-in opening joined to the site builder: the build stops
-  there until it is.
+- The opening's still recorded on the order
+  (`node tools/record-opening-still.mjs <order.json> <still.png>`).
 - A machine with a graphics card for the frame-rate check, or delivery is
   held. Renting one costs money; not estimated.
 - Lighthouse on the building machine (`LIGHTHOUSE_BIN`) and Chromium
   (`CHROME_PATH`).
-- A product model (`.glb`) on the order for the live scene.
+
+## Limits found
+
+- The opening is placed on the English home page only. The Arabic home
+  keeps its composed first screen: the opening has no Arabic words yet.
+- On each product page the panel's screen now stands first.
+- The card's one-sentence "why" is not on the card yet (asked of the
+  session that owns the card writer).
 
 ## Not proven
 
-Real seats and real pictures; the live scene with the product's own
-model; the walk-in opening end to end; the reviewer with a real judge;
-hosting and launch.
+Real seats and real pictures; the reviewer with a real judge; frame rate on
+a graphics card; a real phone; hosting and launch.
