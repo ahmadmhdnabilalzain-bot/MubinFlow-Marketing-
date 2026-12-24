@@ -226,5 +226,29 @@
     "stored": "20261224-204136-a-seed-3-phone.webp"
    }
   ]
+ },
+ "navigate": {
+  "sheets": [
+   {
+    "file": "navigate-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "71d308960d924f6903b3ccbb02fa690f672c3d1e10761f4d7ed7f88c6949e5e3",
+    "bytes": 321944,
+    "stored": "20261224-204741-a-navigate-1-visit.webp"
+   },
+   {
+    "file": "navigate-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "754f675a528b8810efb6e2dced3457feea9cc4987e3f8e66fbee0df73b9eb8f1",
+    "bytes": 213696,
+    "stored": "20261224-204744-a-navigate-2-motion.webp"
+   }
+  ]
  }
 }
