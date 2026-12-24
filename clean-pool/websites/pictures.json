@@ -134,5 +134,29 @@
     "stored": "20261224-202342-a-m2-clinic-3-phone.webp"
    }
   ]
+ },
+ "google-cloud-healthcare": {
+  "sheets": [
+   {
+    "file": "google-cloud-healthcare-1-visit.webp",
+    "stills": [
+     1,
+     9
+    ],
+    "sha256": "5432756176d5a8f7b63f3eeb00e3d7cbeba0c4072227d5df5c3c6d28bb552a17",
+    "bytes": 176948,
+    "stored": "20261224-203216-a-google-cloud-healthcare-1-visit.webp"
+   },
+   {
+    "file": "google-cloud-healthcare-2-motion.webp",
+    "stills": [
+     10,
+     27
+    ],
+    "sha256": "01ad1342fdee1f5e72384adc16200f5c834dd5805fddc4b8e76b7d78769522fe",
+    "bytes": 180234,
+    "stored": "20261224-203219-a-google-cloud-healthcare-2-motion.webp"
+   }
+  ]
  }
 }
