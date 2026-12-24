@@ -51,5 +51,7 @@ Largest paint 2.5 s; first paint 1.8 s; layout shift 0.1; blocking 200 ms
 
 ## Search and share data
 
-On every page: `title`, description, canonical, `og:image`, viewport. The missing page needs only title
-and viewport. All five are cheap; the sites that lack one lose it in shares and results.
+On every page: `title`, description, canonical, `og:image`, viewport. The
+missing page needs only title
+and viewport. All five are cheap; the sites that lack one lose it in shares
+and results.

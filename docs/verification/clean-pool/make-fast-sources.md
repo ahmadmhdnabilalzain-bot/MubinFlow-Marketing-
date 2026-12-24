@@ -19,3 +19,6 @@ lightship, seed, kombu, polestar.
 After the merge of `claude/w-clean-pool-entry`: `MAP.md` speed row split to
 stay within 80; `clean-pool-shape.mjs check` ok. Runs behind each page:
 `make-fast-runs.txt` and `make-fast-measured.txt`.
+Then long lines were wrapped in `heavy-pages.md`, `hosts.md`, `settings.md`;
+no value or script changed. `security/headers.md` (its own branch) read
+against the header code: same values; no caching value of ours repeated.

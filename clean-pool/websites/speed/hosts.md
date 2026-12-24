@@ -49,7 +49,8 @@ location ~ (^/assets/|\.webmanifest$) {
 ```
 `sudo nginx -t` must say "successful" before a reload. The block is only
 what goes in `server`; their `listen`, name and certificate stay. HTTP/2 is
-not set here (`speed/not-yet.md`): run the check and tell the client if the answer
+not set here (`speed/not-yet.md`): run the check and tell the client if the
+answer
 is HTTP/1.1.
 
 ## Check the live address

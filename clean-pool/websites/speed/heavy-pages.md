@@ -17,7 +17,8 @@ The first had a 1.1 MB PNG, a film with `src` and `autoplay`, and the 3D
 script in the head. The reading is a browser's own, not Lighthouse.
 
 ```html
-<img src="img/hero-480-HASH.webp" srcset="img/hero-480-HASH.webp 480w, img/hero-960-HASH.webp 960w"
+<img src="img/hero-480-HASH.webp" srcset="img/hero-480-HASH.webp 480w,
+img/hero-960-HASH.webp 960w"
   sizes="100vw" width="960" height="1200" fetchpriority="high"
   alt="The syrup bottle">
 <video poster="img/poster-HASH.webp" preload="none" muted playsinline loop
@@ -47,6 +48,7 @@ near(live, () => import('./assets/scene.js').catch((e) => {
 }));
 ```
 Encode the film with `-movflags +faststart`, or it cannot start until it
-has all arrived. Style pictures and films `display:block;width:100%;height:auto` so their
+has all arrived. Style pictures and films
+`display:block;width:100%;height:auto` so their
 boxes hold before they arrive. Under reduced motion the poster stays. For a
 film tied to the scroll see `motion/camera.md` (M12): the same `data-src` rule.
