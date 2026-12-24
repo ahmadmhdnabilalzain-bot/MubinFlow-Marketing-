@@ -34,3 +34,13 @@ finish denoise: grain must fall to 0.7
   GIF timing checked by ffmpeg/ffprobe on a 2 s 30 fps source: 60 frames,
   duration 2.000000 s, delays 3 3 4 centiseconds (100/3 is only the
   commonest delay).
+
+
+POINT 5 (node --import tsx <script>: real file checker on two clips, budget)
+reel at 20 fps, frame faults: frame rate is 20 fps; the profile needs at least
+  23
+reel at 24 fps, frame faults: none
+10 s of speech, words: 25
+170 wpm: a script for a set length is planned at 2.5 words a second, not
+  2.8333333333333335
+LinkedIn ad deliver fps 29.97 | Spotify peak -2
