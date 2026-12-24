@@ -254,7 +254,7 @@
   ]},
   {"file":
    "photographed-people.md",
-   "hash":"79e88341f2",
+   "hash":"c696cf2306",
    "tags":[
    "light","person","camera","picture","skin","hair","source","cloth"
   ],"sections":[
@@ -262,8 +262,8 @@
    [14,2,"What makes a human real, under any camera"],
    [23,2,"The photographer's brief"],
    [47,2,"Kinds of picture"],
-   [65,2,"Character sheet first"],
-   [76,2,"Tells that mark a picture as made"]
+   [64,2,"Character sheet first"],
+   [75,2,"Tells that mark a picture as made"]
   ]},
   {"file":
    "preflight.md",

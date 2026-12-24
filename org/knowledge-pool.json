@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11379994
+   "bytes": 11380158
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257784
+   "bytes": 6257754
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10622770
+   "bytes": 10622934
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6698069
+   "bytes": 6698039
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11218359
+   "bytes": 11218523
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10272810
+   "bytes": 10272958
   },
   "website/order-steps": {
    "files": 61,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 377641
+   "bytes": 377615
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -14204,9 +14204,9 @@
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "0d70edb0a3bdd6f4",
+     "8d7c6f5ebc4ceb00",
      "craft",
-     8582
+     8730
     ],
     "playbook-creator.md": [
      "Playbook: creator-style film",
@@ -16006,9 +16006,9 @@
      "cinema-and-hdr-finishing.md": [
       "Cinema and HDR finishing",
       "Read only when a film goes to a cinema screen,...",
-      "11e492d859743a16",
+      "a66055174cb8817c",
       "craft",
-      4983
+      5083
      ],
      "colour-pipeline.md": [
       "Colour pipeline",
@@ -17936,9 +17936,9 @@
      "cinema-delivery-exr-acescg.md": [
       "Framework: cinema delivery, EXR and ACEScg",
       "Verified: 2026-12-11",
-      "1e2d32c4810aa7e1",
+      "95f27a0243fbbac6",
       "craft",
-      4558
+      4607
      ],
      "content-credentials-handback.md": [
       "Framework: Content Credentials on the hand-back",
@@ -18041,9 +18041,9 @@
      "safe-areas-and-bands.md": [
       "Framework: safe areas, broadcast and social",
       "Verified: 2026-12-11",
-      "6b99816e9c99de30",
+      "1239625c5d1de5cc",
       "craft",
-      2561
+      2458
      ],
      "vendor-package-form.md": [
       "Framework: the vendor package",
@@ -32687,9 +32687,9 @@
     "photographed-people.md": [
      "People who read as photographed",
      "Verified: 2026-12-23",
-     "679e5ea162e6b0cf",
+     "1c4f91e103c49529",
      "craft",
-     4318
+     4288
     ],
     "preflight.md": [
      "Pre-flight checklist",
@@ -40032,9 +40032,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "2ee9ddf85a7d6011",
+      "f95ce9e4154aa31d",
       "order-steps",
-      8063
+      8037
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -43845,9 +43845,9 @@
     "export-and-delivery.md": [
      "Export and delivery",
      "Verified: 2026-12-14 (YouTube, Apple, ITU, EBU...",
-     "4362710aac6a17ec",
+     "135b3566329f0e07",
      "craft",
-     11610
+     11594
     ],
     "export-review.md": [
      "Reviewing a delivered file",
