@@ -1,9 +1,9 @@
 # Our fee: when a client offers a bonus or asks for a cut
 
 > Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. No price is quoted
-> to a client except the two content packages (4vf); every other amount
-> is set later by the owner. It is paid in full in advance with no
-> deposit, and nobody sets or adjusts a price by hand.
+> to a client while none is set (5ca): say it is shown before they pay. It is
+> paid in full in advance with no deposit, and nobody sets or adjusts a price
+> by hand.
 
 Opened from the `SKILL.md` section "Our fee". Nothing here changes the
 owner's price.

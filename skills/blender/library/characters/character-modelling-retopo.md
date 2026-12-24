@@ -67,8 +67,7 @@ it looks in a still.
   subdivide [judgment]. Layout only.
 - Talking head, no body: head and shoulders with shape keys only.
   Starting point for presenter shots.
-- Free ready rig: a CC-BY studio rig [S736], with credit. Study it
-  first.
+- A free CC-BY studio rig [S736] is for study only; build our own.
 
 - Depart from the default when the shot never moves the body: a
   static hero in a packshot needs no retopology; sculpt, remesh and

@@ -67,7 +67,7 @@ answer. Never send "make it punchier".
 
 - Headline on an ad or post picture: 7 words at most (the script's
   default). An advert or post headline of 8 or more
-  fails review unless approved. A website headline aims at 2 to 4;
+  fails review. A website headline aims at 2 to 4;
   past that ask for a shorter one, never refuse on word count alone. The script
   flags any line over 7: ignore that finding on captions and speech.
 - Arabic to English word ratio: between 0.5 and 1.5 as a prompt to look,

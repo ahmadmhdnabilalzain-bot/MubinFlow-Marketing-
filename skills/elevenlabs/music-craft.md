@@ -87,8 +87,8 @@ use the API flag.
 
 ## Rights and marking
 
-No client piece carries generated music until a Scale plan or above is in
-place ([terms and rights](terms-and-rights.md)) [S12].
+No client piece carries generated music (closed for clients) ([terms and
+rights](terms-and-rights.md)) [S12].
 Check the plan against Exhibit A before commercial use, especially radio
 and film, and clear the output yourself [S12]. C2PA can be asked for on
 mp3 files [S5].

@@ -1,7 +1,7 @@
 # Checklist: before a kit job goes to the Creative Director
 
 Every item passes or fails on evidence. A pass names the file or the
-person who checked it.
+check that ran.
 
 ## Direction
 

@@ -27,9 +27,9 @@ client's licence documents and logo files, if any.
 2. Find the identity. If the client has a signed identity (from this
    agency's logo route, or their own brand pack), list its files. Done
    when you hold lockups, four variants, colour and type tokens, and
-   fonts with licences. If none exists, the plan must say "brand basics"
-   are set in the brief and approved by the client; stop and ask the
-   Creative Director rather than invent a mark.
+   fonts with licences. If none exists, tell the client the kit starts
+   when the logo service has made a signed identity, and offer it;
+   never invent a mark.
 3. Ask the client which kind of licence they hold: mainland department
    or free-zone authority (`uae.md`). Done when the answer is on the data
    sheet; no licence line is laid out before it.

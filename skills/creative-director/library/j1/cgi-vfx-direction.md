@@ -26,8 +26,8 @@ this file holds direction.
 5. **Composite and grade.** Layers (passes) combined and graded to
    match footage. Done when the shot cuts into the film unnoticed.
 
-Every stage has a sign-off and a number of rounds in the quote (two is
-usual [judgment]); a change to an earlier signed stage is a new quote.
+Every stage has a sign-off and a number of rounds in the quote (social work:
+one free round); a change to an earlier signed stage is a new quote.
 
 ## What to specify
 
@@ -71,7 +71,8 @@ ours needs the owner.
 
 Reviewing the final render for a look the client never signed. Fix the
 look at stage 2, and refuse later "can it feel richer" notes once the counted
-rounds are used (one on a social piece, two on a website or logo).
+rounds are used (one on a social piece, two on a website or logo);
+offer the way on: a new piece from the package or a new order.
 
 ## When to depart
 

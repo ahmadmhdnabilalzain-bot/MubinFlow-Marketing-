@@ -121,8 +121,8 @@ run starts only then.
 ## Voices, rights and labels
 
 - A voice needs a recorded right: consent, licence of the library voice
-  for commercial use, and no clone of a real person without their
-  written consent
+  for commercial use, and no clone
+  of a real person, consent or not
   (`../../sound-designer/frameworks/sound-rights-and-consent.md`).
 - Library voices can be withdrawn by their owners after a notice period
   [shortlist file]: pin the voice id and log the notice days.
@@ -139,8 +139,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
   Arabic or Gulf accent target and nobody records a line for it.
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
-- A cloned brand voice stays in the client's own ElevenLabs account and
-  is called direct [judgment].
+- No real person's voice is cloned, consent or not.
 - Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
   the speaker and can carry the source accent into the new language, so
   an English accent can ride into the Arabic. Lower it and check again.

@@ -62,8 +62,8 @@ test('the cinematic reel adds up at the card rate', () => {
   const stills = JSON.parse(fs.readFileSync(path.join(ROOT,
     'org/packages.json'), 'utf8')).costBasis.picture.usd * 27;
   const total = 24 + stills + 1.05 + 0.654;
-  assert.ok(Math.abs(total - 29.295) < 1e-9);
-  assert.match(t, /Cinematic reel, 45 s \| 29\.30 \|/);
-  assert.match(t, /= 29\.295\./);
+  assert.ok(Math.abs(total - 27.297) < 1e-9);
+  assert.match(t, /Cinematic reel, 45 s \| 27\.30 \|/);
+  assert.match(t, /= 27\.297\./);
   assert.ok(!/124\.75|1,169\.40|\bx 1 = 120/.test(t), 'old figure');
 });

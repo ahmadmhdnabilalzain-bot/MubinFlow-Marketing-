@@ -103,8 +103,8 @@ is a problem, because the extra pages become a loose 2-page leaf
   left, page 1 is where an English reader expects the last page. A
   bilingual book with Arabic first is bound this way and the English
   section reads from the other end, or sits in its own order, stated
-  in the spec. Test on a blank dummy cut from the stock: fold it, then
-  turn the pages and read the folios aloud before any file is built.
+  in the spec. Check the page order and folios on a folded imposition
+  proof of the files before release.
 - Inner margin: add 5 to 8 mm to the inner side for a glued spine so
   text is not lost in the gutter [judgment]; sewn books need less. Add
   it on the spine edge of every page, which for Arabic is the right.
@@ -205,7 +205,7 @@ specify it [judgment].
 1. Choose the film from the maker's range, by maker, series and colour
    number (for example a named series and a number from its chart),
    not by Pantone or hex.
-2. Order a physical swatch of that film and put it beside the
+2. Have the client order a swatch of that film and compare it with the
    offset or screen master, in daylight and under shop light.
 3. If the colour must be printed on a wrap film instead (a van wrap),
    print the spot on that film and get a printed swatch from the wrap

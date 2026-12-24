@@ -26,7 +26,7 @@ Verified: 2026-12-11
 - Idea: show an intricate technology through bespoke animation made
   in After Effects and Cinema 4D, not a template. [S233]
 - Stack read: Webflow, Figma, After Effects, Cinema 4D. [S233]
-- Open build: Blender for 3D, Lottie or dotLottie for flat motion,
+- Open build: Blender for 3D, film-model loops for the motion (5bd),
   short video loops for the 3D, a CSS scroll scene for the reveal.
   [judgment]
 - Lesson: the craft is offline. The page ships light files.
@@ -82,7 +82,7 @@ Verified: 2026-12-11
 - Idea: hand-drawn illustration and small micro-animations guide the
   eye and add character to a tool page. [S233]
 - Stack read: Webflow, GSAP, Lenis. [S233]
-- Open build: SVG strokes drawn on view with CSS, hover nudges with
+- Open build: model-made art revealed on view with CSS (5bd), hover nudges with
   Motion, no smooth scroll needed. [judgment]
 - Detail: micro-animation always points at one thing: the next action.
 
@@ -93,7 +93,8 @@ Verified: 2026-12-11
   that stays smooth because text and characters share space with care.
   [S233]
 - Stack read: TypeScript, Webpack, Lottie, SVG, GSAP. [S233]
-- Open build: dotLottie files, one `IntersectionObserver` that plays
+- Open build: film-model loops for the characters (5bd), one
+  `IntersectionObserver` that plays
   only what is in view and pauses the rest. [judgment]
 
 ## 18. Acquire: a product site and the product together

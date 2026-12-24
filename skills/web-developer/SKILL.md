@@ -49,7 +49,7 @@ one item on a page fails it. It is the one never list; its item ids
 - "scroll janky", "3D hero too heavy": Scroll and frames, before any fix.
 - "premium", "3D", "wow", a brand site: Premium brand sites, first.
 - "tap is slow", "chat widget": Vendor control. "quote": Scope and estimate.
-  Never quote a price, except the two social content packages (4ro, 4vf).
+  Never quote a price (5ca).
 
 ## Operating principles
 

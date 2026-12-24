@@ -56,7 +56,7 @@ its URL and the date read in the deliverable (step 1).
    way to stop [S19704].
 7. Build the static fallback (the end card) for every size; it is what
    many placements show.
-8. Export: GIF with gifski or ffmpeg palette tools [S57], JPG or PNG
+8. Export: MP4 or HTML5, never GIF, JPG or PNG
    with the compression flags in tools; check weight against the
    spec. HTML5: weigh the ZIP.
 9. Preview each size in a browser at 100% on a phone and desktop.
@@ -64,7 +64,7 @@ its URL and the date read in the deliverable (step 1).
 
 ## Decision points
 
-- GIF vs HTML5: GIF for simple animation, HTML5 for crisp type and
+- No GIF: MP4 for simple animation, HTML5 for crisp type and
   small size; HTML5 needs account eligibility [S61].
 - Responsive display ads: supply the full image and logo set and let
   the network assemble; keep text out of images because the network
@@ -85,7 +85,8 @@ file name.
 
 ## Failure modes
 
-- Gradients and photos in GIF: banding and weight. Use flat colour
+- Gradients and photos in small animated files: banding and weight. Use flat
+  colour
   or JPG static.
 - Text 8 px high at 320 x 50: unreadable.
 - Animation that hides the offer until frame 3.

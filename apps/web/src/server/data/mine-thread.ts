@@ -19,6 +19,9 @@ import {
   socialDelivery, waitingReadBack,
 }
   from "../social-view";
+import { mayGoClean } from "../../../../../tools/lib/release.mjs";
+import { jobFacts, packageFacts } from "../release-facts";
+import { orderOfJob } from "./mine-concepts";
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
@@ -141,15 +144,18 @@ async function gather(k: HostKit, seat: Seat, client: string,
 
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
-  service = "website", asides: { base: number; text: string }[] = []):
+  service = "website", asidesOf: (talk: string) => Promise<{
+    base: number; text: string }[]> = async () => []):
   Promise<Result<Thread>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const g = await gather(s.value, seat, client, service);
   const intake = g.input.intake;
-  const entries = buildThread(intake && asides.length > 0
-    ? { ...g.input, intake: { ...intake,
-      turns: withAsides(intake.turns, asides) } } : g.input);
+  const entries = buildThread({ ...g.input,
+    intake: intake && { ...intake,
+      turns: withAsides(intake.turns, await asidesOf(service)) },
+    adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
+      turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
   const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
@@ -239,6 +245,16 @@ export async function zipOf(seat: Seat, client: string, job: string,
       && await releaseGate(s.value, client, job)) {
       return no("final-check", "our final checks are not finished");
     }
+  }
+  // a zip cannot be marked: it leaves only once approved and paid (4kv)
+  const store = s.value.ports.store;
+  const facts = d.ok
+    ? await jobFacts(store, client, job,
+      await orderOfJob(seat, client, job), version)
+    : await packageFacts(store, client, job);
+  if (!mayGoClean(facts)) {
+    return no("not-released", "the download opens once you have approved "
+      + "the work and it is paid for");
   }
   const bytes = readZip(client, mine.ref);
   if (!bytes) return no("not-found", "the file is not kept any more");

@@ -127,7 +127,7 @@ date read before acting.
 
 ## Licence records
 
-A licence record exists for every music track, stock clip, font, template,
+A licence record exists for every music track, font, template,
 logo and archive clip, and for every person's likeness or voice. Fields:
 - `id`; `asset` (file and what it is); `licensor` or owner;
 - `scope` (what use is allowed); `territory`; `duration` (start and end

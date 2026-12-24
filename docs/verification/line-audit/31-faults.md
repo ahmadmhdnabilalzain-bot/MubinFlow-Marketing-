@@ -149,3 +149,19 @@
 - skills/marketing-strategist/examples/replan-lamsa-pilates.md
 - skills/marketing-strategist/examples/test-sums-safar-luggage.md
 - skills/marketing-strategist/frameworks/decide-under-uncertainty.md
+- `skills/marketing-analyst/frameworks/llm-assisted-analysis.md` line 37: said
+  "8. **Say when a model helped.** The method note names the step and the
+  check."; now "8. **Record when a model helped.** The internal method note
+  names the step and the check; none of it goes to the client."; 4bn client
+  never sees seat names or how work is made.
+- `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 35: said
+  "the client's account holder exports the planner and pastes it in."; now "the
+  client's account holder sends screenshots of the planner."; 5by screenshots,
+  the agent never logs in.
+- `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 35: said
+  "the client's account holder or the PPC specialist exports it."; now "the
+  client's account holder sends screenshots, or the PPC specialist reads it.";
+  5by screenshots, the agent never logs in.
+- `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
+  "formulas and the client's account holder pastes the data."; now "formulas
+  and works from the screenshots."; 5by screenshots, the agent never logs in.

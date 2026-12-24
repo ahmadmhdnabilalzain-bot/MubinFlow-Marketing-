@@ -18,8 +18,7 @@ choice; a paid one needs the owner.
   and quick social sets. Set up a brand kit (colours, fonts, logos)
   and lock templates so staff cannot alter the logo or palette.
   Pitfall: template elements carry their own licence; log them
-  ([rights](playbooks/rights-clearance.md)). A program can create,
-  edit and export designs through the connected tools. Canva's image
+  ([rights](playbooks/rights-clearance.md)). Canva's image
   generator is not one of our picture models; do not use it.
 - **Figma or equivalent.** Use for the identity system, component
   libraries, and layout of RTL variants. Settings that matter: styles

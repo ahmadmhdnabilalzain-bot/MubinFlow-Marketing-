@@ -60,8 +60,8 @@ The pack's script (`scripts/asset-spec-check.mjs`, ran 2026-12-13):
   (limit 500 KB).
 - Tray icon 96 x 96 px, 31,000 bytes: passes (limit 50 KB [S18703]).
 - Email HTML 91,000 bytes: passes with a warning, over 80 KB (the pack's
-  margin under Gmail's 102 KB clip [S18705]); the team
-  cut a second hero variant to get under it.
+  margin under Gmail's 102 KB clip [S18705]); a second
+  hero variant was cut to get under it.
 
 ## Open items
 

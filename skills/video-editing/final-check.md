@@ -1,6 +1,11 @@
 # The final check
 
 Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
@@ -124,7 +129,7 @@ never delivered.
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
 23. **Consent and licence ids**: every identifiable person, location,
-    music track, font and stock clip has an id on the delivery sheet.
+    music track and font has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
     cover over 25 per cent of the screen (re-read in BT.1702-3, 11/2023:

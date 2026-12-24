@@ -90,8 +90,8 @@ policy only.
 
 ## Voice and avatars
 
-- Clone a voice only with a signed consent from the speaker covering
-  scope, languages, length and ads. ElevenLabs lets people report
+- Never clone a real person's voice, consent or not. ElevenLabs lets people
+  report
   voices used without consent and enforces its prohibited-use
   policy [S22].
 - Regulated sectors: for clinics, tax, finance and similar clients, do not
@@ -143,7 +143,8 @@ Deepened 2026-12-14.
 - The real product, a real person, a treatment, a result: use the
   client's own photograph or footage; never generate it (the workflow step 1).
 - An Arabic or English voice-over of an approved script: generate with
-  an approved voice; not a real person's voice without consent.
+  an approved voice; never a clone of a
+  real person's voice.
 - Text, logos, hands, Arabic lettering: add them in the edit, not in
   the generated picture.
 - Near alternative: client footage, or motion graphics, when the prompt

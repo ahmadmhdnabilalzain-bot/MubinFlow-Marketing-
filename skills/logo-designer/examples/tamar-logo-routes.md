@@ -66,6 +66,8 @@ by code.
 
 ## Choice
 
+- Recommended: Date and loaf, shown first; it holds in one colour and
+  at small sizes, with the stone to watch at 16 pixels.
 - Chosen: none yet. The two revision rounds are not used.
 
 ## Open items

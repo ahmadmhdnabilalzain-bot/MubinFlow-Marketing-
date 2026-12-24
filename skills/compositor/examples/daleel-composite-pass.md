@@ -1,5 +1,9 @@
 # Composite pass (`composite-pass`)
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-04-21
 - Author: `compositor`

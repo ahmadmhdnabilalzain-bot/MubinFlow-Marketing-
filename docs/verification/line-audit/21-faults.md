@@ -519,3 +519,136 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/creative-director/checklists/review-bar.md line 13: said: "At most 3
   focal points above the fold"; now: "One focal point a viewport"; why: Ruling
   5; mended in tools/lib/review-bar.mjs, which writes it.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/creative-director/checklists/script-review.md L8: was "Run `node
+  tools/ad-script-check.mjs <script.json>` first. A script that fails goes
+  back..."; now "The check `tools/ad-script-check.mjs` runs on the script
+  first. A script that fails goe...". Why: scripts are run by the step loop,
+  never "run it".
+- skills/creative-director/checklists/vendor-and-craft-checks.md L15: was "- [
+  ] One reference called who is not on the vendor's list."; now "- [ ] The
+  client calls one reference who is not on the vendor's list.". Why: nobody of
+  ours phones or calls anyone.
+- skills/creative-director/checklists/vendor-and-craft-checks.md L21: was "- [
+  ] Hire or long freelance engagement: sent to the managing director; short
+  freelance..."; now "- [ ] Any hire or freelance engagement is the client's
+  own decision; the agency hires n...". Why: we hire no staff / no person on
+  our side.
+- skills/creative-director/examples/daleel-review-decision.md L49: was "-
+  Change wanted: add a 60 per cent dark scrim behind subtitles or move them to
+  the dark..."; now "- Change wanted: move the subtitles to the dark lower
+  band, or darken the shot itself t...". Why: no floating plate behind text
+  over a picture.
+- skills/creative-director/examples/tharwa-creative-brief.md L19: was "- Round
+  dates: round 1 due 2026-12-14; round 2 due 2026-12-17."; now "- Round dates:
+  round 1 due 2026-12-14; round 2 (the landing-page hero only) due 2026-12...".
+  Why: one free round per social piece (SKILL.md L18).
+- skills/creative-director/examples/tharwa-creative-brief.md L60: was "Hook, in
+  full: en "From 1 July, check this one thing before you file.""; now "Hook and
+  static headline, 7 words: en "From 1 July, check this before filing."". Why:
+  no person on our side is waited for.
+- skills/creative-director/examples/wadi-home-crisis.md L60: was "everything
+  else we published this season. From now on, no design with Arabic text
+  goes..."; now "everything else we published this season. From now on, no
+  design with Arabic text goes...". Why: no human review claimed; never say a
+  person checked.
+- skills/creative-director/frameworks/ad-format-library.md L73: was "looks
+  human and is cheap to test. Arabic notes: write by a real hand or a checked
+  font;..."; now "looks human and is cheap to test. Arabic notes: code draws
+  the words in a checked font;...". Why: no person on our side is ever waited
+  for.
+- skills/creative-director/frameworks/ad-rejections.md L73: was "best." A mark
+  must be drawn by a named maker with rights assigned in writing; a
+  generat..."; now "best." A heap of generations is not a design: a picked mark
+  may echo a real one and bre...". Why: logo symbol is designed by a picture
+  model; code draws lettering only; "no image model touches a logo" is wrong.
+- skills/creative-director/frameworks/ai-asset-direction.md L75: was "- Add
+  human authorship you can document: composite, paint over, set type, edit.
+  Keep th..."; now "- Keep the layered file and the prompt log of each
+  composite, type setting and edit; th...". Why: no person of ours is waited
+  for; never say a person did or checked it.
+- skills/creative-director/frameworks/ai-asset-direction.md L101: was
+  "confirmed from an official page [unverified]. Check with the NMA (formerly";
+  now "confirmed from an official page [unverified]. Have the client ask the
+  NMA (formerly". Why: nobody of ours contacts anyone.
+- skills/creative-director/frameworks/ai-asset-direction.md L145: was "product,
+  dial or engraving, the answer is a real macro plate or the Arabic editor's
+  art..."; now "product, dial or engraving, the answer is the client's own
+  macro photo or artwork set b...". Why: no Arabic person exists; code sets
+  words.
+- skills/creative-director/frameworks/coaching-makers.md L25: was "- Hiring and
+  firing humans belong to the managing director (resources and capacity,
+  sen..."; now "- The agency hires and fires no people. A client's own hiring
+  is the client's; you give...". Why: we hire no staff.
+- skills/creative-director/frameworks/coaching-makers.md L195: was "-
+  One-to-one coaching session: fits a new maker; a written note fits a senior
+  maker wit..."; now "- A longer written coaching note: fits a new maker; a
+  short note fits a senior maker wi...". Why: no meetings; contradicts the same
+  page.
+- skills/creative-director/frameworks/colour-accessibility.md L90: was "4.
+  **Ask the printer about fringing** for fine reversed Arabic: thin joins can
+  fill in..."; now "4. **Have the client ask their printer about fringing** for
+  fine reversed Arabic: thin...". Why: nobody of ours contacts a vendor.
+- skills/creative-director/frameworks/colour-accessibility.md L97: was "that
+  block. Question to the printer: will fine reversed Arabic fringe?"; now "that
+  block. Question for the client to put to their printer: will fine reversed
+  Arabic...". Why: nobody of ours contacts a vendor.
+- skills/creative-director/frameworks/creative-operations.md L67: was "- Hold a
+  weekly 20-minute creative review; batch decisions."; now "- Review each piece
+  as it arrives; nothing waits for a set day.". Why: no studio meetings or
+  review calls; review is by agents, per piece.
+- skills/creative-director/frameworks/creative-operations.md L96: was "- Weekly
+  20-minute review: fits a team with several live assets; not a single-asset
+  job."; now "- Review as each piece arrives: fits every job; no piece is held
+  for a batch.". Why: no studio meetings or review calls; review is by agents,
+  per piece.
+- skills/creative-director/frameworks/freelancers-studios-talent.md L19: was "-
+  The managing director owns: hiring staff, engaging a freelancer for over 90
+  days, and..."; now "- The agency hires no staff. Hiring and freelance
+  engagements in this page are advice t...". Why: we hire no staff; no person
+  on our side does or approves work.
+- skills/creative-director/frameworks/freelancers-studios-talent.md L35: was "-
+  The managing director decides. Their rule: hire when the role is needed above
+  60 per..."; now "- The client decides. A rule to offer them: hire when the
+  role is needed above 60 per c...". Why: we hire no staff; no person on our
+  side does or approves work.
+- skills/creative-director/frameworks/freelancers-studios-talent.md L76: was
+  "5. Call one reference who is not on the vendor's list."; now "5. The client
+  calls one reference who is not on the vendor's list.". Why: nobody of ours
+  phones anyone.
+- skills/creative-director/frameworks/freelancers-studios-talent.md L188: was
+  "companies and one DOP-led freelancer. The CD asks for three reels with
+  credit lines, ru..."; now "companies and one DOP-led freelancer. The CD
+  advises the client to ask for three reels...". Why: nobody of ours phones
+  anyone.
+- skills/creative-director/frameworks/handling-client-notes.md L29: was "- A
+  widening of scope is the client's decision: say what it costs and send it to
+  the ac..."; now "- A widening of scope is a new order (4qy): say what it
+  moves, with no figure, and send...". Why: no agent states a price; price is
+  shown before paying.
+- skills/creative-director/frameworks/handling-client-notes.md L101: was "5.
+  **What each costs**: hours, money, what moves, in writing."; now "5. **What
+  each moves**: hours, dates, scope, in writing; no figure.". Why: no change
+  orders, no manual price; contradicts L174 and L185 of the same page.
+- skills/creative-director/frameworks/handling-client-notes.md L131: was "will
+  see it; if too late, put the cost of change in writing (time, money, effect)
+  and l..."; now "will see it; if too late, write what the change moves (time,
+  scope, effect); a new dire...". Why: no change orders, no manual price;
+  contradicts L174 and L185 of the same page.
+- skills/creative-director/frameworks/handling-client-notes.md L134: was "state
+  the cost in hours and what moves (a date, a scope)."; now "state what it
+  moves (hours, a date, a scope).". Why: no change orders, no manual price;
+  contradicts L174 and L185 of the same page.
+- skills/creative-director/frameworks/handling-client-notes.md L183: was
+  "plainly; a new direction after the pick is refused (4rk); a fact
+  correction"; now "plainly, with the way on (4gi): a new piece from the
+  package or a new order; a new dire...". Why: no change orders, no manual
+  price; contradicts L174 and L185 of the same page.
+- skills/creative-director/frameworks/hero-film-craft.md L129: was "cinema
+  included unless the buyer's sheet asks otherwise."; now "cinema included; a
+  sheet that asks for 4K is told we do not supply it (5ay).". Why: films 720p
+  or 1080p only, no 4K; contradicts L11.

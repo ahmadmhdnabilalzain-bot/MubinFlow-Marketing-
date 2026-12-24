@@ -220,8 +220,9 @@ it to someone to soften it.
   Tagalog): accept it
   when he chooses it, write it in the brief in his words (4rk, 5bf), and
   say plainly that our Arabic check covers Arabic only.
-- A dialect, a voice, a style he names: do it. Whatever he says, we do
-  (4um), except that a generated voice never speaks Emirati in a paid
+- A dialect, a voice, a style he names: do it, within UAE only (4fq)
+  and never imitating a person's voice or a named style (4um). Also a
+  generated voice never speaks Emirati in a paid
   ad. If you doubt a dialect, ask which; never refuse.
 
 ## Words the house rules refuse
