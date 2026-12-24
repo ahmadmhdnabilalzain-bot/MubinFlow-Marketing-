@@ -6,19 +6,20 @@ measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+143 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
+  ci]
+- Regenerate after the merge
+- Ledger 5bv: the client's real material before the concepts [skip ci]
+- Reach every pool file: judge's pages, step guides, unsold pages
+- Ledger 5bu: after the pick the agents finish alone [skip ci]
+- Ledger 5bt: live 3D for mubinflow.ae [skip ci]
+- Ledger 5bs: concept 1 picked, telling screens, a walk-in opening [skip ci]
+- Ledger 5br: the rule check is by meaning; handover 11:14Z [skip ci]
+- 5bq: prompts by an agent from the guide; the five pictured again [skip ci]
+- 5bp: concept 1 picked; every concept round read against the rules [skip ci]
 - Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
 - Handover, lead notes, chat record; composer joined [skip ci]
-- Refreshed files
-- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
-- The owner lifts the review hold for his own site (5bl)
-- Bound guides by step, and cut the design and social design seats
-- The owner approves his site's brief, with one word off (5bk)
-- Send the concept step its own rules, once, under a cap
-- Two stale rows out of the lists
-- Leave the line audit's registry out of the pool, with a reason
-- Line sweep 8: seven changed files read whole, two faults mended
-- Regenerate after joining the integration branch
 
 Ingest journal: 534 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
@@ -30,10 +31,10 @@ Ingest journal: 534 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 234 KB |
-| craft | 918 | 6112 KB |
+| craft | 899 | 5978 KB |
 | taste | 141 | 393 KB |
-| studies | 2269 | 11067 KB |
-| review-bar | 208 | 1102 KB |
+| studies | 2247 | 10932 KB |
+| review-bar | 249 | 1371 KB |
 | order-steps | 34 | 228 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -66,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 338 KB | 86637 |
-| review | 252 KB | 64453 |
-| plan | 211 KB | 54046 |
-| study | 503 KB | 128684 |
-| all | 207 KB | 52920 |
+| make | 336 KB | 86089 |
+| review | 256 KB | 65660 |
+| plan | 211 KB | 54041 |
+| study | 500 KB | 128010 |
+| all | 207 KB | 52915 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382233 | 95558 |
+| stable door prefix (cached) | 382213 | 95553 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

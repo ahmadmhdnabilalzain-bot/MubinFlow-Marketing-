@@ -6,34 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+143 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
+  ci]
+- Regenerate after the merge
+- Ledger 5bv: the client's real material before the concepts [skip ci]
+- Reach every pool file: judge's pages, step guides, unsold pages
+- Ledger 5bu: after the pick the agents finish alone [skip ci]
+- Ledger 5bt: live 3D for mubinflow.ae [skip ci]
+- Ledger 5bs: concept 1 picked, telling screens, a walk-in opening [skip ci]
+- Ledger 5br: the rule check is by meaning; handover 11:14Z [skip ci]
+- 5bq: prompts by an agent from the guide; the five pictured again [skip ci]
+- 5bp: concept 1 picked; every concept round read against the rules [skip ci]
 - Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
 - Handover, lead notes, chat record; composer joined [skip ci]
-- Refreshed files
-- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
-- The owner lifts the review hold for his own site (5bl)
-- Bound guides by step, and cut the design and social design seats
-- The owner approves his site's brief, with one word off (5bk)
-- Send the concept step its own rules, once, under a cap
-- Two stale rows out of the lists
-- Leave the line audit's registry out of the pool, with a reason
-- Line sweep 8: seven changed files read whole, two faults mended
-- Regenerate after joining the integration branch
 
-Ingest journal: 852 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 853 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4800 sources, 26540 KB.
+4819 sources, 26670 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 220 KB |
-| craft | 1693 | 10917 KB |
+| craft | 1692 | 10887 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13622 KB |
-| review-bar | 251 | 1249 KB |
+| studies | 2685 | 13513 KB |
+| review-bar | 292 | 1518 KB |
 | order-steps | 45 | 302 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,7 +47,7 @@ Ingest journal: 852 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1792 sources (10638 KB) are common to every service and copied into this one;
-2477 (12968 KB) are shared with some services; 531 (2940 KB) are this
+2496 (13097 KB) are shared with some services; 531 (2940 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 407 KB | 104246 |
-| review | 236 KB | 60441 |
-| plan | 198 KB | 50753 |
-| study | 548 KB | 140209 |
-| all | 193 KB | 49302 |
+| make | 407 KB | 104180 |
+| review | 241 KB | 61648 |
+| plan | 198 KB | 50748 |
+| study | 545 KB | 139553 |
+| all | 193 KB | 49297 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 300445 | 75111 |
+| stable door prefix (cached) | 300425 | 75106 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads
