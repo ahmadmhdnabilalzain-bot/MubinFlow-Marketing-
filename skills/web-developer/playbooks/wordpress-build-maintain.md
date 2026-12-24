@@ -2,8 +2,10 @@
 
 Verified: 2026-12-06
 
-**Trigger**: a new WordPress build, or care of an existing site
-(Sahaab Skin Clinic, Daleel Home Care).
+**Trigger**: a new WordPress build, or a new order to change an
+existing site (Sahaab Skin Clinic, Daleel Home Care). No care plan is
+sold and no delivered site is kept (4qt, 4rz): update steps below are
+for the client's own people, or our own site.
 **Inputs**: a staff role the client grants (never their password or host
 login), the spec or change request, a
 list of installed plugins.
@@ -102,8 +104,9 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 
 ## Effort
 
-Lean marketing site of five to ten pages: two to four days. Monthly
-care: two to four hours per site. [judgment]
+Lean marketing site of five to ten pages: two to four days. The
+client's own monthly care takes two to four hours per site; we sell no
+care plan (4qt). [judgment]
 
 ## Choosing
 

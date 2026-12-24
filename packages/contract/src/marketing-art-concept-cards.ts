@@ -26,6 +26,8 @@ const Kept = z.strictObject({
     /** Beside the seven fields (LEDGER 4qg, 5af, 5ag, 5bb). */
     reaches: Words.optional(), studyLines: Words.optional(),
     phone: Words.optional(), carries: Words.optional(),
+    /** How the card's own idea is best made (LEDGER 5bt). */
+    suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
     headlineAr: text(1, 200).optional(), leadAr: Words.optional(),
   }),
 });

@@ -220,7 +220,8 @@ no stock hunt, two revision rounds in the 2 h of hand-over. Options
 when the client asks for more:
 - Arabic twin: about +20 % (4 h): trade for a smaller QA pass, or
   state the gap in writing. Never ship a machine translation.
-- Custom animation: not in 20 h; offer a static hero.
+- Custom animation: not in 20 h; offer a short film or a 3D-made still
+  set for the hero (5bb).
 - Second landing page for another offer: a new order.
 - Extra fields or a booking calendar: swap with the Arabic twin.
 The client decides; write the choice and the hours in the build.

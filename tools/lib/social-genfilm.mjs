@@ -254,7 +254,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   // price is recorded on the piece, never a stop (4ys)
   const over = spendRefusal(film);
   if (over.length) throw new Error(over.join('; '));
-  await readyTitle({ film, d, seconds: planShots(film).total });
+  await readyTitle({ film, d, dir, shots: planShots(film).shots });
   const looked = anchorsOf(await looksOf({ plan: planShots(film), d }));
   const plan = bindShots({ list, dir, plan: { ...looked, shots: looked
     .shots.map((s) => ({ ...s, ...models[s.id] })) } });
@@ -283,12 +283,12 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
     d });
   await d.join(files, out, film.shape);
-  const title = await laidTitle({ film, out, dir, d }); // 5ax
+  const title = await laidTitle({ film, out, made, cut: fit, dir, d }); // 5ax
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
     : bed && film.score
       ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
-    dir, id, d });
+    dir, id, d, hitAt: title?.hitAt });
   const rate = await rated({ film, made, files, out, d });
   const bar = await comparedWithBar({ out, id, dir, d });
   const probe = await d.probe(out);

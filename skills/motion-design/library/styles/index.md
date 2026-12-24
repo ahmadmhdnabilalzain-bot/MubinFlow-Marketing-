@@ -24,7 +24,7 @@ the idea still comes from the client
 | Tilt-shift miniature | [depth](depth-and-material.md) | events |
 | Reaction captions | [type and screen](type-and-screen.md) | cafe, pets |
 | Sticker explainer | [type and screen](type-and-screen.md) | facts |
-| Retro neon | [type and screen](type-and-screen.md) | gaming |
+| Retro grid | [type and screen](type-and-screen.md) | gaming |
 | Pixel art | [type and screen](type-and-screen.md) | games shop |
 | Interface overlay | [type and screen](type-and-screen.md) | smart home |
 | Dark keynote | [type and screen](type-and-screen.md) | launch |

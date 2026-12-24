@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
-import { verdictOf } from './make-rules.mjs';
+import { passedReview, scoreOf, verdictOf }
+  from './make-rules.mjs';
 import { liftFor } from './review-lift.mjs';
 
 /** The sign-off step a lift must name, at its version. */
@@ -52,9 +53,14 @@ export function reviewsOf(runsDir, version, first) {
     fs.readFileSync(f, 'utf8').split('\n---\n\nFiles sent')[0].trim() }));
   const verdict = verdictOf(reviews.at(-1).text);
   const same = rec.docVersion === version;
-  const asked = verdict === 'changes-asked';
-  const approved = same && verdict === 'approved';
-  return asked || approved ? { reviews, of: rec.docVersion,
+  const last = reviews.at(-1).text;
+  // under 90 is sent back; an approval with no number is reviewed again
+  const asked = verdict === 'changes-asked'
+    || (verdict === 'approved' && scoreOf(last) !== null
+      && !passedReview(last));
+  const approved = same && passedReview(last);
+  const known = asked || (same && verdict === 'approved');
+  return known ? { reviews, of: rec.docVersion,
     sentBack: same && asked, approved } : none;
 }
 

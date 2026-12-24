@@ -23,7 +23,7 @@ record.
 3. Enquiry as a dialog: six fields or fewer, the club chosen, consent clear, and
    a direct alternative (book a tour).
 4. People in real rooms, art-directed, 18 to 25 pictures a page; first page
-   under 5 MB.
+   light; no page ceiling (5bb).
 5. Hero films have a pause control and are paused under reduced motion.
 6. Phone menu full screen with sub-items open in place; a club finder with a map
    and an area search.
@@ -127,7 +127,7 @@ no kept site gave a reason to set a limit.
   2. Warm black ground, one metallic accent, one saturated image.
   3. Sentence-case light headlines, caps labels tracked wide.
   4. Phone menu: full screen, sub-items open in place, close mark.
-  5. Page weight under 2 MB with at most 20 pictures.
+  5. Light page (theirs under 2 MB); no ceiling of ours (5bb).
 - Never take: The wordmark, the club concept wording, pictures, quotes.
 - Honest grade: At the owner's level on type, colour and speed; the fastest site
   in its sector.

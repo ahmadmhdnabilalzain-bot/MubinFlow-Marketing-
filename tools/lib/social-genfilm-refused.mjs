@@ -20,7 +20,7 @@ export function refusals({ dir, id, entry }) {
   const file = path.join(dir, 'paid', `refused-${id}.json`);
   const was = read(file);
   const memo = { notes: was.notes ?? {}, held: was.held ?? {},
-    passed: was.passed ?? [] };
+    passed: was.passed ?? [], refused: was.refused ?? [] };
   const asked = new Map();
   const save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -33,6 +33,7 @@ export function refusals({ dir, id, entry }) {
     asked(shot, key, words) {
       asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);
     },
+    wasRefused: (key) => memo.refused.includes(key),
     /** The accepted answer held for this ask, or undefined. */
     heldFor: (shot, words) => memo.held[shot]
       ?.find((h) => h.words === words)?.key,
@@ -47,7 +48,10 @@ export function refusals({ dir, id, entry }) {
       memo.passed.push(...ok.map((s) => sha(fs.readFileSync(s.file))));
       memo.held = {};
       for (const s of no) {
-        (asked.get(s.id) ?? []).forEach((a) => drop(a.key));
+        for (const a of asked.get(s.id) ?? []) {
+          drop(a.key);
+          memo.refused.push(a.key);
+        }
         memo.notes[s.id] = { scene: s.scene,
           why: String(s.why) };
       }

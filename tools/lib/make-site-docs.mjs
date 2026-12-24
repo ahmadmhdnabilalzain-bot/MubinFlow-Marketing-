@@ -34,7 +34,7 @@ const BUILDERS = { 'website-brief': websiteBrief,
   'measurement-plan': measurementPlan, 'arabic-brand-sheet': arabicSheet,
   'website-copy': websiteCopy };
 
-const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
+export const seatContext = (order, base, deps) => ({ order, jobNumber: base.job,
   jobsRoot: deps.jobsRoot, ask: deps.ask, seat: deps.seat,
   loop: deps.loop, cacheDir: path.join(dirOf(deps.file), 'docs',
     'site-cache'),

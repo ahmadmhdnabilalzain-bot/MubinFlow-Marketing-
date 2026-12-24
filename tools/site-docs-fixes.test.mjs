@@ -109,7 +109,8 @@ test('e: the audience is today\'s brief, amendments applied', async () => {
     'UAE businesses of every size. Owners decide.');
   assert.equal(now.need, 'one complete system per sector.');
   const old = currentWords(null, intake, FACTS);
-  assert.equal(old.need, 'For small firms.');
+  // 5br: no sentence is left out for a word; the rule read judges it
+  assert.equal(old.need, intake);
 });
 
 test('f: a launch date only when given as the date', async () => {

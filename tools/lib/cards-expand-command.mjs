@@ -17,7 +17,8 @@ import { makeDispatch } from './visual-flow-make.mjs';
 
 const ART = 'website-concept';
 /** Maker session and one review (concept-path-review.md, section 4). */
-export const EXPAND_ESTIMATE_USD = 4;
+// counted: USD 11.24 on card-b-1 (2026-12-24), writer and two reviews
+export const EXPAND_ESTIMATE_USD = 11.5;
 const USAGE = 'usage: node tools/visual-flow.mjs cards-expand <order.json> '
   + '--preflight | --rehearse | --paid --job-number <n>';
 

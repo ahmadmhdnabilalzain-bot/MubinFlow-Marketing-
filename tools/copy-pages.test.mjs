@@ -1,0 +1,33 @@
+// Pages of the copy can be written in turn, behind the same signed concept.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { pageProblems, writeInTurn } from './lib/copy-pages-command.mjs';
+import { productTask } from './lib/site-product-page.mjs';
+
+const facts = { pages: ['Home', 'P - A'], live: ['P - A'] };
+
+test('no page is written before the concept is signed', () => {
+  assert.match(pageProblems({ signed: [] }, facts, ['P - A']).join(),
+    /not signed off/);
+});
+
+test('each page is filed as it is written, in the order named', async () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pages-')),
+    'pages.json');
+  const seen = [];
+  await assert.rejects(writeInTurn(['b', 'a'], async (name) => {
+    if (name === 'a') throw new Error('stop');
+    seen.push(name);
+    return { name };
+  }, file), /stop/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).pages,
+    [{ name: 'b' }]);
+});
+
+test('a product page is asked for the whole story, others are not', () => {
+  assert.match(productTask(facts, 'P - A'), /the work it replaces/);
+  assert.doesNotMatch(productTask(facts, 'Home'), /the work it replaces/);
+});

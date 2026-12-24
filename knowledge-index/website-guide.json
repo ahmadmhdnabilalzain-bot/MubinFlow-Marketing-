@@ -13,9 +13,9 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"ae9a25543d",
+   "hash":"cb42599d23",
    "tags":[
-   "rules","checked","instead","motion","page","copy","scroll","arabic"
+   "rules","checked","instead","motion","copy","page","scroll","arabic"
   ],"sections":[
    [1,1,"The web never list (part 2: Motion, Copy, Tech, 2D SaaS…"],
    [10,2,"Motion and interaction"],
@@ -83,7 +83,7 @@
   ]},
   {"file":
    "concept-lessons.md",
-   "hash":"5cbfdcff72",
+   "hash":"40a459f5ba",
    "tags":[
    "concept","five","idea","product","headline","every","lessons","never"
   ],"sections":[
@@ -130,9 +130,9 @@
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"c02bf44aa6",
+   "hash":"f4a87df268",
    "tags":[
-   "checked","every","light","page","glass","link","media","button"
+   "checked","every","light","glass","grade","link","media","page"
   ],"sections":[
    [1,1,"The master guide (part 3: copy, light, wayfinding, medi…"],
    [9,2,"Copy and microcopy"],

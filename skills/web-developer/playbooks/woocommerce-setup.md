@@ -81,7 +81,8 @@ batch of 25, one batch). [S34005][S34006]
 ## Effort
 
 Small shop, 30 products, one gateway, COD: four to seven days.
-Monthly care: three hours. [judgment]
+The client's own monthly care: about three hours; we sell no care plan
+(4qt). [judgment]
 
 ## Choosing
 

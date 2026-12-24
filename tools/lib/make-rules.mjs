@@ -215,6 +215,18 @@ export function verdictOf(text) {
   return m ? m[1].toLowerCase() : null;
 }
 
+/** A concept review's number, `SCORE: n/100`; null when it gives none. */
+export function scoreOf(text) {
+  const m = /^\s*SCORE:\s*(\d{1,3})\s*\/\s*100\b/im.exec(text ?? '');
+  return m && Number(m[1]) <= 100 ? Number(m[1]) : null;
+}
+
+export const SCORE_FLOOR = 90;
+
+/** An approval counts only with a number of 90 or more. */
+export const passedReview = (text) => verdictOf(text) === 'approved'
+  && (scoreOf(text) ?? 0) >= SCORE_FLOOR;
+
 /** Roles a client's sign-off is never typed as: an agent or the lead. */
 const NOT_CLIENT = ['lead', 'operator', 'agent'];
 
