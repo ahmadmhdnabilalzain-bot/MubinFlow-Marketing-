@@ -103,4 +103,3 @@ Not ours:
 - A START gate that must be pressed before the world appears (B27).
 - Small card text, about 1.3% of screen height (B11).
 - A speech bubble that must be closed on arrival in each land (B32).
-- Three cards in a row after one find before the world returns.

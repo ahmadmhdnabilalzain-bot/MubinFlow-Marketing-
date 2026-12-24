@@ -101,4 +101,4 @@ Not ours:
 - A white first flash before the dark arrival (B8).
 - About 5 s of intro before the line and button show (B27).
 - Tags of 12 px and dim unread words (B11).
-- Heading text sliding under the header and colliding with "Menu" on phone.
+- Phone headings sliding under the header and clipped by "Menu" (B13).
