@@ -294,5 +294,39 @@
     "stored": "20261224-205403-d-monet-100-3-phone.webp"
    }
   ]
+ },
+ "floema": {
+  "sheets": [
+   {
+    "file": "floema-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "5eb18b8b100a678365335d9f69423611f0b66bb27c7472b6c562709d8ecf8933",
+    "bytes": 501170,
+    "stored": "20261224-205817-d-floema-1-visit.webp"
+   },
+   {
+    "file": "floema-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "cf578aa1b2121eaef06c600e61b473e1d2cba221c9adea0b7b83451e22a8cfd3",
+    "bytes": 370848,
+    "stored": "20261224-205829-d-floema-2-motion.webp"
+   },
+   {
+    "file": "floema-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "c9e48bc5cdc58c4833fdc5dfca5925374c9db324d65c7839ffb9298ff571f07a",
+    "bytes": 217630,
+    "stored": "20261224-205831-d-floema-3-phone.webp"
+   }
+  ]
  }
 }
