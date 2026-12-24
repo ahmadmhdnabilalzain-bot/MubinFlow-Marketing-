@@ -124,3 +124,23 @@ Each entry: file, line, what it said, what it says now, why.
   "make two Arabic-first" adds a language (5bf). Now the client's choice.
 - skills/logo-designer/library/m15/verbal-identity.md, lines 34, 51: Arabic
   and English assumed. Now the languages the client chose (5bf).
+- skills/logo-designer/playbooks/accept-and-build.md, lines 18-19: both
+  wordmarks asked of every brand (4pu). Now each script the name has.
+- skills/logo-designer/playbooks/build-the-routes.md, lines 35-43, 102: a
+  symbol built by hand, Arabic always, "no generated picture". Now 5be, 4pu.
+- skills/logo-designer/playbooks/hand-over.md, line 24: rights line "no
+  generated picture is in the mark", false under 5be. Now the record.
+- skills/logo-designer/playbooks/logo-method.md, lines 41-44: Arabic always,
+  no picture model for a symbol. Now 4pu and 5be.
+- skills/logo-designer/playbooks/open-the-job.md, lines 50, 94: "never
+  traced", "drawn as vector shapes". Now traced only to look at (5be).
+- skills/logo-designer/playbooks/present-the-routes.md, lines 32, 64, 73:
+  "No image model touches the mark (4r)", both scripts always.
+- skills/logo-designer/playbooks/release-before-signature.md, lines 36-37:
+  "by Wednesday", left from an example; both scripts always.
+- skills/logo-designer/playbooks/short-guidelines.md, lines 19, 33: both
+  scripts and Arabic type for every brand (4pu, 5bf).
+- skills/logo-designer/playbooks/size-test-sheet.md, line 128: نجمة "dots on
+  the first and last letters"; three of its four letters carry dots.
+- skills/logo-designer/playbooks/write-the-concepts.md, lines 30, 48: Arabic
+  name assumed for every brand (4pu).
