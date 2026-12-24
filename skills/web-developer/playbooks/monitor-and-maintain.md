@@ -87,8 +87,7 @@ when it will be. [judgment]
    24 hours ([rollback](../frameworks/staging-and-rollback.md));
    maintenance page with HTTP 503 and `Retry-After` if the site must
    be offline; send `no-store` so it is not cached. [S147]
-4. **Tell** the operations-manager immediately for revenue paths;
-   the account-manager informs the client.
+4. **Tell** the operations-manager immediately for revenue paths.
 5. **Fix** within [auto-fix limits](../frameworks/auto-fix-limits.md).
 6. **Record**: cause, timeline, prevention. Done when a note exists
    within one working day.
@@ -96,19 +95,20 @@ when it will be. [judgment]
 ## The first 90 minutes: an incident clock
 
 A client's own people run this on their site; we hold no access there
-and watch nothing (4qt, 4rz). Use when a revenue path breaks on a
+and watch nothing (4qt, 4rz). Every step below is theirs: "you" is
+their operator. We only answer in the chat. Use when a revenue path breaks on a
 peak day. Mitigate first, find
 the cause second: roll back or switch off the last change, then
 investigate. [S240] Keep a working record from the first minute; it
-becomes the written follow-up. [S240] Roles: the operations-manager
-leads and decides; you are the operator who tests and acts; the
-account-manager speaks to the client. [judgment]
+becomes the written follow-up. [S240] Roles, all the
+client's: the person in charge decides, an operator tests and acts, one
+voice tells the rest. [judgment]
 
-Clock from T0, when you are told (example T0 = 12:30):
+Clock from T0, when they are told (example T0 = 12:30):
 
 - **T+0 to 5 (12:35)**: acknowledge in writing; confirm from two
-  places; open the log; tell the operations-manager and the
-  account-manager at once. Done when the first log line has a time.
+  places; open the log; tell the person in charge at once. Done when the first
+  log line has a time.
 - **T+5 to 20 (12:50)**: list every change in the last 24 h (app
   update at 11:40, theme, tags, settings). Switch the suspect app off,
   not deleted, settings kept. Done when "app off" is logged.
@@ -135,27 +135,29 @@ platform debug view. [S1] Until then keep the status "mitigated, not
 resolved".
 
 **Spend**: ads keep charging while checkout fails. At AED 14,000 an
-hour, 90 minutes is AED 21,000. Ask the operations-manager to ask the
-owner for the ppc-specialist to cap spend until proof; the cap is the
-owner's decision, never yours. [judgment]
+hour, 90 minutes is AED 21,000. The person in charge decides whether to
+pause or cap the ads until proof. [judgment]
 
 ## Sale-day comms plan
 
-- **T+5**: operations-manager and account-manager: what is down, since
-  when, what you do next.
-- **T+15**: client owner, via the account-manager, in plain words:
+- **T+5**: the person in charge: what is down, since when, what the
+  operator does next.
+- **T+15**: the business owner, in plain words:
   checkout affected, the 11:40 change is being reverted, next update
   at T+45.
 - **Every 30 minutes**: the same people: done, found, next, next time.
-- **On proof**: the same, plus the ppc-specialist: fixed, the proof
-  numbers, ask to lift the spend cap.
-- **Day end**: the client: cause, timeline, prevention.
+- **On proof**: the same, plus whoever runs the ads: fixed, the proof
+  numbers, lift the spend cap.
+- **Day end**: the business owner: cause, timeline, prevention.
 
-Rules: one voice to the client; no guess about cause until it is
+Rules: one voice to the business owner; no guess about cause until it is
 tested; say "mitigated" when it is, "fixed" only with the three
 proofs; and do not hide a consent banner or bypass it to look faster.
 
 ## Isolate a duplicate Purchase event
+
+On a client's store their operator runs these steps; we explain them in
+the chat (4rz).
 
 1. Place a test order on the live store with the platform's test mode
    or a low-value item; open the browser network panel and filter the

@@ -75,7 +75,7 @@ no fault found. Pages not listed are not signed.
 ### frameworks/motion-design.md
 
 - said: "(a product configurator, a character)"; says: "(a product configurator
-  dial)" (4qt, 4rz)
+  dial)" (5bd)
 - said: "moves to the empty-cart state (feedback) as a 30 KB dotLottie that
   loads on first cart open."; says: "leaves the hero. The empty cart gets a
   short loop from the film model, never vector steam (5bc), loaded on first cart
@@ -109,7 +109,7 @@ no fault found. Pages not listed are not signed.
 ### frameworks/platform-limits.md
 
 - said: "an import, a plan choice or a quote."; says: "an import or a plan
-  choice." (4ro, 4qs)
+  choice." (5ca)
 
 ### frameworks/responsive-layout.md
 
@@ -166,7 +166,7 @@ no fault found. Pages not listed are not signed.
   nothing is ordered."; says: "A chart of real figures, a small menu icon or
   words: HTML, SVG or the client's file; nothing is ordered. A logo is the
   client's file, or a picture model's symbol made into a vector master (5be)."
-  (5be)
+  (5bd, 5be)
 
 ### library/craft/cap-layoutsys.md
 
@@ -177,6 +177,23 @@ no fault found. Pages not listed are not signed.
 
 - said: "an SVG you can justify as a diagram, or"; says: "an SVG chart of real
   figures, or" (5bc, 5bd)
+- said: "You never see a key, an endpoint or a GPU: you ask for assets and shots
+  with your own tools, and the host runs them on our GPU worker."; says: "You
+  never see a key, an endpoint or a GPU: you ask for assets and shots with your
+  own tools. Pictures come from the three picture models; only Blender shots run
+  on our GPU worker." (4zm)
+- said: "1. The operator has configured the GPU studio for this platform. If it
+  is not configured,"; says: "1. The operator has connected the picture models
+  for this platform. If they are not connected," (4zm)
+- said: "- A picture costs the seconds the worker ran, at a per-second GPU rate.
+  Cold start is billed too and a model download during cold start is billed
+  [S39652]. So: plan all pictures of a page in one pass, make them back to back,
+  and do not leave a half-finished plan open overnight."; says: "- A Blender
+  render costs the seconds the worker ran, at a per-second GPU rate, and cold
+  start is billed too [S39652]. So: plan all renders of a page in one pass and
+  run them back to back." (4zm)
+- said: "- The weights and Blender live on a network volume"; says: "- Blender
+  lives on a network volume" (4zm)
 
 ### library/craft/layout-bidi.md
 
@@ -238,7 +255,7 @@ no fault found. Pages not listed are not signed.
   live on the owner's yes; a client gets the zip and guide and puts it live
   themselves (4rz)." (4rz)
 - said: "otherwise price a rebuild"; says: "otherwise rebuild as a new order"
-  (4qt, 4rz)
+  (5ca)
 
 ### library/f4/pwa-and-offline.md
 
@@ -250,8 +267,7 @@ no fault found. Pages not listed are not signed.
 - said: "A theme goes live on agent sign-off or a code gate, after the client
   approves its own steps."; says: "The client publishes their theme from the zip
   and guide (4rz)." (4rz)
-- said: "Price the rebuild of each."; says: "List the rebuild of each." (4qt,
-  4rz)
+- said: "Price the rebuild of each."; says: "List the rebuild of each." (5ca)
 
 ### library/f4/testing-and-ci.md
 
@@ -289,9 +305,9 @@ no fault found. Pages not listed are not signed.
 ### library/m13/physics-on-the-web.md
 
 - said: "pushes 40 spheres is physics; spheres that float"; says: "pushes 40
-  modelled objects is physics; objects that float" (4qt, 4rz)
-- said: "say so in the quote."; says: "say so before payment." (4ro, 4qs)
-- said: "not in a web quote;"; says: "not in a web build;" (4ro, 4qs)
+  modelled objects is physics; objects that float" (5bd)
+- said: "say so in the quote."; says: "say so before payment." (5ca)
+- said: "not in a web quote;"; says: "not in a web build;" (5ca)
 
 ### library/m13/playbook-interactive-feature-to-handoff.md
 
@@ -348,7 +364,7 @@ no fault found. Pages not listed are not signed.
 ### library/tools/index.md
 
 - said: "image search, generation, editing, vectors,"; says: "generation,
-  editing," (5bc, 5bd)
+  editing," (5bd)
 
 ### library/w1/3d-engine-choice.md
 
@@ -364,7 +380,7 @@ no fault found. Pages not listed are not signed.
 - said: "Shiny sauces and steam are shader work, not geometry."; says: "Shine
   comes from the model's materials; steam is a generated plate, never drawn by
   code (5bc)." (5bc)
-- said: "start side (the left)"; says: "end side (the left)" (4qt, 4rz)
+- said: "start side (the left)"; says: "end side (the left)" (5bf)
 - said: "word for word, both languages;"; says: "word for word, in each chosen
   language;" (5bf)
 - said: "(photo menu; say so)."; says: "(photo menu, with film or stills made in
@@ -382,7 +398,7 @@ no fault found. Pages not listed are not signed.
 - said: "images and copy in both languages,"; says: "images and copy in the
   languages the client chose," (5bf)
 - said: "forward transition moves right to left."; says: "forward transition
-  moves left to right." (4qt, 4rz)
+  moves left to right." (5bf)
 
 ### library/w2/playbook-story-scroll.md
 
@@ -456,7 +472,7 @@ no fault found. Pages not listed are not signed.
 
 - said: "and the client signs a written cost line (weight, what waits, what the
   visitor sees while it loads)."; says: "and it can be skipped and holds nothing
-  back: never a screen that makes the visitor wait." (4qt, 4rz)
+  back: never a screen that makes the visitor wait." (4jg, 5ca)
 
 ### playbooks/assess-client-site.md
 
@@ -537,6 +553,47 @@ no fault found. Pages not listed are not signed.
   live."; says: "Hand over the zip and guide; the client puts it live (4rz).
   Tell the ppc-specialist the URL once the client reports it." (4rz)
 
+### playbooks/monitor-and-maintain.md
+
+- said: "**Tell** the operations-manager immediately for revenue paths; the
+  account-manager informs the client."; says: "**Tell** the operations-manager
+  immediately for revenue paths." (4qt, 4rz)
+- said: "A client's own people run this on their site; we hold no access there
+  and watch nothing (4qt, 4rz)."; says: "A client's own people run this on their
+  site; we hold no access there and watch nothing (4qt, 4rz). Every step below
+  is theirs: "you" is their operator. We only answer in the chat." (4qt, 4rz)
+- said: "Roles: the operations-manager leads and decides; you are the operator
+  who tests and acts; the account-manager speaks to the client. [judgment]";
+  says: "Roles, all the client's: the person in charge decides, an operator
+  tests and acts, one voice tells the rest. [judgment]" (4qt, 4rz)
+- said: "Clock from T0, when you are told (example T0 = 12:30):"; says: "Clock
+  from T0, when they are told (example T0 = 12:30):" (4qt, 4rz)
+- said: "open the log; tell the operations-manager and the account-manager at
+  once."; says: "open the log; tell the person in charge at once." (4qt, 4rz)
+- said: "**Spend**: ads keep charging while checkout fails. At AED 14,000 an
+  hour, 90 minutes is AED 21,000. Ask the operations-manager to ask the owner
+  for the ppc-specialist to cap spend until proof; the cap is the owner's
+  decision, never yours. [judgment]"; says: "**Spend**: ads keep charging while
+  checkout fails. At AED 14,000 an hour, 90 minutes is AED 21,000. The person in
+  charge decides whether to pause or cap the ads until proof. [judgment]" (4qt,
+  4rz)
+- said: "**T+5**: operations-manager and account-manager: what is down, since
+  when, what you do next."; says: "**T+5**: the person in charge: what is down,
+  since when, what the operator does next." (4qt, 4rz)
+- said: "**T+15**: client owner, via the account-manager, in plain words:";
+  says: "**T+15**: the business owner, in plain words:" (4qt, 4rz)
+- said: "**On proof**: the same, plus the ppc-specialist: fixed, the proof
+  numbers, ask to lift the spend cap."; says: "**On proof**: the same, plus
+  whoever runs the ads: fixed, the proof numbers, lift the spend cap." (4qt,
+  4rz)
+- said: "**Day end**: the client: cause, timeline, prevention."; says: "**Day
+  end**: the business owner: cause, timeline, prevention." (4qt, 4rz)
+- said: "Rules: one voice to the client;"; says: "Rules: one voice to the
+  business owner;" (4qt, 4rz)
+- said: "1. Place a test order on the live store"; says: "On a client's store
+  their operator runs these steps; we explain them in the chat (4rz). 1. Place a
+  test order on the live store" (4rz)
+
 ### playbooks/no-code-and-cms-builds.md
 
 - said: "**Build mobile first, then Arabic** as a real second locale, not a
@@ -569,19 +626,19 @@ no fault found. Pages not listed are not signed.
 ### playbooks/present-design-decisions.md
 
 - said: "trade-off in cost, time and risk"; says: "trade-off in effort, time and
-  risk" (4qt, 4rz)
+  risk" (5ca)
 
 ### playbooks/redesign-diagnostic.md
 
 - said: "carries a cost and a week count."; says: "carries its effort and a week
-  count." (4qt, 4rz)
+  count." (5ca)
 
 ### playbooks/scope-and-estimate.md
 
 - said: "Access to domain, hosting, tag manager, CRM."; says: "Exports and
   platform connects for tags and CRM (no domain or hosting sign-in, 4rz)." (4rz)
 - said: "fact corrections are free."; says: "fact corrections are never a round
-  (4rl)." (4rl)
+  (4rl)." (4rl, 5ca)
 - said: "A plus Arabic store"; says: "A plus a second chosen language" (5bf)
 
 ### playbooks/site-builders.md
@@ -658,7 +715,7 @@ no fault found. Pages not listed are not signed.
   or a copy the client gives us, never on a client's live site (4rz); the same
   holds for Shopify below." (4rz)
 - said: "a motion designer makes the file;"; says: "the file is supplied by the
-  client or made as film by the film models;" (4qt, 4rz)
+  client or made as film by the film models;" (5bd)
 
 ### uae.md
 
