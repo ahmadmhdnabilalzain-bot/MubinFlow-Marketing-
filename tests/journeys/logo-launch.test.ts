@@ -107,7 +107,7 @@ const walk = (lang: Lang) => async () => {
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
   process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
     os.tmpdir(), "ll-zips-"));
-  const w = await world();
+  const w = await world({ madeLogos: true });
   const rec = pgRecords(w.db, w.h.time.iso);
   // 1. sign-up by e-mail code, then the logo-and-identity service
   const up = await signUp(w, "logo-identity");
