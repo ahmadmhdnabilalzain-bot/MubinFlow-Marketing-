@@ -58,8 +58,8 @@ Pick by the rung the shot needs, not by habit or by price:
 - Rung 3 (reference generation): the product moves or is held and the
   accept rows can judge drift. Does not fit a printed pack.
 - Rung 4 (from words): never for a real product.
-Near alternative to the ladder: a reshoot; named when no rung passes
-and a shoot day exists.
+Near alternative to the ladder: a new photograph or clip from the
+client, named when no rung passes; we shoot nothing.
 
 ## Decision points
 

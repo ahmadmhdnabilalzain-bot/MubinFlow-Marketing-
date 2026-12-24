@@ -37,8 +37,8 @@ only from the host's list. ElevenLabs: see the entries below.
    unset is a decision made by someone else and billed to the
    piece. [judgment]
 2. A field name is copied from the host's list or from this file,
-   never from memory: Muse Video 2.0 has no start or end frame field,
-   Happy Wan has both.
+   never from memory: Muse Video 2.0's image-to-video takes a start
+   picture and no end frame; Happy Wan takes both.
 3. Media inputs are public HTTPS URLs. A client's file becomes a
    public address only through the host, which gives a short-lived
    URL for a stored file. The agent never uploads a client's
@@ -53,7 +53,10 @@ paid use waits for the model's complete guide record (5aw).
 
 Muse Video 2.0:
 - Workflows: text to video, references, edit and extend; native sound.
-- Duration 4 to 30 seconds; 720p only; no start or end frame.
+- Duration 4 to 30 seconds; 720p only; image to video takes a start
+  picture, with no end frame
+  (https://fal.ai/models/meta/muse-video-2/image-to-video/api, read
+  2026-12-24).
 - References: up to 20 pictures, 5 videos and 5 audio files.
 - The cheaper per second. Price decides only between equals: the
   model is chosen per shot from kept results, else one small costed
@@ -64,8 +67,9 @@ Happy Wan:
   references, edit and extend; native sound.
 - Duration 2 to 45 seconds; up to 1080p.
 - References: up to 50 pictures, 10 videos and 10 audio files.
-- Chosen when a shot needs a start or end frame, 1080p, or a clip
-  over 30 seconds.
+- Needed when a shot needs an end frame or a single clip over 30
+  seconds; a 720p shot may be resized to 1080p, so size alone does
+  not choose it.
 
 Costly defaults to set on both: resolution, sound, duration, model id.
 Seed: record it where the host's list gives one; otherwise write
@@ -120,9 +124,8 @@ rest.
   host's list wins and the sheet says so.
 - A field with a costly default is set even when the default looks
   right: the default is the vendor's and can move between reads.
-- A model that cannot reach the master (Muse Video 2.0 stops at 720p) is
-  chosen only when the brief allows a smaller file; do not upscale to
-  rescue the choice (transformations.md).
+- Muse Video 2.0 stops at 720p: its shot may be enlarged to 1080p by a
+  plain resize, never by a generation upscaler.
 - Two pages disagreeing (effect length 0.1 or 0.5 seconds): use the
   stricter and say so on the sheet.
 - Never set a field because it exists: `style_strength` does nothing

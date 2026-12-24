@@ -288,7 +288,7 @@
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"013e407571",
+   "hash":"69d3000950",
    "tags":[
    "check","line","date","done","proposal","costing","price","client"
   ],"sections":[
@@ -408,17 +408,16 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"ec60c3bbf3",
+   "hash":"cb46ff4f1a",
    "tags":[
-   "brand","clients","line","catalogue","content","four","margin",
-   "social"
+   "brand","clients","line","content","four","margin","social","wins"
   ],"sections":[
    [1,1,"Worked case: positioning and service catalogue"],
-   [10,2,"Inputs (twelve months, 14 clients served)"],
-   [30,2,"Reading"],
-   [41,2,"Position chosen"],
-   [49,2,"Catalogue"],
-   [62,2,"What the record says"]
+   [11,2,"Inputs (twelve months, 14 clients served)"],
+   [31,2,"Reading"],
+   [42,2,"Position chosen"],
+   [50,2,"Catalogue"],
+   [63,2,"What the record says"]
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
@@ -474,7 +473,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"0787ee6917",
+   "hash":"d96fdbd3bf",
    "tags":[
    "margin","cost","agency","revenue","targets","price","profit",
    "delivery"
@@ -495,7 +494,7 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"9d8fc84250",
+   "hash":"4d3ce9fbe6",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
@@ -598,7 +597,7 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"91a255b5b7",
+   "hash":"af0270a9cc",
    "tags":[
    "s5804","work","court","clause","days","interest","orders","payment"
   ],"sections":[
@@ -623,7 +622,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"57c4e2458b",
+   "hash":"20ce8581d8",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -649,7 +648,7 @@
   ]},
   {"file":
    "decision-rights.md",
-   "hash":"9fb0b03600",
+   "hash":"3bb5cfdae0",
    "tags":[
    "limits","client","decision","decide","delegate","spend","account",
    "judgment"
@@ -757,9 +756,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"aabea8df50",
+   "hash":"766e92a55c",
    "tags":[
-   "client","cash","months","date","days","forecasting","weight","agency"
+   "cash","client","months","days","date","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -767,11 +766,11 @@
    [45,3,"A lost source, sized in gross profit"],
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
-   [89,2,"Read the invoice dates before the cash plan"],
-   [128,2,"Fee receivable at net 90"],
-   [140,2,"Pass-through and float"],
-   [146,2,"Worked mini-example"],
-   [154,2,"Failure modes"]
+   [86,2,"Read the invoice dates before the cash plan"],
+   [130,2,"Fee receivable at net 90"],
+   [141,2,"Pass-through and float"],
+   [147,2,"Worked mini-example"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -830,7 +829,7 @@
   ]},
   {"file":
    "pricing-under-pressure.md",
-   "hash":"593fac8574",
+   "hash":"7864b502c1",
    "tags":[
    "price","tiers","cost","client","hold","sheet","worked","line"
   ],"sections":[
@@ -918,7 +917,7 @@
   ]},
   {"file":
    "sector-choice-and-advice.md",
-   "hash":"2634c2e564",
+   "hash":"9f9ed81353",
    "tags":[
    "compliance","client","sectors","luxury","checks","enters","pack",
    "price"
@@ -1121,9 +1120,9 @@
   ]},
   {"file":
    "culture.md",
-   "hash":"2bf97ad7fa",
+   "hash":"63c72b7bfb",
    "tags":[
-   "client","rules","team","works","behaviours","culture","written",
+   "client","rules","works","team","behaviours","culture","agent",
    "blameless"
   ],"sections":[
    [1,1,"Culture, rhythm and internal communication"],
@@ -1134,8 +1133,8 @@
    [55,2,"Internal communication"],
    [65,2,"Recognition"],
    [72,2,"Remote and multi-office work"],
-   [81,2,"Traps"],
-   [89,2,"Choosing"]
+   [82,2,"Traps"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1148,7 +1147,7 @@
   ]},
   {"file":
    "l5-example-scenarios.md",
-   "hash":"582e016e4f",
+   "hash":"5c8613b0f4",
    "tags":[
    "month","cost","model","clients","fixed","floor","never","percent"
   ],"sections":[
@@ -1279,7 +1278,7 @@
   ]},
   {"file":
    "m4-example-licence.md",
-   "hash":"551241aba1",
+   "hash":"08617acc2c",
    "tags":[
    "true","kind","name","service","clients","docuseal","plan","plane"
   ],"sections":[
@@ -1288,9 +1287,9 @@
   ]},
   {"file":
    "stack-choice.md",
-   "hash":"6ab32dae35",
+   "hash":"fb0c8d7911",
    "tags":[
-   "need","tools","owner","agency","backup","client","project","read"
+   "need","tools","owner","read","agency","backup","client","project"
   ],"sections":[
    [1,1,"Choosing the open-source stack by agency need"],
    [9,2,"Playbook"],
@@ -1302,7 +1301,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"0b01a0f0e0",
+   "hash":"a57884de05",
    "tags":[
    "price","sheet","package","costing","done","pricing","check","fixed"
   ],"sections":[
@@ -1522,7 +1521,7 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"7f43b693a5",
+   "hash":"fdd5f43d72",
    "tags":[
    "price","sheet","costing","client","package","owner's","periods",
    "pricing"
@@ -1577,7 +1576,7 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"152ea00399",
+   "hash":"a894dd091d",
    "tags":[
    "written","agent","room","price","client's","award","decision",
    "pitches"
@@ -1662,7 +1661,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"5f5983f7d4",
+   "hash":"a8ba8f5867",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
    "costed"

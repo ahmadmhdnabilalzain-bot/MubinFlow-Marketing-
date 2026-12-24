@@ -245,7 +245,8 @@ describe("a sheet picks the function by its references", () => {
     expect(m.g.message).toContain("no last frame");
     const big = await send("muse_video_2_0", [], { asked: { width: 1080,
       height: 1920, lengthSeconds: 5, format: "mp4" } });
-    expect(big.g.message).toContain("720p at most");
+    // a 1080p ask is made at 720p and resized at the export
+    expect(big.body.resolution).toBe("720p");
     const mix = await send("happy_wan", [{ role: "first-frame" }, {}]);
     expect(mix.g.message).toContain("cannot be mixed");
     expect(mix.s.seen).toHaveLength(0);

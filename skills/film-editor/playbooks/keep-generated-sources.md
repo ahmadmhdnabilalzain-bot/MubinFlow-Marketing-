@@ -75,7 +75,7 @@ GB) and the archive must still fit.
    handles; and a mixed plan, one copy whole and the rest trimmed. Text
    records cost almost nothing: a spare after the trimmed set can fund
    one whole copy of the accepted clips. Done when each plan has a size.
-4. Run `scripts/archive-fit.mjs <plan.json>`; pick the safest plan that
+4. Read `scripts/archive-fit.mjs <plan.json>`; pick the safest plan that
    fits and state the loss each plan accepts (a re-time from a trimmed
    clip needs frames the handles do not hold). Done when one plan is
    named with its loss.

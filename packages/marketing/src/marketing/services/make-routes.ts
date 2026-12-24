@@ -35,8 +35,8 @@ export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
       + "takes (the rule of w-gen-models)" },
   { kind: "film-from-words", need: "any", provider: "fal",
     model: "muse_video_2_0", makes: "video", dated: N,
-    reason: `${FILM}; Muse is the cheaper per second for a clip of `
-      + "words" },
+    reason: `${FILM}; Muse is the default for a clip of words, and `
+      + "a kept result or test take may name the other (5at)" },
   { kind: "film-from-still", need: "character-across-shots",
     provider: "fal", model: "muse_video_2_0", makes: "video",
     dated: N, reason: `${FILM}; takes up to 20 reference pictures` },

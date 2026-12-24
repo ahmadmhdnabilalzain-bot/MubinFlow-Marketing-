@@ -38,9 +38,10 @@ not handed on, whatever its merit.
    text and controls under 3 to 1, or text over a picture that fails
    at either crop. `nether.md` shows tiny grey text on frosted glass
    and what it costs. Numbers: [accessibility](accessibility-aa.md).
-4. **A page that breaks on a phone**: sideways scroll, clipped or
-   overlapping text, or an action off screen at any of the eight
-   widths ([eight widths](../playbooks/eight-widths.md)).
+4. **A page that breaks on a phone**: sideways scroll, clipped or overlapping
+   text, or an action off screen at any [width of the
+   list](../playbooks/eight-widths.md): 320, 390, 768, 1024, 1440, 1920 px and a
+   phone held sideways.
 5. **A first paint with nothing to read.** If the scene, film or
    fonts fail or are slow, the headline and the action are already
    there. Blank first paints were captured on `wix-studio-agency.md`

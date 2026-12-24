@@ -331,7 +331,7 @@
   ]},
   {"file":
    "calendar-shift-nujum-tutoring.md",
-   "hash":"9eb2f5da38",
+   "hash":"824825f4bf",
    "tags":[
    "february","march","days","month","year","cent","last","playbooks"
   ],"sections":[
@@ -433,9 +433,9 @@
   ]},
   {"file":
    "forecast-gates-tamr-meal-box.md",
-   "hash":"e1d9566e68",
+   "hash":"3f129e4647",
    "tags":[
-   "month","budget","cost","customer","trial","base","cent","cohort"
+   "month","budget","cost","customer","trial","read","base","cent"
   ],"sections":[
    [1,1,"Example: ceiling, three cases, gates, Tamr Meal Box"],
    [7,2,"Ceiling from life value (6c)"],
@@ -463,7 +463,7 @@
   ]},
   {"file":
    "odds-and-reach-badiya-tours.md",
-   "hash":"c59541235e",
+   "hash":"683fc18d4f",
    "tags":[
    "reach","costed","odds","test","cell","date","families","half"
   ],"sections":[
@@ -518,7 +518,7 @@
   ]},
   {"file":
    "replan-lamsa-pilates.md",
-   "hash":"21ea1ae98d",
+   "hash":"cebae8a0ae",
    "tags":[
    "days","arabic","pages","referral","step","pack","programme","booking"
   ],"sections":[
@@ -589,7 +589,7 @@
   ]},
   {"file":
    "test-sums-safar-luggage.md",
-   "hash":"9e0cc6e47a",
+   "hash":"cccff01740",
    "tags":[
    "weeks","followers","points","hard-shell","margin","answered","area",
    "cent"
@@ -822,9 +822,9 @@
   ]},
   {"file":
    "decide-under-uncertainty.md",
-   "hash":"481fe5f32a",
+   "hash":"9b5390a2a7",
    "tags":[
-   "value","item","cent","first","test","chance","forecast","week"
+   "value","item","cent","first","test","chance","forecast","read"
   ],"sections":[
    [1,1,"Decide under uncertainty: expected value, break-even ch…"],
    [15,2,"When you need X, read from the line of Y"],
@@ -1598,9 +1598,9 @@
   ]},
   {"file":
    "brand-tracking.md",
-   "hash":"17f534bfdc",
+   "hash":"d2be17074f",
    "tags":[
-   "brand","client","wave","margin","points","read","category","change"
+   "brand","client","wave","margin","read","points","category","change"
   ],"sections":[
    [1,1,"Brand tracking and mental availability"],
    [10,2,"What to track"],
@@ -1728,9 +1728,9 @@
   ]},
   {"file":
    "new-offer-stage-gate.md",
-   "hash":"013c18e1a1",
+   "hash":"726cf62bb7",
    "tags":[
-   "gates","pilot","launch","s19604","concept","line","read","client"
+   "gates","pilot","launch","read","s19604","concept","line","client"
   ],"sections":[
    [1,1,"New product or service: stages, gates, pilot and launch…"],
    [13,2,"Stages and gates"],
@@ -1753,7 +1753,7 @@
   ]},
   {"file":
    "price-research-sahm-tutoring.md",
-   "hash":"b0f686ae57",
+   "hash":"2e11019c29",
    "tags":[
    "price","pack","invented","margin","meter","case","centre","families"
   ],"sections":[
@@ -1776,7 +1776,7 @@
   ]},
   {"file":
    "questionnaire-design.md",
-   "hash":"1b00c798d8",
+   "hash":"bbf80786c7",
    "tags":[
    "arabic","question","words","forms","survey","answers","done","people"
   ],"sections":[
@@ -1802,7 +1802,7 @@
   ]},
   {"file":
    "sampling.md",
-   "hash":"128b3296fe",
+   "hash":"fc5fe86b14",
    "tags":[
    "sample","margin","plus","minus","reads","list","fits","group"
   ],"sections":[
@@ -2045,9 +2045,9 @@
   ]},
   {"file":
    "choosing-channel-mix.md",
-   "hash":"6bf3a92e35",
+   "hash":"86f8d98ab2",
    "tags":[
-   "floor","misfit","channel","lists","reach","searching","budget","fits"
+   "floor","channel","misfit","lists","reach","searching","budget","fits"
   ],"sections":[
    [1,1,"Choosing the channel mix: fit, misfit and the why-not"],
    [9,2,"Rule"],
@@ -2171,7 +2171,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "annual-plan-360.md",
-   "hash":"ba21b54ae2",
+   "hash":"adc9824d7f",
    "tags":[
    "dates","months","year","launch","moment","days","owned","calendar"
   ],"sections":[
@@ -2186,7 +2186,7 @@
   ]},
   {"file":
    "audience-segmentation.md",
-   "hash":"03ae8d0894",
+   "hash":"339eb685f9",
    "tags":[
    "segment","customer","done","data","interview","value","audience",
    "channel"
@@ -2204,7 +2204,7 @@
   ]},
   {"file":
    "budget-forecast.md",
-   "hash":"1d86d7b866",
+   "hash":"ed90b77ec4",
    "tags":[
    "cost","customers","targets","month","rates","done","budget","inputs"
   ],"sections":[
@@ -2320,7 +2320,7 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"3273992eb8",
+   "hash":"2b07170a23",
    "tags":[
    "results","test","case","report","shows","award","business","caused"
   ],"sections":[
@@ -2480,9 +2480,9 @@
   ]},
   {"file":
    "review-refresh.md",
-   "hash":"a1ac014961",
+   "hash":"ff180f2190",
    "tags":[
-   "days","done","client","reads","stop","targets","test","behind"
+   "days","done","reads","client","stop","targets","test","behind"
   ],"sections":[
    [1,1,"Playbook: review and refresh"],
    [5,2,"Trigger"],
@@ -2495,7 +2495,7 @@
   ]},
   {"file":
    "roadmap-90d.md",
-   "hash":"2d253ab221",
+   "hash":"a94c46bc02",
    "tags":[
    "month","client","tracking","approval","claim","done","dates","days"
   ],"sections":[
@@ -2514,9 +2514,9 @@
   ]},
   {"file":
    "situation-analysis.md",
-   "hash":"5a6d810117",
+   "hash":"a6c16c4c43",
    "tags":[
-   "done","reach","client","cost","share","budget","market","client's"
+   "done","reach","client","cost","share","budget","market","reading"
   ],"sections":[
    [1,1,"Playbook: situation analysis"],
    [8,2,"Trigger"],
@@ -2532,7 +2532,7 @@
   ]},
   {"file":
    "strategy-document.md",
-   "hash":"357b512736",
+   "hash":"4763801f38",
    "tags":[
    "done","month","page","claims","list","date","days","client"
   ],"sections":[

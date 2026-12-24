@@ -32,7 +32,8 @@ test('the English is the signed concept, word for word', () => {
   assert.equal(en.lead, concept().message);
   assert.deepEqual(en.actions, [
     'Book a MubinFlow - Insurance Brokers demo',
-    'Start MubinFlow - Marketing']);
+    'Start MubinFlow - Marketing',
+    'Book a walkthrough: MubinFlow - Projects']);
   assert.deepEqual(en.menu, ['Home', 'Products', 'Marketing', 'About',
     'Contact']);
   assert.equal(en.liveMark, 'Live');

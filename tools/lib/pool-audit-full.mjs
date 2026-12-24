@@ -16,7 +16,7 @@ import { REPO, loadPool, flatten, mapFaults, staleScoped }
 import { loadMap, plan, staleLeftOut, walkKnowledge, sha16, ruleFor }
   from "./pool-map.mjs";
 import { copyFaults } from "./pool-copies.mjs";
-import { digestOf } from "./ledger-digest.mjs";
+import { digestOf, ruleInputs } from "./ledger-digest.mjs";
 import { scopeItems } from "./pool-audit-scope.mjs";
 import { contradictions } from "./pool-audit-contra.mjs";
 import { pathItems } from "./pool-audit-paths.mjs";
@@ -27,6 +27,7 @@ import { isActive, loadScope } from "./ledger-scope.mjs";
 import { roundItems } from "./pool-audit-rounds.mjs";
 import { fidelityFaults } from "./card-fidelity.mjs";
 import { supersededFaults } from "./ledger-supersedes.mjs";
+import { listFaults } from "./rules-list-faults.mjs";
 
 export const OUT_DIR = "lab/private/pool-audit";
 const LEDGERS = ["LEDGER.md", "docs/ledger/rules-in-force.md"];
@@ -123,7 +124,7 @@ function staleness(ctx) {
   }
   const l = path.join(root, LEDGERS[0]), d = path.join(root, LEDGERS[1]);
   if (fs.existsSync(l) && fs.existsSync(d) && digestOf(fs.readFileSync(
-    l, "utf8")) !== fs.readFileSync(d, "utf8")) out.push(
+    l, "utf8"), ruleInputs(root)) !== fs.readFileSync(d, "utf8")) out.push(
     `${LEDGERS[1]}: differs from what ${LEDGERS[0]} generates`);
   return out;
 }
@@ -139,7 +140,8 @@ const CHECKS = [
   [10, "revision rounds", roundItems],
   [11, "card fidelity", null, (ctx) => fidelityFaults(ctx.root)],
   [12, "superseded rules", null,
-    (ctx) => supersededFaults(ctx.root, ctx.all)]];
+    (ctx) => [...supersededFaults(ctx.root, ctx.all),
+      ...listFaults(ctx.root)]]];
 
 /** The ctx of one service: only what that service's pool carries. */
 const narrow = (ctx, s) => ({ ...ctx, services: [s], entries: ctx.entries

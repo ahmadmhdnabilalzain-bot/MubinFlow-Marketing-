@@ -164,3 +164,13 @@
   the client; nobody of ours calls
 - `skills/measurement/reporting-cadence.md` line 82: seated the client owner in
   a quarterly review meeting
+
+## gates-reach single-line mends
+
+- skills/marketing-strategist/library/g9/new-offer-stage-gate.md
+- skills/marketing-strategist/playbooks/annual-plan-360.md
+- skills/marketing-strategist/playbooks/budget-forecast.md
+- skills/marketing-strategist/playbooks/effectiveness-case.md
+- skills/marketing-strategist/playbooks/review-refresh.md
+- skills/marketing-strategist/playbooks/roadmap-90d.md
+- skills/marketing-strategist/playbooks/situation-analysis.md

@@ -78,19 +78,10 @@ Mirroring a whole frame is not the same as mirroring a layout.
   A flipped photograph with a real product in it is a fault to catch
   (see [fault catalogue](fault-catalogue.md), product drift).
 
-## Route B, when a model has passed
+## There is no second route
 
-- Ask for one short phrase only, in quotation marks, spelled as the
-  sheet gives it, in the register and digit family stated.
-- State the place and the size of the text area and that nothing else in
-  the frame is writing [judgment].
-- Ask for the picture and the words as a pair, then check the words alone
-  on a plain background; a pass on a plain background does not carry to a
-  busy one (the test names the setting).
-- Edit mode: to change one word, say what to keep and name the one word;
-  re-read the whole frame, because edits move other marks [judgment].
-- If a letter is wrong, the repair is the composite. A second attempt is
-  counted against the attempt budget (see `media-generation`).
+No model has a test that lets it draw Arabic (`LEDGER.md` 4qg). A letter
+that is wrong is mended in the renderer, never by asking again.
 
 ## Film with Arabic
 
@@ -133,5 +124,5 @@ Pick the route before any prompt, by the brief:
 
 ## Decision rule
 
-A pass on one line is not a pass on another. Re-test on the exact
-line, same model, same day.
+Any Arabic in the piece is live type in a clean area. No model test
+changes that.

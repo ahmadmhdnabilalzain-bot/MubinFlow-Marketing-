@@ -178,7 +178,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     const caption = `${words.join("\n\n")}${tags}`;
     const fingerprint = fault && media.length < p.files.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
-    out.push({ id: p.id, platform: p.platform as ContentPiece["platform"],
+    const page = `/client/month/${rec.contentOrder}`;
+    out.push({ page, id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
       ...(p.publishAt ? { publishAt: p.publishAt } : {}),
       aiLabelSet: sendsAiLabel(p.platform), media,
@@ -197,7 +198,7 @@ export async function schedulePorts(d: ScheduleDoors): Promise<SchedulePorts> {
   const key = await d.secrets.get(d.settings.zernio.keySecret);
   if (!key) throw new Error(`the secret ${d.settings.zernio.keySecret} `
     + "is not stored: the scheduling order does not start");
-  const zernio = createZernio({ apiKey: key, http: guarded(d.http
+  const zernio = createZernio({ apiKey: key, now: d.now, http: guarded(d.http
     ?? fetchHttp, d.settings.zernio.live) });
   const need = async (c: string, o: string) => {
     const r = await recOf(d, c, o);

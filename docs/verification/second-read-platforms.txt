@@ -1,0 +1,431 @@
+Second read, lane platforms: ads, platforms, uae, found, words.
+Website headline lines belong to the website lane.
+
+Method: each answer checked against org/settled/README.md, then searched
+across skills, evals, org and docs/standards (not org/settled, not pool
+files). Hit counts are on the tree after mending. Broad searches showed a
+capped first screen; the rest was read for ads and found, and filtered
+to lines that could contradict the answer for platforms, uae and words
+(marked "capped").
+
+
+== ads (22 questions)
+  meta-budget-floor
+    ten, five, times, the, your, target [90 hits]
+    mended: evals/performance-lead/questions-bar.md
+  test-share
+    test, ing, per, cent, for, creative [37 hits]
+  snapchat-minimum
+    snap, chat, minimum, min, least, USD [0 hits]
+  tiktok-budget-step
+    raise, increase, scal, per, cent [2 hits]
+  bid-target-step
+    bid, target, cost, cap, tCPA, tROAS [65 hits]
+  outside-benchmarks
+    benchmark, target, quote, promise [34 hits]
+  own-data-timing
+    baseline, own, data, weeks, days, sector [33 hits]
+  creative-fatigue
+    fatigu, frequency, above, over, CTR, click [13 hits]
+  zero-result-stop
+    stop, loss, result, conversion, lead, times [1 hits]
+  spend-alert
+    per, cent, times, the, daily, overspend [142 hits]
+  daily-budget-setting
+    per, cent, times, the, daily, overspend [142 hits]
+  meta-attribution
+    attribution, window, setting, day, click, view [157 hits]
+  linkedin-minimum
+    linkedin, minimum, least, USD, AED [2 hits]
+  tiktok-learning
+    tiktok, results, conversions [14 hits]
+  snapchat-learning
+    snap, results, conversions, events [0 hits]
+  pmax-entry
+    performance, max, pmax, conversions, brand, with [15 hits]
+  ads-per-ad-set
+    one, two, three, concept, creative, per [3 hits]
+  test-duration
+    test, least, minimum, run, ning, for [1 hits]
+  retargeting-windows
+    retarget, remarket, days, day [62 hits]
+  spend-owner
+    spend, media, budget, includ, part, the [22 hits]
+  ads-price
+    month, monthly, AED, ads, manag [34 hits]
+    mended: account-manager recommendation trio, performance-lead g1 and
+    questions-bar, creative-testing, channel-mix, ppc questions, attribution-
+    windows-consent (also ads.json)
+  one-or-two-budgets
+    spend, media, budget, includ, part, the [22 hits]
+    mended: ads.json
+
+== platforms (34 questions)
+  ig-hashtags
+    ten, thirty, fifteen, relevant, niche, branded [18 hits]
+  tiktok-hashtags
+    ten, thirty, fifteen, relevant, niche, branded [18 hits]
+  ig-reel-length
+    reels, sec, seconds, min, max, reel [48 hits, capped]
+  ig-publish-cap
+    posts, day, per [44 hits, capped]
+  carousel-count
+    carousel, slides, cards, images, photos [50 hits, capped]
+  ig-story-caption
+    stor, ies, caption, cannot, text, not [78 hits, capped]
+  ig-feed-size
+     [343 hits, capped]
+  film-size
+     [1834 hits, capped]
+    mended: product-interface, model-parameters, vendor-package-form, format-
+    and-look, dcp-delivery, costing and gemini evals, generation and
+    compositor rubrics, film-producer p4
+  fb-video
+    facebook, reel, video, sec, seconds, min [194 hits, capped]
+  fb-fps-audio
+    facebook, reel, video, sec, seconds, min [194 hits, capped]
+  tiktok-video
+    tiktok, min, fps [12 hits]
+  tiktok-rate
+    TikTok requests or posts a minute or a day
+  tiktok-photo
+    TikTok photo mode count
+  x-video
+    min, utes, seconds [1 hits]
+  li-video
+    linkedin, video, min, seconds [7 hits]
+  li-text
+    LinkedIn char limit
+  shorts-length
+    shorts, seconds, one, minute, minutes [17 hits]
+  yt-long
+    YouTube hours or GB, unverified 15 min
+  yt-thumb
+    thumbnail [5 hits]
+  pin-video
+    pin, terest, video, sec, min [89 hits, capped]
+  pin-text
+    Pinterest title and description length
+  pin-schedule
+    Pinterest scheduling window
+  threads
+    threads, char, posts, API, day [7 hits]
+  snap-video
+    Spotlight, My Story durations
+  snap-caption
+    snap, char [1 hits]
+  gbp-video
+    business, profile, GBP, google, video [14 hits]
+  weekly-cadence
+    posts, per, week [15 hits]
+  best-time
+    best, time, day, post, tuesday, wednesday [0 hits]
+  safe-zones
+    top, bottom [32 hits, capped]; pin, safe, zone, area, top, bottom [7 hits]
+  links
+    link, sticker, clickable, the, caption, links [27 hits, capped]
+  caption-length
+    caption, char, UTF [15 hits]
+  meta-reels-ad
+    reels, ads, min, primary, text [2 hits]
+  tiktok-ad-video
+    spark, non-spark, tiktok, min, seconds [7 hits]
+  pin-title-fold
+    pin, terest, title [2 hits]
+
+== found (12 questions)
+  whatsapp-rate
+    marketing, utility, service, message, conversation, AED [113 hits]
+  consent-mode
+    advanced, basic, consent, mode, cookieless, pings [196 hits]
+  cookie-consent-uae
+    analytics, recording, pixel, tag, without, consent [14 hits]
+  email-service
+    agency, agent, can, will, write, send [2 hits]
+  email-work
+    agency, agent, can, will, write, send [2 hits]
+    mended: found.json; community-manager five evals, operations rubric,
+    service-costs-2, crm skill matrix
+  whatsapp-replies
+    agency, agent, community, manager, answer, reply [18 hits]
+  dns-edits
+    agency, agent, add, edit, change, set [4 hits]
+  promo-send-hours
+     [83 hits]
+  email-quiet-hours-ramadan
+    ramadan [6 hits]
+  hreflang-codes
+    hreflang, en-AE, ar-AE, en-GB, ar-SA [2 hits]
+  gbp-post-length
+    business, profile, GBP, post, char [0 hits]
+  order-mail-sender
+    resend, api, send, mail, plan [7 hits]
+
+== words (36 questions)
+  headline-first-screen
+    headline, fewer, words, most, less, image [35 hits]
+  headline-fail-line
+    headline, fewer, words, most, less, image [35 hits]
+  ad-image-headline
+    headline, fewer, words, most, less, image [35 hits]
+  printed-words-by-piece
+    words, screen, per, card, shot, frame [2 hits]
+  hook-window
+    hook, sec [40 hits, capped]
+  speech-pace-english
+    spoken, words, per, second, minute [58 hits, capped]
+  speech-pace-arabic
+    spoken, words, per, second, minute [58 hits, capped]
+    mended: speech-to-camera, batch-variants, d12-questions-3, generation
+    rubric
+  subtitle-line-length
+    char, acter, per, subtitle, line, caption [57 hits, capped]
+  subtitle-on-screen-time
+    subtitle, sec, characters, per, second [37 hits, capped]
+  cta-vague-labels
+    Learn, more, Click, here, Read, Submit [165 hits, capped]
+  superlatives
+    number, one, leading, best, proof, claims [32 hits, capped]
+  compliance-claims
+    compliant, certified
+  ai-word
+    say, write, call, the, word, AI-powered [20 hits]
+  dashes
+    dash, words, most, one, per [4 hits]
+  exclamation-marks
+    exclamation, one, two, zero, none [8 hits]
+  arabic-register
+    default, unless, khaleeji, gulf, arabic, dialect [4 hits]
+  arabic-other-dialects
+    default, unless, khaleeji, gulf, arabic, dialect [4 hits]
+  arabic-when-social
+    arabic, only, when, asks, tick, exist [7 hits]
+    mended: all 5bf language lines: ppc-specialist, copywriter, social-media-
+    manager, uae-market, others
+  arabic-in-ads
+    arabic, only, when, asks, tick, exist [7 hits]
+  naming-rivals
+    name, naming, the, rival, competitor [27 hits, capped]
+  arabic-gender-default
+    masculine singular default
+  third-language
+    hindi, urdu, russian, french, tagalog, malayalam [28 hits, capped]
+  page-title-length
+    title, meta, description, char [26 hits, capped]
+  static-headline-words
+    headline, fewer, words, most, less, image [35 hits]
+    mended: words.json
+  arabic-needs-a-person
+    native, human, arabic, speaker, reader, reviewer [103 hits, capped]
+  arabic-width-growth
+    arabic, per, cent, longer, more [7 hits]
+    mended: web-qa, brochure-deck-packaging
+  dialect-marker-shu
+    the word shu (Arabic)
+  unread-source-lines
+    unread, not read, would not load
+  arabic-gate-fail
+    fails the gate twice or again
+  white-friday-name
+    white, black, friday [78 hits, capped]
+  media-standards-count
+    content, standards [4 hits]
+  arabic-paid-second-read
+    second or paid gate run
+  instagram-hashtag-limit
+    ten, thirty, fifteen, relevant, niche, branded [18 hits]
+  arabic-check-name
+    panel passes, approves, is the Arabic check
+  copy-playbook-count
+    copywriter, playbooks [0 hits]
+  banned-stock-words
+    not searched by wording
+
+== uae (23 questions)
+  q1
+     [83 hits, capped]
+  q2
+    ramadan [6 hits]
+  q3
+    friday, jumuah, jumu, prayer [32 hits]
+  q4
+    consent, keep, retain, kept, retention, stored [2 hits]
+  q5
+    opt, out, unsubscribe, stop, request, working [22 hits]
+  q6
+    UAE, flag, emblem, may, can, allowed [335 hits, capped]
+  q7
+    national, day, december [97 hits, capped]
+  q8
+    holiday, eid, moved, shift, observed, lieu [37 hits, capped]
+  q9
+    advertiser, permit, influencer, licen, creator, AED [7 hits]
+  q10
+    advertiser, permit, influencer, licen, creator, AED [7 hits]
+  q11
+    dialect markers, three readers, gulf-reader
+  q12
+    saudi, KSA, riyadh, qatar, kuwait, oman [33 hits]
+  q13
+    abu, dhabi, film, commission, office, ADFC [9 hits]
+  q14
+    VAT, charge, registered, invoice, quote, add [297 hits, capped]
+  q15
+    licen, activit, hold, block, confirm, check [2 hits]
+  q16
+    UAE, label, disclos, law, requires, mandates [2 hits]
+  q17
+    under, below, aged, minimum, age, least [18 hits]
+  q18
+    decree, law, resolution, child, digital, safety [24 hits]
+  q19
+    children, minors, under, target, behavio, profil [10 hits]
+  q20
+    kandura, ghutra, abaya, shayla, national, dress [135 hits, capped]
+    mended: uae.json; dress and voice lines in generation-specialist, social-
+    design, film-producer concepts, quality-reviewer, social-media-manager
+    film playbook, uae-market d23
+  q21
+    kandura, ghutra, abaya, shayla, national, dress [135 hits, capped]
+  q22
+    emirati, arabic, dialect, voice, advert, presenter [19 hits]
+  q23
+    AED [74 hits, capped]
+
+== Files drawn and read whole
+words: ramadan-copy, paid-social-creative, ppc-specialist uae.md,
+  snapchat-campaign-build, ecommerce seasonal-playbooks. Clean.
+uae: quality-reviewer uae.md (lines added), social-design (clean),
+  generated-film-for-reels (line mended), copywriter uae.md (clean),
+  craft-continuity (clean). Extended to the other nine mended uae files;
+  uae-market d23 had lines mended.
+found: community-manager scenarios, questions and rubric-stretch,
+  operations-manager rubric, crm-email skill matrix. Clean.
+ads: choosing-channel-mix, attribution-windows-consent, g1-questions,
+  l2-questions-2, questions-t3-a. Clean.
+platforms: format-and-look (line mended), model-parameters, compositor
+  questions-bar and rubric-stretch, costing rubric. Extended to costing
+  questions, gemini d27-2, generation rubric-bt and rubric-media-repos,
+  vendor-package-form. Clean.
+
+== Not reached
+- banned-stock-words: not searched by wording (the answer takes all
+  lists).
+- unread-source-lines: a short search only; hits not read in context.
+- found.json agreeAsSearched (28 subjects): not searched again.
+- Hits past the screen cap for platforms, uae and words: filtered for
+  contrary wording, not each read in its paragraph.
+- Hit paragraphs were opened where the line could differ, not for every
+  hit.
+- sources.md files and org/settled/RULINGS.md (generated) not edited.
+
+== Checks
+validate-pack on each touched pack: PASS, except skills/social-design,
+  which fails the same way without these edits (not in org/packs.json).
+check-lines: ok.
+Full tool suite, locked dependencies, generated files rebuilt:
+  with these edits 8544 pass, 101 fail. The failing files were re-run on
+  the untouched base: every failure but one is there too. The one,
+  "the real map, index and copies are current and sound", passes after
+  `node tools/build-pool.mjs`.
+No generated pool or text files committed; the lead regenerates
+(`npm run gen`, `node tools/build-pool.mjs`, RULINGS.md).
+
+== Files mended
+docs/standards/card-bans.md
+docs/standards/skill-matrix-crm-email-specialist.md
+evals/community-manager/questions.md
+evals/community-manager/rubric-stretch.md
+evals/community-manager/rubric.md
+evals/community-manager/scenarios-stretch.md
+evals/community-manager/scenarios.md
+evals/compositor/questions-bar.md
+evals/compositor/rubric-stretch.md
+evals/costing-analyst/questions.md
+evals/costing-analyst/rubric.md
+evals/film-producer/questions-p4.md
+evals/film-producer/rubric-p4.md
+evals/gemini/d27-questions-2.md
+evals/generation-specialist/d12-questions-3.md
+evals/generation-specialist/rubric-bt.md
+evals/generation-specialist/rubric-choose.md
+evals/generation-specialist/rubric-media-repos.md
+evals/generation-specialist/rubric.md
+evals/operations-manager/rubric.md
+evals/performance-lead/g1-questions.md
+evals/performance-lead/l1-questions.md
+evals/performance-lead/questions-bar.md
+evals/ppc-specialist/l2-questions-2.md
+evals/ppc-specialist/questions-t3-a.md
+evals/quality-reviewer/rubric.md
+evals/social-media-manager/d31-questions.md
+evals/uae-market/d23-questions.md
+org/settled/ads.json
+org/settled/found.json
+org/settled/uae.json
+org/settled/words.json
+skills/account-manager/examples/agency-recommendation-rimal.md
+skills/account-manager/playbooks/recommend-after-assessment.md
+skills/account-manager/templates/agency-recommendation.md
+skills/compliance/consumer-protection.md
+skills/compositor/frameworks/vendor-package-form.md
+skills/copywriter/frameworks/sector-hospitality.md
+skills/copywriter/frameworks/site-text-we-write.md
+skills/copywriter/library/l8/brochure-deck-packaging.md
+skills/copywriter/playbooks/seasonal-copy.md
+skills/copywriter/playbooks/social-captions.md
+skills/copywriter/playbooks/video-and-reel-scripts.md
+skills/copywriter/playbooks/website-order-copy-run.md
+skills/copywriter/uae.md
+skills/costing-analyst/frameworks/service-costs-2.md
+skills/creative-director/frameworks/campaign-systems.md
+skills/creative-director/frameworks/ramadan-copy.md
+skills/creative-director/playbooks/creative-testing.md
+skills/ecommerce/seasonal-playbooks.md
+skills/elevenlabs/arabic-and-gulf.md
+skills/film-producer/frameworks/format-and-look.md
+skills/film-producer/frameworks/short-film-concepts.md
+skills/film-producer/library/m10/dcp-delivery.md
+skills/generation-specialist/examples/rimal-film-three-shots.md
+skills/generation-specialist/frameworks/craft-continuity.md
+skills/generation-specialist/frameworks/emirates-dress-settings.md
+skills/generation-specialist/frameworks/recipes-cars-fashion.md
+skills/generation-specialist/playbooks/batch-variants-and-localisation.md
+skills/generation-specialist/playbooks/speech-to-camera.md
+skills/graphic-designer/frameworks/product-interface.md
+skills/graphic-designer/playbooks/small-printed-piece.md
+skills/industry-playbooks/website-order.md
+skills/logo-designer/uae.md
+skills/managing-director/examples/draft-tharwa.md
+skills/managing-director/examples/proposal-tharwa-advisory.md
+skills/marketing-strategist/library/m14/choosing-channel-mix.md
+skills/media-generation/model-parameters.md
+skills/performance-lead/library/g1/attribution-windows-consent.md
+skills/ppc-specialist/frameworks/arabic-ad-copy.md
+skills/ppc-specialist/library/examples/google-build-home-services.md
+skills/ppc-specialist/library/examples/meta-build-cafe.md
+skills/ppc-specialist/library/examples/meta-build-clinic.md
+skills/ppc-specialist/library/examples/meta-build-gym.md
+skills/ppc-specialist/library/examples/rakan-small-budget.md
+skills/ppc-specialist/library/examples/tiktok-build-cafe.md
+skills/ppc-specialist/library/examples/tiktok-build-salon.md
+skills/ppc-specialist/library/l2/snapchat-ads-reference.md
+skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md
+skills/ppc-specialist/playbooks/google-ads-build.md
+skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md
+skills/ppc-specialist/playbooks/meta-andromeda.md
+skills/ppc-specialist/playbooks/meta-campaign-build.md
+skills/ppc-specialist/playbooks/snapchat-campaign-build.md
+skills/ppc-specialist/playbooks/tiktok-campaign-build.md
+skills/ppc-specialist/playbooks/tiktok-snapchat.md
+skills/ppc-specialist/uae.md
+skills/quality-reviewer/library/measured-qc/web-qa.md
+skills/quality-reviewer/uae.md
+skills/social-design/SKILL.md
+skills/social-media-manager/frameworks/bilingual-posting.md
+skills/social-media-manager/frameworks/social-seo.md
+skills/social-media-manager/playbooks/generated-film-for-reels.md
+skills/social-media-manager/playbooks/paid-social-creative.md
+skills/uae-market/languages.md
+skills/uae-market/tone-imagery.md
+skills/zernio/captions-and-first-comment.md

@@ -1353,9 +1353,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm-refs.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "shots take reference pictures; the full preparation is being built"
+  "why": "a film is refused until its parts are filed; part makers not built"
  },
  {
   "id": "5au",
@@ -1371,27 +1371,31 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "one film model serves every shot; choice by kept results is not built"
+  "why": "model chosen per shot from kept results; no step files verdicts"
  },
  {
   "id": "5aw",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "org/craft-handover.json"
+   "tools/lib/guide-coverage.mjs",
+   "tools/guide-coverage.test.mjs",
+   "tools/lib/guide-gate.mjs",
+   "tools/review-guide-gate.test.mjs",
+   "packages/media-gen/tests/review-guide-door.test.ts"
   ],
-  "why": "maker pages are handed over in part; no record of each page exists"
+  "why": "paid makes refused without a full record; some models not read"
  },
  {
   "id": "5ax",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/attachments/owner-film-guide.md"
+   "tools/social-genfilm-rules.test.mjs"
   ],
-  "why": "filed as a guide; not yet in the agents' calls or checks"
+  "why": "in the agents' calls; seen points refused; Blender not built"
  },
  {
   "id": "5ay",

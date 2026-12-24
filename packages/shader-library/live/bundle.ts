@@ -7,10 +7,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const CHROME = "/opt/pw-browsers/chromium";
+// The workflow names the browser in MARKETING_STUDIO_CHROMIUM.
+const chrome = (): string => process.env["MARKETING_STUDIO_CHROMIUM"]
+  ?? process.env["CHROMIUM_PATH"] ?? "/opt/pw-browsers/chromium";
 
-export const chromiumFound = (): boolean =>
-  existsSync(process.env["CHROMIUM_PATH"] ?? CHROME);
+export const chromiumFound = (): boolean => existsSync(chrome());
 
 export async function bundle(): Promise<string> {
   const mk = async (entry: string) => (await build({
@@ -23,7 +24,7 @@ export async function bundle(): Promise<string> {
 
 export async function openPage(js: string) {
   const browser = await chromium.launch({
-    executablePath: process.env["CHROMIUM_PATH"] ?? CHROME,
+    executablePath: chrome(),
     args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
       "--enable-unsafe-swiftshader"] });
   const page = await browser.newPage({ viewport:

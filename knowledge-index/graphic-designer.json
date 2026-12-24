@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"478eaf8f88",
+   "hash":"96cad4f146",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
@@ -943,7 +943,7 @@
   ]},
   {"file":
    "packaging-and-finishing.md",
-   "hash":"f5abe73725",
+   "hash":"7fba8c7402",
    "tags":[
    "finishing","label","panel","printed","judgment","foil","colour",
    "pack"
@@ -997,7 +997,7 @@
   ]},
   {"file":
    "print-review.md",
-   "hash":"2490ddf3d5",
+   "hash":"06f6baa5c2",
    "tags":[
    "uncoated","profile","limit","arabic","black","size","spec","stock"
   ],"sections":[
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"9cb91e2fa0",
+   "hash":"ccefa6bbac",
    "tags":[
    "screens","product","frame","labels","shows","design","live","real"
   ],"sections":[
@@ -1352,7 +1352,7 @@
   ]},
   {"file":
    "visual-language.md",
-   "hash":"c8ba6acbea",
+   "hash":"d56fb33c1d",
    "tags":[
    "icons","read","texture","illustration","metaphor","shadow","shape",
    "light"
@@ -1363,12 +1363,12 @@
    [41,2,"Iconography"],
    [61,2,"Illustration"],
    [81,2,"Visual metaphor"],
-   [99,2,"Texture, light, material and finish"],
-   [122,2,"Worked mini-example"],
-   [133,2,"Failure modes"],
-   [142,2,"If results are bad, check first"],
-   [148,2,"Choosing"],
-   [160,2,"Traps"]
+   [98,2,"Texture, light, material and finish"],
+   [121,2,"Worked mini-example"],
+   [132,2,"Failure modes"],
+   [141,2,"If results are bad, check first"],
+   [147,2,"Choosing"],
+   [159,2,"Traps"]
   ]},
   {"file":
    "wcag-22-design.md",
@@ -1404,17 +1404,17 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"ff5a87c37a",
+   "hash":"f9c7a6144c",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
    [1,1,"Print depth: PDF/X, black, overprint and dot gain"],
    [17,2,"PDF/X flavours"],
    [51,2,"Blacks"],
-   [71,2,"Overprint and knockout"],
-   [91,2,"Dot gain"],
-   [111,2,"Choosing"],
-   [127,2,"Quality gate"]
+   [69,2,"Overprint and knockout"],
+   [89,2,"Dot gain"],
+   [109,2,"Choosing"],
+   [125,2,"Quality gate"]
   ]}
  ]},
  {"dir":"library/d39","files":[
@@ -1512,7 +1512,7 @@
   ]},
   {"file":
    "email-design.md",
-   "hash":"aece08bc79",
+   "hash":"c5c9c84ad4",
    "tags":[
    "images","text","client","limits","email","layout","link","html"
   ],"sections":[
@@ -1526,7 +1526,7 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"42e7b94c0d",
+   "hash":"c0eae58524",
    "tags":[
    "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
@@ -1575,7 +1575,7 @@
   ]},
   {"file":
    "iconography.md",
-   "hash":"3c4ffa1b35",
+   "hash":"d68adf20eb",
    "tags":[
    "icon","sizes","checks","drawing","small","favicons","meaning",
    "layered"
@@ -1604,7 +1604,7 @@
   ]},
   {"file":
    "image-craft.md",
-   "hash":"d46dcbc6b9",
+   "hash":"b3cfd8d5cd",
    "tags":[
    "mockup","icon","done","photograph","retouch","files","sizes",
    "illustration"
@@ -1795,7 +1795,7 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"8199926cd0",
+   "hash":"4cc6f9ff15",
    "tags":[
    "stickers","brand","animated","community","pack","size","chat",
    "coloured"
@@ -1950,9 +1950,9 @@
   ]},
   {"file":
    "print-and-site-to-handoff.md",
-   "hash":"7959141e02",
+   "hash":"b109c2d7cf",
    "tags":[
-   "colour","print","sign","vendor","brief","proof","seasonal","checks"
+   "colour","print","sign","vendor","brief","proof","read","seasonal"
   ],"sections":[
    [1,1,"Environmental and print work, brief to hand-in"],
    [11,2,"Steps"],
@@ -1979,16 +1979,16 @@
   ]},
   {"file":
    "seasonal-visual-codes.md",
-   "hash":"31625774af",
+   "hash":"8e35092b76",
    "tags":[
    "brand","ramadan","codes","seasonal","dates","greetings","read","rule"
   ],"sections":[
    [1,1,"Seasonal and occasion visual codes"],
-   [15,2,"Calendar"],
-   [34,2,"Codes by occasion"],
-   [59,2,"Tone"],
-   [68,2,"Choosing"],
-   [80,2,"Quality gate"]
+   [16,2,"Calendar"],
+   [35,2,"Codes by occasion"],
+   [60,2,"Tone"],
+   [69,2,"Choosing"],
+   [81,2,"Quality gate"]
   ]},
   {"file":
    "stand-design.md",
@@ -2021,9 +2021,9 @@
   ]},
   {"file":
    "wayfinding.md",
-   "hash":"ae92cdf2c9",
+   "hash":"c71d620b8a",
    "tags":[
-   "sign","sizes","judgment","site","symbols","arabic","read","authority"
+   "sign","sizes","judgment","read","site","symbols","arabic","authority"
   ],"sections":[
    [1,1,"Wayfinding systems"],
    [15,2,"The method"],
@@ -2175,7 +2175,7 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"b1d409a7a4",
+   "hash":"365a7a7de8",
    "tags":[
    "permit","sign","vendor","print","proofs","time","lead","client"
   ],"sections":[
@@ -2205,7 +2205,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"4ad4c86db5",
+   "hash":"5f4d7bb284",
    "tags":[
    "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
@@ -2225,7 +2225,7 @@
   ]},
   {"file":
    "art-direction-and-junior-review.md",
-   "hash":"5fb5a5ba3d",
+   "hash":"e5121dd740",
    "tags":[
    "work","review","direction","arabic","brief","layers","note",
    "director"
@@ -2381,7 +2381,7 @@
    [140,2,"Traps"]
   ]},
   {"file":
-   "image-prompts-before-the-quote.md",
+   "image-prompts-after-intake.md",
    "hash":"8c5dd8f958",
    "tags":[
    "prompts","done","generated","planned","image","photographs","real",
@@ -2438,7 +2438,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"01550a7305",
+   "hash":"b127a7ba39",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2561,7 +2561,7 @@
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"4fef1d379a",
+   "hash":"38549454a6",
    "tags":[
    "drafts","done","files","named","final","signed","claims","name"
   ],"sections":[
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"ed7d5adbc5",
+   "hash":"59a53e7803",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[

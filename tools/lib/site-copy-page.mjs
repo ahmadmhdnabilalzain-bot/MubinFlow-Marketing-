@@ -12,7 +12,7 @@ import {
   countFaults, footerFaultsOf, namedFaults,
 } from './site-page-checks.mjs';
 import {
-  actionsOn, callsOf, ctaFaults, ctaRule, secondAr,
+  actionsOn, callsOf, ctaFaults, ctaKey, ctaRule, secondAr,
 } from './site-cta.mjs';
 import { productOf } from './site-rows.mjs';
 import { headlineFaults } from './site-headline.mjs';
@@ -130,8 +130,10 @@ export const arabicFaults = (f, page, en) => (a) => {
     'descriptionAr']) {
     if (!String(a[k] ?? '').trim()) out.push({ field: k, fault: 'is empty' });
   }
-  if (actionsOn(page, f).length > 1 && !String(a.ctaLabel2Ar ?? '').trim()) {
-    out.push({ field: 'ctaLabel2Ar', fault: 'is empty' });
+  for (const i of actionsOn(page, f).keys()) {
+    const k = `${ctaKey(i)}Ar`;
+    if (i && !String(a[k] ?? '').trim()) out.push({ field: k,
+      fault: 'is empty' });
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });

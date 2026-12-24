@@ -3,6 +3,8 @@
 // release gates (4el, 4iq).
 import { createRequire } from 'node:module';
 import { runBar as baseBar, viewportOf } from './run.mjs';
+import { DESK, PHONE, someWidths }
+  from '../../../contract/src/site-widths.mjs';
 import { inPage } from './arabic.mjs';
 import * as C from './checks.mjs';
 import { richMediaResult, scanRich } from './rich-media.mjs';
@@ -34,7 +36,7 @@ async function settle(page) {
 
 // The page as a visitor sees it: cover at the 1 s budget, canvas, colours.
 async function normalScans(browser, opts) {
-  const vp = viewportOf(1440);
+  const vp = viewportOf(DESK);
   const { ctx, page } = await visit(browser, opts, { viewport: vp }, 'commit');
   try {
     await page.waitForFunction((t) => performance.now() >= t, LCP_BUDGET,
@@ -52,7 +54,7 @@ async function normalScans(browser, opts) {
 // Reduced motion on a desktop, and touch on a phone: cursor and still.
 async function calmScans(browser, opts) {
   const reduce = await visit(browser, opts, { reducedMotion: 'reduce',
-    viewport: viewportOf(1440) }, 'load');
+    viewport: viewportOf(DESK) }, 'load');
   try {
     await settle(reduce.page);
     const before = await scan(reduce.page, C.scanCanvas);
@@ -67,7 +69,7 @@ async function calmScans(browser, opts) {
 
 async function touchCursor(browser, opts) {
   const { ctx, page } = await visit(browser, opts, { hasTouch: true,
-    isMobile: true, viewport: viewportOf(375) }, 'load');
+    isMobile: true, viewport: viewportOf(PHONE) }, 'load');
   try {
     await settle(page);
     return await scan(page, C.scanCursor);
@@ -100,7 +102,7 @@ export async function runChecks(opts) {
   const { chromium } = createRequire(import.meta.url)('playwright-core');
   const browser = await chromium.launch();
   try {
-    const widths = opts.widths || [1440, 375];
+    const widths = opts.widths || [...someWidths(390, 1440)];
     return (await runBar(browser, { ...opts, widths })).results;
   } finally {
     await browser.close();

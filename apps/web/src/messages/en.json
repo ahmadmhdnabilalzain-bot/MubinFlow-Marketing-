@@ -572,7 +572,14 @@
         "fell": "Down {change} ({pct}%)",
         "level": "About level",
         "not-compared": "Not compared",
-        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed.",
+        "season": {
+          "ramadan": "{days} of these days fall in Ramadan.",
+          "eid": "{days} of these days fall in the Eid holiday.",
+          "summer": "{days} of these days fall in the summer months.",
+          "national-day": "{days} of these days fall around National Day."
+        },
+        "estimate": "An estimate until the official UAE announcement."
       },
       "pacing": {
         "title": "Behind the previous period: what we added"
@@ -1335,7 +1342,6 @@
         "website": "I want a website: after the tier, we open a chat about it",
         "coming": {
           "search-optimisation": "Search visibility: coming soon",
-          "email-and-messaging": "Email and messaging: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
         },

@@ -74,7 +74,7 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
 
 7. When the observed waits run past the plan, fix the decision rule
    today: "if the external answer is not back by day X, release the
-   digital first or move the dependent date." (a) Compute X: run
+   digital first or move the dependent date." (a) Compute X: apply by reading
    `scripts/trigger-date.mjs <spec.json>` with the deadline, the steps
    left (working days of work after the answer), today, the best,
    likely and worst waits in working days, and any days off. X is the

@@ -126,7 +126,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - Emirati dialect and standard Arabic carry different tones; the brand
   sheet names which [judgment]. A voice in the wrong register is
-  `VOICE-REG`.
+  `VOICE-REG`. A generated Emirati-dialect voice in an ad is refused.
 - Names of people and places: where the brand sheet does not give the
   pronunciation, an automated check confirms it. A transcript shows the
   transcriber's reading, not the voice's.
@@ -137,8 +137,9 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - A mass-audience reel or poster: the conservative reading of each
   question; leave out contact, alcohol and national dress.
-- A brand whose sheet shows the dress or the greeting: the sheet
-  governs, once the client's person has confirmed it in writing.
+- A brand whose sheet shows the dress (on its own people) or the
+  greeting: the sheet governs, once the client's
+  person has confirmed it in writing.
 - A scene of a business meeting: the greeting is a smile or a hand on the
   chest unless the sheet says otherwise [S18620].
 - A health, finance or property piece: the sector row first, then route

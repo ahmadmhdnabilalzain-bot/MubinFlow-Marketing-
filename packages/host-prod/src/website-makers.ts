@@ -24,6 +24,7 @@ Promise<{ makers: Makers; motion: boolean } | null> {
   const m = await import(pathToFileURL(file).href) as Mod;
   const makers = m.makersFor({ live: true, arabicLive: true,
     judgeLive: true,
+    ...(env.MARKETING_MOTION_MAKER === "on" ? { motionLive: true } : {}),
     jobsRoot: env.MF_JOBS_ROOT,
     ...(env.MARKETING_BRAND_DIR ? { brandDir: env.MARKETING_BRAND_DIR }
       : {}), ...extra });

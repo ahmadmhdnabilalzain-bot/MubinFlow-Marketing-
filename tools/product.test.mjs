@@ -54,7 +54,6 @@ const good = () => ({
     library: { person: 'client', shows: ['preview'], leaves: 'posted' },
     flagged: { person: 'named-on-item', holds: ['never-automatic'] },
     link: { person: 'client' },
-    'top-up': { person: 'client', charges: 'top-up' },
     switch: { person: 'client', on: 1, off: 2, default: 'on',
       level0: 'no approved plan' },
     order: scr({ verb: 'approve', documents: [doc('service-plan', 'in-scope')],
@@ -78,7 +77,7 @@ test('a consistent file passes', () => {
 
 test('a missing or unknown screen fails', () => {
   for (const id of ['link', 'intake', 'campaign', 'queue', 'grant',
-    'change', 'strategy', 'terms', 'top-up', 'library']) {
+    'change', 'strategy', 'terms', 'library']) {
     has(run((s) => { delete s[id]; }), `screen ${id}: missing`);
   }
   has(run((s) => { s.extra = {}; }), 'screen extra: not a known');
@@ -134,7 +133,9 @@ test('the plan names known releases, charges and renews', () => {
     'standing release "cal-release" is missing');
   has(run((s) => { s.plan.charges = 'x'; }), 'plan: charges');
   has(run((s) => { s.plan.renews = false; }), 'plan: renews');
-  has(run((s) => { s['top-up'].charges = 'x'; }), 'top-up: charges');
+  // no top-up is sold (no price by hand): the screen is unknown now
+  has(run((s) => { s['top-up'] = { person: 'client' }; }),
+    'screen top-up: not a known screen');
 });
 
 test('batch and campaign name person cells of known classes', () => {
@@ -222,7 +223,7 @@ test('the service screens are all required', () => {
 });
 
 test('an order is paid before work starts, no refund, after the terms', () => {
-  has(run((s) => { s.order.charges = 'top-up'; }),
+  has(run((s) => { s.order.charges = 'x'; }),
     'order: charges is not "service-price"');
   has(run((s) => { delete s.order.starts; }),
     'order: work does not start after the charge');

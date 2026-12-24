@@ -8,7 +8,7 @@ import type { Http, HttpRequest } from "../src/http";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, ORIGIN, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, opts } from "./kit";
+import { CLIENT, opts, OWN } from "./kit";
 
 const first = build(), second = build("Second words"),
   third = build("Third words");
@@ -31,6 +31,7 @@ async function launched() {
   const input = (site: Site, stamp: string): LiveInput => ({ site, stamp,
     tools: kit, options, host: { client: CLIENT,
       ref: "secret:site-host:abcd1234", accountId: "theirs" },
+    own: OWN,
     domain: "demo.example", registrar: "Demo Names",
     inbox: "inbox@demo.example", mailSending: true,
     approved: approvalOf(site), gates: "build record 1 filed",

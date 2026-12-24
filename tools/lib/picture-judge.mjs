@@ -4,6 +4,7 @@
 // flow's own `step`. While judging (4oj) or the review step (4ua) is
 // held nothing is asked and nothing is signed: the step waits and says
 // why.
+import { seenFiles } from './motion-frames.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,8 +107,7 @@ export async function reviewOf(order, step, made, file, ctx) {
   if (had.includes(`\nVersion: ${version}\n`)) {
     return { out, text: had, version };
   }
-  const files = made.files.map((f) => ({ name: path.basename(f),
-    bytes: fs.readFileSync(path.resolve(f)) }));
+  const files = seenFiles(made.files);
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,

@@ -1270,7 +1270,7 @@
  {"dir":"library/m15","files":[
   {"file":
    "editable-masters-and-tools.md",
-   "hash":"898178ef11",
+   "hash":"4fa28ed457",
    "tags":[
    "masters","tools","file","exported","here","text","checks","colours"
   ],"sections":[
@@ -1341,7 +1341,7 @@
   ]},
   {"file":
    "playbook-edit-ready-master.md",
-   "hash":"5ce34c09a1",
+   "hash":"fa7d14dc2e",
    "tags":[
    "files","master","tool","mark","text","client","fonts","colour"
   ],"sections":[
@@ -1670,7 +1670,7 @@
  {"dir":"templates","files":[
   {"file":
    "logo-brief.md",
-   "hash":"f38d1e6635",
+   "hash":"562a36e9ca",
    "tags":[
    "yyyy-mm-dd","name","arabic","client","mark","check","next","file"
   ],"sections":[

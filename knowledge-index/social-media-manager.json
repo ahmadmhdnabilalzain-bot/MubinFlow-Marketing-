@@ -1336,7 +1336,7 @@
   ]},
   {"file":
    "caption-rules.md",
-   "hash":"6208e7472e",
+   "hash":"2fc38004b7",
    "tags":[
    "caption","rules","line","first","breaks","fits","post","trap"
   ],"sections":[
@@ -1350,7 +1350,7 @@
   ]},
   {"file":
    "craft-a-short-post.md",
-   "hash":"b0d988076d",
+   "hash":"b4f39c40b3",
    "tags":[
    "caption","beat","clip","model","text","sheet","check","flag"
   ],"sections":[
@@ -1365,7 +1365,7 @@
   ]},
   {"file":
    "craft-fanar-optics.md",
-   "hash":"adbd0b26ae",
+   "hash":"2182623734",
    "tags":[
    "step","clip","caption","question","screen","book","child's",
    "optometrist"
@@ -1413,7 +1413,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"567dac1cc8",
+   "hash":"a0cffbd0a2",
    "tags":[
    "read","posts","platform","caption","depth","script","clips","craft"
   ],"sections":[
@@ -1614,7 +1614,7 @@
   ]},
   {"file":
    "creator-roi.md",
-   "hash":"cafd2b317c",
+   "hash":"5a1524d20d",
    "tags":[
    "cost","creator","view","engaged","code","result","media","fits"
   ],"sections":[
@@ -1644,7 +1644,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f055fcbda4",
+   "hash":"5d32fa125c",
    "tags":[
    "read","creator","plan","script","worked","yearly","creator-roi",
    "deal"
@@ -1705,7 +1705,7 @@
   ]},
   {"file":
    "plan-the-strategy-layer.md",
-   "hash":"2b582cc8f1",
+   "hash":"0df0d9e3ba",
    "tags":[
    "plan","arrow","split","done","tree","year","budget","bursts"
   ],"sections":[
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "run-a-creator-deal.md",
-   "hash":"34e3addc50",
+   "hash":"ad15ee3206",
    "tags":[
    "creator","label","report","steps","approval","brand","contracts",
    "date"
@@ -1850,7 +1850,7 @@
   ]},
   {"file":
    "capacity-model.md",
-   "hash":"b1fe3e05f5",
+   "hash":"89a83ad7c4",
    "tags":[
    "hours","week","client","posts","start","team","capacity","cent"
   ],"sections":[
@@ -1896,7 +1896,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"c3c58bbbc6",
+   "hash":"9189e507d7",
    "tags":[
    "read","account","live","script","sources","audience","capacity",
    "example"
@@ -2331,9 +2331,9 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"73af817def",
+   "hash":"bdba8cfddb",
    "tags":[
-   "shots","film","seconds","line","scene","words","speaker","person"
+   "shots","film","second","line","words","scene","beat","camera"
   ],"sections":[
    [1,1,"Generated film for reels and stories (the film ask)"]
   ]},
@@ -2395,7 +2395,7 @@
   ]},
   {"file":
    "live-and-event-coverage.md",
-   "hash":"b3c35fbf3d",
+   "hash":"d5af782f98",
    "tags":[
    "live","banked","posts","event","hours","items","time","approver"
   ],"sections":[
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"f05a72aa98",
+   "hash":"82ca9a4873",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2855,9 +2855,9 @@
    [81,2,"The peak-time method"],
    [99,2,"Monthly check: posted against planned"],
    [105,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [125,2,"Failure modes"],
-   [134,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [120,2,"Quality gate"],
+   [126,2,"Failure modes"],
+   [135,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",
@@ -2983,7 +2983,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"b880e0adfa",
+   "hash":"240d273331",
    "tags":[
    "brief","platform","reel","sound","claims","craft","done","length"
   ],"sections":[
@@ -2991,14 +2991,14 @@
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [82,2,"Decision points"],
-   [91,2,"Quality gate"],
-   [96,2,"Failure modes"],
-   [103,2,"Effort"],
-   [107,2,"Platform facts to put in the spec (read 2026-12-14)"],
-   [116,2,"Advanced method: the brief test"],
-   [124,2,"Traps"],
-   [132,2,"Choosing (additional)"]
+   [83,2,"Decision points"],
+   [92,2,"Quality gate"],
+   [97,2,"Failure modes"],
+   [104,2,"Effort"],
+   [108,2,"Platform facts to put in the spec (read 2026-12-14)"],
+   [117,2,"Advanced method: the brief test"],
+   [125,2,"Traps"],
+   [133,2,"Choosing (additional)"]
   ]},
   {"file":
    "weekly-report.md",

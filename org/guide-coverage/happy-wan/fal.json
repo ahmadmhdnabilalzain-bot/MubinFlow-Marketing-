@@ -1,0 +1,150 @@
+{
+ "pages": [
+  {
+   "url": "fal:alibaba/happy-wan/text-to-video/llms.txt",
+   "read": "2026-12-23",
+   "sha256": "a93689e28df570281215cd5772ea0a93e535899493b8a906938a710aace0a0cd",
+   "advice": [
+    {"say": "aspect_ratio values", "in": "video-happy-wan-road.md#Fields"},
+    {"say": "prompt 1-25,000", "in": "video-happy-wan-road.md#Fields"},
+    {
+     "say": "resolution, duration and audio defaults",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "safety checker default on",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "queue, key, upload and error steps",
+     "leftOut": [
+      "fal queue, key and upload steps are the adapter’s job, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:alibaba/happy-wan/image-to-video/llms.txt",
+   "read": "2026-12-23",
+   "sha256": "4830196804f952a729b50bb88a4cb05815008fd0ea95487c1869cb0929949444",
+   "advice": [
+    {
+     "say": "start and end image fields",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {"say": "prompt 1-25,000", "in": "video-happy-wan-road.md#Fields"},
+    {
+     "say": "resolution, duration and audio defaults",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "safety checker default on",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "queue, key, upload and error steps",
+     "leftOut": [
+      "fal queue, key and upload steps are the adapter’s job, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:alibaba/happy-wan/reference-to-video/llms.txt",
+   "read": "2026-12-23",
+   "sha256": "e3926d361174187f30835236365d21946e79e593ccd0baa2641222c4f0449e50",
+   "advice": [
+    {
+     "say": "reference list fields and limits",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "address items in list order as Image 1, Video 1",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "100 MB a video file at fal",
+     "in": "video-happy-wan-road.md#Files we send"
+    },
+    {"say": "prompt 1-25,000", "in": "video-happy-wan-road.md#Fields"},
+    {
+     "say": "resolution, duration and audio defaults",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "safety checker default on",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "queue, key, upload and error steps",
+     "leftOut": [
+      "fal queue, key and upload steps are the adapter’s job, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:alibaba/happy-wan/edit-video/llms.txt",
+   "read": "2026-12-23",
+   "sha256": "441d229822a8ee3bd0de805b1df9ca5eb330ea56bad85fbc80747e3a23f75b73",
+   "advice": [
+    {
+     "say": [
+      "video_url is Video 1, extra films from Video 2, duration follows",
+      "source"
+     ],
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {"say": "prompt 1-25,000", "in": "video-happy-wan-road.md#Fields"},
+    {
+     "say": "resolution, duration and audio defaults",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "safety checker default on",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "queue, key, upload and error steps",
+     "leftOut": [
+      "fal queue, key and upload steps are the adapter’s job, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:alibaba/happy-wan/extend-video/llms.txt",
+   "read": "2026-12-23",
+   "sha256": "d1f3b46acb4efd56673e5386178eb28c892a36edc2238843b1c8d6c185752746",
+   "advice": [
+    {
+     "say": [
+      "returns only the new segment; source billed; duration is the new",
+      "part"
+     ],
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {"say": "prompt 1-25,000", "in": "video-happy-wan-road.md#Fields"},
+    {
+     "say": "resolution, duration and audio defaults",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "safety checker default on",
+     "in": "video-happy-wan-road.md#Fields"
+    },
+    {
+     "say": "queue, key, upload and error steps",
+     "leftOut": [
+      "fal queue, key and upload steps are the adapter’s job, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -279,11 +279,11 @@ All journeys: 22 open, 104 proven.
   - test: packages/host-prod/tests/social-ports.test.ts:silence approves at
     48 hours, not before, for a client that is not regulated
   - live: docs/verification/w-socprod-run.txt
-- **SOC-12** two revision rounds: proven, unit W-SOCPROD
+- **SOC-12** one free revision round: proven, unit W-SOCPROD
   - code: packages/host-prod/src/social-ports.ts:socialBookPorts
   - test: packages/host-prod/tests/social-ports.test.ts:approve and comment
-    come from the app's act source; two revision rounds run on real comments,
-    a third is refused
+    come from the app's act source; one free round runs on real comments, a
+    second is refused (5ba)
   - live: docs/verification/w-socprod-run.txt
 - **SOC-13** delivery and the zip with guides: proven, unit W-SOCPROD
   - code: apps/web/src/server/data/mine-thread.ts:zipOf

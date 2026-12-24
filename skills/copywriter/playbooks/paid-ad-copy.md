@@ -116,7 +116,7 @@ shows no results or spend for commercial ads [S110].
   VAT: put every price on what the customer pays, with the client's
   5 per cent VAT where the client charges it.
   VAT applies to the selling price, never to the recommended price.
-  Run `scripts/price-base.mjs` for the saving against the shelf price
+  Read `scripts/price-base.mjs` for the saving against the shelf price
   the customer would have paid. If that is a fraction of the headline
   percentage, drop the claim or restate it on the VAT-inclusive basis;
   the "was" price keeps its dated proof. Worked case:

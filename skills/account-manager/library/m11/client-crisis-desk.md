@@ -62,7 +62,7 @@ Starting points [judgment]; the client's own rules win.
 
 ## Run it
 
-`node skills/account-manager/scripts/approval-clock.mjs` takes the time
+`skills/account-manager/scripts/approval-clock.mjs` takes the time
 the matter started and the log of approvals, and prints each overdue
 step. It checks the clock; it decides nothing.
 

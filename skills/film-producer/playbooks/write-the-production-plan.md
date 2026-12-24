@@ -45,8 +45,8 @@ reader will look for it.
 3. Design coverage scene by scene
    ([design coverage](design-coverage.md)). Done when each scene has a
    master, its singles and its inserts, each with a reason. Name the
-   craft lines the coverage uses from the [craft index](
-   ../../generation-specialist/frameworks/craft-camera-colour-index.md)
+   craft lines the coverage uses from the craft index (
+   `../../generation-specialist/frameworks/craft-camera-colour-index.md`)
    in one line, "Craft lines used:", for example CAM-SZ-1, CAM-SZ-2,
    CAM-MV-1, CAM-LT-1, CAM-CT-2, CAM-CR-1, CAM-CL-3. A reviewer cites
    a line by its id when a shot breaks it.
@@ -148,8 +148,8 @@ a day for a campaign's pieces planned together.
 - Writing the plan after the first call: the steps then record spend that
   was never decided.
 - A plan that lists attempts with no per-class need: every shot class has
-  its own attempt count (see [takes and attempt
-  budget](../frameworks/takes-and-attempt-budget.md)).
+  its own attempt count (see takes and attempt
+  budget (`../frameworks/takes-and-attempt-budget.md`)).
 - Scoring your own plan: the recorded score is the `creative-director`'s.
 - A route that no step covers, found on the shoot day.
 

@@ -89,7 +89,9 @@ export async function carry(c: Ctx, p: PieceState) {
     // shown by itself
     if (c.rec.making?.shownAt) await show(c, p);
     await save(c);
-  } else if (p.check === "returned") await tellHold(c, p);
+  } else if (p.check === "returned" || p.check === "unprepared") {
+    await tellHold(c, p);
+  }
 }
 
 export async function makeFirstSet(c: Ctx, f: SocialFacts):
@@ -145,7 +147,8 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
 export async function releaseHeld(c: Ctx) {
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
-      && p.check !== "passed" && p.check !== "script";
+      && p.check !== "passed" && p.check !== "script"
+      && p.check !== "unprepared";
     if (!held || (p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
     const a = await c.p.senior(c.client, c.order, plain(p));

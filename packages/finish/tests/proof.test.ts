@@ -150,14 +150,15 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(mw.output.state).toBe("done");
     // The export needs both passes: one is missing, then it is there.
     expect(said(await maker.call("film_finish", fin("export",
-      "key-export-n", tl, { profile: "instagram.reel" }))))
+      "key-export-n", tl, { profile: "instagram.reel", rateClass: "film" }))))
       .toMatch(/not-ready: the piece has no sound-pass/);
     await storeDoc(r, "sound-pass", 1, "draft");
     // The export goes by its profile: a file off it is refused.
     expect(said(await maker.call("film_finish", fin("export", "key-export-0",
       tl, { draft: true, profile: "instagram.reel" })))).toMatch(/draft/);
     const bad = ask(await maker.call("film_finish", fin("export",
-      "key-export-1", tlPlain, { profile: "youtube.long-film" })));
+      "key-export-1", tlPlain, { profile: "youtube.long-film",
+        rateClass: "film" })));
     const badw = ask(await maker.call("film_finish", wait(
       bad.output.job)));
     expect(badw.output.state).toBe("refused");
@@ -165,7 +166,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     // Words on a ground too weak to read: refused with the studio's
     // reason, before anything is rendered.
     const weak = ask(await maker.call("film_finish", fin("export",
-      "key-export-weak", tlFaint, { profile: "instagram.reel" })));
+      "key-export-weak", tlFaint, { profile: "instagram.reel",
+        rateClass: "film" })));
     const weakw = ask(await maker.call("film_finish", wait(
       weak.output.job)));
     expect(weakw.output.state).toBe("refused");
@@ -174,7 +176,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     // A film far too quiet for its target: the export sets the mix to
     // the profile's loudness, and keeps what it measured.
     const hush = ask(await maker.call("film_finish", fin("export",
-      "key-export-quiet", tlQuiet, { profile: "instagram.reel" })));
+      "key-export-quiet", tlQuiet, { profile: "instagram.reel",
+        rateClass: "film" })));
     const hushw = ask(await maker.call("film_finish", wait(
       hush.output.job)));
     console.log(JSON.stringify(hushw.output.measures.loudness));
@@ -183,7 +186,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(Math.abs(hushw.output.measures.loudness.afterLufs + 14))
       .toBeLessThan(1);
     const e = ask(await maker.call("film_finish", fin("export", "key-export-2",
-      tl, { profile: "instagram.reel" })));
+      tl, { profile: "instagram.reel",
+        rateClass: "film" })));
     const ew = ask(await maker.call("film_finish", wait(e.output.job)));
     console.log(JSON.stringify(ew.output));
     expect(ew.output).toMatchObject({ state: "done", deliverable: true,

@@ -1,0 +1,71 @@
+{
+ "pages": [
+  {
+   "url": "meta:docs/skills/image-generation.md",
+   "read": "2026-12-24",
+   "sha256": "7b740b7015a7fb5a0648ad25ac2bbe75f0fac50bbeb4ee0fbee93c2627ce5d72",
+   "advice": [
+    {
+     "say": "style and character references",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "@Image tags",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "look facts up first",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "realistic prompt order and genre",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "physical relations",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "exposure before texture, on people too",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "beauty by composition",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "weak fixes",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "materials and coherence",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "paragraphs and emotion",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "film-print look",
+     "in": "picture-muse-image-2.md#Realistic photographs"
+    },
+    {
+     "say": "ratio in words or size field",
+     "in": "picture-muse-image-2.md#Writing"
+    },
+    {
+     "say": "keep non-photo style",
+     "in": "picture-muse-image-2.md#Writing"
+    },
+    {
+     "say": "precise editing and exact crop",
+     "in": "picture-muse-image-2.md#Editing"
+    },
+    {
+     "say": "animated GIF frames",
+     "leftOut": "we assemble GIFs ourselves; not a model request"
+    }
+   ]
+  }
+ ]
+}

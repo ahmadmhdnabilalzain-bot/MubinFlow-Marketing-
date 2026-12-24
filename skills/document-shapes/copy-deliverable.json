@@ -18,10 +18,10 @@
       "voiceOfCustomer": {"$ref": "#/$defs/__schema20"},
       "assets": {"$ref": "#/$defs/__schema22"},
       "attentionCase": {"$ref": "#/$defs/__schema25"},
-      "claimsLog": {"$ref": "#/$defs/__schema40"},
-      "policyAndCompliance": {"$ref": "#/$defs/__schema41"},
-      "testPlan": {"$ref": "#/$defs/__schema42"},
-      "selfCheck": {"$ref": "#/$defs/__schema43"}
+      "claimsLog": {"$ref": "#/$defs/__schema41"},
+      "policyAndCompliance": {"$ref": "#/$defs/__schema42"},
+      "testPlan": {"$ref": "#/$defs/__schema43"},
+      "selfCheck": {"$ref": "#/$defs/__schema44"}
     },
     "required": [
       "brief",
@@ -714,7 +714,10 @@
         ],
         "additionalProperties": false
       },
-      "__schema18": {"type": "string", "enum": ["ar", "en", "both"]},
+      "__schema18": {
+        "type": "string",
+        "pattern": "^(both|[a-z]{2}(\\+[a-z]{2})*)$"
+      },
       "__schema19": {
         "type": "object",
         "properties": {
@@ -999,8 +1002,8 @@
           "assets": {"$ref": "#/$defs/__schema27"},
           "caseOf": {"$ref": "#/$defs/__schema29"},
           "hookAsWritten": {"$ref": "#/$defs/__schema32"},
-          "changed": {"$ref": "#/$defs/__schema37"},
-          "claimIds": {"$ref": "#/$defs/__schema38"}
+          "changed": {"$ref": "#/$defs/__schema38"},
+          "claimIds": {"$ref": "#/$defs/__schema39"}
         },
         "required": ["assets", "caseOf", "hookAsWritten", "changed"],
         "additionalProperties": false
@@ -1039,7 +1042,7 @@
           "en": {"$ref": "#/$defs/__schema33"},
           "ar": {"$ref": "#/$defs/__schema35"}
         },
-        "additionalProperties": false
+        "additionalProperties": {"$ref": "#/$defs/__schema37"}
       },
       "__schema33": {
         "description": "the hook in full, in English",
@@ -1066,13 +1069,20 @@
         "minLength": 1,
         "maxLength": 100000,
         "aim": 300,
-        "description": "what changed and why, or \"nothing\""
+        "description": "the hook in full, under its two-letter language code"
       },
       "__schema38": {
-        "description": "claims-log rows that prove the claim",
-        "$ref": "#/$defs/__schema39"
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 300,
+        "description": "what changed and why, or \"nothing\""
       },
       "__schema39": {
+        "description": "claims-log rows that prove the claim",
+        "$ref": "#/$defs/__schema40"
+      },
+      "__schema40": {
         "type": "array",
         "items": {
           "type": "string",
@@ -1081,7 +1091,7 @@
           "bound": "id"
         }
       },
-      "__schema40": {
+      "__schema41": {
         "type": "array",
         "items": {
           "type": "object",
@@ -1173,7 +1183,7 @@
           "additionalProperties": false
         }
       },
-      "__schema41": {
+      "__schema42": {
         "type": "object",
         "properties": {
           "platformRules": {
@@ -1232,7 +1242,7 @@
         "required": ["platformRules", "sectorRules", "clientMustHold"],
         "additionalProperties": false
       },
-      "__schema42": {
+      "__schema43": {
         "anyOf": [
           {
             "type": "object",
@@ -1268,7 +1278,7 @@
           }
         ]
       },
-      "__schema43": {
+      "__schema44": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {

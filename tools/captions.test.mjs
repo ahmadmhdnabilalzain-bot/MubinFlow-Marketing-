@@ -36,6 +36,8 @@ test('the numbers equal the delivery profiles they are taken from', () => {
   assert.match(LOUDNESS_TARGET.source, /no platform states a target/);
   assert.deepEqual(RATIOS['9:16'].safe, { top: got.zone.top,
     bottom: got.zone.bottom, left: got.zone.left, right: got.zone.right });
+  // phone-first social film reads at 17 at most
+  assert.equal(READING.maxCharsPerSecond, 17);
   for (const l of ['en', 'ar']) {
     const t = got.tall[l];
     assert.deepEqual([READING.charsPerLine, READING.maxLines,

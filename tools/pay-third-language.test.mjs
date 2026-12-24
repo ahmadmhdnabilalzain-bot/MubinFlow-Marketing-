@@ -15,7 +15,7 @@ const orderWith = (answer) => {
   const file = path.join(dir, 'intake.json');
   fs.writeFileSync(file, JSON.stringify({
     floor: { language: { value: answer } } }));
-  return { intake: { file }, signed: ['client-brief'] };
+  return { intake: { kind: 'chat', file }, signed: ['client-brief'] };
 };
 
 test('5bf: the named third language is found', () => {

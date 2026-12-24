@@ -1,6 +1,9 @@
 // A frame budget: each block times its own per-frame work. When most
 // of a recent window runs over, the block steps down (draws less) and
 // the mount function reports it, so a slow phone never stutters.
+import {
+  nextFrame, stopFrame,
+} from "../../../../tools/lib/governor.mjs";
 export interface Budget {
   readonly ms: number;
   record: (workMs: number) => void;
@@ -39,13 +42,13 @@ export function frameLoop(work: (now: number, dt: number) => boolean,
     last = now;
     budget.record(performance.now() - t0);
     if (budget.tooSlow()) { budget.reset(); onSlow?.(); }
-    if (keep) raf = requestAnimationFrame(tick);
+    if (keep) raf = nextFrame(tick);
     else last = 0;
   };
-  const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf && !dead) raf = nextFrame(tick); };
   wake();
   return Object.assign((() => {
     dead = true;
-    cancelAnimationFrame(raf);
+    stopFrame(raf);
   }) as () => void, { wake });
 }

@@ -93,3 +93,8 @@
 - skills/film-editor/examples/daleel-rough-cut.md line 51: end card held 2 s
   for a two-word line and a number; settled: reading time of all on it plus 1 s
   (3.4 s); shots re-timed, end card 3.5 s
+
+## gates-reach single-line mends
+
+- skills/ffmpeg/playbook-ad-versions.md
+- skills/film-editor/checklists/caption-check.md

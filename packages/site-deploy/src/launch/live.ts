@@ -1,6 +1,7 @@
 // Live: the approved, staged build goes to the client's own account by
 // `goLive`, is read on its address, and is put back if a read fails. A
 // repeat of a build that is live does nothing.
+import { clientSite, type OwnSite } from "../own-site";
 import type { Answer, Refusal } from "../answer";
 import { ok } from "../answer";
 import type { Backup } from "../adapter";
@@ -27,6 +28,8 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
   options: DeployOptions;
   host: Pick<HostRef, "client" | "ref"> & { accountId: string };
   domain: string; registrar: string; inbox?: string | undefined;
+  /** Given only for our own site. */
+  own?: OwnSite | undefined;
   mailSending: boolean;
   /** The client's approval of the build and form settings. */
   approved?: { fingerprint: string; at: string;
@@ -168,7 +171,8 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   backup.mark = i.state.pages?.mark ?? i.tools.random();
   i.state.pages = { mark: backup.mark, before: backup.liveRef ?? "" };
   i.save(i.state);
-  const answer = await goLive(i.options, { host, files: m.files, backup,
+  const answer = await goLive(i.options, { ...(i.own ? { own: i.own } : {}),
+    host, files: m.files, backup,
     record, release: { classId: "publish-page-or-site-change",
       by: "client-owner", at: i.approved!.at,
       planHash: fingerprintOf(m.files, i.site.config, i.inbox) },
@@ -234,6 +238,8 @@ async function record(i: LiveInput, m: Made, deployId: string) {
 }
 
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
+  const theirs = clientSite(i.own);
+  if (theirs) return theirs;
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   const settled = await settlePages({ ...i, job: i.site.job });
   if (!settled.ok) return settled;

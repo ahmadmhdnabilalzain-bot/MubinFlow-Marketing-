@@ -1,6 +1,7 @@
 import type { SlopReport } from "./slop";
 import type { FormCheck, RunResult } from "./types";
-import { formatWidths, type WidthRun } from "./widths";
+import { SIDEWAYS } from "../../contract/src/site-widths.mjs";
+import { formatWidths, WIDTHS, type WidthRun } from "./widths";
 
 /** The scoring headings, in the order the reviewer fills them. */
 export const HEADINGS = ["concept", "craft", "motion", "3D", "type",
@@ -105,8 +106,9 @@ function slopSection(slop: SlopReport[], widths: WidthRun[]): string[] {
     + `none seen; each tell takes off its cost.`, ``,
     ...slop.flatMap((r) => [`- ${r.page} ${r.locale}: ${r.score}/100`,
       ...r.findings.map((f) => `  - ${f.id}: ${f.saw}`)]), ``,
-    `## Eight widths`, ``,
-    `320, 375, 414, 768, 1024, 1280, 1440 and 1920 px, each rendered `
-    + `and shot. ${bad.length} of ${widths.length} runs broke.`, ``,
+    `## Settled widths`, ``,
+    `${WIDTHS.join(", ")} px (${SIDEWAYS} is a phone held sideways), `
+    + `each rendered and shot. ${bad.length} of ${widths.length} runs `
+    + `broke.`, ``,
     ...(bad.length ? [formatWidths(bad)] : []), ``];
 }

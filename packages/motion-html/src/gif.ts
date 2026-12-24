@@ -1,3 +1,4 @@
+import { CLASSES, assertRate } from '../../../tools/lib/frame-rate.mjs';
 import { chain, rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, statSync } from "node:fs";
@@ -26,12 +27,31 @@ export type GifResult = {
   attempts: number;
 };
 
-/** Widths, frame rates and palettes tried in turn, richest first. */
-const LADDER: { scale: number; fps: number; colours: number }[] = [
-  { scale: 1, fps: 20, colours: 256 }, { scale: 1, fps: 15, colours: 192 },
-  { scale: 0.8, fps: 15, colours: 128 }, { scale: 0.6, fps: 12, colours: 96 },
-  { scale: 0.5, fps: 10, colours: 64 }, { scale: 0.4, fps: 8, colours: 48 },
+/** Widths and palettes tried in turn, richest first. The rate is not
+ * a step: a loop stays under its cap by size or colours (rule 5ai). */
+const LADDER: { scale: number; colours: number }[] = [
+  { scale: 1, colours: 256 }, { scale: 0.8, colours: 192 },
+  { scale: 0.6, colours: 128 }, { scale: 0.5, colours: 96 },
+  { scale: 0.4, colours: 64 }, { scale: 0.3, colours: 48 },
+  { scale: 0.25, colours: 32 },
 ];
+
+const sourceFps = (src: string): number => {
+  const [num, den] = execFileSync("ffprobe", ["-v", "error",
+    "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate",
+    "-of", "csv=p=0", src]).toString().trim().split("/").map(Number);
+  return Math.round((num! / den!) * 1000) / 1000;
+};
+
+function loopRate(src: string, wanted?: number): number {
+  const asked = assertRate("animation",
+    wanted ?? CLASSES.animation.deliver);
+  const has = sourceFps(src);
+  if (!(has >= asked - 0.05)) throw new RangeError(`${src} has ${has} `
+    + `frames a second, under ${asked}: a frame is never repeated to reach `
+    + "the rate");
+  return asked;
+}
 
 const even = (n: number): number => Math.max(2, Math.round(n / 2) * 2);
 
@@ -42,12 +62,12 @@ export function makeGif(src: string, out: string, o: GifOptions = {}):
   GifResult {
   const cap = o.maxBytes ?? LOOP_CAP_BYTES;
   const width = o.width ?? 1080;
+  const fps = loopRate(src, o.fps);
   mkdirSync(dirname(out), { recursive: true });
   let attempts = 0;
   for (const step of LADDER) {
     attempts++;
     const w = even(width * step.scale);
-    const fps = Math.min(o.fps ?? step.fps, step.fps);
     const vf = `fps=${fps},scale=${w}:-2:flags=lanczos,split[a][b];` +
       `[a]palettegen=max_colors=${step.colours}:stats_mode=full[p];` +
       `[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`;

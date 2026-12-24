@@ -7,7 +7,7 @@ import { fingerprintOf, inboxPrint } from "../src/release";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, KEY, opts } from "./kit";
+import { CLIENT, KEY, opts, OWN } from "./kit";
 
 const cf = fakeCloudflare();
 const kit = tools();
@@ -17,6 +17,7 @@ const host = { client: CLIENT, ref: "secret:site-host:abcd1234",
   accountId: "theirs" };
 const input = (site: Site, stamp: string,
   over: Partial<LiveInput> = {}): LiveInput => ({ site, stamp, tools: kit,
+  own: OWN,
   options, host, domain: "demo.example", registrar: "Demo Names",
   inbox: "inbox@demo.example", mailSending: true,
   approved: approvalOf(site), gates: "build record 1 filed",

@@ -16,7 +16,7 @@ active ones.
    0.14. Ratio 3.95: weekend-first customers are about four times as
    likely to be among the lapsed. n check: 140 and 380 are over 60;
    49 and 46 people hold the trait, over 10. Not thin.
-   (`node scripts/test-math.mjs odds 0.35 0.12 140 380`.)
+   (`scripts/test-math.mjs odds 0.35 0.12 140 380`.)
 2. Three causes are in play, weighted by how likely the records make
    them: weekend price 0.5, repeat-trip fatigue 0.3, too few
    departure dates 0.2. Each test cell needs 15 conversions at about
@@ -46,6 +46,6 @@ average frequency of 2.5.
 - Cost to reach half at frequency 5 = 9,000 x 0.5 x 0.625 x (5 / 2.5)
   = AED 5,625.
 - Verdict: fits AED 8,000. Remaining AED 2,375 stays as the reserve.
-  (`node scripts/test-math.mjs reach '{...}'`.) Grade: measured on
+  (`scripts/test-math.mjs reach '{...}'`.) Grade: measured on
   the test, valid while the audience is not saturated: the second
   half costs more per person.

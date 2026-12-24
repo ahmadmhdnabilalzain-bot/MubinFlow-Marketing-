@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Use when forecasting revenue, setting invoicing terms, chasing payment
-or deciding whether the agency can afford a hire. Do not use it for
+or deciding whether the agency can afford a new cost. Do not use it for
 client media budgets; see [media money](media-money-and-transparency.md).
 
 ## Pipeline forecast
@@ -67,7 +67,7 @@ steps add weeks (see [UAE angle](../uae.md)).
 - Clients pay the full price before work (4qs), so there is no 50% start
   and no balance. The ageing steps below serve failed payments only.
 - Reserve: three months of fixed costs in cash. Below two, stop
-  discretionary hiring. [judgment]
+  discretionary spending. [judgment]
 - UAE context: in a 2026 credit-insurer survey, about three in five
   businesses offered terms up to one month and about one in three
   offered one to two months; around two in five invoices were settled
@@ -79,14 +79,14 @@ steps add weeks (see [UAE angle](../uae.md)).
 
 ## Chase ladder
 
-1. Day 1 overdue: friendly reminder with invoice copy.
-2. Day 7: write to the finance contact; confirm the payment date.
-3. Day 15: Account Manager involves the client's sponsor.
-4. Day 30: written notice that non-contractual work is held from day 45.
-5. Day 45: Operations holds that work; you write to the signer.
-6. Day 60: counsel letter; consider terminating per contract.
+Use the dated ladder in [collections and disputes](
+collections-and-disputes.md): written only, no calls; its day 30 pause
+and day 45 legal-route choice apply.
 
 ## Read the invoice dates before the cash plan
+
+Our own orders are paid before work (4qs): terms in days, as below, apply
+only to a payment that failed or a debt from before that rule.
 
 Before any cash plan or bank-limit view, read the invoices. A plan built
 on "the client is slow" without dates mixes money due now with money
@@ -94,7 +94,7 @@ not due.
 
 1. List every invoice for the client: number, date, terms in days,
    amount. Done when each row has a due date (date + terms).
-2. Run `node scripts/agency-sums.mjs ageing --today YYYY-MM-DD
+2. Apply by reading `scripts/agency-sums.mjs ageing --today YYYY-MM-DD
    id:date:days:aed ...`. An invoice due today is not overdue. Done
    when each row says overdue (with days) or not yet due.
 3. Split overdue before not yet due. Overdue is collected now, by the
@@ -115,27 +115,28 @@ On 13 December 2026: A101 (30 September) 44 days overdue, A102
 AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
 A101, day 7 note for A102. The agency's other inflows are AED 110,000
 a month, outgoings AED 150,000, cash AED 60,000, facility limit
-AED 80,000.
+AED 80,000. We give no credit terms: read these dated invoices as
+failed payments; the 30 days only drive the arithmetic.
 - On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
-  31 January AED 148,000. Limit unused.
+  31 January, with December's AED 42,000 invoice, AED 148,000. Limit
+  unused.
 - A month late: 31 December AED 20,000; 31 January AED 106,000.
 - Two months late: 31 December AED 20,000; 31 January AED -20,000, so
   AED 20,000 (25%) of the limit is used.
 Reply to the client: pay A101 and A102 this week; the next order is
 paid in full in advance (4qs). The facility holds in every case, so no
-hire is delayed on this client alone.
+planned spend is delayed on this client alone.
 
 ## Fee receivable at net 90
 
-Fees invoiced monthly and paid d days after the invoice leave unpaid,
-at any time, the fee of d / 30 months. Formula:
-**receivable = annual fee / 12 x d / 30**; add the days the agency
-takes to invoice to d. Method: compare it with cash in the bank and
-with a third of a year's fee. Worked: AED 1,260,000 a year is
-105,000 a month; net 90 leaves 3 x 105,000, AED 315,000 unpaid;
-net 60, AED 210,000; net 30, AED 105,000. Financing 315,000 at 8%
-costs AED 25,200 a year. Our term is the full price in advance (4qs),
-which leaves nothing unpaid.
+Fees invoiced monthly and paid d days after the invoice leave unpaid, at any
+time, the fee of d / 30 months. Formula: **receivable = annual fee / 12 x d
+/ 30**; add the days the agency takes to invoice to d. Method: compare it
+with cash in the bank and with a third of a year's fee. It shows why such
+terms are declined. Worked: AED 1,260,000 a year is 105,000 a month; net 90
+leaves 3 x 105,000, AED 315,000 unpaid; net 60, AED 210,000; net 30, AED
+105,000. Financing 315,000 at 8% costs AED 25,200 a year. Offer payment in
+advance only (4qs); a fee paid in advance leaves nothing unpaid.
 
 ## Pass-through and float
 
@@ -154,8 +155,8 @@ pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 ## Failure modes
 
 - Counting verbal yeses as signed: fix the weight by stage.
-- One late payer sinking cash: cap exposure per client at one month of
-  fees unpaid.
+- One late payer sinking cash: take every fee in advance (4qs), so no fee
+  is left unpaid; a failed payment stops the next work.
 - Forecasting revenue without invoice dates: cash arrives when invoices
   are paid, not when work is done.
 

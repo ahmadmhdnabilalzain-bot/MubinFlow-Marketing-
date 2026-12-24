@@ -27,8 +27,8 @@ register without a visible effort to be liked [judgment].
    regulated field ([compliance](../../compliance/SKILL.md), file
    `healthcare-advertising`).
 4. **Voice**: formal or warm, never a joke about the guest or the
-   client; Arabic in the register the brand uses. Gulf Arabic can be
-   warm and still formal; viral slang is not.
+   client; Arabic in formal standard Arabic unless the client asks for
+   a dialect. Warm can still be formal; viral slang is not.
 5. **People**: guests and clients are not filmed without consent;
    staff on camera only when the brand's own people agree. A
    celebrity or creator guest needs the permit check

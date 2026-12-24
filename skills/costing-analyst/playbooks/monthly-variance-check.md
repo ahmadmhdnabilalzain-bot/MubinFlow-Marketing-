@@ -2,8 +2,8 @@
 
 ## Trigger
 Month end, for every client on a package. The Operations Manager
-owns the check ([financials](
-../../operations-manager/frameworks/agency-financials.md)).
+owns the check (financials (
+`../../operations-manager/frameworks/agency-financials.md`)).
 
 ## Steps
 1. Read the client's sheet and its rate-card date. Done when the

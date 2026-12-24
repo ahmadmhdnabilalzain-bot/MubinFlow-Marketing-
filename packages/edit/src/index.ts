@@ -84,3 +84,5 @@ export type { HlsManifest as MarketingEditHlsManifest, PackResult as
 export { packWebAlpha as marketingEditWebAlpha } from "./web-alpha";
 export type { WebAlphaOptions as MarketingEditWebAlphaOptions,
   WebAlphaResult as MarketingEditWebAlphaMade } from "./web-alpha";
+export { layOverlays as marketingEditLayOverlays } from "./overlays";
+export type { Overlay as MarketingEditOverlay } from "./overlays";

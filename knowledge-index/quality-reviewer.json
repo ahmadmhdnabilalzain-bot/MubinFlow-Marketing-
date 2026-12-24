@@ -206,7 +206,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"807d0c0892",
+   "hash":"73780e7147",
    "tags":[
    "check","file","host","film","gemini","read","page","viewer"
   ],"sections":[
@@ -222,7 +222,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9b65111a82",
+   "hash":"123099fc57",
    "tags":[
    "judgment","dress","read","brand","pages","sheet","person",
    "compliance"
@@ -235,8 +235,8 @@
    [112,2,"Calendar and timing"],
    [125,2,"Language and voice"],
    [136,2,"Choosing"],
-   [149,2,"Traps"],
-   [160,2,"Worked mini-example"]
+   [150,2,"Traps"],
+   [161,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -271,7 +271,7 @@
   ]},
   {"file":
    "creator-piece.md",
-   "hash":"dac038e792",
+   "hash":"01f6a457dc",
    "tags":[
    "file","price","creator","piece","claim","release","check","creator's"
   ],"sections":[
@@ -393,7 +393,7 @@
   ]},
   {"file":
    "website-sheet.md",
-   "hash":"58b5f3e254",
+   "hash":"48c3fb6d38",
    "tags":[
    "line","check","gates","page","pass","evidence","fail","score"
   ],"sections":[
@@ -1046,7 +1046,7 @@
   ]},
   {"file":
    "the-critique.md",
-   "hash":"ae44ace1b9",
+   "hash":"4f23fbfef5",
    "tags":[
    "piece","pass","check","level","read","first","idea","three"
   ],"sections":[
@@ -1080,7 +1080,7 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"656c1a5189",
+   "hash":"c233ebd755",
    "tags":[
    "lines","page","score","fails","loaded","check","first","evidence"
   ],"sections":[
@@ -1189,7 +1189,7 @@
   ]},
   {"file":
    "measured-qc-run.md",
-   "hash":"b2914a07c9",
+   "hash":"22a200e2f3",
    "tags":[
    "file","film","pass","done","lines","against","held","steps"
   ],"sections":[
@@ -1203,7 +1203,7 @@
   ]},
   {"file":
    "measured-qc.md",
-   "hash":"62f15c10ef",
+   "hash":"ec2a498aa1",
    "tags":[
    "read","black","file","freeze","here","frame","clips","film"
   ],"sections":[
@@ -1260,7 +1260,7 @@
   ]},
   {"file":
    "web-qa-run.md",
-   "hash":"b3dfc18022",
+   "hash":"681b8acb96",
    "tags":[
    "site","done","held","page","failing","field","steps","baseline"
   ],"sections":[
@@ -1272,19 +1272,19 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"2cd20ab2e8",
+   "hash":"5b9be8ca76",
    "tags":[
-   "page","here","judgment","test","site","blocking","field","pass"
+   "page","here","judgment","site","test","blocking","field","pass"
   ],"sections":[
    [1,1,"Web QA: measured rows for a page or a site"],
    [11,2,"1. Core Web Vitals, and what \"pass\" means"],
    [34,3,"What a lab run looks like [run here]"],
    [71,2,"2. Performance budget rows"],
    [89,2,"3. Cross-browser and device matrix"],
-   [124,2,"4. Visual regression and screenshot diff"],
-   [162,2,"5. Accessibility, automated part"],
-   [181,2,"6. Links, redirects and structured data"],
-   [201,2,"7. The web QA hand-in"]
+   [125,2,"4. Visual regression and screenshot diff"],
+   [163,2,"5. Accessibility, automated part"],
+   [182,2,"6. Links, redirects and structured data"],
+   [202,2,"7. The web QA hand-in"]
   ]}
  ]},
  {"dir":"library/review-method","files":[
@@ -1641,7 +1641,7 @@
   ]},
   {"file":
    "critique-rendered-work.md",
-   "hash":"fe01a58509",
+   "hash":"058241753a",
    "tags":[
    "level","piece","check","pass","moves","returns","done","critique"
   ],"sections":[
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"8ed0fddc40",
+   "hash":"bc2530b2a8",
    "tags":[
    "film","arabic","page","read","check","stills","clipped","finding"
   ],"sections":[
@@ -1753,17 +1753,17 @@
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"706993b8b2",
+   "hash":"cb374dff7a",
    "tags":[
-   "page","checks","lines","done","pass","never","numbers","score"
+   "page","checks","lines","done","pass","never","numbers","phone"
   ],"sections":[
    [1,1,"Review a website against the minimum standard"],
    [10,2,"Steps"],
-   [52,2,"After launch"],
-   [56,2,"Limits"],
-   [66,2,"Numbers behind the lines (read 2026-12-14)"],
-   [78,2,"Traps"],
-   [87,2,"Choosing"]
+   [51,2,"After launch"],
+   [55,2,"Limits"],
+   [65,2,"Numbers behind the lines (read 2026-12-14)"],
+   [77,2,"Traps"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "review-cinema-frames.md",

@@ -33,7 +33,8 @@ function subject(w, lang, groups) {
   return `${list('product', w.product[lang], [...products,
     ['privacy-request', w.privacy[lang]]])}\n<div class="ct-kind">\n${
     list('kind', w.question[lang],
-      ['demo', 'enquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;
+      ['demo', 'enquiry', ...(w.walkthrough ? ['walkthrough'] : [])]
+        .map((k) => [k, w[k][lang]]))}\n</div>`;
 }
 
 /** What is said beside each field that is wrong. Where a line has no

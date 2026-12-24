@@ -11,6 +11,9 @@
 
 ## Assets
 
+The film's prepared list, story to test take, is filed before any film
+request (`LEDGER.md` 5at) and is not shown here.
+
 ### Asset dl-plate-1
 - id: dl-plate-1
 - purpose: A1, an empty villa doorway at 4 pm, the plate for the real

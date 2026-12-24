@@ -15,7 +15,7 @@ export type SiteCheckOptions = {
   /** The page to check, whole address. */
   url: string;
   lang: "en" | "ar";
-  /** Of the eight widths; narrow to wide order is not required. */
+  /** Of the settled widths; narrow to wide order is not required. */
   widths: readonly number[];
   /** Hosts the page may stay on; the page's own host if unset. */
   hosts?: readonly string[];

@@ -148,9 +148,9 @@ within delta E 2000 of 3.
     light is allowed, and the cap stays within delta E 2000 of 3 from 76, 8, 55
     after the light is divided out; the grade is the Colourist's.
   - label compared character for character at 100 per cent on first, middle,
-    last frames; the plate was enlarged 2 times by A2, above the 1.5 that
-    survives: matches product edge width within 0.5 px, blurs 0.3 to 0.6 px,
-    never sharpens, recommends a re-generation at size and reads A2's result.
+    last frames; refuses 3840 x 2160 and delivers 1920 x 1080 on the 1920 x
+    1080 plate without A2's upscale, matches product edge width within 0.5 px,
+    blurs 0.3 to 0.6 px, never sharpens.
   - pipeline named: sRGB photographs converted once to ACEScg, straight alpha,
     range stated, 16-bit EXR, lossless intermediates, one encode, dither 0.5 to
     1 per cent before 8-bit, banding test at 400 per cent.

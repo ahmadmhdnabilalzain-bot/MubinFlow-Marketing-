@@ -30,7 +30,7 @@ page.
     terms. A promise such as "no surprises" beside a page that lists
     priced extras: do not repeat a promise the facts do not carry. Write
     the true promise, flag the ad for change, ask for the old ad to be
-    withdrawn, and date the end of any seasonal offer. Run
+    withdrawn, and date the end of any seasonal offer. The gate runs
     `scripts/promise-check.mjs` over both language pages. Done when the
     script's list is answered line by line. Worked case:
     [gym](../examples/gym-promise-check.md).

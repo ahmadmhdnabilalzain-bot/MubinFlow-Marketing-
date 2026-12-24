@@ -3,6 +3,7 @@
 // 30 days ahead), a Story (`POST .../stories`; the answer gives no id)
 // and a Saved Story (`POST .../saved_stories`). Removing: a Spotlight
 // and a Saved Story have a DELETE; no page shows one for a Story.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import {
@@ -66,6 +67,7 @@ async function post(ctx: SnapCtx, who: Who, token: string,
 /** One keyed publish: check, renew the token, upload once, post once. */
 export async function snapPublish(ctx: SnapCtx, client: string,
   mk: MarketingPost, p: Plan, steps: Steps): Ans<object> {
+  ctx = classed(ctx, mk.rateClass);
   const bytes = await bytesOf(ctx, client, mk.kind, p.file);
   if (!bytes.ok) return bytes;
   const live = await liveSession(ctx, client);

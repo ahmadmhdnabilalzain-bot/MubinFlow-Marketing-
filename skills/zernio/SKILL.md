@@ -44,7 +44,7 @@ content is released by the client first (48 hours of silence approves,
    [time zones](time-zones-gulf.md).
 3. Before any link goes to a client, read
    [scopes and access](scopes-and-access.md).
-4. Run the plan through `scripts/check-zernio-plan.mjs` before a
+4. Read the plan through `scripts/check-zernio-plan.mjs` before a
    month is queued.
 
 ## Operating principles
@@ -117,8 +117,9 @@ content is released by the client first (48 hours of silence approves,
 - [Sources](sources.md): read to check where a fact comes from.
 
 The checker `scripts/check-zernio-plan.mjs` reads a plan as JSON:
-accounts with scopes, posts with entries, media, keys and a cost
-block. It flags scopes, times, captions, keys, media, caps, platform
+accounts with scopes, posts with entries, media, keys, a cost block
+and each row's `calendarAt`. It flags scopes, times (gone by, no
+zone, over 15 minutes from the calendar), captions, keys, media, caps, platform
 fields and a cost above half the smaller package price.
 
 Shared packs: [platform-specs](../platform-specs/SKILL.md) for

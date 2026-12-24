@@ -33,12 +33,14 @@
    "instead": [
     "the right rate"
    ],
-   "gap": [
-    "the frame-rate unit is not merged: no maker or delivery check",
-    "refuses a wrong rate yet"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-frame-rate"
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "planted: animation at 24"
+   }
   },
   {
    "id": "5at",
@@ -49,11 +51,14 @@
    "instead": [
     "prepare first"
    ],
-   "gap": [
-    "briefed to the film method unit"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-film-method"
+   "block": {
+    "file": "tools/lib/social-genfilm-prepared.mjs",
+    "fn": "preparedGate"
+   },
+   "attempt": {
+    "file": "tools/social-genfilm-prepared.test.mjs",
+    "test": "refuses the film before any paid call"
+   }
   },
   {
    "id": "5au",

@@ -21,11 +21,11 @@ export const LOUDNESS_TARGET = Object.freeze({
 /** Reading limits for an upright phone. English and Arabic are the
  * same as LIMITS_TALL in packages/delivery-profiles/src/captions-limits.ts
  * (a test keeps them equal). SOURCE: Netflix timed-text style guides,
- * 20 characters a second for adult programmes, a shortest event of
- * 5/6 s; 32 characters a line and a 5 s longest event are the
- * product's own narrowing for a phone held upright. */
+ * a shortest event of 5/6 s; 17 characters a second, 32 characters a
+ * line and a 5 s longest event are our own narrowing for phone-first
+ * social film on a phone held upright. */
 export const READING = Object.freeze({
-  charsPerLine: 32, maxLines: 2, maxCharsPerSecond: 20,
+  charsPerLine: 32, maxLines: 2, maxCharsPerSecond: 17,
   minSeconds: 5 / 6, maxSeconds: 5, gapSeconds: 0.08, pauseSeconds: 0.9,
 });
 

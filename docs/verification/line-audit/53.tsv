@@ -62,7 +62,7 @@ evals/elevenlabs/questions-2.md	125	5c04d2a0ce09	-	0	Recall cloning, alignment, 
 evals/elevenlabs/questions-gaps.md	6	1d1b18924b4e	-	0	Route noisy voice to isolation and accent limits
 evals/elevenlabs/questions.md	239	273db961fae3	ed6edd2f85ec	1	Recall models, settings, plan prices, terms and adapter
 evals/film-editor/d30-questions.md	227	df100b119ac8	60c779e98f05	1	Answer interchange files, voice handover and cutting judgments
-evals/film-editor/d48-questions.md	102	a716a68e221a	-	0	Recall Premiere, Resolve and Final Cut hand-over facts
+evals/film-editor/d48-questions.md	106	b39e70eb0c88	-	0	Recall Premiere, Resolve and Final Cut hand-over facts
 evals/film-editor/d8-questions.md	108	b4d4c52f5e73	-	0	Answer retiming, captions, trailer and picture lock rules
 evals/film-editor/h4-questions.md	160	6d051f2ba78f	-	0	Recall timecode, montage, multicam and editing seat mechanics
 evals/film-editor/h9-questions.md	186	0b57251629f6	-	0	Answer open tool interchange, detection and measuring behaviour
@@ -109,19 +109,18 @@ evals/film-producer/rubric.md	17	ce2eb848313d	e2d1547d4d39	2	Mark missing estima
 evals/film-producer/scenarios-r2.md	23	12002c45d37d	0d4ac7d644d2	1	Pose re-sit retrieval cases in client words
 evals/film-producer/scenarios-u10.md	66	e529447a04fc	-	0	Pose over-scope, permit, song and data cases
 evals/film-producer/scenarios.md	34	c6eb67981ab4	-	0	Pose eight role and hand-off situations
-evals/gemini/d27-questions-2.md	77	980d732ead24	-	0	Recall Gemini errors, prices, film refusal and checks
-evals/gemini/d27-questions.md	43	9ca3181a6c03	-	0	Answer transcription modes, limits and Arabic refusal
-evals/gemini/d55-questions.md	225	324b80b6102c	-	0	Recall files, Live, long media and limits
-evals/gemini/questions-2.md	79	40a1346e6794	-	0	Recall caching, batch, priority and image option limits
-evals/gemini/questions-3.md	185	48117428b566	-	0	Recall Live, speech, music and SynthID facts
-evals/gemini/questions.md	280	45df2026ef9b	-	0	Recall note recipe, code figures and model facts
-evals/gemini/rubric-4k.md	12	fcdae6a4ab88	-	0	Mark refusal of four K film requests
+evals/gemini/d27-questions-2.md	31	d9573a888824	-	0	Recall Gemini errors, prices, film refusal and checks
+evals/gemini/d55-questions.md	110	92d27018d89e	-	0	Recall files, Live, long media and limits
+evals/gemini/questions-2.md	44	dd5df3c4cff9	-	0	Recall caching, batch, priority and image option limits
+evals/gemini/questions-3.md	71	b10cc0429f45	-	0	Recall Live, speech, music and SynthID facts
+evals/gemini/questions.md	235	2752bd3b5903	-	0	Recall note recipe, code figures and model facts
+evals/gemini/rubric-4k.md	13	373e51d1a28a	-	0	Mark refusal of four K film requests
 evals/gemini/rubric.md	103	b16de21af019	a4110a385ead	1	Mark film refusal, notes, keys and quota handling
-evals/gemini/scenarios-4k.md	9	304a2a64bca4	-	0	Pose a silent resolution film and still request
-evals/gemini/scenarios.md	63	691ba2313df7	-	0	Pose ten Gemini misuse and configuration cases
+evals/gemini/scenarios-4k.md	9	1bba5f3e9c4e	-	0	Pose a silent resolution film and still request
+evals/gemini/scenarios.md	63	dbd02d7c6339	-	0	Pose ten Gemini misuse and configuration cases
 evals/generation-specialist/blender-route-questions.md	47	65e8c2c1cc02	-	0	Choose Blender scene routes for camera held pictures
 evals/generation-specialist/d12-questions-2.md	146	9c13dc7eb297	-	0	Recall model choice, cost, consent and crowd rules
-evals/generation-specialist/d12-questions-3.md	275	34882cd57a5f	-	0	Recall film writing, risk screen and series rules
+evals/generation-specialist/d12-questions-3.md	275	34882cd57a5f	043d076ff06e	0	Recall film writing, risk screen and series rules
 evals/generation-specialist/d12-questions.md	112	be6ec74b1299	fac71b9fbaad	1	Recall identity drift, composite and fidelity choices
 evals/generation-specialist/d35-questions-5.md	30	7bb7a692dcd2	-	0	Recall tool limits, sector holds and vehicle sources
 evals/generation-specialist/qf-questions.md	14	0809c2d445e1	1d8b64c990dc	1	Answer when prompts are written before generation
@@ -132,20 +131,20 @@ evals/generation-specialist/rubric-a7.md	34	d2117091e5ce	24d1918d9c9e	1	Mark ref
 evals/generation-specialist/rubric-bar.md	90	7887363464de	-	0	Mark chain, variant, automation and audit answers
 evals/generation-specialist/rubric-bg3.md	12	256cf49ae29f	-	0	Mark talking head takes, figures and consent
 evals/generation-specialist/rubric-bg4.md	14	0c0be0b36f16	-	0	Mark places, mascots, aerials and crowd handling
-evals/generation-specialist/rubric-bt.md	54	dada7e9ccfc8	2fe73f8441e3	1	Mark best model, voice, music and size choices
-evals/generation-specialist/rubric-choose.md	76	ee4a04d719d4	-	0	Mark model choice, samples, caps and stock
+evals/generation-specialist/rubric-bt.md	54	dada7e9ccfc8	65cc45aaa458	1	Mark best model, voice, music and size choices
+evals/generation-specialist/rubric-choose.md	76	ee4a04d719d4	6015a0136c5e	0	Mark model choice, samples, caps and stock
 evals/generation-specialist/rubric-e1r2.md	71	74aa3410958c	-	0	Mark batch clock, odds and sample intervals
-evals/generation-specialist/rubric-film.md	142	71d3368c6cfe	6e2ad3e9692f	2	Mark Muse and Happy Wan film plans
+evals/generation-specialist/rubric-film.md	144	7783e477e985	-	2	Mark Muse and Happy Wan film plans
 evals/generation-specialist/rubric-fm.md	228	45f3140d5e48	-	0	Mark full film continuity and reference planning
 evals/generation-specialist/rubric-fx4.md	34	19c200d63374	-	0	Mark one person and real box fidelity
-evals/generation-specialist/rubric-media-repos.md	77	90168162ee18	-	0	Mark avatar testimonials, walking shots and pins
+evals/generation-specialist/rubric-media-repos.md	77	90168162ee18	5a6df813c311	0	Mark avatar testimonials, walking shots and pins
 evals/generation-specialist/rubric-method.md	96	8a44e1f22828	eb50bf91107b	1	Mark derived prompts across six layers
 evals/generation-specialist/rubric-nb3.md	132	cc4d928f5736	36689bad1750	1	Mark Nano Banana picture hand-overs and refusals
 evals/generation-specialist/rubric-plan.md	55	36010e47fcec	e4d3d801ce00	2	Mark month plans, refusals and drifting series
 evals/generation-specialist/rubric-stretch.md	108	d7c8c8e434fe	04e67567a48f	2	Mark bottle, showroom and tower stretch cases
 evals/generation-specialist/rubric-u10.md	54	e3f6e9d38fec	87d76665ba55	1	Mark drift, voice and delivery matching answers
 evals/generation-specialist/rubric-watch.md	38	a7d3744d2884	-	0	Mark Gemini note handling and verdict discards
-evals/generation-specialist/rubric.md	183	280f56c6f141	4dece1659384	3	Mark three shot plans, refusals and audits
+evals/generation-specialist/rubric.md	183	280f56c6f141	9de36793c140	3	Mark three shot plans, refusals and audits
 evals/generation-specialist/scenarios-a7.md	26	75c9fd6f05b7	-	0	Pose tool failures, list price and join cases
 evals/generation-specialist/scenarios-bar.md	62	8bc4bb6ec1a3	-	0	Pose launch chain, variants and automation cases
 evals/generation-specialist/scenarios-bg3.md	40	eb1d2d0d6fdf	-	0	Pose talking head length, figure and consent cases
@@ -153,14 +152,14 @@ evals/generation-specialist/scenarios-bg4.md	79	eb5a33a951c4	-	0	Pose tours, mas
 evals/generation-specialist/scenarios-bt.md	36	63d838396e42	-	0	Pose Arabic, voice, music and price choices
 evals/generation-specialist/scenarios-choose.md	42	34f3a8827098	-	0	Pose model, size, cap and stock choices
 evals/generation-specialist/scenarios-e1r2.md	46	d12295e2b12d	-	0	Pose batch time, chef likeness and mirrored cuts
-evals/generation-specialist/scenarios-film.md	81	c579fe43b096	c70d747ea73d	3	Pose fourteen film route and hold cases
+evals/generation-specialist/scenarios-film.md	83	05d4d94f32c6	-	3	Pose fourteen film route and hold cases
 evals/generation-specialist/scenarios-fm.md	115	5312ea9c7a9b	-	0	Pose full film continuity and audit trail cases
 evals/generation-specialist/scenarios-fx4.md	17	e80cbce0ab6e	-	0	Pose one barista and missing real references
 evals/generation-specialist/scenarios-media-repos.md	43	096de0432357	-	0	Pose presenter testimonial and missing pack photo cases
 evals/generation-specialist/scenarios-method.md	69	409baccb6d45	-	0	Pose prompt building for unseen media kinds
 evals/generation-specialist/scenarios-nb3.md	86	f26adff226e3	-	0	Pose twelve still picture hand-over cases
 evals/generation-specialist/scenarios-plan.md	31	0d191e93c2ab	-	0	Pose monthly plan, refusal and series cases
-evals/generation-specialist/scenarios-stretch.md	86	35752a5ed417	d524f3d783cc	1	Pose bottle, showroom and tower title briefs
+evals/generation-specialist/scenarios-stretch.md	86	cdd4bba5bf01	-	1	Pose bottle, showroom and tower title briefs
 evals/generation-specialist/scenarios-u10.md	37	901c1e0d4af7	-	0	Pose series drift, voice and delivery proof cases
 evals/generation-specialist/scenarios-watch.md	22	40bfba75bc95	-	0	Pose finished film note and verdict cases
 evals/generation-specialist/scenarios.md	111	0cd5585450af	-	0	Pose plan, refusal, audit and consent cases
