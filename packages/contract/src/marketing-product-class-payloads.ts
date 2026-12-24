@@ -35,6 +35,8 @@ export const MARKETING_PAYLOADS_CARRIED_BY_NONE = {
     + "service, never through an action class.",
   report: "A report is shown to the client in the app; it is no "
     + "platform operation, so no class carries it as one.",
+  send: "No list send is sold or run for a client (4uf), so no class "
+    + "carries one.",
 } as const satisfies Partial<Record<MarketingActionPayloadType, string>>;
 
 type P = MarketingActionPayloadType;
@@ -51,8 +53,6 @@ const CARRIES: Partial<Record<MarketingActionClassId, readonly P[]>> = {
   "publish-post-made-after-calendar-release": POST,
   "publish-post-outside-calendar": POST,
   "restart-social-after-stop": ["post", "reply"],
-  "send-in-approved-flow": ["send"],
-  "send-one-off-campaign": ["send"],
   "send-reply-in-listed-classes": ["reply"],
   "send-reply-outside-listed-classes": ["reply"],
   "moderate-comment-in-listed-classes": ["moderate"],

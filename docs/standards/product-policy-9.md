@@ -2,19 +2,6 @@
 
 Part 9 of 9.
 
-#### `business-kit`
-Service: logo-identity. Cadence: once.
-Client approval: unless-standing, waived by template-reexport-rules. Release:
-yes, by client.
-Screen: queue, with the action it feeds.
-Needs: brand-guidelines, logo-routes, usage-report.
-
-#### `service-plan`
-Service: standalone. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: order.
-Needs: client-brief.
-
 #### `service-update`
 Service: standalone. Cadence: weekly.
 Client approval: none. Release: yes, by show.

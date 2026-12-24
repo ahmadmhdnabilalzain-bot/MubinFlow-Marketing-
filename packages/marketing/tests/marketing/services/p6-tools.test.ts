@@ -120,9 +120,6 @@ const send = (over = {}) => ({ client: CLIENT, key: KEY,
 // 4uf: no campaign is sold, so the specialist's own door refuses every
 // send; the order service mail goes out through the order flow alone.
 describe("message_send", () => {
-  const flow = () => standing("approved-message-flow", CLIENT, { level: 1,
-    limits: undefined, states: { audience: "email-campaign-1",
-      trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
   const refused = async (over: Record<string, unknown>,
     opts: Record<string, unknown> = {}) => {
     const { host } = await rig("email-campaign", "crm-email-specialist",
@@ -135,11 +132,6 @@ describe("message_send", () => {
   it("refuses a one-off send", async () => {
     await refused({});
   });
-  it("refuses a send inside an approved flow, with a standing release",
-    async () => {
-      await refused({ flow: true, standingRelease: "rec-1" },
-        { standing: flow() });
-    });
   it("refuses a WhatsApp send", async () => {
     await refused({ channel: "whatsapp", subject: undefined,
       template: "eid_hours" });

@@ -2,16 +2,6 @@
 
 Part 6 of 9.
 
-#### `site-is-upgrade`
-Row: website-concept needs assessment-website (signed-off).
-When: the job upgrades an existing website.
-Holds when in scope: the client's profile says so.
-
-#### `brand-is-none`
-Row: website-concept needs logo-routes (signed-off).
-When: the client has no brand, so the logo job comes first.
-Holds when in scope: the client's profile says so.
-
 #### `brand-guidelines-ordered`
 Row: website-concept needs brand-guidelines (signed-off).
 When: the order includes a brand-guidelines document.
@@ -284,3 +274,15 @@ Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
+
+#### `competitor-watch`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `marketing-strategy`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: strategy.
+Needs: client-brief, research-dossier.

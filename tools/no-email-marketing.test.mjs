@@ -112,6 +112,21 @@ test('4uf: no product screen, artefact or release is a list send', () => {
   const art = read('org/artifacts.json').artifacts
     .find((a) => a.id === 'email-campaign');
   assert.equal(art.inProduct, false);
-  const releases = read('org/release-policy/standing.json').standingReleases;
-  assert.equal(releases.find((r) => r.id === flows[0]).inProduct, false);
+});
+
+test('4uf: no policy class or standing release sends to a list', () => {
+  const gone = new RegExp('^(send-in-approved-flow|send-one-off-campaign|'
+    + 'go-live-flow|send-above-release-gate|restart-sends-or-flows|'
+    + 'use-new-segment-for-send|approved-message-flow|'
+    + 'write-copy-inside-approved-flow)$');
+  const texts = ['org/release-policy', 'org/lifecycle'].flatMap((d) =>
+    fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.json'))
+      .map((f) => `${d}/${f}`));
+  texts.push(...['policy', 'lifecycle', 'product-class-payloads']
+    .map((n) => `packages/contract/src/marketing-${n}.ts`));
+  const found = texts.flatMap((f) =>
+    [...fs.readFileSync(path.join(ROOT, f), 'utf8')
+      .matchAll(/"([a-z-]+)"/g)].filter((m) => gone.test(m[1]))
+      .map((m) => `${f}: ${m[1]}`));
+  assert.deepEqual(found, []);
 });

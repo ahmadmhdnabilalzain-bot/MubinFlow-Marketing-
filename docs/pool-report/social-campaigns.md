@@ -6,9 +6,10 @@ measured.
 
 ## What was upgraded (from git)
 
-96 commits touched the pool's map, scope, cards or door in the last day:
+97 commits touched the pool's map, scope, cards or door in the last day:
 - Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
+- Handover, chat record, two types and refreshed files
 - Join languages, dates and the film's own approval; refresh
 - Pool proof: claims are listed only; unreachable files given a road
 - Mend ten found faults, each with a test that fails if it returns
@@ -18,14 +19,13 @@ measured.
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
-- Mend two links of the packs; a worker refreshes the row of what it edits
 
 Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4807 sources, 26599 KB.
+4807 sources, 26598 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -45,8 +45,8 @@ Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
-2477 (12981 KB) are shared with some services; 537 (2986 KB) are this
+1793 sources (10637 KB) are common to every service and copied into this one;
+2477 (12981 KB) are shared with some services; 537 (2985 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 409 KB | 104687 |
-| review | 237 KB | 60692 |
-| plan | 199 KB | 51003 |
-| study | 549 KB | 140631 |
-| all | 194 KB | 49552 |
+| make | 409 KB | 104627 |
+| review | 237 KB | 60632 |
+| plan | 199 KB | 50943 |
+| study | 549 KB | 140571 |
+| all | 193 KB | 49492 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 300693 | 75173 |
+| stable door prefix (cached) | 300453 | 75113 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads

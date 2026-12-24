@@ -349,8 +349,7 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "per-campaign",
-    clientApproval: "unless-standing",
-    waivedBy: ["approved-message-flow"],
+    clientApproval: "always",
     release: true,
     releasedBy: "client",
     feeds: [],
@@ -1242,11 +1241,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "unless-standing",
-    waivedBy: [
-      "released-content-calendar",
-      "approved-message-flow",
-      "released-paid-plan",
-    ],
+    waivedBy: ["released-content-calendar", "released-paid-plan"],
     release: true,
     releasedBy: "client",
     feeds: [

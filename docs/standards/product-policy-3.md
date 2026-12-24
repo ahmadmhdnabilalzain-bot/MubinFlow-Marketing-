@@ -2,13 +2,6 @@
 
 Part 3 of 9.
 
-#### `launch-or-unpause-campaign`
-Launch or unpause a campaign
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
-Person: client.
-
 #### `auto-create-ads-or-targeting`
 Auto-created ads and auto-set targeting
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -285,3 +278,9 @@ Research pull rules.
 Agent: marketing-strategist. In product: yes.
 Based on: none. From level 2.
 Must state: named pulls, sources, owner, limits, end date.
+
+#### `ops-queue-rules`
+Queue and WIP rules.
+Agent: operations-manager. In product: yes.
+Based on: none. From level 2.
+Must state: WIP caps, queue rules, extra checks, owner, end date.

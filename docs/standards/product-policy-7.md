@@ -2,18 +2,6 @@
 
 Part 7 of 9.
 
-#### `competitor-watch`
-Service: always. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `marketing-strategy`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: strategy.
-Needs: client-brief, research-dossier.
-
 #### `roadmap-90d`
 Service: always. Cadence: quarterly.
 Client approval: none. Release: no.
@@ -282,3 +270,16 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: publishing-log, measurement-plan, engagement-log
 (agency-handles-replies).
+
+#### `assessment-paid`
+Service: paid. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `paid-media-plan`
+Service: paid. Cadence: quarterly.
+Client approval: always. Release: yes, by client.
+Screen: plan.
+Needs: budget-allocation, marketing-strategy, measurement-plan,
+research-dossier, keyword-map (campaign-is-search).
