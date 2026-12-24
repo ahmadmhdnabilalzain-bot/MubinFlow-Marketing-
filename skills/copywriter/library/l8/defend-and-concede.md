@@ -26,8 +26,8 @@ and the sign-off route.
 4. Name what you rejected and why (the near alternative and the cost of
    choosing it). A client who sees the rejected options trusts the
    choice more.
-5. Show it in place (on the page, the phone, the board), in both
-   languages, not as a list of lines.
+5. Show it in place (on the page, the phone, the board), in each
+   language of the order (5bf), not as a list of lines.
 
 ## Receiving feedback: steps
 
@@ -69,7 +69,7 @@ and the sign-off route.
 
 - A client with a second approver: written rationale and the claims log
   with the copy.
-- A sensitive or high-risk piece: two checks of our own, the adviser's
+- A sensitive or high-risk piece: two agent checks of our own, both
   before the client sees it.
 - A quick social task: one line of reason.
 - A disagreement on taste only: test it, or the decider decides.

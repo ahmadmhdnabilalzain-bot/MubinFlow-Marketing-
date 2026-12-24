@@ -26,9 +26,9 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 3. **No middle path by default**: Gulf words or rhythm count as the
    dialect ask of rule 2. When the client asks, avoid forms tied to one
    community or city unless the brief names that audience in the UAE;
-   check the nationality mix in the brief. Never on a website: website
-   Arabic is standard Arabic as a newspaper writes it, with no dialect
-   and no accent (ledger 4ke).
+   check the nationality mix in the brief. A website too is standard
+   Arabic as a newspaper writes it unless the client asks for a dialect,
+   then that dialect (4rh, 4um).
 4. **Rules about dialect**: a 2013 report said ad language had to be
    MSA or the local Emirati dialect, which the 2018 media guide I read
    does not repeat, so treat it as unverified [unverified]. A 2025

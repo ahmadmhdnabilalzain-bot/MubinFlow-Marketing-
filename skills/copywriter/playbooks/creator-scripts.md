@@ -94,8 +94,9 @@ that feels natural to TikTok, using its styles and features. [S87]
     creator's voice. The client may change facts and claims only, not the
     creator's tone. The creator may decline a line that is not
     true for them or that they would not say; a declined must-say
-    goes to the Account Manager, not around the creator. A late
-    change after that round needs a new date.
+    goes to the Account Manager, not around the creator. No
+    further round follows; a new piece comes from what is left in the
+    package or a new order (5ba).
 12. **Name the tone kept.** Write the register as a thing to keep
     (for example dry and self-mocking), not only "in her voice".
 13. **Log the advertiser permit number** where the creator needs

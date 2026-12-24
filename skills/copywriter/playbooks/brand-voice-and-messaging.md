@@ -18,10 +18,10 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
 2. **Gather customer language** ([voice of
    customer](../frameworks/voice-of-customer.md)).
    Done when ten phrases are logged.
-3. **Ask the owner for beliefs, not adjectives**, in the intake
-   conversation or by written message (we hold no meetings or calls): what do
-   you never say; what would you say to a customer who is wrong; what
-   do competitors say that you refuse to. Done when you hold at least
+3. **Draw out beliefs, not adjectives**, in the open intake talk or a
+   written message (we hold no meetings or calls), with no fixed list of
+   questions: listen for what they never say, what they would tell a
+   customer who is wrong, what they refuse to copy. Done when you hold
    five "we believe, so we say" statements.
 4. **Pick three voice traits with a boundary each.** A trait without a
    limit is an adjective. Format: "Warm, not chatty: we use the

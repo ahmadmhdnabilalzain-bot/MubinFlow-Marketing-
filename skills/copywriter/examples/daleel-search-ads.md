@@ -83,13 +83,14 @@
   `platform-specs` and checked in the ad preview; no pinning.
 - Language: ar.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
-- Headline: 6 headlines, counts in brackets, with an English gloss:
+- Headline: 7 headlines, counts in brackets, with an English gloss:
   1. صيانة تكييف في أبوظبي (21), "AC maintenance in Abu Dhabi"
   2. فني يتصل بك قبل الوصول (22), "The technician calls before arriving"
   3. نافذة وصول مدتها ساعتان (23), "Arrival window of two hours"
   4. احجز خلال دقيقة عبر واتساب (26), "Book within a minute on WhatsApp"
   5. السعر يُتفق عليه قبل العمل (26), "Price agreed before the work"
   6. تقييم 4.6 من 540 مراجعة (23), "Rating 4.6 from 540 reviews"
+  7. هل يخرج هواء دافئ من المكيف؟ (28), "Warm air from the air conditioner?"
 - Body: 2 descriptions, counts in brackets, with an English gloss:
   1. يتصل بك الفني قبل الزيارة ونافذة وصوله ساعتان. احجز عبر واتساب في
      دقيقة واحدة. (78) "The technician calls you before the visit, in a

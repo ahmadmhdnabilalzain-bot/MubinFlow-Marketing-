@@ -13,7 +13,8 @@ social or video placements.
   first line of the primary text carry the client's big Ambition for
   the product, before any offer, price or cost line.
 - Every Arabic line goes out with its English gloss and its Arabic
-  gate record (4me), in formal Modern Standard Arabic (4rh). A line
+  gate record (4me), in formal Modern Standard Arabic unless the client
+  asked for a dialect (4rh). A line
   with no gloss or no record is not handed off.
 - Never invent a price or a discount: an ad carries only a price the
   client holds. Our own prices are not ad copy.

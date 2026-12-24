@@ -93,8 +93,9 @@ say it is not Arabic-checked (4rk).
   a looping timer never does. Pick the deadline, not the timer.
 - A client wants reviews: ask every customer in the same words; do not
   filter to the happy ones, which Google names as barred [S17503].
-- A client wants a before-and-after: health and weight ads go to
-  18-plus and state the time taken [S17502]; else drop the image.
+- A client wants a before-and-after: keep it out of paid medical and
+  health-effect ads ([claims](../checklists/claims-and-policy.md)); where
+  allowed, 18-plus with the time taken [S17502]; else drop the image.
 - An entry is wanted for an award: only run work qualifies [S17504].
 
 ## Settings read 2026-12-14

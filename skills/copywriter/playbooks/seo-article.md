@@ -17,10 +17,10 @@ standard to cite.
    the primary query; note format (guide, list, calculator), depth and
    what they miss. Done when you can say what your piece adds that
    they lack: first-hand data, a worked example, a dated rule check.
-2. **Ask the expert in writing** (no calls or meetings): three
-   questions to the client's
-   specialist (Hessa at Tharwa, Dr Reem at Sahaab): what do clients get
-   wrong, what changed recently, what would you tell a friend. Record
+2. **Ask the expert in writing** (no calls or meetings), as an open
+   talk with the client's specialist (Hessa at Tharwa, Dr Reem at Sahaab),
+   never a fixed list: what clients get wrong, what changed recently, what
+   they would tell a friend. Record
    quotes with permission. Done when you hold three insights not in
    the top results.
 3. **Outline by questions.** Headings are the questions a reader asks,
@@ -34,8 +34,8 @@ standard to cite.
    readers be told who wrote and how [S1]. Done when each section has
    one concrete detail (a number, name, date, example).
 5. **Cite and date.** Every rule, rate or deadline names its authority
-   and the date it was checked. Rules change: write "as at 6 December
-   2026" and set a review date. Done when each volatile fact has a
+   and the date it was checked. Rules change: write "as at <the date
+   checked>" and set a review date. Done when each volatile fact has a
    named source in the text.
 6. **Title and description**: unique per page, descriptive, no
    stuffing, matching the page's language; Google may rewrite them and

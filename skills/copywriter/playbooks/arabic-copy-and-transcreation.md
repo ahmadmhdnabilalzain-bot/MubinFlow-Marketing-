@@ -17,7 +17,7 @@ exists, placement limits, and the Arabic gate (4me).
     transcreation](../frameworks/localisation-transcreation.md)).
    Done when each field carries its route and reason.
 2. **Fix the register** (formal MSA; a dialect only when the client asked for
-   it, 4rh; a website is always MSA, ledger 4ke) and the address form from the
+   it, 4rh, on a website too) and the address form from the
    voice guide ([Arabic craft](../frameworks/arabic-craft.md)). Open the [Arabic
    review checklist](../checklists/arabic-review.md) now, not at the end, and
    run it as you write. Done when the brief says who is speaking to whom.

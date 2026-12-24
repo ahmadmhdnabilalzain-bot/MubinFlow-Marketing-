@@ -14,7 +14,7 @@ the working split.
 | Role | Owns | Hands over |
 |---|---|---|
 | Strategist | Insight, proposition | Brief, proof, "why not" |
-| Writer | Words, order, both languages | Copy deck, limits, notes |
+| Writer | Words, order, chosen languages | Copy deck, limits, notes |
 | Designer | Picture, hierarchy, type | Layout with room for both |
 | Account manager | The client route | Feedback, sign-off |
 
@@ -26,7 +26,8 @@ the working split.
 2. Agree what each does: the picture says one thing, the words say the
    next. Say it aloud: "image: X; line: Y".
 3. Give the designer a copy deck: each text field, its role, a
-   character target, a short and a long version, and both languages.
+   character target, a short and a long version, and each chosen language
+   (5bf).
    Never send copy in a message body without the field names.
 4. Ask the designer for the space: line count and width for each
    field, the longest acceptable Arabic, and where the Arabic sits.
@@ -64,7 +65,7 @@ picture compete for the same job, and one gets cut late and badly.
 
 ## Quality gate
 
-- Field-by-field copy deck with limits; space for both languages.
+- Field-by-field copy deck with limits; space for each chosen language.
 - Final artwork proofed against the deck; one change route.
 - Strategist's proposition visible in the layout.
 

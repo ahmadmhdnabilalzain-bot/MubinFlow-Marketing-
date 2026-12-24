@@ -86,7 +86,8 @@ December 2026:
   3 and description 2 are not guaranteed [S36610].
   Google does not recommend pinning for most advertisers and says to
   pin two or three variants to a slot, not one [S17500]. Use pinning
-  for the lock (legal line, brand) and nothing else.
+  for the lock (legal line, brand, and an offer, price or date that must
+  stay exact) and nothing else.
 - **Meta text generation** makes up to five variations of primary text
   and headline from your own, only from English, Portuguese or Spanish
   input, not in all regions, and gives no report per variation
@@ -107,7 +108,7 @@ deliverable [judgment].
 - Under 6 assets, or one idea per asset: write by hand; no kit.
 - A search ad with a mandatory disclaimer: pin it to description 1.
 - A price that changes weekly: its own module with an expiry date,
-  pinned nowhere, checked on the date.
+  pinned only while it is current, checked on the date.
 - An Arabic-only campaign on Meta: write all variants yourself;
   the generator is not offered for Arabic input [S17501].
 

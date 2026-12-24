@@ -178,6 +178,6 @@ The case is in the `creative-brief`; each row adds the hook as written.
 | To | What they do next | By |
 |---|---|---|
 | `seo-specialist` | Contents list; link VAT guide; reminder | - |
-| `web-developer` | Publish to the page with lang and the callout | - |
+| `web-developer` | Package lang and callout; client publishes | - |
 | `graphic-designer` | Callout box for the guidance line | - |
 | `creative-director` | Sign off or return | - |

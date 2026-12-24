@@ -61,8 +61,9 @@ rejected route by asking whether a rival could print it.
   with the brand counted.
 - Language: en.
 - Headline: "Raha. Come back to quiet." (5 words).
-- Body: none. Boards 2 and 3 say "Back on 1 February." and "Book the
-  quiet." (4 and 3 words). The date carries its claim row.
+- Body: none. Boards 2 and 3 say "Planned reopening 1 February, not
+  guaranteed." and "Book the quiet." (6 and 3 words). The date carries
+  its claim row and its qualifier.
 - Arabic register, digits and route: Not applicable: English board.
 - Call to action: QR, "Book your weekend".
 - Form text: Not applicable.

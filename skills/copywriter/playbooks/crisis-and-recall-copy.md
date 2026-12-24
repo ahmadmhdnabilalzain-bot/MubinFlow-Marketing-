@@ -86,8 +86,10 @@ client that has one to issue.
    one time stamp); email only if opted in.
 4. Website banner and Instagram at the same minute or immediately
    after; a pinned post, comments off or watched by the client.
-5. Reply to nobody. Complaints and press go to the Account Manager and
-   the client. Check each channel after an hour for a wrong version.
+5. Our own replies in the thread wait; one holding line in the client's
+   released wording may stand, and a person in danger gets the emergency
+   number at once. Complaints and press go to the Account Manager and the
+   client. Check each channel after an hour for a wrong version.
 
 Reaching the affected first: the people who bought the item through
 the app and on loyalty records, then the opted-in list, then everyone

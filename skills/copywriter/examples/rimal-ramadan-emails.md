@@ -55,8 +55,9 @@
   > Ramadan Kareem.
   >
   > Many of you told us you drink your coffee after iftar. So this month
-  > we've made a roast for the evening: smooth, low in bitterness, and
-  > good with dates. It's in a box of two bags, roasted the week you
+  > we've made a roast for the evening. Our roaster's tasting note:
+  > smooth, low in bitterness, good with dates. It's in a box of two bags,
+  > roasted the week you
   > order, with the roast date on each bag.
   >
   > **Order the Ramadan evening box**
@@ -81,7 +82,8 @@
   > رمضان كريم.
   >
   > أخبرنا كثيرون منكم أنهم يشربون القهوة بعد الإفطار، فحمّصنا هذا الشهر
-  > تحميصة للأمسيات: ناعمة، قليلة المرارة، تناسب التمر. تجدونها في علبة
+  > تحميصة للأمسيات. ووصف محمّصنا لمذاقها: ناعمة، قليلة المرارة، تناسب
+  > التمر. تجدونها في علبة
   > من كيسين، تُحمَّص في أسبوع طلبكم، وعلى كل كيس تاريخ التحميص.
   >
   > **اطلبوا علبة سهرة رمضان**
@@ -269,7 +271,8 @@ Every Arabic hook below goes through the Arabic gate (4me).
   bulk-sender rules require one-click unsubscribe and low complaint rates
   [S21][S22], which the `crm-email-specialist` sets in the headers. Subject
   lines promise nothing the body omits. No false scarcity: the Eid cut-off is
-  real, not a countdown, and comes from the announced Eid date [S75]. The
+  held until operations confirm it (claims log), is never a countdown, and
+  follows the announced Eid date [S75]. The
   Ramadan greeting is used from the day the month is announced [S77].
 - Sector rules: Not applicable: roast coffee has no sector advertising rule
   here; consent and sender rules are in the compliance pack.

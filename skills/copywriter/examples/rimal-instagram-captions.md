@@ -246,8 +246,8 @@ Every Arabic hook below goes through the Arabic gate (4me).
 | 48 hours | offer | Not known: Open items | needs document | Layla, founder |
 
 ### Claim checks
-- Five days: none held; operations not yet asked; 2026-12-06; uncertain; ask for
-  approval.
+- Five days (and post 2's Thursday delivery): none held; operations not
+  yet asked; 2026-12-06; uncertain; ask for approval.
 - Bag date: none held; label proof not seen; 2026-12-06; uncertain; ask for
   approval.
 - Coffee peaks in first weeks: none; founder's belief only; 2026-12-06;
@@ -269,6 +269,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
   tip, saves and link taps rise, because reviews cite flat coffee as the worry.
 - Metric and source: saves and profile link taps per reach, from the measurement
   pack; the variable is the opening line (post 1 control, post 2 challenger).
+  The two also differ in format, so read the result as a hint, not a test.
 
 ## Self-check
 - Pre-handoff checklist: passed except the Arabic gate (4me) and the claims

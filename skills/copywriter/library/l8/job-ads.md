@@ -109,8 +109,8 @@ agency advert names its licence only if the client supplies it [S20125].
    policy, incentives and support; remove or send to the client's adviser
    for approval.
 4. **Employer-brand lines** from real staff words with consent.
-5. **Two-language advert**, each from the role facts, with the same
-   terms.
+5. **Two-language advert**, only where the client chose two (5bf): each
+   from the role facts, with the same terms.
 
 ## Decision rules
 1. No advert without a real vacancy and an approver.

@@ -174,7 +174,7 @@ at the door, then the announcer. The number "800 DALEEL" is fictional.
 Claims to confirm with Khalid before airing: a call before arrival, and a
 one-hour arrival window; log both.
 
-English, :30, 65 words, Abu Dhabi station:
+English, :30, 67 words, Abu Dhabi station:
 
 ```
 SFX: doorbell, 1.5 seconds.
@@ -182,19 +182,21 @@ TECHNICIAN: Good morning. Saeed, from Daleel. I called ten minutes ago,
   I'm at your door, and I brought shoe covers.
 ANNOUNCER: Daleel Home Care. When your air conditioning stops, you get
   a name, a one-hour arrival window, and a call before we knock.
+  WhatsApp Daleel.
 TECHNICIAN: Now. Where is the unit?
 ANNOUNCER: Daleel. Air conditioning, plumbing, electrical and
   cleaning, in Abu Dhabi and Al Ain. WhatsApp Daleel. Daleel Home Care.
 ```
 
-Arabic, :30, 52 words (untimed):
+Arabic, :30, 56 words (untimed):
 
 ```
 SFX: جرس الباب، ثانية ونصف.
 الفني: صباح الخير. أنا سَعيد من دليل. اتصلت قبل عشر دقائق، وأنا الآن
   عند الباب، ومعي أغطية الأحذية.
 المذيع: دليل للصيانة المنزلية. إذا تعطّل المكيّف، يصلك فنّي باسمه،
-  وموعد وصول خلال ساعة، واتصال قبل أن يطرق الباب.
+  وموعد وصول خلال ساعة، واتصال قبل أن يطرق الباب. راسلونا على واتساب:
+  دليل.
 الفني: أين المكيّف؟
 المذيع: دليل. تكييف وسباكة وكهرباء ونظافة، في أبوظبي والعين. راسلونا
   على واتساب: دليل. دليل للصيانة المنزلية.
@@ -208,10 +210,10 @@ is the unit? The announcer lists the services, the two cities and the
 WhatsApp action. The Arabic is shorter in words and written for the
 ear; both speak standard Arabic, as no dialect was asked.
 
-:15 cut, 33 words (English): `TECHNICIAN: Good morning. Saeed, from
+:15 cut, 35 words (English): `TECHNICIAN: Good morning. Saeed, from
 Daleel. I called ten minutes ago, and I'm at your door. ANNOUNCER:
 Daleel Home Care. A name, a one-hour window, a call before we knock.
-WhatsApp Daleel.` The scene stays; the services list goes.
+WhatsApp Daleel. WhatsApp Daleel.` The scene stays; the services list goes.
 
 ## Award-level craft, real voices and spec work
 

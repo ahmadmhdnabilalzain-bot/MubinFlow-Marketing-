@@ -90,8 +90,8 @@ and fear-restricted categories. The two notes together are the rule.
 Rimal Roastery, a stage-2 email to an engaged list member who bought a
 dark roast and went quiet.
 
-- PAS: "Last month's beans are tired by now. Coffee loses flavour in
-  weeks, not months. This week's roast reaches you inside five days."
+- PAS: "Your last bag is probably finished. Running out means a coffee
+  you did not choose. This week's roast is ready to order."
 - Fails here if it scolds the reader. The tone rule from the voice
   guide (warm, never nagging) overrides the structure.
 

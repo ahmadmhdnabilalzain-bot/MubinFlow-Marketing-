@@ -30,7 +30,7 @@ director picks the format; you write the words inside it.
 
 - Four to six rows. Each row is a fact the client can prove today.
 - Name the rival's category, never a rival brand. A client who asks
-  for a named comparison is an owner question.
+  for a named comparison gets the category one, with the reason.
 - Never compare against an invented "other brands" that has no meaning.
 
 ## Listicle, explainer, FAQ

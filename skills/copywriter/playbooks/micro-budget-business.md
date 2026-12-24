@@ -87,10 +87,10 @@ search, ads); the rest here is advice for the owner's own use.
 7. **Answer the review request** by declining fake reviews in one
    sentence and giving the real route: a card with a QR to the review
    page handed with the finished item; a WhatsApp message after pickup
-   ("Thank you for choosing us. If you were happy, a short review helps
-   the next customer: [link]"), sent only to people who have chatted with
-   the business, with no reward. Done when the owner can do it in
-   two minutes.
+   ("Thank you for choosing us. A short review, good or bad, helps the
+   next customer: [link]"), sent to everyone who has chatted with the
+   business, never only the happy, with no reward. Done when the owner can
+   do it in two minutes.
 8. **Ask which languages** the order is in (5bf). Done when the plan
    names the client's choice, and any beyond English and Arabic is
    marked "not Arabic-checked".
@@ -109,7 +109,7 @@ search, ads); the rest here is advice for the owner's own use.
 | Profile description | 750 characters | [S145], read 2026-12-11 |
 | Profile name | as on the sign; 75 | `[unverified]`, read the form |
 | Catalogue title | 40 characters | [judgment]; no platform limit read |
-| Instagram caption | 2,200 characters | [S38] |
+| Instagram caption | 2,200 characters | `platform-specs` |
 | A5 flyer, front | one action, 25 words | [judgment]; print area |
 | A5 flyer, back | list, hours, map line | [judgment]; 60 words |
 

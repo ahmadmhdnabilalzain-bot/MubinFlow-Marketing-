@@ -33,8 +33,9 @@ your own list in the deliverable.
 ## Hooks list before any greeting
 
 Before you draft an Eid, Ramadan or National Day line, write down the
-local hooks and pick one: the Eidiya (عيدية), the UAE wish
-عساكم من عوّاده, the day's own phrase (اليوم الوطني).
+local hooks and pick one: the Eidiya (عيدية), كل عام وأنتم بخير
+(the UAE wish عساكم من عوّاده only where a Gulf dialect was asked for),
+the day's own phrase (اليوم الوطني).
 Do not glue a slogan to a wish. Use one spelling of each greeting
 across copy, design and film (عيد مبارك or عيدكم مبارك, not both).
 
@@ -44,7 +45,7 @@ across copy, design and film (عيد مبارك or عيدكم مبارك, not bo
 - 1 and 2 use the singular and dual: نقطة واحدة، نقطتان.
 - State address on every block: feminine singular, masculine
   singular, or plural. For women-first work use the feminine
-  imperative (اطلبي) or the plural (امشوا بإيقاعكم).
+  imperative (اطلبي) on every line; امشوا addresses men or a mix.
 
 ## Full scripts, not promises
 

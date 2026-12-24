@@ -106,8 +106,8 @@ Draft line: "Same-day arrival, every day." Sources found: the sales deck
 - Deck and FAQ say same-day; the dispatcher says same-day only for calls
   before 14:00 and not on the weekly rest day.
 - The newer, dated record wins. The deck is a pointer, not proof.
-- Claim as supportable: "Call before 2 pm for same-day arrival", with the
-  dispatcher's cut-off written in the log and dated.
+- Claim as supportable: "Call before 2 pm, any day but the weekly rest
+  day, for same-day arrival", with the dispatcher's cut-off logged and dated.
 - Capacity risk: the offer ties to what operations can deliver; ask Mariam
   (dispatcher) to confirm the cut-off in writing. Decision: qualify, then
   ask for approval. Never run the original line.

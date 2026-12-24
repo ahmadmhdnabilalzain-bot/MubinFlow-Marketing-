@@ -45,7 +45,8 @@ terms per page from the SEO brief, and which languages ship.
 7. Write navigation labels and headings in the reader's words, not the
    firm's. Done when each label passes the "would a stranger click it"
    read aloud ([microcopy](../../frameworks/ux-writing-and-content-design.md)).
-8. Write Arabic as its own pages with their own headings, not a mirror
+8. Where Arabic is chosen (5bf), give it its own pages and headings, not
+   a mirror
    ([transcreation](../../frameworks/localisation-transcreation.md)).
    Done when each language page stands alone.
    Search facts read 14 December 2026: if the Arabic pages are fully
@@ -94,7 +95,7 @@ cannot yet prove, and the rewrite costs more than the order.
 
 - Page table complete; every home claim links to proof.
 - One next step per page; contact channels have owners.
-- Terms match the glossary; both languages say the same thing.
+- Terms match the glossary; each chosen language says the same thing.
 - Pre-handoff list passed ([pre-handoff](../../checklists/pre-handoff.md)).
 
 Guidance for marketers, not legal advice; confirm with the regulator or

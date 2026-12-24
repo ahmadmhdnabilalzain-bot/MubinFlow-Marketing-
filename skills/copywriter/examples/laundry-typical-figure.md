@@ -35,6 +35,7 @@ its dates and the figure with and without it. It does here.
 
 "Typical turnaround 31 hours across every order placed, 1 October to 30
 November 2026; 28 hours outside 12 to 25 October, when our boiler failed.
-Nine in ten came back within 90 hours."
+Of 20 orders 3 were never delivered; 9 in 10 of the other 17 came
+back within 84 hours."
 
 Dropped: "Back in a day, every time." It rests on delivered orders only.

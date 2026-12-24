@@ -203,7 +203,7 @@ they are broadcast and streaming rules, not platform rules.
 
 ## Choosing
 - Talking head with subtitles: fits trust jobs (doctor, roaster);
-  needs a 25-character line budget on 9:16.
+  needs the upright 32-character line budget.
 - Voice-over with cards: fits demonstration; the cards need their own
   words, not the voice-over's.
 - Burned-in captions: fit a paid vertical ad where the platform's own

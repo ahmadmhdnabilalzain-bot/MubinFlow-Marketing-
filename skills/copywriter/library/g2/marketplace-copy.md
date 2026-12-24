@@ -26,8 +26,8 @@ from the product and its nearest rivals, and the claims log.
    characters; the characters ! $ ? _ { } ^ are not allowed in titles;
    avoid repeating words [S5708][S5713]. noon and other marketplaces:
    read the seller help for the category and the date; noon's title rules
-   need a seller account we do not have, so our judgement is to use the
-   client's seller account for them. Done when limits and banned characters
+   need a seller account we do not have, so our judgement is to ask the
+   client for screenshots of them. Done when limits and banned characters
    are listed with the date read.
 2. Build the title in this order: brand, product type, key attribute,
    size or count, variant (colour, model number where the category

@@ -64,7 +64,8 @@ runs the same length in both [A].
   phrase. A scene runs at most 15 seconds [A].
 - Say what the picture cannot; do not narrate what it shows. Where the
   picture makes a point clearly, the line can be shorter [W].
-- Where each picture comes from is known: own, licensed or built [G].
+- Where each picture comes from is known: the client's own or a generated
+  shot, never stock [G].
 
 **Make it through our own models and steps**: Muse Video 2.0 or Happy
 Wan for the motion, frames by the picture's kind (Nano Banana 3, Flux 3.1 or

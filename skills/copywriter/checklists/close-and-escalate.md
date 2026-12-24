@@ -45,6 +45,6 @@ task note or the deliverable's open items.
 - Only the reviewers the catalogue names review the piece; you
   record a review only for a task the host gives you. After two
   returns the signer decides alone.
-- What cannot be seen or heard is written "not checked": spoken
-  timing, a read-aloud, a voice-over. An automated read-back is
-  not a listen.
+- Sound is measured by code and heard by the listening tool; no step
+  waits for a person's ear. What no tool has measured or heard (spoken
+  timing, a read-aloud, a voice-over) is written "not checked".

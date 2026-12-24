@@ -98,7 +98,7 @@ confirms what a release needs.
 1. **Fact box first.** Who, what, when, where, number, quote, contact;
    each with its source and approver before any prose.
 2. **Inverted pyramid.** The most important fact in the first sentence
-   so an editor who cuts from the bottom loses nothing [S14111].
+   so an editor who cuts from the bottom loses nothing [S135].
 3. **Quote discipline.** A quote is the speaker's words, approved by
    them in writing; never written by the agency and attributed unseen.
 4. **Embargo and timing.** Date and time in Gulf time; check against

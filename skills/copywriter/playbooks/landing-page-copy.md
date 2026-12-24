@@ -60,9 +60,9 @@ page.
    keeps its order; the method and tests are in [digits and
    bidi](../../uae-market/digits-and-bidi.md), "What to test" and the
    isolate fix: follow it, do not restate it. One digit set per page.
-   Then run a script over the Arabic blocks that lists every digit run
-   outside an isolate; done when it lists none, and the result is in
-   the self-check.
+   The check runs on your text and lists every digit run outside an
+   isolate; done when it lists none, and the result is in the
+   self-check.
 9. **Policy pass** and claims log; sector rules (healthcare approvals,
    tax accuracy dates) in the checklist.
 9a. **Reconcile every figure before it prints.** List each number,

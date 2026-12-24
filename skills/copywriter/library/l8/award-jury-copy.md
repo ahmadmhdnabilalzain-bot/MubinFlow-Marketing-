@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 Read when a piece of copy or a campaign may be entered for an award, or
 when the agency wants its own work judged by the bar a jury applies.
-Entering costs money and names the client, so it is the lead's and the
-client's decision, never the writer's alone. Where fees or entry rules
+Entering costs money and names the client, so it needs the owner's yes
+and the client's, never the writer's alone. Where fees or entry rules
 matter, they are checked on the awarding body's own page on the day.
 
 ## What juries weigh

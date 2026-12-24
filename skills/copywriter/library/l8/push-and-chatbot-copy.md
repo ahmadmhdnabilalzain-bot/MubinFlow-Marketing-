@@ -77,8 +77,8 @@ win back; each message that is not worth a buzz costs the next one.
 ## Quality gate
 
 - Each message: trigger, stop condition, first-40 test, exit.
-- Bot: intent list, failure reply, hand-off, both languages, ten-
-  question test logged.
+- Bot: intent list, failure reply, hand-off, each chosen language (5bf),
+  ten-question test logged.
 - Claims checked ([claims check](../../checklists/claims-and-policy.md)).
 
 Guidance for marketers, not legal advice; confirm with the regulator or

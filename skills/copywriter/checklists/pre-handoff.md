@@ -27,8 +27,8 @@ written in the deliverable with the reason it stands.
       hold its proof; no hook is a generality or promises reach.
 - [ ] Arabic and accented strings are NFC and a zero-hit string has its
       fix logged ([text hygiene](arabic-text-hygiene.md)); a text
-      message has a [send test](sms-send-test.md); a store listing names
-      the client's authorised user who submits it.
+      message names the [send test](sms-send-test.md) for the client's
+      own send; a store listing names who at the client submits it.
 - [ ] Nothing is invented to earn a stop: no fact, figure, scarcity or
       testimonial.
 - [ ] Each asset's case row is filled field by field, never left as a

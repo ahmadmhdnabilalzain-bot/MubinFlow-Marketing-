@@ -2,9 +2,9 @@
 
 ## Trigger
 
-Another writer's copy comes to you for edit or sign-off: a junior
-copywriter, a freelancer, a translator, a client's own staff writer, or
-a draft from another agent. Also when the same fault returns in two
+Another writer's copy comes to you for edit or sign-off: the client's
+own staff writer, freelancer or translator, or a draft from another
+agent (we hire none). Also when the same fault returns in two
 pieces from one writer. You edit to the standard of this pack; the
 Creative Director signs off the deliverable; the Arabic Editor owns the
 coaching of Arabic authors and translators (this playbook covers the

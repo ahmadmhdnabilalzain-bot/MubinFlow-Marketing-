@@ -26,10 +26,9 @@ a service we sell; use that part for advice.
 5. Set text for the room: a talked deck holds few words and a number; a
    leave-behind holds the full sentences and the conditions.
 6. End with one step, who does it and by when.
-7. Arabic: write as its own piece; plan the layout to read right to
-   left, leaving room for Arabic to run wider and checking the set
-   string [judgment];
-   confirm with the designer.
+7. Arabic, if the order has it (5bf): write as its own piece; plan the
+   layout to read right to left, leaving room for Arabic to run wider and
+   checking the set string [judgment]; confirm with the designer.
 
 ## Proposal: steps
 
@@ -85,7 +84,7 @@ alone; the same words fail in both.
 - Headline test passed; each claim has proof.
 - Proposal scope, exclusions and validity stated.
 - Pack: hierarchy, claims evidence, regulated panels with the client.
-- Both languages planned for space.
+- Each chosen language planned for space (5bf).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
