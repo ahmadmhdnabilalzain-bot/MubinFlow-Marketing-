@@ -128,3 +128,15 @@
   captions | music once plan in place; code lays words | music ruling
 - docs/benchmarks/damasjewellery.md:137 | modest abaya and hijab on an AI
   character | never Emirati dress | dress ruling
+- docs/benchmarks/damianiofficial.md:85 | Seedance 2.5 and image models |
+  named film and picture models | allowed models
+- docs/benchmarks/damianiofficial.md:98 | generated score, clearance only |
+  none before the agency plan | music ruling
+- docs/benchmarks/damianiofficial.md:118 | generation supplies title cards,
+  music beds | music once plan in place; code lays words | music ruling
+- docs/benchmarks/digitaldunes.ae.md:91 | GPT Image 2.6 or Nano Banana 2.1 |
+  Nano Banana 3, Flux 3.1 or Muse Image 2; code lays words | allowed models
+- docs/benchmarks/digitaldunes.ae.md:104 | Seedance 2.5 | Muse Video 2 or
+  Happy Wan | allowed film models
+- docs/benchmarks/digitaldunes.ae.md:110 | Qatar or Morocco versions with a
+  gcc-markets agent | UAE only, uae-market | UAE only; no such agent
