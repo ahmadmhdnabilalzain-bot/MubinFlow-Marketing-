@@ -62,8 +62,8 @@ One entry a fault. Line numbers are those before the mend.
   Starting point said two revision rounds; step 4 and the free-change rule
   give one.
 - `skills/trend-analyst/playbooks/listen-to-replies.md` line 14.
-  A person's platform read was an input; agents read comments by
-  ScrapeCreators, else "not read".
+  A person's platform read was an input; now a web_read of the public
+  post, else "not read" (ScrapeCreators is held, 4ic).
 - `skills/trend-analyst/playbooks/new-client-baseline.md` line 13.
   Calendar "planned before the quote"; settled: we send no quote, work starts
   after payment and intake.
@@ -75,7 +75,30 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/trend-analyst/playbooks/read-ad-library.md` line 26.
   Told the agent to log in as an adult account; it has no Facebook account.
 - `skills/trend-analyst/playbooks/read-ad-library.md` line 42.
-  Gave no route and said the library could not be read; ScrapeCreators reads
-  it.
+  Gave no route and said the library could not be read; now the public
+  pages with web_read (ScrapeCreators is held, 4ic).
 - `skills/trend-analyst/playbooks/refresh-category-rivals.md` line 8.
   Refresh tied to quotes; settled: we send no quote, so an order triggers it.
+- `skills/trend-analyst/frameworks/sources-and-limits.md` line 33.
+  Sent reads through ScrapeCreators, which the owner holds (4ic); public pages
+  with web_read.
+- `skills/trend-analyst/frameworks/social-search.md` line 35.
+  Read suggestions through ScrapeCreators, held by 4ic; public pages, else
+  "not read".
+- `skills/trend-analyst/playbooks/daily-scan.md` line 24.
+  Read feeds and ad libraries through ScrapeCreators, held by 4ic; public
+  pages with web_read.
+- `skills/trend-analyst/playbooks/read-named-accounts.md` line 33.
+  Read ad libraries through ScrapeCreators, held by 4ic; public pages with
+  web_read.
+- `skills/trend-analyst/playbooks/budget-and-measure-a-trend.md` line 57.
+  Creator approach given to the Account Manager; we sell no influencer work,
+  the client approaches.
+- `skills/trend-analyst/examples/budget-trend-bahar.md` line 39.
+  The Account Manager approaches a creator; we sell no influencer work, the
+  client approaches.
+- `skills/trend-analyst/playbooks/set-a-trend.md` line 45.
+  The account manager approaches the creator (and line 104); we sell no
+  influencer work.
+- `skills/trend-analyst/tools.md` line 152.
+  ScrapeCreators feed line read as usable now; it waits for the hold to lift.

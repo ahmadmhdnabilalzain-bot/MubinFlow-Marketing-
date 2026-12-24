@@ -40,8 +40,8 @@ Page, the audience and the month.
 1. List three to five rivals plus one adjacent brand outside the
    sector. Done when each has a Page name and a Page link.
 2. Search each Page and the sector's key terms in Arabic and English,
-   through ScrapeCreators
-   ([ad libraries](../../scrapecreators/ad-libraries.md)).
+   on the public pages with `web_read`
+   (ScrapeCreators is held, 4ic).
    Done when the date and the search terms are recorded.
 3. Record each ad with: start date, platforms, format, hook (first line
    or first three seconds), offer, call to action, language, and the

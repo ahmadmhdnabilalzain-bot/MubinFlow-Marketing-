@@ -11,7 +11,8 @@ feed, in working notes and in the ride review.
 
 The post or the format; the span (7 days); the language(s); the
 `public_read` route for the client's own and named accounts; a
-ScrapeCreators comment read where that cannot, else "not read"; the
+`web_read` of the public post where that cannot, else "not read"
+(ScrapeCreators is held, 4ic); the
 [social-listening](../../social-listening/SKILL.md) pack's rules for
 queries, tools and limits.
 

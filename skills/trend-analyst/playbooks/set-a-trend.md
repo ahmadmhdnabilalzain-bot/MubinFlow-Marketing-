@@ -44,8 +44,8 @@ claims record.
 5. For a collaboration, check the creator: permit number on file, the
    posting account, the paid-partnership label, fit of audience and
    voice, no clash with the client's rivals, and the sound or music
-   rights. The agency's relationship holder (the account manager)
-   approaches; the analyst never contacts the creator. Done when the
+   rights. The client approaches (we sell no influencer work until
+   talent signs up); the analyst never contacts the creator. Done when the
    checks are recorded.
 6. Size the make: hours for episode 1 and for each after, the number of
    episodes (3 to start), and who. Done when the make chain fits the
@@ -101,8 +101,9 @@ episode 1, 5.5 after, one a week). Search interest in the Arabic
 for "قهوة مختصة" is read next to the English; replies ask
 how fresh the beans are. Test: 3 episodes, the median to beat 1.5
 times Rimal's own reel median. Collaboration: one Dubai creator with a
-permit on file brews a batch and remakes the frame; the account manager
-asks. `by Thu 2026-12-17 15:00 Gulf` for the strategist's answer.
+permit on file brews a batch and remakes the frame; the client asks
+(advice only). `by Thu 2026-12-17 15:00 Gulf` for the strategist's
+answer.
 
 ## Traps
 

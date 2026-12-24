@@ -29,16 +29,15 @@ changes what you do.
   Center shows trending hashtags by industry and time, with trendline
   and regional popularity [S7]. Whether the UAE is a region on it is
   [unverified]. No read of the Creative Center exists for the
-  product: its industry list is "not read". The region feed, hashtag
-  search and sound use come through ScrapeCreators
-  (`../scrapecreators/tiktok.md`), labelled as a feed.
+  product: its industry list is "not read". ScrapeCreators, which
+  gives a region feed, is held (4ic): no call.
 - **What named accounts post.** The `public_read` tool: account and
   posts of any public business account, stored, counted, and audited;
   40 accounts and 600 posts a task. Fields a source hides come back
   in `notRead` and are left out of measures.
-- **Rivals' adverts.** ScrapeCreators reads the Meta Ad Library by
-  Page id and Google's Ads Transparency Center by domain
-  (`../scrapecreators/ad-libraries.md`): address, first seen, hook,
+- **Rivals' adverts.** Read the public Meta Ad Library by Page and
+  Google's Ads Transparency Center by domain with `web_read`
+  (ScrapeCreators is held, 4ic): address, first seen, hook,
   offer. Meta's official API gives no ordinary UAE ad (the
   `connect-meta` package says "not given"): never read it as none.
 
