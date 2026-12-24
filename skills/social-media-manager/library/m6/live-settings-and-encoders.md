@@ -107,8 +107,8 @@ time; a stop word. See the
   does not fit a multi-camera show.
 - **Encoder (free software or a hardware box) with a stream key** fits
   a panel, a launch or a two-camera event; it needs a trained operator
-  and a rehearsal. Software is free; a hardware switcher is the
-  client's own purchase to approve.
+  and a rehearsal. Software is free; a hardware switcher is a
+  purchase for the client, as the owner of the kit, to approve.
 - **Recorded and posted as a reel** fits a message a 30-second cut
   carries; it does not fit a Q and A.
 
