@@ -52,6 +52,8 @@ test('the order\'s opening takes the first screen, and its panels lead on',
     const policy = /content="([^"]*)"/.exec(html)[1];
     assert.equal(policy.match(/sha256-/g).length, 4);
     assert.deepEqual(openingPanelFaults(home), []);
+    // every panel's link has words, for the search gates
+    assert.doesNotMatch(html, /data-mf-panel[^>]*><img src="[^"]*" alt=""/);
   });
 
 test('an order with no opening is left as composed', async () => {

@@ -62,15 +62,21 @@ alt="${name}" style="display:block;width:100%;height:auto"></figure>`));
 
 // each panel's page and the picture it shows
 const PANELS = new RegExp('data-mf-panel\\s+href="([^"]+)"[^>]*>'
-  + '<img\\s+src="([^"]+)"', 'g');
+  + '<img\\s+src="([^"]+)"\\s+alt="([^"]*)"', 'g');
 const HERO = /<section class="hero st[ "][\s\S]*?<\/section>/;
+
+// a panel's picture carries its product's name, so its link has words
+const LEAF = /(data-mf-panel[^>]*><img\s+src="[^"]*"\s+alt=")("[\s\S]*?class="wi-name"[^>]*>)([\s\S]*?)<\/a>/g;
+const named = (html) => html.replace(LEAF, (_, open, rest, name) =>
+  `${open}${name.replace(/<[^>]*>|\n/g, ' ').replace(/\s+/g, ' ').trim()
+  }${rest}${name}</a>`);
 
 /** The opening's markup as a block of the page, without its script. */
 function blockOf(html) {
   const main = /<main class="(wi[^"]*)"[^>]*>([\s\S]*)<\/main>/.exec(html);
   if (!main) throw new Error('the walk-in wrote no opening block');
   return `<div class="${main[1]}" data-walk-in>${
-    main[2].replace(/<script>[\s\S]*?<\/script>\s*/g, '')}</div>`;
+    named(main[2].replace(/<script>[\s\S]*?<\/script>\s*/g, ''))}</div>`;
 }
 
 async function built(data) {
@@ -111,8 +117,7 @@ export async function placeOpening(site, orderDir) {
       .replace(HERO, () => block)
       .replace('</head>', () => `<style>\n${css}</style>\n</head>`)
       .replace('</body>', () => `<script>${code}</script>\n</body>`));
-    for (const [, href, src] of block.matchAll(PANELS)) {
-      const name = src.replace(/^.*\/|\.\w+$/g, '').replace(/-/g, ' ');
+    for (const [, href, src, name] of block.matchAll(PANELS)) {
       const to = path.join(en, href);
       if (fs.existsSync(to)) arriveOn(to, src, name);
     }
