@@ -29,7 +29,9 @@ function order(result: { ok: boolean }) {
   const store = { get: async () => ({ ok: false }),
     list: async () => ({ ok: true, records: [] }) };
   const h = { ports: { store }, time: { iso: () => "" },
-    db: { query: async () => ({ rows: [] }) } };
+    // a write is taken, so the order's lock can be held
+    db: { query: async (q: string) =>
+      ({ rows: q.startsWith("insert") ? [{}] : [] }) } };
   const builds = tmp();
   const port = websiteOrders(h as never, { files: () => ({ o1: file }),
     tools: tools as never, builds } as OrderDeps);

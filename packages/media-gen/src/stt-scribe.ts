@@ -11,7 +11,7 @@
 // no Gulf form of Arabic: `ar` is asked and the service decides.
 import { limited } from "./ask-limit";
 import {
-  errorWords, keyRefused, providerWords, refuse, unknownCharge,
+  errorWords, keyRefused, providerWords, refuse, notSent, unknownCharge,
 } from "./answer";
 import { ELEVEN_BASE } from "./eleven-common";
 import { priceOf } from "./prices";
@@ -94,8 +94,9 @@ export async function scribeTranscribe(c: SttContext, audio: SttAudio,
         headers: { "xi-api-key": c.key,
           "content-type": `multipart/form-data; boundary=${boundary}` },
         bytes: multipart(boundary, fields, audio) });
-    } catch {
-      return unknownCharge("elevenlabs: the call went out and no answer "
+    } catch (e) {
+      return notSent("elevenlabs", e)
+        ?? unknownCharge("elevenlabs: the call went out and no answer "
         + "came; whether money was taken is not known");
     }
     if (res.status === 401 || res.status === 403) {

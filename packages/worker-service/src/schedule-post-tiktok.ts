@@ -2,6 +2,8 @@
 // who can see it, what viewers can do, whether it is commercial content,
 // and consent. The client is asked once per account, chooses post by
 // post on their own page, and no TikTok post is queued without a choice.
+import { withOrderLock } from "./order-lock";
+import { scheduleLock } from "./schedule-core";
 import {
   TIKTOK_LEVELS, tiktokChoiceFault, type TiktokChoice,
 } from "@payroll/marketing-connect-zernio";
@@ -65,6 +67,13 @@ export type Saved = { ok: true }
 
 /** Keeps the client's choices for one post they were asked about. */
 export async function saveChoice(records: ServiceRecords, client: string,
+  order: string, piece: string, c: TiktokChoice, by: string, at: string):
+  Promise<Saved> {
+  return withOrderLock(records, scheduleLock(client, order),
+    () => keep(records, client, order, piece, c, by, at));
+}
+
+async function keep(records: ServiceRecords, client: string,
   order: string, piece: string, c: TiktokChoice, by: string, at: string):
   Promise<Saved> {
   const key = keyOf(client, order, piece);

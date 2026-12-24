@@ -8,7 +8,7 @@
 // goes in the `xi-api-key` header, and only to api.elevenlabs.io.
 import { limited } from "./ask-limit";
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
 import { ELEVEN_BASE } from "./eleven-common";
 import type { CallContext, Failure, HttpResponse, Meter } from "./types";
@@ -70,8 +70,9 @@ async function answered(c: CallContext, s: Send,
     res = await c.http({ method: s.method, headers, ...req,
       ...(s.meter ? { meter: s.meter } : {}),
       url: `${ELEVEN_BASE}${s.path}` });
-  } catch {
-    return unknownCharge("elevenlabs: the call went out and no answer "
+  } catch (e) {
+    return notSent("elevenlabs", e)
+      ?? unknownCharge("elevenlabs: the call went out and no answer "
       + "came; whether money was taken is not known");
   }
   if (res.status === 401 || res.status === 403) {
