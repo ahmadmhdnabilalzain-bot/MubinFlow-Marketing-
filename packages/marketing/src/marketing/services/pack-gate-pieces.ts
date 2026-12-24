@@ -30,7 +30,7 @@ function arabicUnder(v: unknown, where: string, out: Piece[]) {
 /** A button label has no gloss field, so an Arabic one carries its
  * English in quotes after it: the gloss is not part of the words. */
 const unglossed = (s: string) => hasArabicLetters(s)
-  ? s.replace(/[,،]?\s*"[^"\u0600-\u06FF]*"\s*$/, "") : s;
+  ? s.replace(/[,\u060C]?\s*"[^"\u0600-\u06FF]*"\s*$/, "") : s;
 
 /** The copy assets with their words: heading, placement and lines. */
 export function assetsOf(body: Body) {

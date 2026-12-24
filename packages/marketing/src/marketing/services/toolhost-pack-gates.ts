@@ -42,23 +42,20 @@ export async function marketingRunPackGates(artifact: string, body: Body):
   return all;
 }
 
-const SHOWN = 8;
-
 /** The submit check: the faults as one refusal, or null. */
 export async function marketingPackGateCheck(_env: MarketingToolEnv,
   _tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const { faults } = await marketingRunPackGates(
     i.document.envelope.artifact, i.document.body);
   if (faults.length === 0) return null;
-  const more = faults.length - SHOWN;
-  return marketingToolNo("not-ready", `${faults.slice(0, SHOWN).join("; ")}`
-    + `${more > 0 ? `; and ${more} more` : ""}. Mend the words named and `
-    + "keep the rest");
+  // Every finding is told: the agent mends them in one revision.
+  return marketingToolNo("not-ready", `${faults.join("; ")}. Mend the words `
+    + "named and keep the rest");
 }
 
 /** What a clean answer still has to tell: advice and checks not run. */
 export async function marketingPackGateNotes(artifact: string, body: Body) {
   const { advice, missing } = await marketingRunPackGates(artifact, body);
-  return { ...(advice.length ? { advice: advice.slice(0, SHOWN) } : {}),
+  return { ...(advice.length ? { advice } : {}),
     ...(missing.length ? { notChecked: missing } : {}) };
 }
