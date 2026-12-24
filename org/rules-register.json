@@ -30175,7 +30175,8 @@
    ],
    "also": [
     "tools/prompt-door.test.mjs",
-    "packages/media-gen/tests/written-prompt.test.ts"
+    "packages/media-gen/tests/written-prompt.test.ts",
+    "tools/prompt-set.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -30566,6 +30567,27 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "The first page and its look sheet are filed; the whole app ",
     "is then its own job, started when the owner says so."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cg",
+   "source": {
+    "ledger": "5cg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"these stuff need to be considered in the app\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
    ],
    "kinds": "all"
   },
