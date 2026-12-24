@@ -222,6 +222,11 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/studio/src/titles/frames.ts",
+   "status": "not-claude",
+   "why": "draws one blank frame for a title; no model call"
+  },
+  {
    "path": "packages/video-tools/src/contact-sheet.ts",
    "status": "not-claude",
    "why": "contact sheet for people; no model call reads it"

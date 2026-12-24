@@ -1,6 +1,7 @@
 // Finished overlays with transparency (the studio's title files) laid
 // over a film at their own times. The film keeps its own frame rate: order
 // the titles at that rate (24 cinematic, 30 to 60 otherwise).
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import { ff, ffmpeg } from "./ff";
 
 export interface Overlay { file: string; at: number }
@@ -31,8 +32,9 @@ export async function layOverlays(
       + `;[v${i}][o${i}]overlay=eof_action=pass:`
       + `enable='gte(t,${o.at})'[v${i + 1}]`;
   });
+  graph += `;[v${overlays.length}]${END_709}[v]`;
   await ffmpeg(["-i", film, ...overlays.flatMap((o) => ["-i", o.file]),
-    "-filter_complex", graph, "-map", `[v${overlays.length}]`,
+    "-filter_complex", graph, "-map", "[v]",
     "-map", "0:a?", "-c:a", "copy", "-c:v", "libx264", "-crf", "17",
     "-pix_fmt", "yuv420p", out]);
 }
