@@ -204,3 +204,11 @@
   not one of the three verdicts, and a review does not block
 - `skills/performance-lead/playbooks/peak-season-plan.md` line 32: planned
   list building by email as our work; we run no sends to a list (4uf).
+- `skills/performance-lead/uae.md` line 45: proposed adding languages nobody
+  asked for (5bf: none added)
+- `skills/performance-lead/worked/dental-clinic-fee-case.md` line 38: spoke of
+  our hours, which we do not sell or bill
+- `skills/performance-lead/worked/tharwa-strategy-review.md` line 43: read as
+  our email work; we run no sends to a list (4uf)
+- `skills/performance-lead/worked/tharwa-strategy-review.md` line 66: change 2
+  puts all AED 12,000 on paid, so a content line inside it had no money
