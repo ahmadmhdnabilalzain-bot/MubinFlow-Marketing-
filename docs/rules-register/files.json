@@ -28832,6 +28832,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/team-decide.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// neither seat settled it: it is held and said so, never ",
+    "dropped"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/team-decide.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/team-notice.ts",
    "rules": 1,
    "kinds": "all",
@@ -28855,7 +28868,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
-    "packages/host-prod/tests/team-queue-races.test.ts"
+    "packages/host-prod/tests/team-decide.test.ts"
    ]
   },
   {

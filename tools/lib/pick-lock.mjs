@@ -150,6 +150,13 @@ export const storePicks = (store, now) => ({
   },
   report: (client, jobNumber, view) => keepDomain(store, client,
     { client, jobNumber, ...view }),
+  // what a signed-in client wrote to support: the answer to a question
+  // the senior seat asked them (4er)
+  words: async (client) => {
+    const l = await store.list(client, 'support-entry', (r) => r.signedIn
+      && r.topic !== 'complaint' && r.topic !== 'payment');
+    return l.ok ? l.records.map((x) => x.record) : [];
+  },
   changeAsks: async (client, jobNumber) => {
     const l = await store.list(client, 'job-adjustment',
       (r) => r.jobNumber === jobNumber);
