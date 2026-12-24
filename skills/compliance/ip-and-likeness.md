@@ -209,8 +209,8 @@ Rules for an agent:
   identified are lower risk [judgment]. Do not rely on this for
   a hero image.
 - Other landmarks and hotels: no documented policy was read. Search
-  for the owner's asset or brand policy; if none is found, ask a
-  person before using it as a feature of a paid ad [judgment].
+  for the owner's asset or brand policy; if none is found, ask the
+  client in writing before using it as a feature of a paid ad [judgment].
 - Do not use a landmark's name or image to imply the client is
   endorsed by or connected to the owner.
 

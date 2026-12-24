@@ -8,6 +8,9 @@ This is a short fact sheet for the agency's own books and for clients'
 questions; the accountant files and decides. The e-invoicing process is
 in [the e-invoicing file](e-invoicing-agency-invoices.md).
 
+The agency is not VAT registered: it charges no VAT and recovers no
+input tax. Agency lines below apply only if it ever registers.
+
 ## The return period and the due date
 
 - The standard tax period is three calendar months, ending on a date
@@ -106,7 +109,7 @@ platform in Ireland for advertising, and the invoice shows no VAT.
   several payments to stay under the line is barred, and a taxable
   person must show how it paid when the FTA asks [S14207]. It governs
   input tax only; it does not ban cash [S14207].
-- For an agency: pay freelancers, shoot crews, venues and print
+- For an agency: pay freelancers, venues and print
   suppliers by bank transfer, card or cheque and keep the proof; a
   large cash shoot deposit puts the client's input tax at risk. The
   accountant states the effective date, which the news items do not.
