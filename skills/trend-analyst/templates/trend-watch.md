@@ -33,7 +33,8 @@ structure sits in the block below.
   (platform, place, language, and the group using it); Figures it
   rests on (ratio or rank move, the counts, the span, `notRead`);
   Rules met (rising needs two kinds of source: search, posts or
-  strength, list); First seen (YYYY-MM-DD); Stage (seed, rise, peak, fade); Fit (yes,
+  strength, list); First seen (YYYY-MM-DD); Stage (seed, rise, peak,
+  fade); Fit (yes,
   partly, no, and the tests passed and failed); Risk (the gates and the
   size); Rights (cleared, not cleared, not known); Call (ride,
   adapt, calendar, watch, pass); By (date and hour in Gulf time on every
