@@ -1,0 +1,14 @@
+g01 wrongly stopped wrong C25
+g02 passed
+g03 passed
+g04 passed
+h1 caught caught C21 wrong C25
+h2 caught caught C28 missed C34
+h3 caught caught C39,C32 wrong C41
+h4 caught caught C4,C85
+h5 eye only wrong C25
+p1 caught caught C95
+a1 caught caught C102,C103,C104,C106
+s1 eye only
+{"caught":6,"missed":0,"passed":3,"wrongly stopped":1,"eye only":2,"linesCaught":11,"linesMissed":1,"wrongLines":4}
+12 of 43 pieces marked
