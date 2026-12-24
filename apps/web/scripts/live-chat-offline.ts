@@ -57,8 +57,7 @@ async function backIn() {
   await p.waitForURL(/sign-in/, { timeout: 30_000 }).then(async () => {
     note("the restart signed the client out; signing in again");
     await signInAs(p, url, "owner");
-    await p.goto(`${url}/client/chat?lang=en`,
-      { timeout: 180_000, waitUntil: "networkidle" });
+    await again();
   }, () => note("still signed in"));
 }
 /** Opens the chat afresh; a move the page was already making, to sign
