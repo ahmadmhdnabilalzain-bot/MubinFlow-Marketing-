@@ -5,6 +5,7 @@
 // Either is compressed for desktop and phone under
 // the speed step's weight, with a still for reduced motion, and recorded
 // after compression, so the record holds the very files the site shows.
+// 3D also leaves the frame set of a scroll sequence (website-frames.mjs).
 // A live film costs money; nothing here runs without a joined writer.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -21,6 +22,8 @@ import { approvedModels, MODEL_PATH, safeScene, sceneTask }
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
+import { framesOf, packFrames, sceneFor, showsSomething, SIZES }
+  from './website-frames.mjs';
 
 const kit = () => import(new URL(
   '../../packages/scene-kit/src/render/index.ts', import.meta.url).href);
@@ -39,32 +42,55 @@ function under(out, limit, tries, encode) {
 }
 
 /** [desktop, phone, still] beside each other in `dir`. */
-export function compressed(source, dir, name) {
+export function compressed(source, dir, name, upright = source) {
   const at = (end) => path.join(dir, `${name}${end}`);
-  const clip = (out, width, tries) => under(out, LIMITS.film, tries, (crf) =>
-    ff(['-i', source, '-vf',
+  const clip = (from, out, width, tries) => under(out, LIMITS.film, tries,
+    (crf) => ff(['-i', from, '-vf',
       chain(`scale='min(${width},iw)':-2`, END_709), '-c:v', 'libx264',
       '-crf', String(crf), '-pix_fmt', 'yuv420p', '-an',
       '-movflags', '+faststart', out]));
-  const desk = clip(at('.mp4'), 1280, [26, 30, 36, 42]);
-  const phone = clip(at('-phone.mp4'), 540, [30, 36, 42]);
+  const desk = clip(source, at('.mp4'), 1280, [26, 30, 36, 42]);
+  const phone = clip(upright, at('-phone.mp4'), 540, [30, 36, 42]);
   const still = under(at('-still.jpg'), LIMITS.picture, [4, 8, 14, 22, 31],
     (q) => ff(['-i', desk, '-frames:v', '1', '-q:v', String(q),
       at('-still.jpg')]));
   return [desk, phone, still];
 }
 
-/** Frames of the rendered scene, joined to one clip. */
-function joined(got, out) {
+/** Frames joined to one clip, `each` seconds a frame. */
+function joined(frames, out, each) {
   const list = path.join(out, 'frames.txt');
-  fs.writeFileSync(list, got.manifest.frames.map((f) =>
-    `file '${path.resolve(out, f.files.beauty)}'\nduration 0.125\n`)
-    .join(''));
+  fs.writeFileSync(list, frames.map((f) =>
+    `file '${f}'\nduration ${each}\n`).join(''));
   const clip = path.join(out, 'source.mp4');
   ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf',
     chain('fps=24,pad=ceil(iw/2)*2:ceil(ih/2)*2', END_709),
     '-pix_fmt', 'yuv420p', clip]);
   return clip;
+}
+
+/** The quick look, then the desk set and the phone set, and the films
+ * and the tar made from them. */
+async function allSets(spec, deps, k) {
+  const render = deps.motionRender ?? (await kit()).renderScene;
+  const size = { ...SIZES, ...deps.motionSizes };
+  const at = (n) => path.join(k.dir, n);
+  const set = (name) => framesOf(render, sceneFor(spec, size[name]),
+    at(name));
+  const quick = await set('quick');
+  if (!await showsSomething(quick)) {
+    return { message: 'the quick look shows nothing: no full render' };
+  }
+  const look = at(`${k.id}-quick-look.mp4`);
+  fs.copyFileSync(joined(quick, at('quick'), 0.125), look);
+  const desk = await set('desk');
+  const phone = await set('phone');
+  const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
+  return { renderedFrom, quickLook: path.relative(process.cwd(), look),
+    source: joined(desk, at('desk'), 1 / 24),
+    upright: joined(phone, at('phone'), 1 / 10),
+    frames: await packFrames({ desk, phone, source: renderedFrom,
+      out: at(`${k.id}-site.frames.tar`) }) };
 }
 
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
@@ -82,15 +108,8 @@ async function rendered(ctx, deps, k) {
     files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
-  const spec = safeScene(told, models);
-  const out = path.join(k.dir, 'scene');
-  fs.mkdirSync(out, { recursive: true });
-  const specFile = path.join(out, 'scene.json');
-  fs.writeFileSync(specFile, JSON.stringify(spec, null, 1));
-  const render = deps.motionRender ?? (await kit()).renderScene;
-  const got = await render(spec, out);
-  return { source: joined(got, out), costUsd: said.costUsd ?? 0,
-    renderedFrom: path.relative(process.cwd(), specFile) };
+  const made = await allSets(safeScene(told, models), deps, k);
+  return made.message ? made : { ...made, costUsd: said.costUsd ?? 0 };
 }
 
 async function filmed(ctx, deps, k) {
@@ -123,7 +142,8 @@ export function motionMaker(deps = {}) {
       if (made.message) return stop(`website-motion: ${made.message}`);
       made.design = concept?.id;
       return { records: [record(ctx, made, started,
-        compressed(made.source, dir, `${k.id}-site`))], cost: made.costUsd };
+        [...compressed(made.source, dir, `${k.id}-site`, made.upright),
+          ...made.frames ? [made.frames] : []])], cost: made.costUsd };
     } catch (e) {
       return stop(`website-motion: ${e.message}`);
     }
@@ -134,7 +154,8 @@ function record(ctx, made, started, files) {
   return { artifact: 'website-motion', role: WRITER, kind: 'make',
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
-    ...(made.renderedFrom ? { renderedFrom: made.renderedFrom } : {}),
+    ...(made.renderedFrom ? { renderedFrom: made.renderedFrom,
+      quickLook: made.quickLook } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,

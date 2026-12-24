@@ -32,8 +32,11 @@ function shaped(face, name, optical) {
   return s;
 }
 
-export const options = (face, name) =>
-  changesFor(name, shaped(face, name, true));
+export const options = (face, name, { symbol } = {}) =>
+  changesFor(name, shaped(face, name, true), symbol);
+
+/** Commands, or path data as it is. */
+const part = (x) => pathOf(typeof x === 'string' ? x : dOf(x));
 
 /** { d, svg, capTop, baseline } in font units, y down. */
 export function draw(face, name, change, { optical = true } = {}) {
@@ -41,8 +44,8 @@ export function draw(face, name, change, { optical = true } = {}) {
   const { glyphs, add, cut } = applied(change, shape);
   let item = pathOf(dOf(glyphs[0].cmds));
   for (const g of glyphs.slice(1)) item = item.unite(pathOf(dOf(g.cmds)));
-  if (add) item = item.unite(pathOf(dOf(add)));
-  if (cut) item = item.subtract(pathOf(dOf(cut)));
+  if (add) item = item.unite(part(add));
+  if (cut) item = item.subtract(part(cut));
   const d = dataOf(item);
   return { d, capTop: -shape.cap, baseline: 0, label: name,
     svg: `<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>` };

@@ -52247,6 +52247,28 @@
   },
   {
    "id": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md:160"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md"
+   ],
+   "line": 160,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
     "eering.md:4"
    ],
@@ -53159,13 +53181,35 @@
   {
    "id": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
-    "ness.md:126"
+    "ness.md:104"
    ],
    "file": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
     "ness.md"
    ],
-   "line": 126,
+   "line": 104,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/healthcare-biotech-well",
+    "ness.md:128"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/healthcare-biotech-well",
+    "ness.md"
+   ],
+   "line": 128,
    "words": [
     "- Never dropped to stock photo and icon boxes."
    ],
@@ -53852,13 +53896,35 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:123"
+    "e-hospitality.md:98"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 123,
+   "line": 98,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/real-estate-architectur",
+    "e-hospitality.md:125"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/real-estate-architectur",
+    "e-hospitality.md"
+   ],
+   "line": 125,
    "words": [
     "- Never dropped to a plain grid. A building, plan or view ",
     "that was not"
@@ -53874,13 +53940,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:124"
+    "e-hospitality.md:126"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 124,
+   "line": 126,
    "words": [
     "supplied is never drawn as real."
    ],
@@ -53895,13 +53961,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:131"
+    "e-hospitality.md:133"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 131,
+   "line": 133,
    "words": [
     "- Body text at least 16 px on a solid backing over ",
     "pictures."
@@ -53947,9 +54013,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:185",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:116",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 185,
+   "line": 116,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:187",
+   "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
+   "line": 187,
    "words": [
     "Never dropped to: one video at the top with rows of cards ",
     "below."
@@ -53963,9 +54045,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:198",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:200",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 198,
+   "line": 200,
    "words": [
     "- Body text readable; never draw it across a pale subject ",
     "(O does on phone)."
@@ -53979,9 +54061,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:200",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:202",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 200,
+   "line": 202,
    "words": [
     "once on A); never block a tablet held upright (A does)."
    ],
