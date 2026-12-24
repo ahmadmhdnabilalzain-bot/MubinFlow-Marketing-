@@ -242,15 +242,16 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Pricing is parked: never quote or hint at a price, fee or discount (4qq,'
-    + ' 4qy). We charge no VAT (4ru). A price or discount request: say none,'
-    + ' plainly.',
+  'Only the two content packages may be told: AED 5,000 (16 pieces) and'
+    + ' AED 8,000 (30) a month; never quote or hint at any other price or a'
+    + ' discount (4ro, 4vf, 4qq). We charge no VAT (4ru). A discount'
+    + ' request: say none, plainly.',
   'Full payment in advance; only the payment provider\'s confirmation marks an'
     + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
   'Websites and logos: two rounds, counted, a route swap is one; no third set:'
-    + ' ask what is wrong, adjust one concept (4qr, 4rq). Content, social too:'
-    + ' two revision rounds per piece (4qr). The client\'s own facts (phone,'
+    + ' ask what is wrong, adjust one concept (4qr, 4rq). A social piece:'
+    + ' one free round of changes (5ba). The client\'s own facts (phone,'
     + ' address, staff, prices, hours) are fixed free, never a round or quote'
     + ' (4rl).',
   'Websites: silence never approves; seven days after the last round with no'
@@ -277,11 +278,12 @@ const OWNER_RULES = [
     + ' 4hb]',
   'Six services (4rw); another service\'s request gets a link to its own chat'
     + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
-    + ' plans (4nr). A website concept pick locks after a 5-minute change'
-    + ' window (4rn).',
-  'Social is two services: content creation and scheduling (4 or 7 pieces a'
-    + ' week, each also a story, published through connected accounts) and ads'
-    + ' management (no organic posts, price quoted). [4uk, 4ul, 4un, 4uo]',
+    + ' plans (4nr). A website concept pick has no lock window: the build'
+    + ' starts at once and the client may pick again within the day (4yc).',
+  'Social is two services: content creation and scheduling (16 or 30 pieces'
+    + ' a month, each also a story, published through connected accounts) and'
+    + ' ads'
+    + ' management (no organic posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
     + ' competitor research uses public pages only (4ic). Name products'
@@ -308,13 +310,14 @@ const OWNER_TERMS = [
    'The client pays the full amount before work starts, no deposit, confirmed'
      + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
      + ' prorated settlement, goodwill credit or discount to keep a client.'
-     + ' Pricing is parked: never quote or hint at a price (4qq, 4qy). We'
+     + ' Only the two content packages may be told, AED 5,000 and AED 8,000'
+     + ' a month; never quote or hint at any other price (4ro, 4qq). We'
      + ' charge no VAT (4ru).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
-     + ' another logo route counts as one. Content pieces, social included,'
-     + ' get two revision rounds per piece (4qr), the preview mailed at once;'
+     + ' another logo route counts as one. A social piece gets one free round'
+     + ' of changes (5ba), the preview mailed at once;'
      + ' 48 hours of silence approves a piece, never for a regulated client'
      + ' (4ry). Feedback must be specific and'
      + ' workable, inside the signed brief; a vague point goes back for'
@@ -322,8 +325,8 @@ const OWNER_TERMS = [
   ['No further round',
    'A third round is refused plainly: there is no third set (4rq). Correcting'
      + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
-     + ' and never a round (4rl). A picked website concept is locked after its'
-     + ' 5-minute change window (4rn).'],
+     + ' and never a round (4rl). A website pick has no lock window: the'
+     + ' client may pick again within the day (4yc).'],
   ['A cut budget or cut hours',
    'Restate the real work: show the hours or cost the work needs next to the'
      + ' hours offered. Never absorb a round into a reserve.'],
