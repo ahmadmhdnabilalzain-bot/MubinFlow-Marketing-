@@ -54,7 +54,7 @@ function altOf(s: PieceSpec): string {
 export function wordsOf(p: Piece): Words {
   const s = p.spec;
   if (s.kind === "story") {
-    // Instagram takes no caption on a story (connect-meta refuses one).
+    // Our connector sends no caption on a story (connect-meta refuses).
     return { caption: "", hashtags: [], altText: altOf(s), title: null };
   }
   const hook = seen(s.hook).trim();
