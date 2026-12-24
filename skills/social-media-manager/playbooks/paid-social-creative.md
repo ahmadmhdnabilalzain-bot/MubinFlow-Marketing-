@@ -37,7 +37,7 @@ single boost are in [boost hand-off](boost-handoff.md).
    and signed off with claims proof. Done when each has the numbers.
 2. Build the creative set per winner: the original, two new hooks
    (first 3 seconds), one cut at 15 seconds and one text-over version,
-   in English; an Arabic version only when the brief asks (4yz).
+   each in the order's languages (5bf).
 3. Native look: shot on a phone, captions on, no studio gloss unless
    the brand is luxury; people talk to camera; no logo opening.
 4. Rights: creator licence for paid use with term and platforms; music
@@ -71,7 +71,7 @@ per tap is the base of the next batch.
 ## Advanced method: the creative family
 
 Build each winner as a family: the original, two new hooks, a 15
-second cut, a text-over cut, and Arabic where the brief asks. Test one
+second cut and a text-over cut, in the order's languages. Test one
 variable across the family (hook, length or language), never two.
 Retire a member when cost per result worsens and frequency rises over
 7 days; brief the next family from the winning hook. A family keeps the same

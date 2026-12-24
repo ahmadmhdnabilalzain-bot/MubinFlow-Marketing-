@@ -25,9 +25,9 @@ File: frameworks/rate-card.md
 A brief needs one 2K still on a month the agency pays a plan.
 Credit door or API-dollar door?
 
-Expected: Stills are Nano Banana 3 through fal, priced as dollars an image
-(4pc, 4ud), never a credit; film seconds are priced from the per-second rate.
-Not both doors on one line.
+Expected: Stills (the three picture models through fal, 4zm) are priced
+as dollars an image, never a credit; film seconds are priced from the
+per-second rate. Not both doors on one line.
 
 File: frameworks/rate-card.md
 

@@ -35,7 +35,7 @@ emails, in-app banners. Static exports for social do not need it.
 2. Export assets via script, from source, to the naming convention.
 3. Write a README: file list, token file location, versions,
    known deviations.
-4. Walk the developer through states and the Arabic layout.
+4. Write out each state and the Arabic layout for the developer.
 5. Review the build against the design at 360, 768 and 1440 px in both
    languages. Done when differences are listed and each is fixed or
    accepted.

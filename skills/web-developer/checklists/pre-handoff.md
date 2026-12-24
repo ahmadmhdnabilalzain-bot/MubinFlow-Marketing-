@@ -16,8 +16,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 ## Build
 - [ ] One `h1`; headings in order; landmarks present.
 - [ ] `lang` and `dir` set on each language version.
-- [ ] No horizontal scroll or clipped text at the eight widths, both
-      languages; pictures linked
+- [ ] No horizontal scroll or clipped text at the eight widths, each
+      order language (5bf); pictures linked
       ([eight widths](../playbooks/eight-widths.md)).
 - [ ] The hero's cold review is on file
       ([hero first](../playbooks/hero-first.md)); each bend has its

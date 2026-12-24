@@ -1,5 +1,7 @@
 # G05. Burned-in captions and kinetic type on supplied footage
 
+Note (2026-12-24): dated study. Gemini no longer checks Arabic (4mn).
+
 Dated 2026-12-10. Free reads only; nothing was generated.
 
 ## Route

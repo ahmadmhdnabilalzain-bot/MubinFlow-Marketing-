@@ -38,8 +38,8 @@ in the viewer's words and spend only a few lines on it; the how-it-works
 part is where scripts run long, so keep the three steps that matter most
 to this viewer [A]. The proof is one dated fact, never a mood [S].
 
-**Timing** (the end time is the length; the call to action takes the
-last 8 seconds, once):
+**Timing** (the end time is the length; the call to action starts in
+the last 8 seconds, once):
 
 | Length | Problem | Solution | Three steps | Proof | Call |
 |---|---|---|---|---|---|

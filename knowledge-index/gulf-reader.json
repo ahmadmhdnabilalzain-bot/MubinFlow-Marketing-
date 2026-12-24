@@ -539,7 +539,7 @@
   ]},
   {"file":
    "islamic-calendar-tone.md",
-   "hash":"d4fa7afeef",
+   "hash":"4649c86def",
    "tags":[
    "prayer","dates","greeting","arafah","fridays","brand","read","sales"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "values-and-imagery.md",
-   "hash":"3951a795e8",
+   "hash":"01f96a1e27",
    "tags":[
    "line","read","judgment","cues","dress","level","parents","compliance"
   ],"sections":[
@@ -668,7 +668,7 @@
   ]},
   {"file":
    "read-a-voice-over.md",
-   "hash":"a0d5476623",
+   "hash":"7b11555bc4",
    "tags":[
    "read","name","line","script","voice","arabic","audio","numbers"
   ],"sections":[
@@ -676,8 +676,8 @@
    [5,2,"Trigger"],
    [18,2,"Inputs"],
    [28,2,"Steps"],
-   [70,2,"Choosing"],
-   [86,2,"Quality gate"]
+   [72,2,"Choosing"],
+   [88,2,"Quality gate"]
   ]},
   {"file":
    "read-hashtags-and-handles.md",

@@ -148,7 +148,7 @@
 - route: graphic
 - prompt: six line icons for the services list, one stroke weight, brand
   green on transparent, square, no words inside the icon
-- model: vector drawing, SVG
+- model: vector drawing, SVG (small one-colour menu icons)
 - size: 64 x 64 grid, scalable
 - format: SVG
 - alt: Not applicable: decorative, the service name sits beside each icon

@@ -40,9 +40,9 @@ restyle or code. A wireframe here is a structure note, not a design.
 4. Draw three widths: 360 (phone), 768 (tablet), 1280 (desktop);
    phone first. State which blocks stack, hide or reorder; nothing
    essential hides on a phone.
-5. Mirror each page for Arabic: a separate wireframe note, not a
-   copy: reading order, icon direction, number and phone fields,
-   progress, alignment ([Arabic review](arabic-reader-review.md)).
+5. For each page the client wants in Arabic, mirror it: a separate
+   wireframe note, not a copy: reading order, icon direction, number and phone
+   fields, progress, alignment ([Arabic review](arabic-reader-review.md)).
 6. Write the component-rules table (below), one row per component.
 7. Add states: empty, loading, error, success, disabled; and the
    event each fires (names from the `measurement-plan`).

@@ -7,8 +7,8 @@ which way: a brand, a product, a place, a person, a programme. The
 transliteration framework holds how to spell a name across scripts;
 this file holds the earlier decision (carry the sound, carry the
 meaning, or keep the Latin) and the "why not" record that makes the
-choice reviewable. The brand-sheet template records choices; this adds
-the reason field.
+choice reviewable. The brand-sheet template records the chosen forms and
+a Words not used block; the record below adds the reasons.
 
 ## Map
 
@@ -39,7 +39,7 @@ Ask in this order [judgment]:
 
 Rule, starting point, departure and trap:
 
-- Rule: registered form first, then use, then sound, then meaning.
+- Rule: registered form first, then meaning, then market use, then sound.
 - Starting point: the client's documents and the licence.
 - Depart when the client chooses a form for a reason the sheet records.
 - Trap: translating a name that the market knows by its Latin form, or
@@ -63,8 +63,8 @@ Rule, starting point, departure and trap:
 
 ## The why-not record
 
-For each non-obvious name decision, the sheet or the term base holds
-five fields:
+For each non-obvious name decision, the term base (Not used) or the
+sheet (Words not used: Word, Reason, Use instead) holds:
 
 1. Name in the source form.
 2. Form chosen, and the kind of name.
@@ -72,7 +72,7 @@ five fields:
 4. **Not chosen, and why:** each rejected form with a reason.
 5. Date, owner of the decision, and the evidence (licence, sample).
 
-The why-not field is what stops the same argument returning with a new
+The why-not record is what stops the same argument returning with a new
 reviewer: a reviewer who proposes a rejected form reads the reason.
 It also lets a later change be argued from the old reason.
 

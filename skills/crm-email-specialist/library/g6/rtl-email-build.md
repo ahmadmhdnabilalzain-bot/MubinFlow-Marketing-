@@ -10,8 +10,8 @@ craft sits in the Arabic editor's pack; this file is the build.
 
 Use for any email with Arabic body text, and for bilingual sends.
 Do not use it to judge Arabic wording: pass copy to the Arabic editor
-first. For merge fields in Arabic names, see the pack's
-`arabic-merge-fields` file when it lands (unit E3).
+first. For merge fields in Arabic names, see
+[Arabic merge fields](../e3/arabic-merge-fields.md).
 
 ## What the build must set
 

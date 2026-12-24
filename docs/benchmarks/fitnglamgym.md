@@ -28,11 +28,12 @@ the second page.
 
 ## Production
 
-- Viewed: 33 pieces (24 films, 9 stills or carousels). Warm, high-contrast
-  grade (25 of 33 warm), pink interiors, bold sans-serif Latin type, Arabic in
+- Viewed: 32 pieces (23 films, 9 stills or carousels); one more film was
+  not seen. Warm, high-contrast
+  grade (24 of 32 warm), pink interiors, bold sans-serif Latin type, Arabic in
   2 records.
-- Sound: electronic dance (12), pop (5), hip-hop (5); a licensed pop track
-  named by the viewer; 15 of 24 films have no voice-over, 7 a male voice and 6
+- Sound: electronic dance (12), pop (5), hip-hop (4); a licensed pop track
+  named by the viewer; 15 of 23 films have no voice-over, 6 a male voice and 6
   a female.
 - Pace: 2 to 10 cuts per 10 s; class montages cut fast, explainers slower.
 - People: groups of women in activewear, instructors with headsets, individual

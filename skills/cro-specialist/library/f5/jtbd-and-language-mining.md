@@ -13,12 +13,12 @@ vendor's guide [S5508] and was not re-read.
 
 Use when a page, offer or ad must be written from what buyers say, when
 the reason people buy or stall is unknown, or when a test backlog has
-ideas but no customer evidence. Not for a site with no past buyers to
-interview: then use [user research](../../playbooks/user-research.md) with
-prospects and mark every finding as unconfirmed.
+ideas but no customer evidence. Not where there is no record from past
+buyers: then use [user research](../../playbooks/user-research.md) on
+what prospects wrote and mark every finding as unconfirmed.
 
-Decision rule: interview recent buyers about the day they switched, code
-what they said by force, and write page copy only from words that
+Decision rule: take what recent buyers said about the day they
+switched, code it by force, and write page copy only from words that
 three or more people used.
 
 Map: interviews from "Switch interview"; coding from "Coding the

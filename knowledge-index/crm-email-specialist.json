@@ -299,7 +299,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"88f8020c5a",
+   "hash":"e5c14ce07a",
    "tags":[
    "email","flows","limits","pitfalls","platform","tools","scoring",
    "data"
@@ -316,14 +316,14 @@
    [83,2,"WhatsApp providers"],
    [95,2,"SMS gateway"],
    [102,2,"Checkers"],
-   [113,2,"Choosing between them"],
-   [120,2,"sitelook (the agency's own tool)"],
-   [137,2,"messagesend (the agency's own tool)"],
-   [143,2,"Shared packs"]
+   [114,2,"Choosing between them"],
+   [121,2,"sitelook (the agency's own tool)"],
+   [138,2,"messagesend (the agency's own tool)"],
+   [144,2,"Shared packs"]
   ]},
   {"file":
    "uae.md",
-   "hash":"5f4f3c0e8f",
+   "hash":"868ea4d5bf",
    "tags":[
    "clients","whatsapp","window","channel","compliance","judgment","date",
    "name"
@@ -334,8 +334,8 @@
    [37,2,"Calendar"],
    [71,2,"SMS and calls"],
    [82,2,"Data and consent"],
-   [99,2,"WhatsApp specifics"],
-   [118,2,"Etiquette"]
+   [101,2,"WhatsApp specifics"],
+   [120,2,"Etiquette"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -1053,9 +1053,9 @@
   ]},
   {"file":
    "volume-ramp.md",
-   "hash":"7092e422a2",
+   "hash":"e1c5385ac1",
    "tags":[
-   "ramp","tier","read","step","domain","cent","sending","batch"
+   "ramp","tier","read","step","cent","domain","sending","batch"
   ],"sections":[
    [1,1,"Framework: the volume ramp for a new domain"],
    [12,2,"The idea"],
@@ -1094,7 +1094,7 @@
  {"dir":"library/e3","files":[
   {"file":
    "arabic-merge-fields.md",
-   "hash":"790e0a2998",
+   "hash":"a4421b201d",
    "tags":[
    "names","arabic","forms","gender","fields","never","test","categories"
   ],"sections":[
@@ -1142,7 +1142,7 @@
   ]},
   {"file":
    "crm-calendar-uae.md",
-   "hash":"05449d217d",
+   "hash":"36aa6ecddf",
    "tags":[
    "hold","date","send","client","holidays","calendar","layers","rules"
   ],"sections":[
@@ -1185,10 +1185,10 @@
   ]},
   {"file":
    "uae-benchmarks.md",
-   "hash":"d90686df84",
+   "hash":"1b0c140dec",
    "tags":[
-   "rate","baseline","definition","benchmarks","client","date","figure",
-   "four"
+   "rate","baseline","client","definition","benchmarks","date","four",
+   "whatsapp"
   ],"sections":[
    [1,1,"UAE email, WhatsApp and SMS benchmarks: what to say ins…"],
    [11,2,"When to use, and when not"],
@@ -1197,9 +1197,9 @@
    [53,2,"3. When a number from outside is unavoidable"],
    [65,2,"4. The sheet"],
    [73,2,"Choosing"],
-   [89,2,"Quality gate"],
-   [95,2,"Choosing"],
-   [106,2,"Traps"]
+   [88,2,"Quality gate"],
+   [94,2,"Choosing"],
+   [105,2,"Traps"]
   ]},
   {"file":
    "uae-content-rules-playbook.md",
@@ -1291,7 +1291,7 @@
   ]},
   {"file":
    "email-client-rendering.md",
-   "hash":"c9bf9b350d",
+   "hash":"7cdb62294d",
    "tags":[
    "client","outlook","gmail","tests","windows","builds","email","fits"
   ],"sections":[
@@ -1300,7 +1300,7 @@
    [15,2,"The support table (run here)"],
    [55,2,"Rules: rule, start, depart, trap"],
    [78,2,"Choosing"],
-   [93,2,"Quality gate"]
+   [94,2,"Quality gate"]
   ]},
   {"file":
    "esp-and-ip-choice.md",
@@ -1374,16 +1374,16 @@
   ]},
   {"file":
    "inbox-placement-tests.md",
-   "hash":"969be0dffd",
+   "hash":"a3ece05d4f",
    "tags":[
    "seed","sends","mailboxes","header","read","start","tests","trap"
   ],"sections":[
    [1,1,"Inbox placement tests and seed lists"],
    [9,2,"When to use, and when not"],
    [16,2,"What can be run here"],
-   [28,2,"Rules: rule, start, depart, trap"],
-   [45,2,"Choosing"],
-   [57,2,"Quality gate"]
+   [29,2,"Rules: rule, start, depart, trap"],
+   [46,2,"Choosing"],
+   [58,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1459,7 +1459,7 @@
   ]},
   {"file":
    "rtl-email-build.md",
-   "hash":"da74f87f1f",
+   "hash":"8cf4e2bb87",
    "tags":[
    "arabic","direction","trap","start","text","column","left","right"
   ],"sections":[
@@ -1502,7 +1502,7 @@
   ]},
   {"file":
    "spam-filter-model.md",
-   "hash":"e3c5d91fbb",
+   "hash":"cc2ebc597e",
    "tags":[
    "content","domain","message","provider","rule","authentication",
    "complaints","layers"
@@ -1510,11 +1510,11 @@
    [1,1,"The spam-filter model: how a message gets its fate"],
    [10,2,"When to use, and when not"],
    [16,2,"The layers"],
-   [38,2,"What a content score punishes (judgment, from rule fami…"],
-   [45,2,"Not run here"],
-   [50,2,"Rules: rule, start, depart, trap"],
-   [65,2,"Choosing"],
-   [79,2,"Quality gate"]
+   [39,2,"What a content score punishes (judgment, from rule fami…"],
+   [46,2,"Not run here"],
+   [51,2,"Rules: rule, start, depart, trap"],
+   [66,2,"Choosing"],
+   [80,2,"Quality gate"]
   ]},
   {"file":
    "transactional-and-newsletter.md",
@@ -1531,9 +1531,9 @@
   ]},
   {"file":
    "whatsapp-template-api.md",
-   "hash":"91d5b115df",
+   "hash":"abe59fe64c",
    "tags":[
-   "template","marketing","limits","quality","hours","messages","sends",
+   "template","marketing","limits","quality","sends","hours","messages",
    "paused"
   ],"sections":[
    [1,1,"WhatsApp template API: fields, limits, categories, erro…"],
@@ -1622,24 +1622,24 @@
   ]},
   {"file":
    "core-flows.md",
-   "hash":"15eb3c0a45",
+   "hash":"a581330b12",
    "tags":[
-   "flows","orders","basket","review","trigger","cent","hour","message"
+   "flows","orders","basket","review","trigger","cent","customers","hour"
   ],"sections":[
    [1,1,"Playbook: core e-commerce flows"],
    [15,2,"Steps"],
-   [51,2,"Upgrade flow"],
-   [55,2,"Decision points"],
-   [69,2,"Quality gate"],
-   [74,2,"Output"],
-   [78,2,"Failure modes"],
-   [85,2,"Effort"]
+   [52,2,"Upgrade flow"],
+   [56,2,"Decision points"],
+   [70,2,"Quality gate"],
+   [75,2,"Output"],
+   [79,2,"Failure modes"],
+   [86,2,"Effort"]
   ]},
   {"file":
    "crm-setup-clean.md",
-   "hash":"ea08484601",
+   "hash":"bcf1312469",
    "tags":[
-   "contacts","data","fields","import","email","tool","consent","deals"
+   "data","contacts","fields","import","email","tool","consent","deals"
   ],"sections":[
    [1,1,"Playbook: set up and clean a CRM"],
    [14,2,"Steps"],
@@ -1652,18 +1652,18 @@
   ]},
   {"file":
    "deliverability.md",
-   "hash":"e7fcd510cd",
+   "hash":"085a154263",
    "tags":[
-   "sending","domain","cent","authentication","dmarc","list","frameworks",
+   "domain","sending","cent","authentication","dmarc","list","frameworks",
    "judgment"
   ],"sections":[
    [1,1,"Playbook: deliverability"],
    [20,2,"Steps"],
-   [84,2,"Decision points"],
-   [101,2,"Quality gate"],
-   [106,2,"Output"],
-   [111,2,"Failure modes"],
-   [120,2,"Effort"]
+   [85,2,"Decision points"],
+   [102,2,"Quality gate"],
+   [107,2,"Output"],
+   [112,2,"Failure modes"],
+   [121,2,"Effort"]
   ]},
   {"file":
    "dm-funnels.md",
@@ -1682,9 +1682,9 @@
   ]},
   {"file":
    "email-campaign.md",
-   "hash":"817c886cf0",
+   "hash":"4c9caec0ff",
    "tags":[
-   "send","tested","done","list","build","cent","check","email"
+   "send","tested","done","list","build","check","cent","email"
   ],"sections":[
    [1,1,"Playbook: plan, build, check and send an email campaign"],
    [16,2,"Steps"],
@@ -1741,7 +1741,7 @@
   ]},
   {"file":
    "lead-nurture-renewal.md",
-   "hash":"5d62a38823",
+   "hash":"86ee610067",
    "tags":[
    "days","renewal","email","lead","nurture","price","contracts","call"
   ],"sections":[
@@ -1757,7 +1757,7 @@
   ]},
   {"file":
    "lead-scoring-routing.md",
-   "hash":"19f742f0bb",
+   "hash":"685273836f",
    "tags":[
    "lead","cent","score","flags","scoring","days","done","judgment"
   ],"sections":[
@@ -1792,7 +1792,7 @@
   ]},
   {"file":
    "lifecycle-report.md",
-   "hash":"c121f4caf8",
+   "hash":"e00a372c66",
    "tags":[
    "revenue","monthly","attributed","decisions","holdout","incremental",
    "lines","rates"
@@ -1803,16 +1803,16 @@
    [64,2,"The leadership summary under a word limit"],
    [87,2,"Decision points"],
    [96,2,"Quality gate"],
-   [101,2,"Output"],
-   [105,2,"Failure modes"],
-   [111,2,"Effort"],
-   [115,2,"Choosing"]
+   [102,2,"Output"],
+   [106,2,"Failure modes"],
+   [112,2,"Effort"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "mentoring-governance.md",
-   "hash":"610439c8fc",
+   "hash":"8f872921fa",
    "tags":[
-   "review","rule","sends","client's","checklists","flows","person",
+   "review","client's","rule","sends","checklists","flows","person",
    "weeks"
   ],"sections":[
    [1,1,"Playbook: mentoring, training and governance"],
@@ -1827,22 +1827,22 @@
   ]},
   {"file":
    "platform-build-handoff.md",
-   "hash":"bd0e4c29f2",
+   "hash":"75459e6ec3",
    "tags":[
-   "client's","platform","build","operator","spec","line","read",
+   "client's","operator","platform","build","spec","line","read",
    "evidence"
   ],"sections":[
    [1,1,"Playbook: from the build sheet to the client's platform"],
    [15,2,"What the agent can and cannot reach"],
-   [33,2,"Steps"],
-   [70,2,"Decision points"],
-   [82,2,"Quality gate"],
-   [87,2,"Failure modes"],
-   [97,2,"Choosing"]
+   [34,2,"Steps"],
+   [71,2,"Decision points"],
+   [83,2,"Quality gate"],
+   [88,2,"Failure modes"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "platform-migration.md",
-   "hash":"9bcbbd91d6",
+   "hash":"f3f0c9fa38",
    "tags":[
    "sending","tool","flow","suppression","consent","done","domain","both"
   ],"sections":[
@@ -1871,7 +1871,7 @@
   ]},
   {"file":
    "retention-loyalty.md",
-   "hash":"53c2359610",
+   "hash":"621cfe65b6",
    "tags":[
    "cent","spend","cost","credit","contribution","give","points","rate"
   ],"sections":[
@@ -1887,25 +1887,26 @@
   ]},
   {"file":
    "segmentation-personalisation.md",
-   "hash":"29281a3912",
+   "hash":"7c61517f2d",
    "tags":[
-   "segments","done","names","tested","data","field","rule","decisions"
+   "segments","done","names","tested","data","field","decisions",
+   "language"
   ],"sections":[
    [1,1,"Playbook: segmentation and personalisation"],
    [11,2,"Steps"],
-   [74,2,"Decision points"],
-   [96,2,"Quality gate"],
-   [101,2,"Output"],
-   [105,2,"Failure modes"],
-   [112,2,"Effort"],
-   [116,2,"Choosing"]
+   [75,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [102,2,"Output"],
+   [106,2,"Failure modes"],
+   [113,2,"Effort"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "send-log-reconciliation.md",
-   "hash":"1bd5f820d8",
+   "hash":"c3b489721d",
    "tags":[
-   "codes","platform","sent","bounces","blocked","cent","delivered",
-   "finding"
+   "codes","platform","sent","bounces","blocked","cent","column",
+   "delivered"
   ],"sections":[
    [1,1,"Playbook: reconcile the send log"],
    [17,2,"Steps"],
@@ -1931,7 +1932,7 @@
   ]},
   {"file":
    "sms-marketing.md",
-   "hash":"45a8019c14",
+   "hash":"b500e6bc58",
    "tags":[
    "marketing","consent","text","client","done","gateway","judgment",
    "records"
@@ -1946,7 +1947,7 @@
   ]},
   {"file":
    "upgrade-flow.md",
-   "hash":"91575ad380",
+   "hash":"10bfe23aa0",
    "tags":[
    "plan","upgrade","done","cancel","marketing","usage","events","flow"
   ],"sections":[
@@ -1998,7 +1999,7 @@
   ]},
   {"file":
    "lifecycle-map.md",
-   "hash":"7b55cc8726",
+   "hash":"a67809dcc2",
    "tags":[
    "contact","flows","channel","rule","yyyy-mm-dd","client","lead",
    "count"

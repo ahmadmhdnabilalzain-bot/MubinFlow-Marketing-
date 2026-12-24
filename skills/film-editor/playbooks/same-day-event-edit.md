@@ -21,8 +21,8 @@ and a person goes live and moderates.
 2. Is there a named client approver, who also releases (release level,
    LEDGER 4a), alongside the Creative Director's route? Same-day does not skip
    sign-off; it shortens
-   the turn. Public, paid or sent to real people is prepared for a
-   person's release (SKILL.md).
+   the turn. Public, paid or sent to real people is prepared for the
+   client's release (SKILL.md).
 3. Can the attested-usage check run today? If not, burned Arabic text uses only
    approved lines from the `copy-deliverable`; free Arabic captions wait or go
    English-only [judgment].

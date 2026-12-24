@@ -61,7 +61,7 @@
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"dac5d96858",
+   "hash":"b7554a2278",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[
@@ -71,12 +71,12 @@
    [59,2,"Focal length, distance and what it does"],
    [86,2,"Stabilisation"],
    [101,2,"Frame rate and shutter"],
-   [156,2,"What a phone can and cannot do"],
-   [181,2,"The UAE's practical problems"],
-   [197,2,"Failure modes and what to check first"],
-   [208,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
-   [221,2,"Numbers for lenses and depth of field (computed 2026-12…"],
-   [259,2,"Choosing"]
+   [157,2,"What a phone can and cannot do"],
+   [182,2,"The UAE's practical problems"],
+   [198,2,"Failure modes and what to check first"],
+   [209,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
+   [222,2,"Numbers for lenses and depth of field (computed 2026-12…"],
+   [260,2,"Choosing"]
   ]},
   {"file":
    "captions.md",
@@ -97,7 +97,7 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"f47df8531f",
+   "hash":"c760f9d30a",
    "tags":[
    "focus","light","judgment","frame","aperture",
    "camera-movement-and-lens","phone","shutter"
@@ -147,7 +147,7 @@
   ]},
   {"file":
    "decision-frameworks.md",
-   "hash":"2de4e28581",
+   "hash":"354a9cb141",
    "tags":[
    "hook","second","first","beats","viewer","problem","questions",
    "length"
@@ -384,7 +384,7 @@
   ]},
   {"file":
    "phone-shooting.md",
-   "hash":"19dde41866",
+   "hash":"7ba4700176",
    "tags":[
    "judgment","phone","edit","films","focus","person","subject","camera"
   ],"sections":[
@@ -728,7 +728,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"68d45e23e6",
+   "hash":"cb39ceed40",
    "tags":[
    "video","light","second","choice","shoot","options","senior",
    "situation"

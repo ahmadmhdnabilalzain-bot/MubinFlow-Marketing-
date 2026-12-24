@@ -64,6 +64,6 @@ integrated description has nothing to carry it; a separate track cannot be
 offered on the platform. Chosen: an alternative video with a described
 mix, three cues of 5, 6 and 4 words in the film's gaps (music only, so the
 gaps are the beat rests); `ad-fit` returns fits for all three at a rate of
-2.6 words a second. Rejected alternatives: a long caption over the picture
+2.5 words a second. Rejected alternatives: a long caption over the picture
 (hides the product); extended description (the platform cannot pause).
 Hand-in: plain film, described film, cue text file.

@@ -95,8 +95,7 @@ the Loro Piana case [S83].
 compliance `media-content-standards.md`, `ip-and-likeness.md`,
 `ip-and-likeness-more.md`, `comparative-and-endorsements.md` (creator
 disclosure), `advertiser-and-creator-permits.md`;
-industry-playbooks `retail-and-online-stores.md`. There is no luxury
-file in industry-playbooks at the time of writing.
+industry-playbooks `luxury.md` and `retail-and-online-stores.md`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -105,7 +104,8 @@ date read before acting.
 
 - Creative Director: restraint call, any new style, creators.
 - Copywriter: see copywriter `frameworks/sector-luxury.md`.
-- Photographer or video roles: craft shots and the film.
+- Video roles: the film, and a craft-shot list for the client's own
+  photographer (we cannot yet order a shoot).
 - `compliance`: likeness, AI imagery, creator disclosure.
 - Print vendor via the Director: finishes and proofs.
 

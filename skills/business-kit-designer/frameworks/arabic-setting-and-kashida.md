@@ -167,8 +167,8 @@ at thumbnail size.
   a fallback font or an unshaped run. Two failures on the same line
   go to the Creative Director.
 - The read-back proves the letters are there and joined. It does
-  not prove the wording is good; that is the automated readers'
-  panel. Say "checked by automated readers" and nothing stronger.
+  not prove the wording is good; that is the Arabic gate (4me).
+  Say "checked by automated readers" and nothing stronger.
 
 ## Worked mini-example
 

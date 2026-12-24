@@ -117,7 +117,7 @@ python -I skills/blender/scripts/build-tower-block.py \
   is named so the report can prove it [S2]:
 
 ```
-blender -b city.blend -E CYCLES -s 1 -e 375 -a \
+blender -b city.blend -E CYCLES -s 1 -e 450 -a \
     -- --cycles-device OPTIX
 ```
 

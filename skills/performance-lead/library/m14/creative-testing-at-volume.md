@@ -31,7 +31,8 @@ Starting point: put 10 to 15 per cent of a channel's budget into
 tests (up to 20 for a new budget with no history) and the rest into proven
 creative [judgment]. Depart upward for a launch, downward for a small account
 where one test would eat
-the learning budget (check with `../../scripts/learning-feasibility.mjs`).
+the learning budget (the check runs on your text:
+`../../scripts/learning-feasibility.mjs`).
 
 Platform limits on volume, read 2026-12-14: Meta advises against high ad
 volumes, since the system learns less about each ad and ad set, and says
@@ -55,11 +56,12 @@ cost for everyone; compare with the account's own prior season.
 
 ## Producing volume without lowering the bar
 
-Modular production (one shoot, many cut-downs and hook swaps) gives
-volume; check each cut on a phone, with sound off, in Arabic and
-English. Generated or smart-edited assets: label as the client's rules
+Modular production (one master, many cut-downs and hook swaps) gives
+volume; check each cut on a phone, with sound off, in each language the
+order chose. Generated or smart-edited assets: label as the client's rules
 and the platform require; the generation-specialist pack holds the
-method. Needs the owner: paid creative-testing tools and stock.
+method. Needs the owner: paid creative-testing tools. No stock footage or
+photos.
 
 ## Choosing
 

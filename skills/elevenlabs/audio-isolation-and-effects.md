@@ -116,7 +116,8 @@ See [dubbing.md](dubbing.md).
   changer at defaults; add `accent_strength` only between close
   accents (American to British), never to fake Arabic.
 - Singing or a hummed jingle to a brand voice: changer in `singing`
-  mode with clean vocals and several takes; the listening tool picks.
+  mode with clean vocals; a second take only for a named cause (the
+  vendor suggests several).
 - Phone call, radio or room sound on a generated line: `audio_effects`
   for a quick deliverable; the edit's own filters when the file is mixed.
 - Not suited: isolation to separate music from speech (it keeps

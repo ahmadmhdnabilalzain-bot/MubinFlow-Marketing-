@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Use to write, brief or review any Arabic copy for the UAE and Gulf. The test:
+Use to write, brief or review any Arabic copy for the UAE. The test:
 the Gulf reads it and does not sense a translation, shown by attested use.
 Arabic text in this pack is written for natural Gulf reading; items marked
 `[unverified]` need the Arabic gate (4me).

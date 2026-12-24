@@ -86,7 +86,8 @@ not made until the titles are `confirmed by client`.
 10. Credentials page: the facility licence line shown only after the
     confirm; no certification implied.
 11. Contact: address, phone, WhatsApp, QR to booking.
-12 to 14. The Arabic edition runs the same pages from the right.
+The Arabic edition, a separate file, runs the same plan from the
+right. Pages 12 to 14 are not set out in this extract.
 
 Cut and why: the results gallery (no regulator approval route on file),
 the "best clinic" line (a superlative claim; `compliance` first), and

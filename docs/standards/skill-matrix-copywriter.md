@@ -289,14 +289,15 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   the calendar.
 - Measured by: gulf calendar check tests.
 - Pass line: every dated line falls in its stated phase; none falls in the quiet
-  window; iftar timing line opens after the stated hour. Reference: the UAE's
-  announced holiday dates (moon sighting), as the pack states them.
+  window; iftar timing line opens after the stated hour. Reference: the
+  official UAE announcement of each moving date; until then the date is
+  an estimate, marked so.
 - Taught in: uae.md (calendar, price wording), playbooks/seasonal-copy.md
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
   skills/copywriter/playbooks/seasonal-copy.md
-- Gap: Ramadan start is read from a Umm al-Qura table until the UAE
+- Gap: Ramadan start is an estimate from a table until the UAE
   announces it.
 
 ### C13. Brief to message sheet

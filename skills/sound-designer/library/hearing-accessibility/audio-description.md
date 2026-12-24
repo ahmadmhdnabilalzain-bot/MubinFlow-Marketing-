@@ -27,7 +27,7 @@ accessible version and a check list.
 - Run here (mix): an invented 20 s programme at -12.1 LUFS with two 3 s
   description lines at -22.2 LUFS, FFmpeg `sidechaincompress` keyed from
   the description, `amix=normalize=0`; results in section 4.
-- Not run: a real voice, a real player. The speech rate of 2.6 words a
+- Not run: a real voice, a real player. The speech rate of 2.5 words a
   second is a [judgment] starting point; time one recorded line and set it.
 - Not read: any UAE broadcaster's or regulator's description rule. None
   was found in a primary source, so none is stated.
@@ -94,8 +94,8 @@ Method: find the gaps in the dialogue and music stem with
 `adFit(gaps, cues)` returns `fits`, `extended` or `no gap` for each cue
 using words, rate, a 0.3 s lead-in and a 0.2 s tail (all [judgment]).
 Run here: gaps 3.0 to 5.5 s and 9.0 to 10.5 s; a cue of 4 words at 3.1 s
-needs 2.04 s of 2.4 s: fits; 9 words needs 3.96 s: extended; 5 words at
-9.1 s needs 2.42 s of 1.4 s: extended.
+needs 2.10 s of 2.4 s: fits; 9 words needs 4.10 s: extended; 5 words at
+9.1 s needs 2.50 s of 1.4 s: extended.
 `extended` means one of: shorten the cue, move it to a bigger gap, pause
 the film (WCAG 1.2.7 form [S7440]), or make an alternative video with the
 picture held for the cue. Rule: shorten twice before pausing.
@@ -123,7 +123,7 @@ effects that the cue must not bury; detect on the full mix, then decide.
   voice-over voice. Levels per the dialogue premix.
 - Duck the programme under the cue and bring it back after, for every cue
   [S7441]. Rule [judgment]: while a line plays, the programme sits at
-  least 10 LU below it, measured inside each line, not on the whole mix.
+  least 12 LU below it, measured inside each line, not on the whole mix.
   Run here, the gap between line and programme residue:
   `threshold=0.02 ratio=8` left the programme at -21.5 LUFS, 0.8 LU under
   the line: fail; `threshold=0.01 ratio=20`, -24.7, 2.5 LU: fail;
@@ -183,6 +183,6 @@ Level AA bar the client asked for.
 Hand in: gap table, description script with capacity and word count, the
 duck settings, the measured gap per line, the voice and its consent, the
 WebVTT, the listening check's notes.
-Gate: every line fits its gap; programme 10 LU or more under the line; no
+Gate: every line fits its gap; programme 12 LU or more under the line; no
 line narrates what is heard; listening check passed; no claim of compliance.
 Sources: [S6905][S6908][S6909][S7440][S7441].

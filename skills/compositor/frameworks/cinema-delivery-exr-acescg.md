@@ -16,6 +16,10 @@ a 4K package is not made. A trailer that runs in cinema and
 online a week later has two deliveries: this one for the screen, the
 network's size for the online cut, each made from its own composition.
 
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay), so we make no 2K (1998 or 2048 wide) or 4K container. The sizes
+below are what a mastering house works to.
+
 ## Sizes (read 2026-12-11, DCI containers [S49])
 
 | Format | 2K | 4K |

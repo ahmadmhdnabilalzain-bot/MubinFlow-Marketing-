@@ -61,7 +61,7 @@ item binds. Copy items hold in English and Arabic alike.
   difference` or an adaptive glass blur so it never blocks the 3D
   canvas. A difference-blend header still meets 4.5 to 1 (3 to 1 large)
   over every frame it crosses.
-- Check: count header links in the markup: 7 links fails;
+- Check: count header links in the markup: 5 or more fails;
   compute the contrast over the lightest and darkest sections.
 
 ### G49. Progress or chapter indicator

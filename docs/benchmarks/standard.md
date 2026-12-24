@@ -11,6 +11,10 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 
 - Base: 827 pieces, every one opened and watched or looked at (LEDGER
   4cr): 555 films, 166 carousels, 106 single pictures, 25 accounts.
+  Five films' answers came back without the film (nike Df0U_JQP8Y3,
+  fitnglamgym De9X1CASS54, ufcmena DgmUI1WuiJb, Dgp72aOIfj6,
+  DgvR-9PtB-6): 822 pieces and 550 films were seen. Keyword counts on
+  other pages still include the five.
 - Counts come from the per-piece records (`<handle>-pieces*.md`) by
   keyword on each field. A piece may fall in several groups. Treat each
   count as right to within a few per cent, not as an audit.
@@ -29,12 +33,12 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Film length: median 26 s. Up to 10 s: 57; 10 to 15 s: 104; 16 to
   30 s: 166; 31 to 60 s: 173; over 60 s: 41 (3 over 120 s).
 - Cut pace: median 4.5 cuts per 10 s (quartiles 2.5 and 7.5). Under 2:
-  76 films; 2 to 4: 103; 4 to 7: 132; 7 to 10: 98; over 10: 30.
-- Sound: 484 of 555 films (87 per cent) carry music; 227 (41 per cent)
+  76 films; 2 to 4: 101; 4 to 7: 129; 7 to 10: 98; over 10: 30.
+- Sound: 479 of 550 films (87 per cent) carry music; 222 (40 per cent)
   carry a voice.
 - Language: Arabic type on screen in 111 of 827 pieces (13 per cent).
   Post captions: English 423, Arabic 170 of the 593 that state it.
-- People: a person on screen in about 384 pieces (46 per cent) and
+- People: a person on screen in about 379 of 822 pieces (46 per cent) and
   clearly none in 206 (25 per cent).
 
 ## 1. Picture (single still): 106 pieces, 18 accounts
@@ -97,17 +101,20 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 
 ## 4. Film of 30 to 60 s: 173 films, and 41 longer
 
-- Norm. Median 41 s, 5.0 cuts per 10 s. Music in 156 (90 per cent), a
-  voice in 90 (52), burned-in captions in 93 (54), Arabic type in 38
-  (22). Over 60 s: 41 films, median 73 s, 3.1 cuts per 10 s, a voice in
-  33 (80 per cent); they are brand chapters, tours and founder stories.
+- Norm. Median 41 s, 5.0 cuts per 10 s. Music in 154 of 171 seen (90 per
+  cent), a
+  voice in 88 (51), burned-in captions in 91 (53), Arabic type in 38
+  (22). Over 60 s: 41 films (38 seen), median 73 s, 3.1 cuts per 10 s,
+  a voice in 30 of the 38 (79 per cent); they are brand chapters, tours and
+  founder stories.
   Real-estate tours run 30 to 60 s; launch films 30 to 60 s.
 - Best in set:
   - Binghatti launch, 44 s, 41.9M: https://www.instagram.com/reel/DeKeX6fo77j/
   - Binghatti, 51 s, 26.1M: https://www.instagram.com/reel/DeRyQOZotdE/
   - Driven CEO film, 45k plays: https://www.instagram.com/reel/DgFISgGNU51/
   - Papa John's 3D story, 2.78M: https://www.instagram.com/reel/Df9OFxnyjWV/
-  - Nike long film, 157 s, 13.3M: https://www.instagram.com/reel/Df0U_JQP8Y3/
+  - Nike long film, 157 s, 13.3M (not seen):
+    https://www.instagram.com/reel/Df0U_JQP8Y3/
 - Bar. 30 to 60 s at 1080x1920 with one character, one place and one
   product held true from shot to shot; a story with a turn, not a
   montage; captions or a voice that carry it with the sound off; a
