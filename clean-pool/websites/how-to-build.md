@@ -15,9 +15,7 @@ H1-H14; a bare B or C number is the blacklist's or the cheap list's.
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 var(--body)/1.5 Inter,sans-serif}
 h1{font-size:var(--h);line-height:1;letter-spacing:-.02em;
-  text-wrap:balance}
-h2{font-size:var(--sub);line-height:1.15}
-p{max-width:66ch}
+  text-wrap:balance}h2{font-size:var(--sub);line-height:1.15}p{max-width:66ch}
 a{color:var(--accent)} /* else the browser's blue shows */
 ```
 Add `<meta name="viewport" content="width=device-width">`, self-host the
@@ -136,8 +134,7 @@ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
 scene.background=new THREE.Color(0x6b6258);
 scene.environment=new THREE.PMREMGenerator(r)
-  .fromScene(new RoomEnvironment(),.04).texture;
-scene.environmentIntensity=.35;
+  .fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35;
 const key=new THREE.DirectionalLight(0xfff1e0,1.1);
 key.position.set(-.6,3,.8);key.castShadow=true;
 key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
@@ -226,8 +223,7 @@ button{background:var(--accent);color:var(--paper);border:0;
   transform:translateY(-2px)}}
 button:active{transform:translateY(1px);filter:brightness(.9)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-button[aria-busy=true]{filter:saturate(.4);cursor:progress}
-.error{color:#8c1d18}
+button[aria-busy=true]{filter:saturate(.4);cursor:progress}.error{color:#8c1d18}
 @media (prefers-reduced-motion:reduce){button{transition:none}
   button:hover{transform:none}}
 ```
@@ -264,7 +260,6 @@ wire it (H10) and show the sent and failed states.
    fields.
 5. Check 320 to 1920 px and the phone held sideways (R23).
 Case: casa-momo 37-42; forge-automotive 31-36; lightship 29-34.
-
 ## H12. Arabic, mirrored
 None of the 54 cases is in Arabic: this comes from our own measured page.
 1. `<html lang="ar" dir="rtl">`, formal Modern Standard Arabic, checked by
@@ -282,7 +277,6 @@ None of the 54 cases is in Arabic: this comes from our own measured page.
    what enters from the right in English enters from the left.
 Measured: headline 115 on 184 px (1440), 40 on 64 (390); body 18 on 32.4
 and 16.2 on 29.1; link right, number left; no sideways scroll.
-
 ## H13. Text and part entrances, and the script failing
 ```html
 <script>document.documentElement.className='js'</script>
@@ -298,7 +292,6 @@ document.querySelectorAll('.in').forEach(e=>seen.observe(e));</script>
 Words arrive whole, under 1 s, not the same rise everywhere (C72, C74).
 Hidden only under `.js`, so without script all text shows (measured). A
 model that fails to load leaves the poster and reports the error.
-
 ## H14. Film scrubbed by the scroll
 Encode with a key frame every 6 frames (`-g 6 -an`); H2's wrapper, a
 `muted playsinline` video pinned, then per frame:
