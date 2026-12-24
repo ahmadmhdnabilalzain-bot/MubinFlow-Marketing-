@@ -90,8 +90,8 @@ split again after four weeks.
 
 ## Mobile ergonomics checklist
 
-- Tap targets at least 24 CSS px, 48 px for primary actions with
-  spacing [S16][S17].
+- Tap targets 44 by 44 CSS px or more on a phone, 48 for primary actions,
+  with spacing [S16][S17].
 - Primary action reachable by thumb; sticky bar tested.
 - Forms: correct keyboards (`tel`, `email`, `inputmode="numeric"`),
   autofill attributes, labels visible, no horizontal scroll [S18].

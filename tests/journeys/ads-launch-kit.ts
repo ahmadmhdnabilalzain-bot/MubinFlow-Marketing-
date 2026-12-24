@@ -15,7 +15,7 @@ import type {
 } from "../../packages/worker-service/src/ads-preflight";
 import { ARABIC, type Lang } from "./kit";
 import type { World } from "./world";
-import { withPositioning } from
+import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
 export const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google"];
@@ -119,7 +119,7 @@ const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
 ["launch", "Monday 21 December"], ["licence", "Trade licence shown as "
   + "given"]].map(([field, value]) => ({ field, value }));
-const DELIVER = ["3 platforms, AED 18000 a month", "ads shown first"];
+const DELIVER = ["3 platforms", "ads shown first"];
 
 /** The brief chat, for real, over the production store; the agent's
  * turns are recorded. Returns the chat's answers. */
@@ -135,8 +135,8 @@ export async function briefChat(w: World, client: string, order: string) {
       logo: true }, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, 2)] as never, {}, false),
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, 2)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const st = await chat.start({ client, order, service: "paid-social" });
   const ref = `${client}/paid-social`;

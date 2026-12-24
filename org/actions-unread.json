@@ -6,6 +6,9 @@
   "Out-of-date pages have not been looked for."
  ],
  "groups": [
+  {"match": "docs/standards/maker-refusals.md",
+   "why": "read whole by a set's rule reading (tools/lib/set-rules.mjs)",
+   "count": 1},
   {
    "why": "the pages a client talk carries itself, on every reply",
    "match": "^docs/standards/talk-",

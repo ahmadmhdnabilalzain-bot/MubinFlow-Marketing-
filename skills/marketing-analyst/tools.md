@@ -58,6 +58,13 @@ before committing to a client.
 - **Pitfalls.** Reading platform ROAS as profit; comparing mixed
   attribution columns; forgetting account time zone.
 
+## What reaches the agent
+
+No agent tool reads GA4, Search Console or a CRM today: the client
+exports. The code holds readers that are not wired to a tool
+(`packages/connect-google`, `packages/connect-crm`): the performance
+lead's tools page says what each one does.
+
 ## Search Console
 - **Use.** Query, page, country, device performance; feeds
   `ranking-report` consumers.

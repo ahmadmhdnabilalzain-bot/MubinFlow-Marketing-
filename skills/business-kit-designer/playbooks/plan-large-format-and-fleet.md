@@ -29,16 +29,15 @@ its variants.
    a two-second gap, speed in m/s x 2 (50 km/h is 13.9 m/s, so about
    28 m). Size the side for 10 m and the rear for the gap; the rear
    gets the larger letters and the shorter message (name and number).
-2. Letter height. Take the maker's own table first. Without one, name
-   the rule used and show the arithmetic. The pack's floor is 25 mm of
-   letter height per 3 m of reading distance, 1.5 times that for a
-   moving viewer [judgment]; the imperial road-sign rules in [S78] are not
-   used: height in mm = distance in m x 8.33, x 12.5
-   for a moving viewer. Show the range, Arabic about 20 per cent larger
-   (roadside billboards: about
-   3 mm of cap height per metre at least). Choose the larger for a name
-   that must be read, and mark the choice as judgment. Done when the
-   letter size is a number with its rule.
+2. Letter height. Take the maker's own table first. Without one, name the rule
+   used and show the arithmetic. The pack's floor is 25 mm of letter height
+   per 3 m of reading distance, 1.5 times that for a moving viewer [judgment];
+   the imperial road-sign rules in [S78] [unverified] are not used: height in
+   mm = distance in m x 8.33, x 12.5 for a moving viewer. Show the range,
+   Arabic about 20 per cent larger (roadside billboards: about 3 mm of cap
+   height per metre at least). Choose the larger for a name that must be read,
+   and mark the choice as judgment. Done when the letter size is a number with
+   its rule.
 3. Fit. A letter height must fit the panel, the template's keep-clear
    zones and the landlord's limit. A facade limit on width (for
    example 8.0 m) wins over the drawing's full width. Done when the

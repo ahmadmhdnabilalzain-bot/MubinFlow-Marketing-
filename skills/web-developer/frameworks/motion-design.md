@@ -202,8 +202,8 @@ cta-press | .btn | transform: scale | 1 -> 0.97 | 120ms | ease-out |
 - The agent writes the spec above, sets the file-size cap (for
   example, each Lottie at most 50 KB [judgment]), and checks the result
   on the live page with `site_speed` and `site_look`.
-- Not available: viewing an animation play. Read frames of the
-  page with `packages/viewer-frames` and judge frame by frame.
+- Not available: viewing an animation play. Code measures the
+  timing and frozen parts; no Claude agent reads frames of a video (4ox).
 
 ## Choosing
 

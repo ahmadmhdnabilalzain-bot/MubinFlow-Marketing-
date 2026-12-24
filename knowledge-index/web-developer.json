@@ -18,7 +18,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e0002344d5",
+   "hash":"1dd379a525",
    "tags":[
    "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
@@ -1302,7 +1302,7 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"96399719c3",
+   "hash":"0b69e117e7",
    "tags":[
    "page","idea","fails","line","every","list","never","evidence"
   ],"sections":[
@@ -1354,9 +1354,9 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"79e7f65c1c",
+   "hash":"1a250b7955",
    "tags":[
-   "every","test","checks","build","first","line","pages","phone"
+   "every","test","checks","build","first","line","never","pages"
   ],"sections":[
    [1,1,"Pre-handoff checklist"],
    [6,2,"Inputs and scope"],
@@ -1369,10 +1369,10 @@
    [72,2,"Security"],
    [76,2,"Checks with no person"],
    [98,2,"Launch gate (nothing goes live until every line passes)"],
-   [119,2,"Right first time (before any paid media request)"],
-   [133,2,"Final creative review"],
-   [142,2,"Release"],
-   [149,2,"Choosing"]
+   [121,2,"Right first time (before any paid media request)"],
+   [135,2,"Final creative review"],
+   [144,2,"Release"],
+   [151,2,"Choosing"]
   ]},
   {"file":
    "premium-brand-site.md",
@@ -1556,7 +1556,7 @@
   ]},
   {"file":
    "accessibility-aa.md",
-   "hash":"de2f4ee415",
+   "hash":"135d7fecd3",
    "tags":[
    "text","page","focus","controls","every","judgment","test","wcag"
   ],"sections":[
@@ -1623,7 +1623,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"48abdb88eb",
+   "hash":"fd4b846ca2",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1678,7 +1678,7 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"ccf9b82ea9",
+   "hash":"04f748cca9",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
@@ -1702,7 +1702,7 @@
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"84d512c1c5",
+   "hash":"3c00120243",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1854,7 +1854,7 @@
   ]},
   {"file":
    "design-system-and-tokens.md",
-   "hash":"502332d839",
+   "hash":"75096f746b",
    "tags":[
    "tokens","component","judgment","page","arabic","colours","rules",
    "type"
@@ -1888,9 +1888,9 @@
   ]},
   {"file":
    "frontend-feasibility.md",
-   "hash":"e611a4bf0f",
+   "hash":"ee4569e31e",
    "tags":[
-   "page","budget","scripts","reading","build","hard","plan","done"
+   "page","budget","scripts","reading","build","hard","never","plan"
   ],"sections":[
    [1,1,"Front-end literacy: inspect a live build and judge feas…"],
    [10,2,"What a senior can do without help"],
@@ -1986,7 +1986,7 @@
   ]},
   {"file":
    "media-and-fonts.md",
-   "hash":"db5965e89e",
+   "hash":"1ad69391a7",
    "tags":[
    "fonts","arabic","files","text","video","size","weight","latin"
   ],"sections":[
@@ -2001,9 +2001,9 @@
   ]},
   {"file":
    "motion-design.md",
-   "hash":"96b716b962",
+   "hash":"6ee7012c95",
    "tags":[
-   "motion","page","animation","judgment","never","state","transitions",
+   "motion","animation","page","judgment","never","state","transitions",
    "scroll"
   ],"sections":[
    [1,1,"Motion and micro-interaction design"],
@@ -2074,13 +2074,13 @@
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"af11b6d6ed",
+   "hash":"8c2b77756f",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
    [1,1,"Performance budget"],
    [14,2,"What the thresholds are"],
-   [36,2,"Budget to set on every build"],
+   [36,2,"Aims to set on every build"],
    [75,2,"Record the budget in the build file"],
    [99,2,"Spend the LCP budget by subpart"],
    [122,2,"Where a rich 3D or motion page spends its budget"],
@@ -2152,9 +2152,9 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"88b886aa38",
+   "hash":"526e6a3093",
    "tags":[
-   "pages","done","tool","scene","text","canvas","tier","reads"
+   "pages","done","tool","scene","text","canvas","tier","first"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
@@ -2165,7 +2165,7 @@
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
-   "hash":"c748149588",
+   "hash":"81385a0dca",
    "tags":[
    "scene","arabic","judgment","never","test","webgl","first","poster"
   ],"sections":[
@@ -2330,7 +2330,7 @@
   ]},
   {"file":
    "video-led-pages.md",
-   "hash":"2c046a641e",
+   "hash":"33a84619b2",
    "tags":[
    "video","loops","stills","renders","clips","done","frame","phone"
   ],"sections":[
@@ -2694,7 +2694,7 @@
   ]},
   {"file":
    "3d-studio-look.md",
-   "hash":"6c96f71e0d",
+   "hash":"482b84ac1e",
    "tags":[
    "floor","objects","shadows","blurred","judgment","scene","tone","code"
   ],"sections":[
@@ -2727,7 +2727,7 @@
   ]},
   {"file":
    "cap-a11y.md",
-   "hash":"9b9d43478e",
+   "hash":"3488a5bf9d",
    "tags":[
    "reduced","motion","full","media","avif","link","none","rules"
   ],"sections":[
@@ -2736,16 +2736,16 @@
    [18,2,"Evidence from the references [S39583][S39584][S39585]"],
    [40,2,"The foundation, five parts"],
    [42,3,"1. Semantics and keyboard"],
-   [66,3,"2. Contrast tokens, four modes plus forced colours"],
-   [96,3,"3. Reduced motion and reduced data, designed"],
-   [132,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
-   [165,3,"5. Weight budget and carbon per view"],
-   [191,2,"Tuned values"],
-   [202,2,"Phone and reduced-motion versions"],
-   [210,2,"Audit result (reports/REPORT.md)"],
-   [221,2,"Pitfalls hit"],
-   [239,2,"Not covered"],
-   [245,2,"Sources"]
+   [67,3,"2. Contrast tokens, four modes plus forced colours"],
+   [97,3,"3. Reduced motion and reduced data, designed"],
+   [133,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
+   [166,3,"5. Weight budget and carbon per view"],
+   [192,2,"Tuned values"],
+   [203,2,"Phone and reduced-motion versions"],
+   [211,2,"Audit result (reports/REPORT.md)"],
+   [222,2,"Pitfalls hit"],
+   [240,2,"Not covered"],
+   [246,2,"Sources"]
   ]},
   {"file":
    "cap-aiux.md",
@@ -2884,22 +2884,22 @@
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"506d3600cd",
+   "hash":"7f81e95336",
    "tags":[
    "targets","points","noise","tier","float","poster","seed","high"
   ],"sections":[
    [1,1,"GPU particles: FBO state, curl noise, morph targets"],
    [16,2,"Technique"],
-   [28,2,"Who uses it"],
-   [40,2,"Minimal code"],
-   [97,2,"Settings that matter"],
-   [119,2,"Tiers, DPR, pause"],
-   [130,2,"Phone version and low tier"],
-   [139,2,"Reduced motion and poster"],
-   [147,2,"Pitfalls hit"],
-   [159,2,"Test"],
-   [168,2,"Failure it prevents"],
-   [174,2,"Sources"]
+   [29,2,"Who uses it"],
+   [41,2,"Minimal code"],
+   [98,2,"Settings that matter"],
+   [120,2,"Tiers, DPR, pause"],
+   [131,2,"Phone version and low tier"],
+   [140,2,"Reduced motion and poster"],
+   [148,2,"Pitfalls hit"],
+   [160,2,"Test"],
+   [169,2,"Failure it prevents"],
+   [175,2,"Sources"]
   ]},
   {"file":
    "cap-imagery.md",
@@ -2942,22 +2942,22 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"8f5432379b",
+   "hash":"723f1a060b",
    "tags":[
-   "lines","letter","width","glass","light","cursor","fonts","first"
+   "lines","letter","glass","light","width","fonts","cursor","keep"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
    [12,2,"What it is"],
    [21,2,"The letter from a real outline (the client's own mark o…"],
    [37,2,"Glass and light"],
    [58,2,"Spring tilt"],
-   [65,2,"Backdrop shader"],
-   [75,2,"The type"],
-   [104,2,"Scroll flight"],
-   [123,2,"Bar and cursor"],
-   [133,2,"Intro (1.8 s, one clock)"],
-   [142,2,"Phone and reduced motion"],
-   [158,2,"Pitfalls hit"]
+   [65,2,"Backdrop"],
+   [72,2,"The type"],
+   [101,2,"Scroll flight"],
+   [120,2,"Bar and cursor"],
+   [130,2,"Intro (1.8 s, one clock)"],
+   [139,2,"Phone and reduced motion"],
+   [155,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",
@@ -3067,23 +3067,22 @@
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"359d04ef99",
+   "hash":"50beb32dc0",
    "tags":[
-   "screen","fluid","phone","real","pointer","scroll","grain","pages"
+   "screen","real","scroll","fluid","pointer","phone","poster","glass"
   ],"sections":[
-   [1,1,"Custom GLSL shaders: gradient, liquid, fluid, glass"],
+   [1,1,"Custom GLSL shaders over real pictures: reveal and glass"],
    [5,2,"Technique"],
-   [19,2,"Who uses it"],
-   [27,2,"Shared frame (all four)"],
-   [50,2,"Hero backdrop: gradient field"],
-   [72,2,"Hover reveal and liquid transition"],
-   [94,2,"Cursor fluid"],
-   [128,2,"Glass over a real screen"],
-   [155,2,"Page chrome (all four)"],
-   [180,2,"Reduced motion, no GL, software GL"],
-   [191,2,"Pitfalls hit"],
-   [202,2,"Honest side by side"],
-   [234,2,"Sources"]
+   [17,2,"Who uses it"],
+   [25,2,"Shared frame (all)"],
+   [48,2,"Hover reveal and liquid transition"],
+   [70,2,"Cursor fluid"],
+   [104,2,"Glass over a real screen"],
+   [131,2,"Page chrome (all)"],
+   [155,2,"Reduced motion, no GL, software GL"],
+   [166,2,"Pitfalls hit"],
+   [177,2,"Honest side by side"],
+   [206,2,"Sources"]
   ]},
   {"file":
    "cap-transitions-routers.md",
@@ -3167,7 +3166,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6517a0ffc1",
+   "hash":"56eb32e5dc",
    "tags":[
    "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
@@ -3358,9 +3357,9 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"3211bdb96a",
+   "hash":"5fb4a5e81a",
    "tags":[
-   "page","scene","build","model","stops","subject","first","less"
+   "page","scene","build","model","stops","subject","first","motion"
   ],"sections":[
    [1,1,"Spatial starter: where every visual web build begins"],
    [9,2,"When to use"],
@@ -3372,19 +3371,20 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"b0d79bfcdc",
+   "hash":"2d7a47a6d6",
    "tags":[
-   "sound","shader","nearest","recipe","scroll","audio","authored","hero"
+   "sound","shader","nearest","recipe","scroll","audio","authored",
+   "agent"
   ],"sections":[
    [1,1,"Study set: shader, 3D, sound and engine sites"],
-   [14,3,"Stripe (https://stripe.com)"],
-   [39,3,"Max Milkin (https://www.maxmilkin.com)"],
-   [63,3,"Igloo Inc (https://igloo.inc)"],
-   [90,3,"Scale & Form (https://scfo.de)"],
-   [114,3,"Connected Earth (https://www.connected.earth)"],
-   [137,3,"Active Theory (https://activetheory.net)"],
-   [159,3,"Bruno Simon (https://bruno-simon.com)"],
-   [184,3,"Trionn (https://trionn.com)"]
+   [18,3,"Stripe (https://stripe.com)"],
+   [43,3,"Max Milkin (https://www.maxmilkin.com)"],
+   [67,3,"Igloo Inc (https://igloo.inc)"],
+   [94,3,"Scale & Form (https://scfo.de)"],
+   [118,3,"Connected Earth (https://www.connected.earth)"],
+   [141,3,"Active Theory (https://activetheory.net)"],
+   [163,3,"Bruno Simon (https://bruno-simon.com)"],
+   [188,3,"Trionn (https://trionn.com)"]
   ]},
   {"file":
    "study-set-art.md",
@@ -4659,7 +4659,7 @@
  {"dir":"library/rich","files":[
   {"file":
    "accessibility-3d-motion.md",
-   "hash":"8d80b27332",
+   "hash":"1a58d02295",
    "tags":[
    "canvas","button","label","motion","control","scene","colour","status"
   ],"sections":[
@@ -4770,7 +4770,7 @@
   ]},
   {"file":
    "playbook-scroll-story.md",
-   "hash":"f0361c297c",
+   "hash":"7559e76d36",
    "tags":[
    "chapters","story","page","scrolling","motion","scene","reveal",
    "action"
@@ -5074,7 +5074,7 @@
   ]},
   {"file":
    "3d-post-and-budgets.md",
-   "hash":"b1f2cd3493",
+   "hash":"0f0a06df05",
    "tags":[
    "const","three","scene","renderer","composer","scale","calls","frame"
   ],"sections":[
@@ -5083,9 +5083,9 @@
    [32,2,"Adaptive resolution (ran)"],
    [104,2,"Many things: instancing and level of detail (ran)"],
    [177,2,"Budgets in the build"],
-   [185,2,"Quality gate"],
-   [192,2,"Choosing"],
-   [207,2,"Fits and does not fit"]
+   [187,2,"Quality gate"],
+   [194,2,"Choosing"],
+   [209,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-r3f-patterns.md",
@@ -5310,7 +5310,7 @@
   ]},
   {"file":
    "playbook-story-scroll.md",
-   "hash":"5b5ff190ac",
+   "hash":"1009b0734f",
    "tags":[
    "page","beats","motion","scrolls","arabic","story","done","action"
   ],"sections":[
@@ -5347,7 +5347,7 @@
   ]},
   {"file":
    "rive-lottie.md",
-   "hash":"0677fabe5e",
+   "hash":"ba0ace3e43",
    "tags":[
    "rive","lottie","file","wasm","build","animated","loop","motion"
   ],"sections":[
@@ -5489,7 +5489,7 @@
   ]},
   {"file":
    "idea-patterns-from-the-best.md",
-   "hash":"9835346602",
+   "hash":"1a15d3e82f",
    "tags":[
    "tier","costs","fits","sites","patterns","seen","trap","clients"
   ],"sections":[
@@ -5516,7 +5516,7 @@
   ]},
   {"file":
    "playbook-3d-launch-or-story-site.md",
-   "hash":"6ea1627c53",
+   "hash":"1daf686ee3",
    "tags":[
    "idea","scene","screens","object","poster","action","gate","done"
   ],"sections":[
@@ -5530,7 +5530,7 @@
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"0084993db3",
+   "hash":"f05e0de5c3",
    "tags":[
    "dishes","booking","first","model","menu","gate","arabic","done"
   ],"sections":[
@@ -5544,7 +5544,7 @@
   ]},
   {"file":
    "playbook-showroom-configurator-site.md",
-   "hash":"dd0cebf10b",
+   "hash":"739f7cac15",
    "tags":[
    "price","route","options","wheels","catalogue","option","phone",
    "configuration"
@@ -5559,7 +5559,7 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"a84cf74a41",
+   "hash":"6192b79f28",
    "tags":[
    "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
@@ -5573,9 +5573,9 @@
   ]},
   {"file":
    "playbook-tech-product-page.md",
-   "hash":"4a68b5011e",
+   "hash":"a9a166430e",
    "tags":[
-   "product","less","loop","demo","flow","page","real","screen"
+   "product","loop","demo","flow","page","real","screen","explains"
   ],"sections":[
    [1,1,"Playbook: a technology product page"],
    [23,2,"Steps"],
@@ -5602,7 +5602,7 @@
   ]},
   {"file":
    "recurring-stacks-by-site-kind.md",
-   "hash":"fdeef98ab7",
+   "hash":"c77da5e78f",
    "tags":[
    "scroll","page","site","default","engine","ideas","three","trap"
   ],"sections":[
@@ -5688,7 +5688,7 @@
   ]},
   {"file":
    "weight-ledger-from-teardowns.md",
-   "hash":"85feb33b21",
+   "hash":"6733db6b78",
    "tags":[
    "page","site","rules","phone","budget","bytes","load","asset"
   ],"sections":[
@@ -5776,7 +5776,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"ff7d61026f",
+   "hash":"32d57d25c7",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
@@ -6286,7 +6286,7 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"5529b35f3d",
+   "hash":"7c52afdd09",
    "tags":[
    "plugins","site","staging","core","host","page","theme","updates"
   ],"sections":[
@@ -6474,28 +6474,6 @@
    "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[
    [1,1,"Scroll sequence starter"]
-  ]}
- ]},
- {"dir":"templates/cap-shaders-starter","files":[
-  {"file":
-   "README.md",
-   "hash":"c35f9606eb",
-   "tags":[
-   "colour","field","poster","keep","noise","site","button","carry"
-  ],"sections":[
-   [1,1,"Shader hero starter"],
-   [11,2,"Seed and build"],
-   [20,2,"What to edit"],
-   [36,2,"Budgets"],
-   [47,2,"Keep"]
-  ]},
-  {"file":
-   "licence.md",
-   "hash":"18c6c72b71",
-   "tags":[
-   "code","glsl","grain","noise","public","repository","written","arts"
-  ],"sections":[
-   [1,1,"Licences in this lab"]
   ]}
  ]},
  {"dir":"templates/cap-transitions-starter","files":[

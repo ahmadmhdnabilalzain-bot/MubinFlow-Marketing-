@@ -44,17 +44,16 @@ Pinterest users save first.
 
 ## X
 
-- Objectives read: Reach, Video views, App installs, Engagement,
-  Website conversions, with billing per thousand impressions for
-  reach and per post engagement for engagement [S9154].
-- Formats: promoted posts, image, video (including vertical),
-  carousel, collection, lead gen and dynamic product ads;
-  at least two creatives per ad group [S9154].
-- Targeting: keywords, interests, follower look-alikes, custom
-  audiences, location, language, device; Optimized Targeting is
-  on by default, can reach beyond your criteria, and always
-  respects gender, location, language, device and exclusions
-  [S9156].
+- Objectives read: Reach, Video views, App installs, Engagement, Website
+  conversions, with billing per thousand impressions for reach and per post
+  engagement for engagement [S9154] [unverified].
+- Formats: promoted posts, image, video (including vertical), carousel,
+  collection, lead gen and dynamic product ads; at least two creatives per ad
+  group [S9154] [unverified].
+- Targeting: keywords, interests, follower look-alikes, custom audiences,
+  location, language, device; Optimized Targeting is on by default, can reach
+  beyond your criteria, and always respects gender, location, language, device
+  and exclusions [S9156] [unverified].
 - Note: X's help pages blocked automated reading; the items marked
   "summary" came from search result text only. Check policies and
   current objectives in the account before building [unverified].

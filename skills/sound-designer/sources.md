@@ -205,8 +205,9 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: true peak limit of -2.0 dBTP and the stereo reasoning
-  (read as a search excerpt of the page)
+- supports: nothing confirmed: on 2026-12-24 the page gave no text. Lines cite
+  it as [unverified] for: true peak limit of -2.0 dBTP and the stereo
+  reasoning
 
 ## S19
 - title: What are the ad specs supported?
@@ -215,8 +216,9 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: audio ad length 15 s recommended up to 30 s; WAV, MP3,
-  OGG (search snippet only; the page could not be opened)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: audio ad length 15 s recommended up to 30 s; WAV,
+  MP3, OGG (search snippet only; the page could not be opened)
 
 ## S20
 - title: Dolby Atmos Music Delivery Playbook
@@ -399,11 +401,12 @@ figures stay from S17 and S18.
 - published: 1998-11
 - retrieved: 2026-12-13
 - tier: P
-- supports: detectability thresholds about +45 ms to -125 ms
-  (positive: sound advanced) and acceptability about +90 ms to -185 ms;
-  the recommended zone +25 ms to -100 ms. Read from the search
-  excerpts of the recommendation's text; the full PDF was not opened
-  [unverified until read in full]
+- supports: nothing confirmed: on 2026-12-24 the page gave a title only; the
+  figures were not on it. Lines cite it as [unverified] for: detectability
+  thresholds about +45 ms to -125 ms (positive: sound advanced) and
+  acceptability about +90 ms to -185 ms; the recommended zone +25 ms to -100
+  ms. Read from the search excerpts of the recommendation's text; the full PDF
+  was not opened [unverified until read in full]
 
 
 ## S7440
@@ -864,9 +867,10 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: four binaural render modes Off, Near, Mid, Far per bed channel or
-  object, stored as program-level metadata; read from a search excerpt, the
-  page itself did not load
+- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
+  nothing was read. Lines cite it as [unverified] for: four binaural render
+  modes Off, Near, Mid, Far per bed channel or object, stored as program-level
+  metadata; read from a search excerpt, the page itself did not load
 ## S6943
 - title: Specifications and guidelines for titles mixed natively in 2.0
 - publisher: Netflix Studio Partner Help
@@ -883,9 +887,10 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: masters as ADM BWF or IMF IAB, headphone monitoring in binaural
-  mode, binaural render mode specified per bed and object; read from a search
-  excerpt
+- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
+  nothing was read. Lines cite it as [unverified] for: masters as ADM BWF or
+  IMF IAB, headphone monitoring in binaural mode, binaural render mode
+  specified per bed and object; read from a search excerpt
 ## S6945
 - title: Faust home page
 - publisher: GRAME

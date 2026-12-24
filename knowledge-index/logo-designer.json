@@ -19,7 +19,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e0002344d5",
+   "hash":"1dd379a525",
    "tags":[
    "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d212173ad9",
+   "hash":"9cdb6a22ae",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "wikipedia"
@@ -179,17 +179,17 @@
    [1437,2,"S19113"],
    [1448,2,"S19114"],
    [1458,2,"S19115"],
-   [1469,2,"S19116"],
-   [1482,2,"S19117"],
-   [1494,2,"S19118"],
-   [1505,2,"S19119"],
-   [1520,2,"S19120"],
-   [1531,2,"S20504"],
-   [1545,2,"S38200"],
-   [1557,2,"S38201"],
-   [1569,2,"S38202"],
-   [1582,2,"S38203"],
-   [1599,2,"S38204"]
+   [1468,2,"S19116"],
+   [1481,2,"S19117"],
+   [1493,2,"S19118"],
+   [1504,2,"S19119"],
+   [1519,2,"S19120"],
+   [1530,2,"S20504"],
+   [1544,2,"S38200"],
+   [1556,2,"S38201"],
+   [1568,2,"S38202"],
+   [1581,2,"S38203"],
+   [1598,2,"S38204"]
   ]},
   {"file":
    "tools.md",
@@ -1299,7 +1299,7 @@
   ]},
   {"file":
    "identity-history.md",
-   "hash":"68cc903a1e",
+   "hash":"2d623280c1",
    "tags":[
    "marks","decisions","identity","client","history","precedent","logo",
    "system"
@@ -1307,10 +1307,10 @@
    [1,1,"Framework: how identity design got here, and what it te…"],
    [5,2,"When to use"],
    [15,2,"The method"],
-   [51,2,"Starting point"],
-   [56,2,"Depart"],
-   [62,2,"Traps"],
-   [71,2,"Choosing"]
+   [50,2,"Starting point"],
+   [55,2,"Depart"],
+   [61,2,"Traps"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "imagery-direction.md",

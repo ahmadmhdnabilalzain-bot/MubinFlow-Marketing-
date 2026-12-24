@@ -59,3 +59,18 @@ test('writing one page keeps the other filed pages', async () => {
 test('the task stays one line, as the gateway takes it', () => {
   assert.doesNotMatch(productTask(f, 'A'), /[\n\r]/);
 });
+
+test('where approving is the product\'s own work, only the same sentence'
+  + ' twice is a repeat', () => {
+  const work = { ...f, productFacts: { 'P - A': { say: [{ file: 'x',
+    fact: 'You approve each post before it goes out.' }] } } };
+  const said = (name, text) => productFaults(work, name, text)
+    .map((x) => x.fault).filter((x) => /approval line/.test(x));
+  const two = 'You approve a post with one touch. We keep what you '
+    + 'approved on record.';
+  assert.deepEqual(said('A', two), []);
+  assert.equal(said('B', two).length, 1, 'no such work: once only');
+  assert.equal(said('A', 'You approve each post. You approve each post.')
+    .length, 1);
+  assert.doesNotMatch(productTask(work, 'A'), /approval line once only/);
+});

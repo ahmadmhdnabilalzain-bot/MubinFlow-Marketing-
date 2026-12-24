@@ -7,16 +7,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { realClock } from './make-host.mjs';
+import { fileIntakePictures, intakePictures } from './client-pictures.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 
 /** The filed pictures of the order's client and their bytes. */
-async function filedOf(file, client) {
+async function filedOf(file, order) {
   const h = await import(pkg('host-file/src/index.ts'));
   const r = await h.openFileHost(`${path.resolve(file)}.store`,
     { clock: realClock(), allowInsideRepository: true });
   if (!r.ok) throw new Error(`product store: ${r.code}: ${r.message}`);
+  const client = order.client;
   try {
+    await fileIntakePictures(r.host, order);
     const l = await r.host.ports.store.list(client, 'web-material');
     if (!l.ok) throw new Error(`filed pictures: ${l.message}`);
     const out = [];
@@ -29,8 +32,10 @@ async function filedOf(file, client) {
   } finally { await r.host.close(); }
 }
 
-/** The live product a picture shows, or null when nobody said. */
-function productOf(record, live) {
+/** The live product a picture shows, or null when nobody said; a client
+ * with no list of products sells one thing: what they are. */
+function productOf(record, live, client) {
+  if (!live.length) return record.product || client;
   if (record.product) return live.includes(record.product)
     ? record.product : null;
   return live.length === 1 ? live[0] : null;
@@ -45,14 +50,15 @@ export function withFiled(order, filed, dir) {
   const captures = new Map((order.agencyCaptures ?? [])
     .map((c) => [c.file, c]));
   for (const { record, bytes } of filed) {
-    const product = productOf(record, live);
+    const product = productOf(record, live, order.client);
     if (!product) {
       skipped.push(`${record.name}: which live product it shows is not `
         + `said (${live.join(', ') || 'none signed'})`);
       continue;
     }
     fs.mkdirSync(dir, { recursive: true });
-    const out = path.join(dir, `${record.name}.png`);
+    const ext = path.extname(record.ref ?? '') || '.png';
+    const out = path.join(dir, `${record.name}${ext}`);
     fs.writeFileSync(out, bytes);
     const rel = path.relative(process.cwd(), out);
     assets.set(record.name, { id: record.name, product, file: rel });
@@ -70,9 +76,11 @@ export function withFiled(order, filed, dir) {
 /** Records on the order what was filed since the last look. An order with
  * no product store has nothing filed. */
 export async function syncFiledScreens(file, { read, write }) {
-  if (!fs.existsSync(`${path.resolve(file)}.store`)) return;
+  const stored = fs.existsSync(`${path.resolve(file)}.store`);
+  if (!stored && !fs.existsSync(file)) return;
   const order = read(file);
-  const filed = await filedOf(file, order.client);
+  if (!stored && intakePictures(order).length === 0) return;
+  const filed = await filedOf(file, order);
   if (filed.length === 0) return;
   const { after, skipped } = withFiled(order, filed,
     path.join(path.dirname(path.resolve(file)), 'material'));

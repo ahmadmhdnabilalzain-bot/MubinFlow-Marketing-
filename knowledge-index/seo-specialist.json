@@ -25,7 +25,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e0002344d5",
+   "hash":"1dd379a525",
    "tags":[
    "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
@@ -374,9 +374,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"18e0e3bb2e",
+   "hash":"da7007d56a",
    "tags":[
-   "read","search","site","pages","data","agent","console","links"
+   "read","search","site","pages","agent","data","tools","console"
   ],"sections":[
    [1,1,"Tools the SEO specialist operates"],
    [7,2,"Google Search Console"],
@@ -396,7 +396,7 @@
    [165,2,"Traps"],
    [175,2,"sitelook (the agency's own tool)"],
    [192,2,"How this agent gets each senior tool's result"],
-   [237,2,"site-audit (the agency's own tool)"]
+   [239,2,"site-audit (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"23331bd66e",
+   "hash":"1528c226e4",
    "tags":[
    "leads","revenue","month","clicks","events","organic","report",
    "search"
@@ -2283,7 +2283,7 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"b1f42d88c8",
+   "hash":"637c8b3ea6",
    "tags":[
    "indexed","pages","property","request","crawl","report","urls","reads"
   ],"sections":[

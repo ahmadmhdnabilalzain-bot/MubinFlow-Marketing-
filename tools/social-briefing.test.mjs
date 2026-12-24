@@ -203,7 +203,8 @@ test("the playbooks keep the house words and the package facts", () => {
   assert.ok(!/\bAI\b/.test(text), "says AI");
   assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
     .test(text), "American spelling");
-  for (const w of ["5,000", "8,000", "16 pieces", "30 pieces",
+  assert.ok(!/\b[58],000\b/.test(text), "states a package figure");
+  for (const w of ["16 pieces", "30 pieces",
     "48 hours", "one free round", "password", "dialect", "must-haves"]) {
     assert.ok(text.includes(w), `playbooks lack "${w}"`);
   }

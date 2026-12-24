@@ -58,9 +58,10 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - published: 2006-09-29
 - retrieved: 2026-12-11
 - tier: P
-- supports: 2048 by 858 as the 2.39:1 frame in a 2K container; 24 frames
-  a second; the PDF text did not load, so the figures come from the
-  search result's quotation of the table, not a full read
+- supports: 2048 by 858 as the 2.39:1 frame in a 2K container; 24 frames a
+  second; the PDF text did not load, so the figures come from the search
+  result's quotation of the table, not a full read; page opened 2026-12-24 and
+  its terms found
 
 ## S95
 - title: Digital Cinema Package (DCP) specifications and requirements
@@ -69,8 +70,10 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: a buyer's own statement that 2.39 content can sit in a 2048 by
-  858 container; search result only, page not opened in full
+- supports: nothing confirmed: on 2026-12-24 only a page shell was returned.
+  Lines cite it as [unverified] for: a buyer's own statement that 2.39 content
+  can sit in a 2048 by 858 container; search result only, page not opened in
+  full
 
 ## S97
 - title: FFmpeg Filters Documentation (ssim, psnr, libvmaf)

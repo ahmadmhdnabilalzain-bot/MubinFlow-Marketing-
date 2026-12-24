@@ -42,12 +42,11 @@ symbol, minor: no. A produced result shown: no.
   at upload.
 - Facebook page, organic. The same page [S20]. Action: the same two.
   Set by: the social media manager.
-- Meta account labels such as "AI-made profile" apply to an
-  account that posts such content regularly [S21]; Rimal's account
-  posts real photographs too, so none is due. Checked with the
-  client's post history; if the share of generated images rises
-  above half of a month's posts, ask the creative director
-  [judgment].
+- Meta account labels such as "AI-generated profile" apply to an account that
+  posts such content regularly [S21]; Rimal's account posts real photographs
+  too, so none is due. Checked with the client's post history; if the share of
+  generated images rises above half of a month's posts, ask the creative
+  director [judgment].
 
 ## 5. Visible label
 Wording: "Image made with AI". Arabic is not needed: the caption and

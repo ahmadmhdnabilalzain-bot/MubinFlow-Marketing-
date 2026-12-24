@@ -91,7 +91,7 @@ on any draft that carries a way out:
 5. **End with what the memo cannot judge as law**, each point tagged
    [unverified]; counsel reads the final words.
 
-Worked (invented): an Abu Dhabi logistics client, AED 38,000 per period,
+Worked (invented): an Abu Dhabi logistics client,
 31% of agency fees (cap 25%). Draft clause table:
 
 | Cl. | Reading | Reply |
@@ -142,9 +142,9 @@ agency's starting positions; you settle them and record the decision.
 ### Fee at risk, worked
 
 Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
-100% at risk on a fee of AED 2,400,000 a year means the agency may do
+100% at risk on the whole yearly fee means the agency may do
 the work and receive nothing, on a result the buyer's rates, rooms and
-website control. Fall-back: AED 2,400,000 (the catalogue price), no
+website control. Fall-back: the owner's catalogue price, no
 bonus on top and no clawback; report room nights from the client's own
 booking system. No commission on spend, ever.
 
@@ -175,7 +175,7 @@ client type.
 
 ## Worked mini-example
 
-A package of AED 9,000 per period includes "twelve LinkedIn posts, one
+A package includes "twelve LinkedIn posts, one
 monthly report". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
 two extra carousels is a new order from a new sheet, the owner's price,

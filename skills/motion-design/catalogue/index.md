@@ -184,7 +184,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
      the front.
 - 66. Cursor spotlight: A soft light follows the pointer across a dark
      surface.
-- 67. Particle field: Eighty dots drift and link when near each other.
+- 67. Particle field (not used in client work).
 - 68. Shader hover warp: An image bulges around the pointer and relaxes when
      it leaves.
 - 69. Ripple displacement: A ring of distortion spreads from the point you
@@ -192,8 +192,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
 
 ### [Three dimensions and canvas (2)](canvas-and-3d-2.md)
 
-- 70. Noise gradient background: Soft colour fields flow slowly behind the
-     content.
+- 70. Noise gradient background (not used in client work).
 - 71. Turntable with drag orbit: A model turns slowly; dragging spins it and
      it glides to rest.
 - 72. Depth layers follow cursor: Foreground, middle and back layers shift by

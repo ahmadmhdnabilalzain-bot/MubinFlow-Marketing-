@@ -24,9 +24,9 @@ rather than screen size sets scale (see print basics).
 5. Size the smallest text to at least 24 px on a 1080 px canvas, which
    is 8 px at 360 px wide [judgment]. Prefer 32 px or more for anything
    the viewer must read.
-6. Touch targets on web components: 44 x 44 CSS px is the WCAG 2.2
-   AAA figure (2.5.5); the AA figure (2.5.8) is 24 x 24 [S19707]. Design
-   to 44.
+6. Touch targets on web components: 44 x 44 CSS px or more on a phone, 48
+   for the main action (WCAG AAA, 2.5.5); the AA figure is lower [S19707]
+   and not our line.
 7. Test in grey: desaturate. If the first-level element vanishes, it
    was relying on hue alone. Done when it still leads.
 
@@ -77,7 +77,8 @@ number is weak before redesigning (see `measurement`).
 - Target sizes: 24 by 24 CSS pixels is the AA floor; smaller targets
   pass only if a 24 px circle on each does not touch another target,
   or an equal control exists, or the target is inline text or user-agent
-  drawn [S15812]. The pack designs to 44 (see rule 6); 24 is a floor,
+  drawn [S15812]. Our line is 44 (see rule 6); the AA figure is
+  not a floor we accept,
   not a goal.
 - Interface components and the graphics needed to understand content
   need 3:1 against neighbours, so a pale outline on a button fails

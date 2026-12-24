@@ -1,11 +1,15 @@
 # Example: an enterprise paper answered (fictional)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Context: Al Noor Medical Group (fictional, three clinics in Dubai and
 Sharjah) sends its standard supplier agreement for a 12-month social,
 content and lead-form package. Agreed scope from the `proposal`: 20
 posts and 4 films each period, lead forms into the clinics' CRM, a report
-each period. Costing sheet AED 6,420 per period; price AED 32,100
-per period (invented: the owner sets it, never cost times a number);
+each period. Costing sheet AED 6,420 per period; no price is set
+yet (5ca): call it P a period (the owner sets it, never cost times a
+number);
 no VAT charged. Signed on 14 December 2026, after 1 June 2026, so the new
 civil law applies [S5800][S5801].
 
@@ -34,7 +38,7 @@ civil law applies [S5800][S5801].
 - Payment: monthly advance invoice raised 30 days before the month, so
   the clinic's own payment run has time. Payment in advance stays final
   (4qr); there is no net 75.
-- Liability: cap AED 385,200 (12 x 32,100); data cap AED 770,400 (2x);
+- Liability: cap 12 x P; data cap twice that;
   indirect loss waived; carve-out for fraud and gross fault [S5801]
   [S5802]. The clinic confirms every medical claim, and the agency's
   checks run first and are logged. The agency states "no professional

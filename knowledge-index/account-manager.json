@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"406d25d3dd",
+   "hash":"aa62e6672d",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -110,26 +110,26 @@
    [593,2,"S6327"],
    [602,2,"S6328"],
    [611,2,"S6329"],
-   [621,2,"S8806"],
-   [631,2,"S11000"],
-   [641,2,"S11001"],
-   [651,2,"S11002"],
-   [661,2,"S12170"],
-   [671,2,"S12171"],
-   [681,2,"S12172"],
-   [691,2,"S36400"],
-   [701,2,"S36401"],
-   [711,2,"S36402"],
-   [722,2,"S36403"],
-   [732,2,"S36404"],
-   [741,2,"S36405"],
-   [751,2,"S36406"],
-   [761,2,"S36407"],
-   [770,2,"S36408"],
-   [780,2,"S36409"],
-   [789,2,"S37600"],
-   [800,2,"S37601"],
-   [812,2,"S40306"]
+   [622,2,"S8806"],
+   [632,2,"S11000"],
+   [642,2,"S11001"],
+   [652,2,"S11002"],
+   [662,2,"S12170"],
+   [672,2,"S12171"],
+   [682,2,"S12172"],
+   [692,2,"S36400"],
+   [702,2,"S36401"],
+   [712,2,"S36402"],
+   [723,2,"S36403"],
+   [733,2,"S36404"],
+   [742,2,"S36405"],
+   [752,2,"S36406"],
+   [762,2,"S36407"],
+   [771,2,"S36408"],
+   [781,2,"S36409"],
+   [790,2,"S37600"],
+   [801,2,"S37601"],
+   [813,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -306,22 +306,22 @@
  {"dir":"examples","files":[
   {"file":
    "account-plan-daleel.md",
-   "hash":"2d4c3d0c28",
+   "hash":"459970befc",
    "tags":[
-   "booked","months","target","track","contracts","offer","pages",
+   "booked","target","months","track","contracts","offer","pages",
    "contact"
   ],"sections":[
    [1,1,"Account health and growth plan (account-plan)"],
    [11,2,"Account summary"],
-   [20,2,"Goals and results"],
-   [30,2,"Health"],
-   [39,2,"Stakeholders"],
-   [45,2,"Commercial position"],
-   [52,2,"Growth"],
-   [77,2,"Quarterly review"],
-   [92,2,"Next quarter"],
-   [101,2,"Open items"],
-   [111,2,"Hand-off"]
+   [21,2,"Goals and results"],
+   [31,2,"Health"],
+   [40,2,"Stakeholders"],
+   [46,2,"Commercial position"],
+   [53,2,"Growth"],
+   [78,2,"Quarterly review"],
+   [93,2,"Next quarter"],
+   [102,2,"Open items"],
+   [112,2,"Hand-off"]
   ]},
   {"file":
    "agency-recommendation-rimal.md",
@@ -448,17 +448,17 @@
   ]},
   {"file":
    "roster-review-basma.md",
-   "hash":"8c6571721a",
+   "hash":"d662a9a88d",
    "tags":[
-   "price","method","fixed","owner's","written","cent","hours","never"
+   "price","method","owner's","written","cent","hours","never","response"
   ],"sections":[
    [1,1,"Example: Basma Home, a new chief reviews the roster"],
-   [13,2,"The reply today"],
-   [20,2,"Dated plan"],
-   [31,2,"Cost to serve (Managing Director only)"],
-   [44,2,"Notice, ownership, reporting"],
-   [51,2,"Evidence page"],
-   [56,2,"The former sponsor's text"]
+   [14,2,"The reply today"],
+   [21,2,"Dated plan"],
+   [32,2,"Cost to serve (Managing Director only)"],
+   [46,2,"Notice, ownership, reporting"],
+   [53,2,"Evidence page"],
+   [58,2,"The former sponsor's text"]
   ]},
   {"file":
    "work-request-rimal.md",
@@ -481,9 +481,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"17c2f7e582",
+   "hash":"826447a0f7",
    "tags":[
-   "order","hours","sheet","client","price","media","paid","cost"
+   "order","hours","price","sheet","client","media","paid","cost"
   ],"sections":[
    [1,1,"Framework: account financials"],
    [10,2,"When to use, and when not"],
@@ -493,9 +493,9 @@
    [66,2,"Media pacing"],
    [80,2,"An over-serviced account"],
    [88,2,"Cost to serve arithmetic"],
-   [109,2,"Contract before booking, float and deposits"],
-   [144,2,"Worked example: Daleel Home Care, April"],
-   [154,2,"Failure modes"]
+   [110,2,"Contract before booking, float and deposits"],
+   [145,2,"Worked example: Daleel Home Care, April"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "account-health-metrics.md",
@@ -816,7 +816,7 @@
   ]},
   {"file":
    "chase-payment.md",
-   "hash":"4794839a79",
+   "hash":"479c0a692a",
    "tags":[
    "payment","date","legal","agent","confirm","director","frameworks",
    "invoice"
@@ -830,7 +830,7 @@
   ]},
   {"file":
    "clause-reading.md",
-   "hash":"7affa6cb04",
+   "hash":"d88e398f20",
    "tags":[
    "clients","work","payment","reading","terms","clause","wants",
    "counsel"
@@ -963,13 +963,13 @@
   ]},
   {"file":
    "g8-renewal-price-rise-tharwa.md",
-   "hash":"6844cfa2d6",
+   "hash":"f7d1089250",
    "tags":[
    "price","march","rate","scope","term","clients","example","full"
   ],"sections":[
    [1,1,"Example: a renewal with a price rise (Tharwa Advisory)"],
-   [10,2,"Calendar"],
-   [18,2,"The numbers"],
+   [11,2,"Calendar"],
+   [19,2,"The numbers"],
    [26,2,"Options offered"],
    [33,2,"Reply and walk-away"],
    [41,2,"What the example shows"]
@@ -1123,13 +1123,13 @@
   ]},
   {"file":
    "price-rise-talk.md",
-   "hash":"767b962f2f",
+   "hash":"45f7d9b5ee",
    "tags":[
-   "rates","rise","contract","scope","costs","term","date","hold"
+   "rise","rates","contract","price","scope","costs","term","date"
   ],"sections":[
    [1,1,"The price-rise conversation"],
    [14,2,"Method"],
-   [37,2,"Script (fictional Tharwa Advisory, package AED 18,000)"],
+   [37,2,"Script (fictional Tharwa Advisory; no price is set yet,…"],
    [44,2,"Choosing"]
   ]},
   {"file":
@@ -1582,7 +1582,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"f26f3f86a4",
+   "hash":"9e2d85b7a3",
    "tags":[
    "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[

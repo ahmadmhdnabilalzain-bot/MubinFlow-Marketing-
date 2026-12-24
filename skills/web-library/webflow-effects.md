@@ -1,5 +1,9 @@
 # Webflow: single effects and interactions
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Read from live sites with a browser: headings, libraries, media counts
 and weight. Effects inferred, not source. Technique only.
 

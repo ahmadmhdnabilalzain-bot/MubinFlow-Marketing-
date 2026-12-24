@@ -238,6 +238,9 @@ async function place(html, mounts, rows, ctx) {
 /** Why an assembled page is not kept: only our script, its hash, size. */
 export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME) {
   const bad = [];
+  // the finished page holds no block that draws a picture from code
+  bad.push(...drawnFaults(parseMounts(html), { dir }).filter((f) =>
+    !f.startsWith('particle-form:')));
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
       .test(`${s[1]} `));

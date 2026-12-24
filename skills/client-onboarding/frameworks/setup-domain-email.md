@@ -190,22 +190,17 @@ under about 1,000 sends a month that has one list.
 
 ## 7. CMS and store roles
 
-- WordPress: Administrator stays with the client; the agency gets
-  Editor, or a named Administrator login with a stated end date when
-  plugins must be installed. For API work use an application
-  password, never the login: it is 24 characters, can be revoked per
-  application from the user's profile, shows "last used" to within a
-  day, and exists only over HTTPS [S12152].
-- Shopify: staff accounts with named permissions; collaborator access
-  for set-up work (no cost, client approves) [unverified]; the owner
-  keeps full permission and billing.
-- Wix, Squarespace and other builders: invite as a contributor or
-  admin through the platform's own sharing screen.
+- WordPress and Shopify: the client presses Connect and says yes on the
+  platform's own page (4gm). Nobody adds us as a user, staff account or
+  collaborator. On WordPress the yes issues an application password the
+  client can revoke from their profile; it exists only over HTTPS
+  [S12152]. The owner keeps full permission and billing.
+- Wix, Squarespace and other builders: we have no Connect button for
+  them, which is why this step is by hand: the client invites us through
+  the platform's own sharing screen, with the least role the job needs.
 - Always: two-step sign-in for every account, a user list review at
   hand-off, and the removal date written for temporary access.
-Choosing: collaborator or named-user access fits when the agency does
-a tracking and set-up job; a staff seat fits retained content work;
-a developer sub-account fits code changes. Never share the owner login.
+Never ask for or share the owner login.
 
 ## 8. Tests to run after each change
 

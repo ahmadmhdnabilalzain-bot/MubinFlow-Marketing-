@@ -19,8 +19,8 @@ over: a lesson is reviewed before it is trusted, and one person owns
 the library [judgment].
 
 A public-sector project standard (method source only) asks that experience and
-lessons are captured, shared and used to improve later performance [S6503]. A
-lesson that no later project reads has not been used.
+lessons are captured, shared and used to improve later performance [S6503]
+[unverified]. A lesson that no later project reads has not been used.
 
 ## The lessons register
 

@@ -78,21 +78,23 @@ test('the door tells the maker a layer holds no src, and no share tags', () => {
     /no canonical, icon or og: tag/);
 });
 
-// W-GAP-BAN-FIT-A: the two blocks that once sat outside the catalogue
-// for the bans are reached by an order: the concept names them, the
-// maker is told of them, and a page built as the concept says is
-// accepted by the assembler with both mounted.
-test('an order picks electric and text-glyph and the page assembles',
-  async () => {
-    const { assemble } = await import('./lib/web-assemble.mjs');
-    const { mountOf, pageOf, FILES } = await import(
-      './live/web-capc-wire/mounts.mjs');
-    const fs2 = await import('node:fs'), os = await import('node:os');
-    const s = SETS.fit;
-    assert.deepEqual(s.blocks, ['electric', 'text-glyph']);
-    const html = pageOf([], s.blocks.map((id) => mountOf(id)).join(''));
-    const r = await assemble(html, { dir: fs2.mkdtempSync(
-      `${os.tmpdir()}/wfit-`), files: FILES });
-    assert.equal(r.ok, true, JSON.stringify(r.faults));
-    assert.deepEqual(r.blocks.map((b) => b.id ?? b).sort(), s.blocks.sort());
-  });
+// W-GAP-BAN-FIT-A: the blocks that once sat outside the catalogue for
+// the bans are reached by an order; electric draws its light in code,
+// so it is refused and the order takes text-glyph alone.
+test('an order picks text-glyph and the page assembles; electric, drawn '
+  + 'by code, is refused', async () => {
+  const { assemble } = await import('./lib/web-assemble.mjs');
+  const { mountOf, pageOf, FILES } = await import(
+    './live/web-capc-wire/mounts.mjs');
+  const os = await import('node:os');
+  const s = SETS.fit;
+  assert.deepEqual(s.blocks, ['text-glyph']);
+  const run = (ids) => assemble(pageOf([], ids.map((id) => mountOf(id))
+    .join('')), { dir: fs.mkdtempSync(`${os.tmpdir()}/wfit-`),
+    files: FILES });
+  const r = await run(s.blocks);
+  assert.equal(r.ok, true, JSON.stringify(r.faults));
+  assert.deepEqual(r.blocks.map((b) => b.id ?? b).sort(), s.blocks);
+  const no = await run(['electric']);
+  assert.match(no.faults.join(' '), /electric: refused, code draws bolts/);
+});

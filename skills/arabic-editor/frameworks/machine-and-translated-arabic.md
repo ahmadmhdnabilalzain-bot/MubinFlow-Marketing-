@@ -216,24 +216,24 @@ of the output (platform-specs ads/meta-advantage-creative.md).
 
 ## Machine translation settings that change Arabic output
 
-Verified: 2026-12-14, from the vendors' own documentation, read through
-search summaries. [S13714][S13715] Recheck the live endpoint before a
-client depends on any line.
-- **DeepL:** Arabic is a source and a target for text translation and
-  for glossaries. Formality is checked on the target language only; a
-  `formality` of `more` or `less` fails for a target without support,
-  while `prefer_more` and `prefer_less` fall back. The launch post
-  said formality would come later, and no source read today confirms
-  it for Arabic: ask the `/v3/languages` response, its features
-  object, not memory. Document translation for Arabic is stated two
-  ways (changelog against launch post): test one file.
-- **Google Cloud Translation Advanced:** Arabic (ar and ar-SA) is
-  covered by the translation LLM and adaptive translation, which
-  takes a few example pairs to set style at request time; glossaries
-  work with adaptive requests, and the LLM-enhanced glossary needs
-  `contextual_translation_enabled` set in the glossary config. A
-  glossary input file may not exceed 10,485,760 UTF-8 bytes. Custom
-  models list only the Arabic and English pair.
+Verified: 2026-12-24 on the vendors' own pages for Arabic in DeepL's list and
+for Google's glossary rules [S13714][S13715]. The rest was not on those pages
+and is [unverified]: check the live endpoint.
+- **DeepL** (formality lines [unverified]): Arabic is a source and a target
+  for text translation and for glossaries. Formality is checked on the target
+  language only; a `formality` of `more` or `less` fails for a target without
+  support, while `prefer_more` and `prefer_less` fall back. The launch post
+  said formality would come later, and no source read today confirms it for
+  Arabic: ask the `/v3/languages` response, its features object, not memory.
+  Document translation for Arabic is stated two ways (changelog against launch
+  post): test one file.
+- **Google Cloud Translation Advanced:** Arabic (ar and ar-SA) is [unverified]
+  covered by the translation LLM and adaptive translation, which takes a few
+  example pairs to set style at request time; glossaries work with adaptive
+  requests, and the LLM-enhanced glossary needs
+  `contextual_translation_enabled` set in the glossary config. A glossary
+  input file may not exceed 10,485,760 UTF-8 bytes. Custom models list only
+  the Arabic and English pair [unverified].
 - **What none of them set:** Gulf register, gender of address, the
   client's digits. A glossary fixes terms, not tone. [judgment]
 

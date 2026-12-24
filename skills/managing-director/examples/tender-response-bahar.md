@@ -19,11 +19,12 @@ tender can pass on money and still fail on cash.
 ## Numbers
 
 - Price: a tender has no price in the owner's table, so no price: the
-  owner sets it. The sheet is AED 22,000 per period of cost. For this
-  case the owner set AED 110,000 per period, AED 1,320,000 a
-  year, 11.0% of media. The incumbent's 6% is AED 720,000 a year.
-- Margin read: sheet cost AED 264,000 a year. A fee at the owner's price
-  of AED 1,320,000 leaves 80%. The incumbent's 6% (720,000) is a rival
+  owner sets it. The sheet is AED 22,000 per period of cost. No price
+  is set yet (5ca): call our fee F a year. The incumbent's 6% of media
+  is AED 720,000 a year.
+- Margin read: sheet cost AED 264,000 a year. The margin is
+  (F - 264,000) / F, shown once the owner sets F. The incumbent's 6% (720,000)
+  is a rival
   figure, not an input: the agency does not match it and does not build
   a lower fee; it records the gap as evidence.
 - Concentration: 0.72 over (3.6 plus 0.72) is 16.7%, under the cap.

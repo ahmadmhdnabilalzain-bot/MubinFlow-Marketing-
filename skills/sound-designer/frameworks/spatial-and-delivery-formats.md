@@ -76,8 +76,8 @@ File and metadata facts for IAMF, BW64 and ADM are in
 
 - Social and streaming ads: stereo, loudness from the platform's own
   page; see [platform-specs](../../platform-specs/SKILL.md).
-- Spotify audio ads: stereo, -16 LUFS plus or minus 1.5, -2 dBTP.
-  [S17][S18]
+- Spotify audio ads: stereo, -16 LUFS plus or minus 1.5, -2 dBTP. [S17][S18]
+  [unverified]
 - Broadcast: a loudness standard set by the broadcaster; take it in
   writing; see [video-editing](../../video-editing/SKILL.md).
 - Spatial music: ADM BWF as above. [S20]

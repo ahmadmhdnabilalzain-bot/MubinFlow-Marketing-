@@ -19,20 +19,20 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 4492 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4708 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5019 sources, 28750 KB.
+5018 sources, 28739 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 280 KB |
-| craft | 1724 | 10987 KB |
+| rules | 33 | 279 KB |
+| craft | 1722 | 10971 KB |
 | taste | 91 | 276 KB |
-| studies | 2828 | 15302 KB |
-| review-bar | 283 | 1485 KB |
+| studies | 2827 | 15302 KB |
+| review-bar | 284 | 1491 KB |
 | order-steps | 61 | 420 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,18 +44,18 @@ Ingest journal: 4492 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10648 KB) are common to every service and copied into this one;
-2412 (12640 KB) are shared with some services; 811 (5462 KB) are this
+1797 sources (10657 KB) are common to every service and copied into this one;
+2412 (12638 KB) are shared with some services; 809 (5444 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/marketing-analyst/sources.md (67 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 41 rule and order-step files
+The door: every call of the service carries 42 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 305 cards of 215 owner rules (29346 characters) bind this service;
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 474 KB | 121399 |
-| review | 300 KB | 76849 |
-| plan | 260 KB | 66630 |
-| study | 621 KB | 158916 |
-| all | 253 KB | 64713 |
+| make | 473 KB | 121069 |
+| review | 299 KB | 76617 |
+| plan | 259 KB | 66365 |
+| study | 620 KB | 158630 |
+| all | 252 KB | 64448 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 414793 | 103698 |
+| stable door prefix (cached) | 413748 | 103437 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

@@ -30,7 +30,7 @@ not built.
 
 ## 1. Single-object launch (one product, one hero)
 
-- **Default**: Three.js or React Three Fiber, one glb of 1.5 MB or less,
+- **Default**: Three.js or React Three Fiber, one compressed glb (aim 1.5 MB),
   a poster, Motion for type, CSS scroll timelines for section reveals
   [S713]; native scroll even when the camera is driven by scroll.
 - **Evidence**: a fictional-product launch used Astro, Three.js, GSAP,

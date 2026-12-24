@@ -1,0 +1,15 @@
+$ node tools/check-sources-opened.mjs
+sources opened: ok
+exit 0
+
+Planted: the [unverified] tags taken off skills/arabic-editor/frameworks/uae-address-format.md
+$ node tools/check-sources-opened.mjs
+skills/arabic-editor/frameworks/uae-address-format.md: S13709
+skills/arabic-editor/frameworks/uae-address-format.md: S13712
+2 claims on unopened sources
+exit 1
+
+Page restored.
+$ node tools/check-sources-opened.mjs
+sources opened: ok
+exit 0

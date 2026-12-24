@@ -1,17 +1,14 @@
 // The catalogues the maker's picker draws on (LIB-11): one place that
 // names them. A kind joins by adding a line here; the picker
 // (concept-pick.ts) is never edited. Reads names and summaries for a
-// writer's prompt only, never copy for a client page (4me, 4tj).
-// env-scene worlds, lighting and finishes are not listed: they are scenes
-// drawn in code, which no page places (5bc).
+// writer's prompt only, never copy for a client page (4me, 4tj). Worlds
+// and shader looks are drawn by code, so no maker is offered them (5bc).
+
 const SOURCES = [{ kind: 'ui-elements',
   file: '../../packages/ui-library/src/elements/catalogue.ts' },
 { kind: 'style', file: '../../packages/ui-library/src/style-catalogue.ts',
   families: 'marketingStyleFamilies', pick: 'marketingPickStyles',
-  field: 'styleFamily' },
-{ kind: 'look',
-  file: '../../packages/shader-library/src/look-catalogue.ts',
-  families: 'lookFamilies', pick: 'pickLooks', field: 'lookFamily' }];
+  field: 'styleFamily' }];
 
 /** Register every listed catalogue once; returns the picker module. */
 export async function loadPicker() {

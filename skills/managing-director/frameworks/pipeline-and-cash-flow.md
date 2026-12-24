@@ -146,11 +146,11 @@ agency. See [media money](media-money-and-transparency.md).
 
 ## Worked mini-example
 
-Fictional: three packages (AED 9,000, 12,000, 15,000) are signed;
-pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
-70%. Next month: committed 36,000; likely 7,000 plus 21,000. Total
-64,000 against fixed cost 45,000 and target profit 8,000: covered at
-121%.
+Fictional: three packages are signed, fees a, b and c (no price is set
+yet, 5ca); the pipeline has a proposal d at 35% and a verbal yes e at
+70%. Next month: committed a + b + c; likely 0.35d plus 0.7e. Divide
+the total by fixed cost plus target profit: at 100% or more the month
+is covered.
 
 ## Failure modes
 
