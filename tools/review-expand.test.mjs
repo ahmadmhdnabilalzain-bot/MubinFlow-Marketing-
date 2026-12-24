@@ -21,7 +21,9 @@ import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
-import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
+import { pickedCard, cardConcept, sealCardLines }
+  from './lib/concept-expand.mjs';
+import { refiled, sealedVersion } from './lib/seal-version.mjs';
 import { standInReview, standInSession, submission }
   from './lib/cards-expand-standin.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
@@ -293,3 +295,24 @@ test('a phrase of the review never kills the run: asked once more',
     assert.match(JSON.stringify(seen.reviews[1]), /a word of the notes/);
     assert.match(seen.reviews[1].task, /Stand-in point\./);
   });
+
+test('a filed text that would change is a new version first', async () => {
+  const p = picked();
+  const v = await sentBack(p);
+  const w = await openMakeHost(p.file, p.order);
+  try {
+    const doc = await docOf(w, 'website-concept');
+    const seal = (body) => sealCardLines(p.order, body);
+    const file = path.join(p.dir, 'filed.json');
+    // filed with a cut line: the full text must not keep its number
+    const cut = structuredClone(doc.record);
+    seal(cut.body);
+    cut.body.landingConcepts[0].heroTreatment = 'Cut';
+    fs.writeFileSync(file, JSON.stringify(cut));
+    const next = await sealedVersion(w, doc, seal, file);
+    assert.equal(next.record.envelope.version, v + 1);
+    // the file holds another version now: nothing more to store
+    assert.equal(refiled(seal, next, file), null);
+    assert.equal(await sealedVersion(w, next, seal, file), next);
+  } finally { await w.close(); }
+});
