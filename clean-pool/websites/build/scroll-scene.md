@@ -17,7 +17,8 @@ scale(calc(.6 + var(--p,0)*.4))}</style>
 <script>
 const track=document.querySelector('.track');let queued=false;
 function draw(){queued=false;const r=track.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,-r.top/(r.height-track.firstElementChild.offsetHeight)));
+  const h=r.height-track.firstElementChild.offsetHeight;
+  const p=Math.min(1,Math.max(0,-r.top/h));
   track.style.setProperty('--p',p.toFixed(4));}
 function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
 addEventListener('scroll',ask,{passive:true});

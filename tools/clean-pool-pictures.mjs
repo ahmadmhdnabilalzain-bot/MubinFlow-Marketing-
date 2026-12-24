@@ -238,7 +238,8 @@ export function caseProblems(text, sheetList = [], spec) {
 export function check(root = REPO) {
   const dir = path.join(base(root), 'cases');
   const cases = fs.existsSync(dir)
-    ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
+    ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')
+      && !['finder.md', 'index.md'].includes(f)) : [];
   if (!cases.length) throw new Error('no cases to check');
   const all = readIndex(root);
   const gone = Object.keys(all).filter((s) => !cases.includes(`${s}.md`))
