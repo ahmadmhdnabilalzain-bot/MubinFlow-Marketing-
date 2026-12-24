@@ -92,8 +92,9 @@ C37. **Never** gold as a stand-in for "luxury"; **instead** material, light and
   restraint show worth [eye]
 
 ## Surface and light
-C38. **Never** frosted glass as decoration (3+ panes over nothing); **instead**
-  glass over something live, or on a control [code]
+C38. **Never** cheap glass: blurred panes over flat colour (real layered glass
+  is free: something lives behind each pane and its edge catches light);
+  **instead** glass with life behind it [code]
 C39. **Never** a standing glow round cards or buttons; **instead** a lit border
   on the hovered panel, or a faint top light [code] (B6)
 C40. **Never** the same rounded corner and shadow on everything; **instead** a
@@ -135,8 +136,9 @@ C56. **Never** a broken picture, empty frame or grey placeholder; **instead**
 ## 3D
 C57. **Never** primitive shapes as the subject; **instead** real models [eye]
   (B16)
-C58. **Never** meaningless blobs, orbs, rings or glass knots (a field moved by
-  live data is free); **instead** the client's thing [both] (B6)
+C58. **Never** cheap shapes: blobs, orbs, rings or knots any firm could use
+  (free when data or the client's thing drives them: change that and the shape
+  changes); **instead** that [both] (B6)
 C59. **Never** toy plastic material; **instead** true roughness and reflection
   [eye]
 C60. **Never** a thing with no floor, contact or shadow; **instead** set it
@@ -158,8 +160,9 @@ C67. **Never** line drawings or flat figures of people; **instead** real people,
   or none [eye]
 C68. **Never** waves, slants or shapes as section dividers; **instead** a change
   of picture or tone [eye]
-C69. **Never** dot grids, mesh, particles or stars as filler (the brand's own
-  matter is free); **instead** material and light [eye] (B7)
+C69. **Never** cheap particles, dots or mesh: even, flat, drifting behind words
+  (free at a case's level: the brand's own matter, with depth, forming or
+  answering); **instead** light [eye] (B7)
 C70. **Never** hand-drawn arrows and squiggles; **instead** layout points the
   way [eye]
 C71. **Never** a large code-drawn SVG scene or object (the client's logo, icons,
@@ -230,7 +233,6 @@ C99. **Never** the menu a plain list on bare white; **instead** a designed sheet
   in the brand [eye]
 C100. **Never** the rich part dropped with nothing in its place; **instead** a
   phone version of the moment [eye] (B25)
-
 ## Arabic
 C101. **Never** a Latin face falling back for Arabic; **instead** a real Arabic
   face, loaded [code] (B41)
@@ -246,7 +248,6 @@ C106. **Never** mixed digit kinds (Arabic-Indic and Western) on one page;
   **instead** one kind [code]
 C107. **Never** English and Arabic of different weight side by side; **instead**
   pair the two faces by eye [eye] (B41)
-
 ## The whole
 C108. **Never** a page that is any other firm's if the logo changes; **instead**
   built from this firm's own world [eye] (B1)
@@ -260,7 +261,6 @@ C112. **Never** two parts that look made by different people; **instead** one
   grade, type and motion voice [eye]
 C113. **Never** invented dashboards, charts or numbers as decoration;
   **instead** real screens and figures [eye] (B4, B20)
-
 ## Broken, unfinished or machine-made
 C114. **Never** banding steps in dark or soft gradients; **instead** smooth tone
   with faint grain [eye]
