@@ -80,6 +80,12 @@ the topic files.
   monogram, a headline, moving or 3D type. A name merely typed in a font
   fails. No object, no logo symbol, no other picture. Small one-colour menu
   icons (4sf) and bars or lines of real figures stay.
+- **Checking sound** is done by our agents: measured by code and heard by the
+  listening tool. No step waits for a person's ear.
+- **Two judges** are two different models; one maker of models may supply
+  both. No seat asks for a model we have not set up.
+- **A page opening** may be there when it can be skipped and holds nothing
+  back; a loading screen that makes the visitor wait may not.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
