@@ -14,6 +14,8 @@ import { languagesOf, strayArabic } from './social-languages.mjs';
 import { layoutReasons, leftToDesigner } from './social-layout-seam.mjs';
 import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
+import { inRuleStep } from './rule-binding.mjs';
+import { isFilm } from './social-film.mjs';
 
 export function judgingDoors(k) {
   const {
@@ -54,7 +56,7 @@ export function judgingDoors(k) {
     return stranger && lay && DESIGNED.has(w.kind) && pics[0]
       ? { ...read, stranger: await look(c, o, w, pics.slice(0, 1)) } : read;
   };
-  const designed = async (c, o, w0, asked, id = 'p1', idea = '',
+  const design = async (c, o, w0, asked, id = 'p1', idea = '',
     locked = false) => {
     const had = fs.existsSync(sidecar(c, o, id))
       ? written(c, o, id).design : undefined;
@@ -121,5 +123,8 @@ export function judgingDoors(k) {
         design: normaliseDesign(cur.design, langs) });
     }
   };
+  // the designer and the readers of a post read one rule prefix (4vc)
+  const designed = (c, o, w0, ...rest) => inRuleStep(
+    isFilm(w0) ? 'film' : 'social-design', () => design(c, o, w0, ...rest));
   return { look, coldLook, reading, buyerLook, seenBy, designed };
 }
