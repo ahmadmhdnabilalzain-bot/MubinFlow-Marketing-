@@ -145,6 +145,7 @@ Playbooks, one per job:
 - [Scroll films](library/film-review/side-by-side-films.md): vs references.
 
 Frameworks, by topic:
+- [By deliverable](frameworks/rubric-by-deliverable.md): which rubric.
 - [Critique](frameworks/the-critique.md): director's questions, then checks.
 - [Rubric](frameworks/critique-rubric.md): level 1 to 5, a studied piece each.
 - [Moves](frameworks/named-moves.md): bolder, quieter, distil, colourise.

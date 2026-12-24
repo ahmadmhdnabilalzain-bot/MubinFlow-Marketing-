@@ -3229,6 +3229,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/deliverable-rubrics.json",
+   "why": "source of the reviewers' rubric page, which the pool carries"
+  },
+  {
    "match": "org/film-audits.json",
    "why": "the list of studied films paid for: data a gate reads"
   },

@@ -94890,6 +94890,21 @@
    ]
   },
   {
+   "id": "skills/quality-reviewer/frameworks/rubric-by-deliverable.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "thing under review, never another kind's: a brand deck is ",
+    "not judged as a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/quality-reviewer/frameworks/sampling-power.md",
    "rules": 8,
    "kinds": "all",
