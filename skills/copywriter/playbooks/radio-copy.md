@@ -59,8 +59,7 @@ ask the strategist and name no listening figure that you were not given.
    a line that is not the brand), idea, proof or reason, the brand
    again, the action, the tag. Put the essential line after the first
    two seconds and repeat it once [S84][judgment]. Done when the
-   spot says brand, benefit and action in that order, twice for the
-   brand.
+   spot says brand, benefit and action in that order, twice for the brand.
 6. **Write the call to action to be done without paper.** The listener
    is driving. A pass is: a name to search, a short number with a word
    key (a toll-free 800 number with letters), or the brand name as the
@@ -291,7 +290,8 @@ how a response is attributed to a radio flight). Then check the action:
 if listeners searched the brand name and the handle differs from the
 spoken one, the call to action was misheard. Then the first seconds:
 have a fresh reader agent with only the script say what it is for, and
-advise the client to play it to people who have not seen the brief. A pass is four listeners of five who name
+advise the client to play it to people who have not seen the brief. A pass is
+four listeners of five who name
 the brand and the action [judgment; to measure in the first real job].
 
 For a synthetic voice, see the elevenlabs pack.

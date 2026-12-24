@@ -202,7 +202,8 @@ exact wording to the creator [R] (see
 - Delivery has pitch, pace, volume, face and **pauses: one after the
   hook and one before the turn** [G].
 - Plan English at about **150 words a minute (2.5 a second)** and Arabic
-  at about 2 a second; fast energetic reads reach 180, a calm read sits near 120 [G][B]. Sources give
+  at about 2 a second; fast energetic reads reach 180, a calm read sits near
+  120 [G][B]. Sources give
   different word counts for the same length, so time a real read
   instead of trusting a table [B][K][X].
 - Planning bands, spoken words with room for pauses and the end card

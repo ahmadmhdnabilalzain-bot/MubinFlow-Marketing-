@@ -79,8 +79,8 @@ working week and tone-and-imagery page
    in lines meant to be read by day; evening copy may speak of iftar
    and suhoor [judgment]. Time offers to "after iftar", not a clock
    time that moves. Social posts go out after iftar. Advise a client's
-   own email after iftar and SMS or WhatsApp 09:00 to 18:00; we send none. For B2B, working hours are shorter
-   in Ramadan
+   own email after iftar and SMS or WhatsApp 09:00 to 18:00; we send none. For
+   B2B, working hours are shorter in Ramadan
    (see the working week page): promise answers by a day, not by "this morning".
 6. **Check the working week.** The federal week is Monday to Thursday
    full days and a half day on Friday; Saturday and Sunday are the

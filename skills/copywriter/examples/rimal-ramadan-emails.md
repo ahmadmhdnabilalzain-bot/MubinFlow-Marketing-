@@ -146,9 +146,8 @@
   >
   > وصلتكم هذه الرسالة لأنكم اشتريتم من رمال. يمكنكم إلغاء الاشتراك من
   > الرابط أدناه.
-  Gloss: If the first evening box is nearly gone, reorder without
-  choosing again; subscribers save 10% and can pause or skip a month; a
-  single box is also available.
+  Gloss: If the first box is nearly gone, reorder without choosing again;
+  subscribers save 10% and can pause or skip a month; one box also works.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: أعيدوا طلب صندوقي, "Reorder my box"
 - Form text, title and description: Not applicable: no form; every email carries
@@ -220,11 +219,9 @@
   an unsubscribe line; not a video or an article.
 - Variant: `rim_flow_ramadan_e3`; control.
 
-
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
-
 Every Arabic hook below goes through the Arabic gate (4me).
 
 - `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e1_ar`

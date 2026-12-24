@@ -62,8 +62,8 @@ What they share:
    Example shape: "Business software, built in the UAE". Done when
    it contains a noun a buyer would search for.
 2. **Headline** (aim for 2 to 4 words, one idea; past that the reviewer
-   asks for a shorter one, and no count alone refuses it, 4zc; words the client or owner approved stand as they are): what the
-   company makes
+   asks for a shorter one, and no count alone refuses it, 4zc; words the
+   client or owner approved stand as they are): what the company makes
    possible, for whom. Concrete verb, a business noun, no slogan
    grammar. Done when a stranger can state back what the company
    does and for whom without reading anything else.
@@ -219,7 +219,8 @@ A headline passes only if all hold:
 
 A first-screen set per concept: eyebrow, headline, lead, two
 buttons, proof line, in each language the client chose (5bf); Arabic is
-written separately by the Arabic Editor (see [Arabic](arabic-copy-and-transcreation.md)).
+written separately by the Arabic Editor (see
+[Arabic](arabic-copy-and-transcreation.md)).
 Filed in the copy deck of the [website copy run](website-order-copy-run.md).
 
 ## Failure modes

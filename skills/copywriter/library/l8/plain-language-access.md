@@ -44,7 +44,8 @@ confirmed against the official UAE source of the day.
    ([calques](../../checklists/arabic-calques-and-surfaces.md)); add
    short vowels only where a word is ambiguous.
 8. Test: a fresh reader agent with no brief reads it; where it
-   stumbles, rewrite. The client may also try it on an outsider. A reading-level formula is a rough guide for
+   stumbles, rewrite. The client may also try it on an outsider. A
+   reading-level formula is a rough guide for
    English only; do not use it for Arabic and do not treat a score as
    proof [judgment].
 9. Provide an alternative route for dense terms: a one-page summary, a

@@ -57,7 +57,8 @@ A lockup is two languages fixed together as one design unit.
 5. Numerals and brand names: decide Latin or Arabic-Indic numerals per
    the house style; keep brand names as registered in each script.
 6. Test: a fresh reader agent with only the Arabic, and another with
-   only the English, each say what the line promises. If the answers differ, the lockup is not equivalent.
+   only the English, each say what the line promises. If the answers differ,
+   the lockup is not equivalent.
 
 ## Choosing
 

@@ -38,7 +38,8 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    [specificity and proof](../frameworks/specificity-proof-claims.md));
    objection answers; the words we use and the words we avoid.
    Done when each pillar has a proof or is marked "needs proof".
-7. **Add the Arabic voice** where the client chose Arabic (5bf). Set the register (formal MSA; a dialect only when
+7. **Add the Arabic voice** where the client chose Arabic (5bf). Set the
+   register (formal MSA; a dialect only when
    the client asked, 4rh), address form, and which
    English terms stay Latin. Write the three traits in Arabic, in Arabic, not
    from the English. See [Arabic craft](../frameworks/arabic-craft.md). Choose
@@ -131,8 +132,8 @@ Two working days; the owner answers in writing.
 4. **If two writers still differ after the guide**, add two before/after
    pairs per trait, not more adjectives.
 5. **Arabic voice** is placed on the same four dimensions by a fresh
-   Arabic reader agent, separately from English; the two should land within a notch
-   of each other.
+   Arabic reader agent, separately from English; the two should land within a
+   notch of each other.
 
 ## Traps
 - Traits that every brand could claim; the cure is a boundary and an

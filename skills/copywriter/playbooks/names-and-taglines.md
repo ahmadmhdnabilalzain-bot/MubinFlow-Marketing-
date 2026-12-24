@@ -116,8 +116,8 @@ name sheet flags each finalist against these heads: descriptive, place
 name, a person's name, an Arabic or English rendering of a known brand.
 The flag is a prompt for the adviser, not a finding.
 1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
-   chosen once, spoken test (said once by the listening tool and written back, or by
-   the client's own listeners), meaning
+   chosen once, spoken test (said once by the listening tool and written back,
+   or by the client's own listeners), meaning
    in Arabic and in the client's other audience languages, and any
    negative or accidental reading found by the Arabic gate (4me).
 2. **Call for a search, never a verdict.** The deliverable lists "needs

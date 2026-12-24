@@ -198,7 +198,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 | Doctor | fact | Not known: Open items | needs document | Dr Reem, director |
 | Licence | fact | Not known: Open items | needs document | Dr Reem, director |
 | 15 min | fact | Not known: Open items | needs document | Faisal, operations |
-| VAT in price | price | Not known: Open items | needs document | Faisal, operations |
+| VAT | price | Not known: Open items | needs document | Faisal, operations |
 
 ### Claim checks
 - Doctor: none held; licence listing not yet seen; 2026-12-06; uncertain; ask

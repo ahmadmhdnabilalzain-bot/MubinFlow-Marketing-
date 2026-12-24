@@ -165,8 +165,8 @@ winning hook with a second creator before calling it a pattern
   eligibility can be lost [S119]. TikTok's own study of nearly two
   million videos found no performance difference with proper
   disclosure; platform claim, study not published there [S119].
-- **YouTube**: mark paid placements in video details; the current
-  page no longer states a 10-second message [S14108].
+- **YouTube**: mark paid placements in video details. The 10-second
+  viewer message once stated [S120] is off the current page [S14108].
 - Permits and label wording belong to the
   [compliance](../../compliance/SKILL.md) pack; do not restate them.
 

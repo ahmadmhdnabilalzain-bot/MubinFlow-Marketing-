@@ -20,7 +20,8 @@ Media Manager owns the plan and the posting.
   to that video, and a stable thumbnail [S100].
 - **Instagram**: its caption limit is 2,200 characters, at most 5
   hashtags (the app help page; the publishing API page still states 30,
-  see [platform specs](../../platform-specs/SKILL.md)) and alt text up to 1,000 characters. That
+  see [platform specs](../../platform-specs/SKILL.md)) and alt text up to
+  1,000 characters. That
   Instagram search reads caption words and alt text more than
   hashtags is widely reported by practitioners; no Instagram page I
   could read states the ranking inputs [unverified]. The help pages

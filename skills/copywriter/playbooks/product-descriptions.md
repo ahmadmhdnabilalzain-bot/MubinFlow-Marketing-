@@ -38,7 +38,8 @@ voice guide, the platform's field limits.
 7. **Add trust details**: delivery time (as the ops team confirms),
    returns, payment methods incl. cash on delivery if offered,
    freshness or shelf dates where relevant.
-8. **Arabic**, where the client chose it (5bf). Write the Arabic title and description from the facts;
+8. **Arabic**, where the client chose it (5bf). Write the Arabic title and
+   description from the facts;
    keep the Latin brand and model names as written, with spacing
    rules from [Arabic craft](../frameworks/arabic-craft.md).
 9. **Claims check.** Origin, "organic", "single estate", "handmade",

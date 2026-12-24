@@ -38,7 +38,7 @@ route.
 
 ### nou_profile_en_v1
 - Asset id: `nou_profile_en_v1`; Arabic twin `nou_profile_ar_v1`.
-- Placement: Google Business Profile description; 394 of 750
+- Placement: Google Business Profile description; 252 of 750
   characters [S145]; no link, no price, no offer; the name stays
   "Noura Laundry" as on the sign, with no keywords added [S141].
 - Language: en.
@@ -46,7 +46,7 @@ route.
 - Body: "Laundry and dry cleaning in Al Nahda, Sharjah. Shirts, suits,
   abayas, bedding and curtains, washed, pressed and returned folded.
   Pick-up and delivery on request. We speak Arabic, English, Tagalog
-  and Malayalam. Message us on WhatsApp to book a pick-up." (41 words)
+  and Malayalam. Message us on WhatsApp to book a pick-up." (39 words)
 - Arabic register, digits and route: formal MSA, warm; Western digits;
   original, Arabic-speaking customers; gloss as above.
 - Call to action: "Message on WhatsApp".
