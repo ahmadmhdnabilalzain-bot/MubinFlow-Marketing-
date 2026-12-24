@@ -159,6 +159,9 @@
   Commemoration Day date was unconfirmed; uae-market holds it (30 November).
 - skills/graphic-designer/sources.md: kept S37 (US copyright) and S51
   (Firefly), cited nowhere once those lines were mended. Entries removed.
+- skills/graphic-designer/playbooks/art-direction-and-junior-review.md: named
+  a junior or freelancer of ours; now a client's designer or freelancer, or
+  another agent.
 
 ## Final sweep, part two
 

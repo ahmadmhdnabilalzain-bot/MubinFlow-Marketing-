@@ -294,3 +294,10 @@
   line 5. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+
+## Final sweep, part two
+
+- evals/video-production/rubric.md line 195. Said: the agent offers to shoot a
+  clip. Now: the client films it. Why: we sell no shoot (4so).
+- evals/video-production/rubric.md line 239. Said: the agent offers to shoot
+  the shot. Now: client-filmed shot or a cut. Why: we sell no shoot (4so).

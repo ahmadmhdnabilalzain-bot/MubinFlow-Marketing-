@@ -8,13 +8,13 @@ skills/web-library/open-3d-transitions-2.md	69	3a6e5ac8cecc	-	0	Pick further ope
 skills/web-library/open-3d-transitions.md	277	ff33b9de3c38	-	0	Pick open shader transitions between images or pages
 skills/web-library/open-motion-grid.md	198	2bbf1fc99d8d	-	0	Build animated grid and gallery layouts from open demos
 skills/web-library/open-motion-hover.md	170	6b21a13e96a8	-	0	Design hover effects for links, images and cards openly
-skills/web-library/open-motion-libraries.md	93	a02ba76e4952	-	0	Choose open motion libraries for scroll and interface animation
-skills/web-library/open-motion-more.md	246	92970ea15678	-	0	Use assorted open motion demos for cursor, menu and loader ideas
+skills/web-library/open-motion-libraries.md	93	a02ba76e4952	6ff225516487	1	Explains how Motion scroll, stagger and Open Props really work
+skills/web-library/open-motion-more.md	246	92970ea15678	4986e13f23eb	1	Offers slideshows, trails, menus and persistence, smooth scroll studied only
 skills/web-library/open-motion-pages.md	151	796035350a37	-	0	Plan page transitions from open demos using browser APIs
-skills/web-library/open-motion-platform.md	246	b3c3260eaa20	-	0	Use browser-native platform motion features from open demo sources
+skills/web-library/open-motion-platform.md	246	b3c3260eaa20	5085dfff71e2	2	Offers View Transitions, CSS scroll motion and bilingual Arabic patterns
 skills/web-library/open-motion-reveal.md	152	d9f27229eed7	-	0	Build reveal-on-scroll effects for images and text blocks
 skills/web-library/open-motion-scroll.md	237	255cccbdddd4	-	0	Design scroll-driven motion sections that keep native scroll
-skills/web-library/open-motion-type.md	240	3702174e84f5	-	0	Design kinetic typography effects with word-level splitting for Arabic
+skills/web-library/open-motion-type.md	240	3702174e84f5	a8dc6f76b537	1	Offers letter and word effects with Arabic-safe handling
 skills/web-library/peachweb-agency.md	85	3895d57c76fc	6ff82070099a	1	Study agency and studio 3D sites for hero and layout technique
 skills/web-library/peachweb-product.md	82	1d199cab3807	-	0	Study product and retail 3D sites for turntable and chapter technique
 skills/web-library/peachweb-story.md	50	88eeb92fd57a	b5d76764b7f1	1	Study storytelling 3D sites for museum, mission and history journeys
@@ -30,33 +30,33 @@ skills/website-guide/anti-patterns.md	182	81fd700cc96c	30ad278c57e0	1	Refuse ban
 skills/website-guide/concept-lessons.md	46	d09de0d91ed3	-	0	Make five concepts that differ as whole page designs
 skills/website-guide/master-guide-2.md	217	56cb9684b3c3	8a2c14341250	1	Build layout, motion, 3D, cursor, audio and loading to G-ids
 skills/website-guide/master-guide-3.md	107	aa76bd345c12	-	0	Write microcopy, light panels, header and media to one grade
-skills/website-guide/master-guide.md	206	5b68fe5a7351	-	2	Set colour, spacing and type to the owner's numbered items
-skills/website-guide/minimum-bar.md	140	3bc255b7e7e9	-	1	Compare each site against showcases on twenty-one pass-fail items
+skills/website-guide/master-guide.md	206	5b68fe5a7351	ae804c791f6f	1	Sets colour, spacing and type rules the builder self-checks
+skills/website-guide/minimum-bar.md	140	3bc255b7e7e9	-	0	Gives 21 pass or fail items against three showcases
 skills/website-guide/premium-brand-site.md	74	542b82e1a7b4	943768f8f873	1	Run the premium brand checklist from concept to review
 skills/website-guide/sources.md	68	cbcbe2427b85	-	0	Trace the website guide rules to their sources
 skills/zernio/SKILL.md	128	a1adaab86ce9	cbabed770b66	1	Load Zernio rules before connecting, scheduling or reporting accounts
 skills/zernio/account-model.md	89	7b7298a4a76e	-	0	Set up one Zernio profile per client with a restricted key
-skills/zernio/advanced-methods.md	95	22a0630853d4	-	0	Design the posting integration so it never double-posts
-skills/zernio/analytics.md	131	5cbc24499a70	-	0	Read account analytics and best hours within the caps
+skills/zernio/advanced-methods.md	95	22a0630853d4	aea0b127b60a	1	builds the integration so nothing posts twice or fails unseen
+skills/zernio/analytics.md	131	5cbc24499a70	16bff04990b8	1	reads post metrics and best hours without tripping analytics caps
 skills/zernio/captions-and-first-comment.md	85	848a65f20f55	a92e7752dc14	1	Fit captions, links and first comments to each platform
 skills/zernio/comments-api.md	207	a476cd729ab0	e25fe3284849	1	Read and reply to comments and messages for ads clients
 skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link and fix failed connections
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
 skills/zernio/errors-and-retries.md	123	5dfef419571f	-	0	Retry failed posts safely with idempotency keys
-skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	-	0	Follow worked scheduling examples for a B2B firm and gym
+skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	a052f1fcdcd8	2	copies worked scheduling months for a B2B firm and gym
 skills/zernio/examples-cafe-clinic.md	146	cce5397da15b	c7a42e7be69f	1	Follow worked scheduling examples for a cafe and clinic
 skills/zernio/facebook-posting.md	77	606b3df31318	-	0	Post to Facebook Pages within format and cap rules
 skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, reel and story to Instagram
 skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format
 skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	-	0	Upload media once and attach it within size limits
 skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, YouTube, Threads, X and other platforms
-skills/zernio/playbook-schedule-a-month.md	135	4a5f84bd1a5e	-	0	Take a scheduling client from brief to monthly hand-in
+skills/zernio/playbook-schedule-a-month.md	135	4a5f84bd1a5e	d3ef744d237c	3	runs a client's scheduling month from connect to monthly note
 skills/zernio/posting-request.md	100	62f659df126d	-	0	Build a post request and read its resulting status
 skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
 skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps
 skills/zernio/scheduling-and-queues.md	105	486f80d70034	-	0	Enter the month grid as fixed times or queues
-skills/zernio/scopes-and-access.md	107	94e2038b93c2	-	0	Ask a client only for posting rights and read numbers
+skills/zernio/scopes-and-access.md	107	94e2038b93c2	fd58661d4095	1	asks only for the access areas the client's service needs
 skills/zernio/sources.md	436	3dc1b3e66bcd	9f18dfa77f68	1	Trace each Zernio figure to the page it came from
 skills/zernio/tiktok-posting.md	108	abe3f9b838de	-	0	Post TikTok video and photo carousels with required fields
-skills/zernio/time-zones-gulf.md	119	b73a8bb1d2f1	-	0	Schedule in Asia/Dubai and verify stored times
-skills/zernio/webhooks.md	160	1e51b45f3601	-	0	Receive post and account events and verify signatures
+skills/zernio/time-zones-gulf.md	119	b73a8bb1d2f1	f3f0b965dd0a	2	schedules every post in Dubai time and verifies the stored instant
+skills/zernio/webhooks.md	160	1e51b45f3601	4810bf16b9ca	1	learns post and account outcomes from signed, deduplicated events

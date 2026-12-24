@@ -400,3 +400,12 @@
   line 7. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+
+## Final sweep, part two
+
+- evals/copywriter/rubric-stretch.md line 101. Said: a trained actor reads the
+  radio spot. Now: generated voice or the client's own file. Why: no voice
+  actor is hired; no generated Emirati voice in an ad.
+- evals/copywriter/rubric-stretch.md line 103. Said: talent brief with an
+  Emirati or Gulf accent. Now: Emirati only as the client's own file. Why: no
+  voice actor is hired; no generated Emirati voice in an ad.

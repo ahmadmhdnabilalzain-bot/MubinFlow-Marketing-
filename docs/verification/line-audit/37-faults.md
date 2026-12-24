@@ -264,3 +264,8 @@ One line a fault: file, line after mending, said, now, why.
   Now: the client's people.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+
+## Final sweep, part two
+
+- skills/project-manager/playbooks/supplier-booking.md line 7. Said: books a
+  voice artist. Now: removed. Why: no voice actor is hired.
