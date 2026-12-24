@@ -2162,8 +2162,7 @@
             "gulf-reader"
           ],
           "needs": [
-            "website-concept (signed-off)",
-            "arabic-brand-sheet (signed-off)"
+            "website-concept (signed-off)"
           ],
           "needsRecords": [],
           "clientApproval": "always",

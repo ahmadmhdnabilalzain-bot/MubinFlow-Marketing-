@@ -867,8 +867,8 @@ For every task:
   - reviewed by: `arabic-editor`, `gulf-reader`
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `website-concept` (signed-off); `arabic-brand-sheet`
-    (signed-off)
+  - needs first: `website-concept` (signed-off)
+  - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `web-developer`, `seo-specialist`, `cro-specialist`,
     `graphic-designer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
