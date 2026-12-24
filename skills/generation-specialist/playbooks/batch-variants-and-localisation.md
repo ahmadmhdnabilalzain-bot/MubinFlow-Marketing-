@@ -56,10 +56,10 @@ they test nothing.
    layout, the clean area and the voice change. The Arabic is laid by the
    renderer ([rule](../frameworks/arabic-in-images.md)). For voice, make the
    Arabic voice-over its own asset, planned at about 2 words a second and
-   then timed, and re-run
-   lip sync per language (the host's dubbing lists Arabic `ara`; its quality is
-   not proven here) [S31][judgment]. The Arabic passes the attested-usage voice
-   step.
+   then timed. The voice
+   is laid with the mouth off screen or closed, or the shot is made again
+   with the speech in it; no lip-sync tool moves a mouth on a finished
+   clip [judgment]. The Arabic passes the attested-usage voice step.
 8. Run a sample check, not a skim. Check 100 per cent of anchors, and a
    named sample of the variants (at least one in five, and every one that
    carries a person, a product label or a price). Done when the sheet shows

@@ -20,7 +20,7 @@ could repeat, then check the cost tier before showing it to the client.
 1. **One object, given weight.** A single product, lit and moved as if it
    mattered. Seen on a fictional-product launch (19.4 MB, 63 screens).
    **Fits**: a perfume or oud bottle, a watch, a coffee tin, a bike frame.
-   **Cost**: tier 2 to 3 (a glb of 1.5 MB or less, a poster).
+   **Cost**: tier 2 to 3 (a compressed glb, aim 1.5 MB, a poster).
    **Depart when**: the product is a service. **Trap**: 63 screens with no
    job each.
 2. **A verb.** The visitor does one thing: drive, break bricks, pour.
@@ -65,12 +65,12 @@ could repeat, then check the cost tier before showing it to the client.
 Starting budgets, not ceilings: there is no fixed whole-page limit; write
 the page's budget by stage and measure it.
 
-- **Tier 1**: no 3D engine; page 3 MB or less on desktop; stage 0 only.
-- **Tier 2**: one small scene or loop; page 6 MB or less; scene stage 3
-  MB or less on a phone.
+- **Tier 1**: no 3D engine; page aim 3 MB on desktop; stage 0 only.
+- **Tier 2**: one small scene or loop; page aim 6 MB; scene stage aim 3 MB on
+  a phone.
 - **Tier 3**: a real-time scene or world; staged loading
-  ([weight ledger](weight-ledger-from-teardowns.md)); scene stage 5 MB or less
-  on desktop; poster, fallbacks and the first-frame mark
+  ([weight ledger](weight-ledger-from-teardowns.md)); scene stage aim 5 MB on
+  desktop; poster, fallbacks and the first-frame mark
   ([first frame and gates](first-frame-and-gates.md)).
 
 ## Choosing

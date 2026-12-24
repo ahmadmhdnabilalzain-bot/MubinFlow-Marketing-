@@ -50,10 +50,16 @@ export function cardFacts(order) {
 /** Every screen the order has on file: ours (for our own order only,
  * never a client's), those registered on the order and the intake's
  * pictures that are no brand mark. */
-export function knownScreenIds(order) {
+export function knownScreenIds(order, opts = {}) {
   return [...new Set([...ownMarks(order) ? SCREEN_IDS : [],
-    ...screenNames(order)])];
+    ...screenNames(order), ...givenScreens(opts['screens-dir'])])];
 }
+
+/** The pictures of the folder the caller gives as this order's screens. */
+const givenScreens = (dir) => (dir && fs.existsSync(dir)
+  ? fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)
+    && !/wordmark|logo|favicon|app-icon/i.test(f))
+    .map((f) => f.slice(0, f.lastIndexOf('.'))) : []);
 
 /** The words that name a screen; the generic ones name none. */
 const PROMISE = new RegExp('\\breal\\s+((?:[a-z-]+\\s+){0,4}?(?:screens?|'
@@ -79,17 +85,17 @@ function meant(words, ids) {
 
 /** The screen ids a card names in words ("company fleet", "the real
  * content calendar"). */
-export function screenIdsOf(card, order) {
+export function screenIdsOf(card, order, opts) {
   const text = String(card.firstScreen ?? '').toLowerCase();
-  const ids = knownScreenIds(order);
+  const ids = knownScreenIds(order, opts);
   const full = ids.filter((id) => text.includes(id.replace(/-/g, ' ')));
   const promised = promisesOf(card).flatMap((w) => meant(w, ids));
   return ids.filter((id) => full.includes(id) || promised.includes(id));
 }
 
 /** The real screens a card promises and no file of the order answers. */
-export function unmetScreens(card, order) {
-  const ids = knownScreenIds(order);
+export function unmetScreens(card, order, opts) {
+  const ids = knownScreenIds(order, opts);
   return promisesOf(card).filter((w) => meant(w, ids).length === 0
     && !ids.some((id) => w.join(' ').includes(id.replace(/-/g, ' '))))
     .map((w) => w.join(' '));
@@ -127,9 +133,9 @@ export function cardRefs(card, order, opts = {}) {
     ?? (ownMarks(order) ? undefined : wordmarkFile(order, opts));
   if (!wmFile) reasons.push(`no wordmark file ${logo} (--brand-dir)`);
   // an order with no screens on file is never asked for one
-  const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
+  const onFile = knownScreenIds(order, opts).some((id) => screenFile(id, order,
     opts));
-  const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  const named = onFile || ownMarks(order) ? screenIdsOf(card, order, opts) : [];
   // the screens chosen on record come first (screen-choice)
   // one view a product in a still picture: the first chosen
   const chosen = opts.choice?.products.map((r) => r.files[0]);
@@ -145,7 +151,7 @@ export function cardRefs(card, order, opts = {}) {
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
   if (lost.length > 0) reasons.push(`no file for the screen ${
     lost.join(', ')} (--screens-dir)`);
-  reasons.push(...(chosen ? [] : unmetScreens(card, order))
+  reasons.push(...(chosen ? [] : unmetScreens(card, order, opts))
     .map((w) => `the card promises `
     + `the real ${w}, and no screen file answers it (4yh)`));
   return { reasons, wmFile, screens };

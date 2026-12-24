@@ -73,17 +73,17 @@ rendering (headless checks) reports 1 to 10 fps and says nothing about
 real devices: judge frame time from the structure below, and check the
 shots rather than the fps.
 
-| Item | Budget |
+| Item | Aim (size) or limit |
 |------|--------|
-| First paint JS (index + react + motion) | 120 KB gzip or less |
-| 3D chunks (three, drei, post, scene) | 350 KB gzip or less |
-| Total JS | 470 KB gzip or less |
+| First paint JS (index + react + motion) | aim 120 KB gzip |
+| 3D chunks (three, drei, post, scene) | aim 350 KB gzip |
+| Total JS | aim 470 KB gzip |
 | Transmission (glass) meshes on screen | 3 or fewer |
 | Draw calls | 150 or fewer |
 | Triangles | 400 k or fewer |
-| HDRI | 1k, 1.6 MB or less; never 2k on first load |
+| HDRI | 1k, aim 1.6 MB; never 2k on first load |
 | Textures | 1024 px or smaller; 2048 only for a hero map |
-| Still images (fallback) | 60 KB or less each, jpg |
+| Still images (fallback) | aim 60 KB each, jpg |
 | Pixel ratio | clamped to [1, 2]; the monitor steps it down |
 
 The seeded scene measures 433 KB total gzip JS: 112 KB before the

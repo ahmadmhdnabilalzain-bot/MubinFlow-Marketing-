@@ -87,6 +87,7 @@
     "packages/web-capture/src/glance.ts",
     "packages/web-capture/src/inpage-layout.ts",
     "packages/web-capture/src/scene.ts",
+    "packages/web-capture/src/walk-rules.ts",
     "packages/web-read/src/read.ts",
     "packages/web-read/src/render.ts",
     "packages/worker-service/src/client-messages.ts",

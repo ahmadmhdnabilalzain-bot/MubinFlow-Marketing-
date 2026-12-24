@@ -10,7 +10,8 @@ import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { sharedTask } from './site-shared.mjs';
+import { sharedStable, sharedTask } from './site-shared.mjs';
+import { withStable } from './stable-mark.mjs';
 import { withUsage } from './usage.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -22,7 +23,9 @@ export const keyOf = (s) => crypto.createHash('sha256').update(s)
   .digest('hex').slice(0, 16);
 
 /** The default call: one seat through the loop and the usage gateway. */
-async function live(ctx, { step, role, system, message: task }, held) {
+async function live(ctx, spec, held) {
+  const { step, role, system, message: task, shared: queries } = spec;
+  const same = queries ? sharedStable(ctx, spec) : [];
   const meter = (fn, as) => withUsage({ job: ctx.jobNumber, step: as,
     role, service: 'website', root: ctx.jobsRoot,
     spend: ctx.order.spend }, fn);
@@ -43,8 +46,9 @@ async function live(ctx, { step, role, system, message: task }, held) {
   const r = await generateWith({ actions: ACTIONS,
     id: `${ctx.jobNumber}:${step}`,
     kind: 'text', service: 'website', madeBy: 'gateway', task },
-  (q) => meter(() => ask({ ...q, system: `${system}\n\n${q.system}` }),
-    `${step}-${q.step}`), { config: ctx.loop });
+  (q) => meter(() => ask({ ...q, queries,
+    system: withStable(`${system}\n\n${q.system}`, same) }),
+  `${step}-${q.step}`), { config: ctx.loop });
   fs.rmSync(held, { force: true });
   return r.content ?? r.draft;
 }
@@ -52,10 +56,14 @@ async function live(ctx, { step, role, system, message: task }, held) {
 /** A JSON answer, from the cache when this exact call was made.
  * `ctx.seat` (a test's stand-in) replaces the paid call. */
 export async function seatJson(ctx, spec, used = []) {
-  const file = path.join(ctx.cacheDir, `${spec.step}-${keyOf(
+  const at = (facts) => path.join(ctx.cacheDir, `${spec.step}-${keyOf(
     `${spec.system}\n${spec.task}\n${
-      JSON.stringify(spec.facts ?? null)}`)}.json`);
+      JSON.stringify(facts ?? null)}`)}.json`);
+  const file = at(spec.facts);
   used.push(file);
+  if (spec.was && !fs.existsSync(file) && fs.existsSync(at(spec.was))) {
+    fs.copyFileSync(at(spec.was), file);
+  }
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   // the key leaves the context out: it grows as documents are filed
   const sent = { ...spec, message: sharedTask(ctx, spec) };

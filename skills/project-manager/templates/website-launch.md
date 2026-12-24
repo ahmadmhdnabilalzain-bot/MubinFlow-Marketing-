@@ -1,8 +1,9 @@
 # Template: website-launch
 
 Artifact id `website-launch`. Producer: Project Manager. Sign-off:
-Operations Manager. The client approves it, then code releases it: the
-site goes live on no one else's say. Needs `website-build` and
+Operations Manager. The client approves it, then code releases the zip
+and the set-up guide. We never host: the client puts the site live on
+their own host, and we answer questions in the chat. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
 ```
@@ -21,7 +22,8 @@ site goes live on no one else's say. Needs `website-build` and
 ## Go-live
 - When: YYYY-MM-DD HH:MM (UAE time)
 - What goes live: the pages, forms and features, in a few lines
-- Released by: code, on the client's approval (name the approval)
+- Released by: code releases the zip and guide on the client's approval
+  (name the approval); the client puts it live
 
 ## Signed versions
 - Build: `website-build` v<n>
@@ -54,8 +56,8 @@ site goes live on no one else's say. Needs `website-build` and
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `account-manager` | tell the client the site is live | YYYY-MM-DD |
-| `web-developer` | give the client the rollback steps | YYYY-MM-DD |
+| `account-manager` | tell the client the zip is ready | YYYY-MM-DD |
+| `web-developer` | put the rollback steps in the guide | YYYY-MM-DD |
 | `seo-specialist` | put indexing checks in the guide | YYYY-MM-DD |
 | `marketing-analyst` | list tracking checks for them | YYYY-MM-DD |
 | `performance-lead` | note the launch for any ads order | YYYY-MM-DD |

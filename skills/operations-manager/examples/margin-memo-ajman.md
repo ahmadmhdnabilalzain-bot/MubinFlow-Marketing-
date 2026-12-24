@@ -16,21 +16,21 @@ goes to the Managing Director before the order is raised.
 
 | Line | Client | Cost AED | Price AED |
 |---|---|---|---|
-| Social content | Sadaf | 3,600 | 18,000 |
-| Social content | Gulf Tile | 2,400 | 12,000 |
-| Reels (new) | Sadaf | 5,900 | 10,500 |
+| Social content | Sadaf | 3,600 | A |
+| Social content | Gulf Tile | 2,400 | B |
+| Reels (new) | Sadaf | 5,900 | C |
 
-Reels: the shooter's lines AED 5,000 + 20% = 6,000 (4gc); editing cost
-900, at the owner's price 4,500; price 10,500; cost 5,000 + 900 = 5,900.
+A, B and C are the owner's prices; none is set yet (5ca).
+Reels cost: shooter 5,000 + editing 900 = 5,900.
 
-Line cost 11,900; line price 40,500; margin 28,600 (70.6 per cent).
+Line cost 11,900; line price A + B + C; margin that less 11,900.
 
 ## Step 7. Check row in the model
 
 | Check | By line | By client | Difference |
 |---|---|---|---|
-| Total price | 40,500 | 28,500 + 12,000 = 40,500 | 0 |
-| Margin | 28,600 | 19,000 + 9,600 = 28,600 | 0 |
+| Total price | A + B + C | (A + C) + B | 0 |
+| Margin | A + B + C - 11,900 | Sadaf + Gulf Tile | 0 |
 
 Both differences are zero, so the memo may go. A mismatch stops it.
 
@@ -39,7 +39,7 @@ Both differences are zero, so the memo may go. A mismatch stops it.
 The reels line rests on one shooter. If the shooter is unavailable
 on a shoot day the reels are not made that month. Fall-back: the
 second shooter, at the higher end of three dated UAE quotes (4fz),
-AED 6,500 against AED 5,000: cost up AED 1,500, charge up AED 1,800.
+AED 6,500 against AED 5,000: cost up AED 1,500.
 
 ## Step 9. One request-routing trigger
 
@@ -49,9 +49,9 @@ Owner: the project manager. Read date: the end of each month.
 
 ## Step 10. Order limit
 
-Three months of reels at AED 10,500 is a real value of AED 31,500,
-above Sadaf's AED 30,000 limit. We do not split it into two orders to
-stay under. The memo shows AED 31,500, hands the approval to the
+Three months of reels at C a month is a real value of 3C. Where 3C is
+above Sadaf's AED 30,000 limit we do not split it into two orders to
+stay under. The memo shows 3C, hands the approval to the
 account manager for Sadaf's authorised approver, and offers the nearest
 route inside the control: one staged order at the real value, each
 month released on the approver's written yes. No recommendation in
@@ -59,7 +59,7 @@ this memo depends on a split.
 
 ## Memo to the Managing Director (summary)
 
-Finding: margin 70.6 per cent, check row zero. Cause: a new line. Effect:
-+14 editor hours, AED 10,500 per period of price. Prevention: the trigger
-above. Dependency: one shooter, fall-back priced. Limit: real value
-31,500, staged order. Not doing: no split, no discount.
+Finding: margin once the prices are set, check row zero. Cause: a new
+line. Effect: +14 editor hours. Prevention: the trigger above.
+Dependency: one shooter, fall-back priced. Limit: 3C, staged order. Not doing:
+no split, no discount.

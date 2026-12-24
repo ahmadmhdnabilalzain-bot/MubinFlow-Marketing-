@@ -895,6 +895,37 @@
           "to": "No product carries a readiness mark: no \"live\" and no \"coming soon\", in the brief, copy, cards or page; a product that is named is ready. \"Live\" may stay where it means something else, such as a record that updates as people work or the go-live step of a set-up; where a reader could take it for a status, reword it (\"one shared record\"). The site shows three products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price and no roadmap (LEDGER 4ya, 5bi, 5bk)."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen",
+      "changes": [
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "arrival",
+          "to": "2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`)."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "pointer",
+          "to": "1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "hover-focus",
+          "to": "3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "press",
+          "to": "I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+        }
+      ]
     }
   ],
   "spend": {
@@ -1947,6 +1978,64 @@
       }
     ]
   },
+  "unbuilt": {
+    "MubinFlow - Projects": [
+      "quality",
+      "safety",
+      "permit",
+      "authority approval",
+      "authority inspection",
+      "authority permission",
+      "material",
+      "delivery",
+      "deliveries",
+      "budget",
+      "cost",
+      "money",
+      "claim",
+      "variation",
+      "tender",
+      "client decision",
+      "handover",
+      "chat",
+      "specified",
+      "specification",
+      "method statement"
+    ]
+  },
+  "productFacts": {
+    "MubinFlow - Marketing": {
+      "say": [
+        {
+          "fact": "You talk to an account manager agent, in the app, in English or Arabic.",
+          "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
+        },
+        {
+          "fact": "The month's posts and films are made, shown to you and approved in the app, one touch to approve or a comment to say no.",
+          "file": "apps/web/src/messages/en.json:390"
+        },
+        {
+          "fact": "Nothing is posted that you have not approved.",
+          "file": "apps/web/src/messages/en.json:671; packages/piece-post/src/post.ts:14"
+        },
+        {
+          "fact": "Each version you were shown and each approval stays on your record.",
+          "file": "apps/web/src/messages/en.json (me.waiting.version, me.job.approve.done)"
+        },
+        {
+          "fact": "It does social posts, ads, the website, search (SEO and GEO), and logo and identity.",
+          "file": "apps/web/src/messages/en.json (services); signed brief v11"
+        }
+      ],
+      "never": [
+        "cost",
+        "costs",
+        "price",
+        "prices",
+        "AED"
+      ]
+    }
+  },
   "conceptNotes": [
     {
       "by": "lead",
@@ -1963,6 +2052,20 @@
         "projects-review"
       ],
       "text": "Screens: those chosen on record, from which a stranger says what each product does; a panel may show two views in turn, each whole or nearly whole. Motion: say what the visitor can do and what moves at rest, on hover, on press, on scroll, on a phone, with reduced motion and by keyboard. Pressing a panel walks in through its screen to that product's page, with a way back; the card's scroll that turns the leaves stays as the second way in. Depth: live 3D with the light baked in advance, and a lighter version for weak phones."
+    }
+  ],
+  "textEdits": [
+    {
+      "page": "Projects",
+      "from": "Samples and method statements wait",
+      "to": "Samples wait",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "page": "Projects",
+      "from": "drawings, samples and method statements in one queue",
+      "to": "drawings and samples in one queue",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
     }
   ]
 }

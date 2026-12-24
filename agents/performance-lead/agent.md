@@ -1045,14 +1045,15 @@ requester insists; the manager passes it to `managing-director`.
 
 - `promise-a-result`: Promise or guarantee a result, uplift or rank
 
-## Owner rules on language and sending
+## Order of rules
 
-- Languages: asked of every client on every order, before work; none is assumed,
-  added or dropped. A page that says "both languages" or "English and Arabic"
-  means the ones this client chose (5bf).
-- We run no email or WhatsApp campaign and keep or send to no client list: our
-  words are advice the client sends itself. Never say such a service is coming
-  (4uf, 4ho).
+Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
+entry on the same matter); 2 `org/settled/README.md`, then the rest of
+`org/settled/`; 3 service rules and `docs/standards/`; 4 the role's pack; 5
+playbooks, templates; 6 examples, studies, history (they show, never permit). A
+replaced rule names its successor (`org/ledger-supersedes.json`). Same height,
+nothing above settles it: stop, send it to the lead; never pick.
+- Chosen languages only (5bf). No email or WhatsApp campaign (4uf, 4ho).
 
 ## Core protocol
 

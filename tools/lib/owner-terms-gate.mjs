@@ -8,6 +8,7 @@
 // The seat runs it on every reply it drafts (tools/claude-seat.mjs).
 
 import { readFileSync } from 'node:fs';
+import { judgeSums, theirNumbers } from './money-figures.mjs';
 import { unheld } from './site-build/names.mjs';
 
 // A pattern written as alternatives, one per string.
@@ -80,6 +81,7 @@ const SET = (JSON.parse(readFileSync(process.env.MARKETING_PRICES_FILE
   ?? new URL('../../org/prices.json', import.meta.url), 'utf8')).items
   ?? []).filter((x) => x.price > 0 && x.id.startsWith('social-package-'))
   .map((x) => String(x.price).replace(/(?=\d{3}$)/, ',?'));
+const SET_PRICES = SET.map((x) => Number(x.replace(',?', '')));
 const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
   `\\baed\\s*(?:${SET.join('|')})\\b|\\b(?:${SET.join('|')})`
   + '\\s*(?:aed|dirhams?)\\b', 'gi');
@@ -205,12 +207,19 @@ export function linesOf(text) {
 
 /** Every fault of a draft: { id, term, line } for each. `ids` limits
  * the terms checked (the brand terms are 4sv and 4pu). */
-export function ownerTermsFaults(text, ids) {
+export function ownerTermsFaults(text, ids, theirs) {
   const out = [];
   const lines = linesOf(text);
   // no promise to come back with a price said in the next sentence
   const waiting = lines.some(unset);
-  for (const line of lines) {
+  const known = theirs && theirNumbers(theirs);
+  for (const raw of lines) {
+    // in an agent's message a sum not the client's own is ours (5ca)
+    const sums = known && judgeSums(raw, known, SET_PRICES);
+    const line = sums && !sums.left ? sums.rest : raw;
+    if (sums?.left && !priceFault(line)) {
+      out.push(hit('4qq/4qy', PRICE_TERM, raw));
+    }
     if (waiting && COME_BACK.test(line) && !priceFault(line)) {
       out.push(hit('4qq/4qy', PRICE_TERM, line));
     }
@@ -263,22 +272,24 @@ export const visibleText = (html) => unheld(html)
 /** The faults of a client-facing text read at `where`: 'reply', 'brief',
  * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
  * (the client's voice). An unknown place throws. */
-export function clientTextFaults(text, where) {
+export function clientTextFaults(text, where, theirs = []) {
   const [kind, service] = String(where).split(':');
   if (PUBLIC.includes(kind)) {
     const t = kind === 'page-text' ? visibleText(text) : text;
     return ownerTermsFaults(t, BRAND_IDS);
   }
   if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
-  const f = ownerTermsFaults(text);
+  // a reply is an agent's own message; mails and briefs are written texts
+  const f = ownerTermsFaults(text, undefined,
+    kind === 'reply' ? theirs : undefined);
   return POSTS.includes(service) ? f.filter((x) => x.id !== '4gl') : f;
 }
 
 /** The text when it keeps the owner terms; a refusal that names each
  * term and line when it does not. The one call at every exit of a
  * client-facing text (a refused text is never shown or sent). */
-export function gateClientText(text, where) {
-  const faults = clientTextFaults(text, where);
+export function gateClientText(text, where, theirs) {
+  const faults = clientTextFaults(text, where, theirs);
   if (faults.length > 0) throw new OwnerTermsRefusal(where, faults);
   return text;
 }

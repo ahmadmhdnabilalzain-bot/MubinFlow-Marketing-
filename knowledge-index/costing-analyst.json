@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e24a00045",
+   "hash":"c809f2c700",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
@@ -155,18 +155,18 @@
   ]},
   {"file":
    "hybrid-shoot-surf.md",
-   "hash":"c1ac23e4ad",
+   "hash":"5854550761",
    "tags":[
    "films","months","hero","line","shoot","client","costed","talent"
   ],"sections":[
    [1,1,"Hybrid shoot: Sahil Surf School, two months"],
-   [10,2,"The mix"],
-   [20,2,"The hero film, USD"],
-   [29,2,"Months"],
-   [40,2,"Apart from the sheet, at cost"],
-   [54,2,"No contingency, no handling fee"],
-   [62,2,"One figure?"],
-   [66,2,"The note"]
+   [13,2,"The mix"],
+   [23,2,"The hero film, USD"],
+   [32,2,"Months"],
+   [43,2,"Apart from the sheet, at cost"],
+   [57,2,"No contingency, no handling fee"],
+   [65,2,"One figure?"],
+   [69,2,"The note"]
   ]},
   {"file":
    "package-daily.md",
@@ -212,17 +212,17 @@
   ]},
   {"file":
    "price-study-gulf-clinic.md",
-   "hash":"a84980fa82",
+   "hash":"ea33fc139b",
    "tags":[
-   "variant","discount","price","sheet","step","clinic","films","range"
+   "variant","discount","price","sheet","step","clinic","films","package"
   ],"sections":[
    [1,1,"Example: a price study for a clinic content package (fi…"],
-   [10,2,"Step 1 and 2: the question and the method"],
-   [21,2,"Step 3 and 4: the data"],
-   [28,2,"Step 5: the script"],
-   [34,2,"Step 6: the result against the owner's price"],
-   [52,2,"Step 7: the discount audit"],
-   [64,2,"Step 8: the hand-in"]
+   [13,2,"Step 1 and 2: the question and the method"],
+   [24,2,"Step 3 and 4: the data"],
+   [31,2,"Step 5: the script"],
+   [37,2,"Step 6: the result against the owner's price"],
+   [55,2,"Step 7: the discount audit"],
+   [67,2,"Step 8: the hand-in"]
   ]},
   {"file":
    "scheduling-four-times-a-week.md",
@@ -239,26 +239,26 @@
   ]},
   {"file":
    "tamar-cost-model.md",
-   "hash":"78af130deb",
+   "hash":"4f1733d97b",
    "tags":[
    "rate","card","cost","fictional","period","read","social-package-1",
    "dated"
   ],"sections":[
    [1,1,"Cost model (cost-model)"],
-   [11,2,"The package"],
-   [17,2,"Cost lines"],
-   [28,2,"Priced items"],
-   [33,2,"Total and price"],
-   [37,2,"Listed apart"],
-   [41,2,"Open items"],
-   [47,2,"Hand-off"]
+   [14,2,"The package"],
+   [20,2,"Cost lines"],
+   [31,2,"Priced items"],
+   [36,2,"Total and price"],
+   [40,2,"Listed apart"],
+   [44,2,"Open items"],
+   [50,2,"Hand-off"]
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"84c4dd4817",
+   "hash":"66ac393207",
    "tags":[
-   "periods","films","costed","client","method","lines","three",
-   "carousels"
+   "periods","films","costed","client","method","three","carousels",
+   "count"
   ],"sections":[
    [1,1,"Three periods: Sadaf Fitness, a new branch"],
    [11,2,"1. The mix by period"],
@@ -286,18 +286,18 @@
   ]},
   {"file":
    "variance-split-no-coverage.md",
-   "hash":"e2343650d5",
+   "hash":"feb06dfaf4",
    "tags":[
    "film","sheet","plan","basis","claude","rate","class","lines"
   ],"sections":[
    [1,1,"Variance note: Falaj Bikes, one month, an old sheet"],
-   [7,2,"1. The sheet and the month"],
-   [17,2,"2. Restated, twice (USD)"],
-   [24,2,"3. Actual (USD)"],
-   [32,2,"4. Split (A - S = 45.78, +25.4%; flag level exceeded)"],
-   [48,2,"5. Flags: line, cause, owner"],
-   [58,2,"6. New sheet (7 films, USD)"],
-   [65,2,"7. Declined"]
+   [10,2,"1. The sheet and the month"],
+   [20,2,"2. Restated, twice (USD)"],
+   [27,2,"3. Actual (USD)"],
+   [35,2,"4. Split (A - S = 45.78, +25.4%; flag level exceeded)"],
+   [51,2,"5. Flags: line, cause, owner"],
+   [61,2,"6. New sheet (7 films, USD)"],
+   [68,2,"7. Declined"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -489,7 +489,7 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"b80491b9c4",
+   "hash":"e2122604dd",
    "tags":[
    "line","sheet","cost","price","rate","package","film","never"
   ],"sections":[
@@ -596,14 +596,14 @@
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"02ec85600a",
+   "hash":"a5a6eb21dd",
    "tags":[
-   "films","line","landscape","priced","second","still","estimate","size"
+   "films","landscape","line","priced","second","size","still","estimate"
   ],"sections":[
    [1,1,"Resolution, 4K and resizes"],
    [6,2,"The rule (owner, LEDGER 4dc, 5ay)"],
-   [13,2,"Best upload size, read 2026-12-11 from the profiles"],
-   [22,2,"What counts as a written request"],
+   [14,2,"Best upload size, read 2026-12-11 from the profiles"],
+   [23,2,"What counts as a reason for 4K"],
    [28,2,"The 4K line"],
    [41,2,"A landscape version of a vertical master"],
    [58,2,"Still pictures"],
@@ -858,9 +858,9 @@
   ]},
   {"file":
    "example-surf-club-film.md",
-   "hash":"701e52769a",
+   "hash":"c44d531794",
    "tags":[
-   "talent","shoot","club's","dollars","film","licence","lines","music"
+   "talent","shoot","dollars","film","lines","music","printed","aerial"
   ],"sections":[
    [1,1,"Worked example: a shoot and licences for Marina Surf Cl…"],
    [10,2,"Brief"],
@@ -962,9 +962,10 @@
   ]},
   {"file":
    "stock-and-font-licence-costing.md",
-   "hash":"bb19f8429e",
+   "hash":"b9158fc800",
    "tags":[
-   "licence","font","rules","stock","client","extended","fits","needs"
+   "licence","font","rules","stock","client","extended","needs",
+   "client's"
   ],"sections":[
    [1,1,"Stock and font licence costing"],
    [5,2,"When to use, and when not"],

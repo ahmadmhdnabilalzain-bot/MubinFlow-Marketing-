@@ -306,9 +306,13 @@ export function assemble(role, root = REPO, opts = {}) {
     kind: opts.stepKind, ...(had.size ? { opened: { actions: act.ids,
       packs: new Set([...had].map(packOf)) } } : {}) } : undefined;
   // `picked`: chosen by meaning before the door (lib/picked-pages.mjs)
-  const passages = (wants ? opts.picked
-    ?? retrieve({ ...wants, query: opts.query, root }) : [])
-    .filter((p) => !had.has(p.path));
+  // a run of several calls (`queries`) is given what any of them would
+  // retrieve, in one order, so every call carries the same passages
+  const found = () => (opts.queries ? [...new Map(opts.queries
+    .flatMap((query) => retrieve({ ...wants, query, root }))
+    .map((p) => [p.id, p])).values()]
+    : opts.picked ?? retrieve({ ...wants, query: opts.query, root }));
+  const passages = (wants ? found() : []).filter((p) => !had.has(p.path));
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
@@ -322,6 +326,7 @@ export function assemble(role, root = REPO, opts = {}) {
   return { agent, packs, rules, pool, prefix, tail, order, passages, wants,
     gate: opts.gate, guides: act.block, gaps: act.gaps,
     ...(opts.byStep ? { stepGuides: true } : {}),
+    ...(opts.queries ? { shared: true } : {}),
     passageBlock: passageBlock(passages),
     text: `${prefix}\n${tail}${order ? `\n${order}` : ""}`,
     ...(brief ? { brief: brief.pending ? { pending: true }

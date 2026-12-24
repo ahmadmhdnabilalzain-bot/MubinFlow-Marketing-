@@ -74,8 +74,8 @@ list the three largest deviations and fix tokens before components.
   spacing 2, letter spacing 0.12 and word spacing 0.16 times the font
   size; the build must not clip or overlap [S15811]. Tell the
   developer not to fix heights on text boxes.
-- Pointer targets are at least 24 by 24 CSS pixels, with the spacing
-  exception [S15812]; the pack designs to 44.
+- Anything tapped on a phone is at least 44 by 44 CSS pixels (48 for the
+  main action); WCAG AA asks less [S15812].
 - Controls and focus states need 3:1 against neighbours [S15810].
 - Trap: a spec that gives pixel sizes only; give the token name and
   the unit the code uses (rem, px).

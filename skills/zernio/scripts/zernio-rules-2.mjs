@@ -99,14 +99,14 @@ export function costFlags(plan) {
   for (let i = 1; i <= c.clientAccounts; i += 1) {
     usd += band(c.workspaceBefore + i);
   }
-  // The smaller package price is AED 5,000 (4uk); cost is only
-  // shown, and flagged when it passes half of it.
+  // Cost is only shown, and flagged above the line below.
+  // TODO: tie the line to the price table once a price is set (5ca).
   const aed = Math.round(usd * 3.6725);
   const sev = aed > 2500 ? 'error' : null;
   if (!sev) return [];
   return [flag('cost', sev,
     `Marginal cost is $${usd}, AED ${aed}: above half the fixed `
-    + 'package price of AED 5,000.',
+    + 'package price.',
     'Report to the costing analyst; the managing director settles it. '
     + 'The price does not change.')];
 }

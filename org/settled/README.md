@@ -220,4 +220,14 @@ the topic files.
   making the picture and comes before the payment, on every order. The
   hold of 5bl is on the judging of finished work, and it stays.
 
+- **The talk and the set-up screen** (4br read with 5by; lead,
+  2026-12-24): what is taken once, and where.
+  - The set-up screen, ticked and never typed: the client's accounts,
+    language, permissions (who replies to messages and comments) and
+    approvals (review switch, silence window). No business fact is on it.
+  - The talk, open and led by the agent: everything about the business and
+    the work, offers, lead channel and area included. It asks no scripted
+    question and reads no list, and it does not ask again what the screen
+    already holds.
+
 Nothing is open any more.

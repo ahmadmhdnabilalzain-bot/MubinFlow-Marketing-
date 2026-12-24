@@ -34,7 +34,7 @@ import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
-  asError, inputOf, reviewInput, stamp, termsOf,
+  asError, inputOf, reviewInput, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
@@ -151,7 +151,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t);
+    const owed = termsOf(t, theirsOf(r.cur));
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;
