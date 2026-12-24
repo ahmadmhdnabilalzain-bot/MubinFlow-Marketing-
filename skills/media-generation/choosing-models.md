@@ -34,8 +34,10 @@ Done when the sheet states route and reason in one line.
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;
-  Muse Video 2.0 has no start or end frame field; a picture can be named in the
-  prompt as the opening keyframe (judge the first frame against it).
+  Muse Video 2.0 takes a start picture in its image-to-video mode (720p)
+  and has no end frame field
+  (https://fal.ai/models/meta/muse-video-2/image-to-video/api, read
+  2026-12-24). Judge the first frame against the picture.
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
@@ -45,9 +47,10 @@ Done when the sheet states route and reason in one line.
 - Clip that must follow reference images, video or audio: Muse Video
   2.0 (up to 20 pictures, 5 videos, 5 audio files) or Happy Wan (up to
   50, 10 and 10).
-- Lip-moving speaker: speech to camera is the generation specialist's
-  own playbook (`generation-specialist`, `playbooks/speech-to-camera.md`);
-  take the fallback here unless the managing director names a route.
+- Lip-moving speaker: speech is made in the shot by Muse Video 2 or
+  Happy Wan with the recorded voice, or the voice is off screen; no
+  lip-sync tool moves a mouth on a finished clip. Method:
+  `generation-specialist`, `playbooks/speech-to-camera.md`.
 
 ## Step 3: what each family does badly
 
@@ -78,14 +81,16 @@ These are craft judgments from practice unless tagged. [judgment]
 - Gulf dress and culture: models default to stereotypes. Describe specific,
   plain garments and settings. Whether the result is culturally right for a UAE
   audience is judged by the Gulf reader of the reader panel
-  (`packages/reader-panel`), not the agent (judging.md).
+  (`packages/reader-panel`), not the agent (judging.md). No generated
+  person wears Emirati national dress (film-method.md).
 
 ## Step 4: mode inside a model
 
 - Resolution is a tier of the model: Muse Video 2.0 makes 720p only;
   Happy Wan reaches 1080p. Take the master from
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
-  that reaches it; a film is 1080p or 720p only, never 4K.
+  that reaches it; a 720p shot may be enlarged to 1080p by a plain
+  resize, with no upscaler. A film is 1080p or 720p only, never 4K.
 - Nano Banana 3 sizes: draft at 1K or 2K; make the master at the
   smallest tier that reaches the destination; upscale last, a still
   only when print or a crop needs 4K or 8K; a film never past 1080p
@@ -101,9 +106,12 @@ These are craft judgments from practice unless tagged. [judgment]
 
 ## Decision rule when two models fit
 
-Take the one whose own guide covers your input type, then the
+A still: the one whose own guide covers your input type, then the
 cheaper by estimate, then the one the client's last accepted piece
-used (continuity). [judgment]
+used (continuity). [judgment] A film shot: no model is fixed to a kind
+of shot; take what the kept results favour
+(`org/film-model-results.json`), and where they do not settle it, run
+one small costed test of the exact movement (film-method.md).
 
 ## Failure modes
 
@@ -119,11 +127,11 @@ used (continuity). [judgment]
   for a route that generates.
 - A still will do: the picture model for its kind (LEDGER 4zm) through
   fal, at the size ordered.
-- Motion from the client's photograph: Happy Wan image to video when
-  the destination is a master up to 1080p; hold the first frame as
-  the client's photograph.
-- Two models fit: the one whose own guide covers the input, then the
-  cheaper estimate, then the series' earlier model.
+- Motion from the client's photograph: image to video on either model,
+  chosen by kept results; hold the first frame as the client's
+  photograph. An end frame needs Happy Wan.
+- Two film models fit: kept results, else the small test; price decides
+  only between equals.
 - A shot that hits two weaknesses in step 3 is changed, not retried
   with a better model; a better model moves the odds, not the rule.
 - Never choose 4K or a Turbo or Pro tier for the name; the estimate

@@ -21,3 +21,9 @@ test('the brokers are told the app is on no store', () => {
   const p = filed['Insurance Brokers'];
   assert.ok(p.notYet.some((x) => /not on an app store/.test(x.say)));
 });
+
+test('5bi: the Projects positioning is filed, from the spec alone', () => {
+  const p = MarketingPositioning.parse(filed.Projects);
+  assert.deepEqual(marketingPositioningFaults(p), []);
+  assert.match(p.buyer.source, /LEDGER 5bi/);
+});

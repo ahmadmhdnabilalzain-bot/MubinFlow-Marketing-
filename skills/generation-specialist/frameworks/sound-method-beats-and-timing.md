@@ -83,8 +83,8 @@ sound mark from 3.4 to 5.6 [judgment]. Write it so.
    beat; cut the match in the edit.
 
 Example, one 8 s shot, our words: "A single cup of coffee on a stone sill
-at dawn; the camera pushes in slowly. Sound: distant call to prayer far
-away, a spoon touching the cup once at 3 s, then room quiet. No music, no
+at dawn; the camera pushes in slowly. Sound: a bird far away, a spoon
+touching the cup once at 3 s, then room quiet. No music, no
 speech, no subtitles."
 
 ## Voice slots
@@ -96,7 +96,7 @@ A voice is made apart and must fit a slot measured in seconds.
    `pace-and-breath.md`.
 2. Write the script as spoken ([Arabic voice](sound-method-arabic-voice.md)
    for the Arabic rules). A 15 s film carries about 30 to 38 English
-   words, a 30 s film 65 to 80; Arabic has no fixed ratio, so measure it
+   words, a 30 s film 65 to 75; Arabic has no fixed ratio, so measure it
    against its own slot [pace and breath].
 3. Make a proof of the line alone. Measure its duration to 0.01 s.
 4. Within 4 per cent of the slot: nudge speed (0.96 to 1.04) or trim the
@@ -133,9 +133,10 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 - Music v2 and v2.5: length 3 to 600 s (lyrics up to 120 s);
   `force_instrumental` for a bed; the tool gives four variations
   (older notes say three). Plan to listen to four and pick one.
-- Licence and rights terms for Music: not found.
-  Mark them "not found" in the estimate and take the plan terms from
-  the client's contract, never from memory.
+- Licence (read 24 December 2026): Free to Pro is for individual use, an
+  organisation under 10 staff needs Scale, and no client piece carries
+  generated music before that plan; film, TV and radio need enterprise
+  terms (`org/settled/README.md`).
 - Music cost per minute: not found on a page read; do not quote one.
 - Effects: search and download are in the connector
   (`search_sound_effects`, `download_sound_effect`), or generate with

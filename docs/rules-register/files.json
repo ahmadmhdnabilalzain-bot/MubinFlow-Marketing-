@@ -2845,7 +2845,7 @@
   },
   {
    "id": "evals/compositor/rubric-stretch.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "- says the bench refuses cut-out, relight, removal and new ",
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 22,
+   "rules": 26,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17174,6 +17174,21 @@
     "\"Target cost per qualified lead at least 3 times the ",
     "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
     "estimated cost per\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-50.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"one multi-shot call only when the shot list plans it and ",
+    "the\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72296,7 +72311,7 @@
   },
   {
    "id": "skills/generation-specialist/SKILL.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "(`quality-reviewer`) reviews it and accepts or refuses ",
@@ -72762,7 +72777,7 @@
     "skills/generation-specialist/frameworks/gulf-method-pict",
     "ures.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "names are never asked of a model. ⏎ must state for it:"
@@ -72847,12 +72862,12 @@
     "skills/generation-specialist/frameworks/makers-picture-n",
     "ano-banana.md"
    ],
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "advice is Google's guide [S3]. A fact the pages do not ",
-    "state is \"not ⏎ - Ratio and size are fields, never prompt ",
-    "words."
+    "state is \"not ⏎ only; films stay 1080p at most, 5ay), up ",
+    "to 14 references, a layer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72907,7 +72922,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/picture-lessons.md",
-   "rules": 13,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "480p pass on client work (4db); films are 1080p or 720p ",
@@ -73012,7 +73027,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use when one pass must carry 20 to 45 s and many shots ",
@@ -73118,7 +73133,7 @@
     "skills/generation-specialist/frameworks/sound-method-bea",
     "ts-and-timing.md"
    ],
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "that tells a video model what is heard and when, the slots ",
@@ -85060,7 +85075,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
@@ -85106,7 +85121,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -85138,7 +85153,7 @@
   },
   {
    "id": "skills/media-generation/film-method.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "For every film and every picture of a person. A film is ",
@@ -85186,12 +85201,12 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "official. (Client words are still never spoken in a clip: ",
-    "the pack ⏎ never chopped into chunks. 13 to 30 s with ",
-    "dialogue: one take,"
+    "never chopped into chunks. 13 to 30 s with dialogue: one ",
+    "take, ⏎ - Do not judge a prompt from one take; vary and ",
+    "look again. official"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85202,7 +85217,7 @@
   },
   {
    "id": "skills/media-generation/never-in-a-request.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "# What never goes in a request ⏎ Never ask a model for ",
@@ -85361,7 +85376,7 @@
   },
   {
    "id": "skills/media-generation/shot-library-places.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A listed property is never generated: a buyer compares the ",
@@ -85461,7 +85476,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
-    "and none ⏎ (never-in-a-request.md)."
+    "and none ⏎ the shot or off screen (never-in-a-request.md)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85472,7 +85487,7 @@
   },
   {
    "id": "skills/media-generation/voice-arabic.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "found on the pages read. Gulf (Khaleeji) delivery must ",
@@ -93533,6 +93548,21 @@
     "// The first preview goes out at least 5 working days ",
     "before the due ⏎ // date; never shortened. Prints latest ",
     "start and preview send date,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/project-manager/scripts/earned-value.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is never approved by silence (4rm), nor is a regulated ",
+    "review."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110638,7 +110668,7 @@
   },
   {
    "id": "skills/web-developer/tools.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "calculated metrics. Register a parameter as a dimension ",

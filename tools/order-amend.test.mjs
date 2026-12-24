@@ -24,7 +24,7 @@ const put = (name, v) => {
 };
 const flow = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8' });
 const COMING = comingNames();
-const six = { changes: COMING.map((name) => ({ kind: 'product',
+const coming = { changes: COMING.map((name) => ({ kind: 'product',
   action: 'add', name, status: 'coming' })) };
 let n = 0;
 /** A fresh open order of our own site, and its path. */
@@ -40,7 +40,7 @@ function openOrder() {
 const amend = (file, said, by, changes) => flow('amend', file, '--said',
   said, '--by', by, '--changes', put(`c${n += 1}.json`, changes));
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const WORDS = '6 coming soon products and 2 live ("verbatim")';
+const WORDS = '5 coming soon products and 3 live ("verbatim")';
 const brief = (lines, extra = {}) => {
   const f = put(`brief-${n += 1}.json`, { body: {
     offerAndSalesProcess: { heroStock: [
@@ -56,13 +56,13 @@ const prod = (action, name, more = {}) => ({ kind: 'product', action,
 test('4py: the command records an amendment, words verbatim', () => {
   const file = openOrder();
   const hist = path.join(`${file}.store`, 'store');
-  const r = amend(file, WORDS, 'MubinFlow owner', six);
+  const r = amend(file, WORDS, 'MubinFlow owner', coming);
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const [a] = read(file).amendments;
   assert.equal(a.said, WORDS);
   assert.equal(a.by, 'MubinFlow owner');
   assert.match(a.date, /^\d{4}-\d\d-\d\d$/);
-  assert.equal(a.changes.length, 6);
+  assert.equal(a.changes.length, 5);
   // the job's history in the store holds it, as signoff's does
   const text = fs.readdirSync(hist).map((f) => fs.readFileSync(
     path.join(hist, f), 'utf8')).join('');
@@ -131,9 +131,9 @@ test('4py: a status change moves a product, a rename keeps its place',
 
 test('4py: a counted line is resolved by amendments naming them', () => {
   const r = suiteRecordOf(brief(['Six sector products (coming soon)'], {
-    amendments: [amendment(six.changes)] }));
+    amendments: [amendment(coming.changes)] }));
   assert.deepEqual(r.coming, COMING);
-  assert.equal(r.comingCount, 6);
+  assert.equal(r.comingCount, 5);
 });
 
 test('4py: a counted line still throws without such an amendment', () => {
@@ -143,13 +143,13 @@ test('4py: a counted line still throws without such an amendment', () => {
     amendment([prod('add', 'C', { status: 'live' })])] })), /am-13/);
 });
 
-test('4py: our own site gets its six only from an amendment', () => {
+test('4py: our own site gets its coming five only from an amendment', () => {
   const counted = ['Six sector products (coming soon)'];
   assert.throws(() => suiteRecordOf(brief(counted,
     { job: 'agency-only' })), /am-13/);
   const own = brief(['Legal (coming soon)'], { job: 'agency-only' });
   assert.deepEqual(suiteRecordOf(own).coming, ['Legal']);
   const r = suiteRecordOf(brief(counted, { job: 'agency-only',
-    amendments: [amendment(six.changes)] }));
+    amendments: [amendment(coming.changes)] }));
   assert.deepEqual(r.coming, COMING);
 });

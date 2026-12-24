@@ -109,8 +109,7 @@ it is marked unknown, never filled by a guess.
    the register (formal Arabic unless the client asked for a dialect),
    in the same line as the quote; a bare "Arabic" is an unfinished field
    (`scores-hs-method.md`). Why: clips naming sound scored
-   5.6 on sound against 3.4 for clips that did not
-   ().
+   5.6 on sound against 3.4 for clips that did not.
 8. **End state.** The last frame, in words. Rule 3.8 as 2.6. Rule
    3.8a: for a shot with a high point, name two frames: the peak (the
    instant of most change) and the final image (what is left when it
@@ -131,11 +130,11 @@ it is marked unknown, never filled by a guess.
 ### Rules the rows add
 
 - **N1 Palette discipline.** State the palette, the leading colour and
-  its ground, once per piece (74 rows credit it;).
+  its ground, once per piece (74 rows credit it).
 - **N2 One focal contrast.** Name what the eye lands on first in each
-  shot and what it contrasts against (73 rows;).
+  shot and what it contrasts against (73 rows).
 - **N3 Surfaces.** Name two or three materials and one finish (48
-  rows;).
+  rows).
 - **N4 Corners.** A stray seal, signature or sign can appear unasked; ask for
   none, then look.
 - **N5 Prove the unusual.** A frozen moment or a swap on moving
@@ -150,7 +149,7 @@ it is marked unknown, never filled by a guess.
   the eye can check: a pressure from the space (a narrow aisle, wind),
   a small action of the body (a thumb on a latch), and one sound or
   visual motif that returns. Why: facts steer the model; adjectives
-  do not. From; [to test], the repositories give no proof.
+  do not. [to test]; the repositories give no proof.
 - **N8 Lines checkable on the output.** Write each line so a reader
   can answer yes or no on the finished clip: "calm" becomes "the
   hand moves under half a metre in the shot"; "fast" becomes "a cut
@@ -196,7 +195,8 @@ refs:     <role: item>
 - **Sound only:** subject is the voice or source; there is no camera,
   lens or light; the fields become voice (age, register, pace),
   space (room, distance), sound bed, effects with their causes, and
-  the end (a silence length). Spoken Arabic needs a dialect named.
+  the end (a silence length). Spoken Arabic names its register (formal
+  unless the client asked for a dialect).
 
 A multi-clip piece also needs the sequence check, in
 [part 2](prompt-method-2.md), layer 6.

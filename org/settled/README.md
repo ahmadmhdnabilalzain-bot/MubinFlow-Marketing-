@@ -182,5 +182,16 @@ the topic files.
   managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
+- **One film call or one a shot**: each shot is its own call. One call
+  holds several shots only when the shot list plans it so (quick cuts of
+  about 1.5 seconds) and a kept result shows the model keeps the order.
+- **Takes of a scene**: a cheap test of the movement first, then at most
+  two paid makes of the shot (4k); the best seconds of the kept takes are
+  used. "Three takes" is a film maker's habit, not our rule.
+- **Which pages carry the 3D or the film** (5af, 5bb): every website we
+  sell carries one of the three depths (live 3D, film, 3D made in
+  advance), and the client picks it. The site as a whole must have it, on
+  its opening page and wherever the design names it. Policy, terms,
+  booking, form and buying pages need none and are never failed for that.
 
 Nothing is open any more.

@@ -32,12 +32,12 @@ skills/arabic-editor/frameworks/verse-and-poetry.md	115	e334f18f39d3	-	0	Check q
 skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md	162	b563c413c6eb	977010ebadb9	2	Take menu, button and insurance words from sourced lists only
 skills/arabic-editor/frameworks/writing-for-the-ear.md	140	57746c142c1e	c4671105e71f	1	Judge spoken-script text for sentence shape and number agreement
 skills/arabic-editor/library/g4/index.md	31	a22007438fb3	-	0	Route a sector term question to its source file
-skills/arabic-editor/library/g4/legal-notice-arabic.md	151	386b0ac3e669	-	0	Write notices, consent lines and labels in exact formal Arabic
+skills/arabic-editor/library/g4/legal-notice-arabic.md	151	386b0ac3e669	19316154611b	0	Write notices, consent lines and labels in exact formal Arabic
 skills/arabic-editor/library/g4/review-sector-copy.md	129	1a15f06860d0	142cb21bbb2e	2	Review regulated-sector Arabic step by step with a claims scan
 skills/arabic-editor/library/g4/sector-copy-reviews.md	140	f24380bd437b	d73619c5393c	1	Shows four worked sector reviews with fixes for invented clients
 skills/arabic-editor/library/g4/terms-finance.md	186	b640ff4b0323	5efe3dba195f	2	Word finance, takaful and tax lines without promising outcomes
-skills/arabic-editor/library/g4/terms-health.md	148	48012d832271	-	3	Place health words on a claim ladder before approval
-skills/arabic-editor/library/g4/terms-property-retail.md	165	397eae63a209	-	0	Choose sourced words for property, offers, hotels, food and schools
+skills/arabic-editor/library/g4/terms-health.md	148	48012d832271	2a39f05573f0	3	Place health words on a claim ladder before approval
+skills/arabic-editor/library/g4/terms-property-retail.md	165	397eae63a209	7bb45f6ee122	0	Choose sourced words for property, offers, hotels, food and schools
 skills/arabic-editor/library/g4/terms-technology.md	146	8539acca0024	013f011aadcf	1	Pick attested technology, data and telecom words over coinages
 skills/arabic-editor/library/m1/arabic-search-rules.md	114	001f8bdd2a32	a7f7b2a5b278	2	Normalise Arabic spellings so search and name matching work
 skills/arabic-editor/library/m1/back-translation.md	100	a4a979a04d9f	656a4875bf50	1	Back-translate costly lines and sort the differences found

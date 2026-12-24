@@ -116,10 +116,15 @@ test("scripts: earned value silence rule", () => {
   // 4ry: silence counts at 48 hours, no longer at 24 for a final
   const r = earnedValue({ pv: 100, ac: 50, bac: 200, items: [
     { name: "a", weight: 100, state: "preview", hoursSince: 47,
-      final: true },
-    { name: "b", weight: 100, state: "preview", hoursSince: 48 }] });
+      service: "social", final: true },
+    { name: "b", weight: 100, state: "preview", hoursSince: 48,
+      service: "social" },
+    // 4rm: a website or a logo is never approved by silence
+    { name: "c", weight: 100, state: "preview", hoursSince: 200,
+      service: "website" },
+    { name: "d", weight: 100, state: "preview", hoursSince: 200 }] });
   assert.equal(r.ev, 100);
-  assert.deepEqual(r.lines.map((l) => l.c), [0, 1]);
+  assert.deepEqual(r.lines.map((l) => l.c), [0, 1, 0, 0]);
 });
 
 test("scripts: back-plan finds start and preview", () => {
