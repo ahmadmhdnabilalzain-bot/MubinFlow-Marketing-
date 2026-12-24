@@ -1,7 +1,9 @@
 // The one step from a record's old stored shape to today's: orders that
-// sold one round (two now, 4ry ruling) and request routings that still
-// waited on a quote (no quotes now). The store runs it on every read.
+// sold one round (two now, 4ry ruling), request routings that still
+// waited on a quote (no quotes now) and operator settings allowing more
+// than two paid attempts (4k). The store runs it on every read.
 // A record that is not of an old shape comes back untouched.
+import { MARKETING_MOST_MAKES } from "@payroll/contract";
 import { z } from "zod";
 
 const Order = z.looseObject({
@@ -22,6 +24,19 @@ const Update = z.looseObject({
   body: z.looseObject({ rounds: z.looseObject({
     used: z.number(), left: z.number() })
     .refine((r) => r.used + r.left === 1) }) });
+
+const Settings = z.looseObject({ settings: z.looseObject({
+  attemptsPerStep: z.number().int().gt(MARKETING_MOST_MAKES) }) });
+
+/** Read as the most allowed, and said so; a new write is still refused. */
+function operatorSettings(r: unknown): unknown {
+  const s = Settings.safeParse(r);
+  if (!s.success) return r;
+  console.warn(JSON.stringify({ event: "operator-settings-attempts-capped",
+    stored: s.data.settings.attemptsPerStep, read: MARKETING_MOST_MAKES }));
+  return { ...s.data, settings: { ...s.data.settings,
+    attemptsPerStep: MARKETING_MOST_MAKES } };
+}
 
 function order(r: unknown): unknown {
   const o = Order.safeParse(r);
@@ -58,6 +73,7 @@ function document(r: unknown): unknown {
 
 const STEPS: Record<string, (r: unknown) => unknown> = {
   "service-order": order, "job-request-routing": routing, document,
+  "operator-settings": operatorSettings,
 };
 
 export const marketingUpgradeStored = (collection: string,

@@ -39,3 +39,7 @@ earlier chat line is read whole. The two-orders gate test now resolves two.
 Live runs (recorded stand-ins, real FFmpeg, no paid call):
 piece-make review-two-takes: 3 passed; reel end to end: 1 passed.
 social-chain: 51 passed.
+
+Stored settings over two attempts read as two, with a line in the log; a
+new write over two is refused. marketing 3270 passed; host-prod operator
+tests passed.

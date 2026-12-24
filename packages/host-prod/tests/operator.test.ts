@@ -33,6 +33,13 @@ describe("the operator's settings", () => {
       expect(trail.entries).toHaveLength(3);
       await h.close();
     });
+  it("planted, more than two attempts is refused (4k)", async () => {
+    const h = await host(await freshDb());
+    const got: any = await h.operator.change(OP, { attemptsPerStep: 3 });
+    expect(got.code).toBe("invalid-input");
+    expect((await h.operator.read()).attemptsPerStep).toBe(2);
+    await h.close();
+  });
   it("set a budget, limits and a cost row, each audited", async () => {
     const db = await freshDb();
     const h = await host(db);
