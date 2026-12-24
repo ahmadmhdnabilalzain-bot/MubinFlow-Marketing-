@@ -62,11 +62,12 @@ launch day (L).
 
 1. **Name the one thing the launch must do** (a number: units, leads,
    store visits) and the single message that carries it.
-2. **Allocate a job per medium.** Reach and fame: out-of-home, video,
-   PR, creators. Consideration: search, social, retail. Action: search,
-   Business Profile, WhatsApp, marketplace and store. Owned: site,
-   email and WhatsApp to consented lists. Label organic against paid
-   ([organic and paid](../frameworks/organic-and-paid.md)).
+2. **Allocate a job per medium.** Reach and fame: out-of-home, video, PR
+   (client's own), creators (unsold until talent signs up). Consideration:
+   search, social, retail. Action: search, Business Profile, WhatsApp,
+   marketplace and store. Owned: site, email and WhatsApp to consented lists
+   (client's own task). Label organic against paid ([organic and
+   paid](../frameworks/organic-and-paid.md)).
 3. **Work back from L with each medium's lead time.** Longest first:
    regulator or permit approvals, outdoor booking and permits
    ([out-of-home](../../out-of-home/SKILL.md), approvals file; a reseller
@@ -87,7 +88,7 @@ launch day (L).
 6. **Write the approvals strip**: item, approver (client, compliance
    owner, authority), lead time, date needed, date due. The client
    submits; the agent prepares.
-7. **Run the launch war-room rhythm**: daily 15-minute check in the
+7. **Run the launch war-room rhythm**: a daily written check in the
    first week with the Performance Lead; stop and scale triggers
    written before launch.
 
@@ -109,7 +110,7 @@ evening buying, Eid gifting, December gifting; National Day is skipped
 launch on 8 February, labelled estimate with a three-day slot: gift
 box artwork and creator permits by mid-January, boards not used (media
 AED 35,000 a month cannot carry a boards plan), evening-weighted paid
-social from L, an email and WhatsApp send to the 6,100 consented
+social from L, the client's own email send to the 6,100 consented
 addresses at L plus 1 [judgment]. Pass line: blended efficiency of at
 least 4, as the brief sets. The client confirms the dates once announced.
 

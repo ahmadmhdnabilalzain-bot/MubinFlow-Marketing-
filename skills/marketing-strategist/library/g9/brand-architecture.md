@@ -51,7 +51,7 @@ the date the old name stops and the redirects needed.
 ## Arabic and bilingual names
 
 1. Test each candidate in Arabic script and in English letters: say it
-   aloud to six native Arabic speakers and write what they hear.
+   aloud; the client may ask six native Arabic speakers what they hear.
 2. Check meaning in Modern Standard Arabic and in everyday UAE speech;
    a word clean in one can carry a second sense in the other.
 3. Check that the Arabic form is readable as a logo and that dots and

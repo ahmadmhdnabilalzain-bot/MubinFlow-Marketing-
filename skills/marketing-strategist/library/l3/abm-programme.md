@@ -1,5 +1,7 @@
 # Playbook: set up an ABM programme
 
+Advice only: not a service we sell.
+
 Trigger: a B2B client with a nameable target list asks for "more
 big clients". Hand-in: a one-page ABM plan with account list, tiers,
 plays, hand-off terms and a weekly meeting sheet. Time: three days.

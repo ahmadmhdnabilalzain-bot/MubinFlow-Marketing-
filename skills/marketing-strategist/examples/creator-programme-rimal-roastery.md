@@ -1,5 +1,7 @@
 # Creator programme: Rimal Roastery (fictional)
 
+Advice only: not a service we sell.
+
 Worked output of the [creator programme](../frameworks/creator-programme.md)
 framework. Section of the `marketing-strategy`, prepared for a
 person's release; nothing here is booked.
