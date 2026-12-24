@@ -12,11 +12,13 @@ const VIEWS = 24;
 
 /** The order's models made by the approved path: [{ id, file }]. Each
  * carries its record beside it; `filed` are those of this step. */
-export const approvedModels = (order, filed = []) => [...(order.records
-  ?? []).filter((r) => r.kind === 'make' && r.madeBy === MODEL_PATH)
-  .flatMap((r) => r.files ?? []), ...filed]
-  .filter((f) => MESH.test(f) && !modelProblems(f).length)
-  .map((f, i) => ({ id: `m${i + 1}`, file: path.resolve(f) }));
+export const approvedModels = (order, filed = [], root) => {
+  const onOrder = (order.records ?? []).filter((r) => r.kind === 'make'
+    && r.madeBy === MODEL_PATH).flatMap((r) => r.files ?? []);
+  return [...onOrder, ...filed]
+    .filter((f) => MESH.test(f) && !modelProblems(f, root).length)
+    .map((f, i) => ({ id: `m${i + 1}`, file: path.resolve(f) }));
+};
 
 const SHAPE = '{"version":1,"name":"hero","canvas":{"width":1280,'
   + '"height":720},"floor":{"color":"#d8d0c4"},"background":{"color":'

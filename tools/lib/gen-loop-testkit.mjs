@@ -13,12 +13,18 @@ export const job = (over = {}) => ({ id: "job-1", kind: "text",
 export const config = (held, over = {}) => ({ ...loopConfig(),
   stubPool: loopConfig().testStubPool, reviewHold: { held }, ...over });
 
+/** A review call that judges a made thing, not a written sheet. */
+export const isJudge = (c) => String(c.task).includes(
+  "--- the made thing ---");
+
 /** What the fake seat answers per step; `over` replaces a step. */
 export function fakeModel(over = {}, log = []) {
   const say = {
     draft: () => "draft v1",
-    review: (c) => JSON.stringify({ adjustments: [{ what: "shorter",
-      where: "line 1", rule: "logo-bans" }], checked: c.segments.map((s) =>
+    // the sheet's review asks one change; a made thing passes its judge
+    review: (c) => JSON.stringify({ adjustments: isJudge(c) ? []
+      : [{ what: "shorter", where: "line 1", rule: "logo-bans" }],
+    checked: c.segments.map((s) =>
       ({ segment: s.id, reason: "read" })) }),
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }),

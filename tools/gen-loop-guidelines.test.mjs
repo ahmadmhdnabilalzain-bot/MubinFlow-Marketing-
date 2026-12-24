@@ -35,7 +35,7 @@ test('a picture plan under the real list is given the guidelines and '
   await generate(media({ service: 'website' }), { config: config(false),
     model: fakeModel({}, web), render: fakeRender([]) });
   assert.match(web[0].task, /\[DATA guideline docs\/standards\/ui-bans.md/);
-  assert.deepEqual(renders.map((r) => r.stage), ['draft', 'final']);
+  assert.deepEqual(renders.map((r) => r.stage), ['final']);
   assert.equal(a.content, 'render of draft v2');
 });
 

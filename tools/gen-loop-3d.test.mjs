@@ -17,7 +17,8 @@ function seams(log) {
   };
 }
 
-test("picture, review on Opus, adjusted plan, final picture and mesh",
+// turned (24 December): no draft is bought; one picture and one mesh
+test("sheet, review on Opus, adjusted, then one picture and mesh",
   async () => {
     const log = [];
     const asked = [];
@@ -31,9 +32,9 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
     assert.equal(r.held, false);
     assert.equal(r.record.status, "final");
     assert.deepEqual(asked.map((c) => c.step), ["draft", "review",
-      "adjust"]);
-    assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 2);
-    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 2);
+      "adjust", "review"]);
+    assert.equal(log.filter((x) => x.startsWith("call:nano")).length, 1);
+    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
     const where = { client: "c", jobNumber: "J", path: "assets/cot.glb",
       at: "2026-12-20T10:00:00.000Z" };
     const rec = assetRecordOf({ content: r.content, record: r.record },
@@ -42,7 +43,7 @@ test("picture, review on Opus, adjusted plan, final picture and mesh",
     assert.equal(rec.route, "fal");
   });
 
-test("held (4ts): the draft picture is made, no model is final",
+test("held (4ts): nothing is bought, no model is final",
   async () => {
     const log = [];
     const r = await makeModel3d("a baby cot", "J-3d:2", {
@@ -51,7 +52,7 @@ test("held (4ts): the draft picture is made, no model is final",
       config: config(true), premake: openGate() });
     assert.equal(r.held, true);
     assert.equal(r.content, null);
-    assert.equal(log.filter((x) => x.startsWith("call:hunyuan")).length, 1);
+    assert.deepEqual(log, []);
   });
 
 test("the pre-make pause refuses before any render call", async () => {

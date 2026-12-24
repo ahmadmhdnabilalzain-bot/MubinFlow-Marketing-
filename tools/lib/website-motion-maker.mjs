@@ -71,14 +71,14 @@ function joined(frames, out, each) {
 
 /** The order's models; with none yet, the one road files one (5ad). */
 async function modelsFor(ctx, deps, k, python) {
-  const have = approvedModels(ctx.order);
+  const have = approvedModels(ctx.order, [], deps.jobsRoot);
   if (have.length) return { models: have, costUsd: 0 };
   const filed = await fileModel({ what: conceptText(k.concept), ask: k.seat,
     dir: path.join(k.dir, 'model'), job: ctx.jobNumber, deps,
-    root: deps.jobsRoot, spend: ctx.order.spend,
+    root: deps.jobsRoot ?? process.env.MF_JOBS_ROOT, spend: ctx.order.spend,
     clean: deps.blenderClean ?? blenderClean(python) });
   if (filed.message) return filed;
-  return { models: approvedModels(ctx.order, [filed.file]),
+  return { models: approvedModels(ctx.order, [filed.file], deps.jobsRoot),
     costUsd: filed.costUsd };
 }
 

@@ -109,13 +109,13 @@ function filesOf(kind, dir, built, made) {
 }
 
 /** A made-3d render stands only on models that carry their record. */
-function sceneProblems(made) {
+function sceneProblems(made, root) {
   const scenes = [...made.values()].flatMap((m) => m.rec.renderedFrom ?? []);
   return [...new Set(scenes)].flatMap((f) => {
     if (!fs.existsSync(f)) return [`website-build: the scene ${f} is gone`];
     const { objects = [] } = JSON.parse(fs.readFileSync(f, 'utf8'));
     if (!objects.length) return [`website-build: ${f} names no model`];
-    return objects.flatMap((o) => modelProblems(o.model ?? '')
+    return objects.flatMap((o) => modelProblems(o.model ?? '', root)
       .map((p) => `website-build: ${p}`));
   });
 }
@@ -133,7 +133,7 @@ function placedProblems(order, all, built) {
 
 /** What the built folder's plan must say, and why the build differs from
  * the design. { plan, problems } */
-export function planFromRecords(order, dir) {
+export function planFromRecords(order, dir, root) {
   const choice = designRich(order);
   const bad = richProblems(choice);
   if (bad.length) return { problems: bad };
@@ -147,7 +147,7 @@ export function planFromRecords(order, dir) {
   const all = walk(dir);
   const built = all.filter((f) => FILM.test(f) || STILL.test(f))
     .map((f) => ({ path: f, sha: sha(f) }));
-  const problems = sceneProblems(made);
+  const problems = sceneProblems(made, root);
   const routes = choice.routes.map(({ kind, why }) => {
     if (kind === 'live-3d') {
       if (!all.some((f) => /\.(m?js|html)$/i.test(f)

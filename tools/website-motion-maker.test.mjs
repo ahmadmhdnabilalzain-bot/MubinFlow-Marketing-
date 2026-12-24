@@ -17,8 +17,7 @@ import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { madeMedia } from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
-import { recordFile } from './lib/motion-model.mjs';
-import { createHash } from 'node:crypto';
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
 import { main } from './visual-flow.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -32,17 +31,11 @@ const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const design = (kind) => ({ artifact: 'website-design', kind: 'make',
   design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work' }],
   references: ['https://example.com/'] } });
-/** A model's record as the road files it (motion-model.mjs). */
-const recorded = (file) => fs.writeFileSync(recordFile(file),
-  JSON.stringify({ madeBy: 'gateway-picture+image-to-3d+blender-clean',
-    source: 's', model: 'm', prompt: 'p', licence: { route: 'fal' },
-    sha256: createHash('sha256').update(fs.readFileSync(file))
-      .digest('hex') }));
 /** A model the approved path made for the order (made 3D needs one). */
 const modelled = () => {
   const glb = path.join(temp(), 'model.glb');
   fs.writeFileSync(glb, 'glb');
-  recorded(glb);
+  fileTestModel(glb);
   return { artifact: 'model-3d', kind: 'make', files: [glb],
     madeBy: 'gateway-picture+image-to-3d+blender-clean' };
 };
@@ -160,7 +153,7 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
       + 'f 1 3 4\nf 2 3 4\n');
     order.records[1].files = [order.records[1].files[0]
       .replace(/glb$/, 'obj')];
-    recorded(order.records[1].files[0]);
+    fileTestModel(order.records[1].files[0]);
     // small sizes: the real sizes take over an hour of CPU
     const small = (width, height, count) => ({ width, height, count });
     const r = await maker({ ask: writer, motionSizes: {
