@@ -13,7 +13,8 @@ import { CLIENT, freshDb, host } from "./kit";
 const floor = Object.fromEntries(Object.entries({
   contact: "Salma, owner", names: "Zaytoon / زيتون", language: "both",
   publicAddress: "Al Quoz 3, Dubai", publicPhone: "+971 4 555 0182",
-  publicEmail: "hello@zaytoon.ae", about: "Coffee.", services: "Coffee",
+  publicEmail: "hello@zaytoon-cafe-dubai.com",
+  about: "Coffee.", services: "Coffee",
   feel: "warm", offer: "Coffee", goal: "warm", whyUs: "beans",
 }).map(([k, value]) => [k, { value }]));
 
