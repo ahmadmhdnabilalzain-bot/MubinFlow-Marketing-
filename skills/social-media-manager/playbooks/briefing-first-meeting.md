@@ -182,8 +182,9 @@ Why: silence on a post approves it after 48 hours (4ry), except for a
 regulated trade, where a named person releases each piece; the client
 must know that, and decide to be fast or to delegate.
 Ask: "Who says yes to a post, and how fast can they usually answer?"
-Say plainly that two revision rounds per piece are included and that
-silence after 48 hours counts as yes (not for a regulated trade).
+Say plainly that one free round of changes per piece is included (5ba)
+and that silence after 48 hours counts as yes (not for a regulated
+trade).
 Scheduling is part of the package:
 posts go out through his connected accounts at the times agreed.
 
@@ -267,9 +268,10 @@ may want different music for different pieces: write that down.
 ### 22. Voiceover
 
 Know: wanted or not; male or female; language; and, only when he
-wants an Arabic voice, which one (4um): Emirati Arabic or Modern
-Standard Arabic (or English); a man's or a woman's voice; the voice's
-age and mood; one voice for every reel or varied.
+wants an Arabic voice, which one (4um): Modern Standard Arabic unless
+he asks for a dialect, then any dialect he names (a generated voice
+never speaks Emirati in a paid ad); a man's or a woman's voice; the
+voice's age and mood; one voice for every reel or varied.
 Why: the voice is the brand's face on a reel; a wrong dialect sounds
 like a stranger.
 Ask: "Do you want a voice on the reels? If so, a man or a woman, and in

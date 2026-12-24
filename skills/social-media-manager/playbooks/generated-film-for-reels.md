@@ -19,8 +19,10 @@ picture.
   `line` is a spoken shot; a shot without it is silent. At most one shot
   carries a line, in the speaker's language, at most 160 characters.
 - `speaker`: needed only when a shot has a `line`. { look, voice: { id,
-  language } }. `look` is one sentence about an invented adult in modest
-  dress (no name, no likeness of a real person, no child, no uniform).
+  language } }. `look` is one sentence about an invented adult, 21 or
+  older, in modest dress (no name, no likeness of a real person, no
+  police, military or official uniform, no kandura, ghutra or agal, not
+  presented as Emirati).
   `voice.language` is "en" or "ar": the line is written in that language.
   The voice is bound to the speaker for every shot, so the person sounds
   the same throughout. Voices you may use: EXAVITQu4vr4xnSDxMaL (a woman),

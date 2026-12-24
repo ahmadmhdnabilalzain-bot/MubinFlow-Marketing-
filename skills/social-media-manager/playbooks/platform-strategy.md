@@ -39,6 +39,9 @@ the client's production capacity.
    - YouTube: 1 long-form a month plus Shorts.
    - Google Business Profile: 1 a week.
    - Threads, Snapchat, Pinterest, WhatsApp Channels: 1 to 3 a week.
+   Inside a package the count is the package's and the same pieces go to
+   every ticked platform at no extra price (4df, 4uk, 4wn); the cadences
+   are for planning outside a package.
    These are starting cadences [judgment]; the platform playbooks give
    the reasoning. A cadence is the number of slots on that platform:
    the same pieces fill them, each made once and fitted to the size
@@ -58,9 +61,10 @@ the client's production capacity.
 
 ## Decision points
 
-- Client wants everywhere: say no with the capacity arithmetic: a post
-  costs about three hours across brief, copy, design and publish
-  [judgment]; ten posts a week is 30 hours.
+- Client wants everywhere: inside a package, post the same pieces to
+  every ticked platform. Outside a package, show the capacity
+  arithmetic: a post costs about three hours across brief, copy, design
+  and publish [judgment]; ten posts a week is 30 hours.
 - Regulated clients (clinic, tax): fewer platforms, slower cadence,
   every post approved by the client's expert; LinkedIn and Instagram first.
 - Seasonal clients (Daleel): plan capacity so marketing can slow down.

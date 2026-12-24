@@ -53,8 +53,10 @@ goes in the `publishing-log` row. The asset then follows the
      (tips, lists, offers) using the brand kit.
    - Edit: cut supplied footage with a video editor: hook first,
      captions on, one idea per beat, vertical safe areas.
-   - smart generation: only for abstract or illustrative shots, never for
-     a realistic person, a patient, a technician or a product claim.
+   - Generation: a realistic person is allowed when they read as real and
+     carry the label, never presented as a real patient, technician,
+     staff member or customer; a real product is held from the client's
+     own photograph.
    - Programmatic: scripts that assemble clips, captions and voice from
      data (for example, rendering many store or branch variants from
      one template). Review every output; do not publish unseen renders.
@@ -68,9 +70,9 @@ goes in the `publishing-log` row. The asset then follows the
    accept 1080 x 1920 at 24 to 60 fps [S72]; TikTok accepts 23 to 60
    fps and up to 4 GB [S84]; LinkedIn Page video runs 3 seconds to 10
    minutes with ratios from 1:2.4 to 2.4:1 [S24]. Done when each file
-   plays on a real phone with sound off. Keep the source's native
-   frame rate; convert only where a platform needs it (Instagram
-   reels 30 fps minimum on its help page; TikTok 23 to 60). [S38004]
+   plays on a real phone with sound off. Make a cinematic film at 24
+   fps, other motion at 30 to 60 (5ai), and keep that rate; Instagram
+   and TikTok accept 23 to 60. [S38004]
    Re-mux or repeat frames: see the conform steps in
    [vertical cutdowns](../frameworks/vertical-cutdowns.md).
 6. Add alt text and a cover frame that reads at thumbnail size.

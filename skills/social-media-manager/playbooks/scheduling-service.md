@@ -72,7 +72,8 @@ service" and the first draft was seen.
 
 - Billed monthly, paid in full in advance; no deposit, no VAT (4uo,
   4qs, 4ru). No refund and no credit (4no).
-- Two revision rounds, told up front and counted (4qr).
+- One free round of changes on each piece, told up front and counted
+  (5ba).
 - A piece the client leaves unanswered for 48 hours is approved, except
   for a regulated client, whose pieces a person releases (4ry).
 - No email marketing and no replies to comments or DMs (4uf, 4uo).
