@@ -142,9 +142,5 @@ as text; a flag standing for a language.
   good-meat and kombu ship stills moved well. Owner's rule 5bb: his call.
 
 ## The test (brief, point 5)
-Before: `raise-before.md`, by a fresh Sonnet reader from the unchanged
-pool, for an invented sewage tanker firm with eight phone photographs. It
-is already sound: one load followed to the municipal receipt. It is weak
-where the pool is silent: a raw phone photo and client-shot clips as the
-hero, no word on making them good (2); nothing of frame, type or space
-(1); no price beyond "ask" (5). After: to come, in `raise-after.md`.
+Before: `raise-before.md`. After: `raise-after.md`. A second, clean pair:
+`raise-test-2.md`. What was mended and the judgement: `raise-mend.md`.
