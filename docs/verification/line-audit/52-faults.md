@@ -199,3 +199,28 @@
 - Outside this unit: `skills/costing-analyst/library/m5/
   quote-validity-and-new-orders.md` lines 16-22 head a "client quote" the
   file itself says we never send.
+- `evals/creative-director/d33-questions.md` lines 134-144: preview five days
+  before due, 24 h turns and blanket silent approval; now 4ry, 4rm, 5ba.
+- `evals/creative-director/d33-questions-2.md` line 247: a half-day shoot as
+  our work; now one the client films (4so).
+- `evals/creative-director/d33-questions-2.md` lines 251-267: contingency as a
+  cost-sheet line and pre-contingency totals; now the pack's reserve list.
+- `evals/creative-director/d33-questions-5.md` lines 16-19, 51: the same; and
+  "a new round agreed"; now a new order (no change orders).
+- `evals/creative-director/d33-questions-3.md` line 207: a chemistry meeting;
+  now written, no meeting held.
+- `evals/creative-director/d33-questions-3.md` line 193: creative "priced" at
+  the owner's fixed price; a proposal states no price.
+- `evals/creative-director/questions-part-b.md` lines 59-61, 66: a fee stated
+  and a final cost on AI work; now no price.
+- `evals/creative-director/m15-questions.md` lines 137, 147: client workshops
+  and video notes off the app; now team boards and team notes.
+- `evals/creative-director/m15-questions.md` line 121: "the day you quote";
+  now the day the rate is used.
+- `evals/creative-director/j1-questions.md` lines 4, 171: shoot and interview
+  answers as our work, a commissioned score; marked advice.
+- `evals/creative-director/j9-questions-2.md` lines 115-119: a retainer priced
+  with margin; pricing is parked.
+- Outside this unit: `skills/creative-director/library/m15/
+  design-and-whiteboard-tools.md` line 85 "fits a client workshop" (we hold
+  none); `frameworks/small-budget-ideas.md` line 143 "half-day shoot".
