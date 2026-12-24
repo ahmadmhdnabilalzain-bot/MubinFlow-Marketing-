@@ -2770,3 +2770,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   with its reason. The new client home is the first page held to it.
 - 5ch: the app's new look is held to it as to the first list (5cg), as set out
   in `docs/standards/app-look-2.md`.
+- 5ci: every screenshot of our own apps that we show, on mubinflow.ae and in its
+  Arabic pages too, is the English screen. It says nothing on the languages of
+  the app itself, so no page claims one that the app does not have.

@@ -23,7 +23,7 @@ only, no film, no other model. All its reviews are open (5bl). Nothing
 goes live before his yes; he sees the opening first (5ad). Claude is
 Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ch)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ci)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -48,7 +48,11 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   `docs/standards/app-look-owner.md` and `-2.md`, as rules in
   `app-look.md` and `app-look-2.md` (5cg, 5ch).
 
-Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and a
+- Screenshots of our apps are always English, on Arabic pages too (5ci).
+  Still open: whether the Insurance Brokers app itself comes in Arabic;
+  its page states no language until he says.
+
+NEXT FOR HIM: he tries the opening on a laptop and a
 phone. To ask with the prices: what a social piece costs after its free
 round, and how many working days we promise for a website, a logo, search
 work and films (social is decided: 5 working days, 4xa and 4xb).
@@ -75,9 +79,9 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 4. PROOF that agents use the pool: waits for the site order's agents
    (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE.
-   - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 86,
-     Marketing 77, Projects 87 (90 needed), 19.70 dollars spent. Facts
-     per service are being filed first, then one more round, stop at 26.
+   - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 94,
+     Marketing 93, Projects 98 (90 needed), 22.54 dollars spent. They
+     join the site with the walk-in build; three small notes stay open.
    - 2fSHW2wf5vguEizvWB `w-walk-in`: composition equal to the picture; the
      lead's nine mends: engraved Projects plate at rest, cool graphite,
      let-in hinges, notch, smooth edges, dark text, gold thread.
@@ -205,7 +209,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ci. A push of notes alone carries [skip ci].
+- Next ledger number: 5cj. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
