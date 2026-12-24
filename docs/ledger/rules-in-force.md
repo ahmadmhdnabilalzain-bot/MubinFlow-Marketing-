@@ -2799,3 +2799,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   work that does one of them is stopped, not only advised against; a website
   step without the clean pool opened does not go on; what is missing may be
   brought in from the old pool, held against the cases.
+- 5cp: the clean website pool holds a full working guide for live 3D (three.js,
+  shaders), for Blender and for Nano Banana 3, and the seats that make 3D, films
+  and pictures are given theirs before they start.
