@@ -5,10 +5,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { contentOf } from './lib/site-client.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
 
 const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const refused = (cut) => {
-  const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
+  const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-copy.json', 'utf8'));
   cut(doc.body.firstScreen, doc.body);
