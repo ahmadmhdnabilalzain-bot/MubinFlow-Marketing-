@@ -53,7 +53,11 @@ function submit(c: Ctx, m: Move<"submit">): Out {
     return no("wrong-actor", "Only the producer submits the document.");
   }
   if (c.entry.signOff === null) {
-    return no("no-signer", "A document with no signer stays as it is.");
+    // Only the revision of one a reviewer sent back: a new draft.
+    const back = c.env.status === "changes-requested"
+      && marketingDraftJudge(c.env.artifact, c.env.author) !== null;
+    return back ? done(c.env, { status: "draft", reviews: [] })
+      : no("no-signer", "A document with no signer stays as it is.");
   }
   if (c.env.status !== "draft" && c.env.status !== "changes-requested") {
     return wrongStatus(c, "be submitted");
@@ -76,8 +80,13 @@ function review(c: Ctx, m: Move<"review">): Out {
   if (c.env.reviews.some((r) => r.by === m.by)) {
     return no("already-reviewed", `${m.by} has already reviewed it.`);
   }
-  const bad = badDate(c, m.date);
-  return bad ?? marketingReviewPoints(c, m);
+  const bad = badDate(c, m.date) ?? marketingReviewPoints(c, m);
+  if (!("ok" in bad) || !bad.ok || c.env.status !== "draft") return bad;
+  // A signer-less draft has no signer to return it: the review does.
+  const last = bad.envelope.reviews.at(-1)!;
+  return last.verdict === "agree" ? bad
+    : { ok: true, envelope: { ...bad.envelope,
+      status: "changes-requested" } };
 }
 
 /** The signer decides; after two returns a seat above the signer in the

@@ -176,8 +176,8 @@ export function marketingMovesOf(d: D, f: F): MarketingStep[] {
 }
 
 /** The judge's scored review and the row's own reviewers come before
- * anything else a signer-less client document takes; after the judge's
- * verdict without a pass it waits for a new version. */
+ * anything else a signer-less client document takes; a review that does
+ * not agree sends it back (status.ts). */
 function scoreSteps(d: D, e: Entry): Out | null {
   const judge = marketingDraftJudge(d.artifact, e.producer);
   const open = d.status === "draft" || d.status === "in-review";
@@ -199,7 +199,10 @@ function movesOf(d: D, f: F): MarketingStep[] {
   switch (d.status) {
     case "draft":
     case "changes-requested":
-      if (e.signOff !== null) return [step(d, "submit", e.producer)];
+      if (e.signOff !== null || (d.status === "changes-requested"
+        && marketingDraftJudge(d.artifact, e.producer) !== null)) {
+        return [step(d, "submit", e.producer)];
+      }
       return d.status === "draft" && r.release ? release(d, e, r, f) : [];
     case "in-review": return inReview(d, e, f);
     case "signed-off": return signedOff(d, e, r, f);

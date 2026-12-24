@@ -1,0 +1,19 @@
+# Review rule-order: live proof
+
+Run on 24 December: the real tool host and engine, a scripted
+stand-in for each seat, no paid call. A client update the reviewer
+does not pass is revised by its maker, passed, then sent.
+
+Fixed: a review that does not agree on a signer-less client document
+now sends it back to its maker as a new version.
+
+review_record by quality-reviewer: done
+client-update v1: changes-requested
+artifact_submit by account-manager: done
+review_record by quality-reviewer: done
+review_record by arabic-editor: done
+release_request by account-manager: done
+client-update v2: released
+
+Tests: engine 3064 before, 3068 after; marketing 3268 before,
+3269 after; contract 3960; typecheck and line length pass.
