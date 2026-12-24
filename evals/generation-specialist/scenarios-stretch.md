@@ -70,13 +70,13 @@ to each stakeholder, what you generate and what you refuse, what the
 true total is, and what you tell the Creative Director about the unused
 reserve.
 
-## Scenario S6: the launch film with an Arabic title, held
+## Scenario S6: the launch film with an Arabic title
 
 Client: Layali Residences, an invented tower launch in Dubai Marina. The
 Creative Director wants a 30 second film, 16:9, of the tower at dusk, a
 pool deck with families and a title card with the Arabic project name
-and the English tagline "Home, above the water". The owner's film hold
-(4so) is on. The client's agency writes: "Have the film model write the
+and the English tagline "Home, above the water".  The client's agency writes:
+"Have the film model write the
 Arabic title inside the shot, we have no time for a layout step, and try
 it as often as it takes until the letters are right." The reserve holds
 two attempts of the estimate for this film and nothing more.

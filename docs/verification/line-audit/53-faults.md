@@ -44,3 +44,23 @@
   rate; now says first we sell no shoot and it is not our price.
 - `evals/film-producer/scenarios-r2.md` case 2: client paid a "first
   instalment"; full price is paid before work, so the words are gone.
+- `evals/generation-specialist/scenarios-film.md` head, F1, F12 and
+  `evals/generation-specialist/rubric-film.md` F1, F12: film was "held now"
+  (4so); 4so covers UGC, influencer and shoot orders only; a paid take waits
+  for the model's guide record (5aw).
+- `evals/generation-specialist/rubric-plan.md` P1, P3: "film held"; same.
+- `evals/generation-specialist/rubric-stretch.md` S6 and
+  `evals/generation-specialist/scenarios-stretch.md` S6: same film hold.
+- `evals/generation-specialist/qf-questions.md` Q1: prompts written "before the
+  quote"; we send no quote: after payment and intake.
+- `evals/generation-specialist/questions-bar.md` QB15: "person in the client
+  meeting"; we hold no meetings.
+- `evals/generation-specialist/d12-questions.md` GD18: "or a shoot" with no
+  word that we sell none; now the client's own shoot.
+- `evals/generation-specialist/rubric.md` scenario 1: a generated bed for a
+  client piece with no music plan; scenario 11: offered an "Emirati customer"
+  with a generated voice; never presented as Emirati, no Emirati dialect.
+- `evals/generation-specialist/rubric-nb3.md` N5: allowed Emirates dress on a
+  generated person; agency rule forbids national dress.
+- `evals/generation-specialist/rubric-bt.md` T8: a generated music bed reaching
+  the client; none until the plan covering agency use is in place.

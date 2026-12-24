@@ -4,8 +4,8 @@ Factual questions an agent must answer from the pack.
 
 ### Q1
 When is the final prompt written for a new social client, and when is anything
-generated? Before the quote; nothing is generated or paid until the client
-accepts `agency-recommendation`. File:
+generated? After payment and intake, checked; pictures are made once the
+plan is approved (`agency-recommendation`). We send no quote. File:
 `playbooks/write-the-generation-plan.md`.
 
 ### Q2
