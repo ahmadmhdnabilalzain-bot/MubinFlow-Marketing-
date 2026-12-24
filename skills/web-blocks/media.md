@@ -120,3 +120,22 @@ Props (JSON):
 
 - `folder` (string, default `assets/seq`): The order's frame set folder
 - `alt` (string, default `Product`): Spoken description of the product
+
+## site-film
+
+The order's own film with a desk file and a phone file, shown as its
+still until it is near and on screen.
+
+**Package:** `@payroll/marketing-site-runtime`, `siteFilm` (mount)
+**Needs:** video, picture
+**Budget:** 1500 bytes gzip
+**Reduced motion:** The still; the film plays only when pressed.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** <video controls preload=none poster> in the
+host.
+
+Props (JSON):
+
+- `desk` (string, default `assets/site-desktop.mp4`): The desktop film
+- `phone` (string, default `assets/site-phone.mp4`): The phone film
+- `still` (string, default `assets/site-still.webp`): The poster still

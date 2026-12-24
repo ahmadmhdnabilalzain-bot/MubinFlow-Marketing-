@@ -392,6 +392,9 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
+- site-film: The order's own film with a desk file and a phone file, shown as
+its still until it is near and on screen. props: <3 props in
+skills/web-blocks/enums.md#site-film>. Budget: 1.5 KB gzip. RTL: yes.
 - site-footer: The foot of the page: a note about the business, its links and
 the legal line, in columns when wide. Use it once, last on the page. props:
 place it on a <footer>, once and last: a <div> with a short note, a <nav> of <a>

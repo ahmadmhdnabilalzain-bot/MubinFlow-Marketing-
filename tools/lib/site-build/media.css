@@ -1,0 +1,39 @@
+/* The order's made media under the page's own words: one grid cell, the
+   medium in its own room (beside the words on a wide screen, below them
+   on a phone) on the still's ground, so no edge shows. */
+.mf-media{display:grid;position:relative;overflow:clip}
+.mf-media>*{grid-area:1/1;min-width:0}
+.mf-media-host{position:relative;min-height:100svh}
+/* no !important on the still: a block tucks it away with inline styles;
+   the canvas has inline sizes of its own to beat */
+.mf-media-host :is(video,img){position:absolute;inset-inline:0;bottom:0;
+  width:100%;height:60svh;object-fit:cover}
+.mf-media-host canvas{position:absolute!important;inset-inline:0!important;
+  top:auto!important;bottom:0!important;width:100%!important;
+  height:60svh!important}
+.mf-words{align-self:start;z-index:1;padding-block:3rem 60svh;
+  pointer-events:none}
+.mf-words>*{pointer-events:auto;background:none!important;color:inherit;
+  padding-block:0!important}
+.mf-words :is(h1,h2,h3,p,li,dt,dd){color:inherit!important;
+  opacity:1!important}
+@media (min-width:48rem){
+  .mf-media-host :is(video,img){inset-inline:auto 0;top:0;width:62%;
+    height:100svh}
+  .mf-media-host canvas{inset-inline:auto 0!important;top:0!important;
+    bottom:auto!important;width:62%!important;height:100svh!important}
+  .mf-words{position:sticky;top:0;height:100svh;padding:0;display:flex;
+    flex-direction:column;justify-content:center}
+  .mf-words>*{width:40%}
+  .mf-words>* *{max-width:100%}
+  .mf-words>* :is(.wrap,div){grid-template-columns:1fr!important}
+}
+/* the medium's inner edge fades into the same ground: no seam */
+.mf-media-host :is(video,img,canvas){
+  mask-image:linear-gradient(transparent,#000 14%)}
+@media (min-width:48rem){
+  .mf-media-host :is(video,img,canvas){
+    mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  [dir=rtl] .mf-media-host :is(video,img,canvas){
+    mask-image:linear-gradient(270deg,transparent,#000 14%)}
+}

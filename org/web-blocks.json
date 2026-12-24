@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 107,
+  "count": 108,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -5763,6 +5763,54 @@
       ],
       "needs": [
         "model",
+        "picture"
+      ]
+    },
+    {
+      "id": "site-film",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "media",
+      "kind": "mount",
+      "mount": "siteFilm",
+      "what": [
+        "The order's own film with a desk file and a phone file,",
+        "shown as its still until it is near and on screen."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "desk": {
+            "type": "string",
+            "default": "assets/site-desktop.mp4"
+          },
+          "phone": {
+            "type": "string",
+            "default": "assets/site-phone.mp4"
+          },
+          "still": {
+            "type": "string",
+            "default": "assets/site-still.webp"
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "The still; the film plays only when pressed."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "<video controls preload=none poster> in the host."
+      ],
+      "needs": [
+        "video",
         "picture"
       ]
     },
