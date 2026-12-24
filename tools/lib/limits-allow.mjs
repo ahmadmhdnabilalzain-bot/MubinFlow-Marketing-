@@ -10,6 +10,9 @@ export const ALLOW = [
     ['retrieval-corpus.mjs', 'embedText'],
     ['web-reach-alpha.mjs', 'FRAMES_MAX'],
   ]),
+  ...stays('picks a set number: the voices a seat casts from', [
+    ['voice-cast.mjs', 'slice(0, SHOWN)'],
+  ]),
   ...stays('file format: a PNG header is 24 bytes', [
     ['social-genfilm-rules.mjs', 'bytes.length > 24'],
   ]),
