@@ -150,3 +150,17 @@
   optimised for, with no word of the departure
 - `skills/measurement/gtm-server-side.md` line 62: said 2 instances; the same
   file's later reading says at least 3
+- `skills/measurement/ltv-and-cac-uncertainty.md` line 117: payback on AED 300
+  to 429 at 132 a month is 2.3 to 3.2, not 2.5
+- `skills/measurement/naming-conventions.md` line 169: offered a second, shorter
+  pattern that the file's own gate fails
+- `skills/measurement/naming-conventions.md` line 171: told an agent to add a
+  language field the campaign pattern has not
+- `skills/measurement/replay-and-heatmap-consent.md` line 53: told an agent to
+  run interviews, which nobody of ours does
+- `skills/measurement/replay-and-heatmap-consent.md` line 99: same: interviews
+  and sessions with people
+- `skills/measurement/reporting-cadence.md` line 66: planned a monthly call with
+  the client; nobody of ours calls
+- `skills/measurement/reporting-cadence.md` line 82: seated the client owner in
+  a quarterly review meeting

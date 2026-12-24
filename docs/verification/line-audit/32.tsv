@@ -131,3 +131,15 @@ skills/measurement/library/examples/tracking-build-clinic.md	123	4c78d1aee24c	-	
 skills/measurement/library/examples/tracking-build-home-services.md	115	836c5d752a88	-	0	Example plan where calls are the main lead.
 skills/measurement/library/examples/tracking-build-shop.md	126	374472893639	d80d9c757640	1	Example plan for a small cash-on-delivery shop.
 skills/measurement/lift-and-reach-metrics.md	151	a22499ae1fa0	-	0	Name lift, reach and calibration fields correctly.
+skills/measurement/ltv-and-cac-uncertainty.md	196	4ed3947d8e82	2f727f2531a8	1	Compute lifetime value and CAC with honest ranges.
+skills/measurement/naming-conventions.md	184	4a3bbc253f26	7c91cde8a2f7	2	Name campaigns, ads and files so reports join.
+skills/measurement/offline-events-to-ga4.md	148	651741acba1a	-	0	Send CRM sales to GA4 and ad platforms in time.
+skills/measurement/panel-traffic-estimates.md	94	c553ceb7d62d	-	0	Use panel traffic figures for rank, never level.
+skills/measurement/platform-vs-analytics-counts.md	78	235bf6b4a8ea	-	0	Explain engaged terms and platform against GA4 gaps.
+skills/measurement/playbooks/gtm-ga4-build.md	155	fe9bcd9803fa	-	0	Build or audit tracking from brief to hand-in.
+skills/measurement/reading-method-results.md	177	0db992ec8342	-	0	Read each tool's output and word the claim.
+skills/measurement/reading-test-data.md	196	62d025ff7732	-	0	Read tests in flight, uneven, repeated or split.
+skills/measurement/reconciling-reports.md	148	0842f3a7586e	-	0	Explain why two reports differ; total correctly.
+skills/measurement/replay-and-heatmap-consent.md	122	46692d00ac37	5d537db122cd	2	Gate, mask and limit session recording tools.
+skills/measurement/reporting-cadence.md	159	9929d7c79371	8be8975a2eda	2	Set what is reviewed daily, weekly, monthly, quarterly.
+skills/measurement/server-side-and-dedup.md	212	f22d37477e44	-	0	Send browser and server events once, matched by id.
