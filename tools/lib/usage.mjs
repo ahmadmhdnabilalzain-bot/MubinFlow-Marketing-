@@ -35,6 +35,7 @@ import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
+import { ruleCall } from "./rule-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { takeRecord } from "./prompt-record.mjs";
@@ -759,6 +760,13 @@ async function asked(run, k) {
   return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
 }
 
+/** The door's knowledge for a call, with the sector bar in front. */
+async function doorWords(c, dir, bar) {
+  const filled = await withGapsFilled(doorOf(c, dir), c);
+  refuseShort(c, filled);
+  return bar ? bar.into(filled) : filled;
+}
+
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
@@ -778,11 +786,13 @@ export async function gatedCommand(spec, run) {
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
+  // a rule read carries its own rules and nothing else (rule-door.mjs)
+  const rule = spec.ruleRead ? ruleCall(spec) : null;
+  if (spec.ruleRead && !rule) fail(`job ${c.job ?? "none"}: only a rule `
+    + "read may skip the knowledge door");
   // the sector bar (5af): refused before any spend when it is not there
-  const bar = barDoor(c);
-  const filled = await withGapsFilled(doorOf(c, dir), c);
-  refuseShort(c, filled);
-  const k = bar ? bar.into(filled) : filled;
+  const bar = rule ? null : barDoor(c);
+  const k = rule ? rule.k : await doorWords(c, dir, bar);
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -796,7 +806,7 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
-  const door = { ...recordOf(k), delivered: true };
+  const door = rule?.door ?? { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
@@ -818,12 +828,13 @@ export async function gatedCommand(spec, run) {
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
-    sentText(k));
+    rule ? "" : sentText(k));
   if (met) door.bar = met;
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
-  await judged(dir, c, r, e, k, a, callId, order);
+  // findings are not client work, so no output rules judge them
+  if (!rule) await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),
     units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));
