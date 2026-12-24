@@ -17,9 +17,10 @@ import type { WalkControl, WalkOptions, WalkView } from "./walk-types";
 
 export const WALK_LIMITS = { moves: 40, seconds: 600, stepMs: 30_000,
   controls: 40 } as const;
-/** The signed-in demo account would join here: a walk that meets a
- * sign-in wall ends. Nothing is built for it, and never a password. */
-export const SIGN_IN_DOOR = "behind a sign-in: a walk never signs in";
+/** A walk that meets a sign-in ends and names the screen, so the client
+ * can be asked for a screenshot of it. It never signs in. */
+const signIn = (what: string) => `"${what.slice(0, 80)}" is behind a `
+  + "sign-in: ask the client for a screenshot of that screen by name";
 
 export class Walk {
   private moves = 0;
@@ -80,7 +81,7 @@ export class Walk {
     await this.page.waitForTimeout(350);
     const bot = await this.page.evaluate(botCheck).catch(() => null);
     const wall = await signInWall(this.page, this.sc.status, this.url);
-    this.stopped = bot ?? (wall ? SIGN_IN_DOOR : null) ?? this.sc.net.stop;
+    this.stopped = bot ?? (wall ? signIn(what) : null) ?? this.sc.net.stop;
     const v = await this.look(this.stopped ? "stopped" : "ok", this.stopped);
     await this.note(move, what, why, v);
     return v;
