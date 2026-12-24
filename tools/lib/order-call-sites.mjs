@@ -57,6 +57,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/screen-choice-command.mjs',
+    why: 'screens are read against the signed brief\'s stock line; the '
+      + 'blind reader goes by the picture alone, so no order context' },
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
   { file: 'tools/lib/bed-cast-seat.mjs',
