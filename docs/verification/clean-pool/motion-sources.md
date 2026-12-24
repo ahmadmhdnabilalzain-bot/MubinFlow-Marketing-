@@ -44,3 +44,15 @@ a first-screen card rested half arrived.
 Mended from its report: that trap, the starting faintness, two recipes
 on one class, the heading selector, what the codes mean, how to start a
 line when reached. Its page is in `motion-reader/`.
+
+## The page moment (`motion-moment/`)
+- Jars: rendered here with `product.py` and `studio.py` from the blender
+  branch at d91e0fc9c (Blender 5.3.1, sum checked), three honey colours,
+  one added camera mode (-60 to 60 degrees). Labels are typeset stand-ins
+  for an invented business; its place lines are invented too.
+- Typefaces: Fraunces and Amiri, copies of files already in the repo.
+- `node record.mjs`: 1440, 390, reduced motion; `facts.json`, sheets and
+  state stills filed.
+- Case: `cases/kombu.md`. Its picture sheets are in private storage this
+  container cannot reach, and its site answered our one capture with a bot
+  check ("not seen: bot check"). So no side-by-side was made.

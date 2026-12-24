@@ -1,7 +1,7 @@
 # View transitions: the same things, new places
 
 When: a layout changes, or a press lands on another page of ours and one
-thing carries over (`../how-to-build.md` H4).
+thing carries over (`../build/walk-in.md` H4).
 
 ## On one page
 ```css

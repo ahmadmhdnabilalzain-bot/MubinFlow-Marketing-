@@ -2,7 +2,7 @@
 
 When: a strip of pictures or rooms. A finger already throws a scrolling
 strip; this gives a mouse the same. A 3D thing turned by the hand is
-`../how-to-move.md` M6.
+`by-hand.md` M6.
 
 ```css
 .strip{display:flex;gap:16px;overflow-x:auto;cursor:grab;

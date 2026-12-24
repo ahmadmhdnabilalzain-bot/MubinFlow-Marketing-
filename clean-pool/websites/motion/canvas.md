@@ -1,7 +1,7 @@
 # Canvas: frames made in advance, played by the scroll
 
 When: a turn or a change that was rendered or filmed, and each step must
-be exact. A film with `currentTime` is `../how-to-move.md` M12: try it
+be exact. A film with `currentTime` is `camera.md` M12: try it
 first, it is lighter than many pictures. Canvas draws only pictures
 given to it (B14).
 
@@ -26,7 +26,7 @@ function read(){const t=c.closest('.track');
 addEventListener('scroll',read,{passive:true});
 addEventListener('resize',read);read();
 ```
-The track and pinned stage are `../how-to-build.md` H2. `read()` above
+The track and pinned stage are `../build/scroll-scene.md` H2. `read()` above
 assumes the track starts at the top of the page.
 
 - Give the canvas the same picture as its CSS background, or the first

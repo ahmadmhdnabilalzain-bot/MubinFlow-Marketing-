@@ -1,29 +1,39 @@
-# Motion tools: which file to open
+# Movement: the index
 
-The tools that move a page. What a movement must FEEL like is
-`../how-to-move.md` (M1-M12): read M1 first, always. Scroll scenes and
-masks are `../how-to-build.md` H2-H4.
+**Movement comes last.** The idea and the still frame are settled first
+(`concept/idea.md`). A movement is allowed only when one sentence ends it:
+"this moves because ...". No sentence, no movement (`motion/choose.md`).
 
-- `choose.md`: which tool for which need, and what each costs a phone
-- `springs.md`: CSS keyframes and springs with `linear()`
-- `scroll-driven.md`: movement tied to the scroll with no script
-- `page-changes.md`: view transitions, on one page and between pages
-- `lists.md`: the Web Animations API; rows that move, not jump
-- `svg.md`: a line that draws, a shape that changes, a mask that opens
-- `canvas.md`: frames made in advance, played by the scroll
-- `library.md`: Motion without React: order, springs, in view
-- `react.md`: when React is needed; rows in and out, drag, throw
-- `letters.md`: words that arrive in parts, with Arabic kept joined
-- `drag.md`: drag and throw with no library
-- `numbers.md`: a figure that counts once
-- `three-and-film.md`: motion driving 3D; words that keep time with film
-- `vector-and-timelines.md`: what is not in the pool yet
+For whoever designs or builds movement. Scroll scenes, masks, walking into
+a panel, film and 3D loading are in `build/index.md`. Colours are the
+brand's names from its base.
 
-The codes in these files: M is `../how-to-move.md`, H is
-`../how-to-build.md`, B and C are lines of `../blacklist.md` and the
-cheap-look list, R is `../rules.md`.
+What a movement must feel like (M1-M12):
 
-Every recipe here ran and was looked at, at 1440 and 390 wide and under
-reduced motion. The whole pages are in
-`docs/verification/clean-pool/motion-demos/`; copy from there, then put
-the client's own pictures where the stand-in boxes are.
+- `motion/arrival.md`: one lead movement, and parts arriving
+- `motion/pointer.md`: pointer, hover and press
+- `motion/by-hand.md`: a thing turned or switched by the hand
+- `motion/camera.md`: camera, cloud and film tied to scroll
+- `motion/words.md`: words in the scene and the travelling mark
+
+The tools:
+
+- `motion/choose.md`: when not to move; which tool; what it costs a phone
+- `motion/product-states.md`: one object, three states, scroll and press
+- `motion/springs.md`: CSS keyframes and springs with `linear()`
+- `motion/scroll-driven.md`: movement tied to the scroll with no script
+- `motion/page-changes.md`: view transitions, one page and between pages
+- `motion/lists.md`: the Web Animations API; rows that move, not jump
+- `motion/svg.md`: a line that draws, a shape that changes, a mask
+- `motion/canvas.md`: frames made in advance, played by the scroll
+- `motion/library.md`: Motion without React: order, springs, in view
+- `motion/react.md`: when React is needed; rows, drag, throw
+- `motion/letters.md`: words that arrive in parts, Arabic kept joined
+- `motion/drag.md`: drag and throw with no library
+- `motion/numbers.md`: a figure that counts once
+- `motion/three-and-film.md`: motion driving 3D; words timed to film
+- `motion/vector-and-timelines.md`: what is not in the pool yet
+
+Every recipe ran and was looked at in Chromium, at 1440 and 390 wide and
+under reduced motion. Whole pages:
+`docs/verification/clean-pool/motion-demos/`.

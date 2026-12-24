@@ -17,7 +17,7 @@ import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
 import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
-import { PNG, ROOT } from './lib/preview-testkit.mjs';
+import { clearEye, PNG, ROOT } from './lib/preview-testkit.mjs';
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -113,7 +113,7 @@ async function run(reads, more = {}) {
   const asked = [];
   const read = [];
   let n = 0;
-  const d = { model: 'm',
+  const d = { model: 'm', eye: clearEye,
     image: async (a) => { sent.push(a); return { png: PNG,
       costUsd: 0.1 }; },
     ask: async (q) => {

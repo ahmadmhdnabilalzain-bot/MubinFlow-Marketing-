@@ -1,6 +1,7 @@
 # Words that arrive in parts, with Arabic kept joined
 
 When: one headline, once. **Arabic is split by word, never by letter.**
+Never fly letters in (`choose.md`): the parts rise half a line, once.
 By letter, our run broke the joining between letters, and the line came
 out about a fifth wider. Latin may go by letter.
 

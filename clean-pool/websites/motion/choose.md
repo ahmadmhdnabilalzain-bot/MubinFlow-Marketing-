@@ -1,12 +1,30 @@
 # Which tool moves this
 
+## When NOT to move
+
+First say: "this moves because ..." (what the visitor learns or can now
+do). Without the sentence, it stays still. Also still: body text, prices,
+forms, anything being read or typed, and a first screen that already
+makes its point.
+
+These make a page look like a template. Do not use them:
+
+- cards rising one after another as they are reached
+- a progress bar along the top
+- a dot-and-line timeline that draws on scroll
+- headlines whose letters fly in
+
+Also the same entrance on every block (B25, C72, C74).
+
+## Which tool
+
 Take the first line that does the job. A lower one costs the phone more.
 
 | Need | Tool | Added weight |
 |---|---|---|
 | arrival, hover, press | CSS with `linear()` spring | none |
 | tied to scroll position | CSS scroll and view timelines | none |
-| pinned scene with its own maths | `../how-to-build.md` H2 | none |
+| pinned scene with its own maths | `../build/scroll-scene.md` H2 | none |
 | layout or page change | view transitions | none |
 | reorder a short list | Web Animations API | none |
 | line draw, mask, shape | SVG and CSS | none |

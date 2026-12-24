@@ -41,7 +41,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play();
 The film is `muted playsinline` with a button to play it again. The cues
 are real text below it, all shown when motion is reduced.
 
-Film moved by the scroll: `../how-to-move.md` M12.
+Film moved by the scroll: `camera.md` M12.
 
 Seen: the box turned to the side and back; the first line appeared at
 half a second and the second at two.

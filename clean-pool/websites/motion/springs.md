@@ -1,7 +1,7 @@
 # CSS keyframes and springs
 
 When: arrivals, press and hover. The first tool to reach for.
-The shape of an arrival is `../how-to-move.md` M2.
+The shape of an arrival is `arrival.md` M2.
 
 A spring is one `linear()` list: points on a curve that passes 1 and
 comes back. Print one with `motion-demos/spring.mjs` (0.62 gives one soft
@@ -14,13 +14,14 @@ overshoot of 8 per cent; nearer 1 gives none).
 @keyframes rise{from{translate:0 48px;opacity:.2}
   to{translate:0 0;opacity:1}}
 .card{animation:rise .9s var(--spring) both;
-  animation-delay:calc(var(--i)*90ms)}
+}
 .card{transition:scale .7s var(--spring)}
 .card:active{scale:.96}
 @media (prefers-reduced-motion:reduce){
   .card{animation:none;transition:none}}
 ```
-`--i` is 0, 1, 2 on each card.
+`.card` is the ONE lead thing of the moment, not every block: cards
+rising one after another is a template (`choose.md`).
 
 - Use `translate` and `scale`, not `transform`, so an arrival and a press
   do not overwrite each other.
@@ -30,5 +31,5 @@ overshoot of 8 per cent; nearer 1 gives none).
 - A spring needs time: under 0.6 s the overshoot reads as a twitch.
 - Goes wrong: the same rise on every block of the page (B25, C72).
 
-Seen: three cards rise one after another, pass their place a little and
-settle; reduced motion shows them at rest from the first frame.
+Seen (the demo staggers three to show the curve): they pass their place
+a little and settle; reduced motion shows them at rest from the first frame.

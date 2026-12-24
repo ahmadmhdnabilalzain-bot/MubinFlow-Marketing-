@@ -1,5 +1,6 @@
 # SVG and masks: draw, change shape, uncover
 
+A connector line or a timeline drawn by us is out (B14).
 When: the client's own line work (a plan, a route, a mark given as
 vectors) or a picture that opens. Code never draws the subject (B14) and
 never remakes a logo (B21).
@@ -13,7 +14,7 @@ never remakes a logo (B21).
 ```
 
 Both run on load. To start them when reached, add the class by script
-as in `../how-to-move.md` M9, hiding only under that script's class, so
+as in `words.md` M9, hiding only under that script's class, so
 the line shows with script off.
 
 ## A picture uncovered
