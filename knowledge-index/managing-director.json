@@ -313,17 +313,17 @@
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"63c5443328",
+   "hash":"f43c7065d4",
    "tags":[
-   "client","sign","fails","hold","none","reads","says","chosen"
+   "client","sign","figure","none","says","chosen","client's","every"
   ],"sections":[
    [1,1,"Checklist: sign off an agency-recommendation"],
-   [10,2,"Every discipline took part"],
-   [24,2,"It is honest"],
-   [34,2,"It is sound as a business"],
-   [59,2,"It shows the client only the client's own"],
-   [65,2,"It can be chosen"],
-   [77,2,"Signing the win-plan"]
+   [11,2,"Every discipline took part"],
+   [25,2,"It is honest"],
+   [35,2,"It is sound as a business"],
+   [52,2,"It shows the client only the client's own"],
+   [58,2,"It can be chosen"],
+   [70,2,"Signing the win-plan"]
   ]},
   {"file":
    "strategy-approval-checks.md",
@@ -395,20 +395,20 @@
   ]},
   {"file":
    "msa-negotiation-case.md",
-   "hash":"d96561b4a7",
+   "hash":"fdba7a6877",
    "tags":[
-   "month","payment","days","clinics","step","clinic's","data","decline"
+   "month","payment","days","step","clinic's","clinics","data","decline"
   ],"sections":[
    [1,1,"Example: an enterprise paper answered (fictional)"],
    [16,2,"The clause table (step 1)"],
    [36,2,"The trades (steps 4 and 5)"],
-   [58,2,"Data schedule (step 6)"],
-   [66,2,"The reply (step 7), sent the same day"],
-   [77,2,"Memo end (step 9)"]
+   [54,2,"Data schedule (step 6)"],
+   [62,2,"The reply (step 7), sent the same day"],
+   [73,2,"Memo end (step 9)"]
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"3b4ccec2b8",
+   "hash":"10a21306d2",
    "tags":[
    "clients","brand","line","content","four","social","wins","below"
   ],"sections":[
@@ -416,8 +416,8 @@
    [11,2,"Inputs (twelve months, 14 clients served)"],
    [31,2,"Reading"],
    [42,2,"Position chosen"],
-   [50,2,"Catalogue"],
-   [63,2,"What the record says"]
+   [49,2,"Catalogue"],
+   [62,2,"What the record says"]
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
@@ -460,12 +460,12 @@
   ]},
   {"file":
    "tender-response-bahar.md",
-   "hash":"96c3b96e6c",
+   "hash":"ac0d8e3a52",
    "tags":[
-   "media","price","year","pass","tender","cost","float","margin"
+   "media","year","price","cost","month","pass","tender","float"
   ],"sections":[
    [1,1,"Example: a tender answered (fictional)"],
-   [19,2,"Numbers"],
+   [20,2,"Numbers"],
    [39,2,"Clarification letter (sent day 2, to procurement only)"],
    [51,2,"Decision"]
   ]}
@@ -696,10 +696,10 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"5f10a879c9",
+   "hash":"482a5034f8",
    "tags":[
-   "cover","agency","claim","agency's","client","fees","working",
-   "liability"
+   "cover","agency","claim","agency's","client","fees","liability",
+   "limits"
   ],"sections":[
    [1,1,"Liability limits, indemnities and insurance"],
    [12,2,"What a court may do with the clause"],
@@ -711,34 +711,34 @@
   ]},
   {"file":
    "margin-and-risk-budgets.md",
-   "hash":"1abc2435f1",
+   "hash":"900b2457d6",
    "tags":[
-   "work","hours","margin","cost","records","risk","loss","mitigations"
+   "cost","margin","records","risk","work","loss","budget","mitigations"
   ],"sections":[
    [1,1,"Margin from conflicting records, and risk money under a…"],
    [10,2,"1. Margin when the time records disagree"],
-   [43,2,"2. A risk portfolio under a hard budget"],
-   [70,2,"3. A target the budget cannot reach, and a lost source"],
-   [88,2,"Choosing"],
-   [105,2,"Traps"]
+   [40,2,"2. A risk portfolio under a hard budget"],
+   [68,2,"3. A target the budget cannot reach, and a lost source"],
+   [86,2,"Choosing"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "media-money-and-transparency.md",
-   "hash":"365e86953e",
+   "hash":"3aa47d6474",
    "tags":[
-   "agency","client","media","platform","account","client's","floating",
-   "credit"
+   "agency","client","media","account","platform","client's","floating",
+   "months"
   ],"sections":[
    [1,1,"Media money and transparency"],
    [9,2,"The rule"],
-   [17,2,"Why"],
-   [31,2,"How each platform lets you do it"],
-   [47,2,"Models, and when each is acceptable"],
-   [60,2,"Rebates, mark-ups and disclosure"],
-   [72,2,"Float calculator"],
-   [98,2,"Rebate disclosure form"],
-   [123,2,"Worked mini-example"],
-   [131,2,"Failure modes"]
+   [15,2,"Why"],
+   [29,2,"How each platform lets you do it"],
+   [45,2,"Models, and when each is acceptable"],
+   [58,2,"Rebates, mark-ups and disclosure"],
+   [68,2,"Float calculator"],
+   [93,2,"Rebate disclosure form"],
+   [118,2,"Worked mini-example"],
+   [126,2,"Failure modes"]
   ]},
   {"file":
    "negotiation.md",
@@ -812,20 +812,20 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"e497845826",
+   "hash":"a6988a648d",
    "tags":[
-   "price","fixed","package","models","offered","scope","worked",
-   "owner's"
+   "price","package","models","scope","worked","fixed","offered",
+   "monthly"
   ],"sections":[
    [1,1,"Pricing models"],
    [13,2,"The models and how each fails"],
    [32,2,"Package"],
-   [43,2,"Project"],
-   [50,2,"Performance-based and value-based: not offered"],
-   [56,2,"Price increases"],
-   [65,2,"Discounts"],
-   [76,2,"Worked mini-example"],
-   [84,2,"Choosing"]
+   [42,2,"Project"],
+   [49,2,"Performance-based and value-based: not offered"],
+   [55,2,"Price increases"],
+   [63,2,"Discounts"],
+   [74,2,"Worked mini-example"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "pricing-under-pressure.md",
@@ -857,25 +857,26 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"8c04ea7821",
+   "hash":"827704fb81",
    "tags":[
-   "work","terms","client","paid","agency","month","position","price"
+   "work","paid","client","terms","price","agency","position",
+   "fall-backs"
   ],"sections":[
    [1,1,"Proposal and scope-of-work anatomy"],
-   [12,2,"Purpose"],
-   [18,2,"The ten parts, in order"],
-   [45,2,"Rules that decide margin"],
-   [59,2,"Ownership and termination"],
-   [73,3,"Reading every exit clause"],
-   [109,2,"Payment terms"],
-   [116,2,"Contract term fall-backs"],
-   [142,3,"Fee at risk, worked"],
-   [151,3,"Key-person rule"],
-   [159,3,"Exclusivity rule"],
-   [168,3,"Liability cap rule"],
-   [176,2,"Worked mini-example"],
-   [184,2,"Failure modes"],
-   [198,2,"Choosing"]
+   [11,2,"Purpose"],
+   [17,2,"The ten parts, in order"],
+   [44,2,"Rules that decide margin"],
+   [57,2,"Ownership and termination"],
+   [71,3,"Reading every exit clause"],
+   [107,2,"Payment terms"],
+   [114,2,"Contract term fall-backs"],
+   [138,3,"Fee at risk, worked"],
+   [147,3,"Key-person rule"],
+   [151,3,"Exclusivity rule"],
+   [159,3,"Liability cap rule"],
+   [167,2,"Worked mini-example"],
+   [175,2,"Failure modes"],
+   [189,2,"Choosing"]
   ]},
   {"file":
    "quality-governance.md",
@@ -961,16 +962,16 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"8b6f030b84",
+   "hash":"182710e4fa",
    "tags":[
-   "price","package","rises","client","fixed","scope","value","changes"
+   "price","package","client","rises","fixed","scope","test","value"
   ],"sections":[
    [1,1,"Value-based pricing, willingness to pay and price rises"],
    [12,2,"The value test"],
-   [45,2,"Fees tied to results: not offered"],
-   [53,2,"Willingness to pay"],
-   [69,2,"Price rises"],
-   [99,2,"Choosing"]
+   [44,2,"Fees tied to results: not offered"],
+   [52,2,"Willingness to pay"],
+   [68,2,"Price rises"],
+   [98,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g12","files":[
@@ -1504,20 +1505,20 @@
   ]},
   {"file":
    "positioning-and-catalogue.md",
-   "hash":"291e20df01",
+   "hash":"b40681feb1",
    "tags":[
-   "client","service","catalogue","positioning","sector","done","margin",
+   "service","catalogue","client","sector","positioning","done","agency",
    "item"
   ],"sections":[
    [1,1,"Playbook: set agency positioning and the service catalo…"],
    [10,2,"Steps"],
-   [35,2,"Decision points"],
-   [47,2,"Quality gate"],
-   [54,2,"Output"],
-   [61,2,"Failure modes"],
-   [72,2,"Effort"],
-   [76,2,"Choosing"],
-   [90,2,"Traps"]
+   [36,2,"Decision points"],
+   [46,2,"Quality gate"],
+   [53,2,"Output"],
+   [60,2,"Failure modes"],
+   [71,2,"Effort"],
+   [75,2,"Choosing"],
+   [88,2,"Traps"]
   ]},
   {"file":
    "pricing-and-packaging.md",
@@ -1576,15 +1577,15 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"c17da15660",
+   "hash":"ddf9cdfe04",
    "tags":[
-   "written","agent","room","price","client's","award","decision",
-   "pitches"
+   "written","room","agent","price","client's","award","clients",
+   "decision"
   ],"sections":[
    [1,1,"Playbook: prepare the person who attends the room"],
    [15,2,"Who attends"],
    [30,2,"What the agent prepares (in this order)"],
-   [55,2,"After the room (agent drafts, person sends)"],
+   [55,2,"After the room (the client sends)"],
    [65,2,"Executive relationship plan (per key client)"],
    [77,2,"Partnerships, speaking and awards"],
    [90,2,"Failure modes"],

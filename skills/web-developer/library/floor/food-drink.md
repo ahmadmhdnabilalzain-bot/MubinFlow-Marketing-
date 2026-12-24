@@ -37,9 +37,9 @@ Merged from the four sections below.
 
 On the other points of the ten (LEDGER 4mi):
 
-- Menus: three or four header links, the order or shop one visible at all times;
-  the phone panel lists the same and checkout; a footer with places and contact;
-  a language choice only where the client chose two (5bf).
+- Menus: five to seven items with the order or shop one visible at all times;
+  the phone panel lists the same and checkout; a footer with places, contact
+  and a language choice (Delta, Thunderbuns).
 - Colour: dark on light at 10:1 or better for text; a flat accent tied to the
   brand (green on lime 12.3:1); never body text in a colour under 4.5:1.
 - Interaction: a visible focus outline (Casa Malka and Aardvark lack one, a
@@ -93,7 +93,7 @@ On the other points of the ten (LEDGER 4mi):
   2. A colour bar of every pack, each linking to its page.
   3. A founding year or origin line in the first heading.
   4. A quiz or finder that ends on a product.
-  5. Language switch in the nav only if two languages were chosen (5bf).
+  5. Language switch visible in the nav.
   6. Consent panel with equal accept and refuse buttons.
 - Never take: its film, archive photographs, pack designs, the
   family story, its red triangle mark, wording in either language.
@@ -140,8 +140,7 @@ On the other points of the ten (LEDGER 4mi):
      marketed is the client's matter and we claim nothing.
   2. Strength, size and tasting notes visible before add to cart.
   3. A recipe or serve idea with ingredients and steps.
-  4. Hero picture optimised (an aim, never a fail on size); no page
-     ceiling (5bb).
+  4. Hero picture under 400 KB per view; no page ceiling (5bb).
   5. Add to cart reachable in two taps from the home page.
 - Never take: its bottle pictures, name, the compressed display
   face with the monospace pairing, the queendom wording.
@@ -239,8 +238,7 @@ On the other points of the ten (LEDGER 4mi):
 - Phone: no sideways scroll; 5 of 9 first-screen controls under 44 px; the
   trial button is full width.
 - Floor for this page type:
-  1. A product screen in the first view from the client's real product
-     (5ce); no invented figures (4yo, 5bv).
+  1. A product mock in the first screen with real-looking numbers.
   2. One purple (accent) pill button, repeated, not many colours.
   3. A before and after pair for any claim of improvement.
   4. A visible FAQ answering price, setup and skill needed.

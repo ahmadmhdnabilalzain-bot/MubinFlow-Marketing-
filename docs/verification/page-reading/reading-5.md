@@ -2745,6 +2745,8 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 
 #### skills/generation-specialist/sources.md
 
+- Page: said entries S94 and S95; now removed; no page cites them after the
+  4K cinema text went (5ay).
 - Page line 24: said "supports: the three models, their functions, fields, caps
   and limits on 2026-12-18"; now "supports: functions, fields, caps and limits
   of the listed models on 2026-12-18 (the list now holds Flux 3.1 and Muse
@@ -3168,42 +3170,6 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
   platform ad libraries and public feeds. The visual bar is also set from the
   biggest in the field worldwide (4ax)."; 4ax.
 
-#### skills/taste/library/sector-bars/food-beverage-culinary.md
-
-- Page line 117: said "Where sound plays: made for the brand, with a visible
-  switch that fades it out"; now "Where sound plays: made for the brand, heard
-  only after a press on a control that names it, with a visible switch that
-  fades it out"; sound never starts by itself.
-- Page line 162: said "Made smaller: the number of chapters (4 to 6 screens),
-  the products (3), the length of any story. Never dropped to a plain page.";
-  now "Only the scope follows the order (chapters, products, length of story),
-  never the bar (4rb). Never dropped to a plain page."; 4rb.
-- Page line 204: said "stream as loop or simple particles"; now "stream as loop
-  or generated clip"; 5bc: code never forms a liquid.
-- Page line 215: said "the whole first load stays under about 10 MB."; now "aim
-  the first load under about 10 MB; size alone never fails."; 5bb.
-
-#### skills/taste/library/sector-bars/museums-culture-education.md
-
-- Page line 152: said "Made smaller: the number of chapters (3), the scale of
-  the scene (one scan, one corridor, one film), the catalogue."; now "Only the
-  scope follows the order (chapters, catalogue), never the bar (4rb)."; 4rb.
-- Page line 156: said "one phone scan drawn as points, five marker stops,"; now
-  "one phone scan shown as the real place, five marker stops,"; 5bd: particles
-  never form a picture.
-- Page: said "A continuous flight through seven worlds is beyond a small
-  budget: do three, and do them well."; now "Do as many worlds as each can be
-  done at full craft; never a weaker scene for a smaller client (4rb)."; 4rb.
-- Page line 205: said "Do as many worlds as each can be done at full craft";
-  now "Build only as many worlds as can each be done at full craft"; broken
-  sentence.
-
-#### skills/taste/library/websites/hubtown.md
-
-- Page line 346: said "A small client's site would do less: one scene that
-  loads in under 5 s or a still of it at once,"; now "For any client, large or
-  small: a still of the scene at once, the scene after it,"; 4rb, 5bb.
-
 #### skills/uae-market/calendar-fixed.md
 
 - Page line 78: said "so quote the 2027 dates as announced and re-check before
@@ -3419,36 +3385,6 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 - Page line 95: said "Each recipe below comes with a code starter in"; now "A
   recipe below that names a starter has it in"; the page: some have none.
 
-#### skills/web-developer/library/floor/fitness-wellness.md
-
-- Page line 19: said "1. Dark or warm-black ground with photography as the only
-  colour; one neutral or metal accent;"; now "1. The client's own colours (4lu,
-  4dw), else a dark ground; one accent;"; 4lu, 4dw.
-- Page line 25: said "18 to 25 pictures a page;"; now "as many pictures as the
-  page needs;"; 4za.
-- Page line 78: said "2. Black ground with photography as the only colour.";
-  now "2. Seen there: black ground, photography as the only colour; the
-  client's own colours come first (4lu)."; 4lu.
-- Page line 62: said "There is no hero film to stop; under"; now "Under"; the
-  page: it has a hero film.
-
-#### skills/web-developer/library/floor/food-drink.md
-
-- Page line 40: said "five to seven items with the order or shop one visible at
-  all times;"; now "three or four header links, the order or shop one visible
-  at all times;"; 4jg: three or four header links.
-- Page line 41: said "a footer with places, contact and a language choice
-  (Delta, Thunderbuns)."; now "a footer with places and contact; a language
-  choice only where the client chose two (5bf)."; 5bf.
-- Page line 96: said "5. Language switch visible in the nav."; now "5. Language
-  switch in the nav only if two languages were chosen (5bf)."; 5bf.
-- Page line 143: said "4. Hero picture under 400 KB per view; no page ceiling
-  (5bb)."; now "4. Hero picture optimised (an aim, never a fail on size); no
-  page ceiling (5bb)."; 4za, 5bb.
-- Page line 242: said "1. A product mock in the first screen with real-looking
-  numbers."; now "1. A product screen in the first view from the client's real
-  product (5ce); no invented figures (4yo, 5bv)."; 4yo, 5bv, 5ce.
-
 #### skills/web-developer/library/w3/idea-patterns-from-the-best.md
 
 - Page line 38: said "**Cost**: tier 1. **Trap**: voice without proof;"; now
@@ -3621,3 +3557,71 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 - skills/web-developer/playbooks/domains-dns-hosting.md
 - skills/web-developer/playbooks/host-and-domain-setup.md
 - skills/web-developer/templates/website-build.md
+
+### Found, not mended (studies: tool only, paid)
+
+#### skills/taste/library/sector-bars/food-beverage-culinary.md
+
+- Page line 117: said "Where sound plays: made for the brand, with a visible
+  switch that fades it out"; wanted "Where sound plays: made for the brand,
+  heard only after a press on a control that names it, with a visible switch
+  that fades it out"; sound never starts by itself.
+- Page line 162: said "Made smaller: the number of chapters (4 to 6 screens),
+  the products (3), the length of any story. Never dropped to a plain page.";
+  now "Only the scope follows the order (chapters, products, length of story),
+  never the bar (4rb). Never dropped to a plain page."; 4rb.
+- Page line 204: said "stream as loop or simple particles"; wanted "stream as
+  loop or generated clip"; 5bc: code never forms a liquid.
+- Page line 215: said "the whole first load stays under about 10 MB."; wanted
+  "aim the first load under about 10 MB; size alone never fails."; 5bb.
+
+#### skills/taste/library/sector-bars/museums-culture-education.md
+
+- Page line 152: said "Made smaller: the number of chapters (3), the scale of
+  the scene (one scan, one corridor, one film), the catalogue."; wanted "Only
+  the scope follows the order (chapters, catalogue), never the bar (4rb)."; 4rb.
+- Page line 156: said "one phone scan drawn as points, five marker stops,"; now
+  "one phone scan shown as the real place, five marker stops,"; 5bd: particles
+  never form a picture.
+- Page: said "A continuous flight through seven worlds is beyond a small
+  budget: do three, and do them well."; wanted "Do as many worlds as each can be
+  done at full craft; never a weaker scene for a smaller client (4rb)."; 4rb.
+- Page line 205: said "Do as many worlds as each can be done at full craft";
+  now "Build only as many worlds as can each be done at full craft"; broken
+  sentence.
+
+#### skills/taste/library/websites/hubtown.md
+
+- Page line 346: said "A small client's site would do less: one scene that
+  loads in under 5 s or a still of it at once,"; wanted "For any client, large
+  or small: a still of the scene at once, the scene after it,"; 4rb, 5bb.
+
+#### skills/web-developer/library/floor/fitness-wellness.md
+
+- Page line 19: said "1. Dark or warm-black ground with photography as the only
+  colour; one neutral or metal accent;"; wanted "1. The client's own colours
+  (4lu, 4dw), else a dark ground; one accent;"; 4lu, 4dw.
+- Page line 25: said "18 to 25 pictures a page;"; wanted "as many pictures as
+  the page needs;"; 4za.
+- Page line 78: said "2. Black ground with photography as the only colour.";
+  now "2. Seen there: black ground, photography as the only colour; the
+  client's own colours come first (4lu)."; 4lu.
+- Page line 62: said "There is no hero film to stop; under"; wanted "Under"; the
+  page: it has a hero film.
+
+#### skills/web-developer/library/floor/food-drink.md
+
+- Page line 40: said "five to seven items with the order or shop one visible at
+  all times;"; wanted "three or four header links, the order or shop one visible
+  at all times;"; 4jg: three or four header links.
+- Page line 41: said "a footer with places, contact and a language choice
+  (Delta, Thunderbuns)."; wanted "a footer with places and contact; a language
+  choice only where the client chose two (5bf)."; 5bf.
+- Page line 96: said "5. Language switch visible in the nav."; wanted "5.
+  Language switch in the nav only if two languages were chosen (5bf)."; 5bf.
+- Page line 143: said "4. Hero picture under 400 KB per view; no page ceiling
+  (5bb)."; wanted "4. Hero picture optimised (an aim, never a fail on size); no
+  page ceiling (5bb)."; 4za, 5bb.
+- Page line 242: said "1. A product mock in the first screen with real-looking
+  numbers."; wanted "1. A product screen in the first view from the client's
+  real product (5ce); no invented figures (4yo, 5bv)."; 4yo, 5bv, 5ce.

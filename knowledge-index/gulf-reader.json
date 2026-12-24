@@ -236,21 +236,21 @@
  {"dir":"frameworks","files":[
   {"file":
    "address-and-honorifics.md",
-   "hash":"62843cf16d",
+   "hash":"5c2c43ad94",
    "tags":[
-   "names","title","level","read","wrong","feminine","person","persona"
+   "names","title","level","read","wrong","feminine","never","person"
   ],"sections":[
    [1,1,"Address and honorifics: who is spoken to, and how"],
    [11,2,"What the reader notices"],
    [36,2,"The checks, in order"],
    [51,2,"Titles from the person's own materials"],
    [73,2,"Persona voicing"],
-   [93,2,"Spaces and groups"],
-   [104,2,"When the standard move is wrong"],
-   [114,2,"Worked mini-example"],
-   [132,2,"Read today, and what stays unread (2026-12-14)"],
-   [140,2,"Traps"],
-   [153,2,"Choosing"]
+   [94,2,"Spaces and groups"],
+   [105,2,"When the standard move is wrong"],
+   [115,2,"Worked mini-example"],
+   [133,2,"Read today, and what stays unread (2026-12-14)"],
+   [141,2,"Traps"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "attested-usage.md",
@@ -511,7 +511,7 @@
  {"dir":"library/g4","files":[
   {"file":
    "heritage-and-identity.md",
-   "hash":"679f4b5775",
+   "hash":"89af0b6b2e",
    "tags":[
    "line","read","heritage","names","list","emiratis","majlis","rules"
   ],"sections":[
@@ -587,22 +587,22 @@
   ]},
   {"file":
    "sector-word-lists-1.md",
-   "hash":"5f23f05b16",
+   "hash":"4c46bbbf90",
    "tags":[
-   "read","line","word","claim","cells","health","judgment","return"
+   "read","line","claim","word","cells","health","judgment","return"
   ],"sections":[
    [1,1,"Sector word lists 1: property, finance, health, food, g…"],
    [14,2,"Map"],
    [21,2,"How to use a list"],
    [29,2,"Property"],
-   [58,2,"Finance and money"],
-   [85,2,"Health and disability"],
-   [104,2,"Food, restaurants and Ramadan offers"],
-   [127,2,"Government and public service"],
-   [140,2,"Schools and education"],
-   [151,2,"Choosing the depth of a read for a sector line"],
-   [166,2,"Worked line"],
-   [174,2,"Failure modes"]
+   [62,2,"Finance and money"],
+   [89,2,"Health and disability"],
+   [108,2,"Food, restaurants and Ramadan offers"],
+   [131,2,"Government and public service"],
+   [144,2,"Schools and education"],
+   [155,2,"Choosing the depth of a read for a sector line"],
+   [170,2,"Worked line"],
+   [179,2,"Failure modes"]
   ]},
   {"file":
    "sector-word-lists-2.md",
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "values-and-imagery.md",
-   "hash":"2d914faa94",
+   "hash":"452ae1b30b",
    "tags":[
    "line","read","judgment","cues","dress","level","parents","compliance"
   ],"sections":[
@@ -635,12 +635,12 @@
    [34,2,"Family and hospitality"],
    [48,2,"Children, parents and schools"],
    [75,2,"Dress, modesty and imagery with text"],
-   [101,2,"Alcohol, pork and chance cues"],
-   [131,2,"Sport and car lines"],
-   [142,2,"Money and debt"],
-   [153,2,"Choosing the reading approach"],
-   [179,2,"Worked line"],
-   [189,2,"Failure modes"]
+   [102,2,"Alcohol, pork and chance cues"],
+   [132,2,"Sport and car lines"],
+   [143,2,"Money and debt"],
+   [154,2,"Choosing the reading approach"],
+   [180,2,"Worked line"],
+   [190,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/l10","files":[

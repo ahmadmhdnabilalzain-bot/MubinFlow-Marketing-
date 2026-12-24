@@ -70,3 +70,9 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/taste/library/sector-bars/museums-culture-education.md` line 205:
   said "Do as many worlds as each can be done at full craft"; now "Build only
   as many worlds as can each be done at full craft"; broken sentence.
+- `skills/taste/library/sector-bars/food-beverage-culinary.md`: found, not
+  mended: this study is mended only by floor-guidelines --mend, which makes a
+  paid call.
+- `skills/taste/library/sector-bars/museums-culture-education.md`: found, not
+  mended: this study is mended only by floor-guidelines --mend, which makes a
+  paid call.

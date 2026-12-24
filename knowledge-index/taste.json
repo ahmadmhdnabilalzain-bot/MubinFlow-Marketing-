@@ -59,18 +59,18 @@
   ]},
   {"file":
    "benchmark.md",
-   "hash":"4cdc6ac01f",
+   "hash":"6fc1eb19eb",
    "tags":[
    "category","benchmark","common","gulf","work","cent","done","lines"
   ],"sections":[
    [1,1,"The category-benchmark method"],
    [7,2,"Steps"],
-   [27,2,"Worked mini-example (Wadi Charge, fictional)"],
-   [34,2,"Rules"],
-   [45,2,"Failure modes"],
-   [52,2,"The minimum standard from 25 reference accounts"],
-   [72,2,"Why this step is ours"],
-   [78,2,"Choosing"]
+   [28,2,"Worked mini-example (Wadi Charge, fictional)"],
+   [35,2,"Rules"],
+   [46,2,"Failure modes"],
+   [53,2,"The minimum standard from 25 reference accounts"],
+   [73,2,"Why this step is ours"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "defaults.md",

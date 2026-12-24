@@ -216,3 +216,7 @@ Line numbers are those of the text as read.
   product mock in the first screen with real-looking numbers."; now "1. A
   product screen in the first view from the client's real product (5ce); no
   invented figures (4yo, 5bv)."; 4yo, 5bv, 5ce.
+- `skills/web-developer/library/floor/fitness-wellness.md`: found, not mended:
+  this study is mended only by floor-guidelines --mend, which makes a paid call.
+- `skills/web-developer/library/floor/food-drink.md`: found, not mended: this
+  study is mended only by floor-guidelines --mend, which makes a paid call.

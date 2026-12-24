@@ -149,12 +149,12 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 
 Kept at every budget: one visual idea, a designed arrival, named chapters,
 one signature change, something to do, the facts as text, a phone version.
-Only the scope follows the
-order (chapters, catalogue), never the bar (4rb). Never dropped to a plain page.
+Made smaller: the number of chapters (3), the scale of the scene (one scan,
+one corridor, one film), the catalogue. Never dropped to a plain page.
 [judgment]
 
-- A venue, garden or farm: one phone scan shown as the real
-  place, five marker stops, one recording each (Penderecki's idea).
+- A venue, garden or farm: one phone scan drawn as points, five marker
+  stops, one recording each (Penderecki's idea).
 - A gallery or maker: one corridor of six framed pieces with a mirror floor,
   or plain full-width plates with the same three-column detail view (Monet's
   idea).
@@ -202,6 +202,6 @@ Recipes are our reading of what the screen shows, not the studios' code.
   back to the exact same spot in 1.5 s (Monet). Our reading of the timing.
 - Light: a dark room with one warm lamp per work, or one dim ground with
   light only in the object. Our reading.
-- Build only as many worlds as can each be done at full craft; never a
-  weaker scene for a smaller client (4rb).
+- A continuous flight through seven worlds is beyond a small budget: do
+  three, and do them well.
 - Every move has a reduced-motion version.

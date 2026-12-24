@@ -2222,24 +2222,24 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"f0cd138cf8",
+   "hash":"c2c026f37d",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
    [1,1,"Playbook: manual actions, hacks, spam attacks and recov…"],
    [14,2,"What a senior does first"],
    [30,2,"Manual action: steps"],
-   [68,2,"Hacked site: steps"],
-   [95,2,"Negative SEO and spam attacks"],
-   [113,2,"Decision points"],
-   [124,2,"UAE notes"],
-   [134,2,"Quality gate"],
-   [141,2,"Settings read from Google, 2026-12-14"],
-   [163,2,"Advanced methods"],
-   [180,2,"Choosing"],
-   [194,2,"Failure modes"],
-   [203,2,"Worked example: Daleel Home Care (fictional)"],
-   [215,2,"Effort"]
+   [69,2,"Hacked site: steps"],
+   [96,2,"Negative SEO and spam attacks"],
+   [114,2,"Decision points"],
+   [125,2,"UAE notes"],
+   [135,2,"Quality gate"],
+   [142,2,"Settings read from Google, 2026-12-14"],
+   [164,2,"Advanced methods"],
+   [182,2,"Choosing"],
+   [196,2,"Failure modes"],
+   [205,2,"Worked example: Daleel Home Care (fictional)"],
+   [217,2,"Effort"]
   ]},
   {"file":
    "read-site-audit.md",
@@ -2283,29 +2283,30 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"637c8b3ea6",
+   "hash":"6683ae09f2",
    "tags":[
-   "indexed","pages","property","request","crawl","report","urls","reads"
+   "indexed","pages","property","request","crawl","report","urls",
+   "google"
   ],"sections":[
    [1,1,"Playbook: Google Search Console, report by report"],
    [5,2,"Trigger"],
-   [16,2,"Inputs"],
-   [21,2,"1. Property type and verification"],
-   [35,2,"2. Performance report (Search results)"],
-   [54,2,"3. URL Inspection"],
-   [69,2,"4. Request indexing and recrawl"],
-   [85,2,"5. Page indexing report"],
-   [100,2,"6. Sitemaps"],
-   [110,2,"7. Removals"],
-   [120,2,"8. Crawl Stats"],
-   [128,2,"9. Data, API and export"],
-   [142,2,"10. URL Inspection API: what it can and cannot do"],
-   [158,2,"11. Translated results (Search appearance filter)"],
-   [181,2,"Read again from Google, 2026-12-14"],
-   [200,2,"Advanced methods"],
-   [217,2,"Choosing"],
-   [229,2,"Quality gate"],
-   [234,2,"Hand-off"]
+   [17,2,"Inputs"],
+   [22,2,"1. Property type and verification"],
+   [36,2,"2. Performance report (Search results)"],
+   [55,2,"3. URL Inspection"],
+   [70,2,"4. Request indexing and recrawl"],
+   [86,2,"5. Page indexing report"],
+   [101,2,"6. Sitemaps"],
+   [111,2,"7. Removals"],
+   [121,2,"8. Crawl Stats"],
+   [129,2,"9. Data, API and export"],
+   [143,2,"10. URL Inspection API: what it can and cannot do"],
+   [159,2,"11. Translated results (Search appearance filter)"],
+   [182,2,"Read again from Google, 2026-12-14"],
+   [201,2,"Advanced methods"],
+   [218,2,"Choosing"],
+   [230,2,"Quality gate"],
+   [235,2,"Hand-off"]
   ]},
   {"file":
    "seo-audit-run.md",
@@ -2362,7 +2363,7 @@
   ]},
   {"file":
    "site-order-seo-brief.md",
-   "hash":"3d0aa68cf8",
+   "hash":"1d85f8f4ca",
    "tags":[
    "page","language","arabic","frameworks","plan","sitemap","launch",
    "order"

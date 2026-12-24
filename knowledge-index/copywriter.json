@@ -1209,10 +1209,10 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"d7b13a47a6",
+   "hash":"5798b699fb",
    "tags":[
-   "arabic","public","compliance","copy","dates","entity","lines",
-   "entity's"
+   "arabic","public","compliance","copy","dates","entity","entity's",
+   "lines"
   ],"sections":[
    [1,1,"Copy for government and public services"],
    [11,2,"What the client buys"],

@@ -323,3 +323,5 @@
   site would do less: one scene that loads in under 5 s or a still of it at
   once,"; now "For any client, large or small: a still of the scene at once,
   the scene after it,"; 4rb, 5bb.
+- `skills/taste/library/websites/hubtown.md`: found, not mended: this study is
+  mended only by floor-guidelines --mend, which makes a paid call.

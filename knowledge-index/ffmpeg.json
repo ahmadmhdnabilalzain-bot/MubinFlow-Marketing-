@@ -319,19 +319,19 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"6597aec629",
+   "hash":"56640d3772",
    "tags":[
-   "webp","avif","still","animated","looping","palette","dither","ffmpeg"
+   "webp","avif","still","animated","looping","dither","ffmpeg","mode"
   ],"sections":[
    [1,1,"GIF, WebP and AVIF"],
    [8,2,"When to use which"],
-   [25,2,"A good GIF: a palette"],
+   [25,2,"A good GIF: a palette (reference only, we send none)"],
    [51,2,"Animated WebP"],
    [63,2,"WebP and AVIF stills"],
    [78,2,"Animated AVIF"],
    [89,2,"Decision rules"],
    [98,2,"Advanced: sizes on one clip (2026-12-14)"],
-   [127,2,"Choosing"]
+   [125,2,"Choosing"]
   ]},
   {"file":
    "hardware-encoders-and-licence.md",

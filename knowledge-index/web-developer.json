@@ -1302,9 +1302,9 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"0b69e117e7",
+   "hash":"70ccdd3978",
    "tags":[
-   "page","idea","fails","line","every","list","never","evidence"
+   "page","idea","fails","line","never","every","list","evidence"
   ],"sections":[
    [1,1,"Design review checklist"],
    [15,2,"The idea (judge this first)"],
@@ -1354,9 +1354,9 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"1a250b7955",
+   "hash":"b3c7798904",
    "tags":[
-   "every","test","checks","build","first","line","never","pages"
+   "every","test","checks","first","build","line","review","arabic"
   ],"sections":[
    [1,1,"Pre-handoff checklist"],
    [6,2,"Inputs and scope"],
@@ -1820,7 +1820,7 @@
   ]},
   {"file":
    "cro-page-design.md",
-   "hash":"fd8ca4b01a",
+   "hash":"b1d301d700",
    "tags":[
    "page","fails","judgment","client","holds","action","forms","lines"
   ],"sections":[
@@ -1888,9 +1888,9 @@
   ]},
   {"file":
    "frontend-feasibility.md",
-   "hash":"ee4569e31e",
+   "hash":"9e38389235",
    "tags":[
-   "page","budget","scripts","reading","build","hard","never","plan"
+   "page","budget","scripts","reading","build","hard","live","never"
   ],"sections":[
    [1,1,"Front-end literacy: inspect a live build and judge feas…"],
    [10,2,"What a senior can do without help"],
@@ -1986,7 +1986,7 @@
   ]},
   {"file":
    "media-and-fonts.md",
-   "hash":"1ad69391a7",
+   "hash":"f47ce4bc04",
    "tags":[
    "fonts","arabic","files","text","video","size","weight","latin"
   ],"sections":[
@@ -1995,9 +1995,9 @@
    [60,2,"Video"],
    [94,2,"Fonts"],
    [114,2,"Arabic fonts"],
-   [138,2,"Bilingual type: size, loading, variable fonts, zoom"],
-   [175,2,"Choosing"],
-   [194,2,"Failure modes"]
+   [139,2,"Bilingual type: size, loading, variable fonts, zoom"],
+   [176,2,"Choosing"],
+   [195,2,"Failure modes"]
   ]},
   {"file":
    "motion-design.md",
@@ -2061,9 +2061,9 @@
   ]},
   {"file":
    "page-patterns-from-teardown.md",
-   "hash":"9beb1556c4",
+   "hash":"8002c38616",
    "tags":[
-   "page","done","tool","arabic","cards","links","sticky","button"
+   "page","done","tool","arabic","cards","links","button","sticky"
   ],"sections":[
    [1,1,"Page patterns from the teardowns: layout and type techn…"],
    [9,2,"The patterns, each with its open tool and test of done"],
@@ -2105,17 +2105,17 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"def1935ad2",
+   "hash":"8728c6c29b",
    "tags":[
-   "scene","sites","take","brand","never","page","first","premium"
+   "page","scene","take","brand","never","sites","first","premium"
   ],"sections":[
    [1,1,"Premium brand sites: pick the level yourself"],
    [10,2,"The rule"],
-   [34,2,"Motion tools"],
-   [41,2,"Performance is a gate, not an excuse"],
-   [58,2,"The craft bar: reference sites"],
-   [86,2,"Know when (judgement pairs)"],
-   [101,2,"Choosing"]
+   [33,2,"Motion tools"],
+   [40,2,"Performance is a gate, not an excuse"],
+   [57,2,"The craft bar: reference sites"],
+   [85,2,"Know when (judgement pairs)"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "prerender-and-passkeys.md",
@@ -2151,20 +2151,20 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"526e6a3093",
+   "hash":"76d9133826",
    "tags":[
-   "pages","done","tool","scene","text","canvas","tier","first"
+   "pages","done","tool","scene","text","canvas","first","tier"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
    [23,2,"The techniques, each with its open tool and test of done"],
-   [113,2,"The tier table"],
-   [121,2,"Choosing"],
-   [139,2,"Failure modes"]
+   [112,2,"The tier table"],
+   [120,2,"Choosing"],
+   [138,2,"Failure modes"]
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
-   "hash":"81385a0dca",
+   "hash":"9c477911b8",
    "tags":[
    "scene","arabic","judgment","never","test","webgl","first","poster"
   ],"sections":[
@@ -2260,24 +2260,24 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"ee03a355f4",
+   "hash":"d1f890cd19",
    "tags":[
-   "open","first","studies","decisions","decide","hero","patterns",
-   "sites"
+   "open","first","studies","decisions","sites","hero","patterns",
+   "screen"
   ],"sections":[
    [1,1,"The studied sites: which to open, and the ten patterns …"],
    [20,2,"How to read a study"],
    [32,2,"By kind of client"],
    [69,2,"UAE and Arabic"],
    [89,2,"The ten patterns, as decisions"],
-   [131,2,"Worked mini-example"],
-   [145,2,"Find a study by decision"],
-   [195,2,"Technique after judgement"],
-   [203,2,"Choosing"]
+   [132,2,"Worked mini-example"],
+   [147,2,"Find a study by decision"],
+   [197,2,"Technique after judgement"],
+   [205,2,"Choosing"]
   ]},
   {"file":
    "style-materials.md",
-   "hash":"240b56cac8",
+   "hash":"2ac0621669",
    "tags":[
    "materials","colour","motion","page","texture","type","image","client"
   ],"sections":[
@@ -2290,8 +2290,8 @@
    [118,2,"Motion"],
    [140,2,"Image"],
    [160,2,"The material sheet"],
-   [196,2,"When the standard move is wrong"],
-   [207,2,"Choosing"]
+   [197,2,"When the standard move is wrong"],
+   [208,2,"Choosing"]
   ]},
   {"file":
    "token-governance.md",
@@ -2329,16 +2329,16 @@
   ]},
   {"file":
    "video-led-pages.md",
-   "hash":"33a84619b2",
+   "hash":"0e0800613b",
    "tags":[
-   "video","loops","stills","renders","clips","done","frame","phone"
+   "video","loops","stills","clips","done","phone","tool","frame"
   ],"sections":[
    [1,1,"Video-led pages: loops, scrubbed clips and offline rend…"],
    [9,2,"Why start here"],
    [27,2,"The techniques, each with its open tool and test of done"],
    [92,2,"Arabic and the Arabic twin"],
-   [106,2,"Choosing"],
-   [121,2,"Failure modes"]
+   [104,2,"Choosing"],
+   [119,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/bar","files":[
@@ -2693,18 +2693,18 @@
   ]},
   {"file":
    "3d-studio-look.md",
-   "hash":"482b84ac1e",
+   "hash":"c19061f391",
    "tags":[
-   "floor","objects","shadows","blurred","judgment","scene","tone","code"
+   "shadows","objects","floor","scene","below","code","const","contact"
   ],"sections":[
    [1,1,"Studio look: HDRI, tone map, lights, floor, shadows"],
    [8,2,"Technique"],
    [14,2,"Who uses it"],
    [20,2,"Minimal code"],
    [48,2,"Settings that matter"],
-   [68,2,"Failure it prevents"],
-   [79,2,"Phone version"],
-   [84,2,"Sources"]
+   [64,2,"Failure it prevents"],
+   [70,2,"Phone version"],
+   [75,2,"Sources"]
   ]},
   {"file":
    "art-ordering.md",
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "cap-a11y.md",
-   "hash":"3488a5bf9d",
+   "hash":"0f3fb5f98e",
    "tags":[
    "reduced","motion","full","media","avif","link","none","rules"
   ],"sections":[
@@ -2741,10 +2741,10 @@
    [166,3,"5. Weight budget and carbon per view"],
    [192,2,"Tuned values"],
    [203,2,"Phone and reduced-motion versions"],
-   [211,2,"Audit result (reports/REPORT.md)"],
-   [222,2,"Pitfalls hit"],
-   [240,2,"Not covered"],
-   [246,2,"Sources"]
+   [212,2,"Audit result (reports/REPORT.md)"],
+   [223,2,"Pitfalls hit"],
+   [241,2,"Not covered"],
+   [247,2,"Sources"]
   ]},
   {"file":
    "cap-aiux.md",
@@ -3066,9 +3066,9 @@
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"50beb32dc0",
+   "hash":"779fd0ff26",
    "tags":[
-   "screen","real","scroll","fluid","pointer","phone","poster","glass"
+   "screen","real","scroll","pointer","pages","phone","poster","fluid"
   ],"sections":[
    [1,1,"Custom GLSL shaders over real pictures: reveal and glass"],
    [5,2,"Technique"],
@@ -3165,7 +3165,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"56eb32e5dc",
+   "hash":"2d55bf208b",
    "tags":[
    "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
@@ -3175,7 +3175,7 @@
    [34,2,"Type, state, motion"],
    [51,2,"Arabic"],
    [56,2,"3D"],
-   [92,2,"Capabilities with starters"]
+   [93,2,"Capabilities with starters"]
   ]},
   {"file":
    "layout-beats.md",
@@ -5488,17 +5488,17 @@
   ]},
   {"file":
    "idea-patterns-from-the-best.md",
-   "hash":"1a15d3e82f",
+   "hash":"2713c323cd",
    "tags":[
-   "tier","costs","fits","sites","patterns","seen","trap","clients"
+   "tier","costs","fits","sites","clients","patterns","seen","trap"
   ],"sections":[
    [1,1,"Nine idea patterns from the best sites, matched to UAE …"],
    [18,2,"The nine patterns"],
-   [63,2,"Cost tiers"],
-   [76,2,"Choosing"],
-   [89,2,"Arabic and right to left"],
-   [98,2,"Trap across all nine"],
-   [104,2,"Fits and does not fit"]
+   [65,2,"Cost tiers"],
+   [78,2,"Choosing"],
+   [93,2,"Arabic and right to left"],
+   [102,2,"Trap across all nine"],
+   [108,2,"Fits and does not fit"]
   ]},
   {"file":
    "index.md",
@@ -5723,18 +5723,18 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"c649a91ae5",
+   "hash":"85a8cb678c",
    "tags":[
    "checks","test","forms","page","site","links","path","change"
   ],"sections":[
    [1,1,"Playbook: run automated UX checks"],
    [18,2,"The five checks"],
-   [53,2,"Running it with a script"],
-   [77,2,"Report format"],
-   [90,2,"Decisions"],
-   [101,2,"Failure modes"],
-   [110,2,"Effort"],
-   [115,2,"Choosing"]
+   [54,2,"Running it with a script"],
+   [78,2,"Report format"],
+   [91,2,"Decisions"],
+   [102,2,"Failure modes"],
+   [111,2,"Effort"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "bilingual-rtl-pages.md",
@@ -5753,25 +5753,25 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"b47ab02cee",
+   "hash":"8eeeeb4bc4",
    "tags":[
-   "pages","site","default","brand","hero","build","client","client's"
+   "pages","site","client","build","default","hero","client's","brand"
   ],"sections":[
    [1,1,"Playbook: from a short brief to a finished site"],
-   [24,2,"1. Read the brief and ask once"],
-   [64,2,"2. Read the field"],
-   [100,2,"3. Name the default, then move off it"],
-   [113,2,"4. Write eight to twelve directions, one line each"],
-   [133,2,"5. Write the material sheet"],
-   [149,2,"6. Build the hero alone and review it cold"],
-   [157,2,"7. Write the spec, then build the rest"],
-   [186,2,"8. Render and look at every width"],
-   [192,2,"9. Filter"],
-   [202,2,"10. Show, release, hand over"],
-   [210,2,"Revision"],
-   [220,2,"Worked example: Wadi Falcon Tours (fictional)"],
-   [246,2,"Choosing"],
-   [259,2,"Failure modes"]
+   [25,2,"1. Read the brief and ask once"],
+   [62,2,"2. Read the field"],
+   [98,2,"3. Name the default, then move off it"],
+   [111,2,"4. Write eight to twelve directions, one line each"],
+   [129,2,"5. Write the material sheet"],
+   [145,2,"6. Build the hero alone and review it cold"],
+   [153,2,"7. Write the spec, then build the rest"],
+   [182,2,"8. Render and look at every width"],
+   [188,2,"9. Filter"],
+   [198,2,"10. Show, release, hand over"],
+   [206,2,"Revision"],
+   [215,2,"Worked example: Wadi Falcon Tours (fictional)"],
+   [243,2,"Choosing"],
+   [256,2,"Failure modes"]
   ]},
   {"file":
    "core-web-vitals.md",
@@ -6098,20 +6098,20 @@
   ]},
   {"file":
    "shopify-store-setup.md",
-   "hash":"e48060eab9",
+   "hash":"54e591cd3b",
    "tags":[
-   "theme","pages","markets","shopify","store","sections","checkout",
+   "theme","pages","store","markets","shopify","sections","checkout",
    "payments"
   ],"sections":[
    [1,1,"Playbook: set up and customise a Shopify store"],
    [13,2,"Facts that shape the work"],
    [36,2,"Limits to design inside"],
    [63,2,"Steps"],
-   [112,2,"Program access"],
-   [119,2,"Decision points"],
-   [129,2,"Failure modes"],
-   [137,2,"Effort"],
-   [143,2,"Choosing"]
+   [116,2,"Program access"],
+   [121,2,"Decision points"],
+   [131,2,"Failure modes"],
+   [139,2,"Effort"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "site-audit-fix-list.md",
@@ -6214,19 +6214,19 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"d8ac8d1d69",
+   "hash":"b27da3cd4a",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
    [1,1,"Playbook: UX and UI architecture"],
    [21,2,"Steps"],
    [76,2,"Page anatomy rules a senior applies"],
-   [90,2,"Decision points"],
-   [100,2,"Tools"],
-   [110,2,"Quality gate"],
-   [117,2,"Failure modes"],
-   [126,2,"Worked example: Daleel Home Care"],
-   [137,2,"Effort"]
+   [91,2,"Decision points"],
+   [101,2,"Tools"],
+   [111,2,"Quality gate"],
+   [118,2,"Failure modes"],
+   [127,2,"Worked example: Daleel Home Care"],
+   [138,2,"Effort"]
   ]},
   {"file":
    "vendor-control-slow-interaction.md",
@@ -6285,19 +6285,19 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"7c52afdd09",
+   "hash":"1a58107d6e",
    "tags":[
-   "plugins","site","staging","core","host","page","theme","updates"
+   "plugins","site","staging","host","core","page","client's","theme"
   ],"sections":[
    [1,1,"Playbook: build and maintain on WordPress"],
    [14,2,"Versions to know"],
    [26,2,"New build steps"],
-   [51,2,"Updates and maintenance"],
-   [79,2,"Program access"],
-   [87,2,"Decision points"],
-   [97,2,"Failure modes"],
-   [105,2,"Effort"],
-   [111,2,"Choosing"]
+   [55,2,"Updates and maintenance"],
+   [82,2,"Program access"],
+   [90,2,"Decision points"],
+   [100,2,"Failure modes"],
+   [108,2,"Effort"],
+   [114,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

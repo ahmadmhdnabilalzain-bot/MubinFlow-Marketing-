@@ -3544,7 +3544,7 @@
   },
   {
    "id": "evals/costing-analyst/questions.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ",
@@ -6796,9 +6796,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "indent and send; do not mirror a clock, a logo or a tick. ",
-    "File: ⏎ repeat unit is a square. Do not place Quran verses ",
-    "or divine names on a"
+    "arrow, list indent and send; do not mirror a clock, a logo ",
+    "or a tick. File: ⏎ repeat unit is a square. Do not place ",
+    "Quran verses or divine names on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58844,7 +58844,7 @@
   },
   {
    "id": "skills/copywriter/frameworks/sector-government.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website social-content seo-geo",
    "words": [
     "named group. The copy must be right first and warm second: ",
@@ -60383,6 +60383,36 @@
    ]
   },
   {
+   "id": "skills/costing-analyst/examples/price-study-gulf-clinic.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "in full in advance (4qs). Answer: a smaller package ",
+    "(Variant B), never a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/costing-analyst/examples/tamar-cost-model.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Ad spend: the client's own, never a line on a sheet ",
+    "(4gr)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/costing-analyst/examples/variance-split-no-coverage.md",
    "rules": 1,
    "kinds": "all",
@@ -60596,8 +60626,8 @@
    "kinds": "all",
    "words": [
     "never sets a price (4ml): the sheet works out the ",
-    "estimated cost of ⏎ kept results do not settle the model; ",
-    "it is never delivered (5at)."
+    "estimated cost of ⏎ in the same model at its smallest ",
+    "size, is counted where kept results do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60611,7 +60641,7 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "client's own card, and never on the agency's quotation or ",
+    "client's own card, and never on the agency's sheet or ",
     "invoice ⏎ agency, never marked up (owner, LEDGER 4ml)."
    ],
    "check": "review",
@@ -73248,12 +73278,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/ai-production-chain.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A generated piece is never one tool. It is a chain of ",
-    "steps, each with an ⏎ owns, which belong to another role, ",
-    "and what a person must still do. The"
+    "steps, each with an ⏎ named by shot id, with the accepted ",
+    "still, never a finished cut."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73887,7 +73917,7 @@
     "skills/generation-specialist/frameworks/sound-method-ara",
     "bic-voice.md"
    ],
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "our own test, never a promise. ⏎ language control), never ",
@@ -74102,12 +74132,12 @@
     "skills/generation-specialist/playbooks/batch-variants-an",
     "d-localisation.md"
    ],
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "re-make from the anchor only when crop and extend fail the ",
-    "accept rows. ⏎ persona), never colour or crop alone; a ",
-    "cosmetic copy tests nothing"
+    "anchor only when the crop fails the accept rows. ⏎ ",
+    "persona), never colour or crop alone; a cosmetic copy ",
+    "tests nothing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74125,8 +74155,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A picture or film where shape, camera or layout must hold, ",
-    "and the look ⏎ must keep its exact shape. Owner decision ",
-    "`LEDGER.md` 4jx: Blender owns the"
+    "and the look ⏎ must keep its exact shape. Blender owns the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74152,11 +74181,11 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/choose-the-model.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "words mean the renderer, never the model ⏎ for pictures a ",
-    "changed shot, never another model. Done when `risks`"
+    "Never ask for more than the delivery size; no film is 4K ",
+    "(5ay). ⏎ words mean the renderer, never the model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74338,7 +74367,7 @@
     "skills/generation-specialist/playbooks/match-generated-t",
     "o-live.md"
    ],
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "must sit in the live cut. The cut is the Film Editor's, ",
@@ -74481,7 +74510,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/queues-and-limits.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "and stills first, because they gate the rest through ",
@@ -74600,12 +74629,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/speech-to-camera.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "often at first attempt, because the model must make a ",
-    "face, a mouth, a ⏎ person who does not exist, never an ",
-    "extension of a real person's"
+    "an invented presenter (never posed as a customer), an ",
+    "explainer. This is the job ⏎ that fails most often at ",
+    "first attempt, because the model must make a face, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74673,12 +74702,12 @@
     "skills/generation-specialist/playbooks/write-the-generat",
     "ion-plan.md"
    ],
-   "rules": 17,
+   "rules": 18,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A `production-plan` is signed and holds at least one ",
     "generated part. For ⏎ production plan is served by at ",
-    "least one asset and no asset serves no"
+    "least one asset and no asset serves no shot"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77347,7 +77376,7 @@
   },
   {
    "id": "skills/gulf-reader/frameworks/address-and-honorifics.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "caption is normal and never a finding. [judgment] ⏎ is a ",
@@ -79855,11 +79884,12 @@
   },
   {
    "id": "skills/managing-director/examples/tender-response-bahar.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "revenue of AED 3.6m and over a third of it (AED 1.2m). ",
-    "Refuse."
+    "for events, which we do not sell (4rw, 4vi): they are left ",
+    "out. The ⏎ revenue of AED 3.6m and over a third of it (AED ",
+    "1.2m). Refuse."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80141,7 +80171,7 @@
     "skills/managing-director/frameworks/media-money-and-tran",
     "sparency.md"
    ],
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "ownership is in question. Do not use it for budget ",
@@ -80221,12 +80251,12 @@
   },
   {
    "id": "skills/managing-director/frameworks/pricing-models.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "package, in AED, never worked from cost (4ml). The model ",
-    "decides the shape ⏎ - Fixed term of three months at least, ",
-    "no auto-renewal; a renewal is a"
+    "decides the shape ⏎ project is finished, never closed by a ",
+    "date (4ea, 5ae, 4xm)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80275,12 +80305,11 @@
     "skills/managing-director/frameworks/proposal-and-sow-ana",
     "tomy.md"
    ],
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "change request. Template: ",
-    "[proposal](../templates/proposal.md). Do not ⏎ never a ",
-    "third. A new direction after the pick"
+    "the intake; never ask for figures we can read ourselves ",
+    "(4bq). ⏎ never a third. A new direction after the pick"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80376,12 +80405,12 @@
   },
   {
    "id": "skills/managing-director/frameworks/value-pricing-and-rises.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "here chooses and sells the package; it never raises the ",
-    "price. ⏎ A regulated sector never carries an outcome ",
-    "promise"
+    "price. ⏎ 1. Baseline only from what the client gave in the ",
+    "intake; never ask for"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80861,12 +80890,12 @@
     "skills/managing-director/playbooks/positioning-and-catal",
     "ogue.md"
    ],
-   "rules": 5,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "type accounts for at least four of the ten wins. ⏎ the 45% ",
-    "test, at least three paying clients, quality you would ",
-    "show a"
+    "type accounts for at least four of the ten wins. ⏎ method, ",
+    "never by sector (4zg); a position of \"full-service ",
+    "digital\" is no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106934,7 +106963,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/scene-craft-techniques.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "never cleared on a weak graphics card. Our builds do the ",
@@ -106950,7 +106979,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/scene-fallbacks-and-rtl.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "website",
    "words": [
     "site must work fully at first launch for every visitor: ",
@@ -107383,12 +107412,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-studio-look.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "[S39212]. Not buildable today: the build refuses a floor ",
-    "plane with no ⏎ radius, mirror target 256 to 512 px. It ",
-    "must read as a soft satin"
+    "plane with no ⏎ - Copy never sits over or under an object: ",
+    "fit the objects into the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107781,7 +107810,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -110261,12 +110290,11 @@
   },
   {
    "id": "skills/web-developer/library/w3/idea-patterns-from-the-best.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "website",
    "words": [
-    "The idea must read in Arabic first if Arabic is the main ",
-    "language: a verb, a ⏎ Never claim a compliance or ",
-    "certification in the idea line."
+    "no photographs or model, we generate or render the scene, ",
+    "never a real ⏎ never a flat site (5bb)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110532,12 +110560,11 @@
   },
   {
    "id": "skills/web-developer/playbooks/brief-to-build.md",
-   "rules": 14,
+   "rules": 12,
    "kinds": "website",
    "words": [
-    "message of at most ten questions through the account ",
-    "manager, each ⏎ The language is asked and never defaulted ",
-    "(5bf). [judgment] A second"
+    "Never invent what is missing. Proof, prices, names and ",
+    "photographs ⏎ unknown, never guessed."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111056,12 +111083,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/wordpress-build-maintain.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "**Inputs**: a staff role the client grants (never their ",
-    "password or host ⏎ or a small plugin in version control, ",
-    "never edited in the dashboard."
+    "or a small plugin in version control, never edited in the ",
+    "dashboard. ⏎ - Plugins and themes do not auto-update by ",
+    "default; enable per item"
    ],
    "check": "review",
    "reasonKey": "guidance",

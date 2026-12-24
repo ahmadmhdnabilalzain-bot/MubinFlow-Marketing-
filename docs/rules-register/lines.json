@@ -46062,9 +46062,9 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:86",
+   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:85",
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
-   "line": 86,
+   "line": 85,
    "words": [
     "- **Refuse to drop**: the price rule (the owner's fixed ",
     "price, no discount), the"
@@ -49978,10 +49978,10 @@
   {
    "id": [
     "skills/managing-director/checklists/signoff-recommendati",
-    "on.md:18"
+    "on.md:19"
    ],
    "file": "skills/managing-director/checklists/signoff-recommendation.md",
-   "line": 18,
+   "line": 19,
    "words": [
     "found and what could not be judged. The host refuses a ",
     "gap; you"
@@ -49997,10 +49997,10 @@
   {
    "id": [
     "skills/managing-director/checklists/signoff-recommendati",
-    "on.md:19"
+    "on.md:20"
    ],
    "file": "skills/managing-director/checklists/signoff-recommendation.md",
-   "line": 19,
+   "line": 20,
    "words": [
     "refuse one too."
    ],
@@ -50015,10 +50015,10 @@
   {
    "id": [
     "skills/managing-director/checklists/signoff-recommendati",
-    "on.md:54"
+    "on.md:47"
    ],
    "file": "skills/managing-director/checklists/signoff-recommendation.md",
-   "line": 54,
+   "line": 47,
    "words": [
     "- [ ] `notDoing` holds at least one thing the client may ",
     "have wanted,"
@@ -50034,10 +50034,10 @@
   {
    "id": [
     "skills/managing-director/checklists/signoff-recommendati",
-    "on.md:79"
+    "on.md:72"
    ],
    "file": "skills/managing-director/checklists/signoff-recommendation.md",
-   "line": 79,
+   "line": 72,
    "words": [
     "It is the agency's own paper and goes to no client. Sign ",
     "it only when"
@@ -60939,6 +60939,38 @@
    ]
   },
   {
+   "id": "skills/web-developer/checklists/design-review.md:62",
+   "file": "skills/web-developer/checklists/design-review.md",
+   "line": 62,
+   "words": [
+    "Arabic (N/A only if none was asked) and mobile. Pass line ",
+    "(4uc): a mean of 3.6,"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/checklists/design-review.md:70",
+   "file": "skills/web-developer/checklists/design-review.md",
+   "line": 70,
+   "words": [
+    "in a canvas, a copy of another site. Size alone never ",
+    "fails a page (5bb)."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/checklists/design-review.md:85",
    "file": "skills/web-developer/checklists/design-review.md",
    "line": 85,
@@ -61104,22 +61136,6 @@
    "words": [
     "5at, never delivered, is the exception); a second paid ",
     "attempt"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/web-developer/checklists/pre-handoff.md:140",
-   "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 140,
-   "words": [
-    "quality reviewer names at most five highest-impact ",
-    "defects; fix them,"
    ],
    "kinds": "website",
    "check": "review",

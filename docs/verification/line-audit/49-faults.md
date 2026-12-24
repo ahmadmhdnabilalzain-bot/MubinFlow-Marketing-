@@ -844,3 +844,5 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/generation-specialist/examples/najma-website-visuals.md` line 199:
   said "Draw the icon set from the brief"; now "Check the icon set against the
   brief"; 5bd: the picture model makes it.
+- `skills/generation-specialist/sources.md`: said entries S94 and S95; now
+  removed; no page cites them after the 4K cinema text went (5ay).

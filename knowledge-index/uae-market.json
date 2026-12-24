@@ -71,16 +71,16 @@
   ]},
   {"file":
    "calendar-fixed.md",
-   "hash":"70bb50c677",
+   "hash":"dee5d50cfa",
    "tags":[
-   "year","break","dates","dubai","list","planning","school","days"
+   "dates","year","break","dubai","list","planning","school","days"
   ],"sections":[
    [1,1,"Fixed calendar"],
    [9,2,"National days and holidays"],
    [34,2,"The school year"],
    [50,2,"Summer"],
    [59,2,"Events and retail seasons (Dubai 2027 calendar [S17])"],
-   [89,2,"Choosing"]
+   [90,2,"Choosing"]
   ]},
   {"file":
    "calendar-moving.md",

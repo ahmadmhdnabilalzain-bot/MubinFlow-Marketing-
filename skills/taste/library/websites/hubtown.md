@@ -343,8 +343,8 @@ the return visit the loader took about 6 s.
   chapters; decoded headlines; a road map as lines that glow, with zoom and
   drag; one looping track, off until asked. The client supplies project names,
   places, status, renderings, registration numbers and figures.
-- For any client, large or small: a still of the scene at once, the scene
-  after it, readable body text on a solid backing, free scrolling
+- A small client's site would do less: one scene that loads in under 5 s or a
+  still of it at once, readable body text on a solid backing, free scrolling
   instead of locked pushes, words on screen within a second of any tap, and a
   short project grid.
 - Never copy the cube, the canyon or the frame; make the symbol from the
