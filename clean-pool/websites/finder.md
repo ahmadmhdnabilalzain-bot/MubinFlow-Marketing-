@@ -55,6 +55,8 @@ A case is borrowed for how it works, never copied (B2).
 | Zoo, museum, family visit | artis-milky-way, umami-land | a journey |
 | School or nursery | rspca-animal-futures | none close: by teaching |
 |  | esa-eclipse-trio |  |
+| Sports club or courts | casa-momo, lightship | none close: booking |
+| Vet or animal care | m2-clinic, vibrant-wellness | none close: explain |
 | Law firm or consultancy | montfort, hubtown | none close: by scale and calm |
 
 ## By need
