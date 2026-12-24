@@ -8,15 +8,17 @@ import {
 } from './site-copy-page.mjs';
 import { listed } from './site-copy-points.mjs';
 import { ctaKey } from './site-cta.mjs';
+import { fieldsOf } from './site-page-text.mjs';
 
 /** The row of the document as the writer's own fields. */
 export function answerOf(row) {
   const labels = row.callsToAction.map((c) => c.label);
   const keys = (end) => Object.fromEntries(labels.map((l, i) =>
     [`${ctaKey(i)}${end ? 'Ar' : ''}`, l?.[end ? 'ar' : 'en']]));
-  const { titleEn, descriptionEn, titleAr, descriptionAr } = row.seo;
-  return { heading: row.heading, english: row.english, ...keys(false),
-    titleEn, descriptionEn, arabic: row.arabic, ...keys(true),
+  const { english, arabic, titleEn, descriptionEn, titleAr, descriptionAr }
+    = fieldsOf(row);
+  return { heading: row.heading, english, ...keys(false),
+    titleEn, descriptionEn, arabic, ...keys(true),
     titleAr, descriptionAr };
 }
 

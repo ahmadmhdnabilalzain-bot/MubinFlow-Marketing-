@@ -32,10 +32,10 @@ const keyOfPath = (p) => (p === '/' ? 'home' : p.slice(1));
 /** The body with a new gloss wherever its final Arabic, filed lines and
  * all, is no longer the Arabic of `before`. A legal page's is its own. */
 export async function reglossedBody(ctx, facts, before, body, version) {
-  const was = new Map(before.pages.map((p) => [p.path, p.arabic]));
+  const was = new Map(before.pages.map((p) => [p.path, p.text.ar?.body]));
   const stale = body.pages.filter((p) => !LEGAL.test(p.heading)
-    && p.arabic !== was.get(p.path))
-    .map((p) => ({ key: keyOfPath(p.path), arabic: p.arabic }));
+    && p.text.ar && p.text.ar.body !== was.get(p.path))
+    .map((p) => ({ key: keyOfPath(p.path), arabic: p.text.ar.body }));
   const said = await glossesOf(ctx, facts, stale, `gloss-v${version}`);
   return { ...body, pages: body.pages.map((p) => {
     const gloss = said.get(keyOfPath(p.path));
