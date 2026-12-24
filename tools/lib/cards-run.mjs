@@ -6,14 +6,16 @@
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
 import { adjustRanked, meaningRead } from './card-meaning.mjs';
-import { draftCards, seatsOf, writerSystem, writerTask,
+import { draftCards, seatsOf, STEP_CARDS, writerSystem, writerTask,
 } from './concept-cards.mjs';
 import { distinctCardFaults } from './gate-rules-card.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
+  STEP_SELECT,
 } from './concept-select.mjs';
 import { fillCard, slotTable } from './concept-slots.mjs';
-import { EXPECTED_OUT_TOKENS, estimateSeatUsd } from './seat-cost.mjs';
+import { EXPECTED_OUT_TOKENS, estimateSeatCalls } from './seat-cost.mjs';
+import { sentText } from './call-size.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 
 /** The price class of a model name (the table of seat-cost.mjs). */
@@ -34,23 +36,35 @@ export function preflight(order, models) {
   // paid round costs far more than this says.
   const sheet = conceptSheet(order);
   const t = slotTable(order);
-  const writers = seatsOf(models).map((s) => ({ call: `writer ${s.lens}`,
-    model: s.model, usd: estimateSeatUsd(aliasOf(s.model),
-      writerSystem(s), writerTask(sheet.text, s))
-      + (CARDS_OUT_TOKENS - EXPECTED_OUT_TOKENS) / 1e6
-      * OUT_USD_PER_M[aliasOf(s.model)] }));
+  // each call is sized as it will be sent: the door's rules and guides
+  // with the caller's words, the first call and a cached one apart
+  const sized = (call, model, role, step, system, task) => {
+    const sent = sentText({ role, service: 'website', step, order, system,
+      task });
+    const got = estimateSeatCalls(aliasOf(model), sent.system, sent.message);
+    return { call, model, tokens: got.tokens, usd: got.firstUsd,
+      cachedUsd: got.cachedUsd };
+  };
+  const writers = seatsOf(models).map((s) => {
+    const c = sized(`writer ${s.lens}`, s.model, s.role, STEP_CARDS,
+      writerSystem(s), writerTask(sheet.text, s));
+    const extra = (CARDS_OUT_TOKENS - EXPECTED_OUT_TOKENS) / 1e6
+      * OUT_USD_PER_M[aliasOf(s.model)];
+    return { ...c, usd: c.usd + extra, cachedUsd: c.cachedUsd + extra };
+  });
   const stub = Array.from({ length: 9 }, (_, i) => ({ id: `card-${i}`,
     idea: 'x'.repeat(100), firstScreen: 'x'.repeat(300),
     headline: 'x'.repeat(60), lead: 'x'.repeat(150),
     look: 'x'.repeat(200), motion: 'x'.repeat(100),
     sectorPattern: 'x'.repeat(100) }));
-  const fresh = estimateSeatUsd(aliasOf(models.sonnet), FRESH_SYSTEM,
-    freshTask(stub.map((c) => ({ id: c.id, headline: c.headline,
-      message: c.lead, heroTreatment: c.firstScreen, layout: [] }))));
-  const rank = estimateSeatUsd(aliasOf(models.cd), rankSystem, rankTask(
-    stub.slice(0, 8), t, sheet.text));
-  const calls = [...writers, { call: 'reader (text)', model: models.sonnet,
-    usd: fresh }, { call: 'blind ranking', model: models.cd, usd: rank }];
+  const fresh = sized('reader (text)', models.sonnet, 'creative-director',
+    STEP_SELECT, FRESH_SYSTEM, freshTask(stub.map((c) => ({ id: c.id,
+      headline: c.headline, message: c.lead,
+      heroTreatment: c.firstScreen, layout: [] }))));
+  const rank = sized('blind ranking', models.cd, 'creative-director',
+    STEP_SELECT,
+    rankSystem, rankTask(stub.slice(0, 8), t, sheet.text));
+  const calls = [...writers, fresh, rank];
   const one = calls.reduce((n, c) => n + c.usd, 0);
   return { sheetBytes: sheet.bytes, calls, oneRoundUsd: round(one),
     worstCaseUsd: round(round(one) * MAX_ROUNDS) };
