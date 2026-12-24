@@ -109,13 +109,15 @@ export function paidOnce(d, dir, id = 'film') {
           + 'change an input to buy it again'), { unprepared: true });
         changed = ['the realism judge refused the last one'];
       }
+      const said = changed.length && memo.reasonFor(args.shot);
       // written down before it is asked for
-      countDoor(dir, id, name, args, changed);
+      countDoor(dir, id, name, args, said ? [...changed, said] : changed);
       try {
         const got = await d[name](args);
         ask.done();
         keep(entry(key), got);
         past.add(slot, key, args);
+        if (name === 'shot') memo.boughtNow(args.shot);
         return got;
       } catch (e) {
         // a lost answer is looked up, not bought again
