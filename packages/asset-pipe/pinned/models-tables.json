@@ -1,0 +1,247 @@
+[
+ {
+  "id": "model:Ottoman_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/Ottoman_01/Ottoman_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/O",
+     "ttoman_01/Ottoman_01_1k.gltf"
+    ],
+    "sha": "cb515553924d7ca85b94807aba7d7d5110fafa0fedf7132573b105ac8b900584"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_arm_1k.jpg"
+    ],
+    "sha": "e894458d15a90e22e4290198929c8fb76e872526fe1f0bdf6d395a91d438bc7c"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/Ottoman_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/O",
+     "ttoman_01/Ottoman_01.bin"
+    ],
+    "sha": "ca62a1ee87a30c69142ff15f1bca216842448f57d5b3d64de1d627014b347117"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_diff_1k.jpg"
+    ],
+    "sha": "03f05a4a2e54ea1e6829a7d1b43dcfad5d2873078bd72534dc46e692c01f97a5"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_nor_gl_1k.jpg"
+    ],
+    "sha": "3220215de4173c81c4128619a0000ce5368a3d125409f5e7d64e1269e258d923"
+   }
+  ]
+ },
+ {
+  "id": "model:round_wooden_table_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/round_wooden_table_01/round_wooden_table_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/r",
+     "ound_wooden_table_01/round_wooden_table_01_1k.gltf"
+    ],
+    "sha": "dd09c1663b10d15a1fda12ba4f53743e8b8379b17254a78be22100d584738b48"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_nor_gl_1k.jpg"
+    ],
+    "sha": "5f80ed76e2eccaea8ab7c0cc9c85d29cc9b164aabfa2403304e1ec79dc47150c"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_arm_1k.jpg"
+    ],
+    "sha": "32b5056dc36e3081987c20cd03f15e73298266c1aff3e573b832e9dd0f8145b9"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_diff_1k.jpg"
+    ],
+    "sha": "d83659d8d584bbadf160760b825f990c6264901e33051643d19fcd389b0d19ae"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/round_wooden_table_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/r",
+     "ound_wooden_table_01/round_wooden_table_01.bin"
+    ],
+    "sha": "c2635368bc86239a73fafdd8bce20b4261155ce7241e95e809a753ed4693f157"
+   }
+  ]
+ },
+ {
+  "id": "model:modern_ceiling_lamp_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01.glt",
+     "f"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/m",
+     "odern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+    ],
+    "sha": "f88b5d0a81fa813457a77474e7e4e812f97ad5fac2109ba03ddb183274be3f8c"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_arm_1k.jpg"
+    ],
+    "sha": "f4c6a8e7c86b1deaaf0f74099539ff635063b63f594b0fadfc3ec8fac805df4e"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_diff_1k.jpg"
+    ],
+    "sha": "c08bfbf7576a86a4a09d386ae9f0a92965fc652bf82f3a8dba1c796b1aa9e535"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/m",
+     "odern_ceiling_lamp_01/modern_ceiling_lamp_01.bin"
+    ],
+    "sha": "ae5140a64e12e639554158901a5e92340bb37c706096ff255804e3220fb96367"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_nor_gl_1k.jp",
+     "g"
+    ],
+    "sha": "dd75bd21a901581325f5c363bd89b45430b8531cb27dead314cd087196a33c27"
+   }
+  ]
+ },
+ {
+  "id": "model:Lantern_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/Lantern_01/Lantern_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/L",
+     "antern_01/Lantern_01_1k.gltf"
+    ],
+    "sha": "d3f8d7a7afec96d55d3b7f20c3e329c909d19d37047902a826bc157f77c27819"
+   },
+   {
+    "to": [
+     "models/Lantern_01/textures/Lantern_01_brass_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
+     "ntern_01/Lantern_01_brass_arm_1k.jpg"
+    ],
+    "sha": "479e7105b170713373fdcca0c2f7dcce81913990f60cd4cfba1631f80f550191"
+   },
+   {
+    "to": [
+     "models/Lantern_01/Lantern_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/L",
+     "antern_01/Lantern_01.bin"
+    ],
+    "sha": "cb0c7eaaea361546201ba1c4324581ac7147c221851657b6e23d2f854beabe49"
+   },
+   {
+    "to": [
+     "models/Lantern_01/textures/Lantern_01_brass_nor_gl_1k.jp",
+     "g"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
+     "ntern_01/Lantern_01_brass_nor_gl_1k.jpg"
+    ],
+    "sha": "95f89554c659712c7591a2a3d61178c9c0c0ef2c26e133005f24e2366a10f9b8"
+   },
+   {
+    "to": [
+     "models/Lantern_01/textures/Lantern_01_brass_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
+     "ntern_01/Lantern_01_brass_diff_1k.jpg"
+    ],
+    "sha": "d19d4c9417719a89ad824ce3a142f38f5e58c47b8640edca5eacca66918b608e"
+   }
+  ]
+ }
+]

@@ -51,9 +51,9 @@ export type Compression = "draco" | "meshopt" | "none";
 export type TextureCodec = "webp" | "ktx2" | "none";
 
 export interface LicenceRecord {
-  source: "polyhaven" | "ambientcg" | "procedural";
+  source: "polyhaven" | "ambientcg" | "procedural" | "npm";
   id: string;
-  licence: "CC0-1.0" | "MIT";
+  licence: "CC0-1.0" | "MIT" | "OFL-1.1";
   url: string;
   file: string;
 }

@@ -1,0 +1,264 @@
+[
+ {
+  "id": "font:inter@5.3.2",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_inter"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/inter/-/",
+     "inter-5.3.2.tgz"
+    ],
+    "sha": "3f4591ec7f7cf1763ce7afb6dc8c4c351ae7c942f18ec344491acb231b27a409",
+    "take": [
+     "package/LICENSE",
+     "package/files/inter-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:manrope@5.3.2",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_manrope"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/manrope/",
+     "-/manrope-5.3.2.tgz"
+    ],
+    "sha": "ac5d3ea9c8582675d8602ff259dc367e8845b1ff5a6b9126bde764b78e9c3780",
+    "take": [
+     "package/LICENSE",
+     "package/files/manrope-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:fraunces@5.3.2",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_fraunces"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/fraunces",
+     "/-/fraunces-5.3.2.tgz"
+    ],
+    "sha": "45e482371436403de974752ad6e837acfcca9165c8ca4bf66d5026f4ca0c8c47",
+    "take": [
+     "package/LICENSE",
+     "package/files/fraunces-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:instrument-sans@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_instrument-sans"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/instrume",
+     "nt-sans/-/instrument-sans-5.3.1.tgz"
+    ],
+    "sha": "ae1acb6e240bb490971cf7ae188f08306d9cb148e176396e16d66c5d570ae67c",
+    "take": [
+     "package/LICENSE",
+     "package/files/instrument-sans-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:noto-sans-arabic@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_noto-sans-arabic"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/noto-san",
+     "s-arabic/-/noto-sans-arabic-5.3.1.tgz"
+    ],
+    "sha": "5ec622ff35bbfeada3ec2e8a82c328b1bcd81d6f4afbd53dae911e885fcd3769",
+    "take": [
+     "package/LICENSE",
+     "package/files/noto-sans-arabic-arabic-wght-normal.woff2",
+     "package/files/noto-sans-arabic-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:alexandria@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_alexandria"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/alexandr",
+     "ia/-/alexandria-5.3.1.tgz"
+    ],
+    "sha": "2f5a1a8a775ff20185b758482c3f5a14de676d14a8302c01ead3f8e5c3a16e06",
+    "take": [
+     "package/LICENSE",
+     "package/files/alexandria-arabic-wght-normal.woff2",
+     "package/files/alexandria-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:readex-pro@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_readex-pro"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/readex-p",
+     "ro/-/readex-pro-5.3.1.tgz"
+    ],
+    "sha": "8676bcfc8193365c10659994c4ea94db8dd1648b605d34d6444def5da20d92bc",
+    "take": [
+     "package/LICENSE",
+     "package/files/readex-pro-arabic-wght-normal.woff2",
+     "package/files/readex-pro-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:noto-naskh-arabic@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_noto-naskh-arabic"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/noto-nas",
+     "kh-arabic/-/noto-naskh-arabic-5.3.1.tgz"
+    ],
+    "sha": "28bcba1d8052550ae98ed54ba96953983156796b52ccb1834054449708969fe2",
+    "take": [
+     "package/LICENSE",
+     "package/files/noto-naskh-arabic-arabic-wght-normal.woff2",
+     "package/files/noto-naskh-arabic-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:noto-kufi-arabic@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_noto-kufi-arabic"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/noto-kuf",
+     "i-arabic/-/noto-kufi-arabic-5.3.1.tgz"
+    ],
+    "sha": "3d4fb5645ada34d6b6a5922bb4c42d83889d724c88dbdbc9a5b21cbcb97fb627",
+    "take": [
+     "package/LICENSE",
+     "package/files/noto-kufi-arabic-arabic-wght-normal.woff2",
+     "package/files/noto-kufi-arabic-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:ibm-plex-sans@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_ibm-plex-sans"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/ibm-plex-sans/-/i",
+     "bm-plex-sans-5.3.1.tgz"
+    ],
+    "sha": "2e46b9b4af010729f100115b62a7e88497e5f7c4ad157d49f9d7017a245b5275",
+    "take": [
+     "package/LICENSE",
+     "package/files/ibm-plex-sans-latin-400-normal.woff2",
+     "package/files/ibm-plex-sans-latin-600-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:ibm-plex-sans-arabic@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_ibm-plex-sans-arabic"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/ibm-plex-sans-ara",
+     "bic/-/ibm-plex-sans-arabic-5.3.1.tgz"
+    ],
+    "sha": "48cd1b4cf02bb6e163a590ba437a63ef86bf8eb3d27f4d114983d1b0931e312f",
+    "take": [
+     "package/LICENSE",
+     "package/files/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+     "package/files/ibm-plex-sans-arabic-arabic-600-normal.woff2",
+     "package/files/ibm-plex-sans-arabic-latin-400-normal.woff2",
+     "package/files/ibm-plex-sans-arabic-latin-600-normal.woff2"
+    ]
+   }
+  ]
+ }
+]
