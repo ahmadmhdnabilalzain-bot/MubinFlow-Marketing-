@@ -136,6 +136,9 @@ test('a rebuild files the next version of the build document', () => {
     buildDir: build, origin: 'https://example.test' });
   assert.match(run(['build', order, rec, '--doc', buildDoc()]),
     /FILED the build as .*website-build.*v3/);
+  // the order's record carries the number every later step names it by
+  assert.equal(JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).version, 3);
 });
 
 test('the approve command binds to what stands, as the job page does', () => {
