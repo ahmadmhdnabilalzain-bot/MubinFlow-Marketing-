@@ -1,0 +1,56 @@
+// The build maker itself (not only the helper) holds to the interaction
+// plan: a refused plan stops it before any call, the plan and the live
+// guides reach the builder, and a page failing the live check is not
+// kept. Stubbed model: nothing is spent.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildMaker } from './lib/website-build-maker.mjs';
+import { openGate } from './lib/pre-make.mjs';
+import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { scratch } from './lib/interaction-testkit.mjs';
+
+const concept = { id: 'card-x', centralIdea: 'one idea', palette: ['112233'],
+  layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm' };
+const read = () => ({ body: { landingConcepts: [concept] } });
+const WORDS = 'Frames are fitted by hand in Al Ain, so each pair sits well '
+  + 'on your face. Visit the workshop, try the shapes in daylight and '
+  + 'leave with glasses that are adjusted while you wait, at no extra '
+  + 'charge, by the person who made them for you.';
+const GOOD = '<!doctype html><html lang="en" dir="ltr"><head><title>Ghaf '
+  + 'eyewear made for your face in Al Ain</title></head><body><main>'
+  + `<h1>Frames made for your face</h1><p>${WORDS}</p></main></body></html>`;
+const planned = { ok: true, record: { calls: [] }, plan: {
+  picked: 'i1', ideas: [{ id: 'i1', does: 'press the frame', answers:
+    'the workshop opens', sources: [] }], plan: {}, tool: {}, parts: [],
+  blender: [], used: [], behaviours: [] } };
+const run = (t, extra) => {
+  const { ctx } = scratch(t);
+  const tasks = [];
+  const ask = stepAsk(async (r) => {
+    tasks.push(r.task); return { text: GOOD, costUsd: 0 };
+  });
+  const make = buildMaker({ live: true, ask, read, premake: openGate(),
+    jobsRoot: ctx.file.replace(/order\.json$/, ''), loop: config(false),
+    clip: async () => [], qa: async () => [], ...extra });
+  return { make: () => make(ctx), tasks };
+};
+
+test('planted: a refused plan stops the build before any call', async (t) => {
+  const refusal = { ok: false, code: 'refused', message: 'no plan' };
+  const { make, tasks } = run(t, { interaction: async () => refusal });
+  assert.deepEqual(await make(), refusal);
+  assert.equal(tasks.length, 0);
+});
+
+test('planted: the plan reaches the builder and a failed live check is '
+  + 'not kept', async (t) => {
+  let tried = 0;
+  const { make, tasks } = run(t, { interaction: async () => planned,
+    interact: async () => (tried += 1,
+      ['interaction: a press that does nothing']) });
+  const got = await make();
+  assert.match(tasks[0], /directed interaction plan/);
+  assert.ok(tried >= 1, `check not run: ${got.message}`);
+  assert.equal(got.ok, false);
+  assert.match(got.message, /a press that does nothing/);
+});
