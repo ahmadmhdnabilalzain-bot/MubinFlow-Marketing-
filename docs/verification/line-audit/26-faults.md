@@ -55,3 +55,21 @@
 - skills/film-editor/frameworks/cinema-master-route.md line 36: said our
   sound-designer measures with a Leq(m) meter; none is in the repository (the
   sound pack measures on the stage's meter).
+- skills/film-editor/library/h4/avid-and-frameio.md line 12: offered to set a
+  Frame.io review route; we hold no seat and a new paid tool needs the owner.
+- skills/film-editor/library/h4/avid-and-frameio.md line 74: same fault.
+- skills/film-editor/library/h4/documentary-edit.md line 33: asked for
+  pick-ups; we sell no shoot.
+- skills/film-editor/library/h4/multicam-method.md line 52: the key names read
+  as stray punctuation.
+- skills/film-editor/library/h4/premiere-and-ae-reference.md line 15: let the
+  managing-director agent buy a seat; a new paid tool needs the owner.
+- skills/film-editor/library/h4/resolve-edit-page.md line 14: same fault: a new
+  paid tool needs the owner, not the managing-director.
+- skills/film-editor/library/h4/resolve-edit-page.md line 140: offered CapCut
+  as the quicker editor; the agency does not rely on it.
+- skills/film-editor/library/h9/interchange-reference.md line 73: promised a
+  session export from the sound designer; we have no such tool, only stems.
+- skills/film-editor/library/h9/playbook-conform-by-otio.md line 49: worked
+  example delivered at 25 fps; our film runs at 24 or 30 to 60 (5ai).
+- skills/film-editor/library/h9/playbook-conform-by-otio.md line 52: same.
