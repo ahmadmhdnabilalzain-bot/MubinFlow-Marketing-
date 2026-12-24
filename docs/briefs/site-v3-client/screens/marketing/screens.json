@@ -2,15 +2,15 @@
   {
     "id": "marketing-dashboard",
     "file": "marketing-dashboard.png",
-    "title": "Client dashboard",
-    "shows": "Where the order is, what waits for the client, and the way on.",
+    "title": "Client home",
+    "shows": "The month's work as pictures, the website first, and what waits.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "marketing-dashboard-ar",
     "file": "marketing-dashboard-ar.png",
-    "title": "Client dashboard (Arabic)",
-    "shows": "The same dashboard in Arabic, right to left.",
+    "title": "Client home (Arabic)",
+    "shows": "The same home in Arabic, right to left.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -80,14 +80,14 @@
     "id": "marketing-dashboard-phone",
     "file": "marketing-dashboard-phone.png",
     "title": "Home (phone)",
-    "shows": "The order's two top cards, whole.",
+    "shows": "The website piece, the month's name and where the order is.",
     "label": "Example: demo with fictional data"
   },
   {
     "id": "marketing-dashboard-ar-phone",
     "file": "marketing-dashboard-ar-phone.png",
     "title": "Home, Arabic (phone)",
-    "shows": "The order's two top cards, whole.",
+    "shows": "The same phone home in Arabic, right to left.",
     "label": "Example: demo with fictional data"
   },
   {
