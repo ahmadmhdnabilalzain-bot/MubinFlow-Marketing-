@@ -10,9 +10,10 @@ UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 ## Decision rule
 
-The order's brief decides the languages: English alone when it says
-nothing. What follows advises the client before that is settled, and
-lays out a post when both are asked.
+The client chooses the languages for the whole order before work
+starts (5bf): no default, none added, none dropped. What follows
+advises the client before that choice, and lays out a post when two
+are chosen.
 
 1. Count the audience: ask the client for the split of followers or
    customers by language, or read it from platform audience insights
@@ -49,10 +50,10 @@ lays out a post when both are asked.
 
 ## Community rule
 
-Reply in the language of the commenter. A mixed comment gets the
-language of its main verb. Urdu, Hindi, Tagalog and others: reply in
-English and move the case to private with the client contact; other
-languages are sold only inside website orders.
+Reply in the language of the commenter when the order chose it (5bf).
+A mixed comment gets the language of its main verb. A language the
+order did not choose: reply in a chosen language and move the case to
+private with the client contact.
 
 ## Worked mini-example
 

@@ -40,7 +40,8 @@ testing](sequential-testing.md). Script:
 - The ratio check and its output are in the file, on raw counts.
 - Every number has its interval; point estimates stand alone nowhere.
 - The method named in the plan is the method used; no switch.
-- A large lift (over 20% relative on a mature page) has a Twyman note:
+- A large lift (over 20% relative on a mature page [judgment]) has a
+  Twyman note:
   tracking, ratio and novelty rechecked.
 - Guardrails read; segments labelled leads.
 - Wins are valued at the interval's low end.

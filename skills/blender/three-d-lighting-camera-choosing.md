@@ -20,7 +20,8 @@ Deepened 2026-12-14.
 - A window that must not clip: expose for the room and grade the
   window in the compositor; not an exposure that darkens the room.
 - A camera that must match a plate: copy lens, sensor and shift,
-  then check by projecting a known point (the section above);
+  then check by projecting a known point
+  (three-d-lighting-camera.md);
   not by eye.
 - Near alternative: an HDRI for a quick, soft studio look when the
   reflections need not be designed.

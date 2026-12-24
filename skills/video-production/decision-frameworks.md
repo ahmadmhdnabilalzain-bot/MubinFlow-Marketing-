@@ -111,7 +111,7 @@ Do not shoot a second hook for a generated piece; choose one.
 Length changes the job. Use the row for the length, then the
 questions.
 
-Word budgets at 130 to 160 English words a minute, after cutting ten
+Word budgets at 130 to 150 English words a minute, after cutting ten
 per cent ([preproduction.md](preproduction.md)); Arabic is slower,
 so use 110 to 130. [judgment]
 

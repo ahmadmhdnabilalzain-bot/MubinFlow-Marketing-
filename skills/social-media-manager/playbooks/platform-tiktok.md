@@ -77,7 +77,7 @@ prohibited paid categories (see below).
   two original sounds (voice, brand audio) per month so repeats do not
   trip the similarity check, and record the sound licence in the log.
 - Search-led captions. The caption states what the video is in the
-  viewer's words [S79]; Arabic and English each in own line.
+  viewer's words [S79]; each language of the order on its own line.
 - Comment replies as content. Reply to a question with a video only
   when three people asked it; log the question source.
 

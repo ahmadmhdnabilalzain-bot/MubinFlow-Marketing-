@@ -93,9 +93,9 @@ dated documents on screen carry more than any line of mood.
 ## Arabic and audience
 
 Buyers read English, Arabic, Russian, Hindi and Chinese; off-plan
-launches often run in several [S91]. We write English and Arabic;
-another language only inside a website order that asks for it. Write
-each as its own piece.
+launches often run in several [S91]. Write the languages the client
+chose for the order (5bf), each as its own piece; a language beyond
+English and Arabic is marked "not Arabic-checked" (4rk).
 
 - **Which leads:** English leads international off-plan; Arabic leads
   where the buyer is Gulf national or Arab resident and for villa and

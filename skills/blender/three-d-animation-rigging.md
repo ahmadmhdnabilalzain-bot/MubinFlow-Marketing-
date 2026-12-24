@@ -44,7 +44,7 @@ Results when run [S40]:
 import bpy, math
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.fps, sc.frame_start, sc.frame_end = 25, 1, 100
+sc.render.fps, sc.frame_start, sc.frame_end = 30, 1, 100
 prod = bpy.data.objects.new('prod', bpy.data.meshes.new('m'))
 sc.collection.objects.link(prod)
 # keyframes: a push-in with ease, and one full turn
@@ -121,7 +121,7 @@ for f in (1, 50, 100):
   drivers do not run unless autoexec is on, so prefer keyframes or a
   geometry-nodes input for work that must survive an untrusted run
   (python-headless.md).
-- **Frame maths**: frames = seconds x fps; at 25 fps one second is 25
+- **Frame maths**: frames = seconds x fps; at 30 fps one second is 30
   frames. A 3 to 6% camera push over 5 seconds adds life (three-d-
   marketing.md).
 

@@ -36,8 +36,8 @@ Illustration ([illustration](illustration.md)):
 - Chosen: line art with one gold accent for the card, a palm and a
   coffee pot, one stroke weight.
 - Not isometric 3D: it reads as technology, not as a gift.
-- Commission: the artist supplies layered vector and a licence with no
-  term limit; no AI use unless the owner agrees.
+- Made by an allowed picture model (code draws no picture, 5bd); a
+  client's own artist may supply layered vector and a licence instead.
 
 Mockup ([mockups](mockups.md)):
 - Chosen: a flat dieline view first (box opened flat, labelled for foil
@@ -53,13 +53,13 @@ Mockup ([mockups](mockups.md)):
 - Colour: artwork in the printer's CMYK profile for the lid; foil
   as a named spot colour layer.
 - Seams: the 3 by 3 tile shows no join at 25%.
-- Rights: pattern drawn in house; the artist's licence recorded.
+- Rights: pattern drawn in house; the source and licence recorded.
 - Culture: the owner reads the final card text, in Arabic and English.
 
 ## Open items
 
 - A physical sample before the full run, for foil, emboss and the box
-  stock (`../frameworks/packaging-and-finishing.md`).
+  stock (`../../frameworks/packaging-and-finishing.md`).
 
 ## Choosing
 

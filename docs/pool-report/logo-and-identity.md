@@ -24,16 +24,16 @@ Ingest journal: 225 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3592 sources, 19168 KB.
+3592 sources, 19177 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 235 KB |
-| craft | 919 | 6105 KB |
+| rules | 29 | 236 KB |
+| craft | 919 | 6108 KB |
 | taste | 141 | 393 KB |
-| studies | 2261 | 11032 KB |
-| review-bar | 208 | 1178 KB |
-| order-steps | 34 | 225 KB |
+| studies | 2261 | 11034 KB |
+| review-bar | 208 | 1180 KB |
+| order-steps | 34 | 226 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,10 +44,10 @@ Ingest journal: 225 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1795 sources (10707 KB) are common to every service and copied into this one;
-1467 (6903 KB) are shared with some services; 330 (1582 KB) are this service's
+1795 sources (10716 KB) are common to every service and copied into this one;
+1467 (6902 KB) are shared with some services; 330 (1583 KB) are this service's
 own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 333 KB | 85211 |
-| review | 246 KB | 62970 |
-| plan | 205 KB | 52564 |
-| study | 496 KB | 127038 |
-| all | 201 KB | 51438 |
+| make | 334 KB | 85500 |
+| review | 247 KB | 63250 |
+| plan | 206 KB | 52843 |
+| study | 498 KB | 127387 |
+| all | 202 KB | 51717 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 373366 | 93342 |
+| stable door prefix (cached) | 374911 | 93728 |
 | pack list after it | 462 | 116 |
 
-By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

@@ -272,10 +272,13 @@ colours and two weights, and no rule, border or icon row.
    coloured stock is not ink; graphics, patterns and full-bleed
    pictures are (20).
 3. Item 93: the client's own palette leads (4sf: client work keeps
-   its concept's palette). Black is free to use (5bb).
-4. Item 56: the default card is two faces, English on one and Arabic
-   on the other (we write EN and AR by default); only the bilingual
-   wordmark may appear on both.
+   its concept's palette). Pure black is allowed (5bb); the obsidian
+   and gold named are the owner's example, not a requirement.
+4. Item 56: the client is always asked the language, and the answer
+   rules (5bf). Two faces, one per language, only when both are
+   ordered; then only the bilingual wordmark may appear on both. Items
+   56-75 bind as a set only then; a one-language Arabic card still
+   keeps the Arabic setting items (57, 58, 64, 67).
 5. Sizes: English details 6.5-8.5 pt and name 9.5-12.5 pt as listed;
    Arabic details 7.5-9.5 pt and Arabic name at least the English
    name's optical size, with line height that never clips tashkeel
@@ -288,3 +291,4 @@ colours and two weights, and no rule, border or icon row.
 8. Item 71: no Hijri date unless the client is a government entity
    (and then as its rules say). UAE only (4fq).
 9. Where an older rule is stricter, the stricter rule wins (4se).
+10. Item 76: a client's own brand colours are kept.

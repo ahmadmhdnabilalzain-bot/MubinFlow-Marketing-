@@ -33,11 +33,12 @@ How you check, with your own tools only:
   the accent token is read only by action, link, active and focus rules.
 
 ### G2. No pure white
-- Do: never `#fff`, `white` or lightness 1 as an opaque fill, text or
-  WebGL clear colour. Light ground like `#F8F9FA` or `#F4F2ED` (L about
+- Do: never an opaque `#fff`, `white` or lightness 1 in CSS, SVG, inline
+  styles, canvas code or a WebGL clear or background colour. Pure black
+  is allowed as ground, fill or text colour (LEDGER 5bb); no band of
+  near-blacks is set. Light ground like `#F8F9FA` or `#F4F2ED` (L about
   0.95 to 0.98); text on dark L about 0.93 to 0.96 (colour tokens
-  (`skills/web-developer/frameworks/colour-tokens-oklch.md`) failure
-  modes). Black and near-black are free to use (5bb); contrast rules stay.
+  (`skills/web-developer/frameworks/colour-tokens-oklch.md`) failure modes).
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).

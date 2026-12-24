@@ -25,10 +25,11 @@ pictures only": a clear request; the plan is rebuilt as pictures and
 carousels, and the line says "this leaves out short films of you".
 
 ## Mina Grill: no footage
-Six small dark photos fail quality for a hero piece. We sell no shoots:
-ask for brighter photos of the food; where none come, smart tools make
-the menu pieces from the menu and the client's own dish photos, and the
-opening announcement uses the logo and graphics. The voice-over reel
+Six small dark photos fail quality for a hero piece. We sell no shoots,
+so ask for brighter photos of the food. Source per piece: menu pieces,
+made by smart tools from the menu and the client's own dish photos; the
+opening announcement, from the logo and graphics. No shoot is booked (a
+reshoot is never in the two revision rounds). The voice-over reel
 uses a generated voice in the languages chosen, never an Emirati-dialect
 voice in an advert.
 

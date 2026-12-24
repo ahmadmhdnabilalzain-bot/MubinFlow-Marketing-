@@ -21,7 +21,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"a9d3d98064",
+   "hash":"2aee8340d5",
    "tags":[
    "round","client","hours","never","terms","owner","leave","payment"
   ],"sections":[
@@ -190,7 +190,7 @@
   ]},
   {"file":
    "final-film-audit.md",
-   "hash":"a73e372e9a",
+   "hash":"823a41c8cc",
    "tags":[
    "evidence","check","pass","read","word","automated","faults","file"
   ],"sections":[
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "rough-cut-check.md",
-   "hash":"7674fad814",
+   "hash":"32dbc64eb3",
    "tags":[
    "evidence","every","frames","item","length","open","shots","words"
   ],"sections":[
@@ -316,7 +316,7 @@
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"8b3b45eb0d",
+   "hash":"0ce7cf9535",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -327,15 +327,15 @@
    [70,2,"Check report"],
    [92,2,"Maker's scores"],
    [108,2,"Rights and assets"],
-   [139,2,"Cost"],
-   [145,2,"Still to confirm"],
-   [152,2,"Changelog"],
-   [158,2,"Open items"],
-   [166,2,"Hand-off"]
+   [140,2,"Cost"],
+   [146,2,"Still to confirm"],
+   [153,2,"Changelog"],
+   [159,2,"Open items"],
+   [167,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"b2e56903dd",
+   "hash":"3b454ebc85",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -347,11 +347,11 @@
    [52,2,"Check report"],
    [71,2,"Maker's scores"],
    [87,2,"Rights and assets"],
-   [113,2,"Cost"],
-   [119,2,"Still to confirm"],
-   [126,2,"Changelog"],
-   [133,2,"Open items"],
-   [140,2,"Hand-off"]
+   [114,2,"Cost"],
+   [120,2,"Still to confirm"],
+   [127,2,"Changelog"],
+   [134,2,"Open items"],
+   [141,2,"Hand-off"]
   ]},
   {"file":
    "sidr-recitation-cut.md",
@@ -369,9 +369,10 @@
   ]},
   {"file":
    "wahat-batch-plan.md",
-   "hash":"267005a242",
+   "hash":"84ab5f919c",
    "tags":[
-   "files","frames","price","arabic","names","rows","word","hold"
+   "price","files","frames","names","rows","arabic","characters",
+   "minutes"
   ],"sections":[
    [1,1,"Worked example: a sale film made from a sheet"],
    [9,2,"1. Count"],
@@ -385,14 +386,14 @@
   ]},
   {"file":
    "zayna-split-brief.md",
-   "hash":"02c5c1b512",
+   "hash":"d089a362a5",
    "tags":[
-   "arabic","price","frames","lines","voice","english","words","briefs"
+   "arabic","price","frames","voice","english","lines","briefs","card"
   ],"sections":[
    [1,1,"Worked example: two briefs for one launch film"],
    [7,2,"1. The two briefs side by side"],
    [21,2,"2. Holds (24 fps)"],
-   [42,2,"3. The end card"],
+   [41,2,"3. The end card"],
    [49,2,"4. Missing and borrowed things"],
    [57,2,"5. What goes to whom"],
    [65,2,"Choosing: why two versions"]
@@ -649,21 +650,21 @@
   ]},
   {"file":
    "reading-time.md",
-   "hash":"6f1da7c356",
+   "hash":"a58ee477fe",
    "tags":[
    "line","words","hold","characters","second","arabic","reading",
    "caption"
   ],"sections":[
    [1,1,"Reading time and timing words with the voice"],
    [11,2,"The hold"],
-   [34,2,"Subtitle limits for longer lines"],
-   [58,2,"Timing against the voice"],
-   [76,2,"Words and picture"],
-   [91,2,"WCAG and captions"],
-   [99,2,"Failure modes"],
-   [108,2,"Settings read today (Netflix timed-text guides)"],
-   [119,2,"Traps"],
-   [128,2,"Choosing"]
+   [38,2,"Subtitle limits for longer lines"],
+   [62,2,"Timing against the voice"],
+   [80,2,"Words and picture"],
+   [95,2,"WCAG and captions"],
+   [103,2,"Failure modes"],
+   [112,2,"Settings read today (Netflix timed-text guides)"],
+   [123,2,"Traps"],
+   [132,2,"Choosing"]
   ]},
   {"file":
    "reframing.md",
@@ -683,20 +684,20 @@
   ]},
   {"file":
    "short-film-structure.md",
-   "hash":"455bd77957",
+   "hash":"e2c92fb01b",
    "tags":[
-   "film","turns","frames","frame","seconds","first","hook","shots"
+   "film","turns","frames","frame","seconds","first","hook","read"
   ],"sections":[
    [1,1,"Structure of a short vertical film"],
    [14,2,"The five parts and their frames"],
-   [36,2,"The first two seconds, rule by rule"],
-   [51,2,"Turns that hold a viewer"],
-   [70,2,"The end"],
-   [81,2,"When the standard move is wrong"],
-   [92,2,"What to check first when retention is bad"],
-   [102,2,"Worked mini-example"],
-   [115,2,"Traps"],
-   [122,2,"Choosing"]
+   [37,2,"The first two seconds, rule by rule"],
+   [52,2,"Turns that hold a viewer"],
+   [71,2,"The end"],
+   [82,2,"When the standard move is wrong"],
+   [93,2,"What to check first when retention is bad"],
+   [103,2,"Worked mini-example"],
+   [116,2,"Traps"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "shot-request.md",
@@ -911,9 +912,9 @@
   ]},
   {"file":
    "multicam-method.md",
-   "hash":"abe7668b4f",
+   "hash":"e5f5e81493",
    "tags":[
-   "cameras","sync","audio","multicam","angle","clip","angles","s7100"
+   "cameras","sync","multicam","angle","audio","clip","angles","s7100"
   ],"sections":[
    [1,1,"Framework: multicam and sync, per editing seat"],
    [5,2,"When to use"],
@@ -1089,7 +1090,7 @@
   ]},
   {"file":
    "scene-and-shot-detection.md",
-   "hash":"cf18cc3987",
+   "hash":"fe12ba2e5f",
    "tags":[
    "shots","dissolve","list","clip","ffmpeg","frame","adaptivedetector",
    "contentdetector"
@@ -1320,17 +1321,17 @@
   ]},
   {"file":
    "batch-from-a-template.md",
-   "hash":"5c9171e220",
+   "hash":"d3d6ccdf02",
    "tags":[
-   "files","price","hold","packshots","card","fitting","ratios","rows"
+   "files","price","hold","card","packshots","fitting","ratios","rows"
   ],"sections":[
    [1,1,"Playbook: batch versions from a template"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
-   [53,2,"Failure modes"],
-   [60,2,"Effort"],
-   [64,2,"Traps"],
-   [71,2,"Choosing"]
+   [54,2,"Failure modes"],
+   [61,2,"Effort"],
+   [65,2,"Traps"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "build-the-rough-cut.md",
@@ -1370,7 +1371,7 @@
   ]},
   {"file":
    "change-after-lock.md",
-   "hash":"bc0035e180",
+   "hash":"6eb176ecf5",
    "tags":[
    "change","shot","version","line","first","lock","cards","re-run"
   ],"sections":[
@@ -1540,7 +1541,7 @@
   ]},
   {"file":
    "deliver-the-film.md",
-   "hash":"ab907a8475",
+   "hash":"0f09b3d0d5",
    "tags":[
    "checks","file","film","change","destinations","director","pass",
    "deliver"
@@ -1683,9 +1684,9 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"c6ed41ebfb",
+   "hash":"463b43020e",
    "tags":[
-   "review","brief","change","holds","frame","frames","against","editor"
+   "review","brief","change","frames","holds","frame","against","editor"
   ],"sections":[
    [1,1,"Playbook: review another editor's cut and brief an edit…"],
    [5,2,"Trigger"],
@@ -1700,9 +1701,9 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"6c615d9716",
+   "hash":"df17a9dfb7",
    "tags":[
-   "generated","clips","faults","real","shot","limits","every","claims"
+   "generated","real","clips","faults","film","shot","limits","every"
   ],"sections":[
    [1,1,"Playbook: \"fully generated\" claims and limits from smal…"],
    [5,2,"Trigger"],
@@ -1729,7 +1730,7 @@
   ]},
   {"file":
    "same-day-event-edit.md",
-   "hash":"63f8aa74ae",
+   "hash":"0091cead56",
    "tags":[
    "film","person","arabic","file","event","music","release","captions"
   ],"sections":[
@@ -1746,16 +1747,16 @@
   ]},
   {"file":
    "split-a-two-language-brief.md",
-   "hash":"5cde36a43e",
+   "hash":"b222fa4133",
    "tags":[
    "price","hold","phrase","version","language","arabic","lines","frames"
   ],"sections":[
    [1,1,"Playbook: split a brief that comes in two languages and…"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
-   [60,2,"Failure modes"],
-   [67,2,"Effort"],
-   [71,2,"Choosing"]
+   [61,2,"Failure modes"],
+   [68,2,"Effort"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "take-in-from-generation.md",
@@ -1774,7 +1775,7 @@
   ]},
   {"file":
    "take-in-the-assets.md",
-   "hash":"3ea701718b",
+   "hash":"a84066a44e",
    "tags":[
    "assets","shot","plan","rate","window","frame","seconds","accepted"
   ],"sections":[
@@ -1782,12 +1783,12 @@
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [18,2,"Steps"],
-   [48,2,"Decision points"],
-   [62,2,"Quality gate"],
-   [68,2,"Output"],
-   [73,2,"Failure modes"],
-   [80,2,"Effort"],
-   [84,2,"Choosing"]
+   [49,2,"Decision points"],
+   [64,2,"Quality gate"],
+   [70,2,"Output"],
+   [75,2,"Failure modes"],
+   [82,2,"Effort"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "take-in-the-passes.md",
@@ -1808,21 +1809,21 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"b9e4babfca",
+   "hash":"09665b1a77",
    "tags":[
-   "versions","name","cover","loop","shorts","done","film","frame"
+   "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [79,2,"Worked example: safe name rule"],
-   [102,2,"Decision points"],
-   [112,2,"Quality gate"],
-   [117,2,"Output"],
-   [122,2,"Failure modes"],
-   [129,2,"Effort"],
-   [133,2,"Choosing"]
+   [80,2,"Worked example: safe name rule"],
+   [104,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [119,2,"Output"],
+   [124,2,"Failure modes"],
+   [131,2,"Effort"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "words-and-captions.md",
@@ -1845,7 +1846,7 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"f9a1a5e535",
+   "hash":"686dd41e86",
    "tags":[
    "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[
@@ -1854,10 +1855,10 @@
    [12,2,"Inputs"],
    [19,2,"Steps"],
    [60,2,"Decision points"],
-   [67,2,"Output"],
-   [72,2,"Failure modes"],
-   [80,2,"Effort"],
-   [84,2,"Choosing"]
+   [68,2,"Output"],
+   [73,2,"Failure modes"],
+   [81,2,"Effort"],
+   [85,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

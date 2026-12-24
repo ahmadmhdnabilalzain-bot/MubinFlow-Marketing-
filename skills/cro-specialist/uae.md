@@ -24,10 +24,10 @@ specific to conversion craft.
 
 ## Language and right-to-left
 
-- Treat Arabic as its own page, built for reading from right to left,
-  not a machine-translated copy. Set `dir="rtl"` and `lang="ar"` on
-  the document, use CSS logical properties (start and end) instead of
-  left and right [S51], and isolate numbers, Latin brand names and
+- Where the client chooses Arabic, treat it as its own page, built for reading
+  from right to left, not a machine-translated copy. Set `dir="rtl"` and
+  `lang="ar"` on the document, use CSS logical properties (start and end)
+  instead of left and right [S51], and isolate numbers, Latin brand names and
   mixed phrases with bidirectional markup [S52].
 - Reading patterns mirror: NN/g notes the F-shaped scan is mirrored in
   right-to-left languages [S12], and an older NN/g review of
@@ -63,8 +63,8 @@ specific to conversion craft.
 
 ## WhatsApp, phone and numbers
 
-- WhatsApp is the main call to action in most UAE service businesses;
-  build links as `https://wa.me/9715XXXXXXXX` with no plus, zeros or
+- WhatsApp is the main call to action in most UAE service businesses
+  [judgment]; build links as `https://wa.me/9715XXXXXXXX` with no plus, zeros or
   dashes, and prefilled URL-encoded text [S45]. See
   [calls to action](frameworks/calls-to-action.md).
 - Phone numbers in forms: country code +971; local mobile numbers are
@@ -112,7 +112,8 @@ specific to conversion craft.
   businesses [S41]; the Federal Tax Authority's consumer page did not
   state it when opened.
 - Business-to-business services (Tharwa) may show prices exclusive of
-  VAT where the audience is VAT-registered; label it plainly.
+  VAT where the audience is VAT-registered; label it plainly. (Tharwa is
+  a client in the pack's examples.)
 - Discounts and Arabic content: a law-firm analysis of the 2023
   consumer protection regulations reports that advertising a discount
   needs the competent authority's consent and that e-commerce
@@ -142,14 +143,15 @@ specific to conversion craft.
   cards, wallets, COD, pay-later options where the client has them.
   Do not name pay-later providers without checking the client's
   actual contracts.
-- COD risk: failed deliveries and returns. Confirm COD orders by
-  WhatsApp before dispatch where the client agrees.
+- COD risk: failed deliveries and returns. Where the client agrees, the
+  client's own staff or system confirms COD orders by WhatsApp
+  before dispatch; the agency sends nothing.
 
 ## Calendar
 
 - Ramadan shifts browsing and buying to the evening and changes
-  conversion by hour; Eid and December gifting peaks change offers and
-  traffic mix. Dates come from the
+  conversion by hour [judgment]; Eid and December gifting peaks change offers
+  and traffic mix. Dates come from the
   [UAE market pack](../uae-market/SKILL.md) (moving calendar): for 2027
   Ramadan begins about Mon 8 Feb, an estimate until announced. Never
   compare a Ramadan week with an ordinary week without saying so;

@@ -119,14 +119,14 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   to present a chosen plan, a shoot line, a line waiting for a price, or
   a reshoot request.
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
-  free rounds (one on a social piece, two on a website or logo), and "Two
+  rounds of changes (one on a social piece, two on a website or logo), and "Two
   ideas, one day".
 - [Scope and change control](playbooks/scope-change.md): read for extra asks;
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
-  for the five services, an inquiry, the terms, the payment and the free
-  revision rounds.
+  for the five services, an inquiry, the terms, the payment and what each
+  order gets.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.

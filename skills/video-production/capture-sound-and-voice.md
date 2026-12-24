@@ -124,7 +124,7 @@ The agent writes the direction; a person in the room gives it. [judgment]
   with the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`); record a short test of the
   hard words first. For Arabic,
-  choose Modern Standard or Khaleeji from the audience (see
+  use formal Modern Standard Arabic unless the client asks for a dialect (see
   [music-and-sound.md](music-and-sound.md)).
 - **Emphasis**: mark one stressed word per sentence in the script (bold
   or underline); the viewer hears the claim and the number, not the

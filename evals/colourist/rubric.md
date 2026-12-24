@@ -115,8 +115,8 @@ pack scores no `0` and a mean of at least 2.5.
 - 2: protects the flag and the product.
 - 3: senior tells: the flag colours stay true (window it or keep the
   look off it); seasonal change moves the accent only, base look
-  versioned; keeps skin on the line; checks at noon-glare brightness
-  and at night on a phone; BT.709 tags; says gold and the product
+  versioned; keeps skin on the line; checks with the phone-class model at
+  noon glare and at night; BT.709 tags; says gold and the product
   hue stay true.
 
 

@@ -55,7 +55,7 @@ carries its own tests, as the packages do.
 - Why: the continuity sheet holds identity but nothing stops a shot being
   generated from an unproven character. Add `status: draft | locked` per
   asset version, a stress-test record (angles, shot sizes, scene light,
-  two-shots; ten of ten static passes for a character, a person's pass for
+  two-shots; ten of ten static passes for a character, a judge's pass for
   a place or prop), and refuse any film request while an asset in its
   frame is draft. A state change (wet, injured, new dress) is a new asset
   row, never an edit.
@@ -155,8 +155,8 @@ carries its own tests, as the packages do.
   texturing, rigging, animation ids from a lookup (never guessed),
   remesh, retexture; useful for property and product spins. Size: M.
 - B12. Picture output formats (GIF, SVG, transparent PNG) as row fields:
-  held back because our host does not serve GPT Image 2.6 through the
-  interface today. Size: S when it does.
+  not to build for GPT Image, which is not an allowed picture model;
+  only for the three allowed ones. Size: S.
 - B13. Hook and attention comparison: the vendor's Virality Predictor is
   video in, text report out. We found no REST page for it in these
   repositories (command line and connector only). Probe the API pages

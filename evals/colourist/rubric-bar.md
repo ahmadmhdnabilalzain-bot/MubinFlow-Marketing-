@@ -114,13 +114,14 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B11
 - 0: raises skin luma by eye.
 - 1: says the iPad is wrong.
-- 2: asks for a phone check.
+- 2: runs the phone-class model.
 - 3: senior tells: says the agent cannot see a screen; reads scopes
   first; writes the measured-check targets (D65, BT.1886 [S24],
   a dim neutral room, BT.2035's reference environment named and its
-  figures unverified [S25]); a phone check at two brightnesses and two
-  devices with a fixed report form; logs the answer; if it disagrees
-  with scopes, rechecks tags before touching skin; never grades to
+  figures unverified [S25]); the phone-class model at two brightnesses,
+  no person looking; logs the reading; the doctor's view is a taste
+  note until a measure agrees; if it disagrees with scopes, rechecks tags
+  before touching skin; never grades to
   one opinion; a medical claim goes to Dr Reem.
 
 ## Scenario B12

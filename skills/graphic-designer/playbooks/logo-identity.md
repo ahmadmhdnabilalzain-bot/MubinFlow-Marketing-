@@ -79,10 +79,11 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-No image model touches a logo, not even as sketch input (4r, 4k,
-4qg); the rule is in `skills/logo-designer/SKILL.md`.
-The package has no step that traces a bitmap: a logo supplied as a
-bitmap is redrawn as shapes on a grid.
+A new symbol is designed by one of our picture models from a written
+idea, one colour first and without letters, then made a clean vector
+master and checked against the picture; the letters are code. No image
+model draws letters, Arabic or a client's existing logo. A client's logo
+supplied as a bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
@@ -109,7 +110,7 @@ reasons, and the fix is made in the decision, not in the files.
 - Gradient logos: provide a flat version at the same time.
 - Wordmark vs symbol: if the name is longer than about 14 characters,
   provide a compact symbol for small spaces.
-- Generated marks: none (4r, 4k, 4qg).
+- Generated marks: the symbol only, never letters or a raw trace.
 
 ## Quality gate
 

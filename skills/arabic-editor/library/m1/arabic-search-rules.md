@@ -71,7 +71,8 @@ Names carry most variants: `محمد`, `أحمد`, `عبد الله`/`عبدال
 1. Key with `--compact`, no `--article`.
 2. Keep a second key with `--article` for the family name alone.
 3. Never merge two persons on the key alone; the key lists
-   candidates, a human decides; see
+   candidates, and a second field (phone, email, account id) or the
+   client decides; see
    [names](../../frameworks/transliteration-of-names.md).
 
 Latin forms of the same name (`Mohammed`, `Muhammad`) are a second
@@ -104,7 +105,7 @@ plain query.
 - Site search for a store: fold at index time and at query time with
   the same key. Why not fold only the query: the indexed forms still
   differ.
-- Matching customer records: key plus a human check. Why not exact
+- Matching customer records: key plus a second field. Why not exact
   string: it misses spaced names.
 - A hashtag: the form the audience writes, tested. Why not the folded
   key: hashtags are display.

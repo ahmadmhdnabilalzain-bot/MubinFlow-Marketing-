@@ -1,8 +1,8 @@
 # Playbook: logo sting and 3D type
 
 Verified: 2026-12-14 (read in full; the worked example is a calculation,
-not a render; arithmetic re-done: 96 frames x 1.5 s x 2 lock-ups =
-288 s, 0.08 h, USD 0.087 at 1.09, 0.105 with 20 per cent, AED 0.39,
+not a render; arithmetic re-done: 120 frames x 1.5 s x 2 lock-ups =
+360 s, 0.1 h, USD 0.109 at 1.09, 0.131 with 20 per cent, AED 0.48,
 so AED 1 is a ceiling; alpha encodes were run in `b4-logo-and-type-3d.md`
 [S19011]).
 
@@ -59,8 +59,8 @@ with English and Arabic lock-ups, as alpha clips.
 - Symbol of three pieces assembles in 1.2 s; the wordmark wipes in over
   0.6 s; hold 1.5 s on the master. The Arabic wordmark is shaped
   outside Blender and imported as curves, and animated as one word.
-- Render: EEVEE, 96 frames each, 1.5 s a frame, two lock-ups: 288 s,
-  0.08 h, USD 0.09; with 20% about USD 0.11, AED 0.4, so AED 1
+- Render: EEVEE, 30 fps, 120 frames each, 1.5 s a frame, two lock-ups:
+  360 s, 0.1 h, USD 0.11; with 20% about USD 0.13, AED 0.5, so AED 1
   [S23][judgment].
 - Finish: ProRes 4444 masters, WebM alpha, MP4 preview over the dark
   brand backdrop.

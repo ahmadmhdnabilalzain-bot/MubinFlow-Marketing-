@@ -91,7 +91,7 @@ plan, and what you will and will not build.
 
 Safha Home Services (invented) is a booking marketplace for cleaners,
 AC technicians and handymen in 9 zones of Dubai and Sharjah. 1,100
-bookings a day, about 4,200 active providers, each taking about 3.1
+bookings a day, about 355 active providers, each taking about 3.1
 bookings a day; providers are 71 per cent utilised. The median gap
 between booking and job is 26 hours. Searches are 18 per cent
 booked. The product team has a new default ranking: "fastest

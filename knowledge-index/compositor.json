@@ -340,18 +340,18 @@
   ]},
   {"file":
    "cinema-delivery-exr-acescg.md",
-   "hash":"81272bbf42",
+   "hash":"0972bff2d5",
    "tags":[
-   "size","files","cinema","plate","colour","made","masters","never"
+   "size","files","cinema","plate","colour","made","mastering","never"
   ],"sections":[
    [1,1,"Framework: cinema delivery, EXR and ACEScg"],
    [9,2,"When to use"],
-   [19,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
-   [37,2,"The working files"],
-   [62,2,"The chain"],
-   [76,2,"What to say honestly"],
-   [87,2,"Tests before hand-off"],
-   [95,2,"Failure modes"]
+   [23,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
+   [41,2,"The working files"],
+   [66,2,"The chain"],
+   [80,2,"What to say honestly"],
+   [91,2,"Tests before hand-off"],
+   [99,2,"Failure modes"]
   ]},
   {"file":
    "content-credentials-handback.md",
@@ -943,7 +943,7 @@
   ]},
   {"file":
    "comfyui-repair.md",
-   "hash":"799f458bc6",
+   "hash":"5fc0918698",
    "tags":[
    "models","frame","mask","comfyui","hole","image","still","node"
   ],"sections":[
@@ -1096,22 +1096,22 @@
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"092431ae0c",
+   "hash":"4d510f71cc",
    "tags":[
-   "face","generated","shot","rate","enlargement","frames","label",
-   "resize"
+   "face","generated","shot","rate","enlargement","resize","filmed",
+   "frames"
   ],"sections":[
    [1,1,"Playbook: brief enlargement and generated-footage repair"],
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [22,2,"Enlargement and rate check"],
-   [34,2,"Repair brief (generated faults)"],
-   [57,2,"Worked example (Daleel Home Care)"],
-   [66,2,"Failure modes"]
+   [37,2,"Repair brief (generated faults)"],
+   [60,2,"Worked example (Daleel Home Care)"],
+   [69,2,"Failure modes"]
   ]},
   {"file":
    "brief-the-desk.md",
-   "hash":"eb24445be1",
+   "hash":"7c9403f0ce",
    "tags":[
    "brief","shot","hand","hour","plate","works","frame","hair"
   ],"sections":[

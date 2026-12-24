@@ -37,7 +37,7 @@ a cell with no source says "Not known:" and who is asked.
 | Service and channel | proposal | Instagram posts, Meta ads |
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
-| Rounds per deliverable | proposal | one free round per social piece |
+| Rounds per deliverable | proposal | social 1 round, free |
 | Round clock | preview email | approved after 48 h silence |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |
@@ -65,15 +65,15 @@ additions to it [judgment].
    a spelling error; a wrong fact from the agency.
 3. **When the clock starts and stops**: the clock starts when the
    deliverable is sent and stops when the approver's feedback arrives.
-   A content piece (a social post or any other content made for the
-   client) is approved by 48 hours of silence after its preview link is
-   emailed, with a reminder at 24 (4ry), except for a client in a regulated
-   sector: that client's own yes is needed. A video script: 2 UAE working
-   days. Never by silence: the brief sign-off, a website (4rm), a logo,
-   payment, and anything that publishes for a regulated client. Those get one
-   email reminder every 24 hours, no call; after 7 days the client is asked
-   what is wrong.
-4. **Round limit reached**: one free round on each social piece, two on a
+   A content piece (a social post or any other content made for the client)
+   is approved by 48 hours of silence after its preview link is emailed,
+   with a reminder at 24 (4ry), except for a client in a regulated sector:
+   that client's own yes is needed. A video script: 2 UAE working days.
+   These are never given by silence: the brief sign-off, a website (4rm), a
+   logo, payment, and anything that publishes for a regulated client. Those
+   get one email reminder every 24 hours, no call; after 7 days the client
+   is asked what is wrong.
+4. **Round limit reached**: 1 round at no charge on each social piece, two on a
    website or a logo (4qr, 5ba). No further round, not even as a favour. Say
    so in the kick-off note, before the first deliverable (see the
    [kick-off note](../playbooks/kickoff-meeting.md)).
@@ -89,7 +89,7 @@ additions to it [judgment].
   full amount once the intake is complete, before any concept, with no
   deposit (4qs); payment is confirmed automatically by the provider and
   nobody marks an order paid (4qx).
-- Rounds: one free round on each social piece, two on a website or a logo
+- Rounds: 1 at no charge on each social piece, two on a website or a logo
   (4qr, 5ba), with clear, workable feedback inside the signed brief. After
   them no round is taken; a new direction after the pick is refused: the pick
   is locked (4rk). Website orders: no change window; the client may pick

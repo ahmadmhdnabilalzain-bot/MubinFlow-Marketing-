@@ -11,10 +11,10 @@ direction see [mixed-direction lines](mixed-direction-lines.md).
 
 ## Map
 
-- What the editor can and cannot judge, line 18; the rules, 27.
-- Line length on a phone, 60; headings, 74; strings that grow, 84.
-- Checks on the built page, 93; labels, fonts and attributes, 109.
-- Choosing, 130; traps, 139.
+- What the editor can and cannot judge, line 19; the rules, 28.
+- Line length on a phone, 62; headings, 75; strings that grow, 85.
+- Checks on the built page, 94; labels, fonts and attributes, 110.
+- Choosing, 131; traps, 140.
 
 ## What the editor can and cannot judge
 

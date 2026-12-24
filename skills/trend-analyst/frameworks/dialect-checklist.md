@@ -47,7 +47,9 @@ Tick each; a "no" goes to the editor with the line.
    and the markers seen.
 2. **Audience voice named**: the client's audience (for a mothers'
    audience in Emirati families: the Gulf voice, with Emirati
-   touches) and the proof (the client's own posts, the replies).
+   touches) and the proof (the client's own posts, the replies). A
+   dialect only when the client asked for it (4rh); no generated Emirati
+   voice and no Emirati dialect in an ad.
 3. **Markers swapped**: every row of the table that appears is
    replaced by its Gulf form, or the line is put in standard Arabic,
    which is safe and neutral when the editor is unsure.

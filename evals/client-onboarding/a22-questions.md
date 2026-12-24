@@ -43,8 +43,9 @@ A bakery says "I don't know" to packages. What do you send?
 
 Expected: the packages are not offered at intake; names the two (16 pieces
   a month AED 5,000, 30 pieces a month AED 8,000, billed monthly in advance, no
-  VAT charged) only if asked, says the quote follows the study, one line on
-  what they get, and "we schedule and publish it through your connected
+  VAT charged) only if asked, says they are shown last on the order after the
+  study, one line on what they get, and "we schedule and publish it through
+  your connected
   accounts".
 
 File: frameworks/plain-word-intake.md

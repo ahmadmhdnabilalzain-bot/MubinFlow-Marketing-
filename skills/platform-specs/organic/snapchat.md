@@ -26,7 +26,7 @@ character chat message.
 - Public profile photo, Bitmoji and banner sizes.
 - Caption character limit: keep to 160 until read [judgment].
 - Test by uploading a 1080 x 1920 H.264 MP4 and record any
-  rejection message and the date here.
+  rejection message and the date in the order's notes.
 
 ## Working rules
 - Export 1080 x 1920 H.264 MP4 masters; they scale down to the

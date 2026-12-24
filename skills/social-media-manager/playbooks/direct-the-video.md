@@ -7,7 +7,7 @@ generated; a client may film its own clips.
 
 A video (short vertical or long horizontal) is planned. The social
 media manager owns the brief and the judgement; the film is made by
-the agency's production roles or the client's crew, or by tools the
+the agency's production agents or the client's crew, or by tools the
 app offers. This file says what a senior specifies and checks at each
 stage. Craft depth: [video production](../../video-production/SKILL.md),
 [video editing](../../video-editing/SKILL.md), and the film-editor pack
@@ -17,15 +17,14 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 - Cannot: stand on a set, hold a camera or sit in an edit suite.
 - Can: write the script and shot list, specify the shoot, brief a
-  person or tool to make it, judge the result against the brief,
+  role or tool to make it, judge the result against the brief,
   and use the app's own tools where they exist (templates, captions,
   generated media, edit tools in the production tools list).
 - Tools and how this agent gets the same result: Premiere Pro,
-  CapCut, DaVinci Resolve and After Effects are operated by a person
-  (the film-editor, the client's editor or a freelancer) from the
-  agent's written spec; the app's editing tools are used only where
-  its product policy lists them. Not available to the agent as
-  desktop software; say so in the brief.
+  CapCut, DaVinci Resolve and After Effects are desktop software the
+  agents do not run; the film-editor agent cuts with the app's own
+  editing tools, where its product policy lists them. A client's own
+  editor may use desktop software from the written spec.
 
 ## Steps
 
@@ -39,8 +38,9 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
    sound, second count. For under 30 seconds a shot list on one page is
    enough. Done when every beat has a picture or a description.
 3. Shoot spec (the video brief's technical section): vertical 9:16 at
-   1080 x 1920 with caption safe area; 24 or 30 frames a second [S72]
-   [S84]; light from a window or a soft key facing the face, no light
+   1080 x 1920 with caption safe area; 30 frames a second, 24 only for
+   a cinematic look (5ai) [S72] [S84]; light from a window or a soft
+   key facing the face, no light
    behind the subject; frame at eye level, subject in the middle third,
    headroom for captions; audio first: a lavalier or a close
    microphone, a quiet room, no air conditioning noise, ten seconds of
@@ -55,7 +55,8 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
    seconds for talking-head [judgment], captions in each language,
    cleared music at low level, sound effects sparing, end card. Done
    when the brief names the master and every export.
-6. Review: watch on a phone with sound off, then on. Use the
+6. Review: you cannot watch or hear; judge sound-off and sound-on
+   reading from the measures and the viewer's report, and use the
    [brief review](../checklists/video-brief-review.md). The client has
    one free round of changes on each social piece (5ba); feedback must be
    clear and workable. The Creative Director signs off the

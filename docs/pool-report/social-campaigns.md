@@ -25,15 +25,15 @@ Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-4799 sources, 26586 KB.
+4799 sources, 26601 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
-| craft | 1700 | 10938 KB |
+| craft | 1700 | 10946 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13571 KB |
-| review-bar | 251 | 1324 KB |
+| studies | 2697 | 13575 KB |
+| review-bar | 251 | 1327 KB |
 | order-steps | 45 | 300 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,10 +45,10 @@ Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10707 KB) are common to every service and copied into this one;
-2467 (12906 KB) are shared with some services; 537 (2977 KB) are this
+1795 sources (10716 KB) are common to every service and copied into this one;
+2467 (12911 KB) are shared with some services; 537 (2978 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 404 KB | 103524 |
-| review | 232 KB | 59469 |
-| plan | 194 KB | 49780 |
-| study | 543 KB | 139043 |
-| all | 189 KB | 48329 |
+| make | 405 KB | 103669 |
+| review | 233 KB | 59609 |
+| plan | 195 KB | 49920 |
+| study | 544 KB | 139252 |
+| all | 189 KB | 48469 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 294155 | 73539 |
+| stable door prefix (cached) | 295154 | 73789 |
 | pack list after it | 462 | 116 |
 
 By size, 91.5 per cent of a call is the stable prefix, which a warm call reads

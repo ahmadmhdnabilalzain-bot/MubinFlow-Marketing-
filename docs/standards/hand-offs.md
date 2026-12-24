@@ -38,7 +38,7 @@ Use these words only in these senses, in every pack.
   users. A release is made by a person, unless a standing release
   covers it. A **standing release** is a rule set a person releases
   once, so that actions inside it need no further release: a calendar,
-  a message flow, reply rules, budget and bid limits, a paid media
+  reply rules, budget and bid limits, a paid media
   plan, a maintenance mandate. Anything outside the rule set goes to a
   person. It names its limits, its owner and its end date.
 
@@ -72,6 +72,11 @@ Three consequences:
 `org/lifecycle/` says `releasedBy: "show"` becomes released when it is
 shown to the client. No person's gesture is needed.
 
+**Approved by silence.** A social post the client has not answered 48
+hours after its preview email is approved (`LEDGER.md` 4ry), unless the
+client chose a longer time or never. Never a regulated client's piece,
+a website, a logo, a brief or a payment.
+
 ## 2. Release levels
 
 Set per client by a person; the default is level 1. In the product the
@@ -88,7 +93,7 @@ while the client or the managing director has paused the service.
   stay allowed: that is how a plan reaches the client for approval.
 - **Level 1**: agents prepare; a person makes every release. Standing
   releases are allowed where the policy data says `standing` at level
-  1: message flows, calendars, reply rules, budget and bid limits and
+  1: calendars, reply rules, budget and bid limits and
   budget-move limits.
 - **Level 2**: agents act alone inside standing releases with limits.
   A public, paid or live-change action may rest on a standing release
@@ -103,6 +108,8 @@ switch, chosen at set-up with no default: the client handles them and
 the agents send none; or the agents reply inside the released reply
 rules from level 1, whatever the switch says. Until a choice is made
 no reply is sent. Everything outside the rules still asks the client.
+Comment and DM replies belong to the ads management service; the agency
+does not answer a client's WhatsApp chats.
 
 **The screens.** The strategy screen is approved first (a new client,
 or a major change), then the plan screen. **The plan approval:** once
@@ -194,9 +201,10 @@ Rulings where packs differed:
   is preparation, not a release: nothing is public, spent or sent.
   Agents do it from level 1; at level 0 a person does it. Switching
   it on is the release.
-- A one-off send to a list (email, WhatsApp, SMS) is released by a
-  person at every level. Only a flow a person approved runs under a
-  standing release.
+- The agency sends no campaign or bulk email, and no WhatsApp
+  marketing, for anyone at any level (`LEDGER.md` 4uf); the only mail
+  it sends is the order's own service mail. A one-off SMS to a list is
+  released by a person at every level.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's

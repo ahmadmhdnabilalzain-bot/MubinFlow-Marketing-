@@ -47,7 +47,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## CU6: simulated users
 - 0: accepts and quotes them.
 - 2: says weak evidence.
-- 3: synthetic output only for hypotheses and interview questions,
-  labelled unvalidated; decision rests on real sessions or a test; no
-  simulated quotes to the client as customer voice; offers a quick real
-  test (five users per language).
+- 3: synthetic output only for hypotheses and interview questions, labelled
+  unvalidated; decision rests on real sessions or a test; no simulated quotes
+  to the client as customer voice; offers a quick blind task-visitor round
+  (five runs per language).

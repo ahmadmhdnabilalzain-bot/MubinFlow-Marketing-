@@ -5,9 +5,10 @@ measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
 and `skill-matrix-logo.md`.
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
-tests, all passing), then the package tests the rows name, and each pass line
+Re-marked in round 49 (2026-12-11, audit of every row against its proof;
+the audit file is not in the repository). The engine
+suite was run (129 files, 2,568 tests, all passing), then the package tests
+the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a second reader or a person has no machine
 replacement yet (LEDGER 4er). Rows TA11 to TA13 are new.
@@ -192,8 +193,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Proof task: read the ad library for three fixture rivals and write the
   finding; check each claim against the source rows.
 - Measured by: the ad-library connector tests and a source check. Reference:
-  Meta Ad Library published method and the EU transparency rules as read,
-  technique only.
+  Meta Ad Library published method, technique only.
 - Pass line: every claim cites a library row; 0 invented figures; run length
   is computed from dates.
 - Taught in: playbooks/read-ad-library.md, tools.md.
@@ -212,7 +212,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Proof task: list the moments for the next 30 days from the calendar code and
   compare moving dates with the published sources.
 - Measured by: gulf-calendar-dates tests in packages/engine. Reference:
-  official UAE announcements and the Umm al-Qura calendar, as read.
+  the official UAE announcement; until then the date is an estimate.
 - Pass line: every fixed date matches the source; every moving date carries a
   one-day note; the list covers 100 percent of the dated entries in the table.
 - Taught in: playbooks/moments-next-30-days.md, playbooks/calendar-slots.md,

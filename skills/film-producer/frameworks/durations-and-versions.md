@@ -50,8 +50,7 @@ second is the platform's published limit, read from `platform-specs`.
   skipper sees [judgment].
 - YouTube non-skippable in-stream: 15 to 60 depending on the campaign
   subtype [S-p3-1]. Ask 15 unless the story needs more.
-- YouTube Shorts: under 60 recommended [S-p3-1]; ask 15 to 30 and
-  reuse the Reel cut.
+- YouTube Shorts: under 60 recommended [S-p3-1]; reuse the Reel cut.
 - Paid Reels and Stories: ask 15 (the common recommended length for
   action and reach campaigns; read the ad file in `platform-specs` for
   the placement).

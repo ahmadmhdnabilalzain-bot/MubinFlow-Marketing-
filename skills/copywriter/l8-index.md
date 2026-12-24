@@ -9,6 +9,9 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 ## Site and owned channels (C3)
 
+Email, push, chatbot, app-store, outdoor and packaging files are advice
+only: we do not sell them.
+
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
 - [Email craft](library/l8/email-craft.md): subject lines, previews,

@@ -45,18 +45,22 @@ whose cause is the model (see [after a refusal](after-a-refusal.md)).
 
 ## Choosing
 
-Rule (`LEDGER.md` 4ud, 4pc, 4pa): pictures are Nano Banana 3 through fal;
-film is Muse Video 2.0 or Happy Wan. No other model is named in any plan.
+Rule (`LEDGER.md` 4zm, 4pa): pictures are Nano Banana 3, Flux 3.1 or
+Muse Image 2 through fal, by the kind of picture; film is Muse Video 2.0
+or Happy Wan. No other model is named in any plan.
 
-- Photographic still, edit, series, transparent piece, layered piece:
-  Nano Banana 3 through fal, at delivery size. Edits use a reference or
-  the hard mask; a real product comes in as a reference or a composite.
+- Layered piece (parts lifted out): Nano Banana 3 through fal. Other
+  photographic stills, edits, series and transparent pieces: whichever
+  of the three suits the kind of picture, at delivery size. Edits use a
+  reference or the hard mask; a real product comes in as a reference or a
+  composite.
 - Size: a film is 1080p or 720p only, never generated or upscaled to
   4K (`LEDGER.md` 5ay). Default output is the platform's
   delivery size, e.g. 1080x1920 for Reels. Take the smallest tier that
   reaches the delivery size [judgment].
 - Film where live action, UGC or a cinematic feel at 720p serves, with
-  reference pictures, videos or audio: Muse Video 2.0.
+  reference pictures, videos or audio: start with Muse Video 2.0; keep
+  results side by side and move the shot to Happy Wan when they say so.
 - Film that needs a start or end frame, 1080p, or more than 30 s: Happy
   Wan.
 - A clip from an accepted still: Happy Wan image to video, with the end

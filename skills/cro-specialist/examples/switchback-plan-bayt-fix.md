@@ -8,7 +8,7 @@ and Ajman. The product team wants to change the default ranking from
 
 ## 1. Why the planned test is not accepted
 
-- 900 bookings a day, 3,300 active providers at about 3.0 bookings
+- 900 bookings a day, 300 active providers at about 3.0 bookings
   each a day, 68% utilised; median gap from booking to job 31 hours;
   searches book at 17%.
 - The planned user-level 50/50 split puts both arms in front of the

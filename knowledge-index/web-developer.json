@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"35768825bb",
+   "hash":"a00df08a5a",
    "tags":[
    "frameworks","playbooks","read","pages","checklists","library","never",
    "build"
@@ -11,14 +11,14 @@
    [27,2,"Step one: the never list"],
    [33,2,"Start here: a client's words, then the entry (named as …"],
    [53,2,"Operating principles"],
-   [78,2,"Definition of done"],
-   [87,2,"Escalate"],
-   [98,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [113,2,"Router"]
+   [79,2,"Definition of done"],
+   [88,2,"Escalate"],
+   [99,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
+   [114,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"a9d3d98064",
+   "hash":"2aee8340d5",
    "tags":[
    "round","client","hours","never","terms","owner","leave","payment"
   ],"sections":[
@@ -1228,7 +1228,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"f334563873",
+   "hash":"020a29c9b8",
    "tags":[
    "compliance","pages","time","arabic","design","frameworks","line",
    "plan"
@@ -1236,17 +1236,17 @@
    [1,1,"UAE specifics for the web developer"],
    [13,2,"Time, booking and other countries"],
    [27,2,"Language and direction"],
-   [38,2,"Phones and addresses"],
-   [60,2,"Money and tax"],
-   [74,2,"Domains"],
-   [87,2,"Hosting and speed for UAE visitors"],
-   [115,2,"Payments and delivery"],
-   [126,2,"Calendar effects on release timing"],
-   [137,2,"Privacy and consent"],
-   [148,2,"Accessibility"],
-   [158,2,"Design, research and trust in the UAE (added 2026-12-10)"],
-   [182,2,"Choosing"],
-   [196,2,"Legal pages"]
+   [39,2,"Phones and addresses"],
+   [61,2,"Money and tax"],
+   [75,2,"Domains"],
+   [88,2,"Hosting and speed for UAE visitors"],
+   [116,2,"Payments and delivery"],
+   [127,2,"Calendar effects on release timing"],
+   [138,2,"Privacy and consent"],
+   [149,2,"Accessibility"],
+   [159,2,"Design, research and trust in the UAE (added 2026-12-10)"],
+   [183,2,"Choosing"],
+   [197,2,"Legal pages"]
   ]},
   {"file":
    "w2-index.md",
@@ -1305,7 +1305,7 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"7135ff9026",
+   "hash":"55483e56fb",
    "tags":[
    "page","idea","fails","line","never","evidence","bend","every"
   ],"sections":[
@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"47573754aa",
+   "hash":"53f9b9b751",
    "tags":[
    "checks","test","build","every","first","line","pages","review"
   ],"sections":[
@@ -2910,7 +2910,7 @@
   ]},
   {"file":
    "cap-imagery.md",
-   "hash":"046c65abe8",
+   "hash":"beeb396734",
    "tags":[
    "page","looks","slot","generated","real","grain","crop","prompt"
   ],"sections":[
@@ -2949,7 +2949,7 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"204da19b9e",
+   "hash":"c981f38c3c",
    "tags":[
    "lines","letter","widths","glass","light","cursor","fonts","first"
   ],"sections":[
@@ -3364,7 +3364,7 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"192f0073de",
+   "hash":"dd75db65c6",
    "tags":[
    "page","scene","build","first","another","file","fonts","less"
   ],"sections":[
@@ -3373,8 +3373,8 @@
    [18,2,"How to start"],
    [41,2,"Swap the subject"],
    [65,2,"Performance budget"],
-   [91,2,"Failure it prevents"],
-   [98,2,"Phone version"]
+   [92,2,"Failure it prevents"],
+   [99,2,"Phone version"]
   ]},
   {"file":
    "study-set-3d.md",
@@ -3438,7 +3438,7 @@
   ]},
   {"file":
    "svg-for-sites.md",
-   "hash":"36dff544fa",
+   "hash":"cf538a2296",
    "tags":[
    "judgment","path","gradient","never","icon","text","filter","keep"
   ],"sections":[
@@ -4347,7 +4347,7 @@
   ]},
   {"file":
    "software.md",
-   "hash":"cdf84cf347",
+   "hash":"da11249852",
    "tags":[
    "button","product","first","screen","action","phone","headline","text"
   ],"sections":[
@@ -5758,25 +5758,25 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"b4b922b7f6",
+   "hash":"e464c02719",
    "tags":[
-   "pages","site","brand","default","hero","build","client","brief"
+   "pages","site","default","brand","hero","build","client's","client"
   ],"sections":[
    [1,1,"Playbook: from a short brief to a finished site"],
    [24,2,"1. Read the brief and ask once"],
-   [63,2,"2. Read the field"],
-   [99,2,"3. Name the default, then move off it"],
-   [112,2,"4. Write eight to twelve directions, one line each"],
-   [132,2,"5. Write the material sheet"],
-   [148,2,"6. Build the hero alone and review it cold"],
-   [156,2,"7. Write the spec, then build the rest"],
-   [183,2,"8. Render and look at eight widths"],
-   [189,2,"9. Filter"],
-   [199,2,"10. Show, release, hand over"],
-   [207,2,"Revision"],
-   [216,2,"Worked example: Wadi Falcon Tours (fictional)"],
-   [242,2,"Choosing"],
-   [256,2,"Failure modes"]
+   [64,2,"2. Read the field"],
+   [100,2,"3. Name the default, then move off it"],
+   [113,2,"4. Write eight to twelve directions, one line each"],
+   [133,2,"5. Write the material sheet"],
+   [149,2,"6. Build the hero alone and review it cold"],
+   [157,2,"7. Write the spec, then build the rest"],
+   [186,2,"8. Render and look at eight widths"],
+   [192,2,"9. Filter"],
+   [202,2,"10. Show, release, hand over"],
+   [210,2,"Revision"],
+   [219,2,"Worked example: Wadi Falcon Tours (fictional)"],
+   [245,2,"Choosing"],
+   [258,2,"Failure modes"]
   ]},
   {"file":
    "core-web-vitals.md",
@@ -5830,7 +5830,7 @@
   ]},
   {"file":
    "eight-widths.md",
-   "hash":"0abb4209cb",
+   "hash":"dec0862b4f",
    "tags":[
    "widths","page","eight","pictures","look","check","judgment","layout"
   ],"sections":[
@@ -5845,7 +5845,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"80819e93bf",
+   "hash":"8edc22f15e",
    "tags":[
    "products","screen","headline","buttons","first","live","hero","lines"
   ],"sections":[
@@ -5853,13 +5853,13 @@
    [7,2,"Trigger"],
    [15,2,"Principle"],
    [24,2,"Anatomy"],
-   [54,2,"Product visual rules"],
-   [66,2,"Coming soon, without weakening the hero"],
-   [84,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [110,2,"Failure modes"],
-   [118,2,"Output"],
-   [124,2,"Effort"]
+   [56,2,"Product visual rules"],
+   [68,2,"Coming soon, without weakening the hero"],
+   [86,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [112,2,"Failure modes"],
+   [120,2,"Output"],
+   [126,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
@@ -6040,9 +6040,9 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"0024309189",
+   "hash":"8a2c268029",
    "tags":[
-   "page","tests","done","tracking","form","step","content","link"
+   "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
    [1,1,"Playbook: pre-launch QA"],
    [15,2,"Order of the run (long tasks first)"],

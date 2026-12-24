@@ -105,7 +105,8 @@ the reason for each miss and the one change for next month.
 ## Decision points
 
 - A queue tool times out or shows "accepted" with no post: check the
-  live account; retry once, then post by hand, then log
+  live account; retry once, then give the client the files to post
+  by hand, then log
   ([schedule and publish](schedule-and-publish.md)).
 - News breaks: safe-stop the queue, check the news, then resume
   ([crisis](crisis.md)).

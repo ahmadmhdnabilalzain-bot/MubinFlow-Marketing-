@@ -14,10 +14,11 @@ The app gives the agent these (see its product policy and operating
 protocol): generated pictures, clips, voice lines and music through the
 media tools, at most two attempts per step and a cost cap (no
 generated music on a client piece until the Scale plan is in place); renders of
-scenes made by code; no ability to watch or hear a finished file. A
-person (or the film-editor) uses desktop editors. Where an AI feature
-is only in a vendor's desktop tool, say "not available to the agent"
-and brief a person.
+scenes made by code; the agent cannot watch or hear
+a file, so sound is measured by code and heard by the listening tool.
+Desktop editing is the film-editor's. Where an AI feature is only in a
+vendor's desktop tool, say "not available to the agent" and use a tool
+the app gives.
 
 ## Uses, ranked by risk (lowest first)
 
@@ -25,7 +26,7 @@ and brief a person.
    the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`).
 2. Repurposing: long video into candidate clips (a tool proposes
-   moments; a person chooses). Treat the tool's list as a start.
+   moments; the agent chooses). Treat the tool's list as a start.
 3. Rough cut by a tool, finish by an editor.
 4. B-roll and abstract visuals: generated illustrations or
    backgrounds.

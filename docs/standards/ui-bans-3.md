@@ -1,7 +1,8 @@
 # The 200 banned patterns (owner, LEDGER 4sh)
 
 Binds every agent like ui-bans.md to ui-bans-2.md. Part 1 is the
-owner's text word for word; part 2 is the lead's rulings.
+owner's text word for word; part 2 is the lead's rulings. Where they
+differ, part 2 holds.
 
 ## Part 1: the owner's text, word for word
 
@@ -393,7 +394,7 @@ owner's text word for word; part 2 is the lead's rulings.
 
 The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
 - 6 line length: 60 to 75 characters (4se, set by the lead) is the
-  body measure; never above 75.
+  body measure; never above 75. Arabic on screen: 40 to 70.
 - 22 Roboto: banned except where a government client must follow the
   UAE government design system (4se A5).
 - 25 and 37, Arabic: body line-height 1.6 to 1.8 and Arabic body text
@@ -402,16 +403,19 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   above, -0.01 to -0.02 em on headings of 20 to 40 px. Never any
   letter-spacing on Arabic, which breaks the joins; ALL CAPS rules do
   not apply to Arabic.
-- 5bb: no rule on how dark a ground is; at most three elevations
-  (59).
+- 23 and 44: overruled by the owner (5bb): pure black is free to use
+  as ground, fill or text in any piece, and no band of near-blacks is
+  set. Contrast, surfaces that can be told apart and at most three
+  elevations (59) still hold.
 - 67 against the 4sa WebGL rings: WebGL stays, with a budget: paused
   when off screen or the tab is hidden, device pixel ratio capped at
   2, a still fallback on low-power devices and under reduced motion,
-  60 fps on a mid-range phone or it is cut back.
-- 80 against 4sg: Nano Banana 3 pictures never show close-up faces
-  standing for a real person or business; people appear at a distance,
-  in part or from behind, and the machine-made judge (4se) rejects any
-  uncanny face.
+  at least 30 new frames a second (at most 60) on a mid-range phone or
+  it is cut back.
+- 80: a generated face never stands for a named real person or is
+  presented as the business's staff, patient or customer. A close face
+  of an invented person is allowed when it reads as real; the
+  machine-made judge (4se) rejects any uncanny or waxy face.
 - 102, 112, 117 against the 4sa camera push-in: UI interactions stay
   within 150 to 300 ms (springs settle in that time); a one-time hero
   reveal may run longer but never blocks input, can be skipped, and
@@ -423,8 +427,10 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   related items; never the same fade-up on every block of a page.
 - 131 and 4rk: the link to another service's chat opens in the same
   tab.
-- 135 and 4rn: the concept pick asks for a clear confirmation, then
-  the 5-minute change window is the undo, then it locks.
+- 135 and 4rn: the concept pick asks for a clear confirmation. On a
+  logo order the 5-minute change window is the undo, then it locks (4rn). On a
+  website order there is no window: the client may pick again within
+  the day and the build starts on selection (4yc).
 - 160, UAE: the week starts on Monday (Saturday and Sunday weekend);
   dates as "2 Feb 2026" in English and Arabic month names in Arabic;
   amounts always with AED; phone numbers in +971 format.

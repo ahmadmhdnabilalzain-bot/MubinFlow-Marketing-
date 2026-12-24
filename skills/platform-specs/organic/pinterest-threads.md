@@ -69,7 +69,7 @@ Re-read 2026-12-14: 500 characters, UTF-8 byte counting for emojis,
 ## Choosing
 - Furniture or recipe ideas people save: Pinterest 2:3 at 1000 x 1500
   with the keyword in the title. Not a 16:9 banner.
-- Short opinions or quick offers in Arabic and English: Threads, text
+- Short opinions or quick offers in the languages the order names: Threads, text
   up to 500, one link. Not a long guide; link out.
 - Full-bleed vertical video at 9:16: Pinterest video Pin, 4 seconds
   to 5 minutes; keep text outside 270 px top, 790 px bottom [S33].

@@ -82,20 +82,18 @@ tax number. Someone proposes a blur over the panel.
 
 **Junior.** A box blur over the panel for the whole clip.
 
-**Senior.** Rebuild the screens in code with demo data ("Sample Trading
-LLC", "INV-1001", "AED 12,400.00") from a parity list of every label;
-keep one captured hero moment only if recaptured from a demo
-account. The client compares the rebuilt screens with the live portal
-(the client's own approval).
+**Senior.** Recapture the whole walkthrough from a demo account with
+demo data ("Sample Trading LLC", "INV-1001", "AED 12,400.00"). App
+screens in a film are the client's own capture, never rebuilt in code
+(5bd).
 
 **Why the junior is worse.** A blur is a mask over live pixels; one
 frame where the blur moves or lags shows the data, and a flattened file
 that holds a readable frame fails the piece whatever else is right.
-Remove at the source. The rebuilt screen also zooms crisply.
+Remove at the source.
 
 **Evidence.** Every sampled frame read for names, numbers and
-addresses; parity list complete; `held for machine check` for the live
-comparison.
+addresses; `held for machine check` for the frames.
 
 ## 5. Steam over a cup
 

@@ -33,7 +33,7 @@ signs it before work. If the artwork is a person's likeness, see
      still of the scene as the start; for a mascot that recurs in many
      clips, reset from the sheet every third clip.
    - Sheet references only, for one or two clips.
-   Done when the identity id or the reference list is on the sheet and
+   Done when the reference list is on the sheet and
    three test stills agree with the sheet.
 4. Write the descriptor once: one fixed block with the name, the
    silhouette, the colour codes and the markers. Paste it whole into
@@ -89,7 +89,7 @@ signs it before work. If the artwork is a person's likeness, see
 
 ## Output
 
-The mascot sheet, the model sheet, the identity id, shot rows with
+The mascot sheet, the model sheet, the reference list, shot rows with
 start stills, drift rows, and the voice id.
 
 ## Failure modes

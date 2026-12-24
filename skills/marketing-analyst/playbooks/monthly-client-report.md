@@ -139,7 +139,8 @@ Half a day per client per month once weekly work is in place.
 4. **Name the unknown.** Every unexplained move is a line "not known,
    next check on <date>", never a story.
 5. **Arabic summary** is written from the English facts by a writer,
-   then read by a native reader; numbers are checked once in each
+   then run through the automated Arabic gate (no person); numbers are
+   checked once in each
    language ([digits and bidi](../../uae-market/digits-and-bidi.md)).
 
 ## Traps

@@ -26,7 +26,7 @@ eye test before school restarts." Languages: Arabic and English.
 
 ## Step 2: pacing
 
-Model **B** (problem, method, result), 28 seconds, 7 beats.
+Model **B** (problem, method, result), 28 seconds, 6 beats.
 
 - 0 to 3 s: the question on screen, optometrist in frame, no logo.
 - 3 to 21 s: three steps, one beat each, the step number on screen

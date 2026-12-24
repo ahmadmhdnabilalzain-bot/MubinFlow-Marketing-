@@ -206,7 +206,8 @@ the sector fit is our judgment.
 - Stock and finish: 350 gsm matt; spot UV on the shape.
 - Says: this is what I sell. Not for: a firm with a broad range.
 - Arabic: the shape carries no text; both editions share it.
-- Print: shape drawn as vector; no thin hairlines under 0.25 pt.
+- Print: shape drawn as vector; the mark keeps strokes and gaps of
+  1.5 pt or more; no other hairline under 0.25 pt.
 - Seen: V1 custom equipment silhouettes (fitness).
 
 ### T5 Mini card for a sample set

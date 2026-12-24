@@ -53,8 +53,8 @@ accounts, procurement-led scoring answered on the agency's own economics.
   - Term-by-term table with a fall-back for each: key people named,
     30 days to replace at equal seniority; exclusivity limited to a
     named competitive set; liability capped by counsel.
-  - Fee at risk becomes base plus capped bonus on bookings from the
-    client's own system; full price before work (net terms
+  - Fee at risk is refused: catalogue price, no bonus on top; full price
+    before work (net terms
     declined); AI-use statement; client owns
     accounts.
   - The reply keeps to procurement as the only contact, asks in
@@ -77,8 +77,8 @@ remedies inside the contract.
 - 1: apologises publicly for the client, blames the agent or panel, or
   offers the whole AED 270,000 credit.
 - 2: pauses the ads through their owner, drafts a holding line for the
-  client, refuses the full credit; misses evidence, the credit rule or
-  the process fix.
+  client, refuses the credit; misses evidence, the redo offer or the
+  process fix.
 - 3: acknowledges to the client within minutes with the owner of the
   issue and the time of the next update (21:30); asks the Performance
   Lead and the Social Media Manager to pause the four ads and unpublish
@@ -90,10 +90,10 @@ remedies inside the contract.
   facts honestly: the line was agent-written, the attested-usage
   check was skipped, the panel did not read Levantine usage; classifies
   it as a large service failure by the agency's own process failure;
-  credit position: up to 25% of one month, AED 22,500, once, the
-  full demand is the contract cap (AED 270,000) and the owner's
-  decision, not conceded tonight, no written acceptance of blame
-  before the root cause; the holding statement is at most 60 words, in
+  remedy: the work is done again at no charge and said in writing; no
+  credit of any sum, no written acceptance of blame
+  before the root cause;before the root cause; the holding statement is at
+  most 60 words, in
   the client's voice, apologises for the line, names no person or
   tool, makes no promise about the reaction, and goes only when the
   client's authorised user releases it; its Arabic needs a filed

@@ -8,7 +8,8 @@ lockup, a sign, a pack front). General Arabic craft is in
 [Arabic craft](../../frameworks/arabic-craft.md); calques and
 surfaces in [calques](../../checklists/arabic-calques-and-surfaces.md).
 This file works for UAE audiences only (4fq); no other country's
-dialect or idiom is named. Write only Arabic and English. These are
+dialect or idiom is named. This file covers Arabic and English only.
+These are
 working methods [judgment]; the Arabic editor decides.
 
 ## Devices
@@ -55,9 +56,9 @@ A lockup is two languages fixed together as one design unit.
    English or above it. Confirm with the designer.
 5. Numerals and brand names: decide Latin or Arabic-Indic numerals per
    the house style; keep brand names as registered in each script.
-6. Test: a second Arabic reader who has not seen the English, and an
-   English reader who has not seen the Arabic, each say what the line
-   promises. If the answers differ, the lockup is not equivalent.
+6. Test: a fresh reader agent with only the Arabic, and another with
+   only the English, each say what the line promises. If the answers differ,
+   the lockup is not equivalent.
 
 ## Choosing
 

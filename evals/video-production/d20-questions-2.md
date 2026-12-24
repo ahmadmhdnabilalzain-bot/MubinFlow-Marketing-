@@ -63,7 +63,7 @@ File: `structure.md`
 ### V42
 (E) How many English words in a 25 s read?
 
-Expected answer: 55 to 65 at 130 to 160 words a minute.
+Expected answer: 55 to 62 at 130 to 150 words a minute.
 File: `preproduction.md`
 
 ### V43

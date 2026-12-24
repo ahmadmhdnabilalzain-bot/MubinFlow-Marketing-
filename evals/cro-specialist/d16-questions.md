@@ -67,8 +67,8 @@ File: `playbooks/heuristic-evaluation.md`
 ### D16-Q9 (selection)
 Redesign proposal needing proof for a client: review or test?
 
-Expected answer: Usability tests with real users (5 qualitative, 20 or more
-for numbers); a review alone cannot replace research.
+Expected answer: Blind task-visitor runs (no recruiting); five-user and 20-user
+figures come from research with people; a review alone cannot replace research.
 File: `playbooks/heuristic-evaluation.md`
 
 ### D16-Q10 (core)

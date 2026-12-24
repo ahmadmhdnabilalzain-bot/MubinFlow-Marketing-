@@ -2,18 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e2d05051a",
+   "hash":"aa2416628a",
    "tags":[
-   "part","concepts","list","every","items","website","copy","minimum"
+   "part","concepts","every","list","website","items","owner's","copy"
   ],"sections":[
    [14,1,"Website guide (shared pack)"],
    [24,2,"What is here"],
-   [38,2,"The owner's benchmark"],
-   [46,2,"How to use it"]
+   [41,2,"The owner's benchmark"],
+   [49,2,"How to use it"]
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"01d61a8870",
+   "hash":"03b3da32bc",
    "tags":[
    "rules","checked","instead","motion","page","copy","scroll","arabic"
   ],"sections":[
@@ -46,13 +46,13 @@
    [170,3,"D5. HTML boxes on dark standing in for an experience"],
    [176,2,"Added from the master guide (LEDGER 4jg)"],
    [183,3,"S7. Pure white"],
-   [193,3,"M7. transition: all and unnamed fades"],
-   [201,3,"C7. Generic fluff or labels"],
-   [211,3,"I7. Media off the site's grade"]
+   [192,3,"M7. transition: all and unnamed fades"],
+   [200,3,"C7. Generic fluff or labels"],
+   [210,3,"I7. Media off the site's grade"]
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"001536c720",
+   "hash":"165858444f",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -95,7 +95,7 @@
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"fd2db6e2ad",
+   "hash":"f3c8fb4bc7",
    "tags":[
    "checked","never","scrolls","motion","read","shows","site",
    "transitions"
@@ -131,9 +131,9 @@
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"445d447b4f",
+   "hash":"c02bf44aa6",
    "tags":[
-   "checked","every","light","link","page","glass","media","button"
+   "checked","every","light","page","glass","link","media","button"
   ],"sections":[
    [1,1,"The master guide (part 3: copy, light, wayfinding, medi…"],
    [9,2,"Copy and microcopy"],
@@ -153,7 +153,7 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"63cd2964d5",
+   "hash":"e5c0cfcc82",
    "tags":[
    "check","text","token","colour","every","fail","read","accent"
   ],"sections":[
@@ -161,27 +161,27 @@
    [25,2,"Colour"],
    [27,3,"G1. 60-30-10 balance"],
    [35,3,"G2. No pure white"],
-   [46,3,"G3. Tinted neutrals"],
-   [52,3,"G4. Contrast ratio"],
-   [61,3,"G5. Three text tones"],
-   [70,3,"G6. Semantic colours only for feedback"],
-   [82,3,"G7. Saturation and harmony"],
-   [88,3,"G8. Palette size"],
-   [94,3,"G9. OKLCH in the CSS"],
-   [102,3,"G10. 3D light over flat fills"],
-   [111,2,"Spacing"],
-   [113,3,"G11. The spacing scale, in rem"],
-   [121,3,"G12. Proximity"],
-   [128,3,"G13. Fluid spacing and gutters"],
-   [135,3,"G14. Buttons"],
-   [141,3,"G15. Paragraph measure"],
-   [147,3,"G16. Negative space"],
-   [153,3,"G17. Gap over margins; optical alignment"],
-   [160,2,"Typography"],
-   [162,3,"G18. Extreme scale contrast"],
-   [179,3,"G19. Tight display tracking"],
-   [185,3,"G20. Kinetic split-text reveals"],
-   [198,3,"G21. At most two typefaces"]
+   [47,3,"G3. Tinted neutrals"],
+   [53,3,"G4. Contrast ratio"],
+   [62,3,"G5. Three text tones"],
+   [71,3,"G6. Semantic colours only for feedback"],
+   [83,3,"G7. Saturation and harmony"],
+   [89,3,"G8. Palette size"],
+   [95,3,"G9. OKLCH in the CSS"],
+   [103,3,"G10. 3D light over flat fills"],
+   [112,2,"Spacing"],
+   [114,3,"G11. The spacing scale, in rem"],
+   [122,3,"G12. Proximity"],
+   [129,3,"G13. Fluid spacing and gutters"],
+   [136,3,"G14. Buttons"],
+   [142,3,"G15. Paragraph measure"],
+   [148,3,"G16. Negative space"],
+   [154,3,"G17. Gap over margins; optical alignment"],
+   [161,2,"Typography"],
+   [163,3,"G18. Extreme scale contrast"],
+   [180,3,"G19. Tight display tracking"],
+   [186,3,"G20. Kinetic split-text reveals"],
+   [199,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
@@ -203,21 +203,49 @@
    [124,2,"Gates in code"]
   ]},
   {"file":
+   "owner-guide-2.md",
+   "hash":"fb1626c957",
+   "tags":[
+   "page","site","first","never","words","every","fine","headline"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 2"],
+   [7,2,"5. Words on the page"],
+   [21,2,"6. Look and layout"],
+   [42,2,"7. Depth, motion, speed"],
+   [65,2,"8. Delivery and hosting"],
+   [75,2,"9. Studies and checklists"],
+   [87,2,"10. Our own website (mubinflow.ae)"],
+   [103,2,"Sources"]
+  ]},
+  {"file":
+   "owner-guide.md",
+   "hash":"3e14cde903",
+   "tags":[
+   "site","concept","every","agent","client","design","look","shows"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 1"],
+   [9,2,"1. The standard"],
+   [46,2,"2. Rules the agents follow"],
+   [67,2,"3. Intake, money and the order"],
+   [100,2,"4. Concepts and pictures"],
+   [126,2,"Sources"]
+  ]},
+  {"file":
    "premium-brand-site.md",
-   "hash":"be915ffc6e",
+   "hash":"f55eadc0c9",
    "tags":[
    "scene","never","scroll","motion","section","skills","type",
    "web-developer"
   ],"sections":[
    [1,1,"Premium brand site checklist"],
    [10,2,"Concept"],
-   [17,2,"The 3D scene"],
-   [27,2,"Scroll choreography"],
-   [37,2,"The type system"],
-   [43,2,"Composition, section by section"],
-   [50,2,"Arabic hero, designed in RTL"],
-   [58,2,"Video capture for review"],
-   [64,2,"Performance gates"]
+   [17,2,"Depth"],
+   [29,2,"Scroll choreography"],
+   [39,2,"The type system"],
+   [45,2,"Composition, section by section"],
+   [52,2,"Arabic hero, designed in RTL"],
+   [60,2,"Video capture for review"],
+   [66,2,"Performance gates"]
   ]},
   {"file":
    "sources.md",

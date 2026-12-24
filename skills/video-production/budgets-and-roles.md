@@ -84,7 +84,8 @@ and never quote from this file.
 
 ## Agreeing the scope
 
-Write the deliverables, languages, versions, revisions (one free round on a
+Write the deliverables, languages, versions, revisions (one round of changes on
+a
 social
 piece, two on a website or logo, on clear workable feedback), usage rights and
 release process
