@@ -13,6 +13,7 @@ const step = (file, deps) => runCardStep('concept-cards', { file, deps,
   jobNumber: 'job-1' });
 const partOf = (q) => (q.system === FRESH_SYSTEM ? 'reader'
   : q.system === rankSystem ? 'ranker'
+    : q.system.startsWith('Rule read.') ? 'rules'
     : /Your lens: ([\w-]+)\./.exec(q.system)[1]);
 
 /** A run whose answers `spoil` may change; `asked` lists the parts. */
@@ -25,9 +26,11 @@ function scripted(spoil) {
   // a retry that carries the reasons is told apart from a first writing
   const first = [];
   deps.ask = async (q) => {
+    const r = await real(q);
+    // the rule reader is not a part these tests spoil or count
+    if (partOf(q) === 'rules') return r;
     asked.push(partOf(q));
     if (!/## Turned away/.test(q.task ?? '')) first.push(partOf(q));
-    const r = await real(q);
     return state.bad ? { ...r, text: await spoil(q, r.text, real) }
       : r;
   };

@@ -5,8 +5,10 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
-import { draftCards, gateCards, seatsOf, writerSystem, writerTask,
+import { meaningRead } from './card-meaning.mjs';
+import { draftCards, seatsOf, writerSystem, writerTask,
 } from './concept-cards.mjs';
+import { distinctCardFaults } from './gate-rules-card.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
 } from './concept-select.mjs';
@@ -27,6 +29,9 @@ const MAX_ROUNDS = 3;
  * cold-cache estimate (seat-cost.mjs) plus the longer reply of the
  * writers; a second round is the worst case. Not a limit (4ui). */
 export function preflight(order, models) {
+  // TODO(5br): the rule reader is not priced here. It reads the whole
+  // website rules (about 2.2 M characters, 6 batches) for every card, so a
+  // paid round costs far more than this says.
   const sheet = conceptSheet(order);
   const t = slotTable(order);
   const writers = seatsOf(models).map((s) => ({ call: `writer ${s.lens}`,
@@ -63,6 +68,23 @@ async function choose(order, cards, sheet, d, prior) {
     costUsd: fresh.costUsd + rank.costUsd };
 }
 
+/** The card's own writer, who corrects it. */
+const seatOf = (models) => (c) => {
+  const s = seatsOf(models).find((x) => x.lens === c.lens);
+  return { model: s.model, role: s.role, system: writerSystem(s) };
+};
+
+/** The later of two cards that say one thing. */
+function twinsOf(cards) {
+  const out = [];
+  cards.forEach((b, j) => {
+    const a = cards.slice(0, j).find((x) => !out.some((y) => y.id === x.id)
+      && distinctCardFaults([x, b]).length > 0);
+    if (a) out.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+  });
+  return out;
+}
+
 /** The dropped cards with their whole drafts, kept on file. */
 const whole = (dropped, cards) => dropped.map((x) => ({ ...x,
   draft: cards.find((c) => c.id === x.id) }));
@@ -84,8 +106,9 @@ function turnedOf(rec, round) {
  * filled }], shown, spare, costUsd }. */
 export async function runCards(order, d) {
   const rec = { rounds: 0, seats: [], drafted: 0, gateDropped: [],
-    readerDropped: [], judgeDropped: [], costUsd: 0 };
+    readerDropped: [], judgeDropped: [], ruleReads: {}, costUsd: 0 };
   let cards = [];
+  let stood = [];
   let ch = { ranked: [] };
   let turned;
   // every seat that lost a card writes once more; a third writing only
@@ -100,11 +123,19 @@ export async function runCards(order, d) {
     rec.drafted += r.cards.length;
     cards = [...cards, ...cardsForOrder(order, r.cards)];
     const out = new Set(rec.judgeDropped.map((x) => x.id));
-    const g = gateCards(order, cards.filter((c) => !out.has(c.id)));
-    rec.gateDropped = whole(g.dropped, cards);
+    // each card is read once; a card read before keeps its verdict
+    const g = await meaningRead(order, cards.slice(cards.length
+      - r.cards.length), d, seatOf(d.models));
+    rec.costUsd += g.costUsd;
+    Object.assign(rec.ruleReads, g.records);
+    stood = [...stood, ...g.kept].filter((c) => !out.has(c.id));
+    const twins = twinsOf(stood);
+    rec.gateDropped.push(...whole(g.dropped, cards),
+      ...whole(twins, stood));
+    stood = stood.filter((c) => !twins.some((x) => x.id === c.id));
     const prior = new Map(ch.ranked.map((x) => [x.card.id,
       { total: x.total, scores: x.scores }]));
-    ch = await choose(order, g.kept, r.sheet, d, prior);
+    ch = await choose(order, stood, r.sheet, d, prior);
     rec.readerDropped = whole(ch.dropped, cards);
     rec.judgeDropped.push(...whole(ch.below, cards));
     rec.costUsd += ch.costUsd;

@@ -3,7 +3,9 @@
 // held for good. The next run therefore marks the refused part's request
 // as new, and only that one: the ranking or the reader when they left
 // cards unjudged, else each writer's call that had a card refused.
+import { MEND } from './card-meaning.mjs';
 import { seatsOf } from './concept-cards.mjs';
+import { SYSTEM as RULE_SYSTEM } from './rule-reader.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { rankSystem, SHOW } from './concept-select.mjs';
 
@@ -38,6 +40,10 @@ export function afreshAsk(ask, journal, models, asked) {
   const tags = new Map(seatsOf(models).map((s) => [s.lens, s.tag]));
   const calls = new Map();
   const partOf = (q) => {
+    // the rule read and a card's correction are their own parts: neither
+    // is a writer's first call, and both replay as they are
+    if (q.system === RULE_SYSTEM) return 'rules';
+    if (MEND.test(q.task)) return 'mend';
     if (q.system === FRESH_SYSTEM) return 'reader';
     if (q.system === rankSystem) return 'ranker';
     const tag = tags.get(/Your lens: ([\w-]+)\./.exec(q.system)?.[1]);

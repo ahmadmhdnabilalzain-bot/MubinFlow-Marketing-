@@ -175,7 +175,6 @@ const beside = (order, cards) => cards.map((c) => ({ ...c,
     leadAr: '\u0646\u0638\u0627\u0645 \u0644\u0643\u0644 '
       + '\u0642\u0637\u0627\u0639' } : {}) }));
 
-/** The stand-in `ask`: answers by the kind of call it is given. */
 /** A concept carries the whole brief (4xs): an order with a third
  * live product names it in every card. */
 const withThird = (order, cards) => (slotTable(order).products.length < 3
@@ -183,9 +182,24 @@ const withThird = (order, cards) => (slotTable(order).products.length < 3
     firstScreen: `${c.firstScreen} {product:3} beside them, {status:3}.`,
     lead: `${c.lead} Also {product:3}.` })));
 
+/** The stand-in rule reader: the skyline card cannot be corrected;
+ * every other note is judged no fault. */
+function standInRead(task) {
+  const draft = task.split('--- the draft ---')[1] ?? '';
+  const notes = (draft.split('--- notes from code')[1] ?? '')
+    .match(/^\d+\. /gm) ?? [];
+  return JSON.stringify({ findings: [], notes: notes.map((_, index) => ({
+    index, breaks: false, why: 'stand-in: meant otherwise' })),
+  setAside: /skyline/i.test(draft) ? { reason: 'a stock look is the whole '
+    + 'idea' } : null });
+}
+
+/** The stand-in `ask`: answers by the kind of call it is given. */
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  if (/^Rule read\./.test(q.system ?? '')) return { costUsd: 0, model,
+    text: standInRead(q.task) };
   if (lens && SETS[lens]) {
     return { text: JSON.stringify({ cards: unmarked(order, withThird(order,
       beside(order, SETS[lens](order)))) }), costUsd: 0, model };

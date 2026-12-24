@@ -19,13 +19,14 @@ test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
   const o = ownOrder();
   const r = await runCards(o, d(o));
   assert.equal(r.status, 'ready');
-  // each seat loses a card to a gate and writes once more (4uc)
+  // two seats lose a card and write once more (4uc); a typed name is
+  // filled by code and loses the third seat nothing (5br)
   assert.equal(r.rounds, 2);
   assert.equal(r.kept.length, 6);
   assert.equal(r.shown.length, 5);
   assert.ok(r.spare && !r.shown.includes(r.spare));
   assert.equal(r.costUsd, 0);
-  assert.equal(r.drafted, 24);
+  assert.equal(r.drafted, 20);
   assert.ok(r.kept.every((k) => /MubinFlow - /.test(k.filled.idea)
     || /MubinFlow - /.test(k.filled.lead)), 'facts filled by code');
   assert.deepEqual(r.reasons, []);
@@ -100,7 +101,7 @@ test('the command: preflight, rehearse (filed), and no paid run without '
   assert.match(cli('--preflight'), /"oneRoundUsd"/);
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cr-')),
     'r.json');
-  assert.match(cli('--rehearse', '--out', out), /^READY: 6 cards kept of 24/);
+  assert.match(cli('--rehearse', '--out', out), /^READY: 6 cards kept of 20/);
   const rec = JSON.parse(fs.readFileSync(out, 'utf8'));
   assert.equal(rec.mode, 'rehearsal');
   assert.equal(rec.costUsd, 0);

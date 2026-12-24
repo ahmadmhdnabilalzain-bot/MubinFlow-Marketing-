@@ -184,3 +184,22 @@ Order shows a readiness mark: no, so "Live" (card-p-3) is now an ordinary
 - False alarms (rule 10): the card-s-1 sentence and the word "Live" now
   pass.
 - Logo (rule 12): no filed reading compared the logo with its file.
+
+## After LEDGER 5br: words are notes, the reader judges
+
+Code now refuses only exact facts. A word it finds is a note to the
+shared rule reader, which reads each card against the whole website
+rules; a fault goes back to the card's writer. The five drafts round 2
+dropped, by the words filed for each (their full text was not filed):
+
+- card-p-1: a note to the reader (card-whole-offer), no drop
+- card-p-2: code writes "Insurance Brokers" as its slot
+- card-p-3: nothing is flagged
+- card-s-1: the client's name in the sentence is written as its slot by
+  code; the family sentence itself is no fault
+- card-b-4: dropped by card-whole-offer, which is now a note to the reader;
+  its words were not filed
+
+No real reader judged these: no paid call was allowed. The loop is
+tested with stand-ins (tools/card-meaning.test.mjs); the next paid round
+is its first live run.

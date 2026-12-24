@@ -41,6 +41,9 @@ export const MarketingConceptCardsBody = z.strictObject({
   readerDropped: Dropped,
   /** Below the pass mark or the same as another (4uc, 4rf); internal. */
   judgeDropped: Dropped.optional(),
+  /** The rule reader's record per card (LEDGER 5br); internal. */
+  ruleReads: z.record(z.string(), z.looseObject({ status:
+    z.enum(["clear", "blocked", "set-aside"]) })).optional(),
   costUsd: Money,
   sheetBytes: z.number().int().min(0),
   status: z.enum(["ready", "held"]),

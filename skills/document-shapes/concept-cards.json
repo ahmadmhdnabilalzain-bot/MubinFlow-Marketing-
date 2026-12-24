@@ -42,6 +42,21 @@
       "gateDropped": {"$ref": "#/$defs/__schema17"},
       "readerDropped": {"$ref": "#/$defs/__schema17"},
       "judgeDropped": {"$ref": "#/$defs/__schema17"},
+      "ruleReads": {
+        "type": "object",
+        "propertyNames": {"type": "string"},
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["clear", "blocked", "set-aside"]
+            }
+          },
+          "required": ["status"],
+          "additionalProperties": {}
+        }
+      },
       "costUsd": {"type": "number", "minimum": 0},
       "sheetBytes": {
         "type": "integer",

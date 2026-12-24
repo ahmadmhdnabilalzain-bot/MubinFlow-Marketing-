@@ -3,7 +3,9 @@
 // nothing else: no packs, no lessons, no rival libraries, no ban lists,
 // no earlier versions, no other writer's work. The model, the network
 // (`ask`) and the spend context are passed in; nothing here reaches a
-// network itself. A card that fails a gate is dropped, never repaired.
+// network itself. A card's word hits are notes to the rule reader
+// (card-meaning.mjs, 5br); only an exact fact is refused by code.
+import { NOTE_GATES } from './card-meaning.mjs';
 import { withUsage } from './usage.mjs';
 import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
@@ -126,7 +128,9 @@ export function gateCards(order, cards) {
   const dropped = [];
   const stands = cards.filter((c) => {
     const faults = gateFindings(CARD_ART, { order, body: { cards: [c] } })
-      .filter((f) => f.gate !== 'card-distinct').map((f) => f.fault);
+      // a word found is a note for the rule reader, not a drop (5br)
+      .filter((f) => f.gate !== 'card-distinct' && !NOTE_GATES.has(f.gate))
+      .map((f) => f.fault);
     if (faults.length > 0) dropped.push({ id: c.id, faults });
     return faults.length === 0;
   });
