@@ -1,0 +1,98 @@
+{
+ "topic": "line-audit unit 49, second half",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "film-takes-three-or-two",
+   "question": [
+    "How many paid takes may one shot have?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Two paid takes at most after one cheap movement test, one call a",
+    "shot (the lead's 24 December wording, not yet in README.md)."
+   ],
+   "sides": [
+    {
+     "file": "skills/media-generation/film-method.md",
+     "says": [
+      "Three takes for each scene; use the best seconds of each."
+     ]
+    },
+    {
+     "file": "skills/generation-specialist/playbooks/write-the-generation-plan.md",
+     "says": [
+      "Set attempts to 1 or 2."
+     ]
+    }
+   ],
+   "authority": [
+    "4k and the lead's answer"
+   ],
+   "places": []
+  },
+  {
+   "id": "muse-start-picture",
+   "question": [
+    "Does Muse Video 2 take a start picture?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Yes in image to video; it takes no end frame (org/gen-models.json",
+    "and packages/media-gen/src/fal-plan.ts)."
+   ],
+   "sides": [
+    {
+     "file": "skills/media-generation/choosing-models.md",
+     "says": [
+      "Muse Video 2.0 has no start or end frame field."
+     ]
+    },
+    {
+     "file": "skills/media-generation/video-from-image.md",
+     "says": [
+      "Muse Video 2 starts on the given picture in image-to-video."
+     ]
+    }
+   ],
+   "authority": [
+    "the code and the maker's page"
+   ],
+   "places": []
+  },
+  {
+   "id": "still-4k-print",
+   "question": [
+    "May a still be made at 4K?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Films never. A still only where print or a crop needs it, unless the",
+    "lead reads the README line as covering stills too."
+   ],
+   "sides": [
+    {
+     "file": "org/settled/README.md",
+     "says": [
+      "No 4K anywhere (his word: 1080p and 720p)."
+     ]
+    },
+    {
+     "file": "org/settled/RULINGS.md",
+     "says": [
+      "A still may be larger: draft at 1K, finish at 2K, 4K where the use",
+      "needs it."
+     ]
+    }
+   ],
+   "authority": [
+    "settled answer on size"
+   ],
+   "places": []
+  }
+ ]
+}
