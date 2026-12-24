@@ -32,7 +32,7 @@ little to beat habit (an easy first step, a transfer done for them).
 
 ### From interviews to angles
 
-1. Run five to eight switch interviews
+1. The client runs five to eight switch interviews
    ([objection mining](objection-mining.md) has the script).
 2. Write each as a timeline: first thought, looking, deciding, buying.
 3. Mark the four forces with quotes.

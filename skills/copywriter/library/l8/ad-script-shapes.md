@@ -67,7 +67,8 @@ runs the same length in both [A].
 - Where each picture comes from is known: own, licensed or built [G].
 
 **Make it through our own models and steps**: Muse Video 2.0 or Happy
-Wan for the motion, Nano Banana 3 for the frames, and our own motion and
+Wan for the motion, frames by the picture's kind (Nano Banana 3, Flux 3.1 or
+Muse Image 2), and our own motion and
 title steps for text. A shot is 4 to 8 seconds, with the product and the
 person described the same way every time [V]. Plan the vertical and the
 sound-off cut with the first scene, because they change how the scenes
@@ -114,7 +115,7 @@ before; post the teaser three to five days before; publish natively on
 launch day [H]. The script gives `calendar` dates (teaser, reveal,
 launch) in order, and a **launch pre-roll** date between the teaser and
 launch: the slot the campaign calendar books for the 6 or 15 second cut
-ahead of paid reach [H][G]. Use Gulf dates: a launch is not set against
+ahead of paid reach [H][G]. Use UAE dates: a launch is not set against
 Ramadan hours, Eid, the school term or the Dubai Shopping Festival
 without checking the calendar first.
 
@@ -123,7 +124,8 @@ date. An app: the store and the date. A property: the viewing date and
 the place. A clinic: a launch is rare; use the explainer.
 
 **Make it through our own models and steps**, as for an explainer: Muse
-Video 2.0 or Happy Wan for motion, Nano Banana 3 for the hero frames,
+Video 2.0 or Happy Wan for motion, hero frames by kind (Nano Banana 3, Flux 3.1
+or Muse Image 2),
 our own motion and title steps. No celebrity photo, no film still [G].
 
 ## Failure modes

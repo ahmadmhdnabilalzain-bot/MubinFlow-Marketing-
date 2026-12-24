@@ -7,7 +7,7 @@ Verified: 2026-12-14. Fictional client. Method:
 
 Goal: first orders from coffee enthusiasts, 25 to 44, Dubai and Abu
 Dhabi. Placements: Instagram feed, Reels, TikTok. Offer: first bag
-swap-or-refund trial; no discount.
+swap-or-refund trial; no discount. The brief asks for Arabic too.
 
 ## Limits (read from platform specs and TikTok help, date above)
 
