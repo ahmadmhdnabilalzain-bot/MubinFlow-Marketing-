@@ -3,7 +3,7 @@
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world-class, the
 work a leading experimentation team or conversion studio would put its
 name to. The pack passes when no scenario scores 0 and the mean is at
-least 2.5. A tell counts only when it is concrete: the number, the
+least 2.7. A tell counts only when it is concrete: the number, the
 field, the date or the refusal is written, not hinted at.
 
 ## Scenario S1: a peak-season checkout redesign for a very large store

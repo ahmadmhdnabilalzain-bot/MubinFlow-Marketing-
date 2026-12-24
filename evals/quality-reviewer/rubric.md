@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A
 fresh agent using only the pack passes when it scores no 0 and a mean
-of at least 2.5 over the twelve scenarios.
+of at least 2.7 over the twelve scenarios.
 
 ## Scenario 1: a plan that cannot go yet
 - 0: passes the plan, or rewrites the prompts.

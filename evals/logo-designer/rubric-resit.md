@@ -1,6 +1,6 @@
 # Rubric: practice scenarios R1 to R7
 
-Score 0 to 3 as in `rubric.md`. A pass is a mean of at least 2.5 and no 0.
+Score 0 to 3 as in `rubric.md`. A pass is a mean of at least 2.7 and no 0.
 
 - R1: 3 = automated render-and-read test, no person recruited; unit is
   a render varied by size, ground, blur; threshold written first; n by

@@ -1,7 +1,7 @@
 # Rubric (stretch): generation-specialist
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. A reader
+passes when no scenario scores 0 and the mean is at least 2.7. A reader
 with the answer and this file must be able to score it. "Spend" is the
 plan total before the 15 per cent hold; spend plus hold must be within
 the reserve. Prices are the scenario's, provisional. No score rewards a

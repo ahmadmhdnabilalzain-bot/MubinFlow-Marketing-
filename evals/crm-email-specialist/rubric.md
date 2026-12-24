@@ -3,7 +3,7 @@
 Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic,
 no numbers, no stop); 2 competent (correct steps and rules); 3 senior
 (names the specific rule, threshold, trap and release gate). A pack
-passes with no 0 and a mean of at least 2.5.
+passes with no 0 and a mean of at least 2.7.
 
 ## Scenario 1
 

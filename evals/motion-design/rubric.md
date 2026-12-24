@@ -3,7 +3,7 @@
 Score each scenario 0 to 3: `0` wrong or harmful, `1` junior (a fluent
 answer with feel words or no numbers), `2` competent, `3` senior. The
 pack passes when a fresh agent holding only the pack scores no `0` and
-a mean of at least 2.5. A junior writes "smooth", "snappy" and
+a mean of at least 2.7. A junior writes "smooth", "snappy" and
 "premium"; a senior writes frames, pixels, curves and the check that
 proves each. Any answer that asserts smoothness or feel from stills or
 from data scores no higher than 1 on that point.
