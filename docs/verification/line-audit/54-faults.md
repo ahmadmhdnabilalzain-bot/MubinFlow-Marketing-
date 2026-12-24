@@ -52,3 +52,27 @@
 - evals/managing-director/scenarios.md: doubled "the The".
 - evals/managing-director/scenarios-stretch.md: prices asked "from the
   sheet"; now from the fixed price.
+- evals/marketing-strategist/qf-questions.md
+  Line: 1, 6. Said: "quote flow"; "strategy, made before the quote".
+  Now: recommendation flow; strategy made after payment. Why: we send no
+  quote; win-plan.md says after payment.
+- evals/marketing-strategist/rubric.md
+  Line: S10, S14. Said: "CRM email to 1,900 contacts"; "e-mail subject line
+  and image-off version".
+  Now: email named as the client's own task in one line; head note added. Why:
+  4uf.
+- evals/marketing-strategist/rubric-bar.md
+  Line: head. Said: no note on client sends.
+  Now: 4uf head note added. Why: 4uf; B3 asks for lifecycle plays.
+- evals/marketing-strategist/rubric-cu.md
+  Line: head. Said: no note on client sends.
+  Now: 4uf head note added. Why: 4uf; CU-16 asks for nurture.
+- evals/marketing-strategist/rubric-stretch.md
+  Line: S2. Said: holding statement "in Gulf Arabic".
+  Now: Arabic, MSA unless the client asks for a dialect. Why: 4um, 4rh.
+- evals/marketing-strategist/rubric-u07.md
+  Line: case 4. Said: "change request".
+  Now: added paid work is a new order. Why: no change orders.
+- evals/marketing-strategist/scenarios-bar.md
+  Line: B8. Said: "prepare the Account Manager for the meeting".
+  Now: prepare the written reply. Why: no meetings with clients.
