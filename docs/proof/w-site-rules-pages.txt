@@ -1,0 +1,8 @@
+5bb as settled: a built film site naming one further page (projects),
+Chromium, scanRich + richMediaResult, 24 December 2026.
+
+/en/ PASS carries film
+/en/projects.html FAIL film: the page does not load a.mp4
+/en/marketing.html PASS the design does not name marketing
+/en/privacy.html PASS a privacy page needs none (5bb)
+/en/contact.html PASS a contact page needs none (5bb)

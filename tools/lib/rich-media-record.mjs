@@ -8,6 +8,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { needsNone }
+  from '../../packages/site-check/src/bar/rich-media.mjs';
 
 export const KINDS = ['live-3d', 'film', 'made-3d'];
 export const PLAN_FILE = 'rich-media.json';
@@ -15,6 +17,16 @@ const FILM = /\.(mp4|webm|mov)$/i;
 const STILL = /\.(webp|avif|jpe?g|png)$/i;
 const LIVE = /getContext\(\s*['"](webgl2?|experimental-webgl)|WebGLRenderer/;
 const list = (v) => (Array.isArray(v) ? v : []);
+
+/** The further pages a design may name; the opening page always counts. */
+function pageProblems(pages) {
+  if (pages === undefined) return [];
+  if (!Array.isArray(pages) || !pages.every((x) => /^[a-z0-9-]+$/.test(x))) {
+    return ['website-design: "pages" is a list of page names (5bb)'];
+  }
+  return pages.filter(needsNone).map((x) => `website-design: the ${x} page `
+    + 'needs none of the three: do not name it (5bb)');
+}
 
 /** Why a design's choice is refused; [] when it stands. */
 export function richProblems(rich) {
@@ -31,6 +43,7 @@ export function richProblems(rich) {
       out.push(`website-design: ${r.kind} says no why`);
     }
   }
+  out.push(...pageProblems(rich.pages));
   const refs = list(rich.references);
   if (!refs.length || !refs.every((u) => /^https:\/\/\S+\.\S+/.test(u))) {
     out.push('website-design: name the reference sites it follows '
@@ -83,7 +96,9 @@ function filesOf(kind, dir, built, made) {
   return built.flatMap((f) => {
     const m = made.get(f.sha);
     if (!m) return [];
-    const fits = kind === 'film' ? FILM.test(f.path)
+    // a render from a model counts as made 3D, never as a film
+    const fits = kind === 'film'
+      ? FILM.test(f.path) && !m.rec.renderedFrom
       : Boolean(m.rec.renderedFrom);
     return fits ? [{ file: path.relative(dir, f.path).split(path.sep)
       .join('/'), from: origin(m.rec) }] : [];
@@ -135,7 +150,15 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
-  return { plan: { routes, references: choice.references }, problems };
+  const pages = list(choice.pages);
+  for (const key of pages) {
+    if (!all.some((f) => path.basename(f) === `${key}.html`)) {
+      problems.push(`website-build: the design names the page ${key} and the `
+        + 'build holds none');
+    }
+  }
+  return { plan: { routes, ...(pages.length ? { pages } : {}),
+    references: choice.references }, problems };
 }
 
 const text = (plan) => `${JSON.stringify(plan, null, 1)}\n`;
