@@ -1,9 +1,10 @@
 # Auto-fix limits
 
-Use before changing anything on a client's live site. Changing a live
-site is a release, and the client makes releases unless a standing
-release covers them. The owner wants broken links and errors fixed
-automatically; this file says how far "automatic" goes.
+Use before changing anything on a live site of our own. After delivery we
+hold no access and keep no watch on a client's website: nothing here is
+done on it, and no maintenance mandate is offered. A client who asks gets
+written steps their own people run. The tiers still say how far
+"automatic" goes on our own site and on our staging copies.
 
 ## The rule
 

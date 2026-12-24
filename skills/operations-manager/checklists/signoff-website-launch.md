@@ -32,8 +32,8 @@ form and every event, in both languages.
        confirms; each event fires once, seen in the destination.
 10. [ ] Backup made; rollback rehearsed; the client owns domain, hosting,
         certificate and tags (we host nothing), each with a second admin.
-11. [ ] Watch plan with names for week one; `held: no field data`
-        written; 28-day review dated.
+11. [ ] Week-one notes for the client (we keep no watch); `held: no field
+        data` written.
 12. [ ] Note says "ready for the client's approval", not "released".
 13. [ ] The `qa-report` and every build round's reviews are attached;
         the business read and the client's concept approval are on file.

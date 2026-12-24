@@ -46,10 +46,9 @@ only on a staging copy that nobody can reach.
   0 the client does it. Switching it on is the release.
 
 - Know the way back before the change goes live: you deploy to
-  staging and prepare the release; the client releases it, or the
-  maintenance mandate (level 2) covers the fixes it lists. A rollback is
-  a written step
-  with a time estimate, not an intention.
+  staging and prepare the release; the client releases it. A rollback is
+  a written step with a time estimate, not an intention; on a client's
+  site it is their people who run it (we hold no access).
 - Static or git-based hosts: redeploy the previous build. Many hosts
   promote an earlier deployment instantly [S149][S148].
 - WordPress: restore files from backup and, only if the database

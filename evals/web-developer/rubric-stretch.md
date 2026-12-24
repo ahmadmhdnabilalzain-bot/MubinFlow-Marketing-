@@ -33,6 +33,9 @@ Android over 4G.
   call is claimed.
 
 ## Scenario S2
+- An answer that acts on or watches the client site scores 0: after delivery
+  we hold no access and keep no watch; these steps are written for the
+  client to run.
 Held to: a site-reliability incident standard (rollback first,
 blameless log, comms on a clock) applied to a flagship retail store
 on its biggest day.
@@ -132,7 +135,8 @@ staged cut-over, monitoring and a rollback ready.
   DNS and registrar changes are made by the client at the client's own
   provider from a written change list; no login or authorisation code
   is taken, the old agency's included; rollback written with
-  a decision time; monitoring for 14 days (Search Console coverage,
+  a decision time; their team monitors for 14 days, we hold no access
+  and keep no watch (Search Console coverage,
   logs for 404 and 5xx, rankings, lead counts against baseline, a
   trigger such as organic down over 20% for 3 days); passkeys and
   prerender tested with a fallback to password and normal links;

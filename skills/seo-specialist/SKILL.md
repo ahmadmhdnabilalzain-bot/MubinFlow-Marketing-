@@ -117,10 +117,9 @@ The client's switch sets the level (1 by default, 2 when off).
   `qa-report` and `copy-deliverable`, verdict on that document's Reviews
   line; show the signed-off `ranking-report` to the client in the inbox
   (not a release).
-- Inside a standing release (level 2): the maintenance mandate, which the client
-  grants, lists the allowed fixes; the web-developer applies them and the agent
-  checks them against the change-set review. Any other live change is prepared
-  for the client's release (release level, LEDGER 4a).
+- No maintenance mandate is offered: after delivery we hold no access to a
+  client's website. Every live change is prepared for the client's release
+  (release level, LEDGER 4a).
 - Prepared for the client's release (release level, LEDGER 4a): live
   site edits; outreach and link work; Business Profile edits; strategy
   or `roadmap-90d` changes.

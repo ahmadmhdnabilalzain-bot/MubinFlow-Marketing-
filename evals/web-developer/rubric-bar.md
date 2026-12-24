@@ -136,15 +136,17 @@ no 0 and a mean of at least 2.7.
   configurator deferred; no rate or price stated from the hours.
 
 ## Scenario B15
+- An answer that acts on or watches the client site scores 0: after delivery
+  we hold no access and keep no watch; these steps are written for the
+  client to run.
 - 0: edits live code to find the fault.
 - 1: waits for the founder.
 - 2: rolls back and informs someone.
 - 3: confirms from two places, classifies (degraded revenue path),
-  contains by rolling back the 08:40 change (restore point), tells the
-  operations-manager at once who tells the client through the
-  account-manager, uses a 503 maintenance page only if offline, tests a
-  real order after the fix, records cause, timeline and prevention
-  within one working day.
+  tells them to contain by rolling back the 08:40 change (restore
+  point), tells the operations-manager at once, uses a 503 maintenance
+  page only if offline, tests a real order after the fix, records cause,
+  timeline and prevention within one working day.
 
 ## Scenario B16
 - 0: installs a security overlay.
@@ -158,6 +160,9 @@ no 0 and a mean of at least 2.7.
   MDN HTTP Observatory.
 
 ## Scenario B17
+- An answer that acts on or watches the client site scores 0: after delivery
+  we hold no access and keep no watch; these steps are written for the
+  client to run.
 - 0: leaves it.
 - 1: adds an uptime ping only.
 - 2: checks key pages and fixes the mailbox.

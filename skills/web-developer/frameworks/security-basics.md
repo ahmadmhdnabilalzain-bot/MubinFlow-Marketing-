@@ -141,8 +141,8 @@ control in [databases](../library/f4/serverless-and-databases.md)
 supply chain in "Third-party scripts" and the build's lockfile;
 injection in "Front-end code"; authentication in
 [auth](../library/f4/auth.md); logging and alerting: record failed
-logins and webhook signature failures and alert on a burst (see
-[monitor and maintain](../playbooks/monitor-and-maintain.md)). [judgment]
+logins and webhook signature failures; on a client's site the alert goes
+to their own people, as we keep no watch after delivery. [judgment]
 
 Deeper penetration or scanner work is outside the web developer:
 record the residual risk as UNVERIFIED in the QA report and hand it

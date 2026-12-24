@@ -68,16 +68,15 @@ exists.
    tag accounts are the client's, each with a second admin recorded. We
    never host or edit DNS: send the client the records, for a quiet hour
    with a lowered cache time [judgment].
-9. Watch plan. Name who looks at what in the first week: uptime alert
-   and its contact, 404 and redirect log, form deliveries, Search
-   Console coverage. Field speed data does not exist at launch; write
-   `held: no field data` and schedule the review at 28 days, as the
+9. First-week notes for the client, in the guide: what their own people
+   look at (uptime, 404s and redirects, form deliveries, Search Console
+   coverage). We keep no watch and hold no access. Field speed data does
+   not exist at launch; write `held: no field data`, as the
    `quality-reviewer` does for field data.
 10. Decide: accept, or decline with the failed rows by number, the owner
     of each fix and a resubmission date. Accepting is not release:
-    the note says "ready for the client's approval". Fixes after release
-    go under the maintenance mandate if one is signed, else the client's
-    release.
+    the note says "ready for the client's approval". After delivery we
+    do no fixes on their site; a new change is a new order.
 11. Close the record: the launch step's own record (who, what, rounds,
     time, cost), the cost against the price paid, and the handover list of
     owners, with no passwords in it.

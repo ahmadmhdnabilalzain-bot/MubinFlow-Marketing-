@@ -190,12 +190,13 @@ product page today:
 the Falcon Bags product page today; asked by the client's owner.
 Guardrails: behind a flag; off for reduced motion and on phones under
 the gate; trace run on one mid-range phone before launch or UNVERIFIED.
-Day one: watch add-to-cart rate and frame times hourly; roll back if
+Day one: the client watches add-to-cart rate and frame times hourly and
+rolls back if
 add-to-cart falls 15% against the last week or any frame passes 100 ms.
 Refused lines: "it was tested"; "it is safe on every phone"; "the
 agency approved it".
-Support: fixes and rollback until 2026-12-27; new motion or a redesign
-is a new order.
+Support: none after delivery (no access, no watch); new motion or a
+redesign is a new order.
 This record does not protect: sales lost while the page is slow, a
 buyer's first bad visit, or the client's own brand harm.
 ```
