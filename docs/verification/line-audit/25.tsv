@@ -115,7 +115,7 @@ skills/ffmpeg/judging-an-ffmpeg-output.md	130	3fb8660f3ac2	-	0	measure, hold jud
 skills/ffmpeg/overlays-and-logos.md	153	5c5b4b71793a	-	0	scale logo, place inside safe area, fade it
 skills/ffmpeg/pixel-formats-profiles-faststart.md	130	756a8df7ba84	-	0	deliver yuv420p with faststart; thicker red type
 skills/ffmpeg/platform-handoff.md	134	14bb6aac6ae8	-	0	one 2 s closed GOP file per destination
-skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	90881e405466	0	matrix per placement, encode from master, spec check
+skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	90881e405466	1	matrix per placement, encode from master, spec check
 skills/ffmpeg/playbook-archive-master.md	135	022b88567b31	-	0	FFV1 or ProRes archive, hashes, checksum, sidecars
 skills/ffmpeg/playbook-bilingual-captioned-master.md	133	67a477cb362f	-	0	soft tracks plus burned versions, Arabic gate
 skills/ffmpeg/playbook-generated-assembly.md	129	ea079c5e44f9	-	0	probe, detect, normalise, join generated clips
@@ -137,7 +137,7 @@ skills/ffmpeg/troubleshooting.md	118	a626778aef6a	a7b2275a8d09	1	read first erro
 skills/film-editor/checklists/rights-scope-check.md	59	6091df365679	aae9c373b12c	1	record what each rights row permits before cutting
 skills/film-editor/examples/daleel-rough-cut.md	88	7a5fe2b5bfd9	e255e865eb37	11	worked rough cut: shots, beats, length, rhythm, hand-offs
 skills/film-editor/SKILL.md	250	bea8d551e319	-	0	cut every film, lock at signature, deliver versions
-skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	fd26f0bb124f	0	check Arabic and English caption timing and shaping
+skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	fd26f0bb124f	1	check Arabic and English caption timing and shaping
 skills/film-editor/checklists/final-film-audit.md	59	2eb51314cc71	-	0	audit delivered files with evidence before review
 skills/film-editor/checklists/passes-and-lock-check.md	47	207b44bbba6f	-	0	take in passes against the locked frame list
 skills/film-editor/checklists/rough-cut-check.md	67	f8e527faf4b4	-	0	pass rough cut on evidence before Director

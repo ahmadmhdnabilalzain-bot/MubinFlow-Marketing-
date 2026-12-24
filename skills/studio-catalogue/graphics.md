@@ -93,8 +93,8 @@ Properties:
 - `layout` (one of rows | columns, default "rows"): Bars: rows (portrait) or
   columns.
 - `values` (text, required): Numbers separated by commas, one per label.
-- `labels` (list of text {text, lang}, 1 or 2, required): One label per value,
-  in the order shown.
+- `labels` (list of text {text, lang}, 1 or more, required): One label per
+  value, in the order shown.
 - `max` (number, 0.0001 to 1000000000, optional): Top of the bar scale; the
   largest value when left out. Never below the data.
 - `highlight` (whole number, -1 to 5, default -1): Index of the mark in the

@@ -16843,7 +16843,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -21876,11 +21876,9 @@
     "never its cost ⏎ // Each service apart from content, as a ",
     "line of its own: never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/held-service-line.test.ts"
    ]
   },
   {
@@ -23783,6 +23781,21 @@
    "evidence": [
     "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-overflow.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// overflows, so a page is compared with the width asked ",
+    "for, never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -26320,7 +26333,7 @@
   },
   {
    "id": "packages/engine/src/marketing/proposal-price.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// never to set a price. One piece is made once and ",
@@ -28045,10 +28058,11 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. */ ⏎ // ",
+    "the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32934,11 +32948,13 @@
     "the cost of ⏎ // tier that cannot be priced is refused, ",
     "never shown with prices to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/held-price.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/review-held.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -38203,12 +38219,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ /** The publish the confirmations must be ",
-    "for. */"
+    "ten checks ⏎ /** Given only for our own site; a client's ",
+    "never goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -40562,6 +40578,21 @@
    ]
   },
   {
+   "id": "packages/site-workspace/src/built-files.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// TODO: a file over this is not read, and the page checks ",
+    "refuse it by"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-workspace/src/confine.ts",
    "rules": 1,
    "kinds": "website",
@@ -41165,6 +41196,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/catalogue-lists.test.ts",
     "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },
@@ -42141,6 +42173,34 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/make.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** One name per order, so that two cards never share a ",
+    "file. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/review-titles.test.ts",
+    "packages/studio/tests/titles-rendered.test.ts"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a hit is judged against the ordered length, never a ",
+    "stretched one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/review-titles.test.ts",
+    "packages/studio/tests/titles-rendered.test.ts"
    ]
   },
   {
@@ -77061,8 +77121,8 @@
    "kinds": "all",
    "words": [
     "wrong place, it is MSA where dialect is wanted (never on a ",
-    "website). ⏎ Standard (white dialect only if the client ",
-    "asked) and test any"
+    "website). ⏎ Standard (a dialect only if the client asked) ",
+    "and test any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86374,7 +86434,7 @@
   },
   {
    "id": "skills/motion-design/film-titles.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- Small words, cards, lower thirds and credits are made by ",
@@ -105854,11 +105914,11 @@
   },
   {
    "id": "skills/web-developer/SKILL.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
-    "never-ship list, hero reviewed cold, eight widths). Build ",
-    "reference: ⏎ ## Step one: the never list"
+    "never-ship list, hero reviewed cold, every width of the ",
+    "list). Build ⏎ ## Step one: the never list"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107132,9 +107192,9 @@
    "rules": 7,
    "kinds": "website",
    "words": [
-    "references below are never copied. [S39524][S39525] No ",
-    "solid is built ⏎ 10 gave a smooth bead that read as ",
-    "plastic. Never use a sphere, torus"
+    "only; the two references below are never copied. ",
+    "[S39524][S39525] No solid is built ⏎ 10 gave a smooth bead ",
+    "that read as plastic. Never use a sphere, torus"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110756,8 +110816,8 @@
    "kinds": "website",
    "words": [
     "scroll, and carry film grain so the dark areas never band. ",
-    "The page ⏎ (eight widths) and look at it with `site_look`. ",
-    "The preview must show"
+    "The page ⏎ it with `site_look`. The preview must show the ",
+    "moving field, not the still"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111683,7 +111743,7 @@
   },
   {
    "id": "skills/website-guide/owner-guide-2.md",
-   "rules": 13,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "count alone refuses one (4jh, 4qm, 4za, 4zc). Ads and post ",

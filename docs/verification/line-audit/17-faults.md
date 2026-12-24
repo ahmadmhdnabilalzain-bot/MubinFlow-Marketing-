@@ -198,3 +198,16 @@
 - `skills/community-manager/examples/review-strike-dental.md`:
   Said the English reply was 34 words; it is 26.
   line 34: said the reply is 34 words; it is 26; count mended
+
+## gates-reach single-line mends
+
+- skills/community-manager/examples/arabizi-refund-complaint.md
+- skills/community-manager/examples/conflicting-orders-night-delivery.md
+- skills/community-manager/examples/copied-post-surge-zahra.md
+- skills/community-manager/examples/review-strike-dental.md
+- skills/community-manager/examples/sample-hidden-comments-farha.md
+- skills/community-manager/frameworks/affected-families-script.md
+- skills/community-manager/frameworks/arabic-english-mixed.md
+- skills/community-manager/frameworks/holding-statement.md
+- skills/community-manager/frameworks/incident-conflicting-orders.md
+- skills/community-manager/frameworks/measuring-answers.md

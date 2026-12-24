@@ -131,7 +131,7 @@ its fixed place and, beside it, a quieter "see a box opened, 30
 seconds" film link. The build file says: "first-time gift buyers do
 not know what is in a box; the film is the cheaper yes".
 
-## Scenario D8: eight widths, and a UAE fact
+## Scenario D8: every width of the list, and a UAE fact
 
 Brief: a bilingual page for Sahaab passed its automated scan at 390
 and 1440 px in English. Two ways to finish before hand-off:
@@ -141,8 +141,8 @@ the English page with `dir="rtl"` set and the strings replaced, and
 the headline uses letter-spacing of 0.2em in both languages to match
 the brand's Latin capitals.
 
-Direction B: render both languages at 320, 375, 414, 768, 1024,
-1280, 1440 and 1920, look at each first screen and walk each page;
+Direction B: render both languages at 320, 390, 768, 1024, 1440,
+1920 and a phone held sideways, look at each first screen and walk each page;
 remove letter-spacing from Arabic and give it its own emphasised
 word and line breaks; mirror directional icons only; send the Arabic
 pictures to the automated Arabic checks; render all

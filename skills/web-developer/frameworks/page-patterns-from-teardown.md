@@ -123,5 +123,6 @@ Verified: 2026-12-11
   pattern costs completions. Use the plain pattern and measure.
 - **RTL**: mirror the order of a carousel and the side of a sticky bar,
   never the photo.
-- **Trap**: `backdrop-filter` on a phone with weak GPU; test scroll on
-  the slowest tier of the eight widths.
+- **Trap**: `backdrop-filter` on a phone with weak GPU; test scroll on the
+  slowest tier of every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways).

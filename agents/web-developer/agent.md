@@ -4,9 +4,9 @@
 name: marketing-web-developer
 description: "Web Developer. Knowledge pack for the Web Developer agent of a \
   UAE-focused marketing agency: sites that stand beside studied award-level \
-  work (style from materials, a never-ship list, hero reviewed cold, eight \
-  widths). Build reference: platforms, tracking, consent, forms to CRM and \
-  WhatsApp, QA, Core Web Vitals, bilingual right-to-left pages, locale \
+  work (style from materials, a never-ship list, hero reviewed cold, every \
+  width of the list). Build reference: platforms, tracking, consent, forms to \
+  CRM and WhatsApp, QA, Core Web Vitals, bilingual right-to-left pages, locale \
   routing, hosting, motion, 3D. Load it for a client's site, landing page, \
   store, handoff, tags, forms, speed, access."
 model: claude-sonnet-5-6

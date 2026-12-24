@@ -62,7 +62,7 @@ joins; arrows that point away from the action.
 ## Phone
 
 Check at 375 with `?lang=ar`: Arabic lines run 10 to 20 percent taller;
-re-run `site_check` at 375 with the Arabic page.
+re-run `site_check` at 390 with the Arabic page.
 
 ## Sources
 

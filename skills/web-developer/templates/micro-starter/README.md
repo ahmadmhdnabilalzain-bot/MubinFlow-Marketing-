@@ -19,10 +19,10 @@ replaced with the client's own words before anything ships.
 
 ## How the agent uses it
 
-Seed a workspace from this folder with `site_workspace`, then install,
-build and preview through the same tool. Check the result with
-`site_check` at the eight widths. The recipe
-`library/craft/cap-micro.md` explains each interaction and when to use
+Seed a workspace from this folder with `site_workspace`, then install, build and
+preview through the same tool. Check the result with `site_check` at every width
+of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways). The
+recipe `library/craft/cap-micro.md` explains each interaction and when to use
 it. Stills of the starter are in `shots/`.
 
 ## Where things live

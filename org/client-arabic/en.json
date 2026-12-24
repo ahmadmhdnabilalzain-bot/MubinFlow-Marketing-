@@ -112,7 +112,6 @@
     "step.brief-confirm": "read your brief and confirm it",
     "step.payment": "pay in full, so the design work can start",
     "step.approve": "check the site and give your final approval",
-    "step.hosting": "tell us where the site should go, so we can hand it over",
     "step.launch": "confirm the date you want the site to go live",
     "auto.floor-guidelines": "the design groundwork",
     "auto.council-record": "the design direction",
@@ -147,11 +146,6 @@
     ]
   },
   "piece": {
-    "preview": [
-      "A new piece is ready. Sign in to see it, then approve it or ",
-      "send your comments. You have two revision rounds on each piece. If ",
-      "we hear nothing in {hours} hours, we approve it."
-    ],
     "reminder": [
       "A reminder: a piece is waiting for you. Sign in to approve ",
       "it or send your comments. After {hours} hours of silence we ",

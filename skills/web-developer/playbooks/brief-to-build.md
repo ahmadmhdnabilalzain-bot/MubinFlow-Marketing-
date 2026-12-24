@@ -183,10 +183,10 @@ licence, deadline, fallback); models follow the [3D asset
 rules](../frameworks/3d-asset-rules.md). Platform choice: [build
 choice](../frameworks/build-choice.md).
 
-## 8. Render and look at eight widths
+## 8. Render and look at every width
 
 Every page, in every language of the order (5bf):
-[eight widths](eight-widths.md). Looking is the step; a passing scan
+[every width of the list](eight-widths.md). Looking is the step; a passing scan
 is not a look.
 
 ## 9. Filter

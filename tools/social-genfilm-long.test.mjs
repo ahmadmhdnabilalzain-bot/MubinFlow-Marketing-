@@ -67,7 +67,8 @@ test('a film inside the cap is made, its estimate on the record', () => {
   assert.equal(got.fits.spend, 3.6);
   assert.equal(got.scriptFits.error, undefined);
   assert.equal(got.scriptFits.long.class, 'standard');
-  assert.equal(got.scriptFits.long.usd, 5.1); // with the handles
+  // was 4.5: one render of the shots and nothing else; six handles in
+  assert.equal(got.scriptFits.long.usd, 22.01);
   assert.equal(got.scriptFits.long.waves, 7);
 });
 test('a spoken beat keeps one line, on its first shot, and the voice '

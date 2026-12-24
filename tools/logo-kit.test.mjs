@@ -80,3 +80,15 @@ test('a route on a dark ground still makes a kit (dark ink, light paper)',
     const kit = await makeKit(r, cafeSheet());
     assert.ok(kit.checks.every((c) => c.ok));
   });
+
+test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {
+  const id = identityOf(route(), cafeSheet());
+  assert.equal(id.wordmark.arabic.font, 'ibm-plex-sans-arabic-bold');
+  assert.equal(id.type.arabic.heading, 'ibm-plex-sans-arabic-bold');
+  assert.equal(id.type.arabic.body, 'ibm-plex-sans-arabic-bold');
+  const F = await import(new URL(
+    '../packages/brand-kit/src/fonts.ts', import.meta.url).href);
+  const f = F.fontRecord('ibm-plex-sans-arabic-bold');
+  assert.equal(f.family, 'IBM Plex Sans Arabic');
+  assert.ok(F.shape(f.id, 'سدرة').cmds.length > 0);
+});

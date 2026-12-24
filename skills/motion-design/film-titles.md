@@ -32,6 +32,9 @@ animated page type.
 - A title is never still: 1.00 to 1.05 over the piece.
 - A card lands on a hit of the music in 3 to 5 frames, then drifts.
   The hero title lands with a deep hit; the order reports the second.
+- Words stay on screen at least 1.5 s plus 0.3 s a word. A default
+  length grows to fit; a shorter ordered length is refused.
+- The studio mark's monogram is letters only: code draws no emblem.
 - Sparks, smoke and flares sit both behind and in front of the title.
 - Fast arrivals carry the blur of a 180-degree shutter.
 - 24 frames a second for a cinematic film; 30 to 60 for all other

@@ -9,8 +9,6 @@ import { DEFAULT_MODEL, MODELS } from './social-genfilm-models.mjs';
 import { madeFile, readMade } from './social-genfilm-prepared.mjs';
 import { planShots } from './social-genfilm-plan.mjs';
 import { bindShot } from './social-genfilm-shotrefs.mjs';
-import { countCall } from './social-genfilm-calls.mjs';
-import { shotUsd } from './social-genfilm-price.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
@@ -36,8 +34,6 @@ export async function makeTestTake({ film, id, dir, d, list, takes, pair,
     const prompt = `${b.words} ${s.scene} No music. Vertical film, no text `
       + `on screen.${last?.judged ? ` The last take was refused: ${
         last.judged}. Mend that.` : ''}`;
-    countCall(dir, id, `test take ${n} ${model}`, shotUsd(model,
-      TEST_SECONDS, b.video));
     const got = await d.shot({ fn: b.fn, shot: `test${n}`,
       seconds: TEST_SECONDS, model, prompt, refs: b.refs, names: b.names,
       ...(b.video ? { video: b.video } : {}) });
