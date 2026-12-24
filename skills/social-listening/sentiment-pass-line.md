@@ -55,8 +55,8 @@ Reference rows against tool columns, order positive, negative, neutral:
 Accuracy 146 / 200 = 0.73. Precision and recall: positive 0.73 and
 0.73; negative 0.73 and 0.65; neutral 0.73 and 0.78. Macro-F1 0.73.
 Verdict: conditional. Accuracy sits under 0.75 and negative recall
-0.65 is under 0.70, so use the tool to find negatives, read them by
-hand and publish no sentiment split. Next step: read the 19 missed
+0.65 is under 0.70, so use the tool to find negatives, read them with the reader
+agents and publish no sentiment split. Next step: read the 19 missed
 negatives; if most are dialect or sarcasm, test an alternative.
 
 ## Step 3: the cadence [judgment]
@@ -65,7 +65,7 @@ negatives; if most are dialect or sarcasm, test an alternative.
   a model or language update; a platform changes what it provides; the
   audience changes (new market, new dialect, a campaign in Arabizi);
   or the spot check fails.
-- Weekly spot check while reporting: hand-read 20 random labelled
+- Weekly spot check while reporting: the reader agents read 20 random labelled
   posts; six or more wrong (accuracy 0.70 or lower) triggers the full
   re-test.
 - A re-test uses the same rules and strata, a new draw of posts, and
