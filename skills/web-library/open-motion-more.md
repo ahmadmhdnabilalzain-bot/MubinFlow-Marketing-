@@ -108,7 +108,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: points are plain numbers; recompute them on resize
 - Phone: leave to browser scroll-snap on touch
 - Arabic: horizontal snap points count from the right
-- Use for: full-screen section pages
+- Use for: full-screen section pages, with CSS scroll-snap only
 
 ### Layout variables in plain CSS (github.com/argyleink/open-props)
 - Source: https://github.com/argyleink/open-props, licence MIT

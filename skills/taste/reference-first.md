@@ -123,8 +123,8 @@ returned.
 
 References and examples are read for the UAE market: Dubai and
 Abu Dhabi audiences, English and Arabic (formal Modern Standard; a
-dialect only when the client asks), UAE phone and address forms. No other country's market, calendar or regulator is used as
-a benchmark.
+dialect only when the client asks), UAE phone and address forms. No
+other country's market, calendar or regulator is used as a benchmark.
 
 ## Failure modes
 

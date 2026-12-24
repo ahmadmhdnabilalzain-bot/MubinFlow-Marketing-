@@ -62,7 +62,7 @@ means no code may be taken. Not seen running.
 - Speed: a few KB; keeps native scrollbars, find-in-page and anchors
 - Phone: native touch kept by default
 - Arabic: horizontal mode needs a sign flip for right-to-left
-- Use for: every scroll-led site
+- Use for: reference only; our builds keep native scroll
 - Source: https://github.com/darkroomengineering/lenis, licence MIT, code can be
   adapted with credit
 - Key code idea: Lerp a virtual scroll toward the native target each frame and

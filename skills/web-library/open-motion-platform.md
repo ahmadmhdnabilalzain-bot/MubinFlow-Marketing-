@@ -226,7 +226,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: lerp 0.1; one shared instance, not one per component
 - Phone: leave native momentum scroll on touch
 - Arabic: horizontal sections must read the direction
-- Use for: any Lenis-based build
+- Use for: reference only; our builds keep native scroll
 
 ### Arabic font weight and size pairing (github.com/REALAVAT/ember-saffron)
 - Source: https://github.com/REALAVAT/ember-saffron, no licence file,

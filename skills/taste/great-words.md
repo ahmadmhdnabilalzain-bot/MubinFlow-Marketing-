@@ -55,8 +55,9 @@ Signs:
 Weak, Saffron Row: «نقدم لكم تجربة طعام استثنائية تلبي جميع
 أذواقكم» (We present an exceptional dining experience satisfying
 all your tastes). Formal, vague, a calque of a brochure line.
-Strong, Gulf register (for a client who asked for it): «الطاولة جاهزة، والرز على النار.» (The
-table is ready, the rice is on the fire.) A picture, a home sound,
+Strong, Gulf register (for a client who asked for it):
+«الطاولة جاهزة، والرز على النار.» (The table is ready, the rice is on
+the fire.) A picture, a home sound,
 no claim to prove. Mark it for the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`).
 
