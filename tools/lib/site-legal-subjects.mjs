@@ -4,7 +4,7 @@
 // leaves out the product the form sends, a change is PROPOSED with fixed
 // words from this file, never a model's. Pure.
 const list = (v) => (Array.isArray(v) ? v : []);
-const LANGS = [['english', 'en'], ['arabic', 'ar']];
+const LANGS = ['en', 'ar'];
 const QUOTED = { en: /'([^'\n]{3,60})'/g, ar: /«([^»\n]{3,60})»/g };
 const FORM = { en: /\bform\b/i, ar: /النموذج/ };
 const PRIVACY = { en: /privacy/i, ar: /خصوصية/ };
@@ -22,8 +22,8 @@ const sentences = (text) => String(text ?? '').split('\n')
 
 /** Each filed sentence with its page and language. */
 const filed = (f) => Object.entries(f.legal ?? {}).flatMap(([page, text]) =>
-  LANGS.flatMap(([language, key]) => sentences(text[key])
-    .map((from) => ({ page, language, key, from }))));
+  LANGS.flatMap((key) => sentences(text[key])
+    .map((from) => ({ page, language: key, key, from }))));
 
 /** The privacy subject's label in the words the legal text quotes. */
 export function quotedPrivacy(f) {

@@ -38,11 +38,15 @@ function oneLabel(pages) {
 const under = (text, lines) => `${text.split(/^-{3,}$/m)[0].trimEnd()}`
   + `\n\n---\n${lines.join('\n')}`;
 
+const withFooter = (text, foot) => Object.fromEntries(
+  Object.entries(text).map(([code, t]) =>
+    [code, { ...t, body: under(t.body, foot[code]) }]));
+
 function filedFooter(f, pages) {
   const foot = footerOf(f);
   if (!foot) return pages;
   return pages.map((p) => (p.path !== '/' ? p : { ...p,
-    english: under(p.english, foot.en), arabic: under(p.arabic, foot.ar) }));
+    text: withFooter(p.text, foot) }));
 }
 
 const filedLines = (f, home) => home && { home: { ...home,

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { OWN_POSITIONING } from './positioning-own.mjs';
+import { byLanguage } from './site-page-text.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const SITE = 'jobs/mubinflow-ae-site';
@@ -61,11 +62,11 @@ export function setOf(product) {
  * website copy, as a fact with its source. */
 export function pageFacts(product) {
   const doc = read(`${SITE}/docs/website-copy.json`);
-  const page = (doc.body ?? doc).pages
+  const page = byLanguage('website-copy', doc.body ?? doc).pages
     .find((p) => p.path === SETS[product].page);
   if (!page) throw new Error(`the signed copy has no page of ${product}`);
   // what their documents say comes from the profile, never from here
-  return page.english.split(/\n\s*-{3,}/)[0].split(/\n+/)
+  return page.text.en.body.split(/\n\s*-{3,}/)[0].split(/\n+/)
     .filter((l) => l.trim() && !l.startsWith('#') && !/^Book /.test(l))
     .map((say) => ({ say, source: `${SITE}/docs/website-copy.json, ${
       SETS[product].page}` }));
