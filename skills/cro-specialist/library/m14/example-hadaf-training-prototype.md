@@ -14,7 +14,7 @@ recruited).
 
 ## The round
 
-Two layouts in Figma, each with real Arabic and English copy, the
+Two layouts, each with real Arabic and English copy, the
 Arabic built as its own right-to-left file. Eight blind
 `task-visitor` runs, four per layout, at phone width.
 Counts: layout A, 3 of 4 completed; layout B, 1 of 4.

@@ -1795,7 +1795,7 @@
   ]},
   {"file":
    "competitive-gap-analysis.md",
-   "hash":"c7d7f09013",
+   "hash":"5d1797a741",
    "tags":[
    "rival","pages","client","link","tool","data","type","ranked"
   ],"sections":[
@@ -1859,7 +1859,7 @@
   ]},
   {"file":
    "crawl-audit-settings.md",
-   "hash":"671f15a7e6",
+   "hash":"76c0054093",
    "tags":[
    "crawl","urls","site","rendering","page","s4214","threads","audit"
   ],"sections":[
@@ -1926,9 +1926,9 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"7ff4d8d4d5",
+   "hash":"6c0c533758",
    "tags":[
-   "pages","first","client","days","done","links","change","hours"
+   "pages","first","client","days","done","hours","links","change"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
@@ -1967,7 +1967,7 @@
   ]},
   {"file":
    "hreflang-pairs.md",
-   "hash":"1047afc465",
+   "hash":"853b9c4ac1",
    "tags":[
    "page","arabic","language","tags","english","s12200","check","sitemap"
   ],"sections":[
@@ -1978,9 +1978,9 @@
    [54,2,"The rules as Google states them today"],
    [82,2,"Choosing the method"],
    [100,2,"Decision points"],
-   [113,2,"Failure modes"],
-   [120,2,"Effort"],
-   [126,2,"Sample test: canonical and hreflang across languages"]
+   [112,2,"Failure modes"],
+   [119,2,"Effort"],
+   [125,2,"Sample test: canonical and hreflang across languages"]
   ]},
   {"file":
    "javascript-rendering-diagnostics.md",
@@ -2059,7 +2059,7 @@
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"1164eb0466",
+   "hash":"edc505e1a4",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
@@ -2143,7 +2143,7 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"5becbddac1",
+   "hash":"9c1643e849",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2185,7 +2185,7 @@
   ]},
   {"file":
    "multilingual-seo.md",
-   "hash":"91648a8280",
+   "hash":"ef89bac768",
    "tags":[
    "page","arabic","language","hreflang","translations","pair","english",
    "links"
@@ -2193,14 +2193,14 @@
    [1,1,"Playbook: multilingual SEO (Arabic and English)"],
    [11,2,"Decide the structure first"],
    [28,2,"Steps"],
-   [66,2,"Translated results in Google"],
-   [75,2,"Translation versus localisation: rule"],
-   [85,2,"Decision points"],
-   [95,2,"Failure modes"],
-   [105,2,"Settings read from Google, 2026-12-14"],
-   [119,2,"Advanced methods"],
-   [136,2,"Choosing"],
-   [147,2,"Effort"]
+   [67,2,"Translated results in Google"],
+   [76,2,"Translation versus localisation: rule"],
+   [86,2,"Decision points"],
+   [96,2,"Failure modes"],
+   [106,2,"Settings read from Google, 2026-12-14"],
+   [120,2,"Advanced methods"],
+   [137,2,"Choosing"],
+   [148,2,"Effort"]
   ]},
   {"file":
    "on-page-change-set.md",
@@ -2345,7 +2345,7 @@
   ]},
   {"file":
    "site-move-redirects.md",
-   "hash":"1fdb60a0ec",
+   "hash":"1e66779fdc",
    "tags":[
    "pages","rules","redirect","list","site","link","urls","domain"
   ],"sections":[
@@ -2353,12 +2353,12 @@
    [12,2,"Why the map is judgement, not a lookup"],
    [25,2,"Steps"],
    [60,2,"What Google says about the move itself (read 2026-12-14)"],
-   [88,2,"Choosing the move shape"],
-   [104,2,"Decision points"],
-   [117,2,"Failure modes"],
-   [126,2,"Effort"],
-   [131,2,"At a million URLs: rules, not rows"],
-   [175,2,"Expired listings: 410 or the parent"]
+   [89,2,"Choosing the move shape"],
+   [105,2,"Decision points"],
+   [118,2,"Failure modes"],
+   [127,2,"Effort"],
+   [132,2,"At a million URLs: rules, not rows"],
+   [176,2,"Expired listings: 410 or the parent"]
   ]},
   {"file":
    "site-order-seo-brief.md",

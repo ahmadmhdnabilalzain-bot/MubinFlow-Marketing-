@@ -65827,7 +65827,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/trust-and-social-proof.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "Use when choosing what proof a page carries and where. Do ",
@@ -65877,8 +65877,8 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "of visitors needed first and do not stop early on a lucky ",
-    "day."
+    "of visitors needed first; we stop early only when the rule ",
+    "set in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65914,6 +65914,20 @@
     "page; do not send an Arabic query to an English page. ⏎ ",
     "and the code they gave; do not send to a generic home ",
     "page."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/cro-specialist/library/f5/experiment-qa.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "in the sheet (12 per arm at most)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97634,8 +97648,8 @@
    "kinds": "seo-geo",
    "words": [
     "or the web-developer runs these settings from your written ",
-    "spec. Never ⏎ tool; never send client personal data to ",
-    "them."
+    "spec. Never ⏎ maker's key to the tool, and never send ",
+    "client personal data."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97710,7 +97724,7 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/hreflang-pairs.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "seo-geo",
    "words": [
     "showing, and that is lost Arabic traffic the client may ",
@@ -97888,7 +97902,7 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/multilingual-seo.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "seo-geo",
    "words": [
     "only when the business runs separate legal entities or ",

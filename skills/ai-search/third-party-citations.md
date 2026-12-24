@@ -65,11 +65,12 @@ third-party mention: [judgment]
 1. Find the roundups and comparison posts that already rank for the
    client's English and Arabic shortlist questions, from the prompt
    set's cited sites, and note who owns each and how it picks entries.
-2. Ask for a place only where the client truly fits the list, with a
-   plain fact sheet the editor can check. Never pay for a place that is
-   not marked as paid, and never write a roundup that ranks the client
-   first without saying who wrote it: Google's spam policies treat
-   paid links without marking and thin self-promotion as risks.
+2. Draft a request for the client to send, only where the client truly
+   fits the list, with a plain fact sheet the editor can check. Never
+   pay for a place that is not marked as paid, and never write a roundup
+   that ranks the client first without saying who wrote it: Google's
+   spam policies treat paid links without marking and thin
+   self-promotion as risks.
 3. Log each placement with its live address, date and the site's
    standing, and re-check monthly that it still stands.
 4. Report placements beside the citation rate, never as a result by

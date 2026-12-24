@@ -59,7 +59,8 @@ strategy TARGET_COST not available with Campaign Budget Optimization.
    inside its own window; compare to the partner's install count and
    expect a gap ([measurement](../measurement/SKILL.md)
    attribution file). [judgment]
-5. **App ads to the UAE audience**: Arabic and English versions, and
+5. **App ads to the UAE audience**: a version in each language the
+   client chose (5bf), and
    Instagram Stories and Reels formats first, since that is where UAE
    attention sits ([uae-market](../uae-market/SKILL.md) media
    platforms). [judgment]
