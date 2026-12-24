@@ -16,7 +16,10 @@ export const launchOn = (env = process.env) =>
 
 export const unsettled = (order) => Boolean(
   order.siteLaunch?.switch?.pending || order.siteLaunch?.switch?.unproved
-  || order.siteLaunch?.release?.pending);
+  || order.siteLaunch?.release?.pending || pagesUp(order));
+/** Cloudflare: a release was being switched in and nothing has read it. */
+export const pagesUp = (order) => Boolean(
+  order.siteLaunch?.asked && order.siteLaunch?.pages);
 
 export function launchDue(order, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;

@@ -17,6 +17,7 @@ import { domainSteps, sameDomain } from "./domain";
 import { namesOf, senderOf, SENDING } from "./names";
 import { forPages } from "./pages-worker";
 import { evidenceOf, needsOf } from "./evidence";
+import { settlePages } from "./settle-pages";
 import { putForm, stop, type LaunchState, type Site, type Tools }
   from "./state";
 
@@ -201,7 +202,10 @@ async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
       return {};
     });
   await unprepare(i, m);
-  if (back.ok) delete i.state.pages;
+  if (back.ok) {
+    delete i.state.pages;
+    delete i.state.asked;
+  }
   return back.ok ? { bad } : { left: true, bad: [...bad,
     `the old version was not restored: ${back.message}`] };
 }
@@ -222,12 +226,15 @@ async function record(i: LiveInput, m: Made, deployId: string) {
     at: new Date(i.tools.now()).toISOString() };
   delete i.state.prepared;
   delete i.state.pages;
+  delete i.state.asked;
   delete i.state.rolledBack;
   i.save(i.state);
 }
 
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
+  const settled = await settlePages({ ...i, job: i.site.job });
+  if (!settled.ok) return settled;
   if (i.state.live?.fingerprint === fingerprint) {
     // the same files and settings, a later build number: done for it too
     if (i.state.live.stamp !== i.stamp) {
@@ -248,8 +255,16 @@ export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   if (waits) return { ...stop("domain-waiting",
     `the domain ${m.host} does not point at the site yet`, "client"),
   steps: waits };
+  // what the next run settles first, if this one stops after the deploy
+  i.state.asked = { fingerprint, stamp: i.stamp, url: `https://${m.host}`,
+    at: new Date(i.tools.now()).toISOString() };
+  i.save(i.state);
   const { answer, backup } = await switchOver(i, m, formServer);
   if (!answer.ok) {
+    // unless ours may still be up, there is nothing left to settle
+    if (!["not-restored", "no-earlier-version"].includes(answer.code)) {
+      delete i.state.asked;
+    }
     await unprepare(i, m);
     return answer;
   }

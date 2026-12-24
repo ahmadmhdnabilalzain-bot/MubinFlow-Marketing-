@@ -8,4 +8,5 @@ export { goLiveElsewhere, resultOf, type ElsewhereInput }
   from "./elsewhere";
 export { rollbackElsewhere, settleElsewhere } from "./over";
 export { rollbackSite, type BackInput } from "./rollback";
+export { pagesUnsettled, settlePages } from "./settle-pages";
 export type { LaunchState, Site, Staged, Released, Tools } from "./state";

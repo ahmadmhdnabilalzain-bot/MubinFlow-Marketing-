@@ -10,7 +10,8 @@ import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
-import { BACK, LIVE, STAGING, unsettled } from './site-launch-due.mjs';
+import { BACK, LIVE, STAGING, pagesUp, unsettled }
+  from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
 
@@ -148,6 +149,7 @@ async function liveElsewhere(ctx, at, host) {
 async function settled(ctx, step) {
   const { file, deps, order, jobNumber } = ctx;
   if (!unsettled(order)) return null;
+  if (pagesUp(order)) return settledPages(ctx, step);
   const host = elsewhere(order);
   const backups = deps.backups?.(jobNumber);
   if (!host || !backups || !deps.options) {
@@ -161,6 +163,20 @@ async function settled(ctx, step) {
     save: saveState(file), sleep: deps.sleep });
   const bad = out && out.code !== 'nothing-changed' ? resultOf(out) : null;
   return bad ? failed(ctx, step, bad) : null;
+}
+
+/** Cloudflare's own, which needs no look at this run's build. */
+async function settledPages({ file, deps, order, jobNumber }, step) {
+  if (!deps.options) return failed({ file, deps, order, jobNumber }, step, {
+    code: 'not-restored', next: 'triage', message: 'a publish stopped part '
+      + 'way and cannot be looked at: the access to the host is gone' });
+  const { settlePages } = await pkg('launch/index.ts');
+  const r = await settlePages({ options: deps.options, job: jobNumber,
+    host: hostOf(order), state: order.siteLaunch, save: saveState(file) });
+  if (r.ok) return null;
+  // the first tries only wait; after that it is the team's, and said
+  return r.next === 'retry' ? wait(r.message)
+    : failed({ file, deps, order, jobNumber }, step, r);
 }
 
 async function live(ctx, at) {
@@ -252,6 +268,11 @@ export async function rollbackStep({ file, jobNumber, deps }) {
   }
   const host = elsewhere(order);
   if (host) return backElsewhere({ file, deps, order, jobNumber }, host);
+  if (pagesUp(order)) {
+    const stuck = await settledPages({ file, deps, order, jobNumber }, BACK);
+    if (stuck) return stuck;
+    return rollbackStep({ file, jobNumber, deps });
+  }
   const { rollbackSite } = await pkg('launch/index.ts');
   const r = await rollbackSite({ options: deps.options, job: jobNumber,
     host: hostOf(order), state: order.siteLaunch ?? {},

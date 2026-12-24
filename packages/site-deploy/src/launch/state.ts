@@ -35,7 +35,9 @@ export type LaunchState = {
   /** A host of files: our folders and the one block (../switch). */
   switch?: import("../switch/engine").SwitchState;
   /** Pages: the release being made live, and what was live before. */
-  pages?: { mark: string; before: string };
+  pages?: { mark: string; before: string;
+    /** Runs that could not settle it. */
+    tries?: number };
   /** A host of releases. */
   release?: import("../switch/releases").ReleaseState;
   /** Their site as it stood before the first launch. */
