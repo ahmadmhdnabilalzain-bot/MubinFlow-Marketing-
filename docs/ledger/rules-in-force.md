@@ -2761,11 +2761,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ce: a product is shown by its strongest real screen, one that would look well
   made to a stranger; and our own examples come from several trades, never food
   alone.
-- 5cf: the look of the MubinFlow - Marketing app is to be remade as a whole,
-  later, as its own job; until then its present look is no example for any work,
-  no other page is restyled, and the one new home page made for the website is
-  the first proposal of the new look. Website screens are retaken after it.
-  (Replaced in part by 5cl.)
+- 5cf: the look of the MubinFlow - Marketing app is to be remade as a whole, as
+  its own job, in the order 5cl sets; until then its present look is no example
+  for any work, no other page is restyled, and the one new home page made for
+  the website is the first proposal of the new look. Website screens are retaken
+  after it. (Replaced in part by 5cl.)
 - 5cg: the new look of the app is built and judged by that list, point by point,
   as `docs/standards/app-look.md` sets it out; a point that is left out is named
   with its reason. The new client home is the first page held to it.
