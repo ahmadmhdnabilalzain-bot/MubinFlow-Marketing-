@@ -96,3 +96,12 @@ test("a stopped run leaves its pending line behind (4mm)", async () => {
   assert.equal(left.length, 1);
   assert.equal(left[0].outcome, "pending");
 });
+
+test("the answer and the files carried are kept with the call", async () => {
+  await as(() => gatedCommand(spec, async () => ({ costUsd: 0.01,
+    text: "a written answer" })));
+  const l = readUsage(dir).at(-1);
+  assert.equal(fs.readFileSync(path.join(dir, "answers",
+    `${l.callId}.txt`), "utf8"), "a written answer");
+  assert.ok(l.pool.carried.whole.length > 0);
+});
