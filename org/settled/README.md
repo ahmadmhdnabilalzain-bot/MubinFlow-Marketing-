@@ -90,7 +90,12 @@ the topic files.
   from a written idea, without letters, then made a clean vector master. The
   letters are code (5bd). Every "no image model touches a logo" goes. We
   claim nothing about registering or owning a mark beyond our terms.
+- **Spotify audio** peaks at -2 dBTP, as its own sheet says; -1 elsewhere.
+- **Arabic in a paid ad to consumers**: Federal Law 15 of 2020, article 26,
+  says adverts to consumers are in Arabic, with other languages beside it.
+  The owner has been asked; until he answers, keep the line on telling the
+  client in writing, and change no gate.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
-Nothing is open any more.
+Only the line on Arabic in paid ads waits for the owner.
