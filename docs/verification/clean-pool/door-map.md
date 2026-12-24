@@ -77,3 +77,18 @@ gloss, headlines, website-brief, assessment-website, intake.
 - Gates that ask for words quoted from old studies (`studyLines`, the
   sector bar's points) lean on the old pool. On clean steps the cases and
   the "taken" record replace them.
+
+## State after the door (24 December)
+
+Shut in code: every call through the gateway on a clean step, the runner's
+`read`, `glob`, `grep` and `knowledge_search`, pool retrieval, and lines
+of old pages pasted into a task or a system text (cut).
+
+Still open:
+
+- The studies choice (`website-studies-*`) still reads the old studies,
+  and writes the four moments the build is checked against.
+- The live-opening plan (`interaction-index.mjs`) still indexes old
+  studies, the web library and an old guide.
+- The maker-write record still lists old website pages as sent.
+- Agent files were not read for old website guidance.
