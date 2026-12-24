@@ -143,6 +143,21 @@ describe('letters', () => {
   });
 });
 
+describe('overlapping letters', () => {
+  it('never share a front face, which would flicker dark', () => {
+    const { mesh } = resolveType({ kind: 'text', text: 'AV', size: 100,
+      font: 'Cinzel-700.ttf', licence: 'OFL-1.1', source: 't', depth: 20,
+      bevel: 1, bevelSegments: 2, direction: 'auto' }, FONT_DIR);
+    const fronts = new Set<number>();
+    for (let i = 0; i < mesh.positions.length; i += 3) {
+      if (mesh.normals[i + 2]! === 1) {
+        fronts.add(Number(mesh.positions[i + 2]!.toFixed(3)));
+      }
+    }
+    expect(fronts.size).toBeGreaterThan(1);
+  });
+});
+
 describe('safe area', () => {
   it('holds the solid title at the end of its drift, every shape', () => {
     for (const shape of Object.keys(SHAPES) as Shape[]) {

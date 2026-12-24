@@ -17,7 +17,10 @@ import type { Plan } from './order';
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)),
   'hero.py');
 /** Sizes in the text model's own units (cm). */
-const EM = 100, DEPTH = 22, BEVEL = 1.0, LEADING = 22;
+const EM = 100, DEPTH = 22, LEADING = 22;
+/** Joined Arabic letters overlap, and a wide edge would draw a line at
+ * each join: theirs is finer. */
+const BEVEL = 1.0, ARABIC_BEVEL = 0.25;
 
 /** One line in a wide frame; on a tall or square one, two balanced
  * lines when there are two words or more. */
@@ -40,7 +43,8 @@ export function heroJob(p: Plan) {
   const face = faceFor(p.style, p.words);
   const meshes = heroLines(p.words, W, H).map((text) => resolveType({
     kind: 'text', text, font: face.file, licence: 'OFL-1.1',
-    source: face.source, size: EM, depth: DEPTH, bevel: BEVEL,
+    source: face.source, size: EM, depth: DEPTH,
+    bevel: hasArabic(text) ? ARABIC_BEVEL : BEVEL,
     bevelSegments: 4, direction: 'auto',
     tracking: hasArabic(text) ? 0 : trackingFor(text, p.tracking),
   }, FONT_DIR));
