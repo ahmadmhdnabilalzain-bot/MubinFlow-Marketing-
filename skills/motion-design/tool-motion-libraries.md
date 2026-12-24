@@ -118,14 +118,14 @@ glyphs was cut flat and the last letter lost its dots; with `padding:
 ## D3: a chart in SVG
 
 Vendor `d3.min.js`. Build scales and shapes once, then move values from
-a GSAP tween's `onUpdate`; do not use D3's own transitions (they run on
+an anime.js tween's update callback; do not use D3's transitions (run on
 the clock) [S52]:
 
 ```
 const x = d3.scaleLinear().domain([0, 1250]).range([0, 560]);
 const st = { p: 0 };
-tl.to(st, { p: 1, duration: 3, ease: "power2.out", onUpdate: () => {
-  rows.select("rect").attr("width", (d) => x(d.v) * st.p); } }, 0.5);
+tl.add(st, { p: 1, duration: 3000, ease: "outQuad", onUpdate: () => {
+  rows.select("rect").attr("width", (d) => x(d.v) * st.p); } }, 500);
 ```
 
 A four-bar chart with English and Arabic labels (SVG `text` with a font

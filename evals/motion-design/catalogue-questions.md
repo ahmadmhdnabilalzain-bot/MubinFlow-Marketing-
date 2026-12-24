@@ -224,10 +224,9 @@ File: `catalogue/scroll-2.md`
 When do you pin with GSAP ScrollTrigger rather than CSS, and what guards
 reduced motion?
 
-Expected answer: when a timeline of several chained steps must scrub with the
-scroll that CSS timelines cannot sequence. The tween is created inside
-`gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', ...)`, so
-nothing runs under reduce. Use `scrub: .5` to smooth.
+Expected answer: never: GSAP is not used on any site. Chain the steps with
+CSS scroll-driven animation, Motion or Theatre.js, and create them only
+when the reader has no reduced-motion preference.
 File: `catalogue/scroll-2.md`
 
 ### Q27 [expert]

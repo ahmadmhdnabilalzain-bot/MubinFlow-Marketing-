@@ -201,7 +201,7 @@ Tools:
 - [In code](in-code.md): read for determinism in a code renderer.
 - [HyperFrames](tool-hyperframes.md): read when building in
   HyperFrames, the templates' engine.
-- [Remotion](tool-remotion.md): read when building in Remotion.
+- [Remotion](tool-remotion.md): not used in the product; read for its ideas.
 - [Canvas, SVG, WebGL](tool-canvas-svg-webgl.md): read for drawn
   frames, shaders and a capture loop.
 - [Revideo, Motion Canvas](tool-canvas-frameworks.md): read for

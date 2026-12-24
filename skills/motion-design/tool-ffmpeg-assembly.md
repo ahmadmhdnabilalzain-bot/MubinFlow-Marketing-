@@ -105,8 +105,9 @@ Why each part is there:
 
 - Grade: `eq=contrast=1.06:saturation=1.1`, `colorbalance`,
   run on a footage clip (rendered in the combined test below).
-- Loudness: `loudnorm=I=-16:TP=-1.5:LRA=11` in one pass gave -16.1 LUFS
-  measured with `ebur128` on the output [S65]. One pass is an
+- Loudness: social target is -14 LUFS, -1 dBTP
+  (`loudnorm=I=-14:TP=-1`). The test here used -16 and gave -16.1 LUFS,
+  measured with `ebur128` [S65]. One pass is an
   estimate; use two passes (measure, then apply) for delivery
   (video-editing; [loudnorm two-pass](../ffmpeg/audio-loudness.md)).
 - `concat`, `xfade`, subtitles through libass and ProRes or WebM export
@@ -123,7 +124,7 @@ Why each part is there:
 ffmpeg -i footage.mp4 -c:v libvpx-vp9 -i graphics.webm -i bed.wav \
  -filter_complex "[0]eq=contrast=1.06:saturation=1.1,format=yuva420p[g];
   [g][1:v]overlay=format=auto,format=yuv420p[v];
-  [2]loudnorm=I=-16:TP=-1.5:LRA=11,aformat=sample_rates=48000[a]" \
+  [2]loudnorm=I=-14:TP=-1:LRA=11,aformat=sample_rates=48000[a]" \
  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -t 6 out.mp4
 ```
 
@@ -247,8 +248,7 @@ source [S65].
   HyperFrames accepts up to 240 fps, so 8x is its limit at 30.
 - **Supersampling.** `scale=1080:1920:flags=lanczos` from a 2x render
   (2160 x 3840); useful for WebGL and canvas, little for DOM text.
-  The 2x file is a step;
-  deliver 1080 x 1920 unless the client's brief asks for 4K in writing.
+  The 2x file is a step: deliver 1080 x 1920, never a 4K film.
 - **Colour management.** Convert and tag explicitly:
   `-vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
   -colorspace bt709 -color_primaries bt709 -color_trc bt709
