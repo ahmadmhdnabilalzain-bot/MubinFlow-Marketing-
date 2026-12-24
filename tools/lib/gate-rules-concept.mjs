@@ -4,7 +4,7 @@
 // copy), how its refusal begins, and the function that runs it. The
 // list is the step's only one: tools/lib/concept-gates.mjs runs it.
 import fs from 'node:fs';
-import { AMBITION_NOTE, conceptAmbitionFaults } from './ambition-gate.mjs';
+import { AMBITION_NOTE } from './ambition-gate.mjs';
 import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
 import { brandKept } from './brand-source.mjs';
 import {
@@ -204,9 +204,8 @@ export const CONCEPT_GATES = [
       + 'uploads, says nothing of your tools or session, and keeps the '
       + 'brand as the order holds it.',
     run: (c) => producedFaults(c.m, c.order, c.body) },
-  { id: 'ambition', ledger: '4rb', by: 'code',
-    checks: AMBITION_NOTE,
-    run: (c) => conceptAmbitionFaults(c.body) },
+  // a word hit is a note to the rule read, never a drop (5br)
+  { id: 'ambition', ledger: '4rb', by: 'host', checks: AMBITION_NOTE },
   { id: 'elements', ledger: '4rf', by: 'code',
     checks: 'Each approved concept fills every element field below.',
     lists: (c) => ({ 'element fields': neededFields(c.order) }),

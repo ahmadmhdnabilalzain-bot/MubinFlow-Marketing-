@@ -90,13 +90,16 @@
   },
   "4uk": {
    "by": [
-    "4wn"
+    "4wn",
+    "5ca"
    ],
    "gone": [
     "pieces a week",
-    "a week \\(1 static"
+    "a week \\(1 static",
+    "AED 5,000",
+    "AED 8,000"
    ],
-   "why": "packages are 16 and 30 pieces a month"
+   "why": "packages are 16 and 30 pieces a month; no price is set yet"
   },
   "4bq": {
    "by": [
@@ -1584,6 +1587,26 @@
     "Settle whether the client has a website, by looking or asking, before",
     "any requirement is written."
    ]
+  },
+  "4vf": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
+  },
+  "4wn": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
   }
  },
  "noRule": {

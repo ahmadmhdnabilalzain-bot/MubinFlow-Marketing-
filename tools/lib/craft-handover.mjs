@@ -100,7 +100,7 @@ const WORK = { picture: 'picture', film: 'film', voice: 'sound',
 /** The work of a loop job, or null for a kind with no media craft.
  * `verb` is write, edit or judge. */
 export function jobCraft(job, verb = 'write') {
-  const kind = WORK[job.kind];
+  const kind = WORK[job.makerKind ?? job.kind];
   if (!kind) return null;
   const v = verb === 'write' && job.edit && kind === 'picture'
     ? 'edit' : verb;

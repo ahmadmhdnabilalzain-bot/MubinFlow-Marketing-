@@ -57,6 +57,8 @@ export function readScreens() {
     // a month of finished posts is work shown, not a product screen
     if (img.closest('.sty-month')) return [];
     const [w, h] = [img.clientWidth, img.clientHeight];
+    // the fallback a model viewer tucked away: its own poster is judged
+    if (w <= 1 && img.closest('[data-mf-block="ar-viewer"]')) return [];
     const src = img.getAttribute('src') ?? '';
     if (!w || !h || !/(^|\/)assets\//.test(src) || /\.svg$/i.test(src)
       || /logo|wordmark/i.test(src)) return [];

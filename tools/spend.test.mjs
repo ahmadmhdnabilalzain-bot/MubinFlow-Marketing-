@@ -13,7 +13,7 @@ import { missing, summarise } from "./lib/spend-report.mjs";
 import { compare, fetchUsage } from "./lib/spend-fal.mjs";
 
 let root, dir, spend;
-const spec = { provider: "anthropic", model: "claude-opus-5-5",
+const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 const call = (fn) => withUsage({ job: "INT-test", step: "s1",
   role: "arabic-seat", root }, () => gatedCommand(spec, fn));

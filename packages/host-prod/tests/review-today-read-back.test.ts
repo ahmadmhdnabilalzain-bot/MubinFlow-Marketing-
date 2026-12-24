@@ -19,21 +19,25 @@ const orderDir = (more: object) => {
   return { dir, file, read };
 };
 
+const free = <T>(fn: () => T) => Promise.resolve(fn());
+
 describe("the website read-back on the order file", () => {
   it("keeps a payment written while the seat was out", async () => {
     const o = orderDir({});
-    await websitePage(o.dir, "c1", async () => {
+    const seat = async () => {
       fs.writeFileSync(o.file, JSON.stringify({ ...o.read(),
         payments: [{ event: { id: "e1" } }] }));
       return { text: '{"summary":{"en":"","ar":""},"facts":{}}' };
-    });
+    };
+    await websitePage({ dir: o.dir, client: "c1", seat, under: free,
+      corrections: [], at: "2026-12-07T09:00:00.000Z" });
     expect(o.read().payments).toEqual([{ event: { id: "e1" } }]);
     expect(o.read().readBack).toBeDefined();
   });
 
   it("takes a confirmation already on file without failing", async () => {
     const o = orderDir({ readBack: { status: "confirmed" } });
-    await expect(websiteConfirm(o.dir, "c1", "confirm", "u1"))
+    await expect(websiteConfirm(o.dir, "c1", "confirm", "u1", free))
       .resolves.toBeUndefined();
   });
 });
@@ -49,7 +53,8 @@ describe("the read-back step", () => {
           clients: ["a", "b"] }),
         list: async () => ({ ok: true,
           records: [{ record: { order: "o1" } }] }),
-        get: async () => ({ ok: false }) } } };
+        get: async () => ({ ok: true,
+          record: { service: "logo-identity" } }) } } };
     const step = readBackStep(h as never, { page: async (p) => {
       asked.push(p.client);
       if (p.client === "a") throw new Error("seat down");

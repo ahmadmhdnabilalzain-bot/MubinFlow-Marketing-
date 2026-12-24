@@ -5287,3 +5287,12 @@ The owner's words are in
   agent speaks again within 3 minutes; a client who writes meanwhile is
   answered at once; no chat is ever reset, lost or started again by itself;
   every chat is kept in the client's profile and the agent knows it.
+- **5ca** (2026-12-24) Owner, asked whether clients may be told the earlier
+  prices: "i cant finalize prices because i dont have the actual costing."
+  And: "keep everything as 0 for now until we are done fully from the
+  builds". Rule: every selling price is 0, meaning not set yet, until the
+  builds are finished and the owner has the real costs and names the prices
+  (this replaces the figures of 4uk, 4vf and 4wn; what the packages hold
+  stays). While a price is 0 no client is charged or served for nothing, and
+  no page, message or agent states a figure, a zero or "free": the client is
+  told the price is shown before paying.

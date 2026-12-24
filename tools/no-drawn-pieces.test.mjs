@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { tsImport } from 'tsx/esm/api';
-import { DRAWN_VALUES } from './lib/drawn-objects.mjs';
+import { DRAWN_BLOCKS, DRAWN_VALUES } from './lib/drawn-objects.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ts = (p) => tsImport(path.join(ROOT, p), import.meta.url);
@@ -27,10 +27,12 @@ test('every environment world is listed or refused', async () => {
   const { WORLD_SHOWS } = await import('./lib/own-pieces-web.mjs');
   const { FAMILY_IDS } = await ts('packages/env-scenes/src/types.ts');
   const { PAGE_WORLDS } = await ts('packages/env-scenes/src/web-blocks.ts');
-  assert.deepEqual(unlisted([...FAMILY_IDS], Object.keys(WORLD_SHOWS),
-    refused('env-scene')), []);
+  assert.deepEqual(unlisted([...FAMILY_IDS], Object.keys(WORLD_SHOWS)),
+    []);
   assert.deepEqual(unlisted([...PAGE_WORLDS], Object.keys(WORLD_SHOWS)),
     []);
+  // every world is a scene drawn in code: the whole block is shut
+  assert.ok(Object.hasOwn(DRAWN_BLOCKS, 'env-scene'));
 });
 
 test('every effect name is listed or refused', async () => {

@@ -38,11 +38,10 @@ test('the catalogue lists the new blocks and their choices', () => {
   assert.ok(PICTURES_IN_MOUNT.includes('feature-story'));
 });
 
-test('an order can place every new scene family', async () => {
+test('a scene family is refused: a world drawn in code', async () => {
   for (const f of SCENE_FAMILIES) {
-    const r = await run(scenePage(f));
-    assert.equal(r.ok, true, `${f}: ${JSON.stringify(r.faults)}`);
-    assert.deepEqual(r.blocks, ['env-scene']);
+    assert.match(await said(scenePage(f)),
+      /env-scene: refused, it draws a whole world/);
   }
 });
 

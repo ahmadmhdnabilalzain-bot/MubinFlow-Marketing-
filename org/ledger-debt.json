@@ -1381,5 +1381,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5ca",
+  "grade": "partial",
+  "unit": "w-review-today",
+  "plan": [
+   "Every price 0 in the one price file; a live order stops before",
+   "payment, a practice order runs through; no figure is shown."
+  ],
+  "files": [
+   "org/prices.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

@@ -31,7 +31,8 @@ const built = (pages, files) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-'));
   fs.mkdirSync(path.join(dir, 'en'));
   for (const f of files) fs.writeFileSync(path.join(dir, 'en', f),
-    'canvas.getContext("webgl2")');
+    'canvas.getContext("webgl2"); load("m.glb")');
+  fs.writeFileSync(path.join(dir, 'm.glb'), 'a supplied model');
   const order = { records: [{ artifact: 'website-design', kind: 'make',
     richMedia: { routes: live, references: refs, pages } }] };
   return planFromRecords(order, dir);

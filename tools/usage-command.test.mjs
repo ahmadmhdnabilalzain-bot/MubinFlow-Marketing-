@@ -15,7 +15,7 @@ import { aliasOf, parse } from "./claude-seat.mjs";
 let root, dir;
 const as = (fn) => withUsage({ job: "INT-test", step: "gate-1",
   role: "arabic-seat", root }, fn);
-const spec = { provider: "anthropic", model: "claude-opus-5-5",
+const spec = { provider: "anthropic", model: "claude-opus-5-6",
   estimateUsd: 0.4 };
 
 beforeEach(() => {
@@ -30,7 +30,7 @@ test("a call is recorded with its model and the cost reported", async () => {
     units: { tokensIn: 10, tokensOut: 5 }, requestId: "s1" })));
   const [l] = readUsage(dir);
   assert.equal(l.provider, "anthropic");
-  assert.equal(l.model, "claude-opus-5-5");
+  assert.equal(l.model, "claude-opus-5-6");
   assert.equal(l.costUsd, 0.1234);
   assert.equal(l.kind, "models");
   assert.equal(l.outcome, "ok");
@@ -66,8 +66,8 @@ test("a call with no job is refused", async () => {
 });
 
 test("the seat tool reads its arguments and maps a model to an alias", () => {
-  assert.equal(aliasOf("claude-opus-5-5"), "opus");
-  assert.equal(aliasOf("claude-sonnet-5-5"), "sonnet");
+  assert.equal(aliasOf("claude-opus-5-6"), "opus");
+  assert.equal(aliasOf("claude-sonnet-5-6"), "sonnet");
   assert.throws(() => parse(["--model", "m"]), /bad argument|required/);
   assert.equal(parse(["--model", "m", "--task", "t", "--out", "o", "--job",
     "INT-x", "--step", "s"]).job, "INT-x");

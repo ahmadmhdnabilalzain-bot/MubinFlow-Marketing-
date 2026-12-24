@@ -18,7 +18,9 @@ export function isLean(ids, root) {
   const map = json(root, "rule-actions.json");
   if (!map || !ids?.length) return false;
   const lean = families(root, map.lean);
-  return ids.every((id) => lean.has(id));
+  // the website guide is a guide to open, not an action with rules
+  const acts = ids.filter((id) => id !== 'website-guide');
+  return acts.length > 0 && acts.every((id) => lean.has(id));
 }
 
 /** Whether the block named binds any of the actions. An unmapped block

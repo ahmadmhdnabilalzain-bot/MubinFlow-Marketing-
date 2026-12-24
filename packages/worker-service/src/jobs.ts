@@ -179,7 +179,8 @@ function renewing(e: JobEnv, client: string, purpose: string,
  * pass's own, so two passes of one process do not share it. */
 async function oneHolder(e: JobEnv, client: string, purpose: string,
   work: () => Promise<JobRan[]>): Promise<JobRan[]> {
-  const owner = `${e.owner.slice(0, 60)}.${randomUUID().slice(0, 8)}`;
+  // a whole uuid: a store takes 80 characters, and a name is never cut
+  const owner = randomUUID();
   const lease = await e.host.ports.store.acquireRunLease(e.host.run,
     client, { owner, ttlSeconds: e.settings.leaseSeconds, purpose });
   if (!lease.ok) return [];

@@ -26,6 +26,7 @@ function copy() {
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   const order = beforeConcept(JSON.parse(fs.readFileSync(file, 'utf8')));
+  delete order.conceptNotes; // the live order's note is not the fixture's
   fs.writeFileSync(file, JSON.stringify(order));
   return { file, order };
 }
