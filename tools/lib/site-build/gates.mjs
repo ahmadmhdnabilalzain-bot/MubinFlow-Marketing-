@@ -1,7 +1,7 @@
 // The browser reads the site QA gate does not do, on every page: no
 // sideways scroll from 320 to 1920 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
-import { PHONE, SIDEWAYS, SITE_WIDTHS, someWidths }
+import { pageHeight, PHONE, SIDEWAYS, SITE_WIDTHS, someWidths }
   from '../../../packages/contract/src/site-widths.mjs';
 import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
@@ -72,7 +72,8 @@ async function readPage(browser, url, known) {
         faults.push(...small.map((s) => `${w} px: ${s}`));
       }
     }
-    const side = await overflowOf(page, SIDEWAYS.width, SIDEWAYS.height);
+    const side = await overflowOf(page, SIDEWAYS,
+      pageHeight(SIDEWAYS, 900));
     if (side.over > 1) faults.push(`sideways phone: scrolls sideways by ${
       side.over} px (${side.by.join(', ')})`);
     const screens = await pageScreens(page, known);
