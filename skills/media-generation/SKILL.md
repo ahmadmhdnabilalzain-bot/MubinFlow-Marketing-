@@ -30,8 +30,8 @@ A **piece** is one deliverable slot of the plan; a **step** is one
 kind of paid call inside it (attempt-budget.md). Each step may be
 attempted twice at most, and a piece's total actual cost may not
 pass twice its estimate, whichever bites first. Every paid call that
-produces or changes media counts. A third attempt is your manager's
-decision, then the managing director's, never the agent's; the engine
+produces or changes media counts. No seat may allow a third
+attempt (4k); the engine
 refuses it. Every request is
 written to land the first time; the second changes one thing and
 says why.
@@ -92,8 +92,7 @@ piece, with its steps, worst case, route table and evidence.
   check requests, judge results from analysis, write the sheet.
 - Prepared for the client to release (release level, LEDGER 4a):
   anything public, any real person's likeness or voice, any
-  request the engine flags, any third attempt (the manager
-  decides, then the managing director), any generated piece going out
+  request the engine flags, any generated piece going out
   under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
   or logos; clone a real voice; use a real person's face without consent on

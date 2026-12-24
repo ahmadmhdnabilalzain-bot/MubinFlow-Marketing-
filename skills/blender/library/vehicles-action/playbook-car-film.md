@@ -64,7 +64,9 @@ coast or city road); audio plan; budget in AED; compliance notes
   EEVEE for backgrounds and fast cars under 5% of frame [S618][judgment].
 - Path or physics: path unless the car must crash (hand-off trick).
 - Built sky only: no downloaded HDRI, studio and road reflections
-  from our lamps and sky; built sky for Dubai-style sunset hero shots.
+  from our lamps and sky; built sky for Dubai-style sunset hero shots. A
+  Blender sky is a render: it may show, judged beside a studied example
+  (only web code draws no sky).
 - Frame rate: 24 only for a cinematic film; 30 to 60 for all other
   movement (5ai). We make no broadcast master; a TV station sheet
   wins for its file only.

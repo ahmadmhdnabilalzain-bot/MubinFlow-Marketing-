@@ -53,6 +53,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   drawn as the voice names them, one diagram that grows. [S50003]
 - Build: `write-on` for words and `gfx-stroke` or `flow-diagram` for
   boxes and arrows; keep one camera over one large board. [judgment]
+  A diagram is typesetting: type, rules and plain boxes, with no drawn
+  object, figure or icon in it.
 - Timing: a stroke ends as its word is said; 10 to 18 frames for a box,
   6 to 10 for an arrow head; hold a finished diagram 1 to 2 seconds.
   [judgment]

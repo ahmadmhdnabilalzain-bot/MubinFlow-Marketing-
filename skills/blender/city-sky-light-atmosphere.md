@@ -51,6 +51,9 @@ the general light recipes in three-d-lighting-camera.md.
 
 ## 3. HDRI against procedural sky
 
+A Blender sky is a render, a road we use: it may show in frame, judged
+beside a studied example. Only web code draws no sky.
+
 - **Decision rule**: procedural sky for a made-up city and any
   time-of-day animation; an HDRI only to match a plate or to give
   chosen reflections. [judgment]
@@ -104,8 +107,8 @@ the general light recipes in three-d-lighting-camera.md.
 
 - Sun elevation below the horizon (the script uses minus 8 degrees)
   and the sky strength lowered to about 0.6 gives a blue-hour sky
-  [S40]. Stars are not part of the sky node; where the shot needs
-  them use a generated night plate, never stars drawn by noise (5bc).
+  [S40]. Stars are not part of the sky node; use a procedural noise
+  threshold [S417]. [judgment]
 - **Windows**: emissive materials, with Emission Strength above zero,
   on a share of windows chosen by hash of the floor and column
   (building file) [S40]. Colour mix: warm (about 3000 K) in 80 per

@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676336
+   "bytes": 15676442
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,35 +832,35 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885798
+   "bytes": 12885904
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848676
+   "bytes": 13848782
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250769
+   "bytes": 11250692
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130891
+   "bytes": 6130870
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525427
+   "bytes": 10525350
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572300
+   "bytes": 6572279
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168842
+   "bytes": 11168765
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10175237
+   "bytes": 10175121
   },
   "website/order-steps": {
    "files": 61,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433747
+   "bytes": 5433853
   },
   "seo-geo/studies": {
    "files": 814,
@@ -14167,9 +14167,9 @@
     "city-sky-light-atmosphere.md": [
      "Sky, sun, atmosphere and night for a city",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "51d15bb9a0ab5824",
+     "787177074f53a592",
      "craft",
-     8768
+     8857
     ],
     "city-streets-blocks-terrain.md": [
      "Streets, blocks, districts, terrain and water",
@@ -14430,9 +14430,9 @@
       "playbook-car-film.md": [
        "Playbook: car and vehicle film, brief to FFmpeg",
        "Verified: 2026-12-14 (read in full; arithmetic...",
-       "763373b45305e0bb",
+       "29da0f08133d273c",
        "studies",
-       6248
+       6354
       ],
       "playbook-destruction-explosion.md": [
        "Playbook: destruction and explosion film, brief...",
@@ -25784,9 +25784,9 @@
      "takes-and-attempt-budget.md": [
       "Takes and attempt budget",
       "Verified: 2026-12-14",
-      "8830be380e0735cc",
+      "74813e957f04aa7a",
       "craft",
-      9795
+      9756
      ]
     },
     "library": {
@@ -32852,16 +32852,16 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "74f946d5b03ee950",
+     "79fa2be5cbf933fa",
      "craft",
-     9236
+     9112
     ],
     "attempt-budget.md": [
      "The attempt budget",
      "Read first. Every other file assumes this rule....",
-     "2fdc37d6548f42d5",
+     "e5b0afd630cb4024",
      "craft",
-     6256
+     6245
     ],
     "cgi-compositing-and-plates.md": [
      "Compositing, clean plates, set extension and tr...",
@@ -32915,9 +32915,9 @@
     "fallbacks.md": [
      "Fallbacks and what the client is told",
      "Fallbacks run in order of cost, cheapest first....",
-     "fd936abec7dbe114",
+     "74874c28fadb3f78",
      "craft",
-     4349
+     4244
     ],
     "film-method.md": [
      "A film is prepared before any request is written",
@@ -33097,9 +33097,9 @@
     "worked-decisions.md": [
      "Worked decisions",
      "Frames of a video: no Claude agent reads them (...",
-     "6e0eef94647d3629",
+     "d51e618b2e0733dc",
      "craft",
-     5874
+     5845
     ]
    },
    "motion-design": {
@@ -33397,9 +33397,9 @@
       "drawn-and-paper.md": [
        "Styles: hand-drawn, paper and print",
        "Read when the piece should look made by hand or...",
-       "8879c2f3cde741cd",
+       "143752d825602e86",
        "craft",
-       4475
+       4578
       ],
       "flat-and-line.md": [
        "Styles: flat, line and geometry",

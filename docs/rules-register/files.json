@@ -48809,7 +48809,7 @@
   },
   {
    "id": "skills/blender/city-sky-light-atmosphere.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Depart when**: the shot must match a plate or a brand ",
@@ -85873,7 +85873,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -85893,8 +85893,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Each step may be attempted twice at most, and a piece's ",
-    "total actual ⏎ engine refuses a third attempt. Only the ",
-    "managing director may allow"
+    "total actual ⏎ engine refuses a third attempt, and no seat ",
+    "may allow one (4k): at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86016,7 +86016,7 @@
   },
   {
    "id": "skills/media-generation/fallbacks.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of a step fails. Never go back up to \"one more try\". Every ",

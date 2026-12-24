@@ -14,8 +14,8 @@ engine enforces it.
   shot is an attempt of that step. Hard rules from the product, not
   negotiable in a plan: at most two attempts per step; a piece's actual
   cost never passes twice its estimate; a batch is always one output; a
-  multi-shot call is one step and one attempt; only the managing
-  director may allow a third, with the reason written; a step not in the
+  multi-shot call is one step and one attempt; no seat may allow a
+  third (4k); a step not in the
   plan cannot be added after the first call ([attempt
   budget](../../media-generation/attempt-budget.md)).
 - **Filmed route: a take.** A take is one run of the camera over a

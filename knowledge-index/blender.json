@@ -304,7 +304,7 @@
   ]},
   {"file":
    "city-sky-light-atmosphere.md",
-   "hash":"2e2734a0ac",
+   "hash":"11dc49c655",
    "tags":[
    "lighting","city","judgment","windows","hdri","scattering","trap",
    "haze"
@@ -313,12 +313,12 @@
    [11,2,"1. The sky model"],
    [41,2,"2. Sun disc, sun light, and shadows"],
    [52,2,"3. HDRI against procedural sky"],
-   [70,2,"4. Distance, haze and aerial perspective"],
-   [87,2,"5. Fog and volumes at scale"],
-   [103,2,"6. Night cities"],
-   [139,2,"7. Light paths and fireflies"],
-   [153,2,"Which approach fits"],
-   [167,2,"Quality gate"]
+   [73,2,"4. Distance, haze and aerial perspective"],
+   [90,2,"5. Fog and volumes at scale"],
+   [106,2,"6. Night cities"],
+   [142,2,"7. Light paths and fireflies"],
+   [156,2,"Which approach fits"],
+   [170,2,"Quality gate"]
   ]},
   {"file":
    "city-streets-blocks-terrain.md",
@@ -1812,7 +1812,7 @@
   ]},
   {"file":
    "playbook-car-film.md",
-   "hash":"cbbad4ba21",
+   "hash":"961c30c091",
    "tags":[
    "frames","shot","road","camera","done","ffmpeg","hero","note"
   ],"sections":[
@@ -1821,12 +1821,12 @@
    [25,2,"Trigger and inputs"],
    [33,2,"Steps"],
    [61,2,"Decision points"],
-   [72,2,"FFmpeg finish"],
-   [86,2,"Quality gate"],
-   [97,2,"Output"],
-   [102,2,"Failure modes"],
-   [108,2,"Effort"],
-   [113,2,"Worked example (invented client)"]
+   [74,2,"FFmpeg finish"],
+   [88,2,"Quality gate"],
+   [99,2,"Output"],
+   [104,2,"Failure modes"],
+   [110,2,"Effort"],
+   [115,2,"Worked example (invented client)"]
   ]},
   {"file":
    "playbook-destruction-explosion.md",
