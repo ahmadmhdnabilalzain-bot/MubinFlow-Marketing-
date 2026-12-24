@@ -113,7 +113,7 @@ async function main(target, out) {
   const w = await hostFor(film ? "https://client.example" : url, dir, local);
   let todo = isStore(url) ? store(url) : task(url);
   if (film) {
-    const put = await w.host.ports.files.put(w.client, { purpose: "other",
+    const put = await w.host.ports.files.put(w.client, { purpose: "media",
       bytes: new Uint8Array(fs.readFileSync(target)), extension: "mp4" });
     if (!put.ok) throw new Error(put.message);
     todo = stills(put.ref);
