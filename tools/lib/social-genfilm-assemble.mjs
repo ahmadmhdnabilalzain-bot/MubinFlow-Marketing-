@@ -217,6 +217,10 @@ export function assemblyText(fin) {
   const bt = b?.cuts ? ` ${b.within} of ${b.cuts.length} cuts sit within `
     + `${b.limitMs} ms of a beat (${b.bpm} bpm).` : '';
   const ct = c?.verdict === 'burned' ? ` Captions burned in (${c.lang}, `
-    + `${c.captions} cues from ${c.words} words).` : '';
-  return `${bt}${ct}`;
+    + `${c.captions} cues from ${c.words} words).${c.readingFaults?.length
+    ? ` Too fast to read: ${c.readingFaults.join('; ')}.` : ''}` : '';
+  const no = (what, x) => x?.verdict === 'not run'
+    ? ` ${what}: ${x.reason}.` : '';
+  return `${bt}${ct}${no('Cuts not fitted to a beat', b)}${no(
+    'Captions not burned', c)}${no('Effects not laid', fin?.effects)}`;
 }
