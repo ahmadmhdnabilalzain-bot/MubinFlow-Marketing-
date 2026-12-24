@@ -40,4 +40,25 @@ describe("earlier talks", () => {
     now);
     expect(out).toBe("");
   });
+
+  it("gives the exact words of an old line when asked", async () => {
+    const long = chat("c1", "O-1", 40);
+    long.record.turns[3] = { from: "client",
+      text: "we deliver on Fridays only" };
+    const out = await marketingEarlierTalks(store([long]), now,
+      "what did I say about Fridays?");
+    expect(out).toContain("client: we deliver on Fridays only");
+  });
+
+  it("tells an order's own chat the other talks, not itself", async () => {
+    const jobs = { list: async (_c: string, name: string) => ({
+      ok: true as const, records: name === "intake-chat"
+        ? [chat("c1", "O-1", 1)] : name === "adjust-chat" ? [{ record: {
+          client: "c1", jobNumber: "J1",
+          turns: [{ from: "client", text: "bigger logo" }] } }] : [] }) };
+    const out = await marketingEarlierTalks(jobs as never,
+      { client: "c1", own: "changes, job J1" });
+    expect(out).toContain("we open at nine 0");
+    expect(out).not.toContain("bigger logo");
+  });
 });

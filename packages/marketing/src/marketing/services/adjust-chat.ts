@@ -5,6 +5,7 @@
 // gates: a built site not yet approved, rounds left, one request for
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
+import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
 import {
@@ -28,6 +29,8 @@ import { marketingChatClean } from "./intake-chat-fields";
 
 /** What the agent is given at each turn. */
 export type MarketingAdjustAgentInput = {
+  /** The client's other talks, their own words (5bz). */
+  earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
   /** What it last said back and the client has not yet confirmed. */
   pending?: string | undefined;
@@ -167,8 +170,14 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     by: { kind: "client"; id: string }, at: string, left: number):
   Promise<Answer> {
     let notice: string | undefined;
+    const earlier = await marketingEarlierTalks(d.ports.store,
+      { client: st.client, own: `changes, job ${st.jobNumber}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
-      const t = await d.agent({ turns: st.turns.map((x) => ({ from: x.from,
+      const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending?.request,
       roundsLeft: left,
       delivered: d.delivered ?? MARKETING_WEBSITE_PARTS,

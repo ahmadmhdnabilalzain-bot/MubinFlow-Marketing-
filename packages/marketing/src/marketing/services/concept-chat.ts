@@ -9,6 +9,7 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
 import {
@@ -30,6 +31,8 @@ export type MarketingConceptShown = { id: string; headline: string;
 
 /** What the agent is given at each turn. */
 export type MarketingConceptAgentInput = {
+  /** The client's other talks, their own words (5bz). */
+  earlier?: string | undefined;
   turns: { from: "client" | "agent"; text: string }[];
   /** What it last said back and the client has not yet confirmed. */
   pending?: { concept: string; change: string } | undefined;
@@ -155,8 +158,14 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
       turns: d.heard ? base.turns : [...base.turns, ...said] };
     const version = had.ok ? had.version : null;
     let notice: string | undefined;
+    const earlier = await marketingEarlierTalks(store,
+      { client: client, own: `concepts, job ${job}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
-      const t = await d.agent({ turns: st.turns.map((x) => ({ from: x.from,
+      const t = await d.agent({ ...(earlier ? { earlier } : {}),
+        turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending
         ? { concept: st.pending.concept, change: st.pending.change }
         : undefined, concepts: ctx.concepts, setsMade: ctx.setsMade,
