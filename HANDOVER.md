@@ -28,8 +28,10 @@
 > NEVER file a new entry `lead` when it binds client work.
 > First lists in: words, service, people, websites, design, owner-1
 > (all sent back to read packs whole).
-> FOR HIM, asked: changes on a social post, one free (4ry, his words) or
-> two (4qr); until he says, two stands. Settled by his newest words:
+> Answered "1": one free round on each social piece, two on a website or
+> logo (5ba). `org/settled/` holds the answers and rulings; pack lanes
+> (w-pack-lane) read every file whole and mend; copywriter goes first.
+> Settled by his newest words:
 > dialect only when asked (4rh, 4um), Arabic posts and ads only when the
 > brief asks (4yz), no price quoted but the two packages (4ro, 4vf).
 > NEXT: read each report, re-run its checks, independent review, join,

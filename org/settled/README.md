@@ -23,6 +23,8 @@ the topic files.
 - **Arabic**: formal Modern Standard; a dialect only when the client asks,
   then any dialect asked (4rh, 4um). Social pieces and ads are in English
   unless the brief asks for Arabic (4yz); websites keep their own rule.
+- **Free changes**: one round on each social piece (5ba); two on a website
+  or a logo (4qr).
 - **Prices**: only the two content packages are told (4ro, 4vf).
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
@@ -30,6 +32,6 @@ the topic files.
 
 ## Open: leave the line as it is, and do not mend
 
-Free changes on one social post; pure black; three fonts; captured scroll;
+Pure black; three fonts; captured scroll;
 a brand page without live 3D; the lab score of a rich page; fonts and colour
 count when the client has a brand. The owner decides these.
