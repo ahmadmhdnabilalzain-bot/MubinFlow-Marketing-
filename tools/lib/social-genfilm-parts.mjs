@@ -13,6 +13,7 @@ import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
+import { settled } from './meaning-reader.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
 import { FRAMINGS } from './social-genfilm-models.mjs';
 
@@ -104,6 +105,12 @@ async function writeList({ film, plan, dir, d, files }) {
   for (let n = 0; n <= REPAIRS; n += 1) {
     const list = textOnly(parsed(await d.parts.write(ask)));
     why = textFaults(list, { film, plan, dir });
+    if (d.meaning) {
+      why = settled(why);
+      if (!why.length) {
+        why = await d.meaning('shots', { shotList: list.shotList });
+      }
+    }
     if (!why.length) return list;
     ask = `${task({ film, plan, files })}\n\nYour last list was refused. Mend `
       + `these and answer with the whole object again:\n- ${why.join('\n- ')}`

@@ -1,6 +1,7 @@
 // Which pages are a product's, and the rules such a page is held to:
 // it names what the product covers in the client's filed line, never
 // "everything", and carries the approval line once. Pure.
+import { settled } from './meaning-reader.mjs';
 import { lineOf } from './site-filed.mjs';
 import { tableFaults } from './copy-table.mjs';
 
@@ -68,6 +69,19 @@ export function productFaults(f, name, english) {
       ? ['says the approval line more than once'] : []),
     ...tableFaults(english),
   ].map((fault) => ({ field: 'english', fault }));
+}
+
+/** The code's faults on a page, then the reader's of a product page code
+ * passed: its word rows are the reader's to judge there (5br). */
+export async function pageMeant(read, f, name, code, page) {
+  const product = productOf(f, name);
+  if (!read || !product) return code;
+  const left = settled(code);
+  if (left.length) return left;
+  return (await read('page', { facts: { product: product.name,
+    notBuilt: unbuiltOf(f, product),
+    neverWritten: list(ownOf(f, product)?.never) }, page }))
+    .map((fault) => ({ field: 'english', fault }));
 }
 
 /** What the writer of a product page is told beside the page rules. */

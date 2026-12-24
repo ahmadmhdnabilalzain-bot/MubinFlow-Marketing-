@@ -264,6 +264,12 @@
    ]
   },
   {
+   "why": "reads a whole piece against its rules (5br); makes no work",
+   "files": [
+    "tools/lib/meaning-port.mjs"
+   ]
+  },
+  {
    "why": "reads a filed record's model (4yr); imports a pure function",
    "files": [
     "tools/lib/past-seats.mjs"

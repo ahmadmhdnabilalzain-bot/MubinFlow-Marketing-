@@ -1,7 +1,8 @@
 // One returned page (W-SITE-DOCS): the writer gets the page as it was and
 // the points about it, changes only what they name, in one call for both
 // languages, and meets the same checks as a first version.
-import { seatRepaired } from './site-seat.mjs';
+import { pageMeant } from './site-product-page.mjs';
+import { pageReader, seatRepaired } from './site-seat.mjs';
 import {
   ROLE, RULES, arabicFaults, englishFaults, englishTask, keyFor, pageGroup,
   pageRow, stepOf,
@@ -45,7 +46,9 @@ export async function revisedPage(ctx, f, row, name, points, version) {
     step: `revise-${keyFor(name)}-v${version}`,
     task: `${englishTask(name, f).split('\nAnswer {')[0]}\n${AGAIN}\n`
       + `Points:\n${listed(points)}\n[PREVIOUS]\n${
-        JSON.stringify(answerOf(row))}\n[END PREVIOUS]` }, faultsOf(f, name));
+        JSON.stringify(answerOf(row))}\n[END PREVIOUS]` },
+  async (x) => pageMeant(pageReader(ctx), f, name,
+    faultsOf(f, name)(x), x.english));
   return { name, row, answer: a, group: { key: keyFor(name),
     step: stepOf(name), ...pageGroup(f, stepOf(name), a, a) } };
 }

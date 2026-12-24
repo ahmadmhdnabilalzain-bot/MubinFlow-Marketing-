@@ -5,10 +5,11 @@
 // keeps refusing by word, so a piece is never checked by neither. Code
 // only proves the answer: a quote that is not in the piece is no answer.
 //
-// When the reviews' hold lifts, THIS reader stands down for the pieces the
-// loop writes (page, script): the loop's rule reader reads those, and is
-// handed RULES[kind] as notes. Shots and people scenes never pass the
-// loop, so this reader stays for them.
+// Which reader stands down when the reviews' hold lifts, so a piece is not
+// read twice for the same rules: THIS one, for the pieces the loop writes
+// (page, script), once the loop's rule reader is handed RULES[kind] as
+// notes. That switch is not made yet: it goes with the lift. Shots and
+// people scenes never pass the loop, so this reader stays for them.
 
 export const SYSTEM = "Meaning read. You read one piece of work against "
   + "the numbered rules below, by meaning, never by a word: a rule can be "

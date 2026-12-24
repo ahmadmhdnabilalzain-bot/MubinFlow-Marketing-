@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { meaningPort } from './meaning-port.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { sharedStable, sharedTask } from './site-shared.mjs';
@@ -21,6 +22,12 @@ export const REPAIRS = 2;
 
 export const keyOf = (s) => crypto.createHash('sha256').update(s)
   .digest('hex').slice(0, 16);
+
+/** The meaning reader of a page. A test's `seat` stands for the writer
+ * alone, so there it is joined only when the test gives `ctx.meaning`. */
+export const pageReader = (ctx) => ctx.meaning ?? (ctx.seat ? null
+  : meaningPort({ job: ctx.jobNumber, service: 'website',
+    root: ctx.jobsRoot, spend: ctx.order.spend, ask: ctx.ask }));
 
 /** The default call: one seat through the loop and the usage gateway. */
 async function live(ctx, spec, held) {
@@ -116,7 +123,7 @@ export async function seatRepaired(ctx, spec, check) {
   const used = [];
   let out = marked(await seatJson(ctx, asked, used));
   for (let n = 1; n <= REPAIRS; n += 1) {
-    const bad = check(out);
+    const bad = await check(out);
     if (bad.length === 0) return out;
     const patch = marked(await seatJson(ctx,
       repairSpec(asked, out, bad, n), used));
@@ -124,7 +131,7 @@ export async function seatRepaired(ctx, spec, check) {
     out = { ...out, ...Object.fromEntries(bad.map((b) => b.field)
       .filter((k) => sameKind(out[k], patch[k])).map((k) => [k, patch[k]])) };
   }
-  const left = check(out);
+  const left = await check(out);
   if (left.length === 0) return out;
   for (const file of used.filter((x) => fs.existsSync(x))) {
     fs.renameSync(file, `${file}.refused`);

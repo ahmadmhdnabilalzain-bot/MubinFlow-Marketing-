@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { youngWord } from './people-age.mjs';
 import { nationalDressFault } from './national-dress.mjs';
 import { drinkFault } from './scene-drink.mjs';
+import { settled } from './meaning-reader.mjs';
 import { standInPng } from './social-pictures.mjs';
 
 export const DRESS = {
@@ -86,8 +87,9 @@ export function characterOf(brief) {
 
 /** The prompt of one frame, or the reason it is refused. Frame 0 is made
  * from the sheet; a later frame says to keep the person of the reference. */
-export function peoplePrompt({ character, scene, frame = 0 }) {
-  const faults = sceneFaults(scene);
+export function peoplePrompt({ character, scene, frame = 0,
+  sift = (all) => all }) {
+  const faults = sift(sceneFaults(scene));
   if (faults.length) return { ok: false, why: faults.join('; ') };
   const keep = frame > 0 ? 'Keep the same person as in the reference '
     + 'picture: the same face, hair, build and dress. New scene: ' : '';
@@ -103,11 +105,14 @@ export function peoplePrompt({ character, scene, frame = 0 }) {
  * is a reference. Without it the first frame is the reference; frames
  * after a stand-in first frame are stand-ins. */
 export async function makePeopleSet({ character, scenes, ratio = '4:5',
-  make, edit, person }) {
+  make, edit, person, meaning }) {
   const prompts = scenes.map((scene, frame) => peoplePrompt({ character,
-    scene, frame: person ? 0 : frame }));
+    scene, frame: person ? 0 : frame,
+    ...(meaning ? { sift: settled } : {}) }));
   const bad = prompts.find((p) => !p.ok);
   if (bad) return { ok: false, why: bad.why };
+  const said = meaning ? await meaning('people', { scenes }) : [];
+  if (said.length) return { ok: false, why: said.join('; ') };
   const cast = person && await person(character, scenes.join(' '))
     .catch((e) => ({ why: String(e?.message ?? e) }));
   const frames = [];

@@ -7,6 +7,8 @@ import { adultsOnly, MIN_AGE } from './people-age.mjs';
 import { buyerFaults, buyerReader } from './social-buyer.mjs';
 import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
+import { loopConfig, loopModels } from './gen-loop-config.mjs';
+import { readPiece, settled } from './meaning-reader.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
   .filter((f) => f?.say);
@@ -138,6 +140,17 @@ export const readScript = ({ ask, brief, script, door = bare }) => door(
     line: [x.words, x.text].filter(Boolean).join(' / ') })) },
     caption: { en: script.caption } } }));
 
+/** The code's faults, then the reader's of a script code passed: the word
+ * rows are its to judge here (5br). */
+async function faultsFor({ script, f, ask, door }) {
+  const code = settled(scriptChecks(script, f));
+  if (code.length) return code;
+  return door('social-script-meaning', 'quality-reviewer',
+    () => readPiece({ kind: 'script', ask,
+      model: loopModels(loopConfig()).draft,
+      piece: { facts: { drinkAllowed: f.drink }, script } }));
+}
+
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
  * to start from, if any. Returns { ideas, script, reading, base }. */
 export async function writeFilmScript({ ask, write, brief, onFile,
@@ -155,7 +168,7 @@ export async function writeFilmScript({ ask, write, brief, onFile,
     const again = why.length ? `\n\nTurned away: ${why.join('; ')}. Before: ${
       JSON.stringify(script)}` : '';
     script = read(await write(`${rulesOf(f)}\n\n${base}${again}`));
-    why = scriptChecks(script, f);
+    why = await faultsFor({ script, f, ask, door });
     if (!why.length) break;
   }
   if (why.length) throw new Error(`the script was not accepted: ${why}`);
@@ -166,14 +179,15 @@ export async function writeFilmScript({ ask, write, brief, onFile,
 
 /** One rewrite on what the buyer's reading asks, held to the same
  * checks; the old script stays when the new one breaks a rule. */
-export async function mendScript({ ask, write, brief, got, door }) {
+export async function mendScript({ ask, write, brief, got,
+  door = bare }) {
   const asks = buyerFaults(got.reading);
   if (!asks.length) return got;
   const f = filmOrder(brief);
   const task = `${rulesOf(f)}\n\n${got.base}\n\nThe buyer read this script: `;
   const script = read(await write(`${task}${JSON.stringify(got.script)}`
     + `\nMend exactly this and keep the rest: ${asks.join('; ')}`));
-  const why = scriptChecks(script, f);
+  const why = await faultsFor({ script, f, ask, door });
   if (why.length) return { ...got, mendRefused: why };
   return { ...got, script, first: got.script, firstReading: got.reading,
     reading: await readScript({ ask, brief, script, door }) };
@@ -191,7 +205,7 @@ export async function reviseScript({ ask, write, brief, got, notes,
       + `now: ${JSON.stringify(script)}\nChange exactly this and keep the `
       + `rest (story, places, light, sound): ${notes}${why.length
         ? `\nTurned away: ${why.join('; ')}.` : ''}`));
-    why = scriptChecks(script, f);
+    why = await faultsFor({ script, f, ask, door });
     if (!why.length) break;
   }
   if (why.length) throw new Error(`the revision was not accepted: ${why}`);

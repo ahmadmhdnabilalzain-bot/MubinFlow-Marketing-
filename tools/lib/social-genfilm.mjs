@@ -25,6 +25,7 @@ import { libraryBed } from './social-genfilm-bed.mjs';
 import { handed } from './social-genfilm-deliver.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { emiratiFault } from './national-dress.mjs';
+import { filmSaid } from './meaning-port.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
@@ -56,8 +57,9 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
       + 'client\'s own clip' };
   }
   const ex = await expandFilm(w.film);
-  if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
+    const said = await filmSaid(d.meaning, ex);
+    if (said.length) return { error: said.join('; ') };
     // the platform decides the shape, whatever the writer asked (5ax)
     ex.film = { ...ex.film, shape: shapeOf(w) };
     const gate = await readied({ film: ex.film, id, dir, d, files,
@@ -72,7 +74,6 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
       error: String(e?.message ?? e) };
   }
 }
-
 const at = (dir, name) => path.join(dir, name);
 const tried = async (fn) => {
   try { return await fn(); } catch (e) {
@@ -81,7 +82,6 @@ const tried = async (fn) => {
 };
 const usd = (...xs) => Math.round(1e6 * xs.reduce((a, x) =>
   a + (x ?? 0), 0)) / 1e6;
-
 async function previs({ plan, plate, id, dir, d, shape }) {
   const still = at(dir, `${id}-plate.png`);
   fs.writeFileSync(still, plate);

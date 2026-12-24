@@ -3,6 +3,7 @@
 // part is on file (skills/media-generation/film-method.md). Picture and
 // film parts are file names beside the piece; parts made later are read
 // from `<id>-made-parts.json`. Free: nothing is sent.
+import { settled } from './meaning-reader.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { keepResult, modelFaults, readRecord, unbacked }
@@ -161,7 +162,7 @@ function takeAllowed({ rest, takes, shot, approved }) {
  * may be made, else `{ refused }`. The test take is read from the made
  * file alone, never from the writer's list. `check` is the test's door. */
 export function preparedGate({ film, plan, id, dir, approved = false,
-  check, record }) {
+  check, record, meant }) {
   if (check) {
     const why = check(film, { dir, plan });
     return why.length ? { refused: refused(undefined, why) } : {};
@@ -177,8 +178,10 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   const list = obj(film.prepared) || Object.keys(made).length
     ? { ...film.prepared, ...made, testTake: takes } : undefined;
   if (list && !takes.length) delete list.testTake;
-  const all = preparedRefusal(film, { dir, plan, list,
+  const coded = preparedRefusal(film, { dir, plan, list,
     own: [`${id}.png`] });
+  // `meant`: the reader's faults, which stand for the word rows
+  const all = meant ? [...settled(coded), ...meant] : coded;
   const shotList = Array.isArray(list?.shotList) ? list.shotList : [];
   const open = unbacked(shotList, plan, readRecord(record), takes);
   const why = [...all, ...open.map((s) => `shot ${s}: nothing backs its `

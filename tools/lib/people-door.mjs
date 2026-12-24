@@ -2,6 +2,7 @@
 // loop (LEDGER 4ty) with the craft pages of the work, rendered by the
 // typed fal path, judged by crops (4zi) and kept with its prompt. A
 // scene with nobody in it goes the place way. Finals are 2K.
+import { meaningPort } from './meaning-port.mjs';
 import { changeTask, FACELESS, momentTask, writeTask } from
   './people-brief.mjs';
 import { bibleText, requirePerson } from './people-cast.mjs';
@@ -148,6 +149,7 @@ export function falDoor({ job, dir, planId, need = needOf('4:5'), model,
       character: await idFor(own, cast, a) });
   };
   return { make: shot, edit: shot, cast, read,
+    meaning: d.meaning ?? meaningPort({ job, service: 'social-content' }),
     person: async (who, scene = '', fields) => personOf(o,
       await cast(who, { scene, fields }), scene),
     rewrite: d.rewrite ?? makeRewriter({ job, ask: d.small }) };

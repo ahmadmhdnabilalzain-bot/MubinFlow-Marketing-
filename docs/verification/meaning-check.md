@@ -201,3 +201,19 @@ ugc-photo-video | mark, mended | clear
   reads 2, batches 5, 1.84M chars, files 26+226+36
 ugc-photo-video | mark, kept | blocked, refused
 ```
+
+## The reader for pages, scripts, shots and people pictures
+
+`tools/lib/meaning-reader.mjs`: one call a piece on Sonnet. The system
+text is the rules of that kind only: 718 to 973 characters, about 180 to
+250 tokens (estimate, four characters a token). The message is the piece
+whole: about 1,000 tokens for a site page, 1,500 to 2,500 for a script
+or a shot list, under 300 for people scenes (estimates from their usual
+size; no paid call was made, so no cost is measured). The answer is under
+200 tokens. Its judgement is not yet proven live: the tests use a
+stand-in model.
+
+Still refusing by word, because no reader is joined on that road: the
+site guard and returned-page points, a motion's craft line, a reel's
+planned scenes (`social-scenes.mjs`), design specs and the speaker
+portrait.
