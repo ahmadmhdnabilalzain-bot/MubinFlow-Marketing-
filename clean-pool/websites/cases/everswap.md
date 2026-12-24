@@ -31,8 +31,8 @@ Arrival on desktop, from the first dark green screen:
 - 0 to 4 s: a diamond with the logo grows; a percent runs to 100.
 - 4.5 to 5.1 s: the diamond becomes a window on a mountain, then fills
   the screen.
-- 5.4 to 6.9 s: the name draws as an outline, then fills white.
-- 6.4 to 6.9 s: top line, button and five small diamonds settle in.
+- 5.5 to 7.5 s: the name draws as an outline, then fills white.
+- 6.4 to 7.5 s: top line, button and five small diamonds settle in.
 Then the picture waits, mist drifting, until the visitor scrolls:
 1. The camera flies at the peak; the name tilts and leaves; a bird passes.
 2. A dive to the valley; "One Pool" builds from a thin upright bar.
@@ -51,7 +51,7 @@ Then the picture waits, mist drifting, until the visitor scrolls:
 | Name tilts and leaves | scroll | about 9 s | glides on | timed |
 | "One Pool" assembles | scroll | about 7 s | letters morph | timed |
 | Blur to lilac | scroll | 0.8 s | soft | timed |
-| Diamond wipe to violet | scroll | 1.5 s | eases out | timed |
+| Diamond wipe to violet | scroll | 1.5 s; corners 5 s+ | eases out | timed |
 | Jump by a diamond mark | click | about 4 s | flies, settles | study |
 "Study" means timed in our earlier study and not re-timed here. The
 camera glides for seconds after a push, so scroll lengths depend on the
@@ -80,7 +80,7 @@ How they are built is read from the pictures; the code was not read.
 - Colour (study): loader and foot #213826, grass #93b254 to #4c623b,
   violet #381385 to #7448d0, flat lilac #8a82d4, pale lime buttons.
 - Type: high-contrast display serif for names, plain sans for the rest.
-  At 1920 wide the name's capitals are about 90 px and a third of the
+  At 1920 wide the name's capitals are about 180 px and half the
   width; body 14 to 16 px (estimates).
 - Layout: logo top left, button top right, chapter line top centre, five
   diamonds mid left; a great deal of pure picture.

@@ -32,7 +32,7 @@ over some stills.
 Then as the visitor scrolls:
 1. The rounded film widens to full screen behind the headline, which turns
    white and leaves.
-2. A two-sentence statement and two buttons.
+2. A two-block statement and two buttons.
 3. Three tall films side by side; pointing one widens it.
 4. Tabs of uses over a wide card, owner quotes, a dusk interior film.
 5. A tall slate close card with the monthly figure, then a campfire photo.
@@ -61,7 +61,7 @@ How they are built is read from the pictures; the code was not read.
   wipe. Studio renders from one camera (the study saw no 3D model).
 - **Tour panel.** A side sheet over a dimmed page with picture choices.
 - **See-through views.** Frame and battery drawn as clear shells. Rendered
-  stills.
+  films and stills.
 ## 7. Light, material, colour, type, layout
 - Light: warm daylight and dusk in the films; soft studio light on renders.
 - Material: satin paint, glossy black glazing, matte sand surfaces.
@@ -88,4 +88,4 @@ studied site only changes a still picture.
 Not ours:
 - A cookie box and chat panel that lie over content (B32).
 - Page text in thin grey on sand (B11).
-- A stack of equal feature cards as the answer to every claim (B3).
+- Rows of equal cards and alternating picture-text rows (B3).

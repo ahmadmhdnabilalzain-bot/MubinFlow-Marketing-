@@ -8,7 +8,7 @@ Seen live on 23 December 2026; written from our own recordings of it.
 One idea: each use of the product is a room in a toy clinic, and the
 camera walks you through the building.
 - One cut-away house, one soft art style, faceless figures at work.
-- Each room has one tint, taken by its card, icons and the demo button.
+- Each room has one tint, taken by its card, title and demo button.
 - The product introduces itself as "I" and types its own words.
 ## 3. The pictures
 In the store, listed in `pictures.json`: `kriss-ai-1-visit.webp`,
@@ -43,7 +43,7 @@ Then each scroll or swipe steps the camera to a new view:
 |------------|------------|----------|----------------|--------|
 | Percentage | page load | about 3 s | steady | study |
 | Greeting types | loader ends | 0.75 s | per letter | timed |
-| House rises | page load | 0.25 s after | eases in | timed |
+| House rises | page load | not measured | eases in | study |
 | Dive between rooms | scroll | about 2.3 s | eased both ends | timed |
 | Room card swaps | scroll | 0.25 s | cross fade | timed |
 | Panel opens | click | 0.75 s | soft | timed |

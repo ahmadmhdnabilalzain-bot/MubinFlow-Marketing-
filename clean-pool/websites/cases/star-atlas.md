@@ -6,8 +6,8 @@ flight in 3D called the Experience. They speak to players. The visitor is
 meant to press "Play now" or leave a mail address.
 Seen live on 23 December 2026; written from our own recordings of it.
 ## 2. Why it is the standard
-One idea: in a loud genre, a quiet flight on warm paper where every body in
-space is drawn with coloured dots.
+One idea: in a loud genre, a quiet flight on warm paper where planets, ships
+and stations are drawn with coloured dots.
 - One material, dots, for planets, ships and stations.
 - The way in is a passage: through a white light, out onto paper.
 - A chapter rail and a distance counter make the journey felt.
@@ -24,7 +24,7 @@ its number and the second of the recording it came from.
 | 13-18 | flight take, 88 to 93 | change: light into paper, title |
 | 19-24 | flight take, 113 to 120 | change: words blur, planet |
 | 25-30 | flight take, 229 to 232 | change: station grows nearer |
-| 31-38 | phone takes | loader, gate, chapter one, landing |
+| 31-38 | phone takes, 3 to 18 | loader, gate, chapter one, landing |
 ## 4. What happens, second by second
 Flight take, after the click on the entry disc:
 1. 0 to 0.3 s: the text and video card fade.
@@ -61,6 +61,7 @@ code was not read.
 - **Entry light.** Radial streaks round a white core with a pink rim. A full
   screen shader or film.
 - **Dotted rings.** Thin circles turning behind each chapter head.
+- **Characters.** Lit cut-outs with a soft floor shadow.
 - **Rail.** Numbered diamonds whose line lengthens with progress.
 ## 7. Light, material, colour, type, layout
 - Light: none on the bodies; colour does the shading.
@@ -93,4 +94,4 @@ Not ours:
 - A sign-up card and cookie card over the first view (B32).
 - Sound that starts before a sound control is named (B30).
 - The scroll replaced by the page's own (B26).
-- A landing page of 72 MB (B31).
+- A pale loader of about 14 s on a cold phone load (study) (B31).

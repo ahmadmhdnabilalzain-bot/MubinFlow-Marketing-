@@ -42,7 +42,7 @@ Then scrolling moves from scene to scene, each change playing itself:
 5. Through the windscreen to the mountains: about $10,000,000, 50,000.
 6. The picture shrinks to a rounded card: "Become a Pilot today".
 7. A light page: a comparison, videos, three totals, investor names,
-   six questions. Then the hill scene and the footer.
+   five questions. Then the hill scene and the footer.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
@@ -105,7 +105,8 @@ Take this:
 Go further: show a real pilot's name and figures beside the claim, so the
 earning number has a proof that can be checked.
 Not ours:
-- A loader of about five seconds that holds back the headline (B27).
+- A loader of about five seconds that holds back the action; only the
+  promise and name show (B27).
 - A scroll that is eased and snapped, not the visitor's own (B26).
 - Video cards showing [Name] and [Total AUM] placeholders (B15).
 - Small faint grey text on dark and light pages (B11).
