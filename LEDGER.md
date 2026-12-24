@@ -5008,3 +5008,11 @@ The owner's words are in
   list, each with its block and a real attempt that was refused; a no
   without both fails the checks. A no he takes back leaves the list and its
   block together (5bb).
+- **5bd** (2026-12-24) Owner: "when its a text like a logo for example i dont
+  mind doing it by code but it has to be extremely done well with advanced
+  code language. but objects or anything else is a no". Rule: code may make
+  lettering only (a logo made of letters, a monogram, a headline, moving or
+  3D type), and only at top craft: a name merely typed in a font fails.
+  Objects and every other picture are never drawn by code, a logo's symbol
+  included. His own 4sf keeps the small one-colour icons of a menu; bars and
+  lines of real figures are data, not pictures. Sharpens 5ad and 5bc.

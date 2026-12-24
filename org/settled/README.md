@@ -76,6 +76,10 @@ the topic files.
 - **Image prompts** are written after payment and intake, checked, and the
   pictures made once the plan is approved. "Before the quote" goes: we send
   no quote.
+- **What code may draw** (5bd): lettering only, at top craft: a wordmark, a
+  monogram, a headline, moving or 3D type. A name merely typed in a font
+  fails. No object, no logo symbol, no other picture. Small one-colour menu
+  icons (4sf) and bars or lines of real figures stay.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
