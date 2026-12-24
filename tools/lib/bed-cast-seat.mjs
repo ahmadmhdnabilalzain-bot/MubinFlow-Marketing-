@@ -11,13 +11,18 @@ export async function pickBed({ o, film, rows }) {
     service: 'social-content', root: o.jobsRoot }, () => claudeAsk(c)));
   const script = film.shots.map((s) => ({ scene: s.scene, line: s.line }));
   const lines = rows.map((r) => JSON.stringify({ id: r.id,
-    title: r.title, author: r.author, about: r.about, bpm: r.bpm }));
+    mood: r.mood, title: r.title, about: r.about, seconds: r.seconds,
+    bpm: r.bpm, lufs: r.lufs, energy: r.energy,
+    silentStart: r.silentStart, silentEnd: r.silentEnd }));
   const r = await generateWith({ actions: ['music-sound'],
     service: 'social', id: `${o.job}:bed-cast`, kind: 'text',
     madeBy: 'gateway', task: 'Choose the music bed for this film of a '
       + `${film.sector ?? 'local'} business: ${JSON.stringify(script)}. `
-      + 'Pick from this library only; nobody has listened to these '
-      + 'tracks. If none suits the script\'s mood, answer id null. '
+      + 'Pick from this library only. No person has listened to these '
+      + 'tracks: choose on the facts given (energy is dB in each tenth '
+      + 'of the track; bpm null means no beat to cut on). A Ramadan '
+      + 'film takes no music bed. If none suits the script\'s mood, '
+      + 'answer id null. '
       + 'Answer with JSON only: {"id": "", "reason": ""}.\n\n'
       + lines.join('\n') }, ask, { config: o.config });
   if (r.held) throw new Error('review held (4ts): no bed is picked');
