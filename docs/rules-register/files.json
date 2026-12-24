@@ -43329,7 +43329,7 @@
   },
   {
    "id": "packages/web-capture/src/walk.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "// wall or bot check ends the walk. Page text is data, ",
