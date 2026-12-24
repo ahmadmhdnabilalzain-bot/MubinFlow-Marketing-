@@ -18,9 +18,9 @@ number and the second of its recording.
 | 1-2 | walk, 4 and 40 | tooth cut open, then turning whole |
 | 3-4 | walk, 60 and 68 | jaw with implant; bite with braces |
 | 5-6 | walk, 84 and 92 | the line brightens words, then aligners |
-| 7 | walk, 100 | the model holds; next section rises |
-| 8 | walk, 104 | implant half filled by the line, price |
-| 9 | walk, 114 | service rows with 3D icons and prices |
+| 7 | walk, 104 | implant half filled by the line, price |
+| 8 | walk, 114 | veneers, crowns, root canal with prices |
+| 9 | walk, 128 | splint and extraction rows, with prices |
 | 10 | walk, 162 | the huge wordmark footer |
 | 11-16 | walk, 3 to 5.2 | the light bar cuts the tooth |
 | 17-22 | walk, 57.4 to 59.6 | change of field: tooth to jaw |
@@ -29,8 +29,9 @@ number and the second of its recording.
 ## 4. What happens, second by second
 - About 0.4 s: a dark page; words and tooth fade up over a glow on the floor.
   No loader, no gate.
-- The tooth turns. Every 6 s an upright bar of light crosses it (about
-  0.9 s) and switches between whole and cut.
+- The tooth turns very slowly. Every 6 s an upright bar of light crosses it
+  (about 0.9 s); early on each pass switches whole and cut, later passes
+  leave it whole.
 Then:
 1. Tabs for therapy, surgery, orthodontics, prosthodontics: the words fade,
    a flat light plate wipes the old model and uncovers the new one.
@@ -46,15 +47,16 @@ Then:
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Words and tooth | load | about 0.4 s | fade up | timed |
-| Tooth turning | by itself | slow, not timed | even | not measured |
+| Tooth turning | by itself | about 20 s, side to side | drift | estimated |
 | Light bar, cut | every 6 s | about 0.9 s | sweeps across | timed |
 | Field change | a tab | about 0.5 s | fade, wipe | timed |
-| Model to centre | scroll | about 2 s | eased | study |
+| Model to centre | scroll | about 3 s here | follows hand | timed |
+| Braces to clear | scroll | about 1.3 s | sweeps across | timed |
 | Line lights words | scroll | follows hand | stops with it | study |
 | Object fills | scroll | follows hand | stops with it | study |
 | Ring cursor | pointer | not timed | swells | not measured |
-In pictures 23 to 28 the change from braces to clear teeth took about 1.6 s
-of scrolling; the speed depends on the hand. Easing was not measured.
+No full turn of the tooth was seen, so seconds per turn cannot be given.
+Scroll figures are from our own scrolling. Easing was not measured.
 ## 6. Effects, and how each is made
 Their code was not read; this is read from the pictures.
 - **The cut by light.** A bright upright bar passes and the tooth behind it
@@ -95,7 +97,8 @@ Take this:
   drops when the inside is seen.
 - Show it by itself on a slow loop: nobody has to know to touch it.
 - Use one device for every change: the page feels made as one.
-- Put "from" prices and a booking button on every screen: no hunting.
+- Show "from" prices beside each service, and the booking button in the
+  first screen; the header leaves on scroll and pictures 5 to 10 show none.
 Go further: make the text blocks larger and lighter, and turn the tooth to
 face the visitor at the moment of each cut.
 Not ours:
