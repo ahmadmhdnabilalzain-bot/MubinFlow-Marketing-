@@ -23,8 +23,8 @@ Run before submitting anything with Arabic, the Arabic gate (4me).
 - [ ] A line meant to be gender-neutral is searched for hidden ـك
       forms (بك، موعدك، بشرتك، نتصل بك، احجز... ـك) and for
       masculine imperatives (احصل، أدخل، اختر); each hit is either
-      rewritten as a noun or impersonal form, or kept as a stated
-      masculine address. See [address and gender](
+      rewritten as a noun or impersonal form, or kept as a masculine
+      address the client chose, recorded. See [address and gender](
       ../frameworks/arabic-address-gender.md).
 
 ## Numbers, names and direction

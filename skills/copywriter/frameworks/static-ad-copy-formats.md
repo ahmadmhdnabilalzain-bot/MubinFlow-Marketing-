@@ -29,8 +29,8 @@ director picks the format; you write the words inside it.
 ## Us versus them
 
 - Four to six rows. Each row is a fact the client can prove today.
-- Name the rival's category, not a rival brand, unless the comparative
-  file in `compliance` is cleared and the evidence is on file.
+- Name the rival's category, never a rival brand. A client who asks
+  for a named comparison is an owner question.
 - Never compare against an invented "other brands" that has no meaning.
 
 ## Listicle, explainer, FAQ
@@ -159,8 +159,7 @@ specific calls to action rather than generic ones [S14115].
 - Fear as the hook in health, money or family categories.
 - A deadline that rolls forward.
 - Two languages with different terms.
-- Using a competitor's name in an us-versus-them without the cleared
-  evidence.
+- Using a competitor's name in an us-versus-them.
 
 ## Choosing
 - Big-type headline: fits an angle test and a simple offer; does not

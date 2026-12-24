@@ -17,7 +17,7 @@ about the job, and the client's approved employer-brand voice.
 
 ## Steps
 
-1. Interview the hiring manager with five questions: what will this
+1. Ask the hiring manager five written questions: what will this
    person do in week one, in month three, what makes people fail here,
    what will they be proud of, what must they already know. Done when
    the notes hold facts, not adjectives.

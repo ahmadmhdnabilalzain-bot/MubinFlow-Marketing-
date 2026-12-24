@@ -3,8 +3,11 @@
 Verified: 2026-12-14
 
 Run before a marketing SMS or a short WhatsApp template goes to a list,
-and after any change of text, sender, link or tool. The legal rules
-(consent, 07:00 to 21:00, the AD- prefix, the free stop) are the
+and after any change of text, sender, link or tool. We send no
+marketing SMS or WhatsApp ourselves: this is advice for the client's own
+send. Plan sends 09:00 to 18:00 UAE time; wider only with the client's
+written confirmation, never beyond 07:00 to 21:00. The legal rules
+(consent, the hours, the AD- prefix, the free stop) are the
 compliance pack's [electronic marketing](
 ../../compliance/electronic-marketing.md); this checklist proves the
 message works on a real phone and that the stop works.
@@ -41,7 +44,8 @@ message works on a real phone and that the stop works.
    shows it.
 5. Send the campaign again to the test list. Done when the stopped
    handset receives nothing, and the others do.
-6. Send to the test list again after 24 hours. Done when the stopped
+6. An opt-out is honoured at once, never later than 24 hours. Send to
+   the test list again after 24 hours. Done when the stopped
    handset still receives nothing, and the provider confirms the block
    spans every list of the client. A message after that is a breach:
    report it ([compliance](../../compliance/electronic-marketing.md)).

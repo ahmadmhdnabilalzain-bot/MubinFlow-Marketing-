@@ -1,6 +1,7 @@
 # Creator scripts: platforms and choosing
 
-Extends [creator scripts](../../playbooks/creator-scripts.md).
+Extends [creator scripts](../../playbooks/creator-scripts.md). No creator
+can be ordered from us yet; use this for advice.
 
 ## Platform pages re-read 2026-12-14
 - **Meta.** The business help page says branded content is organic
@@ -15,11 +16,10 @@ Extends [creator scripts](../../playbooks/creator-scripts.md).
 - **YouTube.** The page cited as S120 now covers the paid promotion
   setting and custom age and country restrictions for branded content
   in YouTube Studio; it no longer carries the earlier "message for 10
-  seconds" wording, which is therefore marked `[unverified]` until
-  re-read on the platform's disclosure page [S14108].
-- **TikTok.** The support page for the disclosure setting did not open
-  here today; the TikTok lines above keep their earlier source and are
-  marked for re-read before release.
+  seconds" wording [S14108]; our judgement is not to rely on it.
+- **TikTok.** We have not read the current support page for the
+  disclosure setting; our judgement is to turn the setting on for any
+  paid or gifted post and check the label on the post.
 Permits and label wording stay in the compliance pack; this file only
 fixes where in the script the line falls.
 
