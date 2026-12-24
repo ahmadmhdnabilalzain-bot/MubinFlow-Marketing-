@@ -31,7 +31,7 @@ Step 4, the script. English: `clean`. Arabic: "شكراً لملاحظاتكم. 
 
 ## Finished output
 
-- EN (34 words): "Thank you for your feedback. Waiting times and courtesy
+- EN (26 words): "Thank you for your feedback. Waiting times and courtesy
   at reception both matter to us. Our patient experience team is looking
   at both; please call <number>."
 - AR: as above.

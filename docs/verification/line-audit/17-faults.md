@@ -192,3 +192,5 @@
 ## 4K ruling (none anywhere)
 
 - skills/colourist/frameworks/cinema-and-hdr-finishing.md
+- `skills/community-manager/examples/review-strike-dental.md`:
+  line 34: said the reply is 34 words; it is 26; count mended

@@ -462,3 +462,9 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/generation-specialist/frameworks/prompt-method-2.md`:
   Disagreements: design so no hand is in frame. Now hands shown when the
   shot needs them, checked, hidden only after failed takes.
+- `skills/generation-specialist/frameworks/fault-causes-film.md`:
+  line 193: said the film lint never refuses the rule words, but the social
+  film scene check refuses them; both are now said
+- `skills/generation-specialist/library/d35/code-rendered-video-remotion.md`:
+  line 43: the managing director settled a Remotion licence, though we do
+  not use Remotion and a new paid tool needs the owner; now says so

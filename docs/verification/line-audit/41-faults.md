@@ -368,3 +368,6 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/playbooks/foley-and-adr-request.md line 46. Said: a
   voice actor reads ADR. Now: generated or client's speaker. Why: no voice
   actor is hired.
+- `skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md`:
+  lines 10 and 18: said frame numbers assume 30 fps while the beat figures
+  are at 24; each rate is now named

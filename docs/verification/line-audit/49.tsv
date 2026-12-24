@@ -32,8 +32,8 @@ skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	525d4b72
 skills/generation-specialist/frameworks/cut-cues-and-carry-over.md	66	5dd6344b882d	-	0	Writes cut cues and carried elements into multi-shot prompts.
 skills/generation-specialist/frameworks/emirates-dress-settings.md	139	82163e4fe1ef	5a066030c846	1	Sets dress, settings and gestures right for the Emirates.
 skills/generation-specialist/frameworks/fault-catalogue.md	123	1adf57337f4a	-	0	Names each generation fault with prevention and repair.
-skills/generation-specialist/frameworks/fault-causes-film.md	258	9ce6d0df964a	f51c727c16ef	1	Traces film fault codes to cause, repair and accept row.
-skills/generation-specialist/frameworks/fault-causes-pictures.md	180	ae4304ee517c	-	0	Traces still picture fault codes to layer and repair.
+skills/generation-specialist/frameworks/fault-causes-film.md	257	825de81a57d1	c8a4bc36863b	2	Traces film fault codes to cause, repair and accept row.
+skills/generation-specialist/frameworks/fault-causes-pictures.md	180	5cce2ca136bc	-	0	Traces still picture fault codes to layer and repair.
 skills/generation-specialist/frameworks/fault-causes.md	174	967e7769b7c9	-	0	Finds which of five layers caused a fault.
 skills/generation-specialist/frameworks/gulf-method-pictures.md	137	327c57285675	5b783ae0c4ab	2	Leaves clean space for Arabic and mirrors layout, not faces.
 skills/generation-specialist/frameworks/gulf-method-voice-calendar.md	173	5d5e56818d0e	4c97eef4f2ee	3	Chooses Arabic voice and reshapes beats for Gulf dates.
@@ -42,8 +42,8 @@ skills/generation-specialist/frameworks/makers-finish-voice-sync.md	59	1994228cf
 skills/generation-specialist/frameworks/makers-finish.md	31	2c94e7277e0b	-	0	Chooses a finishing tool and refuses accent promises.
 skills/generation-specialist/frameworks/makers-picture-nano-banana.md	134	579e295f70fd	c06fbe83cdc3	2	Lists Nano Banana 3 functions, fields and limits.
 skills/generation-specialist/frameworks/makers-picture.md	43	30c44380524e	d98300094b80	1	Chooses a picture job for Nano Banana 3.
-skills/generation-specialist/frameworks/makers-video.md	34	afd10300bfc1	4b7c6d2e3014	2	Chooses between the two film models per shot.
-skills/generation-specialist/frameworks/model-facts.md	67	528a2ca6c3c3	ebb8211887ed	2	Dated field table for the pictures and film models.
+skills/generation-specialist/frameworks/makers-video.md	36	5d6ad781555a	-	2	Chooses between the two film models per shot.
+skills/generation-specialist/frameworks/model-facts.md	67	b18be4285e70	-	2	Dated field table for the pictures and film models.
 skills/generation-specialist/frameworks/picture-lessons.md	200	8b02c454ba8c	cc075f48e2e7	1	Locks a still set's style and approves stills before motion.
 skills/generation-specialist/frameworks/picture-prompt-anatomy.md	101	e0098d11c398	-	0	Shapes a picture prompt as a described scene with references.
 skills/generation-specialist/frameworks/prompt-method-2.md	202	3a3561608497	f4633b08e5c4	6	Turns a shot spec into grammar, dialect and lint.
@@ -73,7 +73,7 @@ skills/media-generation/judging.md	258	0093082570db	4664967938cc	2	Accept, retry
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
 skills/media-generation/muse-prompting.md	119	abc372aff197	75ec243da91b	1	Write and judge a Muse Video 2 prompt
 skills/media-generation/never-in-a-request.md	97	be6ec22315e3	f48cff6df727	1	Keep words, people, marks and claims out
-skills/media-generation/photographed-people.md	83	1c4f91e103c4	-	0	Cast and light a person to read photographed
+skills/media-generation/photographed-people.md	84	679e5ea162e6	-	0	Cast and light a person to read photographed
 skills/media-generation/preflight.md	116	6badf7e2c6a8	55553d2a80c8	3	Check 25 items before any paid attempt
 skills/media-generation/product-fidelity.md	105	30467f27dc02	61800563023b	2	Hold the client product true in generated media
 skills/media-generation/reference-method.md	81	3758e50563c3	-	0	Compare the piece beside named leading references
@@ -87,10 +87,10 @@ skills/media-generation/shot-library-products.md	104	1a7966ed0f9b	e0b562e7eca8	5
 skills/media-generation/sound-and-music.md	173	edc1238312f6	-	0	Request sound effects and music correctly
 skills/media-generation/sound-finish.md	105	7d8bd1c1eb6f	-	0	Name every sound layer or hold the piece
 skills/media-generation/sources.md	439	6e6c7164177a	-	0	Check where each pack claim came from
-skills/generation-specialist/library/d35/code-rendered-video-remotion.md	111	1c2715b3a89f	84fdadd600d0	1	Study Remotion ideas; make exact-text video in HyperFrames, never Remotion
+skills/generation-specialist/library/d35/code-rendered-video-remotion.md	116	ef91122cec73	7c779fcc08d6	2	Study Remotion ideas; make exact-text video in HyperFrames, never Remotion
 skills/generation-specialist/library/d35/index.md	16	dd5bf1a2fa5d	-	0	Route to the Remotion study and the Lottie animation note
 skills/generation-specialist/library/d35/vector-animation-lottie.md	132	8e8c2166247e	-	0	Deliver small web animation as Lottie or dotLottie, checking licences
-skills/generation-specialist/library/open-generation/generation-metrics.md	98	4b9bb212b506	-	0	Read model benchmark metrics with care before trusting a score
+skills/generation-specialist/library/open-generation/generation-metrics.md	98	9d76c744b3b9	-	0	Read model benchmark metrics with care before trusting a score
 skills/generation-specialist/owner-terms.md	37	1cc82ceec72c	-	0	Apply the generated owner terms that bind this seat
 skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md	92	c13800157aef	f86f3efe7a2d	2	Make aerial and time-lapse shots from client plates, never invented landmarks
 skills/generation-specialist/playbooks/after-a-refusal.md	134	efd29c8621d3	-	0	Recover from a refused asset within two attempts and stop numbers
@@ -110,7 +110,7 @@ skills/generation-specialist/playbooks/film-from-words.md	94	dfd68c8dbbb6	bbf2aa
 skills/generation-specialist/playbooks/layered-poster.md	56	49828b6f26f2	-	0	Split a flat poster into layers, keeping words and logos exact
 skills/generation-specialist/playbooks/make-a-full-film.md	293	c929628e17c7	4daa0c5ce321	3	Plan and shoot a multi-shot film with held identity and place
 skills/generation-specialist/playbooks/mascot-held-across-clips.md	108	cc98e163f690	-	0	Hold a client mascot identical across clips and languages
-skills/generation-specialist/playbooks/match-generated-to-live.md	104	d6cc392d88df	-	0	Match a generated shot to live footage in light and grain
+skills/generation-specialist/playbooks/match-generated-to-live.md	104	afc69ea78bd3	-	0	Match a generated shot to live footage in light and grain
 skills/generation-specialist/playbooks/match-reencoded-delivery.md	118	a17b2020fd65	-	0	Show a re-encoded live file matches the delivered master
 skills/generation-specialist/playbooks/people-and-consent.md	151	38068f3abbe3	71aa0fb190c1	3	Classify every person shown and hold assets lacking consent
 skills/generation-specialist/playbooks/photo-request-and-clock.md	99	0df98e86e2a0	-	0	Ask the client for product photographs against a launch clock
@@ -128,7 +128,7 @@ skills/generation-specialist/playbooks/small-budget-film.md	71	2be3979365a7	d72a
 skills/generation-specialist/playbooks/speech-to-camera.md	139	d34526149dc8	5dc5545a6fa1	3	Make a speaking presenter with voice first and exact words
 skills/generation-specialist/playbooks/stall-plan-no-photographs.md	98	d6231d81188e	-	0	Stall honestly when client photographs never arrive
 skills/generation-specialist/playbooks/trailer-plates.md	98	dc204fb7ef86	-	0	Plan cinema trailer plates with handles and money table
-skills/generation-specialist/playbooks/website-pictures-from-concept.md	140	25a5a2b05b4d	-	0	Make five website concept pictures and edit the winner into the set
+skills/generation-specialist/playbooks/website-pictures-from-concept.md	140	e64b69fbb8cb	-	0	Make five website concept pictures and edit the winner into the set
 skills/generation-specialist/playbooks/write-the-generation-plan.md	192	f81df88ea5ca	0e0b3f767bfc	1	Write the signed generation plan with accept rows and attempts
 skills/generation-specialist/sources.md	396	b088259d9080	-	0	Cite the dated sources behind every numbered claim
 skills/generation-specialist/templates/card-preview.md	35	35b3446b3ce2	-	0	Fill the card preview document for each shown card
