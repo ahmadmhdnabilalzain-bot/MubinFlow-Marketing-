@@ -911,6 +911,37 @@
    ]
   },
   "order": {
+   "fact.about-the-business": [
+    "a short description of your business"
+   ],
+   "fact.arabic-name": [
+    "your name in Arabic letters"
+   ],
+   "fact.english-name": [
+    "your name in English letters"
+   ],
+   "fact.language": [
+    "which languages you want"
+   ],
+   "fact.public-address": [
+    "your public address"
+   ],
+   "fact.public-email": [
+    "your public email"
+   ],
+   "fact.public-phone": [
+    "your public phone number"
+   ],
+   "fact.sector": [
+    "what kind of business you are"
+   ],
+   "fact.services": [
+    "your list of services"
+   ],
+   "need-facts": [
+    "To finish your logo files we still need: ",
+    "{items}. Please send these to our team."
+   ],
    "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
