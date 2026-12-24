@@ -102,6 +102,13 @@ describe("walking in and out", () => {
       expect((await state(page)).facing).toBe(1);
       expect(errors).toEqual([]);
     });
+  it("arrives with the page's heading already in view", async () => {
+    const { page } = await open();
+    await press(page, "b");
+    await arrived(page, "b");
+    const box = await page.locator("h1").boundingBox();
+    expect(box!.y + box!.height).toBeLessThan(LAPTOP.viewport.height);
+  });
   it("a press on the leaf itself goes in", async () => {
     const { page } = await open();
     await page.waitForTimeout(600);

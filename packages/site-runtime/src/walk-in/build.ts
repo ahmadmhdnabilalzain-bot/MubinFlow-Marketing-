@@ -6,7 +6,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pageHtml } from "./page";
-import { pageFaults, stubLink, stubPage } from "./pages";
+import { pageFaults, stubLink, stubPage, wordsFor } from "./pages";
 import { parseWalkIn, type WalkInSpec } from "./spec";
 import { styleSheet } from "./style";
 
@@ -53,16 +53,18 @@ const read = async (file: string): Promise<string | null> => {
 };
 
 /** Lays each product's page beside the opening. A release build takes
- * only full pages; a trial stands in pages that say they are not. */
+ * only full pages; a trial stands in pages that say they are not, or
+ * that show the filed copy where it is given. */
 async function pages(spec: WalkInSpec, from: string, out: string,
-  trial: boolean): Promise<void> {
+  trial: boolean, copy: unknown): Promise<void> {
   const faults: string[] = [];
   for (const l of spec.leaves) {
     const html = await read(path.resolve(from, l.page));
     const found = html === null ? ["there is no page"] : pageFaults(html);
     faults.push(...found.map((f) => `${l.page}: ${f}`));
     await writeFile(path.join(out, l.page),
-      html ?? wrapLines(stubPage(spec, l)));
+      html ?? wrapLines(stubPage(spec, l,
+        copy === undefined ? undefined : wordsFor(copy, l.name))));
   }
   if (faults.length && !trial) {
     throw new Error("walk-in: the opening must lead to full product " +
@@ -105,12 +107,14 @@ ${pageHtml(spec)}
 `;
 
 export async function buildWalkIn(dataFile: string, out: string,
-  o: { trial?: boolean } = {}): Promise<void> {
+  o: { trial?: boolean; copy?: string } = {}): Promise<void> {
   const from = path.dirname(dataFile);
   const data = parseWalkIn(JSON.parse(await readFile(dataFile, "utf8")));
   await mkdir(out, { recursive: true });
   const { spec, pictures } = await gather(data, from, out);
-  await pages(spec, from, out, o.trial ?? false);
+  const copy: unknown = o.copy === undefined ? undefined
+    : JSON.parse(await readFile(o.copy, "utf8"));
+  await pages(spec, from, out, o.trial ?? false, copy);
   const model = (await readFile(path.resolve(from, data.model)))
     .toString("base64");
   await writeFile(path.join(out, "index.html"), wrapLines(html(spec)));

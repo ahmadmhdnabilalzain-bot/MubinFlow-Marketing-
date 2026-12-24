@@ -9,6 +9,7 @@ Leaves show in list order; each `page` is a file beside the data file.
 
 - build the double-click folder:
   `pnpm exec tsx scripts/build-walk-in.ts <data.json> <out> [--trial]`
+  (a trial takes `--copy=<filed copy json>` to show the real words)
 - prove it: `pnpm exec vitest run tests/walk-in` (SwiftShader, about
   8 minutes)
 - rebuild the folio model (needs Python 3.13 with `bpy==5.3.0`, numpy):

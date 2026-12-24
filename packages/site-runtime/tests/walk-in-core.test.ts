@@ -5,7 +5,8 @@ import { arrivalPose, cropOf, mixCrop, projectPoint, targetRect }
 import { createWalk } from "../src/walk-in/walk";
 import { spring } from "../src/walk-in/spring";
 import { pageHtml } from "../src/walk-in/page";
-import { pageFaults } from "../src/walk-in/pages";
+import { pageFaults, stubPage, UNWRITTEN,
+  wordsFor } from "../src/walk-in/pages";
 
 const leaf = (id: string) => ({ id, name: `MubinFlow - ${id}`,
   page: `${id}.html`, screen: { file: `${id}.webp`, focus: [0, 0, 0.5] } });
@@ -157,6 +158,29 @@ describe("ways in and out", () => {
     const { walk, log } = rig();
     walk.press(0); walk.press(1);
     expect(log).toEqual(["enter 0"]);
+  });
+});
+
+describe("a trial page with a product's filed words", () => {
+  const s = parseWalkIn(spec());
+  const words = { heading: "A heading", ctaLabel: "Book",
+    english: "# A heading\n\nFirst <line>.\n\n## More\n\n- one\n- two" };
+  it("shows them as headings, paragraphs and a list", () => {
+    const page = stubPage(s, s.leaves[0]!, words);
+    for (const part of ["<h1>A heading</h1>", "<p>First &#60;line&#62;.</p>",
+      "<h2>More</h2>", "<li>one</li>", "<li>two</li>", "data-walk-back"]) {
+      expect(page).toContain(part);
+    }
+    expect(page).not.toContain(UNWRITTEN);
+    expect(page.match(/<h1>/g)).toHaveLength(1);
+  });
+  it("finds a product's words in the filed copy, by its name", () => {
+    const filed = { pages: [{ name: "Marketing", en: words }] };
+    expect(wordsFor(filed, "Brand - Marketing")).toEqual(words);
+    expect(wordsFor(filed, "Brand - Projects")).toBeUndefined();
+    expect(() => wordsFor({}, "Brand - Marketing")).toThrow("pages");
+    expect(() => wordsFor({ pages: [{ name: "Marketing", en: {} }] },
+      "Brand - Marketing")).toThrow("Marketing");
   });
 });
 
