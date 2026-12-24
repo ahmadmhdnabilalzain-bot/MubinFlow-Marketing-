@@ -108,6 +108,45 @@ test('fetch checks sha256 and ends the machine either way', async () => {
     } }), /sha256 differs/);
   assert.equal(ended, 2);
 });
+/** A store that answers 404 `misses` times, on a clock that sleeps. */
+function slowStore(misses, error = 'the store answered 404') {
+  const seen = { tries: 0, now: 0, ended: 0 };
+  const d = { store: async () => ({}), stop: async () => { seen.ended++; },
+    clock: () => seen.now, sleep: async (ms) => { seen.now += ms; },
+    fetchKept: async (s, which, out) => {
+      if (++seen.tries <= misses) throw new Error(error);
+      const to = path.join(out, path.basename(which));
+      fs.copyFileSync(path.join(web, 'pictures', 'x',
+        which.replace('clean-pool/kept-', '')), to);
+      return to;
+    } };
+  return { d, seen };
+}
+test('a 404 from a machine just started is asked again', async () => {
+  const { d, seen } = slowStore(3);
+  assert.equal((await fetchSheets('x', 'model', root, d)).length, 2);
+  assert.equal(seen.tries, 5);
+});
+test('a 404 that stays fails loudly after 60 s', async () => {
+  const { d, seen } = slowStore(Infinity);
+  await assert.rejects(fetchSheets('x', 'model', root, d),
+    /answered 404, still after 60 s/);
+  assert.equal(seen.now, 60_000);
+  assert.equal(seen.ended, 1);
+});
+test('any other refusal is not asked again', async () => {
+  const { d, seen } = slowStore(Infinity, 'the store answered 401');
+  await assert.rejects(fetchSheets('x', 'model', root, d), /401$/);
+  assert.equal(seen.tries, 1);
+});
+test('check reads the sheet plan beside the case', () => {
+  const at = path.join(web, 'cases');
+  fs.mkdirSync(at, { recursive: true });
+  fs.writeFileSync(path.join(at, 'x.md'), text());
+  assert.match(check(root).join(), /x\.md: part 3: .*picture 2/);
+  fs.writeFileSync(path.join(at, 'y.md'), text());
+  assert.match(check(root).join(), /y\.md: no sheet plan/);
+});
 test('no picture is tracked by git', () => {
   const ignore = fs.readFileSync(path.join(path.dirname(
     fileURLToPath(import.meta.url)), '..', '.gitignore'), 'utf8');
