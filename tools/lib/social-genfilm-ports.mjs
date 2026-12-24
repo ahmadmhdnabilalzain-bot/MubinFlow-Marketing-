@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { directDoor } from './social-genfilm-mend.mjs';
 import { compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
@@ -198,6 +199,7 @@ export async function genFilmPorts(o) {
   return {
     parts: partsPorts(o),
     ...titlePorts(),
+    brief: o.brief,
     animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
       { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),
@@ -208,6 +210,7 @@ export async function genFilmPorts(o) {
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    direct: directDoor(filmJudges(o)),
     compareBar: compareBarDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
@@ -347,5 +350,7 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
+    faceCast: (sheets, file) => vt.faceHoldCast(sheets, file,
+      { python: o.python }),
   };
 }

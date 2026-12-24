@@ -7,6 +7,7 @@ import path from "node:path";
 import { WRITES } from "./worked-from.mjs";
 import { ANSWERS } from "./answer-keep.mjs";
 import { carriedOf } from "./door-carried.mjs";
+import { degradation } from "./search-gate.mjs";
 
 export function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -102,6 +103,9 @@ export function runOf(file, root, pool) {
   if (!agent) return null;
   const run = { agent, job: jobOf(file, root), whole: [], part: {},
     work: [], told: [asText(start.task)] };
+  // a search that ran weaker is on the run's end line: never silent
+  const end = ev.find((e) => e.kind === "end");
+  run.weak = degradation(end?.knowledgeDense, end?.knowledgeRerank);
   for (const e of ev.filter((x) => x.kind === "tool")) {
     if (WRITES.has(e.name)) run.work.push(asText(e.input));
     if (TOLD.has(e.name)) run.told.push(asText(e.answer));

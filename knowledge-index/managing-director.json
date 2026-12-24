@@ -313,9 +313,9 @@
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"d3d2f79ba8",
+   "hash":"63c5443328",
    "tags":[
-   "client","sign","fails","reads","says","chosen","client's","every"
+   "client","sign","fails","hold","none","reads","says","chosen"
   ],"sections":[
    [1,1,"Checklist: sign off an agency-recommendation"],
    [10,2,"Every discipline took part"],
@@ -368,9 +368,9 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"49b5900e60",
+   "hash":"1e64fdde09",
    "tags":[
-   "month","client","leads","linkedin","page","cost","measure","call"
+   "month","client","leads","linkedin","cost","measure","page","call"
   ],"sections":[
    [1,1,"Proposal draft (proposal-draft)"],
    [9,2,"Situation"],
@@ -408,7 +408,7 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"e5d110f862",
+   "hash":"3b4ccec2b8",
    "tags":[
    "clients","brand","line","content","four","social","wins","below"
   ],"sections":[
@@ -421,9 +421,9 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"629fd2161b",
+   "hash":"d8522237dd",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","page","report"
+   "month","client","leads","linkedin","work","emailed","report","cost"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
    [12,2,"Situation"],
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"566b9ad785",
+   "hash":"72efeaf3da",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
@@ -696,7 +696,7 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"62f0e57307",
+   "hash":"5f10a879c9",
    "tags":[
    "cover","agency","claim","agency's","client","fees","working",
    "liability"
@@ -724,7 +724,7 @@
   ]},
   {"file":
    "media-money-and-transparency.md",
-   "hash":"d14cd5fe25",
+   "hash":"424e4ec0f7",
    "tags":[
    "agency","client","media","platform","account","client's","floating",
    "credit"
@@ -812,9 +812,9 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"8d5442458c",
+   "hash":"e497845826",
    "tags":[
-   "price","fixed","scope","models","offered","package","worked",
+   "price","fixed","package","models","offered","scope","worked",
    "owner's"
   ],"sections":[
    [1,1,"Pricing models"],
@@ -825,7 +825,7 @@
    [56,2,"Price increases"],
    [65,2,"Discounts"],
    [76,2,"Worked mini-example"],
-   [83,2,"Choosing"]
+   [84,2,"Choosing"]
   ]},
   {"file":
    "pricing-under-pressure.md",
@@ -961,16 +961,16 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"227b6b7bcd",
+   "hash":"8b6f030b84",
    "tags":[
-   "price","package","rises","client","scope","fixed","smaller","value"
+   "price","package","rises","client","fixed","scope","value","changes"
   ],"sections":[
    [1,1,"Value-based pricing, willingness to pay and price rises"],
    [12,2,"The value test"],
-   [44,2,"Fees tied to results: not offered"],
-   [52,2,"Willingness to pay"],
-   [68,2,"Price rises"],
-   [98,2,"Choosing"]
+   [45,2,"Fees tied to results: not offered"],
+   [53,2,"Willingness to pay"],
+   [69,2,"Price rises"],
+   [99,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g12","files":[
@@ -1504,7 +1504,7 @@
   ]},
   {"file":
    "positioning-and-catalogue.md",
-   "hash":"3cae81b4b8",
+   "hash":"291e20df01",
    "tags":[
    "client","service","catalogue","positioning","sector","done","margin",
    "item"
@@ -1521,26 +1521,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"07dfc7e388",
+   "hash":"e7e8feddc9",
    "tags":[
-   "price","sheet","costing","client","package","owner's","fixed",
-   "pricing"
+   "price","sheet","costing","client","owner's","package","pricing",
+   "never"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
-   [67,2,"Decision points"],
-   [84,2,"Services sold"],
-   [95,2,"Internal sheet"],
-   [102,2,"Sign off a request-routing"],
-   [113,2,"The small-client ladder"],
-   [141,3,"Equity for fees"],
-   [149,3,"Food and health claims at small scale"],
-   [160,3,"The reply"],
-   [166,2,"Quality gate"],
-   [173,2,"Output"],
-   [178,2,"Failure modes"],
-   [187,2,"Effort"],
-   [191,2,"Choosing"]
+   [66,2,"Decision points"],
+   [83,2,"Services sold"],
+   [94,2,"Internal sheet"],
+   [101,2,"Sign off a request-routing"],
+   [112,2,"The small-client ladder"],
+   [142,3,"Equity for fees"],
+   [150,3,"Food and health claims at small scale"],
+   [161,3,"The reply"],
+   [167,2,"Quality gate"],
+   [174,2,"Output"],
+   [179,2,"Failure modes"],
+   [188,2,"Effort"],
+   [192,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",

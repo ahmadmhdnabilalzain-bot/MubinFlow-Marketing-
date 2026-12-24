@@ -5,13 +5,13 @@
 > actual cost of making is known; the client pays it in full in advance,
 > with no deposit.
 
-## No price figure told (4ro, 5ca)
-The two social packages are 16 pieces (4 static, 4 carousel, 4 motion,
-4 cinematic) and 30 (6 static, 8 carousel, 16 video). No price figure is
-stated for them or for anything else: the owner names each price, held
-until the real cost per order is measured and reported. Ad spend is the
-client's own. The agency sends no quote; the price is shown before
-paying and paid in full.
+## The only prices told (4ro, 4vf)
+Selling prices live in one table, set by the owner. Today none is set
+(5ca): every order says `price not set yet`, the client reads that the
+price is shown before they pay, and nothing reads 0 or "free". A price
+is told only once the table holds it. No VAT; ad spend is the client's
+own.
+The agency sends no quote; the price is shown and paid in full.
 
 ## What this pack does
 

@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { nodeLines, WIDTH } from './lib/build-yaml.mjs';
 import { Flow, AnchorPool } from './lib/build-flow.mjs';
 import {
-  habitLines, ownerLines, roleLines, routerLines,
+  habitLines, ownerLines, roleLines, routerLines, wordRuleLines,
 } from './lib/build-role.mjs';
 import { coreLines, digestLines, hardRuleLines } from './lib/build-digest.mjs';
 import { INDEX_DIR, indexFiles } from './lib/knowledge-index.mjs';
@@ -19,6 +19,7 @@ import { checkNotes } from './lib/build-notes.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
 } from './lib/build-shapes.mjs';
+import { orderLines } from './lib/rule-order.mjs';
 import { extractLinks } from './lib/links.mjs';
 import { loadExternal, externalFor } from './lib/external-skills.mjs';
 import { fileLineCaps } from './lib/line-caps.mjs';
@@ -243,6 +244,8 @@ function fileText(id, data, ctx, root) {
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
+    ...orderLines(), '',
+    ...wordRuleLines(), '',
     ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
   return withStartLine(lines).join('\n');
 }

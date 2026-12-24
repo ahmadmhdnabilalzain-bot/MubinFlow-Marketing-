@@ -1,6 +1,6 @@
 // Proposal price. No price is ever cost times a number (LEDGER 4ml):
 // an item in the fixed price table sells at its fixed AED price (4hj,
-// 4ho, 4hs, 4hz, mirrored in org/prices.json; scheduling is inside the
+// 4ho, 4hs, 4hz, read from org/prices.json; scheduling is inside the
 // content packages, 4ul, and the ads service is quoted, 4un, 4uo);
 // outside talent is its price times 1.2 (4hp); anything else is refused
 // with `no-price`, for the owner to set. Cost is still worked out, to
@@ -10,6 +10,7 @@
 // lines at cost. Figures are computed here from records, never taken
 // from the agent's text.
 import type { MarketingRate } from "@payroll/contract";
+import table from "../../../../org/prices.json";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
@@ -17,20 +18,25 @@ import {
   marketingUsdToFils,
 } from "./plan-size";
 
-/** Fixed selling prices in whole AED, plain, no VAT (4io). */
-export const MARKETING_FIXED_PRICES = {
-  "social-package-1": 5000, "social-package-2": 8000,
-  "seo-geo": 1500,
-  "logo-identity": 1500, "website": 2000,
-  "extra-card-name": 10,
-} as const;
-export type MarketingFixedItem = keyof typeof MARKETING_FIXED_PRICES;
+export type MarketingFixedItem = "social-package-1"
+  | "social-package-2" | "seo-geo" | "logo-identity" | "website"
+  | "extra-card-name";
 
-/** Whether the item's price is held until its cost is measured (4ro):
- * a live order is never shown it and never pays it. Only the two
- * content packages are told. Mirrors `held` in org/prices.json. */
+type Row = { id: string; price: number; held?: boolean };
+const ROWS: readonly Row[] = table.items;
+
+/** Selling prices in whole AED, plain, no VAT (4io), as org/prices.json
+ * holds them. 0 means not set yet, never free (5ca). */
+export const MARKETING_FIXED_PRICES = Object.freeze(Object.fromEntries(
+  ROWS.map((r) => [r.id, r.price]))) as
+  Readonly<Record<MarketingFixedItem, number>>;
+
+/** Whether a live order may not be told or charged the item's price:
+ * held until its cost is measured (4ro), or not set yet (5ca).
+ * `held` is a second lock on purpose, not a leftover: it is lifted with
+ * the price when the owner names one. */
 export const marketingPriceHeld = (item: string): boolean =>
-  item in MARKETING_FIXED_PRICES && !item.startsWith("social-package-");
+  ROWS.some((r) => r.id === item && (r.held === true || r.price === 0));
 
 /** Services the agency does not sell (4ho, 4hq). */
 export const MARKETING_NOT_OFFERED = [
@@ -39,6 +45,9 @@ export const MARKETING_NOT_OFFERED = [
 
 /** What an item with no price is told (4ml). */
 export const MARKETING_NO_PRICE_TEXT = "no price: the owner sets it";
+
+/** What stands where a price would, while none is set (5ca). */
+export const MARKETING_PRICE_NOT_SET = "price not set yet";
 
 const FILS_PER_AED = 100;
 
@@ -118,9 +127,10 @@ export function marketingTalentPriceFils(payoutFils: number): number | null {
 }
 
 /** The fixed price of an item in fils. An item the agency does not
- * sell is refused `not-offered`; an item not in the table is refused
- * `no-price`: nothing is guessed (4ml). */
-export function marketingFixedPriceFils(item: string):
+ * sell is refused `not-offered`; an item not in the table, or whose
+ * price is not set yet, is refused `no-price`: nothing is guessed
+ * (4ml). Only a practice order takes an unset price, as 0 (5ca). */
+export function marketingFixedPriceFils(item: string, practice = false):
   { ok: true; fils: number } | Refused {
   if ((MARKETING_NOT_OFFERED as readonly string[]).includes(item)) {
     return marketingRefuse("not-offered", `${item} is not offered.`);
@@ -128,6 +138,8 @@ export function marketingFixedPriceFils(item: string):
   const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item];
   if (fixed === undefined) return marketingRefuse("no-price",
     `${item}: ${MARKETING_NO_PRICE_TEXT}.`);
+  if (fixed === 0 && !practice) return marketingRefuse("no-price",
+    `${item}: ${MARKETING_PRICE_NOT_SET}.`);
   return { ok: true, fils: fixed * FILS_PER_AED };
 }
 
@@ -151,7 +163,8 @@ export function marketingMarginFlag(item: MarketingFixedItem,
   if (!whole(costFils)) return marketingRefuse("bad-line",
     "A cost must be a whole number of fils.");
   const price = MARKETING_FIXED_PRICES[item] * FILS_PER_AED;
-  return { flag: costFils * 2 > price, marginFils: price - costFils };
+  return { flag: price > 0 && costFils * 2 > price,
+    marginFils: price - costFils };
 }
 
 /** API cost in micros of one piece: one generation plus its resizes. */

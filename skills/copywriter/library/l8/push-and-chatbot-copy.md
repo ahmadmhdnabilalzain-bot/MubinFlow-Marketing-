@@ -50,7 +50,7 @@ human hand-off route.
 5. Write the hand-off: say what the person will receive, how long it
    takes only if it is kept, and pass the context so the user does not
    repeat. Done when the hand-off line and the route both exist.
-6. Write Arabic and English as separate trees; do not auto-translate
+6. Write each chosen language (5bf) as its own tree; do not auto-translate
    mid-chat; let the user switch language in one tap.
 7. Test with ten real questions from support logs; log the misses.
 

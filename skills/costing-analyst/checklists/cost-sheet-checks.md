@@ -37,9 +37,10 @@ Each item passes or fails on evidence in the sheet.
       read (the sheet is incomplete, not priced, not issued).
 - [ ] The sheet's total equals the sum of its lines.
 - [ ] AED = USD x the stated rate, with the rate's date.
-- [ ] No price figure appears (5ca): an order with no set price says "price
-      held until cost is measured" (4ro); never AED times a number; no floor,
-      no added margin, no discount.
+- [ ] A price appears only where the price table holds one; else the
+      order says "price held until cost is measured" (4ro, 5ca); never
+      a 0 or "free"; never AED times a number; no floor, no added
+      margin, no discount.
 - [ ] Permits, licences, printing are apart, at cost; ad spend is on no
       line (the client's own, 4gr). Each real-world service (crew,
       talent, voice, drone, travel) is its own line at the higher end

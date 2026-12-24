@@ -42,13 +42,13 @@ cells), `content-calendar` (volume and dates).
    (shrink to a floor, then cut copy; never below the type-size floor
    in the type framework). Done when the longest real Arabic line
    fits every master.
-6. Build Arabic and English as siblings with identical field names
+6. Build one sibling per chosen language (5bf), identical field names
    (bilingual playbook). Done when both pass the same checks.
 7. Build the image rules: crop zone per format, subject placement,
    the text-safe area, colour treatment. Done when five unseen
    photographs fit without hand fixing.
 8. Run the stress test: five copy variants at their longest and
-   shortest, in both languages, in every format. Done when nothing
+   shortest, in each chosen language, in every format. Done when nothing
    overflows, collides with the lock layer or fails contrast
    (colour framework).
 9. Name and version (naming framework): campaign, master, variant,

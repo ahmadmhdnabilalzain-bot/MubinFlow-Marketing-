@@ -139,9 +139,10 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  // 5ca, over 4vf: no price figure is told, the packages' included
-  assert.match(body.replace(/\s+/g, ' '), /State no price figure/);
-  assert.doesNotMatch(body, /AED ?[58],000/);
+  // 5ca: no figure of the agent's own, and none while not set
+  assert.match(body.replace(/\s+/g, ' '),
+    /Tell only your price tool's price; while not set/);
+  assert.doesNotMatch(body, /AED [58],000/);
   assert.match(body.replace(/\s+/g, ' '), /never quote or hint at any other/);
   assert.doesNotMatch(body, /cost sheet x 5/);
   assert.match(body, /Websites and logos: two rounds/);
@@ -340,7 +341,8 @@ test('the real files carry the tools and no shell', () => {
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
       'media_make', 'media_render', 'meeting_call', 'meeting_close',
-      'meeting_contribute', 'meeting_read', 'platform_read',
+      'meeting_contribute', 'meeting_read', 'order_pictures',
+      'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_check', 'site_look', 'site_speed', 'site_survey',
       'site_workspace',

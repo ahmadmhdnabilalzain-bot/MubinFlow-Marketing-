@@ -1658,7 +1658,8 @@
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
-            "tools/asset-3d.mjs"
+            "tools/asset-3d.mjs",
+            "tools/prompt-door-make-scenario.mjs"
           ]
         },
         {
@@ -7470,7 +7471,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 4,
-        "frameworks": 26,
+        "frameworks": 27,
         "playbooks": 16,
         "named": {
           "count": 1,

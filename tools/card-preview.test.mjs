@@ -44,7 +44,7 @@ const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
   promptSha: sha(prompt), ...more });
 
 test('the writer gets the guides whole, the card and the facts', () => {
-  assert.deepEqual(screenIdsOf(card), ids);
+  assert.deepEqual(screenIdsOf(card, ownOrder()), ids);
   const t = writeTask(card, brief, ['the lead']);
   // the guides travel in the cached system text, whole, once
   const sent = guidesText(GUIDES, {});
@@ -124,7 +124,9 @@ async function run(reads, more = {}) {
     } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
-    { out, order: {}, opts, facts }, d);
+    // our own order: its wordmark says so, so our screens are known
+    { out, order: { brand: { logo: {
+      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
   return { row, sent, asked, read, dir: path.join(out, card.id) };
 }
 
@@ -178,7 +180,7 @@ test('a card with no plan call is held before any call', async () => {
 test('a writer\'s call id is filed on each of its cards', async () => {
   const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
     .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
-      .map((f) => [f, 'x']))) }) });
+      .map((f) => [f, f === 'suits' ? 'film' : 'x']))) }) });
   const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
     'mubinflow-ae-site', 'order.json'), 'utf8'));
   const cwd = process.cwd();

@@ -56,9 +56,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"be5075ebc3",
+   "hash":"e0002344d5",
    "tags":[
-   "round","client","hours","terms","never","owner","free","leave"
+   "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -1209,7 +1209,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"30444a3ed9",
+   "hash":"d7b13a47a6",
    "tags":[
    "arabic","public","compliance","copy","dates","entity","lines",
    "entity's"
@@ -2009,7 +2009,7 @@
   ]},
   {"file":
    "defend-and-concede.md",
-   "hash":"22464205e4",
+   "hash":"d8955aad4c",
    "tags":[
    "copy","lines","brief","comments","claims","client","defending",
    "reason"
@@ -2149,7 +2149,7 @@
   ]},
   {"file":
    "push-and-chatbot-copy.md",
-   "hash":"f448ee02a0",
+   "hash":"7b0c1cd3cd",
    "tags":[
    "push","trigger","write","hand-off","first","in-app","message",
    "question"

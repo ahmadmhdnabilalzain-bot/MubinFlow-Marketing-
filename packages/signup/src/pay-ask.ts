@@ -16,6 +16,9 @@ export type PayAskFacts = {
   /** MARKETING_PAYMENTS is on. */
   paymentsOn: boolean;
   prices: PriceTable;
+  /** A practice or rehearsal order: with no price set it runs through
+   * at 0 and no provider is called (5ca). */
+  practice?: boolean;
 };
 
 /** The full price to ask for a service order, in net fils, or why
@@ -28,7 +31,8 @@ export function marketingPayAsk(o: Pick<Order, "service" | "package">,
   if (!f.paymentsOn) return refuse("payments-off",
     "Payment is not open yet. Your order waits at payment.");
   const key = priceKeyOf(o);
-  const net = key ? marketingPriceOf(f.prices, key) : null;
+  const net = key ? marketingPriceOf(f.prices, key)
+    ?? (f.practice ? 0 : null) : null;
   if (net === null) return refuse("no-price",
     "The price is not set yet. Your order waits at payment.");
   return { ok: true, netFils: net };

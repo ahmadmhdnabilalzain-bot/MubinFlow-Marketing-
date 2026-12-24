@@ -188,5 +188,6 @@ live in, and the two disagree.
   7 to 10; depth (line 4) is still judged.
 - A rival or gallery benchmark: lines 1 to 6 only, by observation;
   measures need the same profile on both pages.
-- A weekly check of a live site: lines 7 and 8 on the same script and
-  profile each time, so the trend means something.
+- A weekly check of our own live site (we keep no watch, 4rz): lines 7
+  and 8 on the same script and profile each time, so the trend means
+  something.

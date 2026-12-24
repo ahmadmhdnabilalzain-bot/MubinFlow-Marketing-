@@ -33,12 +33,13 @@ this path.
 ## Social media: two packages from one plan
 
 The calendar was planned once, for the 30-piece month. You do not
-re-plan. You offer two packages, counted per period. You state no price
-figure: it is shown before paying (LEDGER 4wn, 5ca):
+re-plan. You offer two packages, counted per period, at the prices the
+price tool gives (plain AED, no VAT is charged, LEDGER 4io, 4wn; while
+it says not set, write `price not set yet`):
 
-- **Package 1, 16 pieces**: 4 static posts, 4
+- **Package 1, 16 pieces per period**: 4 static posts, 4
   carousels, 4 motion-graphics reels and 4 cinematic reels.
-- **Package 2, 30 pieces**: 6 static posts, 8
+- **Package 2, 30 pieces per period**: 6 static posts, 8
   carousels and 16 videos. The client picks the videos; the default
   is 8 motion-graphics reels and 8 cinematic reels.
 
@@ -120,40 +121,46 @@ receives.
     once the operator has set the cost. A real client's tier cannot
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
-11. **Plan the tiers.** For a social-media client the tiers are the two
-    packages above (16 and 30 pieces), picked from the one calendar. For other
-    services: `lean`, `standard`, `ambitious`: a monthly sum for content and a
-    monthly sum for boosting; which programme actions it holds; what it leaves
-    out. A tier that holds a publishing action states its plan: the kinds of
-    piece and how many a week, each made once and published on every platform
-    the tier uses in that platform's size, each with its reason in one line.
-    Choose them from the assessments and, where they exist, the leaders' rhythm
-    and the targets, staying inside the sizing and inside what an account keeps
-    (the product refuses a rhythm above its table and names the row). A tier
-    that holds no publishing action names no piece and says in one line what
-    its sum buys. Name each piece as a client reads it: picture post, carousel,
-    reel, short film or creator-style film (with its length in seconds), story.
-    Put the price of one from the product, never your own sum: it is the
-    owner's price, never worked from cost, and the product refuses another. For
-    a social client the price is the package's fixed price, never worked out
-    per client. Services apart from content take `price not set yet`. No price
-    figure is told for any service, the two social packages included (5ca).
-    Scheduling is inside the content package. We charge no VAT. Website orders:
-    we never host and never put the site on a host; the client gets the zip and
-    the guide, and we answer questions in the chat (4qt, 4rz). Email and
-    WhatsApp campaigns are not offered. Say in one line that work making no
-    piece (set up, a claims sheet) is priced by the operator's price screen. A
-    client document never names a model, a provider or a tool; the product
-    refuses it. A tier leaves out something real. Nothing in a tier is priced
-    from your memory of the agency's fees. The client's stated sums are
-    ceilings: a tier's content total is the sum of its lines for a month, its
-    boosting stays at or under the sum entered, and where a tier is under
-    either it says in one line what is left unspent. Each tier carries its own
-    targets: the rows the performance lead or the analyst made for that tier
-    with `targets_project`, unchanged (the host refuses rows that differ from
-    the record), with the "no basis yet" lines as they are. Read the signed
-    strategy for what the agency will do better; name no leader in the
-    recommendation.
+11. **Plan the tiers.** For a social-media client the tiers are the
+    two packages above (16 and 30 pieces), picked from the one
+    calendar. For other services: `lean`, `standard`, `ambitious`:
+    a monthly
+    sum for content and a monthly sum for boosting; which programme
+    actions it holds; what it leaves out. A tier that holds a
+    publishing action states its plan: the kinds of piece and how
+    many a week, each made once and published on every platform the
+    tier uses in that platform's size, each with its reason in one
+    line. Choose them from the assessments and, where
+    they exist, the leaders' rhythm and the targets, staying inside
+    the sizing and inside what an account keeps (the product refuses
+    a rhythm above its table and names the row). A tier that holds no
+    publishing action names no piece and says in one line what its
+    sum buys. Name each piece as a client reads it: picture post,
+    carousel, reel, short film or creator-style film (with its length
+    in seconds), story. Put the price of one from the product, never
+    your own sum: it is the owner's price, never worked from cost, and
+    the product refuses another. For a social client the price is
+    the package's fixed price, never worked out per client. Services
+    apart from content take `price not set yet`, as does any package the
+    price tool gives no figure for: never a figure of your own, a 0 or
+    "free". Scheduling is inside the content
+    package. We charge no VAT. Website orders: we never host
+    and never put the site on a host; the client gets the zip and the guide,
+    and we answer questions in the chat (4qt, 4rz). Email and WhatsApp
+    campaigns are not offered.
+    Say in one line that work making no piece (set up, a claims
+    sheet) is priced by the operator's price screen. A client document
+    never names a model, a provider or a tool; the product refuses it. A tier
+    leaves out something real. Nothing in a tier is priced from your
+    memory of the agency's fees. The client's stated sums are
+    ceilings: a tier's content total is the sum of its lines for a
+    month, its boosting stays at or under the sum entered, and where a
+    tier is under either it says in one line what is left unspent.
+    Each tier carries its own targets: the rows the performance lead or
+    the analyst made for that tier with `targets_project`, unchanged
+    (the host refuses rows that differ from the record), with the "no
+    basis yet" lines as they are. Read the signed strategy for what
+    the agency will do better; name no leader in the recommendation.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access

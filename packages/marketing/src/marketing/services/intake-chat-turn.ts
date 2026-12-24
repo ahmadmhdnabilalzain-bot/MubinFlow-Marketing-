@@ -20,12 +20,23 @@ import type {
  * the client reads (`say`) and the brief the agent keeps, each at its
  * place; null when the turn keeps them. */
 export function termsOf(t: { say: string; brief?: { heading: string;
-  text: string }[] | undefined }): string | null {
-  const found = [marketingOwnerTermProblem(t.say, "reply"),
+  text: string }[] | undefined }, theirs: readonly string[] = []):
+  string | null {
+  const found = [marketingOwnerTermProblem(t.say, "reply", theirs),
     ...(t.brief ?? []).map((b) => marketingOwnerTermProblem(
       `${b.heading}\n${b.text}`, "brief"))];
   return found.find((x) => x !== null) ?? null;
 }
+
+/** What the client itself wrote or sent: its messages (the files' read
+ * summaries are among them), its site's facts and what was filled in
+ * from them. A sum found here is the client's own (5ca). */
+export const theirsOf = (st: MarketingIntakeChatState): string[] => [
+  ...st.turns.filter((t) => t.from === "client").map((t) => t.text),
+  ...st.uploads.map((u) => u.summary),
+  JSON.stringify(st.study ?? {}),
+  ...Object.keys(st.prefilled ?? {}).map((f) => st.floor[f]?.value ?? ""),
+];
 
 export const stamp = async (p: ChatPorts) => {
   const n = await p.clock.now();
@@ -54,6 +65,8 @@ MarketingIntakeReviewerInput {
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
+    ...(st.needs ? { needs: st.needs } : {}),
+    ...(st.materials ? { materials: st.materials } : {}),
     positioning: st.positioning,
     floor: Object.fromEntries(Object.entries(st.floor).map(([k, v]) =>
       [k, v.value])), brief: st.brief, study: st.study,

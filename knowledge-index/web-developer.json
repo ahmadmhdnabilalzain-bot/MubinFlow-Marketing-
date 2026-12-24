@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"be5075ebc3",
+   "hash":"e0002344d5",
    "tags":[
-   "round","client","hours","terms","never","owner","free","leave"
+   "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -1419,30 +1419,30 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"0190426b35",
+   "hash":"776464e298",
    "tags":[
-   "page","analytics","clinic","event","laser","form","once","checks"
+   "page","laser","analytics","clinic","event","form","once","checks"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
-   [23,2,"Inputs used"],
-   [30,2,"Stack and reason"],
-   [37,2,"Performance"],
-   [49,2,"Accessibility and language"],
-   [57,2,"Form and leads"],
-   [74,2,"Tracking"],
-   [91,2,"Experiment hooks"],
-   [95,2,"Search basics"],
-   [103,2,"Restore point and rollback"],
-   [109,2,"Maintenance"],
-   [119,2,"Grade"],
-   [124,2,"Review loop"],
-   [128,2,"Open items"],
-   [134,2,"Hand-off"]
+   [24,2,"Inputs used"],
+   [31,2,"Stack and reason"],
+   [40,2,"Performance"],
+   [53,2,"Accessibility and language"],
+   [61,2,"Form and leads"],
+   [78,2,"Tracking"],
+   [95,2,"Experiment hooks"],
+   [99,2,"Search basics"],
+   [107,2,"Restore point and rollback"],
+   [113,2,"Maintenance"],
+   [123,2,"Grade"],
+   [132,2,"Review loop"],
+   [136,2,"Open items"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"7b7dbc29c8",
+   "hash":"5d6c2c4eb9",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
@@ -1482,7 +1482,7 @@
   ]},
   {"file":
    "najma-website-motion.md",
-   "hash":"93dc768243",
+   "hash":"626eadbad2",
    "tags":[
    "both-depth","motion","agree","cro-specialist","previews",
    "quality-reviewer","ring-drift","round"
@@ -1492,9 +1492,9 @@
    [19,2,"Previews"],
    [26,2,"Checks"],
    [34,2,"Choice"],
-   [40,2,"Apply"],
-   [45,2,"Open items"],
-   [50,2,"Hand-off"]
+   [44,2,"Apply"],
+   [49,2,"Open items"],
+   [54,2,"Hand-off"]
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
@@ -1509,18 +1509,18 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"1b08075b3d",
+   "hash":"39e7408c31",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
-   [26,2,"Build and tests"],
-   [39,2,"Tracking"],
-   [50,2,"Findings of the last round"],
-   [62,2,"What is left"],
-   [66,2,"Open items"],
-   [72,2,"Hand-off"]
+   [29,2,"Build and tests"],
+   [42,2,"Tracking"],
+   [53,2,"Findings of the last round"],
+   [65,2,"What is left"],
+   [69,2,"Open items"],
+   [75,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1820,7 +1820,7 @@
   ]},
   {"file":
    "cro-page-design.md",
-   "hash":"2b45f4256e",
+   "hash":"fd8ca4b01a",
    "tags":[
    "page","fails","judgment","client","holds","action","forms","lines"
   ],"sections":[
@@ -1834,23 +1834,23 @@
    [153,2,"Diagnose a page that is not converting"],
    [161,2,"Health claims on clinic pages"],
    [203,2,"The 20-hour trade-off table"],
-   [228,2,"How this agent gets the result"],
-   [237,2,"Failure modes"],
-   [244,2,"Worked example: Daleel Home Care"]
+   [229,2,"How this agent gets the result"],
+   [238,2,"Failure modes"],
+   [245,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
    "delivery-pipeline-policy.md",
-   "hash":"c1d28afc48",
+   "hash":"229b5e7921",
    "tags":[
-   "environments","previews","host","secrets","build","client","keys",
+   "environments","previews","host","secrets","keys","build","client",
    "owner"
   ],"sections":[
    [1,1,"Delivery pipeline policy: secrets, environments, budget…"],
-   [16,2,"Secrets"],
-   [35,2,"Environment policy"],
-   [48,2,"Budget and owner"],
-   [65,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [17,2,"Secrets"],
+   [36,2,"Environment policy"],
+   [49,2,"Budget and owner"],
+   [66,2,"Failure modes"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "design-system-and-tokens.md",
@@ -1888,7 +1888,7 @@
   ]},
   {"file":
    "frontend-feasibility.md",
-   "hash":"fe3bf5203f",
+   "hash":"e611a4bf0f",
    "tags":[
    "page","budget","scripts","reading","build","hard","plan","done"
   ],"sections":[
@@ -2062,19 +2062,19 @@
   ]},
   {"file":
    "page-patterns-from-teardown.md",
-   "hash":"66857be609",
+   "hash":"9beb1556c4",
    "tags":[
    "page","done","tool","arabic","cards","links","sticky","button"
   ],"sections":[
    [1,1,"Page patterns from the teardowns: layout and type techn…"],
    [9,2,"The patterns, each with its open tool and test of done"],
-   [94,2,"Where each technique of the catalogue lives"],
-   [106,2,"Failure modes"],
-   [113,2,"Choosing"]
+   [95,2,"Where each technique of the catalogue lives"],
+   [107,2,"Failure modes"],
+   [114,2,"Choosing"]
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"4137b3bede",
+   "hash":"af11b6d6ed",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
@@ -2085,10 +2085,10 @@
    [99,2,"Spend the LCP budget by subpart"],
    [122,2,"Where a rich 3D or motion page spends its budget"],
    [135,2,"How to use"],
-   [146,2,"When the standard move is wrong"],
-   [159,2,"Worked mini-example"],
-   [172,2,"Choosing"],
-   [191,2,"Failure modes"]
+   [147,2,"When the standard move is wrong"],
+   [160,2,"Worked mini-example"],
+   [173,2,"Choosing"],
+   [192,2,"Failure modes"]
   ]},
   {"file":
    "platform-limits.md",
@@ -2106,9 +2106,9 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"a0ac34cb5b",
+   "hash":"def1935ad2",
    "tags":[
-   "scene","sites","take","never","brand","first","premium","hero"
+   "scene","sites","take","brand","never","page","first","premium"
   ],"sections":[
    [1,1,"Premium brand sites: pick the level yourself"],
    [10,2,"The rule"],
@@ -2152,16 +2152,16 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"f8431635ab",
+   "hash":"88b886aa38",
    "tags":[
    "pages","done","tool","scene","text","canvas","tier","reads"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
    [23,2,"The techniques, each with its open tool and test of done"],
-   [112,2,"The tier table"],
-   [120,2,"Choosing"],
-   [138,2,"Failure modes"]
+   [113,2,"The tier table"],
+   [121,2,"Choosing"],
+   [139,2,"Failure modes"]
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"3cd03edb27",
+   "hash":"ee03a355f4",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -2278,9 +2278,9 @@
   ]},
   {"file":
    "style-materials.md",
-   "hash":"5a4b3fd23a",
+   "hash":"240b56cac8",
    "tags":[
-   "materials","colour","motion","page","texture","type","image","word"
+   "materials","colour","motion","page","texture","type","image","client"
   ],"sections":[
    [1,1,"A style is its materials"],
    [16,2,"The principle"],
@@ -3167,9 +3167,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"7e5cc13000",
+   "hash":"6517a0ffc1",
    "tags":[
-   "read","starter","page","scroll","hero","model","motion","type"
+   "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
    [1,1,"Craft: layout, type and motion recipes"],
    [11,2,"Premium pages: art, review, study"],
@@ -3358,17 +3358,17 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"a68f096699",
+   "hash":"3211bdb96a",
    "tags":[
-   "page","scene","build","model","subject","first","less","motion"
+   "page","scene","build","model","stops","subject","first","less"
   ],"sections":[
    [1,1,"Spatial starter: where every visual web build begins"],
    [9,2,"When to use"],
    [19,2,"How to start"],
-   [45,2,"Swap the subject"],
-   [65,2,"Performance budget"],
-   [92,2,"Failure it prevents"],
-   [99,2,"Phone version"]
+   [47,2,"Swap the subject"],
+   [67,2,"Performance budget"],
+   [94,2,"Failure it prevents"],
+   [101,2,"Phone version"]
   ]},
   {"file":
    "study-set-3d.md",
@@ -3779,7 +3779,7 @@
   ]},
   {"file":
    "beauty-salons.md",
-   "hash":"4d97c331a2",
+   "hash":"370970e8ea",
    "tags":[
    "booking","phone","product","shops","menu","button","first","links"
   ],"sections":[
@@ -3901,7 +3901,7 @@
   ]},
   {"file":
    "fitness-wellness.md",
-   "hash":"37bec90d06",
+   "hash":"7dc49b36bd",
    "tags":[
    "club","phone","button","menu","motion","type","book","films"
   ],"sections":[
@@ -3915,7 +3915,7 @@
   ]},
   {"file":
    "food-drink.md",
-   "hash":"2ff268c2ca",
+   "hash":"733ae20896",
    "tags":[
    "button","first","colour","menus","motion","page","order","text"
   ],"sections":[
@@ -3930,7 +3930,7 @@
   ]},
   {"file":
    "guidelines-automotive.md",
-   "hash":"c6d089fb08",
+   "hash":"a5b0326515",
    "tags":[
    "sites","gate","page-capture","turo","price","rivian","showing",
    "every"
@@ -3940,7 +3940,7 @@
   ]},
   {"file":
    "guidelines-beauty-salons.md",
-   "hash":"3a45545f89",
+   "hash":"219cfbf9a4",
    "tags":[
    "gate","sites","pallmallbarbers","picture","ayasalon","booking",
    "blindbarber","colour"
@@ -3950,7 +3950,7 @@
   ]},
   {"file":
    "guidelines-construction.md",
-   "hash":"7008fff7c5",
+   "hash":"144263f579",
    "tags":[
    "site","arup","gate","laingorourke","alec","page-capture","phone",
    "picture"
@@ -3960,7 +3960,7 @@
   ]},
   {"file":
    "guidelines-consultancy.md",
-   "hash":"0ca3e8fecb",
+   "hash":"461f6d5cfa",
    "tags":[
    "gate","sites","kearney","ideo","phone","picture","content","face"
   ],"sections":[
@@ -3969,7 +3969,7 @@
   ]},
   {"file":
    "guidelines-consumer.md",
-   "hash":"d895ff31c3",
+   "hash":"30088455ec",
    "tags":[
    "gate","sites","product","page-capture","polene-paris","picture",
    "arcteryx","card"
@@ -3979,7 +3979,7 @@
   ]},
   {"file":
    "guidelines-education.md",
-   "hash":"718693c403",
+   "hash":"764f0ba2e9",
    "tags":[
    "gate","lewagon","sites","page-capture","hyperisland","nyuad",
    "buttons","content"
@@ -3989,7 +3989,7 @@
   ]},
   {"file":
    "guidelines-events.md",
-   "hash":"5e9fb1ffc5",
+   "hash":"a39271ff95",
    "tags":[
    "gate","sites","events","jongjeonglee","offforum","wedding",
    "c2montreal","film"
@@ -3999,7 +3999,7 @@
   ]},
   {"file":
    "guidelines-fashion-jewellery.md",
-   "hash":"40682925e9",
+   "hash":"36f954a830",
    "tags":[
    "gate","sites","mejuri","ounass","picture","tiffany","phone","colour"
   ],"sections":[
@@ -4008,7 +4008,7 @@
   ]},
   {"file":
    "guidelines-finance.md",
-   "hash":"af5f59ca1b",
+   "hash":"053ee6cfed",
    "tags":[
    "gate","sites","wise","stripe","page-capture","ziina","action","sits"
   ],"sections":[
@@ -4017,7 +4017,7 @@
   ]},
   {"file":
    "guidelines-fitness-wellness.md",
-   "hash":"1c7c1092cf",
+   "hash":"f596660bc5",
    "tags":[
    "gate","remedyplace","sites","equinox","page-capture","first","never",
    "picture"
@@ -4027,7 +4027,7 @@
   ]},
   {"file":
    "guidelines-food-drink.md",
-   "hash":"db45cf0e36",
+   "hash":"b39799da7f",
    "tags":[
    "gate","sites","page-capture","content","thunderbuns","casamalka",
    "page","back"
@@ -4037,9 +4037,10 @@
   ]},
   {"file":
    "guidelines-general.md",
-   "hash":"50c6d2c5fd",
+   "hash":"c24173c9e9",
    "tags":[
-   "site","gate","picture","page-capture","phone","every","first","turo"
+   "site","gate","picture","page-capture","phone","every","button",
+   "first"
   ],"sections":[
    [1,1,"Floor guidelines: every site"],
    [10,2,"General: every site"],
@@ -4056,7 +4057,7 @@
   ]},
   {"file":
    "guidelines-hardware.md",
-   "hash":"e2692371db",
+   "hash":"4a275f2d6e",
    "tags":[
    "gate","sites","nothing","page","seasats","tech","daylightcomputer",
    "picture"
@@ -4066,9 +4067,9 @@
   ]},
   {"file":
    "guidelines-health.md",
-   "hash":"08aaa74da8",
+   "hash":"b65b1c7e45",
    "tags":[
-   "gate","sites","page","asktia","first","health","page-capture",
+   "gate","sites","first","page","asktia","health","page-capture",
    "parsleyhealth"
   ],"sections":[
    [1,1,"Floor guidelines: health"],
@@ -4076,7 +4077,7 @@
   ]},
   {"file":
    "guidelines-home-services.md",
-   "hash":"174350d712",
+   "hash":"a8c70f015f",
    "tags":[
    "gate","sites","orkin","button","fantasticservices","page-capture",
    "phone","bellhop"
@@ -4086,17 +4087,17 @@
   ]},
   {"file":
    "guidelines-hotels-hospitality.md",
-   "hash":"d0b66a88c9",
+   "hash":"e78d606a8a",
    "tags":[
-   "gate","sites","jumeirah","editionhotels","page-capture","checked",
-   "colour","phone"
+   "gate","sites","jumeirah","editionhotels","page-capture","language",
+   "checked","colour"
   ],"sections":[
    [1,1,"Floor guidelines: hotels-hospitality"],
    [10,2,"Sector: hotels-hospitality"]
   ]},
   {"file":
    "guidelines-industrial.md",
-   "hash":"1dca47c5e5",
+   "hash":"dd56b3e186",
    "tags":[
    "gate","sites","hilti","mcmaster","first","page-capture","product",
    "step"
@@ -4106,7 +4107,7 @@
   ]},
   {"file":
    "guidelines-interiors-architecture.md",
-   "hash":"bbd9219254",
+   "hash":"2c16c1f986",
    "tags":[
    "gate","sites","phone","picture","pictures","study","colour","entries"
   ],"sections":[
@@ -4115,17 +4116,17 @@
   ]},
   {"file":
    "guidelines-law.md",
-   "hash":"d9204ded49",
+   "hash":"4c499d81c4",
    "tags":[
-   "gate","sites","alhlaw","podhurst","page-capture","bicklawllp","phone",
-   "button"
+   "gate","sites","alhlaw","podhurst","page-capture","bicklawllp",
+   "button","phone"
   ],"sections":[
    [1,1,"Floor guidelines: law"],
    [10,2,"Sector: law"]
   ]},
   {"file":
    "guidelines-logistics.md",
-   "hash":"9d47249a23",
+   "hash":"0f500ee70b",
    "tags":[
    "gate","sites","dpworld","flexport","project44","layout",
    "page-capture","picture"
@@ -4135,7 +4136,7 @@
   ]},
   {"file":
    "guidelines-property.md",
-   "hash":"a6dbd92106",
+   "hash":"395b614284",
    "tags":[
    "gate","sites","agentfrank","compass","first","picture","page-capture",
    "property"
@@ -4145,20 +4146,20 @@
   ]},
   {"file":
    "guidelines-software.md",
-   "hash":"46938b14f8",
+   "hash":"4bd4ac6e81",
    "tags":[
-   "gate","sites","baseten","page-capture","text","voiceflow","action",
-   "content"
+   "gate","sites","baseten","page-capture","voiceflow","action","content",
+   "customer"
   ],"sections":[
    [1,1,"Floor guidelines: software"],
    [10,2,"Sector: software"]
   ]},
   {"file":
    "guidelines-travel-tourism.md",
-   "hash":"959e969607",
+   "hash":"bdeb44f7e8",
    "tags":[
-   "gate","intrepidtravel","sites","study","cards","carries","files",
-   "floor"
+   "gate","intrepidtravel","sites","study","carries","files","floor",
+   "layout"
   ],"sections":[
    [1,1,"Floor guidelines: travel-tourism"],
    [10,2,"Sector: travel-tourism"]
@@ -4195,9 +4196,9 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"138434e8d5",
+   "hash":"dd1d2a583e",
    "tags":[
-   "button","phone","menu","review","book","service","first","cards"
+   "button","phone","menu","review","book","service","cards","first"
   ],"sections":[
    [3,1,"Floor additions: Home services"],
    [17,2,"The floor for home services"],
@@ -4209,7 +4210,7 @@
   ]},
   {"file":
    "hotels-hospitality.md",
-   "hash":"d91d55975c",
+   "hash":"740fc56aab",
    "tags":[
    "film","phone","menu","reserve","button","paints","checked","colour"
   ],"sections":[
@@ -4341,9 +4342,9 @@
   ]},
   {"file":
    "software.md",
-   "hash":"38e90db33e",
+   "hash":"36cb98c588",
    "tags":[
-   "button","product","first","screen","action","phone","headline","text"
+   "button","product","first","screen","action","phone","headline","band"
   ],"sections":[
    [1,1,"Floor sites: software and AI (part 1)"],
    [19,2,"The floor for this sector"],
@@ -4631,7 +4632,7 @@
   ]},
   {"file":
    "technique-choice.md",
-   "hash":"3ab00fb1fc",
+   "hash":"54c3a8102f",
    "tags":[
    "rungs","fallback","frameworks","motion","traps","first","live","pick"
   ],"sections":[
@@ -4639,7 +4640,7 @@
    [17,2,"The ladder"],
    [44,2,"Choosing"],
    [72,2,"Misfits and traps"],
-   [85,2,"Quality gate"]
+   [86,2,"Quality gate"]
   ]},
   {"file":
    "web-audio.md",
@@ -5023,7 +5024,7 @@
   ]},
   {"file":
    "3d-engine-choice.md",
-   "hash":"1a074452f4",
+   "hash":"545c29dbe7",
    "tags":[
    "scene","engine","three","imports","canvas","const","asset","webgpu"
   ],"sections":[
@@ -5036,7 +5037,7 @@
    [154,2,"Spline and no-code scenes"],
    [168,2,"Quality gate"],
    [175,2,"Choosing"],
-   [188,2,"Fits and does not fit"]
+   [189,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-gltf-pipeline.md",
@@ -5529,7 +5530,7 @@
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"3abf08dcba",
+   "hash":"0084993db3",
    "tags":[
    "dishes","booking","first","model","menu","gate","arabic","done"
   ],"sections":[
@@ -5558,9 +5559,9 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"0f2b3da48b",
+   "hash":"a84cf74a41",
    "tags":[
-   "page","case","studio","site","home","layer","worked","gate"
+   "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
    [1,1,"Playbook: a studio or portfolio showcase site"],
    [25,2,"Steps"],
@@ -5601,9 +5602,9 @@
   ]},
   {"file":
    "recurring-stacks-by-site-kind.md",
-   "hash":"a7d6208dee",
+   "hash":"fdeef98ab7",
    "tags":[
-   "scroll","site","page","default","engine","ideas","three","trap"
+   "scroll","page","site","default","engine","ideas","three","trap"
   ],"sections":[
    [1,1,"Recurring stacks, by kind of site"],
    [16,2,"The rule behind all of it"],
@@ -5613,13 +5614,13 @@
    [71,2,"4. Technology product page"],
    [81,2,"5. Vehicle, workshop, showroom"],
    [87,2,"6. Restaurant, café, hospitality"],
-   [92,2,"7. Campaign game"],
-   [101,2,"8. Consumer store"],
-   [108,2,"Kinds with no teardown playbook"],
-   [145,2,"Picking an engine when it is not Three.js"],
-   [158,2,"Arabic and right to left"],
-   [166,2,"Fits and does not fit"],
-   [173,2,"Choosing"]
+   [93,2,"7. Campaign game"],
+   [102,2,"8. Consumer store"],
+   [109,2,"Kinds with no teardown playbook"],
+   [147,2,"Picking an engine when it is not Three.js"],
+   [160,2,"Arabic and right to left"],
+   [168,2,"Fits and does not fit"],
+   [175,2,"Choosing"]
   ]},
   {"file":
    "repos-w3.md",
@@ -5723,18 +5724,18 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"b146510441",
+   "hash":"c649a91ae5",
    "tags":[
-   "checks","test","page","forms","links","path","change","live"
+   "checks","test","forms","page","site","links","path","change"
   ],"sections":[
    [1,1,"Playbook: run automated UX checks"],
-   [17,2,"The five checks"],
-   [52,2,"Running it with a script"],
-   [76,2,"Report format"],
-   [89,2,"Decisions"],
-   [100,2,"Failure modes"],
-   [109,2,"Effort"],
-   [114,2,"Choosing"]
+   [18,2,"The five checks"],
+   [53,2,"Running it with a script"],
+   [77,2,"Report format"],
+   [90,2,"Decisions"],
+   [101,2,"Failure modes"],
+   [110,2,"Effort"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "bilingual-rtl-pages.md",
@@ -5753,7 +5754,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"12402271e0",
+   "hash":"b47ab02cee",
    "tags":[
    "pages","site","default","brand","hero","build","client","client's"
   ],"sections":[
@@ -5775,25 +5776,25 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"2af462bcad",
+   "hash":"ff7d61026f",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
    [1,1,"Playbook: improve Core Web Vitals"],
-   [18,2,"Targets"],
-   [33,2,"Critical path in four lines"],
-   [43,2,"Steps"],
-   [58,2,"Field gaps"],
-   [85,2,"Plan the largest share"],
-   [107,2,"LCP"],
-   [123,3,"A target of about 1.2 s, worked"],
-   [148,2,"INP"],
-   [181,2,"CLS"],
-   [199,2,"Choosing"],
-   [217,2,"Typical gains per step"],
-   [231,2,"Decision rules"],
-   [242,2,"Failure modes"],
-   [251,2,"Effort"]
+   [19,2,"Targets"],
+   [34,2,"Critical path in four lines"],
+   [44,2,"Steps"],
+   [59,2,"Field gaps"],
+   [86,2,"Plan the largest share"],
+   [108,2,"LCP"],
+   [124,3,"A target of about 1.2 s, worked"],
+   [149,2,"INP"],
+   [182,2,"CLS"],
+   [200,2,"Choosing"],
+   [218,2,"Typical gains per step"],
+   [232,2,"Decision rules"],
+   [243,2,"Failure modes"],
+   [252,2,"Effort"]
   ]},
   {"file":
    "design-to-dev-handoff.md",
@@ -5812,7 +5813,7 @@
   ]},
   {"file":
    "domains-dns-hosting.md",
-   "hash":"bed5e4d22c",
+   "hash":"5fa6daafd5",
    "tags":[
    "record","hosting","read","every","cname","domains","hsts","preload"
   ],"sections":[
@@ -5840,9 +5841,9 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"c2c494326e",
+   "hash":"0e3702e45e",
    "tags":[
-   "products","screen","headline","buttons","first","live","hero","lines"
+   "products","screen","headline","live","buttons","first","hero","lines"
   ],"sections":[
    [1,1,"Playbook: the first screen of a category leader"],
    [7,2,"Trigger"],
@@ -5850,11 +5851,11 @@
    [24,2,"Anatomy"],
    [56,2,"Product visual rules"],
    [68,2,"Coming soon, without weakening the hero"],
-   [86,2,"Decision points"],
-   [97,2,"Quality gate"],
-   [112,2,"Failure modes"],
-   [120,2,"Output"],
-   [126,2,"Effort"]
+   [88,2,"Decision points"],
+   [99,2,"Quality gate"],
+   [114,2,"Failure modes"],
+   [122,2,"Output"],
+   [128,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
@@ -5884,7 +5885,7 @@
   ]},
   {"file":
    "hero-first.md",
-   "hash":"a407dac019",
+   "hash":"7ce0b55ba5",
    "tags":[
    "hero","reviewed","page","answers","first","idea","cold","headline"
   ],"sections":[
@@ -5901,7 +5902,7 @@
   ]},
   {"file":
    "host-and-domain-setup.md",
-   "hash":"0589a74e0b",
+   "hash":"f988ded96c",
    "tags":[
    "client","host","record","registrar","name","never","change","domain"
   ],"sections":[
@@ -5949,32 +5950,32 @@
   ]},
   {"file":
    "iterate-from-data.md",
-   "hash":"1300bce5b1",
+   "hash":"68d5a40475",
    "tags":[
    "recordings","read","tests","data","page","tools","change","drop"
   ],"sections":[
    [1,1,"Playbook: improve a site from analytics, heatmaps and t…"],
-   [17,2,"Steps"],
-   [48,2,"Numbers a senior holds"],
-   [61,2,"Privacy rules for behaviour tools"],
-   [75,2,"How this agent gets the result"],
-   [86,2,"Failure modes"],
-   [94,2,"Worked example: Sahaab Skin Clinic"],
-   [102,2,"Choosing"]
+   [18,2,"Steps"],
+   [49,2,"Numbers a senior holds"],
+   [62,2,"Privacy rules for behaviour tools"],
+   [76,2,"How this agent gets the result"],
+   [87,2,"Failure modes"],
+   [95,2,"Worked example: Sahaab Skin Clinic"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"a7f783404d",
+   "hash":"ade5761859",
    "tags":[
    "page","form","build","frameworks","design","done","spec","test"
   ],"sections":[
    [1,1,"Playbook: landing page build"],
    [15,2,"Steps"],
    [62,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [87,2,"Failure modes"],
-   [99,2,"Effort"],
-   [105,2,"Choosing"]
+   [81,2,"Quality gate"],
+   [88,2,"Failure modes"],
+   [100,2,"Effort"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "measure-in-sandbox.md",
@@ -5988,7 +5989,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"2f40f3e8d7",
+   "hash":"f50ccd4578",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -5999,11 +6000,11 @@
    [70,2,"Choosing"],
    [82,2,"Incident procedure"],
    [96,2,"The first 90 minutes: an incident clock"],
-   [140,2,"Sale-day comms plan"],
-   [156,2,"Isolate a duplicate Purchase event"],
-   [177,2,"Decision points"],
-   [188,2,"Failure modes"],
-   [194,2,"Effort"]
+   [142,2,"Sale-day comms plan"],
+   [158,2,"Isolate a duplicate Purchase event"],
+   [179,2,"Decision points"],
+   [190,2,"Failure modes"],
+   [196,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
@@ -6079,7 +6080,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"c8f5b09154",
+   "hash":"b287ab4765",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
@@ -6098,7 +6099,7 @@
   ]},
   {"file":
    "shopify-store-setup.md",
-   "hash":"05ae8ad0de",
+   "hash":"e48060eab9",
    "tags":[
    "theme","pages","markets","shopify","store","sections","checkout",
    "payments"
@@ -6107,11 +6108,11 @@
    [13,2,"Facts that shape the work"],
    [36,2,"Limits to design inside"],
    [63,2,"Steps"],
-   [110,2,"Program access"],
-   [117,2,"Decision points"],
-   [127,2,"Failure modes"],
-   [135,2,"Effort"],
-   [140,2,"Choosing"]
+   [112,2,"Program access"],
+   [119,2,"Decision points"],
+   [129,2,"Failure modes"],
+   [137,2,"Effort"],
+   [143,2,"Choosing"]
   ]},
   {"file":
    "site-audit-fix-list.md",
@@ -6150,20 +6151,20 @@
   ]},
   {"file":
    "site-migration-cutover.md",
-   "hash":"da7aafa570",
+   "hash":"0f84d921a7",
    "tags":[
-   "times","host","live","moves","redirect","crawl","days","rollback"
+   "times","site","host","live","moves","redirect","client's","crawl"
   ],"sections":[
    [1,1,"Playbook: site migration cut-over runbook"],
    [18,2,"Principles"],
    [30,2,"Baseline (T-14 days)"],
    [44,2,"Clock"],
-   [82,2,"Registrar and DNS access"],
-   [93,2,"Rollback"],
-   [106,2,"Passkeys and prerender"],
-   [113,2,"Monitoring for 14 days"],
-   [123,2,"Failure modes"],
-   [131,2,"Choosing"]
+   [85,2,"Registrar and DNS access"],
+   [96,2,"Rollback"],
+   [109,2,"Passkeys and prerender"],
+   [116,2,"Monitoring for 14 days"],
+   [127,2,"Failure modes"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "technical-seo-changes.md",
@@ -6214,7 +6215,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"5c16146e61",
+   "hash":"d8ac8d1d69",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
@@ -6270,7 +6271,7 @@
   ]},
   {"file":
    "woocommerce-setup.md",
-   "hash":"d55c51653b",
+   "hash":"e0c0f965f6",
    "tags":[
    "plugin","checkout","cart","page","order","payment","tested",
    "wordpress"
@@ -6281,23 +6282,23 @@
    [63,2,"Decision points"],
    [71,2,"Failure modes"],
    [81,2,"Effort"],
-   [86,2,"Choosing"]
+   [87,2,"Choosing"]
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"e85a2a091e",
+   "hash":"5529b35f3d",
    "tags":[
-   "plugins","staging","site","core","host","page","theme","updates"
+   "plugins","site","staging","core","host","page","theme","updates"
   ],"sections":[
    [1,1,"Playbook: build and maintain on WordPress"],
-   [12,2,"Versions to know"],
-   [24,2,"New build steps"],
-   [49,2,"Updates and maintenance"],
-   [77,2,"Program access"],
-   [85,2,"Decision points"],
-   [95,2,"Failure modes"],
-   [103,2,"Effort"],
-   [108,2,"Choosing"]
+   [14,2,"Versions to know"],
+   [26,2,"New build steps"],
+   [51,2,"Updates and maintenance"],
+   [79,2,"Program access"],
+   [87,2,"Decision points"],
+   [97,2,"Failure modes"],
+   [105,2,"Effort"],
+   [111,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -6313,13 +6314,13 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"7689827d37",
+   "hash":"bc0878073a",
    "tags":[
-   "yyyy-mm-dd","name","client","event","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","page","known","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [139,2,"Choosing"]
+   [143,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",
@@ -6333,13 +6334,13 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"e7ee7a433e",
+   "hash":"8f3adf7bfb",
    "tags":[
    "round","yyyy-mm-dd","build","applicable","signed","version","event",
    "name"
   ],"sections":[
    [1,1,"Template: website-build"],
-   [73,2,"Choosing"]
+   [75,2,"Choosing"]
   ]},
   {"file":
    "website-motion.md",
@@ -6478,15 +6479,15 @@
  {"dir":"templates/cap-shaders-starter","files":[
   {"file":
    "README.md",
-   "hash":"ce0fedb8f4",
+   "hash":"c35f9606eb",
    "tags":[
-   "colour","poster","field","keep","noise","button","check","copy"
+   "colour","field","poster","keep","noise","site","button","carry"
   ],"sections":[
    [1,1,"Shader hero starter"],
-   [9,2,"Seed and build"],
-   [18,2,"What to edit"],
-   [34,2,"Budgets"],
-   [45,2,"Keep"]
+   [11,2,"Seed and build"],
+   [20,2,"What to edit"],
+   [36,2,"Budgets"],
+   [47,2,"Keep"]
   ]},
   {"file":
    "licence.md",
@@ -6577,13 +6578,13 @@
   ]},
   {"file":
    "README.md",
-   "hash":"a77e6ca870",
+   "hash":"d7c06b27cd",
    "tags":[
-   "wall","font","assets","every","generated","motion","prompts","public"
+   "wall","font","site","assets","every","generated","motion","prompts"
   ],"sections":[
    [1,1,"Kinetic starter"],
-   [9,2,"Use it"],
-   [29,2,"Files"]
+   [12,2,"Use it"],
+   [32,2,"Files"]
   ]}
  ]},
  {"dir":"templates/micro-starter","files":[
@@ -6597,15 +6598,15 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6ba5e8bad8",
+   "hash":"6b712bfa82",
    "tags":[
-   "form","brief","checks","site","client's","copy","every","list"
+   "form","site","brief","checks","live","brand","client's","copy"
   ],"sections":[
    [1,1,"Micro-starter"],
-   [8,2,"What is in it"],
-   [20,2,"How the agent uses it"],
-   [28,2,"Where things live"],
-   [41,2,"Before it ships"]
+   [11,2,"What is in it"],
+   [23,2,"How the agent uses it"],
+   [31,2,"Where things live"],
+   [44,2,"Before it ships"]
   ]}
  ]},
  {"dir":"templates/spatial-starter","files":[

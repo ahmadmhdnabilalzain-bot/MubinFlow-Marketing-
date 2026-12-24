@@ -121,7 +121,9 @@ export function demoScreens(order, brief) {
  * screens with demo data, added only when the card says nothing. */
 const WORDS = [['demo', /label .+? beside/,
   'The label Example: demo with fictional data beside demo screens.']];
-const HERO_MAX = 400;
+/** The contract's limit on `heroTreatment`; a longer text is never cut,
+ * it goes back to the writer. */
+export const HERO_MAX = 1200;
 
 // the label's own words, and the phrase that hangs it on the page
 const LABEL = 'Example:?\\s*demo with fictional data';
@@ -159,7 +161,7 @@ export function withCardWords(hero, has) {
     .map(([, , w]) => w);
   if (!add.length) return text;
   const tail = ` ${add.join(' ')}`;
-  return `${text.slice(0, HERO_MAX - tail.length).trim()}${tail}`;
+  return `${text.trim()}${tail}`;
 }
 
 const CARD_TEXT = ['idea', 'firstScreen', 'headline', 'lead', 'look',

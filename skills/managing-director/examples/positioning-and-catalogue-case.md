@@ -50,11 +50,11 @@ appointment" as the measure.
 ## Catalogue
 
 Five services, each at the owner's price: website, logo and brand kit,
-social content (scheduling inside it), search and AI search, and paid
+social content (scheduling inside it), SEO and GEO, and paid
 ads with replies. Email and CRM is not sold: advice only. Social
-content is sold as the two packages (16 and 30 pieces), one free round
-per piece. No diagnostic, bundle or tier. No price figure is stated
-(5ca).
+content is sold as the two packages (16 or 30 pieces, no VAT charged),
+one free round per piece. No diagnostic, bundle or tier. No price is set
+yet (5ca): ask the owner and state no figure.
 
 Check: every item has counts, hours and an owner; capacity covers
 twice the expected volume; the Account Manager explains each in two

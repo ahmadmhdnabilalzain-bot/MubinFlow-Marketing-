@@ -16,7 +16,8 @@ function order(verdict, extra = {}) {
   const concept = JSON.stringify({ envelope: { version: 2 }, body: {} });
   fs.writeFileSync(at('website-concept.json'), concept);
   if (verdict) {
-    fs.writeFileSync(at('review.md'), `VERDICT: ${verdict}\nLooked at it.`
+    fs.writeFileSync(at('review.md'), `VERDICT: ${verdict}\n`
+      + 'SCORE: 95/100\nLooked at it.'
       + '\n\n---\n\nFiles sent\nModel: m-1\nCost: USD 0\n');
   }
   const file = path.join(dir, 'order.json');

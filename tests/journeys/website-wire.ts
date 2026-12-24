@@ -3,6 +3,7 @@
 // are recorded stand-ins, 4sm), confirmed by the client and handed over
 // as the signed intake the flow's `init` opens the order file from.
 import fs from "node:fs";
+import path from "node:path";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
@@ -41,8 +42,10 @@ const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }], fonts: [], tone: [],
 confirmedByClient: true };
 // the render of the model the order files as the client's product
-const SHOT = "skills/web-developer/templates/blender-products-starter/"
-  + "public/posters/bottle.jpg";
+// from the repository root, whichever folder the run starts in
+const SHOT = path.resolve(import.meta.dirname, "../..",
+  "skills/web-developer/templates/blender-products-starter/"
+  + "public/posters/bottle.jpg");
 const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
   like: "calm layout" }], assets: { copy: true, photos: true,
   logo: true }, deliverables: LIST };

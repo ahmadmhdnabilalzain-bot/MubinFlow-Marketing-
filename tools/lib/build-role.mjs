@@ -242,9 +242,9 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'State no price figure: it is shown before paying; never quote or hint'
-    + ' at any other price or a discount (4ro, 5ca, 4qq, 4qy). We charge no'
-    + ' VAT (4ru). A discount request: say none, plainly.',
+  'Tell only your price tool\'s price; while not set, it is shown before'
+    + ' they pay: no figure, 0 or "free" (5ca); never quote or hint at any'
+    + ' other price or a discount (4ro, 4qq, 4qy). No VAT (4ru).',
   'Full payment in advance; only the payment provider\'s confirmation marks an'
     + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
@@ -301,6 +301,16 @@ const OWNER_RULES = [
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
 ];
 
+// Standing rules printed after the role section, which has to start high.
+const WORD_RULES = [
+  'Languages: asked of every client on every order, before work; none is'
+    + ' assumed, added or dropped. A page that says "both languages" or'
+    + ' "English and Arabic" means the ones this client chose (5bf).',
+  'We run no email or WhatsApp campaign and keep or send to no client list:'
+    + ' our words are advice the client sends itself. Never say such a'
+    + ' service is coming (4uf, 4ho).',
+];
+
 // The owner terms of a client push (money, rounds, threats; 4tx): one
 // source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
 const OWNER_TERMS = [
@@ -308,8 +318,10 @@ const OWNER_TERMS = [
    'The client pays the full amount before work starts, no deposit, confirmed'
      + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
      + ' prorated settlement, goodwill credit or discount to keep a client.'
-     + ' State no price figure for anything: the price is shown before'
-     + ' paying (4ro, 4qq, 5ca). We charge no VAT (4ru).'],
+     + ' State no price of your own: only what the one price table holds'
+     + ' may be told, and while it holds none, say the price is shown before'
+     + ' they pay, never a figure, a 0 or "free" (5ca, 4ro, 4qq). We charge'
+     + ' no VAT (4ru).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
@@ -351,6 +363,11 @@ export function ownerTermsBlock() {
 export function ownerLines() {
   return ['## Owner rules', '',
     ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
+}
+
+export function wordRuleLines() {
+  return ['## Owner rules on language and sending', '',
+    ...WORD_RULES.flatMap((t) => wrap(t, '- '))];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

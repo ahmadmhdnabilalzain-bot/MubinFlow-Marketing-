@@ -245,13 +245,15 @@ n.style.transform='skewY('+s+'deg)');requestAnimationFrame(f)})()}
 
 ## 50. Snap sections with dot index
 
-- Looks: Full-screen sections snap; a dot rail marks the active one.
+- Looks: Full-screen sections settle softly; a dot rail marks the active one.
+- Limit: proximity snap only; a mandatory full-page snap steps the scroll,
+  which we refuse (4sh item 103).
 - Fits: Presentation-style launch pages of 4 to 6 sections.
 - Not for: Content that is taller than one screen.
 - Near alternative: free scroll with a visible section list. [judgment]
 - Numbers: Duration 200 to 400 ms (default 300); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
-- Reduced motion: Same snap; dots change without a glow. [S903][S904]
+- Reduced motion: Same settle; dots change without a glow. [S903][S904]
 - Phone cost: Native scroll-snap; the dot state uses one observer. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
@@ -263,7 +265,7 @@ n.style.transform='skewY('+s+'deg)');requestAnimationFrame(f)})()}
 <section class="p">Three</section>
 ```
 ```css
-html{scroll-snap-type:y mandatory}.p{height:300px;display:grid;
+html{scroll-snap-type:y proximity}.p{height:300px;display:grid;
 place-items:center;font-size:40px;scroll-snap-align:start}
 .p:nth-of-type(2){background:#2a333c}.p:nth-of-type(3){background:#3b2a1e}
 .dn{position:fixed;inset-inline-end:14px;top:50%;display:grid;gap:10px;

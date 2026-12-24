@@ -174,7 +174,7 @@
   ]},
   {"file":
    "examples-cafe-clinic.md",
-   "hash":"8b0dd8052f",
+   "hash":"8df857d58a",
    "tags":[
    "comments","posts","replies","clients","instagram","platforms",
    "service","confirmed"
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"d44168457a",
+   "hash":"bf0dd5395b",
    "tags":[
    "posts","client","platforms","done","accounts","time","caption",
    "first"
@@ -308,10 +308,9 @@
   ]},
   {"file":
    "pricing-and-cost.md",
-   "hash":"bfa9ee6e74",
+   "hash":"6aea42b17b",
    "tags":[
-   "accounts","cost","client","price","counts","bills","service",
-   "client's"
+   "accounts","cost","client","price","counts","bills","client's","month"
   ],"sections":[
    [1,1,"Pricing and the cost of a client's month"],
    [10,2,"When to read"],

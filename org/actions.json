@@ -899,6 +899,79 @@
     ["@web/playbooks/tracking-implementation.md"]
    ]
   },
+  "live-3d-scene": {
+   "is": "a live 3D scene on a website",
+   "makes": [
+    "text",
+    "website"
+   ],
+   "why": "a scene nobody directed is decoration that does not answer",
+   "guides": [
+    [
+     "@web/frameworks/scene-craft-techniques.md"
+    ],
+    [
+     "@web/frameworks/3d-asset-rules.md"
+    ],
+    [
+     "@web/frameworks/scene-fallbacks-and-rtl.md"
+    ],
+    [
+     "@web/frameworks/open-motion-stack.md"
+    ],
+    [
+     "@web/frameworks/award-techniques.md",
+     "2. Ways to use 3D, lightest first",
+     "5. Loading and performance",
+     "11. Access and fallbacks"
+    ]
+   ],
+   "judgeGuides": [
+    [
+     "@web/frameworks/scene-craft-techniques.md"
+    ],
+    [
+     "@web/frameworks/scene-fallbacks-and-rtl.md"
+    ]
+   ]
+  },
+  "website-studies": {
+   "is": "choosing the studied sites and the moves taken from them",
+   "makes": [
+    "text",
+    "website"
+   ],
+   "why": "a site that learns from one sector's sites alone looks like them",
+   "guides": [
+    [
+     "skills/creative-director/frameworks/web-hero-direction.md"
+    ]
+   ]
+  },
+  "opening-interaction": {
+   "is": "an opening interaction: what a visitor does and what answers",
+   "makes": [
+    "text",
+    "website"
+   ],
+   "why": "a press that does nothing and no way back lose the visitor",
+   "guides": [
+    [
+     "skills/creative-director/frameworks/web-hero-direction.md"
+    ],
+    [
+     "@web/frameworks/award-techniques.md",
+     "1. The idea comes first",
+     "7. Interaction details",
+     "9. The phone version"
+    ]
+   ],
+   "judgeGuides": [
+    [
+     "skills/creative-director/frameworks/web-hero-direction.md"
+    ]
+   ]
+  },
   "web-arabic": {
    "is": "the Arabic of a website: register, terms, line setting",
    "makes": ["text", "website"],

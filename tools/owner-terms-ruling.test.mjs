@@ -3,8 +3,14 @@
 // social piece.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { ownerTermsBlock } from './lib/build-role.mjs';
-import { ownerTermsFaults } from './lib/owner-terms-gate.mjs';
+
+// the figures are a frozen table: the real one holds none (5ca)
+process.env.MARKETING_PRICES_FILE = fileURLToPath(new URL(
+  '../packages/engine/tests/marketing/frozen-prices.json',
+  import.meta.url));
+const { ownerTermsFaults } = await import('./lib/owner-terms-gate.mjs');
 
 const ids = (t) => ownerTermsFaults(t).map((f) => f.id);
 
@@ -24,11 +30,19 @@ test('no other price is told', () => {
   }
 });
 
+test('nothing we sell is called free (5ca)', () => {
+  for (const t of ['The website is free.', 'The package comes free.',
+    'الباقة مجانية لكم.']) {
+    assert.ok(ids(t).includes('4qq/4qy'), t);
+  }
+  assert.deepEqual(ids('The first round of changes is free.'), []);
+});
+
 test('the owner terms say so, with no lock and one social round', () => {
   const block = ownerTermsBlock().replace(/\s+/g, ' ');
-  // 5ca: the terms tell no figure
-  assert.match(block, /State no price figure/);
-  assert.doesNotMatch(block, /AED ?[58],000/);
+  // 5ca: no figure in the standing text, and none told while not set
+  assert.match(block, /never a figure, a 0 or "free"/);
+  assert.doesNotMatch(block, /AED \d/);
   assert.doesNotMatch(block, /5-minute|locked/);
   assert.match(block, /social piece gets one free round/i);
   assert.doesNotMatch(block, /social included, get two/);

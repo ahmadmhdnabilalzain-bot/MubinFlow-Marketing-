@@ -21,11 +21,16 @@ export const PLAYS = { whoosh: ['whoosh-up-01', -12],
 
 /** The cues of the film as cut: `made` in join order, `cut` the beat
  * fit (none: the shots' own lengths). */
-export function effectsOf({ film, made, cut }) {
+export function effectsOf({ film, made, cut, hitAt }) {
   const shots = made.filter((m) => !m.absorbed).map((m, i) => ({ ...m,
     seconds: cut?.rows[i]?.seconds ?? m.seconds }));
   const plan = { shots, total: shots.reduce((a, s) => a + s.seconds, 0) };
-  return cuesOf(plan, bedPlan(film, plan, film.sector), film.sector).cues;
+  const { cues } = cuesOf(plan, bedPlan(film, plan, film.sector),
+    film.sector);
+  // the hero title lands with a deep hit (5ax), two frames ahead like the
+  // others
+  return hitAt === undefined ? cues : [...cues, { kind: 'impact', at: hitAt,
+    frame: Math.max(0, Math.round(hitAt * FPS) - 2), seconds: 0.6 }];
 }
 
 /** One input a cue: trimmed to its length (a riser keeps its end),
@@ -71,8 +76,8 @@ export async function mixEffects(film, cues) {
 /** The record of the effects laid, a `not run` verdict with the reason
  * (the film is then left as it was), or undefined for no cue or no
  * door. */
-export async function laidEffects({ film, made, cut, out, d }) {
-  const cues = effectsOf({ film, made, cut });
+export async function laidEffects({ film, made, cut, out, d, hitAt }) {
+  const cues = effectsOf({ film, made, cut, hitAt });
   // a host with no finish doors makes the film as before
   if (!cues.length || !d.effects) return undefined;
   try {

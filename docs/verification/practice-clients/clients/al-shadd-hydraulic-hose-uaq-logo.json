@@ -1,0 +1,336 @@
+{
+  "client": {
+    "id": "al-shadd-hydraulic-hose-uaq-logo",
+    "business": {
+      "name": {
+        "~": [
+          "Al Shadd Hydraulic Hoses (الشد للخراطيم الهيدرول",
+          "يكية)"
+        ]
+      },
+      "trade": {
+        "~": [
+          "Hydraulic hose assembly and fittings: cuts and c",
+          "rimps replacement hoses while the customer waits",
+          ", and from a van on site, for excavators, loader",
+          "s, tipper trucks, farm tractors and boatyard lif",
+          "ting gear"
+        ]
+      },
+      "emirate": "Umm Al Quwain",
+      "howItEarns": {
+        "~": [
+          "Sells each hose assembly over the counter, price",
+          "d by hose size, layers, length and end fittings.",
+          " Site callouts add a fee by distance, higher at ",
+          "night. Walk-in customers pay cash or card. A few",
+          " contractors run a monthly account and pay by ba",
+          "nk transfer."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "That this shop can match the burst hose and its ",
+          "end fittings today, or come to the stopped machi",
+          "ne, and a phone number that can be read and rung",
+          " straight away. Afterwards, a tag on the hose so",
+          " the same one can be reordered."
+        ]
+      }
+    },
+    "service": "logo-identity",
+    "need": {
+      "~": [
+        "A logo and small identity in Arabic and English ",
+        "that works on the shop sign, on two vans as cut ",
+        "vinyl, on a tiny one-colour tag fixed to each ho",
+        "se, on staff coveralls and on the invoice book. ",
+        "It is needed because a second van is coming and ",
+        "the faded sign must be replaced."
+      ]
+    },
+    "opening": "hello. need logo for my shop. how much",
+    "voice": {
+      "~": [
+        "Very short messages, often three to eight words,",
+        " lower case, little punctuation, simple English ",
+        "with an occasional Arabic word (tamam, inshallah",
+        "). Answers only what was asked, and vaguely the ",
+        "first time (\"normal\", \"you know, hoses\", \"s",
+        "omething strong\"). Gives exact details only to ",
+        "a specific question, or when shown a choice betw",
+        "een two or three options. Types between customer",
+        "s. Never volunteers a list."
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": "says very little: short, vague answers",
+      "how": {
+        "~": [
+          "He thinks a logo is one picture and does not see",
+          " why the agency needs to know anything. Open que",
+          "stions such as 'tell me about your business' or ",
+          "'what style do you like' get 'hoses' or 'good on",
+          "e, strong'. Narrow, concrete questions, one or t",
+          "wo at a time, get real answers: where will it ap",
+          "pear, what is written on the licence, which colo",
+          "ur do you not want. The things that would ruin t",
+          "he design (the tiny hose tag, one-colour vinyl, ",
+          "Arabic on the sign, the short name against the l",
+          "icence name, his partner's approval) come out on",
+          "ly if asked about specifically or if a proposal ",
+          "collides with them. When the agency guesses and ",
+          "presents the guess as settled, he says 'ok' with",
+          "out meaning it, then objects later. A summary in",
+          " plain short lines gets corrected properly."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "name",
+        "fact": {
+          "~": [
+            "The trade licence says 'Al Shadd Al Matin Hydrau",
+            "lic Hoses Trading' (الشد المتين لتجارة الخراطيم ",
+            "الهيدروليكية). He wants the logo to say only 'Al",
+            " Shadd' / 'الشد', with 'Hydraulic Hoses' / 'خراط",
+            "يم هيدروليك' small beneath."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked for the exact name to appear in the logo, ",
+            "in both languages, or asked about the licence na",
+            "me"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "what",
+        "fact": {
+          "~": [
+            "The work is making replacement hydraulic hoses o",
+            "n the spot, at the counter and from a van at the",
+            " site. He does not sell car parts, water hoses o",
+            "r garden hoses."
+          ]
+        },
+        "tellWhen": "Asked what exactly he sells or does",
+        "matters": true
+      },
+      {
+        "id": "tag",
+        "fact": {
+          "~": [
+            "Every hose leaving the shop gets a small printed",
+            " heat-shrink tag, about 40 x 15 mm, black on yel",
+            "low, with the logo, phone number and job number.",
+            " This is how customers reorder."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked where the logo will be used, or specifical",
+            "ly about stickers, tags or anything small; or wh",
+            "en shown a detailed design"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "vehicles",
+        "fact": {
+          "~": [
+            "One white van now and a second white van arrivin",
+            "g. Lettering is cut vinyl from a local sign make",
+            "r in one or two solid colours, with no gradients",
+            " or photo printing."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about vehicles or how the logo will be pri",
+            "nted"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "sign",
+        "fact": {
+          "~": [
+            "The shop sign is 6 m wide by 90 cm high in the i",
+            "ndustrial area. The sign maker told him Arabic m",
+            "ust be on it and not smaller than the English."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about the shop sign, its size or the langu",
+            "age order"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "customers",
+        "fact": {
+          "~": [
+            "The people who come are mostly plant mechanics, ",
+            "drivers and operators, many reading Arabic, Urdu",
+            " or Hindi more easily than English, usually with",
+            " a broken hose in hand and a machine stopped. Co",
+            "ntractor supervisors approve the monthly account",
+            "s."
+          ]
+        },
+        "tellWhen": "Asked who his customers are",
+        "matters": true
+      },
+      {
+        "id": "colour",
+        "fact": {
+          "~": [
+            "He does not want red: the tyre shop next door an",
+            "d the other hose shop down the road both use red",
+            ". He likes dark blue with yellow."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about colours, competitors or neighbours, ",
+            "or shown a red design"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "avoid",
+        "fact": {
+          "~": [
+            "No oil drop and no gear wheel: 'every shop has'.",
+            " He would accept a shape from a hose end or crim",
+            "p if it stays clear when small."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what symbols he likes or dislikes, or show",
+            "n a drop or gear"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "phones",
+        "fact": {
+          "~": [
+            "Two numbers: the shop counter and the van callou",
+            "t, which is answered until midnight. The callout",
+            " number must be the big one on the vans. He will",
+            " give the digits later from his card, and they m",
+            "ust not be made up."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what contact details go on the van, tag or",
+            " invoice"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "approval",
+        "fact": {
+          "~": [
+            "His elder brother is the partner who paid for th",
+            "e shop and must see the design before it is fina",
+            "l. The brother usually only looks on Friday."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who approves, or when asked to confirm a f",
+            "inal design"
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "deadline",
+        "fact": {
+          "~": [
+            "The second van arrives around the end of January",
+            " 2027 and he wants it lettered that week, with t",
+            "he sign changed at the same time."
+          ]
+        },
+        "tellWhen": "Asked about timing or deadline",
+        "matters": true
+      },
+      {
+        "id": "history",
+        "fact": {
+          "~": [
+            "Many old customers call the place 'Abu Saif hose",
+            " shop' after him. He does not want that in the l",
+            "ogo."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked how customers know the shop, or whether th",
+            "ere is an old logo or name"
+          ]
+        },
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "shop-photos-described.txt",
+        "content": {
+          "~": [
+            "PHOTO 1 - shop front\nLong sign over the roll-up",
+            " door, about 6 m x 90 cm. White, faded. Red-brow",
+            "n letters in Arabic and English: the long licenc",
+            "e name, hard to read from the road. Next door: t",
+            "yre shop with a big red sign.\n\nPHOTO 2 - van\n",
+            "Plain white panel van. Phone number on the side ",
+            "door in black stick-on numbers, one number peeli",
+            "ng.\n\nPHOTO 3 - finished hose on counter\nBlack",
+            " hose with metal ends. Small yellow sleeve near ",
+            "one end, about as long as a thumb joint, with bl",
+            "ack printed text: a number and a date.\n\nPHOTO ",
+            "4 - invoice book\nCarbon copy book from a print ",
+            "shop. Licence name typed across the top. No logo",
+            "."
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked for photos of the shop, sign, van or anyth",
+            "ing used now"
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "Gives up if sent long paragraphs, a questionnair",
+        "e of many questions at once, design jargon like ",
+        "'brand values' or 'tone of voice', or the same q",
+        "uestion twice. After two such messages he writes",
+        " 'later' and stops. Stays as long as questions a",
+        "re short, concrete and clearly about his sign, v",
+        "an and hoses, and he gets a plain answer about p",
+        "rice and what he will receive."
+      ]
+    }
+  },
+  "kept": true
+}

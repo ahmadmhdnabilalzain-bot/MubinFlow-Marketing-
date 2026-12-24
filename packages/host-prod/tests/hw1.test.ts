@@ -1,7 +1,7 @@
 // Round 35, HW1: what the packages now offer, wired into the host. Each
 // part is live only behind its key and says what is missing without it.
 import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MARKETING_TERMS_PLAIN_AR, MARKETING_TERMS_PLAIN_EN,
 } from "@payroll/marketing-signup";
@@ -12,6 +12,10 @@ import { briefBook } from "../src/first-shot";
 import {
   CLIENT, ENV, FULL, freshDb, host,
 } from "./kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../org/prices.json", () =>
+  import("../../engine/tests/marketing/frozen-prices.json"));
 
 type Terms = NonNullable<
   Parameters<typeof marketingBilling>[3]>["serviceTerms"];

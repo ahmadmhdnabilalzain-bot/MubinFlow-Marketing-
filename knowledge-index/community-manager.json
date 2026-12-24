@@ -24,9 +24,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"be5075ebc3",
+   "hash":"e0002344d5",
    "tags":[
-   "round","client","hours","terms","never","owner","free","leave"
+   "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -951,9 +951,9 @@
   ]},
   {"file":
    "voice-by-brand.md",
-   "hash":"e8df87def9",
+   "hash":"7673f76d61",
    "tags":[
-   "voice","reply","arabic","person","client","name","brand","comment"
+   "voice","reply","client","person","arabic","name","brand","comment"
   ],"sections":[
    [1,1,"Voice by brand: sounding like the client, not like a se…"],
    [5,2,"When to use"],
@@ -991,7 +991,7 @@
   ]},
   {"file":
    "whatsapp-message-count-design.md",
-   "hash":"277f48c627",
+   "hash":"bbbbec1a53",
    "tags":[
    "messages","conversation","message","monthly","number","business",
    "first","reply"

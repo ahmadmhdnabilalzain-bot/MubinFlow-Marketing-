@@ -7,7 +7,7 @@ import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   newStats, runnerAdjustAgent, runnerConceptAgent, runnerIntakeAgent,
   runnerSceneAgent,
-  runnerIntakeReviewer,
+  runnerIntakeReviewer, runnerIntakeLooker,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -38,6 +38,7 @@ export function runnerChatPeople(model: string,
     limits: CHAT_LIMITS };
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
+    looker: runnerIntakeLooker(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
 

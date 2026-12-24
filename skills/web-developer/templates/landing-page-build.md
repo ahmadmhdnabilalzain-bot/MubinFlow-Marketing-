@@ -105,11 +105,15 @@ than leave a field empty. Event rows answer the rows of the
 - Who looks after the site after delivery: the client or their host.
 
 ## Grade
+- Depth (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance; which one
+  and why for this business. Every brand website carries one, whatever its
+  level. Only policy, terms, booking, form and buying pages say "none".
 - Level: weekend (the default) or agency-scale. Agency-scale only
   with real authored 3D files.
 - Premium: yes or no. Yes needs the review loop below.
 - Authored 3D: one line each, a stored file ending .glb or .gltf and
-  what it is; none for a weekend grade.
+  what it is; none for a weekend grade, whose depth is then a film or a
+  sequence made in advance.
 
 ## Review loop
 - Rounds: one line each, numbered 1 to n: scroll films of the page

@@ -179,8 +179,8 @@ film.
 
 ## Which film model makes a shot
 
-No model is fixed to a kind of shot (the owner, 23 December 2026). Muse
-Video 2 is the default only where a person's realism is not in question.
+No model is fixed to a kind of shot (the owner, 23 December 2026), and
+neither is a default.
 Each shot's model is written with its reason, from the kept results of
 side-by-side comparisons (`org/film-model-results.json`) that match the
 shot. One entry is a hint, not proof. Where the record does not settle

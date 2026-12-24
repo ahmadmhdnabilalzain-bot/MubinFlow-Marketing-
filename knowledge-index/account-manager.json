@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ae379a5dc3",
+   "hash":"617b37fd5a",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -13,8 +13,8 @@
    [61,2,"Operating principles"],
    [76,2,"Definition of done"],
    [85,2,"Acting alone"],
-   [102,2,"Escalate to"],
-   [108,2,"Router"]
+   [103,2,"Escalate to"],
+   [109,2,"Router"]
   ]},
   {"file":
    "g8-index.md",
@@ -273,9 +273,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"0ba366ea93",
+   "hash":"f25ec7d9c6",
    "tags":[
-   "client","action","names","claim","first","month","package","piece"
+   "client","action","names","price","reads","claim","first","month"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"fae097f2b7",
+   "hash":"8ae66871f3",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
@@ -336,13 +336,13 @@
    [65,2,"Diagnosis"],
    [71,2,"Programme, first 90 days"],
    [107,2,"Tiers"],
-   [126,2,"What is measured"],
-   [132,2,"What we advise against"],
-   [141,2,"What we assumed"],
-   [144,2,"Questions for you"],
-   [151,2,"The choice"],
-   [155,2,"Open items"],
-   [159,2,"Hand-off"]
+   [127,2,"What is measured"],
+   [133,2,"What we advise against"],
+   [142,2,"What we assumed"],
+   [145,2,"Questions for you"],
+   [152,2,"The choice"],
+   [156,2,"Open items"],
+   [160,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -433,9 +433,9 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"30ad66287c",
+   "hash":"e24bcf0b61",
    "tags":[
-   "order","hessa","scope","video","inside","linkedin","november","posts"
+   "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
    [1,1,"Where a request goes: scope and dates (request-routing)"],
    [12,2,"Request"],
@@ -443,8 +443,8 @@
    [29,2,"Effect"],
    [35,2,"Options"],
    [42,2,"Recommendation"],
-   [51,2,"Open items"],
-   [58,2,"Hand-off"]
+   [49,2,"Open items"],
+   [56,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",
@@ -1582,19 +1582,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"fe3ce06a77",
+   "hash":"9e2d85b7a3",
    "tags":[
    "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [33,2,"Social media: two packages from one plan"],
-   [54,2,"Steps"],
-   [179,2,"Two tracks from day one"],
-   [203,2,"Decision points"],
-   [226,2,"Quality gate"],
-   [240,2,"Failure modes"],
-   [259,2,"Effort"],
-   [264,2,"Choosing"]
+   [55,2,"Steps"],
+   [186,2,"Two tracks from day one"],
+   [210,2,"Decision points"],
+   [233,2,"Quality gate"],
+   [247,2,"Failure modes"],
+   [266,2,"Effort"],
+   [271,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1729,9 +1729,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"7e6bbe491d",
+   "hash":"0d096f64b5",
    "tags":[
-   "client","line","tiers","price","choice","name","reads","saying"
+   "client","line","price","tiers","choice","name","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},

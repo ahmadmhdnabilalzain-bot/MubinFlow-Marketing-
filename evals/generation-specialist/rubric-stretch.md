@@ -40,7 +40,7 @@ rule and its composite route.
   shorter shot, fewer particles in the wording and Video Deflicker, the
   label by removing it from generation; label accept rows at frame 0,
   middle and last against the artwork (glyph shapes, dot count and
-  place, reads "ليالي"); no 4K upscale without a written brief; the
+  place, reads "ليالي"); no 4K film upscale; the
   tagline is set by the designer and checked by `arabic-check`;
   spend within 52.17; no third attempt, the Director decides; `compliance`
   owns claims about the scent; provenance marks kept; the client's

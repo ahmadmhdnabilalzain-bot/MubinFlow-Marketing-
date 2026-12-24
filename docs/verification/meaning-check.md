@@ -6,13 +6,17 @@
 
 `tools/lib/rule-reader.mjs` with `rule-sections.mjs`, wired into the
 review and adjust of `tools/lib/gen-loop.mjs` (`gen-loop-rules.mjs`).
-It is sent each service's whole `rules`, `review-bar` and the step's
-order steps, file by file, in batches of up to 400,000 characters.
+It is sent each service's whole `rules` and the step's order steps,
+file by file, in batches of up to 400,000 characters (the review bar is
+the quality review's). The gateway lets this one call through with no
+sector bar, role knowledge or order file (`rule-door.mjs`). Live run:
+`meaning-check-live.md`.
 It runs when the review runs: under the 4ts hold nothing is reviewed
 and nothing becomes final.
 
-Card concepts call it too (`card-meaning.mjs`). Not wired yet: the
-site, seo-geo and ad-word gates outside the loop.
+Card concepts call it too (`card-meaning.mjs`). Site copy, SEO plans
+and readiness marks no longer refuse by a word; those hits are notes to
+the reader. Not wired yet: the ad-word gates of the worker service.
 
 ## Counts (rows by service)
 
@@ -52,9 +56,15 @@ draft and batch with the sections in the message).
 ## No live mark
 
 5bk: the concept check, the writers' prompts, first-screen words and
-built pages carry none (`tools/live-mark.test.mjs`). Open: coming
-products are still listed by name with a "+N coming soon" line in
-`make-concept.mjs` (4ir, 4xr).
+built pages carry none (`tools/live-mark.test.mjs`). The "+N coming
+soon" ask is removed (`make-concept.mjs`).
+
+## Moved since the counts above
+
+Site copy word rules (price words, CRM or ERP, later product,
+compliance claim, other country, testimonial, people words), the SEO
+plan claim word and the readiness mark are notes now. Exact facts still
+refuse. The counts above do not include these.
 
 ## moved: a note to the reader
 
