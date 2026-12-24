@@ -12,8 +12,8 @@ import { DIRECTION_RULE, DIRECTIONS } from './blocks/direction.mjs';
 /** What may stand behind the home hero: the order's own picture, or a
  * plain ground. Code draws no scene (5bc). */
 export const SCENES = ['picture', 'none'];
-export const SCENE_WHY = 'no scene is drawn by code: "picture" puts the '
-  + 'order\'s own picture or film behind the words, "none" is a plain ground';
+export const SCENE_WHY = 'no scene is drawn by code: "picture" gives the home '
+  + 'hero the order\'s own picture or film, "none" is a plain ground';
 export const HEROES = ['stage', 'split', 'type'];
 
 export const SYSTEM = 'You are the Web Developer of a UAE marketing '

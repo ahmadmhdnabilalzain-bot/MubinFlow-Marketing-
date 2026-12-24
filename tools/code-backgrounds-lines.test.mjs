@@ -53,3 +53,11 @@ test('no drawn-page: the list makers are handed holds no refused block',
     assert.ok(!fs.existsSync(path.join(ROOT,
       'skills/web-developer/templates/cap-shaders-starter')));
   });
+
+test('the design pass, which looks at the built pages, is told a picture '
+  + 'drawn by code is a fault', async () => {
+  const { lookTask } = await import('./lib/site-build/look.mjs');
+  const task = lookTask({ conceptText: 'x', pages: [{ key: 'home' }] }, {});
+  assert.match(task, /drawn by code is a fault/);
+  assert.match(task, /liquid, smoke, aurora/);
+});
