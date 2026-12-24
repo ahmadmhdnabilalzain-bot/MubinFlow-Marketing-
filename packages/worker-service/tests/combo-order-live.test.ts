@@ -7,7 +7,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingIntakeChat } from "../../marketing/src/marketing";
 import {
-  DIFFERENCE, POSITION_ANSWERS, POSITIONING,
+  DIFFERENCE, NEEDS, POSITION_ANSWERS, POSITIONING,
 } from "../../marketing/tests/marketing/services/intake-positioning-fixture";
 import { pgRecords } from "../../host-prod/src/kv";
 import { jobsEnv } from "../../host-prod/src/runner-steps";
@@ -69,7 +69,7 @@ async function logoForm(w: World, client: string, order: string) {
     brief: [{ heading: "The business", text: "A home bakery in Dubai." }],
     deliverables: LIST, benchmarks: [], sector: FOOD,
     assets: { copy: false, photos: false, logo: false },
-    directionPick: "refined-wordmark", ready: true }];
+    directionPick: "refined-wordmark", needs: NEEDS, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
     agent: async () => turns[Math.min(n++, turns.length - 1)] as never,
@@ -109,6 +109,11 @@ describe("live run: one bakery orders its logo and its website", () => {
     const site = more.order;
     const filed = await briefChat(w, client, site.id, "en");
     expect(filed.handed.ok).toBe(true);
+    // two orders in one basket: each interview worked out its own needs
+    const talks = await w.h.ports.store.list(client, "intake-chat");
+    expect(talks.ok && talks.records.map((r) => [r.record.service,
+      Boolean(r.record.needs?.length)]).sort()).toEqual(
+      [["logo-identity", true], ["website", true]]);
     await payAndStart(w, { did: () => undefined },
       { client, order: site, job: more.job! });
     tell(`website order ${site.id}, paid by a signed event as well`);
