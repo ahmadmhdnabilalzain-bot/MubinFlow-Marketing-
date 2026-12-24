@@ -100,5 +100,39 @@
     "stored": "20261224-201930-f-landonorris-3-phone.webp"
    }
   ]
+ },
+ "messenger-abeto": {
+  "sheets": [
+   {
+    "file": "messenger-abeto-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "38dd516bea319ae77f5230ec31dc10af30d677da11a9ab39553d1b386cb5e160",
+    "bytes": 545336,
+    "stored": "20261224-202228-f-messenger-abeto-1-visit.webp"
+   },
+   {
+    "file": "messenger-abeto-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "d6ff95feb19d424faf5718d6c535d98148a3a7c8864d90b3b82e3c8e7aea8cc9",
+    "bytes": 301820,
+    "stored": "20261224-202237-f-messenger-abeto-2-motion.webp"
+   },
+   {
+    "file": "messenger-abeto-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "0e807eda0642d5abf77cc6f84b44dc8029412ce4496c3ee9fc411eb9a87bf0cf",
+    "bytes": 213812,
+    "stored": "20261224-202238-f-messenger-abeto-3-phone.webp"
+   }
+  ]
  }
 }
