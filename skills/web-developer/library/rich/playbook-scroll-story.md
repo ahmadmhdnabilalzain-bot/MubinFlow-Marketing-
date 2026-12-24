@@ -18,7 +18,7 @@ Methods: [loading order](loading-order.md), [threads and
 budgets](threads-and-budgets.md), [accessibility of 3D and
 motion](accessibility-3d-motion.md), [search visibility](search-visibility.md),
 [fonts](fonts-arabic-english.md), [field measurement](field-measurement.md). The
-motion craft (timing, easing, GSAP, smooth scroll) is in [motion
+motion craft (timing, easing) is in [motion
 design](../../frameworks/motion-design.md), [open motion
 stack](../../frameworks/open-motion-stack.md) and [scroll and frame
 budgets](../../frameworks/scroll-and-frame-budgets.md).
@@ -70,8 +70,8 @@ launch record.
    pages](../../frameworks/video-led-pages.md); a scene follows the
    ladder. The poster is the first frame of the chapter. Done when the
    pinned chapter has a poster rung that reads on its own.
-6. **Native scroll**: no scroll-jacking, no hidden scrollbars; smooth
-   scroll libraries only if the client asks, and off under reduced
+6. **Native scroll**: no scroll-jacking, no hidden scrollbars and no
+   smooth-scroll library, even if asked; motion off under reduced
    motion ([scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md)).
    Done when keyboard, trackpad and touch all scroll normally.
 7. **Chapters are addressable**: `id` on each, a visible chapter
@@ -81,7 +81,7 @@ launch record.
 8. **Pause and skip**: any pinned autoplay over five seconds gets a
    pause button; a "skip to the action" link at the top. Done when both
    work by keyboard.
-9. 9. **Measure and launch** as in [the configurator
+9. **Measure and launch** as in [the configurator
    playbook](playbook-3d-configurator.md), steps 8 to 12, adding the share of
    visits that reach the last chapter and the action.
 
