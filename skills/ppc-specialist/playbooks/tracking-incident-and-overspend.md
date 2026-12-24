@@ -25,8 +25,9 @@ a repaired tag under a runaway budget still burns cash.
    a budget that moved with no person's edit is an automated rule:
    read the rules list as well as the change history.
 2. Minute 10 to 15, alone, a safe stop: pause only the campaign that is
-   over its limit. A stop rule in [guardrails](../frameworks/guardrails.md)
-   has tripped (spend above 130% of the daily cap on the platform). Log
+   over its limit. The safe stop in [guardrails](../frameworks/guardrails.md)
+   applies: spend is above plan (above the platform's daily maximum,
+   175% on Meta or twice on Google, it is an incident). Log
    it and tell the performance lead and account manager at once. Leave
    the campaigns that did not overspend on plan. Turn off the automated
    rule that raised the budget: the rule, not the whole account.
@@ -129,9 +130,9 @@ date, over the days left, split in the plan's ratio.
 ## What you say about a refund
 
 Do not promise one. Credits cover invalid clicks, not the client's own
-edit or rule made by a person with an admin seat. The account manager
-may ask the rep, with the facts, and sets the client's expectation at
-none.
+edit or rule made by a person with an admin seat. A written question to
+the platform with the facts may go; nobody calls a rep. The client's
+expectation is set at none.
 
 ## Message in three lines (CFO and founder)
 

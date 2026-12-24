@@ -109,9 +109,10 @@ the reviewer reads
 - No picture of the scene exists and none should: mood plates,
   abstract motion, atmosphere. Anything with the client's product or
   premises goes through video-from-image.md instead.
-- Which model: Muse Video 2.0 for live action, UGC and cinematic work
-  at 720p; Happy Wan when the shot needs 1080p, a start or end frame
-  or more than 30 seconds.
+- Which model: a hard limit decides first (Happy Wan for 1080p, a
+  start or end frame, or more than 30 seconds). Otherwise Muse Video
+  2.0 or Happy Wan per shot from kept results, else one small costed
+  test of the exact movement, never delivered (5av, 5at).
 - A 15-second need: shots on paper, one action each, then separate
   clips (video-from-image.md sets the count).
 - Never borrow an uncallable model's field names; the one-moment habit

@@ -15,17 +15,17 @@ agency, never marked up (owner, LEDGER 4ml).
   rights holder's own quote.
 - Printing: the higher end of three dated UAE sources.
 
-Real-world services the agency arranges (a shoot, models, a
-voice-over artist, a stylist, drone, travel) are not "at cost". Each
-is priced on the [field-work card](field-work-card.md): the higher
-end of three dated UAE sources, its own line outside the fixed-price total; a
-shoot adds the owner's 20% (4gc). Statutory fees (permits, government
-licences) are priced at the issuer's published figure, one dated
-source; printing and other bought-in services use the three-source
-rule. A supplier's written quote for those counts as one of the three
-dated sources, not as the price: find two more, take the higher, and
-keep the quote's validity and lapse date. Fewer than three readable:
-no line, and the quotation waits.
+Real-world services the agency arranges (a shoot, models, a voice-over
+artist, a stylist, drone, travel) are not "at cost". Each is priced on the
+[field-work card](field-work-card.md): the higher end of three dated UAE
+sources, its own line outside the fixed-price total; a shoot or other
+outside talent adds the owner's 20% (4gc, 4hp). Statutory fees (permits,
+government licences) are priced at the issuer's published figure, one dated
+source; printing and other bought-in services use the three-source rule. A
+supplier's written quote for those counts as one of the three dated sources,
+not as the price: find two more, take the higher, and keep the quote's
+validity and lapse date. Fewer than three readable: no line, and the
+quotation waits.
 
 ## Rules
 - At cost and outside the total: these lines are shown apart from
@@ -71,9 +71,11 @@ date read before acting.
 - Apart, never cost times a number: permits (issuer's figure), third-party
   licences (rights holder's quote), printing (three dated sources).
   On the sheet at the fixed price: the agency's own API work. On the field-work
-  card: shoots and real-world services (shooter's price + 20%).
+  card: shoots and real-world services (+ 20% on a shoot and on outside
+  talent, 4hp).
 - A licence the client asked for: an apart line with the issuer's
   quote and its dates. A track the agency's own music tool makes: no
-  licence line (the card prices the generation).
+  licence line (the card prices the generation); none goes to a client
+  until the agency holds the music plan that covers it.
 - Near alternative, folding a small licence into a service line:
   tidier, but the quote would be marked up; refused.

@@ -27,7 +27,7 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
 2. Write the log line and the promise: one sentence, one emotion.
    Done when a stranger could repeat it after one viewing.
 3. Fix the length from the destination. Cinema pre-show: 2 min 00 s to
-   2 min 30 s at most, the MPA's own ceiling being 2 min 30 s [S1].
+   2 min 30 s at most, the usual studio ceiling being 2 min 30 s [S1].
    Online main: up to 3 min is tolerated, but plan the cinema cut
    first [S1]. Teaser: 20 to 30 s [S2]. Done when each length has a
    destination.
@@ -47,7 +47,8 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    back" line names them.
 6. Design the sound, row by row, before the picture (`frameworks/
    studio-standards.md`, sound numbers). Rows: music (a track with a
-   rights record, or generated with its commercial-use record),
+   rights record; generated only once our music plan covers agency
+   use),
    effects hits and risers, voice-over if any (Arabic and English
    versions are two tracks), and silences with their lengths. A
    modern trailer often drops the narrator and carries the story on
@@ -68,16 +69,16 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    (`generation-specialist`, `fault-catalogue.md`). Done when no row
    is blank.
 9. Budget attempts per shot class (`frameworks/takes-and-attempt-
-   budget.md`). Whole attempts per shot from the cost sheet (3:1 for
-   hero shots at a 0.9 first-pass aim is four takes). Each step has
-   two attempts at most; the piece never passes twice its estimate.
-   Done when the sum of declared steps equals the estimate.
+   budget.md`). The cost sheet's takes (3:1 for hero shots at a 0.9
+   first-pass aim is four takes) price the shot; paid calls stop at two
+   on each step, and the piece never passes twice its estimate. Done when
+   the sum of declared steps equals the estimate.
 10. Plan the versions from the master: see the table below. Markets:
     UAE only; foreign rows are removed, not priced, and the version
     count is UAE-only. Done when each version has a length, a ratio,
     a language and a destination.
-11. Plan the band card: the plan leaves a 3 s slot for the card the
-    distributor attaches. Its wording is the issuer's [S3]; the plan
+11. Plan the rating card: the plan leaves a 3 s slot for any card the
+    distributor attaches, in the UAE rating the client states. The plan
     never writes "approved" on a card it did not receive. Done when
     the slot exists or the line says "online only".
 12. Plan the delivery: social versions at the delivery profile's best
@@ -94,7 +95,7 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
   titles: online and cinema.
 - Cinema cut, 2 min 00 s: the main with act 1 trimmed by 8 s.
 - Teaser, 30 s, with a 5 to 10 s opening bumper [S1][S2].
-- TV spot, 30 s and 15 s, 16:9 [S1] (30 to 60 s is the usual).
+- TV-style spot, 30 s and 15 s, 16:9 [S1] (no broadcast master).
 - Social bumper, 6 s, and a 9:16 cut of 30 s (delivery profile).
 - Arabic and English: separate title cards and separate voice
   tracks, never an overlay of one on the other.
@@ -107,8 +108,8 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
   shots that carry the three acts; fewer, longer shots in act 1.
 - A shot needs a face on screen for over 2 s: composite or film it.
 - No release date from the client: the end card reads "coming soon".
-- The film is rated for adults only: plan a green cut with no
-  restricted content as the master; a red cut is a second edit [S3].
+- The film is rated for adults only: the master holds no restricted
+  content; a restricted cut is a second edit.
 
 ## Quality gate
 
@@ -158,5 +159,5 @@ Two hours for a teaser; half a day for a trailer with versions.
 - **Forty shots that carry three acts** fits an estimate that cannot hold
   sixty at two attempts; fewer, longer shots go in act 1.
 - **Composite or film** fits a face on screen for over 2 seconds.
-- **A green cut as the master, a red cut as a second edit** fits an
-  adult-rated film [S3].
+- **A clean master, a restricted cut as a second edit** fits an
+  adult-rated film.

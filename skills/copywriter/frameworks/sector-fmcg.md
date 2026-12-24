@@ -27,7 +27,7 @@ Three public references, read on 2026-12-10, for method:
   every day, is the smart way", and states a product fact plainly for
   juice: "no added sugar" [S98].
 - Its Arabic page runs a gathering-led line, الطعم يميّز جمعتنا
-  (the taste that marks our Friday gathering) [S99]; the Arabic is
+  (the taste that sets our gathering apart) [S99]; the Arabic is
   written for the moment, not translated from the English.
 - The same site pairs each product claim with a recipe, so copy sits
   beside a reason to use the product [S98].
@@ -79,15 +79,15 @@ more; the mix differs by supermarket and emirate [judgment].
 
 - **Which leads:** on pack, both languages appear with the brand's
   own layout, and the label rules decide the minimum; check consumer
-  protection for the Arabic requirement. For campaign lines, lead in
-  the language of the main shopper group.
+  protection for the Arabic requirement. Campaign lines carry the
+  languages the client chose for the order (5bf).
 - **Register:** simple formal MSA on pack and in campaign lines; a dialect
   only if the client asked (4rh) ([Arabic craft](arabic-craft.md)).
 - **Transcreate for the moment:** the English "Milk every day" becomes a
   line about the daily family habit in Arabic, not a literal line.
-- **Other languages:** ask the strategist for the language plan; this
-  pack does not write in them. Keep claim lines short so a translator
-  can match them one to one.
+- **Other languages:** write any the client chose (5bf); say that a
+  language other than English or Arabic is not Arabic-checked (4rk).
+  Keep claim lines short so versions match one to one.
 - **Ramadan and Eid:** write the greeting without hard-coded dates.
 
 ## What goes wrong
@@ -144,7 +144,7 @@ and the approver decide what applies to a pack.
   such as "wholesome" or "healthful", claims that cannot be
   substantiated, and claims that raise doubt about the safety of
   similar food or exploit fear; claims need documented evidence on
-  request [S22 below]. The guide is for food service, so for packaged
+  request [S14122]. The guide is for food service, so for packaged
   goods it is a sign of the municipality's reading, not the pack rule.
   The pack rule is the labelling standard and the registration route
   the client's compliance contact holds.

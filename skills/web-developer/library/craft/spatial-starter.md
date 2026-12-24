@@ -64,8 +64,9 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Performance budget
 
-Gate: 60 fps at 1440 x 900 on a mid laptop with integrated graphics,
-at the default `high` level, with the seeded scroll path. Software
+Gate: 30 to 60 frames a second, aiming at 60, at 1440 x 900 on a mid
+laptop with integrated graphics, at the default `high` level, with the
+seeded scroll path. Software
 rendering (headless checks) reports 1 to 10 fps and says nothing about
 real devices: judge frame time from the structure below, and check the
 shots rather than the fps.

@@ -1,7 +1,7 @@
 # Playbook: usability tests, interviews and exit surveys
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: the funnel shows where people leave and the cause is unknown;
 a new page or prototype needs checking before launch; or a hypothesis
@@ -83,8 +83,8 @@ automated-review.md`).
 
 No new contact. Read what the client already holds: call notes, chat
 logs, enquiry forms, reviews. Pull what prompted the search, what was
-compared, what was feared, what decided it. Read 10 to 15 for a theme
-and stop when new ones add nothing [judgment]. Quote the source row,
+compared, what was feared, what decided it. Read up to 30 and stop
+when new ones add nothing [judgment]. Quote the source row,
 never a person's name, and write "none held" if the client has none;
 do not ask for new calls.
 
@@ -95,7 +95,8 @@ today?" with five options and "other"), and a post-booking question
 ("What nearly stopped you?"). Real visitors answer on the page, so no
 recruiting. Rules in [survey design](../frameworks/survey-design.md):
 one question, shown once, not on arrival, not covering the action;
-Arabic and English; 50 answers before a theme counts [judgment].
+in each language of the page; 50 answers before a theme counts
+[judgment].
 The consent already on the site applies; add nothing that asks for
 contact details.
 
@@ -136,8 +137,8 @@ participants:
 4. A study meant to give numbers needs at least 20; card sorting at
    least 15 per user group; eyetracking heatmaps 39 [S33012]. Under
    these a cap is a pilot: say so.
-5. No recruiting by this agent: the cap counts task-visitor runs the
-   client's authorised user arranges, or existing notes.
+5. No recruiting: the cap counts blind task-visitor runs, or existing
+   notes.
 
 Worked case: cap of 12, two groups (first-time buyers and returning
 buyers, Arabic-first). Three each per group for the first round

@@ -48,7 +48,7 @@ How each item is checked:
 ### L4. Boxed-in monotony
 - Rule: not every section in one centred wrapper with equal padding.
 - Why: even rhythm is flat; nothing is allowed to be big or close.
-- Instead: full-bleed grounds, breakouts, offset columns; text 55-75ch.
+- Instead: full-bleed grounds, breakouts, offset columns; text 60-75ch.
 - Checked: by eye: the same section width and gap down the page fails.
 
 ### L5. Stacked flat colour-block bands

@@ -47,13 +47,16 @@ public line is the one the level allows.
 ## Decision points
 
 - Out of hours at level 2: wait for the next duty period unless the
-  rules say otherwise; at level 3 and 4, the phone.
+  rules say otherwise; at level 3 and 4, the
+  urgent hand-over: app alert and email, repeated every 15 minutes until
+  answered. Nobody phones ([escalation speed](
+  ../frameworks/escalation-speed.md)).
 - Self-harm or a threat to life: level 4 at once. Do not discuss it in
-  the thread. Where the person may be in danger now, send one private
-  line asking them to call the local emergency number or a person
+  the thread beyond one line. Where the person may be in danger now, the
+  public reply asks them to call the local emergency number or a person
   they trust, using the numbers the rules list (set at onboarding from
   the official UAE source; the number is never typed from memory), and
-  call the Account Manager while you send it. Never wait for the
+  hand it over urgent in the same minute. Never wait for the
   client contact to answer before that line.
 - Press asking for a comment: tell nobody outside the chain; no public
   reply; Account Manager decides.
@@ -67,7 +70,7 @@ no machine reply after the hand-up.
 
 ## Failure modes
 
-- Hand-up by message only at night.
+- Hand-up at night with no app alert and email.
 - Opinion in the hand-up: "I think the clinic is at fault".
 - Sending the whole thread to everyone.
 
@@ -96,7 +99,7 @@ hand-up at random and says whether they could act from it alone.
 ## Traps
 
 - A hand-up that includes your guess at the cause.
-- Phoning without sending the five lines: nothing to refer to.
+- An alert without the five lines: nothing to refer to.
 - A hand-up sent to the wrong person at night with no second name.
 - Acting on the person's instruction when it is not in writing.
 
@@ -104,8 +107,8 @@ hand-up at random and says whether they could act from it alone.
 
 - Law or regulator: leave the post out, tell the client plainly what
   is needed. Not a holding reply.
-- A person at risk: one private line with the emergency number, then
-  the phone. Not the client contact first.
+- A person at risk: the public line with the emergency number, then
+  the urgent hand-over. Not the client contact first.
 - Press: nobody outside the chain, Account Manager decides. Not a
   public "no comment".
-- A level 2 at night: next duty period. Not a phone call.
+- A level 2 at night: next duty period. Not an urgent alert.

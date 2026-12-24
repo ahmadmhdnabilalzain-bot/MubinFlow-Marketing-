@@ -76,9 +76,10 @@ Whether a gap is real is the noise rule in
 
 ## Tools and who operates them
 
-- Premiere Pro, CapCut, DaVinci Resolve, After Effects: used by a
-  person from your written edit brief; the agent reads results through
-  retention graphs and watches frames it is shown.
+- The film-editor agent cuts from your written edit brief with the
+  app's own tools; no person works inside agency steps, and a paid
+  editing tool needs the owner. You read results through retention
+  graphs and the frames you are shown.
 - Platform retention reports: YouTube's report is read as above; Instagram
   and TikTok show average watch time and a retention curve in their own
   insights (read them in the app; the pack states no figures).

@@ -99,7 +99,8 @@ before acting.
 
 ## Choosing
 - Campaign tag for a UAE launch: a short Latin tag that works in both
-  languages, plus an Arabic tag tested in the app. Not one long mixed
+  languages, plus an Arabic tag tested in the app where the order names
+  Arabic. Not one long mixed
   tag.
 - TikTok caption as search text: keywords in the first line, tags
   after a space.
@@ -117,6 +118,6 @@ against the page text by script, with every mismatch read by hand: [S119] [S38]
 [S126] [S14488].
 Not readable today (bot check, script-only page or empty): [S118] [S120]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

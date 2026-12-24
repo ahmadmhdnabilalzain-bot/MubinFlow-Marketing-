@@ -55,8 +55,8 @@ runs:
   paragraphs (2 to 4 lines), lists for parallel items, bold for the 3 or
   4 words that matter.
 - First 5 seconds: the visitor must see what it is, for whom, and the
-  next step. Test by showing the page for 5 seconds then asking what it
-  sells. [judgment]
+  next step. Test by showing the page for 5 seconds to a blind task
+  visitor, then asking what it sells. [judgment]
 
 ## Time
 
@@ -77,14 +77,14 @@ percentile [S31]. [judgment on the navigation target]
    fix, run the blind task visitors check in [automated review](
    ../../../docs/standards/automated-review.md).
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 Nielsen Norman Group's page (updated 2024-01-30) keeps the ten
 heuristics and names them: visibility of system status; match between
 the system and the real world; user control and freedom; consistency
 and standards; error prevention; recognition rather than recall;
 flexibility and efficiency of use; aesthetic and minimalist design;
-help users recognize, diagnose and recover from errors; help and
+help users recognise, diagnose and recover from errors; help and
 documentation. It calls them broad rules of thumb, not specific
 usability guidelines [S16007]. Treat a heuristic review as a list of
 suspects, not a verdict.

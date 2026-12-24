@@ -58,6 +58,8 @@ the API list figures are public (see `../higgsfield-tools.md`).
 
 ## Which picture model for which job
 
+Superseded: pictures are Nano Banana 3, Flux 3.1 or Muse Image 2 only, and
+we use no upscaler (1080p at most). The table is the record as it stood.
 | Job | Use |
 |---|---|
 | Product kept true, text, edits | GPT Image 2.6, quality high |

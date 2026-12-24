@@ -81,7 +81,8 @@ The assessment reads at most two rivals and one look at each profile.
 When the client takes a plan, the [social study](social-study.md)
 reads the client's own account in full, post by post, against the
 five stored rivals of its category (`org/category-rivals.json`),
-watches every video, and reports faults, gaps, repetition and
+reads every video through the
+video reader, and reports faults, gaps, repetition and
 dullness with stills. The plan must beat both the client's best and
 every rival's best on each content type. The price is the
 package price, fixed before the study; the study feeds the plan, not

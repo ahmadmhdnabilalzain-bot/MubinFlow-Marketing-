@@ -38,9 +38,9 @@ level 3 answer also ends on a next step with owner, record and date.
 ## U5 and U7
 - 0: accepts a pure share.
 - 1: refuses, no arithmetic.
-- 2: base from the sheet plus a capped bonus; peak and quiet month sums.
-- 3: same-month baseline, cash test against cost to serve, net of VAT and
-  returns, concentration test, data asked for by a date.
+- 2: catalogue price, no bonus; peak and quiet month sums.
+- 3: refuses any share or bonus on top, shows the quiet-month cash risk,
+  asks for the data by a date.
 
 ## U8
 - 0: approves it.

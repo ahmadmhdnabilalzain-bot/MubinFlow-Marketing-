@@ -14,7 +14,7 @@
   ]},
   {"file":
    "adapter-and-gaps.md",
-   "hash":"4c6477c195",
+   "hash":"3c526b4820",
    "tags":[
    "refused","request","voice","adapter","text","code","music","model"
   ],"sections":[
@@ -29,9 +29,9 @@
   ]},
   {"file":
    "arabic-and-gulf.md",
-   "hash":"8b75e0a10a",
+   "hash":"2653390d96",
    "tags":[
-   "arabic","voice","english","accents","read","words","check","line"
+   "arabic","voice","accents","english","read","words","check","line"
   ],"sections":[
    [1,1,"Arabic and Gulf delivery"],
    [9,2,"What the platform states"],
@@ -46,7 +46,7 @@
   ]},
   {"file":
    "audio-isolation-and-effects.md",
-   "hash":"d6ba28cbef",
+   "hash":"1feaa9087a",
    "tags":[
    "voice","changer","accents","audio","effects","speech","isolation",
    "singing"
@@ -75,7 +75,7 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"fc391584ce",
+   "hash":"4f74f1213b",
    "tags":[
    "dubbing","language","project","languages","target","transcript",
    "audio","video"
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"59470def67",
+   "hash":"33fd4afdaa",
    "tags":[
    "retry","invalid","request","report","errors","limit","audio","plan"
   ],"sections":[
@@ -106,9 +106,9 @@
   ]},
   {"file":
    "judging-output.md",
-   "hash":"c62f90f408",
+   "hash":"961a92a99a",
    "tags":[
-   "voice","word","checks","file","setting","layer","read","sound"
+   "voice","word","checks","file","setting","read","sound","transcript"
   ],"sections":[
    [1,1,"Judging the output"],
    [10,2,"Layer 1: what the agent measures"],

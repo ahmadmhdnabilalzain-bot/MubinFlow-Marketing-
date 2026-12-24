@@ -466,20 +466,20 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"cd70e7224c",
+   "hash":"489988221d",
    "tags":[
    "compliance","budgets","language","million","hours","ramadan",
    "reaching","reads"
   ],"sections":[
    [1,1,"The UAE angle for paid media"],
    [10,2,"Language and location"],
-   [39,2,"Platform reach"],
-   [50,2,"Leads by WhatsApp and phone"],
-   [64,2,"Calendar and bidding"],
-   [88,2,"Meta reading for the UAE"],
-   [108,2,"Sector rules in brief"],
-   [129,2,"Billing in AED"],
-   [135,2,"Viewability and reach buys"]
+   [41,2,"Platform reach"],
+   [52,2,"Leads by WhatsApp and phone"],
+   [66,2,"Calendar and bidding"],
+   [90,2,"Meta reading for the UAE"],
+   [110,2,"Sector rules in brief"],
+   [131,2,"Billing in AED"],
+   [137,2,"Viewability and reach buys"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -2676,9 +2676,10 @@
   ]},
   {"file":
    "tiktok-campaign-build.md",
-   "hash":"251542a512",
+   "hash":"d45a826e2c",
    "tags":[
-   "smart","budget","leads","result","cost","targeting","tiktok","events"
+   "smart","budget","leads","result","cost","targeting","tiktok",
+   "default"
   ],"sections":[
    [1,1,"Playbook: TikTok campaign build, setting by setting"],
    [5,2,"Trigger"],
@@ -2688,21 +2689,21 @@
    [63,2,"3. Destination, pixel and Events API"],
    [92,2,"4. Audience and Smart Targeting"],
    [114,2,"5. Location, age and language"],
-   [128,2,"6. Placements"],
-   [143,2,"7. Bid strategy and cost controls"],
-   [166,2,"8. Spark Ads, creative and specs"],
-   [186,2,"9. Lead generation and the reply process"],
-   [200,2,"10. Naming, launch checks and the first 72 hours"],
-   [213,2,"Advanced methods"],
-   [227,2,"Which approach fits (none is a default)"],
-   [243,2,"Quality gate"],
-   [249,2,"Output"]
+   [129,2,"6. Placements"],
+   [144,2,"7. Bid strategy and cost controls"],
+   [167,2,"8. Spark Ads, creative and specs"],
+   [187,2,"9. Lead generation and the reply process"],
+   [201,2,"10. Naming, launch checks and the first 72 hours"],
+   [214,2,"Advanced methods"],
+   [228,2,"Which approach fits (none is a default)"],
+   [244,2,"Quality gate"],
+   [250,2,"Output"]
   ]},
   {"file":
    "tiktok-snapchat.md",
-   "hash":"9275ed4668",
+   "hash":"bf532344f3",
    "tags":[
-   "lead","budget","tiktok","events","minimums","snapchat","daily","form"
+   "lead","tiktok","budget","events","minimums","snapchat","daily","form"
   ],"sections":[
    [1,1,"Playbook: build TikTok and Snapchat"],
    [5,2,"Trigger"],
@@ -2736,26 +2737,26 @@
   ]},
   {"file":
    "tracking-incident-and-overspend.md",
-   "hash":"29df8759d5",
+   "hash":"40bfb32bb3",
    "tags":[
-   "orders","budget","campaign","plan","rule","spend","platform","read"
+   "orders","budget","plan","campaign","rule","spend","platform","read"
   ],"sections":[
    [1,1,"Playbook: tracking broke and the budget ran away"],
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [19,2,"The first hour"],
-   [47,2,"Which numbers to trust"],
-   [88,2,"Repair, in order"],
-   [113,2,"What is left alone, and why"],
-   [120,2,"The new daily budget"],
-   [129,2,"What you say about a refund"],
-   [136,2,"Message in three lines (CFO and founder)"],
-   [144,2,"Change log entry"],
-   [149,2,"Failure modes"]
+   [48,2,"Which numbers to trust"],
+   [89,2,"Repair, in order"],
+   [114,2,"What is left alone, and why"],
+   [121,2,"The new daily budget"],
+   [130,2,"What you say about a refund"],
+   [137,2,"Message in three lines (CFO and founder)"],
+   [145,2,"Change log entry"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "trafficking-and-tag-qa.md",
-   "hash":"9d98d82be3",
+   "hash":"a78ae6fe05",
    "tags":[
    "creative","check","page","click","confirm","live","publisher",
    "screenshot"
@@ -2764,15 +2765,15 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [66,2,"Decision points"],
-   [77,2,"Quality gate"],
-   [82,2,"Output"],
-   [87,2,"Failure modes"],
-   [96,2,"Effort"]
+   [67,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Output"],
+   [89,2,"Failure modes"],
+   [98,2,"Effort"]
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"1ee85315c5",
+   "hash":"d354ad71fa",
    "tags":[
    "form","leads","reply","answers","whatsapp","window","chats",
    "client's"
@@ -2815,10 +2816,10 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"1f08ee35ae",
+   "hash":"0ac7e1bd01",
    "tags":[
-   "platform","client","month","yyyy-mm-dd","result","approval","budget",
-   "cost"
+   "platform","client","month","yyyy-mm-dd","budget","approval","cost",
+   "result"
   ],"sections":[
    [1,1,"Template: paid-media-plan"],
    [122,2,"Traps"],
@@ -2826,14 +2827,14 @@
   ]},
   {"file":
    "paid-report.md",
-   "hash":"9e65933abc",
+   "hash":"60b1baed72",
    "tags":[
-   "result","client","cost","yyyy-mm-dd","platform","value","figure",
-   "report"
+   "result","client","cost","yyyy-mm-dd","platform","report","value",
+   "figure"
   ],"sections":[
    [1,1,"Template: paid-report"],
-   [74,2,"Traps"],
-   [98,2,"Choosing"]
+   [76,2,"Traps"],
+   [100,2,"Choosing"]
   ]}
  ]}
 ]}

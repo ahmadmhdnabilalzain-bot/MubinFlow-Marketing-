@@ -23,16 +23,15 @@ package, never the price.
 
 Cost-plus is wrong for an AI-operated service when metered costs
 fall by half (a new model) and the buyer sees nothing different: the
-price stays the owner's and the saving is margin, because the sheet is
-re-read each refresh. It is wrong when the sheet omits a real cost
-(retries, review, shared fixed costs), so the margin looks better than
-it is: the checks catch that, not the price
+price stays the owner's and only the cost falls. A sheet that omits a
+real cost (retries, review, shared fixed costs) misleads the owner:
+the checks catch that, not the price
 ([sheet checks](../../checklists/cost-sheet-checks.md)).
 
 Value pricing needs a number for the outcome. A restaurant's extra
 covers per month can be counted; "better brand feel" cannot. Where
 an outcome is counted, the analyst reports it for the owner's
-decision; the price still comes from the sheet.
+decision; the price stays the owner's.
 
 ## How to test a price without changing it
 
@@ -43,8 +42,8 @@ package around a fixed price:
    which the buyer picks and ask why ([price research](
    ../../frameworks/price-research.md)).
 2. Read a [Van Westendorp](../../frameworks/price-research.md) range
-   if there are 30 or more respondents; below that, 5 to 8
-   interviews give directions, not numbers [judgment].
+   only with the respondents that method needs; below that, say the
+   figure is not testable.
 3. Log what clients drop when they refuse ([discounts](
    ../../frameworks/discount-ladder.md)): the dropped piece shows
    what they value least.
@@ -68,7 +67,7 @@ Chosen for a sole trader who knows the exact need
 ## Rule, start, depart, trap
 
 - Rule: the price is the owner's table; shape changes, not price.
-- Start: the owner's price, with the margin from the current sheet.
+- Start: the owner's price; the sheet shows cost beside it.
 - Depart: report a counted value figure to the owner when a client
   asks for value pricing; the owner decides.
 - Trap: quoting a rival's price as a reason to cut. A rival's

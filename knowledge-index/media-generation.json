@@ -168,7 +168,7 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"bb6d9643b5",
+   "hash":"6d48f30bd1",
    "tags":[
    "frames","sampled","report","show","clipping","check","failed",
    "viewer"
@@ -191,18 +191,18 @@
   ]},
   {"file":
    "model-parameters.md",
-   "hash":"057b546662",
+   "hash":"dc171306d2",
    "tags":[
-   "defaults","model","field","file","page","list","host's","video"
+   "defaults","model","field","file","list","page","host's","video"
   ],"sections":[
    [1,1,"Model parameters, dated"],
    [13,2,"Sizes"],
-   [26,2,"Exclusion fields"],
-   [32,2,"Rules for every request"],
-   [48,2,"Film"],
-   [70,2,"Account limits and retries"],
-   [78,2,"ElevenLabs"],
-   [110,2,"Choosing"]
+   [27,2,"Exclusion fields"],
+   [33,2,"Rules for every request"],
+   [49,2,"Film"],
+   [75,2,"Account limits and retries"],
+   [83,2,"ElevenLabs"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "muse-prompting.md",
@@ -318,7 +318,7 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"a3c55d9edb",
+   "hash":"f56d5a2215",
    "tags":[
    "attempt","sheet","step","call","fields","never","piece","plate"
   ],"sections":[
@@ -372,18 +372,18 @@
   ]},
   {"file":
    "second-attempt.md",
-   "hash":"788eca2078",
+   "hash":"95269c818e",
    "tags":[
-   "change","cause","model","wording","wrong","attempt","length","fields"
+   "change","cause","wording","model","wrong","attempt","length","fields"
   ],"sections":[
    [1,1,"The second attempt"],
    [10,2,"Procedure"],
    [28,2,"Prevention: read the first sheet before choosing"],
    [40,2,"Causes the analysis can detect, and the one change"],
-   [96,2,"Causes reported by the viewer or the reader panel"],
-   [123,2,"When the cause is the model"],
-   [132,2,"Never"],
-   [140,2,"Choosing"]
+   [97,2,"Causes reported by the viewer or the reader panel"],
+   [124,2,"When the cause is the model"],
+   [133,2,"Never"],
+   [141,2,"Choosing"]
   ]},
   {"file":
    "shot-library-places.md",
@@ -414,34 +414,34 @@
   ]},
   {"file":
    "sound-and-music.md",
-   "hash":"5ecccfbea1",
+   "hash":"8d386791f0",
    "tags":[
    "music","prompts","loop","sound","length","model","route","seconds"
   ],"sections":[
    [1,1,"Sound effects and music by request"],
-   [13,2,"What an agent can and cannot judge"],
-   [26,2,"Sound effects"],
-   [53,2,"Music: choose one route"],
-   [70,2,"Music: the prompt route"],
-   [101,2,"Loops"],
-   [123,2,"Native sound inside video"],
-   [130,2,"Worked piece: a bed under speech (fictional client Thar…"],
-   [148,2,"Failure modes"],
-   [155,2,"Choosing"]
+   [17,2,"What an agent can and cannot judge"],
+   [30,2,"Sound effects"],
+   [57,2,"Music: choose one route"],
+   [74,2,"Music: the prompt route"],
+   [105,2,"Loops"],
+   [127,2,"Native sound inside video"],
+   [134,2,"Worked piece: a bed under speech (fictional client Thar…"],
+   [152,2,"Failure modes"],
+   [159,2,"Choosing"]
   ]},
   {"file":
    "sound-finish.md",
-   "hash":"2613641535",
+   "hash":"f08015829b",
    "tags":[
-   "music","effects","piece","sound","voice","room","layer","tone"
+   "music","piece","effects","sound","voice","room","layer","tone"
   ],"sections":[
    [1,1,"Sound is half the piece"],
    [13,2,"What a finished piece carries"],
-   [39,2,"By category"],
-   [57,2,"Requests and counting"],
-   [73,2,"Judging sound from the inputs"],
-   [83,2,"Failure modes"],
-   [91,2,"Choosing"]
+   [41,2,"By category"],
+   [59,2,"Requests and counting"],
+   [75,2,"Judging sound from the inputs"],
+   [85,2,"Failure modes"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -525,7 +525,7 @@
   ]},
   {"file":
    "transformations.md",
-   "hash":"10e6137c1e",
+   "hash":"74a9703e56",
    "tags":[
    "steps","file","video","product","first","photograph","real",
    "attempts"
@@ -536,9 +536,9 @@
    [53,2,"Background removal"],
    [72,2,"Inpainting, outpainting, generative fill, object replac…"],
    [98,2,"Upscaling"],
-   [121,2,"Transcription as a paid step"],
-   [141,2,"Failure modes"],
-   [150,2,"Choosing"]
+   [125,2,"Transcription as a paid step"],
+   [145,2,"Failure modes"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "video-from-image.md",
@@ -560,7 +560,7 @@
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"8817938f0a",
+   "hash":"75607a2795",
    "tags":[
    "shots","video","action","camera","models","muse","subject","wording"
   ],"sections":[
@@ -595,22 +595,22 @@
   ]},
   {"file":
    "voice.md",
-   "hash":"97a1bbfd3a",
+   "hash":"9114826916",
    "tags":[
-   "voice","models","part","script","step","read","default","judgment"
+   "voice","part","models","script","step","read","requested","judgment"
   ],"sections":[
    [1,1,"Voice"],
    [12,2,"Piece and step"],
    [25,2,"Choosing the model"],
-   [43,2,"Choosing the voice"],
-   [57,2,"Anatomy of a speech request"],
-   [70,2,"Settings"],
-   [92,2,"Controls"],
-   [106,2,"Rewriting the script for the ear"],
-   [122,2,"One voice across a series or several clips"],
-   [161,2,"Cloning"],
-   [174,2,"Judging speech"],
-   [179,2,"Failure modes"]
+   [44,2,"Choosing the voice"],
+   [58,2,"Anatomy of a speech request"],
+   [71,2,"Settings"],
+   [93,2,"Controls"],
+   [107,2,"Rewriting the script for the ear"],
+   [123,2,"One voice across a series or several clips"],
+   [162,2,"Cloning"],
+   [175,2,"Judging speech"],
+   [180,2,"Failure modes"]
   ]},
   {"file":
    "worked-decisions.md",

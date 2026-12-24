@@ -20,7 +20,7 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
   Variable: slnt -11 to 11, wght 200–1000. Arabic with tashkeel and ٠–٩
   digits, Latin included.
   x 0.50, cap 0.69, alef 0.72, line box 1.87 em; 1,956 glyphs.
-  Fits: UI, retail, tech, general business; the safe Arabic default. Fails:
+  Fits: UI, retail, tech, general business; a safe brand choice. Fails:
   weight 200 too thin for body; line box very tall (set line-height). Pair:
   Manrope, Inter.
 
@@ -135,6 +135,9 @@ Pick the family by the brief, then confirm on a phone. [judgment]
   ../type/variable-fonts-and-loading.md)).
 - A family marked Reserved Font Name: if you will subset it, rename it
   or keep its bytes, per [licences](licences-in-practice.md).
+- Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new
+  identity ([by register](choose-by-register.md)).
 - Fits and Fails lines are judgment from rendering, not a promise:
   render the client's own price, phone and longest word before
   committing.

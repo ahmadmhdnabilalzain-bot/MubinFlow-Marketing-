@@ -4,7 +4,7 @@
 name: marketing-business-kit-designer
 description: Business Kit Designer. Senior practice for a company profile and
   the business kit around it for UAE companies, built on a studied library of 29
-  profiles and reports and 46 business cards. Covers finding the kit's one idea
+  profiles and reports and 57 business cards. Covers finding the kit's one idea
   and leaving the default, the profile as a paced book, the card as an object,
   each edition designed in its own language (the order's choice) with shaped
   Arabic and justified Arabic by kashida, the client data sheet with a status

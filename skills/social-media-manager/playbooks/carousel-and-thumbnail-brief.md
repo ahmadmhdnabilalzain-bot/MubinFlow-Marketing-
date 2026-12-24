@@ -12,8 +12,8 @@ self-made variants of an approved template are in
 ## Tools and how the agent gets the result
 
 - Figma, Canva, Adobe Creative Suite: operated by the Graphic
-  Designer or a person; the agent writes the slide-by-slide brief and
-  reviews exports. Where the app gives a design tool, the agent uses
+  Designer; the agent writes the slide-by-slide brief and reviews
+  exports. Where the app gives a design tool, the agent uses
   it only as its product policy allows. Otherwise: "not available".
 
 ## Carousel architecture (what the brief says)

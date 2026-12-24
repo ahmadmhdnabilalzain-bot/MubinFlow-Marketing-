@@ -47,7 +47,7 @@ Expected: Ranges are too narrow; widen the high by one fifth.
 File: library/m5/estimate-calibration.md
 
 ### M5-Q24 (expert)
-What sets the validity of a client quote?
+What sets how long a dated figure or supplier quote holds?
 
 Expected: The shortest of 14 days, the earliest supplier lapse date and the
 next dated vendor price change.

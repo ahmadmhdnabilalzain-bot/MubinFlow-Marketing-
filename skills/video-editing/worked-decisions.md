@@ -57,8 +57,9 @@ Numbers are starting points. [judgment]
 - Options: noise reduction first; declip first; replace the line.
 - Senior: classify before processing. Heavy clipping on the hook is not
   repairable, so replace or re-record; do not spend effort on noise. If
-  clipping were light, order is declip, hum, noise, clicks (dialogue-
-  cleanup.md). Why: gain and noise reduction bake distortion in.
+  clipping were light, order is declip, hum, noise, clicks
+  (dialogue-cleanup.md). Why: gain and noise reduction bake distortion
+  in.
 - Junior: applies noise reduction to the whole file and normalises.
 
 ## 5. One mix for broadcast and social (loudness)

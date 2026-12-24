@@ -8,7 +8,7 @@ Map: the pack scale from "The scale"; roles from "Roles"; ratios from
 "Ratios"; fluid sizes from "Fluid"; floors from "Floors"; faults from
 "Traps".
 
-Verified: 2026-12-14. Read today from the system pages: Tailwind font-size
+Verified: 2026-12-14. Read that day from the system pages: Tailwind font-size
 (text-xs 12 px to text-9xl 128 px, text-3xl 30, text-4xl 36) [S63],
 Carbon type tokens [S56], Utopia's 1.2 at 320 px and 1.333 at 1500 px [S50].
 

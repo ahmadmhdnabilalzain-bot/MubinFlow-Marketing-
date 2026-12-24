@@ -18,8 +18,8 @@ not use for a deliverable made only of the agency's own services.
    film with a 6-month track.
 2. **Licensee rule.** Name the client as licensee; a licence in
    the agency's name ends with the contract [S6001].
-3. **Sub-licence rule.** The agency passes a licence on; it does
-   not resell it at a mark-up beyond the stated handling fee.
+3. **Sub-licence rule.** The agency passes a licence on at cost,
+   with nothing added (4hp).
 4. **End-date rule.** One diary line for each licence expiry;
    the piece comes down or renews on that day.
 5. **Roll-up rule.** Cost the chain as the sum of its lines at

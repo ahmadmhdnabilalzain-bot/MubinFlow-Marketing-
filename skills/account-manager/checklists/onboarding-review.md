@@ -2,6 +2,7 @@
 
 For `client-brief`, `access-checklist` and `onboarding-pack`. Use in
 [Deliverable sign-off](../playbooks/deliverable-signoff.md) before the kickoff
+note
 and before any contract or scope pack is prepared for release.
 
 ## Client brief
@@ -43,7 +44,7 @@ honest "Not known:" is never a ground to block.
 
 - [ ] The welcome message states what happens in the first 30 days and what the
   client must supply.
-- [ ] The kickoff agenda has decisions to take, not only introductions.
+- [ ] The kickoff note (written; no meeting) lists the decisions to take.
 - [ ] Approval SLAs, channels, service hours and the escalation route are
   written and sent for agreement.
 - [ ] The project set-up shows owners, dates and client dependencies.

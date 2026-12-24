@@ -1,0 +1,120 @@
+skills/quality-reviewer/frameworks/critique-rubric.md	191	7effd95c0f68	-	0	give a finished piece a level against studied references
+skills/quality-reviewer/frameworks/evidence-and-sampling.md	113	b1cd6beeb13e	-	0	read a small share and compare two reviewers
+skills/quality-reviewer/frameworks/expected-spend.md	121	55a984a519e1	-	0	price a plan's ceiling and expected cost before money
+skills/quality-reviewer/frameworks/fault-catalogue.md	144	3ad72582f02d	-	0	name a generated asset's fault and its refusal code
+skills/quality-reviewer/frameworks/field-data-after-launch.md	103	ef72cee80651	6d78687cfd7f	1	never call a live page fast from one lab run
+skills/quality-reviewer/frameworks/independence.md	124	ce206de5c6da	-	0	review without mending and check own independence first
+skills/quality-reviewer/frameworks/inspection-switching.md	127	edd60e4a539e	-	0	move between normal, tightened and reduced sampling
+skills/quality-reviewer/frameworks/inspection-tables.md	152	1489111cbb46	-	0	look up the sample size and accept number
+skills/quality-reviewer/frameworks/judge-calibration.md	166	8ba166d3afb7	-	0	calibrate a model judge before its score counts
+skills/quality-reviewer/frameworks/marks-through-the-chain.md	139	d0fa51815266	c645698603ed	1	say which provenance marks survive each tool hop
+skills/quality-reviewer/frameworks/named-moves.md	163	ac4177a4364e	-	0	give one aimed change a maker can act on
+skills/quality-reviewer/frameworks/reading-the-viewer.md	118	6fefc2673fd4	-	0	cite the viewer's answers and know their limits
+skills/quality-reviewer/frameworks/reference-sets.md	133	da53973dc3c3	571cd704976f	1	build and refresh comparison sets without storing copies
+skills/quality-reviewer/frameworks/sampling-power.md	160	ddf2553e8990	-	0	state what a sample size can and cannot show
+skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-	0	decide accept, range or refuse by fault tier
+skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
+skills/quality-reviewer/frameworks/the-critique.md	169	c5d80269671a	-	0	give the eye verdict before running any measure
+skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
+skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	3841e11f3c4e	1	gate and score a website on ten lines
+skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
+skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
+skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
+skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
+skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
+skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	76875a7fc59e	1	run a film's measured checks from brief to hand-in
+skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	8325ddc50b8b	1	measure a film file's faults with exact commands
+skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf8	68cdaedb39a9	4	name a tool, its licence and whether it ran
+skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
+skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric
+skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	426b2e1551cb	2	run a page's measured rows from brief to hand-in
+skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	b427774e19e6	1	score speed, matrix, diff, access, links and data
+skills/quality-reviewer/library/review-method/acceptance-sampling.md	141	2f6983327431	54399ba97a83	1	choose a sample plan from two risk points
+skills/quality-reviewer/library/review-method/approach-fit.md	108	42bb8de127e5	2c7b1337d7f6	1	test a plan's approach and its rejected alternatives
+skills/quality-reviewer/library/review-method/arabic-proof-rows.md	145	63e302b0bfd7	09240c74e84f	2	proofread Arabic in four passes before release
+skills/quality-reviewer/library/review-method/back-translation-panel.md	118	54ccc431e55f	144d76927dfd	1	test meaning by back-translation and tone by panel
+skills/quality-reviewer/library/review-method/brief-traceability.md	102	30d879c069bd	-	0	match every brief line to the work and back
+skills/quality-reviewer/library/review-method/c2pa-validation.md	238	70a9daf7286e	-	0	record a manifest's state and codes correctly
+skills/quality-reviewer/library/review-method/claim-substantiation.md	153	a645604e6451	4a93f4fd7920	1	grade claim evidence and run, qualify or refuse
+skills/quality-reviewer/library/review-method/claims-and-provenance-run.md	91	f677049c9c50	-	0	clear a paid piece's claims, files and platforms
+skills/quality-reviewer/library/review-method/defect-root-cause.md	149	e0cefff618c8	6b847a8fc6bd	1	write defect records and group them by cause
+skills/quality-reviewer/library/review-method/gulf-register-rubric.md	120	873a4a8a17ba	96a8a44f950f	1	score UAE Arabic register on eight criteria
+skills/quality-reviewer/library/review-method/index.md	72	068dc749b8c2	-	0	find the review method that fits the question
+skills/quality-reviewer/library/review-method/platform-policy-rows.md	160	433a4ef5638a	ef79779304e2	1	pre-flight an advert against platform policy areas
+skills/quality-reviewer/library/review-method/provenance-check.md	158	6a570085a4d1	50642934c1c8	2	say what a file's marks can support
+skills/quality-reviewer/library/review-method/regression-review.md	121	7377de423b57	-	0	re-review a changed piece by impact, not memory
+skills/quality-reviewer/library/review-method/review-method-run.md	115	069c15acaecf	33f13daa2ffe	2	review a bilingual piece from brief to hand-in
+skills/quality-reviewer/library/review-method/test-case-design.md	136	35a62156b8f0	-	0	choose the inputs that test a deliverable
+skills/quality-reviewer/owner-terms.md	56	9f5c08e1e2af	-	0	answer a client push without conceding money or rounds
+skills/quality-reviewer/playbooks/accept-a-picture.md	88	accfbbccc27e	-	0	accept or refuse one generated picture against its plan
+skills/quality-reviewer/playbooks/accept-a-shot.md	90	feefffd7cd63	-	0	accept or refuse a generated shot and give its range
+skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0	386999413c70	1	accept sound assets and hold sacred audio
+skills/quality-reviewer/playbooks/audit-finished-film.md	163	ab9d114446cb	c04dd450e743	2	audit a film export line by line per destination
+skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md	117	ad86c91deedc	-	0	fail a social piece that only equals the best
+skills/quality-reviewer/playbooks/check-contact-points.md	121	d93cb103d6bf	33834a9d31c6	2	hold any number, link or code not tested
+skills/quality-reviewer/playbooks/critique-rendered-work.md	132	5b6429a7a663	c01e7c35e446	1	judge a finished piece before any checklist runs
+skills/quality-reviewer/playbooks/first-attempt-share.md	108	a4c39b9199cb	-	0	report the first-attempt share with its interval
+skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	3f2ebf5d3c6a	1	hold only when a needed answer is missing
+skills/quality-reviewer/playbooks/hook-and-journey.md	130	b62e88aeed6a	-	0	judge whether a film moves the viewer to act
+skills/quality-reviewer/playbooks/label-the-piece.md	164	65ae7603b24e	5c104236b07e	1	record AI use and label each platform correctly
+skills/quality-reviewer/playbooks/review-a-page-film.md	130	655d8eef3af0	478875eab735	2	read page films without scoring what films cannot show
+skills/quality-reviewer/playbooks/review-a-website.md	97	0c5ab3c55a70	049ef572e26b	1	gate a website on the standard and return one fix
+skills/quality-reviewer/playbooks/review-cinema-frames.md	114	dd1226d0204b	-	0	review a cinema film shot by shot
+skills/quality-reviewer/playbooks/review-design-deliverable.md	153	7866e5f8ea5b	-	0	review design exports, print pixels and colour readings
+skills/quality-reviewer/playbooks/review-generation-plan.md	136	971dea9e395d	ad26d0396f00	1	check a generation plan before money is spent
+skills/quality-reviewer/playbooks/review-under-deadline.md	108	1d311a7d05cb	0f7563280313	1	order a big review by cost of a miss
+skills/quality-reviewer/playbooks/run-a-blind-comparison.md	85	05eb58b7701a	-	0	run a coded lineup with calibrated model judges
+skills/quality-reviewer/playbooks/sample-in-bulk.md	117	1118fa8a3b0e	-	0	review bulk assets by critical list and sample
+skills/quality-reviewer/playbooks/search-for-look-alikes.md	98	b9d46717e343	689c25f98363	2	search for near copies and record the grade
+skills/quality-reviewer/playbooks/write-a-refusal.md	101	38eb1ff13156	-	0	write a five-part refusal with one change
+skills/quality-reviewer/sources.md	1909	112f87f90023	-	0	trace each cited figure to a dated page
+skills/quality-reviewer/templates/disclosure-record.md	80	acdede082388	-	0	write the disclosure record field by field
+skills/quality-reviewer/templates/review-attempt.md	66	b55432b0ffb7	-	0	record one attempt's inputs, rows and verdict
+skills/quality-reviewer/templates/review-design-deliverable.md	73	964858d81c91	-	0	write a design review by export
+skills/quality-reviewer/templates/review-finished-film.md	80	0b2ae18f0727	-	0	write a film audit by destination and timecode
+skills/quality-reviewer/templates/review-generation-plan.md	61	3b1a654b15f2	-	0	write the plan review with shares and fixes
+skills/quality-reviewer/tools.md	147	bdb570fb9c7c	a28b612662f8	2	know which tools and measures the reviewer may use
+skills/quality-reviewer/uae.md	169	aa8579ac0fb4	c6e4a2422a93	1	run the four cultural questions on each asset
+skills/scrapecreators/SKILL.md	122	43a99882e34d	063275595c5e	4	held pack: rules before any paid public-data call
+skills/scrapecreators/ad-libraries.md	98	b51bb058cf3c	09c37674db4e	3	read a rival's running ads and their limits
+skills/scrapecreators/adapter.md	137	5db8016c093f	-	0	the product's public-figures port, bounds and gaps
+skills/scrapecreators/bulk-and-pagination.md	115	36996bcdcc68	-	0	cursors, stop rules and batch design per platform
+skills/scrapecreators/credits-and-costs.md	124	904f560a16ea	fecaebc95282	2	price a job in credits and hold a ceiling
+skills/scrapecreators/errors-and-recovery.md	83	9260846ceae6	-	0	what each status code means and when to retry
+skills/scrapecreators/facebook.md	112	4b22f190030c	-	0	page, post, reel and group endpoints and counting rules
+skills/scrapecreators/how-the-api-works.md	131	92bb1d94c3fb	243aa3f8457c	1	base address, key header, envelope and cache
+skills/scrapecreators/instagram.md	142	0ba4824aedef	-	0	profile, post, comment endpoints and error classes
+skills/scrapecreators/integrations.md	89	7c19f79b9bec	ea6f35c1ec08	3	MCP server, CLI, agent skill and machine payments
+skills/scrapecreators/linkedin.md	81	f80bd8ce99ba	-	0	company pages, posts and jobs seen logged out
+skills/scrapecreators/other-platforms.md	87	13867bd2c185	-	0	Reddit, Pinterest, Google search and creator tools
+skills/scrapecreators/reading-the-data.md	109	373ea5267c0a	-	0	label figures and avoid metric and sampling traps
+skills/scrapecreators/recipes-community.md	118	0dc358b04408	c8204bbf5061	1	comment reads, question themes and honest sentiment
+skills/scrapecreators/recipes-competitors.md	119	51c3e7111175	04f7edad1b81	1	rival snapshot, cadence, outlier and ad recipes
+skills/scrapecreators/recipes-trends.md	113	6bc0ceb9c18b	-	0	judge rising hashtags, sounds and formats
+skills/scrapecreators/routes.md	57	96a4651919f3	dfb1c578cc48	1	which endpoint answers which data need
+skills/scrapecreators/sources.md	395	f8c01e41285e	5703b350488f	1	dated vendor pages behind every cited figure
+skills/scrapecreators/terms-and-privacy.md	116	c928a0630472	938600751e14	1	vendor terms, personal data limits and retention
+skills/scrapecreators/tiktok.md	132	e12dd7937ef5	80dfc54f727b	1	video, comment, search and sound endpoints with prices
+skills/scrapecreators/uae-use.md	106	00544601a9ee	-	0	Arabic handles, regions, calendar and sector cautions
+skills/scrapecreators/x-twitter.md	92	eb0d65c8fb5a	-	0	X, Threads and Bluesky reads and their windows
+skills/scrapecreators/youtube.md	90	4ff2c94b4d02	-	0	channel, video, comment and search endpoints
+skills/seo-specialist/SKILL.md	249	019d1cce4884	e3c05d0169d2	1	how the SEO agent judges, its tools, limits and router
+skills/seo-specialist/checklists/change-set-review.md	49	eae083c554cc	-	0	verify a change set on staging, launch and week one
+skills/seo-specialist/checklists/pre-handoff.md	48	3e6cc25db64f	-	0	evidence and honesty gate before any hand-off
+skills/seo-specialist/checklists/seo-geo-rubric.md	118	6486e2da1972	-	0	the owner's never items a judge must score
+skills/seo-specialist/examples/daleel-seo-audit.md	116	7731578da487	-	0	worked audit of a multi-city service site
+skills/seo-specialist/examples/rimal-change-set.md	109	5353760c744d	-	0	worked store change set with test and rollback
+skills/seo-specialist/examples/sahaab-keyword-map.md	102	7980117d6013	-	0	worked bilingual clinic keyword map
+skills/seo-specialist/examples/tharwa-assessment-search.md	120	9f9593c9c405	-	0	worked outside look before any site access
+skills/seo-specialist/examples/tharwa-ranking-report.md	99	83a56aa6eb26	41d6320be25a	1	worked monthly ranking report with scorecard
+skills/seo-specialist/frameworks/ai-overviews-ai-mode.md	164	752b4779df21	6430b3d8d0dd	1	inclusion in Google's generated answers and reporting
+skills/seo-specialist/frameworks/answer-engine-optimisation.md	183	2c10cd952c2b	e72bb0c198ce	2	answer blocks for snippets and related questions
+skills/seo-specialist/frameworks/arabic-english-search-craft.md	219	212cf625f3a6	bcf88c1280ff	1	research two languages and hold regulated claims
+skills/seo-specialist/frameworks/architecture-linking.md	118	ff03caac12a7	-	0	judge structure, depth and internal links
+skills/seo-specialist/frameworks/b2b-software-site-seo.md	122	b847847be482	-	0	page set and measures for a software firm
+skills/seo-specialist/frameworks/clusters-eeat.md	140	09697247bb35	-	0	hub and spoke depth with trust signals
+skills/seo-specialist/frameworks/core-web-vitals.md	133	72ab605748cf	44ab1b28b270	1	thresholds, field data and diagnosis order
+skills/seo-specialist/frameworks/crawl-render-index.md	158	fc47eed72e27	-	0	robots, status codes, rendering and index reports
+skills/seo-specialist/frameworks/duplicates-facets.md	152	e4a5d75801ba	-	0	choose canonical, redirect or block for copies
+skills/seo-specialist/frameworks/executive-seo-communication.md	177	ba7d3b9777f8	4ca1c2a72442	1	headline, asks and bad-news messages for owners
+skills/seo-specialist/frameworks/forecasting-testing.md	127	581176cbf2f7	653499c8c255	1	ranged forecasts and honest search tests

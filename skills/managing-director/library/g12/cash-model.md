@@ -69,9 +69,9 @@ breach. It was run on the worked case in
 ## What to do on a breach
 
 In order: pull receipts forward (invoice now, chase the largest
-overdue, offer a small early-pay term only if the margin allows); delay
+overdue, never a discount); delay
 discretionary spend; move a supplier date by agreement; draw on
-credit (see [banking](banking-and-credit.md)); last, defer a hire.
+credit (see [banking](banking-and-credit.md)); last, defer a planned cost.
 Never delay wages: staged action by the labour ministry starts soon
 after the due date [S6702].
 

@@ -3,7 +3,7 @@
 Unit BM2, read 2026-12-10. Data: ScrapeCreators, public. Viewing:
 Gemini Hydrogen at low media resolution. All 30 pieces viewed one
 by one. Every piece has its record
-in `apple-pieces-1.md` to `apple-pieces-6.md`.
+in `apple-pieces-1.md` to `apple-pieces-7.md`.
 
 ## Account facts
 
@@ -77,15 +77,17 @@ so every generated item is Close at best until the lead tests it.
 - English one-line captions, credit lines - copywriter: Can today
 - End card with name and handle - graphic-designer, motion-design: Can today
 - Cut, grade and score supplied footage - film-editor, colourist: Can today
-- Stop-motion, macro and nature shots - generation-specialist, Seedance 2.5:
-  Close
-- Telephoto or POV shot of a real place - generation-specialist, Seedance 2.5:
-  Close
-- Credited music, beat-matched cuts - sound-designer, ElevenLabs music: Close
+- Stop-motion, macro and nature shots - generation-specialist, Muse Video 2
+  or Happy Wan: Close
+- Telephoto or POV shot of a real place - generation-specialist, Muse Video 2
+  or Happy Wan: Close
+- Credited music, beat-matched cuts - sound-designer; ElevenLabs music only
+  once an organisation plan that covers client use is in place: Close
 - Real-phone footage look (the point of the account) - generation-specialist:
   Gap
 - Festival film with choreography, saris, crowd - generation-specialist: Gap
-- Creator-credit and rights programme - social-media-manager, compliance: Close
+- Creator-credit and rights programme - social-media-manager, compliance:
+  Close; no creator order is taken until talent is registered
 
 What closes the gaps:
 - Phone footage look: the account sells a camera; generated video

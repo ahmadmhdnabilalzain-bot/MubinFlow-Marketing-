@@ -1,0 +1,45 @@
+{
+ "topic": "more-line-37",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "price-on-a-service-plan",
+   "question": [
+    "May a service plan for a logo, website or profile show a price?"
+   ],
+   "status": "settled",
+   "answer": [
+    "No figure while the price is held: \"price not set yet\", and",
+    "no payment (org/settled/README.md, Prices)."
+   ],
+   "condition": [
+    "The template and the Tamar example require one price figure.",
+    "4vf holds every price but the two social packages."
+   ],
+   "authority": "LEDGER 4ro, 4vf; RULINGS, May an agent state a price?",
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/project-manager/templates",
+     "file": "service-plan.md",
+     "line": 37,
+     "says": [
+      "Amount in AED with two decimals, sheet date, paid in full"
+     ]
+    },
+    {
+     "dir": "skills/project-manager/examples",
+     "file": "tamar-service-plan.md",
+     "line": 41,
+     "says": [
+      "AED 2,400.00, sheet date 2027-02-01, paid in full before"
+     ]
+    }
+   ]
+  }
+ ]
+}

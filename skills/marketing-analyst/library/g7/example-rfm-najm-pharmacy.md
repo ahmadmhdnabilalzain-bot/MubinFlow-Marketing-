@@ -22,8 +22,8 @@ away?
    points. Rule list "no purchase in 100 days" had top-decile lift 2.4.
 5. Holdout: 10 percent of At risk kept out of the reminder.
 6. Result after 4 weeks: reminder group returned 19.5 percent, holdout
-   14.0 percent; extra 5.5 points on 1,340 members = about 74 extra
-   returners.
+   14.0 percent; extra 5.5 points on the 1,206 reminded members (9
+   percent of 14,900, less the holdout) = about 66 extra returners.
 7. Why not clusters: only five usable features and RFM already
    separated behaviour; why not uplift: a holdout existed only after
    this send.

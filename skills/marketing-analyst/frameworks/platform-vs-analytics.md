@@ -64,8 +64,8 @@ the rest, or after a tag or server-side change.
    the instruction, who gave it and the date. Worked:
    [Libas Boutique](../examples/dup-correction-libas.md).
 Worked: Meta 330 purchases, shop total 214 orders in the hour: 330 /
-214 = 1.54 orders per order at most one platform can claim, so at
-least 116 are duplicates. Compare the order rate before the release.
+214 = 1.54; one platform can claim each order only once, so at least
+116 are duplicates. Compare the order rate before the release.
 
 ## Tolerances
 One table of reconciliation tolerances lives in the shared

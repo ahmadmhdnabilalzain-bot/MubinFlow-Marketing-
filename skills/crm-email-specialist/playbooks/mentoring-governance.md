@@ -4,7 +4,7 @@
 
 Verified: 2026-12-10
 
-Trigger: a new junior joins the owned-channel team; a client's staff
+Trigger: a junior joins a client's owned-channel team; a client's staff
 will run sends or flows; a near-miss or incident shows a gap in habit;
 a client asks "who is allowed to do what".
 
@@ -112,7 +112,7 @@ cent monthly discount is a pricing decision, not a send (capacity is
 Mailchimp flow, the pause button and the unsubscribe record, with a
 sandbox list of 20 staff addresses; an exercise with five seeded
 faults in a reminder sheet; a one-page Arabic and English rule sheet.
-Governance: Mariam drafts, Khalid releases; the account manager
+Governance: Mariam drafts, Khalid releases; Khalid
 reviews the first four sends; access review every quarter; change log
 in a shared sheet. The client's own person delivers the sessions; the
 agent supplies the material and marks the exercise.

@@ -44,9 +44,9 @@ is an attested-usage review plus the client's own results, kept in one log.
    two dated public sources for every dialect word, idiom and call to
    action. If the client puts the page before its own audience, log
    that as research; it does not replace the checks.
-5. Ask about cost, trust and tone in the audience's words; note
-   dialect cues heard in the client's own UAE audience without ranking
-   dialects.
+5. Check that the page speaks of cost, trust and tone in the words of
+   the client's own call notes and chats; note dialect cues in them
+   without ranking dialects. No one is asked.
 6. Record: each finding with severity, owner, fix and status. Send
    defects to the web-developer, language to the arabic-editor.
 7. After the fix, run the attested-usage check again on the changed

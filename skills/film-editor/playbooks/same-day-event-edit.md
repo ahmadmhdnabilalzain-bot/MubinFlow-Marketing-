@@ -102,7 +102,7 @@ step 5 fails, say so and hold: a wrong post cannot be recalled.
 Rimal Roastery opens a two-day tasting pop-up. Layla's staff member films;
 you brief her the day before. On day one, 38 clips land in four batches. At
 T+10 you reject six (out of focus, house music). By T+40 you have a 20 s
-cut (480 frames at 24 fps) in a 4-6-2 shape (hook, pours, faces and end).
+story cut (480 frames at 24 fps) in a 4-6-2 shape (hook, pours, faces and end).
 the Arabic line passes the Arabic gate; the music row is
 the licensed bed; the
 post goes at T+95. The second day's film is cut from the same template in

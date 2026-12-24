@@ -1103,7 +1103,7 @@ requester insists; the manager passes it to `managing-director`.
   pill buttons; L7 Voids and covered content; L8 Breaks at some width.
 - Never, surface and colour: S1 Default library look; S2 Cliché AI palette; S3
   Flat surfaces; S4 Edgeless glass, ornament habit; S5 Unreadable text; S6
-  Emoji, stock icons; S7 Pure black or white.
+  Emoji, stock icons; S7 Pure white.
 - Never, imagery: I1 Hand-drawn placeholder art; I2 Generic stock visuals; I3 No
   side-by-side review; I4 Placeholder, broken frames; I5 3D with no job or
   light; I6 Another maker's work; I7 Media off the grade.

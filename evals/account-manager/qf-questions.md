@@ -19,6 +19,7 @@ out per client. File:
 `playbooks/recommend-after-assessment.md`.
 
 ### Q3
-Is there a `proposal` or `win-plan` on the social-media path? No: the
-recommendation is the quote; the win plan stays for other services. File:
+Is there a `proposal` or `win-plan` on the social-media path? No: we send
+no quote; the client reads the recommendation and pays on the order page. The
+win plan stays for other services. File:
 `playbooks/recommend-after-assessment.md`.

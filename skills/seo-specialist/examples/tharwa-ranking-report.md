@@ -38,7 +38,7 @@
   November, inside the core update rollout (10 to 24 November). Google
   advises waiting a week after the rollout ends before analysing; cause
   not established until the week of 2026-12-01.
-- Impressions up 31 per cent while click rate fell from 2.4 to 2.0 per
+- Impressions up 31 per cent while click rate fell from 2.0 to 1.9 per
   cent: more impressions on informational queries with answer boxes.
 
 ## Work shipped

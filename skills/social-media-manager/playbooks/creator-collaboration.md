@@ -1,6 +1,6 @@
 # Playbook: creator and influencer collaboration
 
-> Held (4so): UGC, photo and video are held. A creator brief is not
+> Held (4so): UGC and photo and video shoots are held. A creator brief is not
 > sent and no creator is contacted. Read this as reference only.
 
 ## Trigger

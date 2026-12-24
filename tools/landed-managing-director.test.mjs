@@ -22,6 +22,11 @@ function has(file, phrase) {
     `${file} is missing the step/phrase "${phrase}"`);
 }
 
+function lacks(file, phrase) {
+  assert.ok(!read(file).includes(phrase.toLowerCase()),
+    `${file} still says "${phrase}"`);
+}
+
 function routerLine(words) {
   const text = read("SKILL.md");
   for (const w of words) {
@@ -41,8 +46,9 @@ function nearBefore(words, playbookPath) {
 
 test("F1 sensitive season and wrong offer", () => {
   const f = "playbooks/escalation-handling.md";
-  // 4qp: no calls; the first contact is written
   has(f, "first contact is a written message");
+  has(f, "no call.");
+  lacks(f, "first contact is a call");
   has(f, "posting window");
   has(f, "standing content rule");
   has(f, "never write or say that the offer was unauthorised");
@@ -111,12 +117,13 @@ test("F8 rebates and a week of concessions", () => {
 });
 
 test("F9 catalogue packages and campaign pricing", () => {
-  for (const f of ["playbooks/pricing-and-packaging.md",
-    "frameworks/ai-agency-pricing.md",
+  const f = "playbooks/pricing-and-packaging.md";
+  has(f, "five services, each on its own order");
+  has(f, "no all-in-one package, bundle or bundle discount");
+  for (const p of [f, "frameworks/ai-agency-pricing.md",
     "examples/positioning-and-catalogue-case.md"]) {
-    // 4ro, 4vf: only the two content packages carry a price
-    has(f, "5,000");
-    has(f, "8,000");
+    lacks(p, "all in one plus full rework");
+    lacks(p, "3,000");
   }
 });
 

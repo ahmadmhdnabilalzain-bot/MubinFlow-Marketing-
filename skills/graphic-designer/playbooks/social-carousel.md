@@ -8,10 +8,10 @@ limits not readable today, [unverified]; slide counts are
 
 The Creative Director or Social Media Manager asks for a feed post,
 story, reel cover or carousel in a `content-calendar` slot. For a new
-social-media client the carousels are planned before the quote, and
-their final image prompts written then
-([before the quote](image-prompts-before-the-quote.md)); the build
-itself runs after the client accepts.
+social-media client the carousels are planned after payment and intake,
+and their final image prompts written then
+([image prompts](image-prompts-before-the-quote.md)); the build itself
+runs once the plan is approved. We send no quote.
 
 ## Inputs
 
@@ -60,9 +60,9 @@ filter](../frameworks/make-then-filter.md).
    slides reverse. Number the slides, place cues (arrow, dots, "2/7")
    so they read correctly in Arabic, and design the set to work
    either way (slide 1 stands alone, each slide ends on a clear next
-   cue). Verify on a device: open a test post in the Arabic account
-   and check which edge slide 1 starts on, which way the swipe
-   moves, and where the dots sit. Done when the note states the
+   cue). Ask the client to open a test post in the Arabic account and
+   report which edge slide 1 starts on, which way the swipe moves and
+   where the dots sit. Done when the note states the
    direction seen, or "direction not checked".
 10. Make the Arabic beside the English, composed and not mirrored
    (bilingual playbook). Done when both exist and were looked at
@@ -135,7 +135,7 @@ changelog.
   of the brand's own colours and one prop.
 - Text on the last slide under the platform's interface overlay.
 - Arabic carousel built left to right, or reversed on an assumption:
-  see step 9; check the device, never assume the order.
+  see step 9; have the client check, never assume the order.
 
 ## Effort
 
@@ -148,7 +148,7 @@ One post with routes and three first frames: 2 to 3 hours. A
   swipes the idea does not need.
 - A sequence, a range of products or steps (3 to 10): a carousel with
   one grid and one variable per slide. Near alternative: a short video
-  when the steps are motion; it costs a shoot.
+  when the steps are motion; it costs a video order.
 - A time-boxed offer or event: story frames with a countdown cue. Not
   a feed post that lives for weeks beyond the offer.
 - A bilingual audience: two sibling sets, one per language, or one

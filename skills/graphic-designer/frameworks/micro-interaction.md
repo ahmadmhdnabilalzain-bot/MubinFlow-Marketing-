@@ -69,7 +69,7 @@ reading and fails the pause rule (`wcag-22-design.md`).
 - Video (MP4, muted loop): for backgrounds and product shots; give a
   poster image and a still for reduced motion.
 - After Effects: the source for Lottie and banners; the agent writes the
-  specification, a person or the host's motion tool makes it
+  specification, the client's own maker or the host's motion tool makes it
   (the motion-design pack holds the craft).
 
 ## Method: the motion specification
@@ -95,8 +95,8 @@ it without a call.
 
 - After Effects with a Lottie exporter, Rive, Figma prototyping and
   Canva animation: the app gives the agent none of them directly. The
-  agent writes the specification; the client's or the agency's person
-  builds it; or the host's motion tool produces a piece from a written
+  agent writes the specification; the client's own maker builds it; or
+  the host's motion tool produces a piece from a written
   motion specification (`film-producer` pack, `write-the-production-plan.md`).
 - A LottieFiles skill is in the agent's list (the external
   lottiefiles skill); use it to write or inspect Lottie JSON.

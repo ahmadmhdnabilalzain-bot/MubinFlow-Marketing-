@@ -19,7 +19,7 @@ Time. Thresholds below are starting points [judgment].
 
 ## Starting windows
 
-- emergency: 15 minutes, any hour (phone route to the client contact).
+- emergency: 15 minutes, any hour (urgent hand-over: app alert and email).
 - every comment and DM on a channel we answer (ads management
   service): first reply 15 minutes, any hour, from the client's reply
   sheet. The longer times below are for the fix, not the reply.
@@ -99,7 +99,7 @@ log. The formula is standard queueing theory, not a platform figure.
 
 Daleel Home Care: a comment at 22:40, "AC stopped, my mother is
 alone, 38 degrees". Emergency class, 15 minutes, any hour: Mariam gets
-the alert and a call at 22:44; the public line asks for a private
+the app alert and the email at 22:44; the public line asks for a private
 message. Logged: first response 4 minutes, window 15.
 
 ## Choosing

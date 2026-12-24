@@ -1,4 +1,4 @@
-# Playbook: the kick-off note and the client's optional call
+# Playbook: the kick-off note
 
 Verified: 2026-12-24. Trigger: paid, terms accepted and the three
 onboarding documents signed off, before the first deliverable. There is no
@@ -30,13 +30,13 @@ and sends it to the client's inbox and sign-up email.
    checked by automated readers (the `reader-panel` package and the pack's
    contradiction check).
 
-## The preparation pack (one page plus the script)
+## The preparation pack (one page)
 
 1. **Purpose in one sentence**: "Agree who approves what, confirm what
    is delivered and when, and set what happens in the first 14 days."
 2. **Who reads it**: the stakeholder map
    ([map](../frameworks/stakeholder-map.md)), with languages and who
-   decides after the meeting.
+   decides.
 3. **Facts to confirm** (not to discover): the goal number, baseline
    and date; the scope grid
    ([scope and rounds](../frameworks/scope-and-rounds.md)); approver,

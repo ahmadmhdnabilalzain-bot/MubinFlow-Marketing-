@@ -49,7 +49,7 @@ Moderation actions carry the rule number in the reason.
 | log id | to | route | time | outcome |
 |---|---|---|---|---|
 
-Rows only for items sent to a person: their role, the route (phone,
+Rows only for items sent to a person: their role, the route (alert,
 message, inbox), the time of the hand-up in Gulf Standard Time, and the
 outcome in one line with its time. Level 3 and 4 rows also say who said
 "mine" and when.

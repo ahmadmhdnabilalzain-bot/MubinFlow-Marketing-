@@ -72,7 +72,7 @@ ripple at most 0.33 / 41.67 = 0.8%: acceptable [judgment]. Slow motion is
 the harsh case: 400 fps at 360 degrees needs E = 1/400 s = 5 periods
 of 2,000 Hz: whole. At 180 degrees E = 2.5 periods, d = 0.5, ripple
 up to 0.5 / 2.5 = 20%: bands. Light the wall with P high or keep to 360 degrees.
-Check: P = 16,000 Hz, n = 20 gives F = 400 fps.
+Check: P = 16,000 Hz, n = 40 gives F = 400 fps.
 
 ## Worked case 4: mixed sources (mains lamp and PWM wall)
 
@@ -94,7 +94,7 @@ Mains lamp P1 = 100 Hz, wall P2 = 3,840 Hz (a sheet value, example).
 - Worked: P = 100 Hz, 24 fps, 172.8 degrees: E = 1/50 s = 2 periods.
   At 180 degrees E = 1/48 s = 2.08 periods: beats.
 - Worked: P = 400 Hz (a common pixel-tape rate, WS2812B about 400 Hz
-  [S34203]), E = 1/50 s = 8 periods: safe. E = 1/2000 s is a quarter
+  [S34203]), E = 1/50 s = 8 periods: safe. E = 1/2000 s is a fifth
   of one period: bands badly.
 - At 360 degrees whole-period exposure gives F = P / n; at 180 degrees
   it gives F = P / (2n) [S34202]. ETC's own list for 16,000 Hz at 180

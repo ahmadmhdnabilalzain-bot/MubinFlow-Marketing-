@@ -30,17 +30,16 @@ A run sends 50,000 input tokens, 40,000 of them a stable pack, and
 returns 5,000. Uncached: 50,000 x 8 / 1e6 = USD 0.40, plus 5,000 x
 40 / 1e6 = 0.20: USD 0.60. With the pack cached and hit: 10,000 x 8
 / 1e6 = 0.080, 40,000 x 0.20 / 1e6 = 0.008, output 0.20: USD 0.288,
-52% lower. The first run writes the cache: 40,000 x 10 / 1e6 = 0.40
-extra at the 5-minute rate, so the write is repaid by the first hit
+52% lower. The first run writes the cache: 40,000 x 10 / 1e6 = 0.40,
+USD 0.08 more than uncached, so the write is repaid by the first hit
 (saving per hit 0.312 against an extra 0.08 on the write).
 
 ## What the pack's sheets take
 
-The card does not take cache or batch credit unless the run is
-shaped for them. Take cache when the same pack is sent within 5
-minutes (or within the hour at the 2x write) at least twice. Take
-batch for work the client does not wait for. State the choice on
-the sheet; never both without the run log showing the pattern.
+The sheet takes no cache or batch credit
+([token counts](../../frameworks/token-budgets.md)): hits are measured
+in the run log, not planned, and a saving is margin, never a lower
+cost on a sheet.
 
 ## Gemini and other vendors [S10403]
 

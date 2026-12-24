@@ -55,11 +55,11 @@ quote, and we will send it before work starts.
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
 ولا تُحتسب أي ضريبة قيمة مضافة. أتعاب المعلّق الصوتي تُدفع
-بشكل منفصل بحسب عرضه.
+بشكل منفصل بحسب عرضه مضافاً إليه ٢٠٪.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
 films of 20 seconds each, in Arabic and English. No VAT is charged. The
-voice artist's fee is paid separately at the artist's quote.
+voice artist's fee is paid separately: the quote plus 20 per cent.
 Method: fill each slot from the proposal digit for digit; delete a
 slot with nothing in it.
 

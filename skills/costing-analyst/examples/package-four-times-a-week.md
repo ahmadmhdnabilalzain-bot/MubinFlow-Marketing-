@@ -9,9 +9,9 @@ Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
 - 17 posts in the period: 5 pictures, 4 carousels (5 slides),
   8 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Pictures 4K, Nano Banana 3. Films: 4 start stills each, voice in both
-  languages, one music track. No Blender, no licence; two revision
-  rounds included (4qr). 90% of generations pass first time.
+- Stills priced at fal's 4K rate, Nano Banana 3. Films: 4 start stills each,
+  voice in both languages, one music track. No Blender, no licence; one free
+  round a piece (5ba). 90% of generations pass first time.
 
 ## Lines (USD, one period)
 - Claude pictures x5: 22.22 (counted runs)
@@ -42,6 +42,8 @@ actual cost is known. The sheet shows the cost only.
 - Ad spend: client's own. Permits, licences, printing: none.
 
 ## Unverified and assumptions
+- The music line is costed; no generated track goes to a client until
+  the agency holds the plan that covers it.
 - No `[unverified]` rate on this sheet.
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line

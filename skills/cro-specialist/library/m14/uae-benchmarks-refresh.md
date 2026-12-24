@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14. Read when a client asks "is this good for our
 sector" or a target needs a base. No UAE sector benchmark set was
-found in the sources read today, so this file gives the method to
+found in the sources read that day, so this file gives the method to
 build one from the agency's own accounts and the client's history,
 and the refresh rule; it carries no sector figures. Reading outside
 benchmarks is in [benchmarks and lead quality][bq].

@@ -20,14 +20,14 @@ different thing.
 
 ## What was read
 
-Client: the last 30 posts, 22 videos read, 2 not watched (a sign-in
+Client: the last 30 posts, 22 videos read, 2 not read (a sign-in
 wall on one story highlight; counted, not judged). Rivals: the
 studied post ids held in the stored entry; videos read through the
 host's reader.
 
 ## Faults found on the client (each with its still)
 
-- 19 of 58 posts open on the shop name; hook fault.
+- 9 of 30 posts open on the shop name; hook fault.
 - 14 covers have captions too small for the grid.
 - 9 reels cut every 6 seconds or more; 4 have a loud track over
   speech.
@@ -38,10 +38,10 @@ host's reader.
 
 - No carousel of safety questions parents ask, though the site's
   safety page lists six.
-- No post in Arabic first; 2 of 58 captions are Arabic.
-- Cadence 1.1 posts a week; longest silence 27 days.
+- No post in Arabic first; 2 of 30 captions are Arabic.
+- Cadence 1.1 posts a week (30 posts); longest silence 27 days.
 - Rival 4: 7 of the last 30 posts share one layout (repetition).
-- Rival 5: no still picture in 60 posts; reels only.
+- Rival 5: no still picture in its last 30 posts; reels only.
 
 ## The bar for a reel (extract)
 
@@ -65,6 +65,6 @@ safety-question gap; four reels are in Arabic first.
 
 ## Gate
 
-Five stored rivals, `asOf` fresh; 2 videos marked "not watched"; stills
+Five stored rivals, `asOf` fresh; 2 videos marked "not read"; stills
 named by account, date and kind; a bar for each of the four types
 planned.

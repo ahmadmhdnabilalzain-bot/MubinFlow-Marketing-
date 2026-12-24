@@ -40,7 +40,7 @@ Pages: [S12][S3][S6][S1][S10].
   `synthid.md`. Speech and music carry an audio mark too.
 - Re-encoding, cropping and heavy grading may weaken a watermark; the
   pages read give no figure. Keep the original file with its
-  interaction id as provenance [judgment].
+  request id as provenance [judgment].
 
 ## Prohibited uses
 
@@ -61,7 +61,8 @@ Pages: [S12][S3][S6][S1][S10].
 
 ## People, minors and likeness
 
-- Some recognisable people cannot be uploaded or edited [S1].
+- Google's video maker, which we do not use, refuses to upload or edit
+  some recognisable people [S1].
 - Anywhere: a real person's face or voice in a generated film needs
   their written consent and the client's release before generation; the
   agent prepares the request and waits [judgment].

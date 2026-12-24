@@ -9,9 +9,10 @@ Run with the full Blender binary:
   blender -b --python vehicle-path-rig.py -- --out car.blend
 or with the bpy module:
   python -I vehicle-path-rig.py --out car.blend --frames 120
-Arguments: --out FILE (required), --frames N (120), --fps N (24),
---speed-kmh N (90), --radius M (0.34), --camera chase|side (chase),
---shutter F (0.5), --engine CYCLES|EEVEE (CYCLES).
+Arguments: --out FILE (required), --frames N (120),
+--fps N (30; 24 for cinematic), --speed-kmh N (90), --radius M (0.34),
+--camera chase|side (chase), --shutter F (0.5), --engine CYCLES|EEVEE
+(CYCLES).
 See library/vehicles-action/vehicle-motion-paths.md.
 """
 import argparse
@@ -29,7 +30,7 @@ def parse_args(argv):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--out", required=True)
     p.add_argument("--frames", type=int, default=120)
-    p.add_argument("--fps", type=int, default=24)
+    p.add_argument("--fps", type=int, default=30)
     p.add_argument("--speed-kmh", type=float, default=90.0)
     p.add_argument("--radius", type=float, default=0.34)
     p.add_argument("--camera", choices=("chase", "side"), default="chase")

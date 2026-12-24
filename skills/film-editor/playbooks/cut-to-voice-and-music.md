@@ -99,5 +99,6 @@ the sound pass takes.
   change (see [voice hand-over](../frameworks/voice-handover-elevenlabs.md)
   for per-line files).
 - **Lip sync** is judged by `viewer-av` and never claimed by the editor.
-- **Cut away from the mouth** fits a generated voice over a face; a
-  recorded take and a voice change fit a face that must speak.
+- **Cut away from the mouth** fits an off-screen voice over a face; a face
+  that must speak gets a shot made by Muse Video 2 or Happy Wan with the
+  recorded voice. No lip-sync tool moves a mouth on a finished clip.

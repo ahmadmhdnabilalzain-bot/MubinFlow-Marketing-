@@ -29,7 +29,9 @@ The line is set above the 60 to 75 percent a vendor states as typical
 - Pass: accuracy 0.75 or better, macro-F1 0.70 or better, negative-
   class recall 0.70 or better, and no stratum of 30 or more posts
   below 0.60 accuracy.
-- Conditional: accuracy 0.65 to 0.74, or one stratum below 0.60.
+- Conditional: not a fail, but a pass condition is missed (accuracy
+  0.65 to 0.74, macro-F1 or negative recall under 0.70, or a stratum
+  below 0.60).
   Sentiment may be used only for finding negative posts for the
   reader panel (`packages/reader-panel`) to read. No sentiment share
   goes into a client report without "read by automated readers"
@@ -51,9 +53,9 @@ Reference rows against tool columns, order positive, negative, neutral:
 - neutral: 10, 9, 66 (85 posts)
 
 Accuracy 146 / 200 = 0.73. Precision and recall: positive 0.73 and
-0.73; negative 0.74 and 0.66; neutral 0.73 and 0.78. Macro-F1 0.73.
+0.73; negative 0.73 and 0.65; neutral 0.73 and 0.78. Macro-F1 0.73.
 Verdict: conditional. Accuracy sits under 0.75 and negative recall
-0.66 is under 0.70, so use the tool to find negatives, read them by
+0.65 is under 0.70, so use the tool to find negatives, read them by
 hand and publish no sentiment split. Next step: read the 19 missed
 negatives; if most are dialect or sarcasm, test an alternative.
 
