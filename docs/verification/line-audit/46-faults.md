@@ -186,3 +186,24 @@ Line numbers are those of the text as read.
   when the browser shapes it, then offered an MSDF atlas and
   troika-three-text for it. Now neither is used for Arabic. Why:
   scene-craft-techniques.md holds troika for Latin only.
+
+## Page reading reading-1
+
+- skills/web-developer/library/j10/csp-and-hardening.md
+  lines 142: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/j10/web-quality-to-handoff.md
+  lines 31: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/rich/playbook-3d-configurator.md
+  lines 82, 84, 94, 96, 118: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/library/rich/playbook-3d-menu.md
+  lines 74: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/w1/3d-menu-site.md
+  lines 10, 107: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/w2/gsap-plugins.md
+  lines 152, 176, 209: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/library/w2/playbook-case-study.md
+  lines 126: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/w2/rive-lottie.md
+  lines 8, 10: mended to the owner's rules; see page-reading/reading-1.md.

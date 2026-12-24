@@ -123,8 +123,9 @@ plain links, and say why.
 
 An architecture studio with twelve projects, bilingual, on Astro.
 Choice: Astro `<ClientRouter />` (the studio keeps an audio toggle and
-a small hero canvas across pages). The index is a grid of twelve
-cards; the clicked card's image takes the name `hero` and becomes the
+a small hero canvas across pages). The index lists twelve, one lead case larger
+than the rest (4jg); the clicked card's image takes the name `hero` and becomes
+the
 case page's hero; the page fades 300 ms; the case slides forward in
 the reading direction (left in English, right in Arabic mirrored);
 the audio toggle uses `transition:persist`; the cursor is a dot on

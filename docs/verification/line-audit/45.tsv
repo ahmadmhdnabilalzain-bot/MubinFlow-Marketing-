@@ -1,7 +1,7 @@
 skills/web-developer/frameworks/consent-and-trust-design.md	155	e9242cd1c690	580a73efe4a2	1	Designs consent banners and data forms, rejecting as easy as accepting
 skills/web-developer/frameworks/cro-page-design.md	251	0fa83c58a3b7	-	0	design a page that turns visitors into enquiries
 skills/web-developer/frameworks/delivery-pipeline-policy.md	89	6420aa3a7d33	-	2	Keeps secrets, preview keys, budgets and release owners per environment
-skills/web-developer/frameworks/design-system-and-tokens.md	171	e4a7cafd43f6	-	0	Sets layered tokens, component states and governance for multi-template sites
+skills/web-developer/frameworks/design-system-and-tokens.md	171	5ea7ee02e68b	-	0	Sets layered tokens, component states and governance for multi-template sites
 skills/web-developer/frameworks/form-spam-controls.md	87	ab4cfd0de95b	-	0	Layers honeypot, time check, rate limit and challenge against form junk
 skills/web-developer/frameworks/frontend-feasibility.md	157	376db5b3c5aa	-	0	Rates each design element's build cost before anyone promises it
 skills/web-developer/frameworks/gsap-to-open-map.md	110	b51c32ec0e83	-	1	Maps GSAP effects to open tools and splits Arabic by word
@@ -10,31 +10,31 @@ skills/web-developer/frameworks/headless-and-spa.md	194	44469909fff9	-	0	Checks 
 skills/web-developer/frameworks/html-css-foundations.md	191	85668fcef920	-	0	Writes semantic markup and logical responsive CSS that survives Arabic
 skills/web-developer/frameworks/locale-routing-and-i18n.md	119	6bc4b0400339	-	0	Routes languages by URL and handles Arabic plurals and switching
 skills/web-developer/frameworks/media-and-fonts.md	202	cbdafcd047ca	5386973e19ea	1	Places images, video and subset fonts within the loading budget
-skills/web-developer/frameworks/motion-design.md	250	f1c2f9f0d6d1	20278aedc776	2	Gives every animation a job, a cheap property and reduced-motion state
-skills/web-developer/frameworks/navigation-speed-and-field-data.md	115	cfe1e2d3ec3c	-	0	Keeps back-forward cache and prerender honest and reads field vitals
+skills/web-developer/frameworks/motion-design.md	251	170a0fa639f0	dfb42faa1c8a	1	Gives every animation a job, a cheap property and reduced-motion state
+skills/web-developer/frameworks/navigation-speed-and-field-data.md	116	c19a1776763f	-	0	Keeps back-forward cache and prerender honest and reads field vitals
 skills/web-developer/frameworks/never-ship-may-bend.md	230	dd6b266e48c9	-	0	split never-ship faults from reasoned bends and record risks
-skills/web-developer/frameworks/open-motion-stack.md	107	084040505531	e2edd376fbbf	1	Picks the lightest open motion tool and pins licensed versions
+skills/web-developer/frameworks/open-motion-stack.md	108	d1a84843cd80	bf3ef7d6cb65	2	Picks the lightest open motion tool and pins licensed versions
 skills/web-developer/frameworks/page-patterns-from-teardown.md	128	93c8c9af491c	-	0	build premium layout patterns with open tools and tests
-skills/web-developer/frameworks/performance-budget.md	201	3e7711101d89	-	0	Sets weight and vitals budgets per page type and splits LCP
-skills/web-developer/frameworks/platform-limits.md	203	ca705c6ac096	-	0	Sizes bulk jobs and plans against Shopify, Woo, Webflow, Framer caps
+skills/web-developer/frameworks/performance-budget.md	202	1dd8d2281f31	-	0	Sets weight and vitals budgets per page type and splits LCP
+skills/web-developer/frameworks/platform-limits.md	203	1be195c819cd	-	0	Sizes bulk jobs and plans against Shopify, Woo, Webflow, Framer caps
 skills/web-developer/frameworks/premium-brand-sites.md	110	22174ce6aa13	-	0	Gives premium brands depth by default and treats speed as gate
 skills/web-developer/frameworks/prerender-and-passkeys.md	84	3f3aac2d17ad	-	0	Adds speculation rules and passkeys only as safe enhancements
-skills/web-developer/frameworks/responsive-layout.md	191	bb8ba3c25cd0	-	0	lay out pages across every width and direction
+skills/web-developer/frameworks/responsive-layout.md	191	a1cdb3c6f6bb	338fe4c77c59	1	lay out pages across every width and direction
 skills/web-developer/frameworks/scene-craft-techniques.md	143	66771e5f5d23	f629bbac4b60	1	Builds award-style 3D pages with live text, tiers and poster fallback
 skills/web-developer/frameworks/scene-fallbacks-and-rtl.md	159	731b69f62af8	-	0	Designs fallback ladder, in-app tier, reduced motion and Arabic motion
-skills/web-developer/frameworks/scroll-and-frame-budgets.md	177	1e46acc0ae80	-	0	Requires a trace before fixing jank and budgets heavy visuals
+skills/web-developer/frameworks/scroll-and-frame-budgets.md	178	553e027e629f	-	0	Requires a trace before fixing jank and budgets heavy visuals
 skills/web-developer/frameworks/security-basics.md	170	4f8d3e3a9c1d	-	1	Sets headers, CSP, cookies, front-end safety and an OWASP floor
-skills/web-developer/frameworks/server-side-and-dedup.md	148	72ca080f6f4e	-	0	Sends server events and deduplicates them against browser pixels
+skills/web-developer/frameworks/server-side-and-dedup.md	149	ec6473084540	-	0	Sends server events and deduplicates them against browser pixels
 skills/web-developer/frameworks/staging-and-rollback.md	98	fadf5128726f	9b88c924f367	5	Stages, releases, smoke tests and rolls back every live change
-skills/web-developer/frameworks/structured-data-redirects.md	199	9810d918ef64	-	0	Writes schema, redirect maps, URL changes and hreflang repairs
+skills/web-developer/frameworks/structured-data-redirects.md	199	221b63eaac83	-	0	Writes schema, redirect maps, URL changes and hreflang repairs
 skills/web-developer/frameworks/studied-sites.md	220	69b30b7033f0	07c496a75f50	1	choose which site studies to open for a decision
 skills/web-developer/frameworks/style-materials.md	221	abdaffde465d	3f227e5cfc3a	1	Defines a site's look by five materials before layout
-skills/web-developer/frameworks/token-governance.md	90	0a1ed2edc3ea	-	0	Reviews, versions and drift-checks design tokens across editors
+skills/web-developer/frameworks/token-governance.md	91	37ad6833e4c7	27ac6c5bca97	2	Reviews, versions and drift-checks design tokens across editors
 skills/web-developer/frameworks/ux-writing-and-content.md	148	941cc5d1629f	-	0	Structures page hierarchy and microcopy for copy and Arabic owners
 skills/web-developer/frameworks/video-led-pages.md	127	218c57870109	-	0	Builds loops, scrubbed clips and sequences with still fallbacks
 skills/web-developer/library/bar/index.md	13	89c7f712f6b7	-	0	Index to the showcase study and the two site atlases
-skills/web-developer/library/bar/atlas-findings.md	180	4346fe7d3ebf	b58161d7c378	2	Ranks showcase sites by tier and names exemplars per bar item
-skills/web-developer/library/bar/showcase-study.md	153	a28c2634a713	-	0	Records what fifteen showcase sites do that basic ones skip
+skills/web-developer/library/bar/atlas-findings.md	181	f9d7af7ee7b1	-	0	Ranks showcase sites by tier and names exemplars per bar item
+skills/web-developer/library/bar/showcase-study.md	155	8a6de91625eb	-	0	Records what fifteen showcase sites do that basic ones skip
 skills/web-developer/library/bar/atlas-lapa-3.md	65	6a346a6eb66a	-	0	Studies four last Lapa sites and lists the unreachable ones
 skills/web-developer/library/bar/atlas-eleken.md	267	36653e3a8019	-	0	Records craft, phone behaviour and faults of Eleken sites one
 skills/web-developer/library/bar/atlas-eleken-2.md	253	c363ca2b723b	-	0	Records craft, phone behaviour and faults of Eleken sites two
@@ -43,7 +43,7 @@ skills/web-developer/library/bar/atlas-lapa-2.md	263	b89ef68cac8d	-	0	Records cr
 skills/web-developer/library/craft/index.md	152	6090392e8b2d	-	6	Routes a layout, type, motion or 3D problem to its recipe
 skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	ceff9a70b734	2	Decides when splat walk-throughs fit and sets their weight budget
 skills/web-developer/library/craft/3d-gltf-animation.md	43	34ea01e062f1	-	0	Plays model clips with one mixer, reduced motion and cleanup
-skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	-	0	Loads and normalises openly licensed models with licence records
+skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	203b1aac5722	1	Loads and normalises openly licensed models with licence records
 skills/web-developer/library/craft/3d-materials.md	80	679b85ec3f89	-	0	Uses one material set so glass, metal and paper match
 skills/web-developer/library/craft/3d-object-craft.md	50	0665d913fa4d	-	0	Lights and grounds supplied models, never building objects in code
 skills/web-developer/library/craft/3d-performance-tier.md	61	3fc7bda590cc	326534506f8c	1	Tiers devices, caps pixels and loads three after LCP
@@ -52,22 +52,22 @@ skills/web-developer/library/craft/3d-poster-fallback.md	62	55331250dc83	-	0	Ser
 skills/web-developer/library/craft/3d-postprocessing.md	71	e14eb1bd174e	1eeb2c95ba88	1	Adds budgeted bloom, depth of field, grain and vignette
 skills/web-developer/library/craft/3d-product-screens.md	71	fd9151fd183b	-	0	Keeps real screenshots readable on 3D devices at both widths
 skills/web-developer/library/craft/3d-scroll-scene.md	81	d05a2aee4810	-	0	drive a sticky 3D scene from native scroll position
-skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	a93a792ef880	2	Recreates fanned cards, spring books, wire sphere and clay grids
+skills/web-developer/library/craft/3d-showcase-patterns.md	99	ca0188411750	-	0	Recreates fanned cards, spring books, wire sphere and clay grids
 skills/web-developer/library/craft/3d-studio-look.md	87	5e7835ef543b	-	0	Lights scenes with one HDRI, key, rim and soft floor
-skills/web-developer/library/craft/art-ordering.md	203	3f2b6b9e9c63	0efa5a8beccc	3	Orders every picture, loop, model and sound before building
+skills/web-developer/library/craft/art-ordering.md	204	15def7b4fa08	-	0	Orders every picture, loop, model and sound before building
 skills/web-developer/library/craft/review-loop.md	146	e15932cbdc34	-	0	run filmed review rounds by the quality reviewer
 skills/web-developer/library/craft/study-set.md	87	df571523368b	f956cdabe270	1	Sets weekend or agency-scale grade from studied award sites
-skills/web-developer/library/craft/study-set-art.md	184	34af159c5e49	9a60d6a73c5a	2	Studies seven art-led sites and what matching them needs
+skills/web-developer/library/craft/study-set-art.md	184	b6e828cbd2d5	00337a666869	1	Studies seven art-led sites and what matching them needs
 skills/web-developer/library/craft/study-set-type.md	134	a489cd2cec7d	9fd99e52cc25	1	Studies five type and idea sites with nearest recipes
-skills/web-developer/library/craft/study-set-3d.md	207	bbcc6c5b088d	-	0	Studies eight shader, authored 3D and custom engine sites
-skills/web-developer/library/craft/gpu-studio.md	161	32ba062165c4	11660b58ee66	1	Orders generated photography and Blender shots through host tools
+skills/web-developer/library/craft/study-set-3d.md	211	a7476beb4793	29203922ccfd	1	Studies eight shader, authored 3D and custom engine sites
+skills/web-developer/library/craft/gpu-studio.md	159	d72b2ebdf538	-	0	Orders generated photography and Blender shots through host tools
 skills/web-developer/library/craft/licence-traps.md	52	2b7437001776	-	0	Checks tool and code licences before paid client work
 skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	7cec0358e6b8	1	Positions menus and tooltips with CSS anchors, sheet fallback
 skills/web-developer/library/craft/css-sizing-text.md	97	7dcaa9e11b71	-	0	Animates auto height, grows textareas and balances headline wrapping
 skills/web-developer/library/craft/svg-for-sites.md	187	0d28c74922d8	34de199dd16d	1	Draws, animates, optimises and sanitises SVG safely on sites
-skills/web-developer/library/craft/spatial-starter.md	106	98341b6f61c2	-	0	start a live 3D page from the spatial starter
+skills/web-developer/library/craft/spatial-starter.md	109	7d0e4e1f392e	-	0	start a live 3D page from the spatial starter
 skills/web-developer/library/craft/layout-beats.md	88	1f2068942e64	fa50a18f9b98	1	Sequences nine section beats so no neighbours match
-skills/web-developer/library/craft/layout-bidi.md	71	c1e85e3343ba	-	0	isolate Latin runs inside Arabic pages and mirror layout
+skills/web-developer/library/craft/layout-bidi.md	71	2a5a5a8c9843	-	0	isolate Latin runs inside Arabic pages and mirror layout
 skills/web-developer/library/craft/layout-motion.md	80	6c8a41562a82	-	0	Builds entrance, pin and scrub with CSS and fallbacks
 skills/web-developer/library/craft/layout-phone.md	64	59d6ac7d9314	-	0	recompose each beat for a 375 pixel phone
 skills/web-developer/library/craft/layout-screens.md	102	5353b4b810d6	-	0	Keeps product screenshots readable through crops and scrubs
@@ -87,7 +87,7 @@ skills/web-developer/library/craft/cap-gpgpu-field.md	143	daa05ce582cd	-	0	make 
 skills/web-developer/library/craft/cap-gpgpu.md	177	05d2d8a9a281	-	0	morph particle clouds between shapes on the GPU
 skills/web-developer/library/craft/cap-imagery.md	176	4964e5286d97	-	0	art-direct generated photographs and grade them in page
 skills/web-developer/library/craft/cap-kinetic.md	217	be0dfb8c7978	-	0	move large type and morph between pages safely
-skills/web-developer/library/craft/cap-layoutsys.md	168	a00a852344b2	-	0	build a glass-letter hero that flies through on scroll
+skills/web-developer/library/craft/cap-layoutsys.md	165	81c0818653a3	-	0	build a glass-letter hero that flies through on scroll
 skills/web-developer/library/craft/cap-micro.md	253	efdaea8dc42c	-	0	give every control timed feedback with reduced motion kept
 skills/web-developer/library/craft/cap-perf.md	208	c5b2fa67d375	-	0	load a heavy 3D hero poster first and budget pixels
 skills/web-developer/library/craft/cap-physics.md	280	6ec8839ae4fc	4157450e3825	1	add physics piles and weighted motion that sleep at rest
@@ -97,22 +97,22 @@ skills/web-developer/library/craft/cap-shaders.md	236	76a29e255271	-	0	write cus
 skills/web-developer/library/craft/cap-transitions-routers.md	182	6a21e92b019a	0555ae7c9c4c	1	Codes page transitions for four kinds of router
 skills/web-developer/library/craft/cap-transitions.md	160	3007fadf237e	-	0	keep one 3D world running across page changes
 skills/web-developer/library/f4/index.md	70	4f694f62a9c4	117f63b10158	1	Routes engineering work to the right layer's guide
-skills/web-developer/library/f4/ai-features.md	137	330957da6907	-	0	Decides whether a client site gets AI and how safely
+skills/web-developer/library/f4/ai-features.md	138	4f303a87014c	-	0	Decides whether a client site gets AI and how safely
 skills/web-developer/library/f4/api-and-webhooks.md	161	a0b25c972ca4	-	1	Times out, signs and de-duplicates calls and inbound hooks
-skills/web-developer/library/f4/astro-and-svelte.md	115	65645b455bff	-	0	Ships islands only where a content site needs script
-skills/web-developer/library/f4/auth.md	173	a173d568eb73	6be3d1ae3910	1	Chooses sign-in and stores passwords and sessions safely
-skills/web-developer/library/f4/build-tools.md	127	67da8181db68	-	0	Keeps secrets out of bundles and installs from the lock
+skills/web-developer/library/f4/astro-and-svelte.md	115	f7244f9ea1c6	-	0	Ships islands only where a content site needs script
+skills/web-developer/library/f4/auth.md	175	fab0df1b2a6f	-	0	Chooses sign-in and stores passwords and sessions safely
+skills/web-developer/library/f4/build-tools.md	127	f2207258d02c	-	0	Keeps secrets out of bundles and installs from the lock
 skills/web-developer/library/f4/email-templates.md	128	9887a96b9664	ced484c8f4ff	2	Builds service mail that renders and authenticates its sending domain
-skills/web-developer/library/f4/engineering-build-to-handoff.md	169	1528c5b0a3a5	-	0	take a custom code brief to a tested hand-in
+skills/web-developer/library/f4/engineering-build-to-handoff.md	168	2d5aaa46c166	5c1ad4c7f3e1	2	take a custom code brief to a tested hand-in
 skills/web-developer/library/f4/file-upload.md	101	a9898eecd781	-	0	Checks, stores and scans files that visitors send
 skills/web-developer/library/f4/headless-cms-modelling.md	127	7c00857a8f4c	cbc90d222cde	1	Models content types, two languages, previews and access rules
 skills/web-developer/library/f4/modern-css.md	166	ecf637412c4c	-	0	Picks cascade, container and anchor features with their fallbacks
-skills/web-developer/library/f4/pwa-and-offline.md	132	606ab82a1106	-	0	Decides on a service worker and caches each route type
+skills/web-developer/library/f4/pwa-and-offline.md	132	c9f16d7dad47	69cd8637e3fd	2	Decides on a service worker and caches each route type
 skills/web-developer/library/f4/react-and-nextjs.md	170	d42bc215acaa	620b81922ee6	1	Places server and client code, caching and public functions
 skills/web-developer/library/f4/rimal-order-webhook-email.md	94	a1bcc39dbdd7	874ba7ebfa46	1	Shows a worked fix for lost and doubled order emails
 skills/web-developer/library/f4/safina-booking-app-engineering.md	102	79013815e640	-	0	Shows a worked booking build with sign-in and offline check-in
 skills/web-developer/library/f4/serverless-and-databases.md	158	fc82f80b1fed	-	0	Sizes functions, picks a store and writes row-level policies
-skills/web-developer/library/f4/shopify-liquid-hydrogen.md	132	ae6ee2870263	-	0	change Shopify themes in code and choose Hydrogen carefully
-skills/web-developer/library/f4/testing-and-ci.md	156	a05a5874ed51	-	0	test money paths and write a safe pipeline
+skills/web-developer/library/f4/shopify-liquid-hydrogen.md	132	49cc2a539c04	5b693d6f8af9	1	change Shopify themes in code and choose Hydrogen carefully
+skills/web-developer/library/f4/testing-and-ci.md	157	8bb16039a682	-	0	test money paths and write a safe pipeline
 skills/web-developer/library/f4/typescript-for-sites.md	105	43196c8d3357	-	0	Sets strict types and parses every external payload
 skills/web-developer/library/f4/wordpress-theme-code.md	116	1a3edf4d071e	827a5c799e69	1	Builds block themes that escape output and check nonces

@@ -78,7 +78,7 @@ How each item is checked:
 - Rule: no sideways scroll, clipped or overlapping text, off-screen
   action, or blank first paint at any width of the list.
 - Why: most UAE visitors are on phones; a blank first paint loses them.
-- Instead: look at 320 to 1920 px, both languages; text is in the HTML.
+- Instead: look at 320 to 1920 px, each chosen language; text is in the HTML.
 - Checked: mechanical: overflow, timing; by eye: pictures at every width of the
   list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways).
 
@@ -135,7 +135,7 @@ How each item is checked:
 ### S6. Emoji or stock icons as decoration
 - Rule: no emoji icons, no uncustomised icon packs as the visual.
 - Why: the generic mark; it cannot carry a brand.
-- Instead: a drawn mark, real photography, or no icon.
+- Instead: a picture-model mark, real photography, or no icon.
 - Checked: by eye: the same icon set seen on a rival template fails.
 
 ## Imagery

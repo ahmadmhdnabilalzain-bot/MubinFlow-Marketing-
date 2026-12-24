@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15669634
+   "bytes": 15670062
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11236412
+   "bytes": 11236726
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430414
+   "bytes": 430432
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -45369,9 +45369,9 @@
      "clinic-landing-page-build.md": [
       "Built landing page with tracking (`landing-page...",
       "thread of the staging page (copy only; gallery...",
-      "c28f3d7d0a9c8a83",
+      "5c394c25ee14163d",
       "studies",
-      6389
+      6407
      ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",
@@ -45404,18 +45404,18 @@
      "zahra-website-build.md": [
       "Built website, one record for each build round...",
       "agree, 2026-12-13; `seo-specialist`: agree, 202...",
-      "ec0a962b800c0693",
+      "78b4115fc117ca46",
       "studies",
-      3417
+      3435
      ]
     },
     "frameworks": {
      "3d-asset-rules.md": [
       "3D asset rules for a live page",
       "Use when a model, a texture or an environment w...",
-      "88c7460561888c92",
+      "0bf08b9ff7e5335d",
       "craft",
-      7868
+      7884
      ],
      "ab-test-hooks.md": [
       "A/B test hooks",
@@ -45455,37 +45455,37 @@
      "award-teardown-a.md": [
       "Award-level sites, part A: nine studio case stu...",
       "Use to learn what lifts a site to the level of...",
-      "45798f807dccf86b",
+      "520148eb82a89773",
       "craft",
-      7621
+      7619
      ],
      "award-teardown-b.md": [
       "Award-level sites, part B: nine more studio cas...",
       "Use after [part A](award-teardown-a.md). Same r...",
-      "bdf7e4a3150862b2",
+      "cb0452a0677fa840",
       "craft",
-      5654
+      5680
      ],
      "award-teardown-c.md": [
       "Award-level sites, part C: eight sites loaded i...",
       "Use after [part A](award-teardown-a.md) and [pa...",
-      "c5e750fa2549839c",
+      "4ad1cd409b29e888",
       "craft",
-      5694
+      5681
      ],
      "award-techniques.md": [
       "Award-level techniques, with open tools and a t...",
       "Use to plan or build a site that must reach the...",
-      "5cba10f6ea157a0c",
+      "ccea78915c52cf83",
       "craft",
-      14800
+      14818
      ],
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
       "Use when turning brand guidelines into a site,...",
-      "a7da2099536f690a",
+      "11eaab931f1021a0",
       "craft",
-      8312
+      8325
      ],
      "brand-design-references.md": [
       "Brand design references",
@@ -45609,9 +45609,9 @@
      "motion-design.md": [
       "Motion and micro-interaction design",
       "Use when a design asks for animation, page tran...",
-      "170a0fa639f03036",
+      "dfb42faa1c8a6469",
       "craft",
-      12942
+      12941
      ],
      "navigation-speed-and-field-data.md": [
       "Navigation speed and field data for a 3D hero site",
@@ -45630,9 +45630,9 @@
      "open-motion-stack.md": [
       "The open motion stack: which tool, when",
       "Use when a site needs scroll stories, page tran...",
-      "d1a84843cd8044c5",
+      "bf3ef7d6cb653b99",
       "craft",
-      5530
+      5553
      ],
      "page-patterns-from-teardown.md": [
       "Page patterns from the teardowns: layout and ty...",
@@ -45672,9 +45672,9 @@
      "responsive-layout.md": [
       "Responsive and adaptive layout",
       "Use when designing or reviewing layouts across...",
-      "a1cdb3c6f6bba6e6",
+      "338fe4c77c599108",
       "craft",
-      9855
+      9851
      ],
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
@@ -45742,9 +45742,9 @@
      "token-governance.md": [
       "Token governance: owner, review, drift, regress...",
       "Use when more than one person edits a design fi...",
-      "37ad6833e4c79156",
+      "27ac6c5bca974cf5",
       "craft",
-      4359
+      4412
      ],
      "ux-writing-and-content.md": [
       "UX writing, content hierarchy and page messaging",
@@ -45838,9 +45838,9 @@
       "3d-gltf-assets.md": [
        "Open glTF assets: load, normalise, record the l...",
        "Verified: 2026-12-14",
-       "c4a25dac07ea6b86",
+       "203b1aac57229a69",
        "studies",
-       1931
+       2002
       ],
       "3d-materials.md": [
        "Materials: glass, satin metal, paper, lacquer,...",
@@ -46181,16 +46181,16 @@
       "study-set-3d.md": [
        "Study set: shader, 3D, sound and engine sites",
        "Our version of anything studied here uses a rea...",
-       "a7476beb4793d99a",
+       "29203922ccfd9ed0",
        "studies",
-       11413
+       11451
       ],
       "study-set-art.md": [
        "Study set: art-led sites",
        "Verified: 2026-12-15",
-       "b6e828cbd2d55f1f",
+       "00337a6668695f1c",
        "studies",
-       9919
+       9912
       ],
       "study-set-type.md": [
        "Study set: type and idea sites",
@@ -46260,9 +46260,9 @@
       "engineering-build-to-handoff.md": [
        "Playbook: engineering build, brief to hand-in",
        "Verified: 2026-12-13",
-       "2d5aaa46c16679b1",
+       "5c1ad4c7f3e1aa70",
        "studies",
-       8452
+       8516
       ],
       "file-upload.md": [
        "File upload: formats, limits, checks, storage",
@@ -46295,9 +46295,9 @@
       "pwa-and-offline.md": [
        "PWAs, service workers and offline",
        "Verified: 2026-12-13 (MDN, Workbox, Cloudflare...",
-       "c9f16d7dad4769b7",
+       "69cd8637e3fdb690",
        "studies",
-       6365
+       6377
       ],
       "react-and-nextjs.md": [
        "React and Next.js for client builds",
@@ -46330,9 +46330,9 @@
       "shopify-liquid-hydrogen.md": [
        "Shopify themes in code: Liquid, sections, Hydrogen",
        "Verified: 2026-12-13 (Shopify developer documen...",
-       "49cc2a539c0416ae",
+       "5b693d6f8af933e7",
        "studies",
-       6869
+       6875
       ],
       "testing-and-ci.md": [
        "Testing and CI for sites",
@@ -46719,9 +46719,9 @@
       "csp-and-hardening.md": [
        "CSP and security hardening",
        "Verified: 2026-12-14 (MDN, web.dev, OWASP pages...",
-       "8e3650784e4ec5bf",
+       "e98c1acc647e4ab3",
        "studies",
-       7414
+       7441
       ],
       "edge-caching.md": [
        "Edge caching and cache headers",
@@ -46768,9 +46768,9 @@
       "web-quality-to-handoff.md": [
        "Web quality depth, brief to hand-in",
        "Verified: 2026-12-14",
-       "b218876cff868955",
+       "043d5cfcee6097c0",
        "studies",
-       2470
+       2524
       ]
      },
      "legal": {
@@ -46914,16 +46914,16 @@
       "playbook-3d-configurator.md": [
        "Playbook: a 3D configurator site, brief to launch",
        "Use for a bike or car workshop, a custom-furnit...",
-       "ed6f3da96ab8ada9",
+       "38c27b38644a713b",
        "studies",
-       7851
+       7909
       ],
       "playbook-3d-menu.md": [
        "Playbook: a 3D restaurant menu that rotates and...",
        "Use for a restaurant, cafe or bakery whose menu...",
-       "e9ef138d3815747d",
+       "6df3c5123bad83d5",
        "studies",
-       6951
+       6947
       ],
       "playbook-scroll-story.md": [
        "Playbook: a scroll-driven story site that stays...",
@@ -47072,9 +47072,9 @@
       "3d-menu-site.md": [
        "Playbook: a 3D restaurant menu that rotates and...",
        "that shows its dishes as objects the visitor ca...",
-       "5ccc7c870ef9ffa3",
+       "ed4efb64333911b8",
        "studies",
-       7305
+       7311
       ],
       "3d-post-and-budgets.md": [
        "Post-processing, instancing, level of detail an...",
@@ -47158,9 +47158,9 @@
       "gsap-plugins.md": [
        "GSAP plugins, with open twins",
        "Use when a reference site draws a line, moves a...",
-       "fc8262d423fe311c",
+       "8a7517a20a78fca4",
        "studies",
-       8632
+       8606
       ],
       "index.md": [
        "Motion, scroll and transitions: file list",
@@ -47186,9 +47186,9 @@
       "playbook-case-study.md": [
        "Playbook: a portfolio or case-study site with p...",
        "Use when a studio, a restaurant group or a work...",
-       "01c516643a369fd1",
+       "8a2a1a62329c44d6",
        "studies",
-       5841
+       5870
       ],
       "playbook-story-scroll.md": [
        "Playbook: a story-scroll landing page",
@@ -47207,9 +47207,9 @@
       "rive-lottie.md": [
        "Rive and Lottie: which, how heavy, and how to m...",
        "Use when a site wants an animated icon, an illu...",
-       "a0cae0ad1189cd62",
+       "033d1525fc993100",
        "studies",
-       8046
+       7987
       ],
       "scroll-recipes.md": [
        "Scroll recipes: sideways story, snap and batch...",
@@ -47286,16 +47286,16 @@
       "playbook-3d-launch-or-story-site.md": [
        "Playbook: a 3D launch or story site (one object...",
        "Decision rule: write the idea in one sentence t...",
-       "0e339958793b3c56",
+       "237e95f35cbd48a0",
        "studies",
-       5121
+       5181
       ],
       "playbook-restaurant-3d-menu-site.md": [
        "Playbook: a restaurant site with a menu that tu...",
        "Decision rule: the booking path and the menu te...",
-       "49be5c1e7336e224",
+       "80dcbed3aa679d9b",
        "studies",
-       5585
+       5608
       ],
       "playbook-showroom-configurator-site.md": [
        "Playbook: a bike or car workshop site with a co...",
@@ -47307,9 +47307,9 @@
       "playbook-studio-showcase-site.md": [
        "Playbook: a studio or portfolio showcase site",
        "Decision rule: build it DOM first so every case...",
-       "8398eb5637f01ea5",
+       "63e28ca2336fc740",
        "studies",
-       4791
+       4831
       ],
       "playbook-tech-product-page.md": [
        "Playbook: a technology product page",
@@ -47394,9 +47394,9 @@
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
       "Verified: 2026-12-14",
-      "8b238a84d71ed49a",
+      "9db02a4b7b4a71e5",
       "craft",
-      12254
+      12251
      ],
      "design-to-dev-handoff.md": [
       "Playbook: developer-ready handoff and cross-tea...",
@@ -47422,9 +47422,9 @@
      "first-screen-category-leader.md": [
       "Playbook: the first screen of a category leader",
       "When you need the parts in order, read from \"A...",
-      "784a9cd792129843",
+      "55d0a1038f248c79",
       "craft",
-      5737
+      5738
      ],
      "forms-crm-whatsapp.md": [
       "Playbook: forms to CRM and WhatsApp",
@@ -47457,16 +47457,16 @@
      "integrations-more.md": [
       "Playbook: gateways, pay later, WhatsApp, bookin...",
       "Verified: 2026-12-14 (Telr, Tabby, Tamara and W...",
-      "e4806f5d3b0375a0",
+      "b8a4f6413546463c",
       "craft",
-      10610
+      10578
      ],
      "integrations.md": [
       "Playbook: integrations clients ask for (Shopify...",
       "Verified: 2026-12-11. Shopify settings re-read...",
-      "c35e93c37a7045ad",
+      "dba4d370d3e83205",
       "craft",
-      7249
+      7285
      ],
      "iterate-from-data.md": [
       "Playbook: improve a site from analytics, heatma...",
@@ -47492,16 +47492,16 @@
      "monitor-and-maintain.md": [
       "Playbook: monitor and maintain live sites",
       "Verified: 2026-12-14 (certificate schedule read...",
-      "4fe92a973ac985f0",
+      "195d9c3f90a5296f",
       "craft",
-      9494
+      9563
      ],
      "no-code-and-cms-builds.md": [
       "Playbook: building in a CMS or no-code platform",
       "Verified: 2026-12-14 (Webflow and Framer pages...",
-      "22cdd60f424a09b4",
+      "0bf3c21596555ed0",
       "craft",
-      6235
+      6237
      ],
      "no-dead-ends.md": [
       "Playbook: no dead ends",
@@ -47520,9 +47520,9 @@
      "present-design-decisions.md": [
       "Playbook: present and defend design decisions",
       "Verified: 2026-12-10",
-      "610d8fe93d628e42",
+      "8acd1ce334d02754",
       "order-steps",
-      4773
+      4791
      ],
      "redesign-diagnostic.md": [
       "Playbook: should this site be redesigned?",
@@ -47534,9 +47534,9 @@
      "scope-and-estimate.md": [
       "Playbook: scope, estimate and prioritise a web...",
       "Decision rule: estimate in hours as a range, sh...",
-      "0988728b18be5223",
+      "cfe728d73a4bff82",
       "craft",
-      10068
+      10003
      ],
      "shopify-store-setup.md": [
       "Playbook: set up and customise a Shopify store",
@@ -47555,9 +47555,9 @@
      "site-builders.md": [
       "Playbook: site builders and commerce platforms",
       "Verified: 2026-12-14 (Webflow, Wix, Squarespace...",
-      "46fc8ef0c7169690",
+      "a43141fb07011088",
       "craft",
-      10312
+      10326
      ],
      "site-migration-cutover.md": [
       "Playbook: site migration cut-over runbook",
@@ -47576,9 +47576,9 @@
      "tracking-implementation.md": [
       "Playbook: tracking implementation",
       "Verified: 2026-12-14 (Google limits re-read; S1...",
-      "2911fded040b79f3",
+      "9be3c3e234571bb0",
       "craft",
-      7965
+      7948
      ],
      "user-research-and-usability.md": [
       "Playbook: user research and usability testing",
@@ -47597,9 +47597,9 @@
      "vendor-control-slow-interaction.md": [
       "Playbook: a slow tap caused by a vendor's control",
       "Trigger: a button, menu or form answers late an...",
-      "d7dd2c90c84c50bb",
+      "345b2ec67db0b0bf",
       "craft",
-      4195
+      4196
      ],
      "vet-app-or-plugin.md": [
       "Playbook: vet an app or plugin",
@@ -47858,9 +47858,9 @@
      "landing-page-build.md": [
       "Template: landing-page-build",
       "Artifact id `landing-page-build`. Produced by t...",
-      "ebdd0d4c27c23f86",
+      "3f7f9659db9ee8e5",
       "craft",
-      6252
+      6280
      ],
      "micro-starter": {
       "LICENCE.md": [
@@ -48193,16 +48193,16 @@
     "anti-patterns-2.md": [
      "The web never list (part 2: Motion, Copy, Tech,...",
      "Verified: 2026-12-14",
-     "15367e23d242489b",
+     "559bb70a89d4ecb8",
      "craft",
-     10450
+     10462
     ],
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
      "Verified: 2026-12-14",
-     "7e9327430f0890bb",
+     "1d06b5ab7de1f031",
      "craft",
-     9187
+     9201
     ],
     "concept-lessons.md": [
      "Concept lessons",
@@ -48228,16 +48228,16 @@
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",
      "Verified: 2026-12-14",
-     "ae804c791f6f56a1",
+     "047e021f3bb530f9",
      "craft",
-     9974
+     10019
     ],
     "minimum-bar.md": [
      "Minimum bar: beat the showcases",
      "Owner rule (LEDGER 4iq): every site we build be...",
-     "d59170412ae5f2bf",
+     "01046c7557ee537e",
      "craft",
-     6347
+     6391
     ],
     "owner-guide-2.md": [
      "The owner's website guide: all that is in force...",
@@ -48256,9 +48256,9 @@
     "premium-brand-site.md": [
      "Premium brand site checklist",
      "Run for a brand or agency site that sells a pre...",
-     "943768f8f8737b0b",
+     "9470a1da2e3b2a0a",
      "craft",
-     3668
+     3704
     ],
     "sources.md": [
      "Sources",

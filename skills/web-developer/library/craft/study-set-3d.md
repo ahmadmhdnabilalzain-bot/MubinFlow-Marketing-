@@ -108,8 +108,10 @@ site's code, design or assets.
   [materials](3d-materials.md), [studio look](3d-studio-look.md),
   [fallbacks](../../frameworks/scene-fallbacks-and-rtl.md).
 - To match it, our agent needs: one hero model (glb), supplied or
-  generated, a studio lighting set with an HDR map, the scene-swap logic
-  with keyboard and reduced-motion paths, a poster fallback, and the rtl
+  generated, a studio lighting set with an HDR map, the scene swap on native
+  scroll
+  (never a locked wheel) with keyboard and reduced-motion paths, a poster
+  fallback, and the rtl
   and language checks in the fallbacks file.
 - Grade: agency-scale. The knight is a sculpted, rigged-quality model
   that we cannot generate; a plain logo scene would be weekend.

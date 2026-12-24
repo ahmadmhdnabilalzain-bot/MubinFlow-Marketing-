@@ -153,7 +153,8 @@ sample is the client's own step. [judgment]
 Guidelines give navy and gold. Gold on white is 2.1:1, so gold is kept
 for rules and large display type on navy and a darker bronze is
 requested for small text. Type: one Latin and Arabic family, two
-weights per script, about 110 KB. The icon brief lists nine services,
+weights per script, about 110 KB. The icon brief lists nine small interface
+icons,
 24 px grid, 1.25 px stroke, mirrored arrows only. The page story:
 promise, three proofs, one offer, one action.
 

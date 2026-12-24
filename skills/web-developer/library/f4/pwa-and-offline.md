@@ -86,7 +86,7 @@ safety from "Update and escape hatches"; the choice from "Choosing".
   revalidate. Prices, stock, cart, login and payment: network only.
   [judgment]
 - Offline page: a small, branded `offline.html` cached at install,
-  in both languages.
+  in each chosen language.
 - Budget storage: caches are limited by the browser; keep the shell
   under a few MB and delete old versions on activate.
 - Trap: caching a payment or account response; a shared phone then
@@ -128,5 +128,5 @@ safety from "Update and escape hatches"; the choice from "Choosing".
 Done when the site is HTTPS; the manifest installs on Android Chrome
 and iPhone (Add to Home Screen); each route type has a named strategy;
 account, cart and payment routes are network only; the offline page
-exists in both languages; the worker file is not cached; and a kill
+exists in each chosen language; the worker file is not cached; and a kill
 switch has been tested.

@@ -1417,26 +1417,26 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"eb44447fd1",
+   "hash":"498056db5f",
    "tags":[
-   "page","laser","analytics","clinic","event","form","once","checks"
+   "page","analytics","clinic","event","laser","form","once","checks"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
-   [24,2,"Inputs used"],
-   [31,2,"Stack and reason"],
-   [40,2,"Performance"],
-   [53,2,"Accessibility and language"],
-   [61,2,"Form and leads"],
-   [78,2,"Tracking"],
-   [95,2,"Experiment hooks"],
-   [99,2,"Search basics"],
-   [107,2,"Restore point and rollback"],
-   [113,2,"Maintenance"],
-   [123,2,"Grade"],
-   [132,2,"Review loop"],
-   [136,2,"Open items"],
-   [142,2,"Hand-off"]
+   [25,2,"Inputs used"],
+   [32,2,"Stack and reason"],
+   [41,2,"Performance"],
+   [54,2,"Accessibility and language"],
+   [62,2,"Form and leads"],
+   [79,2,"Tracking"],
+   [96,2,"Experiment hooks"],
+   [100,2,"Search basics"],
+   [108,2,"Restore point and rollback"],
+   [114,2,"Maintenance"],
+   [124,2,"Grade"],
+   [133,2,"Review loop"],
+   [137,2,"Open items"],
+   [143,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
@@ -1507,26 +1507,26 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"39e7408c31",
+   "hash":"2b8816ca48",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
-   [29,2,"Build and tests"],
-   [42,2,"Tracking"],
-   [53,2,"Findings of the last round"],
-   [65,2,"What is left"],
-   [69,2,"Open items"],
-   [75,2,"Hand-off"]
+   [30,2,"Build and tests"],
+   [43,2,"Tracking"],
+   [54,2,"Findings of the last round"],
+   [66,2,"What is left"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"887b0a4d91",
+   "hash":"714b1f0856",
    "tags":[
-   "model","judgment","scene","colour","draco","file","lighting",
+   "model","judgment","file","scene","colour","draco","lighting",
    "textures"
   ],"sections":[
    [1,1,"3D asset rules for a live page"],
@@ -1621,7 +1621,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"4b750e463d",
+   "hash":"984d161f2b",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1640,7 +1640,7 @@
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"013ec7bd97",
+   "hash":"e15d72ef35",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1658,7 +1658,7 @@
   ]},
   {"file":
    "award-teardown-c.md",
-   "hash":"ba5adbf4a8",
+   "hash":"61394e9636",
    "tags":[
    "pages","loaded","seen","scroll","list","sites","canvas","idea"
   ],"sections":[
@@ -1676,7 +1676,7 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"3a59f7801b",
+   "hash":"6f6fdceec3",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
@@ -1686,21 +1686,21 @@
    [48,2,"3. Offline render, light delivery"],
    [57,2,"4. Motion"],
    [78,2,"4a. Open tools for the effects the sites use"],
-   [89,2,"5. Loading and performance"],
-   [110,2,"6. Type and layout"],
-   [120,2,"7. Interaction details"],
-   [128,2,"8. Sound"],
-   [137,2,"9. The phone version"],
-   [146,2,"10. What an Arabic version needs"],
-   [164,2,"11. Access and fallbacks"],
-   [174,2,"12. The beat table for a scroll film"],
-   [220,2,"13. Triage of a faulty generated clip"],
-   [255,2,"14. A lazy WebGL island in a Shopify theme"],
-   [281,2,"Choosing"]
+   [90,2,"5. Loading and performance"],
+   [111,2,"6. Type and layout"],
+   [121,2,"7. Interaction details"],
+   [129,2,"8. Sound"],
+   [138,2,"9. The phone version"],
+   [147,2,"10. What an Arabic version needs"],
+   [165,2,"11. Access and fallbacks"],
+   [175,2,"12. The beat table for a scroll film"],
+   [221,2,"13. Triage of a faulty generated clip"],
+   [256,2,"14. A lazy WebGL island in a Shopify theme"],
+   [282,2,"Choosing"]
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"0b90341375",
+   "hash":"b2028483ef",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1715,7 +1715,7 @@
    [133,2,"How this agent gets the result"],
    [142,2,"Failure modes"],
    [151,2,"Worked example: Tharwa Advisory"],
-   [160,2,"Choosing"]
+   [161,2,"Choosing"]
   ]},
   {"file":
    "brand-design-references.md",
@@ -1999,7 +1999,7 @@
   ]},
   {"file":
    "motion-design.md",
-   "hash":"b88905cb70",
+   "hash":"a4b7375efd",
    "tags":[
    "motion","animation","page","judgment","never","transitions","scroll",
    "state"
@@ -2047,9 +2047,9 @@
   ]},
   {"file":
    "open-motion-stack.md",
-   "hash":"cf63d40caa",
+   "hash":"f1795210af",
    "tags":[
-   "scroll","page","s212","react","motion","scene","sections","animated"
+   "scroll","page","s212","motion","react","scene","animated","licence"
   ],"sections":[
    [1,1,"The open motion stack: which tool, when"],
    [10,2,"Pinned versions (read from the npm registry on 2026-12-…"],
@@ -2130,7 +2130,7 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"f030d45357",
+   "hash":"8c71e53506",
    "tags":[
    "phone","judgment","container","layout","page","queries","content",
    "size"
@@ -2293,7 +2293,7 @@
   ]},
   {"file":
    "token-governance.md",
-   "hash":"26f3526b4f",
+   "hash":"dbd500cc85",
    "tags":[
    "token","file","design","change","pages","value","review","versions"
   ],"sections":[
@@ -2533,18 +2533,18 @@
   ]},
   {"file":
    "3d-gltf-assets.md",
-   "hash":"f6d3ef1361",
+   "hash":"12ee0a177e",
    "tags":[
-   "model","const","gltf","licence","assets","haven","load","poly"
+   "model","licence","const","gltf","assets","file","haven","load"
   ],"sections":[
    [1,1,"Open glTF assets: load, normalise, record the licence"],
    [5,2,"Technique"],
    [12,2,"Who uses it"],
    [17,2,"Minimal code"],
    [36,2,"Settings that matter"],
-   [49,2,"Failure it prevents"],
-   [54,2,"Phone version"],
-   [59,2,"Sources"]
+   [50,2,"Failure it prevents"],
+   [55,2,"Phone version"],
+   [60,2,"Sources"]
   ]},
   {"file":
    "3d-materials.md",
@@ -3368,24 +3368,24 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"61fe17143f",
+   "hash":"7d10b607c8",
    "tags":[
    "sound","shader","nearest","scroll","recipe","audio","authored",
-   "agent"
+   "scene"
   ],"sections":[
    [1,1,"Study set: shader, 3D, sound and engine sites"],
    [18,3,"Stripe (https://stripe.com)"],
    [43,3,"Max Milkin (https://www.maxmilkin.com)"],
    [67,3,"Igloo Inc (https://igloo.inc)"],
    [94,3,"Scale & Form (https://scfo.de)"],
-   [118,3,"Connected Earth (https://www.connected.earth)"],
-   [141,3,"Active Theory (https://activetheory.net)"],
-   [163,3,"Bruno Simon (https://bruno-simon.com)"],
-   [188,3,"Trionn (https://trionn.com)"]
+   [120,3,"Connected Earth (https://www.connected.earth)"],
+   [143,3,"Active Theory (https://activetheory.net)"],
+   [165,3,"Bruno Simon (https://bruno-simon.com)"],
+   [190,3,"Trionn (https://trionn.com)"]
   ]},
   {"file":
    "study-set-art.md",
-   "hash":"c05a9a6fad",
+   "hash":"8ddd175134",
    "tags":[
    "loops","page","checks","nearest","video","hero","canvas","generated"
   ],"sections":[
@@ -3544,19 +3544,19 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"cf2da4d5e2",
+   "hash":"d1f0be4626",
    "tags":[
-   "build","tests","done","note","list","brief","client","data"
+   "build","tests","done","note","list","brief","client","step"
   ],"sections":[
    [1,1,"Playbook: engineering build, brief to hand-in"],
    [18,2,"Steps"],
-   [88,2,"Decision points"],
-   [102,2,"Engineering note (format)"],
-   [116,2,"Component rules"],
-   [123,2,"Quality gate"],
-   [136,2,"Failure modes"],
-   [145,2,"Effort"],
-   [155,2,"Choosing"]
+   [90,2,"Decision points"],
+   [104,2,"Engineering note (format)"],
+   [118,2,"Component rules"],
+   [125,2,"Quality gate"],
+   [138,2,"Failure modes"],
+   [147,2,"Effort"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "file-upload.md",
@@ -3620,7 +3620,7 @@
   ]},
   {"file":
    "pwa-and-offline.md",
-   "hash":"6f5a9c0c3f",
+   "hash":"c86db55338",
    "tags":[
    "workers","pages","caching","offline","cache","service","site",
    "install"
@@ -3702,7 +3702,7 @@
   ]},
   {"file":
    "shopify-liquid-hydrogen.md",
-   "hash":"abab7a7984",
+   "hash":"02d52b8933",
    "tags":[
    "theme","sections","blocks","trap","liquid","shopify","hydrogen",
    "checks"
@@ -4382,7 +4382,7 @@
   ]},
   {"file":
    "csp-and-hardening.md",
-   "hash":"359293bfd7",
+   "hash":"fccf6b0992",
    "tags":[
    "script","policy","header","hosts","nonce","none","pages","site"
   ],"sections":[
@@ -4484,16 +4484,16 @@
   ]},
   {"file":
    "web-quality-to-handoff.md",
-   "hash":"ac0c28eba8",
+   "hash":"7f79a9693a",
    "tags":[
-   "headers","site","secrets","step","table","award","caching","host"
+   "headers","site","secrets","step","table","award","build","caching"
   ],"sections":[
    [1,1,"Web quality depth, brief to hand-in"],
    [9,2,"Steps"],
    [29,2,"Quality gate"],
-   [37,2,"Engineering note"],
-   [43,2,"Misfit"],
-   [48,2,"Choosing"]
+   [38,2,"Engineering note"],
+   [44,2,"Misfit"],
+   [49,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/legal","files":[
@@ -4740,21 +4740,21 @@
   ]},
   {"file":
    "playbook-3d-configurator.md",
-   "hash":"3136daaeb5",
+   "hash":"9a9c30a74c",
    "tags":[
-   "scene","model","rung","poster","price","site","client","configurator"
+   "scene","model","rung","client","price","site","configurator","done"
   ],"sections":[
    [1,1,"Playbook: a 3D configurator site, brief to launch"],
    [29,2,"Steps"],
    [77,2,"Quality gate"],
-   [99,2,"Worked example (invented business)"],
-   [124,2,"Choosing"],
-   [140,2,"Fits and does not fit"],
-   [148,2,"Failure modes"]
+   [100,2,"Worked example (invented business)"],
+   [126,2,"Choosing"],
+   [142,2,"Fits and does not fit"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "playbook-3d-menu.md",
-   "hash":"86c993eba7",
+   "hash":"b2ce2766ed",
    "tags":[
    "dish","menu","scene","rung","allergens","link","page","photograph"
   ],"sections":[
@@ -5055,7 +5055,7 @@
   ]},
   {"file":
    "3d-menu-site.md",
-   "hash":"539f49df6e",
+   "hash":"9bc286fe64",
    "tags":[
    "dish","model","menu","ordering","first","page","budget","list"
   ],"sections":[
@@ -5235,16 +5235,16 @@
   ]},
   {"file":
    "gsap-plugins.md",
-   "hash":"31c51ddacd",
+   "hash":"8009c280bb",
    "tags":[
-   "gsap","path","scroll","import","draws","plugins","draggable","twins"
+   "gsap","path","scroll","import","twins","draws","plugins","open"
   ],"sections":[
    [1,1,"GSAP plugins, with open twins"],
    [25,2,"What each plugin adds"],
    [38,2,"Draw, ride and morph"],
    [131,2,"Drag, intent and scroll-to"],
-   [224,2,"Fits and does not fit"],
-   [234,2,"Failure modes"]
+   [225,2,"Fits and does not fit"],
+   [235,2,"Failure modes"]
   ]},
   {"file":
    "index.md",
@@ -5287,9 +5287,9 @@
   ]},
   {"file":
    "playbook-case-study.md",
-   "hash":"077562d3f8",
+   "hash":"a2e2b9c0c8",
    "tags":[
-   "page","transitions","link","element","next","case","done","shared"
+   "page","transitions","link","element","case","next","done","shared"
   ],"sections":[
    [1,1,"Playbook: a portfolio or case-study site with page tran…"],
    [24,2,"1. Choose the rung"],
@@ -5344,7 +5344,7 @@
   ]},
   {"file":
    "rive-lottie.md",
-   "hash":"68f7f8af3a",
+   "hash":"af194a6394",
    "tags":[
    "rive","lottie","file","wasm","build","animated","loop","motion"
   ],"sections":[
@@ -5513,31 +5513,31 @@
   ]},
   {"file":
    "playbook-3d-launch-or-story-site.md",
-   "hash":"5c3d895904",
+   "hash":"2ae355b217",
    "tags":[
    "idea","scene","screens","object","poster","action","gate","done"
   ],"sections":[
    [1,1,"Playbook: a 3D launch or story site (one object, or one…"],
    [23,2,"Steps"],
    [44,2,"Quality gate"],
-   [58,2,"Worked example (fictional business)"],
-   [79,2,"Failure modes"],
-   [85,2,"Choosing"],
-   [103,2,"Fits and does not fit"]
+   [59,2,"Worked example (fictional business)"],
+   [80,2,"Failure modes"],
+   [86,2,"Choosing"],
+   [105,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"ba46195c61",
+   "hash":"3ec252f0b6",
    "tags":[
-   "dishes","booking","first","model","menu","gate","done","hero"
+   "dishes","booking","model","first","menu","gate","done","hero"
   ],"sections":[
    [1,1,"Playbook: a restaurant site with a menu that turns and …"],
    [24,2,"Steps"],
-   [50,2,"Quality gate"],
-   [63,2,"Worked example (fictional venue)"],
-   [82,2,"Failure modes"],
-   [88,2,"Choosing"],
-   [105,2,"Fits and does not fit"]
+   [51,2,"Quality gate"],
+   [64,2,"Worked example (fictional venue)"],
+   [83,2,"Failure modes"],
+   [89,2,"Choosing"],
+   [106,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-showroom-configurator-site.md",
@@ -5556,17 +5556,17 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"ed38ce2431",
+   "hash":"925ed4442b",
    "tags":[
    "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
    [1,1,"Playbook: a studio or portfolio showcase site"],
    [25,2,"Steps"],
-   [47,2,"Quality gate"],
-   [60,2,"Worked example (fictional business)"],
-   [77,2,"Failure modes"],
-   [83,2,"Choosing"],
-   [100,2,"Fits and does not fit"]
+   [48,2,"Quality gate"],
+   [61,2,"Worked example (fictional business)"],
+   [78,2,"Failure modes"],
+   [84,2,"Choosing"],
+   [101,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-tech-product-page.md",
@@ -5773,7 +5773,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"931e1361d2",
+   "hash":"f80190a228",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
@@ -5838,7 +5838,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"0ed1ca15ab",
+   "hash":"b8518bd3a7",
    "tags":[
    "products","screen","headline","live","buttons","first","hero","lines"
   ],"sections":[
@@ -5912,9 +5912,9 @@
   ]},
   {"file":
    "integrations-more.md",
-   "hash":"3ec73579b0",
+   "hash":"e2a2b76e45",
    "tags":[
-   "client","test","pages","client's","account","consented","chat","live"
+   "client","test","pages","client's","consented","account","chat","live"
   ],"sections":[
    [1,1,"Playbook: gateways, pay later, WhatsApp, booking, CRM, …"],
    [13,2,"Payment gateway: the client's own UAE provider"],
@@ -5933,17 +5933,17 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"1b90553761",
+   "hash":"0a56531022",
    "tags":[
-   "read","clients","checkout","shopify","carts","judgment","needs",
+   "clients","read","checkout","shopify","carts","judgment","needs",
    "never"
   ],"sections":[
    [1,1,"Playbook: integrations clients ask for (Shopify first)"],
    [16,2,"Rules for every integration"],
    [34,2,"Shopify: three routes"],
    [56,2,"Shopify: set-up"],
-   [107,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [108,2,"Failure modes"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "iterate-from-data.md",
@@ -5986,7 +5986,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"42cb8f3ce9",
+   "hash":"6ee474e864",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -5995,17 +5995,17 @@
    [47,2,"Weekly routine (30 minutes per site)"],
    [59,2,"Post-launch review (output format)"],
    [70,2,"Choosing"],
-   [82,2,"Incident procedure"],
-   [95,2,"The first 90 minutes: an incident clock"],
-   [141,2,"Sale-day comms plan"],
-   [157,2,"Isolate a duplicate Purchase event"],
-   [181,2,"Decision points"],
-   [192,2,"Failure modes"],
-   [198,2,"Effort"]
+   [82,2,"Incident procedure (our own site)"],
+   [95,2,"Hand-over sheet: the client's first 90 minutes"],
+   [142,2,"Sale-day comms plan"],
+   [158,2,"Isolate a duplicate Purchase event"],
+   [182,2,"Decision points"],
+   [194,2,"Failure modes"],
+   [200,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
-   "hash":"abd86ea6d1",
+   "hash":"384def02af",
    "tags":[
    "pages","plan","editor","site","theme","building","limits","code"
   ],"sections":[
@@ -6047,7 +6047,7 @@
   ]},
   {"file":
    "present-design-decisions.md",
-   "hash":"da346b7449",
+   "hash":"2da1a0ee89",
    "tags":[
    "decisions","page","client","show","recommendation","record","design",
    "first"
@@ -6077,22 +6077,22 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"b499fc072b",
+   "hash":"c58ed4a446",
    "tags":[
-   "hours","page","work","client","price","content","order","base"
+   "hours","page","work","client","order","price","content","scope"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
    [45,2,"Steps"],
-   [70,2,"A sizing scale, in hours, a senior starts from"],
-   [87,2,"A flagship build calendar with a gate day"],
-   [124,2,"Contingency base and price against cost"],
-   [150,2,"The usual bottlenecks"],
-   [164,2,"Prioritise features (MVP vs later)"],
-   [170,2,"Extra work a client asks for"],
-   [179,2,"How this agent gets the result"],
-   [185,2,"Choosing"],
-   [201,2,"Failure modes"],
-   [208,2,"Worked example: Rimal Roastery"]
+   [69,2,"A sizing scale, in hours, a senior starts from"],
+   [86,2,"A flagship build calendar with a gate day"],
+   [123,2,"Contingency base and price against cost"],
+   [149,2,"The usual bottlenecks"],
+   [163,2,"Prioritise features (MVP vs later)"],
+   [169,2,"Extra work a client asks for"],
+   [178,2,"How this agent gets the result"],
+   [184,2,"Choosing"],
+   [200,2,"Failure modes"],
+   [207,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",
@@ -6127,7 +6127,7 @@
   ]},
   {"file":
    "site-builders.md",
-   "hash":"52dd1bef07",
+   "hash":"706001c94f",
    "tags":[
    "plan","pages","code","read","site","custom","platforms","limits"
   ],"sections":[
@@ -6180,7 +6180,7 @@
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"d2965fa445",
+   "hash":"b4d6a80b4f",
    "tags":[
    "events","page","names","consent","click","test","done","parameters"
   ],"sections":[
@@ -6228,9 +6228,9 @@
   ]},
   {"file":
    "vendor-control-slow-interaction.md",
-   "hash":"da17c69499",
+   "hash":"ad75190b24",
    "tags":[
-   "field","script","page","recordings","demo","number","budget","cart"
+   "field","script","page","recordings","client","demo","number","budget"
   ],"sections":[
    [1,1,"Playbook: a slow tap caused by a vendor's control"],
    [15,2,"Diagnose"],
@@ -6311,13 +6311,13 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"02c974ac17",
+   "hash":"6c5480eac5",
    "tags":[
    "yyyy-mm-dd","name","client","event","page","known","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [146,2,"Choosing"]
+   [147,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",

@@ -37,7 +37,8 @@ model.traverse((o) => {
 
 - Asset used: Poly Haven Camera_01, 1k textures, 26,987 triangles,
   about 2.4 MB in total, CC0 [S39211][S39221]. HDRI studio_small_09
-  1k, CC0.
+  1k, CC0. A CC0 pack may be used freely when its licence file is kept
+  with it.
 - Record: source URL, author, licence, retrieval date, in a
   `LICENCE.txt` beside the model, in the workspace.
 - Textures: base colour is sRGB (the loader sets it); normal and ARM

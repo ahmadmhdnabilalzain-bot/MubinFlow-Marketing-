@@ -254,3 +254,23 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+
+## Page reading reading-1
+
+- skills/web-developer/examples/clinic-landing-page-build.md
+  lines 17: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/examples/zahra-website-build.md
+  lines 16: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/3d-asset-rules.md
+  lines 54: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-a.md
+  lines 27: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-b.md
+  lines 41, 64, 75, 116: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-c.md
+  lines 63: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-techniques.md
+  lines 83: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/brand-and-art-direction.md
+  lines 156: mended to the owner's rules; see page-reading/reading-1.md.

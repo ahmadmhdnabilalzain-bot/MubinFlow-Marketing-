@@ -24,8 +24,8 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
 - Level: three Awwwards, four CSS awards and one FWA claimed. [S233]
 - Idea: the story is a path. Eight beats, one per year, a scene each.
 - Stack read: WebGL, Three.js, GSAP, Lottie, React, Firebase. [S233]
-- Open build: R3F for the scene, Motion for the scroll values, Lottie
-  or dotLottie for flat sprites, Theatre.js core for the camera path.
+- Open build: R3F for the scene, Motion for the scroll values, film-model
+  loops for sprites (5bd), Theatre.js core for the camera path.
   [judgment]
 - Weight: one scene shell, each beat loaded when the one before ends,
   a poster for every beat. [judgment]

@@ -29,7 +29,7 @@ runs any live session. Say that in the plan. [judgment]
    standards (WCAG, platform rules), and last, judgment, labelled as
    such. [judgment]
 4. **Show the trade-off in effort, time and risk**: "Option A ships in 3
-   days and fixes 70% of the drop; option B takes 3 weeks."
+   days and fixes the form; option B takes 3 weeks and fixes the whole flow."
 5. **Prepare for the usual objections** (below) with a one-line answer
    and the proof.
 6. **Offer a choice, not an ultimatum:** two options with your

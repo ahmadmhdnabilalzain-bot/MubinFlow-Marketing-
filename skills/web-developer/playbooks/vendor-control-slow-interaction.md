@@ -56,7 +56,7 @@ no other tags. The field is every visitor at the 75th percentile. [S1]
 
 - Write a third-party budget in the build file ([performance budget](
   ../frameworks/performance-budget.md)); a new script that breaks it
-  has its cost in milliseconds shown to the owner before it goes on.
+  has its cost in milliseconds shown to the client before it goes on.
 - Keep a register: script, purpose, owner, date added, consent
   category ([vet an app or plugin](vet-app-or-plugin.md)).
 - Re-measure INP after every tag or app change; on our own site alert

@@ -125,7 +125,7 @@ client's rules need it. Test one signup end to end.
 GA4 and one Tag Manager container; Meta, TikTok, Snap and LinkedIn
 tags fire only after marketing consent; browser and server events
 share one `event_id` to dedupe. Client gives IDs (public) and server
-tokens through the form, and adds us to the ad accounts. Prove each
+tokens through the form. Prove each
 event once in preview and debug (see
 [tracking](tracking-implementation.md) and
 [consent](../frameworks/consent-and-data-layer.md)).

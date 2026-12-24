@@ -67,7 +67,7 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
 10. **Test every event.** Procedure below. Done when the test log shows
     each event exactly once per action on mobile and desktop, in both
     languages.
-11. **Publish a named version**, after the client releases it. Version
+11. **The client publishes a named version.** Version
    name states what changed and the date. Done when you recorded the
    version number in the build.
 12. **Watch** (our own site; a client gets these checks, 4rz). Compare event

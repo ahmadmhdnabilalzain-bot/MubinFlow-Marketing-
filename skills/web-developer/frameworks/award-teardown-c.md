@@ -60,7 +60,7 @@ Verified: 2026-12-11
   276 KB, Lenis and Lottie in the network list. [S236]
 - Idea: the 3D look is rendered in Blender and played as animation
   files, so the page is light and the look is rich.
-- Open build: Blender render, dotLottie or an AV1 loop with poster,
+- Open build: Blender render, an AV1 loop with poster,
   CSS scroll scene. This is the default route for a client who wants
   "3D" on a small budget. [judgment]
 

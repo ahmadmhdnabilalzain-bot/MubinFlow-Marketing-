@@ -64,8 +64,8 @@ finished text under reduced motion and no layout shift (see
      animation uses the native scroll timeline where possible and
      scroll-triggered animation uses one shared observer, so it costs
      little when idle. [S12309] Never GSAP (LEDGER 4dx).
-   - SVG or Lottie for small illustrated loops (icons, a success
-     tick). dotLottie packs animations, themes and state machines
+   - SVG or Lottie for menu icons and lettering (a success tick; 5bd). dotLottie
+     packs animations, themes and state machines
      into one compressed file. [S204]
    - Rive for interactive, state-driven graphics (a product configurator dial);
      it ships a runtime whose size you add

@@ -258,3 +258,26 @@ Line numbers are those of the text as read.
 - skills/web-developer/frameworks/scene-craft-techniques.md line 92: said: "or
   howler (MIT) for cues"; now: "the Web Audio API (not howler)"; why: The
   owner's guide rules howler out (4jg, G35, G41).
+
+## Page reading reading-1
+
+- skills/web-developer/frameworks/motion-design.md
+  lines 67: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/open-motion-stack.md
+  lines 48, 103: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/responsive-layout.md
+  lines 188: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/token-governance.md
+  lines 72, 85: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/craft/3d-gltf-assets.md
+  lines 40: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/craft/study-set-3d.md
+  lines 111: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/craft/study-set-art.md
+  lines 104: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/f4/engineering-build-to-handoff.md
+  lines 81, 133: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/f4/pwa-and-offline.md
+  lines 89, 131: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/f4/shopify-liquid-hydrogen.md
+  lines 129: mended to the owner's rules; see page-reading/reading-1.md.

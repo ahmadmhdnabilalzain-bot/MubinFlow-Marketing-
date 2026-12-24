@@ -107889,11 +107889,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/study-set-3d.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "read the grade rule there first. Technique only; never ",
-    "copy a"
+    "copy a ⏎ (never a locked wheel) with keyboard and ",
+    "reduced-motion paths, a poster"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109932,9 +109933,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "reference site, and is never copied into a build. ⏎ nav ",
-    "that hides on scroll down and shows on scroll up. Do not ",
-    "use it to"
+    "reference site, and is never copied into a build. ⏎ (4dx); ",
+    "open twin: a scroll listener. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110517,7 +110517,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/first-screen-category-leader.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "stand (4zc), the largest type on the page, at most three ",
@@ -110676,7 +110676,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/monitor-and-maintain.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "We never host or sign in to a client's site (4qt, 4rz): ",

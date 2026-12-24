@@ -71,9 +71,9 @@ beacon and a launch record.
 
 - Raw HTML of every dish URL: unique title, `h1`, price in AED,
   allergens, links, canonical, parsable JSON-LD that matches the page.
-- Poster rung: LCP 2.5 s or less and layout shift 0.1 or less in the
-  field at the 75th percentile.
-- Scene rung: INP 200 ms or less at the 75th percentile; one WebGL
+- Poster rung: LCP 2.5 s or less and layout shift 0.1 or less in our
+  test runs on the phone profile.
+- Scene rung: INP 200 ms or less in our test runs; one WebGL
   context alive; the previous dish disposed.
 - Keyboard walks every dish and every reveal; the status line names the
   dish; reduced motion shows stills.

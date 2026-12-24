@@ -28,7 +28,8 @@ audit asks for them. Files for each step are in [index](index.md).
 
 ## Quality gate
 
-- `csp-check.mjs` passes and the policy is enforced.
+- `csp-check.mjs` passes and our build enforces the policy (a retrofit is
+  the client's to enforce, 4rz).
 - Cache table matches live headers; no cart or login page cached.
 - Tree and keyboard record per template; faults fixed or listed.
 - No secret in code, bundle, image or ticket; rotation dates set.

@@ -30,8 +30,8 @@ the fallback set, the QA report.
 3. **Plan the screens**: at most 8 for a launch, 12 for a story; each
    screen has one job and one asset. Done when a table lists screen,
    job, asset, weight.
-4. **Build the poster page**: the HTML, the poster, the action, the
-   Arabic. Done when it is complete and sells without script.
+4. **Build the poster page**: the HTML, the poster, the action, each
+   chosen language. Done when it is complete and sells without script.
 5. **Build the scene in stages**: stage 1 the first object or place;
    later scenes load one screen ahead; decoders self-hosted; one
    damped scroll value drives camera and type. Done when the ledger
@@ -52,7 +52,8 @@ the fallback set, the QA report.
 - No gate or wait holds the content; an opening can be skipped and delays
   neither the headline nor the action.
 - Reduced motion shows the end state; the action works with script off.
-- The page in Arabic is equal, composition mirrored, no text in the
+- Where Arabic is chosen, the Arabic page is equal, composition mirrored, no
+  text in the
   canvas; server HTML holds the words.
 
 ## Worked example (fictional business)
@@ -86,7 +87,8 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
 
 - **One object, scroll-driven camera** (launch): the product is a
   physical thing with one hero angle sequence. Does not fit a service
-  brand with no object; a type-led page with a still wins there.
+  brand with no object; a type-led page with film or 3D made in advance wins
+  there (5bb).
 - **A place or world** (story): the brand's idea is a journey and the
   budget covers a modelled set. Does not fit a short deadline or a
   small budget; use scroll-scrubbed stills or video, which carry the

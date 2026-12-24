@@ -13,7 +13,8 @@
 
 ## Round
 - Round: 2.
-- Staging URL: https://staging.zahra.example/ (password, noindex).
+- Staging URL: https://staging.mubinflow.example/zahra/ (ours; password,
+  noindex).
 - Build reference: commit 7be41d2, 2026-12-12.
 - Depth: film. A short muted loop of light and a slow push-in on the client's
   own sofa, generated from their photograph, on the Home hero. Why: a buyer of

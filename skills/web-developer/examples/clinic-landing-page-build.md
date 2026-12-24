@@ -14,7 +14,8 @@
 - Release: Faisal, operations manager of the clinic, 2026-12-05, level 1
 
 ## Summary
-- Staging URL: https://staging.sahaab.example/laser/ (password, noindex).
+- Staging URL: https://staging.mubinflow.example/sahaab-laser/ (ours; password,
+  noindex).
 - Live URL: https://sahaab.example/laser/, not live at hand-over: the
   clinic's own person uploads the zip and follows the guide (4qt).
 - Build reference: commit a41c9e0, 2026-12-04.

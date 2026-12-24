@@ -120,7 +120,7 @@ Tracking, limits and API facts per builder are in
 The WordPress site is English only. Plan: a block theme with a
 `theme.json` palette from the audited tokens, six patterns (hero,
 doctor card row, treatment grid, FAQ, form block, footer), a Doctors
-post type with five fields, Arabic as a separate language folder,
+post type with five fields, each chosen language as its own folder,
 editors limited to content, a backup before the switch, hand-over
 notes for Faisal. The booking page is built first as a landing
 page; see the [clinic build](../examples/clinic-landing-page-build.md).

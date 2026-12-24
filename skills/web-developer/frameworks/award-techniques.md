@@ -80,7 +80,8 @@ Pick the lightest option that carries the idea. [judgment]
 - Timeline and stagger: Motion sequences or anime.js 4.
 - Scroll scrub and pin: CSS scroll timelines, `position: sticky`.
 - Smooth scroll: not used (native). Text split: our splitter.
-- Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
+- Lettering path draw and morph (5bd): anime.js 4, or CSS
+  `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
 - Moving artwork: film-model loops (5bd); dotLottie and Rive only for
   lettering and menu icons. [S212]

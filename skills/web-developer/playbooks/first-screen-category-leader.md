@@ -56,7 +56,7 @@ brand names are isolated runs (see [bilingual pages](bilingual-rtl-pages.md)).
 ## Product visual rules
 
 - Use the supplied screens. If none exist, ask the client for
-  screenshots and never rebuild a screen (5bd, 5bv), and use no never stock
+  screenshots and never rebuild a screen (5bd, 5bv), and use no stock
   photos of people at laptops.
 - One focal screen; supporting cards no more than two, offset, with
   a soft shadow. Floating glass data cards beside a centrepiece are
@@ -90,8 +90,8 @@ by the tag alone.
 - One product far ahead of the rest: give it the hero screen, keep
   the headline about the company, and show the others in the suite
   row [judgment].
-- No real screens yet: use a rebuilt interface in the brand's style
-  and list "screens" as an open item to the client; do not use
+- No real screens yet: ask the client for screenshots (never rebuild a
+  screen, 5bd, 5bv) and list "screens" as an open item; do not use
   abstract art alone for a software company.
 - A phone first screen: headline, lead, one primary button, the
   hero screen, then a horizontally swiping suite row.

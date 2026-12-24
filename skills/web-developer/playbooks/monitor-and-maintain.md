@@ -79,7 +79,7 @@ when it will be. [judgment]
 - A synthetic form test fits a form that must never silently fail;
   a lead-count alert fits a form that normally gets many.
 
-## Incident procedure
+## Incident procedure (our own site)
 
 1. **Confirm** from two places. Done when you know it is real.
 2. **Classify**: down, degraded, or wrong content.
@@ -92,11 +92,11 @@ when it will be. [judgment]
 6. **Record**: cause, timeline, prevention. Done when a note exists
    within one working day.
 
-## The first 90 minutes: an incident clock
+## Hand-over sheet: the client's first 90 minutes
 
-A client's own people run this on their site; we hold no access there
-and watch nothing (4qt, 4rz). Every step below is theirs: "you" is
-their operator. We only answer in the chat. Use when a revenue path breaks on a
+We never run a client's incidents (4qt, 4rz). This sheet goes into
+their zip and their own people run it; "you" below is their operator.
+We only answer in the chat. Use when a revenue path breaks on a
 peak day. Mitigate first, find
 the cause second: roll back or switch off the last change, then
 investigate. [S240] Keep a working record from the first minute; it
@@ -134,7 +134,8 @@ throttled phone; exactly one Purchase per order in preview and in the
 platform debug view. [S1] Until then keep the status "mitigated, not
 resolved".
 
-**Spend**: ads keep charging while checkout fails. At AED 14,000 an
+**Spend**: ads keep charging while checkout fails. In this invented example, at
+AED 14,000 an
 hour, 90 minutes is AED 21,000. The person in charge decides whether to
 pause or cap the ads until proof. [judgment]
 
@@ -182,7 +183,8 @@ the chat (4rz).
 
 - Expired certificate: on our own site renew at once (Tier 1) and fix
   the automation.
-- Hacked site: take it offline (503), preserve logs, restore from a
+- Hacked site (our own; a client gets this list): take it offline (503),
+  preserve logs, restore from a
   clean backup made before the intrusion, rotate every password and key,
   then patch the cause. Tell the operations-manager; the client
   decides on any notification duty (ask counsel). [judgment]

@@ -37,7 +37,8 @@ than leave a field empty. Event rows answer the rows of the
 ## Stack and reason
 - Platform and version: for example static HTML, WordPress 7.1.5.
 - Why this choice: one sentence from the build-choice rule.
-- Yearly upkeep for the client: amount in AED, or "Not known:".
+- Yearly third-party fees the client pays: the provider's page and date,
+  or "Not known:".
 
 ## Performance
 - Budget: HTML, CSS, JavaScript, hero, fonts, total, each in KB.

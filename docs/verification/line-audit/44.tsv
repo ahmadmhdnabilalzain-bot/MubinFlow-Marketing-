@@ -84,7 +84,7 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	457	e090a623fbc2	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	508	f87818847964	-	2	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	241	34e64021c2d7	6e96f8d90ef4	4	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	242	b5576f2fb601	-	0	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.
@@ -97,25 +97,25 @@ skills/web-developer/checklists/pre-handoff.md	163	b32eea6a387e	-	0	pass a build
 skills/web-developer/checklists/premium-brand-site.md	4	dd5dca54440a	-	0	Points to the moved premium brand site checklist.
 skills/web-developer/checklists/review.md	50	492dbe9b5d09	-	0	Reviews another builder's site and ranks its defects.
 skills/web-developer/examples/assessment-website-sahaab.md	99	b97320bcf3d2	-	0	Shows a clinic site assessed from outside, findings labelled.
-skills/web-developer/examples/clinic-landing-page-build.md	140	6aee447800c7	-	0	Shows a clinic landing page recorded with consented tracking.
+skills/web-developer/examples/clinic-landing-page-build.md	149	c28f3d7d0a9c	5c394c25ee14	1	Shows a clinic landing page recorded with consented tracking.
 skills/web-developer/examples/coffee-store-qa-report.md	155	3744b4525acd	9cce9a160431	2	Shows a store launch report with fixes and rollback.
-skills/web-developer/examples/home-care-tracking-repair.md	82	dbb486630749	6a0481de303c	1	Shows doubled and missing call tracking being repaired.
+skills/web-developer/examples/home-care-tracking-repair.md	82	3f680535eb35	-	0	Shows doubled and missing call tracking being repaired.
 skills/web-developer/examples/najma-website-motion.md	56	3a5e3430e87c	-	0	Shows three motion concepts judged and one chosen.
 skills/web-developer/examples/site-migration-cutover-marsa.md	66	c177b21d3642	-	4	Shows a platform move with redirects and timed rollback.
-skills/web-developer/examples/zahra-website-build.md	78	460d61e0cee5	-	0	Shows a second build round closing reviewers' findings.
-skills/web-developer/frameworks/3d-asset-rules.md	151	a49df59d342f	88c746056188	1	Caps and compresses every model before a page loads it.
+skills/web-developer/examples/zahra-website-build.md	81	ec0a962b800c	78b4115fc117	1	Shows a second build round closing reviewers' findings.
+skills/web-developer/frameworks/3d-asset-rules.md	151	88c746056188	0bf08b9ff7e5	1	Caps and compresses every model before a page loads it.
 skills/web-developer/frameworks/ab-test-hooks.md	88	918cde0a079a	-	0	Builds selectors, flags and events for clean page tests.
 skills/web-developer/frameworks/accessibility-aa.md	193	26694bc2de3a	-	0	Lists AA build checks, media alternatives and testing mix.
 skills/web-developer/frameworks/accessible-design.md	127	861693db2272	-	0	Fixes contrast, focus, states and reading order before markup.
 skills/web-developer/frameworks/ai-assisted-design.md	108	fb1a7214a5a2	99f57fb277c8	1	Says where AI drafts help and who checks each.
 skills/web-developer/frameworks/auto-fix-limits.md	119	752d6a337e9d	38769d154543	8	Bounds which live fixes go alone under signed mandate.
-skills/web-developer/frameworks/award-teardown-a.md	152	d77b32baf7dc	d2b1a3e1cbe6	1	Records nine studio sites' ideas with open rebuild routes.
-skills/web-developer/frameworks/award-teardown-b.md	122	8d7672c19cce	f60ac3594a10	1	Records nine more studio stories for product and tool pages.
-skills/web-developer/frameworks/award-teardown-c.md	121	fbc3e6e6d5f9	-	0	Records weights and phone faults of sites loaded once.
-skills/web-developer/frameworks/award-techniques.md	292	d598671c3e4d	-	2	Turns studied sites into techniques with tests of done.
-skills/web-developer/frameworks/brand-and-art-direction.md	176	139718595e2b	b4a58c9622ba	1	Turns brand guidelines into screen rules and icon briefs.
+skills/web-developer/frameworks/award-teardown-a.md	153	45798f807dcc	520148eb82a8	1	Records nine studio sites' ideas with open rebuild routes.
+skills/web-developer/frameworks/award-teardown-b.md	123	bdf7e4a31508	cb0452a0677f	4	Records nine more studio stories for product and tool pages.
+skills/web-developer/frameworks/award-teardown-c.md	122	c5e750fa2549	4ad1cd409b29	1	Records weights and phone faults of sites loaded once.
+skills/web-developer/frameworks/award-techniques.md	293	5cba10f6ea15	ccea78915c52	1	Turns studied sites into techniques with tests of done.
+skills/web-developer/frameworks/brand-and-art-direction.md	176	a7da2099536f	11eaab931f10	1	Turns brand guidelines into screen rules and icon briefs.
 skills/web-developer/frameworks/brand-design-references.md	205	3385bd582793	777201be2789	1	Uses public brand analyses to test direction, never copy.
-skills/web-developer/frameworks/build-choice.md	161	3ca620af319f	-	0	Picks store, static or CMS platform and records why.
+skills/web-developer/frameworks/build-choice.md	161	72aa484fc951	-	0	Picks store, static or CMS platform and records why.
 skills/web-developer/frameworks/colour-modes-and-status.md	105	1f7d9cfebeb7	-	0	Keeps status colours readable across themes and forced modes.
 skills/web-developer/frameworks/colour-tokens-oklch.md	110	ebb422639193	-	0	Derives light and dark token ramps from client colours.
 skills/web-developer/frameworks/consent-and-data-layer.md	125	d406107df627	-	0	Holds tags until consent and shapes data layer events.
