@@ -333,17 +333,16 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"d39577812e",
+   "hash":"342c38aba0",
    "tags":[
-   "cost","hours","price","scope","orders","client","out-of-scope",
-   "owner's"
+   "cost","price","hours","scope","orders","owner's","client","posts"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
    [13,2,"Step 1. Label every hour against the signed scope"],
    [24,2,"Step 2. Cost sheet and the owner's price"],
    [31,2,"Step 3. Over-volume hours, costed the same way"],
    [37,2,"The script's output"],
-   [50,2,"What goes to the account manager"]
+   [49,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
@@ -368,9 +367,9 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"2a3c30dcc1",
+   "hash":"6a922b5d37",
    "tags":[
-   "line","memo","orders","reels","monthly","price","check","cost"
+   "line","memo","monthly","orders","reels","check","sadaf","shooter"
   ],"sections":[
    [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
    [15,2,"The model, by line and by client"],
@@ -431,7 +430,7 @@
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"048d1458df",
+   "hash":"9f0f04d084",
    "tags":[
    "month","client","account-manager","director","project-manager",
    "tools","agent","hours"
@@ -439,21 +438,21 @@
    [1,1,"Resources confirmed for a client (resource-confirmation)"],
    [10,2,"People"],
    [29,2,"Hours"],
-   [50,2,"Tools"],
-   [85,2,"Start date"],
-   [94,2,"Open items"],
-   [101,2,"Hand-off"]
+   [49,2,"Tools"],
+   [84,2,"Start date"],
+   [93,2,"Open items"],
+   [100,2,"Hand-off"]
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"1b6c0f0bb8",
+   "hash":"481e5d48a7",
    "tags":[
    "cent","hour","target","tier","credit","days","level","miss"
   ],"sections":[
    [1,1,"Example: service-level sheet for Manar Utilities Company"],
-   [7,2,"Sheet (to the Managing Director to sign; the account ma…"],
-   [32,2,"What the sheet will not say, and why"],
-   [41,2,"What we refuse to offer, priced from the log"]
+   [8,2,"Sheet (to the Managing Director to sign; the account ma…"],
+   [33,2,"What the sheet will not say, and why"],
+   [42,2,"What we refuse to offer, priced from the log"]
   ]},
   {"file":
    "signoff-draw-video.md",
@@ -544,7 +543,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"f664616129",
+   "hash":"35d15b4091",
    "tags":[
    "margin","hours","cost","client","fees","monthly","cent","delivery"
   ],"sections":[
@@ -557,12 +556,12 @@
    [127,2,"The forecast"],
    [146,2,"The board page: six numbers"],
    [156,2,"Worked example (Rimal Roastery content package, Novembe…"],
-   [178,2,"Reconcile a requested margin, and answer for the bank"],
-   [204,2,"Checks before praise or alarm"],
-   [223,2,"Pricing a remedy clause from the service log"],
-   [231,2,"Worked month: four clients, forecast and error"],
-   [274,2,"Failure modes and how to catch them"],
-   [287,2,"Related"]
+   [174,2,"Reconcile a requested margin, and answer for the bank"],
+   [200,2,"Checks before praise or alarm"],
+   [219,2,"Pricing a remedy clause from the service log"],
+   [227,2,"Worked month: four clients, forecast and error"],
+   [270,2,"Failure modes and how to catch them"],
+   [283,2,"Related"]
   ]},
   {"file":
    "ai-agent-operations.md",
@@ -1139,7 +1138,7 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"eeaae29144",
+   "hash":"1fbde8eb68",
    "tags":[
    "tiers","cent","hours","monthly","client","days","service","targets"
   ],"sections":[
@@ -1300,7 +1299,7 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"0dd785f903",
+   "hash":"b484dc6103",
    "tags":[
    "hours","client","order","rounds","work","scope","change","free"
   ],"sections":[

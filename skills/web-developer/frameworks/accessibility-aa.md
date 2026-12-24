@@ -58,9 +58,9 @@ up 96% of detected errors. [S11] Fix them first.
    or cookie banner (2.4.11). [S10]
 7. **Target size**: on a phone anything tapped is 44 by 44 CSS px or
    more (48 preferred for icon-only buttons), with 8 px between
-   neighbours [judgment]. The WCAG 2.2 AA floor (2.5.8), 24 by 24, or
-   spacing that keeps 24 px circles apart, is for desktop-only
-   controls, never the phone target [S10].
+   neighbours [judgment]. Only a link inside a running
+   sentence is exempt. WCAG 2.2 AA (2.5.8) asks less and is not our line
+   [S10].
 8. **Forms**: errors named in text next to the field and linked with
    `aria-describedby`; do not make people retype data already given
    (3.3.7). [S10]

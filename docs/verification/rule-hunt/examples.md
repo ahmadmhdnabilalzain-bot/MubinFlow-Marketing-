@@ -31,6 +31,9 @@ depth = `tools/examples-rules.test.mjs`, linked =
 | Sahaab landing spec | website taste | card per doctor | stacked | none |
 | micro and kinetic starter READMEs | 5bb | brand page | a ground only | depth |
 | Tharwa draft and proposal | 4qt | live page | zip and guide | none |
+| 6 short film examples | 4wi | no reason | ad or teaser | depth |
+| 7 costing and scope pages | 5ba | silent | method only | none |
+| `org/settled/README.md` screen | 4br, 5by | holds offers | talk | order |
 | `nakhla-reel-beats-field.md` | 4wi | 24 s | 36 s | depth |
 | `budget-trend-bahar.md` | 4wi | 20 s | 30 s | depth |
 | `video-brief-sahaab.md` | 4wi | 24 s | 36 s | depth |

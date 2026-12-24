@@ -29,7 +29,7 @@ Recheck on the day you work.
    Done when staging and a restore test exist.
 2. **Install lean.** Core, one light theme (block theme or a
    minimal classic), no demo content, no preinstalled plugins.
-   Done when a blank page loads under 100 KB of HTML and CSS
+   Done when a blank page loads little HTML and CSS (aim 100 KB)
    combined. [judgment]
 3. **Plugins by need** (see [vet a plugin](vet-app-or-plugin.md)): SEO
    fields, forms, caching, security, backup, consent. One plugin

@@ -23,9 +23,10 @@ All criteria below are in the W3C text of 5 October 2023, republished
 - 2.5.7 Dragging Movements, AA: anything done by dragging also works
   with a single tap or click (a slider needs plus and minus buttons; a
   carousel needs arrows, not swipe only).
-- 2.5.8 Target Size (Minimum), AA: pointer targets at least 24 x 24 CSS
+- 2.5.8 Target Size (Minimum), AA: pointer targets of 24 x 24 CSS
   px, or spaced so a 24 px circle on each touches no other target
-  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94].
+  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94]. Our line on a phone is 44, not
+  the AA figure.
 - 3.2.6 Consistent Help, A: contact or help in the same place across
   pages of a set [S1].
 - 3.3.7 Redundant Entry, A: do not make people retype what they gave

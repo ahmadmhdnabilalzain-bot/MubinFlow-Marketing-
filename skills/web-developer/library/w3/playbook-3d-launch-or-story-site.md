@@ -35,7 +35,7 @@ the fallback set, the QA report.
 5. **Build the scene in stages**: stage 1 the first object or place;
    later scenes load one screen ahead; decoders self-hosted; one
    damped scroll value drives camera and type. Done when the ledger
-   shows stage 1 at 5 MB or less and no later scene fetched early.
+   shows stage 1 near the 5 MB aim and no later scene fetched early.
 6. **Fallbacks**: poster only for reduced motion, Save-Data, no WebGL2;
    a lighter scene or turntable for weak phones. Done when each rung
    completes the action.
@@ -44,7 +44,7 @@ the fallback set, the QA report.
 ## Quality gate
 
 - Idea sentence reads with the 3D off.
-- Stage 0 500 KB or less; stage 1 5 MB or less on desktop, 3 MB on a
+- Aims: stage 0 500 KB; stage 1 5 MB on desktop, 3 MB on a
   phone; no PNG textures; model near 1.5 MB (a starting point; the
   scene's written budget decides, measured). [judgment]
 - LCP (the poster) 2.5 s or less and the scene's first-frame mark

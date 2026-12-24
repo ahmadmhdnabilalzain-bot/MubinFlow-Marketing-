@@ -20,22 +20,20 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-<<<<<<< HEAD
-
-Ingest journal: 430 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 431 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2832 sources, 17245 KB.
+2832 sources, 17246 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 199 KB |
 | craft | 1495 | 9915 KB |
 | taste | 41 | 131 KB |
-| studies | 966 | 5300 KB |
-| review-bar | 267 | 1446 KB |
+| studies | 966 | 5301 KB |
+| review-bar | 267 | 1447 KB |
 | order-steps | 36 | 254 KB |
 
 - rules: Ban lists, standards and owner rules binding every output

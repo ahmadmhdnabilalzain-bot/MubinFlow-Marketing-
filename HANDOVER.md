@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T14:55Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T15:30Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -55,75 +55,68 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE: 153 files wait for the second reader's stamp. Hunts by
-   search proved unfair to count on (0 to 3 of 5 planted faults found), so
-   the whole pool is read page by page by meaning with hidden faults
-   (`docs/briefs/w-page-reading.md`, about 20 sessions) once these join:
-   2dakwh5asjG3Mb2v2x `w-hunt-service`, 2gM1nS9LG5xqCTht5z
-   `w-hunt-visuals`, 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`,
-   2h15W48oRRzPv1Gu9j `w-rule-order`, 2fsJuJ4wt18PDPqMjS `w-no-operator`,
-   2fWnNsPZe7eQ73aTQi `w-opened-sources`. Joined: hunt-website, and
-   hunt-content (2cecaUN1QdzffLB6bQ; last price mends to come). Never say
-   "audited" before the page reading passes.
+1. AUDIT, NOT DONE: 327 files wait for a reading of their present text (it
+   grows with every mend). Readers do not find the faults we hide: words
+   and social 3 of 5, pictures 0 of 5, service 0 of 5. New method, in the
+   hands of 2dakwh5asjG3Mb2v2x `w-hunt-service` and 2gM1nS9LG5xqCTht5z
+   `w-hunt-visuals`: parts of at most 40 pages, one fresh reader each, an
+   answer for every page. Then the same for the whole pool
+   (`docs/briefs/w-page-reading.md`). Never say "audited" before it
+   passes. Still to join: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`,
+   2fWnNsPZe7eQ73aTQi `w-opened-sources` (nothing pushed yet).
+   2h15W48oRRzPv1Gu9j `w-rule-order`: unit A joined, unit B runs (every
+   client-facing piece gets a reviewer and a rubric).
+   2fsJuJ4wt18PDPqMjS `w-no-operator`: joined, goes on with the team
+   queue, regulated ad words, a second read for pictures and posts.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
-3. STUDIES. 53 filed and in the pool; design and build open whole studies
-   by meaning and record what they took, or are refused.
-   2dA6Ng8JydKWHCLXun `w-live-3d-step`: cards, concept, the four moments
-   of an opening, a browser check of the built page; first the red
-   website-launch journey.
+3. STUDIES. 53 in the pool; design and build open them by meaning or are
+   refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
+   (its stand-in could not answer the 3D planning), then join it first.
 4. PROOF that agents use the pool: waits for the site order's agents
    (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE.
-   - 2cdbKbznsfPMquDmZo `w-own-site-go`: concept version 36 approved
-     (93/100) and SIGNED. It does not name his movements: they go on the
-     order as an amendment in his own words, read by design and build.
-     Product pages: Insurance Brokers written (1.54 dollars), Marketing
-     and Projects next, stop at 20 in total.
-   - 2fSHW2wf5vguEizvWB `w-walk-in`: the folio in Blender from the
-     picture's camera; pose holds, the frame must become flat dark
-     graphite (docs/verification/walk-in/blender-pair.jpg); then browser
-     stills, his movement, the walk.
-   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: the client home as first
-     page of the new look; at most 6 dollars; its screen goes on the
-     middle leaf (marketing-month stands in).
-   - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: reviewer of the built site
-     joined; next the amendments reader for every client.
+   - 2cdbKbznsfPMquDmZo `w-own-site-go`: concept 36 signed; his movements
+     are on the order. Three product pages written and judged once:
+     Brokers 83, Marketing 69, Projects 86 (90 needed); 18.53 of 20
+     dollars spent. Two rewritten since, not judged again; the lead
+     reads them before more is spent.
+   - 2fSHW2wf5vguEizvWB `w-walk-in`: in the browser, composition is the
+     picked picture's. Still wrong: gold thread missing, metal too pale,
+     left screen washed out, a dark band during the walk, tea on the
+     middle screen. The owner has seen the recording of 15:06Z.
+   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: the new client home,
+     layout seen by the owner, frames still empty; 14 of the 31 "first"
+     points of his list met. Prompts written; the pay road for prompts
+     written in sets is being mended by 2grhxeC5FEeqwbHE8U.
+   - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: amendments reader.
 
 ## Other sessions
 
-- INTERVIEW: practice clients still fail, 0 of 8 at 90 (four worst: 50,
-  54, 36, 51). A paying client cannot start while no round passes. 2ghrus
-  `w-real-material` ends 15:10Z; then 2gYrgA66WX9FSCFbPf
-  `w-practice-clients` owns the rewrite (no stages, ceiling 25 dollars).
-- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat`.
-- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today` (joined): closes the gap of
-  a bare figure told in chat.
-- PROMPTS: 2grhxeC5FEeqwbHE8U `w-prompt-door` a3b85cb8f7: prompts in sets,
-  estimate 0.28 dollars for five against 2.51 for one. NOT joined: it must
-  first show the reading still stops a rule-breaking prompt. Its paid
-  proof was refused by the safety check: nobody runs it for it; the
-  showcase's own run is the evidence.
-- RED LIST: 2fcmHqKT2ComYMwMTz `w-red-tools-2` holds the exact causes.
-- Joined and closed today: agent-tools, meaning-search, meaning-check,
-  film-debts (a refused shot: one remake, two rewrites, another shot).
+- INTERVIEW: practice clients 0 of 8 at 90. 2gYrgA66WX9FSCFbPf
+  `w-practice-clients` owns the rewrite; a chat reply carries 170,000 to
+  335,000 tokens of packs: core of 25,000 plus the pool search first.
+- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat`: hung turns, order on screen,
+  the roads still outside the desk; not joined.
+- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`: figures judged by meaning;
+  the client's own ad budget may be read back (ads-launch journey red).
+- UPLOADS: 2fcmHqKT2ComYMwMTz `w-red-tools-2`: a client's files reach
+  concept and build; also GitHub's leftovers.
+- 2cecaUN1QdzffLB6bQ hunt-content, 2ciitCvbN4zt2nGcSD hunt-website:
+  joined, finished.
 
 ## Code
 
-- Pull request 69 is red: website-launch journey, the stand-in screens of
-  the card tests (about 17 cases, one cause), a few single ones. Merge to
-  `main` when green (4bb); `main` is still of 23 December.
-- A fresh reader was sent 55 guides (1.52 dollars a question): being
-  mended by 2cdbK, with the page writer's missing cache.
-- When real-material is joined: its `materials` go into
-  `tools/lib/order-profile.mjs` (materialFacts), and uploads into the
-  order's screenAssets, with tests.
+- Pull request 69 is red: website-launch and ads-launch journeys; the
+  others were mended at 15:30Z. Merge to `main` when green (4bb).
+- Push only with `bash tools/lead/push.sh` (pool, lines, names, weak
+  tests and types run first). Each push cancels GitHub's running check.
+- OPEN: no code checks that a preview carries a watermark; stills are
+  priced at 4K in the costing though we make 2K; the social-briefing
+  check still expects a price; adsListen and adsCommerce joined nowhere; a
+      film's
+  music from the brief.
 - At the join of live-chat: practice-clients' step call goes before the
-  watch in its desk.
-- Launch item: Arabic of the payment messages is held, so Arabic clients
-  read English there.
-- Open, not started: adsListen and adsCommerce are joined nowhere; a
-  film's music from the client's brief; ad words in the app judged by
-  meaning; a webp upload turned to png has no record.
+  watch in its desk. Arabic of the payment messages is held.
 - NOT joined on purpose: `claude/w-measured-costs` (public repository).
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
@@ -131,8 +124,8 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 "confirm once all fixes that came from audit report are done, tested,
 green and merged". Tell him only when every line is on `main`:
 
-- [ ] order of rules in every agent's reading (`w-rule-order`)
-- [ ] examples and templates against the rules, 5bb first (same)
+- [ ] order of rules in every agent's reading (joined, not on main)
+- [ ] examples and templates against the rules (unit A joined, B runs)
 - [ ] 4bq and 4br worded so 5by cannot be misread (same)
 - [ ] the page missing from the pool, linked from five (same)
 - [ ] every deliverable has a rubric that fits it (same)

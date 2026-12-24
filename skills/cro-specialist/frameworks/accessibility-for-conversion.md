@@ -42,8 +42,9 @@ or page. Log each check with who did it and the date.
    large text (about 24 px, or 19 px bold) and icons that carry
    meaning at least 3:1 [S96]. Test the button label, the price, the
    placeholder, and text over a photograph, at the worst point.
-2. Targets: at least 24 by 24 CSS px, or enough spacing around a
-   smaller one [S16]; use 44 px or more for the main action [judgment].
+2. Targets: 44 by 44 CSS px or more for anything tapped on a phone, 48 for
+   the main action; only a link inside a running sentence is exempt (WCAG AA
+   asks less [S16]).
 3. Keyboard: every control works with Tab, Enter and Space; the focus
    ring is visible and never hidden behind a sticky bar [S95]
    (2.1.1, 2.4.7, 2.4.11).
@@ -133,11 +134,10 @@ their own rules: ask at intake.
 
 ## Two criteria that hit the money path, re-read 2026-12-14
 
-- Target size, minimum (WCAG 2.2, 2.5.8, level AA): pointer targets are at
-  least 24 by 24 CSS pixels unless a 24 px circle centred on each
-  undersized target touches no other target (spacing), or the target is
-  an equivalent control, inline in text, set by the browser, or essential
-  [S15715]. 24 px is the floor; the 44 px used here for the main action
+- Target size: WCAG 2.2 AA (2.5.8) asks less than we do [S15715]. Ours, on a
+  phone: 44 by 44 px for anything tapped, 48 for the main action; only a
+  link inside a running sentence is exempt. The 44 px used here for the main
+  action
   is the agency's own bar [judgment].
 - Accessible authentication (3.3.8, AA): no step of sign-in may rely on a
   cognitive function test (remembering a password, solving a puzzle)

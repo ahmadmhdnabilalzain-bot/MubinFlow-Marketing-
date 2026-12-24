@@ -13,7 +13,7 @@ Verified: 2026-12-11
    capped at 1.5 on mid tier (2 on flagship), `frameloop="demand"`
    when still. [judgment]
 3. **Video loop**: a muted `playsinline` loop rendered from the same
-   scene by the team, 1.5 MB or less (mp4 and webm), with a poster.
+   scene by the team, compressed (aim 1.5 MB, mp4 and webm), with a poster.
 4. **Poster alone**: the still hero. Used for no WebGL, `Save-Data`,
    slow connections and reduced motion. [judgment]
 
@@ -54,7 +54,7 @@ before the build, not a fallback found at QA. [judgment]
    viewport is excluded from LCP, so the reported element is usually the
    headline: [S847], measured in [loading order](
    ../library/rich/loading-order.md), section 2; about 60 to 90 KB in AVIF with
-   a WebP fallback). A muted `playsinline` loop of 1.5 MB or less (H.264 first,
+   a WebP fallback). A muted `playsinline` loop, aim 1.5 MB (H.264 first,
    AV1 where the view plays it) starts after load. No smooth-scroll library, no
    scroll-jacking, no canvas. A web view shares memory with a feed that is
    already heavy, and `webglcontextlost` fires when the GPU runs out of memory.

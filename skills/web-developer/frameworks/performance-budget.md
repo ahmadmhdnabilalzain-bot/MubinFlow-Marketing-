@@ -17,9 +17,9 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
   0.1 or less, each at the 75th percentile of real page loads, mobile
   and desktop assessed separately. A page passes when all three do; that
   is our pass line too, on the throttled phone. 1 s unthrottled is a
-  target for text and poster. There is no whole-page weight ceiling:
-  under 2 MB applies only to plain booking, enquiry and buying pages
-  without 3D. [judgment]
+  target for text and poster. There is no weight ceiling: every MB and KB
+  figure here is an aim, and no file or page is refused for its size alone.
+  What fails is what a visitor feels, or a file left unoptimised. [judgment]
   [S1][S2]
 - LCP above 4.0 s is "poor". [S3] INP above 500 ms is "poor". [S2]
 - Lighthouse weights (version 10 listing): total blocking time 30%,
@@ -33,7 +33,7 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
 - Field data is the last 28 days of real-user data; lab data is one
   simulated load. Lab shows causes, field shows truth. [S5]
 
-## Budget to set on every build
+## Aims to set on every build
 
 Write the budget into the `landing-page-build` before coding. These
 numbers are starting points for booking, enquiry and buying pages
@@ -64,7 +64,7 @@ a floor to beat, not a target. [S41]
 The two JavaScript rows, the video row and the request row are
 starting points [judgment]: initial is what runs before first input,
 total is everything fetched once the page settles. Video plays only
-after the first paint, from a poster, under its own byte cap (see
+after the first paint, from a poster, under its own byte aim (see
 [video-led pages](video-led-pages.md)). Count requests in the network
 panel of a throttled load; `site_check` timing and `site_look` weight
 give the totals without a panel.

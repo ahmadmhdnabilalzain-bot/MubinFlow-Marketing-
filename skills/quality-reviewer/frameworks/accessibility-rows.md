@@ -150,10 +150,9 @@ Arabic. The medical claims are a separate row (see
 - Reflow: no two-way scroll at 320 CSS pixels wide, which is a
   1280-wide viewport at 400 per cent zoom [S13811]. Fixed-width
   banners and tables fail it; a data table may be excepted.
-- Touch targets: 24 by 24 CSS pixels, or smaller with spacing so a
-  24-pixel circle on each does not touch another; inline links in a
-  sentence are excepted [S13803]. This is the floor; the thumb sizes
-  agencies design to are larger.
+- Touch targets: 44 by 44 CSS px or more for anything tapped on a phone, 48
+  for the main action; only a link inside a running sentence is exempt. WCAG
+  AA asks less [S13803]; that is not our line.
 
 ## What a checklist misses
 

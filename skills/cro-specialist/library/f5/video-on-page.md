@@ -47,7 +47,7 @@ file is small.
 6. A hosted embed (video platform iframe) loads heavy scripts; load a
    thumbnail with a play button and load the player on click [judgment].
 7. Keep the call to action beside the video and again after it.
-8. Size: a hero loop under about 1.5 MB at mobile width [judgment],
+8. Size: a hero loop aimed at about 1.5 MB at mobile width [judgment],
    counted for the first view only; check the speed budget in
    [page speed](../../frameworks/page-speed-and-mobile.md).
    Done when the page passes the speed check with the video in place.

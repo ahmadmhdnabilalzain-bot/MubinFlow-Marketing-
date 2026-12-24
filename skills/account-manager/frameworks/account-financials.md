@@ -98,8 +98,9 @@ month on the sheet, hours worked.
    we bill no pass-through. Ad spend is the client's
    own, paid to the platform, never on our invoice.
 
-Worked example (invented): sheet cost AED 12,400 for 215 hours, price
-AED 62,000; 245 hours worked. The 30 extra hours are costed on a new
+Worked example (invented): sheet cost AED 12,400 for 215 hours, the
+owner's price (none set yet, 5ca); 245 hours worked. The 30 extra hours are
+costed on a new
 sheet, priced by the owner and paid first. They are never absorbed and never
 traded for a lower fee.
 
@@ -143,12 +144,12 @@ Media is booked against a signed schedule, never against a promise.
 
 ## Worked example: Daleel Home Care, April
 
-Fee AED 9,000 (assumed for this example); hours 41 against 32
+Fee F (no price is set yet, 5ca); hours 41 against 32
 on the sheet: 28 per cent over, flag. The 9 extra hours go to a new order, paid
 first. Media AED 18,000: at
 day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per
 cent. Flag: capacity is the limit (see the plan), so ask to slow
-spend. Forecast: May fee 9,000; a pending new order
+spend. Forecast: May fee F; a pending new order
 counts at 50 per cent of its sheet figure.
 
 ## Failure modes

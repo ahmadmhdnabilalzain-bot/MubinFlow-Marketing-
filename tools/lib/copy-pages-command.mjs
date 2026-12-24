@@ -6,11 +6,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { factsOf, factsProblems } from './site-facts.mjs';
 import { copyFacts, writePage } from './site-copy-doc.mjs';
+import { editFiled } from './copy-edits.mjs';
+import { reviewNamed } from './copy-review-command.mjs';
 import { seatContext } from './make-site-docs.mjs';
 import { dirOf } from './make-util.mjs';
 
-const USAGE = 'copy-pages <order> --pages "A,B" --preflight|--paid '
-  + '--job-number <n>';
+const USAGE = 'copy-pages <order> --pages "A,B" [--review] '
+  + '--preflight|--paid --job-number <n>, or copy-pages <order> '
+  + '--apply-edits';
 
 /** Why the pages may not be written yet; [] when they may. */
 export function pageProblems(order, facts, names) {
@@ -44,9 +47,19 @@ export async function writeInTurn(names, one, file) {
   return done;
 }
 
+/** The order's recorded text edits, put into the filed pages. */
+function applyEdits(orderFile, order) {
+  const file = path.join(dirOf(orderFile), 'docs', 'website-copy-pages.json');
+  const { pages } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fs.writeFileSync(file, `${JSON.stringify(
+    { pages: editFiled(pages, order.textEdits) }, null, 2)}\n`);
+  console.log(`EDITED ${(order.textEdits ?? []).length} recorded edits`);
+}
+
 export async function copyPagesCommand(orderFile, opts, io) {
   const refuse = (why) => { console.log(why); process.exitCode = 1; };
   const paid = opts.paid === true;
+  if (opts['apply-edits']) return applyEdits(orderFile, io.read(orderFile));
   if (!paid && !opts.preflight) return refuse(USAGE);
   if (paid && !opts['job-number']) {
     return refuse('REFUSED: a paid run needs --job-number (its spend line)');
@@ -65,6 +78,11 @@ export async function copyPagesCommand(orderFile, opts, io) {
   gateRecords: new Set() };
   const { f } = await copyFacts(ctx, order, facts);
   const out = path.join(dirOf(orderFile), 'docs', 'website-copy-pages.json');
+  if (opts.review) {
+    const scores = await reviewNamed({ ctx, f, order, orderFile, names });
+    return console.log(`REVIEWED ${JSON.stringify(scores)}`);
+  }
+  ctx.run = names;
   await writeInTurn(names, (n) => writePage(ctx, f, n, true), out);
   console.log(`WRITTEN ${names.length} pages: ${out}`);
 }

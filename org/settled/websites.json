@@ -11,13 +11,13 @@
     "How much may a whole page weigh?"
    ],
    "answer": [
-    "No fixed whole-page ceiling. Budget what must arrive before the first",
-    "words and picture show; the rich scene or film loads after that under",
-    "its own written budget, and both are measured."
+    "No fixed MB or KB ceiling anywhere. An unoptimised file goes back with",
+    "the reason; its size alone never does. An aim in MB may be told as an",
+    "aim. What refuses is what a visitor feels on the finished page."
    ],
    "condition": [
-    "Booking, enquiry and buying pages without 3D keep the landing and",
-    "store budgets. References run from about 1 MB to about 70 MB."
+    "Lead ruling of 24 December (4za, 5ah, 5bb). References run from about",
+    "1 MB to about 70 MB."
    ],
    "authority": [
     "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
@@ -692,10 +692,11 @@
     "How large must a tap target be?"
    ],
    "answer": [
-    "44 px for main actions and primary controls; never under 24 by 24."
+    "44 by 44 px for anything tapped on a phone, 48 for the main action;",
+    "only a link inside a running sentence is exempt."
    ],
    "condition": [
-    "24 px is the standard's floor for small inline controls."
+    "Lead ruling of 24 December: the 24 px floor is gone."
    ],
    "authority": [
     "WCAG 2.2 target size; our own main-action rule"

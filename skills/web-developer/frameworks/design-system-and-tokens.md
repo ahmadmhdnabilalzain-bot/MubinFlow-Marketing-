@@ -68,8 +68,8 @@ All are starting points; change with reason. [judgment]
 - Breakpoints: a mobile base, then 768 and 1200 px, added only where
   the layout breaks. See [responsive layout](responsive-layout.md).
 - Target size 44 by 44 CSS px for main actions and primary controls,
-  with an 8 px gap between neighbours [judgment]; nothing under 24 by
-  24, the WCAG 2.2 AA floor (2.5.8). [S10]
+  with an 8 px gap between neighbours [judgment]; anything
+  tapped on a phone is 44 by 44 or more, 48 for the main action. [S10]
 
 ## Layers and mapping
 

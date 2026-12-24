@@ -1,6 +1,6 @@
 // The help widget on the client's pages (LEDGER 4np). Planted faults,
 // each seen failing then removed: the widget taken out of the client
-// layout; a complaint stored without being held for a person.
+// layout; a complaint filed without a support entry for a senior agent.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -64,27 +64,32 @@ describe("the help widget is on every client page", () => {
 });
 
 describe("a ticket is opened on the job with page, step and words", () => {
-  it("a complaint is held for a person and tells the operator",
+  it("a complaint goes to a senior agent, never to a person",
     async () => {
       const r = await ask({ kind: "complaint", words: "The logo is wrong",
         page: `/client/job/${w.job}` });
+      expect(r.ok).toBe(true);
       const t = await marketingTicketsOf(w.kit.ports.store, CLIENT, w.job);
       expect(t).toHaveLength(1);
-      expect(t[0]).toMatchObject({ kind: "complaint", heldForPerson: true,
+      expect(t[0]).toMatchObject({ kind: "complaint",
         words: "The logo is wrong", page: `/client/job/${w.job}`,
         step: "pay", state: "open" });
-      const inbox = await w.kit.ports.notify.list(CLIENT,
-        { kind: "operator" });
-      expect(inbox.ok && inbox.items.some((i) =>
-        i.refersTo.includes((t[0] as { id: string }).id))).toBe(true);
+      const e = await w.kit.ports.store.list(CLIENT, "support-entry");
+      expect(e.ok && e.records.map((x) => x.record)).toContainEqual(
+        expect.objectContaining({ topic: "complaint",
+          seat: "account-manager", escalatesTo: "managing-director",
+          message: "The logo is wrong", state: "open" }));
     });
-  it("a stuck ticket is opened and not held for a person", async () => {
+  it("a stuck ticket is opened and filed for an answer", async () => {
     const r = await ask({ kind: "stuck", words: "I cannot pay",
       page: "/client/plan" });
     expect(r.ok).toBe(true);
     const all = await w.kit.ports.store.list(CLIENT, "help-ticket");
     expect(all.ok && all.records.map((x) => x.record)).toContainEqual(
-      expect.objectContaining({ kind: "stuck", heldForPerson: false }));
+      expect.objectContaining({ kind: "stuck" }));
+    const e = await w.kit.ports.store.list(CLIENT, "support-entry");
+    expect(e.ok && e.records.map((x) => x.record)).toContainEqual(
+      expect.objectContaining({ topic: "other", message: "I cannot pay" }));
   });
   it("a page outside the client's own is refused", async () => {
     const r = await ask({ kind: "stuck", words: "x", page: "/owner" });
