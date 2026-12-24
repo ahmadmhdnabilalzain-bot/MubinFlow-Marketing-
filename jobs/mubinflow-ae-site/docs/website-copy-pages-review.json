@@ -1,8 +1,8 @@
 {
   "scores": {
-    "Insurance Brokers": 86,
-    "Marketing": 77,
-    "Projects": 87
+    "Insurance Brokers": 84,
+    "Marketing": 81,
+    "Projects": 85
   },
   "sentBack": [
     "Marketing",
@@ -10,5 +10,5 @@
     "Projects"
   ],
   "refused": {},
-  "of": "42c9236986d6fbea"
+  "of": "974170f823601e23"
 }
