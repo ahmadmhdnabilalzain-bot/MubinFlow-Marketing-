@@ -7,6 +7,7 @@ import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { DAY0, TODAY, entries, envelope, facts, signer } from "./helpers";
 import type { Entry } from "./helpers";
 import { docOf, facts as nextFacts } from "./e4-kit";
+import { marks } from "./marks";
 
 const ED = MARKETING_ARABIC_REVIEWER;
 const without = entries.filter((e) => e.inProduct && e.signOff !== null
@@ -25,7 +26,7 @@ const code = (r: { ok: boolean; code?: string }) => r.ok ? "ok" : r.code;
 const review = (by: string) => ({ kind: "review", by, verdict: "agree",
   date: TODAY });
 const signOff = (e: Entry) => ({ kind: "sign-off", by: signer(e),
-  date: TODAY });
+  date: TODAY, scores: marks(e.id) });
 
 describe("Arabic in a document whose row omits the editor asks nothing",
   () => {

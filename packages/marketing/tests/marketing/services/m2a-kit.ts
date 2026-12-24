@@ -19,6 +19,7 @@ import {
   marketingToolHost, type MarketingOrchestratorOptions,
   type MarketingScript,
 } from "../../../src/marketing";
+import { marks } from "./m2a-marks";
 
 export const DATE = "2026-12-06";
 export const PERIOD = "2026-12-01-31d";
@@ -142,13 +143,15 @@ function callsFor(t: MarketingTask, todo: Todo) {
       submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
         false, answersOf(t.todo)) }];
     case "review": return [{ tool: "review_record" as const,
-      input: { client, ref, verdict: "agree",
+      input: { client, ref, verdict: "agree", scores: marks(ref.artifact),
         note: "Department position: agreed.",
         ...(closesOf(t.todo).length === 0 ? {}
           : { closes: closesOf(t.todo) }) } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
-      kind: todo.step === "approve" ? "approval" : "sign-off" } }];
+      kind: todo.step === "approve" ? "approval" : "sign-off",
+      ...(todo.step === "approve" ? {}
+        : { scores: marks(ref.artifact) }) } }];
     case "release": return [{ tool: "signoff_decide" as const, input: {
       client, ref, decision: "pass", openItems: [], kind: "release" } }];
     case "show": {

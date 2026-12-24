@@ -19,6 +19,7 @@ import {
   withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
+import { marks } from "./marks";
 
 const F: MarketingNextFacts = { major: false, conditions: [],
   client: "walk-client", period: "2026-12-01-31d", today: "2026-12-20",
@@ -145,7 +146,10 @@ describe("agreement with status.ts", () => {
       case "show": return { kind: "show", by, date, level: 1 };
       case "release": return release(date);
       case "submit": return { kind: s.kind, by };
-      case "review": return { kind: s.kind, by, verdict: "agree", date };
+      case "review": return { kind: s.kind, by, verdict: "agree", date,
+        scores: marks(s.artifact) };
+      case "sign-off": return { kind: s.kind, by, date,
+        scores: marks(s.artifact) };
       default: return { kind: s.kind, by, date } as MarketingMove;
     }
   };

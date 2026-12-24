@@ -13,6 +13,7 @@ import type { Doc, Item, Settings } from "./walkthrough-kit";
 import {
   applyOrStop, clientWords, factsOf, moveOfStep, needsApproval, releaseMove,
 } from "./walkthrough-steps";
+import { marks } from "./marks";
 
 const PAID = { order: "walk-client",
   orders: [{ id: "walk-client", paid: true }] };
@@ -72,11 +73,12 @@ function review(c: Ctx, doc: Doc): Doc {
   let d = doc;
   if (c.s.alter?.outsiderReview === d.envelope.artifact) {
     d = move(c, d, { kind: "review", by: outsiderOf(d.envelope.artifact),
-      verdict: "agree", date: at(c),
+      verdict: "agree", date: at(c), scores: marks(d.envelope.artifact),
       note: "Department position: agreed." });
   }
   for (const by of e?.reviewers ?? []) {
     d = move(c, d, { kind: "review", by, verdict: "agree", date: at(c),
+      scores: marks(d.envelope.artifact),
       note: "Department position: agreed." });
   }
   return d;
@@ -90,7 +92,8 @@ function signed(c: Ctx, doc: Doc): Doc {
   assertSubmit(d, "for-review");
   d = review(c, d);
   if (c.s.alter?.skipSignOff !== id) {
-    d = move(c, d, { kind: "sign-off", by: e.signOff, date: at(c) });
+    d = move(c, d, { kind: "sign-off", by: e.signOff, date: at(c),
+      scores: marks(id) });
   }
   if (e.approval && needsApproval(e, c.s.major)) {
     d = move(c, d, { kind: "approve", by: e.approval.by, date: at(c) });

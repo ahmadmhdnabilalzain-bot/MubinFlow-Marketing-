@@ -11,6 +11,9 @@ the performance-lead.
 **Inputs**: `seo-change-set` (list of changes with page, change,
 reason, priority), `seo-audit` (the evidence behind it), current
 crawl, access to staging.
+**Client's site**: we never hold a client's password; a change set is
+handed over as a ready package, or applied only where the client gave
+access by their platform's own grant and pressed yes for that very set.
 **Output**: changes prepared on staging and, once the client releases
 them, live; a diff list with before and after evidence and a
 `qa-report` section; the seo-specialist confirms.

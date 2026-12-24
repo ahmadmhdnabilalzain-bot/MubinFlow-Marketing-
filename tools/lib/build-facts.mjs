@@ -31,12 +31,23 @@ export function reviewLines(id, arts, org) {
     || a.signOff === id);
   const lines = ['### Artifacts you review or sign', ''];
   if (rows.length === 0) lines.push('You review or sign none.');
+  // Said once, not on every line it is true of.
+  if (rows.some((a) => a.signOff === id)) {
+    const own = bossOf(org, id);
+    lines.push(`Where you sign, you are the signer, under ${own
+      ? code(own) : 'none'}.`, '');
+  }
   for (const a of rows) {
-    const verb = a.signOff === id ? 'you sign' : 'you review';
+    if (a.signOff === id) {
+      lines.push(...bullet(`${code(a.id)} (you sign): maker `
+        + code(a.producer)));
+      continue;
+    }
     const signer = a.signOff ? code(a.signOff) : 'none';
     const boss = a.signOff && bossOf(org, a.signOff);
     const up = boss ? code(boss) : 'none';
-    lines.push(...bullet(`${code(a.id)} (${verb}): maker ${code(a.producer)};`
+    lines.push(...bullet(`${code(a.id)} (you review): maker ${
+      code(a.producer)};`
       + ` signer ${signer}; signer's manager ${up}`));
   }
   return lines;

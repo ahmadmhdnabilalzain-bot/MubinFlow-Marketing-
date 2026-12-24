@@ -37,7 +37,7 @@ test('4rd: every approval in the lifecycle is made by the seat the '
     }
     n++;
   }
-  assert.equal(n, 82);
+  assert.equal(n, 80);
 });
 
 test('4rd: the matrix names no person and no seat above the chart', () => {

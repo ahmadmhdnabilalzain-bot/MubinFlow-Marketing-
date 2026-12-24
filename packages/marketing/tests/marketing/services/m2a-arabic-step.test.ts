@@ -6,6 +6,7 @@ import {
 import {
   CLIENT, PERIOD, docOf, m2aRig, runFor, said, storeDoc, type M2aRig,
 } from "./m2a-kit";
+import { marks } from "./m2a-marks";
 
 const REF = { artifact: "client-brief", version: 2 };
 const NAME = "مخبز الأمل";
@@ -94,7 +95,8 @@ describe("a working paper that carries Arabic", () => {
       const sg = await runFor(r, "account-manager", "sign-off",
         "client-brief", 2);
       const a = await sg.host.call("signoff_decide", { client: CLIENT,
-        ref: REF, kind: "sign-off", decision: "pass", openItems: [] });
+        ref: REF, kind: "sign-off", decision: "pass", openItems: [],
+        scores: marks(REF.artifact) });
       expect(said(a as never)).not.toMatch(/^arabic-review-missing/);
     });
 });
@@ -115,12 +117,14 @@ describe("a document the Arabic editor made", () => {
       for (const by of rows) {
         const x = await runFor(r, by, "review", SHEET.artifact, 1);
         expect((await x.host.call("review_record", { client: CLIENT,
-          ref: SHEET, verdict: "agree" })).ok).toBe(true);
+          ref: SHEET, verdict: "agree",
+          scores: marks(SHEET.artifact) })).ok).toBe(true);
       }
       const sg = await runFor(r, row.signOff!, "sign-off",
         SHEET.artifact, 1);
       const a = await sg.host.call("signoff_decide", { client: CLIENT,
-        ref: SHEET, kind: "sign-off", decision: "pass", openItems: [] });
+        ref: SHEET, kind: "sign-off", decision: "pass", openItems: [],
+        scores: marks(SHEET.artifact) });
       expect(said(a as never)).toBe("");
       const after = await docOf(r, "arabic-brand-sheet", 1);
       expect(after!.record.envelope.status).toBe("signed-off");

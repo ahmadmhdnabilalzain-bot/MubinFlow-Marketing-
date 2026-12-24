@@ -242,6 +242,7 @@ export * from "./marketing-reference-index";
 export * from "./marketing-registry";
 export * from "./marketing-rhythm";
 export * from "./marketing-rights-record";
+export * from "./marketing-rubric";
 export * from "./marketing-seats";
 export * from "./marketing-site-accounts";
 export * from "./marketing-site-address";

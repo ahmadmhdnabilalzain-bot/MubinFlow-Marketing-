@@ -14,8 +14,8 @@
 - Classes: content, template, robots, indexing
 - Answers: F-03, F-05, K-02, K-05
 - Planned launch: one week after the January 2027 core update ends
-- Applied by: `web-developer`, through a connection the client made
-  themselves; we never hold a password.
+- Applied by: `web-developer`, only with the client's grant on their own
+  platform and their yes for this set; we never hold a client's password.
 - Test or rollout: test
 
 ## Changes

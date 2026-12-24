@@ -118,6 +118,12 @@ test('no picture prompt asks the model for lettering', () => {
 test('launch and change sets hand over, with no password of the client', () => {
   assert.match(read('skills/project-manager/templates/website-launch.md'),
     /Website hand-over: release zip/);
-  assert.match(read('skills/seo-specialist/templates/seo-change-set.md'),
-    /we never hold a password/);
+  const places = ['templates/seo-change-set.md', 'tools.md']
+    .map((f) => `skills/seo-specialist/${f}`)
+    .concat('skills/web-developer/playbooks/technical-seo-changes.md');
+  for (const f of places) {
+    assert.match(read(f).replace(/\s+/g, ' '), new RegExp('ready package, or '
+      + 'applied only where the client gave access by their platform\'s own '
+      + 'grant and pressed yes for that very set'), f);
+  }
 });

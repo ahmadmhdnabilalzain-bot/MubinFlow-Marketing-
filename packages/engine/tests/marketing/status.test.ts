@@ -9,6 +9,7 @@ import {
 } from "./helpers";
 import type { Entry } from "./helpers";
 import { recordOf } from "./outward-kit";
+import { marks } from "./marks";
 
 const D1 = "2026-12-02";
 const D2 = "2026-12-03";
@@ -18,7 +19,7 @@ const rel = (o: object = {}): MarketingMove => ({
 const sub = (e: Entry): MarketingMove =>
   ({ kind: "submit", by: agent(e.producer) });
 const sign = (e: Entry, date = D1): MarketingMove =>
-  ({ kind: "sign-off", by: signer(e), date });
+  ({ kind: "sign-off", by: signer(e), date, scores: marks(e.id) });
 const run = (e: Entry, status: string, move: MarketingMove, f = {},
   patch: object = {}) =>
   marketingApplyMove(envelope(e, { status, ...patch }),
@@ -58,7 +59,8 @@ describe("submit", () => {
 describe("review", () => {
   const e = reviewed();
   const move = (by: string = e.reviewers[0]!): MarketingMove =>
-    ({ kind: "review", by: agent(by), verdict: "agree", date: D1 });
+    ({ kind: "review", by: agent(by), verdict: "agree", date: D1,
+      scores: marks(e.id) });
   it("records a review by a catalogue reviewer", () => {
     const r = run(e, "in-review", move());
     expect(r.ok && r.envelope.reviews).toHaveLength(1);

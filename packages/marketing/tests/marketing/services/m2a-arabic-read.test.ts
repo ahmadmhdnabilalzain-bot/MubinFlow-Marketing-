@@ -8,6 +8,7 @@ import {
 import {
   CLIENT, PERIOD, m2aRig, runFor, storeDoc,
 } from "./m2a-kit";
+import { marks } from "./m2a-marks";
 
 const ED = "arabic-editor";
 const rows = MARKETING_ARTIFACTS.filter((a) => a.inProduct
@@ -69,7 +70,8 @@ describe("the Arabic editor, on a listed document that carries Arabic", () => {
       artifact: id, version: V });
     expect(ok(read)).toBe(true);
     const rev = await host.call("review_record", { client: CLIENT,
-      ref: { artifact: id, version: V }, verdict: "agree" });
+      ref: { artifact: id, version: V }, verdict: "agree",
+      scores: marks(id) });
     expect(ok(rev)).toBe(true);
   }, 60_000);
   it("a listed document with Arabic cannot be signed off unreviewed",

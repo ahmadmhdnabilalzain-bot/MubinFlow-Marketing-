@@ -7,6 +7,7 @@ import {
   CLIENT, m2aRig, runFor, said, scriptOf, storeDoc,
   submission, walkAll,
 } from "./m2a-kit";
+import { marks } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   code: string; output?: any };
@@ -32,7 +33,8 @@ describe("review focus: another client's document", () => {
     // Whole, well-shaped calls: only the client can be what is refused.
     const ref = { artifact: "client-brief", version: 1 };
     const calls: [string, object][] = [
-      ["review_record", { ref, verdict: "agree" }],
+      ["review_record", { ref, verdict: "agree",
+        scores: marks(ref.artifact) }],
       ["signoff_decide", { ref, kind: "sign-off", decision: "pass",
         openItems: [] }],
       ["task_update", { task: mine.task.id, status: "done" }],
@@ -114,7 +116,8 @@ describe("review focus: a document that carries Arabic", () => {
       const e = await runFor(r, "arabic-editor", "review",
         "brand-guidelines");
       expect(ASK(await e.host.call("review_record", { client: CLIENT,
-        ref: input.ref, verdict: "agree" })).ok).toBe(true);
+        ref: input.ref, verdict: "agree",
+        scores: marks(input.ref.artifact) })).ok).toBe(true);
       expect(ASK(await s.host.call("signoff_decide", input)).ok).toBe(true);
     });
   it("needs no Arabic editor when the words carry no Arabic", async () => {
@@ -158,7 +161,8 @@ describe("attack: the same thing asked twenty times at once", () => {
       "marketing-strategy");
     const revs = await Promise.all(Array.from({ length: 20 }, () =>
       rv.host.call("review_record", { client: CLIENT, ref: {
-        artifact: "marketing-strategy", version: 1 }, verdict: "agree" })));
+        artifact: "marketing-strategy", version: 1 }, verdict: "agree",
+        scores: marks("marketing-strategy") })));
     expect(revs.filter((x) => x.ok).length).toBe(1);
     await storeDoc(r, "client-update", 1, "draft");
     const up = await runFor(r, "account-manager", "show", "client-update");

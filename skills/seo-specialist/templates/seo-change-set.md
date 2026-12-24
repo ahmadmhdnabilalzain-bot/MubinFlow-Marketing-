@@ -6,9 +6,9 @@ structure is in the block below. The web-developer reads, for each change, the
 page, the change, the reason, the priority and the effort; the copywriter
 reads the body-copy rows. Any change to a live site is a release by the client
 (release level, LEDGER 4a), or applied under a standing release. On a client's
-own live site the change set is files and steps the client applies, or is
-applied through a connection the client made themselves; we never hold a
-password.
+own live site there is one rule: we never hold a client's password; a change
+set is handed over as a ready package, or applied only where the client gave
+access by their platform's own grant and pressed yes for that very set.
 
 ```
 # On-page and technical changes to implement (`seo-change-set`)
@@ -28,8 +28,8 @@ password.
   structured data, speed.
 - Answers: finding ids and cluster ids it responds to, ids only.
 - Planned launch: YYYY-MM-DD.
-- Applied by: the client from these steps, or an agent id through a
-  connection the client made; we never hold a password.
+- Applied by: the client from the ready package, or an agent id where the
+  client gave their platform's own grant and pressed yes for this set.
 - Test or rollout: one of test, rollout with monitoring.
 
 ## Changes

@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676213
+   "bytes": 15676171
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199315
+   "bytes": 11199273
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885563
+   "bytes": 12885482
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847907
+   "bytes": 13847826
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249373
+   "bytes": 11249675
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -852,7 +852,7 @@
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571503
+   "bytes": 6571786
   },
   "social-campaigns/craft": {
    "files": 1693,
@@ -860,11 +860,11 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173947
+   "bytes": 10173844
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430996
+   "bytes": 430895
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433561
+   "bytes": 5433480
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491572
+   "bytes": 4491569
   },
   "social-content/rules": {
    "files": 34,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e7daa6c0e98368ca",
+   "93c50a75232e9b3a",
    "rules",
-   302725
+   303068
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "a83173aa68e7cb4b",
+     "87a702e913539b6a",
      "order-steps",
      31957
     ]
@@ -14400,9 +14400,9 @@
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "7ef65c07f32953ca",
+       "f9b76b2c94614e97",
        "studies",
-       11508
+       11469
       ]
      },
      "vehicles-action": {
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "47e50173856379cf",
+      "9cbb375d26bf5020",
       "craft",
-      15243
+      15178
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "44ef776b3e97c7f1",
+      "6b353ac4ab35b529",
       "studies",
-      6049
+      6007
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -30372,16 +30372,16 @@
      "proposal-draft.md": [
       "Template: proposal draft",
       "Artifact `proposal-draft`. Producer: Managing D...",
-      "e4dc6e2f28c954d7",
+      "07714607d17cd663",
       "order-steps",
-      1949
+      1905
      ],
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "98716fc04c45cf55",
+      "2eb128d97c41cd9a",
       "order-steps",
-      5200
+      5143
      ]
     },
     "tools.md": [
@@ -38429,10 +38429,10 @@
      ],
      "rimal-change-set.md": [
       "On-page and technical changes to implement (`se...",
-      "themselves; we never hold a password.",
-      "9a4122a90fe71539",
+      "platform and their yes for this set; we never h...",
+      "e69b3748ea3441d7",
       "studies",
-      4832
+      4871
      ],
      "sahaab-keyword-map.md": [
       "Keyword clusters mapped to pages (`keyword-map`)",
@@ -39286,17 +39286,17 @@
      "seo-change-set.md": [
       "Template: seo-change-set",
       "Artifact `seo-change-set`: on-page and technica...",
-      "3bfe129321e370de",
+      "c2466391e81d7d38",
       "craft",
-      4201
+      4291
      ]
     },
     "tools.md": [
      "Tools the SEO specialist operates",
      "Verified: 2026-12-14. Quotas and plans change;...",
-     "b3c0e0d786bc59e6",
+     "8b40266a30628a6f",
      "craft",
-     13107
+     13300
     ],
     "uae.md": [
      "SEO in the UAE",
@@ -44949,9 +44949,9 @@
     "framing-composition.md": [
      "Cinematography: framing and composition",
      "We never shoot or reshoot: where this page says...",
-     "bcf7b563e821d7ef",
+     "a106cf3eea51c991",
      "craft",
-     14196
+     14158
     ],
     "light-numbers.md": [
      "Light: numbers for planning",
@@ -47569,9 +47569,9 @@
      "technical-seo-changes.md": [
       "Playbook: apply a seo-change-set",
       "Verified: 2026-12-06",
-      "3826e3464c121960",
+      "dd4633ab8f0451f0",
       "craft",
-      6787
+      6999
      ],
      "tracking-implementation.md": [
       "Playbook: tracking implementation",

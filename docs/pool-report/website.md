@@ -21,12 +21,12 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5448 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5452 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5017 sources, 28762 KB.
+5017 sources, 28763 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 473 KB | 121108 |
 | review | 299 KB | 76648 |
 | plan | 259 KB | 66396 |
-| study | 620 KB | 158638 |
+| study | 620 KB | 158641 |
 | all | 252 KB | 64479 |
 
 - make opens: rules, craft, taste

@@ -3,6 +3,7 @@ import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
   getDoc,
 } from "./m2a-kit";
+import { marks } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -20,7 +21,8 @@ async function strategy(r: Rig) {
 const review = async (r: Rig, agent: string, verdict = "agree",
   extra: object = {}) => ASK(await (await runFor(r, agent, "review",
   "marketing-strategy")).host.call("review_record",
-  { client: CLIENT, ref: REF, verdict, ...extra }));
+  { client: CLIENT, ref: REF, verdict, scores: marks(REF.artifact),
+    ...extra }));
 const decide = async (r: Rig, agent: string, kind: string, decision:
   string, openItems: unknown[] = [], step = kind === "approval"
   ? "approve" : "sign-off") => ASK(await (await runFor(r, agent, step,

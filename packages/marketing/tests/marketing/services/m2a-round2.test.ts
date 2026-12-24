@@ -14,6 +14,7 @@ import {
   CLIENT, PERIOD, askAsClient, getDoc, m2aRig, runFor, said, storeDoc,
   submission, walkAll,
 } from "./m2a-kit";
+import { marks } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   code: string; output?: any };
@@ -107,7 +108,8 @@ describe("round 2, 4: Arabic in a working paper asks no editor", () => {
       const x = await runFor(r, a, "review", "marketing-strategy");
       expect(ASK(await x.host.call("review_record", { client: CLIENT,
         ref: { artifact: "marketing-strategy", version: 1 },
-        verdict: "agree" })).ok).toBe(true);
+        verdict: "agree", scores: marks("marketing-strategy") })).ok)
+        .toBe(true);
     }
     const g = await getDoc(r, "marketing-strategy", 1);
     expect(JSON.stringify(g.ok && g.record.body)).toMatch(/[؀-ۿ]/);

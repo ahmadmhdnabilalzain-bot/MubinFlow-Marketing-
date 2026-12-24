@@ -6167,18 +6167,18 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"4d94401e49",
+   "hash":"2a8f13b535",
    "tags":[
-   "pages","canonicals","crawl","robots","redirects","change","staging",
-   "links"
+   "pages","canonicals","crawl","robots","change","redirects","site",
+   "staging"
   ],"sections":[
    [1,1,"Playbook: apply a seo-change-set"],
-   [18,2,"Steps"],
-   [61,2,"Decision points"],
-   [73,2,"Web-side SEO rules you apply"],
-   [111,2,"Failure modes"],
-   [120,2,"Effort"],
-   [125,2,"Choosing"]
+   [21,2,"Steps"],
+   [64,2,"Decision points"],
+   [76,2,"Web-side SEO rules you apply"],
+   [114,2,"Failure modes"],
+   [123,2,"Effort"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "tracking-implementation.md",

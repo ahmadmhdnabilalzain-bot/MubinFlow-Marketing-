@@ -1,5 +1,6 @@
 // The tools an agent may call: its only ways to act. The host
 // knows which agent is calling and when, so no input names either.
+import { MarketingRubricScores } from "./marketing-rubric";
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingEnvelope } from "./marketing-envelope";
@@ -198,6 +199,8 @@ export const MarketingReviewRecordInput = z.strictObject({
   ref: MarketingRef,
   verdict: z.enum(["agree", "change", "object"]).optional(),
   note: note.optional(),
+  /** A pass on what a client sees: a score per rubric line. */
+  scores: MarketingRubricScores.optional(),
   points: z.array(MarketingPoint).optional(),
   closes: z.array(MarketingPointClose).optional(),
   touches: z.array(MarketingSection).optional(),
@@ -226,6 +229,8 @@ export const MarketingSignoffDecideInput = z.strictObject({
   kind: z.enum(["sign-off", "approval", "release"]),
   decision: z.enum(["pass", "return"]),
   openItems: OpenItems,
+  /** A score per rubric line, where the signer is the only reviewer. */
+  scores: MarketingRubricScores.optional(),
 }).superRefine((v, ctx) => {
   if (v.decision === "return" && v.openItems.length === 0) {
     fail(ctx, ["openItems"], "a return lists at least one open item");

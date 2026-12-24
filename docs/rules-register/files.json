@@ -96480,7 +96480,8 @@
    "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "themselves; we never hold a password. ⏎ ## Do not touch"
+    "platform and their yes for this set; we never hold a ",
+    "client's password. ⏎ ## Do not touch"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98240,12 +98241,11 @@
   },
   {
    "id": "skills/seo-specialist/templates/seo-change-set.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "applied through a connection the client made themselves; ",
-    "we never hold a ⏎ connection the client made; we never ",
-    "hold a password."
+    "own live site there is one rule: we never hold a client's ",
+    "password; a change ⏎ ## Do not touch"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98256,12 +98256,12 @@
   },
   {
    "id": "skills/seo-specialist/tools.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "seo-geo",
    "words": [
-    "The platform-specs and measurement packs do not hold ",
-    "these; this pack ⏎ that could not be measured says so, and ",
-    "is never filled in."
+    "change-set review passes. We never hold a client's ",
+    "password; a change set is ⏎ The platform-specs and ",
+    "measurement packs do not hold these; this pack"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110939,12 +110939,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/technical-seo-changes.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "website",
    "words": [
-    "seo-specialist and cro-specialist's views; do not decide ",
-    "silently. ⏎ do not disallow a page you need to be ",
-    "de-indexed. [S138]"
+    "**Client's site**: we never hold a client's password; a ",
+    "change set is ⏎ seo-specialist and cro-specialist's views; ",
+    "do not decide silently."
    ],
    "check": "review",
    "reasonKey": "guidance",

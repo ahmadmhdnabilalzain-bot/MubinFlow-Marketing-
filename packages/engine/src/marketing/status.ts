@@ -1,3 +1,4 @@
+import { marketingPassRefusal } from "@payroll/contract";
 import {
   MARKETING_ARABIC_REVIEWER,
   MarketingAgentId,
@@ -101,8 +102,17 @@ function reviewsProblem(c: Ctx): Out | null {
     + "on this version, so it cannot be signed off.") : null;
 }
 
+/** Where the row names no reviewer the signer's pass is the only one,
+ * so it is the one the rubric scores. */
+function unscored(c: Ctx, m: Move<"sign-off">): Out | null {
+  if (c.entry.reviewers.length > 0) return null;
+  const why = marketingPassRefusal(c.env.artifact, m.scores);
+  return why ? no("rubric-scores", why) : null;
+}
+
 function signOff(c: Ctx, m: Move<"sign-off">): Out {
-  const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c);
+  const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c)
+    ?? unscored(c, m);
   if (bad) return bad;
   const kept = marketingSignPoints(c.env, m.by, m.recorded ?? []);
   if ("missing" in kept) {
@@ -111,7 +121,8 @@ function signOff(c: Ctx, m: Move<"sign-off">): Out {
   }
   return done(c.env, {
     status: "signed-off",
-    signOff: { by: m.by, date: m.date },
+    signOff: { by: m.by, date: m.date,
+      ...(m.scores === undefined ? {} : { scores: m.scores }) },
     ...(c.env.ledger === undefined ? {} : { ledger: kept.ledger }),
   });
 }

@@ -5,6 +5,7 @@
 import type {
   MarketingEnvelope, MarketingLedgerPoint, MarketingPoint,
 } from "@payroll/contract";
+import { marketingPassRefusal } from "@payroll/contract";
 import { done, no } from "./status-core";
 import type { MarketingMoveContext as Ctx, Out } from "./status-core";
 import type { MarketingMove } from "./status-moves";
@@ -110,6 +111,9 @@ export function marketingReviewPoints(c: Ctx, m: Review): Out {
   }
   const { kind: _k, ...rest } = m;
   const review = { ...rest, verdict: m.verdict ?? want };
+  const unscored = review.verdict === "agree"
+    ? marketingPassRefusal(c.env.artifact, m.scores) : null;
+  if (unscored) return no("rubric-scores", unscored);
   return done(c.env, { reviews: [...c.env.reviews, review],
     ledger: afterReview(c.env, m) as MarketingLedgerPoint[] });
 }

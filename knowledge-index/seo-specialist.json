@@ -374,7 +374,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"da7007d56a",
+   "hash":"e2618b134a",
    "tags":[
    "read","search","site","pages","agent","data","tools","console"
   ],"sections":[
@@ -390,13 +390,13 @@
    [91,2,"Business Profile management"],
    [100,2,"Structured data testers"],
    [105,2,"Automation pattern"],
-   [115,2,"Limits this pack owns"],
-   [128,2,"Limits and settings read again, 2026-12-14"],
-   [150,2,"Choosing a tool"],
-   [165,2,"Traps"],
-   [175,2,"sitelook (the agency's own tool)"],
-   [192,2,"How this agent gets each senior tool's result"],
-   [239,2,"site-audit (the agency's own tool)"]
+   [117,2,"Limits this pack owns"],
+   [130,2,"Limits and settings read again, 2026-12-14"],
+   [152,2,"Choosing a tool"],
+   [167,2,"Traps"],
+   [177,2,"sitelook (the agency's own tool)"],
+   [194,2,"How this agent gets each senior tool's result"],
+   [241,2,"site-audit (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
@@ -480,7 +480,7 @@
   ]},
   {"file":
    "rimal-change-set.md",
-   "hash":"6b549597ab",
+   "hash":"d09af08915",
    "tags":[
    "coffee","rimal","roasted","product","title","cr-01","page","answers"
   ],"sections":[
@@ -2486,9 +2486,9 @@
   ]},
   {"file":
    "seo-change-set.md",
-   "hash":"007a9e4c43",
+   "hash":"18d73bd3ab",
    "tags":[
-   "change","changes","check","client","field","line","page","reads"
+   "change","changes","check","field","line","page","client","reads"
   ],"sections":[
    [1,1,"Template: seo-change-set"]
   ]}

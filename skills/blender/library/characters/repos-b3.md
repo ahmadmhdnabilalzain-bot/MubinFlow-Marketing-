@@ -8,8 +8,7 @@ and BlenRig GPL-3.0, VIPER and sl-animation MIT, Rokoko LGPL-3.0, OpenPose
 non-commercial; MB-Lab still has none at four paths). GitHub's API refused
 this session, so every "last activity" date is the 2026-12-13 reading, not
 re-read. Nothing was installed or run: all the code here is third-party.
-Licence files were read from the raw file at the
-link in each source entry. Last activity is the repository's last
+Licence files were read raw at each entry's link. Last activity is the last
 push date from the GitHub search record on the same day. "Headless in
 5.3" is [unverified] for every add-on except Rigify, which was run with
 the bpy 5.3.1 module [S755]; the other add-ons were not installed.

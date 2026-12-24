@@ -12,6 +12,7 @@ import {
   approvalOf, DAY0, entries, envelope, releasable, releaserOf, TODAY,
 } from "./helpers";
 import type { Entry } from "./helpers";
+import { marks } from "./marks";
 
 const AGENTS = MarketingAgentId.options;
 const DATES = ["2026-11-30", DAY0, "2026-12-02", "2026-12-05", "2026-12-09"];
@@ -93,8 +94,10 @@ function proper(e: Entry): MarketingMove[] {
   const by = (kind: string, who: string | null | undefined, o = {}) =>
     who ? [{ kind, by: who, date, ...o }] : [];
   return [{ kind: "submit", by: e.producer },
-    ...e.reviewers.flatMap((r) => by("review", r, { verdict: "agree" })),
-    ...by("sign-off", e.signOff), ...by("approve", e.approval?.by),
+    ...e.reviewers.flatMap((r) => by("review", r, { verdict: "agree",
+      scores: marks(e.id) })),
+    ...by("sign-off", e.signOff, { scores: marks(e.id) }),
+    ...by("approve", e.approval?.by),
     { kind: "client-approve", name: "Faisal", role: "Owner", date,
       proof: "Email" },
     { kind: "release", by: releaserOf(e), date, level: 1 },
@@ -169,9 +172,11 @@ describe("the walk to release", () => {
     if (e.signOff !== null) {
       moves.push({ kind: "submit", by: e.producer });
       for (const by of e.reviewers) {
-        moves.push({ kind: "review", by, verdict: "agree", date: D });
+        moves.push({ kind: "review", by, verdict: "agree", date: D,
+          scores: marks(e.id) });
       }
-      moves.push({ kind: "sign-off", by: e.signOff, date: D });
+      moves.push({ kind: "sign-off", by: e.signOff, date: D,
+          scores: marks(e.id) });
     }
     if (e.approval !== null && major) {
       moves.push({ kind: "approve", by: e.approval.by, date: D });

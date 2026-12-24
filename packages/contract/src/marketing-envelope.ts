@@ -1,3 +1,4 @@
+import { MarketingRubricScores } from "./marketing-rubric";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
@@ -33,6 +34,8 @@ const Review = z.strictObject({
   verdict: MarketingVerdict,
   date: IsoDate,
   note: text(1, 500).optional(),
+  /** The rubric scores a pass rests on. */
+  scores: MarketingRubricScores.optional(),
   /** The points this review raises; the verdict follows from them. */
   points: z.array(MarketingPoint).optional(),
   /** How it closed its own earlier blocking points. */
@@ -95,7 +98,9 @@ export const MarketingEnvelope = z.strictObject({
   status: MarketingStatus,
   builtFrom: z.array(MarketingRef),
   reviews: z.array(Review),
-  signOff: Decision.optional(),
+  /** With the scores, where the signer's pass is the only one. */
+  signOff: Decision.extend({ scores: MarketingRubricScores.optional() })
+    .optional(),
   approval: Decision.optional(),
   clientApproval: ClientApproval.optional(),
   release: Release.optional(),
