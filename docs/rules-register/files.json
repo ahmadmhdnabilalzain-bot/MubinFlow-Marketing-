@@ -26029,6 +26029,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/draft-pass.test.ts",
     "packages/engine/tests/marketing/fuzz-e4.test.ts"
    ]
   },
