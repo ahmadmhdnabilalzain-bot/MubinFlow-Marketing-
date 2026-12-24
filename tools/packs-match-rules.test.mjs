@@ -253,7 +253,7 @@ test('4rk: no change-order artifact or id is left in org or shapes', () => {
 // 4k: two paid makes of a take at most; no seat allows a third.
 const THIRD = new RegExp([
   'director may (?:allow|grant|approve)',
-  'may allow (?:a third|one, with the reason)',
+  '(?<![Nn]o seat )may allow (?:a third|one, with the reason)',
   'third attempt is (?:your|the) [^.]{0,30}(?:manager|director)',
   'third attempt \\(the manager', 'exception is wanted',
 ].join('|'), 'i');
@@ -274,6 +274,7 @@ test('4k: the planted third-make wordings are caught', () => {
     assert.equal(thirdAllowed('x', t).length, 1, t);
   }
   assert.equal(thirdAllowed('x', 'There is no third attempt.').length, 0);
+  assert.equal(thirdAllowed('x', 'No seat may allow a third.').length, 0);
 });
 
 // 4bn: the client never sees how the work was made.
