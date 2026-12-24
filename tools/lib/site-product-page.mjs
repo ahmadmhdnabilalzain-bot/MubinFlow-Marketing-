@@ -2,6 +2,7 @@
 // it names what the product covers in the client's filed line, never
 // "everything", and carries the approval line once. Pure.
 import { lineOf } from './site-filed.mjs';
+import { tableFaults } from './copy-table.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -65,6 +66,7 @@ export function productFaults(f, name, english) {
       ? [`leaves out the filed line, word for word: "${filed}"`] : []),
     ...(approvalRepeats(f, product, english) > 0
       ? ['says the approval line more than once'] : []),
+    ...tableFaults(english),
   ].map((fault) => ({ field: 'english', fault }));
 }
 

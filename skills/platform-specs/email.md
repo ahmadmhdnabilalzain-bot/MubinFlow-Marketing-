@@ -58,7 +58,7 @@ no change.
   `overflow`; animated GIFs show only the first frame [S51].
 - Later desktop versions are believed to keep the Word engine
   [unverified]; test them.
-- Therefore: table layout, width set in attributes, a first-frame GIF
+- Therefore: table layout, width set in attributes, a still first picture
   that carries the message, bulletproof buttons with padding on the
   cell [S51][judgment].
 

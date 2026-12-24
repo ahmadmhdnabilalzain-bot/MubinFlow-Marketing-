@@ -81,7 +81,7 @@ per cent margin line: the system buys the cheap-margin line.
   Manual: not offered in the same way.
 - LinkedIn lead form, small audience. Fits: Cost cap [S9012]. Does not fit:
   Maximum delivery (spends fast, buys cheap clicks). Near alternative: Manual:
-  only with a monitored person.
+  only where the channel agent checks bids daily.
 
 For each brief write why the nearest option is wrong; "the platform
 recommends it" is not a reason.

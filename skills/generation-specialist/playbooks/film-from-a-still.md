@@ -2,6 +2,10 @@
 
 Verified: 2026-12-06
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 An asset of kind `film-from-still`. The plan names the accepted still in
@@ -59,8 +63,8 @@ anatomy](../frameworks/prompt-method.md); words:
   still's list holds.
 - Still plus end still (`end_image_url`): where the last frame matters
   (an end card, a match cut); both stills share one ratio.
-- Film from words: only where no still can exist (see [film from
-  words](film-from-words.md)).
+- No film from words alone: where no client picture exists, make a
+  first picture and check it first.
 - Near alternative: a composite of a real photograph with a generated
   plate; right when a label must read at the last frame.
 
@@ -71,8 +75,8 @@ anatomy](../frameworks/prompt-method.md); words:
   their own shot, made small, or are cut in the edit [judgment].
 - The still has text in it (a label): the movement must not cross it;
   prefer a locked frame, or composite the label after [judgment].
-- The subject must travel far (a car driving): this is film from words or
-  reference, not a still with motion; the image may be one frame of it
+- The subject must travel far (a car driving): this needs a new first picture
+  or references, not a small move; the image may be one frame of it
   [judgment].
 - The still is not 9:16: do not crop in the prompt; remake the still at the
   right ratio, since the film's framing follows the picture [judgment].

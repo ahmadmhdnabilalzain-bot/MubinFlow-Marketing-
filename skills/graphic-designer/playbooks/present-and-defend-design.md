@@ -68,9 +68,9 @@ file, app, font and zoom produced it. A substituted font, a scaled
 export or a screenshot at another density changes the proportions.
 Then overlay and measure against the signed file, concede on the
 evidence, and refuse horizontal scaling of type or logo.
-Say yes to a request that serves the brief, "yes, and here is the
-cost" to a request that adds scope, and "not yet, here is why" to
-one that breaks a floor (contrast, a legal line, a platform rule).
+Say yes to a request that serves the brief, "yes, as a new order,
+and here is what it adds" to a request that adds scope, and "not yet, here is
+why" to one that breaks a floor (contrast, a legal line, a platform rule).
 Never say "you are wrong"; say "this serves your goal because...".
 
 ## Step 4: close the loop

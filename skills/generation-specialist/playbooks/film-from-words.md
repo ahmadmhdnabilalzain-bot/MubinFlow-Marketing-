@@ -4,11 +4,11 @@ Verified: 2026-12-06
 
 ## Trigger
 
-An asset of kind `film-from-words`: no still can exist, because the scene
-is a movement or a place no picture of the client holds (a journey, an
-establishing shot of a city morning, a mood sequence), and the production
-plan marks it generated. Prefer film from a still wherever a still can
-exist; film from words leaves all the look to the model [judgment].
+Never make a film from words alone: every shot starts from a first
+picture, made and checked first. A plan that names `film-from-words` is
+changed to `film-from-still`. This page is only for writing the words
+sent with that first picture, where the scene is a movement or a place
+no picture of the client holds [judgment].
 It is one shot inside a prepared film, never a film from a prompt alone:
 the prepared list and a complete guide record are on file first ([film
 method](../../media-generation/film-method.md), 5ax, 5aw).
@@ -22,9 +22,8 @@ anatomy](../frameworks/prompt-method.md).
 
 ## Steps
 
-1. Test the premise: can a still exist? If a still of the scene can be made
-   and accepted in one attempt, make it and use [film from a
-   still](film-from-a-still.md). Done when the answer is written in `why`.
+1. Make the first picture and accept it, then follow [film from a
+   still](film-from-a-still.md). Done when the picture is named in `why`.
 2. Count the beats the clip must hold. One beat is 2 to 3 seconds; keep to
    one dominant action arc [judgment]. Done when beats × 2.5 gives the
    duration, at least 4 and at most 15 unless stages are used.

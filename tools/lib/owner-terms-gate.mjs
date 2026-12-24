@@ -207,7 +207,7 @@ export function linesOf(text) {
 
 /** Every fault of a draft: { id, term, line } for each. `ids` limits
  * the terms checked (the brand terms are 4sv and 4pu). */
-export function ownerTermsFaults(text, ids, theirs) {
+export function ownerTermsFaults(text, ids, theirs, mail) {
   const out = [];
   const lines = linesOf(text);
   // no promise to come back with a price said in the next sentence
@@ -215,7 +215,7 @@ export function ownerTermsFaults(text, ids, theirs) {
   const known = theirs && theirNumbers(theirs);
   for (const raw of lines) {
     // in an agent's message a sum not the client's own is ours (5ca)
-    const sums = known && judgeSums(raw, known, SET_PRICES);
+    const sums = known && judgeSums(raw, known, SET_PRICES, mail);
     const line = sums && !sums.left ? sums.rest : raw;
     if (sums?.left && !priceFault(line)) {
       out.push(hit('4qq/4qy', PRICE_TERM, raw));
@@ -279,9 +279,10 @@ export function clientTextFaults(text, where, theirs = []) {
     return ownerTermsFaults(t, BRAND_IDS);
   }
   if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
-  // a reply is an agent's own message; mails and briefs are written texts
+  // what the agency writes to a client: a sum there is judged (5ca)
   const f = ownerTermsFaults(text, undefined,
-    kind === 'reply' ? theirs : undefined);
+    ['reply', 'brief', 'mail'].includes(kind) ? theirs : undefined,
+    kind === 'mail');
   return POSTS.includes(service) ? f.filter((x) => x.id !== '4gl') : f;
 }
 

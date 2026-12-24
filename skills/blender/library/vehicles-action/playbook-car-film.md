@@ -62,8 +62,8 @@ coast or city road); audio plan; budget in AED; compliance notes
 - Cycles or EEVEE: Cycles for hero shots with glass and a close car;
   EEVEE for backgrounds and fast cars under 5% of frame [S618][judgment].
 - Path or physics: path unless the car must crash (hand-off trick).
-- Real HDRI or built sky: Poly Haven CC0 HDRI for studio and road
-  reflections [S615]; built sky for Dubai-style sunset hero shots.
+- Built sky only: no downloaded HDRI, studio and road reflections
+  from our lamps and sky; built sky for Dubai-style sunset hero shots.
 - Frame rate: 24 only for a cinematic film; 30 to 60 for all other
   movement (5ai). We make no broadcast master; a TV station sheet
   wins for its file only.

@@ -46,7 +46,7 @@ changed a form, also open [form design evidence](
       (the schema's values), with the reason ([rules below](
       #decision-field)).
 - [ ] The learning is one sentence and is graded.
-- [ ] The post-launch monitoring date is set.
+- [ ] The date the client's team reads the figures after launch is noted.
 - [ ] The dependent assets (ads, emails, other-language page) are
       listed for update.
 

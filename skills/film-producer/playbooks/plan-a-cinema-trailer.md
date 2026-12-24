@@ -47,8 +47,7 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    back" line names them.
 6. Design the sound, row by row, before the picture (`frameworks/
    studio-standards.md`, sound numbers). Rows: music (a track with a
-   rights record; generated only once our music plan covers agency
-   use),
+   rights record; never generated),
    effects hits and risers, voice-over if any (Arabic and English
    versions are two tracks), and silences with their lengths. A
    modern trailer often drops the narrator and carries the story on

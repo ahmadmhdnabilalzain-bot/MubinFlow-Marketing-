@@ -11,14 +11,11 @@ before acting.
 
 ## Voices
 
-- Cloning or imitating a living person's voice needs that person's
-  explicit and informed consent; the provider's policy says so, and
-  also bars deceptive adverts, false endorsement and a minor's voice.
-  [S11] Record the consent in the manifest: who, what it covers, for
-  how long, where the proof is.
-- An influencer's, founder's or staff voice: get written consent for
-  the clone and for each use; a clone is a use of the person's
-  likeness (see compliance).
+- No real person's voice is cloned or imitated, consent or not; the
+  provider also bars deceptive adverts, false endorsement and a minor's
+  voice. [S11]
+- An influencer's, founder's or staff voice: their own recording, or a
+  designed or library voice; never a clone.
 - A famous voice, or a voice "in the style of" someone: do not.
 - A designed or library voice: check the voice's own licence and its
   notice period; library voices can be withdrawn. [S12]
@@ -122,8 +119,8 @@ where), disclosure. A blank row blocks the hand-off.
 ## Choosing
 
 - A voice route: a recorded person with a signed release when the
-  voice is a known face; a library voice for a campaign; a clone
-  only with written consent for language, use and term.
+  voice is a known face; a library voice for a campaign; never a clone
+  of a real person.
 - A music route: the client's licence, then a library, then a
   generated track within its plan; a trending sound does not fit a
   brand's paid work.

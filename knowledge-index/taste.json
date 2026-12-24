@@ -59,7 +59,7 @@
   ]},
   {"file":
    "benchmark.md",
-   "hash":"0803a38bad",
+   "hash":"4cdc6ac01f",
    "tags":[
    "category","benchmark","common","gulf","work","cent","done","lines"
   ],"sections":[
@@ -109,7 +109,7 @@
   ]},
   {"file":
    "great-visual.md",
-   "hash":"da01938ec5",
+   "hash":"2add20be3d",
    "tags":[
    "every","idea","shot","signs","sound","brands","colour","film"
   ],"sections":[
@@ -186,9 +186,9 @@
   ]},
   {"file":
    "score-sheet.md",
-   "hash":"bd2b361e30",
+   "hash":"8da9c3fbb8",
    "tags":[
-   "line","scored","pass","piece","score","marked","sheet","benchmark"
+   "line","scored","piece","pass","score","marked","sheet","benchmark"
   ],"sections":[
    [1,1,"Score sheet"],
    [8,2,"Lines"],
@@ -218,7 +218,7 @@
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"7b8d5a3d0c",
+   "hash":"1bc74a675f",
    "tags":[
    "tell","voice","music","every","arabic","cards","check","design"
   ],"sections":[
@@ -226,7 +226,7 @@
    [6,2,"Design"],
    [38,2,"Sound, music and voice"],
    [58,2,"Failure modes"],
-   [66,2,"Choosing"]
+   [65,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",
@@ -248,17 +248,17 @@
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"f1fcf2e7da",
+   "hash":"320ac5d08a",
    "tags":[
-   "tells","frame","method","every","hands","models","first","grade"
+   "tells","frame","method","every","first","hands","models","film"
   ],"sections":[
    [1,1,"Picture and film slop"],
    [10,2,"Stills"],
    [35,2,"Clips"],
    [49,2,"Edit and grade"],
    [58,2,"Review method"],
-   [68,2,"Failure modes"],
-   [76,2,"Choosing"]
+   [71,2,"Failure modes"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -732,20 +732,19 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f341c7e468",
+   "hash":"0ecb49cafe",
    "tags":[
-   "cards","page","scripts","arabic","names","seen","average",
-   "restaurant"
+   "cards","script","arabic","name","page","seen","average","restaurant"
   ],"sections":[
    [1,1,"Business cards by business category: studied library"],
-   [14,2,"Where the pieces came from"],
-   [26,2,"The pieces"],
-   [81,2,"Ten patterns that separate the top from the average"],
-   [133,2,"By business category"],
-   [155,2,"What the UAE and Arabic pieces do well"],
-   [180,2,"Dubai-made cards"],
-   [238,2,"Not captured, or captured and not studied"],
-   [262,2,"Choosing"]
+   [17,2,"Where the pieces came from"],
+   [29,2,"The pieces"],
+   [84,2,"Ten patterns that separate the top from the average"],
+   [136,2,"By business category"],
+   [158,2,"What the UAE and Arabic pieces do well"],
+   [183,2,"Dubai-made cards"],
+   [241,2,"Not captured, or captured and not studied"],
+   [265,2,"Choosing"]
   ]},
   {"file":
    "kisume.md",
@@ -1348,17 +1347,16 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1b4304ef45",
+   "hash":"261aa80a90",
    "tags":[
-   "pentagram","same","arabic","mark","page","media","morcos",
-   "mastercard"
+   "pentagram","arabic","mark","same","page","media","morcos","studies"
   ],"sections":[
    [1,1,"Logos and identities: studied library"],
-   [14,2,"The pieces"],
-   [59,2,"Ten patterns that separate the top from the average"],
-   [97,2,"What the UAE and Arabic pieces do well"],
-   [121,2,"Captures that failed, and why"],
-   [142,2,"Choosing"]
+   [17,2,"The pieces"],
+   [62,2,"Ten patterns that separate the top from the average"],
+   [100,2,"What the UAE and Arabic pieces do well"],
+   [124,2,"Captures that failed, and why"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "isdar.md",
@@ -2371,7 +2369,7 @@
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"6ccabbb602",
+   "hash":"44da4a696e",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[
@@ -2382,11 +2380,11 @@
    [135,2,"How it still sells"],
    [143,2,"Weak versions"],
    [155,2,"What a small UAE client can have"],
-   [179,2,"How to build it"]
+   [180,2,"How to build it"]
   ]},
   {"file":
    "healthcare-biotech-wellness.md",
-   "hash":"56bc019226",
+   "hash":"6e0cd193b5",
    "tags":[
    "object","every","model","camera","never","words","client","organ"
   ],"sections":[
@@ -2397,7 +2395,7 @@
    [89,2,"Typical weak versions"],
    [98,2,"How to build it"],
    [121,2,"What a small UAE client can have"],
-   [130,2,"Also"]
+   [131,2,"Also"]
   ]},
   {"file":
    "index.md",
@@ -2441,7 +2439,7 @@
   ]},
   {"file":
    "real-estate-architecture-hospitality.md",
-   "hash":"c2a12f720c",
+   "hash":"88bca56144",
    "tags":[
    "phone","place","never","screen","home","price","renders","colours"
   ],"sections":[

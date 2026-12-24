@@ -94,8 +94,8 @@ route is stated where it limits the recipe (see
 
 ## Choosing between routes (decision rules)
 
-1. The brief needs a real person's own voice: record the person; do not
-   clone unless a consent file is on record [S14].
+1. The brief needs a real person's own voice: record the person; never
+   clone it [S14].
 2. A face speaks on screen: no lip-sync tool moves a mouth on a finished
    clip. Muse Video 2 or Happy Wan makes the speech in the shot with the
    recorded voice, or it is voice-over.

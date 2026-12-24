@@ -1,5 +1,9 @@
 # Interface and app walkthrough animation
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when animating a walkthrough of an app, a site or a dashboard:
 the cursor, taps, typing, scrolling, zooms and the moves between
 screens. Device frames and screen replacement are in

@@ -22,10 +22,9 @@ never a person. Risky wording is avoided and the risk is written down.
    [Gulf and standard Arabic](../frameworks/gulf-and-standard-arabic.md)).
    Done when each has a value and a reason.
 3. Choose the route: a person recorded; a library voice; a designed
-   voice; a clone with consent
+   voice. No real person's voice is cloned, consent or not
    ([rights](../frameworks/sound-rights-and-consent.md)).
-   Default to a designed or library voice; clone only with written
-   consent.
+   Default to a designed or library voice.
 4. Shortlist three voices; render each on the same two real lines (a
    hook and a number line). Done when you hold three takes with the same
    text, model and settings.
@@ -83,8 +82,7 @@ on it." [judgment]
 - A designed voice: when no library voice fits the six words. Slower
   to judge, and its drift between requests is a risk; lock seed and
   settings.
-- A clone: only with written consent for language, use and term. Not
-  for a famous voice, not for a staff voice without that paper.
+- A clone of a real person's voice: never, with consent or without.
 - Formal Arabic (MSA) by default; a dialect only when the client asked.
   No generated voice speaks Emirati dialect in an advert. When no
   dialect voice passes the test, use MSA and tell the Director.
@@ -100,9 +98,8 @@ on it." [judgment]
 - A person is available: for a founder-led brand, their own voice with
   consent beats any generated one. A phone recording is a rough source:
   ask for a quiet room, the phone close and level, and clean it (see
-  video-editing dialogue cleanup) before use. For a clone, the consent
-  names the term, each use, and what happens if the person leaves: the
-  voice is deleted and no new film is made with it.
+  video-editing dialogue cleanup) before use. Nobody's
+  voice is cloned from it.
 - A default voice: do not use; defaults expire 2026-12-31. [S12]
 
 ## Failure modes

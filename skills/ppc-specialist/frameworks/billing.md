@@ -76,7 +76,8 @@ date read before acting.
 
 - Ad spend is the client's budget, never part of our price: it stays on
   the client's card or invoicing on their own ad account, with the
-  agency as an authorised user. Never put it on the agency's card.
+  agency connected by the client's Connect button. Never put it on the agency's
+  card.
 
 ## Direct publisher buys
 
@@ -98,8 +99,8 @@ account ([order terms](insertion-order.md)).
    before payment ([make-goods](make-goods.md)).
 5. Prepayment: ask for a refund clause for under-delivery
    [S308]; never prepay a new publisher in full.
-6. The agency's commission or fee is disclosed to the client in
-   writing and not hidden inside a media rate.
+6. We take no commission or fee from a media buy; a rate with one
+   inside it is refused.
 7. Done when payment is approved only after delivery report,
    reconciliation and invoice agree.
 

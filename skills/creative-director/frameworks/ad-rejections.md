@@ -70,10 +70,10 @@ in a quote as if neutral. Such an ad misleads when the link is not
 stated [judgment]. Replace with a clear label.
 
 **smart-drawn marks.** "Four hundred marks from a generator, we pick the
-best." A mark must be drawn by a named maker with rights assigned in
-writing; a generated mark has no clear author, may echo a real one,
-and breaks at small sizes. Replace with five logo routes drawn as
-vector by the studio ([logo](logo-identity.md)).
+best." A heap of generations is not a design: a picked mark may echo
+a real one and breaks at small sizes. Replace with five logo routes,
+each symbol from a written idea, drawn as a clean vector master and
+set with lettering made by code ([logo](logo-identity.md)).
 
 **Auto-transliteration.** The English name run through a tool to make
 an Arabic wordmark. It reads as a foreign word set in Arabic letters

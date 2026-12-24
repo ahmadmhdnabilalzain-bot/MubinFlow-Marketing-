@@ -20,8 +20,8 @@ month before. The only admin had left.
 3. The owner (client side) added a company card; the payment was
    made; the suspension lifted after the balance cleared. Cost: 26
    hours of no Google spend.
-4. Prevention from [billing](billing.md): second admin on the client
-   side, access moved to a manager link, reminder 60 days before card
+4. Prevention from [billing](billing.md): advise a second admin on the
+   client side, our access stays the Connect one, reminder 60 days before card
    expiry, balance alert, the leaver's access removed.
 
 ## Choosing, written down

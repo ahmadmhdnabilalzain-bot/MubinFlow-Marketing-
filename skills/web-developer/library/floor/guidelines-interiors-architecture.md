@@ -22,8 +22,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   kept light and small, so the pictures carry the scale of the page.
   Gate: picture. Sites: big.dk, hba.com.
 
-- **arch-short-menu** (navigation): The top menu is short, with no more than six
-  entries besides search.
+- **arch-short-menu** (navigation): The top menu is short, with three or four
+  links besides search.
   Gate: page-capture. Sites: big.dk, hba.com.
 
 - **arch-phone-panel** (phone): The phone menu opens from one icon or word and

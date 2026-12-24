@@ -67,9 +67,9 @@ File: scope-and-new-orders.md
 ### Q12
 Can out-of-scope work begin on a verbal yes?
 
-Expected: No. No signature, no start, and no goodwill cap or free extra: one
-free revision is in the price; more is a new order at the owner's price,
-paid first.
+Expected: No. No signature, no start, and no goodwill cap or free extra:
+the free changes (one per social piece, two per website or logo) are in the
+price; more is a new order at the owner's price, paid first.
 
 File: scope-and-new-orders.md
 

@@ -59,7 +59,7 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
 - Screenshots for every arm in each matrix combination.
 - The plan's stopping rule written before launch and not changed.
 - Test orders and staff filtered out of the data.
-- A named person can switch the test off in a minute.
+- A named person of the client can switch the test off in a minute.
 
 ## Hand-in
 

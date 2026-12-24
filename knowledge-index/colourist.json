@@ -580,17 +580,17 @@
   ]},
   {"file":
    "day-for-night.md",
-   "hash":"eee45e1132",
+   "hash":"e8a04f434a",
    "tags":[
-   "night","lights","hour","shot","sand","stops","blue","darkens"
+   "night","lights","shot","hour","sand","stops","blue","darkens"
   ],"sections":[
    [1,1,"Day for night and time-of-day shifts"],
-   [11,2,"When to use"],
-   [19,2,"What the craft is"],
-   [28,2,"The recipe"],
-   [75,2,"Traps"],
-   [88,2,"Time of day"],
-   [103,2,"Choosing"]
+   [14,2,"When to use"],
+   [22,2,"What the craft is"],
+   [31,2,"The recipe"],
+   [78,2,"Traps"],
+   [91,2,"Time of day"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "delivery-limits.md",
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "grade-generated-footage.md",
-   "hash":"6d0d8405c3",
+   "hash":"6946439197",
    "tags":[
    "shot","generated","reference","card","accept","fault","grade","list"
   ],"sections":[
@@ -1360,20 +1360,20 @@
   ]},
   {"file":
    "version-and-hand-off.md",
-   "hash":"b3bbfeb3ea",
+   "hash":"1b760bf59d",
    "tags":[
    "shot","changed","files","version","pass","edit","film","grade"
   ],"sections":[
    [1,1,"Playbook: version and hand off"],
-   [3,2,"Trigger"],
-   [8,2,"Inputs"],
-   [12,2,"Steps"],
-   [29,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [58,2,"Output"],
-   [62,2,"Failure modes"],
-   [68,2,"Effort"],
-   [72,2,"Choosing"]
+   [7,2,"Trigger"],
+   [12,2,"Inputs"],
+   [16,2,"Steps"],
+   [33,2,"Decision points"],
+   [57,2,"Quality gate"],
+   [62,2,"Output"],
+   [66,2,"Failure modes"],
+   [72,2,"Effort"],
+   [76,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

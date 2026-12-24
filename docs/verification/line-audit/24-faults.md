@@ -872,3 +872,9 @@ Line numbers are those of the text as read.
 - skills/design-foundations/experience/senior-page-review.md
 - skills/elevenlabs/models-and-limits.md: same music length claim, out of date.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+- skills/cro-specialist/playbooks/wireframe-and-component-rules.md, line 37.
+  Said: draw in the client's Figma if shared. Now: a table or a markdown
+  block. Why: no Figma connection (4ti); the page says it has no drawing tool.
+- skills/cro-specialist/playbooks/wireframe-and-component-rules.md, line 130.
+  Said: footer links and toolbars from 24 px. Now: 44 px on a phone. Why: the
+  page's own phone target.

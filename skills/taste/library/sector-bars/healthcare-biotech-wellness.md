@@ -124,7 +124,8 @@ native scroll with no smooth-scroll library.
   part map, one change made for it, price "from" and booking on every screen.
 - Made smaller: one model for the main service and photographs for the rest;
   a generated or filmed loop in place of live 3D; a slider of before and
-  inside views; under 5 MB; a clinician checks every model and line.
+  inside views; under 5 MB; the client's clinician approves every model
+  and line.
 - Never dropped to stock photo and icon boxes.
 
 ## Also

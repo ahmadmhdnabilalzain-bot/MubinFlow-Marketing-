@@ -177,7 +177,7 @@ Symptoms in a report such as 600 bad pairs come from a few causes.
    with `x-default` where a chooser exists. [S140]
 5. Test: re-crawl; every alternate returns 200, names the page back,
    and is the canonical. Done when the error count is zero in the
-   crawl, then watch the Search Console report for two weeks.
+   crawl, then tell the client which Search Console report to read (4rz).
 6. After a migration the sets use the new URLs, not the old redirect
    sources. [S209]
 

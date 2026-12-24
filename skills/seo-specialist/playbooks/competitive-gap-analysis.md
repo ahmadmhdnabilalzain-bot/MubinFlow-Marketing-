@@ -127,8 +127,8 @@ ranked list with the reason for each, handed to the `keyword-map` and
   as fact.
 - Client copy never names a rival: name the category of alternative.
   Rival names stay in the internal gap sheet; a client who asks for a
-  named comparison is an owner question
-  (`comparative-and-endorsements.md` in compliance).
+  named comparison goes to the compliance seat
+  (`comparative-and-endorsements.md`).
 
 ## Tools and how this agent gets the result
 

@@ -11,6 +11,7 @@ function order(motion, code) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'depth-'));
   fs.mkdirSync(path.join(dir, 'build'));
   fs.writeFileSync(path.join(dir, 'build', 'a.js'), code);
+  fs.writeFileSync(path.join(dir, 'build', 'cup.glb'), 'glTF');
   const concept = path.join(dir, 'concept.json');
   fs.writeFileSync(concept, JSON.stringify({ body: { landingConcepts: [
     { id: 'c1', depth: 'film' }] } }));
@@ -20,10 +21,16 @@ function order(motion, code) {
   path.join(dir, 'order.json')];
 }
 
-const WEBGL = 'canvas.getContext("webgl2")';
+// live 3D is a scene of a real model (5bb): the code names a glTF file
+const WEBGL = 'canvas.getContext("webgl2"); load("cup.glb")';
 
 test('a chosen live scene answers for a concept that wrote a film', () => {
   assert.deepEqual(builtDepthProblems(...order('live-3d', WEBGL)), []);
+});
+
+test('a scene that shows no real model is not live 3D', () => {
+  assert.match(builtDepthProblems(...order('live-3d',
+    'canvas.getContext("webgl2")')).join(), /no WebGL scene/);
 });
 
 test('the chosen treatment must be in the build', () => {

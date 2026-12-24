@@ -35,7 +35,8 @@ traps from "Traps".
   6. model-viewer for one product, with AR: `ar-and-model-viewer.md`.
   7. three.js or R3F for a scene the visitor controls:
      `../w1/3d-engine-choice.md`.
-  8. Shaders and post-processing for a look no model gives:
+  8. Shaders that light, bend or grade a real picture or model, never
+       draw one (5bc):
      `../w1/3d-shaders-glsl-tsl.md`, `../w1/3d-post-and-budgets.md`.
 - Each rung up adds weight, test cost and a fallback to build. Write
   the fallback for rung 6 to 8 first
@@ -55,7 +56,8 @@ traps from "Traps".
 - "Scroll story with a moving object": frame sequence or video scrub
   first; live camera only if the object must react. Not a full scene
   for a fixed path.
-- "Animated logo or icon": Lottie or Rive. Not video: it cannot be
+- "Animated menu icon or lettering": Lottie or Rive; a logo moves as its
+    own vector master (5be). Not video: it cannot be
   restyled or sharp at every size.
 - "Hover and press feedback": CSS and a Motion spring
   (`../w2/cursor-micro.md`). Not a canvas.
@@ -65,8 +67,8 @@ traps from "Traps".
   (`../w1/3d-engine-choice.md`). Unicorn Studio was not read here; read
   its licence and plan on the day, paid tiers need the owner.
   [judgment]
-- "Particles and glow": a short video first; shaders only if it must
-  react to the pointer.
+- "Particles and glow": a short video first; shaders only to move particles
+  over a real picture, never to form one (5bc).
 - "Sound with motion": `web-audio.md`, toggle off by default.
 
 ## Misfits and traps

@@ -2,6 +2,13 @@
 
 Verified: 2026-12-06
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 A product, person or object must be lifted out of its plate to stand

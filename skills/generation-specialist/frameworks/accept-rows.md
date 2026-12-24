@@ -2,6 +2,10 @@
 
 Verified: 2026-12-06
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Use when writing `accept` for an asset. A row is a promise the maker makes
 before the attempt and the `quality-reviewer` tests after it. At least three
 per asset; the reviewer can refuse only against a row or a brief line, so a
@@ -49,7 +53,7 @@ Film from a still (a push-in on the tin):
 - The only movements: the camera's slow push-in and steam; nothing else.
 - Ends held for at least 0.5 second on the stated composition; no text.
 
-Film from words (a morning on a Dubai balcony):
+Film from a made first picture (a morning on a Dubai balcony):
 - One person at most, seen from behind; no fingers visible.
 - The beat order: coffee poured, cup lifted, view; all three present.
 - No subtitles or lettering; ambient sound only, no speech, no music.
@@ -92,8 +96,9 @@ for the interval, and state the claim as "passed this sample".
 
 ## Platform edits after generation
 
-Meta Advantage+ translation and uncrop change a finished picture. Each
-needs an Arabic review gate (platform-specs ads/meta-advantage-
+Meta Advantage+ translation and uncrop change a finished picture. Uncrop
+stays off (another model). Translation needs an Arabic review gate
+(platform-specs ads/meta-advantage-
 creative.md).
 
 ## Worked mini-example

@@ -210,7 +210,7 @@ describe("a line carries at most one over 0.9 (4de)", () => {
   });
   it("a picture line is at most its unit cost over 0.9", () => {
     const one = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
-      FAL_IMAGE_TOKENS["4K"]!);
+      FAL_IMAGE_TOKENS["2K"]!);
     const l = pieceLines(CAROUSEL, { ...SET, rate: 0.5 })[0]!;
     expect(l.aedMicros).toBeLessThanOrEqual(
       Math.ceil(l.qty * one / 0.9 * 3.6725) + l.qty);
@@ -279,10 +279,10 @@ describe("the two packages are org data, costed on the dearer model "
         toAed(Math.ceil(COSTING_MICROS_PER_S * l.qty)));
     }
   });
-  it("costs pictures on Nano Banana 3 at 4K, USD 0.133", () => {
+  it("costs pictures on Nano Banana 3 at 2K, USD 0.059", () => {
     expect(PICTURE_MODEL).toBe(packages.costBasis.picture.model);
     const usd = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
-      FAL_IMAGE_TOKENS["4K"]!) / 1e6;
+      FAL_IMAGE_TOKENS["2K"]!) / 1e6;
     expect(usd.toFixed(3)).toBe(String(packages.costBasis.picture.usd));
   });
   it("a cinematic reel is nine shots of five seconds", () => {
