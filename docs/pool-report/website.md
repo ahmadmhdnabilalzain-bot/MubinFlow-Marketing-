@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3280 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3287 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27739 KB.
+4941 sources, 27738 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
 | craft | 1745 | 11111 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14405 KB |
+| studies | 2766 | 14404 KB |
 | review-bar | 242 | 1214 KB |
 | order-steps | 61 | 418 KB |
 
@@ -65,7 +65,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121028 |
+| make | 473 KB | 121027 |
 | review | 292 KB | 74643 |
 | plan | 256 KB | 65532 |
 | study | 610 KB | 156172 |

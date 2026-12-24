@@ -20,8 +20,8 @@ Total ink is C + M + Y + K added up, per cent.
 - Rule: use the printer's written figure. With none, convert to the
   uncoated profile at 280%, and never above the 300% profile
   ceiling. Uncoated paper absorbs ink and dries slowly, so the
-  working figure stays below coated [judgment]. The older rule of
-  thumb of 240% is for thin or picking paper (see print depth).
+  working figure stays below coated [judgment]. Use 240%
+  when the paper is unknown, thin or picking (see print depth).
 - Worked case: a 100/100/100/100 rich black on uncoated reads 400%.
   Cap at 280%, so for example 60C 50M 50Y 100K (260%) for a large
   solid; type under 12 pt stays 100K alone.

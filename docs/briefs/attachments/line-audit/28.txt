@@ -33,7 +33,7 @@ skills/graphic-designer/playbooks/build-a-modular-kit.md
 skills/graphic-designer/playbooks/deliver-and-check-a-video.md
 skills/graphic-designer/playbooks/export-handoff.md
 skills/graphic-designer/playbooks/flows-and-wireframes.md
-skills/graphic-designer/playbooks/image-prompts-before-the-quote.md
+skills/graphic-designer/playbooks/image-prompts-after-intake.md
 skills/graphic-designer/playbooks/incident-response.md
 skills/graphic-designer/playbooks/logo-identity.md
 skills/graphic-designer/playbooks/paid-ads.md

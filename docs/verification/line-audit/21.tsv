@@ -4,10 +4,10 @@ skills/copywriter/templates/copy-deliverable.md	152	ba5bad596edf	9e1308acbab4	3	
 skills/copywriter/templates/website-copy.md	95	aa1805a9a7a6	9be4da7974b6	3	Fill every website page, claim and hand-off per language.
 skills/copywriter/tools.md	193	e3f61835b530	4568462e4ced	4	Choose and limit the writing, search, ad and look tools.
 skills/copywriter/uae.md	165	7b349f4f3b71	254bd644f5be	2	Set UAE language, season, symbol, price and consent rules.
-skills/costing-analyst/SKILL.md	250	c0bd27e73e56	4c58599d492a	2	Cost a clients exact package in USD, set no price.
+skills/costing-analyst/SKILL.md	250	4c58599d492a	50bbc43b7ed2	6	Cost a clients exact package in USD, set no price.
 skills/costing-analyst/checklists/cost-sheet-checks.md	88	0f24f22c3160	3a6883f2799d	2	Pass or fail a cost sheet line by line.
-skills/costing-analyst/examples/field-work-restaurant-jewellery.md	34	6f311523fd10	2bf51291c3cb	1	Cost a venue shoot, voice-over and product set, advice.
-skills/costing-analyst/examples/fit-to-budget-bakehouse.md	71	bf7e4e7dd1b1	6d4319fd2aba	2	Fit a named budget by shaping the package.
+skills/costing-analyst/examples/field-work-restaurant-jewellery.md	35	2bf51291c3cb	0494689042f6	5	Cost a venue shoot, voice-over and product set, advice.
+skills/costing-analyst/examples/fit-to-budget-bakehouse.md	70	6d4319fd2aba	da304cc2b19b	7	Fit a named budget by shaping the package.
 skills/costing-analyst/examples/hybrid-shoot-surf.md	69	5e55f14805c8	8d93fcdc77a0	1	Cost two months of plates and generated film, advice.
 skills/costing-analyst/examples/package-daily.md	55	4d719822a4ed	6900dc63e84a	3	Sample 30-post cost sheet in USD.
 skills/costing-analyst/examples/package-four-times-a-week.md	55	c837b3f35aa8	b6aaf27e1dcf	3	Sample 17-post cost sheet in USD.
@@ -18,7 +18,7 @@ skills/costing-analyst/examples/tamar-cost-model.md	53	f43b7d09b194	-	0	Sample s
 skills/costing-analyst/examples/three-months-gym.md	67	d8990328f8dd	-	0	Cost three periods, keep 4K unpriced, note changes.
 skills/costing-analyst/examples/variance-part-month.md	39	015833f25cf6	-	0	Phase a part month and give a range.
 skills/costing-analyst/examples/variance-split-no-coverage.md	68	b4af63c52b8b	2a366e5c4a13	1	Split a month over its old sheet into parts.
-skills/costing-analyst/frameworks/arabic-client-line.md	96	c73836c3d7d4	63fe66debac5	1	Word the client line in Arabic and English, counts only.
+skills/costing-analyst/frameworks/arabic-client-line.md	96	63fe66debac5	7c8aeb4c3e99	3	Word the client line in Arabic and English, counts only.
 skills/costing-analyst/frameworks/average-agent-work.md	90	a7d7e62d2fa7	8a3ffdea0ce2	1	Use stored agent-work cost figures in a quote.
 skills/costing-analyst/frameworks/client-price-and-vat.md	51	0f15f35d9f1c	-	0	Show no VAT, refuse one all-in figure.
 skills/costing-analyst/frameworks/cost-to-serve.md	132	f1c58c2b832d	a11082b627da	2	Measure cost to serve, rank clients, find break-even.
@@ -26,7 +26,7 @@ skills/costing-analyst/frameworks/coverage-and-film-seconds.md	133	1e3c7bd1737d	
 skills/costing-analyst/frameworks/currency-and-rounding.md	43	5332d320d2ba	-	0	Keep sheets in dollars, round once a period.
 skills/costing-analyst/frameworks/deliverable-to-service-map.md	74	406dc8d70bf3	a14740bf4c15	3	Turn a post type into agent runs and paid calls.
 skills/costing-analyst/frameworks/discount-ladder.md	99	4b9741a86a26	-	0	Refuse discounts, show cost falls by set-up spread.
-skills/costing-analyst/frameworks/field-work-card.md	89	397b00c9baf9	9e88d21b08e3	1	Record shoot and real-world service costs from sources.
+skills/costing-analyst/frameworks/field-work-card.md	90	9e88d21b08e3	f38448b319bf	3	Record shoot and real-world service costs from sources.
 skills/costing-analyst/frameworks/gpu-render-lines.md	105	8f85487c4009	-	0	Cost a 3D render by measured machine time.
 skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md	113	b6402590be9a	2e9ea2d338f4	2	Cost a part-shot, part-generated film with quotes apart.
 skills/costing-analyst/frameworks/media-rates.md	43	e6c6ba61be99	-	0	Plan reach from dated rates; spend is clients.
@@ -94,7 +94,7 @@ skills/costing-analyst/library/m5/savings-ranking.md	57	d1498cdc2c9d	bde59bebd9a
 skills/costing-analyst/library/m5/standard-costing-and-mix.md	60	c07847479a50	5f1206f75c5c	1	Split variance into rate, usage and mix.
 skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md	65	511d57095c89	6c0748b2942c	1	Cost a hybrid shoot, advice only.
 skills/costing-analyst/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	bc00028a3008	1	Cost each period on its own sheet, then sum.
-skills/costing-analyst/playbooks/cost-field-work.md	65	54b003491977	48092a7b9804	1	Cost field work lines; outside talent plus 20%.
+skills/costing-analyst/playbooks/cost-field-work.md	67	48092a7b9804	39f94586b4aa	3	Cost field work lines; outside talent plus 20%.
 skills/costing-analyst/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c202	1	Cost each post type and show the mix bounds.
 skills/costing-analyst/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing-analyst/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.

@@ -288,7 +288,7 @@
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"013e407571",
+   "hash":"69d3000950",
    "tags":[
    "check","line","date","done","proposal","costing","price","client"
   ],"sections":[
@@ -623,7 +623,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"57c4e2458b",
+   "hash":"3f85ed6f27",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -757,7 +757,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"aabea8df50",
+   "hash":"9aa0dd74c7",
    "tags":[
    "client","cash","months","date","days","forecasting","weight","agency"
   ],"sections":[
@@ -767,11 +767,11 @@
    [45,3,"A lost source, sized in gross profit"],
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
-   [89,2,"Read the invoice dates before the cash plan"],
-   [128,2,"Fee receivable at net 90"],
-   [140,2,"Pass-through and float"],
-   [146,2,"Worked mini-example"],
-   [154,2,"Failure modes"]
+   [86,2,"Read the invoice dates before the cash plan"],
+   [125,2,"Fee receivable at net 90"],
+   [136,2,"Pass-through and float"],
+   [142,2,"Worked mini-example"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -1121,9 +1121,9 @@
   ]},
   {"file":
    "culture.md",
-   "hash":"2bf97ad7fa",
+   "hash":"63c72b7bfb",
    "tags":[
-   "client","rules","team","works","behaviours","culture","written",
+   "client","rules","works","team","behaviours","culture","agent",
    "blameless"
   ],"sections":[
    [1,1,"Culture, rhythm and internal communication"],
@@ -1134,8 +1134,8 @@
    [55,2,"Internal communication"],
    [65,2,"Recognition"],
    [72,2,"Remote and multi-office work"],
-   [81,2,"Traps"],
-   [89,2,"Choosing"]
+   [82,2,"Traps"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1577,7 +1577,7 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"152ea00399",
+   "hash":"a894dd091d",
    "tags":[
    "written","agent","room","price","client's","award","decision",
    "pitches"
@@ -1662,7 +1662,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"5f5983f7d4",
+   "hash":"a8ba8f5867",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
    "costed"
