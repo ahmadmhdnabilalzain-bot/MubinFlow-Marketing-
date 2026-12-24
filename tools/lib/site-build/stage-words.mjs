@@ -20,9 +20,12 @@ export function screensOf(products, concept, assets = []) {
   const listed = new Set(assets.map((a) => a.id));
   const owned = products.map((name) => all.filter((id) => assets
     .some((a) => a.id === id && a.product === name)));
-  const bare = owned.flatMap((s, i) => (s.length ? [] : [i]));
+  const bare = owned.flatMap((s, i) => (s.length || assets
+    .some((a) => a.product === products[i]) ? [] : [i]));
   if (bare.length === 1) owned[bare[0]] = all.filter((id) => !listed.has(id));
-  return owned;
+  // one the concept names no screen of (added after it) shows its own
+  return owned.map((s, i) => (s.length ? s : assets
+    .filter((a) => a.product === products[i]).map((a) => a.id)));
 }
 
 /** A menu word's address: the page of that name; "Home" the front page;

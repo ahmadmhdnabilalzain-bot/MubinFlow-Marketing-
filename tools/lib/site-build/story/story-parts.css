@@ -16,7 +16,7 @@ margin:0 auto 2.5rem}
 html[lang=en] .sty-words h2{letter-spacing:-.03em}
 .sty-words p{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.3rem);
 margin:0 0 1rem;max-inline-size:40em}
-.sty-words a{text-decoration:none}
+.sty-words a{display:block;min-height:44px;text-decoration:none}
 @media(min-width:64rem){
 .sty-words{grid-template-columns:5fr 6fr;column-gap:4rem;align-items:start}
 }

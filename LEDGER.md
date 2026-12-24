@@ -5147,3 +5147,9 @@ The owner's words are in
   updates as people work. The reviews of this order already have his word
   in 4yq ("allow all"), one recorded entry a review.
   This replaces the "Live" mark of 4sx; its Start link stands.
+- **5bl** (2026-12-24) Owner, asked "Do you allow our agents' reviews to
+  run at every step of the mubinflow.ae order?": "Allow all site
+  reviews". Rule: the review hold is lifted for every seat review and
+  sign-off of order mubinflow-ae-site, at every version from today, one
+  recorded use a review. Every other order stays held. He still picks the
+  concept, sees the opening first, and nothing goes live before his yes.
