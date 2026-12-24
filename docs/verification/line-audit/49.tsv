@@ -59,7 +59,7 @@ skills/generation-specialist/frameworks/sound-method-arabic-voice.md	198	8da1705
 skills/generation-specialist/frameworks/sound-method-beats-and-timing.md	189	bb439d4d8eb8	e1a1c3abc47e	1	Places sound beats and voice slots in frames.
 skills/generation-specialist/frameworks/sound-method-loudness.md	151	b386e5767126	-	0	Measures loudness of generated sound before and after mixing.
 skills/generation-specialist/frameworks/sound-method.md	188	adce55f021b8	fde216c1461c	1	Chooses native or separate sound for each layer.
-skills/media-generation/SKILL.md	176	74f946d5b03e	25bb4e254978	1	Obey the attempt cap and route every media request
+skills/media-generation/SKILL.md	176	25bb4e254978	2288704452a0	1	Obey the attempt cap and route every media request
 skills/media-generation/attempt-budget.md	143	2fdc37d6548f	-	0	Count attempts and stop at two per paid step
 skills/media-generation/cgi-compositing-and-plates.md	207	debb11cee123	668c2a9eb8ab	1	Join layers, make clean plates and extend stills
 skills/media-generation/cgi-product-shots.md	176	e76ba2e6be2f	7d6f520d617e	1	Light, frame and check a product hero shot
@@ -68,7 +68,7 @@ skills/media-generation/cgi-vfx-method.md	151	6d0e3f241221	-	0	Pick the cheapest
 skills/media-generation/cgi-vfx-review-bar.md	135	15bbf2a224ca	c651108c48d2	1	Pass or fail an effect shot on ten checks
 skills/media-generation/cgi-vfx-uae-briefs.md	173	83f84368822d	349af5da1fc1	1	Copy worked effect decisions for UAE client briefs
 skills/media-generation/choosing-models.md	141	335e79cb03a7	-	0	pick route, picture or film model and mode per shot
-skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
+skills/media-generation/fallbacks.md	95	fd936abec7db	6f68c4f42b38	1	Fall back without a paid retry and tell client
 skills/media-generation/judging.md	259	ae5f1e42a2a6	1dda12cc64f7	1	Accept, retry or stop from measured evidence
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
 skills/media-generation/muse-prompting.md	126	7ff9b9e1bee3	-	0	learn what Muse Video's maker says before writing or judging

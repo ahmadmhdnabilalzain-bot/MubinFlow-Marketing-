@@ -1816,3 +1816,10 @@ Four readers, five planted faults (all found).
 - skills/project-manager/library/g10/event-delivery.md
 - skills/project-manager/library/g10/lead-times-uae.md
 - skills/project-manager/library/worked-examples/retainer-turnaround-clause.md
+
+## Lead ruling: no third attempt
+
+- skills/media-generation/SKILL.md
+- skills/media-generation/fallbacks.md
+- skills/media-generation/voice.md
+- skills/media-generation/worked-decisions.md
