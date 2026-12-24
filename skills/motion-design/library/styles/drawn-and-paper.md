@@ -12,8 +12,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
 - Fits: craft, coffee, children's education, a maker's story.
   Not for: medical precision, finance or legal. [judgment]
 - Recognised by: outlines that shimmer,
-  drawn smoke, sparks and speed lines, paper grain, slight
-  off-register fills. [S50001]
+  smoke, sparks and speed lines drawn in the supplied or generated
+  art (never by code), paper grain, slight off-register fills. [S50001]
 - Build: in code, jitter the supplied outline three or four ways with
   small seeded offsets and cycle them, a new one each frame; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
