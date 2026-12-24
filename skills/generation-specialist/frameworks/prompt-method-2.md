@@ -178,8 +178,9 @@ Taking a look from someone else's film is allowed; copying it is not
   fields, not words.
 - Seconds written in the text: beats may land late [to test]. Our beats
   timing in [prompt method](prompt-method.md) is unchanged.
-- Hand faults in stills: expect them; design the shot so no hand is in
-  frame.
+- Hand faults in stills: expect them. Show hands when the shot needs
+  them and check count, joints and contact; hide them only after failed
+  takes.
 
 ## Choosing
 

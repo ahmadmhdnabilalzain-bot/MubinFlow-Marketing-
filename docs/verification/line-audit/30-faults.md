@@ -589,3 +589,12 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/managing-director/frameworks/pipeline-and-cash-flow.md: worked
   example showed net 30 invoices as if credit were given; now says we give
   none.
+- `skills/managing-director/frameworks/contract-terms.md`:
+  New orders: a change under AED 10 absorbed free; no concession. Now every
+  change outside the free rounds is priced.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  failure modes: cap unpaid fees at one month; fees are paid in advance. Now
+  says so.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  the invoice-date method used net 30 terms with no word that orders are
+  paid before work. Added.

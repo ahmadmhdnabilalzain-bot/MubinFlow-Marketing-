@@ -132,3 +132,12 @@ Line numbers are those of the text as read.
   offered drei-vanilla for sites without React; it cannot be installed.
 - skills/web-library/open-3d-drei-3.md:6:
   offered drei-vanilla for sites without React; it cannot be installed.
+- `skills/web-developer/library/w3/repos-w3.md`:
+  React Three Fiber "with Next.js sites", which the build tool cannot
+  install. Now React builds.
+- `skills/web-developer/library/w3/repos-w3.md`:
+  Choosing kept Babylon.js and PlayCanvas for client teams only, against the
+  stacks file. Now matches it.
+- `skills/web-developer/tools.md`:
+  testers "for scheduled checks"; after delivery we watch nothing. Now
+  before hand-over.

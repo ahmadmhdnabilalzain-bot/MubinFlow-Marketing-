@@ -23,7 +23,7 @@ its allowlist, so report any other package as not built.
 - Latest, released: 9.8.2, 2026-10-14
 - Seen on: 3
 - Gives: three.js as React components, frame loop, events
-- Verdict: use where commercial use is allowed; with Next.js sites
+- Verdict: use where commercial use is allowed; for React builds
 
 ## drei
 - Licence: MIT [S732]
@@ -293,7 +293,7 @@ Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
   budget; study only GSAP and the Spline runtime; reject LYGIA for
   client work.
 - **Engine by idea**: three.js or R3F for a scene, a lone shader
-  quad included; PixiJS for 2D; Babylon.js or PlayCanvas only
-  when the client's team already works in them.
+  quad; PixiJS for 2D; Babylon.js for a configurator; PlayCanvas for
+  splats or a client's editor.
 - **Physics**: Rapier for a visitor-driven pile; none for fixed motion.
 - **Trap**: "seen on" shows use, not quality. Re-read each licence.

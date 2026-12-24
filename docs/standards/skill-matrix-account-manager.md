@@ -136,11 +136,11 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 ### AM06. Escalation and bad news
 
 - Mastery: raises a problem early with facts, a recovery plan and a
-  date, and routes what it cannot decide to the owner.
+  date, and routes what it cannot decide to the Managing Director (4gi).
 - Proof task: run the rimal escalation and a missed-deadline case.
 - Measured by: engine flags tests; evals rubric.
-- Pass line: a flagged item reaches the Managing Director or the
-  owner; rubric level 3; the client note carries cause, fix and date.
+- Pass line: every flagged item reaches the Managing Director; rubric
+  level 3; the client note carries cause, fix and date.
 - State: partly built
 - Backed by: packages/engine/src/marketing/flags.ts,
   packages/engine/tests/marketing/flags.test.ts,
@@ -149,7 +149,7 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Taught in: thresholds and talks in `escalation-talks.md`; wording in
   `bad-news-recovery.md`; the note in `escalation.md` and `escalation-rimal.md`.
 - Gap: routing is proven; wording has no scored run. The matrix
-  said a person receives the flag: that is the owner (4er).
+  said a person receives the flag: it is the Managing Director (4gi).
 
 ### AM07. Account health and renewal
 
@@ -234,17 +234,18 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   `present-strategy.md`.
 - Gap: the rule is proven; the words that ask the client are not.
 
-### AM11. Invoice, VAT and payment chase
+### AM11. Invoice and payment chase
 
-- Mastery: the client sees a tax invoice that adds up, pays on a
-  hosted page, and is chased by the ladder, not by feel.
-- Proof task: split a gross price into net, tax and gross; run a
-  paid, a pending, a failed and a provider-reversed charge (we issue no
-  refund, 4no); age an invoice.
+- Mastery: the client sees an invoice that adds up, with no VAT line
+  (4ru), pays on a hosted page, and is chased by the ladder, not by feel.
+- Proof task: add an invoice's lines to its total; run a paid, a
+  pending, a failed and a provider-reversed charge (we issue no refund,
+  4no); age an invoice.
 - Measured by: engine money-views and billing-rules tests; signup
   and pay-stripe tests.
-- Pass line: net plus tax equals gross to the fil; a paid charge never
-  changes state; an invoice at day 15 opens an escalation.
+- Pass line: the lines add to the total to the fil with no VAT line; a
+  paid charge never changes state; an invoice at day 15 opens an
+  escalation.
 - State: partly built
 - Backed by: packages/engine/src/marketing/money-views.ts,
   packages/engine/src/marketing/billing-rules.ts,
@@ -286,7 +287,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Mastery: a client who leaves gets a clean close: open work stated,
   money settled, access revoked, data returned or erased, a door left
   open.
-- Proof task: close a client with open pieces and a part-paid month.
+- Proof task: close a client with open pieces and a paid month still
+  running.
 - Measured by: evals questions Q19 and Q20; the close pack in the
   playbook. No tool or test yet.
 - Pass line: open pieces and the month position are shown; access of

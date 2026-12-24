@@ -39,7 +39,7 @@ skills/zernio/account-model.md	89	7b7298a4a76e	-	0	Set up one Zernio profile per
 skills/zernio/advanced-methods.md	95	22a0630853d4	aea0b127b60a	1	builds the integration so nothing posts twice or fails unseen
 skills/zernio/analytics.md	131	5cbc24499a70	16bff04990b8	1	reads post metrics and best hours without tripping analytics caps
 skills/zernio/captions-and-first-comment.md	85	848a65f20f55	a92e7752dc14	1	Fit captions, links and first comments to each platform
-skills/zernio/comments-api.md	212	2beb31f55ca1	-	1	Read and reply to comments and messages for ads clients
+skills/zernio/comments-api.md	212	2beb31f55ca1	860214a86b9a	2	Read and reply to comments and messages for ads clients
 skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link and fix failed connections
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
 skills/zernio/errors-and-retries.md	124	78b472395e4a	-	0	Retry failed posts safely with idempotency keys
