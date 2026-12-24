@@ -1,5 +1,9 @@
 # Study set: shader, 3D, sound and engine sites
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Verified: 2026-12-15
 
 Where a site's look needs a thing (a hero object, a landscape, props),
@@ -25,8 +29,8 @@ site's code, design or assets.
   WebGL is switched off on phones and on weak devices, and the
   fallback image shows instead. The hero canvas itself was not
   seen in the static page (added by script; not checked).
-  Nearest: [Custom shaders](cap-shaders.md) (hero backdrop
-  pattern), [3D poster fallback](3d-poster-fallback.md),
+  Nearest: [Custom shaders](cap-shaders.md) (a shader over a real
+  picture), [3D poster fallback](3d-poster-fallback.md),
   [Performance tier](3d-performance-tier.md).
 - To match it, our agent needs: the shader starter's backdrop
   pattern tuned to three brand colours; a still render for

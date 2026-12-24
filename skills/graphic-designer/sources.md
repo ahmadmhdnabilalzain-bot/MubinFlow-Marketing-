@@ -890,9 +890,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: S
-- supports: a listing of 280% total area coverage for PSO Uncoated
-  v3 and 300% for PSO Coated v3 (search result excerpt only; the
-  printer's figure rules)
+- supports: a device-link service lists total area coverage of 280% to PSO
+  uncoated v3 and 300% to PSO coated v3; opened again 2026-12-24
 
 ## S114
 - title: Creating signage that sells

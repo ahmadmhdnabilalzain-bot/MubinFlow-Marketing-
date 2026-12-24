@@ -5,6 +5,7 @@
 // the document up to the next senior seat; the final seat decides. Every
 // decision is filed with the seat, the reasons and any consult. A seat
 // is always an agent (4qp); the model call is injected (`ask`).
+import { asksClient, freshRead, roadLine } from './second-read.mjs';
 import { PERSON_WORDS, nextSeat, seatFor } from './approvals.mjs';
 
 const VERDICTS = ['approve', 'return', 'doubt', 'consult'];
@@ -102,6 +103,31 @@ async function atSeat(run, seat) {
   }
 }
 
+/** The final seat sent it back for the last time: the shared fresh read
+ * picks a road, the maker takes it, and the same seat reads once more at
+ * the same bar (LEDGER 4er). */
+async function afterHold(run, seat, opts) {
+  const why = run.records.flatMap((x) => (x.kind === 'return'
+    ? x.reasons : []));
+  const { choice, second } = await freshRead({ artifact: run.artifact,
+    seat, order: opts.order, body: opts.body, brief: opts.brief,
+    reasons: why, root: opts.root, job: opts.job, ask: opts.secondRead });
+  const end = (status, more) => ({ status, by: seat,
+    records: run.records, ...more });
+  if (second) return end('held', { secondStop: true });
+  if (choice.road === 'ask-client') {
+    return end('ask-client', { why: asksClient(choice) });
+  }
+  await run.rework(run.artifact, [roadLine(seat, choice), ...why], seat);
+  run.consults = [];
+  const r = await review(run, seat);
+  const ok = r.verdict === 'approve';
+  file(run, { kind: ok ? 'approval' : 'return', seat,
+    verdict: ok ? 'approve' : 'return', reasons: r.reasons ?? [],
+    costUsd: r.costUsd ?? 0, consults: [] });
+  return ok ? end('signed-off') : end('held', { secondStop: true });
+}
+
 /** Run the approval of one artefact. Resolves to { status, by, records }:
  * 'signed-off' by the seat that approved, 'held' by the final seat
  * when it too sent the document back twice (no person is asked), or
@@ -126,7 +152,8 @@ export async function approve(opts) {
       records: run.records };
     if (r.returned) return { status: 'returned', by: r.returned,
       records: run.records };
-    if (r.held) return { status: 'held', by: r.held, records: run.records };
+    if (r.held) return opts.secondRead ? afterHold(run, r.held, opts)
+      : { status: 'held', by: r.held, records: run.records };
     seat = r.up;
   }
   throw new Error(`approval: ${artifact} ran out of seats`);

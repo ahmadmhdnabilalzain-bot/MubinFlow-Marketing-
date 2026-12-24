@@ -226,10 +226,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: nothing; this address returned 403 to curl and was not
-  read; the Premiere statements rest on the Adobe pages read through a
-  browser reader on 2026-12-14 (S16703 to S16709), or are marked
-  [unverified]
+- supports: text-based editing in Premiere: transcribe on import, then build
+  the edit from the transcript; opened again 2026-12-24
 ## S28
 - title: Theatrical trailer length cap of two minutes thirty seconds
 - publisher: Motion Picture Association (advertising administration)

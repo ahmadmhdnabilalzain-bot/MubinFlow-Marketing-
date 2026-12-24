@@ -6,33 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
-- Rule hunt, websites: mend header, card, depth and drop wording
-- Rule hunt, websites: mend depth, stock, naming and access wording
-- Film rules: grades and records after the second round
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Rule hunt, websites: mend pages that offer what was refused
-- Owner terms: no price is stated while none is set (5ca)
-- Rule cards under the digest limit; social report needs replies only with ads
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
+- maker-refusals in every service's rules; the lead pushes only after the
+  quick checks
+- Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 907 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 919 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4553 sources, 25175 KB.
+4553 sources, 25178 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 34 | 258 KB |
-| craft | 1597 | 10266 KB |
+| craft | 1597 | 10265 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12573 KB |
+| studies | 2516 | 12577 KB |
 | review-bar | 279 | 1478 KB |
 | order-steps | 50 | 370 KB |
 
@@ -45,14 +47,14 @@ Ingest journal: 907 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10653 KB) are common to every service and copied into this one;
-2436 (12832 KB) are shared with some services; 321 (1701 KB) are this
+1796 sources (10656 KB) are common to every service and copied into this one;
+2436 (12831 KB) are shared with some services; 321 (1703 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/marketing-analyst/sources.md (67 KB)
 
 ## How an agent uses it
 

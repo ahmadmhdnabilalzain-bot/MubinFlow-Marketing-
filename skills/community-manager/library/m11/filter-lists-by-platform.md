@@ -10,11 +10,11 @@ Decision rule: a list is a tool for a known harm. Write the harm
 first (abuse, spam, scam, rival promotion, personal data), then the
 words. A list with no stated harm grows until it hides real questions.
 
-Map: build from "Build"; Arabic from "Arabic spellings"; platforms
-from "By platform"; testing from "Test"; choice from "Choosing". The
-platforms' own menus and list limits were not read as text this
-session [S11003]; open the admin screen, read the limit shown, and
-note it in the log.
+Map: build from "Build"; Arabic from "Arabic spellings"; platforms from "By
+platform"; testing from "Test"; choice from "Choosing". The platforms' own
+menus and list limits were not read as text this session [S11003]
+[unverified]; open the admin screen, read the limit shown, and note it in the
+log.
 
 ## Build
 

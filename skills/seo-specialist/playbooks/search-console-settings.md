@@ -9,8 +9,8 @@ client: baseline, audit, traffic drop, launch, migration, report. Read
 [SEO tool build](seo-tool-build.md) first for the order of work. Each
 item has a decision rule, the Default, when to depart and the Trap.
 Report meaning is in [reports](../frameworks/search-console-reports.md)
-and Google's own list [S4219]. You read it through `platform_read` where
-the client linked it; every setting and button below is pressed by the
+and Google's own list [S4219]. No agent tool reads it: you work from the
+client's export; every setting and button below is pressed by the
 client's team or web-developer from your written list.
 
 ## Inputs

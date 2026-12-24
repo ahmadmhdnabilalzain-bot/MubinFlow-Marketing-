@@ -1,5 +1,9 @@
 # Vibrant Wellness (interactive body)
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 - Link: https://vibrant.noomoagency.com/ (studio-hosted build of an event
   installation; not the company's own website)
 - Kind: one WebGL application, a 3D body explored by clicking

@@ -131,12 +131,11 @@ attested-usage check, not a native reader.
 
 ## Read today, and what stays unread (2026-12-14)
 
-The government's own Arabic and English style guides (2022) have a
-section on rulers' names, titles and positions. Their files did not
-download through the research route, and the Arabic file returned "not
-found" on 2026-12-24, so no form of address here is taken from them
-[S15601]. The rule above is our judgement: copy the title from the
-person's own materials, add nothing.
+The government's own Arabic and English style guides (2022) have a section on
+rulers' names, titles and positions. Their files did not download through the
+research route, and the Arabic file returned "not found" on 2026-12-24, so no
+form of address here is taken from them [S15601] [unverified]. The rule above
+is our judgement: copy the title from the person's own materials, add nothing.
 
 ## Traps
 

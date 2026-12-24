@@ -17,10 +17,11 @@ brand-health data.
 
 The Ehrenberg-Bass Institute's approach, set out by Romaniuk, scores each
 asset on fame (the share of category buyers who link it to the brand) and
-uniqueness (how few other brands they also link it to) [S7806][S7807]. Plot
-assets on a two-by-two: high on both is core; high fame and low uniqueness is
-a shared cue to sharpen or pair with something owned. I read these through a
-secondary summary, not the book; tag [judgment] on any threshold.
+uniqueness (how few other brands they also link it to) [S7806][S7807]
+[unverified]. Plot assets on a two-by-two: high on both is core; high fame and
+low uniqueness is a shared cue to sharpen or pair with something owned. I read
+these through a secondary summary, not the book; tag [judgment] on any
+threshold.
 
 ## Rules: rule, start, depart, trap
 
@@ -31,7 +32,7 @@ secondary summary, not the book; tag [judgment] on any threshold.
    cover colour and a sound on every Reel in a set. Depart: a paid ad, where
    the name sits in the first line anyway.
 3. **Consistency beats freshness.** Change an asset only with a reason and a
-   plan; each change resets its fame [S7806].
+   plan; each change resets its fame [S7806] [unverified].
 4. **Own it against competitors.** Search the category on the platform; a
    colour three rivals use is a category cue, not yours.
 5. **Pair a weak asset with a strong one** (a shared colour with an owned

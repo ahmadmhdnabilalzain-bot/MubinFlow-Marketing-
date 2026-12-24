@@ -18,6 +18,8 @@ const RIGS = ['daylight', 'golden', 'overcast', 'softbox', 'moonlit',
 const FINISHES = ['matte', 'satin', 'gloss', 'chrome', 'frosted',
   'brushed'];
 const FILES = ['media/shop.png'];
+// every world past the four landscapes is built of named objects
+const SHUT = FAMILIES.slice(4);
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'esl-'));
 const page = (props) => '<!doctype html>\n<html lang="en" dir="ltr"><head>'
   + '<title>T</title></head><body><h1>Hi</h1><div data-mf-block='
@@ -28,17 +30,48 @@ const run = (props) => assemble(page(props), { dir: tmp(), files: FILES });
 const prop = (id) => JSON.parse(fs.readFileSync('org/web-blocks.json',
   'utf8')).blocks.find((b) => b.id === 'env-scene').props.properties[id];
 
-test('no world of the library is placed by a page (5bc)', async () => {
-  for (const family of FAMILIES) {
+test('the catalogue still holds the block, its rigs and finishes', () => {
+  assert.deepEqual(prop('rig').enum, RIGS);
+  assert.deepEqual(prop('finish').enum, FINISHES);
+});
+
+// code draws no landscape or world (5bc): whatever the order asks of
+// env-scene, the assembler refuses it by name
+const REFUSED = /env-scene: refused, it builds a landscape or a world/;
+
+test('a landscape drawn by code is refused for every family, rig and '
+  + 'finish', async () => {
+  for (const props of [...FAMILIES.map((family) => ({ family })),
+    ...RIGS.map((rig) => ({ family: 'dunes', rig })),
+    ...FINISHES.map((finish) => ({ family: 'terrain', finish }))]) {
+    const r = await run(props);
+    assert.equal(r.ok, false, JSON.stringify(props));
+    assert.match(r.faults.join(), REFUSED);
+  }
+});
+
+test('a world built of objects is refused in words', async () => {
+  for (const family of SHUT) {
     const r = await run({ family });
     assert.equal(r.ok, false, family);
     assert.match(r.faults.join(), /objects are never drawn in code/);
   }
 });
 
-test('the catalogue still holds the block, its rigs and finishes', () => {
-  assert.deepEqual(prop('rig').enum, RIGS);
-  assert.deepEqual(prop('finish').enum, FINISHES);
+test('a word outside the library is refused', async () => {
+  for (const bad of [{ family: 'moon' }, { rig: 'neon' },
+    { finish: 'plastic' }]) {
+    const r = await run(bad);
+    assert.equal(r.ok, false);
+    assert.match(r.faults.join(), /refused|not one of the listed values/);
+  }
+});
+
+test('no runtime is written for a page that asks for one', async () => {
+  const dir = tmp();
+  await assemble(page({ family: 'dunes', rig: 'golden' }),
+    { dir, files: FILES });
+  assert.equal(fs.existsSync(path.join(dir, 'mf-runtime.js')), false);
 });
 
 test('the renderer fits the gzip budget the block declares', async () => {

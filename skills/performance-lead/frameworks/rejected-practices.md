@@ -70,17 +70,17 @@ courses still teach these; the platform rules and UAE law do not.
 ## Creators and consent
 
 12. **A creator posting an ad with no advertiser permit and no clear
-    advertising label.** The National Media Authority's Advertiser
-    Permit covers individuals who advertise on social media, paid or
-    unpaid (NMA pages, read 11 Dec 2026) [S45]. No enforcement date
-    was found on an official page; press reports differ [S46] and the
-    1 Feb 2026 date is unverified. Ask each creator for the permit
-    number before a paid post, and for the label; Article 33(7)
-    requires clear disclosure of any financial return. Log both.
-13. **Emailing, texting or WhatsApping a list with no recorded consent,
-    or uploading customer data to a platform without it.** The
-    personal data law rests direct marketing on consent and gives
-    people a way to object [S48]. Confirm with the compliance pack.
+    advertising label.** The National Media Authority's Advertiser Permit
+    covers individuals who advertise on social media, paid or unpaid (NMA
+    pages, read 11 Dec 2026) [S45]. No enforcement date was found on an
+    official page; a law firm calls it a requirement and gives no date [S46],
+    so treat it as required now. Ask each creator for the permit number before
+    a paid post, and for the label; Article 33(7) requires clear disclosure of
+    any financial return. Log both.
+13. **Emailing, texting or WhatsApping a list with no recorded consent, or
+    uploading customer data to a platform without it.** The personal data law
+    asks for consent to process personal data [S48]; give people a way to
+    object [judgment]. Confirm with the compliance pack.
 
 ## Choosing
 

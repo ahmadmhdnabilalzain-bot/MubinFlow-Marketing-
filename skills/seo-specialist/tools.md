@@ -210,11 +210,13 @@ tool it cannot run.
 - Server logs and log analysers: not available. The host or CDN holds
   them; the client's developer exports; the agent reads with the
   [log playbook](playbooks/log-file-analysis.md).
-- Search Console: read through `platform_read` where the client linked
-  it; otherwise the client exports. Reconsideration requests, sitemap
-  submissions and settings are changes the client makes.
-- GA4 and tag manager: `platform_read` where linked; the agent writes
-  event specs; the web-developer configures. [S135]
+- Search Console: no agent tool reads it (`platform_read` has no such
+  connector). The search order's month report reads it where the
+  client's link exists; no sign-in in the code makes that link yet. The
+  client exports. Reconsideration requests, sitemap submissions and
+  settings are changes the client makes.
+- GA4 and tag manager: no agent tool reads them; the client exports and
+  the agent writes event specs; the web-developer configures. [S135]
 - Looker Studio: not available; the agent writes the dashboard spec and
   can give the same tables in a sheet. Its Search Console connector
   offers Site Impression and URL Impression tables. [S134]

@@ -29,9 +29,9 @@ export const SETS = {
       'Book print runs and sell the monthly poster club.'),
     concept: concept('Ink on paper', 'Every print is pulled by hand.',
       'Place these blocks, each once. The hero headline is the block '
-      + 'text-gl (mode warp) with the words Noor Print Studio. Behind '
-      + 'the header strap line place the block bg-retro (kind crt) in a '
-      + 'band with a min-height. The pictures strip is the block '
+      + 'text-gl (mode warp) with the words Noor Print Studio. The '
+      + 'header strap line sits on a plain ground. The pictures strip is '
+      + 'the block '
       + 'cursor-image (mode trail) holding the order\'s four pictures. '
       + 'The portfolio is the block gallery-fx (mode masonry) with the '
       + 'same four pictures, each with width, height and alt. The '
@@ -39,7 +39,7 @@ export const SETS = {
       + 'labelled Hold to join. The card of the month is the block '
       + 'paper-fx (mode flip) with a front and a back face.',
       ['211F1C', 'F3EDE2', 'B5472E']),
-    blocks: ['text-gl', 'bg-retro', 'cursor-image', 'gallery-fx',
+    blocks: ['text-gl', 'cursor-image', 'gallery-fx',
       'micro-tactile', 'paper-fx'], pictures: 4 },
   fit: { standIn: ME('volt-bay', 'Volt Bay Charging'),
     intake: intake('Volt Bay Charging', 'Dubai, Al Quoz',
@@ -47,21 +47,20 @@ export const SETS = {
       + 'and bays open all night.',
       'Bring drivers to the hub and sell lounge memberships.'),
     concept: concept('Open all night', 'The bays never close.',
-      'Place these blocks, each once. The hero is the block electric '
-      + '(kind bolt) behind the headline Open all night, in a band with '
-      + 'a min-height. The strap line under the headline is the block '
-      + 'text-glyph (mode outline) holding the words Charging bays, '
-      + 'Al Quoz.',
+      'Place this block once. The hero is the order\'s picture of the '
+      + 'bays behind the headline Open all night. The strap line under '
+      + 'the headline is the block text-glyph (mode outline) holding the '
+      + 'words Charging bays, Al Quoz.',
       ['0F1316', 'F4F6F8', '8A8F98']),
-    blocks: ['electric', 'text-glyph'], pictures: 1 },
+    blocks: ['text-glyph'], pictures: 1 },
   ui: { standIn: ME('dunes-cycles', 'Dunes Cycles'),
     intake: intake('Dunes Cycles', 'Dubai, Al Quoz',
       'A bicycle workshop in Al Quoz that services and builds bikes and '
       + 'runs Friday desert rides.',
       'Book services and fill Friday ride places.'),
     concept: concept('Built for the sand', 'We tune bikes for the dunes.',
-      'Place these blocks, each once. The hero is the block shader-extra '
-      + '(shader grid-dot-orbit) behind the headline. A reading bar over '
+      'Place these blocks, each once. The hero is the order\'s picture of '
+      + 'the workshop behind the headline. A reading bar over '
       + 'the page is the block site-utils (mode progress). The service '
       + 'steps are the block scene-variables with one range input '
       + 'inside it that drives a variable called tension and a line of '
@@ -70,7 +69,7 @@ export const SETS = {
       + 'Friday ride card is the block webcam-grid, with a line saying '
       + 'the camera is only used when the visitor presses the button.',
       ['1B2225', 'EEE9DF', 'D9822B']),
-    blocks: ['shader-extra', 'site-utils', 'scene-variables',
+    blocks: ['site-utils', 'scene-variables',
       'ui-motion-piece', 'webcam-grid'], pictures: 1 },
   stage: { standIn: ME('falaj-glass', 'Falaj Glass'),
     intake: intake('Falaj Glass', 'Ras Al Khaimah, Al Hamra',

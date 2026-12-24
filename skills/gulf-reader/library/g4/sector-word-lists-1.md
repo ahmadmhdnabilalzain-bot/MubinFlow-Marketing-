@@ -13,10 +13,10 @@ confirms every claim, and no compliance is claimed.
 
 ## Map
 
-- How to use a list, line 21; Property, 29; Finance and money, 57; Health and
-  disability, 84; Food, restaurants and Ramadan offers, 103; Government and
-  public service, 126; Schools and education, 139; Choosing the depth of a
-  read for a sector line, 150.
+- How to use a list, line 21; Property, 29; Finance and money, 58; Health and
+  disability, 85; Food, restaurants and Ramadan offers, 104; Government and
+  public service, 127; Schools and education, 140; Choosing the depth of a
+  read for a sector line, 151.
 
 ## How to use a list
 
@@ -28,9 +28,10 @@ day read (2026-12-13).
 
 ## Property
 
-Words the trade's own pages use, in Arabic: `على الخارطة`, `حساب
-الضمان`, `عقود` (the developers' portal), `إيجاري`, `ملاك`, `تراخيصي`
-[S5904][S5905][S5906]; the regulator is `مؤسسة التنظيم العقاري` [S5907].
+Words the trade's own pages use, in Arabic: `على الخارطة`, `حساب الضمان`,
+`عقود` (the developers' portal), `إيجاري`, `ملاك`, `تراخيصي`
+[S5904][S5905][S5906]; the regulator is `مؤسسة التنظيم العقاري` [S5907]
+[unverified].
 
 Second readings to check:
 
@@ -102,8 +103,8 @@ is a level 4 reader finding with a gentler fix.
 
 ## Food, restaurants and Ramadan offers
 
-- `حلال` is a claim with a certificate; the UAE halal system rests on
-  a Cabinet resolution of 2014 [S5924] (excerpt).
+- `حلال` is a claim with a certificate; the UAE halal system rests on a
+  Cabinet resolution of 2014 [S5924] [unverified] (excerpt).
 - Hospitality words: `ضيافة`, `عزيمة` (an invitation to eat),
   `قهوة عربية`: Arabic coffee is on UNESCO's list as a symbol of
   generosity [S5921]. Use it as the element itself, not as a flavour
@@ -125,8 +126,8 @@ with a plain fix.
 
 ## Government and public service
 
-- The person served is `المتعامل` in the authority's own text, not
-  `العميل` [S5929] (excerpt). A government-style line uses it; a
+- The person served is `المتعامل` in the authority's own text, not `العميل`
+  [S5929] [unverified] (excerpt). A government-style line uses it; a
   commercial line does not borrow it.
 - Authority names are written in full as the authority writes them;
   see the arabic-editor pack's property file.
@@ -138,8 +139,8 @@ with a plain fix.
 
 ## Schools and education
 
-- The Dubai directory's own labels: `المنهاج التعليمي`, `الصفوف`,
-  `التقويم المدرسي`, `بطاقة الرسوم` [S5926] (excerpt). Use the school's
+- The Dubai directory's own labels: `المنهاج التعليمي`, `الصفوف`, `التقويم
+  المدرسي`, `بطاقة الرسوم` [S5926] [unverified] (excerpt). Use the school's
   labels, not a translation of "British curriculum".
 - The reader is the parent (see [values and imagery](values-and-imagery.md));
   a line that talks over the parent's head to

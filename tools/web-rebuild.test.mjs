@@ -31,6 +31,12 @@ test('a rebuild twice gives the same folder, and it passes the gate',
     fs.cpSync(SRC, dir, { recursive: true });
     const at = { origin: 'https://dunes-cycles.example', name: 'Dunes',
       now: '2026-12-21' };
+    // the old build holds a shader drawn by code: a rebuild refuses it,
+    // and the page takes a plain ground where it stood
+    await assert.rejects(rebuild(dir, at), /shader-extra: refused/);
+    const old = path.join(dir, 'index.html');
+    fs.writeFileSync(old, fs.readFileSync(old, 'utf8')
+      .replace('data-mf-block="shader-extra"', 'data-plain-ground'));
     await rebuild(dir, at);
     const first = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
     const heads = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
