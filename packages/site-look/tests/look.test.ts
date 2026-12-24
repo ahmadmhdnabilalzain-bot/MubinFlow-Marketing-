@@ -161,10 +161,10 @@ d("a look at chosen widths", () => {
     async () => {
       const { port } = mk();
       const r: any = await port.look("c1", { address: `${site.url}/`,
-        view: "desktop", allowed: [site.host], widths: [320, 1280] });
+        view: "desktop", allowed: [site.host], widths: [320, 1440] });
       expect(r.ok).toBe(true);
       const w = r.looked.widthPictures;
-      expect(w.map((x: any) => x.width)).toEqual([320, 1280]);
+      expect(w.map((x: any) => x.width)).toEqual([320, 1440]);
       expect(w.every((x: any) => typeof x.overflowX === "boolean"))
         .toBe(true);
       expect(r.looked.pictures.length).toBeGreaterThan(0);

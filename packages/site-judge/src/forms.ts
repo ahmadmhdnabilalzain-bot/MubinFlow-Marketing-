@@ -1,10 +1,11 @@
 import { join } from "node:path";
 import type { Browser } from "playwright-core";
+import { DESK } from "../../contract/src/site-widths.mjs";
 import { open } from "./browser";
 import { withLang } from "./run";
 import type { FormCheck, Viewport } from "./types";
 
-const DESKTOP: Viewport = { name: "desktop", width: 1440, height: 900,
+const DESKTOP: Viewport = { name: "desktop", width: DESK, height: 900,
   mobile: false };
 
 /** Reduced motion: nothing should still be animating after load. */
