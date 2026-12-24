@@ -57,7 +57,7 @@ export async function reviewPages(pages, had, io) {
   const rows = scoresIn(said, pages.map((p) => p.name));
   const scores = Object.fromEntries(rows.map((r) => [r.name, r.score]));
   const record = { scores, sentBack: [...had.sentBack ?? []],
-    refused: { ...had.refused } };
+    refused: {} };
   const next = [...pages];
   io.save?.(record, next);
   for (const [i, row] of rows.entries()) {
