@@ -101,9 +101,9 @@ export function legalRow(f, name, lines) {
   const arabic = wants(f, 'ar');
   return { heading: EN_NAME[keyOf(name)] ?? name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
-    text: pageText({ english: en.trim(),
+    text: pageText({ ...(wants(f, 'en') ? { english: en.trim(),
       titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
-      descriptionEn: about?.en ?? `The ${name} page.`,
+      descriptionEn: about?.en ?? `The ${name} page.` } : {}),
       ...(arabic ? { arabic: ar ? ar.trim() : said('notice'),
         titleAr: titled(f, said('title')),
         descriptionAr: said(about ? 'description' : 'title') } : {}) }),

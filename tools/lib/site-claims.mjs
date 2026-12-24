@@ -52,8 +52,10 @@ export function withClaims(f, body) {
   const pages = body.pages.map((page) => {
     const name = list(f.pages).find((n) => slugOf(n) === page.path);
     const product = productOf(f, name);
-    if (LEGAL.test(page.heading)) return page;
-    const found = sentences(page.text.en.body.split(/^-{3,}$/m)[0]).map((s) =>
+    // the filed sources are English: they cite an English page only
+    if (LEGAL.test(page.heading) || !page.text.en) return page;
+    const found = sentences(page.text.en.body.split(/^-{3,}$/m)[0])
+      .map((s) =>
       [s, product ? sourceOf(f, product, s) : plainSource(f, s)])
       .filter(([, source]) => source);
     const ids = found.map(([s, source]) => {
