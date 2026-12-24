@@ -10,3 +10,10 @@
   extractor is in B7, B8 is the capability catalogue.
 - docs/research/media-repos.md:238-239 said "B10 (capability catalogue)";
   now "B8". B10 is the narration gate.
+- docs/research/s3-sound.md:13-14 said "A person must listen before any of it
+  is used for a client"; now "The listening tool must hear it ...". The
+  settled answer: sound is heard by the listening tool; no step waits for a
+  person's ear.
+- CODE (not edited): packages/studio/src/scenes/cli.ts:36 and plan.ts:19
+  accept only 30 or 60 fps, so docs/research/s3-scene-route.md's route cannot
+  render the settled 24 fps cinematic film.

@@ -23,3 +23,18 @@ docs/research/s3-others-3.md	113	06e9de93a439	-	0	Record: Snapchat and X API abi
 docs/research/s3-others.md	43	6a85545b6a67	-	0	Index, gaps and contradictions for platform connections
 docs/research/s3-pay-1.md	160	0d73930984a7	-	0	Record: Stripe, Checkout.com, N-Genius payment capabilities
 docs/research/s3-pay-2.md	129	2545649c6dc3	-	0	Record: Tap, Telr, PayTabs capabilities and gaps
+docs/research/s3-reference-coffee-2.md	272	dfe677f32681	-	0	Coffee video study: notes per piece and closing lists
+docs/research/s3-reference-coffee.md	255	c8731b3c144d	-	0	Coffee video study: method, index and observation tables
+docs/research/s3-reference-marketplaces-2.md	184	bcb038b9f852	-	0	Marketplace study tables: who, how product shown, people
+docs/research/s3-reference-marketplaces-3.md	202	a64cd549cf85	-	0	Marketplace study tables: numbers, lettering, end cards, colour
+docs/research/s3-reference-marketplaces-4.md	146	1b70b2e9cd1d	-	0	Marketplace study notes: marketplace and procurement pieces
+docs/research/s3-reference-marketplaces-5.md	133	53bfda32a949	-	0	Marketplace study notes: software company pieces
+docs/research/s3-reference-marketplaces-6.md	158	a15ca39deaf2	-	0	Marketplace study closing lists and shot types
+docs/research/s3-reference-marketplaces.md	240	94f7460a5ef2	-	0	Marketplace study method, access, evidence and address index
+docs/research/s3-reference-sheet-form.md	159	ba1f4423a692	-	0	Blank form an agent fills from published reference videos
+docs/research/s3-routes.md	223	d3491c2abb1d	-	0	Record: unified social APIs and platform token custody rules
+docs/research/s3-scene-route.md	197	b82b8e0ae61f	-	0	How the scene render route works, limits, and what to add
+docs/research/s3-schedulers-1.md	171	7c887d76719f	-	0	Record: Ayrshare, Zernio, bundle.social capabilities
+docs/research/s3-schedulers-2.md	192	e077b0e52b8f	-	0	Record: Blotato, Metricool, Publer capabilities
+docs/research/s3-schedulers.md	144	4bb0a8d7f12d	-	0	Scheduler comparison table and monthly price shape
+docs/research/s3-sound.md	231	cadc00cb14f3	6d149ac22284	1	Built sound engine: cues, mix, beat finder, measured only
