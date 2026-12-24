@@ -1,9 +1,25 @@
 // Which concept of the filed document an order builds. A leaf of its own,
 // so the site's facts do not load the makers, which load the build.
 import fs from 'node:fs';
+import { orderCardLines, withCardLines } from './concept-card-lines.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+
+/** The products an amendment added that are live. */
+const addedLive = (order) => list(order.amendments).flatMap((a) =>
+  list(a.changes)).filter((c) => c.kind === 'product' && c.action === 'add'
+  && c.status === 'live').map((c) => c.name);
+
+/** A product added after the concept was filed (5bi) joins its live list,
+ * and code writes the closing lines again; the filed file stays as is. */
+function withAdded(order, c) {
+  const live = list(c?.suite?.live);
+  const added = addedLive(order).filter((n) => !live.includes(n));
+  if (!live.length || !added.length) return c;
+  return { ...c, suite: { ...c.suite, live: [...live, ...added] },
+    layout: withCardLines(c.layout, orderCardLines(order)) };
+}
 
 /** The picked concept (or the first) of the filed concept document. */
 export function conceptOf(order, read = (f) => JSON.parse(
@@ -14,9 +30,9 @@ export function conceptOf(order, read = (f) => JSON.parse(
   const all = list(doc?.body?.landingConcepts);
   // card path (4yg): the picked card or nothing, never another one
   const card = pickedIdOf(order);
-  if (card) return all.find((c) => c.id === card);
+  if (card) return withAdded(order, all.find((c) => c.id === card));
   // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
   const last = list(order.picks).at(-1);
   const id = last?.pick ?? last?.concept ?? last;
-  return all.find((c) => c.id === id) ?? all[0];
+  return withAdded(order, all.find((c) => c.id === id) ?? all[0]);
 }

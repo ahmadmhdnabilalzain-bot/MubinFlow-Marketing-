@@ -49,10 +49,11 @@ function linesOf(start, items) {
 }
 
 export function cardLines({ brief, deliverables, products, menu,
-  floorAction }) {
+  floorAction, order }) {
   const words = list(menu).length ? menu
     : briefPages(brief).map((p) => p.name);
-  const actions = productsOf(brief, products, deliverables)
+  // the order's amendments name a later product's own action
+  const actions = productsOf(brief, products, deliverables, order)
     .map((p) => actionOf(p, floorAction)).filter(Boolean);
   return [...linesOf(MENU, words.length ? words : ['Home']),
     ...linesOf(CLOSING, actions)];
@@ -73,7 +74,7 @@ const briefOf = (order) => {
 /** The lines of an order's card concept, from what it holds on file. */
 export function orderCardLines(order) {
   const intake = order.intake?.file ? readJson(order.intake.file) : {};
-  return cardLines({ brief: briefOf(order),
+  return cardLines({ order, brief: briefOf(order),
     deliverables: list(intake.deliverables?.list),
     products: list(suiteRecordOf(order)?.live),
     menu: list(cardPickOf(order)?.fixes?.menu),
