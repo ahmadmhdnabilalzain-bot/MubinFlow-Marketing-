@@ -30,7 +30,7 @@ async function scene(seat, a) {
   const kit = await import(new URL(
     '../../packages/scene-kit/src/render/index.ts', import.meta.url).href);
   if (!kit.findBpyPython()) return { held: 'no render machine is on' };
-  const r = await seat({ step: 'scene', model: (await models()).draft,
+  const r = await seat({ step: 'film-blocking', model: (await models()).draft,
     files: [], task: 'Write the grey blocking of this shot as one JSON '
       + 'object only: {"scene": {"shapes": [{"id", "color": a grey, "boxes": '
       + '[[x, y, z, width, depth, height]]}]}, "from": '

@@ -5,8 +5,8 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, and the film's mouth and face measured. A measure that
 // fails is recorded, never hidden; a measure that cannot run says so.
-// Every call is a port of `d` (tests replace them; ./social-genfilm-
-// ports.mjs holds the real ones). Nothing here judges how a film looks.
+// Every call is a port of `d` (the real ones: ./social-genfilm-ports).
+// Nothing here judges how a film looks.
 import { rated } from './film-cut-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,10 +16,11 @@ import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
-import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
-import { bedOf, beatCut, beatRecord, captioned, trimmed }
+import { finishOf, matchLook } from './social-genfilm-finish.mjs';
+import { bedOf, beatCut, beatRecord, trimmed }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
+import { emiratiFault } from './national-dress.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
@@ -33,9 +34,7 @@ import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
 
-/** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm(a) {
-  // every paid call asked for so far is shown with the answer
   const r = await genFilm(a), calls = paidCalls(a.dir, a.id);
   return calls.length ? { ...r, paidCalls: calls } : r;
 }
@@ -43,9 +42,10 @@ export async function makeGenFilm(a) {
 async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
   if (w.film?.dub !== undefined) return { error: DUB_REFUSED };
-  // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
   if (isRestyle(w.film)) {
+    const ruled = emiratiFault(String(w.film.scene ?? ''));
+    if (ruled) return { unprepared: true, error: ruled };
     const r = await restyleFilm({ film: w.film, files, plate, id, dir, d });
     return r.error ? r : { ...r, prepared: 'not asked: a restyle of the '
       + 'client\'s own clip' };
@@ -179,22 +179,6 @@ async function measures({ made, speaker, d }) {
   const face = await tried(() => d.face(speaker.bytes,
     made.filter((m) => m.spoken).map((m) => m.file)));
   return { sync, face };
-}
-
-/** The film's score laid and its loudness set (social-genfilm-finish):
- * what each step did, or nothing when no step has a door. */
-async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
-  id, d }) {
-  const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const score = await laidScore({ film, out, seconds: secs, d,
-    bed: bed?.file ? bed : undefined });
-  const loudness = await loudened({ out, d });
-  // the captions are burned last: the film's own sound is copied
-  const captions = await captioned({ film, made, cut, out, id, dir, d });
-  const fin = { ...(grade.length ? { grade } : {}),
-    ...(score ? { score } : {}), ...(beat ? { beat } : {}),
-    ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
-  return Object.keys(fin).length ? fin : undefined;
 }
 
 /** The music bed made before the join when the cuts are fitted to its

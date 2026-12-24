@@ -288,13 +288,14 @@ type Made = (c: Ctx, p: PieceState) => Promise<void>;
  * a video with its script still open is not touched. `after` takes a
  * made video on to the senior seat's check. */
 export async function makeApproved(c: Ctx, after: Made) {
+  if (!c.p.makeVideo) return;
   const todo = c.rec.pieces.filter((p) => p.scripting?.status
     === "approved" && !p.scripting.made);
-  if (!c.p.makeVideo) return;
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (p) => {
       const ran = await runSlot(c.e, c.row, c.client, `${c.order}:video`,
-        `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`, c.at,
+        `social-order:${c.order}:video:${p.id}:${p.scripting!.edits}`
+          + `:${p.scripting!.resumed ?? 0}`, c.at,
         c.zone, async () => {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
@@ -305,13 +306,8 @@ export async function makeApproved(c: Ctx, after: Made) {
             check: "todo" });
           s.made = true;
           // a film refused for unprepared parts is held with the parts
-          // named: no seat judges it and no writer is asked again
-          const no = m.film as { unprepared?: boolean; error?: string }
-            | undefined;
-          if (no?.unprepared) Object.assign(p, { check: "unprepared",
-            reasons: [no.error ?? "the film is not prepared"],
-            checkedAt: c.at });
-          else keepStory(c.rec, p);
+          // named (carry): no seat judges it and no writer is asked again
+          if (!p.film?.unprepared) keepStory(c.rec, p);
           await save(c);
           await after(c, p);
           return { ok: true };
