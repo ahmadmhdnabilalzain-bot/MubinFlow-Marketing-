@@ -51,9 +51,10 @@ const FIGURE = alt(['\\b\\d[\\d,.]*\\s*(%|percent|aed|dirhams?)',
 // the two content packages are the only prices ever told (4ro, 4vf),
 // and only at the figure org/prices.json holds; at 0 there is none (5ca)
 // (the same file override the host takes, for a test's frozen table)
-const SET = JSON.parse(readFileSync(process.env.MARKETING_PRICES_FILE
+// a flat override (the checkout's test format) names no package row
+const SET = (JSON.parse(readFileSync(process.env.MARKETING_PRICES_FILE
   ?? new URL('../../org/prices.json', import.meta.url), 'utf8')).items
-  .filter((x) => x.price > 0 && x.id.startsWith('social-package-'))
+  ?? []).filter((x) => x.price > 0 && x.id.startsWith('social-package-'))
   .map((x) => String(x.price).replace(/(?=\d{3}$)/, ',?'));
 const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
   `\\baed\\s*(?:${SET.join('|')})\\b|\\b(?:${SET.join('|')})`
