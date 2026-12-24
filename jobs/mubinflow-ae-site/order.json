@@ -54,9 +54,6 @@
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",
-    "council-record",
-    "website-concept",
-    "website-concept-pictures",
     "client-brief"
   ],
   "orderId": "mubinflow-ae-site",
@@ -184,105 +181,6 @@
       "verdict": "approved",
       "fingerprints": {
         "docs/assessment-website.json": "e1d13114a3843374bf10744a3f2f384a2b3820c3d613271457007aebf9675a1a"
-      }
-    },
-    {
-      "artifact": "council-record",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
-      "round": 1,
-      "started": "2026-12-21T19:37:39.540+04:00",
-      "finished": "2026-12-21T19:39:31.873+04:00",
-      "files": [],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "costUsd": 3.702859,
-      "orderFileVersion": 1,
-      "fingerprints": {}
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "unknown",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T02:53:28.385+04:00",
-      "finished": "2026-12-22T02:53:28.385+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ],
-      "fingerprints": {
-        "docs/website-concept.json": "v2:5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
-      }
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "sign-off",
-      "verdict": "approved",
-      "version": 33,
-      "model": "claude-opus-5-6",
-      "round": 3,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 2,
-      "decidedBy": null,
-      "done": true,
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ],
-      "started": "2026-12-22T02:53:28.385+04:00",
-      "finished": "2026-12-22T02:53:28.385+04:00",
-      "fingerprints": {
-        "docs/website-concept.json": "5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
-      }
-    },
-    {
-      "artifact": "website-concept-pictures",
-      "role": "generation-specialist",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept-pictures.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T03:01:48.591+04:00",
-      "finished": "2026-12-22T03:01:48.591+04:00",
-      "costUsd": 0,
-      "design": "card-s-3",
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/website-concept-pictures.json": "v2:db67a2f34e58e274b3a56b72ab76171b47ddbcf94572e3f911ee40eb05b372f8"
       }
     },
     {
@@ -542,6 +440,27 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-952Z-website-build.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-952Z-website-build.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.184Z",
+      "artifact": "council-record",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-184Z-council-record.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-184Z-council-record.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.199Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-199Z-website-concept.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-199Z-website-concept.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.209Z",
+      "artifact": "website-concept-pictures",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.records.json"
     }
   ],
   "amendments": [
@@ -1256,64 +1175,6 @@
       "suite"
     ]
   },
-  "councilRun": {
-    "file": "lab/w-site-mubinflow/council12/council-run.json",
-    "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf"
-  },
-  "ownerPick": {
-    "ids": [
-      "card-s-3"
-    ],
-    "by": "owner",
-    "words": "1 approved",
-    "at": "2026-12-21T20:45:25.032Z",
-    "card": {
-      "id": "card-s-3",
-      "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
-      "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png",
-      "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
-      "readerOutcome": "held",
-      "fixes": {
-        "menu": [
-          "Home",
-          "Products",
-          "Marketing",
-          "About",
-          "Contact"
-        ],
-        "banned": [
-          "Pricing",
-          "Sign in",
-          "Contact sales"
-        ],
-        "noFigures": [
-          "MubinFlow - Marketing"
-        ]
-      }
-    },
-    "shown": [
-      {
-        "id": "card-s-3",
-        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
-      },
-      {
-        "id": "card-s-4",
-        "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
-      },
-      {
-        "id": "card-b-3",
-        "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
-      },
-      {
-        "id": "card-s-1",
-        "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
-      },
-      {
-        "id": "card-s-2",
-        "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
-      }
-    ]
-  },
   "screenAssets": [
     {
       "id": "marketing-content-calendar",
@@ -1841,6 +1702,66 @@
         "claude-sonnet-5-6",
         "claude-opus-5-6"
       ]
+    }
+  ],
+  "pastPicks": [
+    {
+      "ids": [
+        "card-s-3"
+      ],
+      "by": "owner",
+      "words": "1 approved",
+      "at": "2026-12-21T20:45:25.032Z",
+      "card": {
+        "id": "card-s-3",
+        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+        "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png",
+        "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
+        "readerOutcome": "held",
+        "fixes": {
+          "menu": [
+            "Home",
+            "Products",
+            "Marketing",
+            "About",
+            "Contact"
+          ],
+          "banned": [
+            "Pricing",
+            "Sign in",
+            "Contact sales"
+          ],
+          "noFigures": [
+            "MubinFlow - Marketing"
+          ]
+        }
+      },
+      "shown": [
+        {
+          "id": "card-s-3",
+          "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
+        },
+        {
+          "id": "card-s-4",
+          "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
+        },
+        {
+          "id": "card-b-3",
+          "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
+        },
+        {
+          "id": "card-s-1",
+          "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
+        },
+        {
+          "id": "card-s-2",
+          "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
+        }
+      ],
+      "replacedBy": {
+        "said": "since its settled then the agent should start building the concepts",
+        "date": "2026-12-24"
+      }
     }
   ]
 }
