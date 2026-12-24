@@ -5,7 +5,10 @@ Verified: 2026-12-23
 The maker's whole guide is `docs/benchmarks/makers/video-happy-wan.md`
 and `-road.md`; they win over this recipe.
 
-Use when one pass must carry 20 to 45 s and many shots with one cast
+Each shot is its own call. One call holds several shots only when the
+shot list plans quick cuts of about 1.5 s and a kept result shows the
+model keeps their order (settled answers). Under that condition only,
+use when one pass must carry 20 to 45 s and many shots with one cast
 (the owner's reference is Happy Wan [judgment]). Facts: [model
 facts](model-facts.md) [S31]; sample shot lists [judgment].
 
@@ -128,8 +131,8 @@ Changing the product, the room or the length changes the spec only.
 
 Pick the route by length and cast:
 
-- 20 to 45 s in one pass, many shots, one cast: Happy Wan, with its
-  settings and the six-shot method.
+- Quick cuts of about 1.5 s that a kept result shows stay in order, up
+  to 45 s in one call: Happy Wan. Otherwise one call a shot.
 - A stitched 45 s from separate clips: the reference route, with the
   first and last frame of each clip as the joint.
 - Joining clips already made: `video_extend`, one join at a time.

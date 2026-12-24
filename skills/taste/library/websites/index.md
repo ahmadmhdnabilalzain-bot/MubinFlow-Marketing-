@@ -262,8 +262,9 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 
 ## Choosing
 
-- A site people must complete a task on (hospital, authority, bank):
-  the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces.
+- A site people must complete a task on (hospital, authority, bank): the Gulf
+  studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces; a brand
+  website still carries one of the three depths (5bb).
 - A brand that sells on atmosphere: Kvart, Sail Racing, Estheet, with
   a budget for 3D and a plan for slow networks.
 - A professional-service firm: Kohen Avocats, XQL: object metaphor

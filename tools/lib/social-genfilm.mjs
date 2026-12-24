@@ -3,14 +3,14 @@
 // before any film is paid for), the speaker's reference picture, the
 // speaker's voice made once and fitted to its shot, each shot made (a
 // silent shot starts from the last frame of the one before), the
-// spoken shot dubbed and its mouth re-timed when `dub` is asked, the
 // shots joined, and the film's mouth and face measured. A measure that
 // fails is recorded, never hidden; a measure that cannot run says so.
 // Every call is a port of `d` (tests replace them; ./social-genfilm-
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
+import { rated } from './film-cut-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DUB_MIN, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
+import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
@@ -27,8 +27,7 @@ import { boundCall } from './social-genfilm-shotrefs.mjs';
 import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
-import { callOf, guestOf, personText }
-  from './social-genfilm-refs.mjs';
+import { callOf, guestOf, personText } from './social-genfilm-refs.mjs';
 import { shotsLookMade } from './social-genfilm-people.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
@@ -36,14 +35,14 @@ import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm(a) {
-  const r = await genFilm(a);
-  // every paid call asked for so far, shown with the answer
-  const calls = paidCalls(a.dir, a.id);
+  // every paid call asked for so far is shown with the answer
+  const r = await genFilm(a), calls = paidCalls(a.dir, a.id);
   return calls.length ? { ...r, paidCalls: calls } : r;
 }
 
 async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
+  if (w.film?.dub !== undefined) return { error: DUB_REFUSED };
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
   if (isRestyle(w.film)) {
@@ -71,8 +70,8 @@ const tried = async (fn) => {
     return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
-const usd = (...xs) => Math.round(xs.reduce((a, x) => a + (x ?? 0), 0)
-  * 1e6) / 1e6;
+const usd = (...xs) => Math.round(1e6 * xs.reduce((a, x) =>
+  a + (x ?? 0), 0)) / 1e6;
 
 async function previs({ plan, plate, id, dir, d }) {
   const still = at(dir, `${id}-plate.png`);
@@ -83,17 +82,29 @@ async function previs({ plan, plate, id, dir, d }) {
   return { file: path.basename(out), seconds: r.seconds };
 }
 
-async function voiceOf({ film, id, dir, d }) {
+/** The speaker's voice, cast once for this film and held after. */
+async function castOf({ film, list, id, dir, d }) {
+  const file = at(dir, `${id}-voice-cast.json`);
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const got = await d.castVoice({ film, list });
+  fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
+  return got;
+}
+
+async function voiceOf({ film, list, id, dir, d }) {
   const lines = film.shots.filter((s) => s.line !== undefined);
   if (!lines.length) return undefined;
   const text = lines.map((s) => s.line).join(' ');
-  const { id: voice, language } = film.speaker.voice;
+  const { language } = film.speaker.voice;
+  const cast = await castOf({ film, list, id, dir, d });
+  const voice = cast.voiceId;
   const v = await d.speech({ text, voice, language });
   fs.writeFileSync(at(dir, `${id}-voice.mp3`), v.bytes);
   const seconds = await d.seconds(at(dir, `${id}-voice.mp3`));
   const check = d.voiceCheck ? await tried(() => d.voiceCheck({
     bytes: v.bytes, text, language, seconds })) : undefined;
   return { bytes: v.bytes, seconds, voice, language, text, check,
+    name: cast.name, reason: cast.reason,
     costUsd: v.costUsd ?? 0 };
 }
 
@@ -124,8 +135,8 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   let start = plate;
   let prev;
   for (const s of plan.shots) {
-    const secs = s.spoken ? fitSeconds(voice.seconds, film.dub
-      ? Math.max(s.seconds, DUB_MIN) : s.seconds) : s.seconds;
+    const secs = s.spoken ? fitSeconds(voice.seconds, s.seconds)
+      : s.seconds;
     // the judge's reason goes with the next ask for a refused shot
     const one = { ...s, seconds: secs,
       scene: `${s.scene}${d.refusals.note(s.id, s.scene)}` };
@@ -159,28 +170,6 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
       ...(took ? { takes: took.takes, takeFiles: took.files } : {}) });
   }
   return made;
-}
-
-/** The spoken shot dubbed and its mouth re-timed, in place. */
-async function dubbed({ made, film, id, dir, d }) {
-  if (!film.dub) return undefined;
-  const s = made.find((m) => m.spoken);
-  const r = await d.dubRelip({ film: fs.readFileSync(s.file),
-    seconds: s.ordered ?? s.seconds, language: film.dub,
-    sourceLanguage: film.speaker.voice.language });
-  const file = at(dir, `${id}-${s.id}-${film.dub}.mp4`);
-  fs.writeFileSync(file, r.bytes);
-  s.original = s.file;
-  s.file = file;
-  s.costUsd = usd(s.costUsd, r.costUsd);
-  s.retimed = r.retimed !== false;
-  // `retimed: false`: the paid dub was kept and laid under the shot,
-  // but the mouth was not re-timed to it (the re-timing call failed);
-  // nothing here says the mouth follows the new sound
-  return { language: film.dub, shot: s.id, costUsd: r.costUsd ?? 0,
-    retimed: r.retimed !== false,
-    ...(r.reason ? { reason: r.reason } : {}),
-    file: path.basename(file) };
 }
 
 async function measures({ made, speaker, d }) {
@@ -221,8 +210,8 @@ async function assembled({ film, made, id, dir, d }) {
 }
 
 /** The film record: what was made, its files, its records and spend. */
-async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
-  const { made, speaker, guest, voice, dub, fin, probe } = r;
+async function recordOf({ r, film, cut, id, dir, out, d }) {
+  const { made, speaker, guest, voice, fin, probe } = r;
   const spend = usd(speaker?.costUsd, guest?.costUsd, voice?.costUsd,
     fin?.score?.costUsd, ...made.map((m) => m.costUsd));
   const recs = filmRecords({ made, film, id, dir, out, fin, d, spend,
@@ -250,19 +239,19 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
       recs.files.length, ...(recs.error ? { error: recs.error } : {}) } }
       : {}),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
+      name: voice.name, reason: voice.reason,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
-    ...(extension ? { extension } : {}),
-    ...(dub ? { dub } : {}), ...await longRecord(film, cut, budget),
+    ...(extension ? { extension } : {}), ...r.rate,
+    ...await longRecord(film, cut),
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
 
 async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   // the film's length is checked before anything is made (4wi); its
   // price is recorded on the piece, never a stop (4ys)
-  const budget = await d.budget?.();
-  const over = spendRefusal(film, budget);
+  const over = spendRefusal(film);
   if (over.length) throw new Error(over.join('; '));
   const looked = anchorsOf(await looksOf({ plan: planShots(film), d }));
   const plan = bindShots({ list, dir, plan: { ...looked, shots: looked
@@ -273,14 +262,13 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const speaker = await speakerOf({ film, id, dir, d, list });
   const guest = (film.guest && castPicture(list, dir, 1))
     ?? await guestOf({ film, id, dir, d });
-  const voice = await voiceOf({ film, id, dir, d });
+  const voice = await voiceOf({ film, list, id, dir, d });
   // the voice as made may run longer than the words promised: check the
   // length again before any shot is paid for (4wi)
-  const again = voice ? spendRefusal(film, budget, voice.seconds) : [];
+  const again = voice ? spendRefusal(film, voice.seconds) : [];
   if (again.length) throw new Error(again.join('; '));
   const made = await shots({ plan, film, plate, speaker, voice, guest, id,
     dir, d });
-  const dub = await dubbed({ made, film, id, dir, d });
   const unreal = await shotsLookMade(made, d);
   if (unreal) throw new Error(unreal);
   const grade = await matchLook({ made, id, dir, d });
@@ -292,8 +280,9 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
     : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d });
+  const rate = await rated({ film, made, files, out, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
-  return recordOf({ r: { made, speaker, guest, voice, dub, fin, probe,
-    animatic, checks, sound }, film, cut, budget, id, dir, out, d });
+  return recordOf({ r: { made, speaker, guest, voice, fin, probe,
+    animatic, checks, sound, rate }, film, cut, id, dir, out, d });
 }

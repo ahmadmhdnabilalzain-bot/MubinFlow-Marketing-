@@ -31,7 +31,7 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 1. Script: write the single message, the hook (see
    [hooks](../frameworks/hooks.md)), the beats and the call to
    action. Spoken Arabic is formal Arabic unless the client asks for a
-   dialect (4rh, 4um). Plan English at 2.5 words a second, never above 3
+   dialect (4rh, 4um). Plan English at 2.5 words a second, never above it
    in one line; Arabic at about 2, then time the real take [judgment].
    Done when it reads aloud inside the target length.
 2. Storyboard: one row per beat: shot, framing, line, on-screen text,

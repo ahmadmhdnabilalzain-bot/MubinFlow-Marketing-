@@ -243,3 +243,8 @@ wrong in each goes to the lead in the report.
 ## gates-reach single-line mends
 
 - skills/web-developer/SKILL.md
+- skills/web-developer/SKILL.md
+  line 108. Said: names a mandate id.
+  Now: no such release exists.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

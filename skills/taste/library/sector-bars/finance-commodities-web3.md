@@ -165,7 +165,7 @@ Our guides that teach these:
   [GPU particles][cap-gpgpu] and
   [materials][3d-materials].
 - [Depth layers][cap-depth],
-  [particle-to-picture][cap-gpgpu-assemble]
+  [particles off a picture][cap-gpgpu-assemble]
   and [page changes][cap-transitions].
 - [Controls that answer][cap-micro]
   and [moving type][cap-kinetic].

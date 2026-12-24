@@ -42,7 +42,8 @@ const copyRows = {
   form: hasContact(f) ? formEnglish(f) : null,
   legal: [...legalQuestions(f), ...codeChanges(f)].map((q) => q.from) }),
   held: (body, f) => {
-    const home = list(body.pages).find((p) => p.path === '/')?.english ?? '';
+    const home = list(body.pages).find((p) => p.path === '/')?.text
+      ?.en?.body ?? '';
     return { pages: list(body.pages).length,
       turns: list(body.turns).map((t) => t.screen),
       screen: english(body.firstScreen),

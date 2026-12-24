@@ -2,8 +2,8 @@
 
 Our own code for 3D scenes, run headless in Blender (`bpy`):
 
-- `src/render/`: scripted multi-view renders, camera paths, product
-  geometry from dimensions (unit BC-A).
+- `src/render/`: scripted multi-view renders and camera paths of
+  model files (unit BC-A).
 - `src/terrain/`: real terrain and places from open map data (BC-B).
 - `src/textures/`: AI textures and procedural models (BC-C).
 

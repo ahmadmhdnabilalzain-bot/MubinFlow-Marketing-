@@ -20,7 +20,7 @@ import {
 import {
   marketingCfDeleteAdvice,
   marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
-  marketingHostingPaths, marketingPlainProblems, marketingSiteCheck,
+  marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
@@ -189,11 +189,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
     ar: x.ar })),
   delivery: await zipOf(s, client, job),
-  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
-    offers: t.offers })),
-  // LEDGER 4rz: the path that used the client's login is not offered
-  paths: marketingHostingPaths(next, { asked: false, tickets })
-    .filter((p) => p.id !== "assisted") };
+  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state })) };
 }
 
 /** The zip handed over for this job, if any (LEDGER 4qt). */

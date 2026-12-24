@@ -1,13 +1,14 @@
 // The real doors of the generated film (social-genfilm.mjs): Nano Banana
 // 3 for the speaker's picture, fal speech for the voice, Happy Wan for
 // the shots, ffmpeg for the join, video-tools for the animatic, the
-// last frame and the mouth and face measures, the dub route for `dub`.
+// last frame and the mouth and face measures.
 // Every paid call is metered by the usage gateway under the order's job
 // and names a plan call that carried the pool (the order's own writer
 // call, LEDGER 4tz). `via: 'loop'` runs each shot through the
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
@@ -153,7 +154,9 @@ export async function genFilmPorts(o) {
     'packages/host-prod/src/note-source.ts');
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
+  // `o.http` stands in for the providers in a run that must send nothing
+  const ctx = () => ({ client: 'agency', key: 'x',
+    http: o.http ?? gatedHttp,
     timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
     checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
       o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
@@ -187,9 +190,6 @@ export async function genFilmPorts(o) {
   };
   return {
     parts: partsPorts(o),
-    /** A dub's price by seconds, for the film's recorded estimate. */
-    budget: async () => ({
-      dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
     animatic: (shots, out) => vt.animatic(shots, out,
       { width: 540, height: 960 }),
     seconds: async (f) => seconds(f),
@@ -197,6 +197,7 @@ export async function genFilmPorts(o) {
     frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
+    rate: (f, holds) => measureRate('cinematic', f, holds),
     looksReal: looksRealDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
@@ -215,6 +216,14 @@ export async function genFilmPorts(o) {
     portrait: ({ look }) => metered('social-film-speaker', () =>
       judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
+    /** The voice seat casts one voice from the live list (free reads),
+     * for the character in the prepared list, and says why. */
+    async castVoice({ film, list }) {
+      const { castVoice, wantOf } = await import('./voice-cast.mjs');
+      const { pickVoice } = await import('./voice-cast-seat.mjs');
+      return castVoice({ want: wantOf(film, list), list: o.voiceList,
+        pick: (rows, want) => pickVoice({ o, rows, want }) });
+    },
     async speech({ text, voice, language }) {
       const op = planned(m.planFalSpeech({ text, voice, language }));
       const got = await send('social-film-voice', op, m.runFalSpeech);
@@ -277,13 +286,23 @@ export async function genFilmPorts(o) {
         component: 'film', kind: 'music', provider: 'elevenlabs',
         model: MUSIC_MODELS[0], requestSheet: '', asked: { format: 'mp3',
           lengthSeconds: Math.max(3, Math.ceil(secs)) } };
-      const sheet = { sheet: 1, kind: 'music', instrumental: true,
-        prompt: `${prompt} Instrumental only, no voice.` };
-      const got = await metered('social-film-score', () => elevenMusic
-        .generate({ ...ctx(), key }, req, sheet));
-      if (got.ok === false) throw new Error(got.message);
-      return { bytes: Buffer.from(got.made.bytes),
-        costUsd: got.made.cost / 1e6 };
+      // every take the loop renders is paid for, so all are counted
+      let spent = 0;
+      const made = async (text) => {
+        const sheet = { sheet: 1, kind: 'music', instrumental: true,
+          prompt: `${text} Instrumental only, no voice.` };
+        const got = await metered('social-film-score', () => elevenMusic
+          .generate({ ...ctx(), key }, req, sheet));
+        if (got.ok === false) throw new Error(got.message);
+        spent += got.made.cost / 1e6;
+        const bytes = Buffer.from(got.made.bytes);
+        return { content: bytes, bytes, files: [], note: 'the music bed' };
+      };
+      // the music producer's seat writes the prompt, the maker's guide
+      // before it and before its judge (5aw)
+      const bed = await loop('sound', prompt, made, {
+        model: MUSIC_MODELS[0], actions: ['music-sound'] });
+      return { bytes: bed.bytes, costUsd: spent };
     } })),
     /** The completed scene read through the media-gen film lint (free,
      * local): a refusal stops the film before any call is paid for;
@@ -305,53 +324,5 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
-    async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
-      const c = () => ctx();
-      // a film the re-timing model cannot take is refused before the dub
-      // is paid for, not after (media-gen relipFilmCheck)
-      const bad = m.relipFilmCheck(secs);
-      if (bad) throw new Error(bad.message);
-      let held;
-      const r = await loop('film', m.RELIP_PROMPT, async () => {
-        const dub = await metered('social-film-dub', () => m.dubAudio(c(),
-          { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
-        if (dub.ok === false) throw new Error(dub.message);
-        keptThenLetGo(o.jobsRoot && paidJobsDir(), dub);
-        // the dub is paid for: if the re-timing call fails, keep it and
-        // lay it under the shot (a free local join), said as such
-        try {
-          const op = planned(m.planRelip({ film, seconds: secs,
-            dub: dub.audio, check }));
-          const got = await send('social-film-relip', op);
-          return { content: Buffer.from(got.files[0]), files: [],
-            note: 'the dubbed shot', costUsd: (got.cost + dub.estimate)
-              / 1e6, bytes: Buffer.from(got.files[0]) };
-        } catch (e) {
-          held = String(e?.message ?? e);
-          const bytes = layDub(film, dub.audio, o.dir);
-          return { content: bytes, files: [], bytes,
-            note: 'the dubbed shot, mouth not re-timed',
-            costUsd: dub.estimate / 1e6 };
-        }
-      });
-      return held ? { ...r, retimed: false, reason: held } : r;
-    },
   };
-}
-
-/** The dub laid under the shot's picture by ffmpeg (free, local): the
- * picture is copied, the sound is the dub's. The mouth is NOT re-timed
- * by this. Returns the file's bytes. */
-export function layDub(film, dub, dir) {
-  const tmp = fs.mkdtempSync(path.join(dir ?? '.', 'lay-'));
-  try {
-    const a = path.join(tmp, 'film.mp4');
-    const b = path.join(tmp, 'dub.audio');
-    const out = path.join(tmp, 'out.mp4');
-    fs.writeFileSync(a, film);
-    fs.writeFileSync(b, dub);
-    ffmpeg(['-i', a, '-i', b, '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'copy', '-c:a', 'aac', '-shortest', out]);
-    return fs.readFileSync(out);
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

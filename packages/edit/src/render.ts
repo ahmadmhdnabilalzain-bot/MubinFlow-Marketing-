@@ -16,7 +16,7 @@ import { mixSound } from "./mix";
 import { gateRender } from "./render-gate";
 import type { NarrationJoin, NarrationTiming }
   from "./narration-join-check";
-import { loudnessOf, probeSource, type SourceInfo } from "./probe";
+import { probeSource, type SourceInfo } from "./probe";
 import { videoTrack, type Clip, type Refusal, type Timeline }
   from "./timeline";
 
@@ -80,8 +80,8 @@ Refusal[] {
       const slow = Math.min(c.speed, c.ramp?.to ?? c.speed);
       out.push({ where: c.id, message: `"${c.source}" has ${
         i.video.fps.toFixed(2)} frames a second at ${slow} % for a ${
-        t.canvas.fps} film: frames would repeat; keep the source's rate, `
-        + "slow less, or plan a freeze (hold)" });
+        t.canvas.fps} film: frames would repeat; keep the source's rate `
+        + "or slow less" });
     }
     else if (c.hold === undefined && c.out > i.seconds + 0.05) {
       out.push({ where: c.id, message: `out ${c.out} s is after the end `
@@ -170,7 +170,7 @@ async function finish(t: Timeline, o: RenderOptions, film: string,
   }
   const out = o.mode === "draft" ? path.join(o.work, "draft.mp4") : film;
   if (o.mode === "draft") await halve(film, out);
-  const l = await loudnessOf(out);
+  const l = (await probeSource(out)).loudness;
   return { ok: true, mode: o.mode, file: out, frames: [], plan,
     measures: { ...base, bytes: fs.statSync(out).size,
       loudnessLufs: l?.integrated ?? null, sha256: await sha(out) } };

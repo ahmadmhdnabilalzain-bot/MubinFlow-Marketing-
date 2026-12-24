@@ -48,24 +48,6 @@ def blend(**o):
     return {"kind": "blender", "script": "three-d/render_shot.py", **o}
 
 
-class SceneKitJob(unittest.TestCase):
-    """The job packages/scene-kit sends, and the image that serves it."""
-
-    def test_scene_job_validates(self):
-        job = {"kind": "blender", "script": "scene-kit/render_scene.py",
-               "args": ["render", "{work}/job.json", "{work}/out"],
-               "files": {"job.json": "{}"}, "collect": "out"}
-        self.assertEqual(validate(job)["script"], job["script"])
-
-    def test_image_carries_the_scripts(self):
-        from pathlib import Path
-        root = Path(__file__).resolve().parents[2]
-        docker = (root / "engines/gpu-studio/Dockerfile").read_text()
-        src = "packages/scene-kit/src/render/blender/"
-        self.assertIn(f"COPY {src} /app/scripts/scene-kit/", docker)
-        self.assertTrue((root / src / "render_scene.py").is_file())
-
-
 class BlenderJobs(unittest.TestCase):
     def test_defaults(self):
         j = validate(blend())

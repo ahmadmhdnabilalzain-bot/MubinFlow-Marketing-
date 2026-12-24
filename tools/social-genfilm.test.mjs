@@ -42,9 +42,7 @@ test('what cannot be made is refused in words, free', () => {
     seconds: 8 })) }), /64 s at the longest/);
   assert.match(bad({ ...SPOKEN, speaker: { ...SPOKEN.speaker, look:
     'Sheikh Hamdan on a balcony' } }), /real person/);
-  assert.match(bad({ ...SPOKEN, dub: 'en' }), /another language/);
-  assert.match(bad({ shots: [{ scene: 'a', seconds: 4 }], dub: 'ar' }),
-    /only a spoken shot can be dubbed/);
+  assert.match(bad({ ...SPOKEN, dub: 'ar' }), /`dub` is refused/);
 });
 test('the plan: the first silent shot from the plate, a later one '
   + 'from the last frame, a spoken one from the speaker', () => {
@@ -79,7 +77,8 @@ test('the film is made in order: previs, speaker, voice, shots, '
   assert.equal(r.route, 'generated');
   assert.equal(r.animatic, 'p2-animatic.mp4');
   assert.deepEqual(r.voice, { id: 'v-en-1', language: 'en',
-    seconds: 3.2, file: 'p2-voice.mp3' });
+    name: 'Test Voice', reason: 'fits the character', seconds: 3.2,
+    file: 'p2-voice.mp3' });
   assert.equal(r.shots[0].seconds, 4);
   assert.deepEqual(r.checks.sync, { verdict: 'pass', reason:
     'within the working limits' });
@@ -116,20 +115,6 @@ test('a film of silent shots starts from the plate and has no voice, '
     Buffer.from('plate'));
   assert.equal(r.voice, undefined);
   assert.deepEqual(r.checks, {});
-});
-test('a dub is asked after the shots and before the join', async () => {
-  const log = []; const dir = tmp();
-  const r = await makeGenFilm({ w: { film: { ...SPOKEN, dub: 'ar' } },
-    plate: Buffer.from('plate'), id: 'p2', dir, d: fakePorts(log) });
-  const n = names(log);
-  assert.ok(n.indexOf('dubRelip') > n.lastIndexOf('shot'));
-  assert.ok(n.indexOf('dubRelip') < n.indexOf('join'));
-  const dub = log.find((l) => l.name === 'dubRelip').arg;
-  assert.equal(dub.language, 'ar');
-  assert.equal(dub.sourceLanguage, 'en');
-  assert.equal(r.dub.language, 'ar');
-  assert.ok(log.find((l) => l.name === 'join').files[0]
-    .endsWith('p2-s1-ar.mp4'));
 });
 test('a measure that cannot run says so; the film is still kept',
   async () => {

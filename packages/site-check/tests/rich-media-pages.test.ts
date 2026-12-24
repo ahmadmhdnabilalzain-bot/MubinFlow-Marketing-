@@ -35,3 +35,14 @@ describe("5bb: which pages must carry the depth", () => {
       .toBe("PASS");
   });
 });
+
+describe("5bb: a quick look is not the made 3D", () => {
+  it("refuses a plan that carries one, though the page loads it", () => {
+    const files = ["a/hero-quick-look.mp4"];
+    const r = richMediaResult({ path: "/", loaded: [`/${files[0]}`],
+      plan: JSON.stringify({ routes: [{ kind: "made-3d", why: "x",
+        from: "record", files }] }) }, flat);
+    expect([r.status, r.evidence]).toEqual(["FAIL",
+      expect.stringContaining("quick look")]);
+  });
+});

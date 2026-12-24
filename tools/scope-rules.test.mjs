@@ -5,10 +5,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { answeredLanguages, inScope } from './lib/scope-languages.mjs';
+import { inScope, orderLanguages } from './lib/scope-languages.mjs';
 import { languagesOf } from './lib/visual-flow-amend.mjs';
-import { factsOf } from './lib/read-back.mjs';
+import { factsOf, taskOf } from './lib/read-back.mjs';
 import { signedFactsOf } from './lib/concept-signed.mjs';
+import { openedOrder } from './lib/visual-flow-init.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scope-'));
 const amend = (changes) => ({ amendments: [{ date: '2026-12-20', by: 'c',
@@ -46,16 +47,45 @@ test('5bf: the concept is checked against the brief\'s languages', () => {
   assert.deepEqual(facts.languages, ['en']);
 });
 
-test('5bf: the build profile takes the client\'s own answer', () => {
+test('5bf: the build profile takes the client\'s answer, or none', () => {
   const f = path.join(tmp, 'answer.json');
   fs.writeFileSync(f, JSON.stringify({ floor: { language: {
     value: 'Arabic only' } } }));
   const order = { intake: { kind: 'chat', file: f } };
-  assert.deepEqual(answeredLanguages(order), ['ar']);
-  assert.deepEqual(answeredLanguages({ ...order, languages: ['en'] }),
-    ['en']);
-  assert.deepEqual(answeredLanguages({}), []);
+  assert.deepEqual(orderLanguages(order), ['ar']);
+  assert.deepEqual(orderLanguages({ ...order, languages: ['en'] }), ['en']);
+  assert.throws(() => orderLanguages({}), /has not said which language/);
   const src = fs.readFileSync(path.join(import.meta.dirname, 'lib',
     'make-host.mjs'), 'utf8');
-  assert.match(src, /languages: profileLanguages\(order\)/);
+  assert.match(src, /languages: orderLanguages\(order\)/);
+});
+
+const opened = (languages) => {
+  const brief = path.join(tmp, 'standin.md');
+  fs.writeFileSync(brief, '# a written brief');
+  return openedOrder({ job: 'agency-only', 'stand-in-brief': brief,
+    sector: 'consultancy', languages });
+};
+
+test('5bf: init records the client\'s answer on the order', () => {
+  assert.deepEqual(opened('ar').order.languages, ['ar']);
+  assert.deepEqual(opened('en,ar').order.languages, ['en', 'ar']);
+  assert.equal(opened(undefined).order.languages, undefined);
+});
+
+test('5bf: init refuses an answer that names no language', () => {
+  for (const bad of [true, '', 'English please', 'en,,']) {
+    assert.match(String(opened(bad).problems), /--languages/);
+  }
+});
+
+test('5bf: the read-back takes the client\'s answer and shows it', () => {
+  const f = path.join(tmp, 'floor.json');
+  fs.writeFileSync(f, JSON.stringify({ floor: { language: {
+    value: 'Arabic only' } }, brief: { Scope: 'A Home page.' } }));
+  const order = { intake: { kind: 'chat', file: f } };
+  assert.deepEqual(factsOf(order).languages, ['ar']);
+  const { system, task } = taskOf(order);
+  assert.match(task, /"languageAnswer":"Arabic only"/);
+  assert.doesNotMatch(system, /both languages|\["en","ar"\]/);
 });

@@ -56,6 +56,8 @@ the topic files.
 - **Liquid, smoke, scenes and objects are never drawn by code** (5bc, 5bd):
   not by shader, canvas or shapes. The studio's liquid and 3D templates take
   a supplied model, a Blender render or a generated plate, or are refused.
+  A shader may light, bend or grade a real picture, film or model; it never
+  draws the liquid, smoke, object or scene itself (lead, 2026-12-24).
 - **No 4K anywhere** (his word: 1080p and 720p): where a guide names a
   screen owner's 4K file, it is their fact, marked "we do not supply it".
 - **Pass mark**: 90 of 100 everywhere (4uc), exams included: a rubric scored

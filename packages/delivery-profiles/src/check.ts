@@ -23,6 +23,8 @@ export type CheckOptions = {
   /** The rule 5ai class of a video (frame rate). A video checked
    * without one is refused. */
   rateClass?: RateClass | undefined;
+  /** The holds the shot list names, in seconds. */
+  holds?: { from: number; to: number }[] | undefined;
 };
 
 export type Staleness = {
@@ -141,7 +143,7 @@ export const NO_CLASS = "no frame-rate class was named: animation, "
 async function withRate(out: CheckResult, file: string,
   p: DeliveryProfile, opts: CheckOptions): Promise<CheckResult> {
   const cls = opts.rateClass;
-  const v = cls ? await measureRate(cls, file) : null;
+  const v = cls ? await measureRate(cls, file, opts.holds) : null;
   const faults = v ? [...v.faults] : [NO_CLASS];
   if (p.platform === "meta-ads" && v && !v.constant) faults.push(
     "Meta ads ask for a fixed frame rate; this one varies");

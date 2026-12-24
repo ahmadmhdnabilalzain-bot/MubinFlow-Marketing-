@@ -26,8 +26,13 @@ describe("review: the page checks hold at submit", () => {
       content: "<html><body></body></html>" }]), tx, submit);
     expect(JSON.stringify(no)).toMatch(/Content-Security-Policy/);
   });
-  it("says nothing where the task built nothing", async () => {
-    expect(await marketingPackGateCheck(env([]), tx, submit)).toBeNull();
+  it("refuses a page where nothing is built", async () => {
+    const none = { run: { client: "c", task: { id: "t" } },
+      opts: {} } as unknown as Parameters<Check>[0];
+    for (const e of [env([]), none]) {
+      expect(JSON.stringify(await marketingPackGateCheck(e, tx, submit)))
+        .toMatch(/nothing is built to check/);
+    }
   });
 });
 

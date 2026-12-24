@@ -334,8 +334,11 @@ replaced is left out. The full entry is in LEDGER.md
   app will be \"mubinflow - marketing\" And it will on the same website of
   \"www.mubinflow.ae\" as an app extension" - **Owner, same day**: "MubinFlow -
   Marketing This way": the name is confirmed with these capitals.
-- 4dv: Deliver the logo in every common business file format. (Replaced in part
-  by 4ml, 4qt, 4rz.)
+- 4dv: Standalone services and two new agents: the web developer masters website
+  design (webgl, gsap, three.js) and takes help with media; the logo designer
+  works in every common business file format; an agent makes company profiles
+  and media and business kits; reporting and approvals differ by service; we
+  take no host access. (Replaced in part by 4ml, 4qt, 4rz.)
 - 4dw: Build award-level websites, 3D and animated, from the client's colours
   and a short brief, with Shopify and the usual integrations; the client pays
   the full price before work starts. (Replaced in part by 4qs, 4qy.)
@@ -1144,8 +1147,10 @@ replaced is left out. The full entry is in LEDGER.md
   once the code is sure to match 4lm, show one chart of how work moves between
   the agents, from sign-up to payment, and in the same chart prove that each
   agent can reach its knowledge, rules and do's and don'ts.
-- 4lo: The client asks for minor adjustments in the chat and we fix them before
-  delivery. (Replaced in part by 4re, 4qt, 4rz.)
+- 4lo: After the pictures the client selects one and chooses static, 3D or
+  animated; minor adjustments are asked in the chat and fixed; we never host or
+  deploy: the client gets the files and a guide. (Replaced in part by 4re, 4qt,
+  4rz.)
 - 4lp: Give every website seat, concept writers included, the full website
   knowledge, do's, don'ts and guidelines. (Replaced in part by 4yg.)
 - 4lq: The intake agent converses freely (owner, 16 Dec) | - **Owner**: the

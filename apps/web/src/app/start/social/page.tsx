@@ -67,6 +67,8 @@ const W: Record<string, Record<L, string>> = {
   pack: { en: "How many posts", ar: T("how-many-posts") },
   languages: { en: "Language of your posts",
     ar: T("language-of-your-posts") },
+  dialect: { en: "Arabic dialect, if you want one",
+    ar: T("arabic-dialect") },
   send: { en: "Save", ar: T("save") },
   price: { en: "Your price", ar: T("your-price") },
   month: { en: "a month, paid in advance", ar: T("a-month-paid-in-advance") },
@@ -240,6 +242,8 @@ export default async function SocialStart({ searchParams }:
               <input type="radio" name="languages" value={k} required
                 defaultChecked={ticked === k} />{v[lang]}
             </label>)}
+            <Field id="dialect" label={w("dialect")}>
+              <Input name="dialect" maxLength={40} /></Field>
           </fieldset>
           {PACKAGES.some(([k]) => cost(Number(k))) ? <div
             data-testid="price">

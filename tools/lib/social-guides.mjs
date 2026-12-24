@@ -115,12 +115,11 @@ const POSITIONED = 'The brief field `positioning` says who buys, what '
 const MUST_NOT = 'The brief field `mustNotSay` is what the client has '
   + 'forbidden: none of it in any caption, picture, script or design.';
 
-// the film guide as an English order reads it: one language, no dub
+// the film guide as an English order reads it: one language
 const englishOnly = (text) => text
   .replace('"en" or "ar": the line is written in that language.',
     '"en": the line is written in English.')
-  .replace('; each speaks English or Arabic.', '.')
-  .replace(/^- `dub`:.*\n(?: {2}.*\n)*/m, '');
+  .replace('; each speaks English or Arabic.', '.');
 
 const filmGuide = (langs) => {
   const text = fs.readFileSync(FILM_GUIDE, 'utf8');

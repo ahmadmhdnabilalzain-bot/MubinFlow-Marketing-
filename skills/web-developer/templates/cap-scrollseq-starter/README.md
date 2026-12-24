@@ -4,12 +4,18 @@ A pinned canvas that shows a pre-rendered frame set chosen by scroll,
 with text beats tied to frame ranges and a stills fallback for reduced
 motion. Seed it, then add media and copy:
 
-1. Frames, each as `.avif` and `.webp` (the build waits for both):
-   `public/seq/desk-l/f000.avif` (1440 wide, 150),
-   `desk-s` (720 wide, 150), `phone` (450x900, 60). Sizes and counts
-   live in `SETS` in `src/seq.js`; change them with the media.
-2. Stills for reduced motion: `public/seq/still/desk-0.webp`,
-   `desk-100.webp`, `desk-149.webp` and the same three as `phone-*`.
+1. Frames: one `import` of a frame set into `public/seq`. The set is
+   one plain `.tar` this client owns: `set.json` with `source` (the
+   render the frames were cut from) and `counts`, such as
+   `{"desk":150,"phone":60}`; `desk/f000.avif` onwards (1920x1080,
+   120 to 150 of them, 8 MB at most) and `phone/f000.avif` to
+   `f059.avif` (450x900, its own upright camera, never cut from the
+   desk picture, 2.5 MB at most). A quick look (`"quick":true`) is
+   refused.
+2. The import makes the rest: `desk-l`, `desk-s` (720 wide) and
+   `phone` in AVIF and WebP, the stills `still/desk-0.webp`, `-100`,
+   `-149` and the same three as `phone-*`, and `set.json`, the counts
+   the page reads.
 3. Poster: the first still doubles as the poster under the canvas.
 4. Copy: edit `BEATS` in `src/beats.js` (frame ranges on a 150 frame
    film, ranges must not overlap) and keep the three still captions
@@ -19,3 +25,6 @@ motion. Seed it, then add media and copy:
 
 No GSAP. Scroll is native; the loop in `src/main.js` reads
 progress and paints.
+
+The words over the film are black or white, chosen from the frame pixels
+under them (`src/ink.js`); no plate goes behind text.

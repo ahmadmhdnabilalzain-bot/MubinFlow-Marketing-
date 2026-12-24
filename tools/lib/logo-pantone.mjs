@@ -25,6 +25,11 @@ export function kitInks(p) {
 /** The mark's filled shapes as the kit draws them for a route. */
 export function markShapes(route, name = '') {
   const p = kitInks(route.palette);
+  // a generated symbol (5be): its clean master, one colour
+  if (route.symbol) {
+    return { logo: { id: 'symbol', size: [100, 100], tags: [] },
+      drawn: [{ d: route.symbol.master.d, fill: p.primary.toLowerCase() }] };
+  }
   const logo = LIB.marketingLogo(route.mark);
   const roles = LIB.marketingLogoRoles(logo).length;
   const set = [p.primary, p.secondary, p.accent];

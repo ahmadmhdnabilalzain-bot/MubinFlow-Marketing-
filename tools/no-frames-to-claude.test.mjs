@@ -14,7 +14,7 @@ const CUT = new RegExp('cutFrames|contactSheet|contact-sheet|frames:v|'
   + 'readThumbs|extractFrames|filmStills|theirStills|-vf.{0,20}fps=|'
   + 'fps=1');
 const IMAGE = new RegExp('type: ?["\']image["\']|mime_type|mediaType|'
-  + 'media_type|images:');
+  + 'media_type|(?<!num_)images:');
 const TEST = /(\.test\.|[\\/]tests?[\\/])/;
 const SKIP = ['node_modules', 'dist', '.next', 'lab', 'jobs', '.git'];
 const ALLOWED = {

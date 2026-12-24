@@ -249,8 +249,8 @@ captions and a raw error page at a wrong address.
   the dive; instanced thumbnails moved between ring, disc and grid layouts;
   tap cards. The client supplies the pictures, rights and captions, the
   dates and the sentences.
-- A small client: the same with real photographs and CSS depth, ten
-  screens, not seventy-five, and a contact at the end.
+- A small client: real photographs and one short film or rendered sequence
+  (5bb), ten screens, not seventy-five, and a contact at the end.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

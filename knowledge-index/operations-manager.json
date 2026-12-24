@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"74fef7c7d3",
+   "hash":"baa211f254",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -566,7 +566,7 @@
   ]},
   {"file":
    "ai-agent-operations.md",
-   "hash":"02e0478842",
+   "hash":"94370e733b",
    "tags":[
    "agents","levels","retries","spend","client","release","limits",
    "stopping"
@@ -1330,22 +1330,22 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"2be0db480c",
+   "hash":"b1787ded7b",
    "tags":[
-   "checklist","checks","signs","sign-off","gates","dates","manager",
+   "checklist","checks","sign-off","signs","gates","dates","manager",
    "failed"
   ],"sections":[
    [1,1,"Sign-off gates"],
    [14,2,"Who signs what (per org/artifacts.json)"],
-   [28,2,"project-plan"],
-   [44,2,"landing-page-build"],
-   [57,2,"qa-report"],
-   [66,2,"ops-review and sop (before the Managing Director signs …"],
-   [76,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [92,2,"Failure modes"],
-   [103,2,"Choosing"],
-   [118,2,"Traps"]
+   [26,2,"project-plan"],
+   [42,2,"landing-page-build"],
+   [55,2,"qa-report"],
+   [64,2,"ops-review and sop (before the Managing Director signs …"],
+   [74,2,"Decision points"],
+   [85,2,"Quality gate"],
+   [90,2,"Failure modes"],
+   [101,2,"Choosing"],
+   [116,2,"Traps"]
   ]},
   {"file":
    "sop-writing.md",
@@ -1364,21 +1364,22 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"3fab79c31c",
+   "hash":"50e0d44d1c",
    "tags":[
-   "plan","covers","cent","managing","report","date","director","manager"
+   "plan","covers","cent","report","date","manager","managing",
+   "objectives"
   ],"sections":[
    [1,1,"Team leadership and performance management"],
-   [24,2,"What a senior does, in order"],
-   [36,2,"Set objectives"],
-   [63,2,"Cadence"],
-   [79,2,"Coach: how, not what"],
-   [95,2,"When performance slips"],
-   [114,3,"The UAE rules that bound the formal steps"],
-   [140,2,"Succession and cover"],
-   [155,2,"Load, hours and wellbeing"],
-   [163,2,"Worked example (the project manager, Q4)"],
-   [181,2,"Failure modes"]
+   [23,2,"What a senior does, in order"],
+   [35,2,"Set objectives"],
+   [62,2,"Cadence"],
+   [78,2,"Coach: how, not what"],
+   [94,2,"When performance slips"],
+   [113,3,"The UAE rules that bound the formal steps"],
+   [139,2,"Succession and cover"],
+   [154,2,"Load, hours and wellbeing"],
+   [162,2,"Worked example (the project manager, Q4)"],
+   [180,2,"Failure modes"]
   ]},
   {"file":
    "tool-governance.md",

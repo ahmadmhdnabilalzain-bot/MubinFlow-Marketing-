@@ -227,8 +227,8 @@ wide-angle pictures, star icons and many buttons.
   put all three on one page with booking always in view.
 - Principle: give each mood a ground colour from the brand, and let the
   chapters change ground.
-- Principle: one object scene from the client's own things is enough to
-  make a page feel three-dimensional.
+- Principle: a few of the client's own objects on layered planes add life; the
+  page's depth is still film, live 3D or 3D made in advance (5bb).
 - Recipe: a short split-wordmark intro; muted cut film; scroll-brightened
   statements; a card grid with facts; cut-out product photographs on
   layered planes with scroll-driven scale; running footer. No 3D engine

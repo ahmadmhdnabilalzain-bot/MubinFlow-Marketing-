@@ -5,7 +5,7 @@ Verified: 2026-12-14
 When you need tens of thousands of moving points that morph between
 shapes, read from "Technique". Sibling recipes:
 [instanced field](cap-gpgpu-field.md) and
-[assemble on scroll](cap-gpgpu-assemble.md). Starter:
+[particles leaving a picture](cap-gpgpu-assemble.md). Starter:
 `templates/cap-gpgpu-starter/`: `site_workspace` act `seed`, then
 `install`, `build`, `preview`. It already holds the system below; edit
 the shapes and the colour ramp (`colors` option) to the client's
@@ -21,9 +21,9 @@ particles"); a vertex shader reads the same texels to place one
 `THREE.Points` draw call. The CPU only sets uniforms. Morph = two
 target textures (from, to) and a progress uniform; each particle
 springs to `mix(from, to, m)` with its own staggered `m`, while curl
-noise swirls it in flight. Three shapes are baked once: a Fibonacci
-sphere, text pixels from a 2D canvas, and a surface sample of a glTF
-(a CC0 camera model).
+noise swirls it in flight. Particles move over a real picture, film or
+model and never form one (5bc): the only shape they may make is
+lettering (5bd), baked from text on a 2D canvas, or a loose cloud.
 
 ## Who uses it
 
@@ -83,15 +83,9 @@ with `uPx = canvasPx / (2 * tan(fov / 2))`.
 Targets (`src/lib/targets.js`) each return `n * 4` floats, xyz plus a
 tone:
 
-- Sphere: `y = 1 - 2 (i + .5) / n`, angle `i * 2.39996`, 3 percent shell
-  jitter.
 - Text: draw lines on a 2D canvas, collect pixels with alpha above 128,
   pick `n` at random with sub-pixel jitter, z jitter 0.12. Scale by the
   widest line so any word fits a given width.
-- Mesh: clone every mesh geometry into world space, split `n` by area,
-  `MeshSurfaceSampler` per mesh with a seeded generator [S39324], then
-  rotate, centre and fit a `{w, h}` box. Mesh index becomes the tone, so
-  body, lens and strap take different colours.
 - Cloud: random points in a box, the start and "before" state.
 
 Swap target textures, never copy data into them (see Pitfalls):
@@ -164,8 +158,8 @@ shapes use the full width. Shape buttons are plain underline text,
 
 ## Test
 
-Step the simulation with fixed 1/60 s ticks so frames repeat: sphere, word,
-camera and a mid-morph, at 390 and 1440 with `site_check` (every width of the
+Step the simulation with fixed 1/60 s ticks so frames repeat: the word, the
+cloud and a mid-morph, at 390 and 1440 with `site_check` (every width of the
 list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
 `site_look`. Force the tier from the query string, because software GL is
 classed as poster. Real GPU frame time is not measured here; check a mid-range

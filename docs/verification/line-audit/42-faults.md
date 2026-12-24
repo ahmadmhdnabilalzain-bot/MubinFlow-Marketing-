@@ -162,3 +162,34 @@ row shows 0 faults although it has these (mended).
 - skills/taste/library/websites/gulf-emirates-nbd.md (Lessons): said film or
   cast real people; now the client's own pictures, no shoots or talent. Why:
   4so.
+
+- skills/taste/library/websites/index.md
+  line 266; why: read as exempting service brand sites from depth.
+  Said: the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D
+  showpieces.
+  Now: the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D
+  showpieces; a brand website still carries one of the three depths (5bb).
+- skills/taste/library/websites/monet-100.md
+  line 378; why: water drawn by code.
+  Said: a mirror and ripple floor shader,
+  Now: a rendered mirror floor with ripples from a render or generated plate
+  (5bc),
+- skills/taste/library/websites/one-grain.md
+  line 56; why: grains forming scenes in code.
+  Said: - Build the scene from the subject's own material.
+  Now: - Build the scene from the subject's own material, taken from a model
+  or a render, never drawn by code (5bc).
+
+- skills/taste/library/websites/igloo-inc.md
+  line 295; why: particles forming shapes draws by code.
+  Said: a particle cloud that takes mesh shapes;
+  Now: particles that drift over a picture and never form one (5bc);
+
+- skills/taste/library/websites/simetra-bio.md
+  line 64; why: told agents to form figures from particles.
+  Said: - Point clouds are a light way to show changing forms.
+  Now: - Show changing forms with rendered pictures or film; particles only
+  move over them and never form the picture (5bc).
+- skills/trend-analyst/SKILL.md line 197: said: "made Emirati"; now: "for the
+  UAE"; why: Arabic is formal unless the client asks; no generated Emirati
+  voice.
