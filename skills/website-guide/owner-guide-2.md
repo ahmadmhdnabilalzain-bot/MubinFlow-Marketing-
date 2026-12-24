@@ -88,12 +88,13 @@ brackets are ledger entries [S1]; "settled" points to
 
 - Upgrade it through the normal order flow; he is its judge (4xl, 4xe).
 - Show the live apps and say they are live; coming-soon products are
-  removed; the insurance brokers app goes to the contact page for a demo
-  and the Marketing start button to the app (4ya, 4qa, 4sw, 4xh).
+  removed (4ya, 4qa). Three products: Insurance Brokers and Projects go to
+  the contact page for a walkthrough, the Marketing start button to the
+  app (5bi, 4sw, 4xh).
 - The company sells full systems per sector, like a module vendor
   (4yb, 4zf, 4zg); Marketing is the one service that runs on our site.
-- Headline: "See complete business systems built for the work you do",
-  without the word he removed (4yo, 4zc). Nothing silly or exaggerated:
+- Headline: "Complete business systems built for the work you do."
+  (4zc). Nothing silly or exaggerated:
   the buyer wants to buy the system (4zd).
 - No walkthrough films; app screenshots are allowed (4pm). Contact form
   replies go to the address kept outside the repository (4xg).

@@ -7,6 +7,14 @@ the topic files.
 
 ## Rulings, 24 December
 
+- **A clash nobody settled** (5bh): the higher standard holds, in visuals
+  above all. The owner's own decisions stand first, and none of his noes is
+  loosened by it.
+- **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
+  the order's own service mail. What the packs know of it is advice.
+- **A mark library for logos**: study only; a symbol is generated for the
+  brand (5be), never started from a library mark.
+
 - **Film models**: Muse Video 2 or Happy Wan, chosen per shot from kept
   results; where they do not settle it, one small costed test of the exact
   movement, never delivered (5at, 5av, 5ax: newer than 4db, 4eb).

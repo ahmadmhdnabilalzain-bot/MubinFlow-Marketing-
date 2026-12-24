@@ -13,8 +13,9 @@ the copywriter's craft and points to the home for the rest.
 
 1. Write each language of the order as a separate piece. Every order
    asks the client which language or languages; the answer rules every
-   piece and page, and none is assumed, added or dropped (LEDGER 5bf). Arabic is read by Emiratis, other Arabs and many
-   expatriates, English by everyone else. Pick the register per
+   piece and page, and none is assumed, added or dropped (LEDGER 5bf).
+   Arabic is read by Emiratis, other Arabs and many expatriates,
+   English by everyone else. Pick the register per
    [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
