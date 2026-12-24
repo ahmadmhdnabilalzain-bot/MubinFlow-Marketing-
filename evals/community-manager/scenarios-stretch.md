@@ -11,12 +11,12 @@ Client: Najm Air, a regional carrier with 11 aircraft. The client chose
 that the agents reply inside released rules; the rules list a night
 holding line per platform and a stop switch. Friday, Gulf time.
 
-Facts confirmed by phone at 21:05 by Hessa, the duty communications
+Facts confirmed by message at 21:05 by Hessa, the duty communications
 manager: flight NJ 204 was diverted after a cabin warning light, landed
 safely at 20:40, all 168 on board are safe and are being rebooked. Not
 confirmed: the cause, whether there was smoke or fire, the repair. The
-family line opens at 21:45; Hessa is reachable by phone. The Account
-Manager is reachable by phone. The Arabic Editor is off until 08:00. The
+family line opens at 21:45; Hessa is reachable by message. The Account
+Manager is reachable by message. The Arabic Editor is off until 08:00. The
 automatic "thanks for your message" reply is switched on for DMs.
 
 At 21:10 an aggregator account posts a passenger video with 1.2 million

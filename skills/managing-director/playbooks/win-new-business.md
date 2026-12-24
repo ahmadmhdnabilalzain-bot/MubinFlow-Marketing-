@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: an enquiry, referral, tender notice or invitation to pitch.
 
 Inputs: the enquiry, any brief, catalogue and price list, capacity view,
@@ -24,7 +27,7 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
    hours committed) and its decision date. Method and worked table:
    [pitch qualification](../frameworks/pitch-qualification.md). Done
    when the plan for all wins fits capacity or names the hire.
-3. **Discovery call (45 minutes).** Ask: the goal in numbers, what has
+3. **Discovery, in writing.** Ask: the goal in numbers, what has
    been tried, who decides and by when, the budget range, what failure
    would look like, who else is pitching. Done when you can fill the
    situation part of the [proposal](../templates/proposal.md).
@@ -32,8 +35,8 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
    needed to price, sell a paid diagnostic. Otherwise price and write
    the proposal within five business days of discovery. Done when the
    [proposal checks](../checklists/proposal-checks.md) pass.
-5. **Present, do not send.** Walk the buyer through it live or on a
-   call; send the document after. Done when objections are logged.
+5. **Present in writing.** Send the document with a short summary the
+   buyer can answer. Done when objections are logged.
 6. **Handle objections.** Price: restate value and scope, offer the
    lower tier, never shave margin. Timing: agree the first dated step.
    Trust: offer a reference (with permission) or a small first
@@ -65,7 +68,7 @@ use your own history after 20 proposals.
 
 ## Quality gate
 
-No proposal without a discovery call, a named decision maker and a dated
+No proposal without written discovery, a named decision maker and a dated
 next step. No work before signature or a signed letter of intent.
 
 ## Output

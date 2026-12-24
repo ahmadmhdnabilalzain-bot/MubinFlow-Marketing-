@@ -5,15 +5,12 @@ A client asks for a website, a logo or a company profile and kit on
 its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
 
 ## The service list the client is offered (LEDGER 4gk, 4gq)
-UGC content, website design, SEO, logo and brand identity and the
-business kit, each on its own; social media as content, scheduling
-and campaigns; **all in one** (SEO, website, scheduling, content,
-campaigns); **all in one plus full rework** (all in one plus logo and
-brand identity, a full rebrand). Asked as straight questions. Each
-bundle is the sum of its services at their own prices, with no bundle
-discount; ad spend is the client's own, outside the sum and never on
-our invoice. Scheduling posts the client's content with posting rights
-only; the content package alone does not post.
+Five services only (4rw, 4vi): website; logo and brand identity with
+business cards, email signatures and stamps; social content; social
+campaigns (ads management); SEO and GEO. No all-in-one bundle and no
+UGC or shoot is sold. Scheduling is not sold apart: it is inside the
+content package, which posts the client's pieces (4ul). Ad spend is
+the client's own and never on our invoice.
 
 ## Inputs
 The inquiry; the costing analyst's estimate shown as counts and one
@@ -23,9 +20,10 @@ price; the terms of the order; the delivered items.
 1. Take the inquiry: short brief, colours, reference links. Missing
    items are asked at once, by date, never guessed. Done when the
    costing analyst has a whole inquiry.
-2. Show the estimate and the terms together: payment in full in
-   advance, no cancellation, two revision rounds of clear feedback, more as
-   a new order. Done when the client owner has both on one screen.
+2. Show the terms (no price beyond the two social packages, 4vf):
+   payment in full in advance, no cancellation, the included rounds of
+   clear feedback, more as a new order. Done when the owner has them on
+   one screen.
 3. The client owner accepts the terms and pays through the
    `pay-for-service` release. Nothing is made before the charge has
    succeeded; you only read and draft until then.
@@ -37,15 +35,15 @@ price; the terms of the order; the delivered items.
    date. A new direction after the pick is refused: the pick is locked (4rk). A
    new page or an extra language is inside the order. Another service gets the
    link to its own chat.
-6. Count a round only when it starts. Two rounds are included (4qr); a
-   third is a new order.
+6. Count a round only when it starts. A website or logo has two (4qr),
+   each social piece one (5ba); no further round is taken.
 
 ## Decision points
 - The client says the work is not what was meant: compare it with
   the signed brief; if it matches, the round is the answer.
 - A refund or credit is asked for: there is none (LEDGER 4no). Show
   the client the chat record of what they chose and asked for, say
-  the price held two revision rounds, and offer a round left or a
+  the order held its included rounds, and offer a round left or a
   paid new order. If the client says a law gives them a right,
   pass the facts to the managing director; promise nothing.
 
@@ -66,9 +64,7 @@ Ten minutes to check a round; thirty to take an inquiry.
 
 ## Choosing
 
-- Client wants one service: take that service alone; do not push a
-  package.
-- Client wants several: offer each on its own and a package option;
-  each priced by its own formula.
+- Client wants one service: take that service alone; do not push more.
+- Client wants several: each is its own order; no bundle is sold.
 - Revision on a standalone order: within the stated rounds, else a
   new order.

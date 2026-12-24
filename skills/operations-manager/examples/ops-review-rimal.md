@@ -132,7 +132,7 @@ the batch discount.
 
 ## Promise review
 
-Sold: four posts a week, two feedback rounds on each deliverable and a
+Sold: four posts a week, one free round on each social piece and a
 monthly report. Measured: the client now reads enquiries from the
 Business Profile and follows reach each month. Changed without a signed
 order: one change.

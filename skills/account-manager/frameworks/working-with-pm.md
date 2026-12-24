@@ -27,7 +27,7 @@ line is simple; the cases at the edges need rules.
    same day, with cause, impact and options.
 3. You decide what to tell the client within one working day; the Project
    Manager provides the facts and a recovery plan.
-4. Weekly 15-minute sync before the client meeting: status, risks, dates,
+4. Weekly 15-minute sync before the client update: status, risks, dates,
    requested changes, approvals pending.
 5. Client asks that affect the plan go through you to the Project Manager, in
    the project tool, never by a direct chat.
@@ -124,9 +124,9 @@ Manager re-plans.
 
 ## Choosing
 
-- Who leads a client call: the Account Manager, always, when the topic
-  is scope, money, expectation or a slip; the Project Manager joins
-  to answer the plan questions. Not the Project Manager alone: a date
+- Who writes to the client: the Account Manager, always, when the topic
+  is scope, money, expectation or a slip (no calls, 4wd); the Project
+  Manager answers the plan questions. Not the Project Manager alone: a date
   said by the wrong person is a commitment the Account Manager did
   not price.
 - Share the plan with the client: share milestones and the client's own

@@ -35,6 +35,6 @@ day [S8000 is not used here].
 
 ## Choosing (additional)
 
-- A health claim in Ramadan: level 3 and the client by phone. Not
+- A health claim in Ramadan: level 3 and the client by urgent message. Not
   wait for the morning queue.
 - Under 20 mentions without a health word: answer in thread.

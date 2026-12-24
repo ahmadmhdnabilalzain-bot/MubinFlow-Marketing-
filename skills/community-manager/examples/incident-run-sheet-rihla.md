@@ -35,7 +35,7 @@ T0 is 20:50, when 260 comments arrived in ten minutes.
 - 20:55 (Action: Rate 3 on the highest fact; Owner: you; Level: 3; Route: log)
 - 21:01 (Action: Re-rate 4: a commenter with reach names the roads
   authority; Owner: you; Level: 4; Route: log)
-- 21:02 (Action: Phone the Account Manager; then Maitha; Owner: you; Level:
+- 21:02 (Action: Alert the Account Manager; then Maitha; Owner: you; Level:
   4; Route: phone)
 - 21:05 (Action: Run sheet sent, ledger open; Owner: you; Level: 4; Route:
   message)

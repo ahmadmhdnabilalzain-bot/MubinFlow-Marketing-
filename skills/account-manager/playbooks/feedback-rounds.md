@@ -45,9 +45,9 @@ contact, the stakeholder map.
 
 ## Decision points
 
-- Round count: two rounds with clear, workable feedback is included;
-  a third round is refused plainly (4qr). State it once, kindly,
-  before starting it, with the owner's fixed price.
+- Round count: a website or logo carries two rounds of clear, workable
+  feedback (4qr), each social piece one free round (5ba). No further
+  round: say so plainly and kindly, and quote no price.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
   the brief, ask whether the brief changed. Offer a one-variant test where data
   can settle it.
@@ -55,27 +55,27 @@ contact, the stakeholder map.
   never as an instruction.
 - Feedback contradicts earlier written approval: show the approval, ask what
   changed; treat the answer as a change request.
-- Client is silent past the SLA: chase on day 2 (message), day 4 (call), day 6
-  (message to the approver's delegate). Never publish or proceed on silence,
-  except a content piece after 48 hours (4ry), and never for a regulated
-  client.
+- Client is silent past the SLA: one reminder every 24 hours to the sign-up
+  email, no calls (4rg). Never publish or proceed on silence, except a
+  content piece after 48 hours (4ry), and never for a regulated client.
 - Legal, medical or regulated claim feedback: stop and route to the owner of the
   claim (see [compliance](../../compliance/SKILL.md)).
 
 ## A counted round, and what comes after
 
 Say this at kick-off and again in the first brief, in writing (4qr):
-1. Each piece has **two rounds**, on clear, workable feedback:
-   wording, colour, order, a swap of an image, a correction.
+1. A website or logo has **two rounds** (4qr), each social piece **one**
+   free round (5ba): wording, colour, order, a swap of an image.
 2. A **new direction after the pick** (a new idea, a new structure) is refused:
-   the pick is locked 5 minutes after it is made (4rk, 4rn). A **reshoot** is
-   never in a counted round ([present the
-   plan](present-the-plan-and-field-work.md)). A third round is refused plainly;
+   the pick is locked (4rk): for a logo 5 minutes after it is made (4rn), for
+   a website at once, as the build starts (4yc). A **reshoot** is never in a
+   counted round ([present the
+   plan](present-the-plan-and-field-work.md)). No further round is taken;
    fact corrections (phone, staff, hours) never use a round (4rl).
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use a counted round.
 4. Keep a table of piece and revision used, and show it with every round.
-5. Say it kindly: "Your package covers two revision rounds for each piece. A new
+5. Say it kindly: "Each social piece carries one free round of changes. A new
    direction after the pick is refused: the pick is locked (4rk); I will send it
    for your approval, and work
    starts when it is paid."

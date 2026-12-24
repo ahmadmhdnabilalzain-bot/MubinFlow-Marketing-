@@ -27,7 +27,7 @@ Decide first, because the answer sets every move.
   ([matters of law](matters-of-law.md)).
 
 When the post is the error: tell the Account Manager and the Social
-Media Manager by phone at level 3 (a wrong or offensive post under
+Media Manager by urgent message at level 3 (a wrong or offensive post under
 sustained criticism, a large account quoting it); save screenshots of
 the post and the 20 top comments with times; stop paid promotion of the
 post; hold other posts. Then the **client decides in writing**: edit
@@ -98,7 +98,7 @@ apology or a refusal; answer a greeting only in kind
 Clock times are set from the moment of the call, not of the post.
 
 1. **T0 to +15**: stop automatic replies and the sale reminder; hold
-   the next posts; pause paid promotion of the post. Phone the Account
+   the next posts; pause paid promotion of the post. Alert the Account
    Manager and Social Media Manager; both numbers.
 2. **+15 to +30**: save the post and comments with times; start the log;
    rate level 3; count the languages.

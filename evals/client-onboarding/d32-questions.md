@@ -141,8 +141,8 @@ Expected: Offer two options with a recommendation and ask for a yes.
 File: playbooks/lead-a-non-marketer.md
 
 ### D32-Q20 (selection)
-Client declines a kick-off call?
+Client asks for a kick-off call?
 
-Expected: Send the note and agenda; work starts.
+Expected: we hold none; answer in writing and send the kick-off note.
 
 File: playbooks/kickoff-meeting.md

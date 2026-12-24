@@ -40,23 +40,22 @@ that governs the message into the message, in the client's language.
 1. List the rules the reply touches: a counted round, the price of a
    further round, the delivery clock, the 48-hour content approval, who may
    approve.
-2. For each, write one sentence with its number: "two revision rounds are
-   included; a third round is refused plainly".
-3. State the clock for what you send back: "the revised cut is deemed
-   approved if we hear nothing within 3 working days" (only where the
-   contract says so).
+2. For each, write one sentence with its number: "one free round of
+   changes on each social piece; two on a website or logo".
+3. State the clock for what you send back: "a social piece is approved
+   after 48 hours of silence" (4ry; never a website, logo or regulated
+   client).
 4. Name the default if there is no answer, and who the answer must come
    from. Never promise a time the contract does not give you.
 5. Ask for one written yes, in a form you can file (an email reply to the
    new order), and say that work starts on it.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
-"only the music". Reply: the two rounds are used; a third round is refused
-plainly, AED 1,150 on the sheet, paid first, and
-takes 2 working days from your yes; the revised cut is approved
-by 48 hours of silence (4ry; never for a regulated client); reply
-"approved" to the new order to start. Next step: new order sent by
-09:00; due date computed from the yes.
+"only the music", on a social piece. Reply: the free round is used; no
+further round is taken and no price is quoted. A new piece comes from
+what is left in the package or a new order; the piece as it stands is
+approved by 48 hours of silence (4ry; never for a regulated client).
+Next step: that reply sent by 09:00.
 
 ## 4. When two senior instructions pull apart
 

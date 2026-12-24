@@ -40,10 +40,10 @@ the animatic rule in [previs and storyboard](previs-and-storyboard.md).
    - Gate 3 only if slack allows: the fine cut; otherwise Gate 2 notes
      are the last client change and the final is checked, not
      re-approved.
-4. Give the client sight without a vote. A read-only folder updated as
-   shots are accepted, comments collected for the next gate. A comment
-   that departs from the approved storyboard is a change request,
-   priced in attempts, never a veto of a shot already made.
+4. Give the client sight without a vote. A read-only folder updated as shots are
+   accepted, comments collected for the next gate. A comment that departs from
+   the approved storyboard is a new order the client places (4qy), never a veto
+   of a shot already made.
 5. Classify the risky shots at Gate 1 and take them out of the "surprise"
    pile: speech and close faces, crowds, readable text, contact (see the
    classes in takes and attempt budget). Each is redesigned, filmed,
@@ -108,4 +108,4 @@ frame; the price of a change after Gate 1 is stated in attempts.
 
 ## Effort
 
-Thirty minutes, then a call with the client's approver.
+Thirty minutes, then the written question to the client's approver.

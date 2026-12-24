@@ -40,7 +40,8 @@ File: data-breach-communications.md
 A misdirected file to one person versus a leaked health list. How different?
 
 Expected: One person: ask for written deletion and log it. Health list: treat
-  as the shortest deadline and call the client's lawyer first.
+  as the shortest deadline and tell the client to take it to their lawyer
+  first.
 
 File: data-breach-communications.md
 

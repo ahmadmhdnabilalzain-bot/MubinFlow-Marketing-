@@ -197,7 +197,7 @@ new line at night.
   Manager copied. Clock: 4 hours in duty hours; after hours, the
   holding line.
 - Injury in store or harm to a person: never answers; one calm line;
-  no cause, no fault. Hands up by phone: Account Manager and the
+  no cause, no fault. Hands up by urgent message: Account Manager and the
   client's named person. Clock: 15 minutes, any hour; it ignores the
   call-centre hours.
 - Medical, legal, tax or money advice: never; refer

@@ -11,9 +11,9 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write each language of the order as a separate piece. A social piece
-   is English alone unless the brief asks for Arabic; a website is always
-   English and Arabic. Arabic is read by Emiratis, other Arabs and many
+1. Write each language of the order as a separate piece. The client
+   chose them before work started; none is assumed, added or dropped
+   (5bf). Arabic is read by Emiratis, other Arabs and many
    expatriates, English by everyone else. Pick the register per
    [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,

@@ -48,18 +48,20 @@ appointment" as the measure.
 
 ## Catalogue
 
-Three tiers: a paid diagnostic (AED 6,000 to 9,000, two weeks), a core
-package (paid media, tracking, monthly report) and a growth package
-(core plus search content, Arabic and English social, email). Projects
-only for repeatable work: tracking set-up and a landing-page sprint.
+A method illustration only: we sell the five services (4rw, 4vi), no paid
+diagnostic, bundle or email campaign (4uf). Three tiers: a paid diagnostic (AED
+6,000 to 9,000, two weeks), a core package (paid media, tracking, monthly
+report) and a growth package (core plus search content, Arabic and English
+social, email). Projects only for repeatable work: tracking set-up and a
+landing-page sprint.
 
-Brand identity is no standalone line (2 clients, 28%, quality not
-shown to buyers); it is sold only inside the package all in one plus
-full rework, itemised on its own fixed price. Removals: website builds
+Brand identity (2 clients, 28%, quality not shown to buyers) stays its
+own service (4rw), shown to buyers before it is pushed. Removals: website
+builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
 sold as the two fixed-price packages (16 pieces AED 5,000, 30 pieces
-AED 8,000, no VAT charged), with two rounds; other AI-assisted
+AED 8,000, no VAT charged), one free round a piece; other AI-assisted
 packages are costed where the approval rate supports it ([AI package
 pricing](../playbooks/ai-package-pricing.md)).
 
@@ -68,14 +70,10 @@ covers twice the core package's volume; the Account Manager explains
 each in two sentences. Twelve priced items for 14 clients is at the
 limit; cut to nine.
 
-The catalogue also lists scheduling as its own service (posting-only
-Connect, UAE peak times, The owner's fixed price) and two packages: all in one
-(SEO, website, scheduling, content, campaigns) and all in one plus full
-rework (adds logo and brand identity). Each is the sum of its services
-at their own fixed prices, no bundle discount. Campaign work (audit,
-build, launch, optimise, report) is paid ads management at AED
-3,000; ad spend is the
-client's own, never on our invoice.
+Scheduling is inside the content packages (4ul); no all-in-one bundle is
+sold (4rw, 4vi). Campaign work (audit, build, launch, optimise, report)
+is paid ads management, its price held; ad spend is the client's own,
+never on our invoice.
 
 ## What the record says
 

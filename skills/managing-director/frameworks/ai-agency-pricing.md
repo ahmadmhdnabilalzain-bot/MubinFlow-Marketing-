@@ -48,13 +48,11 @@ Real-world work is not on the sheet. A shoot is the shooter's price +
 service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
-- Scheduling is its own service (posting-only Connect, UAE peak
-  times, AED 800 for the period). Campaign work (audit, build, launch, optimise,
-  report) is paid ads management at AED 3,000 (4hq); ad spend is the client's
-  own, on its own ad account, never on our invoice. Two packages sit on top: all
-  in one (SEO, website, scheduling, content, campaigns) and all in one
-  plus full rework (adds the logo and brand identity). Each is the
-  sum of its services at their own fixed prices, no bundle discount (4ml).
+- Scheduling is inside the content package, not sold apart (4ul).
+  Campaign work (audit, build, launch, optimise, report) is paid ads
+  management, held at AED 3,000 (4hq) and not quoted; ad spend is the
+  client's own, on its own ad account, never on our invoice. No all-in-one
+  bundle is sold (4rw, 4vi).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
   a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
@@ -169,9 +167,9 @@ checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"
 
-1. Agree on what fell: drafting time. Show the sheet: the price is
-   five times what the work costs to make. Done when the client sees
-   how the price is built.
+1. Agree on what fell: drafting time. Show the sheet: the price is the owner's
+   fixed one, never a multiple of cost (4ml). Done when the client sees what it
+   holds.
 2. Show what did not fall: senior judgement, review, brand and legal
    checks, platform fees, and the agency's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,

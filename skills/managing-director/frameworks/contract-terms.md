@@ -3,8 +3,9 @@
 Verified: 2026-12-13. Read when drafting or reviewing a master services
 agreement (MSA), a statement of work (SOW), a new order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
-advance is final, two revision rounds, fixed term and no auto-renewal
-(4qr); price is the owner's fixed price and no discount (4ml); nothing goes
+advance is final, two revision rounds (one free on each social piece,
+5ba), fixed term and no auto-renewal (4qr); price is the owner's fixed
+price and no discount (4ml); nothing goes
 to the owner (4gi). Where a rule below would breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
 
@@ -68,7 +69,8 @@ does. Starting point, in this order:
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
-   approver, a single feedback round that is clear and workable (4qr).
+   approver, feedback that is clear and workable, in the included rounds
+   (4qr, 5ba).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).
@@ -82,7 +84,7 @@ does. Starting point, in this order:
 
 When to depart: a single-service order under about AED 5,000 uses the
 one-page variant in the proposal template, with the same six
-non-negotiables: scope count, payment in advance, two revision rounds, IP
+non-negotiables: scope count, payment in advance, included rounds, IP
 position, liability limit, forum. Trap: a long MSA signed with a small
 client who cannot read it. Under the standard-form rule a court may
 read it against the agency [S5801]; the short plain page protects more.

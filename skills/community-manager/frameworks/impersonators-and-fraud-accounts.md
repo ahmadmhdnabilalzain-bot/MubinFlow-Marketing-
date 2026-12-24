@@ -30,7 +30,7 @@ as an impersonator.
 
 1. **Evidence first**: screenshot the comment, the profile, the handle
    and its link, the follower count, the time. Done when stored.
-2. **Phone the Account Manager at once.** Money at risk is level 4, and
+2. **Alert the Account Manager at once.** Money at risk is level 4, and
    a bank account asked for is money at risk. Do not wait for loss to be
    proved.
 3. **Report to the platform as impersonation**, from the client's

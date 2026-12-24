@@ -24,9 +24,10 @@ Out of hours three things run and everything else waits:
    client released it: a holding line that names a time, not a promise
    of an answer ([windows](response-windows.md)).
 2. Watch for the six wake-up classes below.
-3. A phone call to a named person at the time the level sets.
+3. An urgent written message to a named person at the time the level sets
+   (no calls, 4wd).
 
-## Wake-up classes (call, do not queue)
+## Wake-up classes (alert at once, do not queue)
 
 - Safety or allergy report; self-harm; child safety.
 - Press, regulator, lawyer, threat.
@@ -42,12 +43,12 @@ Anything else gets the holding line and the morning queue.
 
 | Platform | Automatic line | Window | Wake-up route |
 |---|---|---|---|
-| Instagram | holding line in DM | 24 h from their message | phone |
-| Facebook | holding line in Messenger | 24 h; 7 d human tag | phone |
-| WhatsApp | holding line | 24 h; templates after | phone |
-| TikTok | none; reply by hand | n/a | phone |
-| X | none; reply by hand | n/a | phone |
-| LinkedIn | none; reply by hand | n/a | phone |
+| Instagram | holding line in DM | 24 h from their message | message |
+| Facebook | holding line in Messenger | 24 h; 7 d human tag | message |
+| WhatsApp | holding line | 24 h; templates after | message |
+| TikTok | none; reply by hand | n/a | message |
+| X | none; reply by hand | n/a | message |
+| LinkedIn | none; reply by hand | n/a | message |
 | Google review | none | no window | morning |
 | YouTube | held-for-review setting | held 60 days | morning |
 
@@ -58,33 +59,33 @@ with the oldest first. [S6][S15][S32]
 
 ## Set-up checks (do once, repeat quarterly)
 
-1. Two phone numbers and a named cover for each client; call both
-   once and log it. Done when each answered.
+1. A named person and a named cover for each client, with email and app
+   inbox; send both a test once and log it. Done when each answered.
 2. Holding lines Arabic Editor-read, in the rules, with a "by"
    hour in Gulf time.
 3. Hidden-words and blocked-word lists dated.
 4. A test night: a person posts a test item, the line fires inside the
-   platform's window, the phone call reaches the person.
+   platform's window, the written alert reaches the person.
 5. Ramadan, Eid and National Day: change the hours, tell the client.
 
 ## Hand-over speed after hours
 
-A hand-up at night is only as fast as its phone. Set these at onboarding
+A hand-up at night is only as fast as its alert. Set these at onboarding
 and test each quarter:
 
-- 4 (Call within: 15 minutes; Second number after: 5 minutes unanswered; Then:
-  cover name, then the Account Manager's deputy)
-- 3 (Call within: 30 minutes; Second number after: 10 minutes unanswered;
-  Then: cover name)
-- 2 (Call within: next duty start; Second number after: none; Then: message at
+- 4 (Message within: 15 minutes; Second address after: 5 minutes unanswered;
+  Then: cover name, then the Account Manager's deputy)
+- 3 (Message within: 30 minutes; Second address after: 10 minutes
+  unanswered; Then: cover name)
+- 2 (Message within: next duty start; Second address: none; Then: message at
   07:30 to the contact)
-- 1 (Call within: next duty start; Second number after: none; Then: queue)
+- 1 (Message within: next duty start; Second address: none; Then: queue)
 
 - The clock is from T0 (the first sign), not from the rating.
-- A call is logged with the time dialled, the person reached and the
-  word they said ("mine"). An unanswered call is logged too.
-- A message follows every call, at night too, so the words are fixed.
-- After a call no one answers, the holding line stays on and the
+- An alert is logged with the time sent, the person it went to and the
+  word they wrote back ("mine"). An unanswered alert is logged too.
+- The alert itself fixes the words, at night too.
+- After an alert no one answers, the holding line stays on and the
   Account Manager is told what was tried.
 - The first night of Ramadan, Eid and National Day: confirm the cover
   names the day before.
@@ -98,7 +99,7 @@ what was sent; what is needed by when. Same shape as
 ## Failure modes
 
 - A holding line promising "within an hour" at 02:00.
-- A phone number that nobody tested.
+- An address or inbox that nobody tested.
 - The line fires after a safe stop: the stop must switch it off too.
 - A line sent in English to an Arabic complaint.
 
@@ -108,8 +109,8 @@ Rimal Roastery, 02:10 Instagram DM: "my child had a reaction after the
 decaf". Holding line to the person: "Thank you for telling us. A person
 will call you by 09:00. If your child is unwell, please contact a
 doctor or emergency services." It is a wake-up class (level 2 at
-least; Rimal's rules wake Layla for an allergy report): you call Layla
-and the Account Manager now; no cause given. Log both with the time.
+least; Rimal's rules wake Layla for an allergy report): you message
+Layla and the Account Manager now; no cause given. Log both with the time.
 
 ## Platform facts for the night route (read 2026-12-14)
 
@@ -123,8 +124,8 @@ and the Account Manager now; no cause given. Log both with the time.
 
 ## Advanced method: the night log
 
-Each night record every wake-up call: time, class, who was called,
-time answered, and what was done. Review monthly: how many calls were
+Each night record every wake-up alert: time, class, who got it,
+time answered, and what was done. Review monthly: how many alerts were
 true wake-up classes, how many were not. False alarms teach the tree
 which signals are over-sensitive; missed ones teach what is not.
 
@@ -132,16 +133,16 @@ which signals are over-sensitive; missed ones teach what is not.
 
 - A holding line that promises an answer.
 - Night cover using an unreviewed Arabic line.
-- A wake-up call for a normal complaint.
+- A wake-up alert for a normal complaint.
 - No cover on a holiday that moves with the moon.
 - Queue read in the morning with no record of the night's holding
   lines.
 
 ## Choosing
 
-- A safety or allergy report: call. Not queue.
-- A routine complaint at 22:00: holding line, morning queue. Not a
-  call.
+- A safety or allergy report: alert at once. Not queue.
+- A routine complaint at 22:00: holding line, morning queue. No
+  alert.
 - A client with no night person: holding lines and a clear wake-up
   list. Not a promise of overnight replies.
 - A moving holiday: re-set the hours the day before. Not last year's.

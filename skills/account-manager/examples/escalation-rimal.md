@@ -37,7 +37,8 @@ moving the ads back in-house. Severity: red.
 Words: "We found the wrong page on the gift ads since 21:00. They were paused at
 11:40 by the ad owner. We are checking the rest and you will have a written
 recap by 14:00." Said by: `account-manager`. When: 2026-11-10 11:50. Channel:
-phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
+urgent message to Layla (no calls, 4wd). Written recap:
+sent 2026-11-10 13:45 by email.
 
 ## Options
 

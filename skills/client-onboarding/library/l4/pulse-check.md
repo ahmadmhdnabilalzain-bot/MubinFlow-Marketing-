@@ -22,7 +22,8 @@ Day 45 adds: what result have you seen so far, in your own words?
 
 - 9 to 10: record; ask for a plain-word reason.
 - 7 to 8: fine; act on the "one thing" if cheap.
-- Under 7: call the client within two working days, name the cause
+- Under 7: write to the client within two working days (no calls, 4wd),
+  name the cause
   (access delay, unclear report, expectation gap), write a fix with
   date, and tell the account manager.
 - Silence: ask once more; no reply after a second ask is itself a

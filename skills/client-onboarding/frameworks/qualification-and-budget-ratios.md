@@ -14,9 +14,9 @@ Ask three questions in the first call, in this order:
 
 Pass: one named person can answer yes to hiring and to budget, and a
 named approver can respond within two working days. Fail: the contact
-is a gatekeeper, a "will ask my boss" with no meeting booked, or two
+is a gatekeeper, a "will ask my boss" with no decider named, or two
 people who each hold a veto. Treat a fail as "qualify with
-conditions": book a call with the decider before scoping [judgment].
+conditions": ask for the decider's written yes before scoping [judgment].
 
 ## The budget-to-goal ratio
 

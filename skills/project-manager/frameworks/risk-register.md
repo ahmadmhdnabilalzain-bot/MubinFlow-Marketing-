@@ -70,6 +70,6 @@ Risk R3, Sahaab Skin Clinic: "If Dr Reem's claim review comes back
 after 5 working days, then the permit filing starts late, causing the
 laser campaign to miss the first week of the consultation drive."
 P2 x I3 = 6, red. Owner Account Manager. Trigger: review not returned
-by day 3. Response: reduce; book a 20-minute review call on day 2 with
-the Account Manager, and issue copy in two batches so the first
+by day 3. Response: reduce; ask on day 2 in writing through the Account
+Manager, and issue copy in two batches so the first
 batch gets filed early.

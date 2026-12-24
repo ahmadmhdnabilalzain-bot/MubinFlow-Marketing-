@@ -24,8 +24,9 @@ Voss's method of mirrors, labels and calibrated questions [S6305].
   and a range around it, never a bare figure. Research on first offers
   is mixed, so do not rely on it alone; prepare the reason.
 - Concession pattern: smaller steps each time, never a free one; trade
-  "if... then...": "if payment is 50% on signing, we can include two
-  rounds". Never give a second concession before the first is traded.
+  "if... then...": "if the date moves two weeks, we can add a format".
+  Payment in advance and rounds are never traded (4qs, 4qr). Never give a
+  second concession before the first is traded.
 - Calibrated question: ask "how" and "what" to hand the problem back:
   "How would we make this work for the budget you have?" [S6305].
 - Label and pause: name the emotion, then be silent [S6305].

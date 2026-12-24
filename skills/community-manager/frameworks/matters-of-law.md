@@ -66,7 +66,7 @@ issue a verdict.
   consumer authority or a lawyer is named). Never decide a refund.
 - **Injury in store or on the premises**: a person says they were hurt
   in a shop, a clinic, a car park or at an event. Care first: tell the
-  client's named person by phone at once, any hour (level 4, 15
+  client's named person by urgent message at once, any hour (level 4, 15
   minutes). One public line only, with no cause, no fault and no
   amount: "We are sorry to hear this and a member of our team will
   contact you privately today." Do not ask for details, photos of the

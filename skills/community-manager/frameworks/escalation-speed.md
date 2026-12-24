@@ -96,7 +96,7 @@ log's open list with an owner.
 
 Rimal Roastery: two customers in five days report an itchy reaction
 after the same blend. First report: level 2, acknowledgement line,
-batch and date asked in private. Second: level 3. Call Layla and the
+batch and date asked in private. Second: level 3. Alert Layla and the
 Account Manager within 30 minutes; ask the Social Media Manager to
 hold posts that mention the blend; give no cause or reassurance in
 public; log both with the batch.

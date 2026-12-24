@@ -22,10 +22,10 @@ Five dimensions, each scored 0 to 20 with evidence:
    score the primary goal metric. If it is on track and the cost target is met,
    score 14 even when a secondary goal is behind (name that goal in the plan).
    If the primary goal is behind but the cost target is met, score 10.
-2. **Relationship** (20): sponsor access, number of active contacts, meeting
-   attendance, tone. 20 means two engaged senior contacts.
+2. **Relationship** (20): sponsor access, number of active
+   contacts, replies, tone. 20 means two engaged senior contacts.
 3. **Responsiveness** (20): median approval time against the SLA and share of
-   cancelled meetings. 20 means inside the SLA in every case.
+   late approvals. 20 means inside the SLA in every case.
 4. **Payment behaviour** (20): 20 pays on or before terms; 12 up to 14 days
    late; 6 15 to 45 days late; 0 over 45 days late or disputed.
 5. **Satisfaction** (20): the latest pulse. Use Net Promoter Score: customers
@@ -49,7 +49,7 @@ service contacts, so read it as a guide.
 Count these; two or more means treat as amber at least [judgment]:
 
 - Replies slow by half against the client's own norm.
-- Cancelled or shortened meetings, new people appear, old ones vanish.
+- Replies and sign-ins thin out, new people appear, old ones vanish.
 - Approvals stall past the SLA; "we will think about it".
 - Questions about contract terms, exit clauses or invoices.
 - Results behind target for two months with no change of plan.
@@ -70,30 +70,30 @@ as amber when two or more hold for four weeks [judgment]:
   the end of the day or from a phone at night.
 - Approval replies are one word, with no reference to the content.
 
-Why it matters: the client may have stopped reading, so an error reaches
-the public with a "yes" on file, and the first-time approval rate says
-nothing about quality. Check: pick three approved items, ask the approver
-one question about a detail in each, and compare approval time with the
-length of the file. Action: a call, not a note; agree who reads what and
-a minimum review time for claims and offers; log it in the trail
-([approvals](approvals-trail.md)). Next step: the call, within five working
+Why it matters: the client may have stopped reading, so an error reaches the
+public with a "yes" on file, and the first-time approval rate says nothing about
+quality. Check: pick three approved items, ask the approver one question about a
+detail in each, and compare approval time with the length of the file. Action: a
+short written note asking one detail question; agree who reads what and a
+minimum review time for claims and offers; log it in the trail
+([approvals](approvals-trail.md)). Next step: that note, within five working
 days, with the answer in the account plan.
 
 ## Save plays
 
 - **Results problem**: bring a recovery plan, a new test and a date; involve the
   Performance Lead; show 30-day milestones.
-- **Relationship problem**: senior-to-senior call; a face-to-face visit; fix the
-  named irritant first.
-- **Sponsor change**: meet the new person in 10 working days, bring the results
-  record, ask for their goals.
+- **Relationship problem**: a written note from our Managing Director to their
+  senior person (no calls or visits, 4wd); fix the named irritant first.
+- **Sponsor change**: write to the new person in 10 working days, bring the
+  results record, ask for their goals.
 - **Price pressure**: offer a scope cut priced at the owner's fixed price, never
   a discount
   (see [Negotiation and scope economics](negotiation-scope.md)).
 - **Payment problem**: payment is in advance; stop non-essential work
   until paid; keep
   results-driving work running.
-- **Silent client**: go to the premises; one week of focused effort; ask
+- **Silent client**: one week of focused effort; ask
   directly what would make this a yes next quarter.
 
 ## Upsell triggers
@@ -112,7 +112,8 @@ consultation, orders, qualified leads.
 
 ## The quarterly business review (QBR)
 
-60 minutes with the economic buyer. Pre-read one page, sent 3 days ahead. Order:
+We hold no meeting or call (4wd): send the review as a written page to the
+economic buyer. Order:
 goals and results; what we learned; what we changed; the plan for next quarter;
 investment needed and expected range; the renewal view; the client's questions.
 Output: written approval of next quarter's focus.
@@ -122,7 +123,7 @@ Output: written approval of next quarter's focus.
 Daleel scores: results 14, relationship 12 (owner only), responsiveness 16,
 payment 20, satisfaction 12: total 74, amber. Churn signals: one (single
 contact). Play: add Mariam as a named contact on the weekly update; invite the
-owner's operations lead to the QBR; propose an annual-contract push as the
+owner's operations lead to read the review; propose an annual-contract push as
 upsell since bookings are on track.
 
 ## Failure modes

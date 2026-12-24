@@ -31,14 +31,16 @@ on evidence.
 
 ## Kickoff format
 
-- Meeting, 60 minutes with all deciders: three or more stakeholders or
-  a conflict flag.
-- Short call, 30 minutes: one decider and a clear brief.
-- Written kickoff pack and a 15-minute call: busy executive; send the
-  [onboarding pack](../../templates/onboarding-pack.md) first.
-- Workshop ([method](workshop-method.md)): goals disagree.
-- On-site visit: a business whose product is the place (clinic,
-  restaurant, showroom), for photos and walk-through.
+We hold no meeting, call or visit with a client (4wd): the kick-off is
+always written. The formats below shape the note:
+- Note plus a map of who decides what: three or more stakeholders or a
+  conflict flag.
+- Short note: one decider and a clear brief.
+- Note with the [onboarding pack](../../templates/onboarding-pack.md)
+  first: busy executive.
+- Written questions to each decider ([method](workshop-method.md)):
+  goals disagree.
+- Asked photos of the place: a business whose product is the place.
 
 ## Choosing: why not the others
 
@@ -46,6 +48,6 @@ on evidence.
 - Multi-channel for a first-time client buries them in tasks.
 - A pilot for a client who has already decided hides the real
   commitment.
-- A meeting for one decider adds delay.
+- A long note for one decider adds delay.
 Trap: choosing the kickoff by habit; the same format every time.
 Sources: none read for this topic; every rule is [judgment].

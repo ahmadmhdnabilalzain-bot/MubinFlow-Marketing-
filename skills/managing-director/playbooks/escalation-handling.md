@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: a client threatens to leave, complains about results, money or
 conduct; a team flags a quality or legal risk; a platform bans an
 account; an agent breaches a limit.
@@ -113,7 +116,7 @@ evidence.
 - Hour 2 to 12: facts only (what ran, where, who saw it, which check
   was skipped). Tell the client the process failure plainly if it is
   the agency's. Do not blame a person, an agent or a tool in public.
-- Before the client call: a message of at most 120 words with the
+- Before the client decides: a message of at most 120 words with the
   recommendation.
 - Hour 12 to 48: the client decides on restart, a follow-up post and
   any apology wording; the agency supplies options and the check
@@ -126,9 +129,8 @@ Use when a live item breaks a norm in Ramadan, around Eid, the National
 Day or a period of mourning (daytime food shown in Ramadan, music or a
 joke in a mourning week, a greeting with the wrong occasion).
 
-The first contact is a call from the managing director within the hour,
-in the client's language (Arabic or English), then a short note that
-repeats what was said. A note alone is not the first contact.
+The first contact is a written message from the managing director within the
+hour, in the client's language (no calls, 4wd).
 
 1. Unpublish at once through the organic owner; check the queue and any
    paid boost for the same item or its siblings. Done when none is live.
@@ -164,14 +166,13 @@ Worked case: [senior method](../frameworks/senior-method.md), section 2.
 An agent sent a prospect an offer below the rule price, or promising
 work outside the catalogue. The prospect has it in writing.
 
-1. Call the same day, in the prospect's language. Own the error in one
-   sentence and say what the agency will do. Done when the call is
-   logged.
+1. Write the same day, in the prospect's language. Own the error in one
+   sentence and say what the agency will do. Done when the message is logged.
 2. Never write or say that the offer was unauthorised, and never
    disown the agent. The agency made the offer; the agency settles it.
 3. Settle the offer yourself under the price rule: the price is the
    the owner's fixed price and does not move (4ml). Offer the nearest workable
-   alternative in the same call: a smaller scope on a new sheet that
+   alternative in the same message: a smaller scope on a new sheet that
    lands at the figure, or the rule price with the first month's
    scope widened by what the sheet allows. Confirm in a short note.
 4. Reset the agent's limit and look back 30 days as below. Done when
@@ -182,21 +183,22 @@ work outside the catalogue. The prospect has it in writing.
 Case A: Sharjah furniture retailer, fasting month. A scheduled post
 shows a family lunch at midday and has been live four hours.
 1. Unpublish through the organic owner; check the queue.
-2. Call the client's marketing lead within the hour, in Arabic.
-3. Note afterwards, the same hour, repeating the call.
+2. Write to the client's marketing lead within the hour, in the order's
+   language, no call (4wd).
+3. Note afterwards, the same hour, what was sent.
 4. Account plan gains the rule "no food or drink shown in daylight
    hours in the fasting month" and a posting window of after sunset.
 5. Fourteen scheduled items re-checked against rule and window: nine
    pass, four move to after sunset, one is replaced.
-Call script: "This is the managing director. A post of ours showed a
+Message: "This is the managing director. A post of ours showed a
 daytime meal in the fasting month. It is down. We have checked every
 scheduled item and will send you the revised plan today."
-Note: "As discussed, the post is unpublished (11:20). Fourteen items
+Note: "The post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
 Case B: Dubai gym prospect sent an offer of AED 4,000 per period where the
 owner's price is AED 6,200 (sheet AED 1,240 of cost).
-1. Call the same day. Script: "This is the managing director. The
+1. Write the same day. Message: "This is the managing director. The
    offer you received was our mistake. The price for that scope is
    AED 6,200 per period. I can offer the same scope with fewer
    languages on a new sheet, or the full scope at AED 6,200."
@@ -263,7 +265,7 @@ root-cause note exist and are filed.
 
 ## Effort
 
-One to three hours the first day; a short call weekly until closed.
+One to three hours the first day; a short written update weekly until closed.
 
 ## Choosing
 
@@ -276,8 +278,8 @@ tone [judgment].
   reply. Why not the others: Waiting loses the day the client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
-- **A client threat to leave**: You call, with an alternative ready. Why not
-  the others: A written reply alone reads as a shutter.
+- **A client threat to leave**: You write at once, with an alternative ready.
+  Why not the others: A late or bare reply reads as a shutter.
 
 - Step in fits a limit breach, a request for you by name, or a top
   three account. It does not fit a first complaint the Account Manager

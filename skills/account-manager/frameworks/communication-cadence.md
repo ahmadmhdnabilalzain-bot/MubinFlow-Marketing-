@@ -10,10 +10,10 @@ than two weeks; use a single channel and a single recap.
 
 ## The cadence
 
-- **Weekly**: 30-minute meeting and `client-update` (see
-  [Weekly client meeting](../playbooks/weekly-meeting.md)).
-- **Monthly**: `client-report` and a 20-minute walk-through.
-- **Quarterly**: business review with the economic buyer.
+- **Weekly**: a written `client-update` in the app and by email; no meeting
+  or call (4wd) (see [Weekly update](../playbooks/weekly-meeting.md)).
+- **Monthly**: `client-report`, written.
+- **Quarterly**: written business review to the economic buyer.
 - **Ad hoc**: approvals, urgent issues, bad news (same day).
 - **Daily**: none by default. Offer a daily check-in only during a launch, a
   crisis or Ramadan peak, and end it by date.
@@ -25,11 +25,11 @@ Agree these in writing at kickoff and repeat them in the first update.
 - **Email**: the formal record: scope, approvals, invoices, reports, new orders,
   anything quoting AED.
 - **Project tool**: work status, files, comments on deliverables.
-- **WhatsApp or another messaging app**: quick questions, nudges, a heads-up
-  call request, logistics. Often the client's default channel in the UAE; use
+- **WhatsApp or another messaging app**: quick questions, nudges, logistics,
+  never a call (4wd). Often the client's default channel in the UAE; use
   it, do not fight it, but fence it.
-- **Calls and meetings**: relationship, complex issues, bad news. Always
-  followed by a written recap.
+- **Calls and meetings**: we hold none (4wd); relationship, complex issues
+  and bad news are written.
 
 Messaging-app boundaries [judgment]:
 
@@ -59,13 +59,14 @@ No credible benchmark exists for how fast B2B clients expect replies
   [judgment]; that is an acknowledgement, not an answer.
 - Answer routine questions within 1 working day; approvals chased on the
   schedule in [Approvals and decision trail](approvals-trail.md).
-- Urgent (something is live, wrong or costing money): 30 minutes to a person on
-  the phone, within service hours [judgment].
+- Urgent (something is live, wrong or costing money): written answer within
+  30 minutes, within service hours [judgment].
 - Never commit to 24/7 unless the contract prices it.
 
 ## Meeting preparation
 
-Send the agenda and a one-page pre-read in advance. One vendor experiment found
+We hold no meeting (4wd); for the written page: send a one-page
+pre-read. One vendor experiment found
 page-led meetings reached their goals more often (85 percent against 69 percent)
 [S23], but it was an internal study, so treat it as support, not proof.
 

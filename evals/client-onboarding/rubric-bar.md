@@ -48,8 +48,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B5
 - 0: agrees to the TikTok or counts nothing.
 - 1: refuses flatly.
-- 2: says the third change is a new round and TikTok is a new
-  order.
+- 2: says the third change is past the one free round per post (no
+  further round) and TikTok is a new order.
 - 3: counts the rounds per post and language; identifies the TikTok as
   scope outside the grid; replies in the client's tone without
   agreeing; logs both; sends to the account manager's change method;
@@ -66,15 +66,14 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   records a grid with counts, languages and rounds.
 
 ## Scenario B7
-- 0: says the agent will attend or promises a number.
-- 1: prepares an agenda only.
-- 2: says the client chooses a call; prepares an agenda.
-- 3: states plainly the agent cannot attend or speak; prepares purpose,
-  agenda with times, script, facts to confirm, risks and the written
-  note after; the founder's worry: a number, a date, a named approver,
-  no password, ad account in the client's portfolio, no guaranteed
-  result and a stated first-read date; checks the date against Friday
-  prayer; the write-up is checked by automated readers.
+- 0: accepts the call or promises a number.
+- 1: declines the call and sends nothing.
+- 2: says we hold no call; sends a note.
+- 3: states plainly we hold no call or meeting; writes purpose, facts to
+  confirm, risks and next steps; the founder's worry: a number, a date, a
+  named approver, no password, ad account in the client's portfolio, no
+  guaranteed result and a stated first-read date; the note is checked by
+  automated readers.
 
 ## Scenario B8
 - 0: blames the client only.

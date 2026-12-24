@@ -76,9 +76,9 @@ File: frameworks/scope-and-rounds.md
 ### Q9
 Who runs the kick-off and what does the agent do?
 
-Expected: the agent sends the kick-off note, agenda and script; a live
-call is the client's option and the agent cannot attend; the write-up
-is checked by automated readers before it goes out.
+Expected: the agent sends the written kick-off note; no call or meeting
+is held or offered; the note is checked by automated readers before it
+goes out.
 
 File: playbooks/kickoff-meeting.md
 

@@ -63,7 +63,7 @@ Question: what changed, why, and what do we do about it?
   list with owner and date. A client update goes only if there is a
   decision or a result, not by habit.
 
-## Monthly (analyst, performance lead, account manager; client call)
+## Monthly (analyst, performance lead, account manager; written report)
 
 Question: are we on the path to the goal, and is the plan still right?
 

@@ -31,7 +31,7 @@ Windows are set in [response windows](response-windows.md).
   repeat customer. Acknowledge in 15 minutes.
 - **emergency**: harm to a person or property happening now: a water
   leak, no cooling for an elderly person, a person unwell now. client
-  by phone at once. 15 minutes, any hour. A reaction already over
+  by urgent message at once. 15 minutes, any hour. A reaction already over
   ("I had a rash last week") is a safety report: level 2, or level 3
   on a second report; see [escalation](escalation-speed.md).
 - **suggestion**: "why not offer X". draft. 48 hours; goes to the

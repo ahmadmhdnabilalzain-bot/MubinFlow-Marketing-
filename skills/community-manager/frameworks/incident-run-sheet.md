@@ -16,8 +16,8 @@ in `community-rules`.
 
 - **T0**: the minute the first sign reaches you (a call, an alert, a
   count). Not the minute the event happened. Write it in Gulf time.
-- **Mine**: one named person says "this is mine" for the incident. Until
-  a person says it, you keep calling down the list.
+- **Mine**: one named person says "this is mine" for the incident. Until a
+  person says it, you keep alerting down the list.
 - **Fact ledger**: a table of every statement the client may make, with
   who confirmed it, how and when. Only a row in the ledger can appear in
   a public line.
@@ -26,7 +26,7 @@ in `community-rules`.
 
 - T0 to +5 (Action: Safe-stop every machine reply (DM auto-reply, keyword bot,
   queued replies); log the time; Owner: you; Done when: none can send)
-- +5 to +10 (Action: Rate the level on the highest fact; phone the Account
+- +5 to +10 (Action: Rate the level on the highest fact; alert the Account
   Manager, then the client's named person; Owner: you; Done when: one has said
   "mine")
 - +10 (Action: Social Media Manager: hold every scheduled post; PPC
@@ -50,10 +50,9 @@ in `community-rules`.
 - every 30 (Action: Re-rate; new facts only get a reply; Owner: you; Done
   when: log entry)
 
-Phone first, then write: a message sits at night; a call and a message
-after it is the pair. If nobody answers in the clock (15 minutes at level
-4), call the second number, then the cover name, then tell the Account
-Manager what you did. Never wait on one phone.
+Alerts are written and marked urgent: we hold no calls (4wd). If nobody answers
+in the clock (15 minutes at level 4), alert the second address, then the cover
+name, then tell the Account Manager what you did. Never wait on one inbox.
 
 ## The rules that hold the whole sheet
 
@@ -123,7 +122,7 @@ For each: class, level, action, and the exact public line if any.
 Hold-list, in this order: scheduled posts for the next 24 hours, paid
 promotion on any post that is in the same news cycle, automatic replies,
 reels or stories queued by a tool, newsletter and WhatsApp broadcasts
-queued. Ask each owner by phone; a tool's pause is checked in the tool.
+queued. Ask each owner in writing; a tool's pause is checked in the tool.
 A fares post "to show confidence" is not shown: the audience reads it as
 indifference. Release the hold only on the Account Manager's word.
 
@@ -154,11 +153,11 @@ Worked sheet: [airline diversion](../examples/incident-run-sheet-rihla.md).
 
 ## Advanced method: the drill
 
-Once a quarter run the sheet on an invented incident for 30 minutes,
-with every named person, and time each line (safe-stop, rating,
-phone, hold posts, pause paid, ledger, first line). A line that took
-twice its clock is moved or reassigned. A run sheet never drilled is a
-document nobody has read. Keep the drill record with the log.
+Once a quarter run the sheet on an invented incident for 30 minutes, with every
+named person, and time each line (safe-stop, rating, alert, hold posts, pause
+paid, ledger, first line). A line that took twice its clock is moved or
+reassigned. A run sheet never drilled is a document nobody has read. Keep the
+drill record with the log.
 
 ## Traps
 

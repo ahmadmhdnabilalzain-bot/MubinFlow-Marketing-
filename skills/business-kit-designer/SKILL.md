@@ -58,6 +58,7 @@ it. Take the technique and the reason; never the layout, words or mark.
 
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. A kit has one idea, and it is found, not added. Look in the signed identity
    (a shape in the mark, as `lomax-ncan.md` zooms its logo), in the trade
    (`so-3dd-book.md` is made the way the client makes models) or in the reader
@@ -107,11 +108,10 @@ A reader can trace the delivered kit back: the average version it left, the
 direction it came from, the two studies it was held against. Every item matches
 the signed data sheet character for character; every `to confirm` slot is empty
 or filled by a confirmation on file; an edition exists in every language the
-order chose (5bf), with
-the Arabic read-back report saved and the wording passed by the automated
-readers; print files follow the printer's sheet with a preflight report;
-editable sources open and keep their styles; the QR decodes in code; the
-hand-off note carries the client-responsibility words; the
+order chose (5bf), with the Arabic read-back report saved and the wording passed
+by the automated readers; print files follow the printer's sheet with a
+preflight report; editable sources open and keep their styles; the QR decodes in
+code; the hand-off note carries the client-responsibility words; the
 [pre-hand-off](checklists/pre-handoff.md) list passes on evidence.
 
 ## Acting alone

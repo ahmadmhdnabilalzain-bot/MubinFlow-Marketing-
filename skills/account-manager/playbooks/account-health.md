@@ -37,9 +37,9 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    what changes next quarter), none left out. The shape refuses a plan whose
    rows are fewer than the roadmap's objectives. Done when the rows match the
    roadmap's objective count and each result names its source.
-5. **Run the quarterly business review** (QBR): 60 minutes. Attendees: the
-   economic buyer, the day-to-day contact, the Account Manager and the Managing
-   Director; the Performance Lead joins for results. Three slides: (1) results
+5. **Send the quarterly business review** (QBR) in writing; no meeting or
+   call is held (4wd). To: the economic buyer and the day-to-day contact;
+   the Performance Lead supplies results. Three slides: (1) results
    against each goal, with status and cause; (2) what we learned and the plan
    for next quarter, with cost and expected range; (3) the decisions needed and
    the renewal outlook. Pre-read one page, sent three days before. Done when the
@@ -67,8 +67,9 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   extras to new order, with the data, before the
   renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
-  30 days by inviting the next level to the review.
-- Champion leaves: meet the successor within 10 working days, re-pitch the value
+  30 days by sending the next level the review.
+- Champion leaves: write to the successor within 10 working days, restate the
+  value
   with the results record; see [roster review](roster-review.md).
 - Client asks for a discount to renew: none is given; renew at the owner's fixed
   price or a smaller package (see
@@ -107,8 +108,8 @@ Monthly scoring 30 minutes per account; quarterly plan and QBR 4 hours.
 ## Choosing
 
 - Green and growing: quarterly review and an upsell step.
-- Amber: a call with the day-to-day contact this week and a plan at the
-  next report; no upsell.
+- Amber: a written note to the day-to-day contact this week and a plan at
+  the next report; no upsell.
 - Red: executive reset and a save play (scope, timing or format; never
   rate); prepare the close pack in parallel.
 - Contract ending inside 120 days: use [renewal](../library/g8/renewal.md).

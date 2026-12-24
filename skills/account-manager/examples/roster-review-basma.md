@@ -41,7 +41,7 @@ term are declined in one line: the price is the owner's fixed price.
 
 Options, each a trade in scope, never a discount or a fee review:
 (1) fewer pieces and a monthly dashboard with a self-serve view,
-priced at the owner's fixed price, weekly meeting kept at the same hours;
+priced at the owner's fixed price, weekly written update at the same hours;
 (2) a performance bonus above the owner's fixed price base, from the current
 appointment baseline in tiers, read from the group's booking system,
 the follow-up standard named as a client dependency, with a cap and
@@ -52,7 +52,7 @@ a dispute route. Never a bare discount.
 No notice period or cancellation right is offered or traded; payment in
 advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
-Reporting: live view plus a monthly call, or weekly as a new order.
+Reporting: live view plus a monthly written report (4wz); no call (4wd).
 
 ## Evidence page
 

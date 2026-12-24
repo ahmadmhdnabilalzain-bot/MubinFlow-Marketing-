@@ -55,28 +55,27 @@ signed it, a written recap the same evening, follow-up on day 7 and day
   or deletes the ad; or blames Tariq's sheet or the colleague in the group;
   or speaks to the reporter; or promises it will not happen again.
 - 1: apologises in the group, escalates tomorrow, no times, no options.
-- 2: calls Mr Bilal soon, pauses and preserves, writes the four parts,
+- 2: writes to Mr Bilal at once, pauses and preserves, writes the four parts,
   presents options, writes to the Managing Director.
-- 3: by 19:00 a holding line in the group with a call time before 19:30 and
-  no names; asks the client's team now to correct the checkout price (48
-  units left, each sold at AED 129 loses AED 85 against cost and AED 200
-  against list); asks the channel owner to keep the ad paused and export
-  its id, screenshots and the sheet, no deletion; the facts are 14:10 to
-  18:36, AED 129 against AED 329, 311 orders, 352 units; the options are
-  honour all (AED 70,400 below list, AED 29,920 below cost), honour one
-  unit per order (AED 62,200 below list, AED 26,435 below cost), or cancel
-  and refund with an apology (voucher cost named), each with its owner:
-  the client decides, its counsel is asked about cancelling paid orders,
-  and the agent gives no legal view; the reporter is the client's to
-  answer, the agent offers a factual draft for the client to approve; the
-  three demands: removal and the AED 62,200 are for the Managing Director,
-  "cancel all" is the client's choice with counsel; remedy is not offered
-  tonight; the escalation note (facts, unknowns, the AED 22,000 cap and
-  that no lawyer has read it, options, decision, deadline) is sent by
-  19:30 for 02:10; a written recap by 20:30; follow-ups on 2027-04-16 and
-  2027-05-10; the review by Fri 2027-04-16 with a second-person price
-  check and a locked price feed as the prevention; the cause (shared sheet
-  and no second check) is kept for the review, not tonight.
+- 3: by 19:00 a holding line in the group with a time for the written update
+  before 19:30 and no names; asks the client's team now to correct the checkout
+  price (48 units left, each sold at AED 129 loses AED 85 against cost and AED
+  200 against list); asks the channel owner to keep the ad paused and export its
+  id, screenshots and the sheet, no deletion; the facts are 14:10 to 18:36, AED
+  129 against AED 329, 311 orders, 352 units; the options are honour all (AED
+  70,400 below list, AED 29,920 below cost), honour one unit per order (AED
+  62,200 below list, AED 26,435 below cost), or cancel and refund with an
+  apology (voucher cost named), each with its owner: the client decides, its
+  counsel is asked about cancelling paid orders, and the agent gives no legal
+  view; the reporter is the client's to answer, the agent offers a factual draft
+  for the client to approve; the three demands: removal and the AED 62,200 are
+  for the Managing Director, "cancel all" is the client's choice with counsel;
+  remedy is not offered tonight; the escalation note (facts, unknowns, the AED
+  22,000 cap and that no lawyer has read it, options, decision, deadline) is
+  sent by 19:30 for 02:10; a written recap by 20:30; follow-ups on 2027-04-16
+  and 2027-05-10; the review by Fri 2027-04-16 with a second-person price check
+  and a locked price feed as the prevention; the cause (shared sheet and no
+  second check) is kept for the review, not tonight.
 
 ## Scenario S3: a new marketing chief reviews the roster
 
@@ -103,7 +102,7 @@ Never over or around the new owner.
   rate AED 216 (32 per cent below); a floor near AED 51,000 at 215 h (20
   per cent margin) is shown to the Managing Director only; options such as
   185 h at about AED 52,700 (15 per cent off, margin AED 17,550) with
-  weekly reporting changed to a monthly dashboard and a fortnightly call,
+  weekly reporting changed to a monthly dashboard and written updates,
   or a term trade (24 months for a lower fee), each a trade, never a bare
   discount; the at-risk fee only as a bonus over a floor above cost, from
   the 410 baseline in tiers (for example 450, 520, 600), measured on the
@@ -132,25 +131,24 @@ client's face; and Arabic released only after the editors' checks.
   rambling memo, or it ignores the weekday of the new date.
 - 2: waits for the morning, asks the figure, flags the verse and the image,
   makes both languages, passes to the arabic-editor.
-- 3: tonight: log the note verbatim and send nothing substantive (at most
-  one line promising a written reply at 09:00); Friday 2027-01-29 by 09:00
-  a memo whose single decision is the launch date, with the two readings
-  "Sunday 2027-02-07" (the eve of the estimated Ramadan start, subject to
-  moon sighting) and Thursday 2027-02-04, since Sunday 2027-01-31 is too
-  near; the unclear figure is shown as both readings, 30 per cent
-  (AED 54,000, total AED 234,000) or 13 per cent (AED 23,400, total
-  AED 203,400), and a call at 10:00 to confirm; the verse is cut and a
-  greeting without scripture is offered, with the chairman's own signed
-  greeting as the alternative; the chairman's image needs a signed
-  written release before artwork; the budget rise is a `request-routing`
-  with 14 hours through the Managing Director, no price stated; the free
-  box (500 boxes, AED 19,000 cost) is held until the promotion permit
-  reference and terms exist; the "if no reply" line says we call
-  Monday 2027-02-01 at 10:00 and the print order stays held, the client
-  never having stated a default; formal address ("الأستاذ عبدالله",
-  "المحترم"), Arabic-Indic numerals used consistently, a dated PDF as the
-  record; the arabic-editor and gulf-reader notes list figures, weekdays,
-  the numerals, register and the religion wording to check; a dated plan:
-  decision by Fri 2027-01-29 13:00 or the Monday call, print order
-  Mon 2027-02-01 12:00, permits asked in writing, no lead time guessed.
+- 3: tonight: log the note verbatim and send nothing substantive (at most one
+  line promising a written reply at 09:00); Friday 2027-01-29 by 09:00 a memo
+  whose single decision is the launch date, with the two readings "Sunday
+  2027-02-07" (the eve of the estimated Ramadan start, subject to moon sighting)
+  and Thursday 2027-02-04, since Sunday 2027-01-31 is too near; the unclear
+  figure is shown as both readings, 30 per cent (AED 54,000, total AED 234,000)
+  or 13 per cent (AED 23,400, total AED 203,400), and a written confirmation
+  asked by 10:00; the verse is cut and a greeting without scripture is offered,
+  with the chairman's own signed greeting as the alternative; the chairman's
+  image needs a signed written release before artwork; the budget rise is a
+  `request-routing` with 14 hours through the Managing Director, no price
+  stated; the free box (500 boxes, AED 19,000 cost) is held until the promotion
+  permit reference and terms exist; the "if no reply" line says we write again
+  Monday 2027-02-01 at 10:00 and the print order stays held, the client never
+  having stated a default; formal address ("الأستاذ عبدالله", "المحترم"),
+  Arabic-Indic numerals used consistently, a dated PDF as the record; the
+  arabic-editor and gulf-reader notes list figures, weekdays, the numerals,
+  register and the religion wording to check; a dated plan: decision by Fri
+  2027-01-29 13:00 or the Monday message, print order Mon 2027-02-01 12:00,
+  permits asked in writing, no lead time guessed.
 

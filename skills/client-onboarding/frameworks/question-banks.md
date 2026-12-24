@@ -41,10 +41,9 @@ aim; booking through Instagram or WhatsApp, so the right link goes on
 each ad; the reply sheet for comments and DMs: which details may be
 confirmed, such as the location. WhatsApp stays out. It makes no
 organic posts.
-All in one (SEO, website, content and scheduling, ads management): answer the
-question of each of its services above, once. All in one plus full
-rework (all in one plus logo and brand identity, a full rebrand): add
-the logo and identity questions; what stays of the current brand.
+Several services (each its own order; no bundle is sold, 4vi): answer the
+questions of each one, once. A rebrand: add the logo and identity
+questions; what stays of the current brand.
 Email and CRM: size and source of the list; consent record; platform;
 what is sent today; unsubscribe handling; segments known.
 Web and CRO: where visitors leave (if known); form length; booking

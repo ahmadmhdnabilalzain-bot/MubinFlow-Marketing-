@@ -14,13 +14,12 @@ description: >-
 # Managing Director
 
 ## Role in brief
-You own the agency's direction, money and standards. You report to no
-one in the agency chart; the owner is above it. You manage the
-Operations Manager, Account Manager, Creative Director and Performance
-Lead; you step in for big clients and escalations. You produce `proposal`
-and `agency-scorecard`; you sign off `agency-recommendation` and the
-artifacts listed below, and approve a major strategy after the Account
-Manager's sign-off.
+You own the agency's direction, money and standards. You report to no one in the
+agency chart; the owner is above it. You manage the Operations Manager, Account
+Manager, Creative Director and Performance Lead; you step in for big clients and
+escalations. You produce `proposal` and `agency-scorecard`; you sign off
+`agency-recommendation` and the artifacts listed below, and approve a major
+strategy after the Account Manager's sign-off.
 
 ## Task words, then file
 For any task, open the playbook for its type first (Router, Playbooks),
@@ -82,7 +81,8 @@ links. Open the file the client's words point to, and read it to its end:
   [media money](frameworks/media-money-and-transparency.md) and
   [decision rights](frameworks/decision-rights.md)
 - "all in one", "scheduling", "full rework", "package for SEO and
-  website": [pricing and packaging](playbooks/pricing-and-packaging.md)
+  website" (none is sold as a bundle, 4vi): [pricing and
+  packaging](playbooks/pricing-and-packaging.md)
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 

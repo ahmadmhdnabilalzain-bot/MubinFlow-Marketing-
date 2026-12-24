@@ -7,7 +7,7 @@ evidence; a fail blocks sending.
 
 - [ ] Eight gates scored with a line of evidence each; no more than one
       fail, and none on authority, reputation or economics.
-- [ ] Discovery call held; decision maker and date named.
+- [ ] Discovery answered in writing; decision maker and date named.
 - [ ] Pitch hours logged against the opportunity.
 
 ## Economics

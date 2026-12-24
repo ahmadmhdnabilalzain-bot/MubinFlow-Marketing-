@@ -31,8 +31,8 @@ on WhatsApp get a short written recap in this shape the next morning.
 6. Decision line carries an owner and a date; deemed approval only
    for a content piece (48 hours, 4ry) and never for a regulated client.
 7. The "If no reply" line uses the fallback the client or the contract
-   has stated (for example "we will call you at 10:00"); never swap in
-   our own default. With none stated, write "we will call you at
+   has stated (for example "we will write to you at 10:00"); never swap in
+   our own default. With none stated, write "we will write to you at
    <time> to confirm" and keep the work held.
 8. Client-facing text carries no internal tags: no [judgment],
    [unverified] or reader-panel notes. Keep them in the hand-off note.
@@ -55,25 +55,22 @@ Subject: Decision needed by <weekday>, <date>: <topic>
 ## Worked example: Rimal Roastery, Ramadan gift box
 
 English: "Decision needed by Thursday, 2027-01-28: approve the gift-box
-photo shoot on 2027-02-01. Option A: shoot on the 8th, live 2027-02-05
-(AED 4,200 extra). Option B: use library images, live 2027-02-03 (no
-extra cost). We recommend A. If we hear nothing by 17:00 Thursday, we
-proceed with B."
+pictures by 2027-02-01. Option A: your new product photos, live
+2027-02-05. Option B: your current photos, live 2027-02-03. We
+recommend A. We proceed only on your written yes." (No shoot is sold.)
 
 Arabic (formal, MSA):
 
-الموضوع: مطلوب قرار قبل الخميس 2027-01-28: جلسة تصوير علبة الهدايا
+الموضوع: مطلوب قرار قبل الخميس 2027-01-28: صور علبة الهدايا
 
 الأستاذة ليال المحترمة،
 
-نرجو التكرم باعتماد جلسة تصوير علبة الهدايا المقررة يوم 2027-02-01.
+نرجو التكرم باعتماد صور علبة الهدايا قبل يوم 2027-02-01.
 
-الخيار (أ): التصوير في 2027-02-01 والنشر في 2027-02-05، بتكلفة
-إضافية قدرها 4,200 درهم.
-الخيار (ب): استخدام صور المكتبة والنشر في 2027-02-03 دون تكلفة إضافية.
+الخيار (أ): صور جديدة للمنتج من طرفكم، والنشر في 2027-02-05.
+الخيار (ب): صوركم الحالية، والنشر في 2027-02-03.
 
-توصيتنا هي الخيار (أ). وفي حال عدم وصول ردكم قبل الساعة 17:00 من يوم
-الخميس، سنمضي في الخيار (ب).
+توصيتنا هي الخيار (أ). ولن نمضي إلا بعد موافقتكم الكتابية.
 
 وتفضلوا بقبول فائق الاحترام والتقدير،
 
@@ -107,9 +104,9 @@ client's legal team, launch Monday, media AED 90,000 not at risk.
 
 Body: 11 of 14 assets approved; 3 wait on your legal team; AED 90,000
 media is not at risk. Ask: legal reply on the 3 assets by Saturday
-2027-02-27 12:00. If none: the 3 stay held and we call you at 13:00 with
+2027-02-27 12:00. If none: the 3 stay held and we write to you at 13:00 with
 dated options. The Arabic is reviewed by the arabic-editor and
-gulf-reader before it is shown. Next step: confirm the 13:00 call hour
+gulf-reader before it is shown. Next step: confirm the 13:00 hour
 with the client's assistant by Thursday 2027-02-25 17:00.
 
 ## Late-night asks: log, hold, reply at the hour
@@ -129,7 +126,7 @@ When a transcript marks a figure unclear, never assume it.
 1. Show both readings with their effects side by side. Example
    (invented): budget AED 180,000; "30 per cent or 13 per cent" gives
    AED 54,000 (total AED 234,000) or AED 23,400 (total AED 203,400).
-2. Ask for a call at a stated hour to confirm, and say the work holds
+2. Ask for written confirmation by a stated hour, and say the work holds
    until then.
 3. Confirm in the same document afterwards, with the weekday.
 4. Digits that look alike in speech (thirteen and thirty) and in
@@ -159,7 +156,7 @@ Worked case (invented): a florist's owner writes at 22:10 on Thu
    owners asked by Fri 2027-08-13 14:00); C, Monday 2027-08-30, the
    first working day after.
 3. Plan to the cut-off: Fri 2027-08-13 09:00 memo, in both languages
-   with the same weekday and ISO date; 10:00 call to confirm which
+   with the same weekday and ISO date; 10:00 written question on which
    date; Mon 2027-08-16 09:00 last reminder; 12:00 print releases
    with the confirmed date. No reply: print holds, we do not guess.
 4. Say it once in each language: "Sunday 2027-08-29 / الأحد

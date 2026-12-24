@@ -13,8 +13,8 @@ Read when the piece should look made by hand or printed.
 - Build: in code, draw the same outline three or four times with small
   seeded jitter and cycle them every two frames; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
-- Timing: animate on twos, fast actions on ones, holds on
-  threes; a smear is one frame stretched 150 to 300 per cent. [S50001]
+- Timing: 30 to 60 new frames a second, no twos or threes (5ai); a smear is one
+  frame stretched 150 to 300 per cent. [S50001]
 - Faults: jitter from unseeded randomness, so the render differs each
   time; boil on small text until unreadable. [judgment]
 - Arabic: boil the outline of the whole word as one shape; dots must

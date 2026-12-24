@@ -2,6 +2,9 @@
 
 Verified: 2026-12-13
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Read when you plan a review for a package or a long project. A QBR
 earns trust by showing return on the client's money and by settling the
 next quarter's goals [S6328]. Use [the template](qbr-template.md).

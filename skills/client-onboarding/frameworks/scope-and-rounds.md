@@ -16,12 +16,11 @@ and report differences.
 - Counts what is promised: pieces, languages, platforms, months,
   rounds. A verb without a count ("support social") is a gap. Social
 media is two separate services (4un): content creation and scheduling
-(4 or 7 pieces a week, each also a story, scheduled and published
+(16 or 30 pieces a month, each also a story, scheduled and published
 through the client's connected accounts) and ads management (every ad
 platform; it runs the campaigns and answers comments and DMs, and makes
-no organic posts; ad spend stays on the client's own ad account). All in
-one is SEO, website, content and scheduling, and ads management; all in
-one plus full rework adds logo and brand identity.
+no organic posts; ad spend stays on the client's own ad account). No
+all-in-one bundle is sold (4rw, 4vi).
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
 - Never reads a client's "just one more thing" as agreement; it is a
@@ -37,7 +36,7 @@ a cell with no source says "Not known:" and who is asked.
 | Service and channel | proposal | Instagram posts, Meta ads |
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
-| Rounds per deliverable | proposal | two revision rounds |
+| Rounds per deliverable | proposal | one per social piece |
 | Round clock | proposal | feedback within 3 working days |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |
@@ -68,13 +67,13 @@ additions to it [judgment].
    A content piece (a social post or any other content made for the
    client) is approved by 48 hours of silence after its preview link is
    emailed (4ry), except for a client in a regulated sector: for that
-   client silence approves nothing and a person releases the piece.
+   client silence approves nothing and the client releases the piece.
    Every other approval is never given by silence: the brief
    sign-off, a website (4rm), a logo, payment, and anything that
-   publishes for a regulated client. Those get a reminder, a call and
-   an escalation, never "approved" [judgment].
-4. **Round limit reached**: two rounds per order; a third is refused plainly,
-   not given as a favour. A senior says so at kick-off, in the client's tone,
+   publishes for a regulated client. Those get a reminder every 24 hours
+   by email, no call (4rg), never "approved".
+4. **Round limit reached**: two rounds on a website or logo, one on a
+   social piece; no more is given as a favour. A senior says so at kick-off,
    before
    the first deliverable (see the
    [kick-off script](../playbooks/kickoff-meeting.md)).
@@ -89,10 +88,10 @@ additions to it [judgment].
   adjusts one by hand (4qy). The client pays the full amount in
   advance, with no deposit (4qs); payment is confirmed automatically by
   the provider and nobody marks an order paid (4qx).
-- Every order includes two revision rounds, with clear, workable
-  feedback inside the signed brief (4qr). The client is told up front.
-  A third round is refused plainly; a new direction after the pick is refused:
-  the pick is locked (4rk).
+- A website or logo includes two revision rounds (4qr), each social
+  piece one free round (5ba), on clear, workable feedback inside the
+  signed brief. The client is told up front. No further round; a new
+  direction after the pick is refused: the pick is locked (4rk).
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].
 - For any price or revision question: state the rule, then pass to the

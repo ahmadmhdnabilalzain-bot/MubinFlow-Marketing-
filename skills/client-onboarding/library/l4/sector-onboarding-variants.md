@@ -44,8 +44,8 @@ roles. Trap: one location owning a listing that the brand needs.
 1. Ask the client's own Ramadan hours and decision rhythm at kickoff;
    the dates move each year, so read them from the official UAE
    calendar on the day.
-2. Book meetings in the client's working window; avoid the late
-   afternoon and the minutes before the evening meal [judgment].
+2. Time messages to the client's working window (no meetings, 4wd);
+   avoid the minutes before the evening meal [judgment].
 3. Move approvals earlier; plan launches around the first days or
    the final days before the holiday, not the middle [judgment].
 4. Tell the client which deadlines move and which do not.

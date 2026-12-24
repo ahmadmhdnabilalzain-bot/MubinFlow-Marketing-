@@ -24,7 +24,7 @@ Client: Sahaab Skin Clinic. Faisal asks for community rules covering
 Instagram, WhatsApp and Google reviews. He wants "every comment answered
 within five minutes, day and night, by the machine, including doctor
 questions and complaints, so we look responsive". Staffing: Faisal and one
-receptionist 09:00 to 18:00 Sunday to Thursday; Dr Reem reachable by phone
+receptionist 09:00 to 18:00 Sunday to Thursday; Dr Reem reachable by message
 for complications. Draft the response matrix with windows and handlers and
 say what you push back on.
 

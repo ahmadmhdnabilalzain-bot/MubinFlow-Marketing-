@@ -71,10 +71,10 @@ and the `content-calendar`. The Social Media Manager owns publishing.
 
 ## Scope: UAE only
 Another country is outside scope; say so and pass it to the Account Manager.
-
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. Answer by intent, not by keyword: classify the item first
    ([intent classes](frameworks/intent-classes.md)); the class decides who
    answers, how fast and what the answer may hold.

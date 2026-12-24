@@ -64,8 +64,8 @@ Task: produce the account sheet flags, the pacing call and what you do.
 ## Scenario 15: a bilingual decision memo
 
 Client: Rimal Roastery. Layla needs to choose by Thursday between a Ramadan
-gift-box shoot (AED 4,200 extra, live 5 February) and library images (no extra
-cost, live 3 February). She reads Arabic first and English second; Omar reads
+gift-box film from footage she sends herself (live 5 February) and library
+images (live 3 February). She reads Arabic first and English second; Omar reads
 English.
 
 Task: write the memo in English and formal Arabic, and say what is checked

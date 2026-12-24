@@ -36,7 +36,7 @@ jobs came via WhatsApp. Khalid (owner) is joining for the first time in a month.
 The landing-page form change is waiting for his approval for 6 days. The
 dispatcher, Mariam, says the team is at capacity.
 
-Task: prepare the agenda, the pre-wire you send and the headline and decisions
+Task: prepare the pre-wire you send and the headline and decisions
 section of the update.
 
 ## Scenario 4: contradictory feedback
@@ -44,8 +44,8 @@ section of the update.
 Client: Rimal Roastery. The three-reel set comes back with comments from Layla
 ("make it pop and more premium"), Omar ("too slow, cut to 15 seconds, show the
 stock levels") and Layla's brother, copied on the thread ("why not use the Dubai
-skyline, like the other brands?"). The revision allowance is two rounds; this is
-round two.
+skyline, like the other brands?"). Each social reel has one free round of
+changes; this is that round.
 
 Task: consolidate, interpret, say what you will push back on, and write the
 brief for the specialist and the reply to Layla.

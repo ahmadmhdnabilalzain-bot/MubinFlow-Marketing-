@@ -54,17 +54,16 @@ your own. Models and failure modes:
    the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
    tool.
-8. **Set payment terms.** Monthly in advance for packages; 50% at start
-   for projects under AED 60,000; milestones above. [judgment]
+8. **Set payment terms.** The full price is paid in advance, once the
+   intake is complete: no deposit, no milestone (4qs, 4re).
 9. **Add the change clause.** A new sheet when a rate or the package
    changes, priced at the owner's fixed price and paid in advance. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
     Manager issues from the catalogue. You settle the price move on a
     new sheet and record the decision in four lines.
-11. **Price the services and the two all-in-one packages.** See the
-    section below. Done when each package is the sum of its services
-    at the owner's fixed prices, and campaign work is paid ads
-    management at AED 3,000.
+11. **Price the services.** Five services only (4rw, 4vi): see the
+    section below. Only the two content packages are told to a client
+    (4ro, 4vf); every other price stays held data.
 
 ## Decision points
 
@@ -83,44 +82,26 @@ your own. Models and failure modes:
   Costing Analyst for the sheet and take the owner's fixed price; where the
   sheet cannot cost it, say so in the internal note. [judgment]
 
-## Services and the two all-in-one packages (4gq, 4gr)
+## Services sold (4rw, 4vi)
 
-The catalogue lists scheduling as its own service: the agency posts a
-client's content through a posting-only Connect (no deeper rights),
-at the UAE peak times for each platform, priced at the owner's fixed price. It
-sits between the content package (a zip; the agency does not post) and
-the campaigns package.
+Website; logo and identity (business cards, email signatures, stamps);
+social content; social campaigns (ads management); SEO and GEO. No
+all-in-one bundle, UGC or shoot is sold. Scheduling is not sold apart:
+the content package schedules and posts (4ul).
 
-Two packages sit above the services:
-- **All in one**: SEO, website, scheduling, content, campaigns.
-- **All in one plus full rework**: all in one, plus the logo and brand
-  identity (a full rebrand with social media). The largest offer.
-
-Rules for both:
-1. Each package is the sum of its services at their own fixed prices.
-   No bundle discount (4ml). Done when each service line shows its own
-   sheet date and margin.
-2. Campaign work (audit, build, launch, optimise, report) is paid ads
-   management at AED 3,000 for the period (4hq). Content the campaigns use
-   is the content package at its own fixed price.
-3. Ad spend is the client's own money on the client's own ad account
-   and never on the agency's invoice. Done when the invoice shows
-   none.
-4. Real-world work inside a package is charged as stated (a shoot is
-   the shooter's lines + 20%), not cost times a number.
-
-Worked (per period): SEO AED 1,500, website AED 2,000, scheduling AED
-800, content (social package 1) AED 5,000 and campaigns (paid ads
-management) AED 3,000. All in one: AED 12,300, ad spend excluded. All
-in one plus full rework adds the logo and identity at AED 1,500 on
-top, itemised: AED 13,800.
+Rules:
+1. No bundle and no discount (4ml). Each order is one service.
+2. Ad spend is the client's own money on the client's own ad account
+   and never on the agency's invoice. Done when the invoice shows none.
+3. Held figures (ads management AED 3,000, 4hq; others) are internal
+   until the owner sets prices from measured cost.
 
 ## Internal sheet
 
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 gives a fee of AED 18,500; concentration 6%.
+total of AED 3,700 against package 2 at its fixed AED 8,000; concentration 6%.
 
 ## Sign off a request-routing
 
@@ -156,21 +137,19 @@ the agency cannot stand behind.
    level 0 for the first 30 days; AI-use statement in the contract.
 
 Worked (fictional juice maker): the core is social package 1, AED
-5,000 a period. The starter adds scheduling: AED 5,800. The whole list
-is package 2 at AED 8,000, SEO 1,500, scheduling 800 and paid ads
-management 3,000: AED 13,300 for the period. With a budget of AED 12,000 a
-period: core plus AED 3,000 of media is 8,000 a period, 24,000 over
-three periods, AED 4,000 for the period left for creators at cost; or starter
-with AED 2,000 of media in period one (7,800), then the core with AED
-3,000 (8,000). No VAT is charged (4io). Method: the owner's fixed
-price; add media; compare with the budget period by period.
+5,000 a period, scheduling inside it (4ul). The larger choice is
+package 2 at AED 8,000. With a budget of AED 12,000 a period: core plus
+AED 3,000 of media is 8,000 a period, 24,000 over three periods,
+AED 4,000 for the period left for creators at cost. No VAT is charged
+(4io). Method: the owner's fixed price; add media; compare with the
+budget period by period.
 
 ### Equity for fees
 
 Never accept equity or revenue share in place of the fee. You decline
 and record it: it brings no cash, no control and a value nobody can
 state. Claim no value for it. The nearest workable alternative is the
-sheet-times-five base fee; if the client still wants equity involved,
+owner's fixed base fee; if the client still wants equity involved,
 it is a separate, lawyer-drafted matter outside the fee.
 
 ### Food and health claims at small scale
@@ -193,9 +172,8 @@ for the rest, without apology.
 ## Quality gate
 
 Sheet attached and dated, price = the owner's fixed price; media shown
-separately; every deliverable counted; VAT
-on its own line; term and notice stated; AED currency; arithmetic re-run
-by the cost-sheet check, not the author.
+separately; every deliverable counted; no VAT line (4io, 4ru); term and notice
+stated; AED currency; arithmetic re-run by the cost-sheet check, not the author.
 
 ## Output
 
@@ -220,12 +198,9 @@ One hour per proposal; half a day for the annual review.
 Pick the package shape by the client's brief; the figure is the owner's
 price whichever shape you choose (4cl, 4gq) [judgment].
 
-- One service on its own (UGC, website, SEO) fits a client who knows
-  the job and buys it once. It does not fit one who needs social media
-  and campaigns together: a bundle is cheaper to run and to explain.
-- An all-in-one package fits a client without a marketing team. It
-  does not fit one who already has a strong agency for a part of it:
-  sell the missing part alone.
+- One service on its own (website, SEO) fits a client who knows the
+  job and buys it once. A client needing more takes more orders; no
+  bundle is sold (4rw, 4vi).
 - The small-client ladder fits a founder with a small first spend. It
   does not fit a client who wants the top rung's result at the first
   rung's cost: show the sheet for the result, then the rung that fits.

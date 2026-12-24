@@ -47,8 +47,8 @@ specification where one is chosen.
    one job; which spends on one place; which holds up with the
    Arabic; which is furthest from the weak version. Done when a
    pick and a runner-up are named with the reason.
-8. Set the two scripts: two faces by default, English on one and
-   Arabic on the other (4tb); one face only when the client asks,
+8. Set the scripts: two faces by default (4tb), English on one and Arabic
+   on the other where the client chose both (5bf); one face if asked,
    with an equal-weight lock-up. Arabic is never stretched or
    letter-spaced to fit. Done when both scripts were looked at on
    the 1:1 render.

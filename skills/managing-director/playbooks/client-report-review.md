@@ -39,8 +39,8 @@ account, the contract's success measure.
   platform data anyway.
 - A result over target: ask what the client did that helped before
   claiming it as yours.
-- Join the client call when the account is red for two months or a
-  renewal is within 90 days.
+- Review the written report yourself when the account is red for two
+  months or a renewal is within 90 days.
 
 ## Quality gate
 

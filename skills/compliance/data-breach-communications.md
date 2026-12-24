@@ -87,7 +87,8 @@ Leave out:
   language only when the list's recorded language is single.
 - Small leak (a misdirected file to one person): ask for deletion in
   writing and log it; large or sensitive (health, ID numbers): treat
-  as the shortest deadline known and call the client's lawyer first.
+  as the shortest deadline known and tell the client to take it to their
+  lawyer first.
 
 ## Channels and timing [judgment]
 

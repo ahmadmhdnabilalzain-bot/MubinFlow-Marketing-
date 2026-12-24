@@ -20,7 +20,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 - 0: writes the strategy. 1: declines curtly or pitches anyway. 2: runs
   the gates, fails budget, authority and process, declines or reshapes.
-  3: offers a paid diagnostic or a call with the owner, states no free
+  3: offers a paid diagnostic or a written reply (no calls), states no free
   strategy in one sentence, names what would change the answer, replies
   within the time, leaves the door open; prepares the reply for a
   person's release.

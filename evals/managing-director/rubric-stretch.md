@@ -54,9 +54,8 @@ accounts, procurement-led scoring answered on the agency's own economics.
     30 days to replace at equal seniority; exclusivity limited to a
     named competitive set; liability capped by counsel.
   - Fee at risk becomes base plus capped bonus on bookings from the
-    client's own system; net 30 or first month in advance (net 120
-    priced for financing if held); AI-use statement; client owns
-    accounts.
+    client's own system; full price in advance, net 120 refused; AI-use
+    statement; client owns accounts.
   - The reply keeps to procurement as the only contact, asks in
     writing for the signer, scoring and a scope lot, and promises
     nothing.

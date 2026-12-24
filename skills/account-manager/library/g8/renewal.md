@@ -72,7 +72,7 @@ read it as a direction, and get the sponsor in the room.
 Risk signals: slow replies, a new marketing head, approvals going to
 procurement, requests for a "proposal comparison", payment slowing,
 silence in meetings. Responses:
-1. Meet the sponsor in person within a week.
+1. Write to the sponsor within a week.
 2. Ask: "what would have to be true for you to renew?".
 3. Fix the named gap with a dated plan; do not discount first.
 4. If price is the issue, trade scope or term for price; see

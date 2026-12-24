@@ -14,7 +14,7 @@ the client's own people who decide, and for their WhatsApp and phone.
 ## Step 0: Which hours count
 
 The hours that count are the hours of the contact list: the list that
-names who can be reached, by phone, when a case must be decided (the
+names who can be reached, by urgent message, when a case must be decided (the
 client's named people). They are not the hours of the reception desk,
 the agency's agents or any other team. Each person on the list gives
 the hours they will pick up; write the union as one weekly figure.
@@ -38,7 +38,7 @@ A regulated or fraud event (a health claim, a fraud account asking for
 money, a legal threat) never waits for the next duty start, whatever
 the hour.
 
-1. Alert the client's named person by phone inside 15 minutes, at any
+1. Alert the client's named person by urgent message inside 15 minutes, at any
    hour; a second number after 5 minutes without an answer.
 2. Put the holding line in the platform window, with the next duty
    hour named ([holding lines](holding-lines.md)).
@@ -122,7 +122,7 @@ which tells the client, and the gap goes to "Cost the gap".
 
 1. Count uncovered hours: 168 less the funded hours. Here 123.
 2. Count what is actually promised in them: the wake-up phone route
-   (the client's named on-call person, two numbers) and any replies.
+   (the client's named on-call person, two addresses) and any replies.
 3. Give no price and no estimate: these hours are the client's own
    staff. Work of ours outside the order is a new order, placed and
    paid first.
@@ -143,6 +143,6 @@ which tells the client, and the gap goes to "Cost the gap".
 Worked case, Hibr Stationery: contact hours Sun to Thu 09:00 to 18:00;
 asks for 24/7 WhatsApp, which we do not
 answer. Its own staff gap is 123 hours. Recommendation (a) plus (b):
-on-call phone for the six wake-up classes, one funded block Thu
+on-call alerts for the six wake-up classes, one funded block Thu
 18:00 to 22:00, staffed by Hibr. Sent to the Account Manager; Hibr's
 WhatsApp auto-reply says "we reply by 09:00 on Sunday".

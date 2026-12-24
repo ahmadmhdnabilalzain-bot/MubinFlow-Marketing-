@@ -51,7 +51,7 @@ with a recommendation to the managing director agent. Never agree to
 | --- | --- | --- |
 | Uncapped liability | Cap at fees | Silence invites loss |
 | All IP at signing | On full payment | Pre-payment transfer risk |
-| 90-day terms | Milestones, deposit | A cash gap hurts |
+| 90-day terms | Full price in advance (4qs) | A cash gap hurts |
 | One-sided termination | Mutual | Lock-in without cover |
 
 The trap: treating a client's template as non-negotiable. Most

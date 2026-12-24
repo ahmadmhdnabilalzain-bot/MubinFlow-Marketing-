@@ -57,7 +57,7 @@ Owner is an agent id, `client` or a named person with role. Due is a date
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `managing-director` | Decide; call the client where needed | date |
+| `managing-director` | Decide; write to the client where needed | date |
 ```
 
 Severity rules (outside the block):

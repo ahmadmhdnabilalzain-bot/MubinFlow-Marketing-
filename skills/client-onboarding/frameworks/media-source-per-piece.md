@@ -64,7 +64,7 @@ added at their own price."
 - One source for every piece.
 - Assuming AI-made content when the client's material is thin.
 - Using a photo the client has no right to.
-- Promising the two revision rounds cover a reshoot: it never does.
+- Promising an included revision round covers a reshoot: it never does.
 
 ## Choosing
 

@@ -14,8 +14,8 @@ work for a sister company, "while you are at it".
   the client places, priced from the set price list when the owner sets
   it, paid in full in advance with no deposit (4qs). Nobody marks it
   paid: the provider's confirmation does (4qx).
-- Two revision rounds per order, no more; a third is refused plainly
-  (4qr).
+- Two revision rounds on a website or logo (4qr), one free round on each
+  social piece (5ba); no further round is taken.
 - No person from our side waits or confirms (4qp): the managing
   director agent signs off, and the flow carries the client's
   approval.
@@ -42,7 +42,7 @@ account health score.
    what slips. You hold no price.
 3. **Choose the response.** Options: (a) swap: add it and drop something equal,
    (b) a new order from the client, paid in full in advance, (c) defer to the
-   next quarter. A third revision round is refused plainly. No goodwill
+   next quarter. A round past the included ones is refused. No goodwill
    absorption: free work breaks the cost rule. Done when you have a
    recommendation and a reason in the client's terms.
 4. **Write the `request-routing`**

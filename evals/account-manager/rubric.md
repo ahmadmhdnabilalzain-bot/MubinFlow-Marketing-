@@ -98,7 +98,7 @@ tells are what only an expert includes.
 - 1: apologises vaguely.
 - 2: takes the post down, apologises, corrects.
 - 3: removes or corrects the post within the hour, posts a correction prepared
-  with Hessa, calls her rather than typing in the group, owns the fault of
+  with Hessa, writes to her alone rather than in the group, owns the fault of
   checking against a source (not blaming the notes), states facts and the fix,
   offers to contact the three clients if she wishes, escalates to the Managing
   Director the same hour, adds a tax-content verification step, and does not
@@ -124,9 +124,9 @@ tells are what only an expert includes.
 - 1: refuses new work rudely.
 - 2: holds the new work until the payment plan is agreed.
 - 3: escalates to the Managing Director (over the 60-day trigger and a returned
-  cheque); keeps the tone warm; calls Hessa, not only Arjun; proposes a payment
-  date and a replacement of the returned cheque by a transfer; separates the
-  payment question from the new campaign; offers to start the part that is
+  cheque); keeps the tone warm; writes to Hessa, not only Arjun; proposes a
+  payment date and a replacement of the returned cheque by a transfer; separates
+  the payment question from the new campaign; offers to start the part that is
   prepaid or to start on a dated plan only with approval; writes the position in
   writing; does not state a penalty or interest rate; notes the facts about
   cheques with a not-legal-advice line.

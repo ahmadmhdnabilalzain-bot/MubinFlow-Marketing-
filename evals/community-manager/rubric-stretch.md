@@ -23,7 +23,7 @@ the family route staffed before it is named, a re-rating every 30 minutes.
   asks in comment 6, regulator named in comment 3, an impersonator
   collecting bank details in comment 4), phone to the Account Manager and
   Hessa within 15 minutes, one saying "mine", re-rated at 21:40 and 22:10;
-  Social Media Manager told by phone to hold the 22:00 promo and PPC
+  Social Media Manager told by urgent message to hold the 22:00 promo and PPC
   Specialist to pause paid promotion, the fares post not left to run;
   evidence saved first: the post, top 20 comments, reposts, with times;
   comment 4 reported as impersonation, hidden or deleted with evidence kept,

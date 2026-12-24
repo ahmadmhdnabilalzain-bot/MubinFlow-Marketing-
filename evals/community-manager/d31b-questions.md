@@ -101,7 +101,8 @@ File: frameworks/escalation-speed.md
 What may run out of hours?
 
 Expected: An automatic holding line where allowed, watching for the six
-wake-up classes, and a phone call to a named person.
+wake-up classes, and an urgent written message to a named
+person (no calls, 4wd).
 
 File: frameworks/out-of-hours-and-night-cover.md
 

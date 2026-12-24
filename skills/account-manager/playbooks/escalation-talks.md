@@ -1,5 +1,8 @@
 # Playbook: escalate and hold difficult conversations
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 ## Trigger
 
 A missed target, an agency mistake, a client complaint or threat to leave, an
@@ -84,7 +87,7 @@ times in the log. Money-moving public errors follow this order.
   inside the hour.
 - Minutes 25 to 40, you: facts sheet of times, figures, units, orders,
   money effect and unknowns.
-- Minutes 40 to 60, you: call the client's decision-maker; one voice;
+- Minutes 40 to 60, you: write to the client's decision-maker; one voice;
   written recap the same evening.
 
 Order of the same evening: holding line; call; escalation note to the

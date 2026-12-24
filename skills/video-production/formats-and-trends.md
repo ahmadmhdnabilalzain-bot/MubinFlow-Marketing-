@@ -2,7 +2,7 @@
 
 Read when choosing a short-form format for an idea, running the
 monthly trend watch, or deciding whether to join a trend. The agent
-researches and writes the trend note and the brief; a person releases
+researches and writes the trend note and the brief; the client releases
 anything public. Hooks and retention:
 [decision-frameworks.md](decision-frameworks.md).
 Music in trends: [music-and-sound.md](music-and-sound.md). Sizes and

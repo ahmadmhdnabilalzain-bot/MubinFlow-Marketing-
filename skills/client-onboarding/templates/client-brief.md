@@ -140,7 +140,7 @@ one of: stated | observed | assumed.
   the client's material, or a shoot), the reason in one plain line,
   and for the client's own, quality and right to use checked (passed,
   failed or "Not known:"); for a shoot, the booking date, before the
-  first piece that needs it. A reshoot is never in the two revision rounds.
+  first piece that needs it. A reshoot is never in an included round.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).

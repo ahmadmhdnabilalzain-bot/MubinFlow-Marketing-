@@ -115,8 +115,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
 - Prepared for the client's release: access requests and any message
   outside the signed flow. The contract for e-signature and shared
   folders are not in the product.
-- A live kick-off call is the client's option: you send the kick-off
-  note, agenda and script; you cannot attend or speak in a call.
+- No kick-off call or meeting is held or offered (4wd): you send the
+  written kick-off note.
 - Never: give legal advice or alter a price; take or store a password;
   start work before terms are accepted and plan approved. A website gets
   the standard legal pages (web-developer `library/legal/`) to review.
@@ -152,8 +152,8 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
   when a plan must fit a fixed window, partial client hours or closures.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
-- [Kick-off meeting](playbooks/kickoff-meeting.md): read when
-  preparing the kick-off note and any call the client chooses.
+- [Kick-off note](playbooks/kickoff-meeting.md): read when preparing
+  the written kick-off.
 - [Regulated launch path](playbooks/regulated-launch-path.md): read
   when a permit gates a dated public launch.
 - [Blocked account recovery](playbooks/blocked-account-recovery.md):

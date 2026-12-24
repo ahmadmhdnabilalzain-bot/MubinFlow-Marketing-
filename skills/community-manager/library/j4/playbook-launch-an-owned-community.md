@@ -104,7 +104,7 @@ room six weeks later.
 
 ## Traps
 
-- Opening before a person releases it.
+- Opening before the client releases it.
 - Choosing a platform before the purpose.
 - No named staff for the first month.
 - A weekly habit not written.

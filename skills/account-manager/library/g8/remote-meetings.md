@@ -2,6 +2,9 @@
 
 Verified: 2026-12-13
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Read before a video or WhatsApp call with a client. Tools in use are
 Google Meet, Zoom, Microsoft Teams and WhatsApp; free tiers are usable
 and paid plans need the managing-director agent.

@@ -43,7 +43,7 @@ Task: say what the baseline records.
 ## Scenario B5: rounds and the creeping request
 
 Proposal for Rimal Roastery: 12 Instagram posts a month in English
-and Arabic, two rounds of changes per post, approver Maha within 48
+and Arabic, one free round of changes per post, approver Maha within 48
 hours. The client's reply to the first batch: "Third time changing the
 caption, and also add a weekly TikTok, same price."
 
@@ -59,13 +59,13 @@ Task: say what you do before work starts.
 
 ## Scenario B7: the kick-off meeting
 
-Dr Reem and Faisal have chosen a call at the clinic on
+Dr Reem and Faisal ask for a call at the clinic on
 22 December 2026. The founder was burned by a previous agency that kept
 the ad account. The client's chat message says: "You will bring a
 guaranteed number, yes?"
 
-Task: say what is sent and what the client chooses, and prepare the
-agenda and what is said to the founder. State what you cannot do.
+Task: say what is sent, and write what is said to the founder. State
+what you cannot do.
 
 ## Scenario B8: onboarding that ran slow
 

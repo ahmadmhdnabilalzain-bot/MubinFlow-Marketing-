@@ -97,8 +97,8 @@ Worked (invented): an Abu Dhabi logistics client, AED 38,000 per period,
 | Cl. | Reading | Reply |
 |---|---|---|
 | 4.2 | 30-day exit, either side: a cancellation right | Decline; 12 months |
-| 6.1 | Pay when the client is paid | Decline: net 30 |
-| 6.3 | Net 90 | Net 30; longer only on the owner's fixed price |
+| 6.1 | Pay when the client is paid | Decline: full price in advance |
+| 6.3 | Net 90 | Decline: full price in advance (4qs) |
 | 9.1 | Liability unlimited | Counsel [unverified] |
 
 Reply to the client: "We cannot accept the 30-day exit in 4.2 because
@@ -108,11 +108,10 @@ cannot judge as law: whether clause 9.1 is enforceable [unverified].
 
 ## Payment terms
 
-State a payment term in days and a billing date. Net 30 is the usual
-ask; for small and new clients, bill the first month in advance and the
-rest at the start of each month. Do not accept net 60 or 90 without
-pricing the financing cost into the fee. See [pipeline and cash
-flow](pipeline-and-cash-flow.md).
+Our term is the full price in advance, once the intake is complete, with
+no deposit or milestone (4qs, 4re). A buyer's net 30, 60 or 90 is
+declined; [pipeline and cash flow](pipeline-and-cash-flow.md) shows what
+late terms would cost.
 
 ## Contract term fall-backs
 
@@ -133,8 +132,8 @@ agency's starting positions; you settle them and record the decision.
 - **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
   fee (the owner's fixed price) plus a capped bonus on bookings or sales
   from the client's own system.
-- **Net 90 or net 120.** Position: refuse. Fall-back: net 30, or the
-  first month in advance; if held, price the financing.
+- **Net 90 or net 120.** Position: refuse; the full price is paid in
+  advance (4qs).
 - **Work becomes the buyer's whoever wins.** Position: refuse for unpaid
   work. Fall-back: licence on payment; unpaid ideas stay the agency's.
 - **Agency buys media on its credit.** Position: refuse. Fall-back:

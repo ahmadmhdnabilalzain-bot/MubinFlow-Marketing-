@@ -2,13 +2,14 @@
 
 Verified: 2026-12-13
 
-Read before any first or high-stakes meeting with a UAE client, in
-person or on a call. It turns the culture notes in
-[UAE considerations](../../uae.md) into a run sheet. The framework
-behind it is the culture-map scales: trust, disagreeing, deciding and
-scheduling differ by culture [S6300], and Hofstede's country tool lets
-you compare the UAE with the client team's home culture [S6302].
-Treat both as starting hypotheses about a person, never a verdict.
+We hold no call or meeting with a client (4wd); keep this for reading how a
+client writes and decides. Read before any first or high-stakes written exchange
+with a UAE client. It turns the culture notes in [UAE
+considerations](../../uae.md) into a run sheet. The framework behind it is the
+culture-map scales: trust, disagreeing, deciding and scheduling differ by
+culture [S6300], and Hofstede's country tool lets you compare the UAE with the
+client team's home culture [S6302]. Treat both as starting hypotheses about a
+person, never a verdict.
 
 ## The run sheet
 

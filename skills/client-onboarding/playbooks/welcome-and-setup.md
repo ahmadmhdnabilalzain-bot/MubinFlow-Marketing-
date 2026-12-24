@@ -2,9 +2,8 @@
 
 Trigger: the terms are accepted and the scope and approver are
 checked (see [terms and scope check](contract-scope-handoff.md)).
-The product has no meeting step and no deposit step; a live kick-off,
-when the account manager holds one, is prepared by the
-[kick-off playbook](kickoff-meeting.md). The
+The product has no meeting step and no deposit step (4wd, 4qs); the
+kick-off is a written note ([kick-off playbook](kickoff-meeting.md)). The
 client's first sitting is the set-up screen, and this playbook is the
 guide to it. Inputs: `proposal` when one exists, the client brief
 draft, the access checklist. Output: Parts A, B and D of the

@@ -90,7 +90,7 @@ A few funded hours are a design, not a thinner copy of full cover.
    when the weekly figure is written.
 2. Design the staffed band: the funded hours, in blocks (section 4).
    Done when each block has a day, a time and a class.
-3. Add an on-call phone route for the urgent classes (emergency,
+3. Add an on-call alert route for the urgent classes (emergency,
    regulated, fraud, law): the client's named person, two numbers, 15
    minutes, any hour. Done when both numbers are on the page.
 4. Add a weekend check: one 30-minute look at the inbox on the first

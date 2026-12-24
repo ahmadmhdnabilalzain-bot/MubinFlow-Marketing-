@@ -39,7 +39,7 @@
 | emergency | Mariam | 15 min any | phone, no triage |
 | technician late | me drafts | 15 min any | Mariam checks, time |
 | damage claim | client contact | 4 h duty | Khalid decides |
-| contract question | client contact | 4 h duty | Mariam by phone |
+| contract question | client contact | 4 h duty | Mariam by urgent message |
 | spam, rival advert | me | 4 h duty | hide, report |
 | troll | me | 15 min any | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |

@@ -15,8 +15,8 @@ early.
   of hours. Predictable for both sides. Risk: over-servicing.
   Controls: stated scope, revision cap, hours report each period.
 - **Project fee**: a fixed price for a defined output. Risk: scope creep.
-  Controls: change control, milestone payments (for example 50 percent at start,
-  50 percent at delivery) [judgment].
+  Controls: change control. Our orders are paid in full in advance, with no
+  deposit or milestone (4qs).
 - **Performance fee** (a share of results, a bonus per lead): aligns incentives
   but needs a trusted metric. Agree the baseline, the data source (client's CRM
   wins), the cap, the period and the dispute route before work starts. Never
@@ -28,11 +28,9 @@ early.
 
 ## Payment terms
 
-- Invoice on the schedule in the contract; packages invoiced in advance
-  on the first working day [judgment].
-- Terms of 15 to 30 days are typical in the market [judgment]. Longer terms (60
-  to 90 days) are common with large and government-linked clients; price them
-  in, or ask for a deposit.
+- Our orders are paid in full before work starts (4qs, 4re): no terms, no
+  deposit. The steps below are for money still owed from older work.
+- Elsewhere terms of 15 to 90 days are common [judgment]; we offer none.
 - Every invoice carries supplier and recipient names, addresses, a unique
   number, issue date, description, quantities, rates and amounts in AED. The
   agency charges no VAT (LEDGER 4io), so no VAT amount shows and it is not
@@ -65,7 +63,7 @@ position for the Managing Director and counsel.
   hand-over. Assigning "everything, templates and tools included"
   is not on offer from the account manager.
 - **Reporting**: ask what decision the report serves. Offer a monthly
-  dashboard plus a fortnightly call in place of weekly written
+  dashboard plus written updates in place of weekly written
   reports, with a named exception report when a measure moves past a
   limit. If weekly is kept, price the hours it adds.
 - **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
@@ -95,10 +93,10 @@ Post-dated cheques are a normal UAE way to secure payment.
    the payment date.
 2. Day 7: Account Manager message to the day-to-day contact: "Can you confirm
    the date? Anything blocking on your side, such as a PO or an approval?"
-3. Day 14: call the contact; ask them to name the approver and date; confirm in
-   writing.
-4. Day 21: call the economic buyer with the Managing Director; offer a payment
-   plan; flag the health score.
+3. Day 14: write to the contact; ask them to name the approver and date; confirm
+   in writing.
+4. Day 21: write to the economic buyer with the Managing Director; offer a
+   payment plan; flag the health score.
 5. Day 30: hold discretionary work, in writing, keep work that drives results;
    agree the restart on payment date.
 6. Day 60: Managing Director decides: formal demand, legal route, or stopping

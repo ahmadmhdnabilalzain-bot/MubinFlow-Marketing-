@@ -278,7 +278,7 @@ colours and two weights, and no rule, border or icon row.
    deep near-black such as #0A0A0C, never #000000; gold is the
    owner's example, not a required accent.
 4. Item 56: the default card is two faces, English on one and Arabic
-   on the other (we write EN and AR by default); only the bilingual
+   on the other where the client chose both (5bf); only the bilingual
    wordmark may appear on both.
 5. Sizes: English details 6.5-8.5 pt and name 9.5-12.5 pt as listed;
    Arabic details 7.5-9.5 pt and Arabic name at least the English
