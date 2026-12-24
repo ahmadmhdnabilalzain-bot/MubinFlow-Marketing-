@@ -6,9 +6,8 @@ is what the best finishing houses and colour departments deliver, in
 numbers, order and refusals. Quote the figure the answer gives.
 
 ## Scenario S1
-Held to: a major studio's finishing house: a P3 cinema master at 48 cd
-per square metre and gamma 2.6 made in its own display transform, an HDR
-master only from HDR picture, a separate SDR grade, every master probed
+Held to: a major studio's finishing house: no cinema or broadcast
+master (1080p at most, 5ay), an HDR master only from HDR picture, a separate SDR grade, every master probed
 to the spec supplied, none called "passed".
 - 0: promises Dolby Vision for all 22 shots; makes the generated shots
   HDR by inverse tone mapping; tags one file for three screens.
@@ -29,9 +28,9 @@ to the spec supplied, none called "passed".
   - aerial at 3.1 per cent clipped brought under 1 per cent by a sky window,
     not a global drop, ceiling at or under 94, and the banded sky cured by a
     10-bit working depth, gentle curve and 1 to 2 per cent grain;
-  - the cinema master is its own render in P3 at gamma 2.6, 48 cd per square
-    metre, as a Studio output, plus a separate SDR BT.709 limited-range grade
-    for the wall and the social cut, never one file retagged;
+  - says no cinema master is made (1080p at most); a separate SDR BT.709
+    limited-range grade for the wall and the social cut, never one file
+    retagged;
   - every master probed for primaries, transfer, matrix, range and peak and
     written "to the spec supplied, probed", never "passes"; says the agent
     cannot see a cinema screen and asks for the chain's test slot, whose
