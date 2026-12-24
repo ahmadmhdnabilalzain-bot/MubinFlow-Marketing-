@@ -478,7 +478,7 @@
   ]},
   {"file":
    "landing-page-spec-sahaab-skin-clinic.md",
-   "hash":"8855494836",
+   "hash":"65a9fd79f3",
    "tags":[
    "page","arabic","book","consultation","whatsapp","first","section",
    "english"
@@ -488,14 +488,14 @@
    [34,2,"Message match"],
    [50,2,"Page structure"],
    [103,2,"First screen"],
-   [115,2,"Proof and trust"],
-   [128,2,"Form and contact route"],
-   [160,2,"Bilingual and RTL"],
-   [174,2,"Technical requirements"],
-   [190,2,"Compliance and client approval"],
-   [203,2,"Launch and test plan"],
-   [214,2,"Open items"],
-   [223,2,"Hand-off"]
+   [118,2,"Proof and trust"],
+   [131,2,"Form and contact route"],
+   [163,2,"Bilingual and RTL"],
+   [177,2,"Technical requirements"],
+   [193,2,"Compliance and client approval"],
+   [206,2,"Launch and test plan"],
+   [217,2,"Open items"],
+   [226,2,"Hand-off"]
   ]},
   {"file":
    "low-traffic-plan-falak-pottery.md",

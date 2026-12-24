@@ -160,9 +160,10 @@ Expected: It is unmaintained and Google may stop trusting lastmod.
 File: seo-specialist/playbooks/assess-from-outside.md
 
 ### Q20 (expert)
-Why ask for DNS access in week one?
+What does a Domain property need, and do we ask for DNS access?
 
-Expected: A Domain property needs DNS verification.
+Expected: DNS verification; we ask for no DNS change: Connect button or a
+  screenshot.
 
 File: seo-specialist/playbooks/first-90-days.md
 

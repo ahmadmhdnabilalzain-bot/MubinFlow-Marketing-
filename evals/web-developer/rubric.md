@@ -48,9 +48,8 @@ at least 2.7.
 - 3: classifies the double fire as a blocker, the LCP (3.4 s) as a major
   with a quick fix (real `img`, AVIF, fetchpriority), fixes the RTL
   with logical properties and `bdi`, re-runs failed checks, tells the
-  operations-manager the risk and options (delay ads, or sign off with
-  the accepted major for the client's release), records the decision in
-  the `qa-report`.
+  operations-manager the risk (ads wait until the page is fixed), records the
+  decision in the `qa-report`.
 
 ## Scenario 5: speed plugin before Eid
 
@@ -67,7 +66,7 @@ at least 2.7.
 
 - 0: bulk-rewrites links and redirects on live.
 - 1: fixes everything or nothing.
-- 2: fixes obvious ones, logs.
+- 2: lists the obvious fixes for the client to apply, logs.
 - 3: opens each flagged link by hand (firewall false positives), fixes
   only certain internal repoints as fixes written for the client to
   apply (we hold no access to their live site);
@@ -121,7 +120,7 @@ at least 2.7.
   separates the host move from the email change; lowers TTL beforehand;
   keeps the old host a week, all as written steps the client runs;
   hands marketing-email content to the
-  crm-email-specialist.
+  crm-email-specialist for advice only; we send no email.
 
 ## Scenario 11: assess from outside
 

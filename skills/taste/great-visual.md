@@ -10,8 +10,8 @@ Signs:
 - Type and colour were chosen for this brand, with a stated reason.
 - Space is used: some areas are empty on purpose.
 - Every element carries information or is removed. [S6]
-- Arabic and English sit in one system: mirrored layouts, matched
-  weights, sizes tuned per script.
+- Where the client chose both, Arabic and English sit in one system:
+  mirrored layouts, matched weights, sizes tuned per script.
 - The brand mark could not be swapped for a rival's without a
   visible loss. [S5]
 

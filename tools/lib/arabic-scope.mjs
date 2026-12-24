@@ -52,6 +52,11 @@ export const RULES = [
     'packages/worker-service/src/social-caption-gate.ts'],
   'commas, letters, language names and currency words a text is read '
     + 'by; never shown'),
+  M(['tools/lib/money-figures.mjs',
+    'packages/marketing/src/marketing/owner-terms-figures.ts'],
+  'Arabic number and currency words a sum is read by; never shown'),
+  M('apps/web/src/server/chat-desk-host.ts',
+    'words a client asks "are you there" with; never shown'),
   M('packages/worker-service/src/order-read-back.ts',
     'Arabic digits and the comma read in the client answer; never shown'),
   S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),

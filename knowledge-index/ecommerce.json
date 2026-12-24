@@ -152,9 +152,9 @@
   ]},
   {"file":
    "payments.md",
-   "hash":"dbe376af08",
+   "hash":"127001cc27",
    "tags":[
-   "cent","order","card","payments","page","judgment","later","cost"
+   "cent","order","card","payments","page","judgment","cost","later"
   ],"sections":[
    [1,1,"Payments for UAE merchants"],
    [6,2,"The menu"],
@@ -496,21 +496,21 @@
   ]},
   {"file":
    "unit-economics.md",
-   "hash":"c9d8d7b296",
+   "hash":"10d3f45a95",
    "tags":[
    "order","contribution","cent","costs","return","spend","check",
    "method"
   ],"sections":[
    [1,1,"Store KPIs and unit economics"],
    [10,2,"The order waterfall (Rimal Roastery, costs from the fix…"],
-   [28,2,"Break-even and targets"],
-   [43,2,"Marketplace and pay-later versions"],
-   [49,2,"Advanced methods"],
-   [61,2,"Choosing"],
-   [68,2,"Reading results"],
-   [78,2,"Failure modes"],
-   [89,2,"Traps"],
-   [94,2,"Read log 2026-12-14"]
+   [30,2,"Break-even and targets"],
+   [45,2,"Marketplace and pay-later versions"],
+   [51,2,"Advanced methods"],
+   [63,2,"Choosing"],
+   [70,2,"Reading results"],
+   [80,2,"Failure modes"],
+   [91,2,"Traps"],
+   [96,2,"Read log 2026-12-14"]
   ]}
  ]}
 ]}

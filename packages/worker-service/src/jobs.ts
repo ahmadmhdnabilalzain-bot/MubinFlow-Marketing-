@@ -237,7 +237,8 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
       await clearMatter(e, `${client}/triage/${again.job}/${again.slot}`);
     }
     return { job: name, slot, state: next.state,
-      ...(next.state === "gave-up" ? { why: next.lastError } : {}) };
+      ...(next.state !== "done" && next.lastError
+        ? { why: next.lastError } : {}) };
   } finally {
     clearInterval(beat);
     await e.host.ports.store.releaseRunLease(e.host.run, client,

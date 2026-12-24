@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { barData } from './lib/sector-bar.mjs';
-import { openFaults, ownStudies, SEATS, studiesFor, studyList, TAKEN_DOC,
+import { momentsFor, openFaults, ownStudies, SEATS, studiesFor, studyList,
+  TAKEN_DOC,
   takenFaults } from './lib/studies-choice.mjs';
 
 const list = studyList();
@@ -79,4 +80,31 @@ test('planted: a seat with no true entry goes back', async (t) => {
   const { ctx, deps } = run(t, [taken(a, '987.6 s')]);
   const got = await studiesFor(ctx, deps, 'build');
   assert.match(got.refusal.message, /not in that study/);
+});
+
+const WORDS = 'The lid unfolds toward you.';
+const amended = { amendments: [{ changes: [{ kind: 'opening',
+  name: 'press', to: WORDS }] }] };
+const answers = (nothing) => Object.fromEntries(['arrival', 'pointer',
+  'hover-focus', 'press'].map((m) => [m, nothing === m
+  ? { nothing: true, reason: 'the page stands still here' }
+  : { does: 'our own movement of the lid', phone: 'on a tap of the lid',
+    reduced: 'the lid stands open', study: a, figure: figureOf(a) }]));
+
+test('the owner\'s words for a moment are what moves there, and the rest '
+  + 'is marked ours', async (t) => {
+  const { ctx, deps } = run(t, [taken(a), taken(b)]);
+  await studiesFor(ctx, deps, 'build');
+  const tasks = [];
+  const replies = [answers('press'), answers()];
+  const got = await momentsFor({ ...ctx, order: { ...ctx.order,
+    ...amended } }, { ...deps, studiesAsk: async (q) => {
+    tasks.push(q.task);
+    return { costUsd: 0, text: JSON.stringify({ moments: replies.shift() }) };
+  } }, 'build');
+  assert.equal(got.moments.press.does, WORDS);
+  assert.match(got.moments.press.by, /ours/);
+  assert.equal(got.moments.arrival.by, undefined);
+  assert.ok(tasks[0].includes(WORDS));
+  assert.match(tasks[1], /the owner says the "on press" moment moves/);
 });

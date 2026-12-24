@@ -967,21 +967,15 @@
   ]},
   {"file":
    "scope-under-a-cut.md",
-   "hash":"7dd3c3414c",
+   "hash":"6eea681759",
    "tags":[
-   "floor","pages","hours","indexing","revenue","price","cent","client"
+   "plan","lower","price","results","listed","budget","client","fewer"
   ],"sections":[
    [1,1,"Framework: scope under a cut"],
-   [14,2,"Why a floor"],
-   [22,2,"Method"],
-   [48,2,"Output"],
-   [54,2,"Worked case (fictional)"],
-   [66,2,"Sizing the floor: a worked sum"],
-   [81,2,"Settings that fix the timing"],
-   [92,2,"Advanced methods"],
-   [108,2,"Choosing"],
-   [121,2,"More traps"],
-   [127,2,"Failure modes"]
+   [13,2,"The rule"],
+   [19,2,"Method"],
+   [30,2,"Worked case (fictional)"],
+   [37,2,"Failure modes"]
   ]},
   {"file":
    "search-console-reports.md",

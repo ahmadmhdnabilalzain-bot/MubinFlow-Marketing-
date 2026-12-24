@@ -61,8 +61,8 @@ frameworks/wallet-and-bnpl-tests.md.
   packaging + handling + the ad cost already spent + stock risk.
   For perishables such as roasted coffee the stock is lost.
 - Worked case: 1,000 orders a month at AED 138 gives 280 COD orders and
-  about 39 refusals. Costs per the fixture file: AED 28 delivery each
-  way, AED 10 handling, AED 15 of wasted ad spend and AED 57.96 of lost
+  about 39 refusals. Costs per the fixture file: AED 28 carrier cost
+  each way (an example the client's own replaces), AED 10 handling, AED 15 of wasted ad spend and AED 57.96 of lost
   coffee. A refusal costs AED 138.96, so refusals cost about AED 5,450
   a month (39.2 refusals).
 - Levers, in order: confirm COD orders by WhatsApp before dispatch;

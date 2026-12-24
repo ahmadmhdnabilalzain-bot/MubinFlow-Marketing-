@@ -112,6 +112,9 @@ Section 7: Booking.
 - Visible at 360 by 640 CSS px: headline, support line, WhatsApp
   button, rating.
 
+- Depth: the client chooses live 3D, film or 3D made in advance for this
+  screen (5bb); it loads after the headline and buttons, over the still.
+
 ## Proof and trust
 | Item | Where | Source | Client approval |
 |------|-------|--------|-----------------|

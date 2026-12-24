@@ -3,7 +3,7 @@
 **Trigger**: a restaurant, cafe or cloud kitchen wants a menu page
 that shows its dishes as objects the visitor can turn, one by one, and
 the budget covers a model for each dish (or for the hero dishes).
-**Inputs**: the dish list with Arabic and English names, descriptions,
+**Inputs**: the dish list with names in the chosen languages, descriptions,
 prices in AED, allergen notes; photographs of each dish from several
 sides; the ordering route (WhatsApp, delivery app link, booking); the
 brand file; the languages.
@@ -39,7 +39,9 @@ as a starting point the concept's budget may change: 20,000 triangles,
 one packed texture set at 1024, named nodes
 (`plate`, `main`, `garnish`), baked occlusion, origin at the plate
 centre. A real dish is built from the client's photographs and recipe,
-never invented. Shiny sauces and steam are shader work, not geometry.
+never invented. Shine comes from the model's materials; steam is a generated
+plate, never
+drawn by code (5bc).
 Compress in the build and run the budget checker on every file.
 Decision rule for the route: photographs of a solid object, a scan; a
 loose or liquid dish, a Blender build with hand-painted textures; a
@@ -52,7 +54,7 @@ rush job, a high-quality still plus a short turntable video. [judgment]
 - Ring or rail: a ring for 3 to 8 dishes, a vertical rail for more.
   Scroll turns the ring; the active dish lifts and slows; the others
   stay readable as a smaller shape. In Arabic the next dish sits on the
-  start side (the left), so flip the ring's direction from `document.dir`.
+  end side (the left), so flip the ring's direction from `document.dir`.
 - Light: one warm key, a neutral environment, a contact shadow;
   `NeutralToneMapping` so saffron stays saffron. [judgment]
 - The reveal (a dissolve, a lid lift, ingredient layers peeling out) is
@@ -78,8 +80,8 @@ same order buttons. Test by opening the page with the canvas blocked.
 
 ## Quality gate (all must pass)
 
-- Dish list in HTML matches the client's list word for word, both
-  languages; allergen text unchanged.
+- Dish list in HTML matches the client's list word for word, in
+  each chosen language; allergen text unchanged.
 - First dish interactive within 3 seconds on a mid phone over fast 4G
   or better; the page without 3D is already readable and orderable.
 - Every model meets the scene's written budget (1.5 MB and 100,000
@@ -142,6 +144,7 @@ swipeable photo menu instead. Both versions order through WhatsApp."
 Fits: restaurants with 3 to 12 dishes whose shape sells them.
 Does not fit: a cafe whose drinks look alike (photographs and a short
 loop), a 60-item menu (a list with a viewer for the hero dishes), or a
-client with no budget for models (photo menu; say so). State why the 3D
+client with no budget for models (photo menu, with film or stills made in
+advance as the depth, 5bb). State why the 3D
 route beats the photo menu for this client, and why a turntable video
 does not.

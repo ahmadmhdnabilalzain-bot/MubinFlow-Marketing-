@@ -16,7 +16,9 @@ margin 58 per cent.
 - Product cost AED 57.96 (42 per cent)
 - Gross margin AED 80.04
 - Card fee 2.9 per cent plus AED 1: AED 5.00 [S1]
-- Delivery AED 12 and packaging AED 4
+- Delivery AED 12 and packaging AED 4. Delivery is the AED 28 carrier cost
+  less an AED 16 charge to the buyer; both are example figures that the
+  client's own replace
 - Refused COD cost: 28 per cent of orders are COD and 14 per cent of
   those are refused: 3.92 per cent of orders at AED 138.96 each (both
   shipping legs, handling, wasted ad spend and the lost coffee, derived

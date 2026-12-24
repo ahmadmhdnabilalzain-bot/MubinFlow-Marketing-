@@ -12,8 +12,9 @@ model.md.
 
 ### QG2 [core]
 Q: On which date does an invoice enter the cash model?
-Key: The expected pay date: due date plus the client's real lateness, not the
-date it was raised. File: library/g12/cash-model.md.
+Key: For our orders, the payment date, as work starts only once paid; for
+a client's own books, due date plus their customers' real lateness, not
+the date raised. File: library/g12/cash-model.md.
 
 ### QG3 [core]
 Q: Can pipeline go in the receipts line as cash?
@@ -36,7 +37,8 @@ library/g12/cash-model.md.
 Q: In what order are the actions on a forecast cash breach, and what is never
 delayed?
 Key: Pull receipts forward, delay discretionary spend, move a supplier date by
-agreement, draw credit, defer a hire last; never delay wages. File:
+agreement, draw credit; we hire no staff, so for a client's own books
+defer a hire last; never delay wages. File:
 library/g12/cash-model.md.
 
 ### QG7 [core]
@@ -94,25 +96,27 @@ credit?
 Key: We fund no media (the client pays the platform direct). As general
 practice, prepay in full: new or small clients and volatile budgets fit
 prepayment.
-Why not credit: one default can sink cash; credit with a limit is for proven
-payers. File: library/g12/banking-and-credit.md.
+Why not credit: one default can sink cash; we give none, every order is
+paid first. File: library/g12/banking-and-credit.md.
 
 ### QG16 [selection]
 Q: A client insists on paying a AED 60,000 invoice by card. What is done?
-Key: Add the fee to the price as a line or steer to bank transfer: transfer
-for large sums, card for small or foreign ones. Why not absorb it: fee leakage
-at agency margins. File: library/g12/banking-and-credit.md.
+Key: Nothing is added by hand: the client pays the shown price on the
+payment page. Card fee leakage matters at agency margins, so it is for the
+owner to weigh when setting the price. File: library/g12/banking-and-credit.md.
 
 ### QG17 [core]
 Q: What credit limit per client does the pack start with?
-Key: The lower of a fixed amount and 25 per cent of the agency's buffer. File:
-library/g12/banking-and-credit.md.
+Key: None for our clients: every order is paid in full before work. The
+pack's lower of a fixed amount and 25 per cent of the buffer is a figure for
+a client's own books. File: library/g12/banking-and-credit.md.
 
 ### QG18 [expert]
 Q: A platform extends a credit line to the agency for a client's media. Whose
 debt is it?
-Key: The agency's own liability even if the client pays late; treat it as
-debt, not float, and fix liability in the contract. File: library/g12/banking-
+Key: We take none: the client pays the platform directly. If one exists,
+it is the agency's own liability even if the client pays late: debt, not
+float, with liability fixed in the contract. File: library/g12/banking-
 and-credit.md.
 
 ### QG19 [core]
@@ -175,8 +179,9 @@ nature of the work and conflicts. File: library/g12/client-due-diligence.md.
 
 ### QG29 [expert]
 Q: A client asks for category exclusivity. How is it priced?
-Key: At the revenue of the clients it blocks, for a stated term and territory;
-free exclusivity caps growth for nothing. File: library/g12/client-due-
+Key: The agent sets no price: it gives the owner the revenue of the clients
+it blocks, the term and the territory; free exclusivity caps growth for
+nothing. File: library/g12/client-due-
 diligence.md.
 
 ### QG30 [selection]
