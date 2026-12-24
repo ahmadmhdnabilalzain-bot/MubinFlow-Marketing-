@@ -4,15 +4,17 @@ Verified: 2026-12-14
 
 ## Technique
 
-One fullscreen quad, one `ShaderMaterial`, no textures unless the
-effect needs a real image. Starter code for the first pattern is in
-`templates/cap-shaders-starter/`: copy it with `site_workspace` act
-`seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and native scroll, nothing else.
-Four patterns below: hero backdrop, hover reveal and transition, cursor
-fluid, glass over a real screen. Each has a phone tier and a poster for
-reduced motion. Finish every shader with the same two lines: film grain,
-then triangular dither (`src/glsl/finish.glsl`).
+A shader may light, bend or grade a real picture, film or model. It never
+draws the liquid, smoke, object or scene itself (5bc).
+
+One fullscreen quad, one `ShaderMaterial`, no textures unless the effect
+needs a real image. Starter code for the first pattern is in
+`templates/cap-shaders-starter/`: copy it with `site_workspace` act `seed`,
+then `install`, `build`, `preview`. It uses Vite, three r187 and native
+scroll, nothing else. Four patterns below: hero backdrop, hover reveal and
+transition, cursor fluid (a record only), glass over a real screen. Each has
+a phone tier and a poster for reduced motion. Finish every shader with the
+same two lines: film grain, then triangular dither (`src/glsl/finish.glsl`).
 
 ## Who uses it
 
@@ -90,6 +92,9 @@ every label. Distortion must stay under about 0.02 uv or the product
 screen stops being readable. Reveal contrast does the work, not warp.
 
 ## Cursor fluid
+
+Not offered: it draws the liquid itself (5bc). The notes below are the
+record of the lab.
 
 Stable fluids (Stam): curl, vorticity confinement, divergence,
 12 to 24 Jacobi pressure iterations, gradient subtract, semi-Lagrangian
@@ -190,8 +195,9 @@ only for captures.
 - A wrong script path in the page hid the canvas and the wait ran 6
   minutes. Wait for `__ready` with a short timeout while iterating.
 - Lines over 80 characters crept into long uniform lists; split them.
-- Check the page at eight widths with `site_check`; the canvas must
-  fill the viewport with no horizontal scroll at 375.
+- Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways) with `site_check`; the canvas must fill the
+  viewport with no horizontal scroll at 390.
 
 ## Honest side by side
 

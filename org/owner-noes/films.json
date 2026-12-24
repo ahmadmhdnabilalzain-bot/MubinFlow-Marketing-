@@ -33,12 +33,14 @@
    "instead": [
     "the right rate"
    ],
-   "gap": [
-    "the frame-rate unit is not merged: no maker or delivery check",
-    "refuses a wrong rate yet"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-frame-rate"
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "planted: animation at 24"
+   }
   },
   {
    "id": "5at",
@@ -104,6 +106,24 @@
    "attempt": {
     "file": "packages/media-gen/tests/film-sizes.test.ts",
     "test": "no 4wf: refuses a 4K still"
+   }
+  },
+  {
+   "id": "films-site-unapproved",
+   "no": "4xa",
+   "words": [
+    "no film paid for before its script is approved"
+   ],
+   "instead": [
+    "the script is shown and approved first"
+   ],
+   "block": {
+    "file": "tools/lib/website-motion-film.mjs",
+    "fn": "siteFilm"
+   },
+   "attempt": {
+    "file": "tools/website-motion-maker.test.mjs",
+    "test": "the film port asks the writer and uses the film road"
    }
   }
  ]

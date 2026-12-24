@@ -1,7 +1,7 @@
 // The real doors of the generated film (social-genfilm.mjs): Nano Banana
 // 3 for the speaker's picture, fal speech for the voice, Happy Wan for
 // the shots, ffmpeg for the join, video-tools for the animatic, the
-// last frame and the mouth and face measures, the dub route for `dub`.
+// last frame and the mouth and face measures.
 // Every paid call is metered by the usage gateway under the order's job
 // and names a plan call that carried the pool (the order's own writer
 // call, LEDGER 4tz). `via: 'loop'` runs each shot through the
@@ -61,6 +61,10 @@ const rateOf = (file) => {
     file], { encoding: 'utf8' }).stdout.trim().split('/').map(Number);
   return Math.round((num / den) * 1000) / 1000;
 };
+
+/** The last frame shown before `at` seconds, as a picture. */
+const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
+  '-i', file, '-frames:v', '1', out]);
 
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
  * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
@@ -183,13 +187,11 @@ export async function genFilmPorts(o) {
   };
   return {
     parts: partsPorts(o),
-    /** A dub's price by seconds, for the film's recorded estimate. */
-    budget: async () => ({
-      dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
     animatic: (shots, out) => vt.animatic(shots, out,
       { width: 540, height: 960 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
+    frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
     looksReal: looksRealDoor(filmJudges(o)),
@@ -300,53 +302,5 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
-    async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
-      const c = () => ctx();
-      // a film the re-timing model cannot take is refused before the dub
-      // is paid for, not after (media-gen relipFilmCheck)
-      const bad = m.relipFilmCheck(secs);
-      if (bad) throw new Error(bad.message);
-      let held;
-      const r = await loop('film', m.RELIP_PROMPT, async () => {
-        const dub = await metered('social-film-dub', () => m.dubAudio(c(),
-          { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
-        if (dub.ok === false) throw new Error(dub.message);
-        keptThenLetGo(o.jobsRoot && paidJobsDir(), dub);
-        // the dub is paid for: if the re-timing call fails, keep it and
-        // lay it under the shot (a free local join), said as such
-        try {
-          const op = planned(m.planRelip({ film, seconds: secs,
-            dub: dub.audio, check }));
-          const got = await send('social-film-relip', op);
-          return { content: Buffer.from(got.files[0]), files: [],
-            note: 'the dubbed shot', costUsd: (got.cost + dub.estimate)
-              / 1e6, bytes: Buffer.from(got.files[0]) };
-        } catch (e) {
-          held = String(e?.message ?? e);
-          const bytes = layDub(film, dub.audio, o.dir);
-          return { content: bytes, files: [], bytes,
-            note: 'the dubbed shot, mouth not re-timed',
-            costUsd: dub.estimate / 1e6 };
-        }
-      });
-      return held ? { ...r, retimed: false, reason: held } : r;
-    },
   };
-}
-
-/** The dub laid under the shot's picture by ffmpeg (free, local): the
- * picture is copied, the sound is the dub's. The mouth is NOT re-timed
- * by this. Returns the file's bytes. */
-export function layDub(film, dub, dir) {
-  const tmp = fs.mkdtempSync(path.join(dir ?? '.', 'lay-'));
-  try {
-    const a = path.join(tmp, 'film.mp4');
-    const b = path.join(tmp, 'dub.audio');
-    const out = path.join(tmp, 'out.mp4');
-    fs.writeFileSync(a, film);
-    fs.writeFileSync(b, dub);
-    ffmpeg(['-i', a, '-i', b, '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'copy', '-c:a', 'aac', '-shortest', out]);
-    return fs.readFileSync(out);
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

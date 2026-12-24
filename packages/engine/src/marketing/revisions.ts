@@ -1,7 +1,7 @@
 // Revisions (LEDGER 4qr, 5ba, 4ez). A social piece has one free round,
 // a website or a logo two, of either kind; more is not a round. A full
 // rework is one of them, once per piece, for at most a quarter of the
-// pieces (rounded down, at least one). More is a change order. A request
+// pieces (rounded down, at least one). More is a new order. A request
 // is sorted by rules first; a doubtful one goes back to the client with
 // the two choices, never guessed.
 

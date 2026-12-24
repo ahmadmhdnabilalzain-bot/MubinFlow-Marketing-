@@ -4,7 +4,6 @@
 // flow's own `step`. While judging (4oj) or the review step (4ua) is
 // held nothing is asked and nothing is signed: the step waits and says
 // why.
-import { seenFiles } from './motion-frames.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +15,8 @@ import { docsDir, readOrder } from './card-record.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
+import { isFilmName } from './motion-crops.mjs';
+import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
@@ -85,6 +86,11 @@ export function withApproval(order, step, at) {
     { ...trailOf(step, SIGNER, at, mark), via: 'review' }] };
 }
 
+/** How a film is read from its frames. */
+const MOVING = 'A film is given as its note and figures, second by second. '
+  + 'Refuse a thing it tells of that jumps, changes shape, appears or '
+  + 'vanishes, or moves in a way no real thing would.';
+
 const taskOf = (order, step, version) => [
   `Judge the ${step} files sent, made for this client's website, against`,
   'the signed concept below and the creative bar.',
@@ -95,6 +101,24 @@ const taskOf = (order, step, version) => [
   'Then your reasons; each change you ask for goes on its own line',
   `starting with "- ". Order: ${order.client}.`,
 ].join('\n');
+
+/** The made files as sent: [{ name, bytes }]. A film is never cut into
+ * frames (4ox): its note is written here if it has none, and the ask
+ * door shows the judge that note and the measured figures. */
+async function sentFiles(order, step, made, notesRoot, ctx) {
+  const describe = ctx.deps.describe ?? describeFilm;
+  const sent = [];
+  for (const f of made.files) {
+    const at = path.resolve(f);
+    if (isFilmName(at)) {
+      await describe(at, { root: notesRoot, usage: {
+        job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+        service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
+    }
+    sent.push({ name: path.basename(at), bytes: fs.readFileSync(at) });
+  }
+  return sent;
+}
 
 /** The review of this version: the one on file, else asked once. */
 export async function reviewOf(order, step, made, file, ctx) {
@@ -107,13 +131,16 @@ export async function reviewOf(order, step, made, file, ctx) {
   if (had.includes(`\nVersion: ${version}\n`)) {
     return { out, text: had, version };
   }
-  const files = seenFiles(made.files);
+  const notesRoot = docsDir(file);
+  const files = await sentFiles(order, step, made, notesRoot, ctx);
+  const moving = made.files.some(isFilmName) ? `\n\n${MOVING}` : '';
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
     system: systemText(SIGNER, []),
-    task: taskOf(order, step, version), files, step: 'review' }));
+    task: taskOf(order, step, version) + moving, files, notesRoot,
+    step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
   const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,

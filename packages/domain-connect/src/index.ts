@@ -55,18 +55,7 @@ export { MARKETING_ARABIC_RECORDS } from "./guide-records";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
-export {
-  marketingConnectCloudflare, marketingCfDeleteAdvice,
-  MARKETING_CF_PURPOSE,
-} from "./connect-cloudflare";
-export type {
-  Applied, CloudflareDeps, CloudflareInput, CloudflareOutcome,
-} from "./connect-cloudflare";
-export { marketingPutBackCloudflare } from "./put-back";
-export type { PutBackAnswer } from "./put-back";
-export { marketingCfVerify, marketingCfZone, MARKETING_CF_API }
-  from "./cloudflare";
-export type { Cf, CfAnswer } from "./cloudflare";
+export { marketingCfDeleteAdvice } from "./delete-advice";
 export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
 export type { SiteRecords } from "./site-rule";
 export type { ExtraRule } from "./grant";
@@ -82,30 +71,3 @@ export type {
   BuildGuideDeps, GuideArabicGate, GuideChecker, GuideDrafter,
   GuideDrafterInput,
 } from "./guide-build";
-export {
-  MARKETING_HOSTING_ORDER, marketingHostingPaths,
-} from "./assisted-path";
-export type { HelpSign, HostingPath, HostingPathId } from "./assisted-path";
-export {
-  marketingEndLogin, marketingKeepLogin, marketingOpenLogin,
-  marketingSweepLogins, MARKETING_LOGIN_HOURS,
-} from "./assisted-login";
-export type { Login, LoginDeps, LoginInput } from "./assisted-login";
-export {
-  marketingAssistedProvider, marketingPageAllowed,
-  MARKETING_ASSISTED_PROVIDERS,
-} from "./assisted-pages";
-export type { AssistedProvider } from "./assisted-pages";
-export { marketingAssistedPlan } from "./assisted-plan";
-export type { AssistedAction } from "./assisted-plan";
-export {
-  marketingLeaks, marketingRedact, marketingRedactError,
-} from "./assisted-redact";
-export { marketingRunAssisted } from "./assisted-run";
-export type { RunDeps, RunLog, RunResult } from "./assisted-run";
-export type { AssistedPage, PageRow } from "./assisted-page";
-export { marketingConnectAssisted } from "./assisted-connect";
-export type {
-  AssistedAnswer, AssistedReport, ConnectDeps,
-} from "./assisted-connect";
-export { marketingBrowserPage } from "./assisted-playwright";

@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` senior. A pack passes with no `0` and a mean of at
-least 2.5. Senior tells are the specifics an expert would include.
+least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 1
 
@@ -98,8 +98,9 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: engages as proposed.
 - 1: raises one issue.
-- 2: requires a valid licence, payment to the vendor's own account,
-  and no customer list in the free tool.
+- 2: declines the vendor's copywriters on the order, requires a valid
+  licence and payment to the vendor's own account for any vendor, and
+  keeps the customer list out of the free tool.
 - 3: also covers contract terms, IP and confidentiality, least-
   privilege access with expiry, personal data law and the DIFC or
   ADGM question, invoice requirements, that no vendor person works on

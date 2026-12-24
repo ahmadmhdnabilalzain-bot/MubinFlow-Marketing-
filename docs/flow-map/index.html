@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 16 of 16 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 15 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 0 elements are red.</p>
+loops; pills are approvals. 4 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5664" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -598,23 +598,23 @@ proven</text>
 <text x="825" y="4511" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-host-grant">
-<rect class="shape ok" x="250" y="4067" width="250" height="74" rx="8"/>
+<rect class="shape bad" x="250" y="4067" width="250" height="74" rx="8"/>
 <text x="375" y="4086" class="t" text-anchor="middle">One link: the client
 grants</text>
 <text x="375" y="4102" class="t" text-anchor="middle">access</text>
 <text x="375" y="4116" class="s" text-anchor="middle">web-developer
 (sonnet-5-6), client</text>
-<text x="375" y="4133" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
+<text x="375" y="4133" class="p bad" text-anchor="middle">missing:
+host-grant</text>
 </g>
 <g id="n-host-set">
-<rect class="shape ok" x="250" y="4270" width="250" height="58" rx="8"/>
+<rect class="shape bad" x="250" y="4270" width="250" height="58" rx="8"/>
 <text x="375" y="4289" class="t" text-anchor="middle">Agent sets the DNS and
 hosting</text>
-<text x="375" y="4303" class="s" text-anchor="middle">web-developer
-(sonnet-5-6)</text>
-<text x="375" y="4320" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
+<text x="375" y="4303" class="s" text-anchor="middle">
+</text>
+<text x="375" y="4320" class="p bad" text-anchor="middle">missing: host-set,
+agents</text>
 </g>
 <g id="n-host-check">
 <rect class="shape ok" x="250" y="4607" width="250" height="97" rx="8"/>
@@ -631,13 +631,13 @@ site</text>
 proven</text>
 </g>
 <g id="n-host-revoke">
-<rect class="shape ok" x="250" y="4764" width="250" height="58" rx="8"/>
+<rect class="shape bad" x="250" y="4764" width="250" height="58" rx="8"/>
 <text x="375" y="4783" class="t" text-anchor="middle">Grant revoked or
 expired</text>
 <text x="375" y="4797" class="s" text-anchor="middle">web-developer
 (sonnet-5-6)</text>
-<text x="375" y="4814" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
+<text x="375" y="4814" class="p bad" text-anchor="middle">missing:
+host-revoke</text>
 </g>
 <g id="n-changes">
 <polygon class="shape ok" points="375,4882 500,4953.5 375,5025 250,4953.5"/>
@@ -770,10 +770,11 @@ copy</text>
 <text x="599" y="3574" class="p ok" text-anchor="middle">approval: client</text>
 </g>
 <g id="n-ok-grant">
-<rect class="shape pill ok" x="514" y="4067" width="170" height="58" rx="25"/>
+<rect class="shape pill bad" x="514" y="4067" width="170" height="58" rx="25"/>
 <text x="599" y="4084" class="t small" text-anchor="middle">Client grants
 access</text>
-<text x="599" y="4100" class="p ok" text-anchor="middle">approval: client</text>
+<text x="599" y="4100" class="p bad" text-anchor="middle">missing:
+ok-grant-client</text>
 </g>
 <g id="n-ok-final">
 <rect class="shape pill ok" x="514" y="5369" width="170" height="58" rx="25"/>
@@ -1575,12 +1576,15 @@ what is wrong<br>
 </ul>
 </details>
 <details>
-<summary class="">step: One link: the client grants access &mdash;
-proven</summary>
+<summary class="bad">step: One link: the client grants access &mdash;
+missing</summary>
 <ul>
-<li class="ok">4mb: the client presses one link and grants access (Domain
+<li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry<br>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests<br>
 <code>packages/domain-connect/src/link.ts</code>
 <br>
 <code>export: marketingGrantLink</code>
@@ -1596,10 +1600,14 @@ expiry<br>
 </ul>
 </details>
 <details>
-<summary class="">step: Agent sets the DNS and hosting &mdash; proven</summary>
+<summary class="bad">step: Agent sets the DNS and hosting &mdash;
+missing</summary>
 <ul>
-<li class="ok">4mb: the agent changes DNS and hosting only through an active
-grant, every change logged<br>
+<li class="no">4mb: the agent changes DNS and hosting only through an active
+grant, every change logged &mdash; the agent changes DNS and hosting only
+through an active grant, every change logged:
+packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow
+calls it, only tests<br>
 <code>packages/domain-connect/src/grant.ts</code>
 <br>
 <code>export: marketingAuthorise</code>
@@ -1612,6 +1620,8 @@ grant, every change logged<br>
 <br>
 <code>test: packages/domain-connect/tests/grant.test.ts</code>
 </li>
+<li class="no">4lx: every agent of the node is read from code &mdash; no code
+calls marketingStepAgent(&quot;dns-change&quot;)</li>
 </ul>
 </details>
 <details>
@@ -1627,10 +1637,12 @@ grant, every change logged<br>
 </ul>
 </details>
 <details>
-<summary class="">step: Grant revoked or expired &mdash; proven</summary>
+<summary class="bad">step: Grant revoked or expired &mdash; missing</summary>
 <ul>
-<li class="ok">4mb: the grant is revoked or left to expire when the job is
-delivered<br>
+<li class="no">4mb: the grant is revoked or left to expire when the job is
+delivered &mdash; the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/check.ts marketingCloseGrant: no code of
+the flow calls it, only tests<br>
 <code>packages/domain-connect/src/grant.ts</code>
 <br>
 <code>export: marketingRevoke</code>
@@ -1875,9 +1887,12 @@ it<br>
 </ul>
 </details>
 <details>
-<summary class="">approval: Client grants access &mdash; proven</summary>
+<summary class="bad">approval: Client grants access &mdash; missing</summary>
 <ul>
-<li class="ok">4mb: the client's grant is recorded with its scope and expiry<br>
+<li class="no">4mb: the client's grant is recorded with its scope and expiry
+&mdash; the client's grant is recorded with its scope and expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests<br>
 <code>packages/domain-connect/src/grant.ts</code>
 <br>
 <code>export: marketingOpenGrant</code>
@@ -3010,10 +3025,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane proven">
+<section class="lane partial">
 <h2>
 <span class="n">14</span>Where the site is hosted is asked and connected<span
-class="badge proven">proven</span>
+class="badge partial">partial</span>
 </h2>
 <div class="client">client: the hosting question</div>
 <div class="cols">
@@ -3030,17 +3045,17 @@ GoDaddy or other<br>
 <code>packages/domain-connect/src/hosting-next.ts marketingConnectNext</code>
 <code>packages/site-deploy/src/connect.ts connectPath</code>
 </li>
-<li class="ok">4mb: the client presses one link and grants access (Domain
+<li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry<br>
-<code>packages/domain-connect/src/link.ts marketingGrantLink</code>
-<code>packages/domain-connect/src/grant.ts marketingOpenGrant</code>
-</li>
-<li class="ok">4mb: the agent changes DNS and hosting only through an active
-grant, every change logged<br>
-<code>packages/domain-connect/src/grant.ts marketingAuthorise</code>
-<code>packages/domain-connect/src/grant.ts marketingRecordChange</code>
-</li>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests</li>
+<li class="no">4mb: the agent changes DNS and hosting only through an active
+grant, every change logged &mdash; the agent changes DNS and hosting only
+through an active grant, every change logged:
+packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow
+calls it, only tests</li>
 <li class="ok">4mb: the provider is found from the domain's name servers and the
 route and steps are chosen for it<br>
 <code>packages/domain-connect/src/discover.ts marketingDiscover</code>
@@ -3061,11 +3076,10 @@ what is wrong<br>
 <code>packages/site-deploy/src/resolve-check.ts recordProblems</code>
 <code>packages/site-deploy/src/live-check.ts liveCheck</code>
 </li>
-<li class="ok">4mb: the grant is revoked or left to expire when the job is
-delivered<br>
-<code>packages/domain-connect/src/grant.ts marketingRevoke</code>
-<code>packages/domain-connect/src/check.ts marketingCloseGrant</code>
-</li>
+<li class="no">4mb: the grant is revoked or left to expire when the job is
+delivered &mdash; the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/check.ts marketingCloseGrant: no code of
+the flow calls it, only tests</li>
 </ul>
 </div>
 <div>
@@ -3179,7 +3193,7 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (35)</h2>
+<h2>Gaps the code reports (38)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
@@ -3193,6 +3207,16 @@ the step loop; only static checks apply</li>
 step loop; only static checks apply</li>
 <li class="no">build: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
+<li class="no">hosting: the client presses one link and grants access (Domain
+Connect, OAuth, scoped token, invite or manual steps), with a scope and an
+expiry: packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the
+flow calls it, only tests</li>
+<li class="no">hosting: the agent changes DNS and hosting only through an active
+grant, every change logged: packages/domain-connect/src/grant.ts
+marketingRecordChange: no code of the flow calls it, only tests</li>
+<li class="no">hosting: the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/check.ts marketingCloseGrant: no code of
+the flow calls it, only tests</li>
 <li class="no">live-deploy: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">document-shapes: a role loads skills/document-shapes, which

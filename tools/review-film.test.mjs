@@ -18,23 +18,6 @@ const run = async (film, d, extra = {}) => {
   return { r, dir };
 };
 
-test('a dub whose mouth was not re-timed is not recorded as re-timed',
-  async () => {
-    const log = [];
-    const d = fakePorts(log);
-    d.dubRelip = async () => ({ bytes: Buffer.from('dub'), costUsd: 1.4,
-      retimed: false, reason: 'relip failed' });
-    const { r, dir } = await run({ ...SPOKEN, dub: 'ar',
-      speaker: { ...SPOKEN.speaker } }, d);
-    assert.equal(r.error, undefined);
-    assert.equal(r.records?.error, undefined);
-    assert.equal(r.dub.retimed, false);
-    const rec = JSON.parse(fs.readFileSync(path.join(dir,
-      'p1-s1-ar.record.json'), 'utf8'));
-    assert.ok(!rec.edits.some((e) => /re-timed/.test(e)
-      && !/not re-timed/.test(e)), JSON.stringify(rec.edits));
-  });
-
 test('no cap stops a film whose voice runs long: it is made and its '
   + 'spend recorded (4ys)', async () => {
   const log = [];

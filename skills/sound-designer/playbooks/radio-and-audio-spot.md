@@ -17,7 +17,7 @@ voice, bed, mix, one master per destination, spec line, rights line.
    usual radio slots; a streaming slot is 30 s at most in the common
    case. [S17] Done when the length is written against the
    destination's own page, read today.
-2. Budget the words. English: plan at 2.5 words a second, never above 3
+2. Budget the words. English: plan at 2.5 words a second, never above it
    in one line. Arabic: plan at about 2 (110 to 130 a minute) and time
    the real take. A 30 s spot holds 55 to 65 English words or about 55
    to 60 Arabic ones; Spotify advises 65 words at most for 30 s. [S17][judgment]

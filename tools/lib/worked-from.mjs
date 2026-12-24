@@ -29,35 +29,42 @@ export function claimsOf(said) {
 
 // four words in a row, or a figure with its neighbour
 const shows = (rule, work) => rule.some((w, i) =>
-  (i + 4 <= rule.length && work.includes(rule.slice(i, i + 4).join(" ")))
+  (i + 4 <= rule.length
+    && work.includes(` ${rule.slice(i, i + 4).join(" ")} `))
   || (/\d/.test(w) && i + 1 < rule.length
-    && work.includes(`${w} ${rule[i + 1]}`)));
+    && work.includes(` ${w} ${rule[i + 1]} `)));
 
-function judge(claim, root, sent, work) {
+const holds = (text, rule) =>
+  ` ${wordsOf(text).join(" ")} `.includes(` ${rule.join(" ")} `);
+
+function judge(claim, root, sent, part, sentText) {
   if (!sent.has(claim.file)) return "not sent";
   const p = path.join(root, claim.file);
-  const text = fs.existsSync(p) ? wordsOf(fs.readFileSync(p, "utf8")) : [];
   const rule = wordsOf(claim.rule);
-  const found = rule.length >= 4
-    && ` ${text.join(" ")} `.includes(` ${rule.join(" ")} `);
-  return found ? "checked" : "rule not in the file";
+  if (rule.length < 4 || !fs.existsSync(p)
+    || !holds(fs.readFileSync(p, "utf8"), rule)) {
+    return "rule not in the file";
+  }
+  // a file sent only in part is claimed from what the call carried
+  return part.has(claim.file) && !holds(sentText ?? "", rule)
+    ? "rule not sent" : "checked";
 }
 
-export function checkClaims(claims, { root, carried, work }) {
-  const sent = new Set([...(carried?.whole ?? []),
-    ...Object.keys(carried?.part ?? {})]);
-  const written = wordsOf(work).join(" ");
+export function checkClaims(claims, { root, carried, work, sent: text }) {
+  const part = new Set(Object.keys(carried?.part ?? {}));
+  const sent = new Set([...(carried?.whole ?? []), ...part]);
+  const written = ` ${wordsOf(work).join(" ")} `;
   return claims.map((c) => {
-    const is = judge(c, root, sent, written);
+    const is = judge(c, root, sent, part, text);
     return { file: c.file, is,
       shown: is === "checked" && shows(wordsOf(c.rule), written) };
   });
 }
 
 /** Adds the checked claims to the call's record: names, no words. */
-export function noteWorked(door, said, work) {
+export function noteWorked(door, said, work, sent) {
   const claims = claimsOf(said);
   if (!claims.length || !door?.pool) return;
   door.pool = { ...door.pool, worked: checkClaims(claims,
-    { root: REPO, carried: door.pool.carried, work: work ?? "" }) };
+    { root: REPO, carried: door.pool.carried, work: work ?? "", sent }) };
 }

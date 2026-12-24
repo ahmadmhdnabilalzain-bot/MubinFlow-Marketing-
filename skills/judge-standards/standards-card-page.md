@@ -34,9 +34,9 @@ Floor guidelines, each met or not met:
   black ground, and the photographs or products carry the rest of the colour.
 - layout-first-screen: The first screen holds one picture or product, one
   short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
+- layout-container-width: Page content sits in a container of 1200 px at most
+  on desktop, with a side margin of 32 px or more and no text line running
+  edge to edge.
 - layout-one-idea-section: Each section makes one point with one heading, one
   picture and no more than two sentences, so the page reads as a clear
   sequence.
@@ -46,9 +46,9 @@ Floor guidelines, each met or not met:
   and shows a visible close mark.
 - nav-main-action-header: The main action (book, buy, enquire or search) stays
   in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
+- nav-short-menu: A header shows three or four links; a longer menu sits
+  behind a menu button, on desktop and on the phone, and the main action stays
+  visible.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own

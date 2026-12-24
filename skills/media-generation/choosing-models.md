@@ -4,7 +4,7 @@ Verified: 2026-12-23
 
 Pictures are Nano Banana 3, Flux 3.1 or Muse Image 2 through fal and
 film is Muse Video 2.0 or Happy Wan; no other generator is a route
-(LEDGER 4zm, 4pa). Their
+(LEDGER 4ud, 4pc, 4pa, 4zm). The list is `org/gen-models.json`. Their
 fields are in `generation-specialist`, `frameworks/model-facts.md`;
 take a field from there, never from memory. ElevenLabs models are in
 voice.md and sound-and-music.md.
@@ -28,10 +28,10 @@ Done when the sheet states route and reason in one line.
 ## Step 2: choose by shot type
 
 - A still of any kind (a product on a clean background or in a scene, a
-  portrait, a plate): Nano Banana 3, Flux 3.1 or Muse Image 2 through
-  fal by the kind of picture (LEDGER 4zm; Nano Banana 3 where layers
-  are lifted), made by the generation specialist.
-  The model per use is in `org/craft-handover.json` (`pictureModels`).
+  portrait, a plate): through fal, made by the generation specialist
+  (LEDGER 4pc, 4ud, 4sg). The picture model per use is in
+  `org/craft-handover.json` (`pictureModels`): people to Muse Image 2,
+  casting views and other work to Nano Banana 3.
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;
@@ -42,11 +42,9 @@ Done when the sheet states route and reason in one line.
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
-- Multi-shot sequence: both film models take several shots in one
-  take (Happy Wan up to 45 s, shot by shot with time ranges). Use one
-  take when one cast and world must hold through it; make separate
-  calls and cut them in the edit when a face or product must be exact
-  in each shot, or a fault would cost the whole take
+- Multi-shot sequence: each shot is its own call, cut in the edit. One
+  call holds several shots only when the shot list plans quick cuts of
+  about 1.5 seconds and a kept result shows the model keeps their order
   (video-from-image.md, sequences).
 - Clip that must follow reference images, video or audio: Muse Video
   2.0 (up to 20 pictures, 5 videos, 5 audio files) or Happy Wan (up to

@@ -88,6 +88,11 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
   `log-and-measure`. [estimate]
 
 ## 6a. Website, per site, full scope (LEDGER 4ho)
+
+We never put a client's site on a host and keep no access after delivery
+(4qt, 4rz): the host configuration, its check and the live smoke test below
+are the 4ho worst-case record and overstate the cost.
+
 Scope: 5 content pages plus terms and privacy pages, each written well in
 the client's languages (costed as English and Arabic); two client rounds
 (4qr, no third); configuration; security;
@@ -124,7 +129,8 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Protected logins, if any (counted, worst case)*: web dev. S,
   2 x 2.060 = 4.12
 - Logins check*: quality rev. S, 1 x 0.547 = 0.55
-- Phone testing, eight widths and devices*: quality rev. S, 2 x 1.093 = 2.19
+- Phone testing, every width of the list (320, 390, 768, 1024, 1440, 1920 px and
+  a phone held sideways) and devices*: quality rev. S, 2 x 1.093 = 2.19
 - Launch checks, pre-launch QA*: quality rev. S, 1 x 1.093 = 1.09
 - Live smoke test after release: quality rev. S, 1 x 0.547 = 0.55
 - Hand-over to the client: account mgr S, 1 x 0.424 = 0.42

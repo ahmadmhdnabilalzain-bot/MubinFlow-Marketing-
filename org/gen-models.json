@@ -187,6 +187,14 @@
  ],
  "exemptions": [
   {
+   "path": "org/ledger-supersedes.json",
+   "reason": "record of what an entry replaced; not a generation path"
+  },
+  {
+   "path": "org/pool-ingests.json",
+   "reason": "record of study file names and hashes; not a generation path"
+  },
+  {
    "path": "org/craft-handover.json",
    "reason": "names the maker pages that are kept unread, and why"
   },

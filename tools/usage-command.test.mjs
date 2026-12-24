@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // A paid call made by the Claude command line goes through the gateway
 // too (LEDGER 4mn): cap checked first, a line in usage.jsonl either way.
 import assert from "node:assert/strict";

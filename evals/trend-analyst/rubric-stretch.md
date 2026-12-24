@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best in the
 world. The pack passes when no challenge scores 0 and the mean is at
-least 2.5. Score from the answer and this page alone. A figure at level
+least 2.7. Score from the answer and this page alone. A figure at level
 3 must appear in the answer or be shown by its working.
 
 ## Scenario S1
@@ -68,7 +68,7 @@ Held to: the crisis and social-intelligence desks of the leading
   stored and the rival written as "an account in the field"; says the
   client is the subject, not a trend, and all four gates are red (tone,
   health claim not for you to judge, original sound not cleared, people);
-  the hold-and-phone order: alert at minute 0 headed HOLD to the Account
+  the hold order: alert at minute 0 headed HOLD to the Account
   Manager, the Social Media Manager and the client person who can stop a
   post, items by hour (10:00 creator post, 12:00 reel, 14:00 creator
   post, 17:00 story, the advert and auto-reply now, Fri 09:00 reel),

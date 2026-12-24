@@ -136,8 +136,9 @@ function ownerFaults(rec, root) {
 
 /** The whole guide reaches the writer and the judge of its model. */
 function reachFaults(rec, kind, root) {
-  const works = kind === 'film' ? ['film-write', 'film-judge']
-    : ['picture-write', 'picture-edit', 'picture-judge'];
+  const works = kind === 'picture'
+    ? ['picture-write', 'picture-edit', 'picture-judge']
+    : [`${kind}-write`, `${kind}-judge`];
   return works.flatMap((work) => {
     const { text } = craftFor({ work, model: rec.model, root });
     return rec.guide.filter((g) => !text.includes(
@@ -175,6 +176,13 @@ export function faults({ root = ROOT, today = new Date(), models,
     out.push(...wholeFaults(rec, endpoints),
       ...pageFaults(rec, today, root), ...markFaults(rec, root),
       ...ownerFaults(rec, root), ...reachFaults(rec, kind, root));
+  }
+  // A maker the model list does not name (speech and music) is held to
+  // the same: dated pages, placed advice, a guide that reaches its calls.
+  for (const rec of records) {
+    if (models.some((m) => m.id === rec.model)) continue;
+    out.push(...wholeFaults(rec, []), ...pageFaults(rec, today, root),
+      ...markFaults(rec, root), ...reachFaults(rec, 'sound', root));
   }
   return out;
 }

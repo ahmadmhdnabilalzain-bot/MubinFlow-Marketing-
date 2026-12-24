@@ -31,7 +31,8 @@ export type Limit = {
 };
 
 export const LIMITS: Record<Family, Limit> = {
-  "muse": { softWords: 300, hardChars: 4000, basis: "ours",
+  // fal's smallest endpoint cap (road page); 300 words is our advice
+  "muse": { softWords: 300, hardChars: 31_964, basis: "maker",
     seconds: { min: 4, max: 30 }, aspects: ["16:9", "9:16", "4:3", "3:4",
       "1:1", "21:9"],
     refs: { image: 20, video: 5, audio: 5, all: 30 } },
@@ -42,7 +43,18 @@ export const LIMITS: Record<Family, Limit> = {
     aspects: ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9", "adaptive"],
     refs: { image: 50, video: 10, audio: 10, all: 70 } },
   "nano-banana": { softWords: 200, hardChars: 4000, basis: "ours",
+    // fal's list; the maker's own API also takes custom ones such as 2:1
+    aspects: ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5",
+      "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
     refs: { image: 14, video: 0, audio: 0, all: 14 } },
+  // fal's two endpoint pages (2026-12-24); no prompt cap is stated
+  "flux": { softWords: 300, hardChars: 4000, basis: "ours",
+    aspects: ["auto", "21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4",
+      "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"],
+    refs: { image: 10, video: 0, audio: 0, all: 10 } },
+  // the maker's page and fal's (2026-12-24); no prompt cap is stated
+  "muse-image": { softWords: 300, hardChars: 4000, basis: "ours",
+    refs: { image: 10, video: 0, audio: 0, all: 10 } },
 };
 
 // Any letter outside the Latin script counts as "other language".

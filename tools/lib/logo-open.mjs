@@ -151,15 +151,21 @@ const alike = (a, b) => {
 
 /** The Arabic names: in the Arabic lockup the mark is to the right of
  * the name; the drawn name is the shaped name itself (a mirrored or cut
- * one does not overlay it) and it stays inside the artboard. */
-export async function arabicFaults(files, slug, arabicName) {
+ * one does not overlay it) and it stays inside the artboard. `drawn`:
+ * the name was drawn as lettering, so it is laid over the name shaped
+ * in the lettering's face, not the face a typed name is set in. */
+export async function arabicFaults(files, slug, arabicName,
+  { drawn = false } = {}) {
   const BKK = await import(new URL(
     '../../packages/brand-kit/src/index.ts', import.meta.url).href);
   const G = await import(new URL(
     '../../packages/brand-kit/src/geometry.ts', import.meta.url).href);
   const by = new Map(files.map((f) => [f.path, f.bytes]));
-  const shaped = await inked(G, [G.toD(BKK.shape('noto-sans-arabic-bold',
-    arabicName).cmds)]);
+  const written = drawn
+    ? (await import('./lettering-draw.mjs'))
+      .draw('arabic', arabicName, null).d
+    : G.toD(BKK.shape('ibm-plex-sans-arabic-bold', arabicName).cmds);
+  const shaped = await inked(G, [written]);
   const out = [], lockup = `logo/svg/${slug}-arabic-colour.svg`;
   for (const p of [lockup, 'logo/wordmark-ar.svg', 'logo/stacked-ar.svg']) {
     if (!by.has(p)) { out.push(`${p}: missing`); continue; }

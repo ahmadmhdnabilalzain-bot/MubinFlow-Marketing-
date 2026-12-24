@@ -38,10 +38,11 @@ const keyOf = (client: string, id: string) => `${client}/${id}`;
  * service); the same id is never started twice. */
 export async function startSearchOrder(records: ServiceRecords,
   client: string, id: string, site: string, monthly: boolean,
-  brief?: SearchBrief): Promise<SearchOrder> {
+  brief?: SearchBrief, languages?: SearchOrder["languages"]):
+Promise<SearchOrder> {
   const had = await records.get<SearchOrder>(COLLECTION, keyOf(client, id));
   if (had) return had;
-  const o = newOrder(id, client, site, monthly, brief);
+  const o = newOrder(id, client, site, monthly, brief, languages);
   await records.put(COLLECTION, keyOf(client, id), o);
   await openClientRecord(records, client);
   return o;

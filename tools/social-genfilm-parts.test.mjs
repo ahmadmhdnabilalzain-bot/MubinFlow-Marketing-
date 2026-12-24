@@ -91,7 +91,9 @@ test('a picture that fails three times holds, naming it', async () => {
 
 test('no picture asks for national dress or a flag', async () => {
   const { log } = await make();
-  for (const l of log.filter((x) => x.name === 'picture')) {
+  const pictures = log.filter((x) => x.name === 'picture');
+  assert.ok(pictures.length > 0, 'no picture was asked for');
+  for (const l of pictures) {
     assert.match(l.arg.prompt, /no national dress and no flag/);
   }
 });
@@ -155,7 +157,8 @@ test('what was made is not made again', async () => {
 
 test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
-  assert.deepEqual(c, { pictures: 20, usd: 4.12, worstUsd: 10.92 });
+  // the take's blocking clip is billed too; worst: two takes a framing
+  assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 25.32 });
 });
 
 test('film-prepare opens the film method', () => {

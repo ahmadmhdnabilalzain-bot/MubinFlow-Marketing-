@@ -6,7 +6,9 @@
 //   film       any other film (reel, ad, talking piece): 30 by default,
 //              inside Instagram's range
 // "New" frames are frames that really differ where something moves, so
-// a 24 clip padded to 30 by repeats fails; a still shot is no fault.
+// a 24 clip padded to 30 by repeats fails. A clip that never moves is
+// no fault; in one that moves, half a second without a new frame is a
+// freeze unless the shot list names a hold there.
 
 /** Instagram's limits, as Meta publishes them for the interface we
  * post through (page "IG User Media"). A delivery warns when the date
@@ -76,6 +78,8 @@ const GAP_S = 0.22;
 const SPAN_S = 0.4;   // a shorter span proves nothing
 const WINDOW_S = 1;
 const SLACK = 0.95;   // 29.97 and one dropped frame pass
+const FREEZE_S = 0.5;
+const HOLD_EDGE_S = 0.1; // a named hold may start or end this much off
 
 /** The spans where something clearly moves: [first, last] frame. */
 export function movingSpans(times, changed, gap = GAP_S) {
@@ -108,9 +112,46 @@ export function slowest(times, changed, [a, b]) {
   return worst;
 }
 
-const floorFor = (cls, declared) => (cls === 'animation'
-  ? CLASSES.animation.min
-  : Math.min(declared, CLASSES[cls].deliver)) * SLACK;
+// Every frame written must be new: a 30 take written at 60 repeats.
+const floorFor = (cls, declared) =>
+  Math.max(CLASSES[cls].min, declared) * SLACK;
+
+/** Stretches of FREEZE_S or more with no new frame and no named hold. */
+function freezes(times, changed, holds, fps) {
+  const end = times.at(-1) + 1 / fps;
+  const marks = times.filter((_, i) => i === 0 || changed[i] >= PIXELS.new);
+  marks.push(end);
+  return marks.slice(1).map((to, k) => [marks[k], to])
+    .filter(([a, b]) => b - a >= FREEZE_S - 1e-3)
+    .filter(([a, b]) => !holds.some((h) => h.from - HOLD_EDGE_S <= a
+      && h.to + HOLD_EDGE_S >= b))
+    .map(([a, b]) => `freeze from ${r2(a)} s to ${r2(b)} s: no new `
+      + `frame, and the shot list names no hold there`);
+}
+
+/** Changes too far apart to be judged (under 4.5 a second): three in a
+ * row, outside every judged span. Never a pass. */
+function unmeasured(times, changed, spans) {
+  const out = [];
+  let run = [];
+  const close = () => {
+    if (run.length >= 3) {
+      out.push(`not measured: movement from ${r2(run[0])} s to ${
+        r2(run.at(-1))} s is under 4.5 changes a second`);
+    }
+    run = [];
+  };
+  changed.forEach((n, i) => {
+    const t = times[i];
+    if (n < PIXELS.new || spans.some(([a, b]) => i >= a && i <= b)) return;
+    if (run.length && (t - run.at(-1) > 1 || t - run.at(-1) <= GAP_S)) {
+      close();
+    }
+    run.push(t);
+  });
+  close();
+  return out;
+}
 
 /** Frames written a second: the average, the most in any second. */
 export function written(times) {
@@ -151,7 +192,7 @@ function containerFaults(cls, w) {
 
 /** The measure's verdict. `times` are the frames' show times in
  * seconds, `changed[i]` the pixels of frame i that differ from i-1. */
-export function judge(cls, times, changed) {
+export function judge(cls, times, changed, holds = []) {
   classOf(cls);
   const w = written(times);
   const faults = containerFaults(cls, w);
@@ -165,6 +206,8 @@ export function judge(cls, times, changed) {
       + `second from ${r2(s.from)} s to ${r2(s.to)} s (${cls} needs `
       + `${r2(floor / SLACK)}; repeated or dropped frames)`);
   }
+  if (spans.length) faults.push(...freezes(times, changed, holds, w.fps));
+  faults.push(...unmeasured(times, changed, spans));
   return { ok: faults.length === 0, cls, faults, frames: times.length,
     writtenFps: r2(w.fps), peakFps: w.peak, constant: w.constant,
     movingSpans: spans.length, slowestNewFps: newFps === null ? null

@@ -45,11 +45,26 @@ const Proof = z.strictObject({
   arrives: IsoDate,
 });
 
+const SiteLanguage = z.enum(["English", "Modern Standard Arabic"]);
+
+/** The languages the client chose, one or both (LEDGER 5bf). */
 const Language = marketingSection({
-  languages: z.tuple([z.literal("English"),
-    z.literal("Modern Standard Arabic")]),
-  bothOn: marketingProse(400),
-  defaultLanguage: z.enum(["English", "Modern Standard Arabic"]),
+  languages: z.array(SiteLanguage).min(1),
+  /** Which pages carry each language; only where there are two. */
+  bothOn: marketingProse(400).optional(),
+  defaultLanguage: SiteLanguage,
+}).superRefine((l, ctx) => {
+  const no = (path: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [path], message });
+  if (new Set(l.languages).size !== l.languages.length) {
+    no("languages", "each language is named once");
+  }
+  if (!l.languages.includes(l.defaultLanguage)) {
+    no("defaultLanguage", "the default is one the client chose");
+  }
+  if (l.languages.length > 1 && !l.bothOn) {
+    no("bothOn", "say which pages carry each language");
+  }
 });
 
 const Limits = marketingSection({

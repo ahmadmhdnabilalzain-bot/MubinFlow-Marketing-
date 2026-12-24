@@ -47,8 +47,9 @@ own loop.
    720x450 (same 150 frames), `phone` 450x900 with 60 frames and a
    tighter, taller composition (product high, copy below).
 5. In the site: `site_workspace` seed the starter, write frames to
-   `public/seq/`, set `BEATS`, build, preview, then `site_check` at
-   eight widths and `site_look` at progress 0, 0.4 and 1.
+   `public/seq/`, set `BEATS`, build, preview, then `site_check` at every width
+   of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways)
+   and `site_look` at progress 0, 0.4 and 1.
 
 ## Runtime (code pattern)
 
@@ -133,7 +134,7 @@ frame with target each rAF (`exact` means within 1 frame).
 Reading: all-keyframe video is as smooth as frames at 1.9x the
 bytes of AVIF frames and 1.4x of WebP, with one request instead of
 150. A normal GOP is 10x lighter but stutters on any scrub, forward
-or back. AVIF saves 26 to 36 percent over WebP but costs decode time
+or back. AVIF saves 6 to 26 percent over WebP but costs decode time
 and loses frames in a fast flick at 1440 wide; below 800 px wide it
 kept up. H.264 clips were not run: Playwright's Chromium has no
 H.264. Ship an mp4 source for Safari; unless an iPhone is held, say it

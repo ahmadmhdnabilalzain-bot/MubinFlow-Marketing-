@@ -81,7 +81,7 @@ export function designSaid(q: { unit: string; task: string;
       return { layout: last, screen: null };
     });
   const said = q.unit === "system" ? { ground: "dark", accent: "#C9A227",
-    scene: "none", css: "" } : q.unit === "design-pass" ? { faults: [] }
+    scene: "shader-light", css: "" } : q.unit === "design-pass" ? { faults: [] }
     : { hero: "type", heroScreen: null, sections, css: "" };
   return { text: JSON.stringify(said), model: q.model, costUsd: 0 };
 }

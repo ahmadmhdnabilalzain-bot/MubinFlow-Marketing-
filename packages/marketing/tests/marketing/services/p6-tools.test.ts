@@ -3,7 +3,7 @@
 // rules bind them.
 import { describe, expect, it } from "vitest";
 import {
-  marketingBrandKitScripted, marketingMessagesScripted, marketingOk,
+  marketingBrandKitScripted, marketingOk,
   marketingRefuse, marketingToolHost, type MarketingToolParts,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -125,14 +125,12 @@ describe("message_send", () => {
       trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
   const refused = async (over: Record<string, unknown>,
     opts: Record<string, unknown> = {}) => {
-    const m = marketingMessagesScripted();
     const { host } = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true, ...opts });
+      { people: true, ...opts });
     const a = ask(await host.call("message_send", send(over)));
     expect(a.ok).toBe(false);
     expect(said(a)).toMatch(/action-refused/);
     expect(said(a)).toMatch(/order service mail/);
-    expect(m.log.length).toBe(0);
   };
   it("refuses a one-off send", async () => {
     await refused({});

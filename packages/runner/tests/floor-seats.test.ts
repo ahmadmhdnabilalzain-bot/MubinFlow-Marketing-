@@ -1,6 +1,7 @@
 // The checker is metered in the same job and counted against the same
 // cap as the writer (LEDGER 4mm, 4mq): held at its ceiling before the
 // call, a line with the reported cost after it.
+import { barLines } from "./with-order";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -30,9 +31,11 @@ const lines = (f: string) => readUsage(path.dirname(f)) as
   Record<string, unknown>[];
 
 const inner = (cost: number, vendor = "anthropic"):
-  MarketingCouncilMember & { n: number } => {
-  const m = { n: 0, id: "c", vendor, model: "claude-sonnet-5-5",
-    async ask() { m.n += 1; return { text: "ok", costUsd: cost }; } };
+  MarketingCouncilMember & { n: number; sent: string } => {
+  const m = { n: 0, id: "c", vendor, model: "claude-sonnet-5-5", sent: "",
+    async ask(a: { system: string }) {
+      m.n += 1; m.sent = a.system;
+      return { text: `ok${barLines(a.system)}`, costUsd: cost }; } };
   return m;
 };
 const ask = (usd?: number) => ({ phase: "review" as const, system: "s",
@@ -44,6 +47,13 @@ const seat = (m: MarketingCouncilMember) => marketingMeteredSeat(m, {
   estimateUsd: 0.5 });
 
 describe("the metered checker seat", () => {
+  it("sends the seat the sector bar, and takes its lines off", async () => {
+    job(5);
+    const m = inner(0.1);
+    const a = await seat(m).ask(ask());
+    expect(m.sent).toContain("## The sector bar of this order");
+    expect(a.text).toBe("ok");
+  });
   it("adds a line with the reported cost, under the job and role", async () => {
     const f = job(5);
     const m = inner(0.37);

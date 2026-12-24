@@ -105,7 +105,10 @@ export function rungArgs(input: string, r: Rung, fps: number,
   const f = packFps(fps), g = String(gopFrames(f));
   const level = levelName(levelFor(r.width, r.height, f,
     r.videoKbps * PEAK));
-  const vf = `scale=${r.width}:${r.height}:flags=lanczos,fps=${f},` +
+  // the source's own frames are kept (24 stays 24); only a source above
+  // the ceiling is thinned, which never repeats one
+  const thin = fps > MAX_FPS ? `fps=${f},` : "";
+  const vf = `scale=${r.width}:${r.height}:flags=lanczos,${thin}` +
     "format=yuv420p";
   const rate = `${r.videoKbps}k`;
   return ["-i", input, "-vf", chain(vf, END_709), "-c:v", "libx264",

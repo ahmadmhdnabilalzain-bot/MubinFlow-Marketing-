@@ -10,6 +10,10 @@ each turns a brief into checked job data, then runs one script in
 `packages/edit/engines/blender/tpl_*.py`. Product truth, claims and
 fonts go through [compliance](../compliance/SKILL.md).
 
+Fits: a client's model shown whole, turned, in macro or in a tower
+reveal. Does not fit: no model (ask for one or a scan), or a shot a
+photograph and compositing already give.
+
 Client pieces: the object comes from a generated, scanned or supplied
 model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
 here are for tests and camera plans only.
@@ -117,8 +121,8 @@ are not committed.
 
 Turntable of a model: 2 to 4 GPU minutes for 8 s at delivery size. A
 macro still at 128 samples took about 1 minute on 4 CPU cores. A tower
-reveal still took about 25 s at 24 samples (CPU). Quote from the proof
-run before promising a price.
+reveal still took about 25 s at 24 samples (CPU). Time the job from the
+proof run; the price is the catalogue's, never set here (4qq).
 
 ## Choosing
 

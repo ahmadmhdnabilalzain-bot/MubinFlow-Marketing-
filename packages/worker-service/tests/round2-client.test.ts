@@ -54,7 +54,7 @@ describe("rounds of changes on a logo", () => {
 
   it("are counted for each piece", () => {
     const ask = (p: string) => mayAsk(paid, at, "revision-taste",
-      undefined, p);
+      p);
     expect(ask("logo")).toMatchObject({ code: "no-more-rounds" });
     expect(ask("stamp")).toEqual({ ok: true });
   });

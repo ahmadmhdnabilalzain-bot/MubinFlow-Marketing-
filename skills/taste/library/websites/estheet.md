@@ -26,6 +26,9 @@
 - Finish: the frame is modelled in 3D with a worn gilt surface and catches
   light along its edge.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 The museum at night: nothing but the frame, the dark and you.

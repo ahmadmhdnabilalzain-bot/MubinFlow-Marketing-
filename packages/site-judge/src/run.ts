@@ -1,4 +1,5 @@
 import { mkdir } from "node:fs/promises";
+import { sideways } from "../../contract/src/site-overflow.mjs";
 import { join } from "node:path";
 import type { Browser, Page } from "playwright-core";
 import { open } from "./browser";
@@ -102,9 +103,9 @@ export async function runOne(b: Browser, base: string, v: Viewport,
   await page.goto(pageUrl(base, o.page, l, o));
   await settle(page);
   await page.evaluate(() => scrollTo(0, 0));
-  const meta = await page.evaluate(() => ({
-    rtl: getComputedStyle(document.documentElement).direction === "rtl",
-    over: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const rtl = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).direction === "rtl");
+  const { over } = await page.evaluate(sideways, v.width);
   const frames = await scrollThrough(page, dir, o.frames);
   await page.evaluate(() => scrollTo(0, 0));
   await page.evaluate(() => { (window as never as { __judge: Judge })
@@ -117,7 +118,7 @@ export async function runOne(b: Browser, base: string, v: Viewport,
   const video = o.video ? await page.video()?.path() ?? null : null;
   await op.ctx.close();
   return { id, viewport: v.name, locale: l, frames, video, numbers,
-    dirRtl: meta.rtl, overflowX: meta.over, page: o.page };
+    dirRtl: rtl, overflowX: over, page: o.page };
 }
 
 /** The phone profile: load, then drive input; LCP, CLS and INP. */
@@ -133,10 +134,10 @@ export async function runThrottled(b: Browser, base: string, l: Locale,
   await op.page.waitForTimeout(2500);
   const driven = await drive(op.page, true);
   const numbers = await read(op.page, op.bytes(), op.errors, driven);
-  const meta = await op.page.evaluate(() => ({
-    rtl: getComputedStyle(document.documentElement).direction === "rtl",
-    over: document.documentElement.scrollWidth > innerWidth + 1 }));
+  const rtl = await op.page.evaluate(() =>
+    getComputedStyle(document.documentElement).direction === "rtl");
+  const { over } = await op.page.evaluate(sideways, v.width);
   await op.ctx.close();
   return { id, viewport: "phone", locale: l, frames: [], video: null,
-    numbers, dirRtl: meta.rtl, overflowX: meta.over, page: o.page };
+    numbers, dirRtl: rtl, overflowX: over, page: o.page };
 }

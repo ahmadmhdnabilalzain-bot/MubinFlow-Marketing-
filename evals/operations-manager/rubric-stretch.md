@@ -3,7 +3,7 @@
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` the standard of a large international network agency's
 operations lead. A pack passes when no scenario scores 0 and the mean
-is at least 2.5. Level 3 lists what the best would deliver; a reader
+is at least 2.7. Level 3 lists what the best would deliver; a reader
 with only the answer and this page can score it. Where a figure is
 given, accept a figure within rounding; show-your-working counts.
 

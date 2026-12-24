@@ -207,13 +207,6 @@
  "packages/domain-connect/tests/arabic-gate.test.ts": [
   "every:a342dad86c"
  ],
- "packages/domain-connect/tests/assisted-run.test.ts": [
-  "every:f5f75715f5"
- ],
- "packages/domain-connect/tests/connect-cloudflare.test.ts": [
-  "every:b3dc0fd9a0",
-  "every:028554fbf7"
- ],
  "packages/domain-connect/tests/discover.test.ts": [
   "every:da72adf415"
  ],
@@ -1402,9 +1395,6 @@
  ],
  "tools/runtime-models.test.mjs": [
   "loop-only:7c658b6459"
- ],
- "tools/scope-rules.test.mjs": [
-  "source-search:ab9bf93643"
  ],
  "tools/seat-sees.test.mjs": [
   "every:dedfb93463"

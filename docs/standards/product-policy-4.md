@@ -2,76 +2,6 @@
 
 Part 4 of 9.
 
-#### `moderate-comment-in-listed-classes`
-Hide or delete a comment of a class the rules list
-Agent: community-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: reply-rules.
-Person: client.
-
-## Standing releases
-
-A standing release with no base document is created only by the named person's
-own grant, never by the plan screen.
-
-#### `released-content-calendar`
-Released content calendar.
-Agent: social-media-manager. In product: yes.
-Based on: content-calendar. From level 1.
-Must state: platforms, slots, limits, owner, end date.
-
-#### `approved-message-flow`
-Approved message flow.
-Agent: crm-email-specialist. In product: yes.
-Based on: lifecycle-map. From level 1.
-Must state: audience, trigger, hours, frequency cap, stop rules, owner, end
-date.
-
-#### `onboarding-message-flow`
-Onboarding message flow.
-Agent: client-onboarding. In product: no.
-Based on: onboarding-pack. From level 1.
-Must state: wording, send times, named recipients, owner, limits, end date.
-
-#### `reply-rules`
-Reply and moderation rules.
-Agent: community-manager. In product: yes.
-Based on: community-rules. From level 1.
-Must state: reply classes, moderation classes, platforms, limits, owner, end
-date.
-
-#### `budget-and-bid-limits`
-Budget and bid limits.
-Agent: ppc-specialist. In product: yes.
-Based on: budget-allocation. From level 1.
-Must state: budget limits, bid limits, test reserve, platforms, campaigns,
-owner, end date.
-
-#### `budget-move-limits`
-Budget move limits.
-Agent: performance-lead. In product: yes.
-Based on: budget-allocation. From level 1.
-Must state: channels, platforms, campaigns, step size, envelope, owner, end
-date.
-
-#### `released-paid-plan`
-Released paid plan.
-Agent: ppc-specialist. In product: yes.
-Based on: paid-media-plan. From level 2.
-Must state: platforms, campaigns, limits, owner, end date.
-
-#### `maintenance-mandate`
-Maintenance mandate for a site.
-Agent: web-developer. In product: yes.
-Based on: seo-change-set. From level 2.
-Must state: sites, listed fixes, limits, owner, end date.
-
-#### `routine-client-updates`
-Routine client updates.
-Agent: account-manager. In product: no.
-Based on: client-update. From level 2.
-Must state: documents, recipients, frequency, limits, owner, end date.
-
 #### `test-programme`
 Test programme.
 Agent: cro-specialist. In product: yes.
@@ -284,3 +214,74 @@ Person: client.
 Options: client, agents. Default: none chosen.
 Until chosen at set-up, no reply is sent.
 Creates reply-rules on the plan screen only when the setting is "agents".
+
+#### `arabicCheck`
+Options: on, off. Default: on.
+On: a piece with Arabic is shown to the client before it goes public, even at
+level 2. No human at the company reads it.
+
+## Screens
+
+#### `intake`
+Performed by: the client.
+Gesture: confirm.
+Confirm the brief the agents drafted.
+Documents: client-brief.
+
+#### `recommendation`
+Performed by: the client.
+Gesture: choose.
+Choose a package; it approves the plan behind it.
+Documents: agency-recommendation.
+
+#### `setup`
+Performed by: the client.
+Gesture: confirm.
+Link accounts and confirm access.
+Documents: access-checklist, onboarding-pack.
+
+#### `terms`
+Performed by: the client.
+Accept the terms of service.
+
+#### `strategy`
+Performed by: the client.
+Gesture: approve.
+Approve the strategy, first time or on a major change.
+Documents: marketing-strategy (new-or-major), brand-guidelines
+(first-or-changed), arabic-brand-sheet.
+
+#### `plan`
+Performed by: the client.
+Gesture: approve.
+Once a period. Approve and release each document; create each release.
+Documents: budget-allocation, creative-direction (new-campaign),
+content-calendar (in-scope), community-rules (in-scope), lifecycle-map
+(in-scope), paid-media-plan (in-scope).
+Standing releases: released-content-calendar, reply-rules,
+budget-and-bid-limits, budget-move-limits, released-paid-plan.
+Charges: content-creating-budget.
+Renews: A released, unchanged document continues; its release renews.
+A release is created only when its base document is on the screen for that
+client.
+
+#### `batch`
+Performed by: the client.
+Gesture: release.
+Release each post's copy, design and publish action.
+Documents: copy-deliverable, design-deliverable, video-deliverable.
+Actions: publish-post-made-after-calendar-release.
+Review: on.
+
+#### `campaign`
+Performed by: the client.
+Gesture: release.
+Release one campaign: build, launch, creative, boost.
+Documents: campaign-build (in-scope).
+Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
+Review: on.
+
+#### `queue`
+Performed by: the person the class names.
+Release or refuse prepared actions, one by one or all.
+People: client, operator.

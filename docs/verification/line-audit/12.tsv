@@ -1,5 +1,5 @@
 docs/standards/skill-matrix-ppc-specialist.md	424	c1b669037b1d	9d1c9cc8be01	2	Grades the paid-ads agent on seventeen skills and says what is unproven.
-docs/standards/skill-matrix-project-manager.md	272	0b01621098c0	-	4	Grades the project manager on plans, calendar, status, risk, chasing and gates.
+docs/standards/skill-matrix-project-manager.md	272	0b01621098c0	2d4d7c47a844	5	Grades the project manager on plans, calendar, status, risk, chasing and gates.
 docs/standards/skill-matrix-quality-reviewer.md	424	e38ce42756ba	e54c840e1567	1	Sets seeded-fault trials the reviewer must pass before counting as built.
 docs/standards/skill-matrix-seo-specialist.md	500	da205e3e2840	87909aeac4bf	5	Grades search skills from crawl to digital PR, with tools and gaps.
 docs/standards/skill-matrix-social-media-manager.md	401	65d2c1c19d0c	477ad7a7d8a1	7	Grades social strategy, calendar, publishing, reporting and boosting, with proof tasks.
@@ -13,7 +13,7 @@ docs/standards/ui-bans.md	105	60d15ba9b6d1	034976551e44	2	Fails screens using ca
 docs/standards/video-sheets.md	66	c033eb004dc7	-	1	Gives the owner brief and note sheets for motion and filmed video.
 org/cd-rubric.json	117	186d23890577	-	0	Scores finished pieces out of 100 and sets 90 to pass.
 org/copy-gate.json	38	aa7086ae23dd	-	0	Lists words that make headline and lead copy checkable per category.
-org/gen-models.json	274	50c8fba9fff4	-	0	Allows only five picture and video models on named fal endpoints.
+org/gen-models.json	282	2a2ef75afb33	-	0	name the only allowed picture and video models
 org/mistakes-of-agents.json	822	bfbbee8c8345	-	2	Ties each past agent mistake to its code fix and failing test.
 org/pre-make.json	98	fa43cdb78cba	-	0	Refuses banned making paths before any paid call is made.
 org/product-names.json	60	4e75cbea6bf6	-	0	Holds the exact product names, separator and Arabic forms to scan.

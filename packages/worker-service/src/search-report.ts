@@ -3,7 +3,8 @@
 // the client has connected it, and the result of the AI-answer check
 // (the agreed questions put to the model, and whether the client was
 // named). A figure that was not read is not shown: the lines say so
-// plainly, in both languages, from the client store (LEDGER 4me).
+// plainly, in the client's languages, from the client store (LEDGER 4me).
+import type { MarketingLang } from "@payroll/contract";
 import { named, type Words } from "./search-set";
 
 /** Questions the AI-answer check may put in one month, unless the
@@ -56,10 +57,17 @@ function answerLine(a: AnswerFacts): Words {
     : a.state === "failed" ? "report.ai.failed" : "report.ai.none", v);
 }
 
-/** The figures block of the report, in both languages: one line for
- * Search Console and one for the AI-answer check. */
+/** The figures block of the report: one line for Search Console and one
+ * for the AI-answer check, in each language. */
 export function figuresOf(f: ReportFacts): Words {
   const lines = [consoleLine(f.searchConsole), answerLine(f.answers)];
   return { en: lines.map((l) => l.en).join("\n"),
     ar: lines.map((l) => l.ar).join("\n") };
+}
+
+/** The figures block in the chosen languages only (5bf). */
+export function figuresText(f: ReportFacts,
+  langs: readonly MarketingLang[]): string {
+  const all = figuresOf(f);
+  return langs.map((l) => all[l]).join("\n\n");
 }

@@ -190,7 +190,7 @@ status. Sources: [prompt method 2](prompt-method-2.md), "What never to
 write" (read 2026-12-11), and [film lessons](prompt-method.md) section 3.
 
 **Rule words** (the pack says never write them). The film lint warns on
-each; it never refuses.
+each and never refuses; the social film's scene check does refuse them.
 
 | Word | Fault it brings | Code | Write instead |
 |---|---|---|---|

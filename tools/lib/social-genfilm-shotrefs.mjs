@@ -13,6 +13,9 @@ const rows = (x) => (Array.isArray(x) ? x : []);
 const same = (a, b) => String(a).trim().toLowerCase()
   === String(b).trim().toLowerCase();
 
+/** Words without their closing full stop: the sentence adds its own. */
+const bare = (t) => String(t ?? '').trim().replace(/[.;]+$/, '');
+
 /** The part a reference names: { kind, part } or undefined. */
 function partOf(list, name) {
   const cast = rows(list.cast);
@@ -49,8 +52,11 @@ function partsIn(list, entry, { spoken, with: held = [] }) {
   if (entry.person === true && !named.some((n) => n.kind === 'cast')) {
     throw new Error(`shot ${entry.shot} shows a person and names none`);
   }
-  const order = ['cast', 'place', 'prop'];
-  return named.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  // the speaker's face is image 1, then people, the room, the things
+  const lead = spoken && partOf(list, 'speaker')?.part;
+  const rank = (n) => (n.part === lead ? -1
+    : ['cast', 'place', 'prop'].indexOf(n.kind));
+  return named.sort((a, b) => rank(a) - rank(b));
 }
 
 /** The files of one part for this shot, each with its words. */
@@ -59,9 +65,9 @@ function filesOf({ kind, part, job }, entry, list) {
     const v = part.views ?? {};
     const said = `${entry.action} ${entry.camera}`;
     const wear = rows(list.clothes).filter((c) => c.who === part.role)
-      .map((c) => c.wear).join(', ');
-    const words = (view) => `is ${part.role}, ${view}: ${job}. Keep the face `
-      + `and build exactly.${wear ? ` Wears: ${wear}.` : ''}`;
+      .map((c) => bare(c.wear)).join(', ');
+    const words = (view) => `is ${part.role}, ${view}: ${bare(job)}. Keep the `
+      + `face and build exactly.${wear ? ` Wears: ${wear}.` : ''}`;
     return [[part.sheet, words('face')], [v.threeQuarter, words(
       'three quarters')], [v.full, words('full body')],
     ...(HANDS.test(said) ? [[v.hands, words('hands')]] : []),
@@ -74,12 +80,13 @@ function filesOf({ kind, part, job }, entry, list) {
       `shot ${entry.shot} looks at "${entry.side}" of ${part.name}, and no `
       + 'picture of that side was made');
     return [[side?.picture ?? part.picture, `is the place, ${part.name}: ${
-      job}. Ignore any people in it.`]];
+      bare(job)}. Ignore any people in it.`]];
   }
   if (part.room) return [];
   const all = rows(part.pictures);
-  return [all[0], ...(all.length > 2 ? [all[2]] : [])].map((f) => [f,
-    `is the ${part.name}: ${job}. Keep its shape.`]);
+  return [all[0], ...(all.length > 2 ? [all[2]] : [])].map((f, i) => [f,
+    `is the ${part.name}${i ? ', another angle' : ''}: ${bare(job)}. Keep `
+    + 'its shape.']);
 }
 
 function read(dir, file, shot, what) {
@@ -93,10 +100,10 @@ function read(dir, file, shot, what) {
 
 const said = (list, entry, opens) => {
   const k = list.look ?? {};
-  return [`Look: ${k.light}; ${k.colour}; ${k.lens}; ${k.texture}.`,
-    opens && `Opens: ${opens}.`, entry.end && `Ends: ${entry.end}.`,
-    entry.direction && `Screen direction: ${entry.direction}.`,
-    entry.eyeline && `Eyeline: ${entry.eyeline}.`].filter(Boolean).join(' ');
+  return [`Look: ${[k.light, k.colour, k.lens, k.texture].map(bare)
+    .join('; ')}.`, ...[['Opens', opens], ['Ends', entry.end],
+    ['Screen direction', entry.direction], ['Eyeline', entry.eyeline]]
+    .filter(([, v]) => v).map(([n, v]) => `${n}: ${bare(v)}.`)].join(' ');
 };
 
 /** What shot `entry` is sent with. `{ refs, names, video?, words, fn }`;

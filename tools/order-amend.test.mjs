@@ -33,7 +33,7 @@ function openOrder() {
   fs.mkdirSync(path.dirname(file));
   const brief = put(`brief${n}.md`, '# a written brief');
   const r = flow('init', file, '--job', 'agency-only', '--stand-in-brief',
-    brief, '--sector', 'consultancy');
+    brief, '--sector', 'consultancy', '--languages', 'en,ar');
   assert.equal(r.status, 0, r.stdout + r.stderr);
   return file;
 }

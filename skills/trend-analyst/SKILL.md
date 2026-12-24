@@ -184,7 +184,7 @@ Frameworks (domain knowledge):
 - [Luxury and hotel fit](frameworks/luxury-and-hospitality-fit.md):
   the code test for premium brands.
 - [Sensitivity screen](frameworks/sensitivity-screen.md): before a ride;
-  when news breaks; the hold-and-phone route.
+  when news breaks; the hold route.
 - [Rights](frameworks/rights-in-trends.md): sounds, memes, people.
 - [Speed and timing](frameworks/speed-and-timing.md): the "by" hour.
 - [Ramadan by days](frameworks/ramadan-time.md): D-numbers, moon

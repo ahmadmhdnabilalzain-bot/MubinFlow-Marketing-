@@ -222,6 +222,11 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/studio/src/titles/frames.ts",
+   "status": "not-claude",
+   "why": "draws one blank frame for a title; no model call"
+  },
+  {
    "path": "packages/video-tools/src/contact-sheet.ts",
    "status": "not-claude",
    "why": "contact sheet for people; no model call reads it"
@@ -440,6 +445,31 @@
    "path": "tools/visit-shots.mjs",
    "status": "not-claude",
    "why": "pictures of a website visit; no model call"
+  },
+  {
+   "path": "tools/lib/genfilm-standins.mjs",
+   "status": "not-claude",
+   "why": "a grey stand-in picture; no model judges it"
+  },
+  {
+   "path": "tools/lib/social-genfilm-block.mjs",
+   "status": "not-claude",
+   "why": "joins Blender renders with ffmpeg; no model call"
+  },
+  {
+   "path": "tools/lib/social-genfilm-draw.mjs",
+   "status": "not-claude",
+   "why": "fits a still cast or place photo; no film frame"
+  },
+  {
+   "path": "tools/lib/social-genfilm-ports.mjs",
+   "status": "not-claude",
+   "why": "last frame extends a shot on the video model, not Claude"
+  },
+  {
+   "path": "tools/lib/website-motion-maker.mjs",
+   "status": "not-claude",
+   "why": "the reduced-motion still for the site; no model is given it"
   }
  ]
 }

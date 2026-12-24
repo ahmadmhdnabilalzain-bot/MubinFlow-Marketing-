@@ -77,6 +77,8 @@ const textSchema = z.object({
   bevel: z.number().min(0).default(0),
   bevelSegments: z.number().int().min(1).max(8).default(3),
   direction: z.enum(["auto", "ltr", "rtl"]).default("auto"),
+  /** Letter spacing in thousandths of an em; Latin only. */
+  tracking: z.number().min(0).max(1000).optional(),
 }).strict().superRefine((m, ctx) => {
   const say = (message: string) => ctx.addIssue({ code: "custom", message });
   const { minDepth, maxDepth, maxBevel } = TYPE_RANGE;

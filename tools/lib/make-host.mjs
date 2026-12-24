@@ -6,9 +6,10 @@
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
+import { barless } from './sector-bar-door.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
-import { inScope } from './scope-languages.mjs';
+import { orderLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -173,15 +174,20 @@ function metered(inner, spec, deps, lc) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
+      // judged by the sector bar only: the door's own review rules and
+      // the judging hold are `stepKind`'s
+      barJudge: ['sign-off', 'review'].includes(spec.kind) },
     async (k) => {
-      const end = await guideless(inner).run({ ...r, model,
+      const said = [];
+      const end = await barless(guideless(inner), said).run({ ...r, model,
         system: withKnowledge(r.system, k),
         first: withPassages(r.first, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
-        requestId: randomUUID(), answer: end };
+        requestId: randomUUID(), answer: end,
+        barSaid: said.join('\n') };
     });
     return got.answer;
   }) };
@@ -295,7 +301,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: inScope(order.languages), links: [] });
+    languages: orderLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

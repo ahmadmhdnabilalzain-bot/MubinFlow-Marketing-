@@ -8,7 +8,7 @@ import {
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import type { PostPayload } from "@payroll/marketing-queue";
 import {
-  COLL, gateCtx, gateOf, gulf, MAX_TRIES, POSTS, postKey, tell,
+  COLL, gateCtx, gateOf, POSTS, postKey, spent, tell,
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
@@ -20,6 +20,7 @@ import { heldWhy } from "./schedule-post-holds";
 import {
   alreadySent, externalIdOf, sendOnce, type Went,
 } from "./schedule-post-once";
+import { handOver } from "./schedule-post-handover";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -43,14 +44,17 @@ async function notSent(r: Run, id: string, got: PostResult) {
   r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
   const why = got.reasons ?? ["refused"];
   r.s.held[id] = why;
+  // a hold is not a try, nor is a time that no longer fits
   const held = got.state === "held";
-  if (held) (r.s.freed ??= {})[id] = (r.s.freed[id] ?? 0) + 1;
-  // no try is left: the client is sent to the files and the caption
-  const spent = r.s.attempts[id]! - (r.s.freed?.[id] ?? 0) >= MAX_TRIES;
-  const page = spent ? (await r.p.content(r.client, r.order))
-    .find((c) => c.id === id)?.page : undefined;
+  if (held || why.every((w) => w.startsWith("scheduledFor "))) {
+    (r.s.freed ??= {})[id] = (r.s.freed[id] ?? 0) + 1;
+  }
+  // only a send that failed is the client's to post; a piece our own
+  // checks stopped is not
+  if (spent(r.s, id) && why.some((w) => w === "send-failed"
+    || w.startsWith("zernio-"))) return handOver(r, id);
   await tell(r, `held/${id}/${held ? why.join("-") : r.s.attempts[id]}`,
-    say.held(id, heldWhy(why)), page);
+    say.held(id, heldWhy(why)));
 }
 
 /** A post that went out, whole or in part: its record, the store's, and
@@ -71,11 +75,8 @@ export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
     publishAt: when, caption: x?.caption ?? body.caption,
     files: (x?.media ?? []).map((f) => f.name), at });
   const r = { e, p, client, order, at, s } as unknown as Run;
-  if (!parts) {
-    await tell(r, `posted/${body.piece}`,
-      say.posted(body.piece, gulf(when)));
-    return "posted";
-  }
+  // accepted is not published: "posted" is said once it is read back
+  if (!parts) return "posted";
   const named = (ok: boolean) => parts.filter((y) => y.went === ok)
     .map((y) => y.name).join(", ") || "-";
   await fileMatter(e, client, order, body.piece,
@@ -124,8 +125,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     how: s.approvals[body.piece]!.how, at });
   if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
-  // the key names the order too: two orders may number a piece alike
-  const base = { content: x.caption, idempotencyKey: externalId,
+  // the key names the order too: two orders may number a piece alike.
+  // A later try has its own, or the failed post would be replayed
+  const base = { content: x.caption, idempotencyKey: body.attempt
+    ? `${externalId}:${body.attempt}` : externalId,
     platforms: [{ platform: zernioPlatform(body.platform),
       accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,

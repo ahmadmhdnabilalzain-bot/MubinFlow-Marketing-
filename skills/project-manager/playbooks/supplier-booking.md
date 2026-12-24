@@ -3,16 +3,18 @@
 We book no shoots, UGC or influencers until talent signs up; the parts of
 this file about them are advice only.
 
-**Trigger:** a plan task needs a person or firm outside the agency:
+**Trigger:** a plan task needs a supplier outside the agency:
 photographer, videographer, production house, printer,
-fabricator, freelancer, creator, translator. **Output:** a booking
+fabricator, creator, translator. We hire nobody for order work: a
+freelancer is not an option. **Output:** a booking
 sheet (brief, quotes, decision, order, delivery date, invoice match) and
 a request to the Operations Manager, who owns the vendor list, approval
 and payment.
 
 You cannot book, sign, pay or contract: no tool exists for it. The
 Operations Manager approves a booking inside the agreed limit; above
-it, the managing director settles the spend (4gi); a choice for the
+it, the managing director settles spend inside the order's budget
+(4gi), and a new paid supplier or service needs the owner; a choice for the
 client goes through the Account Manager to the client's authorised
 user. The contract
 is signed by its signatory, never by an agent. The Account Manager
@@ -30,7 +32,7 @@ provider [S24].
 
 1. **Need and date.** From the plan: task, deliverable, latest start,
    the fixed date it feeds. Done when the need names the date it cannot
-   miss. Lead times [judgment]: freelancer 3 to 5 working days; studio or
+   miss. Lead times [judgment]: studio or
    shoot 10 to 15; print 5 to 10; fabrication 15 to 25; exhibition
    build 30 or more. Replace with the supplier's quote.
 2. **Approved list first.** Ask the Operations Manager for the approved
@@ -48,8 +50,7 @@ provider [S24].
    cent above the rates card needs a reason; a quote far below is a
    scope question, not a saving.
 5. **Check before recommending.** Trade licence valid and covering the
-   activity; for a freelancer, the right permit to work in the UAE;
-   for creators, the advertiser permit and licence checks in the
+   activity; for creators, the advertiser permit and licence checks in the
    [UAE](../uae.md) and compliance pack file `advertiser-and-creator-permits`.
    Ask the creator for the permit number and the account that will
    publish before any paid post; write both on the booking sheet. No

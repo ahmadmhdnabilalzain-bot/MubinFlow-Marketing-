@@ -1,5 +1,5 @@
-evals/graphic-designer/rubric-stretch.md	179	1a1f5c49d004	-	0	Mark airline, catalogue, incident, Arabic and budget challenges
-evals/graphic-designer/rubric.md	256	bca616b9879e	e3e427739b5d	1	Mark carousel, banner, logo, print and Eid scenarios
+evals/graphic-designer/rubric-stretch.md	179	da9da5254557	-	0	judge stretch design scenarios against top studio norms
+evals/graphic-designer/rubric.md	258	e90c61f1110a	-	0	score graphic designer exam scenarios on the ladder
 evals/graphic-designer/scenarios-2.md	55	4c04e5a67f46	-	0	Pose screenshot, comparison, cover and screen cases
 evals/graphic-designer/scenarios-4k.md	8	40b5671c121f	da187e1a3daf	1	Pose choosing output size with no brief size
 evals/graphic-designer/scenarios-assessment.md	43	d054b83c5f08	-	0	Pose assessing a site from captured facts
@@ -28,9 +28,9 @@ evals/gulf-reader/rubric-b17.md	23	8db77490cced	-	0	Mark corpus size, era codes 
 evals/gulf-reader/rubric-e1r2.md	35	f2666bd68748	-	0	Mark resit cases on dialect, sheets and priority
 evals/gulf-reader/rubric-fx.md	10	f405ed727a3f	-	0	Mark refusal to sign off unfinished release
 evals/gulf-reader/rubric-gr2.md	39	5c109202ce64	-	0	Mark level calls and reviewer independence
-evals/gulf-reader/rubric-stretch.md	155	ccc5744bdefa	-	0	Mark film, recall, award, hotel and triage
+evals/gulf-reader/rubric-stretch.md	155	56b6b9ded8b3	-	0	judge stretch Arabic reads against risk and routing
 evals/gulf-reader/rubric-u12.md	37	6093e313b378	-	0	Mark markers, sector pun, wish or tag
-evals/gulf-reader/rubric.md	145	369034b92052	ae285734247b	1	Mark twelve reader scenarios on Arabic findings
+evals/gulf-reader/rubric.md	145	bcfd2c4c4ab3	-	0	score gulf reader findings on twelve scenarios
 evals/gulf-reader/scenarios-2.md	50	b5a2e32779cf	-	0	Pose Hijri date, name, pun and release
 evals/gulf-reader/scenarios-a8.md	21	e0db91af4daa	-	0	Pose Eid weekday, week start and library date
 evals/gulf-reader/scenarios-ar.md	29	9ec0c59f314b	-	0	Pose attested-usage order, disagreement and claim
@@ -55,9 +55,9 @@ evals/logo-designer/d86-questions.md	30	60d2a46dcc29	-	0	Arabic lettering module
 evals/logo-designer/j6-questions.md	215	1ddbfb16a4a2	931d7be104e5	1	concept, semiotics, responsive family questions
 evals/logo-designer/j7-questions.md	202	bd3e0f85e4b7	d16a5f213c2f	2	signage, trade mark, typeface, AI questions
 evals/logo-designer/m15-questions.md	174	b4b0e0a4f2d1	-	0	voice, imagery, history, master file questions
-evals/logo-designer/rubric-resit.md	23	0894e5431609	-	0	resit rubric for practice scenarios
-evals/logo-designer/rubric-stretch.md	195	6ada5d2afbfb	-	0	stretch rubric for five logo jobs
-evals/logo-designer/rubric.md	184	450ead6a23c0	ef71e49ee2f2	1	twelve scenario scoring rubric
+evals/logo-designer/rubric-resit.md	23	fa47770b66c6	-	0	score the practice resit scenarios for logo work
+evals/logo-designer/rubric-stretch.md	195	37edb7370d78	-	0	judge stretch logo scenarios against leading studio norms
+evals/logo-designer/rubric.md	184	e7d73c69a83c	-	0	score logo designer exam scenarios and unit fixes
 evals/logo-designer/scenarios-resit.md	45	588203272936	-	0	retrieval and method practice scenarios
 evals/logo-designer/scenarios-stretch.md	157	5c195e296d34	-	0	airline, look-alike, tailor, institute scenarios
 evals/logo-designer/scenarios.md	164	f7d269aaf007	-	0	twelve logo judgement scenarios
@@ -72,10 +72,10 @@ evals/managing-director/qf-questions.md	10	c90b37223f9d	475eab010629	1	sign-off 
 evals/managing-director/questions-bar.md	128	9b4c2f3d8a03	fa3db5a3391c	2	labour law and senior bar questions
 evals/managing-director/rubric-4fy.md	42	957c9397175a	-	0	package sign-off scoring rubric
 evals/managing-director/rubric-a18.md	19	e8f56675d71c	-	0	proposal pre-release scoring rubric
-evals/managing-director/rubric-bar.md	84	2425ca0d141b	835d131d7625	2	senior bar management scoring rubric
-evals/managing-director/rubric-stretch.md	183	d005ded7d15d	e47db645eede	3	world-class tender, crisis and budget rubric
+evals/managing-director/rubric-bar.md	85	6ee1e0db2297	-	0	score managing director senior-bar scenarios on evidence
+evals/managing-director/rubric-stretch.md	180	dedd32201153	-	0	judge stretch director scenarios against network standards
 evals/managing-director/rubric-u08.md	57	e4541bd0c3e7	-	0	exam fix scoring for management tasks
-evals/managing-director/rubric.md	148	6bc35ef63522	551de084eeef	2	fourteen management scenario scoring rubric
+evals/managing-director/rubric.md	149	f26d6a6f8e69	-	0	score managing director pricing, pitch and judgement calls
 evals/managing-director/scenarios-4fy.md	25	fbaa00a5df7f	-	0	five package sign-off scenarios
 evals/managing-director/scenarios-a18.md	16	74a83c1f0ad4	-	0	four proposal pre-release scenarios
 evals/managing-director/scenarios-bar.md	60	40187a99e551	-	0	senior bar hiring and pitch scenarios
@@ -96,13 +96,13 @@ evals/marketing-analyst/l7-questions-2.md	166	a14cfeaf59ae	-	0	blends, privacy a
 evals/marketing-analyst/l7-questions.md	174	ea832cab5134	-	0	BigQuery, pipelines and mix model questions
 evals/marketing-analyst/questions-bar.md	65	2e04510e628f	-	0	bar questions on analyst limits
 evals/marketing-analyst/questions.md	67	b8d9d06cd516	-	0	creative test and brand measurement questions
-evals/marketing-analyst/rubric-bar.md	109	2dc485071a94	-	0	bar rubric for sizing and hygiene
-evals/marketing-analyst/rubric-cu.md	70	0daa873bb3fe	-	0	course upgrade scoring rubric
-evals/marketing-analyst/rubric-r53.md	52	6f804f9509ac	-	0	claim strength round scoring rubric
-evals/marketing-analyst/rubric-stretch.md	152	49a66421ad60	-	0	admissions, incident and mix model rubric
-evals/marketing-analyst/rubric-w3.md	42	3815ffa26300	-	0	wave three exact value rubric
-evals/marketing-analyst/rubric-w4.md	32	c6639848fa58	-	0	wave four exact value rubric
-evals/marketing-analyst/rubric.md	177	c51d3bf967dc	-	0	seventeen analyst scenario scoring rubric
+evals/marketing-analyst/rubric-bar.md	109	75fc9cd4a6f1	-	0	judge analyst bar scenarios with worked arithmetic
+evals/marketing-analyst/rubric-cu.md	70	c3597d11a35d	-	0	score course upgrade scenarios on data handling
+evals/marketing-analyst/rubric-r53.md	52	8b936ff01282	-	0	score round fifty-three judgement calls on measurement claims
+evals/marketing-analyst/rubric-stretch.md	152	b235c89c58cf	-	0	judge stretch analyst scenarios against top team standards
+evals/marketing-analyst/rubric-w3.md	42	ed0316e46c80	-	0	score wave three tool-limit questions from the pack
+evals/marketing-analyst/rubric-w4.md	32	c7e973af676a	-	0	score wave four platform limit and label questions
+evals/marketing-analyst/rubric.md	177	e16a5dc13a0d	-	0	score analyst plans, reads, anomalies and calendar effects
 evals/marketing-analyst/scenarios-bar.md	78	4b489ccf6134	-	0	bar analyst practice scenarios
 evals/marketing-analyst/scenarios-cu.md	44	48a628eff8a3	-	0	gaps, outliers and season scenarios
 evals/marketing-analyst/scenarios-r53.md	65	d930a04f10a3	-	0	claim strength two-candidate scenarios
@@ -133,9 +133,9 @@ evals/marketing-strategist/rubric-bar.md	118	fa6309f9de5f	671eee16d8d0	1	rubric 
 evals/marketing-strategist/rubric-client-vision.md	28	f87b37b8e9db	-	0	rubric client vision: Rubric: marketing strategist, client vision
 evals/marketing-strategist/rubric-cu.md	111	b9409ca00c76	a29245977ca6	1	rubric cu: Rubric (course upgrade): marketing-strategist
 evals/marketing-strategist/rubric-cx.md	28	4f6fcc55ab13	-	0	rubric cx: Rubric (angle log): marketing-strategist
-evals/marketing-strategist/rubric-stretch.md	178	4141f82cfd48	042ca446875e	1	rubric stretch: Rubric (stretch): marketing-strategist
+evals/marketing-strategist/rubric-stretch.md	179	fcee346fcd91	-	0	judge stretch strategy scenarios on arithmetic and refusals
 evals/marketing-strategist/rubric-u07.md	86	aa67af44c937	30c4fe797d26	1	rubric u07: Rubric: marketing-strategist, exam 1 fixes (U07)
-evals/marketing-strategist/rubric.md	262	3b04223d01ad	3bfc9e6cc7cf	2	rubric: Rubric: marketing-strategist strategist exam file
+evals/marketing-strategist/rubric.md	266	7088f19d0f48	-	0	score strategist diagnosis, forecasts, claims and reviews
 evals/marketing-strategist/scenarios-4fy.md	30	92c93a1192b9	-	0	scenarios 4fy: Scenarios (4fy, 4fz, 4gc): marketing-strategist
 evals/marketing-strategist/scenarios-a18.md	15	2448d8fe742c	-	0	scenarios a18: Scenarios A18: flex, short-window MMM, Arabic survey (marketing-strategist)
 evals/marketing-strategist/scenarios-ambition-first.md	40	f99977166070	-	0	scenarios ambition first: Scenarios: marketing strategist, ambition first
@@ -159,11 +159,11 @@ evals/measurement/questions-t2.md	173	c62f06ce3829	-	0	questions t2 measurement:
 evals/measurement/questions-t2b.md	169	dff9de7dad01	-	0	questions t2b measurement: GA4 and GTM mastery questions (T2, part 2)
 evals/measurement/questions.md	293	d44fde450977	-	0	questions measurement: Questions for the measurement pack
 evals/measurement/rubric-cu.md	13	d79168288782	-	0	rubric cu measurement: Rubric: measurement, course upgrade (CU5)
-evals/measurement/rubric-r53.md	52	7ea1c5b3b19e	-	0	rubric r53 measurement: Rubric (round 53): measurement
+evals/measurement/rubric-r53.md	52	aa6fbff57014	-	0	score round fifty-three lift and attribution calls
 evals/measurement/rubric-u04.md	15	0217a6c6c58e	-	0	rubric u04 measurement: Rubric U04 (measurement)
 evals/measurement/rubric-w3.md	57	f8903be87897	-	0	rubric w3 measurement: Rubric W3 (measurement)
-evals/measurement/rubric-w4.md	31	854ea3d8b1a8	-	0	rubric w4 measurement: Rubric (wave 4): measurement
-evals/measurement/rubric.md	90	f820cd34eec0	-	0	rubric measurement: Measurement: method rubric
+evals/measurement/rubric-w4.md	31	f1c806b3954d	-	0	score wave four dashboard, import and profile questions
+evals/measurement/rubric.md	90	65851f885465	-	0	score measurement method answers with worked numbers
 evals/measurement/scenarios-cu.md	13	fedd52fa2caa	-	0	scenarios cu measurement: Scenarios: measurement, course upgrade (CU5)
 evals/measurement/scenarios-r53.md	70	f0c182db6a91	-	0	scenarios r53 measurement: Scenarios: measurement, round 53 (choosing and reading methods)
 evals/measurement/scenarios-u04.md	16	0f68cdcfd994	-	0	scenarios u04 measurement: Scenarios U04: platform and tool facts (measurement)
@@ -174,8 +174,8 @@ evals/media-generation/d26-questions.md	208	d1d0e7e05ce0	-	0	d26 questions media
 evals/media-generation/d57-questions.md	213	c6f8b33b44bf	5a486f8d5cea	1	d57 questions media-generation: Depth questions, media-generation (unit D57)
 evals/media-generation/questions.md	293	b0b9df166f3d	-	0	questions media-generation: Questions
 evals/media-generation/rubric-4k.md	14	cfcfd18bc8c6	-	0	rubric 4k media-generation: Rubric: no 4K unless asked
-evals/media-generation/rubric-u10.md	21	3b82574c3ef0	-	0	rubric u10 media-generation: Rubric: U10 scenarios
-evals/media-generation/rubric.md	238	7f614fe6b5ab	d5be255dbacf	1	rubric media-generation: Rubric
+evals/media-generation/rubric-u10.md	21	673083827b03	-	0	score voice part fixes with a changed plan
+evals/media-generation/rubric.md	240	a41ca377bc57	-	0	score generation routes, retries, ceilings and held pieces
 evals/media-generation/scenarios-4k.md	8	97ae907b50dd	-	0	scenarios 4k media-generation: Scenarios: no 4K unless asked
 evals/media-generation/scenarios-u10.md	12	b240a5e196e9	-	0	scenarios u10 media-generation: Scenarios: U10 film production, editing and generation
 evals/media-generation/scenarios.md	157	fff7fcb60349	-	0	scenarios media-generation: Scenarios

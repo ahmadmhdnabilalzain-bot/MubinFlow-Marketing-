@@ -30,8 +30,10 @@ function readForm(f: FormData) {
       cinematic: Number(film === "" ? 8 : film) } } : {};
   // 5bf: whatever the client chose is filed; nothing is assumed
   const asked = ASKED[text(f, "languages")];
+  const dialect = text(f, "dialect");
   return { platforms, goal: text(f, "goal"), package: pkg,
     ...(asked ? { languages: asked } : {}),
+    ...(dialect ? { dialect } : {}),
     ...(day ? { firstDay: day } : {}), ...split };
 }
 

@@ -26,7 +26,7 @@
         "end date"
       ],
       "fromLevel": 1,
-      "inProduct": true
+      "inProduct": false
     },
     {
       "id": "onboarding-message-flow",
@@ -106,15 +106,6 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
-      "id": "maintenance-mandate",
-      "name": "Maintenance mandate for a site",
-      "owner": "web-developer",
-      "basedOn": "seo-change-set",
-      "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
       "fromLevel": 2,
       "inProduct": true
     },

@@ -26,13 +26,18 @@ const GOOD = {
   pieces: [
     { name: 'cakes', source: 'client-own', why: 'sharp phone photos',
       qualityChecked: true, rightsChecked: true },
-    { name: 'opening', source: 'shoot', why: 'needs the real venue',
-      bookedBefore: true },
+    { name: 'opening', source: 'ai-made', why: 'from the logo' },
     { name: 'menu', source: 'ai-made', why: 'made from the menu' }],
 };
 const bad = (patch) => intakeProblems({ ...GOOD, ...patch });
 const GOOD_LINE_WITH_REQUEST = { ...GOOD,
   line: GOOD.line + ' This leaves out short films of you.' };
+
+test('4so: we shoot nothing, so a shoot is no source', () => {
+  const out = bad({ pieces: [{ name: 'opening', source: 'shoot',
+    why: 'needs the real venue', bookedBefore: true }] });
+  assert.ok(out.some((o) => /opening: no source/.test(o)), out.join());
+});
 
 test('4fy: a plain intake with a sound plan has no problem', () => {
   assert.deepEqual(intakeProblems(GOOD_LINE_WITH_REQUEST), []);
@@ -88,7 +93,6 @@ test('4fz: every piece has one source, a reason and its checks', () => {
   assert.ok(bad({ pieces: [] }).length);
   assert.ok(p({ source: 'both' }).some((m) => /no source/.test(m)));
   assert.ok(p({ why: '' }).some((m) => /no reason/.test(m)));
-  assert.ok(p({ bookedBefore: false }).some((m) => /booked/.test(m)));
   assert.ok(bad({ pieces: [{ name: 'a', source: 'client-own', why: 'x',
     qualityChecked: true }] }).some((m) => /not checked/.test(m)));
 });
@@ -98,9 +102,10 @@ test('4fz: the client brief template has a media-source line', () => {
     + 'client-brief.md'));
   assert.match(t, /Media source per piece: one line for each piece/);
   assert.match(t,
-    /the client's own, made by smart tools from the client's material,/);
-  assert.match(t, /or a shoot\)/);
-  assert.match(t, /A reshoot is never in the two revision rounds/);
+    /the client's own, or made by smart tools from the client's material\)/);
+  // 4so: no shoots are sold; 5ba: one free round per social post
+  assert.match(t, /We sell no shoots: never choose one/);
+  assert.match(t, /A reshoot is never in a free round/);
   const cut = t.replace('Media source per piece', 'Pieces');
   assert.doesNotMatch(cut, /Media source per piece/);
 });

@@ -45,7 +45,8 @@ test('the record says the file was made: model, cost, hashes, and the '
   assert.equal(x.shot.model, 'happy_wan');
   assert.equal(x.shot.provider, 'fal');
   assert.equal(x.shot.take, 2);
-  assert.equal(x.shot.cost, 400000);
+  // the 4 s shot is ordered as 5 s: the handle is paid for
+  assert.equal(x.shot.cost, 500000);
   assert.deepEqual(x.film.assembled, ['s1', 's2']);
   assert.ok(x.film.edits.includes('shots joined'));
   assert.equal(x.hashOk, true);

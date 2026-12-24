@@ -77,12 +77,9 @@ describe("the owner's rules", () => {
       expect(mayAsk(ev, T0, "more")).toMatchObject({
         ok: false, code: "no-third-set" });
     });
-  it("when the library has no marks left, 'more' is refused and the "
-    + "client is led to feedback", () => {
-    const ev: LogoEvent[] = [...paid, set(1)];
-    expect(mayAsk(ev, T0, "more", { enough: false })).toMatchObject({
-      ok: false, code: "no-marks" });
-    expect(mayAsk(ev, T0, "more", { enough: true }).ok).toBe(true);
+  it("'more' asks no library how many marks are left: each symbol is "
+    + "made for its route (5be)", () => {
+    expect(mayAsk([...paid, set(1)], T0, "more")).toEqual({ ok: true });
   });
   it("a set short of five does not count: it is remade (4rf)", () => {
     const ev = [...paid, set(1, 4)];

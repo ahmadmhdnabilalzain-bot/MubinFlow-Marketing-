@@ -23,7 +23,7 @@ function files(en, ar) {
   const id = identityOf(route, sheet);
   const made = Object.values(manifestNames(slugOf(en)))
     .map((path) => ({ path, bytes: Buffer.from('x') }));
-  return { id, out: deliveryFiles(id, made) };
+  return { id, out: deliveryFiles(id, made, ['en', 'ar']) };
 }
 const bytes = (out, p) => out.find((f) => f.path === p).bytes;
 const boxes = (svg) => [...svg.toString().matchAll(/ d="([^"]*)"/g)]
@@ -83,4 +83,19 @@ test('a mirrored Arabic name is refused', async () => {
   assert.ok(faults.some((f) => /wordmark-ar.*not the name/.test(f)),
     faults.join('; '));
   assert.ok(!faults.some((f) => /stacked-ar.*not the name/.test(f)));
+});
+
+test('a drawn Arabic name is laid over the lettering face, and another '
+  + 'name still fails', async () => {
+  const { draw } = await import('./lib/lettering-draw.mjs');
+  const d = draw('arabic', 'مقهى زيتون', null).d;
+  const b = G.bbox(G.parsePath(d));
+  const list = [{ path: 'logo/wordmark-ar.svg', bytes: Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 4000">`
+    + `<path transform="" d="${G.toD(G.mapPoints(G.parsePath(d),
+      (x, y) => [x - b.x0 + 10, y - b.y0 + 10]))}"/></svg>`) }];
+  const faultsFor = async (name) => (await arabicFaults(list, 'z', name,
+    { drawn: true })).filter((f) => /wordmark-ar.*not the name/.test(f));
+  assert.deepEqual(await faultsFor('مقهى زيتون'), []);
+  assert.equal((await faultsFor('محمصة رمال')).length, 1);
 });

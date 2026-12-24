@@ -76,10 +76,11 @@ How each item is checked:
 
 ### L8. A page that breaks at some width
 - Rule: no sideways scroll, clipped or overlapping text, off-screen
-  action, or blank first paint at any of the eight widths.
+  action, or blank first paint at any width of the list.
 - Why: most UAE visitors are on phones; a blank first paint loses them.
 - Instead: look at 320 to 1920 px, both languages; text is in the HTML.
-- Checked: mechanical: overflow, timing; by eye: eight-width pictures.
+- Checked: mechanical: overflow, timing; by eye: pictures at every width of the
+  list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways).
 
 ## Surface and colour
 

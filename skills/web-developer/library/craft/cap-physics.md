@@ -9,7 +9,7 @@ code"; the numbers are under "Settings"; one section per use follows.
 
 Run a Rapier world on a fixed 1/60 s step, draw it with interpolated
 poses, push bodies with impulses inside the step, and stop stepping and
-drawing when everything sleeps. Uses, with working code in the starter
+drawing when everything sleeps. Uses, with code in the starter
 `templates/cap-physics-starter/` (copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`; the items in a pile are
 supplied models you load yourself; the build refuses our stand-in
@@ -17,8 +17,10 @@ model until one takes its place, or the pile example is removed).
 The parts are:
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
-slots (04), plus a no-engine inertia page (inertia). Everything has a
-phone path and a still or no-motion path.
+slots (04), plus no-engine inertia. The starter ships pages for 01, 03
+and 04; 02 and inertia are library code only (`src/lib/field.js`,
+`motion.js`), so you write their page. Each has a phone path and a still
+or no-motion path.
 
 ## Who uses it
 
@@ -170,7 +172,7 @@ sized from the same bounds as the mesh.
 
 ## Weight without an engine (no physics library)
 
-One rAF loop (`src/lib/motion.js`, `the page script`) drives a
+One rAF loop in your page script (`src/lib/motion.js` maths) drives a
 cursor follower with momentum, plates that trail the scroll and a
 headline skewed by scroll speed. Three pieces of maths:
 
@@ -269,10 +271,11 @@ transform, opacity and clip-path animate.
 
 ## Verify
 
-Check the page at eight widths with `site_check`, look at the settled
-and mid-motion frames with `site_look`, and confirm after a throw that
-the loop goes idle (no frames while everything sleeps). Test with the
-tab hidden, reduced motion on, and a touch device.
+Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+and a phone held sideways) with `site_check`, look at the settled and mid-motion
+frames with `site_look`, and confirm after a throw that the loop goes idle (no
+frames while everything sleeps). Test with the tab hidden, reduced motion on,
+and a touch device.
 
 ## Sources
 
