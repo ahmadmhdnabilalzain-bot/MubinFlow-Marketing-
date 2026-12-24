@@ -35,13 +35,13 @@ skills/web-developer/playbooks/no-dead-ends.md	95	09fb4996b06c	ee91356d5b38	3	Ke
 skills/web-developer/playbooks/pre-launch-qa.md	152	7aba120172b5	2feefc73d223	2	Runs the release checks with evidence before sign-off
 skills/web-developer/playbooks/present-design-decisions.md	107	c5241cd9f5ba	-	0	Writes one-page decision notes with evidence and options
 skills/web-developer/playbooks/redesign-diagnostic.md	99	71ec65e6529e	-	0	Decides redesign, repair or leave from measured tests
-skills/web-developer/playbooks/scope-and-estimate.md	213	4088dffcd57f	b9cddc169532	1	Sizes work in hour ranges with overheads and bands
+skills/web-developer/playbooks/scope-and-estimate.md	213	4088dffcd57f	f6275a8ee474	1	Sizes work in hour ranges with overheads and bands
 skills/web-developer/playbooks/shopify-store-setup.md	167	f02485300782	-	0	Sets up AED Shopify stores with themes and markets
 skills/web-developer/playbooks/site-audit-fix-list.md	72	33a966a98cd0	-	0	Turns audit findings into a grouped, ranked fix list
 skills/web-developer/playbooks/site-builders.md	207	ba27103bbebd	-	0	Records builder platform limits before promising anything
 skills/web-developer/playbooks/site-migration-cutover.md	148	561816e1682d	ec5c16f230fa	2	Runs a timed cutover with rollback and monitoring
 skills/web-developer/playbooks/technical-seo-changes.md	138	658897b5ee25	-	0	Applies an SEO change set in typed staged batches
-skills/web-developer/playbooks/tracking-implementation.md	162	594e833b100f	7aab1d1adccc	1	Implements consented events and proves each fires once
+skills/web-developer/playbooks/tracking-implementation.md	162	594e833b100f	4b73eb2871b1	1	Implements consented events and proves each fires once
 skills/web-developer/playbooks/user-research-and-usability.md	120	b302c52f35d2	-	0	Runs blind model visitor tasks and reports findings
 skills/web-developer/playbooks/ux-architecture.md	140	90700338cf4e	-	0	Builds sitemap, flows and wireframes before visuals
 skills/web-developer/playbooks/vendor-control-slow-interaction.md	88	26e02d2332ba	-	0	Proves a vendor script slows taps and fixes lightly
