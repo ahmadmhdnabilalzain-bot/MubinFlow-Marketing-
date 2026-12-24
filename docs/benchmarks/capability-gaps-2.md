@@ -11,8 +11,9 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/DeuNebKMtgo/
 - Agent and tool: generation-specialist; film-editor.
 - Verdict: Gap.
-- Closes with: Short 8 s handheld clips of an AI character; or ask the client
-  to film. Phone grain and hand-held motion are the weak point.
+- Closes with: Short 8 s handheld clips of an AI character, never in Emirati
+  dress; or the client's own footage. Phone grain and hand-held motion are the
+  weak point.
 - Proof PT15: Make 4 clips of 8 s, 9:16, 720p: selfie walk, store POV, desk
   talk, car interior. Pass: reads as handheld phone footage; hands and phone
   hold; 3 of 4 pass with no warping. Estimate USD 21.95.
@@ -60,9 +61,9 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/Dgigx1eKexy/
 - Agent and tool: sound-designer; compliance.
 - Verdict: Gap.
-- Closes with: Not clearable. Original vocal tracks from ElevenLabs music, and
-  a timed list of what can be licensed; the rights log names source and
-  licence.
+- Closes with: Not clearable. Original tracks from ElevenLabs music, only once
+  the plan covering agency use is in place, and a timed list of what can be
+  licensed; the rights log names source and licence.
 - Proof PT05: Make 3 music beds of 30 s (orchestral-electronic at 120 BPM,
   trap with vocals, soft piano), 900 characters of English narration and 10
   effects of 2 s. Grid-sync one bed to a supplied cut. Pass: cut points within
@@ -99,8 +100,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/DgFi6OFBHuV/
 - Agent and tool: generation-specialist; video-production.
 - Verdict: Close.
-- Closes with: Seedance 2.5 or Veo for a short push or time-lapse; real drone
-  footage where the client has it.
+- Closes with: Muse Video 2 or Happy Wan for a short push or time-lapse;
+  real drone footage where the client has it.
 - Proof PT16: Make 3 clips of 8 s, 9:16, 720p: a drone push over a skyline, a
   sunset time-lapse, a pull-back from a facade. Pass: 2 of 3 pass the
   reviewer; horizon steady; no warped buildings. Estimate USD 16.46.
@@ -114,9 +115,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/DQUyVjhjg8E/
 - Agent and tool: generation-specialist; video-production.
 - Verdict: Gap.
-- Closes with: Short two-character cut-aways, bought or shot real crowd clips,
-  Seedance 2.5 video-edit for small additions. Generated contact and physics
-  fail.
+- Closes with: Short two-character cut-aways, the client's own crowd clips (no
+  stock, no shoot). Generated contact and physics fail.
 - Proof PT17: Make 3 clips of 8 s, 720p, 16:9 and 9:16: a handshake between 2
   characters, a group of 5 walking, a crowd of 20 cheering. Pass: expected to
   fail at first. Pass: no merged limbs, hands exact on contact, faces distinct
@@ -132,7 +132,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Agent and tool: generation-specialist; Blender 5.3 rig; motion-design.
 - Verdict: Gap.
 - Closes with: One mascot sheet, 8 s shots, a Blender rig for the long scenes.
-  Seedance 2.5 drifts after about 15 s.
+  Long takes drift past about 15 s (makers'
+  reports).
 - Proof PT14: Make a mascot sheet (6 stills) and a 30 s film of 3 shots of 8 s
   at 720p, plus a Blender Eevee rig check. Pass: same mascot shape, colour and
   proportions across 3 shots (reviewer 4 of 5 or more); voice matches the
@@ -148,7 +149,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Agent and tool: generation-specialist; film-editor.
 - Verdict: Gap.
 - Closes with: Stitch 8 s shots of one character sheet; the cost and drift
-  both grow with length. Offer 30 to 60 s as the standard length.
+  both grow with length. The standard length is 30 to 45 s and
+  60 s is the most.
 - Proof PT18: Make a 60 s film of 8 shots of 8 s at 720p, 9:16 with one
   character, music and narration; upscale to 1080p in the edit. Pass: same
   character and outfit on all 8 shots; story reads; reviewer 4 of 5 or more;
@@ -163,12 +165,13 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
   https://www.instagram.com/reel/DQUyVjhjg8E/
 - Agent and tool: sound-designer on ElevenLabs; arabic-editor.
 - Verdict: Gap.
-- Closes with: The pack names no tested Gulf voice. An attested-usage voice test
-  on 4 clips and an arabic-editor script sign-off.
+- Closes with: Formal Modern Standard Arabic; a Gulf dialect only when the
+  client asks, and no Emirati-dialect voice in ads. The Arabic gate
+  passes the script.
 - Proof PT09: Make 4 clips of 8 s, 9:16, 720p, two voices, 50 Arabic words
-  each (Gulf dialect, one MSA); lip-sync as its own step. Pass: 3 Gulf
-  listeners rate the voice natural 4 of 5 or more on 4 of 4; arabic-editor
-  signs the script; lip-sync holds. Estimate USD 46.10.
+  each, formal MSA; lip-sync as its own step. Pass: the Arabic gate
+  passes the script; a transcript of each clip matches it; lip-sync
+  holds. Estimate USD 46.10.
 
 # Listed apart: people, licensed footage and the client's own inputs
 
@@ -185,7 +188,7 @@ the client's real material, so the app cannot generate it alone.
   https://www.instagram.com/reel/DQUyVjhjg8E/
 - Rule: an AI character may be invented but must never copy a real
   person (BM1, BM2, BM4). A named star, athlete, fighter, ambassador or
-  broker is not made by the app.
+  broker is never generated; they appear only by their own photograph.
 - Closes with: footage the person or their agency supplies with a
   written agreement, or an invented host, fan or owner character.
 - Proof: PT01 (rules gate), cost USD 0.00.

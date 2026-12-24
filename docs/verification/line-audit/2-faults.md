@@ -38,3 +38,73 @@
 - docs/benchmarks/bmwmiddleeast.md:78 | "letter joins are not machine-checked
   yet" | code lays words; joins and clipping go to the automated check | the
   arabic-editor checklist names that check
+- docs/benchmarks/business-kit/README.md:27 | two editions by default, attested
+  check | languages as the order asks; Arabic gate | 5bf, automated gate
+- docs/benchmarks/business-kit/README.md:33 | add X-1a and X-4; IDML only by a
+  human | X-3 unless printer asks; own IDML templates only | RULINGS
+- docs/benchmarks/business-kit/README.md:55 | QR encoder vetting not done |
+  removed; a status note names what is built | qr.ts exists
+- docs/benchmarks/business-kit/confirm-items.md:40 | line 39 pointer | no line
+  number | stale pointer
+- docs/benchmarks/business-kit/confirm-items.md:45 | lines 51 to 58 pointer |
+  no line numbers | stale pointer
+- docs/benchmarks/business-kit/kit-items.md:32 | both editions always | the
+  order asks the language | 5bf
+- docs/benchmarks/business-kit/kit-items.md:39 | card safe 5 mm | 6 mm | RULINGS
+  safe margin
+- docs/benchmarks/business-kit/kit-items.md:44 | QR 20 mm minimum on a card,
+  two-phone scan gate | at most 14 mm, decoded in code | card-bans 92, qr.ts
+- docs/benchmarks/business-kit/kit-items.md:101 | stamp round or rectangular |
+  round, oval or rectangular | RULINGS stamp
+- docs/benchmarks/business-kit/kit-items.md:159 | lines 39 to 51 pointer | no
+  line numbers | stale pointer
+- docs/benchmarks/business-kit/print-and-formats.md:26 | X-1a possible with our
+  tool; playbook asks X-1a or X-4 | X-3 when silent; X-1a not run | RULINGS
+- docs/benchmarks/business-kit/print-and-formats.md:31 | multi-page not built |
+  only imposition is not | profile-pdf.ts
+- docs/benchmarks/business-kit/print-and-formats.md:32 | no spot layers in code
+  | brand-kit writes Separation spots | print-vector.ts
+- docs/benchmarks/business-kit/print-and-formats.md:112 | do not promise IDML in
+  first build, human only | own templates written | RULINGS, business-kit/idml
+- docs/benchmarks/business-kit/print-and-formats.md:154 | sharp waits for owner
+  | already pinned | package.json
+- docs/benchmarks/business-kit/print-and-formats.md:185 | DOCX, PPTX, vCard,
+  QR, IDML not written | written | packages/business-kit
+- docs/benchmarks/business-kit/profile-structure.md:29 | stale line pointers
+  (three) | no line numbers | stale
+- docs/benchmarks/business-kit/profile-structure.md:33 | pack, sector pages,
+  multi-page and editable output missing | lists what is built | repo
+- docs/benchmarks/business-kit/profile-structure.md:47 | decide to take a
+  meeting | decide to go further | we hold no meetings or calls
+- docs/benchmarks/capability-gaps.md:23 | costs at Seedance 2.5 USD 0.343/s |
+  our models, their fal rates, estimates to be reworked | film models
+- docs/benchmarks/capability-gaps.md:41 | Seedance reference-to-video | Muse
+  Video 2 or Happy Wan with client photos | film models
+- docs/benchmarks/capability-gaps.md:44 | reference-to-video closes G01 | real
+  product held from photo, scene generated | real-product ruling
+- docs/benchmarks/capability-gaps.md:47 | clips by reference-to-video | from the
+  photos | same
+- docs/benchmarks/capability-gaps.md:77 | music bed, no condition | none in a
+  client piece before the plan | music ruling
+- docs/benchmarks/capability-gaps.md:96 | Soul and Seedance | Nano Banana 3, then
+  Muse or Happy Wan | allowed models
+- docs/benchmarks/capability-gaps.md:148 | Seedance for pours | Muse or Happy Wan
+  | film models
+- docs/benchmarks/capability-gaps.md:167 | film a real person | client's own
+  footage or cut-away | no shoot
+- docs/benchmarks/capability-gaps-2.md:14 | ask the client to film | AI character
+  never in Emirati dress, or client footage | dress ruling
+- docs/benchmarks/capability-gaps-2.md:63 | ElevenLabs tracks, no condition |
+  only once the agency plan is in place | music ruling
+- docs/benchmarks/capability-gaps-2.md:102 | Seedance or Veo | Muse or Happy Wan
+  | film models
+- docs/benchmarks/capability-gaps-2.md:117 | bought or shot crowd clips,
+  Seedance edit | client's own clips | no stock, no shoot
+- docs/benchmarks/capability-gaps-2.md:135 | Seedance drifts after 15 s | long
+  takes drift, makers' reports | film models
+- docs/benchmarks/capability-gaps-2.md:151 | standard 30 to 60 s | 30 to 45,
+  60 the most | 4wi
+- docs/benchmarks/capability-gaps-2.md:166 | Gulf voice, 3 listeners | formal
+  MSA, automated gate, never Emirati voice in ads | Arabic rulings
+- docs/benchmarks/capability-gaps-2.md:187 | named star not made | never
+  generated; own photograph only | named-person ruling

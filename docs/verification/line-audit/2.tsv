@@ -18,3 +18,11 @@ docs/benchmarks/bmwmiddleeast-pieces-6.md	229	e0ac5fedbb90	-	0	Records owner-sto
 docs/benchmarks/bmwmiddleeast-pieces-7.md	262	72b7322f86d8	-	0	Records owner stories, badge match cuts and model films.
 docs/benchmarks/bmwmiddleeast-pieces-8.md	224	39484b004f38	-	0	Records club drive, art car scroll and owner story reels.
 docs/benchmarks/bmwmiddleeast-pieces-9.md	125	a446ba629f91	-	0	Records an athlete ad and a vintage music formation film.
+docs/benchmarks/business-kit/README.md	58	dfb53ff9d1bc	5f223dfc425b	3	Study index; its build list now points to the built kit.
+docs/benchmarks/business-kit/confirm-items.md	112	94620856a9de	8739889d12de	2	Lists licence facts the client must confirm before print.
+docs/benchmarks/business-kit/kit-items.md	198	3f8605b7ade3	f444b7773bbe	5	Sets parts, sizes and files for each business kit item.
+docs/benchmarks/business-kit/print-and-formats.md	191	eeac7313de8f	77134c3d021c	6	Sets print spec, editable formats and allowed libraries for kits.
+docs/benchmarks/business-kit/profile-structure.md	190	55c6c886745a	59f72625cd25	4	Orders a company profile by sector and language edition.
+docs/benchmarks/business-kit/sources.md	55	ab5561f30990	-	0	Records the sources the business kit study read.
+docs/benchmarks/capability-gaps-2.md	235	ff974d47a154	03937e0a87d2	8	Lists gaps eleven to twenty and the client inputs apart.
+docs/benchmarks/capability-gaps.md	205	25a4efeebd11	5b57233fdef6	8	Ranks what the studied accounts need and how to prove it.
