@@ -130,7 +130,8 @@ test('planted: an estimate under half of the filed count fails; the '
   useCleanSeams({});
   const p = preflight(ownOrder(), MODELS);
   const allow = caseAllowance();
-  const floor = estimateSeatCalls('opus', cleanPrefix().text, allow.text,
+  const floor = estimateSeatCalls('opus', cleanPrefix('concept').text,
+    allow.text,
     allow.pictures).tokens;
   const under = (n) => n < floor;
   for (const c of p.calls) assert.ok(!under(c.tokens), `${c.call} ${c.tokens}`);

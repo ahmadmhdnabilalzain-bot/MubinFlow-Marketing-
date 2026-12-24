@@ -13,6 +13,13 @@ export const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
 export const POOL = "clean-pool/websites";
 export const DOCS = ["rules", "blacklist", "cheap-look", "standard",
   "finder"];
+/** The working pages of each family, served first, in this order. */
+export const HOW = {
+  concept: ["how-to-think", "how-to-move"],
+  design: ["how-to-think", "how-to-move"],
+  motion: ["how-to-move"],
+  build: ["how-to-build", "how-to-move"],
+};
 /** The maker's manual for the site's pictures: how to drive the tool,
  * not how a site should look. */
 export const NANO = "docs/benchmarks/makers/picture-nano-banana-3.md";
@@ -25,13 +32,13 @@ export class CleanRefusal extends Error {
 // by family: the maker and its reviewer open the same cases
 const FAMILIES = [
   ["concept", new RegExp("^(creative-direction|website-concept.*|council|"
-    + "cards?-preview|bar-fresh|concept-(cards|new|judge|preview|select|"
-    + "card-pick|create|edit|distinct|bench|independent|fresh|adjust|"
-    + "adjustment))$")],
+    + "cards?-preview|bar-fresh|bar-judge|concept-(cards|new|judge|preview|"
+    + "select|card-pick|create|edit|distinct|bench|independent|fresh|"
+    + "adjust|adjustment))$")],
   ["design", /^website-((design|visuals)|build-(system|design-pass))$/],
   ["motion", /^(website-motion|website-film-script|film-prepare|scene)$/],
   ["build", new RegExp("^(website-build(-.*)?|build-match|bar-compare|"
-    + "bar-judge|screen-choice)$")],
+    + "screen-choice)$")],
 ];
 const CHOICE = /-case-choice$/;
 
@@ -76,10 +83,10 @@ const HEAD = [
   "how a website looks, moves and is built. No other page applies.",
 ];
 
-/** What every clean call carries, whole: the four pages (and the maker
- * manual where the step plans pictures). */
-export function cleanPrefix(root = rootOfPool(), repo = REPO) {
-  const pages = DOCS.map((d) => `${POOL}/${d}.md`);
+/** What a clean call of `family` carries, whole: its working pages, the
+ * pool's pages and the maker manual. */
+export function cleanPrefix(family, root = rootOfPool(), repo = REPO) {
+  const pages = [...HOW[family], ...DOCS].map((d) => `${POOL}/${d}.md`);
   const blocks = [...pages.map((f) => [f, whole(root, f)]),
     [NANO, whole(repo, NANO)]];
   return { files: blocks.map(([f]) => f), text: [...HEAD, "",

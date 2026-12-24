@@ -100,7 +100,8 @@ test('preflight lists every call and a worst case of three rounds', () => {
   // sized as sent (call-cost): these five are clean steps (5cn), so each
   // carries at least the pool pages, the cases and their sheets
   const allow = caseAllowance();
-  const floor = estimateSeatCalls('opus', cleanPrefix().text, allow.text,
+  const floor = estimateSeatCalls('opus', cleanPrefix('concept').text,
+    allow.text,
     allow.pictures).tokens;
   for (const c of p.calls.slice(0, 5)) {
     assert.ok(c.tokens > floor && c.tokens < 382_000, `${c.call}`);

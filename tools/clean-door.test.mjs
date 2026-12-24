@@ -5,7 +5,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { CleanRefusal, cutOld, familyOf, inCleanStep, useCleanSeams }
+import { CleanRefusal, cutOld, familyOf, inCleanStep, useCleanSeams,
+  cleanPrefix }
   from "./lib/clean-door.mjs";
 import { casesFor, choiceFaults, sheetsOf } from "./lib/clean-cases.mjs";
 import { assemble } from "./lib/model-door.mjs";
@@ -191,3 +192,10 @@ test("through the gateway: a made step with no record is refused",
     await assert.rejects(through("website-concept", "The idea alone."),
       CleanRefusal);
   });
+
+test("each seat is served its how-to pages first, in order", () => {
+  const files = (family) => cleanPrefix(family).files.slice(0, 2)
+    .map((f) => path.basename(f, ".md"));
+  assert.deepEqual(files("concept"), ["how-to-think", "how-to-move"]);
+  assert.deepEqual(files("build"), ["how-to-build", "how-to-move"]);
+});

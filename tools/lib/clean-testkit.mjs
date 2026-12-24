@@ -18,7 +18,7 @@ export function plantPool() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "clean-pool-"));
   const base = "clean-pool/websites";
   for (const d of ["rules", "blacklist", "cheap-look", "standard",
-    "finder"]) {
+    "finder", "how-to-think", "how-to-build", "how-to-move"]) {
     put(root, `${base}/${d}.md`, `# ${d}\nPlanted ${d} page.\n`);
   }
   const index = {};
