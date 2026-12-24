@@ -10,7 +10,18 @@ write a page entry that does this (run on 24 December):
 
 ```ts
 const model = marketingModel(id);
-const tex = new THREE.CanvasTexture(await marketingLoadDesign(src));
+const design = await marketingLoadDesign(src);
+// phone only: start the screen picture below the camera cut-out
+if (id === "device" || id === "phone-duo") {
+  const g = design.getContext("2d")!;
+  const band = Math.round(design.height * 0.06);
+  const page = g.getImageData(0, 0, design.width, design.height);
+  const [r, gr, b] = page.data;          // the page's own corner colour
+  g.fillStyle = `rgb(${r},${gr},${b})`;
+  g.fillRect(0, 0, design.width, design.height);
+  g.putImageData(page, 0, band);         // the foot falls off the screen
+}
+const tex = new THREE.CanvasTexture(design);
 tex.colorSpace = THREE.SRGBColorSpace;
 tex.anisotropy = 8;
 const st = marketingStudio(document.createElement("canvas"), model, tex);
@@ -23,8 +34,8 @@ const picture = st.renderer.domElement.toDataURL("image/png");
 the page with `live/bundle.ts` of the package.
 
 Two things we saw go wrong:
-- The phone's camera cut-out covers the top of the screen and cut through a
-  headline. Capture with 60 px of empty space at the top of a 390 wide page.
+- Without the lines above, the phone's camera cut-out cut through a headline.
+  The same lines push the last 6% off the screen: keep nothing needed there.
 - A design of the wrong shape is stretched (a phone page on `card` was).
   Draw the design at the model's own `aspect`.
 

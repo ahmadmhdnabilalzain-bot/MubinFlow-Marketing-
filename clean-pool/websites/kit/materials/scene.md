@@ -1,5 +1,8 @@
 # One scene with a light, a surface and a model (run at 1440 and 390)
 
+This is a lighting test, to check a light, a surface and a shadow. It is not
+a page opening: a real page puts the client's own thing where the plant is.
+
 `M` is where the fetched cache is served (see `library.md`). The import map
 points at three 0.187.0 as installed in `packages/asset-pipe`. It draws once
 and again on resize; a moving page adds its own loop. For light, lens and

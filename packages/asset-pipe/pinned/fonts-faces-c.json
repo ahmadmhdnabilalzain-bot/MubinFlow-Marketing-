@@ -1,0 +1,169 @@
+[
+ {
+  "id": "font:chakra-petch@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_chakra-petch"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/chakra-petch/-/ch",
+     "akra-petch-5.3.1.tgz"
+    ],
+    "sha": "24fa2aac0f3c0d1abd3c015ac0516a641237f74f2eb0be275984fedea4c4f992",
+    "take": [
+     "package/LICENSE",
+     "package/files/chakra-petch-latin-400-normal.woff2",
+     "package/files/chakra-petch-latin-600-normal.woff2",
+     "package/files/chakra-petch-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:kufam@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_kufam"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/kufam/-/",
+     "kufam-5.3.1.tgz"
+    ],
+    "sha": "aca58f666c53b8e8a51b46735941b90b4c7a9e92cbe03b0616a41e491d41a508",
+    "take": [
+     "package/LICENSE",
+     "package/files/kufam-arabic-wght-normal.woff2",
+     "package/files/kufam-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:tenor-sans@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_tenor-sans"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/tenor-sans/-/teno",
+     "r-sans-5.3.1.tgz"
+    ],
+    "sha": "12271e69b509755f46a4857770846a7f84b89f04f400c3e9faef796499dff33d",
+    "take": [
+     "package/LICENSE",
+     "package/files/tenor-sans-latin-400-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:el-messiri@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_el-messiri"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/el-messi",
+     "ri/-/el-messiri-5.3.1.tgz"
+    ],
+    "sha": "e0097ad965a5c9802aa7bab5b07ade406f334d489721061068059f868727acd9",
+    "take": [
+     "package/LICENSE",
+     "package/files/el-messiri-arabic-wght-normal.woff2",
+     "package/files/el-messiri-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:libre-caslon-text@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_libre-caslon-text"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/libre-caslon-text",
+     "/-/libre-caslon-text-5.3.1.tgz"
+    ],
+    "sha": "4525bcbbb0409701a01706c7a9be1a86e11e853275d57562209788261f63caa6",
+    "take": [
+     "package/LICENSE",
+     "package/files/libre-caslon-text-latin-400-normal.woff2",
+     "package/files/libre-caslon-text-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:jost@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_jost"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/jost/-/j",
+     "ost-5.3.1.tgz"
+    ],
+    "sha": "eb5b81110febb5ba31270a51315c7b1885b11757b8b5cfdbdeab685a5d21c5e7",
+    "take": [
+     "package/LICENSE",
+     "package/files/jost-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:vazirmatn@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_vazirmatn"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/vazirmat",
+     "n/-/vazirmatn-5.3.1.tgz"
+    ],
+    "sha": "398fb9ba96fc62f2f547981da241cace8f1849a02d81a2c6c7db2cb9d525b013",
+    "take": [
+     "package/LICENSE",
+     "package/files/vazirmatn-arabic-wght-normal.woff2",
+     "package/files/vazirmatn-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ }
+]

@@ -15,13 +15,14 @@
   0.187.0 under software WebGL, by a scratch harness that is not kept.
   Phone speed was not measured.
 - 46 mockup-studio recipes painted; four with a real 390 wide page.
-- 12 type pairs with English and Arabic at 1440 and 390; three icon sets.
+- 24 type pairs tried at 104 px beside 18 px (`type-1.jpg`, `type-2.jpg`,
+  `type-390.jpg`: the 12 kept); three icon sets.
 - The scene, type and cursor recipes on the pages, at 1440 and 390.
-- All 41 pins downloaded twice; checksums matched; 161 ledger rows.
+- All 60 pins downloaded; checksums matched; 217 ledger rows.
 - `npx vitest run tests/materials.test.ts`: 5 passed; typecheck clean.
-- A fresh Sonnet reader, given only the folder and an invented Sharjah
-  studio, built the page (`materials/fresh-reader.jpg`). The gaps it named
-  were mended after; the mended pages were not given to a second reader.
+- A fresh Sonnet reader built a page from the first version of the folder;
+  its gaps were mended. The lead refused that page's look (a prop as the
+  subject), so its picture is not kept. No second reader since.
 
 ## Only the source's word, or not tried
 

@@ -7,7 +7,6 @@
 - Painted textures and painted panoramas.
 - Water and other moving-surface maps.
 - A laptop or desktop frame that passed by eye.
-- A display typeface beyond the pairs in `type.md`.
 
 For each: make it from the client's own things (the Blender and picture
 pages), or ask. `org/element-library/` holds our interface parts only; its
@@ -23,11 +22,11 @@ make a plain bottle, sculpture and block in code: not looked at here.
   `Fabric026` (old corduroy), `Metal064` (rust), `Metal012` (smudged),
   `Tiles142` (seams), `Paper001`, `Plaster001`, `PaintedPlaster017` (read as
   plain colour), `Concrete034`, `Ground110`.
-- Models: monobloc chair (cheap), wine bottles (alcohol, and waxy), tea set
-  (lies spread and tiny), brass candleholders (9 MB), plain wooden table.
+- Models: monobloc chair (cheap), tea set (lies spread and tiny), plain
+  wooden table, and ornaments no client page would show.
 - Devices: both laptops' first pose (base juts out wrongly), `hand` (stick
   fingers), rock stands (the device vanishes), cap, beans, chopsticks.
-- Type: Amiri (tiny in body), Tajawal (thin in body), Cairo (no better than
-  the default), Playfair (old-style figures), Instrument Serif (unreadable as
-  body), El Messiri.
+- Type, unreadable at 18 px in Arabic: Aref Ruqaa, Rakkas, Lalezar, Reem
+  Kufi, Mirza. Weak or too near another: Tajawal, Mada, Beiruti, Almarai.
+  Held but not listed: Space Grotesk with Rubik (near `home`).
 - Icons: Lucide (no WhatsApp mark), Phosphor light (too thin) and duotone.

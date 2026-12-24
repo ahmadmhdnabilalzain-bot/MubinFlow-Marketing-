@@ -21,6 +21,21 @@ A row names a folder and its pages: `blacklist/` colour is
 | headers, forms, data, payments | `security/` |
 | the client's PDF and the hand-over | `hosting/` |
 
+Ready materials (start at the first):
+
+- `kit/materials/index.md`
+- `kit/materials/library.md`
+- `kit/materials/scene.md`
+- `kit/materials/light.md`
+- `kit/materials/textures.md`
+- `kit/materials/models.md`
+- `kit/materials/devices.md`
+- `kit/materials/type.md`
+- `kit/materials/icons.md`
+- `kit/materials/cursors.md`
+- `kit/materials/sounds.md`
+- `kit/materials/missing.md`
+
 ## Who opens what (the door reads this table)
 
 Before it starts, a seat is given every `.md` file of its folders, whole, and

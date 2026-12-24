@@ -1,22 +1,45 @@
-# Typefaces, English and Arabic, and which pairs with which
+# Typefaces, English and Arabic: pick the pair that sounds like the client
 
-B10 decides first: the client's own fonts; else Inter with IBM Plex Sans
-Arabic. Two families at most. This page is for a client who has a face in
-one script and needs its partner, or whose brand asks for another voice.
+The seat picks the face for each client (owner, 24 December); a client's own
+fonts come first. Two families at most: one Latin, one Arabic (B10, which
+still names Inter and IBM Plex Sans Arabic as the fall-back). All twelve were
+set at 104 px beside 18 px, in both scripts, and looked at at 1440 and 390.
 
-| Latin | Arabic | Voice |
-|---|---|---|
-| Inter | IBM Plex Sans Arabic | the default |
-| IBM Plex Sans | IBM Plex Sans Arabic | one hand in both |
-| Inter | Noto Sans Arabic | rounder Arabic, wider |
-| Manrope | Alexandria | geometric; Arabic runs large |
-| Readex Pro | Readex Pro | one family, friendly |
-| Instrument Sans | Noto Kufi Arabic | square, shop sign |
-| Fraunces | Noto Naskh Arabic | warm, bookish |
+| For | Latin, weight | Arabic, weight, `size-adjust` | Says |
+|---|---|---|---|
+| perfume, oud | Cormorant 500 | Amiri 400, 142% | slow craft |
+| majlis, incense | Marcellus 400 | Scheherazade 700, 142% | old house |
+| tailoring | Bodoni Moda 600 | Markazi Text 600, 134% | made to measure |
+| bakery, sweets | Fraunces 800 | Lemonada 600, 108% | warm |
+| grill, restaurant | Young Serif 400 | Marhey 600, 115% | family table |
+| juice, children | Baloo Bhaijaan 800 | the same family | cheerful |
+| clinic | Figtree 600 | Zain 700, 115% | calm |
+| contracting | Barlow Cond. 700 | Changa 700, 105% | built |
+| cars, garage | Chakra Petch 700 | Kufam 800, 110% | machined |
+| salon, beauty | Tenor Sans 400 | El Messiri 600, 122% | graceful |
+| law, advice | Libre Caslon 700 | Noto Naskh 700, 122% | on record |
+| interiors | Jost 300 | Vazirmatn 300, 105% | air |
 
-All OFL, pinned as `font:<name>@<version>` (`library.md`). Self-host.
+Full family names: Cormorant Garamond, Scheherazade New, Baloo Bhaijaan 2,
+Barlow Condensed, Libre Caslon Text, Noto Naskh Arabic. All OFL 1.1, the
+copyright line read in each package's LICENSE; pinned as
+`font:<name>@<version>` (`library.md`). Self-host.
 
-## The recipe we ran (default pair, with the icon)
+How to choose: say in a few words what the client sounds like, set their own
+headline in the two nearest rows, and look. Never pick by the trade alone.
+
+- Body text stays at weight 400 (600 where a face starts there).
+- Amiri at opening size needs a line height of 1.5, or marks touch the words
+  above.
+- Jost at 300 is for large sizes; take 400 for body on a phone.
+
+Also held, for a plain page: Inter with IBM Plex Sans Arabic or Noto Sans
+Arabic, IBM Plex Sans, Manrope with Alexandria, Readex Pro, Instrument Sans
+with Noto Kufi Arabic.
+
+## The recipe we ran (fall-back pair, with the icon)
+
+For another pair, change the files, family names and `size-adjust`.
 
 ```html
 <!doctype html><meta charset=utf-8>

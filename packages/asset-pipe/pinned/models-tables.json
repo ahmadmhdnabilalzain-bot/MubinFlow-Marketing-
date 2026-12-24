@@ -185,7 +185,7 @@
   ]
  },
  {
-  "id": "model:Lantern_01",
+  "id": "model:potted_plant_02",
   "kind": "model",
   "source": "polyhaven",
   "licence": "CC0-1.0",
@@ -193,54 +193,89 @@
   "files": [
    {
     "to": [
-     "models/Lantern_01/Lantern_01.gltf"
+     "models/potted_plant_02/potted_plant_02.gltf"
     ],
     "url": [
-     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/L",
-     "antern_01/Lantern_01_1k.gltf"
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/p",
+     "otted_plant_02/potted_plant_02_1k.gltf"
     ],
-    "sha": "d3f8d7a7afec96d55d3b7f20c3e329c909d19d37047902a826bc157f77c27819"
+    "sha": "c533dcce0d1aa4379eb7db04601a04983f8df2422b28578de922655a416e64a9"
    },
    {
     "to": [
-     "models/Lantern_01/textures/Lantern_01_brass_arm_1k.jpg"
+     "models/potted_plant_02/textures/potted_plant_02_leaves_d",
+     "iff_1k.jpg"
     ],
     "url": [
-     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
-     "ntern_01/Lantern_01_brass_arm_1k.jpg"
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_diff_1k.jpg"
     ],
-    "sha": "479e7105b170713373fdcca0c2f7dcce81913990f60cd4cfba1631f80f550191"
+    "sha": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
    },
    {
     "to": [
-     "models/Lantern_01/Lantern_01.bin"
+     "models/potted_plant_02/potted_plant_02.bin"
     ],
     "url": [
-     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/L",
-     "antern_01/Lantern_01.bin"
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/p",
+     "otted_plant_02/potted_plant_02.bin"
     ],
-    "sha": "cb0c7eaaea361546201ba1c4324581ac7147c221851657b6e23d2f854beabe49"
+    "sha": "9c9812482c78a59789ed32fa842b4cbd9365e09c900c31ebb998e5efe627fe97"
    },
    {
     "to": [
-     "models/Lantern_01/textures/Lantern_01_brass_nor_gl_1k.jp",
-     "g"
+     "models/potted_plant_02/textures/potted_plant_02_pot_roug",
+     "h_1k.jpg"
     ],
     "url": [
-     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
-     "ntern_01/Lantern_01_brass_nor_gl_1k.jpg"
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_rough_1k.jpg"
     ],
-    "sha": "95f89554c659712c7591a2a3d61178c9c0c0ef2c26e133005f24e2366a10f9b8"
+    "sha": "4e92ad8ee0f098050785d9a025e2c5a7d55bc7a7f7e1916cc7627fc7824a938f"
    },
    {
     "to": [
-     "models/Lantern_01/textures/Lantern_01_brass_diff_1k.jpg"
+     "models/potted_plant_02/textures/potted_plant_02_leaves_r",
+     "ough_1k.jpg"
     ],
     "url": [
-     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/La",
-     "ntern_01/Lantern_01_brass_diff_1k.jpg"
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_rough_1k.jpg"
     ],
-    "sha": "d19d4c9417719a89ad824ce3a142f38f5e58c47b8640edca5eacca66918b608e"
+    "sha": "ac8959f70c0e91e77f3cd6fd3f73578b8aed64ac6c33fc34ac027a4e88276960"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_pot_diff",
+     "_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_diff_1k.jpg"
+    ],
+    "sha": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_leaves_n",
+     "or_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg"
+    ],
+    "sha": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_pot_nor_",
+     "gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg"
+    ],
+    "sha": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
    }
   ]
  }
