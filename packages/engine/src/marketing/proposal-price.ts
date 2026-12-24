@@ -32,7 +32,9 @@ export const MARKETING_FIXED_PRICES = Object.freeze(Object.fromEntries(
   Readonly<Record<MarketingFixedItem, number>>;
 
 /** Whether a live order may not be told or charged the item's price:
- * held until its cost is measured (4ro), or not set yet (5ca). */
+ * held until its cost is measured (4ro), or not set yet (5ca).
+ * `held` is a second lock on purpose, not a leftover: it is lifted with
+ * the price when the owner names one. */
 export const marketingPriceHeld = (item: string): boolean =>
   ROWS.some((r) => r.id === item && (r.held === true || r.price === 0));
 
