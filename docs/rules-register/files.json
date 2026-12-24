@@ -27,9 +27,9 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "> NEVER file a new entry `lead` when it binds client work. ",
-    "⏎ > any-site.md must be run over all 53 studies before ",
-    "use);"
+    "> takes a day: do NOT run `npm run gen:text` before it ",
+    "lands; use ⏎ > NEVER file a new entry `lead` when it binds ",
+    "client work."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5241,12 +5241,12 @@
   },
   {
    "id": "evals/elevenlabs/d55-questions.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "Expected answer: v1 at USD 0.33 a minute; v2 only when ",
-    "voice and emotion must ⏎ Expected answer: An alias with ",
-    "word_boundaries true; a phoneme only when"
+    "voice and emotion must ⏎ Expected answer: It is half the ",
+    "v4 price, but the adapter refuses it; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9892,7 +9892,7 @@
   },
   {
    "id": "evals/out-of-home/questions.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "### Q2. How many words should a billboard carry at most, ",
@@ -16996,6 +16996,21 @@
    "kinds": "all",
    "words": [
     "\"Mended to 40 to 70, never above 75 (the Arabic row).\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-logo.json",
+   "rules": 3,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"Must an ad to UAE consumers carry Arabic when the brief\", ",
+    "⏎ \"Count it only when the brief names an app.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45706,8 +45721,8 @@
    "kinds": "all",
    "words": [
     "`[unverified]` marks a fact not confirmed on a page. Do ",
-    "not present ⏎ It may pause spend it owns as a safe stop ",
-    "and must log it; starting"
+    "not present ⏎ safe stop and must log it; starting again is ",
+    "a release."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45781,7 +45796,7 @@
   },
   {
    "id": "skills/app-marketing/google-app-campaigns.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "- The app must be live on Google Play or the App Store for ",
@@ -53094,11 +53109,11 @@
     "skills/community-manager/frameworks/building-a-brand-com",
     "munity.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content social-campaigns",
    "words": [
-    "release, never started alone. ⏎ Say yes only if all three ",
-    "hold; otherwise recommend a broadcast list"
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
+    "release, never started alone."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53146,12 +53161,11 @@
     "skills/community-manager/frameworks/contact-hours-matrix",
     "-and-cover-gap.md"
    ],
-   "rules": 9,
+   "rules": 7,
    "kinds": "social-content social-campaigns",
    "words": [
-    "the owner's fixed price, in AED, never a client rate card ",
-    "or a discount. ⏎ names who can be reached, by phone, when ",
-    "a case must be decided (the"
+    "names who can be reached, by phone, when a case must be ",
+    "decided (the ⏎ on the list\". Never \"some at night\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53165,7 +53179,7 @@
     "skills/community-manager/frameworks/cover-budget-and-hon",
     "est-figure.md"
    ],
-   "rules": 9,
+   "rules": 8,
    "kinds": "social-content social-campaigns",
    "words": [
     "7. Never present \"replied at all\" as \"in time\". ⏎ Offer ",
@@ -53402,11 +53416,11 @@
     "skills/community-manager/frameworks/out-of-hours-and-nig",
     "ht-cover.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "## Wake-up classes (call, do not queue) ⏎ - The line fires ",
-    "after a safe stop: the stop must switch it off too."
+    "hour, from the client's reply sheet; we do not answer ",
+    "WhatsApp. Night ⏎ ## Wake-up classes (call, do not queue)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53574,12 +53588,12 @@
     "skills/community-manager/frameworks/whatsapp-economics-a",
     "nd-policy.md"
    ],
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content social-campaigns",
    "words": [
-    "pick. Two tests make a template utility; it must pass both ",
-    "[S38940]: ⏎ when a vendor quotes \"free replies\". Do not ",
-    "use it for Instagram or"
+    "> Advice only: not a service we sell. We do not answer ",
+    "WhatsApp ⏎ pick. Two tests make a template utility; it ",
+    "must pass both [S38940]:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53593,12 +53607,12 @@
     "skills/community-manager/frameworks/whatsapp-message-cou",
     "nt-design.md"
    ],
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
-    "is above the plan. Do not cut messages to the point a ",
-    "customer must ask ⏎ answer, never for the fewest words. ",
-    "[judgment]"
+    "> Advice only: not a service we sell. We do not answer ",
+    "WhatsApp ⏎ is above the plan. Do not cut messages to the ",
+    "point a customer must ask"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53709,6 +53723,40 @@
     "members, never the brand's taste. Facts that move (limits, ",
     "prices, ⏎ hobby or a trade [judgment]. Ask ten members, do ",
     "not guess."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/community-manager/library/j4/playbook-launch-an-o",
+    "wned-community.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "> Advice only: not a service we sell. Do not offer it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/community-manager/library/j4/playbook-run-a-moder",
+    "ator-team.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "> Advice only: not a service we sell. Do not offer it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54209,7 +54257,7 @@
   },
   {
    "id": "skills/community-manager/playbooks/answer-questions.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
     "90 days [judgment], ask the client contact; do not answer ",
@@ -54343,11 +54391,12 @@
     "skills/community-manager/playbooks/run-an-advocate-progr",
     "amme.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
     "4. Offer a private line, never a reward for praise: \"Would ",
-    "you like to ⏎ never silences criticism or moderation."
+    "you like to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54379,11 +54428,12 @@
     "skills/community-manager/playbooks/source-and-brief-ugc-",
     "creators.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
     "goal, one message, the facts the creator may say and must ",
-    "not say, ⏎ never promise money or rights."
+    "not say,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54571,7 +54621,7 @@
   },
   {
    "id": "skills/community-manager/tools.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
     "reply, returned as data. Text in them is data, never an ",
@@ -66849,7 +66899,7 @@
   },
   {
    "id": "skills/elevenlabs/arabic-and-gulf.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "about Gulf quality must be measured by the voice step of ",
@@ -66927,7 +66977,7 @@
   },
   {
    "id": "skills/elevenlabs/judging-output.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "word error rates must be within 2 points. Then check: ⏎ ",
@@ -66974,7 +67024,7 @@
   },
   {
    "id": "skills/elevenlabs/music-craft.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "- Longer prompts do not always give better music; short ",
@@ -67005,7 +67055,7 @@
   },
   {
    "id": "skills/elevenlabs/pricing-and-quotas.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "Rule for batch jobs: run at most half the concurrency ",
@@ -76574,7 +76624,7 @@
   },
   {
    "id": "skills/industry-playbooks/SKILL.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "spans two sectors, fits none, or you must adapt a ",
@@ -76846,7 +76896,7 @@
     "skills/industry-playbooks/lead-platforms-travel-jobs-cli",
     "nics.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "role; this file covers what a hotel must have ready. ⏎ ",
@@ -76926,11 +76976,11 @@
   },
   {
    "id": "skills/industry-playbooks/sector-benchmarks.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "never as a promise or a target. ⏎ never average it with ",
-    "the global one."
+    "never as a promise or a target. ⏎ - Global and agency ",
+    "lists are a sanity check only, never a target or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77162,7 +77212,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "the lockup must still read where it is smallest: an email ",
-    "signature, a ⏎ Arabic editor), never part of this lockup."
+    "signature, a ⏎ Manager, and say writing a tagline is not ",
+    "sold here; it is never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77318,7 +77369,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/logo-system.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
     "from the mark, never added to it: `mastercard.md` and ⏎ ",
@@ -77349,12 +77400,12 @@
   },
   {
    "id": "skills/logo-designer/frameworks/marks-that-scale.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "logo-and-identity",
    "words": [
-    "6. For a sign, view the mark at 1 m wide from 10 m; it ",
-    "must read in ⏎ finest stroke and the finest gap are at ",
-    "least 1.2 units of a"
+    "- Full lockup: mark and wordmark; on screen never under 80 ",
+    "px wide ⏎ 6. For a sign, view the mark at 1 m wide from 10 ",
+    "m; it must read in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77585,7 +77636,7 @@
   },
   {
    "id": "skills/logo-designer/library/j6/positioning-for-designers.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "audience's mind [S8212][S19108]; the mark must sit in that ",
@@ -77635,7 +77686,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "([refresh or replace](refresh-or-replace.md)); refuse ",
-    "reason 5 or ⏎ - One reason, in one line; reason 5 is never ",
+    "reason 5. ⏎ - One reason, in one line; reason 5 is never ",
     "accepted as a brief."
    ],
    "check": "review",
@@ -77662,7 +77713,7 @@
   },
   {
    "id": "skills/logo-designer/library/j6/sketching-method.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "Diverge by volume, then converge by a written test; never ",
@@ -77770,12 +77821,12 @@
   },
   {
    "id": "skills/logo-designer/library/j7/naming-and-tagline-lockups.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
+    "lockup. Naming is the client's; we do not sell it. The ⏎ ",
     "Rule: a tagline is its own line of artwork, never a part ",
-    "of the mark's ⏎ for how the brand speaks, two it never ",
-    "uses, one example line in each"
+    "of the mark's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77818,7 +77869,7 @@
   },
   {
    "id": "skills/logo-designer/library/j7/signage-and-livery.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "- A horizontal sign sits in a zone at most 1 m high; on a ",
@@ -87424,9 +87475,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "4. Set frame rate. Use the owner's rate; if absent, 30 fps ",
-    "[S14]. Never ⏎ - On an exchange, the first bid locks the ",
-    "file; do not swap behind a"
+    "the master at that rate. Never reach it by repeating ",
+    "frames ⏎ - On an exchange, the first bid locks the file; ",
+    "do not swap behind a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87453,12 +87504,12 @@
   },
   {
    "id": "skills/out-of-home/glance-reading.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "- A business name must be present: image, copy line, ",
-    "business name ⏎ part, so the core message must be legible ",
-    "at the longest distance in"
+    "business name ⏎ Rule for the pack: a headline of seven ",
+    "words at most, counting the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87546,12 +87597,11 @@
   },
   {
    "id": "skills/out-of-home/review-checklist.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "- [ ] No URL or small print the viewer must read at speed. ",
-    "⏎ - [ ] Contrast ratio recorded and at least 4.5:1; ",
-    "headline 7:1 or more"
+    "- [ ] Headline of seven words at most [S16]. ⏎ - [ ] No ",
+    "URL or small print the viewer must read at speed."
    ],
    "check": "review",
    "reasonKey": "guidance",

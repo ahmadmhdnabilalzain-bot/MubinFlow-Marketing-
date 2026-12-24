@@ -15,9 +15,9 @@ website (website): 272 cards
   copywriter: 407273 bytes handed, 0 cards not found
   judge: 407273 bytes handed, 0 cards not found
 logo (logo-and-identity): 200 cards
-  logo-designer: 374327 bytes handed, 0 cards not found
-  copywriter: 374327 bytes handed, 0 cards not found
-  judge: 374327 bytes handed, 0 cards not found
+  logo-designer: 374056 bytes handed, 0 cards not found
+  copywriter: 374056 bytes handed, 0 cards not found
+  judge: 374056 bytes handed, 0 cards not found
 ad (social-campaigns): 277 cards
   media-generation: 131415 bytes handed, 0 cards not found
   copywriter: 294858 bytes handed, 0 cards not found

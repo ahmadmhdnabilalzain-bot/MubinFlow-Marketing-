@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7beab6f5cc",
+   "hash":"f4aa3ca19b",
    "tags":[
    "read","release","store","pages","auditing","listings","events",
    "install"
@@ -10,11 +10,11 @@
    [15,1,"App marketing (shared pack)"],
    [25,2,"How to use this pack"],
    [36,2,"Acting alone"],
-   [52,2,"Router"]
+   [51,2,"Router"]
   ]},
   {"file":
    "apple-ads.md",
-   "hash":"e12f245d8a",
+   "hash":"4072fc1aa2",
    "tags":[
    "search","page","judgment","campaigns","conversions","match","groups",
    "product"
@@ -87,10 +87,10 @@
   ]},
   {"file":
    "google-app-campaigns.md",
-   "hash":"5883e2ab6d",
+   "hash":"869adf91aa",
    "tags":[
    "campaigns","installs","assets","google","judgment","conversions",
-   "events","learning"
+   "learning","events"
   ],"sections":[
    [1,1,"Google app campaigns"],
    [9,2,"What the campaign type is"],
@@ -107,44 +107,43 @@
   ]},
   {"file":
    "in-app-events.md",
-   "hash":"150708391a",
+   "hash":"239c12f1f3",
    "tags":[
-   "events","days","page","judgment","published","starts","dates",
-   "review"
+   "events","days","page","judgment","published","starts","dates","name"
   ],"sections":[
    [1,1,"In-app events (Apple) and promotional content (Google)"],
    [9,2,"Apple in-app events"],
    [30,2,"Re-read 2026-12-14 [S14433]"],
    [38,2,"Google Play"],
    [60,2,"Calendar rules for the UAE"],
-   [71,2,"Decision rules"],
-   [81,2,"Failure modes"],
-   [91,2,"Choosing"],
-   [101,2,"Traps"],
-   [109,2,"Read log 2026-12-14"]
+   [72,2,"Decision rules"],
+   [82,2,"Failure modes"],
+   [92,2,"Choosing"],
+   [102,2,"Traps"],
+   [110,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "launch-and-audit-playbook.md",
-   "hash":"1146c2f517",
+   "hash":"2e4be807f7",
    "tags":[
-   "launch","listing","plan","installs","audit","goal","event","first"
+   "plan","launch","listing","installs","audit","goal","event","arabic"
   ],"sections":[
    [1,1,"App marketing: launch plan and audit playbook"],
    [8,2,"Inputs"],
    [14,2,"Launch plan (steps)"],
-   [45,2,"Audit checklist (pass or fail on evidence)"],
-   [57,2,"Worked example (fictional): Rimal Roastery"],
-   [68,2,"Quality gate (hand-in)"],
-   [77,2,"Choosing"],
-   [84,2,"Failure modes"],
-   [90,2,"Traps"],
-   [96,2,"Read log 2026-12-14"]
+   [46,2,"Audit checklist (pass or fail on evidence)"],
+   [58,2,"Worked example (fictional): Rimal Roastery"],
+   [69,2,"Quality gate (hand-in)"],
+   [78,2,"Choosing"],
+   [85,2,"Failure modes"],
+   [91,2,"Traps"],
+   [97,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "meta-app-promotion.md",
-   "hash":"d3cb9ce8cb",
+   "hash":"2809cbbe2b",
    "tags":[
-   "campaigns","event","page","promotion","read","advantage","judgment",
+   "campaigns","read","event","page","promotion","advantage","judgment",
    "skadnetwork"
   ],"sections":[
    [1,1,"Meta app promotion"],
@@ -159,28 +158,28 @@
   ]},
   {"file":
    "paywalls-and-upgrade-screens.md",
-   "hash":"c2462ad5bb",
+   "hash":"e7d30553bb",
    "tags":[
    "trial","first","plan","price","judgment","paywalls","store","value"
   ],"sections":[
    [1,1,"Paywalls and upgrade screens"],
-   [14,2,"Decide whether there is a paywall problem"],
-   [33,2,"When to show it"],
-   [48,2,"What the screen must hold"],
-   [67,2,"Trials and the first charge"],
-   [82,2,"Local fit for the UAE"],
-   [98,2,"What to test, and how"],
-   [116,2,"Cancellation and winning back"],
-   [127,2,"Failure modes"],
-   [139,2,"Re-read 2026-12-14 [S14441]"],
-   [146,2,"Google Play billing, read 2026-12-14 [S16620]"],
-   [163,2,"Choosing"],
-   [176,2,"Traps"],
-   [185,2,"Read log 2026-12-14"]
+   [17,2,"Decide whether there is a paywall problem"],
+   [36,2,"When to show it"],
+   [51,2,"What the screen must hold"],
+   [70,2,"Trials and the first charge"],
+   [85,2,"Local fit for the UAE"],
+   [101,2,"What to test, and how"],
+   [119,2,"Cancellation and winning back"],
+   [130,2,"Failure modes"],
+   [142,2,"Re-read 2026-12-14 [S14441]"],
+   [149,2,"Google Play billing, read 2026-12-14 [S16620]"],
+   [166,2,"Choosing"],
+   [179,2,"Traps"],
+   [188,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "product-page-variants.md",
-   "hash":"f068ec2137",
+   "hash":"038830f641",
    "tags":[
    "page","tests","read","custom","experiments","apple","judgment","link"
   ],"sections":[
@@ -200,26 +199,26 @@
   ]},
   {"file":
    "push-and-in-app-messages.md",
-   "hash":"467cb6e97a",
+   "hash":"43e072d4d6",
    "tags":[
-   "push","judgment","android","first","messages","notifications","read",
-   "consent"
+   "push","judgment","android","messages","first","notifications","read",
+   "sends"
   ],"sections":[
    [1,1,"Push notifications and in-app messages"],
-   [9,2,"Rules on the stores"],
-   [23,2,"Android permission, read 2026-12-14 [S14436]"],
-   [41,2,"Ask for permission well"],
-   [52,2,"Message types (judgment)"],
-   [62,2,"Cadence and timing"],
-   [74,2,"Test plan"],
-   [80,2,"Failure modes"],
-   [94,2,"Choosing"],
-   [107,2,"Traps"],
-   [113,2,"Read log 2026-12-14"]
+   [12,2,"Rules on the stores"],
+   [26,2,"Android permission, read 2026-12-14 [S14436]"],
+   [44,2,"Ask for permission well"],
+   [55,2,"Message types (judgment)"],
+   [65,2,"Cadence and timing"],
+   [77,2,"Test plan"],
+   [83,2,"Failure modes"],
+   [97,2,"Choosing"],
+   [109,2,"Traps"],
+   [115,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "retention-uninstalls.md",
-   "hash":"c2bb4b7986",
+   "hash":"eea6badae7",
    "tags":[
    "judgment","retention","users","cohort","installs","source","first",
    "read"
@@ -228,14 +227,14 @@
    [8,2,"Measures"],
    [22,2,"Diagnose in this order"],
    [41,2,"Levers (judgment)"],
-   [53,2,"Re-read 2026-12-14 [S14439]"],
-   [61,2,"Targets"],
-   [68,2,"Failure modes"],
-   [74,2,"Worked mini-example (fictional)"],
-   [84,2,"Advanced methods"],
-   [97,2,"Choosing"],
-   [107,2,"Traps"],
-   [112,2,"Read log 2026-12-14"]
+   [55,2,"Re-read 2026-12-14 [S14439]"],
+   [63,2,"Targets"],
+   [70,2,"Failure modes"],
+   [76,2,"Worked mini-example (fictional)"],
+   [86,2,"Advanced methods"],
+   [99,2,"Choosing"],
+   [109,2,"Traps"],
+   [114,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "skan-adattributionkit.md",
@@ -339,7 +338,7 @@
   ]},
   {"file":
    "store-listing.md",
-   "hash":"8b45c03c99",
+   "hash":"51f1e2825c",
    "tags":[
    "screenshots","arabic","characters","page","text","name","read",
    "description"
@@ -380,7 +379,7 @@
   ]},
   {"file":
    "uae-app-sectors.md",
-   "hash":"77ff1d01c5",
+   "hash":"8eec5f6911",
    "tags":[
    "judgment","page","users","cent","check","clients","million","percent"
   ],"sections":[
