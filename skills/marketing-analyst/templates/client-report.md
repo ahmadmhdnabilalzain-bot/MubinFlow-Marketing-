@@ -21,7 +21,7 @@ Analyst never sends it to the client. Playbook:
 
 ## Results against goal
 | KPI | Goal (unit, date) | Actual | Gap | Pace | Status | Source |
-- Status: ahead | on track | behind | not measurable yet. Source: client's
+- KPI status: ahead | on track | behind | not measurable yet. Source: client's
   log | platform | analytics.
 - Budget pacing: media spend to date against budget (AED, percentage).
 - Comparison basis: periods and how holidays were aligned.

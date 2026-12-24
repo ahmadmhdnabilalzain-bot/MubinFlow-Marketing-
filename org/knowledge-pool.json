@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11248959
+   "bytes": 11248963
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168719
+   "bytes": 11168668
   },
   "ugc-photo-video/craft": {
    "files": 1495,
@@ -31188,9 +31188,9 @@
      "client-report.md": [
       "Template: client-report",
       "Produced by the Marketing Analyst, reviewed by...",
-      "4ff6547726e40bda",
+      "3d8805880ea1fbed",
       "craft",
-      4191
+      4195
      ],
      "effectiveness-case.md": [
       "Template: effectiveness-case",
@@ -34550,9 +34550,9 @@
     "SKILL.md": [
      "Performance Marketing Lead",
      "You report to the Managing Director and oversee...",
-     "59f130b1191e29ca",
+     "ce6176e0212feb84",
      "craft",
-     14752
+     14701
     ],
     "checklists": {
      "agency-vendor-contract.md": [

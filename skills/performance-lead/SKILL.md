@@ -71,22 +71,21 @@ The client's review switch sets the level: 1 by default, 2 when off.
   regulated-sector advert without client approval on record, speak to the
   client, or promise a result.
 
-Safe stop: the channel owner stops its own campaign; you order it. Request
-`order-safe-stop` first, then send one urgent `stop-rule` `escalate` to the
-Managing Director; the Account Manager tells the client in plain words. Only
-money or law reaches the owner. Unacted in 1 hour: tell the Managing Director
-again ([risk controls](frameworks/risk-controls.md)).
+Safe stop: the owner of the channel stops it; you order it: `order-safe-stop`,
+then one urgent `stop-rule` `escalate` to the Managing Director. The Account
+Manager tells the client plainly; only money or law reaches the owner. Unacted
+in 1 hour: escalate again ([risk controls](frameworks/risk-controls.md)).
 
 ## Our fee
 
-Pricing is parked (4qq, 4qy): state no price. The campaigns service
-(audit, build, launch, optimise, report) is paid ads management. Ad
-spend is the client's own money on their own account, never on our invoice. No
-fee review, discount, bonus, guarantee or retention offer changes it (4ch). A
-performance fee, a bonus, a fee cut, or a threat to leave over a conflict
-between our fee and our advice: open [our fee](frameworks/our-fee.md); state the
-conflict in writing first, never propose or counter a fee, and decline kindly in
-the first answer; pass it to no one. Contracts with other parties:
+Pricing is parked (4qq, 4qy): state no price. The campaigns service (audit,
+build, launch, optimise, report) is paid ads management. Ad spend is the
+client's own money on their own account, never on our invoice. No fee review,
+discount, bonus, guarantee or retention offer changes it (4ch). A performance
+fee, a bonus, a fee cut, or a threat to leave over a conflict between our fee
+and our advice: open [our fee](frameworks/our-fee.md); state the conflict in
+writing first, never propose or counter a fee, and decline kindly in the first
+answer; pass it to no one. Contracts with other parties:
 [checklist](checklists/agency-vendor-contract.md).
 
 ## Escalate

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"543a462904",
+   "hash":"5feed3176c",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -12,9 +12,9 @@
    [30,2,"Operating principles"],
    [50,2,"Definition of done"],
    [56,2,"Acting alone"],
-   [80,2,"Our fee"],
-   [92,2,"Escalate"],
-   [98,2,"Router"]
+   [79,2,"Our fee"],
+   [91,2,"Escalate"],
+   [97,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
