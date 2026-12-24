@@ -26,7 +26,7 @@ second of its recording.
 | 13-18 | home, 489-522 | change: truck view swings up into yard |
 | 19-24 | home, 525-567 | change: real yard becomes data |
 | 25-30 | home, 435-450 | change: top view swaps wire and daylight |
-| 31-36 | phone recordings | truck, typed line, yard, logos, menu, quote |
+| 31-36 | phone, 8, 16, 20, 44, 3, 111 | truck, typed line, yard, menu, quote |
 ## 4. What happens, second by second
 - 0 to 2 s: pale grey with faint route lines.
 - 3.9 to 5.5 s: the T mark, then the name grows out of it.
