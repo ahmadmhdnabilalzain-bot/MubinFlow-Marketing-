@@ -30,9 +30,10 @@ test one slot at a time ([testing](testing-copy.md)).
 - **Stands alone.** A module must read correctly after any module of
   the next slot. No "it", "this" or "they" that refers back to another
   module; no "and" or "but" starting a module.
-- **Same person, same number.** Pick the address once for the kit (the
-  masculine singular imperative, for example) and keep it in every
-  variant. In Arabic, adjectives, verbs and pronouns agree with gender
+- **Same person, same number.** Pick the address once for the kit (nouns
+  or brand "we" for a mixed audience; masculine singular only when the
+  client chooses it) and keep it in every variant. In Arabic, adjectives, verbs
+  and pronouns agree with gender
   and number, so a hook addressed to "you (f.)" cannot sit above a body
   addressed to "you (m.)".
 - **Claim and qualifier travel together.** The qualifier lives inside
@@ -153,8 +154,8 @@ the Offer "Ramadan box, AED 138." fails after the offer date: the gift
 hook now promises a box that does not exist. The fix is to give the
 hook and the offer one expiry date, or to keep the hook evergreen.
 Arabic variant of Hook A, written from the plan, not translated: "الطازج
-تاريخ، مو كلمة." (Fresh is a date, not a word.) The Gulf "مو" is
-deliberate for the voice; the module id differs only in language code.
+تاريخٌ لا كلمة." (Fresh is a date, not a word.) Formal MSA, since the client
+asked for no dialect; the module id differs only in language code.
 
 ## Failure modes
 

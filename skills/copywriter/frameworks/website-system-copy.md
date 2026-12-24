@@ -108,8 +108,9 @@ pages together and are the developer's job; each page names itself and its pair
 
 Address in Arabic system strings: follow the sheet. Where it is silent, prefer
 noun forms and `يرجى` with the verbal noun, which suit a mixed business
-audience; the UAE government's own guidance settles on the masculine form for
-everyone, or `يرجى` with the verbal noun [S40110]. Do not use slash forms
+audience; the UAE government's own guidance allows the masculine form for
+everyone, or `يرجى` with the verbal noun [S40110]. We use the masculine only
+when the client chooses it, recorded. Do not use slash forms
 (`أدخل/ي`). Keep one choice across the site, so the same action has the same
 words on every page; see [address and gender](arabic-address-gender.md).
 
