@@ -114,7 +114,7 @@ are shown only as context.
    lower as provisional, and put "agree the rule" as the first next
    action through the Account Manager.
 2. A preview the client has not answered within 48 hours counts as
-   approved from hour 48; a final preview, from hour 24 (ledger 4ft).
+   approved from hour 48, the final preview too (ledger 4ry).
    Credit it in earned value and say the hour it was sent and the hour
    it counted. A regulated review by a named reviewer is not a
    preview: no silence rule applies

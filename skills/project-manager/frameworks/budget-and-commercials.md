@@ -27,8 +27,8 @@ against it [S24]. Time-phase every line by week, so a slip moves cost.
    ([supplier booking](../playbooks/supplier-booking.md)).
    Done when every purchase order and every timesheet entry is
    attached to a deliverable.
-   An overseas supplier invoice not yet received is still cost; its
-   VAT: [reverse charge](../../compliance/vat-filing-and-reverse-charge.md).
+   An overseas supplier invoice not yet received is still cost. The
+   agency is not VAT registered: the billed amount is the cost.
 2. Committed cost: orders placed and not invoiced. Report it, since it
    is spent in effect.
 3. Earned value (optional, for large projects): planned value is
