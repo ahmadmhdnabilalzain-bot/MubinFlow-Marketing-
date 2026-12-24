@@ -21,3 +21,7 @@
   now a dialect only when the client asks, checked by gate and listening.
 - `docs/benchmarks/pizzahutuae.md` lines 97 and 100: named "Seedance 2.5";
   now "Muse Video 2 or Happy Wan".
+- `docs/benchmarks/pumame.md` line 70: named "Seedance"; now "Muse Video 2
+  or Happy Wan".
+- `docs/benchmarks/pumame.md` line 75: sound mix with no condition on
+  generated music; now states none goes in a client piece until the plan.
