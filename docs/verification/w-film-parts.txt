@@ -15,18 +15,18 @@ The list marks the loaves as the client's own product, so a real order
 would next ask the client for a photograph. Shots s2 to s5 ask for Blender;
 this machine has none, so they would be held.
 
-COST (corrected: the first figure, USD 1.64, left out the loop's draft
-render). Through the loop a picture is a 1K draft and a 2K final, 0.057 +
-0.077 = 0.134; a test take of both models is 0.72, draft and final 1.44.
-One 30 s film (2 cast, 2 places, 2 props, 12 pictures), no model calls:
-  clean pass   USD 3.05  (12 x 0.134 + 1.44)
-  likely       USD 3.58  (16 pictures: ASSUMED one in three made again;
-                          no refusal rate has been measured)
-  worst, caps  USD 7.70  (36 x 0.134 + two paired takes)
-Caps: a picture is tried 3 times (AGAIN 2), a lead has 3 candidates, the
-list is asked 3 times, a second test take and no third. A held film is not
-re-run by itself; a run started again tries an unfinished picture anew. The
-order's cap in the usage gate stops any of it.
+COST, one 30 s film at the table in code (partsCost, 2 cast, 2 room
+sides, 2 props, 20 pictures), draft and final counted, no model calls
+  first time   USD 8.92  (parts 4.12 + 30 s of shots on Muse 4.80)
+  likely       USD 9.86  (ASSUMED one picture in three made again; no
+                          refusal rate has been measured)
+  worst        USD 37.32 (every picture three times; two takes for each of
+                          three framings; blocking clips and Happy Wan)
+A clip sent with a request is billed by its seconds too, so it doubles that
+request. No money limit stands before launch (4ys): nothing is refused for
+the cap; every paid call is written to <id>-paid-calls.json before it is
+made and returned with the film's answer. The usage gate is unchanged.
+Earlier figures (1.64, 3.05) were too low and are replaced.
 
 BLENDER, real, CPU, this container (4 cores, no GPU), 24 December 2026
 bpy 5.3.0 from packages/studio/three-d/scripts/install-blender.sh, outside
@@ -36,8 +36,8 @@ renderScene -> ffmpeg. A figure of boxes behind a table, camera push-in.
   render and join: 168 s (an earlier like scene: 232 s), 2.0 to 2.8 s a
   frame
 Still: w-film-parts-blocking.png.
-NOT DONE: no shot request reads the clip; the gate only checks that it is
-on file.
+The clip goes with the shot's request (Muse video-to-video, Happy Wan
+video reference); planned and priced by media-gen with nothing sent.
 
 THE REVIEW HOLD (4ts/4ua)
 org/gen-loop.json:16-18 reviewHold.held is true. tools/lib/gen-loop.mjs
@@ -95,3 +95,81 @@ SHOTS (camera; model; blender)
     slightly towards the window. He speaks English in a plain, neutral
     accent, warm and unhurried. Room sound: low oven hum and hands brushing.
     No music, no subtitles.
+
+SECOND LIVE FREE RUN, after the made files were wired to every shot
+Command: node --import tsx tools/social-film-live.mjs --free --requests
+         --photo <a product photograph>
+Real writer and film producer; stand-ins for pictures, judge, verdict,
+speech and clips (grey, judged by nobody); no paid call, no fal line;
+Blender real. The list: 6 shots, 5 with a blocking clip. Two paired test
+takes (one a framing), then shot s1 was asked and its door threw. The order
+asked for s1 five times before holding, and each ask was counted.
+
+SHOT s1's REQUEST AS ASKED, whole
+shot s1: reference-to-video on muse_video_2_0, 8 s
+  reference 1: p1-cast-1.png (11183 bytes)
+  reference 2: p1-cast-1-threeQuarter.png (11183 bytes)
+  reference 3: p1-cast-1-full.png (11183 bytes)
+  reference 4: p1-cast-1-hands.png (11183 bytes)
+  reference 5: p1-place-1.png (11183 bytes)
+  reference 6: p1-prop-2-1.png (11183 bytes)
+  reference 7: p1-prop-2-3.png (11183 bytes)
+  voice: 48736 bytes
+  prompt: @Image1 is speaker, face: face, hair, build and clothes. Keep the
+    face and build exactly. Wears: Plain long-sleeved oatmeal shirt, creased
+    at the elbows, cuffs pushed up to show the flour on his forearms. Dark
+    brown canvas apron, worn and lightly floured, plain cloth. The same in
+    every shot. @Image2 is speaker, three quarters: face, hair, build and
+    clothes. Keep the face and build exactly. Wears: Plain long-sleeved
+    oatmeal shirt, creased at the elbows, cuffs pushed up to show the flour on
+    his forearms. Dark brown canvas apron, worn and lightly floured, plain
+    cloth. The same in every shot. @Image3 is speaker, full body: face, hair,
+    build and clothes. Keep the face and build exactly. Wears: Plain long-
+    sleeved oatmeal shirt, creased at the elbows, cuffs pushed up to show the
+    flour on his forearms. Dark brown canvas apron, worn and lightly floured,
+    plain cloth. The same in every shot. @Image4 is speaker, hands: face,
+    hair, build and clothes. Keep the face and build exactly. Wears: Plain
+    long-sleeved oatmeal shirt, creased at the elbows, cuffs pushed up to show
+    the flour on his forearms. Dark brown canvas apron, worn and lightly
+    floured, plain cloth. The same in every shot. @Image5 is the place,
+    bakery: room layout and doorway light. Ignore any people in it. @Image6 is
+    the wooden peel: shape and length, held upright. Keep its shape. @Image7
+    is the wooden peel: shape and length, held upright. Keep its shape. Look:
+    Two named sources only: low morning sun through the open doorway at frame
+    left, and the orange glow from inside the deck oven. The far side of the
+    face is lit and the near cheek falls into soft shadow. No fill lamp and no
+    beauty light; Pale warm morning daylight meets orange oven heat, against
+    brushed steel, floured wood, oatmeal cloth and dark brown canvas. Natural
+    skin and true crust colour; 35 mm for the welcome, 50 mm for the man and
+    the oven, 85 mm for bread. Camera at chest height for the man and just
+    above bench height for bread. Shallow but natural depth; Fine even grain,
+    visible pores, canvas weave, flour dust, small scratches on steel and
+    scorch marks on wood. 24 frames a second. Ends: The peel leans upright
+    against the wall right of the oven. He stands at the closed oven door,
+    turning to it, one hand reaching for the handle. Screen direction: He
+    faces the camera. Eyeline: Straight into the lens. @Image2 defines the
+    layout and light of the deck oven, the steel work bench and the low
+    morning light from the open doorway. Ignore any people in it from it. He
+    stands beside the closed deck oven, one hand resting on the upright wooden
+    peel, looks into the camera and speaks in an easy, neighbourly way.
+    Locked-off camera, 50 mm lens, medium framing, low morning light from the
+    doorway on the left, the far side of his face lit and the near cheek in
+    soft shadow. @Image1 is the speaker: An invented man in his forties with
+    short greying hair and a trimmed, slightly uneven beard, in a plain long-
+    sleeved oatmeal shirt and a dark brown canvas apron, standing beside a
+    bakery oven. Held anchors: face: broad nose, forehead creases, tired kind
+    eyes; hair: short, dark, greying at the sides; build: solid, average
+    height; skin: visible pores, uneven tone, slight oven warmth; wardrobe:
+    oatmeal long-sleeved shirt, dark brown canvas apron; signature: a dusting
+    of flour on his forearms. Keep the face and clothes exactly. The speaker
+    looks at the camera and speaks, and the mouth follows the words of the
+    voice. Lens: 50 mm. Camera: Locked off at chest height. No music. Speech:
+    Heading to work through Al Quoz? The morning loaves at Dune Bakery are
+    nearly out. Come in.. Vertical film, no text on screen.
+
+FAULT THIS REQUEST SHOWED, mended after the run (not run live again)
+"@Image2 defines the layout and light of the deck oven ..." was the plan's
+old picture numbering left in: image 2 is the baker's face. A shot with made
+files now drops those sentences, puts the speaker's face at image 1, and
+names a prop's second picture "another angle". Covered by
+tools/social-genfilm-shots.test.mjs, "no old picture number is left".

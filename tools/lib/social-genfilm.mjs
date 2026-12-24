@@ -109,7 +109,9 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
   const t = promptTrace({ s, film, call, voiceText: voice?.text,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
-  if (s.bound) call = boundCall({ s, call, plate, speaker });
+  // the plan's own numbering of pictures does not fit the made files
+  if (s.bound) call = boundCall({ s, call: { ...call,
+    prompt: s.extends ? call.prompt : prompt }, plate, speaker });
   const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
     ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
