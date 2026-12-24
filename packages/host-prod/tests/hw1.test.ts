@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_TERMS_PLAIN_AR, MARKETING_TERMS_PLAIN_EN,
 } from "@payroll/marketing-signup";
+import { marketingBilling } from "@payroll/marketing/marketing";
 import { hostServices } from "../src";
 import { assumptionReopens } from "../src/reopens";
 import { briefBook } from "../src/first-shot";
@@ -12,6 +13,8 @@ import {
   CLIENT, ENV, FULL, freshDb, host,
 } from "./kit";
 
+type Terms = NonNullable<
+  Parameters<typeof marketingBilling>[3]>["serviceTerms"];
 const OWNER = { userId: "u-owner-1", name: "Sam Owner",
   role: "client-owner" };
 const OPERATOR = { userId: "u-op-1", name: "Olu Operator",
@@ -28,17 +31,26 @@ describe("service terms reach billing", () => {
   async function setup() {
     const h = await host(await freshDb());
     const owner = (h.test.identity.signIn(OWNER, CLIENT) as any).session;
-    const s = hostServices(h);
+    const live = hostServices(h);
+    // every service price is held (org/prices.json): only a dry order may
+    // use one, so the terms are walked over the same host as a dry order
+    const s = { billing: marketingBilling(h.ports, h.capabilities.billing,
+      h.operator.read, { dryOrders: true,
+        // the operator's stored terms, cast as src/services.ts casts them
+        serviceTerms: h.terms.get as unknown as Terms }) };
     const card = ((await h.ports.payments.saveCard(CLIENT,
       { providerRef: "pm_demo_a1" })) as any).cardRef;
     const id = "00000000-0000-4000-8000-00000000a00a";
-    const e: any = await s.billing.orderEstimate({ session: owner,
-      client: CLIENT, id, route: "logo", inquiry: "brief-1",
+    const ask = { session: owner,
+      client: CLIENT, id, route: "logo" as const, inquiry: "brief-1",
       scope: { markName: "Demo", languages: ["en", "ar"],
         usageList: ["card", "sign"], colours: ["#112233"] },
       sheet: { workMicros: 10_000_000, roundMicros: 2_000_000,
         sheetDate: "2026-12-07",
-        lines: [{ label: "logo routes", count: 2 }] } });
+        lines: [{ label: "logo routes", count: 2 }] } };
+    expect(await live.billing.orderEstimate(ask)).toMatchObject(
+      { ok: false, code: "no-price", message: "price not set yet" });
+    const e: any = await s.billing.orderEstimate(ask);
     const pay = () => s.billing.orderService({ session: owner,
       client: CLIENT, id, cardRef: card,
       expectedPrice: e.order.estimate.price, termsAccepted: true,
