@@ -51,8 +51,10 @@ export function shapeFaults(list, dir) {
   if (list.aspect !== SHAPE) return [`shape is ${SHAPE} for this platform, `
     + 'named on the list as `aspect`'];
   const rows = (x) => Array.isArray(x) ? x : [];
-  const files = [...rows(list.cast).map((c) => c?.sheet),
-    ...rows(list.places).map((c) => c?.picture),
+  const files = [...rows(list.cast).flatMap((c) => [c?.sheet,
+    ...Object.values(c?.views ?? {})]),
+    ...rows(list.places).flatMap((c) => [c?.picture,
+      ...rows(c?.sides).map((s) => s?.picture)]),
     ...rows(list.props).flatMap((c) => rows(c?.pictures))];
   return files.filter((f) => str(f) && path.basename(f) === f
     && isFile(path.join(dir, f)))

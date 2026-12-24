@@ -12,6 +12,8 @@ import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
+import { partsPorts } from './social-genfilm-parts-ports.mjs';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -42,11 +44,6 @@ export function planIdOf(jobsRoot, job) {
   return hit?.callId;
 }
 
-const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
-};
 const probe = (file) => {
   const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames',
     '-select_streams', 'v:0', '-show_entries', 'stream=width,height,'
@@ -111,7 +108,7 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   end, refs, audio, source, sourceSeconds, size = '720p',
-  model = 'happy_wan' }) {
+  model = 'happy_wan', video }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -125,6 +122,9 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     'reference_image_urls', `reference-${i + 1}`, r);
   if (audio) add('reference_audio_urls', 'voice', audio);
   if (source) add('video_url', 'source', source);
+  // the blocking clip: Muse's video-to-video, Happy Wan's video reference
+  if (video) add(muse ? 'video_urls' : 'reference_video_urls', 'blocking',
+    video);
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
@@ -134,7 +134,8 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     duration: secs, resolution: muse ? '720p' : size,
     ...(ext ? {} : { aspect_ratio: '9:16' }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
-    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
+      ? { facts: { inputSeconds: secs } } : {}) });
 }
 
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,
@@ -181,6 +182,7 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
+    parts: partsPorts(o),
     /** A dub's price by seconds, for the film's recorded estimate. */
     budget: async () => ({
       dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
