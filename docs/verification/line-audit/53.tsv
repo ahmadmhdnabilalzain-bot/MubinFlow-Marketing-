@@ -164,3 +164,15 @@ evals/generation-specialist/scenarios-stretch.md	86	35752a5ed417	d524f3d783cc	1	
 evals/generation-specialist/scenarios-u10.md	37	901c1e0d4af7	-	0	Pose series drift, voice and delivery proof cases
 evals/generation-specialist/scenarios-watch.md	22	40bfba75bc95	-	0	Pose finished film note and verdict cases
 evals/generation-specialist/scenarios.md	111	0cd5585450af	-	0	Pose plan, refusal, audit and consent cases
+evals/ffmpeg/d20-questions-2.md	148	2cf09b95da59	-	0	Recall ProRes, loudness, tone map and colour tags
+evals/ffmpeg/d20-questions-3.md	242	0406e5a4ecf1	-	0	Recall cutting, joining, frame rate and still commands
+evals/ffmpeg/d20-questions-4.md	168	41972fef0b4c	-	0	Recall filtergraphs, captions, encoders and batch speed
+evals/ffmpeg/d20-questions-5.md	145	ee36d0a1d65d	-	0	Recall delivery versions, streams, overlays and troubleshooting
+evals/ffmpeg/d20-questions.md	169	196469e780d4	-	0	Recall alpha, probes, detectors and encoder measurements
+evals/ffmpeg/questions-2.md	142	38b6bd1a0988	-	0	Answer captions, alpha, metrics and reframing questions
+evals/ffmpeg/questions.md	288	3fa565aebeb6	-	0	Answer seeking, mapping, encoding and audio questions
+evals/google-data/d24-questions.md	201	0a546cb11521	-	0	Answer Places, YouTube and PageSpeed limits and terms
+evals/google-data/questions-2.md	117	2d739e153209	-	0	Recall PageSpeed fields and adapter pitfalls
+evals/google-data/questions.md	285	cbf7b6a4500a	-	0	Recall Places billing, storage and YouTube quota
+evals/google-data/rubric-w3.md	12	08705e0105db	-	0	Mark Search Console AI report date answer
+evals/google-data/scenarios-w3.md	9	c27457bed169	-	0	Pose AI feature clicks question for this year
