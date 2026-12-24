@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f7183a1116",
+   "hash":"970890bb1d",
    "tags":[
    "read","organic","limits","building","file","posts","page","video"
   ],"sections":[
@@ -666,9 +666,9 @@
   ]},
   {"file":
    "meta-ads.md",
-   "hash":"8a64067e73",
+   "hash":"5feac6b788",
    "tags":[
-   "feed","reels","video","text","placements","pages","second",
+   "feed","reels","video","text","pages","placements","second",
    "instagram"
   ],"sections":[
    [1,1,"Meta ads: Facebook and Instagram placements"],
@@ -678,16 +678,16 @@
    [52,2,"Instagram Feed video"],
    [59,2,"Instagram Stories ads"],
    [69,2,"Instagram Reels ads"],
-   [81,2,"Facebook Feed image"],
-   [89,2,"Facebook Feed video"],
-   [100,2,"Carousel (all placements)"],
-   [113,2,"Safe zones"],
-   [131,2,"Text limits and truncation"],
-   [139,2,"When the standard move is wrong"],
-   [151,2,"Advanced methods"],
-   [166,2,"Choosing"],
-   [178,2,"Traps"],
-   [186,2,"Read log 2026-12-14"]
+   [82,2,"Facebook Feed image"],
+   [90,2,"Facebook Feed video"],
+   [102,2,"Carousel (all placements)"],
+   [115,2,"Safe zones"],
+   [133,2,"Text limits and truncation"],
+   [141,2,"When the standard move is wrong"],
+   [153,2,"Advanced methods"],
+   [168,2,"Choosing"],
+   [180,2,"Traps"],
+   [188,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "meta-advantage-creative.md",
@@ -740,17 +740,17 @@
   ]},
   {"file":
    "meta-placement-sizes.md",
-   "hash":"63f606e97f",
+   "hash":"747ac7ac24",
    "tags":[
-   "reels","stories","facebook","instagram","text","minimum","second",
+   "reels","facebook","instagram","stories","text","minimum","second",
    "headline"
   ],"sections":[
    [1,1,"Meta ads: sizes, safe zones and copy lengths per placem…"],
    [10,2,"Two sizes for 9:16: which to export"],
-   [31,2,"Per placement (Ads Guide, read 2026-12-14)"],
-   [69,2,"Safe zones"],
-   [83,2,"Copy lengths and the fit rule"],
-   [109,2,"Traps"]
+   [29,2,"Per placement (Ads Guide, read 2026-12-14)"],
+   [67,2,"Safe zones"],
+   [81,2,"Copy lengths and the fit rule"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "microsoft-apple-ads.md",
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "ceilings-organic.md",
-   "hash":"c9370697b7",
+   "hash":"27163e9414",
    "tags":[
    "page","unverified","judgment","video","accepts","deliver","size",
    "published"
@@ -850,18 +850,18 @@
    [1,1,"Organic delivery ceilings"],
    [13,2,"Re-read 2026-12-14 [S14489]"],
    [22,2,"Instagram ([accepts](instagram.md))"],
-   [50,2,"Facebook ([accepts](facebook.md))"],
-   [68,2,"TikTok ([accepts](tiktok.md))"],
-   [80,2,"YouTube ([accepts](youtube.md))"],
-   [100,2,"LinkedIn ([accepts](linkedin.md))"],
-   [115,2,"X ([accepts](x.md))"],
-   [131,2,"Snapchat ([accepts](snapchat.md))"],
-   [139,2,"Pinterest and Threads ([accepts](pinterest-threads.md))"],
-   [149,2,"WhatsApp ([accepts](whatsapp.md))"],
-   [157,2,"Google Business Profile ([accepts](google-business-prof…"],
-   [163,2,"Choosing"],
-   [170,2,"Traps"],
-   [174,2,"Read log 2026-12-14"]
+   [49,2,"Facebook ([accepts](facebook.md))"],
+   [67,2,"TikTok ([accepts](tiktok.md))"],
+   [79,2,"YouTube ([accepts](youtube.md))"],
+   [99,2,"LinkedIn ([accepts](linkedin.md))"],
+   [114,2,"X ([accepts](x.md))"],
+   [130,2,"Snapchat ([accepts](snapchat.md))"],
+   [138,2,"Pinterest and Threads ([accepts](pinterest-threads.md))"],
+   [148,2,"WhatsApp ([accepts](whatsapp.md))"],
+   [156,2,"Google Business Profile ([accepts](google-business-prof…"],
+   [162,2,"Choosing"],
+   [169,2,"Traps"],
+   [173,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "creator-partnerships.md",
@@ -1077,10 +1077,10 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"388839f1a2",
+   "hash":"de1fd80e07",
    "tags":[
-   "shorts","upload","file","thumbnails","mbps","recommended","youtube",
-   "audio"
+   "shorts","upload","file","thumbnails","recommended","youtube","audio",
+   "mbps"
   ],"sections":[
    [1,1,"YouTube: video, Shorts, thumbnails, channel art"],
    [9,2,"Upload limits [S43]"],

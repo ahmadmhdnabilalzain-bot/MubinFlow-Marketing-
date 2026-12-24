@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11304333
+   "bytes": 11304329
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10552872
+   "bytes": 10552787
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11151700
+   "bytes": 11151592
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10188535
+   "bytes": 10188450
   },
   "website/order-steps": {
    "files": 61,
@@ -33307,9 +33307,9 @@
     "tool-remotion.md": [
      "Remotion: React components rendered to video",
      "Read when the piece is built in Remotion (`remo...",
-     "76d29171a5a177b6",
+     "a6e24985d4f51811",
      "craft",
-     13793
+     13789
     ],
     "toolbox.md": [
      "Toolbox: choosing the tool for the piece",
@@ -34991,9 +34991,9 @@
     "SKILL.md": [
      "Platform specs",
      "One place for sizes and limits, so no role pack...",
-     "e512d2666a416225",
+     "9209c470c7f9582c",
      "craft",
-     9425
+     9420
     ],
     "ads": {
      "ai-search-ads.md": [
@@ -35076,9 +35076,9 @@
      "meta-ads.md": [
       "Meta ads: Facebook and Instagram placements",
       "Verified: 2026-12-14",
-      "a51fd05328d7d32f",
+      "045290a805e05eda",
       "craft",
-      8631
+      8727
      ],
      "meta-advantage-creative.md": [
       "Meta Advantage+ creative: what the system changes",
@@ -35104,9 +35104,9 @@
      "meta-placement-sizes.md": [
       "Meta ads: sizes, safe zones and copy lengths pe...",
       "Verified: 2026-12-14 (Meta Ads Guide and Help C...",
-      "4011612e98011fbf",
+      "9c757bf4980c0cb1",
       "craft",
-      5800
+      5681
      ],
      "microsoft-apple-ads.md": [
       "Microsoft Advertising and Apple Ads",
@@ -35176,9 +35176,9 @@
      "ceilings-organic.md": [
       "Organic delivery ceilings",
       "Verified: 2026-12-14",
-      "2e554af48f8cecb5",
+      "56870cdb3ff4953c",
       "craft",
-      9236
+      9157
      ],
      "creator-partnerships.md": [
       "Paid creator partnerships: Instagram and TikTok",
@@ -35267,9 +35267,9 @@
      "youtube.md": [
       "YouTube: video, Shorts, thumbnails, channel art",
       "Verified: 2026-12-14",
-      "19abe002f9a4f828",
+      "25ae305d6c254d2c",
       "craft",
-      8010
+      8013
      ]
     },
     "quick-reference.md": [
