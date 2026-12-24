@@ -2289,19 +2289,19 @@
    "competitor-watch.md",
    "hash":"e78326852e",
    "tags":[
-   "rivals","pages","reading","date","library","month","lists","reviews"
+   "rivals","page","read","date","library","month","lists","reviews"
   ],"sections":[
    [1,1,"Playbook: competitor watch"],
    [9,2,"Trigger"],
-   [19,2,"Inputs"],
-   [34,2,"What is public, and what is not"],
-   [65,2,"Steps"],
-   [147,2,"Alert thresholds: when it cannot wait for the month"],
-   [168,2,"Decision points"],
-   [187,2,"Quality gate"],
-   [199,2,"Failure modes"],
-   [210,2,"Effort"],
-   [215,2,"Choosing"]
+   [23,2,"Inputs"],
+   [38,2,"What is public, and what is not"],
+   [69,2,"Steps"],
+   [151,2,"Alert thresholds: when it cannot wait for the month"],
+   [172,2,"Decision points"],
+   [191,2,"Quality gate"],
+   [203,2,"Failure modes"],
+   [214,2,"Effort"],
+   [219,2,"Choosing"]
   ]},
   {"file":
    "content-pillars-campaigns.md",

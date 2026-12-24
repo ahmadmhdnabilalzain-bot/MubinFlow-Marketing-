@@ -27,7 +27,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4664223f6a",
+   "hash":"b30cd08625",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -69,7 +69,8 @@
    [352,2,"S40220"],
    [361,2,"S17630"],
    [370,2,"S17631"],
-   [379,2,"S17633"]
+   [379,2,"S17633"],
+   [388,2,"S17640"]
   ]},
   {"file":
    "tools.md",
@@ -741,10 +742,9 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"dffde35b8b",
+   "hash":"8e774dfdde",
    "tags":[
-   "image","layer","edit","default","prompting","upsample","high",
-   "output"
+   "layer","image","edit","prompting","default","mask","upsample","alpha"
   ],"sections":[
    [1,1,"Nano Banana 3: facts for the plan"],
    [11,2,"Use it for / avoid it for"],
@@ -753,7 +753,8 @@
    [45,2,"Edits and references"],
    [57,2,"Settings by brief"],
    [68,2,"fal parameters (read 21 Dec 2026)"],
-   [109,2,"Choosing"]
+   [109,2,"Google's developer guide (read 24 Dec 2026)"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "makers-picture.md",

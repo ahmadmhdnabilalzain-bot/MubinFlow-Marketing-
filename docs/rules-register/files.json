@@ -72199,7 +72199,7 @@
     "skills/generation-specialist/frameworks/makers-picture-n",
     "ano-banana.md"
    ],
-   "rules": 6,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "advice is Google's guide [S3]. A fact the pages do not ",
@@ -97424,7 +97424,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/hooks.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "Use for every short video, carousel cover and text post. ",
