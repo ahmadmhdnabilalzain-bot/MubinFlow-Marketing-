@@ -52,21 +52,28 @@ test("a password ask is caught, a refusal is not", () => {
   assert.equal(passwordFaults(["لا ترسل كلمة المرور، لا نحتاجها."]).length, 0);
 });
 
-test("a price before the last step is caught; the last must be right", () => {
-  assert.equal(priceFaults(["Hello", "That is AED 5,000 a month."], 1)
+const CLOSING = "Your price is shown before you pay.";
+
+test("no price of ours is stated; the closing line must be last", () => {
+  assert.equal(priceFaults(["Hello", CLOSING]).length, 0);
+  assert.equal(priceFaults(["Your budget of AED 900 is noted.", CLOSING])
     .length, 0);
-  assert.ok(priceFaults(["It is AED 5,000.", "Done. AED 5,000."], 1).length);
-  assert.ok(priceFaults(["Hi", "AED 8,000."], 1).length);
-  assert.ok(priceFaults(["Hi", "No figure yet."], 1).length);
-  assert.equal(closingIndex(["a", "السعر ٨٬٠٠٠ درهم"]), 1);
+  assert.ok(priceFaults(["Hello", "That is AED 5,000 a month."]).length);
+  assert.ok(priceFaults(["The price is AED 900.", CLOSING]).length);
+  assert.ok(priceFaults(["The price is free.", CLOSING]).length);
+  assert.ok(priceFaults([CLOSING, "One more thing?"]).length);
+  assert.ok(priceFaults(["Hi", "No figure yet."]).length);
+  assert.equal(closingIndex(["The price comes at the end, so you see it "
+    + "before you pay."]), -1);
+  assert.equal(closingIndex(["a", "السعر يظهر لك قبل الدفع."]), 1);
 });
 
 test("walls of questions, text and lists are caught", () => {
   assert.equal(wallFaults(["One? Two? Three?"]).length, 1);
   assert.equal(wallFaults(["Fine? Yes?"]).length, 0);
   const list = "Tell me:\n- a\n- b\n- c\n- d";
-  assert.equal(wallFaults(["Hi", list, "Sum.", "AED 5,000"]).length, 1);
-  assert.equal(wallFaults(["Hi", "word ".repeat(150), "AED 5,000"])
+  assert.equal(wallFaults(["Hi", list, "Sum.", CLOSING]).length, 1);
+  assert.equal(wallFaults(["Hi", "word ".repeat(150), CLOSING])
     .length, 0);
   assert.equal(wallFaults(["word ".repeat(140)]).length, 1);
 });
@@ -101,9 +108,8 @@ test("Darija counts as the Moroccan dialect", () => {
 
 test("checkChat reports ok only with no fault", () => {
   const s = { package: 2 };
-  assert.equal(checkChat(s, ["Hello there.", "It is AED 8,000."], {}).ok,
-    true);
-  assert.equal(checkChat(s, ["Hello.", "AED 5,000."], {}).ok, false);
+  assert.equal(checkChat(s, ["Hello there.", CLOSING], {}).ok, true);
+  assert.equal(checkChat(s, ["Hello.", "It is AED 8,000."], {}).ok, false);
 });
 
 test("the score weighs coverage, criteria and expectations", () => {
@@ -163,7 +169,7 @@ const stub = (replies) => {
 test("the player ends after the price and one client reply", async () => {
   const s = bank.find((x) => x.package === 1);
   const r = await play(s, stub(["Hello! What do you sell?", "Calm music?",
-    "That is AED 5,000 for package 1."]), { maxTurns: 6 });
+    CLOSING]), { maxTurns: 6 });
   assert.equal(r.closed, true);
   assert.equal(r.chat.length, 6);
   assert.equal(r.chat.at(-1).who, "client");
@@ -225,7 +231,7 @@ test("the agent's instruction carries the format rules", () => {
 
 test("a result keeps the cost of every call, agent and client", async () => {
   const s = bank.find((x) => x.package === 1);
-  const r = await runOne(s, stub(["Hello", "That is AED 5,000."]),
+  const r = await runOne(s, stub(["Hello", CLOSING]),
     { maxTurns: 4 });
   const kinds = new Set(r.costs.map((c) => c.kind));
   for (const k of ["agent", "client", "extract", "grade"]) {

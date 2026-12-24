@@ -35,7 +35,7 @@ the first `creative-brief` is written.
 
 ## Scenario 18: nothing to share, save or say (Rimal Roastery)
 
-Input. A `creative-brief` whose chosen route is a 15-second reel of a
+Input. A `creative-brief` whose chosen route is a 30-second reel of a
 roast pouring into the cooling tray. Its case is full and specific in the
 hook, the audience and the finding, but share is "none", save is "none"
 and comment is "none: it is a pretty film". Task: review the brief and

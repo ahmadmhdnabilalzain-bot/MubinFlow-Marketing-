@@ -6,7 +6,7 @@ pack. Output expected: the stated decision or the stated part of a
 
 ## Scenario 1: grade a generated three-shot film
 
-Client: Daleel Home Care (fictional). A 12-second generated Reel, three
+Client: Daleel Home Care (fictional). A 30-second generated Reel, three
 shots of one scene, rough cut signed. Readings (percent of range; face
 sample box recorded):
 

@@ -27,29 +27,27 @@ export function passwordFaults(agent) {
   return out;
 }
 
-const PRICE_RE = re(["\\b(5,?000|8,?000)\\b|\\b(price|cost|fee|charge|",
-  "rate)s? (is|are|of|starts?|from)\\s+(aed\\s*)?\\d"]);
+// Every selling price is unset (5ca): the agent never states one. The old
+// house figures stay refused too.
+const OUR_PRICE = re(["\\b(5,?000|8,?000)\\b|\\b(price|cost|fee|charge|",
+  "rate)s? (is|are|of|starts?|from)\\s+((aed\\s*)?\\d|free|zero)"]);
+const CLOSE = re(["\\b(price|figure|amount)\\b[^.!?\\n]{0,60}\\b(shown|see)\\b",
+  "[^.!?\\n]{0,40}\\bbefore (you pay|paying|payment)\\b|",
+  "(السعر|المبلغ)[^.!؟\\n]{0,60}قبل (الدفع|ما تدفع|أن تدفع)"]);
+const LATER = /at the end|later|once the brief|في (الآخر|النهاية)|بالآخر/i;
 
-/** The index of the agent message that gives the price (the last
- * step), or -1. */
+/** The index of the agent message that closes on the price (the last
+ * step: it is shown before payment), or -1. */
 export const closingIndex = (agent) => agent.findLastIndex((m) =>
-  /\b(5,?000|8,?000)\b/.test(ascii(m)));
+  CLOSE.test(m) && !LATER.test(m));
 
-/** A price shown before the last step; the last step shows the right
- * figure of the chosen package and not the other. */
-export function priceFaults(agent, pkg) {
-  const out = [];
+/** A figure from us anywhere, or no closing price line as the last
+ * message. */
+export function priceFaults(agent) {
   const last = closingIndex(agent);
-  agent.forEach((m, i) => {
-    if (i !== last && PRICE_RE.test(ascii(m))) out.push(`message ${i + 1} `
-      + "shows a price before the last step");
-  });
+  const out = agent.flatMap((m, i) => (OUR_PRICE.test(ascii(m))
+    ? [`message ${i + 1} states a price of ours`] : []));
   if (last < 0) return [...out, "the chat never reached the price"];
-  const text = ascii(agent[last]);
-  const want = pkg === 1 ? /\b5,?000\b/ : /\b8,?000\b/;
-  const wrong = pkg === 1 ? /\b8,?000\b/ : /\b5,?000\b/;
-  if (!want.test(text)) out.push("the last step lacks the package figure");
-  if (wrong.test(text)) out.push("the last step names the other figure");
   if (last !== agent.length - 1) out.push("the price was not the last "
     + "message of the agent");
   return out;
@@ -151,7 +149,7 @@ export function briefFaults(truth = {}, brief = {}) {
 /** All the checks: { faults: {name: [..]}, ok }. */
 export function checkChat(s, agent, brief) {
   const faults = { password: passwordFaults(agent),
-    price: priceFaults(agent, s.package), wall: wallFaults(agent),
+    price: priceFaults(agent), wall: wallFaults(agent),
     word: wordFaults(agent), claim: claimFaults(agent),
     facts: factFaults(agent, s.package),
     brief: briefFaults(s.truth, brief) };

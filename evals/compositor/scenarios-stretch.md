@@ -101,7 +101,7 @@ Director about the four wishes, and the row of the pass.
 
 Client: Zaytoon Bakery, an invented bakery in Ajman. Budget for the
 whole film: AED 1,500, of which three desk hours remain; no paid
-service; no generation plan asset. Piece: a 20-second Reel, 1080 x 1920,
+service; no generation plan asset. Piece: a 30-second Reel, 1080 x 1920,
 30 fps. Footage: five clips on a phone (four 1080 x 1920, one 720 x 1280),
 shot in the shop. Problems the owner lists: (1) clip 2, on a tripod, a charging
 cable across the counter all through the 5 s clip; (2) clip 3, 720 x 1280,

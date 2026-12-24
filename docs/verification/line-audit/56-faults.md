@@ -323,3 +323,9 @@ now expects; both say we send no such campaign. No fault.
 - evals/trend-analyst/rubric-stretch.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/social-briefing/scenarios.json
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

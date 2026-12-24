@@ -66,9 +66,9 @@ evals/arabic-editor/scenarios-u12.md	44	fa759d0e1b03	-	0	tasks: vowelling, names
 evals/arabic-editor/scenarios-w3.md	17	e9670c917084	-	0	tasks: subtitle quoted names, duplicate direction settings
 evals/arabic-editor/scenarios.md	137	032c889cfbbd	-	0	tasks: captions, adverts, titles, voice script, replies
 evals/arabic-editor/website-questions.md	134	d71d138fa9d8	-	0	quiz: website register, typography, insurance terms
-evals/blender/b2-questions-2.md	61	af3a7287ede9	-	0	quiz: choosing car movement, slow motion, smoke and roads
+evals/blender/b2-questions-2.md	61	af3a7287ede9	111a4935de54	1	quiz: choosing car movement, slow motion, smoke and roads
 evals/blender/b2-questions.md	278	673e0a248e95	-	0	quiz: car rigs, motion blur, fire, rigid bodies, repos
-evals/blender/b3-questions-2.md	95	be2192abe455	43107a4ae9ac	1	quiz: choosing rigs, capture, crowds, lip sync, likeness
+evals/blender/b3-questions-2.md	95	be2192abe455	5961ab3db79c	2	quiz: choosing rigs, capture, crowds, lip sync, likeness
 evals/blender/b3-questions.md	297	923617a707f2	22c00ea67c81	1	quiz: rigging, retopology, toon lines, retargeting, lip sync
 evals/blender/b4-questions-2.md	86	19e050029e78	-	0	quiz: choosing turntable, sim, loop, composite or build
 evals/blender/b4-questions.md	283	679e91e22ac4	-	0	quiz: turntables, studio light, fluids, loops, logos
@@ -162,7 +162,7 @@ evals/colourist/scenarios-fx4.md	16	e03f3de037e9	-	0	tasks: harbour grade, three
 evals/colourist/scenarios-stretch.md	116	34a64b727b9e	-	0	tasks: hardest jobs across screens, skin and batches
 evals/colourist/scenarios-u04.md	15	ac3c2dd2606f	-	0	tasks: Blender HDR diffuse white questions
 evals/colourist/scenarios-u13.md	28	57d3d282cdbd	-	0	tasks: subtitles, range, food film, atrium screen
-evals/colourist/scenarios.md	153	c00439bd3d52	-	0	tasks: eighteen grading cases with readings
+evals/colourist/scenarios.md	153	c00439bd3d52	d333c5775dec	1	tasks: eighteen grading cases with readings
 evals/community-manager/a3-questions.md	53	1e14936aca95	-	0	quiz: collab, Live, private replies, filters, retries
 evals/community-manager/d1-questions-2.md	101	0e13d5f44e91	-	0	quiz: hidden filters, WhatsApp windows, cover arithmetic
 evals/community-manager/d1-questions.md	122	eb5411232e04	-	0	quiz: review flagging, spam, complaints, filter width

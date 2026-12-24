@@ -268,3 +268,15 @@ All paths are under `evals/`. Line numbers are those of the file as read.
 - evals/community-manager/d31-questions.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/blender/b2-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/blender/b3-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/colourist/scenarios.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

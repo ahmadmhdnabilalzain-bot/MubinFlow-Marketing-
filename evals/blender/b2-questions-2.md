@@ -4,7 +4,7 @@ Selection questions: given a brief, which approach and why not the
 others (LEDGER 4gx).
 
 ### Q636 (expert)
-A client wants a 15 s rental-car reel with one hero SUV on a coast road.
+A client wants a 30 s rental-car reel with one hero SUV on a coast road.
 Choose the movement method and say why not the others.
 
 Expected answer: Follow Path with a driven distance (art-directed, wheels

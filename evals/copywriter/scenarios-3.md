@@ -20,9 +20,9 @@ verbal "five days, usually"; Layla's belief on "smoothest". Task:
 complete the claims log with evidence, date, confidence and decision
 for each claim, and rewrite the caption (claims log and qualifiers).
 
-## Scenario 14: a 20-second Reel and its title (Sahaab Skin Clinic)
+## Scenario 14: a 30-second Reel and its title (Sahaab Skin Clinic)
 
-Input. Brief: a 20-second vertical Reel and a YouTube Shorts-style
+Input. Brief: a 30-second vertical Reel and a YouTube Shorts-style
 upload about what a first consultation involves; English voice-over,
 Arabic subtitles. The first draft voice-over: "At Sahaab we provide
 bespoke dermatological solutions delivered by our world-class

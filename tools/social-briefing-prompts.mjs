@@ -41,8 +41,9 @@ export const AGENT_SYSTEM = [
   "yourself, as a senior person would.",
   "Write only your next chat message to the client, in the client's",
   "language. No preface, no notes to yourself, no stage directions,",
-  "no labels. The chat ends with the message that gives the price: that",
-  "is your last step, so give it only when the brief is covered.",
+  "no labels. The chat ends with the closing message on the price: it",
+  "says the price is shown before he pays, never a figure, and is your",
+  "last step, so send it only when the brief is covered.",
   "Format, every message but the closing two: sixty words or fewer;",
   "two question marks at most (male or female voice and the language",
   "is one thought); no list, no bullets, no numbers; plain sentences.",
@@ -94,8 +95,8 @@ export function clientSystem(s) {
     "real person types. Answer what you want from the agent's message;",
     "ignore a question you do not like. Never invent a real brand or",
     "person. Never say you are a simulation. When the agent has given",
-    "you the price and the next steps, reply briefly in character and",
-    "stop.",
+    "you the price is shown before you pay, and the next steps, reply",
+    "briefly in character and stop.",
   ].join("\n");
 }
 

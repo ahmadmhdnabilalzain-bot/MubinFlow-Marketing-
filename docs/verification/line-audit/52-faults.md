@@ -461,3 +461,24 @@
 - evals/crm-email-specialist/d2-questions.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/compositor/scenarios-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/copywriter/scenarios-3.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/copywriter/scenarios-iq-hooks.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/rubric-iq-story.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/scenarios-attention.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/scenarios-iq-story.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

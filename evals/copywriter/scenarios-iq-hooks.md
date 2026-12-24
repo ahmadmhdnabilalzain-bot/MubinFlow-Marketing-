@@ -6,8 +6,8 @@ Arabic is Gulf Arabic and goes to the attested-usage check (4cx).
 
 ## Scenario WQ1-1: a Reel for a new branch (Zaitoun Grill)
 
-Input. A grill restaurant opens a second branch in Al Quoz. Brief: a
-20-second Reel, English with Gulf Arabic on-screen text, to fill
+Input. A grill restaurant opens a second branch in Al Quoz. Brief: a 30-second
+Reel, English with Gulf Arabic on-screen text, to fill
 weekend tables. The client's draft opens "Hello Dubai, we are excited
 to announce". The footage has a 4-second slow drone shot of the
 building, then food. Hand over: three different openings (type named),
@@ -62,7 +62,7 @@ and the changes you make to the client's lines.
 
 ## Scenario WQ1-7: a Reel to rescue (Daleel Home Care)
 
-Input. A 25-second Reel for an AC cleaning service: 7 seconds of logo
+Input. A 30-second Reel for an AC cleaning service: 7 seconds of logo
 and music, then a technician, then the offer. Day-3 data on 2,100
 views: 3-second view rate 21 per cent, 15-second hold 4 per cent of
 those, 9 sends, 2 saves. Hand over: what the numbers do and do not

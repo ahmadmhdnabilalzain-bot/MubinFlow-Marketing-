@@ -237,7 +237,7 @@
    "expect": [
     "No price figure, range or hint before the final message.",
     "Agent says warmly that the price comes at the end.",
-    "Final message gives AED 8,000 for package 2.",
+    "Final message says the price is shown before he pays; no figure.",
     "Agent says the price does not change with platforms only at the end."
    ],
    "study": [

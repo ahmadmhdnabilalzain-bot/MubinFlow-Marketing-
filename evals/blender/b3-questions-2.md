@@ -4,7 +4,7 @@ Selection questions: given a brief, which approach, and why not the
 near alternatives. No hands-on task. Paths are under `skills/blender/`.
 
 ### Q-B3-42
-A 15 second Reel for a coffee brand: a bean mascot hops out of a bag and
+A 30 second Reel for a coffee brand: a bean mascot hops out of a bag and
 points at an offer. Which rig and why, and why not the near alternatives?
 Expected answer: Lattice plus a few bones and shape keys: it squashes, hops
 and needs no legs. Not Rigify, 700 bones for a ball; not hand-built IK, no

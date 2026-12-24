@@ -81,7 +81,7 @@ ask the customer to approve, and the pay-off for the reader.
 ## Scenario WQ2-8: one story, three lengths (Hajar Bakery)
 
 Brief. A bakery in Fujairah, open for 40 years, wants one story told
-as a 6 second bumper, a 15 second Reel and a 60 second film. Hand
+as a 6 second bumper, a 30 second Reel and a 60 second film. Hand
 over: the story, then each cut with its beats and what is dropped at
 each length, what the 6 second cut must carry on its own, and how the
 three are planned so a viewer who sees all three is not bored.

@@ -173,9 +173,9 @@ Arabic lines are marked for the attested-usage check (4cx).
   3: one person, one object, one change, a true detail. Source: S9.
 - 8.2 Six second cut. 0: a cropped film. 2: a moment. 3: one image,
   one line and the brand, standing alone with sound off. Source: S14.
-- 8.3 Fifteen second cut. 0: fast montage. 2: three beats. 3: a hook,
+- 8.3 Thirty second cut. 0: fast montage. 2: three beats. 3: a hook,
   one turn, a payoff, sized for the first two seconds. Source: S14, S15.
-- 8.4 Sixty second film. 0: the 15 stretched. 2: more scenes. 3: the
+- 8.4 Sixty second film. 0: the 30 stretched. 2: more scenes. 3: the
   extra time buys depth of one scene, not more scenes. Source: S10.
 - 8.5 What is dropped. 0: not said. 2: listed. 3: listed with the rule
   used for dropping (what the viewer can infer). [judgment]
