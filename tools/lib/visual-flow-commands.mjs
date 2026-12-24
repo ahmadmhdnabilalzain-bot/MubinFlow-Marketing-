@@ -34,6 +34,8 @@ const visualFloorCommand = from('./visual-floor-cli.mjs',
   'visualFloorCommand');
 const amendCommand = from('./visual-flow-amend.mjs', 'amendCommand');
 const councilCommand = from('./visual-flow-council.mjs', 'councilCommand');
+const newConceptsCommand = from('./visual-flow-new-concepts.mjs',
+  'newConceptsCommand');
 const floorReady = from('./visual-flow-council.mjs', 'floorReady');
 const legalCommand = from('./visual-flow-legal.mjs', 'legalCommand');
 const makeDispatch = from('./visual-flow-make.mjs', 'makeDispatch');
@@ -98,6 +100,7 @@ const COMMANDS = {
     return cardsExpandCommand(file, opts, deps);
   },
   amend: withIo(amendCommand),
+  'new-concepts': withIo(newConceptsCommand),
   material: withIo(materialCommand),
   screens: withIo(screensCommand),
   legal: withIo(legalCommand),
