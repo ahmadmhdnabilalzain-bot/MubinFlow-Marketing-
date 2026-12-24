@@ -286,3 +286,15 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/SKILL.md
 - skills/cro-specialist/library/f5/growthbook-setup.md
 - skills/cro-specialist/library/j8/listing-tests.md
+
+## Sweep 11
+
+- skills/crm-email-specialist/playbooks/platform-build-handoff.md line 7,
+  lifecycle-report.md line 8, deliverability.md line 110,
+  consent-and-preferences.md line 75: each named
+  `email-campaign`; now: `lifecycle-map` alone; why: artefact removed.
+- skills/crm-email-specialist/playbooks/dm-funnels.md line 160: named
+  `email-campaign`; now: `lifecycle-map` alone; why: artefact removed.
+- skills/crm-email-specialist/playbooks/mentoring-governance.md lines 30
+  and 35: said: email campaign playbook and sheet; now: left out, and a
+  signed `lifecycle-map`; why: both were removed.
