@@ -45,10 +45,16 @@ export function englishOfScreen(concept) {
     lead: found(concept.message, 'lead'),
     actions: found(actions, 'action for each product'),
     // only a screen with demo data carries the label
-    demoLabel: /label (.+?) beside/.exec(hero)?.[1] ?? null,
+    demoLabel: demoLabelOf(hero),
     menu: found(lineOf(concept, 'Menu leads:').split(/;\s*/)
       .map(menuWords).filter(Boolean), 'menu words') };
 }
+
+/** The demo label the concept writes: its own words only, never the
+ * design notes that follow them. It ends at a quote, a stop or "beside". */
+const LABEL = /label ['"“‘]?((?:(?! beside\b)[^.;'"”’\n])+)/;
+export const demoLabelOf = (hero) => LABEL.exec(String(hero))?.[1].trim()
+  ?? null;
 
 const linesOf = (en) => [
   ...(ARABIC.test(en.headlineAr) ? [] : [{ id: 'headline',

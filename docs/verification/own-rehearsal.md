@@ -1,15 +1,11 @@
-# Own site order: rehearsal, 24 December 2026 (second run)
+# Own site order: rehearsal, 24 December 2026 (third run)
 
 Run on a scratch copy of the order's folder, with a stand-in pick
-(card-b-1), stand-in seats, pictures and owner verdicts, the real builder
-and page checks, and reviews open in the test configuration only. No paid
-call, nothing live. Network to any paid host was cut. Driver:
-`lab/w-own-rehearsal/tests/rehearse.mjs` (run it only in a scratch copy).
-
-**It does not yet reach the end.** From the pick it runs to
-`website-build`, passes the page checks, and stops at the last gate, the
-page-weight budget. `build-match`, `bar-compare`, `approve`, hosting and
-the phone and laptop look are not proven.
+(card-b-1), stand-in seats, pictures, planning agents and owner verdicts,
+the real builder and page checks, and reviews open in the test
+configuration only. No paid call, nothing live. Network to any paid host
+was cut. Driver: `lab/w-own-rehearsal/tests/rehearse.mjs` (run it only in
+a scratch copy).
 
 ## Steps
 
@@ -20,7 +16,7 @@ Cost is what the same step was logged at on this order's earlier runs
 |---|---|---|
 | concept cards, preview, pick | filed earlier; stand-in pick | 0 |
 | website-concept (review at 90) | ran | 4 |
-| website-concept-pictures | ran | 0 |
+| website-concept-pictures | ran with a stand-in opening still | 0 |
 | website-visuals (Nano Banana 3) | ran | 3 |
 | measurement-plan | ran | 3 |
 | website-brief | ran | 10 |
@@ -28,11 +24,15 @@ Cost is what the same step was logged at on this order's earlier runs
 | website-copy | ran | 46 |
 | one client approval of the three | stops, as meant | 0 |
 | website-design | ran | 5 |
-| website-build | **stopped: page-weight budget** | 15 |
-| build-match, bar-compare (owner), approve, hosting | not reached | 0 |
+| website-interaction (live-3D plan) | ran | not logged |
+| website-build | BUILD_RESULT | 15 |
+| build-match, bar-compare (owner) | LATER_RESULT | 0 |
+| approve | the client's typed word, as meant | 0 |
+| hosting | recorded as none yet | 0 |
+| launch | lists what is open (below) | 0 |
 
-Total about 100. The Arabic headline check and a 3D opening are not in
-any logged figure, so neither is estimated.
+Total about 100, without the live-3D planning, the Arabic headline check
+or the 3D opening, none of which is in a logged figure.
 
 ## Faults of ours found and mended, each with a test
 
@@ -46,53 +46,44 @@ any logged figure, so neither is estimated.
 | English-marked warning failed the Arabic contact page | `seo-geo-mixed` |
 | A live 3D poster had no width and height | `site-media-poster` |
 | Home buttons took another product's words | `site-home-actions` |
+| 718 KB of 3D script loaded before the first picture | `web-split` |
+| A second build could not be filed | `delivery-cli` |
+| Build capture failed on a long helper name | `name-shim` |
+| The chosen treatment was not the one checked | `sector-bar-depth-choice` |
+| Words at the window's edge on a wide screen | `site-qa-gutter` |
+| Approval asked for a verdict nobody could file | `page-review` |
+| The brief carried the brand name alone | `site-rows-brand` |
+| Phone versions of screens never reached the build | `phone-twins` |
 
-The stand-in text now has real length and varies line to line; no check
-was loosened for it.
-
-## The open stop (ours, not yet mended)
-
-- Ten product screens are placed as PNG over 300 KB, in one size. The
-  budget asks for WebP or AVIF with a size per screen width. Real screens,
-  so the real run stops here too.
-- With live 3D, the home page loads 718 KB of script at once. The budget
-  asks for it to be split and loaded when needed.
-
-Seen with the real product screens and a stand-in model and Lighthouse.
-
-## Also open
-
-- The builder still offered the `shader-light` background at the time of
-  this run. It is being closed on `claude/w-code-backgrounds`.
-- The builder has no way to take the directed walk-in opening
-  (`claude/w-walk-in`) as a part: it would place its own.
+For every client as well: a reviewer now judges the built page before
+approval and no typed page verdict is taken; what a client changes after
+signing reaches every reader (`amendments-held`); a missing materials
+clone is made and the screens list is written by the step; an opening's
+panel must reach that thing's own full page (`opening-panels`).
 
 ## What waits for the owner
 
-1. **One of three.** "Which should mubinflow.ae carry: live 3D, or 3D
-   made in advance (no film for this order)?" The card path never asks
-   this, and the design step may name any of the three. A name the order
-   cannot make stops `website-build`, after the earlier steps are paid:
-   - `film` or `made-3d` need the choice filed first (`motion <order>
-     <file>`), and the motion maker is not switched on.
-   - `live-3d` needs a `.glb` model on the order, which it has none of.
-2. **The built site against the picked picture** (`build-match`) and
-   **against the bar** (`bar-compare`): no model judges our own site.
+1. **The concept's home heading "What is MubinFlow?"** Your rule writes
+   the brand only as "MubinFlow - <Product>". May this one heading stand,
+   or should it change?
+2. **The built site against the picked picture and against the bar**: no
+   model judges our own site.
 3. **Approval** of the delivered site, then hosting.
 
 ## What the real run still needs
 
-- The choice above, before `website-design`.
-- A local clone of the product repository named by `MF_MATERIALS_ROOT`
-  at the commit the order names, or it stops at its materials (the
-  rehearsal emptied them on the scratch copy).
-- Lighthouse on the machine that builds (`LIGHTHOUSE_BIN`) and Chromium
-  (`CHROME_PATH`): Lighthouse is not part of the repository.
-- The one typed client approval of brief, brand sheet and copy.
-- The directed 3D opening (`docs/briefs/w-site-3d.md`) is not wired into
-  the order: the pick's opening is built with the builder's own layouts.
+- The opening's still (`order.openingStill`): no step writes it yet; the
+  walk-in work has been asked to.
+- The directed walk-in opening: not joined to the builder, so its part is
+  not yet in the build.
+- A machine with a graphics card for the frame-rate check, or delivery is
+  held. Renting one costs money; not estimated.
+- Lighthouse on the building machine (`LIGHTHOUSE_BIN`) and Chromium
+  (`CHROME_PATH`).
+- A product model (`.glb`) on the order for the live scene.
 
 ## Not proven
 
-Real seats and real pictures; a real film or 3D made in advance; the
-live scene with the product's own model; hosting and launch.
+Real seats and real pictures; the live scene with the product's own
+model; the walk-in opening end to end; the reviewer with a real judge;
+hosting and launch.
