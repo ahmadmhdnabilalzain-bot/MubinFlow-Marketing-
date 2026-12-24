@@ -44,6 +44,9 @@ const page = (r: Record) => [
   `Ended: ${r.ending}`,
   `Filed: ${JSON.stringify(r.filed.brief)}`].join("\n\n");
 
+const keptTalk = (file: string) => (unfiled(JSON.parse(
+  readFileSync(file, "utf8"))) as { plain: Record }).plain;
+
 async function one(client: PracticeClient, i: number) {
   const ours = (unfiled(JSON.parse(readFileSync(path.join(DIR,
     `${client.id}.json`), "utf8"))) as { record: Record }).record;
@@ -51,11 +54,10 @@ async function one(client: PracticeClient, i: number) {
   const spend = newSpend();
   const filed = path.join(DIR, `${client.id}.plain.json`);
   // a filed plain talk is judged again, not held again
-  const plain = existsSync(filed) ? (unfiled(JSON.parse(readFileSync(filed,
-    "utf8"))) as { plain: Record }).plain : await converse({ ask, playerModel: "claude-sonnet-5-6",
-    spend, client, interview: plainInterview(session,
-      "claude-sonnet-5-6", spend,
-      `their ${set.name.en.toLowerCase()} done`) });
+  const plain = existsSync(filed) ? keptTalk(filed)
+    : await converse({ ask, playerModel: "claude-sonnet-5-6", spend,
+      client, interview: plainInterview(session, "claude-sonnet-5-6",
+        spend, `their ${set.name.en.toLowerCase()} done`) });
   // ours is A for every other client, so the judge cannot learn a side
   const oursIs = i % 2 === 0 ? "A" : "B";
   const [a, b] = oursIs === "A" ? [ours, plain] : [plain, ours];

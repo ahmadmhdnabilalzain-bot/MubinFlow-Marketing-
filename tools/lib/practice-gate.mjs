@@ -23,8 +23,15 @@ export const SERVICES = [...readFileSync(path.join(HERE, CONTRACT), 'utf8')
 /** Where the interview's words and code live: folder, names that count. */
 const SOURCES = [
   ['packages/marketing/src/marketing/services', /^intake-chat.*\.ts$/],
-  ['packages/runner/src', /^(intake-|positioning-seat|prompt\.).*\.ts$/],
+  ['packages/runner/src',
+    /^(intake-|positioning-seat|prompt\.|tool-rules).*\.ts$/],
   ['org/intake', /./],
+  // the interview's tools (order_pictures and what it runs)
+  ['packages/marketing/src/marketing/services',
+    /^toolhost-(pictures|walk|stills|store|material)\.ts$/],
+  ['packages/web-capture/src', /^(walk.*|store-page)\.ts$/],
+  ['packages/video-tools/src', /^stills\.ts$/],
+  ['packages/contract/src', /^marketing-tools-material\.ts$/],
   ['agents/client-onboarding', /./],
   ['agents/account-manager', /./],
 ];
