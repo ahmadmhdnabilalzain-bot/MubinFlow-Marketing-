@@ -5,7 +5,8 @@
 import { spawnSync } from 'node:child_process';
 import { denseKit } from './hybrid.mjs';
 import { EMBED_SCRIPT } from './dense.mjs';
-import { SCRIPT as RERANK_SCRIPT, runtimeStatus } from './rerank-client.mjs';
+import { SCRIPT as RERANK_SCRIPT, python, runtimeStatus }
+  from './rerank-client.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
 
 const REBUILD = 'run node tools/build-embeddings.mjs';
@@ -13,9 +14,8 @@ const REBUILD = 'run node tools/build-embeddings.mjs';
 /** Loads the models once: "" or why one of them does not load. A file
  * whose hash is not the pinned one is refused here. */
 export function checkModels() {
-  const python = process.env.RERANK_PYTHON || 'python3';
   for (const script of [EMBED_SCRIPT, RERANK_SCRIPT]) {
-    const r = spawnSync(python, [script, '--check'], { encoding: 'utf8',
+    const r = spawnSync(python(), [script, '--check'], { encoding: 'utf8',
       timeout: 180_000 });
     if (r.status !== 0) {
       return `a model did not load: ${(r.stderr || r.error?.message || '')

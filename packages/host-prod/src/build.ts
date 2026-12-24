@@ -75,6 +75,9 @@ export type HostDeps = {
   session?: ModelSession;
   /** What the knowledge search has on this machine (search-part.ts). */
   search?: import("./search-part").SearchState;
+  /** Set by the real commands: a making or reviewing step stops when
+   * the knowledge search cannot run in full. */
+  strictSearch?: boolean;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -339,6 +342,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     tools: { ...toolParts(d, ports, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
+    ...(d.strictSearch ? { strictSearch: true } : {}),
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     ...(d.study ? { study: studyStep(pgRecords(db, d.time.iso), d.study,

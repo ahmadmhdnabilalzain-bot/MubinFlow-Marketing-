@@ -245,3 +245,21 @@ test that fails when it is broken.
   model.
 - A card or closing card is not held for Blender; they need Chromium.
 - A render left by an older `hero.py` would reuse its frames.
+
+## Round four: a rerun buys nothing (24 December 2026)
+
+- A paid answer is reused for as long as its inputs are unchanged, however
+  many runs (the four-reuse cap is gone). A new purchase names what changed
+  (`changed` on the film's paid-calls record). An ask already bought whose
+  kept answer is gone holds the film. A film held for a face keeps its takes
+  and buys nothing on a rerun. Tests: `tools/audit-genfilm-paid.test.mjs`
+  (six reruns, stand-in makers); "an answer that never passes is not kept for
+  ever" is replaced there, its name saying so.
+- **One rule still buys on a rerun:** a shot the realism judge refuses is made
+  again on the next run (4zj), and again after every new refusal
+  (`tools/social-genfilm-refused.test.mjs`, "bought anew each time"). It was
+  not changed: that needs the lead's or owner's word.
+- The two "real-tool cases" failed only because this container lacked
+  `espeak-ng` (`spawnSync espeak-ng ENOENT`), which CI installs
+  (`.github/actions/checks-setup`). With it: 23 pass, 1 skipped (captions
+  libraries absent).
