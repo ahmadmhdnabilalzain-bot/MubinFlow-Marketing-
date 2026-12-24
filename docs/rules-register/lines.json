@@ -37431,9 +37431,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:322",
+   "id": "org/gen-loop-skip.json:326",
    "file": "org/gen-loop-skip.json",
-   "line": 322,
+   "line": 326,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -41526,9 +41526,23 @@
    ]
   },
   {
-   "id": "org/option-sites.json:144",
+   "id": "org/option-sites.json:121",
    "file": "org/option-sites.json",
-   "line": 144,
+   "line": 121,
+   "words": [
+    "\"why\": \"says why the filed screen choices do not stand; no ",
+    "option set\"},"
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:163",
+   "file": "org/option-sites.json",
+   "line": 163,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -41540,9 +41554,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:177",
+   "id": "org/option-sites.json:196",
    "file": "org/option-sites.json",
-   "line": 177,
+   "line": 196,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41554,9 +41568,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:219",
+   "id": "org/option-sites.json:238",
    "file": "org/option-sites.json",
-   "line": 219,
+   "line": 238,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -41567,9 +41581,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:258",
+   "id": "org/option-sites.json:277",
    "file": "org/option-sites.json",
-   "line": 258,
+   "line": 277,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -41581,9 +41595,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:270",
+   "id": "org/option-sites.json:289",
    "file": "org/option-sites.json",
-   "line": 270,
+   "line": 289,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""

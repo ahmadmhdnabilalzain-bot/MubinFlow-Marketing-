@@ -5,8 +5,13 @@ Every paid call passes `gatedFetch` (`tools/lib/usage.mjs`). Before it pays,
 words: seat and model, the maker's guide files with their marks, the guide
 lines followed, the second reading and its adjustments, the mark of the
 prompt. A record pays once (or for the candidates its job declares) and is
-written to `prompt-records.jsonl` in the job folder. Speech is held to the
-approved script. The guide files come from `org/craft-handover.json`.
+written to `prompt-records.jsonl` in the job folder. The guide files come
+from `org/craft-handover.json`.
+
+The writer's and second reading's call ids must be answered calls in the
+job's `usage.jsonl`. Speech is held to the `Voice:` lines of an approval
+filed on the order (`<piece>.approved.json`). A made-up id or a free-text
+approval is refused.
 
 ## The roads
 
@@ -25,14 +30,24 @@ is held by `org/gen-loop.json` unless lifted; a held loop makes nothing.
 | Film music bed | sound | loop | yes | loop |
 | Card previews | edit | specialist | five pages | second reading |
 | Concept previews (`preview-run`) | edit | specialist | yes | added here |
-| Speech (film voice-over) | voice | approved script | - | approval named |
-| `media_make` (packages/marketing) | all | agent's input | - | none: refused |
-| Card, app and effects art scripts | picture | code | - | none: refused |
-| `image-effects/live/sources.mjs` | picture | code | - | none: refused |
-| `scene-kit/scripts/proof-textures.ts` | picture | code | - | none: refused |
+| Speech (film voice-over) | voice | approved script | - | filed approval |
+| `media_make`: image, video, music, sound | all | specialist | yes | added |
+| `media_make`: voice | voice | agent's input | - | none: refused |
+| Card, app, effects and template art | picture | code | - | cannot run |
+| `image-effects/live/sources.mjs` | picture | code | yes | none: refused |
+| `scene-kit/scripts/proof-textures.ts` | picture | code | none | refused |
 
 "Refused" means the gateway turns the call away before payment until the road
 is given the write and second reading (`tools/lib/prompt-write.mjs`).
+
+Why the last four stay refused:
+
+- The art scripts (`card-art`, `app-art`, `effects-imagery`, `template-art`)
+  import `google-current-image.ts`, which is not in the repository: they
+  stop before any call.
+- `sources.mjs` is under the judging hold, and its writer call is a website
+  call, which the gateway refuses without an order file. It has no order.
+- `proof-textures` uses `gemini-2.5-flash-image`, which has no maker page.
 
 ## Proof on this machine, stand-ins only
 
@@ -57,8 +72,23 @@ REFUSED 3D from a prompt with no record: a 3d of
 fal-ai/hunyuan-3d/v3/text-to-3d is refused: the prompt has no written record 
 (5bq, 4tz)
 vendor calls that went out: 4; guides held for google/nano-banana-3: 4
+
+REFUSED a made-up reviewer call id: the record's call invented is not an
+answered call of this job
+```
+
+`node --import tsx tools/prompt-door-make-scenario.mjs` (`media_make`'s make
+through the real gateway), same day:
+
+```
+REFUSED media_make with no writer: a picture of google/nano-banana-3 is
+refused: the prompt has no written record (5bq, 4tz)
+PAID    media_make, written and second-read: "A round loaf on an oak board,
+soft window light from the left."
+vendor calls that went out: 1
 ```
 
 Tests: `tools/prompt-door.test.mjs` (scan of the tree, altered prompt,
-missing guide, another prompt's record, single use, the real gateway) and
-`tools/prompt-write.test.mjs`.
+missing guide, another prompt's record, single use, made-up call id, the
+real gateway), `tools/prompt-write.test.mjs` and
+`packages/media-gen/tests/written-prompt.test.ts`.

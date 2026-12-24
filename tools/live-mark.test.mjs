@@ -3,13 +3,12 @@
 // order's amendments reach every agent through the order context.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { wordNotes } from './lib/word-notes.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
-import { DESIGN_NOTE } from './lib/make-concept.mjs';
-import { productName } from './lib/site-build/stage.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { family } from './lib/family.mjs';
 
@@ -20,9 +19,6 @@ fs.writeFileSync(file, JSON.stringify({ body: {
     { product: 'MubinFlow for Insurance Brokers', inStock: true },
     { product: 'MubinFlow Marketing', inStock: false }] },
   snapshot: { serviceLines: ['Legal (coming soon)'] } } }));
-const wholePagePrompts = () => ['tools/lib/concept-expand.mjs',
-  'tools/lib/concept-card-lines.mjs'].map((f) => fs.readFileSync(f,
-  'utf8'));
 const order = (amendments = []) => ({ job: 'agency-only', amendments,
   records: [{ artifact: 'client-brief', files: [file] }] });
 const INS = 'MubinFlow for Insurance Brokers';
@@ -37,14 +33,16 @@ test('5bk: a concept with no readiness mark passes', () => {
   assert.equal(problems(concept(GOOD)), '');
 });
 
-test('5bk: a concept marking a product live or coming soon is refused',
-  () => {
-    for (const how of ['Insurance Brokers shows a Live mark.',
-      `${GOOD} Marketing, marked Live.`, 'Legal shows a Coming soon mark.',
-      'Coming products show a Live mark.']) {
-      assert.match(problems(concept(how)), /carries no mark/, how);
-    }
-  });
+// LEDGER 5br: the word is a note for the rule read, never a refusal
+test('5bk: a mark is a note to the rule read, not a refusal', () => {
+  for (const how of ['Insurance Brokers shows a Live mark.',
+    `${GOOD} Marketing, marked Live.`, 'Legal shows a Coming soon mark.',
+    'Coming products show a Live mark.']) {
+    assert.doesNotMatch(problems(concept(how)), /carries no mark/, how);
+    assert.ok(wordNotes(how, ['website'])
+      .some((n) => n.why.includes('5bk')), how);
+  }
+});
 
 test('4sv, 4sx: the family file has the product names and states', () => {
   const p = family().products;
