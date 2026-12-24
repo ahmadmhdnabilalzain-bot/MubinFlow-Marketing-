@@ -126,3 +126,76 @@
   clip as a thing to license; no stock is used.
 - skills/film-editor/tools.md line 94: read as if the agency cannot get timed
   words; captions and the voice service give them.
+- skills/film-producer/SKILL.md line 98: "a person's release" read as a person
+  of ours; only the client approves.
+- skills/film-producer/checklists/plan-check.md line 55: gave cinema a -23 LUFS
+  default; studio-standards says stop and ask.
+- skills/film-producer/examples/rimal-production-plan.md line 33: planned
+  generated music; none goes in a client piece yet (README).
+- skills/film-producer/examples/rimal-production-plan.md line 54: estimate
+  counted the generated music step, now removed.
+- skills/film-producer/examples/rimal-production-plan.md line 59: a paid step
+  that generated music for a client piece.
+- skills/film-producer/examples/rimal-production-plan.md line 79: repeated the
+  music rule, now stated once in Routes.
+- skills/film-producer/examples/rimal-production-plan.md line 75: named a
+  shoot; none is booked or sold.
+- skills/film-producer/examples/rimal-production-plan.md line 115: asked a
+  quote for a shoot day though the founder films.
+- skills/film-producer/examples/rimal-production-plan.md line 128: no quote
+  exists: no shoot is booked.
+- skills/film-producer/examples/rimal-production-plan.md line 136: named a
+  shoot day; none is booked.
+- skills/film-producer/examples/daleel-production-plan.md line 43: planned
+  generated music; none goes in a client piece yet (README).
+- skills/film-producer/examples/daleel-production-plan.md line 61: estimate
+  counted the generated music step, now removed.
+- skills/film-producer/examples/daleel-production-plan.md line 72: a paid step
+  that generated music for a client piece.
+- skills/film-producer/examples/daleel-production-plan.md line 91: called the
+  music bed generated.
+- skills/film-producer/examples/daleel-production-plan.md line 130: asked a
+  quote for filming that the owner does and no one is booked for.
+- skills/film-producer/examples/daleel-production-plan.md line 141: no quote
+  exists: no shoot is booked.
+- skills/film-producer/frameworks/camera-and-lens-language.md line 113: "25 mm
+  wide and 50 mm deep" mixed up field of view and depth.
+- skills/film-producer/frameworks/camera-specs-and-flicker.md line 158: 2 s of
+  action at 120 fps plays 10 s at 24, not 8 (5x).
+- skills/film-producer/frameworks/flicker-and-tlci.md line 75: 16,000 / 20 is
+  800, not 400.
+- skills/film-producer/frameworks/flicker-and-tlci.md line 98: 1/2000 s x 400
+  Hz = 0.2 periods.
+- skills/film-producer/frameworks/format-and-look.md line 172: 180 degrees at
+  24 fps bands under 50 Hz light, as this file says.
+- skills/film-producer/frameworks/durations-and-versions.md line 42: a 20 to 30
+  s explainer Reel broke the 30 to 45 s standard (4wi).
+- skills/film-producer/frameworks/durations-and-versions.md line 116: refused
+  any language but en and ar and priced a new one; 5bf says the client's answer
+  rules.
+- skills/film-producer/frameworks/studio-standards.md line 29: offered a cinema
+  file on request; no DCP is made (5ay).
+- skills/film-producer/frameworks/studio-standards.md line 106: read as leave
+  to make four paid attempts; the cap is two.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 18: said
+  "the operator"; media-generation names the managing director.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 49: did not
+  say how a speaking face is made (lip-sync ruling).
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 57: budgeted
+  generated music with no plan condition (README).
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 59: cited
+  "cookbook 4", a file no longer in the repository.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 82: cited a
+  file no longer in the repository.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 87: cited a
+  file no longer in the repository.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 95: cited
+  source S-p2-3, which no file lists.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 171: planned
+  a generated music bed for a client reel.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 173: sum
+  followed the removed music step.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 176: sum
+  followed the removed music step.
+- skills/film-producer/frameworks/takes-and-attempt-budget.md line 175:
+  fallback was a shoot we do not sell (4so).

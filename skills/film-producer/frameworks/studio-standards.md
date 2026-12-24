@@ -24,8 +24,8 @@ failed gate returns the plan; no gate is traded against another.
 4. Master: the highest-quality version made first, cut-downs made from
    it, never the reverse. Evidence: the order of steps.
 5. Delivery: every destination has its own file at its own size
-   (4dc). Evidence: the destination table. A cinema file only when the
-   client asks in writing.
+   (4dc). Evidence: the destination table. No cinema package is made
+   (5ay).
 6. Versions: every duration, language and band the campaign needs is
    listed once, from one master. Evidence: the version table.
 7. Rights and claims: every face, place, track, font and claim has a
@@ -103,7 +103,8 @@ failed gate returns the plan; no gate is traded against another.
   you use in every shot (`playbooks/design-coverage.md`).
 - Coverage ratios and first-pass rates come from the cost sheet's
   rules (`spec-cost`: hero and product 3:1, people 4:1, plates 2:1;
-  first-pass aim 0.9). Whole attempts: 3:1 at 0.9 is four takes.
+  first-pass aim 0.9). That is pricing arithmetic (3:1 at 0.9 is four
+  takes); paid calls on one step still stop at two (gate 8).
 - A shot that carries a face, lettering, a logo or a product's
   proportions is a composite or a filmed insert; a model does not
   hold it (`generation-specialist`, `fault-catalogue.md`).
