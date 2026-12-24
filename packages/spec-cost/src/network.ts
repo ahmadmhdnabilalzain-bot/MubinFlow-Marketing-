@@ -1,7 +1,7 @@
 // The size a piece is made and costed at: the best upload
 // specification of the network it goes to, from delivery-profiles
-// (LEDGER 4dc). Never 4K by default; 4K only when the client asked for
-// it on a network that keeps it (YouTube).
+// (LEDGER 4dc). Never 4K: films are 1080p or 720p only (5ay).
+import { filmSizeNameProblem } from "../../../org/film-sizes.mjs";
 import { getProfile } from "@payroll/marketing-delivery-profiles";
 
 export interface Output {
@@ -12,20 +12,14 @@ export interface Output {
  * month is set to (LEDGER 4nm). */
 export const STORY_NETWORK = "instagram.story-image";
 
-const UHD = { w: 3840, h: 2160 };
-
-/** The output for a delivery profile id such as `instagram.reel`. */
+/** The output for a delivery profile id such as `instagram.reel`. A
+ * 4K ask is refused: films are 1080p or 720p only (5ay). */
 export function outputFor(network: string, clientAsked4k = false):
 Output {
+  if (clientAsked4k) throw new Error(filmSizeNameProblem("4K")!);
   const p = getProfile(network);
   if (!p) throw new Error(`no delivery profile ${network}`);
   const d = p.pixels?.deliver;
   if (!d) throw new Error(`${network} states no delivered size`);
-  const max = p.pixels?.max;
-  const keeps4k = p.platform === "youtube" && max !== undefined
-    && max.w >= UHD.w && max.h >= UHD.h;
-  if (clientAsked4k && keeps4k) {
-    return { profile: network, width: UHD.w, height: UHD.h, fourK: true };
-  }
   return { profile: network, width: d.w, height: d.h, fourK: false };
 }

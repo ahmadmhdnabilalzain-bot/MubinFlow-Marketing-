@@ -338,7 +338,7 @@
   ]},
   {"file":
    "cinema-delivery-exr-acescg.md",
-   "hash":"c1fc0c4278",
+   "hash":"a751cf020d",
    "tags":[
    "size","files","plate","cinema","colour","made","masters","never"
   ],"sections":[
@@ -591,10 +591,10 @@
   ]},
   {"file":
    "vendor-package-form.md",
-   "hash":"4d6c6e5b4a",
+   "hash":"517ea1ef00",
    "tags":[
    "vendor","return","shot","delivery","master","check","composition",
-   "frame"
+   "film"
   ],"sections":[
    [1,1,"Framework: the vendor package"],
    [5,2,"When to use"],
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "run-many-vendors.md",
-   "hash":"98b9371853",
+   "hash":"e936512f3d",
    "tags":[
    "shots","vendors","package","week","step","return","work","delivery"
   ],"sections":[
@@ -1396,7 +1396,7 @@
   ]},
   {"file":
    "turntable-and-3d-jobs.md",
-   "hash":"93d9ee232b",
+   "hash":"09cbff7e70",
    "tags":[
    "product","still","title","turntable","arabic","turn","model",
    "samples"

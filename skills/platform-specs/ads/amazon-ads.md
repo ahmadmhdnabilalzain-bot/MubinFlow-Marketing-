@@ -19,7 +19,7 @@ responsive creative US only as of June 2026) were read again and match.
 
 - Length 6 to 45 seconds; 20 seconds or less is highly recommended.
 - Dimensions 1280 x 720, 1920 x 1080 or 3840 x 2160 (make 1920 x
-  1080; 4K only on a written brief); 16:9 only,
+  1080; never 4K); 16:9 only,
   square pixels. MP4 or MOV; 500 MB or less.
 - Codec H.264 or H.265, Main or Baseline profile; progressive.
 - Frame rate 23.976, 23.98, 24, 25, 29.97, 29.98 or 30 fps.

@@ -10,7 +10,7 @@ address, time read, role that read it, SHA-256 of the page text, expiry
 (date + 30 days) ([keep the card honest](
 ../playbooks/refresh-rate-card.md)).
 Owner rules: best model for the kind of step (4db); platform delivery
-size, never 4K without a written brief (4dc).
+size; films 1080p or 720p only, never 4K (5ay).
 
 ## Claude (Anthropic API)
 - Claude Sonnet 5.6, per million tokens: input USD 2, output USD 10,
@@ -41,8 +41,8 @@ Sheets cost each kind on the dearer of the allowed models.
   0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
-- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). 4K is never
-  priced without the client's brief. Failed and moderated requests
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). A 4K film is
+  never priced. Failed and moderated requests
   are not charged. Seconds billed are seconds generated: takes and
   the first-pass allowance are counted before the rate is applied
   ([coverage](coverage-and-film-seconds.md)).

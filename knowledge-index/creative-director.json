@@ -917,24 +917,24 @@
   ]},
   {"file":
    "hero-film-craft.md",
-   "hash":"e1f77ed6b2",
+   "hash":"b4803c21e4",
    "tags":[
    "shot","frames","film","frame","hold","reads","table","card"
   ],"sections":[
    [1,1,"Framework: the hero film, frame by frame"],
    [5,2,"When to use it"],
-   [15,2,"The grammar of a luxury film"],
-   [28,2,"Frame arithmetic at 24 fps"],
-   [44,2,"Building a shot table fresh (any length)"],
-   [70,2,"Holds, markers and the end card"],
-   [92,2,"Where generated imagery may and may not go"],
-   [102,2,"Worked table: Veyra Solstice, 60 s (fictional house)"],
-   [133,2,"Disagreeing stakeholders on a luxury hero"],
-   [154,2,"Three moments for a craft jury"],
-   [167,2,"Failure modes"],
-   [177,2,"Choosing"],
-   [193,2,"What the sources add, read 14 Dec 2026"],
-   [204,2,"More traps"]
+   [14,2,"The grammar of a luxury film"],
+   [27,2,"Frame arithmetic at 24 fps"],
+   [43,2,"Building a shot table fresh (any length)"],
+   [69,2,"Holds, markers and the end card"],
+   [91,2,"Where generated imagery may and may not go"],
+   [101,2,"Worked table: Veyra Solstice, 60 s (fictional house)"],
+   [132,2,"Disagreeing stakeholders on a luxury hero"],
+   [153,2,"Three moments for a craft jury"],
+   [166,2,"Failure modes"],
+   [176,2,"Choosing"],
+   [192,2,"What the sources add, read 14 Dec 2026"],
+   [203,2,"More traps"]
   ]},
   {"file":
    "honest-picture.md",

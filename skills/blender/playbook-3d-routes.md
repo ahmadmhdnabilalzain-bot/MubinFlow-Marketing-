@@ -15,8 +15,8 @@ fonts go through [compliance](../compliance/SKILL.md).
 A client model (GLB, OBJ, FBX) or enough pictures to make a simple one;
 the brand colour sheet; for jewellery the stone count and setting; for a
 tower the developer's model or elevations, the title in Arabic and the
-brand font file. Delivery size is the platform size, never 4K unless the
-client asks (`allow4k`).
+brand font file. Delivery size is the platform size; a film is 1080p
+or 720p only, never 4K.
 
 ## Engine today
 

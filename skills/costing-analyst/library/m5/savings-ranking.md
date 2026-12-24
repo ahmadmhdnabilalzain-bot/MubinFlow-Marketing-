@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 Savings are ranked by money saved per unit of risk. The owner's
 rules close some doors: the best model for each kind of step, never
-a cheap, fast or draft model (4db), and platform delivery size, never
-4K without a brief (4dc). A saving that breaks a rule is listed so it
+a cheap, fast or draft model (4db), and platform delivery size, with
+films in 1080p or 720p only. A saving that breaks a rule is listed so it
 is refused, not forgotten.
 
 ## The ranking

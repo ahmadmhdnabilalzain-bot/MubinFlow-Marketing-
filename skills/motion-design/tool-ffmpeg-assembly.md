@@ -248,7 +248,7 @@ source [S65].
 - **Supersampling.** `scale=1080:1920:flags=lanczos` from a 2x render
   (2160 x 3840); useful for WebGL and canvas, little for DOM text.
   The 2x file is a step;
-  deliver 1080 x 1920 unless the client's brief asks for 4K in writing.
+  deliver 1080 x 1920; films are never 4K.
 - **Colour management.** Convert and tag explicitly:
   `-vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
   -colorspace bt709 -color_primaries bt709 -color_trc bt709

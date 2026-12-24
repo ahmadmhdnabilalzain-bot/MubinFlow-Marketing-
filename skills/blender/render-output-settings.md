@@ -286,5 +286,5 @@ Re-read 2026-12-14: 0 unknown of 124 names against `bpy` 5.3.1
   (the notes above); not FFMPEG on an image media type.
 - A machine with no GPU context: `compositor_device = 'CPU'`; not
   the default GPU, which aborted here with exit 134.
-- Resolution: the destination's size; 4K only when asked in
-  writing.
+- Resolution: the destination's size; a film is 1080p or 720p only, a
+  still may be larger when print or a crop needs it.

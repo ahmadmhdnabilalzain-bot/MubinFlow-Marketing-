@@ -3,6 +3,7 @@
 // range and a media reference, and transitions between clips); the
 // library is not taken, only the shape (see otio.ts and the README).
 // Times are in seconds; the renderer works in whole frames.
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { z } from "zod";
 import { gradeSchema, lookSchema, maskSchema } from "./grade";
 import { cleanSchema } from "./clean";
@@ -153,6 +154,8 @@ export const videoTrack = (t: Timeline) =>
 
 function structure(t: Timeline): Refusal[] {
   const out: Refusal[] = [];
+  const big = filmSizeProblem(t.canvas.width, t.canvas.height);
+  if (big) out.push({ where: "canvas", message: big });
   const ids = new Set(t.sources.map((s) => s.id));
   const vids = t.tracks.filter((x) => x.kind === "video");
   if (vids.length !== 1) {

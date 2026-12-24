@@ -9,8 +9,7 @@ more for a product that must look exact: a watch, a jewel, a car, a
 pen. Skip it for social cutdowns made from an existing hero and for
 templated posts. Cinema numbers here are for the cinema job only:
 every other piece is made at the best upload size of the network it
-goes to, and 4K only on a written client request for a network that
-keeps it (YouTube in practice).
+goes to; a film is 1080p or 720p only, never 4K.
 
 ## The grammar of a luxury film
 

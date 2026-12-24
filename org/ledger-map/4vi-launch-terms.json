@@ -1397,10 +1397,12 @@
  {
   "id": "5ay",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-film-sizes.md"
-  ],
-  "why": "films in 1080p and 720p; the refusal in code is briefed"
+   "org/film-sizes.mjs",
+   "tools/film-sizes.test.mjs",
+   "packages/media-gen/tests/film-sizes.test.ts",
+   "packages/edit/tests/film-sizes.test.ts"
+  ]
  }
 ]

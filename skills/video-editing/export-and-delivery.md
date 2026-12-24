@@ -101,7 +101,7 @@ ceiling. [judgment]
    608 x 1080 and would be enlarged to 1080 x 1920, an upscale. Either
    shoot and frame the vertical as such, or shoot at 4K (a capture
    setting for live shoots). Every export stays at its delivery size:
-   4K only when the client's brief asks for it in writing.
+   films are 1080p or 720p only, never 4K.
 3. Reframe by keyframing a crop per shot: record `x y w h` in source
    pixels in the EDL (artifacts-picture.md). Done when the face or
    product sits at the same relative position across the shots of a

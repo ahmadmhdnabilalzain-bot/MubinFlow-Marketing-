@@ -21,16 +21,17 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 128 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-2822 sources, 17176 KB.
+2822 sources, 17175 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 199 KB |
-| craft | 1504 | 9951 KB |
+| craft | 1504 | 9950 KB |
 | taste | 41 | 130 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
@@ -45,7 +46,7 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
+1787 sources (10626 KB) are common to every service and copied into this one;
 835 (5247 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -101,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 331429 | 82857 |
+| stable door prefix (cached) | 331386 | 82847 |
 | pack list after it | 462 | 116 |
 
 By size, 92.3 per cent of a call is the stable prefix, which a warm call reads

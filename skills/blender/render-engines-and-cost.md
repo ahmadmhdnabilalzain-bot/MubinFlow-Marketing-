@@ -45,9 +45,9 @@ and pricing a render on a rented graphics-card machine.
 - **Light paths**: fewer bounces for exteriors and graphics; clamp
   indirect light to kill fireflies rather than raising samples.
 - **Resolution**: render at the delivery size (1080 x 1920 for Reels
-  and Stories); render 4K only when the client's brief asks for it in
-  writing; cost scales with pixels, so 4K costs about four times
-  1080p. [judgment]
+  and Stories); films are rendered in 1080p or 720p only, never 4K;
+  cost scales with pixels, so 4K would cost about four times 1080p.
+  [judgment]
 
 ## EEVEE settings that matter
 

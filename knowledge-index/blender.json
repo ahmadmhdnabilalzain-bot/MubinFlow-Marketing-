@@ -271,9 +271,9 @@
   ]},
   {"file":
    "city-render-cost.md",
-   "hash":"eace2e5b9a",
+   "hash":"67c5d263f6",
    "tags":[
-   "frame","judgment","city","rendering","memory","samples","fits","time"
+   "frame","judgment","city","memory","rendering","samples","fits","time"
   ],"sections":[
    [1,1,"Rendering a city: settings, memory and the price of a f…"],
    [14,2,"1. Start from these settings"],
@@ -705,9 +705,9 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"f7925a3fbe",
+   "hash":"04dc4741d8",
    "tags":[
-   "models","count","product","stone","picture","client","frame","size"
+   "models","count","product","stone","picture","frame","size","brief"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
    [13,2,"Trigger"],
@@ -865,7 +865,7 @@
   ]},
   {"file":
    "render-engines-and-cost.md",
-   "hash":"f6772ff2de",
+   "hash":"8d8c352123",
    "tags":[
    "cycles","eevee","samples","cost","frame","render","machine","card"
   ],"sections":[
@@ -881,7 +881,7 @@
   ]},
   {"file":
    "render-output-settings.md",
-   "hash":"6925b2ad21",
+   "hash":"f41ad4a614",
    "tags":[
    "default","render","boolean","range","image","stamp","enum","file"
   ],"sections":[
