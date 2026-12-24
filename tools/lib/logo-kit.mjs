@@ -11,6 +11,7 @@ import { stampFiles } from './logo-stamp.mjs';
 import { extraFiles } from './logo-extras.mjs';
 import { deliveryFiles } from './logo-kit-files.mjs';
 import { cardBansGate, surfaceBansGate } from './card-bans.mjs';
+import { letteringGap, namesOf } from './lettering-route.mjs';
 
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -62,11 +63,7 @@ export function identityOf(route, sheet) {
   return {
     name: sheet.tradeName.en, slug: slugOf(sheet.tradeName.en), palette,
     ink: 'ink', paper: 'paper', mark: { grid: logo.size[0], shapes },
-    wordmark: {
-      latin: { text: sheet.tradeName.en, font: 'inter-bold',
-        colour: 'primary' },
-      arabic: { text: sheet.tradeName.ar ?? sheet.tradeName.en,
-        font: 'noto-sans-arabic-bold', colour: 'primary' } },
+    wordmark: wordmarksOf(route, sheet),
     clearSpace: { unit: 0.25, multiple: 1 },
     minSize: { printMm: 20, screenPx: 96, iconPx: 24 },
     lockups: { gap: 0.8, wordmarkHeight: 0.42 },
@@ -75,6 +72,23 @@ export function identityOf(route, sheet) {
       arabic: { heading: 'noto-sans-arabic-bold',
         body: 'noto-sans-arabic-bold' } },
     pngWidths: [256] };
+}
+
+/** A generated symbol's name is drawn (5bd), never typed; the other
+ * routes set it in the brand kit's faces. */
+function wordmarksOf(route, sheet) {
+  const names = namesOf(sheet);
+  if (route.symbol) {
+    const gap = letteringGap(route, names);
+    if (gap) throw new KitRefused([gap]);
+  }
+  const drawn = (w) => w && { label: w.label, d: w.d, capTop: w.capTop,
+    baseline: w.baseline, colour: 'primary' };
+  return {
+    latin: drawn(route.lettering?.en) ?? { text: names.en,
+      font: 'inter-bold', colour: 'primary' },
+    arabic: drawn(route.lettering?.ar) ?? { text: names.ar ?? names.en,
+      font: 'noto-sans-arabic-bold', colour: 'primary' } };
 }
 
 export const slugOf = (s) => String(s).toLowerCase()

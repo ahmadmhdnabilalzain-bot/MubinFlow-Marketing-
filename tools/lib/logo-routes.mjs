@@ -12,6 +12,9 @@ import { overlap } from './concept-breadth.mjs';
 import { ideaFaults, symbolFaults } from './logo-symbol.mjs';
 import { makeSymbol } from './logo-symbol-road.mjs';
 import { identityOf } from './logo-kit.mjs';
+import { lettered } from './lettering-route.mjs';
+import { options } from './lettering-draw.mjs';
+import { weightFaults } from './lettering-weight.mjs';
 import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
 import { lowerSpec, onlyPantone, pantoneProblems } from
   './logo-pantone.mjs';
@@ -199,18 +202,32 @@ export function drawRoute(r, name) {
     animate: false, part: 'lockup', colours, finish: 'flat' });
 }
 
+/** A face that code cannot change for this name is asked for again
+ * before any picture is paid (5bd). */
+async function faceFaults(font, names) {
+  const none = [[font, names.en], ['arabic', names.ar]].flatMap(([f, n]) =>
+    (n && !options(f, n).length
+      ? [`the face ${f} offers no drawn change for "${n}"`] : []));
+  if (none.length) return none;
+  return (await weightFaults(font, names))
+    .map((f) => `the face ${font} sits badly beside the Arabic: ${f}`);
+}
+
 /** What is wrong with the five as written, before any picture. */
-function ideaSetProblems(drafts, sector) {
+async function ideaSetProblems(drafts, sector, names) {
   if (drafts.length !== SET_SIZE) {
     return [`a set is exactly ${SET_SIZE} routes, not ${drafts.length}`];
   }
-  return drafts.flatMap((r, i) => [...ideaFaults(r?.symbol, { sector }),
-    ...one({ ...r, symbol: undefined, mark: OFFERED[0].id }, i)]
-    .map((f) => (f.startsWith('route') ? f : `route ${i + 1}: ${f}`)));
+  const each = await Promise.all(drafts.map(async (r, i) => [
+    ...ideaFaults(r?.symbol, { sector }),
+    ...one({ ...r, symbol: undefined, mark: OFFERED[0].id }, i),
+    ...FONTS.includes(r?.font) ? await faceFaults(r.font, names) : []]
+    .map((f) => (f.startsWith('route') ? f : `route ${i + 1}: ${f}`))));
+  return each.flat();
 }
 
 /** The symbol of each route, one after the other, each unlike the last. */
-async function symbolsFor(drafts, { symbols, sector }) {
+async function symbolsFor(drafts, { symbols, sector, names }) {
   const routes = [], taken = [...symbols.taken ?? []];
   let budget = symbols.maxUsd;
   for (const [i, r] of drafts.entries()) {
@@ -222,7 +239,14 @@ async function symbolsFor(drafts, { symbols, sector }) {
         `route ${i + 1}: ${f}`) };
     }
     taken.push({ id: `route ${i + 1}`, d: made.symbol.master.d });
-    routes.push({ ...r, mark: 'symbol', symbol: made.symbol });
+    const drawn = await lettered({ ...r, mark: 'symbol',
+      symbol: made.symbol }, names, { letter: symbols.letter,
+      about: r.symbol.says });
+    if (!drawn.ok) {
+      return { ok: false, faults: drawn.faults.map((f) =>
+        `route ${i + 1}: ${f}`) };
+    }
+    routes.push(drawn.route);
   }
   return { ok: true, routes };
 }
@@ -230,7 +254,9 @@ async function symbolsFor(drafts, { symbols, sector }) {
 /** A generated symbol set with the lettering of the code road: the
  * brand kit's own lockup of the route's identity. */
 function symbolLockup(r, name) {
-  const id = BKK.parseIdentity(identityOf(r, { tradeName: { en: name } }));
+  const ar = r.lettering?.ar?.label;
+  const id = BKK.parseIdentity(identityOf(r,
+    { tradeName: { en: name, ...ar ? { ar } : {} } }));
   const lay = BKK.layout(id, ['stack', 'under'].includes(r.layout)
     ? 'stacked' : 'horizontal');
   const hex = Object.fromEntries(id.palette.map((p) => [p.id, p.hex]));
@@ -242,8 +268,8 @@ function symbolLockup(r, name) {
 
 /** Asks for a set until it passes the gate (three tries), then draws
  * it. `ask(task, system)` answers text; nothing here is paid itself. */
-export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
-  sector, symbols }) {
+export async function makeRoutes({ brief, name, nameAr, set = 1,
+  earlier = [], ask, sector, symbols }) {
   if (!symbols) {
     return { ok: false, set, problems: ['a symbol is made only from a '
       + 'picture request (5be)'] };
@@ -254,9 +280,11 @@ export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const drafts = parseRoutes(await ask(task, SYSTEM));
     // the words are checked before any picture is paid for
-    notes = ideaSetProblems(drafts, sector);
+    notes = await ideaSetProblems(drafts, sector,
+      { en: name, ar: nameAr });
     if (notes.length) continue;
-    const made = await symbolsFor(drafts, { symbols, sector });
+    const made = await symbolsFor(drafts, { symbols, sector,
+      names: { en: name, ar: nameAr } });
     if (!made.ok) return { ok: false, set, problems: made.faults };
     const routes = made.routes;
     notes = routeProblems(routes, earlier, sector);

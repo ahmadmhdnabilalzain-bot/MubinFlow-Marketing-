@@ -6,6 +6,7 @@
 // place. `d` replaces the network seams (tests).
 import './logo-tsx.mjs';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
@@ -13,6 +14,7 @@ import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
+import { letterName } from './lettering-pick.mjs';
 
 const ACTIONS = ['logo-mark'];
 const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -63,6 +65,50 @@ export const readPort = (ctx) => async (png) => {
     throw new Error('the letter reader gave no clear answer');
   }
   return got.letters;
+};
+
+const SIDE = 900;
+/** The drawn word on white, for the judge to see. */
+async function seen(svg) {
+  const req = createRequire(new URL('../../packages/vectorise/package.json',
+    import.meta.url));
+  const { createCanvas, Path2D } = req('@napi-rs/canvas');
+  const { pathOf } = await import(src('vector-kit/src/paper.ts'));
+  const d = /\sd="([^"]*)"/.exec(svg)[1];
+  const b = pathOf(d).bounds;
+  const k = (SIDE - 80) / b.width;
+  const c = createCanvas(SIDE, Math.ceil(b.height * k) + 80);
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff';
+  x.fillRect(0, 0, c.width, c.height);
+  x.setTransform(k, 0, 0, k, 40 - b.x * k, 40 - b.y * k);
+  x.fillStyle = '#111111';
+  x.fill(new Path2D(d));
+  return c.toBuffer('image/png');
+}
+
+/** The names of one route drawn: the draft seat picks the change, code
+ * makes it, the review seat judges the drawing (5bd). */
+export const letterPort = (ctx) => async ({ name, face, about }) => {
+  const { draft, review } = loopConfig().models;
+  const system = 'You are a senior lettering designer. Reply with JSON '
+    + 'only.';
+  return letterName({ name, face, about,
+    ask: async (task) => (await seat(ctx, 'logo-lettering-pick',
+      'graphic-designer', { model: draft, step: 'draft', system, task })).text,
+    judge: async ({ svg, change }) => {
+      const r = await seat(ctx, 'logo-lettering', 'creative-director', {
+        model: review, step: 'review', system,
+        task: `The name "${name}" drawn as lettering with one change: `
+          + `${change.what}. Does it read at once, look drawn with care and `
+          + 'belong to the name? Reply with JSON only: {"verdict":'
+          + '"approve"|"reject","reasons":["..."]}',
+        files: [{ name: 'lettering.png', type: 'image/png',
+          bytes: await seen(svg) }] });
+      const got = jsonOf(r.text);
+      return { ok: got?.verdict === 'approve',
+        reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
+    } });
 };
 
 async function falRun({ job, dir, maxUsd, op, planId, files }) {
@@ -118,6 +164,6 @@ export function picturePort({ job, dir, maxUsd, d = {} }) {
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
   rivals = [], d = {} }) {
   return { model, maxUsd, rivals, judge: judgePort({ job, d }),
-    read: readPort({ job, d }),
+    read: readPort({ job, d }), letter: letterPort({ job, d }),
     picture: picturePort({ job, dir, maxUsd, d }) };
 }

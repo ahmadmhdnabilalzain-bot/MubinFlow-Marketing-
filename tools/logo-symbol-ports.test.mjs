@@ -4,7 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/logo-tsx.mjs';
-import { judgePort, picturePort, readPort } from './lib/logo-symbol-ports.mjs';
+import { judgePort, letterPort, picturePort, readPort } from
+  './lib/logo-symbol-ports.mjs';
 import { buildSymbolRequest } from './lib/logo-symbol.mjs';
 import { shapePicture, standInGuide, standInIdea } from
   './lib/logo-symbol-sample.mjs';
@@ -47,4 +48,31 @@ test('the picture port plans the fal call, one seed a candidate',
     await picture(request);
     assert.notEqual(ran[0].planId, ran[1].planId);
     assert.equal(fs.readdirSync(path.join(dir, 'symbols')).length, 2);
+  });
+
+test('the lettering is picked by one seat and judged on the drawing',
+  async () => {
+    const calls = [];
+    const ask = async (call) => {
+      calls.push(call);
+      return { text: call.files
+        ? '{"verdict":"approve","reasons":[]}'
+        : `{"choice":"${/^([a-z]+-\d+):/m.exec(call.task)[1]}",`
+          + '"why":"it suits the name well"}' };
+    };
+    const got = await letterPort({ d: { ask } })({ name: 'Mira',
+      face: 'poppins', about: 'a cafe' });
+    assert.equal(got.ok, true, got.faults?.join());
+    assert.equal(calls[1].files[0].type, 'image/png');
+    assert.notEqual(calls[0].model, calls[1].model);
+  });
+
+test('a lettering the judge does not clearly approve fails closed',
+  async () => {
+    const ask = async (call) => ({ text: call.files ? 'nice'
+      : `{"choice":"${/^([a-z]+-\d+):/m.exec(call.task)[1]}",`
+        + '"why":"it suits the name well"}' });
+    const got = await letterPort({ d: { ask } })({ name: 'Mira',
+      face: 'poppins' });
+    assert.equal(got.ok, false);
   });

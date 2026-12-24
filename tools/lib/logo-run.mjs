@@ -10,8 +10,7 @@ import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { correctSheet } from './logo-correct.mjs';
 import { loadApprovals } from './approvals.mjs';
-import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
-  './logo-routes.mjs';
+import { makeRoutes } from './logo-routes.mjs';
 import { makeKit, slugOf } from './logo-kit.mjs';
 import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
 import { cardRubric } from './card-ban-rubric.mjs';
@@ -19,13 +18,12 @@ import { logoLook } from './seat-eyes.mjs';
 import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
-import { newIdea, redesigner, shownRoute, SYMBOL_CHANGE } from
-  './logo-symbol-redesign.mjs';
+import { adjustRoute } from './logo-adjust.mjs';
+import { fitted } from './lettering-route.mjs';
 import { withRivals } from './logo-symbol-rivals.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
-import { colourRows, lowerSpec, markColours, onlyPantone,
-  pantoneProblems, SUGGESTED } from './logo-pantone.mjs';
+import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -66,13 +64,6 @@ export function orderStore(dir) {
 }
 
 /** The route in a reply, or null. */
-const routeIn = (text) => {
-  try {
-    const r = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).route;
-    return r && typeof r === 'object' ? r : null;
-  } catch { return null; }
-};
-
 /** The client's own pictures, when the order has them (JPEG files). */
 export function picturesOf(st) {
   const f = (n) => path.join(st.dir, 'pictures', n);
@@ -81,14 +72,21 @@ export function picturesOf(st) {
 }
 
 /** The route the client has now: its pick, with any adjustment. */
-export function currentRoute(st) {
+export const keepRoute = (st, { id, svg: _s, ...r }) => st.put('overrides.json',
+  { ...st.get('overrides.json', {}), [id]: r });
+
+function pickedRoute(st) {
   const o = st.get('overrides.json', {});
   const sets = st.get('sets.json', []);
   const all = sets.flatMap((s) => s.routes);
   const pick = st.get('pick.json', null);
   const base = all.find((r) => r.id === pick?.concept);
   if (!base) throw new Error('no route is picked');
-  const r = { ...base, ...(o[base.id] ?? {}) };
+  return { ...base, ...(o[base.id] ?? {}) };
+}
+
+function currentRoute(st) {
+  const r = pickedRoute(st);
   return { ...r, svg: drawRoute(r, st.get('sheet.json').tradeName.en) };
 }
 
@@ -118,7 +116,8 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
           + 'by code (5be)');
       }
       const r = await makeRoutes({ brief: await briefed(),
-        name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector,
+        name: st.get('sheet.json').tradeName.en,
+        nameAr: st.get('sheet.json').tradeName.ar, set, earlier, ask, sector,
         symbols: { ...await withRivals(symbols, st.dir), taken: sets
           .flatMap((s) => s.routes)
           .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });
@@ -146,6 +145,10 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
     },
     async kit() {
       try {
+        const fit = await fitted(pickedRoute(st), st.get('sheet.json'),
+          { letter: symbols?.letter });
+        if (!fit.ok) return fail(fit.faults.join('; '));
+        if (fit.changed) keepRoute(st, fit.route);
         const k = await makeKit(currentRoute(st), st.get('sheet.json'),
           picturesOf(st));
         fs.rmSync(path.join(st.dir, 'kit'), { recursive: true, force: true });
@@ -189,54 +192,6 @@ export function listKit(dir) {
   walk(root);
   return out;
 }
-
-/** The agent adjusts the one route in question from the client's words
- * (LEDGER 4rq, 4rl): same checks as a made route, one route only. */
-async function adjustRoute(st, ask, file, said, symbols) {
-  if (said?.length) st.save(file, said.join('\n'));
-  const words = fs.readFileSync(path.join(st.dir, file), 'utf8');
-  const pick = st.get('pick.json', null) ?? st.get('target.json');
-  const all = st.get('sets.json', []).flatMap((s) => s.routes);
-  const base = all.find((r) => r.id === pick.concept);
-  const o = st.get('overrides.json', {});
-  const now = { ...base, ...(o[base.id] ?? {}) };
-  const sector = st.get('sheet.json').sector;
-  const shown = JSON.stringify(shownRoute(strip(now)));
-  const task = `Current route:\n${shown}\n\nClient `
-    + `feedback:\n${words}\n\nAdjust THIS ONE route to answer the `
-    + 'feedback. Keep the mark (same id). Faces: '
-    + `${FONTS.join(', ')}. Layouts: ${LAYOUTS.join(', ')}. Palette `
-    + 'values are #rrggbb. Reply with JSON: {"route":{...same fields}}.'
-    + (now.symbol ? SYMBOL_CHANGE : '');
-  const redesign = redesigner({ symbols, sector, routes: all.map((r) =>
-    ({ ...r, ...(o[r.id] ?? {}) })), base: base.id });
-  let notes = [];
-  for (let n = 0; n < 3; n++) {
-    const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
-      : '';
-    const route = routeIn(await ask(task + more));
-    // the mark and its symbol stay: paths from an agent are not taken
-    const next = { ...now, ...route, mark: now.mark, symbol: now.symbol };
-    next.spec = lowerSpec(next.spec);
-    notes = route ? routeOne(next, 0, sector)
-      : ['the reply holds no route as JSON'];
-    // a changed route is asked for its colours' references again
-    if (route && !notes.length) notes = pantoneProblems(next);
-    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
-      const idea = newIdea(route, now);
-      if (idea) {
-        const made = await redesign(idea);
-        notes = made.ok ? [] : made.faults;
-        if (!made.ok) continue;
-        next.symbol = made.symbol;
-      }
-      st.put('overrides.json', { ...o, [base.id]: strip(next) });
-      return { ok: true };
-    }
-  }
-  return { ok: false, code: 'failed', message: notes.join('; ') };
-}
-const strip = ({ svg: _s, id: _i, ...r }) => r;
 
 const ST = await import(new URL(
   '../../packages/stranger-test/src/index.ts', import.meta.url).href);

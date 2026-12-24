@@ -4,6 +4,7 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import { letterName } from './lettering-pick.mjs';
 
 const req = createRequire(new URL('../../packages/vectorise/package.json',
   import.meta.url));
@@ -61,4 +62,8 @@ export const standInSymbols = (root) => ({
   judge: async () => ({ verdict: 'approve',
     reasons: ['ready to judge (4oj): not judged by an agent'] }),
   read: async () => '',
+  letter: (name) => letterName({ ...name, judge: async () => ({ ok: true }),
+    ask: async (task) => JSON.stringify({
+      choice: /^([a-z]+-\d+):/m.exec(task)[1],
+      why: 'the stand-in choice of the dry run' }) }),
 });

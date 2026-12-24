@@ -8,7 +8,9 @@ const IDEAS = ['saffron dawn over the dunes', 'coffee cup as a lighthouse',
   'woven palm leaf craft heritage', 'bold monogram for a busy corner',
   'quiet geometric tile garden'];
 const HUES = ['#d62828', '#3a0ca3', '#2a9d8f', '#e9c46a', '#6a994e'];
-const FACES = ['inter', 'dm-serif', 'bebas', 'script', 'archivo'];
+// faces that take a drawn change and match the Arabic for the stand-in
+// cafe (5bd, ban 142)
+const FACES = ['inter', 'poppins', 'archivo', 'inter', 'poppins'];
 
 /** A stand-in reference for each colour a drawn mark uses. */
 export const standInSpec = (route) => Object.fromEntries(markColours(route)

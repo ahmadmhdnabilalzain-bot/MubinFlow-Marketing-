@@ -10,7 +10,7 @@ export const SYMBOL_CHANGE = ' To change the symbol itself, add "symbol" '
   + 'drawing); leave "symbol" out to keep it.';
 
 /** The route as the agent reads it. */
-export const shownRoute = (r) => (r.symbol
+export const shownRoute = ({ lettering: _l, ...r }) => (r.symbol
   ? { ...r, symbol: r.symbol.idea } : r);
 
 /** The new idea in the agent's reply, or null when the symbol stays. */
