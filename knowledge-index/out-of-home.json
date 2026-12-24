@@ -2,15 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b782cc32aa",
+   "hash":"9395e3d302",
    "tags":[
-   "read","specs","screen","owner","rules","worked","content","creative"
+   "read","specs","screen","owner","outdoor","rules","worked","content"
   ],"sections":[
-   [16,1,"Out-of-home: creative craft and delivery"],
-   [23,2,"How to use this pack"],
-   [36,2,"Rules that decide most jobs"],
-   [47,2,"Home of other facts"],
-   [55,2,"Router"]
+   [17,1,"Out-of-home: creative craft and delivery"],
+   [26,2,"How to use this pack"],
+   [39,2,"Rules that decide most jobs"],
+   [50,2,"Home of other facts"],
+   [58,2,"Router"]
   ]},
   {"file":
    "approvals-and-permits.md",
@@ -65,24 +65,24 @@
   ]},
   {"file":
    "film-delivery-playbook.md",
-   "hash":"a9edf191ec",
+   "hash":"f8a281817d",
    "tags":[
    "owner's","file","owner","approval","master","done","judgment","sheet"
   ],"sections":[
    [1,1,"Delivering a film to a screen network"],
-   [7,2,"Trigger"],
-   [12,2,"Inputs"],
-   [17,2,"Steps"],
-   [48,2,"Variants and programmatic"],
-   [57,2,"Quality gate"],
-   [62,2,"Output"],
-   [68,2,"Failure modes"],
-   [77,2,"Effort"],
-   [82,2,"Choosing"]
+   [8,2,"Trigger"],
+   [13,2,"Inputs"],
+   [18,2,"Steps"],
+   [49,2,"Variants and programmatic"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [69,2,"Failure modes"],
+   [78,2,"Effort"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "formats-and-networks.md",
-   "hash":"6bbf167ba6",
+   "hash":"83696d9d9f",
    "tags":[
    "lists","screen","digital","sheet","spec","pixels","static","owner's"
   ],"sections":[
@@ -172,7 +172,7 @@
   ]},
   {"file":
    "refresh-and-gaps.md",
-   "hash":"093264f240",
+   "hash":"176e315a5f",
    "tags":[
    "dubai","owner","reading","media","blocked","spec","content","dhabi"
   ],"sections":[
@@ -260,18 +260,18 @@
   ]},
   {"file":
    "static-and-print-files.md",
-   "hash":"efebe2266b",
+   "hash":"e61e1b2b25",
    "tags":[
-   "print","bleed","building","artwork","banners","boards","colour",
-   "files"
+   "print","bleed","building","files","artwork","banners","boards",
+   "colour"
   ],"sections":[
    [1,1,"Static and print files"],
    [10,2,"What the owner or printer will usually want"],
-   [21,2,"Scale and proofing"],
-   [33,2,"Building banners and facades"],
-   [42,2,"Shopfront signs"],
-   [54,2,"Failure modes"],
-   [65,2,"Choosing"]
+   [22,2,"Scale and proofing"],
+   [34,2,"Building banners and facades"],
+   [43,2,"Shopfront signs"],
+   [55,2,"Failure modes"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "type-and-contrast.md",

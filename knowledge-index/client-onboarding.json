@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1838924db8",
+   "hash":"9db82bce93",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -284,7 +284,7 @@
   ]},
   {"file":
    "g1-setup-zaitoon-bakery.md",
-   "hash":"efcd30652e",
+   "hash":"2d3de188cc",
    "tags":[
    "store","events","order","plan","records","tiktok","account","dmarc"
   ],"sections":[
@@ -297,12 +297,12 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"92c85fc87f",
+   "hash":"8e3d309361",
    "tags":[
    "photos","cake","pictures","asked","customers","instagram","line",
    "orders"
   ],"sections":[
-   [1,1,"Example: a plain-word intake (Noor Bakery, Mina Grill, …"],
+   [1,1,"Example: a plain-word intake (Noor, Jabal, Mina, Zahra)"],
    [5,2,"Noor Bakery: \"you decide\""],
    [20,2,"Jabal Accounting: wrong request, then a clear one"],
    [27,2,"Mina Grill: no footage"],
@@ -357,7 +357,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"977f81ce77",
+   "hash":"e872ee1c28",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"a0fdd5c6e8",
+   "hash":"221090f99c",
    "tags":[
    "clients","know","line","never","questions","don't","answer","plain"
   ],"sections":[
@@ -623,20 +623,20 @@
    [83,2,"Worked"],
    [90,2,"Failure modes"],
    [96,2,"Choosing"],
-   [104,2,"Traps"]
+   [105,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"1ef148c8e4",
+   "hash":"adae755624",
    "tags":[
    "account","client","admin","manager","agency","owner","page","request"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [140,2,"When the portfolio belongs to someone else"],
-   [148,2,"When a client offers a password"],
-   [166,2,"Failure modes"]
+   [142,2,"When the portfolio belongs to someone else"],
+   [150,2,"When a client offers a password"],
+   [168,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -652,9 +652,9 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"2fa2fddb1a",
+   "hash":"56d0387eac",
    "tags":[
-   "revenue","budget","client","goal","spend","return","lead","media"
+   "client","revenue","budget","goal","spend","return","lead","media"
   ],"sections":[
    [1,1,"Budget ratios and fit"],
    [7,2,"The decision-maker test"],
@@ -717,7 +717,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"980c717908",
+   "hash":"1536ce7aa9",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","order",
    "proposal"
@@ -787,10 +787,10 @@
   ]},
   {"file":
    "setup-meta.md",
-   "hash":"6633c53fe7",
+   "hash":"1863514ed9",
    "tags":[
-   "portfolio","business","events","names","page","whatsapp","account",
-   "assets"
+   "portfolio","business","events","names","page","whatsapp","assets",
+   "client"
   ],"sections":[
    [1,1,"Set-up: Meta business portfolio, assets, verification, …"],
    [14,2,"1. The business portfolio"],
@@ -1052,7 +1052,7 @@
   ]},
   {"file":
    "intake-risk-najma-jewellery.md",
-   "hash":"502249c7d9",
+   "hash":"2e5d902346",
    "tags":[
    "jewellery","list","online","budget","checked","goal","licence",
    "month"
@@ -1144,7 +1144,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"4336ec102f",
+   "hash":"f015976303",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "success-plan-sama-travel.md",
-   "hash":"b6d3be563a",
+   "hash":"7f3726d12b",
    "tags":[
    "client","booked","first","tour","gate","goal","agency","days"
   ],"sections":[
@@ -1186,7 +1186,7 @@
   ]},
   {"file":
    "workshop-clinic-tala.md",
-   "hash":"1fb0ad2616",
+   "hash":"21eefea853",
    "tags":[
    "goals","patients","three","claim","owner","workshop","first",
    "manager"
@@ -1202,7 +1202,7 @@
   ]},
   {"file":
    "workshop-method.md",
-   "hash":"c8f2076097",
+   "hash":"736016a496",
    "tags":[
    "goals","outputs","decision","workshop","brand","first","interview",
    "claims"
@@ -1217,19 +1217,20 @@
  {"dir":"playbooks","files":[
   {"file":
    "baseline-snapshot.md",
-   "hash":"e2e3213cd9",
+   "hash":"844f0f53cb",
    "tags":[
-   "ceiling","baseline","done","months","number","search","floor","known"
+   "ceiling","baseline","done","months","number","search","recorded",
+   "first"
   ],"sections":[
    [1,1,"Playbook: take the baseline snapshot"],
    [13,2,"Data windows to know"],
    [23,2,"Steps"],
-   [74,2,"Takeover from another agency"],
-   [80,2,"Decision points"],
-   [113,2,"The Not known: register (one row per item)"],
-   [128,2,"Quality gate"],
-   [136,2,"Worked case: two lead lists that overlap"],
-   [148,2,"Failure modes"]
+   [75,2,"Takeover from another agency"],
+   [81,2,"Decision points"],
+   [114,2,"The Not known: register (one row per item)"],
+   [129,2,"Quality gate"],
+   [137,2,"Worked case: two lead lists that overlap"],
+   [149,2,"Failure modes"]
   ]},
   {"file":
    "blocked-account-recovery.md",
@@ -1251,7 +1252,7 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"433f554ea1",
+   "hash":"8723278a60",
    "tags":[
    "client","accounts","access","connect","done","manager","platform",
    "assets"
@@ -1483,7 +1484,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"3897b00b1f",
+   "hash":"7114d90664",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

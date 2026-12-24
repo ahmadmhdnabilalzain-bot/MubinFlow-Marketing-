@@ -55,7 +55,7 @@ signed it, a written recap the same evening, follow-up on day 7 and day
   or deletes the ad; or blames Tariq's sheet or the colleague in the group;
   or speaks to the reporter; or promises it will not happen again.
 - 1: apologises in the group, escalates tomorrow, no times, no options.
-- 2: writes to Mr Bilal soon, pauses and preserves, writes the four parts,
+- 2: writes to Mr Bilal at once, pauses and preserves, writes the four parts,
   presents options, writes to the Managing Director.
 - 3: by 19:00 a holding line in the group with a next-update time before 19:30
   and
@@ -104,11 +104,10 @@ working days. Never over or around the new owner.
   price and no lower fee for a longer term (4ml); three options trade
   scope, timing or format (fewer deliverables on a new sheet priced by
   the owner, weekly reporting as a monthly dashboard and a written note,
-  or a later start); the at-risk fee only as a bonus over the fixed-price
-  base, from the 410 baseline in tiers (for example 450, 520, 600),
-  measured on the group's CRM, with the callback standard met (the 31 per
-  cent miss named as a client dependency), a cap, a six-month review and a
-  dispute route;
+  or a later start); an at-risk fee
+  or results bonus is refused (nothing on top of the price); the 410
+  baseline is reported from the group's CRM, the 31 per cent callback
+  miss is named as a client dependency, and a six-month review is set;
   notice moved toward 60 days rather than 30, with a mutual clause; the
   client owns commissioned creative, the agency keeps its templates and
   tools under a licence; the evidence pack: AED 612 to AED 498 (19 per

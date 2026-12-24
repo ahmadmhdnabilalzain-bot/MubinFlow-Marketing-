@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"89e682eddc",
+   "hash":"4aeda8f4b5",
    "tags":[
    "costing","read","frameworks","price","package","sheet","line","rate"
   ],"sections":[
@@ -11,8 +11,8 @@
    [29,2,"Operating principles"],
    [69,2,"Definition of done"],
    [76,2,"Acting alone"],
-   [88,2,"Escalate"],
-   [100,2,"Task words, then file"],
+   [87,2,"Escalate"],
+   [99,2,"Task words, then file"],
    [131,2,"Router"]
   ]},
   {"file":
@@ -1417,21 +1417,21 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"90fc2af89b",
+   "hash":"5f10683054",
    "tags":[
-   "costs","price","done","line","frameworks","client","counts","plan"
+   "costs","price","done","line","frameworks","client","counts","package"
   ],"sections":[
    [1,1,"Playbook: estimate a package"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [48,2,"Bundles: all in one, and all in one plus full rework"],
-   [68,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [83,2,"Output"],
-   [86,2,"Failure modes"],
-   [90,2,"Effort"],
-   [93,2,"Choosing"]
+   [48,2,"Several services at once"],
+   [65,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [80,2,"Output"],
+   [83,2,"Failure modes"],
+   [87,2,"Effort"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "estimate-from-an-inquiry.md",

@@ -1099,9 +1099,9 @@
   ]},
   {"file":
    "sentence-order-and-readability.md",
-   "hash":"cf57a21ed1",
+   "hash":"f0cacb5b7a",
    "tags":[
-   "word","sentence","verb","arabic","read","split","line","noun"
+   "word","sentence","verb","arabic","split","line","noun","order"
   ],"sections":[
    [1,1,"Sentence length, word order and readability"],
    [13,2,"Map"],

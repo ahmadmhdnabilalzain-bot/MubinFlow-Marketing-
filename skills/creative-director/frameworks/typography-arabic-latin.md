@@ -38,7 +38,7 @@ The W3C Arabic layout requirements [S13409]:
   are combined, and the aim is even colour, not equal lines.
 - To force joining use the zero-width joiner; the page marks the
   tatweel character as not recommended, because it has a visible
-  width [S13409]. This is why the display role above bans it.
+  width [S13409]. This is why the display role below bans it.
 - Digit sets differ by region: choose once [S13409].
 
 ## Choosing

@@ -106,7 +106,7 @@ renewal.md.
 
 ### QM41 [selection]: a client sends a mark-up with uncapped liability and
 90-day payment. Which first moves?
-Cap liability at fees; propose milestone billing and a deposit; route to
+Cap liability at fees; our term stays full price in advance; route to
 counsel. Not accept their template as fixed. File: clause-reading.md.
 
 ### QM42 [selection]: a three-clinic regulated client asks about AI. Which

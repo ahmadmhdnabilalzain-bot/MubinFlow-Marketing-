@@ -6,32 +6,32 @@ measured.
 
 ## What was upgraded (from git)
 
-48 commits touched the pool's map, scope, cards or door in the last day:
+51 commits touched the pool's map, scope, cards or door in the last day:
+- Settle three community answers; mend a stale line of the pool's map
+- Refresh generated files [skip ci]
 - Record 5bj; briefs for the website studies and the third product [skip ci]
 - Record 5bh and 5bi: order of work, Projects as third product
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
+- Map the pack gate registry; refresh the rule lines sweep
 - Cards: said once
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
-- Rule cards carry the newest rules whole; rulings file renamed
-- Cards: same bar said once; two stale cards mended
-- Cards folded where a newer one says it
 
 Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2830 sources, 17277 KB.
+2830 sources, 17285 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 1512 | 10012 KB |
+| craft | 1512 | 10017 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5425 KB |
+| studies | 988 | 5428 KB |
 | review-bar | 226 | 1256 KB |
 | order-steps | 36 | 253 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1795 sources (10719 KB) are common to every service and copied into this one;
-834 (5249 KB) are shared with some services; 201 (1325 KB) are this service's
+1795 sources (10723 KB) are common to every service and copied into this one;
+834 (5252 KB) are shared with some services; 201 (1327 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 354 KB | 90681 |
 | review | 203 KB | 51891 |
 | plan | 171 KB | 43849 |
-| study | 297 KB | 75993 |
+| study | 297 KB | 75994 |
 | all | 167 KB | 42725 |
 
 - make opens: rules, craft, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 348193 | 87048 |
+| stable door prefix (cached) | 348142 | 87036 |
 | pack list after it | 462 | 116 |
 
 By size, 92.7 per cent of a call is the stable prefix, which a warm call reads

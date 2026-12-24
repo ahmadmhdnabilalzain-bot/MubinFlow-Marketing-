@@ -58,12 +58,14 @@ how-to and catalogue; read it for tools.
 
 `scripts/craft-checks.mjs flash 6 2` ran (3 a second, passes). No
 animation was made or reviewed here; motion work needs the animator
-and a real device test, and paid tools go to the managing-director agent.
+and a real device test (the client's team's), and a new paid tool needs
+the owner.
 
 ## Trap
 
-Approving motion on a fast laptop only. Play the piece on a mid-range
-phone and on a 4G test, and with sound off; if the idea needs the
+Approving motion on a fast machine only. Capture it at phone size and
+ask the client's team to play it on a mid-range phone over 4G; check it
+with sound off; if the idea needs the
 motion to be smooth to land, it is fragile.
 
 ## When to depart

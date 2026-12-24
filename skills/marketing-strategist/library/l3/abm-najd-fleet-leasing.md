@@ -14,10 +14,11 @@ salesperson and AED 15,000 a month."
    agency build a list of 120 firms (logistics, construction, retail
    chains) scored for fleet size and a contract end date.
 2. Tiers: Tier 1, 10 firms; Tier 2, 30 firms in three sector pods;
-   Tier 3, the other 80 by paid LinkedIn reach and email.
+   Tier 3, the other 80 by paid LinkedIn reach and the client's own email.
 3. Plays: Tier 1 gets a fleet-cost review offered by the salesperson;
    Tier 2 a sector briefing twice a year; Tier 3 a quarterly note.
-4. Rhythm: a weekly 30-minute meeting on the Tier 1 and 2 sheet.
+4. Rhythm: the client's weekly 30-minute meeting on the Tier 1 and 2
+   sheet.
 5. Measures at day 90: 8 Tier 1 accounts engaged, 6 meetings held.
    With ten firms no rate is read; each account has a story note.
 

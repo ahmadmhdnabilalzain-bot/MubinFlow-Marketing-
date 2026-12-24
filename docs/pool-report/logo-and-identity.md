@@ -6,34 +6,34 @@ measured.
 
 ## What was upgraded (from git)
 
-48 commits touched the pool's map, scope, cards or door in the last day:
+51 commits touched the pool's map, scope, cards or door in the last day:
+- Settle three community answers; mend a stale line of the pool's map
+- Refresh generated files [skip ci]
 - Record 5bj; briefs for the website studies and the third product [skip ci]
 - Record 5bh and 5bi: order of work, Projects as third product
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
+- Map the pack gate registry; refresh the rule lines sweep
 - Cards: said once
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
-- Rule cards carry the newest rules whole; rulings file renamed
-- Cards: same bar said once; two stale cards mended
-- Cards folded where a newer one says it
 
 Ingest journal: 225 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3592 sources, 19186 KB.
+3592 sources, 19191 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 236 KB |
-| craft | 919 | 6108 KB |
+| craft | 919 | 6111 KB |
 | taste | 141 | 393 KB |
-| studies | 2261 | 11041 KB |
+| studies | 2261 | 11042 KB |
 | review-bar | 208 | 1182 KB |
-| order-steps | 34 | 226 KB |
+| order-steps | 34 | 227 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,8 +44,8 @@ Ingest journal: 225 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1795 sources (10719 KB) are common to every service and copied into this one;
-1467 (6907 KB) are shared with some services; 330 (1584 KB) are this service's
+1795 sources (10723 KB) are common to every service and copied into this one;
+1467 (6907 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 375173 | 93793 |
+| stable door prefix (cached) | 375656 | 93914 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads

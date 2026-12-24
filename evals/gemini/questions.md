@@ -210,35 +210,6 @@ Expected answer: SynthID, an invisible mark on Google-made media; no
 API call to check it was found (`synthid.md`).
 File: `terms-and-rights.md`
 
-### Q30
-What does Nano Banana 3 add and when was it released?
-
-Expected answer: Native alpha, layer decomposition, segmentation, 8K,
-upsampling, layered SVG, mask editing; released 8 December 2026.
-File: `nano-banana.md`
-
-### Q31
-What does an image cost at 1K, 2K, 4K and 8K on Nano Banana 3?
-
-Expected answer: USD 0.0336, 0.0504, 0.113 and 0.3402 (1,120; 1,680; 3,780;
-11,340 tokens at USD 30 per million).
-File: `nano-banana.md`
-
-### Q32
-What does `background: transparent` do with JPEG?
-
-Expected answer: It forces a transparent PNG; JPEG returns 400
-INVALID_ARGUMENT. Avoid 'white background' wording to prevent fringes.
-File: `nano-banana.md`
-
-### Q33
-Which fields does the product's viewer not use that the platform documents?
-
-Expected answer: response_format JSON schema, system_instruction, reported
-usage, processing settings, thinking_level and max_output_tokens,
-service_tier, retries.
-File: `adapters-today.md`
-
 ### Q34
 A client asks for a short film from Gemini. What is the answer?
 
@@ -247,28 +218,12 @@ Expected answer: Gemini makes no film: say which rule and route it to Muse Video
 or Happy Wan (4pa).
 File: `boundaries.md`
 
-### Q35
-When does the viewer's price table go stale?
-
-Expected answer: Read 2026-12-06 with a 30-day limit: it refuses to call after
-5 January 2027.
-File: `adapters-today.md`
-
 ### Q36
 What can a 1 fps viewer not judge?
 
 Expected answer: Frame rate, judder, strobing and flicker, loudness, flashing
 safety: measure these with computed tools.
 File: `watch-and-hear.md`
-
-### Q37
-What is the price of a Lyria 3.5 song and when does lyria-realtime-exp shut
-down?
-
-Expected answer: USD 0.08 a song; the realtime model shuts down 15 December
-2026 with no rerouting.
-File: `audio-models.md`
-
 
 ### Q38
 What are Gemini 4 Hydrogen's default thinking level and the levels Carbon

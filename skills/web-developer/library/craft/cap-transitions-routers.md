@@ -6,7 +6,8 @@ Read [cap-transitions.md](cap-transitions.md) first for the design and
 the checks. This file holds the working code, one section per variant,
 all proven in builds. Shared world, tier switch, motion,
 magnet, smooth scroll, focus and sound code live in
-the starter's `src/` folder.
+the starter's `src/` folder. Our builder lists no `astro` or `next`:
+variants 2 and 4 are for a client site that already uses them.
 
 ## Shared pieces every variant calls
 

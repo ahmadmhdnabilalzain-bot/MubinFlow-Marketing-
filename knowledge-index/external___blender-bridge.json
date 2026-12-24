@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"383e3101e0",
+   "hash":"135e563de5",
    "tags":[
-   "skills","blender","tools","report","never","checks","cost","files"
+   "skills","blender","tools","report","checks","never","cost","files"
   ],"sections":[
    [12,1,"Bridge to the brought-in Blender skills"],
    [17,2,"What you are and are not"],
    [33,2,"Command to job"],
    [51,2,"Where our pack wins"],
-   [88,2,"Not used"],
-   [103,2,"Where it serves"]
+   [89,2,"Not used"],
+   [104,2,"Where it serves"]
   ]}
  ]}
 ]}

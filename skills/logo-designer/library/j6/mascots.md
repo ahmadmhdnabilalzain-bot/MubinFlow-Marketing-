@@ -13,7 +13,8 @@ mascot is chosen by facts, not by charm.
 
 ## Rule
 
-A mascot is a system, not a drawing: one master character, a
+A mascot is a system, not a drawing, made by our picture models
+(code draws none, 5bd): one master character, a
 construction sheet, an expression set, a pose set and a rule for
 what it never does. Draw the silhouette first; it must be named from
 the silhouette alone, in black.
@@ -32,7 +33,8 @@ the silhouette alone, in black.
    colour (stamp). The head-only form is the favicon and the avatar.
 6. Motion hand-off: the character's joints and eye blink, written for
    [motion hand-off](../../frameworks/motion-hand-off.md).
-7. Voice line: how it speaks, in Arabic and English, in ten words
+7. Voice line: how it speaks, in each language the client chose
+   (5bf), in ten words
    (see the copy pack for the words; this file sets only the limit).
 
 ## UAE conditions

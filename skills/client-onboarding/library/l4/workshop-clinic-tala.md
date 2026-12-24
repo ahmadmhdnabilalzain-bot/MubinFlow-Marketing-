@@ -45,8 +45,8 @@ patients". Quality gate: passed on all five lines of
 
 ## Customer inputs
 
-The manager supplied seven patients to call, with their consent; the
-agent coded 31 map reviews. Three or more patients raised "waiting
+The manager called seven patients, with their consent, and sent the
+notes; the agent coded 31 map reviews. Three or more patients raised "waiting
 time", so it entered the language bank
 ([method](customer-discovery-inputs.md)).
 

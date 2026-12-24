@@ -32,10 +32,11 @@ move and what they should do, not from the list of outlets.
    email, photos with captions and rights, Arabic and English. Start
    with the Arabic release written for Arabic readers, not a
    translation; see the arabic-editor pack for review.
-5. **Spokesperson.** Rule: name two per topic, trained on three
-   messages and a bridge back to them; no figure is quoted unless
-   the client's finance owner has signed it. Run a 30-minute mock
-   Q and A before any live interview.
+5. **Spokesperson.** Rule: name two per topic, briefed by the client
+   on three messages and a bridge back to them; no figure is quoted unless
+   the client's finance owner has signed it. The client runs a
+   30-minute mock Q and A, from your questions, before any live
+   interview.
 6. **Pitching.** Rule: pitch the outlet's own beat with an exclusive
    or a data point; one follow-up, not five. The client's team sends;
    the agency contacts no journalist without the client's release.

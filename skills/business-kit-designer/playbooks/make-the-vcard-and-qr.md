@@ -182,8 +182,8 @@ An hour per person set; the decode check is the slow part.
 
 ## Choosing
 
-- vCard 4.0 file on the QR: a card where the person's contact is the
-  point. Misfit: a long payload on a small card; use a short link.
+- vCard 4.0 file on the QR: a sign or page where the contact is the
+  point. Misfit: a printed card, which takes a short link.
 - Short link to a contact page: a card or roll-up needing a large
   margin of error. Misfit: a page that does not exist yet; never a
   placeholder.

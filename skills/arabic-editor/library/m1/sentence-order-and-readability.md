@@ -122,6 +122,6 @@ clause or a list; trap, reporting a number as a score of quality.
   reliably.
 
 Fits: web copy, notices, apps, letters. Does not fit: poetry and
-slogans, where length is chosen. Why no panel of readers instead: it is an
-extra read and passes nothing; see
+slogans, where length is chosen. Why not ask a few people instead: their
+view passes nothing, and the Arabic gate (4me) decides; see
 [samples and panels](../../frameworks/samples-and-panels.md).

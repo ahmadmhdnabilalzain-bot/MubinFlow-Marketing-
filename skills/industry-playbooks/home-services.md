@@ -175,8 +175,8 @@ card fees, travel and callbacks when the client's ledger shows them.
 ## What a monthly budget buys [judgment]
 
 - Small, AED 6,000 to 10,000: search and Profile per city, call
-  tracking, negatives, one WhatsApp flow. AED 8,000 at AED 45 is about
-  178 booked jobs; at AED 100, 80.
+  tracking, negatives, the client's own WhatsApp flow. AED 8,000 at AED 45 is
+  about 178 booked jobs; at AED 100, 80.
 - Medium, AED 18,000 (Daleel): search by service and city, retargeting,
   review drive, contract campaign to past customers, dayparting. At
   AED 45, 400 booked jobs; at AED 90, 200: the call-tracking data
@@ -188,7 +188,7 @@ card fees, travel and callbacks when the client's ledger shows them.
 ## The first 90 days
 
 1. Weeks 1 to 2: add negatives; track calls and WhatsApp; shorten the
-   form to name, phone and job; reply scripts in three languages.
+   form to name, phone and job; reply scripts in the client's languages.
 2. Weeks 3 to 6: split campaigns by service and city; fix Al Ain
    Profile reviews (4.1 from 73 against 4.6 from 540 in Abu Dhabi).
 3. Weeks 7 to 12: contract offer to one-off customers at 30 days; set a
@@ -216,8 +216,8 @@ In July the fixture's top goal is 600 marketing-booked jobs, but only
 visits and repeat work). Ads at AED 45 a job could book 600, 101 too
 many, each a late or cancelled job. The paid specialist caps its
 budget near AED 22,500 under the stop rule and safe-stops at zero spare
-slots; the performance lead orders any further pause, prepared for a
-person's release, as is any restart. Send the next 100 enquiries to
+slots; the performance lead orders any further pause, prepared for the
+client's release, as is any restart. Send the next 100 enquiries to
 August and keep the saved AED 4,500 (100 x 45) for the March
 contract-renewal push.
 

@@ -6,33 +6,33 @@ measured.
 
 ## What was upgraded (from git)
 
-48 commits touched the pool's map, scope, cards or door in the last day:
+51 commits touched the pool's map, scope, cards or door in the last day:
+- Settle three community answers; mend a stale line of the pool's map
+- Refresh generated files [skip ci]
 - Record 5bj; briefs for the website studies and the third product [skip ci]
 - Record 5bh and 5bi: order of work, Projects as third product
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
+- Map the pack gate registry; refresh the rule lines sweep
 - Cards: said once
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
-- Rule cards carry the newest rules whole; rulings file renamed
-- Cards: same bar said once; two stale cards mended
-- Cards folded where a newer one says it
 
 Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25167 KB.
+4539 sources, 25174 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 258 KB |
-| craft | 1614 | 10366 KB |
+| craft | 1614 | 10370 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12664 KB |
+| studies | 2528 | 12667 KB |
 | review-bar | 237 | 1283 KB |
 | order-steps | 50 | 367 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10719 KB) are common to every service and copied into this one;
-2426 (12782 KB) are shared with some services; 318 (1677 KB) are this
+1795 sources (10723 KB) are common to every service and copied into this one;
+2426 (12785 KB) are shared with some services; 318 (1677 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 440846 | 110212 |
+| stable door prefix (cached) | 440827 | 110207 |
 | pack list after it | 462 | 116 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads

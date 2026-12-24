@@ -166,11 +166,11 @@ Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 
 ## Choosing
 
-- One client, one channel: the short pattern (market, objective,
-  audience, month).
-- Many markets or languages (UAE Arabic and English): put language as
-  its own field, `ar` or `en`, not in free text; reports then split
-  cleanly.
+- One client, one channel: still the full campaign pattern; the
+  quality gate counts its fields.
+- Many markets or languages (UAE Arabic and English): use the
+  language field of the ad set and file names, `ar` or `en`; the
+  campaign pattern takes no extra field.
 - Agency with 20 clients: client code first, so a sorted list groups.
 - Campaigns that will be cloned each month: no month inside the ad
   name, only in the campaign name.
