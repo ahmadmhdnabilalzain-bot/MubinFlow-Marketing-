@@ -130,7 +130,7 @@ explicitly. Switch it off when the
 piece has its own voice and music: generated sound under a voice-over
 cannot be separated afterwards. [judgment]
 
-## Worked piece: a bed under speech (fictional client Tharwa Advisory)
+## Worked piece: a test bed, never for a client (fictional Tharwa)
 
 Brief: a 20-second calm bed under a voice-over, played once. One
 piece, one step; worst case two calls.

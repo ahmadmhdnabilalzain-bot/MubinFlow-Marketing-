@@ -40,7 +40,7 @@ run-sheet, who decides a substitution.
 
 Window Wednesday 23:00 to Thursday 05:00 (360 minutes); doors open at
 10:00. Stand 8 by 4 metres, a 4 metre LED wall, a turntable. The
-agency's project manager runs the plan and the chat from the office; the
+client's events team runs the plan and the chat; the
 on-site lead is the fabricator's site manager, named, on the floor.
 Venue facts not yet seen stay "unknown" with a due date; the times
 below move if the venue pack says otherwise. Contacts are on the file,

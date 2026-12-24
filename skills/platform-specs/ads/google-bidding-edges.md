@@ -105,7 +105,7 @@ From the custom experiment page [S30225]:
 - Winner rule: directional results, or require statistical
   significance. Pick one before launch.
 - Not found on the page: a minimum run length or conversion count. Do
-  not state one as Google's rule [judgment].
+  not state one as Google's rule; we run at least 14 days [judgment].
 
 ## Traps
 

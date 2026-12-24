@@ -45,17 +45,16 @@ Base URI: `http://cv.iptc.org/newscodes/digitalsourcetype/`.
    (`assertion.ingredient.malformed`) [S38102] 16.5.12.
 6. `digitalSourceType` on `c2pa.addedText` is optional (16.4.1.4.5:
    "An action may include a digitalSourceType key") [S40201]. Our
-   choice is `humanEdits` when a person typed the text with a
-   non-generative tool [judgment]. If the tool writes nothing, keep the
-   generator's file and log the IPTC value by hand.
+   text is laid by code: leave `digitalSourceType` off [judgment]. If
+   the tool writes nothing, keep the generator's file and log the IPTC
+   value by hand.
 
 ## Worked case (fictional)
 
 A sweets reel still from the generator carries `c2pa.created`,
-`trainedAlgorithmicMedia`. The designer opens it, types the price line
-and places the shop logo. Record: `c2pa.opened`; `c2pa.placed` for the
-logo (componentOf); `c2pa.addedText` for the price line with `humanEdits`;
-`c2pa.resized` on export. IPTC field on the flat file:
-`compositeSynthetic` if the logo is a captured or drawn element beside
-the generated picture, else `trainedAlgorithmicMedia`. Log both with the
-file name.
+`trainedAlgorithmicMedia`. Code lays the price line and the shop logo.
+Record: `c2pa.opened`; `c2pa.placed` for the logo (componentOf);
+`c2pa.addedText` for the price line; `c2pa.resized` on
+export. IPTC field on the flat file: `compositeSynthetic` if the logo is
+a captured or drawn element beside the generated picture, else
+`trainedAlgorithmicMedia`. Log both with the file name.

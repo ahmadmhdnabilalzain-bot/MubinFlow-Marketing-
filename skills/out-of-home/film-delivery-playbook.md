@@ -40,11 +40,11 @@ trigger map if variants exist.
 9. Name the file by the owner's rule; if none, use
    `client_campaign_site_WxH_len_version_date.mp4` [judgment]. Match the
    measurement pack's naming for campaign ids.
-10. Send through the owner's portal or exchange; keep the receipt. Done
-    when the owner confirms receipt in writing.
+10. The client sends it through the owner's portal or exchange. Done when
+    the client passes us the owner's receipt.
 11. Log the approval round and dates ([Approvals](approvals-and-permits.md)).
-12. After approval, ask for a screen photo or test-play proof before the
-    flight date.
+12. After approval, ask the client to get a screen photo or test-play
+    proof from the owner before the flight date.
 
 ## Variants and programmatic
 
@@ -68,8 +68,8 @@ the output is this record.
 
 ## Failure modes
 
-- Spec changed after build. Detect: ask the owner on delivery day if
-  anything changed.
+- Spec changed after build. Detect: ask the client to check with the owner on
+  delivery day.
 - Audio track still in the file. Detect: inspector shows a stream.
 - Colour shift because of an RGB profile mismatch. Detect: compare to
   master on a calibrated display.

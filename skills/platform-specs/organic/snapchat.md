@@ -48,7 +48,7 @@ character chat message.
 - Direct reply campaign: Sponsored Snap, 25-character brand, up to
   34-character headline, chat message up to 500 [S14410]. Not a
   brand-awareness buy; the unit sits in the Chat tab.
-- Testing a new organic idea: post by hand first, since few organic
+- Testing a new organic idea: the client posts it first, since few organic
   numbers are published [judgment].
 
 ## Read log 2026-12-14

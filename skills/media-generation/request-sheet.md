@@ -8,7 +8,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
-its own attempt blocks. The sheet lets the operator see what was
+its own attempt blocks. The sheet lets the reviewer agent see what was
 asked, what came back and why a second attempt was or was not made.
 
 ## Header (fixed before the first call)

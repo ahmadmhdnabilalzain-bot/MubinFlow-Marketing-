@@ -63,10 +63,10 @@ prompt (invites answers in the comments).
   the client the post has no poll [S30000].
 - API only for accounts on Instagram API with Facebook Login [S30000].
 - A Story poll is a different thing: the sticker. The API cannot
-  place it (see Stories). Polls on Stories are made by hand in the
-  app. Never read "no poll stickers" as "no polls at all": a feed
-  post, carousel or Reel can carry a caption poll by API; whether
-  the app offers it to every account is [unverified].
+  place it (see Stories). The client adds Story polls in the app. Never
+  read "no poll stickers" as "no polls at all": a feed post, carousel or
+  Reel can carry a caption poll by API; whether the app offers it to
+  every account is [unverified].
 - The Help Center page for the in-app steps and the number of
   votes shown could not be read today (script-only page); app
   steps are [unverified].
@@ -207,7 +207,7 @@ limits; these operational limits are new in this file.
   our films run 30 to 45 seconds, 60 at most [judgment]. Not for support
   content people search for; a carousel
   with alt text lasts longer in saves.
-- Time-bound offer: Story, 24 hours, with link sticker added by hand
+- Time-bound offer: Story, 24 hours, with link sticker the client adds
   because the API cannot add stickers. If the plan is a scheduler,
   say so in the brief and put the link in the bio instead.
 - Arabic and English in one asset: two carousels or two Reels, one
@@ -219,7 +219,7 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S38] [S7]
 [S14400] [S127] [S129] [S130] [S131] [S12] [S15] [S126].
 Not readable today (bot check, script-only page or empty): [S128]. Lines
-resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
-Items tagged [judgment] are the pack's own methods; the vendor settings they
-rest on are the ones cited in the section above them.
+resting only on them keep the earlier dated reading and are [unverified]
+until the page is read. Items tagged [judgment] are the pack's own
+methods; the vendor settings they rest on are the ones cited in the
+section above them.

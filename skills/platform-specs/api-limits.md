@@ -105,8 +105,7 @@ Tag these [unverified] wherever they appear.
 - Daily brand posting: far under every cap; no concern.
 - Back-filling a year of posts: use the 50-post figure and spread over
   days.
-- High-volume WhatsApp: warm up the portfolio limit and plan
-  throughput; not a single burst.
+
 
 ## Traps
 - Quoting 100 a day for Instagram.

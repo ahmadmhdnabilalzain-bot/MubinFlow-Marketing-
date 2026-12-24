@@ -33,8 +33,8 @@ food and drink policy (late 2025) [S10].
 
 ## How to close each gap
 
-1. Ask the owner's sales contact for the written sheet; save it with
-   its date.
+1. The client asks the owner's sales contact for the written sheet; we
+   save it with its date.
 2. Ask the client or the media owner to get the document from the
    authority (Dubai Municipality: 800900 [S1]); save with date.
 3. Where a trade site blocks reading, try the render route of

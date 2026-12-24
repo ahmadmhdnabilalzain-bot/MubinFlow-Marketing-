@@ -43,7 +43,8 @@ result: write "not checked" for what cannot be seen or heard.
 
 ## ElevenLabs: voice, sound effects, music
 
-Voice, sound effects and music stay with ElevenLabs (`LEDGER.md` 4be); the
+Voice and sound effects stay with ElevenLabs (no generated music in a
+client piece) (`LEDGER.md` 4be); the
 craft is in [media-generation](../media-generation/SKILL.md) and the Sound
 Designer's pack. For speech to camera the voice is made first (Route A).
 
@@ -61,7 +62,7 @@ Pick the tool by the asset and the job:
 - A picture: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; a film: Muse
   Video 2.0 or Happy Wan; the model comes from [choose the
   model](playbooks/choose-the-model.md).
-- A voice, a sound effect or a music bed: ElevenLabs, tested on the exact
+- A voice or a sound effect: ElevenLabs, tested on the exact
   line first.
 - A check of a result (frames, boundaries, transcript, loudness): the
   host's analysis; it reads data, not taste.

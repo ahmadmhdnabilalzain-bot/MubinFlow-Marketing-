@@ -55,10 +55,10 @@ What the sources also say, to plan around:
 
 Items with no published time (Dubai outdoor advertising permission
 under the 2020 decree, Dubai event permits, Sharjah and the other
-emirates' sites): write "ask the media owner or organiser, in
-writing" in the plan as a dated task, and book no date until the answer
-arrives. A figure from a trade site or a supplier is a [judgment], not a
-lead time; mark it so.
+emirates' sites): write "the client asks the media owner or
+organiser, in writing" in the plan as a dated task, and book no date
+until the answer arrives. A figure from a trade site or a supplier is a
+[judgment], not a lead time; mark it so.
 
 ## Using the table in a plan
 

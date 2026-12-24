@@ -73,8 +73,8 @@ client approval -> publish.
 
 - The page cannot go live before ad campaigns point to it; and
   campaigns cannot launch before the page is live. Resolve by
-  scheduling publish and campaign launch on the same day with the page
-  first.
+  the client publishing from the zip first, then the campaign launching the
+  same day.
 
 ## 5. Regulated advertising chain
 

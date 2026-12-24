@@ -76,10 +76,10 @@ first supplier misses. Ask each supplier in writing whether Ramadan
 hours apply (estimated from 8 February).
 
 A phone "yes" books nothing: an order exists once the signatory signs
-and the Operations Manager or owner approves; the Account Manager
-tells the client in writing. You cannot be on site: the client names
-the on-site lead (their events team or the fabricator); you keep the
-sheet current and re-forecast from their posts at set times.
+it: the client signs and orders from its own supplier. You cannot be on
+site: the client names the on-site lead (their events team or the
+fabricator); you keep the sheet current and re-forecast from their posts
+at set times.
 
 Use the [run-sheet and venue file](run-sheet-and-venue-file.md)
 for the minute-level sheet. Every venue item not seen is "unknown",

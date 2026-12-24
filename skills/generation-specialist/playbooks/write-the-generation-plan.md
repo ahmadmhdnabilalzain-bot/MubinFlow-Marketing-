@@ -38,7 +38,7 @@ through the host is neither.
    Graphic Designer with the points and a change that fixes it. Done when
    every shot is made-able or returned, and your review (agree, change or
    object) is on the plan.
-2. List the assets. One row for every picture, film, voice, effect and music
+2. List the assets. One row for every picture, film, voice and effect
    the plan needs: stills before the films that start from them, anchor
    assets before the shots that use them. Done when every shot of the
    production plan is served by at least one asset and no asset serves no

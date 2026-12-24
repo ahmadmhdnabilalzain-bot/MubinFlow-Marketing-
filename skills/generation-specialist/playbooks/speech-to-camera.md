@@ -65,10 +65,10 @@ where one exists, consent on file for any real face or voice, the
    Name no room sound, ambience or music in the same prompt as the
    speech: the model fills the words with it. Lay those in the edit.
 7. Write accept rows: the transcript of the clip equals the script word for
-   word; the lips close on the plosives (b, p, m); the face is the same
-   person at the first and last frame; no second voice; no on-screen text;
+   word; the lips close on the plosives (b, p, m); the face stays the same
+   person (watching note); no second voice; no on-screen text;
    the dress is as specified. The reviewer uses a timed transcript and
-   frames, and the lip-sync measure decides where the viewer is unsure.
+   the watching note; the lip-sync measure decides where it is unsure.
 
 ## Choosing
 

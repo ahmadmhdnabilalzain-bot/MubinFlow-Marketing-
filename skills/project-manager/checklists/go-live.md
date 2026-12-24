@@ -17,8 +17,8 @@ waived by the Project Manager.
 
 - [ ] Tags, events and conversions fire in the live environment,
       confirmed by the Marketing Analyst.
-- [ ] Call tracking and form tracking tested with a real call and a
-      real submission.
+- [ ] Call tracking and form tracking tested: the client makes a test call
+      and confirms; we make a test submission.
 - [ ] UTM parameters follow the measurement plan.
 - [ ] A test lead reached the dispatcher, CRM or inbox with the
       right source.

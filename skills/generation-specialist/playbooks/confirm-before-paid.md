@@ -35,7 +35,7 @@ What each word promises, and the evidence you hold for it:
 
 - picture, film from a still: all five.
 - voice: brief, words, rights.
-- music and effects: brief, sizes, rights.
+- effects: brief, sizes, rights.
 
 Write only what is true. A word you cannot evidence is left out; the host
 then names it, and you fix the plan rather than guess.
@@ -47,13 +47,13 @@ then names it, and you fix the plan rather than guess.
   list, and a passed movement test before any other paid shot ([film
   method](../../media-generation/film-method.md)).
 - A size: every kind but voice states `size` (a picture) or `seconds`
-  (a film, music, effects) as its own settings pair. A ratio alone is
+  (a film, effects) as its own settings pair. A ratio alone is
   not a size.
 
 ## Choosing
 
 - Picture, film from a still, film from words: all five words.
-- Voice: brief, words, rights. Music and effects: brief, sizes, rights.
+- Voice: brief, words, rights. Effects: brief, sizes, rights.
 - Write only what is true; a word without evidence is left out and the
   plan is fixed, not guessed.
 Near alternative: write all five for every asset; never, since a false

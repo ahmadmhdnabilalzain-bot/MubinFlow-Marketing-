@@ -123,7 +123,7 @@ typeset over an AI image still makes the image AI-generated.
    toggle; a minor aesthetic edit does not.
 4. Set the toggle at upload (YouTube `AI use`, TikTok `AI-generated
    content`, Instagram `Add AI label`) and note it in the delivery sheet.
-5. Case: a UAE property clip with an AI-generated Burj-view balcony
-   scene. Realistic scene that did not occur: YouTube Yes, TikTok Yes,
+5. Case: a UAE café clip with an AI-generated crowd at the counter.
+   Realistic scene that did not occur: YouTube Yes, TikTok Yes,
    Instagram Yes. The same clip colour-graded only: No on all three.
 6. Law, consent and disclosure duties: [compliance](../../compliance/SKILL.md).

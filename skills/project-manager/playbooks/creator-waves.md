@@ -39,8 +39,8 @@ the `content-calendar`.
    creators; read them as a range, not a league table)
    ([small-sample decisions](../../measurement/small-sample-decisions.md)).
    Done when the gate is recorded with the decider.
-6. **Hand over** chasing of creators to the Social Media Manager, who
-   owns the relationships; the Account Manager speaks to the client.
+6. **Chasing** creators is the client's; the Social Media Manager
+   tracks the dates; the Account Manager speaks to the client.
 
 ## Decision points
 
@@ -92,5 +92,4 @@ action-tracked form in [S15511].
 - A wave start without the permit proof in hand.
 - Dates counted forward from the brief, not back from the post date.
 - No backup per slot; 20% drop-out leaves holes.
-- Handing chasing to the Account Manager; the Social Media Manager
-  owns creators.
+- We chase creators ourselves; the client does.

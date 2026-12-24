@@ -83,9 +83,8 @@ Safe zone:
    seconds for reach and 15 to 30 for consideration [judgment]; the
    platform accepts 3 to 180 seconds and Sponsored Snaps advise under
    10 seconds [S37][S16607].
-4. **Sponsored Snap flow.** Plan the reply: a chat message, an
-   auto-response and someone at the client to answer within
-   the hour.
+4. **Sponsored Snap flow.** Plan the reply: a chat message for the client to
+   answer.
 
 ## Choosing
 - A creator post the client already has: Spark Ads from that post. Not a

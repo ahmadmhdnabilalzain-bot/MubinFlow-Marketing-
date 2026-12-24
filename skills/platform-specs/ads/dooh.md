@@ -68,9 +68,9 @@ Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
 ## Advanced methods
-1. **Pixel-map build.** Ask the owner for the exact screen pixel map;
-   build a test file with a grid and send it to be shown before the
-   campaign date.
+1. **Pixel-map build.** The client asks the owner for the exact screen pixel
+   map; we build a test file with a grid and the client sends it to be
+   shown before the campaign date.
 2. **Legibility rule.** Set the smallest text at 4 percent of screen
    height for roadside viewing and 2 percent for mall screens, then
    confirm by viewing from the real distance [judgment].

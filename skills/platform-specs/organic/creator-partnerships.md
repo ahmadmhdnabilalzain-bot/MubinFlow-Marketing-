@@ -81,8 +81,8 @@ Rules that follow from the pages:
   Spark Ads section of
   [the forms file](../ads/linkedin-tiktok-forms-audiences.md)).
 - The brand cannot boost a post whose creator has not granted
-  permission, and cannot extend an expired TikTok authorisation: ask
-  the creator to renew it.
+  permission, and cannot extend an expired TikTok authorisation: the client
+  asks the creator to renew it.
 - Codes and authorisations are per post. Changing the caption after a
   TikTok post is authorised is not possible, so approve the caption
   before authorising.

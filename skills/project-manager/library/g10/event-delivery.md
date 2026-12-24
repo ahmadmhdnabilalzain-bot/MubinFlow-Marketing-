@@ -51,8 +51,8 @@ wrap. People in the room are the venue's and suppliers' named staff
    bay.
 9. Rehearse: a dry run of the run sheet by the leads, with the cue
    list, a stop-the-show rule and a named person who may call it.
-10. Day: leads confirm by message at fixed times; the PM keeps the run
-    sheet and the log; deviations go to the log with time.
+10. Day: leads confirm by message at fixed times; the client's event lead
+    keeps the run sheet and the log; deviations go to the log with time.
 11. Wrap: strike, count of assets, damage report, vendor sign-off,
     photos of the cleared site, first figures within 48 hours.
 

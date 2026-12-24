@@ -49,9 +49,9 @@ encoded file, not the WAV: lossy encoding can
 - The sound-designer pack records 15 seconds recommended, up to
   30, with WAV, MP3 or OGG [unverified]. A third-party audio guide
   lists Anghami at 20 seconds or under, standard audio, with no file
-  type [unverified]. The two disagree: take the length from the
+  type [unverified]. The two disagree: the client gets the length from the
   Anghami sales contact in writing.
-- Ask for: file type, maximum size, bit depth, sample rate, loudness
+- The client asks for: file type, maximum size, bit depth, sample rate, loudness
   target, true-peak limit, companion image size, Arabic copy rules
   and approval time. Record the date and the name in the order's notes.
 
@@ -98,7 +98,8 @@ encoded file, not the WAV: lossy encoding can
 - Podcast host-read: use the podcast creative guide and the CTA card.
 - Alexa or Twitch: the Amazon spec (10 to 60 seconds; Twitch 12 to 15
   or 27 to 30).
-- Gulf radio or Anghami: ask in writing for the specification first.
+- Gulf radio or Anghami: the client asks in writing for the
+  specification first.
 
 ## Traps
 - Mastering at -14 LUFS for Spotify ads.

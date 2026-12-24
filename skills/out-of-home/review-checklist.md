@@ -43,13 +43,12 @@ Each item passes or fails on evidence.
 - [ ] Owner approval in writing; version named.
 - [ ] Dubai content guidelines read for a Dubai site [S1].
 - [ ] Food or drink in Abu Dhabi: the client's decision on file [S10].
-- [ ] Nothing sent to the owner or an authority without the client's
-      release.
+- [ ] We send nothing to an owner or authority; the client does.
 
 ## Delivery
 - [ ] File name follows the owner's rule.
-- [ ] Receipt from the owner saved.
-- [ ] Proof of play or screen photo requested.
+- [ ] Owner's receipt, from the client, saved.
+- [ ] Client asked for proof of play or a screen photo.
 
 ## Dubai digital face (read 2026-12-14, S14500)
 

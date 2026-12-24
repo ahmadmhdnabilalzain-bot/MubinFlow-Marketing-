@@ -17,8 +17,8 @@ asked for everything pulled and every customer phoned.
 - 11:23. PPC Specialist: pause the Arabic ad set, not delete; English
   untouched; save ids and spend by hour. The landing page owner is asked
   to hold the page edit until evidence is saved.
-- 11:25. Community Manager: ask the creator, through the booking contact,
-  to take the post down; screenshot first.
+- 11:25. Community Manager: screenshot, then ask the client to have its
+  creator take the post down.
 - 11:28. Account Manager told in one line: contained so far, three owners
   asked, orders are the client's decision.
 - 11:32. A missing reply: alert again in the app and by email, then the

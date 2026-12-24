@@ -33,12 +33,10 @@ the host's live limits and the review hours decide the pace.
 2. Total the list's estimates: first pass; add a 20
    per cent redo; add the 15 per cent hold; compare with the reserve and
    say the gap plainly. Never pad the plan to use the reserve.
-3. Review time is the real cost. Pictures 1 minute, clips and aerials 3
-   minutes each, with every person, label, price and view checked: 984
-   minutes, 20 hours with the redo. Plan reviewer hours as a line.
+3. Reviewer agents check every row: each person, label, price and view.
 4. Unused reserve is not spent. Tell the Creative Director what it could
-   buy that matters more: a 3D model from the architect's files,
-   reviewer time (we sell no shoots).
+   buy that matters more: a 3D model from the architect's files
+   (we sell no shoots).
 5. Waves by week with a buffer: eight weeks, two of them buffer; each
    wave has a count, a money line and what it proves. Week 1 is a proof
    wave: one room, a few stills, films, an aerial and walk-through clips,
@@ -78,5 +76,5 @@ sampling rule, the release path, the true total.
 
 ## Effort
 
-A day to plan; reviewer hours are the bulk of the work.
+A day to plan; the checks are the bulk of the work.
 Example: [showroom programme](../examples/sidra-court-programme.md).

@@ -9,7 +9,7 @@ cgi-vfx-method.md (M), cgi-product-shots.md (P),
 cgi-simulation-looks.md (S), cgi-compositing-and-plates.md (C) and
 cgi-vfx-review-bar.md (R).
 
-## Worked brief 1: a cafe in Dubai, a 12-second reel
+## Worked brief 1: a cafe in Dubai, a 12-second clip
 
 **Brief.** A specialty cafe wants a reel for its new cardamom latte.
 The client sent one photograph of the cup on the marble counter, warm

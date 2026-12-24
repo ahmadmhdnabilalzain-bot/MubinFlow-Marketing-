@@ -49,8 +49,8 @@ ffprobe before computing any frame.
 Beat n of a track at tempo T sits at round(n x 60 x fps / T) frames from
 the first beat. At 24 fps and 100 bpm that is 14.4 frames, so beats fall
 on 14, 29, 43, 58; computed from the exact time so rounding never
-accumulates [beat grid; engine test]. Ask a generated track for a tempo,
-then measure the tempo you got and plan on the measured number.
+accumulates [beat grid; engine test]. Measure the tempo of the licensed or
+client track and plan on the measured number.
 
 ## The sound sentence in a film prompt
 
@@ -132,7 +132,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 
 - Music v2 and v2.5: length 3 to 600 s (lyrics up to 120 s);
   `force_instrumental` for a bed; the tool gives four variations
-  (older notes say three). Plan to listen to four and pick one.
+  (older notes say three). 
 - Licence (read 24 December 2026): Free to Pro is for individual use, an
   organisation under 10 staff needs Scale, and no client piece carries
   generated music (closed for clients, `org/settled/README.md`).

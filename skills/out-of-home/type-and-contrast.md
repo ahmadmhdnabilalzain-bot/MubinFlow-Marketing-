@@ -31,7 +31,7 @@ working rules to confirm in a site test.
 3. Avoid thin hairlines and low-contrast gradients; midday sun washes
    them out.
 4. Avoid red on dark blue and other pairs of similar lightness.
-5. Ask for a photo of the face at midday and at dusk. Done when you
+5. Ask the client for photos of the face at midday and at dusk. Done when you
    have seen both on the real site.
 6. For west-facing faces, expect the sun behind the viewer's head late
    in the day, and plan the evening version for lower brightness.
@@ -81,8 +81,8 @@ cd/m2 by illuminated area and by the ambient light of the surroundings
 
 - Digital files are RGB; static print is CMYK [S14][S21]. Check
   brand colours on a screen proof, not on paper [judgment].
-- Before approval ask the owner for a test play and a photo of it at
-  distance. A camera exaggerates flicker and banding, so use the photo
+- Before approval the client asks the owner for a test play and a photo of
+  it at distance. A camera exaggerates flicker and banding, so use the photo
   to find problems, not to judge brightness [judgment].
 
 ## Worked decision

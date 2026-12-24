@@ -90,8 +90,8 @@ in-app upload may allow more. Re-check in the app.
 - Arabic caption with English hashtags: put a space before each
   hashtag; keep the caption under about 2,000 runes [S14401].
 - Many clients through one tool: ask early whether the tool's client
-  is audited; if not, test with the client's own app flow or post by
-  hand. Not worth promising scheduled public posts before then.
+  is audited; if not, test with the client's own app flow or the client
+  posts it. Not worth promising scheduled public posts before then.
 
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked

@@ -88,7 +88,7 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
 ## Advanced methods
 1. **Opt-in register.** Keep a table per ad: feature, status, reason,
    reviewer and date; compare it with a GET of the live ad each week.
-2. **Staged enablement.** Turn on one feature per ad set for a week,
+2. **Staged enablement.** Turn on one feature per ad set for at least 14 days,
    read cost per result and a reviewer's check of the output, then
    decide to keep it.
 3. **Crop audit.** Preview every placement in Ads Manager for each

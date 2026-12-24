@@ -35,7 +35,7 @@ arranged, and that those who own benefits accept them [S6513] [unverified].
    to its order and delivery; list unpaid items.
 4. Close of account: the order was paid in full up front, so list each
    change and client-paid item by reference, with approvals and
-   receipts. The accountant sets tax treatment; the PM supplies the
+   receipts. Tax treatment is the owner's; the PM supplies the
    facts, not an invoice
    ([budget and commercials](../../frameworks/budget-and-commercials.md)).
    Release retained amounts to suppliers only on acceptance
@@ -93,4 +93,4 @@ discussion; carrying on after a dispute without freezing records
 risks changing the proof.
 
 Guidance for planning, not legal advice; tax, retention and contract
-claims are confirmed with the agency's and the client's advisers.
+claims are confirmed with the client's advisers.

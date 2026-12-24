@@ -74,8 +74,8 @@ curl and pdftotext when the page renderer returns nothing.
 
 ## Next refreshes due
 - Paid files, including the nine added on 2026-12-10: due by
-  2027-03-10 (90 days). The agency refresh owner books it in
-  February 2027 and re-reads every `ads/` file against its pages.
+  2027-03-10 (90 days). A scheduled agent run in February
+  2027 re-reads every `ads/` file against its pages.
 - Chase now: Anghami spec, talabat sheet, Careem creative specs,
   noon banner sizes, Microsoft character limits and image pixels.
 - ChatGPT and Google AI ads change fastest; re-check at 60 days

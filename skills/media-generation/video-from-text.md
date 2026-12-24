@@ -69,7 +69,8 @@ sequence is shots planned one by one (video-from-image.md, sequences).
 
 ## Worked piece: a background clip (fictional client Daleel Home Care)
 
-Brief: a 4-second vertical background for a story, with renderer text
+Brief: a 4-second vertical background for a story telling busy families
+when to book a clean, with renderer text
 on top; no people, no product. One piece, one step; worst case two
 paid calls. Size: the vertical master (model-parameters.md, sizes),
 so tier 1080p.

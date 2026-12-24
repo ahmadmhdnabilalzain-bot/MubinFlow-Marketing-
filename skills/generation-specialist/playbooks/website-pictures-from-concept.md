@@ -136,5 +136,4 @@ byte budget.
 
 Five concept pictures, then the set: each edit is a call. Count them
 against the picture cap and the plan's attempts ([write the
-plan](write-the-generation-plan.md)) and say so in the plan before the
-quote.
+plan](write-the-generation-plan.md)) and say so in the plan.

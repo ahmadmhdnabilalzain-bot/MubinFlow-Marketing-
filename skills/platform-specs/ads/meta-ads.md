@@ -161,7 +161,7 @@ date read before acting.
    by placement before dropping one.
 4. **Creative test grid.** Test one variable per cell: hook (first 3
    seconds), format (static or video), language (where the order names two);
-   judge after each cell has about 50 results, not on impressions
+   judge after at least 14 days and about 50 results a cell, not on impressions
    [judgment].
 
 ## Choosing

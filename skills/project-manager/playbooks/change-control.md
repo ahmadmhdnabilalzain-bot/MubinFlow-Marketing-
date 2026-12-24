@@ -106,8 +106,7 @@ the supplier implements a change only once the buyer authorises it
   scope or cost; nothing moves until the approver says yes in writing.
 
 Guidance for marketers, not legal advice; check the primary source and note the
-date read before acting. Contract wording is for the Managing Director
-and counsel.
+date read before acting. Contract wording is for the Managing Director.
 
 ## Approval matrix
 

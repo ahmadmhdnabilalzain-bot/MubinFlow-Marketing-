@@ -47,7 +47,7 @@
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Confirm tracking events on the live site | `marketing-analyst` | 2027-03-19 |
+| Confirm tracking events on staging | `marketing-analyst` | 2027-03-19 |
 
 ## Hand-off
 

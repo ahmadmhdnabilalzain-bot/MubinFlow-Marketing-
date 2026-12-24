@@ -13,6 +13,9 @@ motion checks, the viewer's report). With no input the answer is
 
 ## The bar: ten checks, each pass or fail
 
+Read "frames" below for a film as the Gemini watching note and the
+code-measured figures (4ox); a still is looked at as itself.
+
 1. **R1. Truth.** The product, place or person is as the client's own
    picture shows it (frames against the client picture; P23 to P24).
    Fail on any change of shape, label, colour or engraving.
@@ -37,10 +40,9 @@ motion checks, the viewer's report). With no input the answer is
     promise (the plan and the frames; M12, M13); a place that is not
     built is labelled an impression (M14).
 
-A shot passes with all ten passing or "cannot judge" for a check that
-cannot be read with the evidence given and a note saying which input
-is missing. One fail returns the shot (second-attempt.md: one change,
-say why).
+A shot passes only with all ten passing; "cannot judge" is not a pass
+(judging.md), and the note says which input is missing. One fail returns
+the shot (second-attempt.md: one change, say why).
 
 ## Scoring in four bands
 
@@ -103,7 +105,7 @@ returned.
 ## Gaps: tools and models we lack
 
 These are not built here. A plan avoids shots that need them, or names
-them as held for a human or a later tool.
+them as not made.
 
 1. **Full 3D scene render of a product** (turntable, studio light, real
    reflections): needs a supplied, scanned or generated model (M4; the

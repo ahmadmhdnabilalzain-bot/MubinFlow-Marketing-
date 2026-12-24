@@ -115,8 +115,7 @@ run starts only then.
 - Quran, religious verse, family and honour themes: no generated
   recitation of scripture; route to the Arabic editor and compliance.
 - Music with a regional character (oud, qanun, riq, khaleeji rhythms):
-  name instruments and tempo, never an artist or a song [music-craft];
-  the maker's curated "Arabic Groove" finetune is a listener's call.
+  name instruments and tempo, never an artist or a song [music-craft].
 
 ## Voices, rights and labels
 

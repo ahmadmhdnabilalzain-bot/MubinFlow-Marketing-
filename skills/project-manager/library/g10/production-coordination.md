@@ -39,9 +39,9 @@ whether the plan still holds when the day moves.
 6. Contingency: name a weather or talent fallback day only if the
    location and crew can move; otherwise price the reshoot as a risk
    ([schedule risk](schedule-risk-simulation.md)).
-7. Shoot day: the PM tracks four times: crew call, first shot, wrap
-   against the plan, ingest complete. Late first shot is the first
-   sign; escalate at 30 minutes late [judgment].
+7. Shoot day: the client's producer tracks four times: crew call, first
+   shot, wrap against the plan, ingest complete. Late first shot is the
+   first sign; escalate at 30 minutes late [judgment].
 8. Wrap: backups confirmed on two drives before kit leaves; the wrap
    report lists shots done and not done, overtime, damage, release
    forms, and the pick-up shots needed; update the plan the same day.

@@ -61,8 +61,8 @@ agrees with nothing in the live footage.
    elsewhere in the same cut (the face would have to match a real person;
    see [people and consent](people-and-consent.md)).
 8. Run the faults check on the clip alone, then on the clip in the cut at
-   full size: the viewer report plus a blind `viewer-frames` look. Done when a
-   blind viewer who has not read the plan cannot say which shot is
+   full size: the Gemini watching note, asked
+   blind. Done when the note cannot say which shot is
    generated, or the shot is relabelled and replaced.
 9. Disclosure: the piece still carries its generated-content line if any
    generated shot
@@ -79,8 +79,8 @@ agrees with nothing in the live footage.
 
 ## Quality gate
 
-Rate, light side and sound plan written for the shot; no baked look; a
-person has looked at it inside the cut.
+Rate, light side and sound plan written for the shot; no baked look; the
+watching note has been read for it inside the cut.
 
 ## Worked example: Daleel Home Care, 20-second ad
 

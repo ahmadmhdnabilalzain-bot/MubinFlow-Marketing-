@@ -61,10 +61,10 @@ character sheet; the accepted still of each scene.
    the earlier model's version changed, and episodes 4 to 6 each opened
    from the previous last frame. Two causes, neither is the prompt.
    Decision: keep episodes 1 to 3; pin the first model; re-anchor
-   episodes 4 to 6 on the approved stills; redo those three. A redo of a
-   delivered episode is a new piece with its own estimate: agree it
-   with the client before any call (a step not in the plan cannot be
-   added after the first call).
+   episodes 4 to 6 on the approved stills; redo those three. A drift that
+   is our fault is redone at no charge and said so in writing; the redo is
+   in the plan before any call (a step not in the plan cannot be added
+   after the first call).
 7. Check the redone episodes with the same table. Done when every row
    is inside tolerance and the table is kept with the series record.
 

@@ -3,9 +3,9 @@
 Role split: the Project Manager owns the project budget view (planned
 against actual, forecast to completion, media pacing and the facts for
 billing); the Operations Manager owns agency costs and margin
-(`skills/operations-manager`, cost control, named in plain text); a
-person (the managing director or finance) owns invoices, the ledger and revenue
-recognition. You supply facts; you issue no invoice and recognise no
+(`skills/operations-manager`, cost control, named in plain text); code
+and the managing-director agent own invoices and the ledger; tax matters are
+the owner's. You supply facts; you issue no invoice and recognise no
 revenue.
 
 ## 1. The project budget
@@ -96,7 +96,7 @@ may be at a point in time. The accountant decides which. You provide:
 the deliverables list with acceptance dates, and percentage complete
 by deliverable on a stated method (days spent over days forecast, or
 milestones accepted).
-Say clearly: the method is the accountant's; this is a fact pack.
+Say clearly: the method is for the owner to confirm; this is a fact pack.
 Show the progress figure with its method and tie it to the choice:
 15 of 40 forecast days is 37.5 per cent on a days method; the
 accountant decides whether that, or accepted milestones, measures
@@ -163,7 +163,8 @@ recovery plan ([recovery plan](../playbooks/recovery-plan.md)).
 
 ## 10. Supplier quotes against a cap that includes VAT
 
-A client cap "including VAT" is compared with quotes plus VAT. Sum all
+Advice only: the client buys these itself. A client cap "including VAT" is
+compared with quotes plus VAT. Sum all
 lines excluding VAT, then add 5 per cent, then compare; never compare
 an ex-VAT sum to an inclusive cap. Example: AED 268,000 fabricator,
 46,000 LED and audio, 38,000 mall fee, 12,000 insurance and staff

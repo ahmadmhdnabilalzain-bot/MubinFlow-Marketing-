@@ -27,9 +27,12 @@ number for all.
 
 How:
 
+Advice only for the client's own buying; our own new spend needs the
+owner.
+
 1. Write one brief: deliverables, dates, rights, usage, location,
    permit duties, payment terms, what is excluded.
-2. Send it to three suppliers at once; ask for a price split into
+2. The client sends it to three suppliers at once; ask for a price split into
    fee, expenses and rights.
 3. Set a closing date; late quotes are not read.
 4. Compare on the same lines. A quote that leaves out rights or
@@ -94,36 +97,24 @@ milestones; where refused, price the risk into the choice.
 Permits and printing are paid by the client direct, and media stays on
 the client's card: never through us, never with a margin.
 
-## Negotiation at project level
+## Negotiation
 
-Prepare before writing:
-
-1. Your best alternative if no deal: another quote, a date moved.
-2. The supplier's likely alternative.
-3. Lines you can trade: date, scope, payment time, rights, usage
-   length, credit.
-4. A limit you will not pass, set before talking.
-
-Rules: trade, do not give. A concession is always paid by one in
-return: a longer usage term for a lower fee; a firm date for a larger
-deposit. Put every agreed point in writing the same day.
-
-Trap: negotiating price only. Rights and dates are cheaper to trade
-than money.
+We do not negotiate with a client: the price is the order's. A client's
+terms with its own suppliers are its own.
 
 ## Choosing
 
-- Over the threshold, open brief: three quotes with scores.
-- Single-source asset: negotiate the lines, record why.
+- Over the threshold, open brief (the client buys): three quotes with scores.
+- Single-source asset: record why.
 - Client names the supplier: order with their terms; flag risk.
 - Agent versus human supplier: use an agent where output is
   checkable by a gate and cost per item is below the human's quote;
-  use a person where a licence, a permit, a physical presence or
-  judgment on people is needed.
+  a licence, a permit or a physical presence is
+  the client's own people's.
 
 Why not the others: price-only choice buys the cheapest fault; three
 quotes for a single-source asset waste a week; a verbal order leaves
 the agency liable for a figure it has never seen.
 
 Guidance for planning, not legal advice; contract and tax wording are
-confirmed by the agency's adviser.
+confirmed by the client's adviser.

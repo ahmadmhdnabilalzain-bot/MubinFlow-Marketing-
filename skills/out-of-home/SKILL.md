@@ -27,7 +27,7 @@ planning (the strategist's pack).
 
 1. Name the medium: static board, roadside digital, place-based
    screen (mall, metro, airport, lift), or building wall.
-2. Ask the media owner for the spec sheet before any design work. Use
+2. Ask the client for the owner's spec sheet before any design work. Use
    [Reading a spec sheet](reading-a-spec-sheet.md). No UAE owner
    published one we could read on 2026-12-10, so figures in this pack
    are the common ones and a starting point only.
@@ -45,7 +45,8 @@ planning (the strategist's pack).
   by an authority where the site or category needs one [S14][S1][S29].
 - Digital output is silent, and the message must work with no sound
   and no motion [S15][S21].
-- When a fact below is `[unverified]`, ask the owner; never guess.
+- When a fact below is `[unverified]`, ask the client, who asks the owner;
+  never guess.
 
 ## Home of other facts
 - Law, permits, claims, consent: [compliance](../compliance/SKILL.md).

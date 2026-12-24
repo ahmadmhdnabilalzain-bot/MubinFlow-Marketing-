@@ -56,7 +56,8 @@ brand's own data (price, stock) [S11].
 3. Build one file per band, same layout, same brand position.
 4. Mark each file with its trigger in the name (see
    [Delivery playbook](film-delivery-playbook.md)).
-5. Test the switch with the owner before the flight; ask for proof
+5. The client tests the switch with the owner before the flight and gets
+   proof
    that each variant played.
 
 ## When not to trigger

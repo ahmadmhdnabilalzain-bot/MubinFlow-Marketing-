@@ -21,15 +21,16 @@ specific to outdoor.
 
 ## Scale and proofing
 
-1. Ask for the face size in millimetres and the printer's template.
+1. Ask the client for the face size in millimetres and the printer's
+   template.
 2. Build at 1:10 or the printer's scale; keep type in live area.
 3. Render the face small, as it is seen from the far point, and run
    the brevity test on that render ([Glance reading](glance-reading.md))
    [S17].
-4. Ask the printer for a colour proof of brand colours; large flat
+4. The client asks the printer for a colour proof of brand colours; large flat
    areas show colour shifts clearly [judgment].
 
-Done when the proof has been signed off by the client and the owner.
+Done when the proof has been signed off by the client.
 
 ## Building banners and facades
 

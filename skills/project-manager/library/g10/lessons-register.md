@@ -108,4 +108,4 @@ project; a decision log with no options is weak in a dispute; an
 issue log used as tasks hides ownership.
 
 Guidance for planning, not legal advice; records kept for a dispute are
-reviewed by the client's or agency's adviser.
+reviewed by the client's own adviser.

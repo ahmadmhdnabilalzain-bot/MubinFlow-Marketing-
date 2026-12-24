@@ -28,13 +28,13 @@ house.
   advert rule (short-term maximum -18.0 LUFS) is in the video-editing
   pack's loudness file. The channel's figure overrides this. Measure
   with a BS.1770 meter [S124].
-- Ask the traffic desk, in one message: file wrapper and codec
-  (MXF, ProRes or XDCAM); frame rate (25 fps is common in the
-  region [judgment]); HD size; audio layout and channel order;
-  loudness target and true-peak limit; slate, bars and tone
-  rules; head and tail handles; Arabic subtitle or logo-safe area;
-  lead time for QC; who approves content (see the
-  [compliance](../../compliance/SKILL.md) pack) [unverified].
+- Draft one message for the client to send the traffic desk: file
+  wrapper and codec (MXF, ProRes or XDCAM); frame rate (25 fps is common
+  in the region [judgment]); HD size; audio layout and channel order;
+  loudness target and true-peak limit; slate, bars and tone rules; head
+  and tail handles; Arabic subtitle or logo-safe area; lead time for QC;
+  who approves content (see the [compliance](../../compliance/SKILL.md)
+  pack) [unverified].
 - A rejection costs the slot: deliver five working days before the
   first air date, or earlier if the desk asks [judgment].
 
@@ -74,8 +74,8 @@ house.
   406 to an automated read, so no format, file spec or companion
   size was read. A third-party audio guide lists the length as 20
   seconds or under and no companion image [S122][unverified].
-  This gap stays open until the Anghami sales contact answers in
-  writing. Send the intake below.
+  This gap stays open until the client has the Anghami sales
+  contact's written answer. Give the client the intake below to send.
 - Anghami intake (one message): ad formats sold in the UAE (audio,
   video, display, sponsored playlist); length; file type; size;
   sample rate and bit depth; loudness target and true-peak limit;
@@ -104,8 +104,8 @@ exhibitor before delivery.
    and the QC report.
 3. **Slate and tone.** Add bars, tone and a slate only where the desk
    requests them; some stations reject extras.
-4. **Dry run.** Send the sample file two weeks early and ask for QC
-   feedback in writing.
+4. **Dry run.** The client sends the sample file two weeks early and asks for
+   QC feedback in writing.
 
 ## Choosing
 - TV spot for a UAE channel: provisional EBU R 128 master until the

@@ -36,14 +36,14 @@ manager and the lead doctor.
 
 Form received at the front desk; tag seen in the tool's real-time
 view; redirects tested from a list of nine; sitemap live; staging
-still blocked. Speed read after 28 days of real visits against the
-2.5 s and 200 ms targets at the 75th percentile [S6509]; none on day one.
+still blocked. The client may read speed after 28 days of real
+visits against the 2.5 s and 200 ms targets at the 75th percentile [S6509].
 
 ## Rollback
 
 Numbered steps in the hand-over guide, run by the client's
 administrator: point the domain back to the old server (time-to-live
-was lowered 48 hours earlier). The PM confirms the old site loads,
-announces internally and logs it in the issue log.
+was lowered 48 hours earlier). The client confirms the old site loads;
+we keep no watch.
 
 Guidance for planning, not legal advice.

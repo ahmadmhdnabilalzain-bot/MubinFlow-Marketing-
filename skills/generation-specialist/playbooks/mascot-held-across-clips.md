@@ -53,9 +53,9 @@ signs it before work. If the artwork is a person's likeness, see
    writing, before any scene is queued. No scene starts while any
    asset in its set is a draft. If the test moves the scenes' date,
    say so in the sign-off request, with the new date.
-5. Drift check on first, middle and last frame against the sheet:
+5. Drift check in the watching note and code figures against the sheet:
    silhouette, proportions, colour codes, markers, the hands or paws.
-   Colour is measured on the frame against the code. A drifted shot
+   Colour is measured by code. A drifted shot
    returns to its still.
 6. For a hero scene, a long shot or a turn the model fails, build the
    mascot as a rig in Blender and render it; the character is then the

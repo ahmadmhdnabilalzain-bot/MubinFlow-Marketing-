@@ -60,8 +60,8 @@ Notes on the table:
    30 fps, 12 Mbps at 60 fps.
 3. Keep the result under the cap. Instagram's cap of 25 Mbps leaves
    wide room above 8 Mbps [S38].
-4. Test once: encode at the stand-in and at 1.5 times it, view both
-   on a phone after upload; keep the lower if they look the same.
+4. Test once: encode at the stand-in and at 1.5 times it, compare
+   by a quality score in code; keep the lower if they score the same.
    Record the result in the refresh log.
 5. Where a floor and a cap both apply (LinkedIn), stay inside both.
 

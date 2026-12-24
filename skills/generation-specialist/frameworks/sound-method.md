@@ -175,7 +175,7 @@ Pick the sound route by the brief, before the picture is generated:
   track, checked for loudness (`sound-method-loudness.md`).
 - Speech that must be exact (a price, a name, Arabic): a separate
   voice, timed to the picture, never native.
-- A music bed: separate, licensed or generated with its terms read;
+- A music bed: separate, licensed or the client's own, never generated;
   native music cannot be levelled apart.
 - Both native and separate: allowed only with the two-beds setting
   that stops the native one.

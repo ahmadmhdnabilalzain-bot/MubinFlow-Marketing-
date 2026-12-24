@@ -42,7 +42,7 @@ scaled 16:9 (see formats).
 
 ## Run it
 
-1. Ask the owner for a technical test slot (off-peak, often the
+1. The client arranges with the owner a technical test slot (off-peak, often the
    small hours) and a technician on site; name who photographs
    the screen.
 2. Photograph from the real viewing position and from 1.5 times the

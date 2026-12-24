@@ -60,9 +60,9 @@ figure without the form.
   Seen only in search snippets of third-party and job pages, so
   treat every spec as [unverified].
 - Banner sizes, file weights and approval times: the talabat site
-  blocked automated reads on 2026-12-10 [unverified]. Ask the talabat
-  ads or agency partnership contact for the creative sheet and the
-  Arabic rules, and record the date in the order's notes [judgment].
+  blocked automated reads on 2026-12-10 [unverified]. The client asks its
+  talabat ads contact for the creative sheet and the Arabic rules; we
+  and record the date in the order's notes [judgment].
 
 ## Careem Ads [S100]
 
@@ -76,7 +76,7 @@ figure without the form.
   wraps, MUPI, Hala in-car screens) [S100].
 - The page links "Download creative specs" for every placement, but
   the file sits behind a form: no pixel, weight or length figure was
-  read [unverified]. Request it from Careem Ads sales before design.
+  read [unverified]. The client requests it from Careem Ads sales before design.
 - Careem states its own audience figures on that page; do not quote
   them to a client without a dated statement from Careem [judgment].
 
@@ -89,9 +89,10 @@ figure without the form.
   each sheet [judgment].
 
 ## Advanced methods
-1. **Request-list discipline.** For talabat and Careem, send a standard
-   list: placements, sizes, weights, lengths, Arabic rules, approval
-   time, reporting fields; log the reply date in the order's notes.
+1. **Request-list discipline.** For talabat and Careem, give the client a
+   standard list to send: placements, sizes, weights, lengths, Arabic
+   rules, approval time, reporting fields; log the reply date in the
+   order's notes.
 2. **Creative reuse map.** Build one 1000 x 400 app banner and one 1600
    x 700 desktop banner for noon; keep both free of the yellow-marked
    zones.

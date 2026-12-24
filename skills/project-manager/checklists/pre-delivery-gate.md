@@ -50,8 +50,8 @@ fail in a starred item stops delivery.
 
 - [ ] Links open, carry tracking parameters and reach the intended
       page. *
-- [ ] Forms submit and the lead reaches the named person; call
-      numbers ring.
+- [ ] Forms submit and the lead reaches the named person; the client
+      confirms call numbers ring.
 - [ ] Events and conversions fire in a test. *
 - [ ] Files are named per the standard, in the right folder, at the
       channel's size and format.

@@ -79,8 +79,8 @@ responsive creative US only as of June 2026) were read again and match.
   Lengths on Prime Video: 15, 30, 45 and 60 seconds in the US and
   Canada. Read 2026-12-14 [S16617]: the page's locale list names
   UAE and says supply source availability varies by locale; it gives no
-  UAE length row, so confirm lengths and Prime Video inventory with the
-  account team [unverified]. Third-party
+  UAE length row, so the client confirms lengths and Prime Video inventory
+  with its account team [unverified]. Third-party
   exchange inventory takes any length at the publisher's discretion.
 
 ## Audio ads [S92]

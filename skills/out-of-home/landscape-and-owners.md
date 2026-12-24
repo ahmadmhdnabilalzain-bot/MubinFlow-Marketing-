@@ -69,7 +69,7 @@ authority approves the site and the creative [unverified].
 ## First moves on a new job
 
 1. List every site and its emirate. Done when each has an owner name.
-2. For each owner, send the request in
+2. For each owner, give the client the request in
    [Reading a spec sheet](reading-a-spec-sheet.md). Done when you hold
    a written spec or a written "no published spec".
 3. For Dubai, obtain the Municipality content guidelines [S1]; for

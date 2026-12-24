@@ -86,8 +86,8 @@ RTA or Dubai Municipality and the media owner confirm.
   sexual imagery, alcohol or tobacco consumption.
 - Medicine, beauty and health-product claims without scientific backing.
 - Placement that blocks bus shelters or other public facilities.
-Rule for the agent: any of these on a brief is a stop; ask the client,
-then the owner, and write the answer in the approval record.
+Rule for the agent: any of these on a brief is a stop; ask the client, who
+asks the owner, and write the answer in the approval record.
 
 ## Choosing
 

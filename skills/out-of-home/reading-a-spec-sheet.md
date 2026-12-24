@@ -9,9 +9,10 @@ size, resolution and ratio, whether sound is available, which motion
 types are accepted, file type and maximum size, codec, and content
 restrictions [S11]. Those nine items are the minimum to collect.
 
-## The request form to send
+## The request form for the client to send
 
-Send one form per site or network. Ask for a reply in writing.
+One form per site or network; the client sends it and asks for a reply in
+writing. We contact no owner.
 
 1. Site name, emirate, face (A or B), and who the media owner is.
 2. Screen type: LED, LCD, projection; pixel pitch; physical size in
@@ -55,7 +56,7 @@ Done when every line has an answer, or "not published" in writing.
 1. Build to the common set (1920 x 1080 and 1080 x 1920, H.264 MP4,
    30 fps, silent) [S14][S11].
 2. Mark the file "unconfirmed spec" in the hand-off.
-3. Ask for a test playback before the final flight date.
+3. Ask the client to get a test playback before the final flight date.
 4. Tell the client the risk: a rejection costs days [S14][S21].
 
 ## Worked reading

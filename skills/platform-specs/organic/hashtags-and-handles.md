@@ -35,7 +35,7 @@ behind a bot check.
 
 ## Test before the campaign tag is fixed
 
-1. Post the candidate tag in a private or test account, in the
+1. The client posts the candidate tag in a private or test account, in the
    caption and in a comment. Done when the tag turns into a link on
    each surface.
 2. Tap it. Done when the tag page opens and lists the test post (an
