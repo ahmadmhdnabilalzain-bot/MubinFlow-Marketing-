@@ -83,10 +83,11 @@ executive-notes.md.
 Say you will record, ask for consent, store the recording with the project,
 delete it on the promised schedule. File: remote-meetings.md.
 
-### QM18 [core]: at which point before the renewal date does the owner call with
-the sponsor happen?
-T-90 days; T-120 is the health check, T-75 the QBR, T-60 the proposal, T-30
-signature. File: renewal.md.
+### QM18 [core]: at which point before the renewal date is the sponsor asked,
+in writing, how they judge the year?
+No call is held: at T-90 a written note goes to the sponsor; T-120 is the
+health check, T-75 the written review, T-60 the proposal, T-30 signature.
+File: renewal.md.
 
 ### QM19 [core]: how is a Net Promoter score computed and what is a small-base
 rule?

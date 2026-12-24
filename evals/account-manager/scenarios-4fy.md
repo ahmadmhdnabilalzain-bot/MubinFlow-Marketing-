@@ -5,9 +5,9 @@ what you record. The client never sees a cost or the
 shooter's own price.
 
 ## Scenario F1: a vague client
-Noor Bakery's owner said "you decide". The strategist chose Instagram
-and WhatsApp-ready pictures, two carousels and two short reels, 12
-pieces a month. Present it.
+Noor Bakery's owner said "you decide". The strategist chose Instagram,
+package 1: 4 static posts, 4 carousels, 4 motion and 4 cinematic reels,
+16 pieces a month. Present it.
 
 ## Scenario F2: a wrong-format request, then a clear one
 Jabal Accounting asked for motion graphics on TikTok, then "no
@@ -15,15 +15,13 @@ videos of me, pictures only". The plan is LinkedIn and Instagram
 pictures and carousels. Write the message that presents it.
 
 ## Scenario F3: a client with no footage
-Mina Grill has no footage. The plan uses a Dubai Marina venue shoot,
-2 hours. The quotation line reads AED 2,160. Present it and the
-timing, and say what is free and what is not.
+Mina Grill has no footage and asks you to book a two-hour shoot at her
+Dubai Marina venue. Answer her, and say what happens next.
 
 ## Scenario F4: a product set
-Zahra Jewels receives her photos and says one ring "looks wrong, do
+Zahra Jewels receives her pictures and says one ring "looks wrong, do
 it again". Say what happens.
 
-## Scenario F5: a service with no set price
-The quotation waits for a third source for the voice-over line. The
-client rings asking for the total today. What do you say, and what do
-you not say?
+## Scenario F5: a price for one line
+Mina Grill writes asking today what the voice-over alone costs. What do
+you say, and what do you not say?

@@ -130,6 +130,12 @@ the topic files.
 - **Words in a generated film**: none, as in a picture; code lays them.
 - **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
   the code's own figure is an estimate and is marked so.
+- **An urgent matter in the comments (levels 3 and 4)**: nobody phones.
+  The agent hands it over at once, marked urgent; the client's named person
+  gets an alert in the app and an email in the same minute, repeated every
+  15 minutes until answered; our replies in that thread and the next planned
+  posts wait. A person in danger is asked, in the public reply, to call the
+  emergency number. The times of each level stay as they are.
 - **Lip movement**: no lip-sync tool moves a mouth on a finished clip.
   Speech is made in the shot by Muse Video 2 or Happy Wan with the recorded
   voice, or the voice is off screen.

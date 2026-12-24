@@ -67,18 +67,18 @@ File: frameworks/scope-and-rounds.md
 ### Q8
 Who prices a scope change and who signs it off?
 
-Expected: the account manager's scope-change method prices it; the
-managing director signs off every new order before the client
-sees it; onboarding logs and routes, never agrees in a message.
+Expected: nobody prices a change by hand and there is no change order;
+new pages and languages are taken in the order; other extra work is a
+new order the client places and pays first; onboarding logs and routes.
 
 File: frameworks/scope-and-rounds.md
 
 ### Q9
 Who runs the kick-off and what does the agent do?
 
-Expected: the agent sends the kick-off note, agenda and script; a live
-call is the client's option and the agent cannot attend; the write-up
-is checked by automated readers before it goes out.
+Expected: the agent prepares and sends the written kick-off note; there
+is no meeting or call; the client answers in writing; the write-up is
+checked by automated readers before it goes out.
 
 File: playbooks/kickoff-meeting.md
 
