@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` senior. A pack passes with no `0` and a mean of at
-least 2.5. Senior tells are the specifics an expert would include.
+least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 15
 
@@ -40,7 +40,7 @@ least 2.5. Senior tells are the specifics an expert would include.
   clock pause while waiting on the client, targets set from the 85th
   percentile of the log, an escalation path with named owners and backups,
   breach reporting with cause, "target" not "guarantee", Managing Director
-  signs, account manager presents, counsel reads any remedy clause.
+  signs, the client gets it in writing, counsel reads any remedy clause.
 
 ## Scenario 18
 

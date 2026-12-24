@@ -1,4 +1,4 @@
-// The MubinFlow family as code (LEDGER 4ih, 4ir, 4is): the six coming
+// The MubinFlow family as code (LEDGER 4ih, 4ir, 4is): the five coming
 // names reach our own site's council record, and a concept is refused
 // that misnames, decorates or mis-states a coming-soon product.
 import test from 'node:test';
@@ -16,34 +16,34 @@ fs.writeFileSync(file, JSON.stringify({ body: {
   offerAndSalesProcess: { heroStock: [
     { product: 'MubinFlow - Insurance Brokers', inStock: true },
     { product: 'MubinFlow - Marketing', inStock: false }] },
-  snapshot: { serviceLines: ['Six sector products (coming soon)'] } } }));
+  snapshot: { serviceLines: ['Five sector products (coming soon)'] } } }));
 const recs = [{ artifact: 'client-brief', files: [file] }];
 const COMING = comingNames();
 // our own site is a client like any: its six names come from its
 // amendment (LEDGER 4py), the owner's answer of the family file
 const amendments = [{ date: '2026-12-14', by: 'MubinFlow owner',
-  said: '6 coming soon products', changes: COMING.map((name) => ({
+  said: '5 coming soon products', changes: COMING.map((name) => ({
     kind: 'product', action: 'add', name, status: 'coming' })) }];
 const own = () => suiteRecordOf({ job: 'agency-only', records: recs,
   amendments });
 const concept = (over = {}) => ({ id: 'c1', suite: {
   live: ['MubinFlow - Insurance Brokers'],
   next: ['MubinFlow - Marketing'], coming: COMING,
-  how: 'Each live product shows a Live mark. Six names in a row, each '
+  how: 'Each live product shows a Live mark. Five names in a row, each '
     + 'with a Coming soon mark.', ...over } });
 const problems = (c) => suiteProblems(c, own()).join('\n');
 
 test('the family file holds eight products and the 4is rule', () => {
   assert.equal(family().products.length, 8);
-  assert.equal(COMING.length, 6);
+  assert.equal(COMING.length, 5);
   assert.deepEqual(comingNever(), ['description', 'button', 'link',
     'action', 'hover']);
 });
 
-test('an own-site order names the six from its amendment', () => {
+test('an own-site order names the five from its amendment', () => {
   const r = own();
   assert.deepEqual(r.coming, COMING);
-  assert.equal(r.comingCount, 6);
+  assert.equal(r.comingCount, 5);
   assert.deepEqual(r.live, ['MubinFlow - Insurance Brokers']);
   assert.deepEqual(r.next, ['MubinFlow - Marketing']);
 });
@@ -64,7 +64,7 @@ test('a faithful own-site concept passes', () => {
 
 test('a missing or misnamed coming product is refused', () => {
   assert.match(problems(concept({ coming: COMING.slice(1) })),
-    /MubinFlow - Projects Management is coming soon and the concept/);
+    /MubinFlow - Legal is coming soon and the concept/);
   assert.match(problems(concept({ coming: [...COMING.slice(1),
     'MubinFlow - Payroll'] })), /"MubinFlow - Payroll" is not in the/);
 });

@@ -54,8 +54,8 @@ supplied output, else write the row `held for machine check`.
 
 - A one-page brochure site: steps 1 to 3, 6, 8; the matrix as Chromium
   and WebKit at phone and laptop.
-- A shop or booking flow: all steps, and the matrix gains Firefox and a
-  real-iPhone pass held for the owner.
+- A shop or booking flow: all steps, and the matrix gains Firefox and, for
+  the owner's own site only, a real-iPhone pass; else emulated.
 - A 3D or heavy-motion site: lab run with the fallback on and off; the
   budget row is the loading order and the interaction delay, not weight.
 - A site that changes daily: skip step 7's pixel diff; check layout boxes

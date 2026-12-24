@@ -140,3 +140,6 @@ jobs/mubinflow-app-look/work/
 jobs/mubinflow-app-look/private/
 lab/w-app-visuals/**/work/
 lab/w-app-visuals/**/private/
+
+# what agents wrote back: the repository is public
+**/answers.private/

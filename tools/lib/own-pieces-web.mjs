@@ -47,7 +47,7 @@ export const STARTER_SHOWS = {
   ...all('type, layout, light and particles; a thing only from a file',
     'cap-aiux-starter cap-gpgpu-starter cap-physics-starter '
     + 'cap-scrollseq-starter cap-shaders-starter cap-transitions-starter '
-    + 'domgl-starter hero-glass-starter kinetic-starter micro-starter'),
+    + 'domgl-starter kinetic-starter micro-starter'),
 };
 
 /** Environment worlds a page may place; the rest are in the drawn

@@ -69,7 +69,7 @@ function runsOf(text: string, rtl: boolean): Run[] {
 }
 
 function shapeRun(f: Face, r: Run, at: number, text: string,
-  out: Placed[]): number {
+  out: Placed[], track: number): number {
   const b = new hb.Buffer();
   b.addText(r.text);
   b.setDirection(r.rtl ? hb.Direction.RTL : hb.Direction.LTR);
@@ -84,18 +84,18 @@ function shapeRun(f: Face, r: Run, at: number, text: string,
     }
     out.push({ id: g.codepoint, x: pen + pos[i]!.xOffset,
       y: pos[i]!.yOffset });
-    pen += pos[i]!.xAdvance;
+    pen += pos[i]!.xAdvance + track;
   });
   return pen;
 }
 
 /** Shaped glyphs in visual order, in font units. */
-function shape(f: Face, text: string, rtl: boolean): Placed[] {
+function shape(f: Face, text: string, rtl: boolean, track = 0): Placed[] {
   const runs = runsOf(text, rtl);
   const out: Placed[] = [];
   let pen = 0;
   for (const r of rtl ? runs.reverse() : runs) {
-    pen = shapeRun(f, r, pen, text, out);
+    pen = shapeRun(f, r, pen, text, out, track);
   }
   return out;
 }
@@ -206,7 +206,12 @@ export function resolveType(model: TextModel, assetDir: string):
     throw new TypeRefused(`the font file ${model.font} was not found`);
   }
   const dir = scriptOf(model), f = loadFace(file);
-  const glyphs = shape(f, model.text, dir === "rtl");
+  const track = model.tracking ?? 0;
+  if (track && ARABIC.test(model.text)) {
+    throw new TypeRefused("Arabic letters are joined: no letter spacing");
+  }
+  const glyphs = shape(f, model.text, dir === "rtl",
+    (track * f.upem) / 1000);
   if (glyphs.length > TYPE_LIMITS.maxGlyphs) {
     throw new TypeRefused(`the text shapes to ${glyphs.length} glyphs; the `
       + `limit is ${TYPE_LIMITS.maxGlyphs}`);

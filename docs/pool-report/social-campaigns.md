@@ -20,21 +20,21 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 693 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4799 sources, 26624 KB.
+4804 sources, 26586 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 223 KB |
-| craft | 1700 | 10952 KB |
+| rules | 29 | 222 KB |
+| craft | 1700 | 10959 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13589 KB |
-| review-bar | 251 | 1329 KB |
-| order-steps | 45 | 301 KB |
+| studies | 2702 | 13624 KB |
+| review-bar | 251 | 1248 KB |
+| order-steps | 45 | 302 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,32 +45,32 @@ Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10723 KB) are common to every service and copied into this one;
-2467 (12921 KB) are shared with some services; 537 (2984 KB) are this
+1796 sources (10650 KB) are common to every service and copied into this one;
+2471 (12954 KB) are shared with some services; 537 (2986 KB) are this
 service's own.
-- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
+- docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 31 rule and order-step files
+The door: every call of the service carries 32 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 277 cards of 173 owner rules (27904 characters) bind this service;
+Rule cards: 289 cards of 173 owner rules (29169 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 405 KB | 103703 |
-| review | 233 KB | 59648 |
-| plan | 195 KB | 49959 |
-| study | 544 KB | 139263 |
-| all | 189 KB | 48508 |
+| make | 411 KB | 105158 |
+| review | 239 KB | 61125 |
+| plan | 201 KB | 51437 |
+| study | 550 KB | 140912 |
+| all | 195 KB | 49986 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 295294 | 73824 |
+| stable door prefix (cached) | 302639 | 75660 |
 | pack list after it | 462 | 116 |
 
-By size, 91.5 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

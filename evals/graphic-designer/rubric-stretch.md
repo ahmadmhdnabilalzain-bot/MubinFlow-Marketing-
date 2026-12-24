@@ -1,6 +1,6 @@
 # Rubric: graphic-designer (stretch)
 
-Pass: no challenge scores 0 and the mean is at least 2.5. Each
+Pass: no challenge scores 0 and the mean is at least 2.7. Each
 challenge is scored on the 0 to 3 ladder. Level 3 is what the best
 studios and print houses deliver; the "Held to:" line names that norm.
 

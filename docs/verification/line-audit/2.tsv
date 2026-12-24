@@ -4,32 +4,32 @@ docs/benchmarks/binghatti-pieces-7.md	272	e7220b1a41c3	-	0	Records launch events
 docs/benchmarks/binghatti-pieces-8.md	238	26f324b72fef	-	0	Records CGI, timelapse reels and signing carousels of the developer.
 docs/benchmarks/binghatti.md	136	f8f32848e06d	994d370a74d4	6	Sets what agents need to match a developer account, and its gaps.
 docs/benchmarks/bm1-gemini-cost.md	15	7034cc02c1ca	-	0	Records Gemini calls, tokens and ceiling cost of one study run.
-docs/benchmarks/bm1-summary.md	51	976f86699c5c	6fb5490d1bfc	1	Sums the sport sector standard and names the capability gaps.
+docs/benchmarks/bm1-summary.md	52	6fb5490d1bfc	-	1	Sums the sport sector standard and names the capability gaps.
 docs/benchmarks/bm3-summary.md	77	19ada3db6ad8	79afacd6ff5f	2	Sums food and coffee accounts and how to close five gaps.
 docs/benchmarks/bm4-summary.md	101	e1ae0a75abce	33241515b8ff	6	Sums real estate accounts, gaps and what the app can do today.
 docs/benchmarks/bm5-summary.md	100	7e83eec2d092	f3e52dbde25e	3	Sums law, jewellery and design accounts and the gaps to close.
 docs/benchmarks/bmwmiddleeast.md	94	c64874c323c8	f83c800f8d7d	2	Sets what agents need to match a car brand account.
 docs/benchmarks/bmwmiddleeast-pieces-1.md	240	d9335a4534f6	-	0	Records six car carousels as seen, for style reference.
-docs/benchmarks/bmwmiddleeast-pieces-2.md	272	b41e62370ca9	309a8f275ab2	0	Records car carousels and two reels, one creator-style day.
+docs/benchmarks/bmwmiddleeast-pieces-2.md	272	309a8f275ab2	-	0	Records car carousels and two reels, one creator-style day.
 docs/benchmarks/bmwmiddleeast-pieces-3.md	246	100110b05107	-	0	Records a designer film, gaming reel and colour carousel.
-docs/benchmarks/bmwmiddleeast-pieces-4.md	233	5240f9080ffd	f9e913a1d1bb	0	Records car carousels and short driving reels as seen.
+docs/benchmarks/bmwmiddleeast-pieces-4.md	232	f9e913a1d1bb	-	0	Records car carousels and short driving reels as seen.
 docs/benchmarks/bmwmiddleeast-pieces-5.md	243	aa41db5b78c5	-	0	Records car carousels and two design week and Halloween reels.
-docs/benchmarks/bmwmiddleeast-pieces-6.md	229	e0ac5fedbb90	dd5cac8e5b5f	0	Records owner-story, city day and desert films as seen.
-docs/benchmarks/bmwmiddleeast-pieces-7.md	262	72b7322f86d8	2ce181b0d63b	0	Records owner stories, badge match cuts and model films.
-docs/benchmarks/bmwmiddleeast-pieces-8.md	224	39484b004f38	dbbe4137f627	0	Records club drive, art car scroll and owner story reels.
-docs/benchmarks/bmwmiddleeast-pieces-9.md	125	a446ba629f91	2d2e695a5bac	0	Records an athlete ad and a vintage music formation film.
+docs/benchmarks/bmwmiddleeast-pieces-6.md	231	dd5cac8e5b5f	-	0	Records owner-story, city day and desert films as seen.
+docs/benchmarks/bmwmiddleeast-pieces-7.md	264	2ce181b0d63b	-	0	Records owner stories, badge match cuts and model films.
+docs/benchmarks/bmwmiddleeast-pieces-8.md	229	dbbe4137f627	-	0	Records club drive, art car scroll and owner story reels.
+docs/benchmarks/bmwmiddleeast-pieces-9.md	125	2d2e695a5bac	-	0	Records an athlete ad and a vintage music formation film.
 docs/benchmarks/business-kit/README.md	58	dfb53ff9d1bc	5f223dfc425b	3	Study index; its build list now points to the built kit.
 docs/benchmarks/business-kit/confirm-items.md	112	94620856a9de	8739889d12de	2	Lists licence facts the client must confirm before print.
 docs/benchmarks/business-kit/kit-items.md	198	3f8605b7ade3	f444b7773bbe	5	Sets parts, sizes and files for each business kit item.
 docs/benchmarks/business-kit/print-and-formats.md	191	eeac7313de8f	77134c3d021c	6	Sets print spec, editable formats and allowed libraries for kits.
 docs/benchmarks/business-kit/profile-structure.md	190	55c6c886745a	59f72625cd25	4	Orders a company profile by sector and language edition.
 docs/benchmarks/business-kit/sources.md	55	ab5561f30990	-	0	Records the sources the business kit study read.
-docs/benchmarks/capability-gaps-2.md	235	ff974d47a154	6bf85468dc6e	8	Lists gaps eleven to twenty and the client inputs apart.
-docs/benchmarks/capability-gaps.md	205	25a4efeebd11	c07366eeae12	8	Ranks what the studied accounts need and how to prove it.
-docs/benchmarks/costacoffeeuae-pieces-2.md	283	11be324dc01d	bc5a9dfa8005	0	Records coffee chain fitness reels and offer stills as seen.
-docs/benchmarks/costacoffeeuae-pieces-3.md	261	3043281a1817	ce69cf494df9	0	Records fitness series and cake partnership reels as seen.
+docs/benchmarks/capability-gaps-2.md	241	6bf85468dc6e	bc18a231679d	9	Lists gaps eleven to twenty and the client inputs apart.
+docs/benchmarks/capability-gaps.md	213	c07366eeae12	f54c14514267	9	Ranks what the studied accounts need and how to prove it.
+docs/benchmarks/costacoffeeuae-pieces-2.md	287	bc5a9dfa8005	-	0	Records coffee chain fitness reels and offer stills as seen.
+docs/benchmarks/costacoffeeuae-pieces-3.md	263	ce69cf494df9	-	0	Records fitness series and cake partnership reels as seen.
 docs/benchmarks/costacoffeeuae-pieces-4.md	225	d3f9bba00353	-	0	Records festive stills, staff skits and app advert reel.
-docs/benchmarks/costacoffeeuae-pieces-5.md	246	8a2692e9cd4d	eac786591554	0	Records run club, rugby event and coffee stills as seen.
+docs/benchmarks/costacoffeeuae-pieces-5.md	259	eac786591554	-	0	Records run club, rugby event and coffee stills as seen.
 docs/benchmarks/costacoffeeuae-pieces-6.md	251	2f1c814d7a82	-	0	Records festive reels, app advert and fitness films as seen.
 docs/benchmarks/costacoffeeuae-pieces-7.md	204	5e23915aac5d	-	0	Records protein range carousel, skits and food stills as seen.
 docs/benchmarks/costacoffeeuae-pieces-8.md	61	5ec7253d7fba	-	0	Records one comedy emergency coffee skit as seen.
@@ -50,13 +50,13 @@ docs/benchmarks/damianiofficial-pieces-5.md	277	b7cf47a35477	-	0	Records Winter 
 docs/benchmarks/damianiofficial-pieces-6.md	289	9707208f01d9	-	0	Records palazzo model reels, boutique VIP visit and Seoul launch.
 docs/benchmarks/damianiofficial-pieces-7.md	171	8001552ea3cc	-	0	Records lakeside heritage film and two tennis player studio reels.
 docs/benchmarks/damianiofficial.md	133	250371c04db9	5306490232ca	3	Sets what agents need to match an Italian jeweller account.
-docs/benchmarks/digitaldunes.ae-pieces-2.md	274	dabe53920992	86df91c2aa3e	0	Records event behind-scenes, comedy promo and agency showreel posts.
+docs/benchmarks/digitaldunes.ae-pieces-2.md	274	86df91c2aa3e	-	0	Records event behind-scenes, comedy promo and agency showreel posts.
 docs/benchmarks/digitaldunes.ae-pieces-3.md	263	2e126b78f9c8	-	0	Records trend recap carousel, service animation and restaurant reels.
 docs/benchmarks/digitaldunes.ae-pieces-4.md	223	9059fb64968f	-	0	Records fried chicken carousel, branding slides and jewellery prompt post.
 docs/benchmarks/digitaldunes.ae-pieces-5.md	241	948216fb02ab	-	0	Records keyhole mission carousel, venue reels and marketing slides.
 docs/benchmarks/digitaldunes.ae-pieces-6.md	247	53abcfc1ae93	-	0	Records hook lesson carousels, cocktail bar reel and rebrand animation.
 docs/benchmarks/digitaldunes.ae-pieces-7.md	256	77d9b61e76ec	-	0	Records food shoot carousel, exhibition collateral and posting times slides.
-docs/benchmarks/digitaldunes.ae-pieces-8.md	146	e62c1fc42af7	a8c06e69dea5	0	Records dachshund tools carousel, showreel and skyscraper flag stunt.
+docs/benchmarks/digitaldunes.ae-pieces-8.md	146	a8c06e69dea5	-	0	Records dachshund tools carousel, showreel and skyscraper flag stunt.
 docs/benchmarks/digitaldunes.ae-pieces.md	254	97ae571766b9	-	0	Records a small agency first pieces as seen.
 docs/benchmarks/digitaldunes.ae.md	137	9b0d0a726f3b	4bbefce84835	3	Sets what agents need to match a small agency account.
 docs/benchmarks/dopaminetravels-pieces-1.md	221	c8928c4735d6	-	0	Records Moscow and Finland winter reels and a Maldives clip.

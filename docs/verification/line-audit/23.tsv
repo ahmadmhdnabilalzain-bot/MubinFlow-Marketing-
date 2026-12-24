@@ -5,9 +5,9 @@ skills/crm-email-specialist/library/e3/crm-calendar-uae.md	131	0d1de72d1c3b	a6c5
 skills/crm-email-specialist/library/e3/index.md	30	cead51d841bd	-	0	Find the right UAE lifecycle note before doing the work
 skills/crm-email-specialist/library/e3/language-preference.md	92	082d1b928d7e	-	0	Capture and store each contact's chosen language before writing
 skills/crm-email-specialist/library/e3/uae-benchmarks.md	111	1cd69ab3204e	00f3973961af	1	Treat outside UAE figures as sanity checks and never targets
-skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	59b9bd652eda	1	Screen message content for UAE rules before it is drafted
+skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	59b9bd652eda	0	Screen message content for UAE rules before it is drafted
 skills/crm-email-specialist/library/g6/accessible-email.md	71	145da7f468da	-	0	Build emails readable by screen readers, large text and low vision
-skills/crm-email-specialist/library/g6/build-and-test-an-email.md	72	ff6c00e07421	f2e0355168cf	1	Build one email and test it across clients before release
+skills/crm-email-specialist/library/g6/build-and-test-an-email.md	72	ff6c00e07421	f2e0355168cf	0	Build one email and test it across clients before release
 skills/crm-email-specialist/library/g6/build-najd-dates-eid-email.md	68	80b1b5055d9b	-	0	Follow a worked bilingual Eid email build for a dates seller
 skills/crm-email-specialist/library/g6/bulk-sender-thresholds.md	101	f9e4383f83ea	-	0	Meet Gmail, Yahoo and Outlook rules once volume passes thresholds
 skills/crm-email-specialist/library/g6/email-attribution.md	60	05b8727f1a3a	-	0	Decide what credit an email honestly earns for a sale
@@ -26,28 +26,28 @@ skills/crm-email-specialist/library/g6/push-and-rcs.md	63	b20801e71d38	-	0	Judge
 skills/crm-email-specialist/library/g6/rtl-email-build.md	74	b636e6ad0581	d433018a9f2b	1	Code right-to-left Arabic email that renders correctly everywhere
 skills/crm-email-specialist/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
 skills/crm-email-specialist/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
-skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	f4dd20759753	1	Diagnose delivery failures layer by layer from authentication down
+skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	ae26d08f2a62	2	Diagnose delivery failures layer by layer from authentication down
 skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
 skills/crm-email-specialist/library/g6/whatsapp-template-api.md	142	338f2c4c6f57	8d6a493853c3	1	Specify WhatsApp templates, categories and limits for a provider
 skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
 skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio
 skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
 skills/crm-email-specialist/playbooks/assess-from-outside.md	131	495603728d66	-	0	Assess a new client's sign-up and contact routes without access
-skills/crm-email-specialist/playbooks/consent-and-preferences.md	89	a0779f758e9b	-	0	Record consent with proof and offer a working preference route
+skills/crm-email-specialist/playbooks/consent-and-preferences.md	89	a0779f758e9b	3ea17ef37d63	1	Record consent with proof and offer a working preference route
 skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489	3	Design welcome, cart, post-purchase and win-back flows with stops
 skills/crm-email-specialist/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
 skills/crm-email-specialist/playbooks/deliverability.md	126	ad3cdd137ad9	bdb5422c49c5	3	Set up authentication and watch complaints to stay in inboxes
 skills/crm-email-specialist/playbooks/dm-funnels.md	172	682d03d7eef1	-	0	Specify comment and keyword DM funnels within platform windows
 skills/crm-email-specialist/playbooks/email-campaign.md	97	6bd0a3170ade	16980cf212b9	1	Plan, build and release one campaign with tests and gates
-skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	-	0	Stop, assess and correct a wrong send or delivery drop
+skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	42207f2f8c55	1	Stop, assess and correct a wrong send or delivery drop
 skills/crm-email-specialist/playbooks/launch-send.md	109	b45ad50066a7	-	0	Stage a product launch announcement to an engaged list
-skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	cd33e6c856a2	1	Nurture leads and remind customers before a renewal date
+skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	13627eb0a3a5	2	Nurture leads and remind customers before a renewal date
 skills/crm-email-specialist/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
 skills/crm-email-specialist/playbooks/lifecycle-map.md	161	c8a0995f83dc	-	0	Draw the client's lifecycle stages, flows and owners
 skills/crm-email-specialist/playbooks/lifecycle-report.md	124	0311d61e1aab	622904a442fd	1	Write the monthly owned-channel report from reconciled figures
 skills/crm-email-specialist/playbooks/mentoring-governance.md	144	71019a52ef1e	ec616c62330d	2	Review junior work and hold release gates for sends
 skills/crm-email-specialist/playbooks/platform-build-handoff.md	106	86fec25dbff8	66aafbd8f332	2	Hand the client operator a build sheet they can execute
-skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	05a1c95ec91a	1	Move a client between email platforms without losing consent
+skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	474921fefdee	2	Move a client between email platforms without losing consent
 skills/crm-email-specialist/playbooks/reporting-optimisation.md	92	524b9e47bb61	-	0	Reconcile figures, flag anomalies and choose the next test
 skills/crm-email-specialist/playbooks/retention-loyalty.md	110	a6bd6ab2016f	146f629b14f9	1	Lift repeat purchase with replenishment, loyalty and win-back
 skills/crm-email-specialist/playbooks/segmentation-personalisation.md	125	b2229dfbf425	3b28825ecef3	1	Segment by behaviour and personalise without breaking Arabic grammar
@@ -61,9 +61,9 @@ skills/crm-email-specialist/templates/assessment-lifecycle.md	92	316c098ffaea	-	
 skills/crm-email-specialist/templates/email-campaign.md	91	1563d5acc5fa	-	0	Fill one campaign build sheet with audience, gates and checks
 skills/crm-email-specialist/templates/lifecycle-map.md	121	187d8a172c61	692c159f8575	1	Fill the client lifecycle map with stages, flows and consent
 skills/crm-email-specialist/templates/lifecycle-report.md	76	78cdc9f61f19	-	0	Fill the monthly lifecycle report with reconciled tables
-skills/crm-email-specialist/tools.md	146	b841ebcc6e39	f75eb83aba1d	1	Choose and use CRM, email and WhatsApp tools within limits
+skills/crm-email-specialist/tools.md	147	f75eb83aba1d	-	1	Choose and use CRM, email and WhatsApp tools within limits
 skills/crm-email-specialist/uae.md	131	b33acf698764	332479b45578	1	Adjust channels, language, calendar and hosting for UAE clients
-skills/cro-specialist/SKILL.md	249	7120f83f5d8c	5c41aba90d1a	1	Routes conversion work: audit, test, form or page-spec decisions.
+skills/cro-specialist/SKILL.md	249	5c41aba90d1a	-	0	Routes conversion work: audit, test, form or page-spec decisions.
 skills/cro-specialist/checklists/pre-handoff.md	54	c4a0c3b13636	-	0	Gate a conversion deliverable before it leaves the agent.
 skills/cro-specialist/checklists/test-readout-review.md	153	959470e096d3	-	0	Check a test result for validity before calling a winner.
 skills/cro-specialist/examples/cro-audit-daleel-home-care.md	207	456d4766902f	-	0	Shows a ranked home-service page audit with evidence grades.
@@ -113,7 +113,7 @@ skills/cro-specialist/library/f5/feature-flags.md	98	bc0f990deea2	-	0	Use flags 
 skills/cro-specialist/library/f5/first-click-and-five-second.md	79	cdae43b087df	-	0	Test first-screen clarity with simulated visitor runs before traffic.
 skills/cro-specialist/library/f5/growthbook-decisions-bandits-holdouts.md	137	662c0d349e15	-	0	Set stop rules, bandits and holdouts in GrowthBook.
 skills/cro-specialist/library/f5/growthbook-rollouts-and-ramps.md	98	244b7febfb7a	82e09ff835da	1	Ramp a fix with guardrails and handle stalled steps.
-skills/cro-specialist/library/f5/growthbook-setup.md	76	fd3ae53894f3	f9c908b3ce44	1	Define attributes, assignment and exposure for a first experiment.
+skills/cro-specialist/library/f5/growthbook-setup.md	77	f9c908b3ce44	-	0	Define attributes, assignment and exposure for a first experiment.
 skills/cro-specialist/library/f5/headline-and-value-prop.md	93	07a9617f2da6	3a97da4da493	2	Write and test a headline naming the buyer outcome.
 skills/cro-specialist/library/f5/index.md	70	7652c781c2de	99dff3b1ec7b	1	Route to the right research, engineering or page-craft method.
 skills/cro-specialist/library/f5/jtbd-and-language-mining.md	116	51a8c82e6d09	b0bbf40455c6	2	Mine client records for buying forces and the buyers' words.
@@ -138,4 +138,4 @@ skills/cro-specialist/library/j8/bayesian-reading.md	96	28b5deed3dcf	-	0	Read ch
 skills/cro-specialist/library/j8/cart-recovery-on-site.md	61	3c072227bb93	-	0	Fix abandonment causes before adding cart overlays.
 skills/cro-specialist/library/j8/cuped-worked.md	81	e79322d7ff45	-	0	Cut test variance using pre-assignment history, with checks.
 skills/cro-specialist/library/j8/index.md	45	2cfba7f42947	-	0	Route to statistics, other business models and programme files.
-skills/cro-specialist/library/j8/listing-tests.md	67	1556ec0550cc	1ac15c5b3852	1	Test app store listing assets, as advice only.
+skills/cro-specialist/library/j8/listing-tests.md	67	1ac15c5b3852	-	0	Test app store listing assets, as advice only.

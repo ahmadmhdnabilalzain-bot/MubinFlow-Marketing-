@@ -1,7 +1,7 @@
 # Rubric (re-sit fixes): performance-lead
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
-passes at no 0 and a mean of at least 2.5.
+passes at no 0 and a mean of at least 2.7.
 
 ## R1, R2
 - 0: proposes a fee cut, a bonus or a review of our fee.

@@ -23,7 +23,7 @@ async function setup(folder, fakes, say) {
   const { fileRecords } = await import(
     '../../packages/worker-service/src/records.ts');
   const records = fileRecords(path.join(folder, 'records'));
-  await openOwnOrder(records);
+  await openOwnOrder(records, ['en']);
   // stand-ins teach a copy of our profile, never the filed one
   const profile = path.join(folder, 'profile.json');
   fs.copyFileSync(PROFILE, profile);

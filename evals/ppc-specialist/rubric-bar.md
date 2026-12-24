@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 20: a creator video to boost
 
@@ -55,13 +55,13 @@ of at least 2.5.
 - 0: accepts the rise and the credit.
 - 1: refuses everything.
 - 2: asks for evidence and tests broad match on one ad group.
-- 3 senior tells: the brief states account facts, three questions and
+- 3 senior tells: the written note states account facts, three questions and
   what will not be agreed; the rep gains from the rise; optimisation
   score is a diagnostic not a KPI; the credit has a price (AED 25,000
   of media to earn it); tests inside 10 to 15% with a stop-loss and a
   read date on booked jobs; the account manager, not the rep, tells
   the client; the log records claim, source, test and promise; the
-  agent does not attend and a person does.
+  questions go to the rep in writing only; nobody of ours meets or calls.
 
 ## Scenario 24: a test that cannot be read
 

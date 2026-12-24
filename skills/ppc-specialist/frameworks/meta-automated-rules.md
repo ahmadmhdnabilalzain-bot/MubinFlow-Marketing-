@@ -48,8 +48,8 @@ Amounts in AED; replace with the plan's target and cap.
 - Condition: cost per result above 1.5 times the target for the last 7
   days, and spend above 3 times the target, and the ad out of learning.
 - Action: pause and notify.
-- Check: before pausing the last active ad in an ad set, a person decides;
-  a rule must not leave an ad set empty
+- Check: a rule never pauses the last active ad in an ad set; it notifies
+  and the agent adds the replacement first
   ([Andromeda](../playbooks/meta-andromeda.md): replace, then retire).
 - Example: target AED 120, so spend above AED 360 and cost above AED 180.
 

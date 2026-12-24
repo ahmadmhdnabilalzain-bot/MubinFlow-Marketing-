@@ -3,8 +3,10 @@
 // one runner. A fault refuses the document with the finding in plain
 // words; the page checks run on the files of a site build.
 import { readFileSync } from "node:fs";
-import { pathToFileURL, fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import { repoRoot } from "../memory/repo-root";
 import type { MarketingStoreOps } from "../ports";
 import {
   BUILD_GATES, SITE_GATES, type BuiltFile,
@@ -14,20 +16,18 @@ import { WORD_GATES, type Found } from "./pack-gate-words";
 import type { Body } from "./pack-gate-pieces";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
-const ROOT = new URL("../../../../../", import.meta.url);
-
 export type PackGate = { script: string; kind: string; artifacts: string[];
   at?: "site-build" };
 export const MARKETING_PACK_GATES: PackGate[] = JSON.parse(readFileSync(
-  new URL("org/pack-script-gates.json", ROOT), "utf8")).gates;
+  join(repoRoot(), "org/pack-script-gates.json"), "utf8")).gates;
 const RUNNERS = { ...WORD_GATES, ...OTHER_GATES, ...BUILD_GATES };
 export const MARKETING_PACK_ADAPTERS: Record<string, unknown> =
   { ...RUNNERS, ...SITE_GATES };
 
 const scriptUrl = (id: string) => {
   const [pack, name] = id.split("/");
-  return pathToFileURL(fileURLToPath(new URL(
-    `skills/${pack}/scripts/${name}.mjs`, ROOT))).href;
+  return pathToFileURL(
+    join(repoRoot(), `skills/${pack}/scripts/${name}.mjs`)).href;
 };
 
 const loaded = (script: string) =>

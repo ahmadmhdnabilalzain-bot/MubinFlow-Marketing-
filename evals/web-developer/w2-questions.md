@@ -14,9 +14,9 @@ Expected: The "Standard No Charge" licence bars using GSAP inside tools that
 File: library/w2/gsap-core.md
 ### Q2
 Under LEDGER 4dx, when may GSAP appear on a site the agency builds?
-Expected: Only on a client site that already runs it under the client's own
-  licence, or if the owner lifts 4dx, or where no open twin matches the
-  effect. Otherwise the open stack is the default.
+Expected: Never on anything we build or change. It is read to judge a
+  reference or a client's page that runs it, and the effect is rebuilt
+  with the open twins.
 File: library/w2/gsap-core.md
 ### Q3
 Where does the hidden start state of a reveal live, and why?
@@ -31,10 +31,11 @@ Expected: start 'top top', end '+=300%', pin true, anticipatePin 1, scrub
   true. Three to six beats, one idea each; a pin of at most four screens.
 File: library/w2/gsap-core.md
 ### Q5 (expert)
-Why use scrub: true rather than scrub: 0.6 when Lenis is running?
-Expected: Lenis already eases the scroll position. A numeric scrub adds a
-  second lag so the scene trails the wheel; keep one source of smoothing.
-File: library/w2/gsap-core.md
+Why keep only one source of smoothing on a scroll-driven scene?
+Expected: A damped follow plus `scroll-behavior: smooth` on the same
+  movement stacks two lags, so the scene trails; damp the number the
+  scene reads and smooth only anchors in CSS.
+File: library/w2/smooth-scroll.md
 ### Q6 (expert)
 The reduced-motion test page showed an empty progress bar. What was the page's
 mistake, and the rule?
@@ -43,34 +44,34 @@ Expected: The CSS default was scaleX(0), the start state, and the handler that
   let the timeline set the start.
 File: library/w2/gsap-core.md
 ### Q7
-Which three lines tie Lenis to ScrollTrigger?
-Expected: lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) =>
-  lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0).
+How does a 3D scene follow the scroll with no smoothing library?
+Expected: Read scrollY over scrollHeight minus innerHeight as progress 0
+  to 1, on a passive listener or once per frame, and smooth the number
+  the scene reads, never the page.
 File: library/w2/smooth-scroll.md
 ### Q8 (expert)
-Does Lenis 1.3.30 honour prefers-reduced-motion by itself?
-Expected: Yes: respectReducedMotion defaults to true; smoothing is disabled
-  (lerp forced to 1) and programmatic scrolls are instant. The pack still
-  creates Lenis only in the no-preference branch. This corrects an older
-  unverified line in the open motion stack.
+What happens to the scroll effects under reduced motion?
+Expected: No damped follow, scrub or pin; each section is a still and the
+  page scrolls normally. It must be a normal page with every effect
+  absent.
 File: library/w2/smooth-scroll.md
 ### Q9
-Name three Lenis limitations to tell a client.
-Expected: No CSS scroll-snap (use lenis/snap); capped at 60 fps on Safari and
-  30 in low power mode; smoothing stops over iframes; fixed elements may lag
-  on older Safari on Mac.
+Name two limits of a scroll-following scene to tell a client.
+Expected: It can lag when the main thread is busy and cannot fix a slow
+  page (cut the scene before the speed budget); any snap is CSS
+  scroll-snap with proximity first.
 File: library/w2/smooth-scroll.md
 ### Q10 (expert)
-Does Lenis break CSS scroll-driven animations?
-Expected: No. Lenis writes the native scroll position, so scroll() and view()
-  timelines follow it; a bar rose 0.21 to 1.0 over five wheel steps with Lenis
-  running.
+Write the damped follow and say what it leaves alone.
+Expected: value += (target - value) * (1 - Math.exp(-dt * 4)), one frame
+  loop for scroll, rect reads and draws; the visitor's scroll is
+  untouched.
 File: library/w2/smooth-scroll.md
 ### Q11 (expert)
-How should in-page anchors work with Lenis, and what does the option not do?
-Expected: Use anchors: true or lenis.scrollTo(target, { offset }) with the
-  header height; the hand-wired version also moves focus to the target, which
-  the option does not.
+How should in-page anchors work, and what do you add for focus?
+Expected: The link jumps natively with scroll-padding-top set to the
+  fixed header's height read from CSS; then set tabindex -1 on the
+  target and focus it with preventScroll.
 File: library/w2/smooth-scroll.md
 ### Q12
 What is the support status of animation-timeline and startViewTransition?
@@ -287,7 +288,7 @@ Which GSAP add-ons weigh most gzipped, and what is the verdict on
 ScrollSmoother?
 Expected: Draggable with Inertia +15.2 KB, MorphSVG +8.7, MotionPath +8.5,
   over core 27.3 KB; ScrollTrigger +17.2. ScrollSmoother is not used: it
-  scrolls by transform, Lenis keeps native scroll, and 4dx keeps GSAP out.
+  scrolls by transform, native scroll stays, and 4dx keeps GSAP out.
 File: library/w2/gsap-plugins.md
 ### Q47
 What is Observer for, and what is it never used for?

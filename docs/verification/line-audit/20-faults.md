@@ -341,6 +341,29 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/crisis-and-recall-copy.md line 22: said a UK
   food guide's recall content as fact for the UAE; now marked as our own
   checklist, not a UAE rule. Why: UAE only.
+- `skills/copywriter/frameworks/website-copy-kit.md` line 25 gave the stranger
+  test to a person; now a fresh reader agent.
+- `skills/copywriter/playbooks/website-order-copy-run.md` line 93 said the
+  reader never reads dialect; now reads one asked for.
+
+## Final sweep
+
+- skills/copywriter/playbooks/website-order-copy-run.md line 15. Said: map line
+  numbers 29, 66, 83, 98, 107. Now: 31, 69, 86, 102, 111. Why: headings had
+  moved.
+
+## Final sweep, part two
+
+- skills/copywriter/frameworks/copy-rejections.md line 73. Said: replace a real
+  voice with a trained actor. Now: replace with a labelled invented
+  dramatisation. Why: no voice actor is hired; no generated Emirati voice in an
+  ad.
+- skills/copywriter/playbooks/radio-copy.md line 233. Said: use a trained actor
+  for radio. Now: generated voice or client's file. Why: no voice actor is
+  hired; no generated Emirati voice in an ad.
+- skills/copywriter/playbooks/radio-copy.md line 248. Said: dramatisation read
+  by a trained actor. Now: read by a generated voice. Why: no voice actor is
+  hired; no generated Emirati voice in an ad.
 
 ## gates-reach single-line mends
 

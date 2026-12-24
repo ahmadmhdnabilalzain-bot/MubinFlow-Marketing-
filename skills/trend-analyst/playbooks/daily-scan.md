@@ -22,8 +22,8 @@ open ride rows of `trend-watch`; the sources the product can read.
    ratio or "below the floor"
    ([what rising means](../frameworks/what-rising-means.md)).
 3. Read the trending hashtags and formats the product has a route
-   for (TikTok region feed, Instagram `search/popular`), for the
-   client's industry. Done when new names
+   for (public pages with `web_read`; ScrapeCreators is held, 4ic),
+   for the client's industry. Done when new names
    are noted with first-seen dates.
 4. Check the open ride rows: has the thing moved to peak or fade?
    Done when each has its stage updated.
@@ -41,9 +41,9 @@ When UAE or regional news breaks, read the news the same hour with the
 queries in the [social-listening](../../social-listening/SKILL.md) pack,
 file `arabic-news-monitoring`, and thresholds in `crisis-thresholds`.
 Run the [sensitivity screen](../frameworks/sensitivity-screen.md) first;
-a tragedy starts the hold-and-phone route there. Lists with a tool
-read (ScrapeCreators feeds and search, ad libraries by Page id or
-domain) are read by the agent and recorded with the day. Lists with
+a tragedy starts the hold-and-phone route there. Lists with a public
+page (ad libraries by Page or domain) are read by the agent with
+`web_read` and recorded with the day. Lists with
 none (the TikTok Creative Center industry list, sounds for the
 Emirates) are recorded "not read", never zero. News that breaks at
 07:40 for a 09:00 note: run the reads at once, record what came back

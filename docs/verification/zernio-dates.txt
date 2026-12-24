@@ -1,0 +1,11 @@
+Live run: post door, plan checker, trend check. Nothing sent to Zernio.
+run at 2026-12-24T03:42:22.891Z, calendar slot 2027-01-07T19:30:00+04:00
+last month's date: post refused: scheduledFor 2026-11-15T19:30:00+04:00 has gone by: it would post at once; sent 0
+no time zone: post refused: scheduledFor "2027-01-07T19:30:00" has no time with a time zone; sent 0
+40 minutes late: post refused: scheduledFor 2027-01-07T20:10:00+04:00 is more than 15 minutes from the calendar's time 2027-01-07T19:30:00+04:00; sent 0
+the calendar's time: posted; left the door: POST /v2/posts
+checker past time: Time 2026-11-15T19:30:00+04:00 has gone by: it would publish at once.
+checker late time: Time 2027-01-07T20:10:00+04:00 is more than 15 minutes from the calendar's time 2027-01-07T19:30:00+04:00.
+trend 1.4 times, two sources: early-sign (ratio 1.43, z 14.72)
+trend 2.1 times, one source: early-sign (ratio 2.13, z 38.97)
+trend 2.1 times, two sources: rising (ratio 2.13, z 38.97)

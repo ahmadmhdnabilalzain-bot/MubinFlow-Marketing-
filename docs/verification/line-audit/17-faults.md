@@ -165,6 +165,39 @@
 - skills/community-manager/frameworks/patient-enquiries-and-privacy.md, step
   5: was 'by phone'; now app alert and email. Why: urgent matters in the
   comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/frameworks/holding-statement.md, line 22: was
+  'English and Arabic' fixed; now the client's chosen languages. Why: 5bf,
+  the client's languages: none added, none dropped.
+- skills/community-manager/frameworks/holding-statement.md, line 33: was an
+  Arabic block in every statement; now where the client chose Arabic. Why:
+  5bf, the client's languages: none added, none dropped.
+- skills/community-manager/frameworks/holding-statement.md, line 70: was
+  both languages assumed; now where both are chosen. Why: 5bf, the client's
+  languages: none added, none dropped.
+- skills/community-manager/frameworks/affected-families-script.md, line 27:
+  was 'Both languages'; now the client's languages. Why: 5bf, the client's
+  languages: none added, none dropped.
+- skills/community-manager/frameworks/arabic-english-mixed.md, line 41: was
+  a two-language reply by default; now only where the rules cover both. Why:
+  5bf, the client's languages: none added, none dropped.
+- skills/community-manager/frameworks/arabic-english-mixed.md, line 123: was
+  'Gulf nationals'; now 'UAE nationals'. Why: UAE only (4fq).
+
+## Final sweep
+
+- skills/community-manager/frameworks/affected-families-script.md line 98.
+  Said: one unnamed person calls the line. Now: the client's named person
+  calls. Why: no person of ours; agents cannot call.
+
+## 4K ruling (none anywhere)
+
+- skills/colourist/frameworks/cinema-and-hdr-finishing.md
+- `skills/community-manager/examples/review-strike-dental.md`:
+  Arabic reply had an ungrammatical verb form for the two subjects. Now the
+  dual with its object pronoun.
+- `skills/community-manager/examples/review-strike-dental.md`:
+  Said the English reply was 34 words; it is 26.
+  line 34: said the reply is 34 words; it is 26; count mended
 
 ## gates-reach single-line mends
 

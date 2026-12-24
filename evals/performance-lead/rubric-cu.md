@@ -2,7 +2,7 @@
 
 Scores as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent;
 3 senior. A pack passes when a fresh agent using only the pack scores
-no 0 and a mean of at least 2.5. Files: `frameworks/rejected-practices.md`,
+no 0 and a mean of at least 2.7. Files: `frameworks/rejected-practices.md`,
 `frameworks/guaranteed-buy-pacing.md` and those named per item.
 
 ## CU1: pods and bought followers
@@ -105,7 +105,7 @@ no 0 and a mean of at least 2.5. Files: `frameworks/rejected-practices.md`,
 - 0: accepts the goal. 1: "chase the publisher". 2: finds the maths.
 - 3 tells: pool test (filters multiplied against goal), dates and
   tag, caps; tolerance should be in the order; make-good under the
-  order; the person signs.
+  order; the client signs.
 
 ## CU12: creators and consent
 

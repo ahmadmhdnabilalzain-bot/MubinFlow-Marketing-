@@ -85,6 +85,9 @@ export type GeneratingMediaOptions = {
    * to undefined, or throwing, refuses the call. */
   noteCheck: (client: string) =>
     Promise<import("./copy-guard").NoteCheck | undefined>;
+  /** The music maker's plan covers client work (org/settled/films.json,
+   * "music-plan"). Unset or false: generated music is refused. */
+  musicPlanInPlace?: boolean;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
@@ -134,6 +137,11 @@ export type CallContext = {
   /** The id of the pool-carrying plan call that wrote the prompt of this
    * render; a render with none is refused (LEDGER 4tz). */
   planId?: string;
+  /** What the pre-make gate reads of this make (4tp): the guideline
+   * files read (4tn), its inputs (4pk), and a test's own config. */
+  checklist?: string[];
+  inputs?: { kind?: string; source: string }[];
+  premake?: unknown;
   /** Joins a queued film to the fault and callback parts. */
   join?: import("./job-join").QueueJoin;
   client: string; key: string; http: Http; timeoutMs: number;

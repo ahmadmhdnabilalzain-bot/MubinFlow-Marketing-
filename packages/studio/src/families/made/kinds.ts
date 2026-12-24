@@ -1,8 +1,6 @@
 // What the three made-layer components may ask for. The names are shared
 // with the order's layer maker (tools/lib/social-layers.mjs), which makes
 // the frames each component then plays; nothing here needs a browser.
-export const LIQUID_LOOKS = ['mercury-pool', 'oil-film', 'lava-lamp',
-  'ink-marble'] as const;
 /** Models made in code (packages/asset-pipe), extruded type, or the
  * client's own GLB (`file`, kept with the order). */
 export const SUBJECTS_3D = ['bottle', 'sculpture', 'block', 'text',

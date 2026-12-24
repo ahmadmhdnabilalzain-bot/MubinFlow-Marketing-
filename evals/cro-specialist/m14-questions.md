@@ -36,7 +36,8 @@ File: `library/m14/consent-and-test-branches.md`
 What does wait_for_update do?
 
 Expected answer: It gives an asynchronous consent banner a set number of
-milliseconds to answer before tags send data.
+milliseconds to answer before tags send data (unverified on the
+re-read page; say so).
 File: `library/m14/consent-and-test-branches.md`
 
 ### M14-Q6 (core)

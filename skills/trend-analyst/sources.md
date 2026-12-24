@@ -1,7 +1,7 @@
 # Sources
 
-Every source below was opened and read on 2026-12-06 by the pack's
-author. A tag in the pack points to a block here.
+Every source below was opened and read by the pack's author on the
+date in its `retrieved` line. A tag in the pack points to a block here.
 
 ## S1
 - title: FAQ about Google Trends data

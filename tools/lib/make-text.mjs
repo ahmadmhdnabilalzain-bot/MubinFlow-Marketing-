@@ -7,6 +7,7 @@ import path from 'node:path';
 import { uploadFactsText, uploadsOf } from './make-facts.mjs';
 import { carriedText } from './read-carry.mjs';
 import { amendmentsText } from './visual-flow-amend.mjs';
+import { ownProductBlock } from './site-product-sources.mjs';
 import { AMBITION_NOTE } from './ambition-gate.mjs';
 
 
@@ -30,6 +31,7 @@ export function sharedOf(order, read, reviewing = false) {
     + `vision stated here is the Ambition, in their words):\n${
       amendmentsText(order)}`,
   uploadFactsText(uploadsOf(order)),
+  ownProductBlock(order),
   read ? `${reviewing ? 'The business read under review' : 'The '
     + 'business read of this order, signed'}:\n${read}` : '',
   `Held by the order so far: ${held.length ? held.join('; ') : 'nothing'}.`,

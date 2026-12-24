@@ -632,9 +632,9 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"1179951c95",
+   "hash":"128e96bc8b",
    "tags":[
-   "frames","voice","mouth","arabic","starts","phrase","picture","shot"
+   "frames","voice","mouth","arabic","starts","line","phrase","picture"
   ],"sections":[
    [1,1,"The picture side of a dub"],
    [16,2,"When to use it, and when not"],
@@ -1730,20 +1730,20 @@
   ]},
   {"file":
    "same-day-event-edit.md",
-   "hash":"5156a5670f",
+   "hash":"71b525ee3f",
    "tags":[
-   "film","person","arabic","file","event","music","release","captions"
+   "film","arabic","file","person","event","music","release","captions"
   ],"sections":[
    [1,1,"Playbook: same-day edit of an event, launch or activati…"],
    [5,2,"Trigger"],
    [17,2,"Decide first"],
    [34,2,"The brief to the person on site (send a day before)"],
-   [56,2,"The clock (a plan; set times with the person)"],
-   [87,2,"Same-day rules"],
-   [100,2,"Fixture example"],
-   [111,2,"Failure modes"],
-   [120,2,"Effort"],
-   [123,2,"Choosing"]
+   [57,2,"The clock (a plan; set times with the person)"],
+   [88,2,"Same-day rules"],
+   [101,2,"Fixture example"],
+   [112,2,"Failure modes"],
+   [121,2,"Effort"],
+   [124,2,"Choosing"]
   ]},
   {"file":
    "split-a-two-language-brief.md",
@@ -1809,7 +1809,7 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"975c470deb",
+   "hash":"e4f51d21e7",
    "tags":[
    "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[

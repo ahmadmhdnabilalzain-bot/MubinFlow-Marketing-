@@ -128,7 +128,8 @@ How each item is checked:
   (a light face thin enough to vanish) for body or key copy.
 - Why: unreadable text is lost copy; it is also an access failure.
 - Instead: darker token, scrim or solid plate; measure the worst crop.
-- Checked: mechanical: ratio (type) and contrast scan; by eye: crops.
+- Checked: mechanical: ratio (type scale only); compute contrast from
+  the tokens; by eye: crops.
 
 ### S6. Emoji or stock icons as decoration
 - Rule: no emoji icons, no uncustomised icon packs as the visual.

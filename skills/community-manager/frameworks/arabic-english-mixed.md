@@ -38,7 +38,8 @@ owns Arabic quality; this file says what you decide before asking.
    call, and mark the item for the machine Arabic check and the Arabic gate
    (4me). Do
    not machine-translate a complaint, and do not guess the meaning.
-5. Both-language reply for a public question that many will read: put
+5. Where the client's rules cover both, a public question many will
+   read may get both: put
    Arabic and English in two paragraphs, never one line, so punctuation
    and direction do not break.
 
@@ -119,7 +120,7 @@ draft, never a post (see the incident run sheet, rule 10).
 
 ## When the standard move is wrong
 
-- "Reply in English, everyone reads it": a large share of Gulf nationals
+- "Reply in English, everyone reads it": a large share of UAE nationals
   and Arab residents read Arabic first; an English-only reply to an
   Arabic complaint signals that the page does not listen.
 - Mirroring dialect: a corporate page that answers in slang reads as

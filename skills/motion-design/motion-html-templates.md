@@ -173,7 +173,7 @@ Pick template, code or footage by the brief. [judgment]
   same input gives the same file, so it suits batches. Does not fit a
   hero piece, a story or a product film: a template cannot place a
   product or time to music.
-- A built piece (code with Remotion or HyperFrames): fits any piece
+- A built piece (code with HyperFrames): fits any piece
   with a layout the templates lack: data, a screen, two scripts in one
   line. Costs build and check time.
 - Footage with a template overlay: fits a talking head or a venue

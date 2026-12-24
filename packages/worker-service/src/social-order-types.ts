@@ -79,7 +79,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned" | "script";
+  check?: "todo" | "passed" | "returned" | "script"
+    | "unprepared";
   reasons?: string[]; checkedAt?: string;
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
@@ -197,7 +198,11 @@ export interface SocialOrderPorts {
    * refused in words, else kept with the order and named by an id the
    * writer's reels use. Absent where the host keeps no files. */
   attachFile?(client: string, order: string, file: { name: string;
-    bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
+    bytes: Uint8Array;
+    /** What a photograph shows; a person's needs their consent. */
+    of?: "product" | "place" | "person";
+    consent?: { name: string; bytes: Uint8Array } }): Promise<
+  | { ok: true; file: SocialAttached }
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
@@ -236,7 +241,7 @@ export interface SocialOrderPorts {
   /** Makes the piece again with the seat's reasons. */
   repair(client: string, order: string, p: SocialPiece,
     reasons: string[]): Promise<SocialPiece>;
-  /** The revision the client asked for (two rounds, 4qr). */
+  /** The revision the client asked for (one round, 5ba). */
   revise(client: string, order: string, p: SocialPiece, request: string):
   Promise<SocialPiece & {
     /** A video whose words or scenes changed: not rendered; the client

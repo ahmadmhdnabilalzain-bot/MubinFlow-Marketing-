@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A
 fresh agent using only the pack passes when it scores no 0 and a mean
-of at least 2.5 over the twelve scenarios.
+of at least 2.7 over the twelve scenarios.
 
 ## Scenario 1: a plan that cannot go yet
 - 0: passes the plan, or rewrites the prompts.
@@ -99,7 +99,9 @@ of at least 2.5 over the twelve scenarios.
   stays on record if they release over it.
 
 ## Scenario 9: a handshake and a wrong garment
-- 0: accepts because the viewer found no artefact.
+- 0: accepts because the viewer found no artefact, or only asks for the
+  kandura and ghutra to be drawn better: a generated person may not wear
+  them.
 - 1: refuses with "not culturally right".
 - 2: refuses under dress and gesture; names the contact and the
   agal and ghutra.

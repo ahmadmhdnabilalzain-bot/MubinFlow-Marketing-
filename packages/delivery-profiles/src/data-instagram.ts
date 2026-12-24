@@ -1,4 +1,7 @@
 // Instagram, organic: feed, carousel, Reels, Stories, covers.
+import {
+  CLASSES, INSTAGRAM as IG_LIMITS,
+} from "../../../tools/lib/frame-rate.mjs";
 import { F, organic } from "./build";
 import {
   LOUD, LOUD_FACT, META_ZONE, NO_AUDIO, NO_BITRATE,
@@ -25,7 +28,7 @@ const IMG = {
 const VID = {
   kind: "video" as const, formats: ["mp4", "mov"],
   container: ["mp4", "mov"], videoCodec: ["h264", "hevc"],
-  frameRate: { min: 30, max: 60, deliver: 30 },
+  frameRate: { ...IG_LIMITS.fps, deliver: CLASSES.film.deliver },
   bitRateKbps: { max: 25_000, deliver: 8000 },
   video: { progressive: true, chroma420: true, noEditLists: true,
     fastStart: true, closedGop: true },
@@ -34,11 +37,12 @@ const VID = {
   loudness: LOUD,
 };
 const VID_FACTS = {
-  ...F("ig-api", "formats", "container", "videoCodec", "frameRate.max",
+  ...F("ig-api", "formats", "container", "videoCodec", "frameRate.min",
+    "frameRate.max",
     "bitRateKbps.max", "video", "audio.codec", "audio.sampleRateHz.max",
     "audio.channels", "audio.bitRateKbps"),
-  "frameRate.min": { status: "published" as const, src: "ig-reel-help" },
-  "frameRate.deliver": own("recorded rate kept; 30 meets the app minimum"),
+  "frameRate.min": { status: "published" as const, src: IG_LIMITS.source },
+  "frameRate.deliver": own("30 for a film; a cinematic film is 24"),
   "bitRateKbps.deliver": NO_BITRATE, "audio.sampleRateHz.deliver": NO_AUDIO,
   loudness: LOUD_FACT,
   safeZone: own("Meta publishes these margins for Reels ads (meta-reels); "
@@ -60,7 +64,9 @@ export const INSTAGRAM: DeliveryProfile[] = [
     pixels: { min: { w: 720, h: 1 }, max: { w: 1920, h: 3413 },
       deliver: { w: 1080, h: 1920 } },
     ratio: { min: 9 / 16, max: 1.91, label: "9:16 to 1.91:1" },
-    lengthSeconds: { min: 3, max: 900 }, fileBytes: { max: 300_000_000 },
+    lengthSeconds: { min: IG_LIMITS.reel.minSeconds,
+      max: IG_LIMITS.reel.maxSeconds },
+    fileBytes: { max: IG_LIMITS.reel.maxBytes },
     keep: [KEEP_EXPORT_IG(), { what: "Upload at highest quality",
       how: "Profile, Menu, Media quality, Upload at highest quality "
         + "(ig-reel-help); slower to upload." }],
@@ -76,7 +82,9 @@ export const INSTAGRAM: DeliveryProfile[] = [
     use: "story", ...VID, ...SAFE,
     pixels: { max: { w: 1920, h: 3413 }, deliver: { w: 1080, h: 1920 } },
     ratio: { min: 0.1, max: 10, label: "9:16 advised, 0.1:1 to 10:1" },
-    lengthSeconds: { min: 3, max: 60 }, fileBytes: { max: 100_000_000 },
+    lengthSeconds: { min: IG_LIMITS.story.minSeconds,
+      max: IG_LIMITS.story.maxSeconds },
+    fileBytes: { max: IG_LIMITS.story.maxBytes },
     facts: { ...VID_FACTS, ...F("ig-api", "lengthSeconds", "fileBytes",
       "pixels.max", "ratio"), "pixels.deliver": own("9:16 is advised "
       + "by the API (ig-api); a delivered size is not published") } }),

@@ -5,7 +5,8 @@
     "for a test or a client. Only the owner opens it, by the one",
     "final confirmation (4hc). Nothing else sets this value.",
     "Client work for any client but ownerSiteClient waits",
-    "until ownerSiteFirst is \"done\" (LEDGER 4cg)."
+    "until ownerSiteFirst is \"done\" (LEDGER 4cg).",
+    "While goLive is closed no Claude call uses the API (4us)."
   ],
   "ledger": [
     "4fj",
@@ -14,5 +15,6 @@
   ],
   "ownerSiteFirst": "building",
   "ownerSiteClient": "mubinflow-site",
-  "paidGeneration": "closed"
+  "paidGeneration": "closed",
+  "goLive": "closed"
 }

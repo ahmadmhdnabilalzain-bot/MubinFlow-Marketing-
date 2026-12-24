@@ -30,9 +30,9 @@ test below before saying a field counts.
 1. Build the term list in both languages: the Arabic as the audience
    types it (Gulf spelling, hamza and article variants, Arabizi) and the
    English. Done when each term has a variant list.
-2. Read the suggestions: type the first words of each term into each
-   platform's search route and note what completes (TikTok
-   `search/suggestions`, YouTube typeahead, through ScrapeCreators).
+2. Read the suggestions: try the first words of each term on public
+   pages with `web_read` (ScrapeCreators, with its suggestion routes,
+   is held, 4ic) and note what completes.
    Where no route exists, say "not read". Done when each platform has
    a noted list with the day.
 3. Compare to Google Trends for the same term. A term rising in both
@@ -73,8 +73,8 @@ list and the field plan.
 
 ## Tools
 
-- Platform suggestions: ScrapeCreators `search/suggestions` and
-  typeahead routes; no route for the other apps' bars.
+- Platform suggestions: public pages only; ScrapeCreators is held
+  (4ic); no route for the apps' own bars.
 - Google Trends: through the product's route, else "not read".
 - The ai-search pack covers answer engines; see
   [ai-search](../../ai-search/SKILL.md), file `arabic-and-bilingual`.

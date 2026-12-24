@@ -53,8 +53,8 @@ is unreachable for a week?
 - Google Business Profile: a profile needs another owner or manager
   before primary ownership can move; the primary owner cannot remove
   themselves until it moves [S26].
-- Domain registrar, DNS, payment profile: the client's own. We host
-  nothing and never edit DNS; record where the client's contact sits.
+- Domain registrar, DNS, payment profile: the client's own. No site is
+  served by us and we never edit DNS; record where the client's contact sits.
 
 ## Quarterly continuity test
 

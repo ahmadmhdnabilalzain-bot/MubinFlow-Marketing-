@@ -10,7 +10,7 @@ The Creative Director or Social Media Manager asks for a feed post,
 story, reel cover or carousel in a `content-calendar` slot. For a new
 social-media client the carousels are planned after payment and intake,
 and their final image prompts written then
-([image prompts](image-prompts-before-the-quote.md)); the build itself
+([image prompts](image-prompts-after-intake.md)); the build itself
 runs once the plan is approved. We send no quote.
 
 ## Inputs

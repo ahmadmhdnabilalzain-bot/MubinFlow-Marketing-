@@ -87,19 +87,6 @@
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
-      "id": "move-work-to-freelancer",
-      "what": "Move work to a freelancer",
-      "owner": "operations-manager",
-      "kind": "paid",
-      "level0": "person",
-      "level1": "person",
-      "level2": "standing",
-      "standing": "freelancer-roster",
-      "person": "operator",
-      "inProduct": false,
-      "from": ["skills/operations-manager/SKILL.md"]
-    },
-    {
       "id": "buy-or-change-tool",
       "what": "Buy, upgrade or cancel a tool",
       "owner": "operations-manager",

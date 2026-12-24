@@ -134,6 +134,11 @@
   planned a message to buyers without saying the client sends it
 - `skills/marketing-strategist/frameworks/sequencing-and-refresh.md` line 101:
   worked case sent buyer prompts without saying by whom
+- `skills/marketing-strategist/frameworks/seasonality-planning.md` line 91:
+  said 700 jobs; the dossier counts 60 technicians at 10 as 600
+- `skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md`
+  line 58: said all three completion dates are in Ramadan; 7 February is the day
+  before it
 
 ## gates-reach single-line mends
 

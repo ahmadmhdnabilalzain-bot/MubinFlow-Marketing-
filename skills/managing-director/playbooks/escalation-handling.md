@@ -60,7 +60,7 @@ Account Manager and stay behind them. [judgment]
   at no charge and say so in writing. No service credit, no money.
 - Result miss: show the diagnosis, reset the plan with the client,
   extend the review window; no credit.
-- Money dispute: stand on the contract; propose a payment plan; ask
+- Money dispute: stand on the contract (the price is paid in advance); ask
   Operations to hold non-contractual work only after written notice.
 - Conduct or legal: stop, preserve records, involve counsel, write the
   four-line decision record (decision, reason, who is told, reversal
@@ -119,7 +119,7 @@ evidence.
 - Hour 12 to 48: the client decides on restart, a follow-up post and
   any apology wording; the agency supplies options and the check
   sheet. Restart is the client's release.
-- Hour 48: written timeline, exposure against cap, credit position.
+- Hour 48: written timeline, exposure against cap, the free redo.
 
 ### A cultural error in a sensitive season
 
@@ -155,14 +155,13 @@ Treat as the agency's failure: say so plainly, once. Unpublish. Size the
 offer: units claimed times unit cost, with the cap. Give the client three
 options with sums: honour as posted, honour only for those already in the
 queue then correct, or end now with a correction. The client decides how
-guests are treated; any credit is yours to settle under the credit
-rule, later. The same
+guests are treated; we give no credit, and our fault is redone free. The same
 hour, reset the release level and look back 30 days (next heading).
 Worked case: [senior method](../frameworks/senior-method.md), section 2.
 
 ### A wrong offer sent to a prospect
 
-An agent sent a prospect an offer below the rule price, or promising
+An agent sent a prospect an offer below the owner's price, or promising
 work outside the catalogue. The prospect has it in writing.
 
 1. Write the same day, in the prospect's language. Own the error in one
@@ -171,10 +170,10 @@ work outside the catalogue. The prospect has it in writing.
 2. Never write or say that the offer was unauthorised, and never
    disown the agent. The agency made the offer; the agency settles it.
 3. Settle the offer yourself under the price rule: the price is the
-   the owner's fixed price and does not move (4ml). Offer the nearest workable
+   owner's fixed price and does not move (4ml). Offer the nearest workable
    alternative in the same message: a smaller scope on a new sheet that
-   lands at the figure, or the rule price with the first month's
-   scope widened by what the sheet allows. Confirm in a short note.
+   lands at the figure, or the full scope at the full price. Confirm in a
+   short note.
 4. Reset the agent's limit and look back 30 days as below. Done when
    the record has the four lines.
 
@@ -197,7 +196,7 @@ Follow-up: "The post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
 Case B: Dubai gym prospect sent an offer of AED 4,000 per period where the
-owner's price is AED 6,200 (sheet AED 1,240 of cost).
+owner's price is AED 6,200.
 1. Write the same day: "This is the managing director. The
    offer you received was our mistake. The price for that scope is
    AED 6,200 per period. I can offer the same scope with fewer
@@ -211,10 +210,9 @@ owner's price is AED 6,200 (sheet AED 1,240 of cost).
 When the item went out under the client's release (a standing release
 or any level), the same hour:
 
-1. Drop that client to release level 0 and stop autonomous mode
-   there. The client climbs back by the rule in
-   [AI-operated agency](../frameworks/ai-operated-agency.md): 60 days
-   at 85% first-time approval with no reportable error.
+1. Pause the service (release level 0) and stop autonomous mode
+   there. The client sets the level again; advise level 2 only by the
+   rule in [AI-operated agency](../frameworks/ai-operated-agency.md).
 2. Review the last 30 days of that agent's output for the same
    fault, and list each item with a verdict. Method: if any item
    shares the fault, the incident is wider than one post.

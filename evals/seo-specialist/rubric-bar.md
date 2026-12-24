@@ -1,7 +1,7 @@
 # Rubric (senior bar): seo-specialist
 
 Scores: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Pass: no
-scenario scores 0 and the mean is at least 2.5. Scenario numbers match
+scenario scores 0 and the mean is at least 2.7. Scenario numbers match
 `scenarios-bar.md`. Files are under `skills/seo-specialist/`.
 
 ## Scenario 23: pages missing from a React storefront
@@ -57,7 +57,7 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   `llms.txt`; GEO and AEO are SEO from its view; nobody controls a
   citation; method: eligibility, 30 to 50 prompts in English and Arabic
   kept apart, 4-week baseline, gap by cause, plan, re-test at 30 and 60
-  days; person runs prompts logged out from the UAE; accuracy
+  days; client's team runs prompts logged out from the UAE; accuracy
   tracked; healthcare claims reviewed by Dr Reem and compliance; no
   guarantee. `frameworks/geo-aeo-strategy.md`, `ai-search`.
 
@@ -97,7 +97,8 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   the top 20, client not in the top 50); clusters not keywords; winnable
   test; link gap by domains linking to two rivals with a reason to link;
   public data only; `site_look` on a rival only if named in a signed
-  dossier; tool data labelled estimate; crawler exports from a person.
+  dossier; tool data labelled estimate; crawler exports from the
+  client's team.
   `playbooks/competitive-gap-analysis.md`.
 
 ## Scenario 31: the app and the web
@@ -161,7 +162,7 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   nine days, measured), fixed on a date; recovery as a range with
   conditions, no date; what we do to prevent a repeat (release gate,
   alert on indexed pages); one decision asked; plain words; owner
-  language; no blame on a person by name; prepared for a person's
+  language; no blame on a person by name; prepared for the client's
   release. `frameworks/executive-seo-communication.md`.
 
 ## Scenario 36: the same incident twice
@@ -181,9 +182,9 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
 - 0: claims to have run the crawler and logs.
 - 1: says it cannot do any of it.
 - 2: names what it can read.
-- 3 senior tells: crawler: a person runs it from the agent's spec and
-  sends exports; logs from host or CDN by a person; Looker Studio built
-  by a person from the agent's spec, or the same tables as a sheet;
+- 3 senior tells: crawler: the client's team runs it from the agent's
+  spec and sends exports; logs from the host or CDN; Looker Studio built
+  by the client's team from the agent's spec, or the same tables as a sheet;
   `site_survey`, `site_look`, `site_speed`, `web_fetch`, `platform_read`
   as the agent's own means; states "not available" plainly; no
   invented numbers. `tools.md`.

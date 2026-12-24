@@ -455,7 +455,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-social-sahaab.md",
-   "hash":"06f1c0fb90",
+   "hash":"9b5ac35ee7",
    "tags":[
    "posts","read","bookings","arabic","profile","counts","evidence",
    "grade"
@@ -1187,7 +1187,7 @@
   ]},
   {"file":
    "social-seo.md",
-   "hash":"774e8922e7",
+   "hash":"2e61216510",
    "tags":[
    "terms","post","search","arabic","keyword","caption","ranking",
    "accounts"
@@ -1219,7 +1219,7 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"67c65fc2a2",
+   "hash":"39dbd329dd",
    "tags":[
    "drafts","editor","expert","posts","client","staff","accounts","label"
   ],"sections":[
@@ -2118,7 +2118,7 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"eff93dd6ed",
+   "hash":"bd6752a8b9",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
@@ -2154,7 +2154,7 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"0061e24b18",
+   "hash":"338a7dead0",
    "tags":[
    "offer","voice","never","price","asks","client","generated","claim"
   ],"sections":[
@@ -2331,17 +2331,17 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"73af817def",
+   "hash":"bdba8cfddb",
    "tags":[
-   "shots","film","seconds","line","scene","words","speaker","person"
+   "shots","film","second","line","words","scene","beat","camera"
   ],"sections":[
    [1,1,"Generated film for reels and stories (the film ask)"]
   ]},
   {"file":
    "inbox-and-dms.md",
-   "hash":"a5d1d05f9e",
+   "hash":"3f85570aab",
    "tags":[
-   "reply","client's","booking","hours","message","person","price",
+   "reply","client's","person","booking","hours","message","price",
    "service"
   ],"sections":[
    [1,1,"Playbook: direct messages: care and selling in the inbox"],
@@ -2395,7 +2395,7 @@
   ]},
   {"file":
    "live-and-event-coverage.md",
-   "hash":"b3c35fbf3d",
+   "hash":"d5af782f98",
    "tags":[
    "live","banked","posts","event","hours","items","time","approver"
   ],"sections":[
@@ -2433,9 +2433,9 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"a91d3512e3",
+   "hash":"6667963469",
    "tags":[
-   "calendar","slot","post","frameworks","weeks","client","done","first"
+   "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
    [1,1,"Playbook: build the content calendar for an order"],
    [3,2,"Trigger"],
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"f05a72aa98",
+   "hash":"82ca9a4873",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2855,9 +2855,9 @@
    [81,2,"The peak-time method"],
    [99,2,"Monthly check: posted against planned"],
    [105,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [125,2,"Failure modes"],
-   [134,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [120,2,"Quality gate"],
+   [126,2,"Failure modes"],
+   [135,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",

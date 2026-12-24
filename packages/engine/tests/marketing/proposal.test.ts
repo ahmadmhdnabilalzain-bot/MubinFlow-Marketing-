@@ -4,8 +4,7 @@ import {
   MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
   marketingCheckFixedLine, marketingFixedPriceFils,
   marketingMarginFlag, marketingTalentPriceFils,
-  marketingApplyDiscount, marketingRequestRoutingPrice,
-  marketingMaxDiscountFils, marketingPieceApiMicros,
+  marketingPieceApiMicros,
   marketingProposalPrice,
 } from "../../src/marketing";
 
@@ -77,65 +76,6 @@ describe("proposal price (4ml: never cost times a number)", () => {
   });
 });
 
-describe("discount", () => {
-  const base = { priceFils: 10_000, costFils: 2_000 };
-  it("refuses every discount", () => {
-    for (const discountFils of [1, 2_000, 10_000]) {
-      expect(marketingApplyDiscount({ ...base, discountFils,
-        floorBps: 6_000 })).toMatchObject({ ok: false,
-        code: "no-discount" });
-    }
-  });
-  it("returns the price unchanged for no discount", () => {
-    expect(marketingApplyDiscount({ ...base, discountFils: 0 }))
-      .toMatchObject({ ok: true, newPriceFils: 10_000, marginBps: 8_000 });
-  });
-  it("allows no discount at any margin", () => {
-    expect(marketingMaxDiscountFils(10_000, 2_000, 6_000)).toBe(0);
-  });
-  it("still refuses bad amounts", () => {
-    expect(marketingApplyDiscount({ ...base, discountFils: 10_001 }))
-      .toMatchObject({ code: "bad-amount" });
-  });
-});
-
-describe("new order (4ea, 4ml: the price is the owner's)", () => {
-  it("nets the given price against a credit", () => {
-    const r = marketingRequestRoutingPrice({ rate, priceFils: 250_000,
-      pieces: [piece], creditFils: 1_000 });
-    expect(r).toMatchObject({ ok: true, addedFils: 250_000,
-      netFils: 249_000, net: "2490.00", costFils: 441, flag: false });
-  });
-  it("does not move with the cost", () => {
-    const at = (generateMicros: number) => marketingRequestRoutingPrice({
-      rate, priceFils: 100_000, pieces: [{ id: "p", generateMicros,
-        resizeMicros: 0, platforms: 1 }] });
-    expect(at(1_000_000)).toMatchObject({ addedFils: 100_000 });
-    expect(at(200_000_000)).toMatchObject({ addedFils: 100_000,
-      flag: true });
-  });
-  it("refuses a missing or zero price: no price, the owner sets it", () => {
-    for (const priceFils of [0, -5, 1.5, undefined as never]) {
-      const r = marketingRequestRoutingPrice({ rate, priceFils,
-        pieces: [piece] });
-      expect(r).toMatchObject({ ok: false, code: "no-price" });
-      expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
-    }
-  });
-  it("refuses a credit above the price: no money back (4no)", () => {
-    expect(marketingRequestRoutingPrice({ rate, priceFils: 250_000,
-      pieces: [piece], creditFils: 250_001 }))
-      .toMatchObject({ ok: false, code: "bad-credit" });
-    expect(marketingRequestRoutingPrice({ rate, priceFils: 250_000,
-      pieces: [piece], creditFils: 250_000 }))
-      .toMatchObject({ ok: true, netFils: 0 });
-  });
-  it("refuses a bad credit", () => {
-    expect(marketingRequestRoutingPrice({ rate, priceFils: 100,
-      creditFils: -1 })).toMatchObject({ code: "bad-credit" });
-  });
-});
-
 const table = JSON.parse(readFileSync(
   new URL("../../../../org/prices.json", import.meta.url), "utf8")) as {
   items: { id: string; price: number }[]; notOffered: string[];
@@ -166,12 +106,12 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
         .toMatchObject({ ok: false, code: "not-offered" });
     }
   });
-  it("says what the pack says: no VAT, five items in the table", () => {
+  it("says what the pack says: no VAT, no hosting in the table", () => {
     expect(MARKETING_FIXED_PRICES["social-package-1"]).toBe(5000);
     expect(MARKETING_FIXED_PRICES["social-package-2"]).toBe(8000);
     expect(MARKETING_FIXED_PRICES).not.toHaveProperty("paid-ads");
     expect(MARKETING_FIXED_PRICES).not.toHaveProperty("scheduling");
-    expect(MARKETING_FIXED_PRICES.hosting).toBe(500);
+    expect(MARKETING_FIXED_PRICES).not.toHaveProperty("hosting");
     expect(MARKETING_FIXED_PRICES["extra-card-name"]).toBe(10);
   });
 });

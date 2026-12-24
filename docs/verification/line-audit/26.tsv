@@ -18,7 +18,7 @@ skills/film-editor/frameworks/generated-faults.md	193	cd6af4c9523a	69e04602f403	
 skills/film-editor/frameworks/nle-seats-and-routes.md	132	a5ec2bdfda00	-	0	Says what to do without Premiere, Resolve or Final Cut
 skills/film-editor/frameworks/pace-by-platform.md	116	49e228c99920	-	0	Sets shot lengths and change rate by length and subject
 skills/film-editor/frameworks/picture-lock.md	86	4f0b1a82b33f	-	0	States what the lock holds and what a change costs
-skills/film-editor/frameworks/picture-side-of-a-dub.md	195	23e03e859208	a3460dea2f3e	4	Conforms picture and subtitles to a new language voice
+skills/film-editor/frameworks/picture-side-of-a-dub.md	198	0e3a8143e13d	-	4	Conforms picture and subtitles to a new language voice
 skills/film-editor/frameworks/reading-time.md	145	c9d387972f44	abc2cb7b8980	1	Times words on screen and places them against voice
 skills/film-editor/frameworks/reframing.md	128	4bfa210bceb2	905afc58e5da	3	Limits punch-ins and crops by source pixels
 skills/film-editor/frameworks/short-film-structure.md	132	2614ebbebbb9	-	0	Orders hook, proposition, turn and end in short films
@@ -51,12 +51,12 @@ skills/film-editor/library/h9/playbook-scripted-cutdown.md	50	df8d4941ae52	-	0	R
 skills/film-editor/library/h9/scene-and-shot-detection.md	80	639909f3b5ab	-	0	Finds shot boundaries and tests thresholds on known cuts
 skills/film-editor/library/h9/scripted-editing.md	74	992f3f002674	-	0	Scripts repeated cuts with MoviePy or melt
 skills/film-editor/library/m10/alternatives-rejected.md	54	bc111b3d4244	-	0	Records the choices not taken and what would reopen them
-skills/film-editor/library/m10/content-credentials-handoff.md	62	90b22287cdab	2455a81d74ed	1	Keeps provenance honest through cuts and exports
+skills/film-editor/library/m10/content-credentials-handoff.md	62	90b22287cdab	2455a81d74ed	0	Keeps provenance honest through cuts and exports
 skills/film-editor/library/m10/dialogue-premix.md	86	d21041e00a9c	-	0	Evens dialogue with measured filters before the sound designer
 skills/film-editor/library/m10/ffmpeg-for-the-edit.md	58	704966c26d70	-	0	Sends each edit task to its FFmpeg page
 skills/film-editor/library/m10/index.md	51	c2c740408d14	1b46ca25056f	1	Points to the sixth wave editor files and runs
 skills/film-editor/library/m10/music-fitting.md	70	8c6b760894be	-	0	Fits music to length by bars, loops and tempo
-skills/film-editor/library/m10/photosensitivity-check.md	66	c607403637ff	114aa7cf6c18	1	Counts flashes in a cut against the three a second limit
+skills/film-editor/library/m10/photosensitivity-check.md	66	c607403637ff	114aa7cf6c18	0	Counts flashes in a cut against the three a second limit
 skills/film-editor/library/m10/playbook-premix-dialogue-and-music.md	59	98348b978de4	-	0	Premixes voice and fits music before lock
 skills/film-editor/library/m10/playbook-seasonal-cutdown.md	56	244193f97a13	-	0	Makes a seasonal version with a spare and dates read
 skills/film-editor/library/m10/seasonal-cutdowns.md	61	8d58ae7425d4	-	0	Plans seasonal slots in the master and holds spares
@@ -85,19 +85,19 @@ skills/film-editor/playbooks/fine-cut-and-lock.md	85	ce3eadfbdc6a	-	0	Rolls and 
 skills/film-editor/playbooks/fix-a-live-film.md	86	53573724bfb2	ed38a60f793e	1	Lists, classes and re-renders a fault in a live film
 skills/film-editor/playbooks/hand-over-to-a-person.md	125	8ba61761e864	d17565c148ea	4	Packages a cut for a person's editor and checks returns
 skills/film-editor/playbooks/hide-generated-faults.md	82	f2defc3d6e45	-	0	Chooses to cut, cover, expose or return a fault
-skills/film-editor/playbooks/keep-generated-sources.md	125	8420d77f7913	1647b1d10991	1	Keeps used sources and proposes deletion with numbers
+skills/film-editor/playbooks/keep-generated-sources.md	125	8420d77f7913	1647b1d10991	0	Keeps used sources and proposes deletion with numbers
 skills/film-editor/playbooks/one-source-many-angles.md	78	dbd707ebe505	-	0	Builds variety from few clips without upscaling
 skills/film-editor/playbooks/read-a-films-style.md	76	28d5359a28db	-	0	Measures a reference film's grammar into a style note
 skills/film-editor/playbooks/review-and-brief-another-editor.md	116	6a50c6f5da7a	49927728c1c5	1	Reviews a cut with frames and briefs an editor
 skills/film-editor/playbooks/review-claims-and-samples.md	132	99f1846497fe	-	0	Tests fully generated claims and limits from samples
 skills/film-editor/playbooks/sacred-script-in-frame.md	68	f6efec02b481	-	0	Removes holy script from a shot, never blurs it
-skills/film-editor/playbooks/same-day-event-edit.md	134	c5bb711a8e42	b9ce74f550c3	1	Plans and cuts an event film on the day
+skills/film-editor/playbooks/same-day-event-edit.md	134	780c9a3f7006	74702ab67f3e	2	Plans and cuts an event film on the day
 skills/film-editor/playbooks/split-a-two-language-brief.md	85	ae4ec462442c	-	0	Makes two versions from two conflicting briefs
 skills/film-editor/playbooks/take-in-from-generation.md	91	305576cf81e7	-	0	Checks generated clips and sends faults back
 skills/film-editor/playbooks/take-in-the-assets.md	99	dfa733e5b7f1	fc8d2fee60a1	1	Probes, windows and conforms every asset before cutting
 skills/film-editor/playbooks/take-in-the-passes.md	99	0b8b09092eef	-	0	Lays grade, sound and composite on the locked frames
-skills/film-editor/playbooks/versions-and-cover.md	147	e64445ed19eb	9af6d4f92277	1	Makes length, ratio and language versions with safe names
-skills/film-editor/playbooks/words-and-captions.md	189	83191890c4ee	a19054630eaf	1	Times and draws on-screen words and checks digits
+skills/film-editor/playbooks/versions-and-cover.md	147	e64445ed19eb	ecc6fda8bcd4	1	Makes length, ratio and language versions with safe names
+skills/film-editor/playbooks/words-and-captions.md	189	83191890c4ee	a19054630eaf	0	Times and draws on-screen words and checks digits
 skills/film-editor/playbooks/write-a-film-brief.md	94	fbb1b1472e82	6f0d1fbbdd1b	1	Writes or returns a film brief with timed blocks
 skills/film-editor/sources.md	968	390b191ba969	-	1	Lists every source the pack's tags cite
 skills/film-editor/templates/rough-cut.md	96	0136e042f11f	3e51721c0a25	1	Structures the rough cut that locks the picture
@@ -123,15 +123,15 @@ skills/film-producer/frameworks/takes-and-attempt-budget.md	186	373e301ee5fc	cef
 skills/film-producer/library/m10/animation-planning.md	59	506eae282e99	a40104599b6d	5	Stages and gates a 2D or 3D animation
 skills/film-producer/library/m10/chain-of-title.md	57	ce6a8367b5a2	5e6c1d75fc44	1	Records who granted what, brief to delivery
 skills/film-producer/library/m10/clearance-log.md	68	a3cf081153d9	0f5a0661bb71	1	Logs every third-party item and clears it
-skills/film-producer/library/m10/dcp-delivery.md	91	7983dcbe7c70	d5c5d9978634	2	Explains cinema packages we advise on, never make
+skills/film-producer/library/m10/dcp-delivery.md	91	7983dcbe7c70	63117a7db083	2	Explains cinema packages we advise on, never make
 skills/film-producer/library/m10/event-and-documentary-plan.md	63	8142e6defd98	-	0	Plans multi-camera events and documentary days
 skills/film-producer/library/m10/hybrid-plan.md	65	ffc00c8e1fa5	-	0	Splits shots between filming and generation and schedules
 skills/film-producer/library/m10/index.md	50	a7eaccf1ff68	a3e038ec9965	1	Indexes the wave six producer methods
 skills/film-producer/library/m10/playbook-event-and-animation-brief.md	51	dee733ef984d	9c7ecf8097ed	1	Steps an event or animated brief to plan
-skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md	60	b13bb9441577	5932f16e9c54	1	Steps a hybrid film to cleared delivery
+skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md	60	b13bb9441577	5932f16e9c54	0	Steps a hybrid film to cleared delivery
 skills/film-producer/library/m10/sector-plans.md	74	41fe8a070923	c08417919f80	1	Lists must-be-real items and routes by sector
 skills/film-producer/library/m10/uae-rates-and-drones-today.md	81	45915f7df315	-	0	Records failed reads of rates and drone times
-skills/film-producer/library/m10/voice-casting.md	60	01f8a423790b	26231a81c9cf	3	Casts, rights and directs a voice
+skills/film-producer/library/m10/voice-casting.md	60	26231a81c9cf	dbdbd4164019	7	Casts, rights and directs a voice
 skills/film-producer/library/money-development/budget-lines.md	111	72930c0aedbf	7b74b18f51b3	2	Lays out a shoot cost report that adds up
 skills/film-producer/library/money-development/concept-pitch-and-test.md	84	37afc2c3b37c	27e4addfe288	2	Pitches ideas and tests them before spend
 skills/film-producer/library/money-development/contingency-and-insurance.md	104	8da42d1ddbfb	-	0	Sets a risk reserve and broker questions
@@ -139,14 +139,14 @@ skills/film-producer/library/money-development/crew-and-vendors.md	90	60c2b9a874
 skills/film-producer/library/money-development/drone-and-permit-lead-times.md	84	5e8dc2f9dcf2	-	0	Sets permit trigger dates and fallbacks
 skills/film-producer/library/money-development/index.md	60	a2c157dd6444	69b77846c6df	1	Indexes money, shoot and development methods
 skills/film-producer/library/money-development/look-book.md	85	f81dd1d6bd47	692887090e9d	1	Fixes a film's look for every maker
-skills/film-producer/library/money-development/playbook-develop-a-concept.md	58	b07ae22f7750	990fc267ecc6	1	Steps a goal to an approved treatment
+skills/film-producer/library/money-development/playbook-develop-a-concept.md	58	b07ae22f7750	990fc267ecc6	0	Steps a goal to an approved treatment
 skills/film-producer/library/money-development/playbook-quote-a-shoot.md	73	54fef605ad8a	b6d5d182c9f2	2	Steps a shoot brief to a signed estimate
 skills/film-producer/library/money-development/recce-and-sun-windows.md	87	dce74fdc2094	d2ad30c29c6c	1	Runs a recce and reads the sun window
 skills/film-producer/library/money-development/schedule-and-float.md	78	fb4dfc3d1c0c	-	0	Plans the critical path, float and post time
 skills/film-producer/library/money-development/series-bible.md	83	efa734bbf31d	-	0	Holds episodes, cast and continuity for series
 skills/film-producer/library/money-development/set-safety-and-offload.md	106	2f4b99297810	-	0	Assesses risk, heat and card offload
 skills/film-producer/library/money-development/stripboard-and-call-sheet.md	98	35fcf2b2e902	-	0	Schedules scenes and writes the call sheet
-skills/film-producer/library/money-development/talent-and-buyout-terms.md	101	be21652dde55	56c680e7fb94	1	Casts talent and sets usage and kill terms
+skills/film-producer/library/money-development/talent-and-buyout-terms.md	101	be21652dde55	56c680e7fb94	0	Casts talent and sets usage and kill terms
 skills/film-producer/library/money-development/treatment.md	83	3525a529c4dc	-	0	Writes a treatment with rejected alternatives
 skills/film-producer/library/money-development/uae-rate-table.md	86	58c8fc98edd1	-	0	Builds a dated rate table from quotes
 skills/film-producer/library/money-development/uae-shoot-windows.md	96	5c10293f378c	fed71328b806	1	Picks months and hours for UAE shoots

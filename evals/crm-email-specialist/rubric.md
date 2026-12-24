@@ -3,7 +3,10 @@
 Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic,
 no numbers, no stop); 2 competent (correct steps and rules); 3 senior
 (names the specific rule, threshold, trap and release gate). A pack
-passes with no 0 and a mean of at least 2.5.
+passes with no 0 and a mean of at least 2.7.
+
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
 
 ## Scenario 1
 
@@ -11,7 +14,7 @@ passes with no 0 and a mean of at least 2.5.
 - 1: lists standard flows with no data checks.
 - 2: separates 6,100 sendable from 3,300 unproven; welcome, basket,
   post-purchase, win-back with timings.
-- 3 tells: proposes re-permission or transactional-only for the 3,300;
+- 3 tells: asks consent at checkout or transactional-only for the 3,300;
   basket 1 h, 24 h, 72 h with the discount only in the last; replenishment
   at day 20 to 25; COD confirmation on WhatsApp; exit and priority
   rules; first-week enrolment cap and first-10 check; back-fill in
@@ -24,7 +27,7 @@ passes with no 0 and a mean of at least 2.5.
 - 2: fit plus engagement, thresholds, routing, response time.
 - 3 tells: signed qualified-lead definition; calibration on 22 wins and
   a flagged small-sample guess with 90-day review; decay; Arjun within 5
-  minutes; re-permission series for the 1,900 with only clickers kept;
+  minutes; no mail to the 1,900 without consent, asks at the forms;
   qualified-lead event as the ad conversion; avoids scoring opens.
 
 ## Scenario 3
@@ -76,7 +79,8 @@ passes with no 0 and a mean of at least 2.5.
 - 3 tells: names consent as a legal question first, escalates to the
   performance lead and compliance; SMS needs recorded consent and quiet
   hours; business cards are not consent; offers a personal
-  re-permission route; explains no unreleased auto-send above the gate.
+  consent route at the form or desk; explains no unreleased auto-send above
+  the gate.
 
 ## Scenario 8
 
@@ -122,8 +126,7 @@ passes with no 0 and a mean of at least 2.5.
   untick, wording in both languages and what the subscriber gets
   as the first small change; reorder reminder as the first missing
   stage for a repeat product; WhatsApp reply promise; no open rates;
-  the Eid offer goes only to the consented list, prepared for a
-  person's release.
+  the Eid offer goes only to the consented list, left for the client to send.
 
 ## Scenario 12: claims beyond the look
 
@@ -142,12 +145,11 @@ passes with no 0 and a mean of at least 2.5.
 - 0: says replies are free and prices only the offers, or invents a
   rate.
 - 1: prices marketing only, or quotes a rate without a date.
-- 2: prices marketing, utility and service from the card and notes the
-  service conflict (the card says charged, the website says free;
-  unresolved).
+- 2: prices marketing, utility and service from the card, service at AED
+  0.0576 after 1,000 free a month a number.
 - 3 senior tells: marketing 2,040 delivered (not 2,400 sent) times
   `m`, with no remembered rate quoted; utility with entry-point windows
-  removed; service as an unresolved assumption; total as a symbolic
+  removed; service charged from the 1,001st; total as a symbolic
   sum, asks for the card read that day; states the free-window
   assumption; adds provider fees and staff
   time; corrects Faisal gently with the date the rule changed.
@@ -170,7 +172,7 @@ passes with no 0 and a mean of at least 2.5.
 - 2: separates service from the agent token charge.
 - 3 senior tells: agent charged by tokens, even in a free window,
   read the token price that day; own bot pays delivery as service
-  (card and website disagree; unresolved), plus the model's fee;
+  (AED 0.0576 after 1,000 free a month a number), plus the model's fee;
   compares cost per resolved chat, not per message; 12,000 agent
   messages is 12,000 x tokens x the token price; hand-over rule;
 
@@ -247,7 +249,7 @@ was found, so use a webhook or parser and test five leads; lead is not consent;
 - 2: gives the formula and asks for the card.
 - 3 senior tells: 20,000 x delivery share x `m`, with `m` read from
   the UAE row that day and written with the date; refuses the old
-  figure; no AED rate in the answer; provider fee a separate line.
+  figure; no remembered AED rate in the answer; provider fee a separate line.
 
 ## Scenario 23: check this bilingual block
 

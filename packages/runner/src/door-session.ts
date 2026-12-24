@@ -39,8 +39,10 @@ export function doorSession(inner: ModelSession,
         system: knowledgeSystem(r.system, k),
         first: knowledgeMessage(r.first, k) });
       // `images`: the pictures the call carried (fix-seat-sees)
-      return { costUsd: end.costMicros / 1e6,
-        followed: (end as { followed?: string }).followed,
+      // `wrote`: a loop seat's work is in its tool inputs, not its answer
+      const { followed, wrote } = end as { followed?: string;
+        wrote?: string };
+      return { costUsd: end.costMicros / 1e6, followed, wrote,
         units: { ...runUnits(end.usage),
         images: r.firstImages?.length ?? 0 } };
     });

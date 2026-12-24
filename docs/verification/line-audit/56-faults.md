@@ -1,0 +1,145 @@
+- `evals/quality-reviewer/rubric-stretch.md` line 28: told the check is on a
+  3840 wide frame; the next line bans that width
+- `evals/quality-reviewer/scenarios-stretch.md` line 30: a launch for 12
+  markets; the packs are UAE only
+- `evals/scrapecreators/questions.md` line 108: expected an [unverified] tag and
+  an unread page; the pack has read it
+- `evals/seo-specialist/d51-questions-3.md` line 54: expected a person review;
+  no step of ours waits for a person
+- `evals/seo-specialist/m3-questions-2.md` line 115: expected a human sample
+  read; the pack has automated readers
+- `evals/seo-specialist/questions-bar.md` line 148: did not say the sender is
+  the client, as the playbook does
+- `evals/seo-specialist/questions-bar.md` line 278: said a person runs it;
+  tools.md names the client's team
+- `evals/seo-specialist/rubric-bar.md` line 60: did not say the prompts are run
+  by the client's team, as the pack does
+- `evals/seo-specialist/rubric-bar.md` line 99: had crawler exports from an
+  unnamed person
+- `evals/seo-specialist/rubric-bar.md` line 164: said a person's release; only
+  the client releases
+- `evals/seo-specialist/rubric-bar.md` line 185: had an unnamed person of the
+  agency run tools; it is the client's team
+- `evals/seo-specialist/scenarios-bar.md` line 100: asked what a person does;
+  the pack names the client's team
+- `evals/social-media-manager/d1-questions-2.md` line 70: said 40 show
+  otherwise; the playbook says 20 to 25
+- `evals/social-media-manager/d31b-questions.md` line 28: queued replies for a
+  person; the pack gives replies to ads management
+- `evals/social-media-manager/d31b-questions.md` line 106: had the agent run a
+  test on people; the playbook uses a second agent
+- `evals/social-media-manager/m6-questions.md` line 103: asked a person to proof
+  captions; the pack uses the Arabic gate
+- `evals/social-media-manager/rubric-bar.md` line 174: had the Account Manager
+  approve spend; the playbook says the client
+- `evals/social-media-manager/rubric-cu.md` line 36: had the content service
+  answer DMs, which 4uo gives to ads management
+- `evals/social-media-manager/rubric-cu.md` line 21: offered real replies
+  without saying who sends them (4uo)
+- `evals/social-media-manager/rubric-stretch.md` line 177: had a person
+  re-letter a clip; no step waits for a person
+- `evals/social-media-manager/rubric.md` line 145: had the agent phone the
+  client; nobody of ours calls people
+- `evals/sound-designer/questions-bar.md` line 103: gave the DAW work to "a
+  person"; the pack says the client's engineer
+- `evals/sound-designer/rubric-bar.md` line 74: gave DAW work to "a person"; the
+  pack says the client's engineer
+- `evals/sound-designer/rubric-bar.md` line 114: had the account manager direct
+  a session; the pack says client
+- `evals/sound-designer/sound-craft-questions-2.md` line 190: gave the DAW job
+  to "a person"; the pack says the client's engineer
+- `evals/sound-designer/sound-craft-questions-2.md` line 193: the answer key
+  gave the job to "a person's workstation"
+- `evals/trend-analyst/l9-questions-2.md` line 11: answer key sentence was
+  garbled: "Sum is needs the owner"
+- `evals/trend-analyst/rubric-bar.md` line 99: had the agent wait on a person to
+  read lists; settled says none
+- `evals/trend-analyst/rubric-bar.md` line 100: had a person named to read each
+  list; no step waits for a person
+- `evals/trend-analyst/rubric.md` line 38: gave the Hindi read to "a person";
+  the pack says a reader of it
+- `evals/trend-analyst/rubric.md` line 80: had the agent wait on an unnamed
+  person for a slot
+- `evals/trend-analyst/rubric.md` line 83: pack has the Social Media Manager
+  agent hold it, not a person
+- `evals/trend-analyst/rubric.md` line 142: left the library check to "a
+  person"; it is the client account
+- `evals/trend-analyst/rubric.md` line 145: left the library check to "a person"
+- `evals/trend-analyst/rubric.md` line 151: sent a ruler portrait to "a person",
+  not the compliance reviewer
+- evals/quality-reviewer/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/quality-reviewer/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-assessment.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-judgement.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/sound-designer/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/sound-designer/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/taste/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric-cu4.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/taste/questions.md
+  line 120. Said: mean 2.0 for hand-off, 2.5 for a pitch.
+  Now: mean 2.7 for every piece.
+  Why: one pass mark, 90, everywhere (4uc).

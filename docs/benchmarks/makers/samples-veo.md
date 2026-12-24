@@ -9,6 +9,12 @@ integrated, in LUFS). Nothing was generated, no paid tool was used, and
 the audio was not heard, so sound lines give the measure and no more.
 No mark: one viewer, a maker's showcase, the best case.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 Stated by the maker: Veo 3 makes sound, speech and effects natively;
 Veo 3.1 adds reference images ("ingredients"), style match, character
 consistency, extend, first and last frame, camera controls, object

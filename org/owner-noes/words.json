@@ -1,0 +1,326 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4pu",
+   "no": "4pu",
+   "words": [
+    "logos shouldnt be translated"
+   ],
+   "instead": [
+    "the brand in Latin letters"
+   ],
+   "block": {
+    "file": "tools/lib/brand-kept-text.mjs",
+    "fn": "brandKeptFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-kept-text.test.mjs",
+    "test": "4pu: a transliteration"
+   }
+  },
+  {
+   "id": "4yz",
+   "no": "4yz",
+   "words": [
+    "dont focus on Arabic, unless the brief asks"
+   ],
+   "instead": [
+    "English"
+   ],
+   "block": {
+    "file": "tools/lib/social-languages.mjs",
+    "fn": "onlyAsked"
+   },
+   "attempt": {
+    "file": "tools/social-languages.test.mjs",
+    "test": "a lost language is refused"
+   }
+  },
+  {
+   "id": "4qg",
+   "no": "4qg",
+   "words": [
+    "No need for arabic in images"
+   ],
+   "instead": [
+    "Arabic as text beside it"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4qg:"
+   }
+  },
+  {
+   "id": "4bn",
+   "no": "4bn",
+   "words": [
+    "how many agents and the cost should never reach the client"
+   ],
+   "instead": [
+    "a plain result"
+   ],
+   "block": {
+    "file": "packages/contract/src/marketing-hidden-names.ts",
+    "fn": "marketingHiddenNameIn"
+   },
+   "attempt": {
+    "file": "apps/web/tests/client.test.ts",
+    "test": "drops a sentence that names a model"
+   }
+  },
+  {
+   "id": "4pi",
+   "no": "4pi",
+   "words": [
+    "never show the client a list of sectors"
+   ],
+   "instead": [
+    "an open question"
+   ],
+   "block": {
+    "file": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
+    "fn": "marketingChatApply"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4pi:"
+   }
+  },
+  {
+   "id": "4ya",
+   "no": "4ya",
+   "words": [
+    "remove all coming soon products, live ones only"
+   ],
+   "instead": [
+    "two live products"
+   ],
+   "block": {
+    "file": "tools/lib/gate-rules-concept.mjs",
+    "fn": "CONCEPT_GATES"
+   },
+   "attempt": {
+    "file": "tools/concept-gate-wiring.test.mjs",
+    "test": "4ya: the registry refuses a coming-soon"
+   }
+  },
+  {
+   "id": "4zg",
+   "no": "4zg",
+   "words": [
+    "never a promise about peoples jobs"
+   ],
+   "instead": [
+    "the need for a team"
+   ],
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
+  },
+  {
+   "id": "4zf",
+   "no": "4zf",
+   "words": [
+    "other brands are never named in public work"
+   ],
+   "instead": [
+    "our own claim"
+   ],
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
+  },
+  {
+   "id": "4zd",
+   "no": "4zd",
+   "words": [
+    "nothing says the customer app is on a store until he says"
+   ],
+   "instead": [
+    "leave it out"
+   ],
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
+  },
+  {
+   "id": "4yb",
+   "no": "4yb",
+   "words": [
+    "rivals are never named on the site"
+   ],
+   "instead": [
+    "none"
+   ],
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
+  },
+  {
+   "id": "4kl",
+   "no": "4kl",
+   "words": [
+    "try to avoid AI and mention smart"
+   ],
+   "instead": [
+    "smart"
+   ],
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4kl:"
+   }
+  },
+  {
+   "id": "4zc",
+   "no": "4zc",
+   "words": [
+    "remove the word see"
+   ],
+   "instead": [
+    "say it outright"
+   ],
+   "block": {
+    "file": "tools/lib/removed-words.mjs",
+    "fn": "removedWords"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4zc:"
+   }
+  },
+  {
+   "id": "4rh",
+   "no": "4rh",
+   "words": [
+    "formal arabic always unless a client asked"
+   ],
+   "instead": [
+    "Modern Standard Arabic"
+   ],
+   "block": {
+    "file": "tools/lib/dialect-markers.mjs",
+    "fn": "dialectIn"
+   },
+   "attempt": {
+    "file": "tools/arabic-dialect.test.mjs",
+    "test": "4rh: a planted dialect word"
+   }
+  },
+  {
+   "id": "4um-music",
+   "no": "4um",
+   "words": [
+    "a client who wants no music gets none"
+   ],
+   "instead": [
+    "what the client asked"
+   ],
+   "gap": [
+    "refusal is briefed to the settled unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4um-dress",
+   "no": "4um",
+   "words": [
+    "Emirati national dress and dialect are never generated wrong"
+   ],
+   "instead": [
+    "approved references"
+   ],
+   "gap": [
+    "built on the other branch, not merged here"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4pg-general",
+   "no": "4pg",
+   "words": [
+    "there is no general sector"
+   ],
+   "instead": [
+    "a named sector"
+   ],
+   "block": {
+    "file": "tools/lib/reference-index.mjs",
+    "fn": "intakeSectorProblems"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4pg:"
+   }
+  },
+  {
+   "id": "4fq",
+   "no": "4fq",
+   "words": [
+    "UAE only: no other country's law, calendar, regulator, market or",
+    "dialect in any pack, agent or exam"
+   ],
+   "instead": [
+    "the UAE"
+   ],
+   "block": {
+    "file": "tools/rules-u08.test.mjs",
+    "fn": "countryGrowth"
+   },
+   "attempt": {
+    "file": "tools/rules-u08.test.mjs",
+    "test": "4fq: no pack or agent gains a mention"
+   }
+  },
+  {
+   "id": "5bf",
+   "no": "5bf",
+   "words": [
+    "language is always a question asked to the client"
+   ],
+   "instead": [
+    "ask the client"
+   ],
+   "gap": [
+    "an order form or chat that starts work with no language answer"
+   ],
+   "due": "2026-12-31",
+   "blockToBe": "claude/w-language-asked"
+  }
+ ]
+}

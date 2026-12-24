@@ -429,6 +429,62 @@ Line numbers are those of the text as read.
   Said: designer's [print framework](../graphic-designer/frameworks/print.md)
   Now: designer's print framework (the graphic-designer pack's print file)
   Why: linked outside the pack
+- skills/motion-design/worked-decisions.md line 22: said: "minus 2 (f4 and
+  f7). Rest at f16 and f19."; now: "minus 3 (f3 and f6). Rest at f15 and
+  f18."; why: README: words enter 0.1 to 0.2 s before the spoken word, never
+  after.
+- skills/motion-design/worked-decisions.md line 26: said: "(in at frame 4 + 18
+  = 22) is still moving at frame 49,"; now: "(in at frame 3 + 18 = 21) is
+  still moving at frame 48,"; why: README: words enter 0.1 to 0.2 s before the
+  spoken word, never after.
+- skills/motion-design/worked-decisions.md line 27: said: "not at frame 19
+  [S2]."; now: "not at frame 18 [S2]."; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 71. Said: name our watchers for the first week.
+  Now: notes for the client's people.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 78. Said: fixes go under the maintenance mandate.
+  Now: no fixes after delivery.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/checklists/signoff-website-launch.md
+  line 35. Said: watch plan with our names; 28-day review.
+  Now: notes for the client only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- `skills/operations-manager/examples/change-price-sharjah.md`:
+  'no new orders', against new orders paid first (4qs); 4qy bars change
+  orders. Mended.
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  step 4 named 'hire' as a decision; the agency hires nobody. Now add runs.
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  open items listed 'hire' as a decision; now more agent runs.
+- `skills/operations-manager/SKILL.md`:
+  line 77 listed hires among actions prepared for release; removed
+- `skills/operations-manager/SKILL.md`:
+  line 73 did not say a new paid tool needs the owner; said now
+- `skills/operations-manager/frameworks/agency-financials.md`:
+  line 74 read 'and excluding media', garbled; 'and' removed
+- `skills/operations-manager/frameworks/auto-adjust-ladder.md`:
+  line 63 let a person release tool purchases without saying a new paid one
+  needs the owner; said now
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  line 86 named hire as a decision; now add runs
+- `skills/operations-manager/library/g12/procure-to-pay.md`:
+  lines 15-23 let agents approve any purchase by size; now a new paid tool,
+  plan or service needs the owner (4gi)
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  lines 12-19 said the Managing Director settles a hire for sustained load;
+  now the agency hires nobody for order work and any hire is the owner's
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 30 said the Managing Director decides every hire; now the owner does
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 152 said the same in the worked example; now the owner
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  line 57 listed hire as a decision; now more agent runs
 
 ## gates-reach single-line mends
 

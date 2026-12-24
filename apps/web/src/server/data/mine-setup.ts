@@ -52,7 +52,7 @@ export async function setupOf(seat: Seat, client: string):
       platforms: (i?.socialLinks.length ?? 0) > 0, content: ch.ok,
       budgets: bu.ok, people: set?.replies != null },
     business: { en: p?.names.en ?? "", ar: p?.names.ar ?? "",
-      sector: p?.sector ?? "", languages: p?.languages ?? ["en"],
+      sector: p?.sector ?? "", languages: p?.languages ?? [],
       where: parseNotes(i?.notesData ?? "").where },
     files: i?.files ?? [], website: i?.website ?? "",
     notes: parseNotes(i?.notesData ?? "").notes,

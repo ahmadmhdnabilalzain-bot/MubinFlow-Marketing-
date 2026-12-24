@@ -2,13 +2,13 @@
 import type { Check, Identity } from "@payroll/marketing-brand-kit";
 import { printCheck, qrCheck } from "./file-checks";
 import type { View } from "./gate";
-import { type Piece, type Rec, cardFace, letterhead, printPdf } from
-  "./print";
+import { type Piece, type Rec, MAX_CARD_QR_MM, cardFace, letterhead,
+  printPdf } from "./print";
 import { type Qr, encode, qrSvg, minSideMm } from "./qr";
 import { KitRefused } from "./types";
 
 /** The owner's largest card QR (LEDGER 4tb, item 92). */
-export const MAX_CARD_QR_MM = 14;
+export { MAX_CARD_QR_MM };
 
 export type Made = { path: string; bytes: Buffer; checks: Check[] };
 

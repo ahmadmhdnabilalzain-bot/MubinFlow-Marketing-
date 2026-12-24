@@ -1,6 +1,9 @@
 // Horizontal scroll: vertical scrolling slides a track sideways. On
 // phones and under reduced motion it becomes a native swipe row with
 // snap points, which needs no script and keeps the thumb in control.
+import {
+  nextFrame,
+} from "../../../../tools/lib/governor.mjs";
 import type { Env } from "../capabilities";
 import { isRtl } from "../capabilities";
 import { onScrollFrame } from "./frame";
@@ -31,7 +34,7 @@ function followFocus(section: HTMLElement, view: HTMLElement,
   const win = section.ownerDocument.defaultView!;
   const show = (e: FocusEvent): void => {
     const el = e.target as HTMLElement;
-    win.requestAnimationFrame(() => {
+    nextFrame(() => {
       view.scrollLeft = 0;
       // already in view (a press with the mouse): the page stays put
       const seen = el.getBoundingClientRect(),
@@ -48,7 +51,7 @@ function followFocus(section: HTMLElement, view: HTMLElement,
       const room = r.height - win.innerHeight;
       win.scrollTo({ top: win.scrollY + r.top + room * p,
         behavior: "instant" });
-    });
+    }, win);
   };
   track.addEventListener("focusin", show);
   return () => track.removeEventListener("focusin", show);

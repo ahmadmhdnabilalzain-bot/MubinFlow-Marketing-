@@ -817,7 +817,7 @@
   ]},
   {"file":
    "testing-roadmap.md",
-   "hash":"3cda0ad94c",
+   "hash":"3a14500d90",
    "tags":[
    "testing","read","weeks","conversions","lead","month","page","rules"
   ],"sections":[
@@ -888,10 +888,10 @@
   ]},
   {"file":
    "attribution-windows-consent.md",
-   "hash":"1c3f335223",
+   "hash":"678fe24fbe",
    "tags":[
    "windows","sale","days","platform","banner","consent","conversion",
-   "defaults"
+   "read"
   ],"sections":[
    [1,1,"Attribution windows and consent modelling"],
    [15,2,"1. What a window is"],
@@ -1699,19 +1699,19 @@
   ]},
   {"file":
    "strategy-review.md",
-   "hash":"86a8e19eca",
+   "hash":"fce8d5ae70",
    "tags":[
-   "goal","budget","channel","review","allowable","change","target",
-   "client"
+   "goal","budget","channel","allowable","change","target","client",
+   "date"
   ],"sections":[
    [1,1,"Playbook: review the channel strategy"],
-   [21,2,"Choosing"],
-   [33,2,"Steps"],
-   [62,2,"Decision rules"],
-   [75,2,"When the goal cannot be reached on the budget"],
-   [95,2,"Quality gate"],
-   [100,2,"Failure modes"],
-   [107,2,"Effort"]
+   [18,2,"Choosing"],
+   [30,2,"Steps"],
+   [59,2,"Decision rules"],
+   [72,2,"When the goal cannot be reached on the budget"],
+   [92,2,"Quality gate"],
+   [97,2,"Failure modes"],
+   [104,2,"Effort"]
   ]},
   {"file":
    "underperformance-diagnosis.md",
@@ -1799,21 +1799,20 @@
   ]},
   {"file":
    "tharwa-strategy-review.md",
-   "hash":"5f7ab2e4cc",
+   "hash":"1565f1b854",
    "tags":[
-   "leads","month","qualified","client","review","paid","strategy",
-   "costs"
+   "lead","month","qualified","client","paid","review","strategy","costs"
   ],"sections":[
    [1,1,"Example: strategy review for Tharwa Advisory (fictional)"],
-   [13,2,"Verdict"],
-   [20,2,"The arithmetic"],
-   [28,2,"Unit economics, from the client's figures"],
-   [40,2,"Three changes"],
-   [58,2,"Channel roles challenged"],
-   [73,2,"Risks"],
-   [81,2,"Decision needed"],
-   [87,2,"Open items (rows added to the strategy)"],
-   [96,2,"Hand-off"]
+   [14,2,"Verdict"],
+   [21,2,"The arithmetic"],
+   [29,2,"Unit economics, from the client's figures"],
+   [41,2,"Three changes"],
+   [59,2,"Channel roles challenged"],
+   [74,2,"Risks"],
+   [82,2,"Decision needed"],
+   [88,2,"Open items (rows added to the strategy)"],
+   [97,2,"Hand-off"]
   ]}
  ]}
 ]}

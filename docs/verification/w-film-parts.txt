@@ -1,0 +1,97 @@
+W-FILM-PARTS: live free run, 24 December 2026
+Command: node --import tsx tools/social-film-live.mjs --free
+Real writer and producer, paid doors shut. No paid call, no fal line.
+
+Result: the run ended by itself, p1:reel:held.
+Model calls: social-write 1, social-repair 1, film-prepare 3 (the list and
+two repairs against the gate's faults), 5 in all.
+The third list was accepted on its words; the run then reached the first
+picture door (cast sheet), which is shut. Held reason:
+  "the film is not prepared: paid door: parts picture"
+Not reached: places, props, test take, verdict, Blender (all proven with
+fakes only: tools/social-genfilm-parts.test.mjs and
+packages/worker-service/tests/film-rehearsal.test.ts).
+The list marks the loaves as the client's own product, so a real order
+would next ask the client for a photograph. Shots s2 to s5 ask for Blender;
+this machine has none, so they would be held.
+
+COST (corrected: the first figure, USD 1.64, left out the loop's draft
+render). Through the loop a picture is a 1K draft and a 2K final, 0.057 +
+0.077 = 0.134; a test take of both models is 0.72, draft and final 1.44.
+One 30 s film (2 cast, 2 places, 2 props, 12 pictures), no model calls:
+  clean pass   USD 3.05  (12 x 0.134 + 1.44)
+  likely       USD 3.58  (16 pictures: ASSUMED one in three made again;
+                          no refusal rate has been measured)
+  worst, caps  USD 7.70  (36 x 0.134 + two paired takes)
+Caps: a picture is tried 3 times (AGAIN 2), a lead has 3 candidates, the
+list is asked 3 times, a second test take and no third. A held film is not
+re-run by itself; a run started again tries an unfinished picture anew. The
+order's cap in the usage gate stops any of it.
+
+BLENDER, real, CPU, this container (4 cores, no GPU), 24 December 2026
+bpy 5.3.0 from packages/studio/three-d/scripts/install-blender.sh, outside
+the repository. tools/lib/social-genfilm-block.mjs -> scene-kit
+renderScene -> ffmpeg. A figure of boxes behind a table, camera push-in.
+  360 x 640, 8 samples, 84 frames, 3.50 s at 24 fps, 58 KB
+  render and join: 168 s (an earlier like scene: 232 s), 2.0 to 2.8 s a
+  frame
+Still: w-film-parts-blocking.png.
+NOT DONE: no shot request reads the clip; the gate only checks that it is
+on file.
+
+THE REVIEW HOLD (4ts/4ua)
+org/gen-loop.json:16-18 reviewHold.held is true. tools/lib/gen-loop.mjs
+draftStep (line 92) renders a draft for media, then line 176 returns no
+content; tools/lib/people-take.mjs:45 throws "review held (4ts)".
+Run with a counting fake render: picture and film each made one render,
+the draft, then held. So a film order today buys ONE 1K draft of the first
+cast sheet (USD 0.057), is held "the film is not prepared: review held
+(4ts)", and is not retried. A film shot would do the same
+(tools/lib/social-genfilm-ports.mjs, "review held (4ts): the film is not
+made"). Not gone round.
+
+CAST (quoted)
+  Baker, lead=True: An invented man in his forties, solid build, medium
+    height. Short dark hair greying at the sides, uneven greying stubble,
+    forehead creases, slight bags under the eyes, slightly uneven features.
+    Visible pores, uneven skin colour, a little oven damp, flour on the
+    knuckles.
+  wears: Plain long-sleeved charcoal shirt with creases at the elbows, and a
+    used canvas apron dusted with flour. The same garments and flour marks
+    in every shot.
+PLACES
+  Work area: An empty three-quarter wide view of a small working bakery. A
+    scarred, floured wooden work table in front, a steel deck oven with a
+    drop-down door behind it, a side window at camera left and a wooden rack
+    at the window end. A few used cloths and a flour scoop. Walls and
+    equipment carry no lettering. Follow the client's own photographs of the
+    room where supplied.
+PROPS
+  Dune loaves, client=True
+  Wooden peel, client=False
+  Wooden rack, client=False
+  Flour, client=False
+SHOTS (camera; model; blender)
+  s1: Locked-off; happy_wan; {"none": "The man stays in place and the camera
+    is locked; the place picture holds the geography."}
+  s2: Locked-off; muse_video_2_0; {"clip": "A grey figure turns from the
+    table to the oven and takes the peel, with table, oven, window and peel
+    in fixed positions."}
+  s3: Slow push-in; muse_video_2_0; {"clip": "Grey forearms pull a drop-down
+    oven door open while the camera moves slowly in."}
+  s4: Locked-off; muse_video_2_0; {"clip": "Three grey loaf shapes on a peel
+    slide out of the oven mouth on one straight path."}
+  s5: Slow push-in; muse_video_2_0; {"clip": "Three grey loaves slide from a
+    tilting peel onto a slatted rack while the camera moves slowly in."}
+  s6: Locked-off; muse_video_2_0; {"none": "The camera is locked and the
+    move is small; the key picture and loaf reference hold the shape."}
+  s7: Locked-off; happy_wan; {"none": "The camera is locked and the man only
+    sets the loaf down and nods; s1 and the place picture hold the
+    geography."}
+  shot s1 action: 0 to 8 s: behind the floured table, the man brushes flour
+    from his hands below his chest and speaks to the lens from the first
+    moment. He knows the viewer is in a hurry, so he talks easily and keeps
+    brushing. On the bakery's name a small smile slips out. Head turned
+    slightly towards the window. He speaks English in a plain, neutral
+    accent, warm and unhurried. Room sound: low oven hum and hands brushing.
+    No music, no subtitles.

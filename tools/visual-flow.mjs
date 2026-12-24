@@ -41,9 +41,12 @@ import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
 import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
+import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems,
 } from './lib/brand-source.mjs';
+import { buildPlanProblems, richProblems }
+  from './lib/rich-media-record.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
   payProblems, shortlistOf,
@@ -136,6 +139,9 @@ export function refusals(order, rec, doc, needs, producer, row) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }
+  if (rec.artifact === 'website-design' && rec.kind === 'make') {
+    out.push(...richProblems(rec.richMedia));
+  }
   if (rec.artifact === 'website-design') {
     out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
@@ -201,7 +207,13 @@ async function build(file, recFile) {
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', standsOn(order), needs),
     ...payProblems(row, order), ...seoGeoRefusals(rec, file),
-    ...cardDesignFaults(order, rec)];
+    ...cardDesignFaults(order, rec),
+    // 5bi: our own site's pages, menu and form list, at the build too
+    ...ownSiteProductFaults({ ...order, records: [...order.records,
+      { ...rec, artifact: 'website-build' }] }, file),
+    // 5bb: the build's plan is the one the design and the records give
+    ...(rec.buildDir ? buildPlanProblems(order,
+      path.resolve(path.dirname(file), rec.buildDir)) : [])];
   // 4tc: the lab vitals run, only on a build that passed every gate
   if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {

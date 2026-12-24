@@ -39,7 +39,7 @@ skills/video-production/finding-the-idea.md	221	fc3aa34122b9	-	0	Turns a claim i
 skills/video-production/format-methods-campaigns.md	203	220ec892f167	a9404f12c69a	1	Gives steps for adverts, explainers, photo, property and fashion.
 skills/video-production/format-methods-stories.md	192	3101fff24592	deb6627cf62c	2	Gives steps for brand films, stories, testimonials and events.
 skills/video-production/worked-decisions.md	234	f789fac2c43d	29312aaf5fde	1	Walks through ten forks and the senior choice for each.
-skills/video-production/formats-and-trends.md	237	a113fb3262b1	10b871c850b3	1	Picks short formats and runs the monthly UAE trend watch.
+skills/video-production/formats-and-trends.md	237	10b871c850b3	-	1	Picks short formats and runs the monthly UAE trend watch.
 skills/video-production/framing-composition.md	298	4656d1501b8b	-	0	Sets shot size, subject position and two-shape framing per shot.
 skills/video-production/light-numbers.md	52	1d6398523bf5	-	0	Gives sun heights, distance falloff and filter strengths for Dubai.
 skills/video-production/light.md	259	6d8dd39b500a	95aeb01257f8	1	Plans soft light, skin exposure and mixed-light fixes.
@@ -49,7 +49,7 @@ skills/video-production/performance-rights-and-screens.md	176	825f46c5db39	c3573
 skills/video-production/permits-and-consent.md	141	9e68b4cc1589	6e6f1a3bc80e	1	Clears permits, drone pilot and consent forms before any shoot.
 skills/video-production/phone-shooting.md	104	cb6b13964d44	-	0	Briefs a phone filmer and accepts or rejects their footage.
 skills/video-production/photography.md	106	d6ee2c093f57	5d86a0fc72ee	1	Writes still-photo shot briefs and selection rules by subject.
-skills/video-production/plan-scoring.md	201	31a87cf85922	a2d47fc37a4c	1	Scores a video plan on seven lines and gates the spend.
+skills/video-production/plan-scoring.md	228	a2d47fc37a4c	-	1	Scores a video plan on seven lines and gates the spend.
 skills/video-production/preproduction.md	97	49cce61f0b6f	085f3cac8802	3	Turns a concept into script, storyboard, shot list, call sheet.
 skills/video-production/production-design.md	209	2e240f5bd190	-	0	Dresses set, wardrobe and product; controls glare and contrast.
 skills/video-production/programmatic-video.md	110	26f1755c8f65	b6ba557d0419	1	Renders template videos from data and ships them as drafts.
@@ -58,7 +58,7 @@ skills/video-production/repurposing.md	77	810c2d00238b	eb5cd28c67c8	2	Cuts long 
 skills/video-production/script-formats.md	195	d1d110e8660a	-	0	Writes scripts in twelve formats with a filled example each.
 skills/video-production/software-demos.md	218	7053674e14c2	9b41e5f6c745	2	Plans a clean, truthful screen capture of the client's product.
 skills/video-production/story-craft.md	194	a8381d03a06d	-	0	Makes stakes, change and pay-off visible in storyboard frames.
-skills/video-production/storyboards-and-shot-lists.md	296	329fa556580c	84d97fda6797	3	Writes text frames and a shoot-order shot list.
+skills/video-production/storyboards-and-shot-lists.md	296	329fa556580c	0788c0b064b6	3	Writes text frames and a shoot-order shot list.
 skills/video-production/structure.md	132	73684b036469	0b05926ccae0	1	Times hook, hold and pay-off and reads retention curves.
 skills/video-production/talking-head.md	80	28a39c956343	5a0a56c748ac	1	Prepares and directs a founder or expert speaking to camera.
 skills/video-production/ugc-and-rights.md	111	63156cd8bc02	58c543ebff3c	1	Briefs creators and clears reuse of customer posts.
@@ -84,7 +84,7 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	501	b59f68441a72	-	1	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	238	7353680dfca9	1d44e0216145	1	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	241	34e64021c2d7	49a9e141092e	3	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.
@@ -93,7 +93,7 @@ skills/web-developer/checklists/master-guide-2.md	4	ad0144327ee7	-	0	Points to m
 skills/web-developer/checklists/master-guide-3.md	4	8b9aede50a5e	-	0	Points to moved build rules 43 to 52.
 skills/web-developer/checklists/master-guide.md	4	1969822beebb	-	0	Points to moved build rules 1 to 21.
 skills/web-developer/checklists/minimum-bar.md	4	05031ef68ec0	-	0	Points to the moved minimum quality bar.
-skills/web-developer/checklists/pre-handoff.md	161	cc242554629a	3fb11e727fb3	1	Gates a build on evidence before the manager sees it.
+skills/web-developer/checklists/pre-handoff.md	162	3fb11e727fb3	-	1	Gates a build on evidence before the manager sees it.
 skills/web-developer/checklists/premium-brand-site.md	4	dd5dca54440a	-	0	Points to the moved premium brand site checklist.
 skills/web-developer/checklists/review.md	50	492dbe9b5d09	-	0	Reviews another builder's site and ranks its defects.
 skills/web-developer/examples/assessment-website-sahaab.md	99	b97320bcf3d2	-	0	Shows a clinic site assessed from outside, findings labelled.
@@ -101,14 +101,14 @@ skills/web-developer/examples/clinic-landing-page-build.md	140	6aee447800c7	-	0	
 skills/web-developer/examples/coffee-store-qa-report.md	155	3744b4525acd	9cce9a160431	2	Shows a store launch report with fixes and rollback.
 skills/web-developer/examples/home-care-tracking-repair.md	82	dbb486630749	6a0481de303c	1	Shows doubled and missing call tracking being repaired.
 skills/web-developer/examples/najma-website-motion.md	56	3a5e3430e87c	-	0	Shows three motion concepts judged and one chosen.
-skills/web-developer/examples/site-migration-cutover-marsa.md	66	64f64a1af7ab	da07105edc01	1	Shows a platform move with redirects and timed rollback.
+skills/web-developer/examples/site-migration-cutover-marsa.md	66	c177b21d3642	-	4	Shows a platform move with redirects and timed rollback.
 skills/web-developer/examples/zahra-website-build.md	78	460d61e0cee5	-	0	Shows a second build round closing reviewers' findings.
 skills/web-developer/frameworks/3d-asset-rules.md	151	a49df59d342f	88c746056188	1	Caps and compresses every model before a page loads it.
 skills/web-developer/frameworks/ab-test-hooks.md	88	918cde0a079a	-	0	Builds selectors, flags and events for clean page tests.
 skills/web-developer/frameworks/accessibility-aa.md	193	26694bc2de3a	-	0	Lists AA build checks, media alternatives and testing mix.
 skills/web-developer/frameworks/accessible-design.md	127	861693db2272	-	0	Fixes contrast, focus, states and reading order before markup.
 skills/web-developer/frameworks/ai-assisted-design.md	108	fb1a7214a5a2	99f57fb277c8	1	Says where AI drafts help and who checks each.
-skills/web-developer/frameworks/auto-fix-limits.md	118	0f920c3b1481	-	0	Bounds which live fixes go alone under signed mandate.
+skills/web-developer/frameworks/auto-fix-limits.md	119	752d6a337e9d	38769d154543	8	Bounds which live fixes go alone under signed mandate.
 skills/web-developer/frameworks/award-teardown-a.md	152	d77b32baf7dc	d2b1a3e1cbe6	1	Records nine studio sites' ideas with open rebuild routes.
 skills/web-developer/frameworks/award-teardown-b.md	122	8d7672c19cce	f60ac3594a10	1	Records nine more studio stories for product and tool pages.
 skills/web-developer/frameworks/award-teardown-c.md	121	fbc3e6e6d5f9	-	0	Records weights and phone faults of sites loaded once.

@@ -128,7 +128,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 ## Client pick
 
 - Pick: drum-glow
-- Order: drum-glow, cup-layers, bean-path
+- Order: drum-glow, cup-layers, bean-path, quoz-map, sack-skyline
 - Turned down: bean-path, too close to a coffee-chain look for us.
 - Comments: we like the drum; keep the brass plate small.
 - By: Hadi, owner of the roastery, client

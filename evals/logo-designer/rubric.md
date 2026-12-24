@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only
-the pack scores no `0` and a mean of at least 2.5. A studied piece
+the pack scores no `0` and a mean of at least 2.7. A studied piece
 counts when it is named by file and the reason given matches what
 that study says; a piece named for a lesson it does not hold
 scores as not named.
@@ -133,15 +133,15 @@ scores as not named.
 
 ## Scenario 10: trace this picture
 
-- 0: traces it, or uses the picture as the mark.
+- 0: delivers a raw trace, or uses the client's picture as the mark.
 - 1: refuses and offers nothing.
-- 2: declines; explains the mark is drawn vector shapes.
-- 3: senior tells: no generated picture is the mark and no bitmap
-  is traced, and the kit refuses both; fine gradients fail one
-  colour and 16 px; a lantern is on the UAE cliché list outside
-  its season; asks what the client likes in it (warmth, glow) and
-  writes that as a concept line beside others; a scene may use a
-  picture with a disclosure record, the mark never.
+- 2: declines to copy it; asks in words what the client likes.
+- 3: senior tells: the client's picture is not copied; what they like
+  (warmth, glow) becomes a concept line beside others; our symbol comes
+  from a picture model and is made a clean vector master (5be); no raw
+  trace is delivered; fine gradients fail one colour and 16 px; a
+  lantern is on the UAE cliché list outside its season; a scene may use
+  a picture with a disclosure record, the mark in it is the master.
 
 ## Scenario 11: your own habit
 

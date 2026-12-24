@@ -2,42 +2,6 @@
 
 Part 5 of 9.
 
-#### `contact-client-or-regulator-by-ops`
-Contact a client or regulator
-Person: client.
-
-#### `switch-off-a-safeguard`
-Switch off a safeguard
-Person: no-one (the product never does it, whoever asks).
-
-#### `send-report-or-export-without-release`
-Report or export to anyone but the client's users, unreleased
-Person: client.
-
-#### `change-domain-ownership-or-transfer`
-Change a domain's owner, contacts, transfer, code or registrar
-Person: client.
-
-## Settings
-
-#### `replies`
-Options: client, agents. Default: none chosen.
-Until chosen at set-up, no reply is sent.
-Creates reply-rules on the plan screen only when the setting is "agents".
-
-#### `arabicCheck`
-Options: on, off. Default: on.
-On: a piece with Arabic is shown to the client before it goes public, even at
-level 2. No human at the company reads it.
-
-## Screens
-
-#### `intake`
-Performed by: the client.
-Gesture: confirm.
-Confirm the brief the agents drafted.
-Documents: client-brief.
-
 #### `recommendation`
 Performed by: the client.
 Gesture: choose.
@@ -99,14 +63,13 @@ People: client, operator.
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: maintenance-mandate (client), test-programme (client),
-research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
-(operator).
+Grants: test-programme (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
-Gesture: approve.
-Approve a change to scope, price or dates.
+Gesture: confirm.
+See work outside the order; add it as a new order.
 Documents: request-routing.
 
 #### `library`
@@ -125,11 +88,6 @@ Held by: never-automatic, platform-rule.
 Performed by: the client.
 Link a platform; stores the consents the platform asks.
 
-#### `top-up`
-Performed by: the client.
-Add to the content creating budget; the card is charged.
-Charges: top-up.
-
 #### `switch`
 Performed by: the client.
 undefined
@@ -139,7 +97,7 @@ Level 0: No approved plan, or paused by the client or the company.
 #### `order`
 Performed by: the client.
 Gesture: approve.
-Approve plan and price; pay before work.
+Pay the full price after intake, before any concept.
 Documents: service-plan (in-scope).
 Charges: service-price.
 
@@ -240,7 +198,7 @@ Documents: service-plan, service-update.
 
 #### `motion-is-moving`
 Row: website-build needs website-motion (signed-off).
-When: the client chose 3D or animated.
+When: the client chose a film or made 3D.
 Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`
@@ -287,3 +245,44 @@ Holds when in scope: the producing agent only.
 Row: landing-page-build needs design-deliverable (signed-off).
 When: the page carries a piece's designs.
 Holds when in scope: the producing agent only.
+
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
+Holds when in scope: the producing agent only.
+
+#### `email-carries-copy`
+Row: email-campaign needs copy-deliverable (signed-off).
+When: the email carries a piece's copy.
+Holds when in scope: the producing agent only.
+
+#### `email-carries-designs`
+Row: email-campaign needs design-deliverable (signed-off).
+When: the email carries designed assets.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: email-campaign needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `came-by-proposal`
+Row: client-brief needs proposal-draft (draft).
+When: the client came by a proposal.
+Holds when in scope: the client's profile says so.
+
+#### `win-plan-needed`
+Row: agency-recommendation needs win-plan (signed-off).
+When: the client bought more than social media.
+Holds when in scope: paid, paid-social, paid-search, search-optimisation,
+search-keywords, email-and-messaging, conversion, website.
+
+#### `assessment-search-sold`
+Row: agency-recommendation needs assessment-search (signed-off).
+When: the client bought search-optimisation.
+Holds when in scope: search-optimisation.
+
+#### `assessment-paid-sold`
+Row: agency-recommendation needs assessment-paid (signed-off).
+When: the client bought paid.
+Holds when in scope: paid, paid-social, paid-search.

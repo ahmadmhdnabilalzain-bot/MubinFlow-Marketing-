@@ -26,7 +26,7 @@ nothing of it (LEDGER 4ni).
 4. Export with `marketingExportEffect`: one snippet, no library, no
    request. It carries its still.
 5. Check the still, the reduced-motion stop, the low-power fallback
-   and the frame budget on a phone before the page goes to the client.
+   and the frame budget on an emulated phone before the page goes to the client.
 
 ## Rules built in
 

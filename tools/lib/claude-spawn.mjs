@@ -70,9 +70,15 @@ export function fileArgs(args, limit = ARG_LIMIT) {
   return { args: out, files };
 }
 
+/** The speed mode is never turned on (LEDGER 4fn). */
+const FAST = /^\/fast\b|"fastMode"\s*:\s*true/;
+
 /** `spawn("claude", args)` in a clean directory (removed on exit),
  * lean unless the call asks for the repository. */
 export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
+  if (args.some((x) => FAST.test(String(x)))) {
+    throw new Error('the speed mode is not turned on (4fn)');
+  }
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
   // the 1 hour prompt cache, whatever the sign-in's own default

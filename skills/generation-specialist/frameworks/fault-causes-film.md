@@ -190,11 +190,10 @@ status. Sources: [prompt method 2](prompt-method-2.md), "What never to
 write" (read 2026-12-11), and [film lessons](prompt-method.md) section 3.
 
 **Rule words** (the pack says never write them). The film lint warns on
-each; it never refuses.
+each and never refuses; the social film's scene check does refuse them.
 
 | Word | Fault it brings | Code | Write instead |
 |---|---|---|---|
-| "cinematic" | a genre word for a field | V11 | lens, light, one move |
 | "cinematic" | a genre word for a field | V11 | lens, light, a move |
 | "beautiful" | no part to draw, so soft detail | V12 | a part, a measure |
 | "perfect" | no test, nothing to check | V5 | the accept row |

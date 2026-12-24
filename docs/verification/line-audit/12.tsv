@@ -1,20 +1,20 @@
 docs/standards/skill-matrix-ppc-specialist.md	424	c1b669037b1d	9d1c9cc8be01	2	Grades the paid-ads agent on seventeen skills and says what is unproven.
-docs/standards/skill-matrix-project-manager.md	268	d844dbd3a5d8	1ca7ca1e9906	3	Grades the project manager on plans, calendar, status, risk, chasing and gates.
+docs/standards/skill-matrix-project-manager.md	272	0b01621098c0	2d4d7c47a844	5	Grades the project manager on plans, calendar, status, risk, chasing and gates.
 docs/standards/skill-matrix-quality-reviewer.md	424	e38ce42756ba	e54c840e1567	1	Sets seeded-fault trials the reviewer must pass before counting as built.
 docs/standards/skill-matrix-seo-specialist.md	500	da205e3e2840	87909aeac4bf	5	Grades search skills from crawl to digital PR, with tools and gaps.
 docs/standards/skill-matrix-social-media-manager.md	401	65d2c1c19d0c	477ad7a7d8a1	7	Grades social strategy, calendar, publishing, reporting and boosting, with proof tasks.
 docs/standards/skill-matrix-sound-designer.md	435	bcdc7c1685f2	3cd4a0be78bb	1	Grades voice, mix, music rights and delivery loudness with measured pass lines.
-docs/standards/skill-matrix-trend-analyst.md	301	1b8054b9d0fe	ad21193a91f0	2	Grades trend rate, sensitivity screen, listening, calendar and spike detection.
+docs/standards/skill-matrix-trend-analyst.md	301	ad21193a91f0	-	2	Grades trend rate, sensitivity screen, listening, calendar and spike detection.
 docs/standards/skill-matrix-web.md	699	08f4398f4863	1ea762036397	11	Grades the web developer on thirty-four site skills with pass lines.
-docs/standards/ui-bans-2.md	175	8c294aad53c7	58b251aa1536	8	Rejects machine-looking design and rules where older guidance disagreed.
-docs/standards/ui-bans-3.md	439	da234744a39c	4d1db55fc534	6	Bans two hundred named UI patterns and records how they are read.
-docs/standards/ui-bans-judge.md	29	bb5ec6f820ac	-	0	Tells each judge which banned items it must fail work on.
+docs/standards/ui-bans-2.md	181	ed61beaf7db7	-	8	Rejects machine-looking design and rules where older guidance disagreed.
+docs/standards/ui-bans-3.md	443	6c07f78571b7	-	6	Bans two hundred named UI patterns and records how they are read.
+docs/standards/ui-bans-judge.md	29	681f3da51d3d	-	0	Tells each judge which banned items it must fail work on.
 docs/standards/ui-bans.md	105	60d15ba9b6d1	034976551e44	2	Fails screens using card boxes, neon, default fonts or robotic motion.
-docs/standards/video-sheets.md	66	359f4db5ff94	c033eb004dc7	1	Gives the owner brief and note sheets for motion and filmed video.
+docs/standards/video-sheets.md	66	c033eb004dc7	-	1	Gives the owner brief and note sheets for motion and filmed video.
 org/cd-rubric.json	117	186d23890577	-	0	Scores finished pieces out of 100 and sets 90 to pass.
 org/copy-gate.json	38	aa7086ae23dd	-	0	Lists words that make headline and lead copy checkable per category.
 org/gen-models.json	274	50c8fba9fff4	-	0	Allows only five picture and video models on named fal endpoints.
-org/mistakes-of-agents.json	823	ab588cdea907	bfbbee8c8345	2	Ties each past agent mistake to its code fix and failing test.
+org/mistakes-of-agents.json	822	bfbbee8c8345	-	2	Ties each past agent mistake to its code fix and failing test.
 org/pre-make.json	98	fa43cdb78cba	-	0	Refuses banned making paths before any paid call is made.
-org/product-names.json	60	9c55ad27c944	-	0	Holds the exact product names, separator and Arabic forms to scan.
-org/service-scope.json	97	1fb8def2afee	-	1	Points each costed service at its cost section and required lines.
+org/product-names.json	60	4e75cbea6bf6	-	0	Holds the exact product names, separator and Arabic forms to scan.
+org/service-scope.json	89	7c55847f3d98	-	1	Points each costed service at its cost section and required lines.

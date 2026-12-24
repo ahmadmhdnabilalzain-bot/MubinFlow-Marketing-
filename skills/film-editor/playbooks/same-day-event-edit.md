@@ -51,7 +51,8 @@ and a person goes live and moderates.
   finish, not at the end; keep the card until the film is signed.
 - Consent: a release or a notice at the entrance per the client; a sign
   that filming is happening. Anyone who declines is out of frame.
-- Who to call and when: a named person on your side answers in five minutes.
+- Questions on the day go to you in the app, answered within five
+  minutes; nobody phones.
 
 ## The clock (a plan; set times with the person)
 
@@ -69,7 +70,7 @@ lands.
    the end card. Voice first, then music.
 4. T+45 to 60: words. Captions by the [auto captions](auto-captions.md)
    route if there is speech; Arabic checked by `packages/arabic-check` and
-   the Arabic gate with an Opus second check (4me, 4mn); a reader panel
+   the Arabic gate with an Opus second check (4me, 4mn); a panel of readers
    alone passes nothing.
 5. T+60 to 75: audit with the [final film audit](
    ../checklists/final-film-audit.md); cover frame; the Arabic gate.

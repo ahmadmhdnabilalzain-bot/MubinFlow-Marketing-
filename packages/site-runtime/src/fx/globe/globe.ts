@@ -3,6 +3,9 @@
 // map (uae-map.ts): it is what reduced motion, data saver, low memory
 // and a browser without canvas get, and it is already in the page
 // before any script runs. Right to left changes the words only.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 import { EMIRATE_PINS, flatMapSvg, mapLabel, type Lang } from "./uae-map";
 import { paint, type PaintOptions } from "./paint";
@@ -114,10 +117,10 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement,
     paint(g, box, st.view, paintOf(o), ms);
     st.frames++;
     el.dataset.frames = String(st.frames);
-    st.raf = requestAnimationFrame(tick);
+    st.raf = nextFrame(tick);
   };
   const kick = () => {
-    if (!st.gone && !st.raf && shown()) st.raf = requestAnimationFrame(tick);
+    if (!st.gone && !st.raf && shown()) st.raf = nextFrame(tick);
   };
   fit();
   el.replaceChildren(canvas);
@@ -132,7 +135,7 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement,
   kick();
   return { form: () => "globe", reason: () => choice.reason,
     frames: () => st.frames, view: () => st.view,
-    dispose: () => { st.gone = true; cancelAnimationFrame(st.raf);
+    dispose: () => { st.gone = true; stopFrame(st.raf);
       doc.removeEventListener("visibilitychange", kick);
       ro?.disconnect(); io?.disconnect(); } };
 }

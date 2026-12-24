@@ -69,8 +69,8 @@ does. Starting point, in this order:
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
-   approver, feedback that is clear and workable, in the included rounds
-   (4qr, 5ba).
+   approver; free rounds (1 social, 2 website or logo) on clear,
+   workable feedback (4qr, 5ba).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).
@@ -95,7 +95,7 @@ read it against the agency [S5801]; the short plain page protects more.
 References are ideas; the brief decides. Pick, then write why the near
 alternatives do not fit.
 
-- **One SOW, no MSA**: a one-off service (a logo, a site, a shoot).
+- **One SOW, no MSA**: a one-off service (a logo, a site).
   Fits: no repeat work expected. Misfit: any client likely to return;
   each new paper reopens every term.
 - **MSA plus SOWs**: a client buying two or more services or any
@@ -121,8 +121,8 @@ Why not the others, in one line each, goes into the deal memo.
 ## New orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a new order. It is quoted from the owner's price, rounded up
-to AED 10, and paid before work starts (4ch, 4qr).
+brief, is a new order. It takes the owner's set price, never rounded or
+adjusted by hand, and is paid before work starts (4qy, 4qr).
 
 Starting point, six steps:
 
@@ -140,10 +140,10 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: a change that costs less than AED 10 in sheet terms is
-absorbed and logged; say so, so it does not set a habit. Trap: the
-"quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a new order.
+When to depart: a fact correction is free and logged; all other extra
+work, however small, is a new order the client places and pays first.
+Trap: the "quick favour": unpaid work becomes scope in the client's
+mind, so send the new order instead.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new

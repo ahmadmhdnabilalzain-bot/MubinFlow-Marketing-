@@ -34,8 +34,8 @@ makes the pieces and schedules and publishes them through the client's
 connected accounts, each piece also as a story (LEDGER 4ul, 4un); the
 ads management service owns comment and DM replies (4uo); client
 content is released by the client first (48 hours of silence approves,
-4ry); prices are the owner's (4uk); nothing goes to the owner, the
-managing director settles (4gi).
+4ry; a regulated client gives their own yes); prices are the owner's
+(4uk); nothing goes to the owner, the managing director settles (4gi).
 
 ## How to use it
 
@@ -117,8 +117,9 @@ managing director settles (4gi).
 - [Sources](sources.md): read to check where a fact comes from.
 
 The checker `scripts/check-zernio-plan.mjs` reads a plan as JSON:
-accounts with scopes, posts with entries, media, keys and a cost
-block. It flags scopes, times, captions, keys, media, caps, platform
+accounts with scopes, posts with entries, media, keys, a cost block
+and each row's `calendarAt`. It flags scopes, times (gone by, no
+zone, over 15 minutes from the calendar), captions, keys, media, caps, platform
 fields and a cost above half the smaller package price.
 
 Shared packs: [platform-specs](../platform-specs/SKILL.md) for

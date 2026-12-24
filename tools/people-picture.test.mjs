@@ -25,7 +25,7 @@ import { acceptView, bibleOf, bibleText, personOnFile } from
   './lib/people-cast.mjs';
 
 const who = { ...characterOf({ business: 'Kestrel Bakery', order: 'o1' })
-  .character, sex: 'woman', age: 38, dress: 'abaya' };
+  .character, sex: 'woman', age: 38, dress: 'headscarf' };
 const small = async () => ({ text: '{"people":true,"under21":false}' });
 
 test('the words are a photographer\'s, the safety rules stay', () => {

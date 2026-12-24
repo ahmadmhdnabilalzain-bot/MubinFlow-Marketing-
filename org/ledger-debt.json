@@ -1118,11 +1118,12 @@
   "grade": "partial",
   "unit": "w-every-no",
   "plan": [
-   "One list of his noes, each with its block and a refused attempt;",
-   "a check fails when either is missing."
+   "The list, its blocks and the check are in (org/owner-noes). The",
+   "noes listed there as gaps still want a block by their dates."
   ],
   "files": [
-   "org/ledger-map"
+   "org/owner-noes",
+   "tools/check-owner-noes.mjs"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

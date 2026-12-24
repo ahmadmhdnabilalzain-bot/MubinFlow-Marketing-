@@ -533,6 +533,22 @@ One line a fault: file, line after mending, said, now, why.
 - skills/social-listening/voice-of-customer-synthesis.md line 17: said: "hand
   reading"; now: "close reading"; why: no person of ours reads.
 
+## Final sweep
+
+- skills/social-media-manager/frameworks/staff-authored-content.md line 43.
+  Said: sentence lacked its noun. Now: "realistic generated media". Why:
+  unreadable.
+- skills/social-media-manager/playbooks/briefing-first-meeting.md line 13.
+  Said: the client is talking to a person. Now: talking to someone. Why: an
+  agent must not claim to be a person.
+- skills/social-media-manager/playbooks/live-and-event-coverage.md: offered a
+  freelance crew as ours; now a crew the client hires.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 63: asked for a dub that re-times the mouth; no lip-sync on a
+  finished clip. Now says not to ask.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 14: the film ask still listed a dub field the page itself forbids;
+  removed from the line
 ## gates-reach single-line mends
 
 - skills/social-media-manager/frameworks/response-matrix.md

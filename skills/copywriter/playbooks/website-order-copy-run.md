@@ -12,8 +12,8 @@ leaves the desk. One landing page only: use
 
 ## Map
 
-- Inputs, line 18; order of writing, 29; the copy deck format, 66.
-- Hand-offs and who reads what, 83; done when, 98; traps, 107.
+- Inputs, line 18; order of writing, 31; the copy deck format, 69.
+- Hand-offs and who reads what, 86; done when, 102; traps, 111.
 
 ## Inputs
 
@@ -90,8 +90,8 @@ source ([UX writing](../frameworks/ux-writing-and-content-design.md)).
   apply the fix.
 - **Gulf reader** (only when the site holds Arabic): a cultural read of
   the finished pages (images,
-  trust cues, tone for a UAE business reader). It does not read for
-  dialect on a site.
+  trust cues, tone for a UAE business reader). It reads dialect only where the
+  client asked for one (4rh, 5bf).
 - **SEO specialist**: the search-elements table and the term map.
 - **CRO specialist**: the first screens, CTA ladder and form strings,
   for their audit and test plan.

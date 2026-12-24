@@ -62,7 +62,7 @@ measure only; they never set or discount a price.
    5. Worked example:
       [Najma Design](../examples/capacity-bias-abu-dhabi.md).
 4. Mark every cell above 80 per cent. For each: move work, shift a
-   date, add a freelancer or an agent, or accept with the reason and
+   date, add agent runs, or accept with the reason and
    the name of the person who decides. Done when no red cell is silent.
 5. Check skills fit: Arabic copy, video, development, medical
    review. Done when each task has a named person who can do it.
@@ -79,8 +79,8 @@ measure only; they never set or discount a price.
 
 Ask the Managing Director for the scope; compute added hours by role
 for months 1 to 3 (onboarding is heavier). If any role would pass 80
-per cent, the proposal must include a hire, a freelancer or a later
-start date. Do not accept the account and hope.
+per cent, the proposal must add agent runs or name a later,
+honest start date. Do not accept the account and hope.
 
 ## Decision points
 
@@ -134,11 +134,11 @@ per cent of capacity. The estimate alone (96 per cent) hid it.
 - Same day: the account manager gets "the last queued item now starts
   about 8 working days out, and each week of delay moves it back about
   a day and a quarter".
-- Option costed: move 25 hours a week to an approved freelancer at a
-  cost of AED 150 an hour, AED 3,750 a week, start in three working
-  days after the Managing Director signs; review adds about 4 hours a
-  week for the lead (15 per cent). Cutting scope costs nothing in AED
-  but needs the client's written agreement.
+- Option costed: give 25 hours a week of drafting to more agent runs,
+  at model cost only [judgment]; review adds about 4 hours a week for
+  the lead (15 per cent). What no run can take stays queued with its
+  honest date. Cutting scope costs nothing in AED but needs the
+  client's written agreement.
 
 
 ## Smoothing, worked weekly (never a period average)
@@ -167,19 +167,16 @@ person by week, then test the plan against the 80 per cent line.
    can be pulled forward from weeks 3 and 4 (copy that does not wait for
    a brief), and the gap stays 14.4 because moving does not create
    hours.
-6. **Close the gap.** Use the approved list, the freelancer's free
-   weeks and the supplier's quote. About 15 hours of an approved
-   freelancer at AED 190 is AED 2,850 of cost, not a price. Add the
+6. **Close the gap.** Give what an agent can draft to more agent
+   runs: about 15 hours, at model cost only [judgment]. Add the
    reviewer's time for that work: 15 per cent, about 2.3 hours back on
    the lead. Then 101.4 - 15 + 2.3 = 88.7
    hours against 87.0: still 1.6 hours, 81.5 per cent. Say the residual
    red, name who decides (the Managing Director) and what is accepted.
 7. **Second person, same test.** A designer with 76 estimated hours x
    1.2 = 91.2 against 119 available is 76.6 per cent: passes.
-8. **Refuse a supplier who fails the checks:** an expired permit, or a
-   quote more than 30 per cent over the rate card (260 against 180 is 44
-   per cent over) [judgment]. The contract is signed by the Managing
-   Director before work; access carries an expiry date.
+8. **Say the honest date.** What no run can take is queued; the account
+   manager gets its real date for the client.
 9. Approved leave is never cancelled; the leave week is planned around.
 
 ## When the client's releaser or approver is away

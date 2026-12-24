@@ -1,0 +1,49 @@
+// Generated music is refused in the film finish until the setting that
+// says the music plan covers client work is on; off by default.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { laidScore, musicDoor } from './lib/social-genfilm-finish.mjs';
+import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
+
+const film = { score: { prompt: 'Calm oud' } };
+const run = async (o) => {
+  let calls = 0;
+  const d = { music: musicDoor({ ...o, music: async () => {
+    calls += 1;
+    throw new Error('the door was reached');
+  } }), mix: async () => {} };
+  const got = await laidScore({ film, out: 'f.mp4', seconds: 5, d });
+  return { got, calls };
+};
+
+test('a run with a score is refused, and nothing is bought', async () => {
+  for (const o of [{}, { musicPlanInPlace: 'yes' }]) {
+    const { got, calls } = await run(o);
+    assert.equal(got.verdict, 'not run');
+    assert.match(got.reason, /generated music is refused/);
+    assert.equal(got.costUsd, undefined);
+    assert.equal(calls, 0);
+  }
+});
+
+test('the door opens once the plan is set as in place', async () => {
+  assert.equal((await run({ musicPlanInPlace: true })).calls, 1);
+});
+
+test('the live ports hand the setting to the finish', async () => {
+  // no key, so an open door stops at the key check and buys nothing
+  const held = process.env.ELEVENLABS_API_KEY;
+  delete process.env.ELEVENLABS_API_KEY;
+  try {
+    for (const [musicPlanInPlace, why] of [[true, /no ElevenLabs key/],
+      [false, /generated music is refused/]]) {
+      const d = await genFilmPorts({ job: 'music-guard', brief: {},
+        musicPlanInPlace });
+      const got = await laidScore({ film, out: 'f.mp4', seconds: 5,
+        d: { music: d.music, mix: async () => {} } });
+      assert.match(got.reason, why);
+    }
+  } finally {
+    if (held !== undefined) process.env.ELEVENLABS_API_KEY = held;
+  }
+});

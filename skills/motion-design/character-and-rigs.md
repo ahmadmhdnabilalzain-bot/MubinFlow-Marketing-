@@ -25,8 +25,8 @@ Character animation is the most expensive kind of motion. Ask:
 
 - Work pose to pose: extremes first, then breakdowns, then
   in-betweens by curve.
-- No "on twos": drawn characters show 30 to 60 new frames a second too
-  (24 in a cinematic film). A held twos style shows 12 and breaks it.
+- Drawn characters show 30 to 60 new frames a second too (24 in a
+  cinematic film). Holding each drawing for two frames shows 12.
 - Holds: a held pose of 4 to 12 frames keeps a character alive; a
   frozen one over 24 frames reads as a freeze. Keep a small
   secondary movement (blink, breath at 1 per cent scale) on any hold
@@ -155,8 +155,8 @@ Pick the character method by scope and delivery. [judgment]
   use video.
 - Rive: fits a character that reacts to input (state machine). Does
   not fit a one-way loop.
-- Code rig: fits a brand with exact geometry and no tool licence.
-  Does not fit hand-drawn expression.
+- Code rig: only to move the parts of supplied or generated artwork;
+  code draws no figure. Does not fit hand-drawn expression.
 - Lip sync: use mouth shapes only for a speaking character close
   enough to read; otherwise a bob and a hold passes.
 

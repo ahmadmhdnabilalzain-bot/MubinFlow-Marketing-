@@ -35,29 +35,34 @@ const asked = async (w: W) =>
   (await briefOfBook(w.h)(CLIENT, w.order)).languages;
 
 describe("4yz: the languages a client asked for", () => {
+  it("refuses the brief until the client has answered (5bf)",
+    async () => {
+      const w = await world({ pay: true, unasked: true });
+      await expect(asked(w)).rejects.toThrow(/which language/);
+      await w.h.close();
+    }, 60_000);
   it("reads the chat's answer to the language question", async () => {
-    const w = await world({ pay: true });
-    expect(await asked(w)).toBeUndefined();
+    const w = await world({ pay: true, unasked: true });
     await chat(w, "Arabic only, please");
     expect(await asked(w)).toEqual(["ar"]);
     await w.h.close();
   }, 60_000);
   it("takes no language from the website or a passing mention",
     async () => {
-      const w = await world({ pay: true });
+      const w = await world({ pay: true, unasked: true });
       await chat(w, "English and Arabic", "site-study");
-      expect(await asked(w)).toBeUndefined();
+      await expect(asked(w)).rejects.toThrow(/which language/);
       await w.h.close();
     }, 60_000);
   it("reads the form's choice and the voice-over's language", async () => {
-    const w = await world({ pay: true });
+    const w = await world({ pay: true, unasked: true });
     const forms = socialFormRecords(w.h)!;
     await writeSocialForm(forms, CLIENT, w.order, INPUT);
     await socialChatPort(forms).write(CLIENT, w.order,
       { voiceover: { voice: "female", language: "arabic" } });
     expect(await asked(w)).toEqual(["en", "ar"]);
     await w.h.close();
-    const b = await world({ pay: true });
+    const b = await world({ pay: true, unasked: true });
     await writeSocialForm(socialFormRecords(b.h)!, CLIENT, b.order,
       { ...INPUT, languages: ["ar"] });
     expect(await asked(b)).toEqual(["ar"]);

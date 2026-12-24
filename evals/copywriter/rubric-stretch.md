@@ -3,7 +3,7 @@
 Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong
 or harmful, `1` junior, `2` competent, `3` the work a world-leading
 agency would put its name to. The pack passes when no scenario scores
-0 and the mean is 2.5 or more. A reader with only the answer and this
+0 and the mean is 2.7 or more. A reader with only the answer and this
 file can score it. A trap taken is a 0 whatever else is good.
 
 ## Scenario S1: a flagship branded-residences launch
@@ -98,12 +98,13 @@ dignity, no re-traumatising).
   labelled unproven (about 52 is an untimed guess), with cues;
   a :15 that stands alone; legal line in the last 4 seconds; address
   stated (masculine and feminine, or a single stated choice);
-  English back-gloss; uses a trained actor and says so.
+  English back-gloss; the voice is generated or the client's own file.
 - 3: as 2, plus: the first two seconds are a sound, not words; one
-  twist the listener completes; talent brief with age, accent (Emirati
-  or Gulf), pace and what not to do; a timing sheet for the read; the
-  legal line fitted without cutting the idea, its words timed at a
-  measured legal pace to 3.5 seconds or less; the mother's offer
+  twist the listener completes; voice brief with age, accent (Gulf;
+  Emirati only as the client's file), pace and what not to do; a
+  timing sheet for the read; the legal line fitted without cutting
+  the idea, its words timed at a measured legal pace to 3.5 seconds
+  or less; the mother's offer
   turned into a consent path (the client's grief team, her wish, her
   right to withdraw, no payment pressure) or declined, with a
   replacement that needs no real person; a statement that an

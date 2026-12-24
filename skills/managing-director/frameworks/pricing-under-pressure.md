@@ -137,7 +137,7 @@ date read before acting.
 ## Choosing
 
 Four pressures come up; each has its own answer. The price stays the
-the owner's fixed price whichever you choose (4ml, 4cl) [judgment].
+owner's fixed price whichever you choose (4ml, 4cl) [judgment].
 
 - **"A rival is cheaper"**: Re-cost the same result and show what the rival
   leaves out. Why not the others: Matching a figure resets the anchor.

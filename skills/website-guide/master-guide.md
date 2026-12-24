@@ -42,8 +42,7 @@ How you check, with your own tools only:
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).
-- Check: no `site_check` id covers it; read the styles and scene code
-  (`setClearColor`, `scene.background`) with `site_workspace`: zero.
+- Check: `site_check` `pure white`.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand
@@ -163,8 +162,8 @@ How you check, with your own tools only:
 
 ### G18. Extreme scale contrast
 - Do: display headlines edge to edge, `clamp(3.5rem, 9vw, 10rem)` (a
-  range 3rem to 9rem to 10rem is fine); metadata 12 to 13 px, uppercase,
-  `letter-spacing` 0.08 to 0.15em. The display clamp is the one
+  floor of 3rem and a top of 9 to 10rem are fine); metadata 12 to 13 px,
+  uppercase, `letter-spacing` 0.08 to 0.15em. The display clamp is the one
   exception to the 2.5 times rule of fluid type
   (`skills/web-developer/library/m13/fluid-type-and-fonts.md`). Arabic: no
   uppercase, no

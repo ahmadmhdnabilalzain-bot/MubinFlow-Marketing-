@@ -18,18 +18,18 @@ code holds costs and returns an estimate per exact request.
   references with an optional hard mask (white edits, black keeps); ratios
   from 4:1 to 1:8 ([facts](makers-picture-nano-banana.md)).
 
-## Film: Muse Video 2.0 and Happy Wan (held now) [S31]
+## Film: Muse Video 2.0 and Happy Wan [S31]
 
 - Muse Video 2.0: text to video, references, native sound, edit and
-  extend; 4 to 30 s; 720p only; no start or end frame field (a picture can be
-  named in the prompt as the opening keyframe); up to 20 pictures, 5 videos and
-  5 audio files as references. The cheaper per second, so the starting point
-  for live action, UGC and cinematic work; move a shot to Happy Wan when a kept
-  result or the need says so.
+  extend; 4 to 30 s; 720p only; image to video takes a start picture, no end
+  frame (in reference to video a picture can be named as the opening
+  keyframe); up to 20 pictures, 5 videos and 5 audio files as references.
+  The cheaper per second; each shot's model is chosen from kept results, else
+  one small test (5av).
 - Happy Wan: text and image to video, first and last frame, references,
   native sound, edit, extend and 1080p; 2 to 45 s; up to 50 pictures, 10
-  videos and 10 audio files as references. Chosen when a shot needs a
-  start or end frame, 1080p, or a clip over 30 s.
+  videos and 10 audio files as references. Chosen when a shot needs an
+  end frame or runs over 30 s, or when kept results favour it.
 - UGC, influencer and shoot orders are held (`LEDGER.md` 4so); other
   film is made as planned.
 
@@ -58,7 +58,7 @@ code holds costs and returns an estimate per exact request.
 ## Traps
 
 - Updating the date for rows you did not re-read.
-- Planning a start frame on Muse Video 2.0, which has none.
+- Planning an end frame on Muse Video 2.0, which has none.
 - Planning a four-reference shot on a model that caps below it.
 
 ## Decision rule

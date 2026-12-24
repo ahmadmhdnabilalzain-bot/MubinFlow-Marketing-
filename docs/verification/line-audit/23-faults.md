@@ -258,6 +258,26 @@ Line numbers are those of the text as read.
   month gives about 25,000 in 3 weeks, short of 26,032.
 - skills/cro-specialist/library/f5/video-on-page.md, line 68: said "broken link
   split across lines"; now "working link". The file is in frameworks.
+- skills/crm-email-specialist/library/g6/spam-filter-model.md, line 73: said to
+  mail, or to plan a mail to, people for consent they had not given; now no
+  consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/playbooks/consent-and-preferences.md, line 61:
+  said to mail, or to plan a mail to, people for consent they had not given; now
+  no consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/playbooks/incident-misend-deliverability.md, line
+  158: said to mail, or to plan a mail to, people for consent they had not
+  given; now no consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/playbooks/lead-nurture-renewal.md, line 30: said
+  to mail, or to plan a mail to, people for consent they had not given; now no
+  consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/playbooks/platform-migration.md, line 64: said to
+  mail, or to plan a mail to, people for consent they had not given; now no
+  consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
 
 ## gates-reach single-line mends
 

@@ -1,12 +1,10 @@
 # Checklist: review a junior's work and coach the method
 
 ## When to use
-A person on the agency side, or another role's agent, hands over an
-analysis, dashboard or report for review. The app has no junior
-analyst; a person owns the team and its training. This agent reviews
-the work, writes the coaching note and keeps the living standards. It
-cannot sit in the room: the note is written for the Account Manager or
-the team lead to deliver.
+Another role's agent hands over an analysis, dashboard or report for
+review. The app has no junior analyst and no person in the loop. This
+agent reviews the work, writes the coaching note and keeps the living
+standards; the note goes to the role that made the work.
 
 ## Order of review
 1. **Brief:** what decision is this for, and who signs off?

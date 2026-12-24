@@ -137,7 +137,8 @@ production failure becomes a case. File: library/g12/prompt-and-eval-ops.md.
 Q: A model grader agrees with people on 70 per cent of 20 calibration cases.
 Use it?
 Key: No: below 80 per cent agreement do not trust it; use exact or rule checks
-and keep person review. File: library/g12/prompt-and-eval-ops.md.
+instead; no person review is added to a client step. File:
+library/g12/prompt-and-eval-ops.md.
 
 ### QG24 [expert]
 Q: What is the gate for a new prompt version?
@@ -176,12 +177,10 @@ month and at least 85 per cent of wages due must be paid on time. File:
 library/g12/uae-hr-admin.md.
 
 ### QG30 [selection]
-Q: A freelancer works only for the agency on its schedule. Employee or
-freelancer?
-Key: Treat as an employee-like relationship: continuous work under direction
-suggests employment; freelancers fit bounded deliverables. Counsel confirms.
-Why not freelancer: status follows reality, not the contract. File:
-library/g12/uae-hr-admin.md.
+Q: A vendor offers to put one of its people on a client order. Accept?
+Key: No. A vendor supplies a tool or a service; no person works on an order
+and nobody is hired. Why not accept: agents do the order work. File:
+playbooks/vendors.md.
 
 ### QG31 [core]
 Q: Within how many working days is the month closed, and what is never done to

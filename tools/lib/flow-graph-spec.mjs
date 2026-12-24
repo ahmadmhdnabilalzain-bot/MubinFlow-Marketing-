@@ -67,7 +67,7 @@ export const NODES = [
     reqs: ['pictures-director'] }),
   n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
     step: 'client-pick', reqs: ['pick-binding'] }),
-  n('motion-choice', 'Static, 3D or animated', { artifacts:
+  n('motion-choice', 'Live 3D, film or made 3D', { artifacts:
     ['website-motion-choice'], step: 'motion-choice',
   reqs: ['motion-choice'] }),
   n('details', 'Copy, visuals, design details', { step: 'details',

@@ -15,21 +15,20 @@ a viewer is sure (see `media-generation`).
 
 Describe the specific, plain, current thing, never "Arabic style" or
 "Middle Eastern". A model told "Arab man" returns a costume. A model told "a
-man in a plain pressed shirt, short trimmed beard, standing in a modern
-office" returns a man in an office [judgment].
+man in a pale blue shirt with a pressed collar, short trimmed beard,
+standing in a modern office" returns a man in an office [judgment].
 
 ## Dress: what to write
 
-- **Emirati national dress (never generated):** no generated person wears
-  the kandura, ghutra and agal, or the Emirati abaya and shayla, or is
-  presented as Emirati, in any piece. A client may supply their own
-  Emirati people, in their own photographs or footage.
-- **Men:** a suit, a long-sleeved shirt and trousers, smart casual, a work
-  uniform. Never a costume headdress.
-- **Women:** modern modest dress, business wear, or casual wear that covers
-  shoulders and knees. Name the cut: "long-sleeved tailored suit,
-  trousers". The same audience wears many styles; say which one this scene
-  needs.
+- **Never on a generated person:** the kandura, ghutra and agal, the
+  Emirati abaya and shayla, or anyone presented as Emirati. That dress is
+  for Emirati citizens only (`org/settled/README.md`); a check refuses the
+  request. A client may supply their own Emirati people.
+- **Men:** a suit, smart casual, or a long-sleeved shirt and trousers.
+- **Women:** modest dress, business wear or casual wear that covers
+  shoulders and knees, with or without an ordinary headscarf. Name the cut:
+  "long-sleeved tailored suit, trousers". The same audience wears many
+  styles; say which one this scene needs.
 - **Both:** modest by default for general consumer work: shoulders and
   knees covered, no tight or sheer cloth, no swimwear except in a pool or
   beach setting the brief names and `compliance` clears [judgment].
@@ -54,8 +53,8 @@ across the pieces of a campaign, one face per client anchored per person
   a dallah and finjan cups, dates), a modern apartment or villa living room,
   a kitchen. Not a Bedouin tent unless the brief is heritage.
 - **City:** a modern street, a metro, a mall atrium, a marina walk, an
-  office. A skyline is generic unless the client's or a licensed photograph
-  holds it (see [recipes](recipes-cars-fashion.md)).
+  office. A skyline is generic unless the client's own photograph holds it
+  (see [recipes](recipes-cars-fashion.md)).
 - **Desert:** a place for the brief that is about the desert (a camp, a
   dune drive), never as the default background of every piece.
 - **Souq and heritage:** only if the brief asks; describe the real elements
@@ -122,8 +121,8 @@ date read before acting.
 
 Pick the wording by what is shown:
 
-- National dress: only on a client's own Emirati people, from their
-  photograph; never restyle or uncover a person.
+- A client's own Emirati people, in their own photograph: never restyle
+  or uncover them. No generated person wears national dress.
 - A mixed crowd: describe by role and clothing; avoid a fixed ethnic
   label.
 - A setting: name the type of place (majlis, office, souq, marina)

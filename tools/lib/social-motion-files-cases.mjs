@@ -88,7 +88,8 @@ const run = async (id, m) => {
     dir, `${id}.mp4`)), frames: r.measures?.framesWritten };
 };
 const jobs = { lottie: ['l', { ...geo, lottie: { file: 'tick-mark' } }],
-  rive: ['r', { ...geo, rive: { file: 'my-bird',
+  // the bird's art is light: it sits under the words, not behind them
+  rive: ['r', { ...geo, rive: { file: 'my-bird', at: { y: 0.75 },
     inputs: { dance: true } } }],
   glb: ['g', { family: 'made', component: 'scene-3d',
     props: { subject: 'file', file: 'cube', flight: 'orbit' } }],
