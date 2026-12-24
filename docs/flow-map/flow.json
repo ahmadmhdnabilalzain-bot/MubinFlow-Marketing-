@@ -2624,8 +2624,8 @@
       "order": 14,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": true,
-      "status": "proven",
+      "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
@@ -2730,7 +2730,7 @@
             "the agent changes DNS and hosting only through",
             "an active grant, every change logged"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2750,8 +2750,21 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingRecordChange"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingRecordChange: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
@@ -2892,7 +2905,7 @@
             "the grant is revoked or left to expire when the",
             "job is delivered"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2912,8 +2925,21 @@
                 "packages/domain-connect/src/check.ts",
                 "marketingCloseGrant"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "the grant is revoked or left to expire when the",
+            "job is delivered:",
+            "packages/domain-connect/src/check.ts",
+            "marketingCloseGrant: no code of the flow calls",
+            "it, only tests"
           ]
         }
       ],
@@ -5252,13 +5278,8 @@
         "label": "Agent sets the DNS and hosting",
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "missing",
         "proof": [
           {
             "id": "host-set",
@@ -5267,7 +5288,7 @@
               "the agent changes DNS and hosting only through",
               "an active grant, every change logged"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5283,9 +5304,30 @@
                   "marketingRecordChange"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingRecordChange: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingRecordChange: no code of the flow calls",
+              "it, only tests"
             ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no code calls marketingStepAgent(\"dns-change\")"
           }
         ]
       },
@@ -5344,7 +5386,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "host-revoke",
@@ -5353,7 +5395,7 @@
               "the grant is revoked or left to expire when the",
               "job is delivered"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5369,8 +5411,21 @@
                   "marketingCloseGrant"
                 ],
                 "test": "packages/domain-connect/tests/check.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/check.ts",
+                    "marketingCloseGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the grant is revoked or left to expire when the",
+              "job is delivered:",
+              "packages/domain-connect/src/check.ts",
+              "marketingCloseGrant: no code of the flow calls",
+              "it, only tests"
             ]
           }
         ]
@@ -8830,6 +8885,30 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-set",
+      "ledger": "4mb",
+      "gap": [
+        "the agent changes DNS and hosting only through",
+        "an active grant, every change logged:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingRecordChange: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-revoke",
+      "ledger": "4mb",
+      "gap": [
+        "the grant is revoked or left to expire when the",
+        "job is delivered:",
+        "packages/domain-connect/src/check.ts",
+        "marketingCloseGrant: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {
