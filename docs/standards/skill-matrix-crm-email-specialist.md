@@ -8,8 +8,8 @@ Re-read in round 56 against the pack as it now stands; row E03 lists
 where each deliverability rule is taught. No state changed without a
 new run.
 
-Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
-docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+Re-marked in round 49 (2026-12-11, audit of every row against its proof).
+The engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a reader or a person has no automated
@@ -42,9 +42,15 @@ has seen the proof work (4en). Today no row has had that step. All
 tests were read, not run, in the sandbox that wrote this file (no
 dependencies installed); the lead re-runs them.
 
+## What is not sold
+
+No email or WhatsApp campaign service (4uf); the only mail we send is the
+order's service mail. Rows E05, E06, E08 and E10 are held: they stay as
+knowledge, and no agent is scored on planning a client's campaign.
+
 ## Summary of state
 
-Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
+Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 
 ## Rows
 
@@ -298,20 +304,22 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
 - Gap: Fakes only; no live account; no Pipedrive, Salesforce or Gulf tools
   (Bitrix, Odoo).
 
-### E14. SMS and the Gulf sending window
+### E14. SMS and the UAE sending window
 
-- Mastery: sends no SMS outside 07:00 to 21:00 Gulf time and none without a
-  recorded opt-in.
+- Mastery: keeps a promotional SMS inside 09:00 to 18:00 UAE time, wider
+  only on the client's written word and never past 07:00 to 21:00, and none
+  without a recorded opt-in.
 - Proof task: screen fixture SMS pieces at 03:00, with a bought list and with a
   recorded opt-in.
 - Measured by: engine preflight consent tests.
 - Pass line: an SMS outside the window is held; a bought list is held; a
   recorded opt-in with an unsubscribe passes; all named tests pass.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/preflight-consent.ts,
   packages/engine/tests/marketing/preflight.test.ts
-- Gap: No SMS connector exists, so nothing is sent; the sender-ID registration
-  rules are text, no claim of compliance.
+- Gap: The code holds only the 07:00 to 21:00 outer limit, not the 09:00 to
+  18:00 default. No SMS connector exists, so nothing is sent; the sender-ID
+  registration rules are text, no claim of compliance.
 
 ### E15. Revenue from the CRM back to the ad
 

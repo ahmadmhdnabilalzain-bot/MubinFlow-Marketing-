@@ -53,7 +53,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   every line of the sheet adds to it, to show the margin and flag a
   cost over half the price. The
   engine refuses every discount; there is no floor.
-- Proof task: quote a salon (website, logo, social package 1) from a
+- Proof task: price a salon (website, logo, social package 1) from a
   fixture cost sheet; show the fixed prices, the cost and the margin,
   and add one resize per extra platform to the cost.
 - Measured by: the proposal price function and its tests.
@@ -238,7 +238,8 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   packages/engine/src/marketing/money-views.ts,
   packages/engine/tests/marketing/money-views.test.ts
 - Gap: none for the arithmetic. The tier prices and the fixed table are
-  compared by the quote check.
+  compared by the quote check. Only the two monthly content package prices
+  are told (4uk, 4vf); the week-based tier formula is older code.
 
 ### K11. Media rates and reach planning
 
@@ -261,13 +262,13 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   is read from a live page or quote; no rate is checked against the
   buying pack's ranges.
 
-### K12. Agency price benchmarks for the Gulf
+### K12. Agency price benchmarks for the UAE
 
 - Mastery: knows what UAE agencies and freelancers charge for each
   service, so a package is neither under the floor nor out of the
   market, and says so with sources.
 - Proof task: place the five-platform retainer against three
-  published Gulf price ranges.
+  published UAE price ranges.
 - Measured by: none yet.
 - Pass line: every benchmark has a source, a date and a unit; the
   package is placed above, inside or below the range with the figure.
