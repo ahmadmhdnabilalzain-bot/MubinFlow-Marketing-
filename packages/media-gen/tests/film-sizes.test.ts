@@ -9,8 +9,7 @@ const said = (x: unknown) => (x as { message?: string }).message ?? "";
 describe("the request to the maker", () => {
   it("no 4vz: refuses a 4K film", () => {
     for (const size of ["4K", "2160p", "1440p"]) {
-      const g = clientWorkGuard({ model: "happy_wan", size, film: true },
-        true);
+      const g = clientWorkGuard({ model: "happy_wan", size, film: true });
       expect(said(g)).toMatch(/1080p or 720p/);
     }
     expect(clientWorkGuard({ model: "happy_wan", size: "720p",
