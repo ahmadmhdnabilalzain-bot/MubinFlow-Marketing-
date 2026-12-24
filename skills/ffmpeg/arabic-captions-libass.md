@@ -16,9 +16,10 @@ for correct Arabic and needs libass built with HarfBuzz [S2]. This
 build has libass, HarfBuzz and FriBidi (see the [test bench](test-bench.md)).
 Rule: all Arabic on a film goes through `subtitles` or `ass`.
 
-The agency's language rules (Modern Standard Arabic suited to the
-Gulf, diacritics, numerals) belong to the Arabic editor; a caption
-reaches this file after that review. See also
+The agency's language rules (formal Modern Standard Arabic unless the
+client asks for a dialect; diacritics, numerals) belong to the Arabic
+editor; a caption reaches this file after that review and the Arabic
+gate. Language is asked on every order; there is no default. See also
 [Blender Arabic notes](../blender/arabic-and-uae.md) for the 3D-text
 side of the same rules.
 
@@ -51,9 +52,9 @@ ffmpeg -ss 1 -i ar-burned.mp4 -frames:v 1 ar-frame.png
 (Al Nakhla Café is an invented UAE business, used for tests only.)
 The frame grab shows the joined letters of the line at the bottom
 centre. The agent checks that the grab exists and is not blank
-(`signalstats` on the caption area); a viewer or the Arabic editor
-confirms the shaping and the reading order, which the agent cannot
-see (judging-an-ffmpeg-output.md).
+(`signalstats` on the caption area); the Arabic gate confirms the
+shaping and the reading order; no person is waited for
+(judging-an-ffmpeg-output.md).
 
 ## Direction
 
@@ -157,8 +158,8 @@ libass wraps long lines to the video width and, with a Unicode
 line-break option, at word boundaries [S2]. In the test, a 12-word
 Arabic line wrapped to two lines, correctly ordered, in libass, while
 `drawtext` ran off both sides of the frame. Rule: write captions to
-two lines at most; keep Arabic lines around 32 characters when the
-font is large (subtitles-soft-and-burned.md).
+two lines at most; keep Arabic lines at 24 to 28 characters on a
+vertical film [judgment] (subtitles-soft-and-burned.md).
 
 ## Why not drawtext
 

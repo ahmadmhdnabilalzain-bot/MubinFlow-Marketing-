@@ -41,11 +41,13 @@ ffmpeg -t 3 -i in.mp4 -t 2 -i b.mp4 -filter_complex \
 ffprobe -v error -show_entries format=duration -of csv=p=0 ad5s.mp4
 ```
 
-The duration is about 5 s: 3 s of the ad and a 2 s end card.
+The duration is about 5 s: 3 s of the ad and a 2 s end card. The
+bench sources are 25 fps; a delivery runs at 24 cinematic or 30 to 60,
+reached by true in-between frames (frame-rate-conversion.md).
 
 4. Reframe, caption and encode each file (reframing-social-ratios.md,
    platform-handoff.md). Done when each probe passes its spec.
-5. Measure loudness on every file; ads for TV and for social have
+5. Measure loudness on every file; an audio ad and a film have
    different targets, so the target is a row in the matrix (audio-
    loudness.md).
 6. Run the spec checker on each file against its row's JSON. Done when
@@ -115,7 +117,7 @@ the choices around it:
 - A platform with a stated cap: capped CRF below it; a platform
   with only a recommendation: plain CRF
   (rate-control-and-gop.md).
-- Audio of a TV spot and of a social ad: separate loudness targets
-  in the matrix; not one master level for both.
+- Audio of a station file and of a social ad: separate loudness
+  targets in the matrix; not one master level for both.
 - Check every row's spec on the platform's own page on the day of
   delivery; a spec from memory fails the gate.
