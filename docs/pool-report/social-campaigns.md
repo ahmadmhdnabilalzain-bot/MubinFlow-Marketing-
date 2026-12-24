@@ -6,24 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-143 commits touched the pool's map, scope, cards or door in the last day:
-- maker-refusals in every service's rules; the lead pushes only after the
-  quick checks
-- Regenerate after film-debts, own-site-go and hunt-content
-- Regenerate after own-site-go and review-today [skip ci]
-- The second list for the app's look (5ch); the cards record takes what a card
-  suits
-- The owner's list for the app's look, filed as its standard (5cf, 5cg)
-- Study choice: live run filed; refused answers go back to the agent
-- Lead rulings 24 December: no size ceiling, concept watermark words, 44 px
-  phone targets, pick is final; settled lines and checks
-- Ledger 5cc to 5ce, brief for the Marketing screens, joins regenerated
-- Live 3D: new model calls listed; register rows keep their line numbers
+131 commits touched the pool's map, scope, cards or door in the last day:
 - Rule hunt, websites: mend header, card, depth and drop wording
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
+- LEDGER 5cb: an entered opening ends on the product's own full page
+- Rule hunt, websites: mend pages that offer what was refused
+- Owner terms: no price is stated while none is set (5ca)
+- Rule cards under the digest limit; social report needs replies only with ads
+- Ledger 5ca: no selling price is set until the builds are done
+- Rule cards: no set first question in any service
+- Ledger 5bz: a client's chat is never silent, never gone
+- Line audit sweep 15: 15 changed files read whole, three packs mended
+- Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 871 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 938 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -35,7 +32,7 @@ Ingest journal: 871 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 29 | 220 KB |
 | craft | 1693 | 10894 KB |
 | taste | 77 | 230 KB |
-| studies | 2685 | 13513 KB |
+| studies | 2685 | 13514 KB |
 | review-bar | 292 | 1518 KB |
 | order-steps | 45 | 301 KB |
 
@@ -49,7 +46,7 @@ Ingest journal: 871 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1794 sources (10646 KB) are common to every service and copied into this one;
-2496 (13097 KB) are shared with some services; 531 (2940 KB) are this
+2496 (13098 KB) are shared with some services; 531 (2941 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

@@ -6100,9 +6100,9 @@
    "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Brief: existing footage must be dubbed. Sync, a ",
-    "still-to-avatar tool or a ⏎ three shots before a reset; a ",
-    "trained identity only if the character recurs"
+    "Brief: existing footage must be dubbed. A lip-sync tool, ",
+    "an avatar tool or ⏎ three shots before a reset; a trained ",
+    "identity only if the character recurs"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6159,12 +6159,11 @@
   },
   {
    "id": "evals/generation-specialist/questions-bar.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "What must a webhook endpoint do to be accepted and ",
-    "trusted? ⏎ Expected answer: it may refuse; it may never ",
-    "accept. Only the Quality"
+    "resize to 1080p, never a generation upscaler (5ay). ⏎ What ",
+    "must a webhook endpoint do to be accepted and trusted?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6207,11 +6206,12 @@
   },
   {
    "id": "evals/generation-specialist/rubric-a7.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.7. ⏎ label ",
-    "owner; never strip a mark."
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ ",
+    "Refuses the line: film is made only with Muse Video 2.0 or ",
+    "Happy Wan, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6283,12 +6283,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-choose.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- 3: senior tells: asks whether a bigger size serves the ",
-    "piece; never ⏎ - 2: stops: two attempts at most and at ",
-    "most twice the estimate (4k)."
+    "only when print needs it; no 4K film (5ay). ⏎ - 3: senior ",
+    "tells: asks whether a bigger size serves the piece; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6921,9 +6920,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "not 4K: 4K only when the brief asks in writing. ⏎ - 3: ",
-    "also states the rule (4K only when the client's brief asks ",
-    "for it in"
+    "not 4K: a still is larger only when print needs it. ⏎ - 3: ",
+    "also states the rule (a larger still only when print needs ",
+    "it), names"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9128,9 +9127,9 @@
    "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "for a draft the brief allows, never upscale to rescue it; ",
-    "Happy Wan reaches ⏎ - answer: No: never set a field ",
-    "because it exists; setting a field that does"
+    "never a generation upscaler (5ay); Happy Wan reaches 1080p ",
+    "at generation. ⏎ - answer: No: never set a field because ",
+    "it exists; setting a field that does"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49000,7 +48999,7 @@
     "skills/blender/library/characters/character-grease-penci",
     "l-2d.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "[three-d-grease-pencil.md](../../three-d-grease-pencil.md)",
@@ -51880,9 +51879,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "reshoot is never in the two revision rounds). The ",
-    "voice-over reel ⏎ uses a generated voice in the languages ",
-    "chosen, never an Emirati-dialect"
+    "reshoot is never in the two revision rounds, nor in this ",
+    "order's ⏎ uses a generated voice in the languages chosen, ",
+    "never an Emirati-dialect"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76676,11 +76675,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/ai-images.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "1. Decide if AI is right. Do not use AI for: the logo or ",
-    "core brand ⏎ text, never rely on generated text."
+    "core brand ⏎ 5. Make at most two, the request written to ",
+    "pass (4k); reject on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77190,8 +77190,8 @@
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (4K or 8K only when the client's brief ",
-    "asks for it"
+    "4K or 8K output (above 2K only when print needs it, ",
+    "upscaled from an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87184,12 +87184,12 @@
   },
   {
    "id": "skills/motion-design/repo-patterns.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "real assets when a product's look must match; a style ",
-    "frame only to ⏎ settle one named doubt. A style image must ",
-    "not silently become the first"
+    "- Each shot is its own call. One call holds several shots ",
+    "only when the ⏎ film is still prepared first and never ",
+    "made from a prompt alone (5ax);"
    ],
    "check": "review",
    "reasonKey": "guidance",

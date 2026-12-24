@@ -734,10 +734,10 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"9e71178734",
+   "hash":"9bcc432339",
    "tags":[
-   "language","arabic","posting","client","caption","audience","both",
-   "english"
+   "language","posting","arabic","client","caption","audience","both",
+   "platform"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
@@ -746,8 +746,8 @@
    [51,2,"Community rule"],
    [58,2,"Worked mini-example"],
    [67,2,"Platform controls for two languages (read 2026-12-14)"],
-   [83,2,"Traps"],
-   [94,2,"Choosing"]
+   [80,2,"Traps"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",
@@ -2154,21 +2154,21 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"338a7dead0",
+   "hash":"f9ffdc707c",
    "tags":[
-   "offer","voice","never","price","asks","client","generated","claim"
+   "offer","voice","never","price","client","asks","generated","music"
   ],"sections":[
    [1,1,"Briefing: the odd asks, and how to be ready for any"],
    [11,2,"The method for an ask nobody listed"],
    [39,2,"His own material"],
-   [60,2,"Voice, music and look"],
-   [93,2,"People and privacy"],
-   [108,2,"What he wants said"],
-   [130,2,"Sectors with limits (no claim of approval, ever)"],
-   [154,2,"Setups that are different"],
-   [176,2,"Money, trust, and what he fears"],
-   [199,2,"Approval and speed: no exceptions to the terms"],
-   [229,2,"When the meeting goes wrong"]
+   [62,2,"Voice, music and look"],
+   [95,2,"People and privacy"],
+   [110,2,"What he wants said"],
+   [132,2,"Sectors with limits (no claim of approval, ever)"],
+   [156,2,"Setups that are different"],
+   [178,2,"Money, trust, and what he fears"],
+   [201,2,"Approval and speed: no exceptions to the terms"],
+   [231,2,"When the meeting goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "platform-youtube.md",
-   "hash":"94399a5046",
+   "hash":"4e63dc6911",
    "tags":[
    "shorts","video","chapters","vertical","thumbnail","title","first",
    "seconds"

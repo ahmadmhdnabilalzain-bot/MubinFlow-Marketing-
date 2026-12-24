@@ -28,7 +28,7 @@ right. Delivery: 9:16 and 16:9, social.
 1. Rolling shutter fix, then stabilise at 5%, then a 3D solve; the pan
    gives parallax, solve RMS 0.4 px (limit 0.5 at HD,
    `scripts/comp-check.mjs solve 0.4 1920`).
-2. Sky: a CC0 sky from a free library [S7220], logged; keyed on luma
+2. Sky: a generated sky (no free-library photo, 4sd), logged; keyed on luma
    and colour; match in Lab until the delta E to the plate's sky
    region is under 10; a warm horizon band; haze lift on the far boats.
 3. Extension: three cards for the added boats at 80, 120 and 200 m,
