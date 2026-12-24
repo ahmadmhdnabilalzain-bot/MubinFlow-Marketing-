@@ -1,0 +1,123 @@
+// The measure (owner's step 4): per agent and service, the pool files
+// its seat serves, which reached real calls whole or in part, which the
+// work shows were used, and which no agent is ever given.
+import fs from "node:fs";
+import path from "node:path";
+import { open, sourcesOf, sha16 } from "./knowledge-pool.mjs";
+import { loadMap } from "./pool-map.mjs";
+import { packIds } from "./model-door.mjs";
+import { filesOfCall, runOf, saidOfCall, storedWork, usageCalls, walk }
+  from "./pool-proof-records.mjs";
+import { uniqueShingles, usedFiles, verdictOf }
+  from "./pool-proof-used.mjs";
+
+function segmentsOf(root) {
+  const seen = new Map();
+  return (id) => {
+    if (!seen.has(id)) {
+      const [service, seg] = id.split("/");
+      const { files } = open(service, seg, { root, text: true });
+      const inline = files.filter((f) => f.inline);
+      const whole = (f) => f.text.includes(fs.readFileSync(
+        path.join(root, f.path), "utf8"));
+      seen.set(id, { sha: sha16(files.map((f) => f.sha).join("")),
+        whole: inline.filter(whole).map((f) => f.path),
+        cut: inline.filter((f) => !whole(f)).map((f) => f.path) });
+    }
+    return seen.get(id);
+  };
+}
+
+const row = () => ({ calls: 0, lost: 0, whole: new Set(), part: new Map(),
+  work: [], told: [], said: new Set(), services: new Map() });
+
+function note(rows, agent, services, got) {
+  const a = rows.get(agent) ?? rows.set(agent, row()).get(agent);
+  a.calls += 1;
+  a.lost += got.lost ?? 0;
+  for (const f of got.whole) a.whole.add(f);
+  for (const [f, why] of Object.entries(got.part)) a.part.set(f, why);
+  for (const s of services) {
+    const v = a.services.get(s) ?? a.services.set(s, { calls: 0,
+      files: new Set() }).get(s);
+    v.calls += 1;
+    for (const f of [...got.whole, ...Object.keys(got.part)]) v.files.add(f);
+  }
+  return a;
+}
+
+/** Every agent's row from the records under jobs/. */
+export function recordsByAgent(root, pool) {
+  const files = walk(path.join(root, "jobs"));
+  const segments = segmentsOf(root);
+  const rows = new Map();
+  const stored = storedWork(files, root);
+  const tell = (a, job) => a.told.push(stored.told.get(job) ?? "");
+  for (const c of usageCalls(files, root)) {
+    const a = note(rows, c.agent, c.pool?.services ?? [c.service ?? "none"],
+      filesOfCall(c, segments));
+    a.work.push(c.answer);
+    for (const f of saidOfCall(c)) a.said.add(f);
+    tell(a, c.job);
+  }
+  const runs = files.filter((f) => /[/\\]runs[/\\][^/\\]+\.jsonl$/.test(f));
+  for (const f of runs) {
+    const r = runOf(f, root, pool);
+    if (!r) continue;
+    const a = note(rows, r.agent, [], r);
+    a.work.push(...r.work);
+    a.told.push(...r.told);
+    tell(a, r.job);
+  }
+  for (const w of stored.work) {
+    const a = rows.get(w.agent);
+    if (a) a.work.push(w.text);
+  }
+  return rows;
+}
+
+/** The pool's files, each with its text. */
+export function poolTexts(root) {
+  return new Map(sourcesOf(root, loadMap(root)).flatMap((s) => {
+    const p = path.join(root, s.path);
+    return fs.existsSync(p) ? [[s.path, fs.readFileSync(p, "utf8")]] : [];
+  }));
+}
+
+/** Files a seat can be served: its own packs', and the carried files of
+ * every service's rules and order steps. */
+function servedTo(root, agent, pool) {
+  const packs = new Set(packIds(root, agent));
+  const inline = sourcesOf(root, loadMap(root)).filter((s) => s.inline)
+    .map((s) => s.path);
+  return new Set([...inline.filter((f) => pool.has(f)), ...[...pool.keys()]
+    .filter((f) => packs.has(/^skills\/([\w-]+)\//.exec(f)?.[1]))]);
+}
+
+export function measure(root) {
+  const pool = poolTexts(root);
+  const only = uniqueShingles(pool);
+  const records = recordsByAgent(root, pool);
+  const roster = JSON.parse(fs.readFileSync(path.join(root, "org",
+    "org.json"), "utf8")).agents.map((a) => a.id);
+  const everServed = new Set();
+  const agents = roster.map((id) => {
+    const r = records.get(id) ?? row();
+    const served = servedTo(root, id, pool);
+    for (const f of served) everServed.add(f);
+    const reached = [...new Set([...r.whole, ...r.part.keys()])];
+    const used = usedFiles(reached, r.work.join("\n"), r.told.join("\n"),
+      only);
+    return { id, served: served.size, calls: r.calls, lost: r.lost,
+      said: [...r.said].sort(), whole: [...r.whole].sort(),
+      part: [...r.part].filter(
+        ([f]) => !r.whole.has(f)).sort(), used, services: r.services,
+      verdict: verdictOf({ reached: reached.length,
+        used: used.length }) };
+  });
+  const got = new Set(agents.flatMap((a) => [...a.whole,
+    ...a.part.map(([f]) => f)]));
+  return { agents, pool: pool.size, reached: got.size,
+    noSeat: [...pool.keys()].filter((f) => !everServed.has(f)).sort(),
+    never: [...pool.keys()].filter((f) => !got.has(f)).sort() };
+}

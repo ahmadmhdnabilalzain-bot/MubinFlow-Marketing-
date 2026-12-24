@@ -21,6 +21,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
+import { keepAnswer } from "./answer-keep.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
@@ -428,6 +429,7 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const text = typeof a?.text === "string" ? a.text
     : typeof a?.answer?.text === "string" ? a.answer.text : null;
   if (text === null) return;
+  keepAnswer(dir, callId, text);
   const faults = reviewFaults(c, await answerFaults(c, text,
     (t) => checkOutput(k, t)));
   if (faults.length === 0) return;

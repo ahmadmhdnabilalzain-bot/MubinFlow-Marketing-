@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
+import { carriedOf } from "./door-carried.mjs";
 import { open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
@@ -303,6 +304,8 @@ export function assemble(role, root = REPO, opts = {}) {
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
+  pool.carried = carriedOf({ root, files, mods, lean, passages,
+    opened: act.record.opened });
   // the system text (prefix, the call's own system, this tail) must be
   // the same bytes on every call of a role, or the API's cache misses
   // all of it: the per-call passages go in the MESSAGE (`withPassages`)
