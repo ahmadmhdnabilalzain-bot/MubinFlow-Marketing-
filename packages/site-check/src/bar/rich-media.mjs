@@ -15,7 +15,7 @@ const MADE = /\.(mp4|webm|mov|webp|avif|jpe?g|png)$/i;
 /** In the page: the plan, and every file the page holds or has loaded. */
 export async function scanRich() {
   if (!/^https?:$/.test(location.protocol)) return { plan: null, loaded: [] };
-  const plan = await fetch(new URL('rich-media.json', location.href))
+  const plan = await fetch(new URL('/rich-media.json', location.href))
     .then((x) => (x.ok ? x.text() : null));
   // Lazy files arrive when near: walk down the page before listing.
   for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
