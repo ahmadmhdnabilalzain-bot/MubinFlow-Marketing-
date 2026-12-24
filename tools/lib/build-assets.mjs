@@ -5,6 +5,7 @@
 import { missingTools } from './build-machine.mjs';
 import { keptLogos, wordmarkFile } from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
+import { madeFilms } from './rich-media-record.mjs';
 
 /** { files, note } for the build, or { refusal } with the reason.
  * `deps`: { assets (a test's or a caller's own list), brandDir, ask,
@@ -30,7 +31,11 @@ export function buildInputs(order, concept, deps = {}) {
   }
   const files = [...(mark ? [mark] : []), ...screens.found.map((s) =>
     s.file)];
-  const uses = [mark && 'the header shows the wordmark file as an image',
+  const films = madeFilms(order);
+  files.push(...films);
+  const uses = [films.length && 'each film file is shown in a <video> with '
+    + 'a poster picture, preload="none" and controls, never autoplay',
+  mark && 'the header shows the wordmark file as an image',
     screens.found.length && 'the screen files are real screenshots of the '
       + 'product, shown where the concept names them, each with a '
       + 'descriptive alt'].filter(Boolean);

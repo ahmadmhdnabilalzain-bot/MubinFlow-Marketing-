@@ -3,12 +3,10 @@
 // records on the order file or says why it is refused.
 import fs from 'node:fs';
 import { logoJobProblems } from './brand-source.mjs';
-import { motionChoiceProblems } from './order-wiring.mjs';
+import { MOTIONS, motionChoiceProblems } from './order-wiring.mjs';
 import { pickProblems } from './step-loop.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
-
-const MOTIONS = ['static', '3d', 'animated'];
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2)
@@ -61,7 +59,9 @@ export function motion(file, choiceFile) {
     process.exitCode = 1;
     return;
   }
-  const kept = keepShown({ ...order, motion: c, signed: [...new Set([
+  // an earlier answer that is no longer offered is kept, not dropped
+  const before = order.motion ? { motionBefore: order.motion } : {};
+  const kept = keepShown({ ...order, ...before, motion: c, signed: [...new Set([
     ...order.signed, 'website-motion-choice'])] }, 'website-motion-choice',
   MOTIONS, c.motion, nowOf(c));
   write(file, kept);

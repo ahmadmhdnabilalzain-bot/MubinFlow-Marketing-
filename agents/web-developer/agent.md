@@ -909,7 +909,7 @@ For every task:
     `website-design` (signed-off); `measurement-plan` (signed-off);
     `website-brief` (signed-off, client approved); `website-motion-choice`
     (signed-off, client approved)
-  - needs first when the client chose 3D or animated: `website-motion`
+  - needs first when the client chose a film or made 3D: `website-motion`
     (signed-off)
   - hands off to: `project-manager`, `seo-specialist`, `cro-specialist`,
     `ppc-specialist`, `marketing-analyst`, `performance-lead` (one Hand-off row

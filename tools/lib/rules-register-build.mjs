@@ -68,6 +68,8 @@ export function listRows(root) {
   const out = [];
   for (const s of SOURCES) {
     for (const i of s.read(root)) {
+      // withdrawn by the owner (5bb): no row, nothing to hold
+      if (/^Withdrawn/.test(i.text)) continue;
       const spec = s.key === 'seo' ? seoSpec(i.n, table) : MAPS[s.key](i);
       if (!spec) throw new Error(`unclassified: ${i.id}`);
       const ledger = /^ui2-[ES]/.test(i.id) ? '4sf' : s.ledger;

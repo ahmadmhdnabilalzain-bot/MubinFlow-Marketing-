@@ -21,7 +21,7 @@ export const MARKETING_LIFECYCLE = {
       {
         artifact: "website-motion",
         status: "signed-off",
-        when: "the client chose 3D or animated",
+        when: "the client chose a film or made 3D",
         whenId: "motion-is-moving",
         holdsWhen: "client",
       },
@@ -1051,7 +1051,7 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     onlyWhen: {
-      when: "the client chose 3D or animated",
+      when: "the client chose a film or made 3D",
       whenId: "motion-is-moving",
       holdsWhen: "client",
     },

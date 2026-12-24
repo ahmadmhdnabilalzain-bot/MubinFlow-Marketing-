@@ -898,7 +898,7 @@ For every task:
     row)
   - feeds: none
   - released: yes, by the client's own release
-- `website-motion-choice`: Website motion choice: static, 3D or animated
+- `website-motion-choice`: Website motion choice: live 3D, film or made 3D
   - stage production; cadence once
   - reviewed by: `creative-director`
   - signed off by: `operations-manager`
