@@ -64,6 +64,7 @@ describe("the style systems", () => {
   });
   // no texture or backdrop is drawn in code for a client page (5bc)
   it("name no texture and no backdrop", () => {
+    expect(S.length).toBeGreaterThan(6);
     for (const s of S) {
       expect(Object.keys(s), s.id).not.toContain("texture");
       expect(Object.keys(s), s.id).not.toContain("backdrop");
