@@ -887,8 +887,8 @@
    "bytes": 259865
   },
   "website/rules": {
-   "files": 31,
-   "bytes": 286034
+   "files": 32,
+   "bytes": 286685
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -899,16 +899,16 @@
    "bytes": 4487700
   },
   "social-content/rules": {
-   "files": 32,
-   "bytes": 261805
+   "files": 33,
+   "bytes": 262456
   },
   "seo-geo/rules": {
-   "files": 26,
-   "bytes": 210367
+   "files": 27,
+   "bytes": 211018
   },
   "social-campaigns/rules": {
-   "files": 28,
-   "bytes": 225028
+   "files": 29,
+   "bytes": 225679
   },
   "website/review-bar": {
    "files": 283,
@@ -935,12 +935,12 @@
    "bytes": 1480484
   },
   "logo-and-identity/rules": {
-   "files": 28,
-   "bytes": 239498
+   "files": 29,
+   "bytes": 240149
   },
   "ugc-photo-video/rules": {
-   "files": 26,
-   "bytes": 203375
+   "files": 27,
+   "bytes": 204026
   },
   "website/taste": {
    "files": 91,
@@ -11847,6 +11847,13 @@
      "094e2eeb95b59425",
      "rules",
      20004
+    ],
+    "maker-refusals.md": [
+     "What no maker's prompt may ask for",
+     "Read with the service's rules over every set of...",
+     "7aaa4518afb243f1",
+     "rules",
+     651
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",

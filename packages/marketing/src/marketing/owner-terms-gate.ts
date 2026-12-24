@@ -3,6 +3,7 @@
 // tools/gen-owner-terms.mjs) and the same rules, run where order mail
 // and briefs leave. A parity test holds the two to the same answers.
 import prices from "../../../../org/prices.json";
+import { judgeSums, theirNumbers } from "./owner-terms-figures";
 import { OWNER_TERM_PATTERNS, OWNER_TERM_TEXTS } from "./owner-terms-table";
 
 export type MarketingOwnerTermFault = {
@@ -19,6 +20,7 @@ const test = (k: string, l: string) => rx(k).test(l);
 const SET = prices.items.filter((x) => x.price > 0
   && x.id.startsWith("social-package-"))
   .map((x) => String(x.price).replace(/(?=\d{3}$)/, ",?"));
+const SET_PRICES = SET.map((x) => Number(x.replace(",?", "")));
 const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
   `\\baed\\s*(?:${SET.join("|")})\\b|\\b(?:${SET.join("|")})`
   + "\\s*(?:aed|dirhams?)\\b", "gi");
@@ -81,15 +83,20 @@ export const marketingOwnerTermLines = (text: string): string[] => text
   .filter((l) => l.trim().length > 0);
 
 /** Every fault of a text; `ids` limits the terms checked. */
-export function marketingOwnerTermFaults(text: string, ids?: string[]):
-MarketingOwnerTermFault[] {
+export function marketingOwnerTermFaults(text: string, ids?: string[],
+  theirs?: readonly string[]): MarketingOwnerTermFault[] {
   const out: MarketingOwnerTermFault[] = [];
   const hit = (id: string, line: string) => out.push({ id,
     term: TEXT[id] ?? id, line: line.trim() });
   const lines = marketingOwnerTermLines(text);
   // no promise to come back with a price said in the next sentence
   const waiting = lines.some(unset);
-  for (const line of lines) {
+  const known = theirs && theirNumbers(theirs);
+  for (const raw of lines) {
+    // in an agent's message a sum not the client's own is ours (5ca)
+    const sums = known && judgeSums(raw, known, SET_PRICES);
+    const line = sums && !sums.left ? sums.rest : raw;
+    if (sums?.left && !priceFault(line)) hit("4qq/4qy", raw);
     if (waiting && test("COME_BACK", line) && !priceFault(line)) {
       hit("4qq/4qy", line);
     }
@@ -112,22 +119,24 @@ export const marketingOwnerTermVisible = (html: string): string => html
 /** The faults of a client-facing text read at `where`: 'reply', 'brief',
  * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
  * (the client's voice). An unknown place throws. */
-export function marketingOwnerTermClientFaults(text: string, where: string):
-MarketingOwnerTermFault[] {
+export function marketingOwnerTermClientFaults(text: string, where: string,
+  theirs: readonly string[] = []): MarketingOwnerTermFault[] {
   const [kind = "", service = ""] = where.split(":");
   if (PUBLIC.includes(kind)) {
     const t = kind === "page-text" ? marketingOwnerTermVisible(text) : text;
     return marketingOwnerTermFaults(t, BRAND_IDS);
   }
   if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
-  const f = marketingOwnerTermFaults(text);
+  // a reply is an agent's own message; mails and briefs are written texts
+  const f = marketingOwnerTermFaults(text, undefined,
+    kind === "reply" ? theirs : undefined);
   return POSTS.includes(service) ? f.filter((x) => x.id !== "4gl") : f;
 }
 
 /** The faults as one sentence, or null when the text keeps the terms. */
-export function marketingOwnerTermProblem(text: string, where: string):
-string | null {
-  const f = marketingOwnerTermClientFaults(text, where);
+export function marketingOwnerTermProblem(text: string, where: string,
+  theirs?: readonly string[]): string | null {
+  const f = marketingOwnerTermClientFaults(text, where, theirs);
   return f.length === 0 ? null : f.map((x) =>
     `${x.id} (${x.term}): "${x.line}"`).join("; ");
 }
