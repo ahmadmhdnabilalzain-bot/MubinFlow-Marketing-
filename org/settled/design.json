@@ -821,6 +821,12 @@
 "line": 65,
 "says": "At most four colours in a mark; the script default.",
 "becomes": "Two, which is the script default."
+},
+{
+"file": "skills/graphic-designer/frameworks/colour.md",
+"line": 50,
+"says": "One asset: up to three hues.",
+"becomes": "No change for marketing pieces; marks and cards two."
 }
 ],
 "ownerDecides": [
@@ -987,6 +993,12 @@
 "line": 136,
 "says": "about 300 coated",
 "becomes": "holds"
+},
+{
+"file": "skills/graphic-designer/frameworks/print-review.md",
+"line": 20,
+"says": "Uncoated 280, ceiling 300.",
+"becomes": "No change; same answer."
 }
 ]
 },
@@ -1431,6 +1443,12 @@
 "line": 22,
 "says": "Foil type 8 pt up, 7 pt the floor.",
 "becomes": "Latin only; Arabic 8 pt or more."
+},
+{
+"file": "skills/graphic-designer/frameworks/packaging-and-finishing.md",
+"line": 68,
+"says": "Foil strokes 0.25 mm or thicker.",
+"becomes": "0.3 mm or wider."
 }
 ]
 },
@@ -1841,6 +1859,12 @@
 "line": 98,
 "says": "2 px ring, 2 px offset.",
 "becomes": "3 px, as above."
+},
+{
+"file": "skills/graphic-designer/frameworks/dev-handoff.md",
+"line": 53,
+"says": "Spec example: 2 px ring, offset 2.",
+"becomes": "3 px, as the foundations file."
 }
 ]
 },
@@ -1937,6 +1961,63 @@
 "line": 68,
 "says": "Read with a bilingual reader.",
 "becomes": "Run the automated Arabic gate."
+}
+]
+},
+{
+"question": "What is the smallest text on a 1080 px wide social picture?",
+"answer": [
+"24 px for any text, legal lines included; vertical stories 40",
+"px for running text."
+],
+"condition": [
+"The 24 px floor is for static feed pictures; a story is read",
+"at about a third of its width."
+],
+"authority": [
+"Pre-handoff checklist of the pack; story floor in large format",
+"file"
+],
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/graphic-designer/checklists/pre-handoff.md",
+"line": 54,
+"says": "At least 24 px.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/consent-and-disclosure-design.md",
+"line": 55,
+"says": "Footnotes not under 12 px.",
+"becomes": "Not under 24 px."
+},
+{
+"file": "skills/graphic-designer/frameworks/large-format-and-objects.md",
+"line": 100,
+"says": "Story text floor 40 px.",
+"becomes": "No change; say stories."
+}
+]
+},
+{
+"question": "What side margin does a desktop web page have?",
+"answer": "32 px minimum inside a container of 1200 px at most.",
+"condition": "A client system overrides it.",
+"authority": "Spacing scale of the foundations pack",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/design-foundations/space/spacing-scale.md",
+"line": 43,
+"says": "Desktop page margin 32 px.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/hierarchy.md",
+"line": 33,
+"says": "80 px side padding at 1440.",
+"becomes": "32 px margin; the container gives the rest."
 }
 ]
 }
