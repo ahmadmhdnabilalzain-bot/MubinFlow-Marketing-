@@ -89,6 +89,11 @@ To ask with the prices: what a social piece costs after its free round.
    cut; its open points went to code-backgrounds. Still open: a webp
    upload turned to png has no record, so hand-over refuses it;
    product.glb ships with no licence line.
+   USE (he asked 13:50Z): all 53 studies are filed and in the pool. The
+   concept calls of his site got their sector's five whole, but no order
+   records which study shaped what, and the walk-in was built without
+   them. Mends given out: 2fSHW reads nine and files what it took;
+   2dA6N opens all 53 to every look seat, and records and gates it.
 4. PROOF. `node --import tsx tools/pool-proof.mjs`. Every pool file now
    reaches some call (354 unreached before, 0 now). The per-agent proof
    waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
