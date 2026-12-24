@@ -49,6 +49,11 @@ export const OWNER_TERM_PATTERNS: Record<string,
       + "?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|pa"
       + "ckage)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b",
     flags: "i" },
+  FREE: {
+    source: "\\b(website|logo|package|campaign|audit)s?\\s+(is|"
+      + "are|comes?)\\s+free\\b|(الموقع|الشعار|الباقة)\\s+م"
+      + "جان",
+    flags: "i" },
   HEDGE: {
     source: "\\b(today|yet|at\u0020the\u0020moment|for\u0020now"
       + "|currently|right\u0020now|for\u0020the\u0020time"

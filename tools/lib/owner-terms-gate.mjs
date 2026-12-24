@@ -73,6 +73,10 @@ const HEDGE = alt(['\\b(today|yet|at the moment|for now|currently|right now',
 const HINT_EN = '(confirm|tell|write|revert)\\w*[^.\\n]*what '
   + '(is|may be|can be) (possible|offered|available)';
 const HINT = alt([HINT_EN, 'سيوافيكم[^.\\n]*ما يمكن تقديمه']);
+// 5ca: what we sell is never called free while its price is not set
+const FREE = alt(['\\b(website|logo|package|campaign|audit)s?\\s+'
+  + '(is|are|comes?)\\s+free\\b', '(الموقع|الشعار|الباقة)\\s+مجان']);
+
 const MONEY = alt(['\\b(discount|price|pricing|figure|fee)\\b',
   'خصم|سعر|رقم']);
 
@@ -114,7 +118,7 @@ const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
 export const PATTERNS = Object.fromEntries(Object.entries({
   NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
-  PACKAGE_WORD,
+  PACKAGE_WORD, FREE,
   HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
   TRANSLIT, BRAND,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
@@ -127,6 +131,7 @@ const aiFault = (l) => AI.test(l) && !AI_OK.test(l);
 const hostFault = (l) => HOST.test(l) && HOST_OFFER.test(l)
   && !NO_HOST.test(l);
 function priceFault(l) {
+  if (plain(l, FREE)) return true;
   if (plain(l, DISCOUNT)) return true;
   if (HINT.test(l) || (MONEY.test(l) && HEDGE.test(l))) return true;
   if (!TOPIC.test(l)) return false;

@@ -44,7 +44,7 @@ const aiFault = (l: string) => test("AI", l) && !test("AI_OK", l);
 const hostFault = (l: string) => test("HOST", l) && test("HOST_OFFER", l)
   && !test("NO_HOST", l);
 function priceFault(l: string): boolean {
-  if (plain(l, "DISCOUNT")) return true;
+  if (plain(l, "DISCOUNT") || plain(l, "FREE")) return true;
   if (test("HINT", l) || (test("MONEY", l) && test("HEDGE", l))) {
     return true;
   }

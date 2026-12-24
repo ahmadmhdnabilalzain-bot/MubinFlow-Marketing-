@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
-  marketingPriceShown, marketingPriceTableOf,
+  finishPaid, marketingPriceShown, marketingPriceTableOf,
 } from "../src";
 import { choiceFor } from "../src/period";
 import { signedUp, world } from "./kit";
@@ -70,6 +70,10 @@ describe("5ca: the real table sets no price", () => {
       expect(paid.invoice).toBeUndefined();
       expect(w.pay.pending.size).toBe(made);
       expect(marketingPriceShown({}, paid)).toBe(false);
+      // the hand-over that follows gives it no invoice either
+      await finishPaid({ book: w.book, pay: w.pay.port,
+        supplier: w.supplier, now: w.now }, client, id);
+      expect((await w.book.order(client, id))!.invoice).toBeUndefined();
     });
   it("lets no one else open an order at 0", async () => {
     const { w, client, id } = await ordered("website",
