@@ -171,11 +171,16 @@ async function finalMix({ library, out, d }) {
 }
 
 export async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
-  id, d }) {
+  id, d, hitAt }) {
   const secs = made.reduce((a, m) => a + m.seconds, 0);
   const score = await laidScore({ film, out, seconds: secs, d,
     bed: bed?.file ? bed : undefined });
-  const effects = await laidEffects({ film, made, cut, out, d });
+  const effects = await laidEffects({ film, made, cut, out, d, hitAt });
+  if (hitAt !== undefined && effects?.verdict !== 'laid') {
+    throw Object.assign(new Error('film held: the title\'s deep hit was not '
+      + `laid: ${effects?.reason ?? 'no sound step'} (LEDGER 5ax)`),
+    { unprepared: true });
+  }
   const loudness = await loudened({ out, d });
   // the library bed goes on after, so the loudness step cannot lift it
   const library = film.score ? undefined
