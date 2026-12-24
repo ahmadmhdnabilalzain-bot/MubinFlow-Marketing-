@@ -7,6 +7,12 @@
  ],
  "infra": [
   {
+   "why": "the film speech render: the loop's render port",
+   "files": [
+    "tools/lib/social-genfilm-speech.mjs"
+   ]
+  },
+  {
    "why": "the app-look dry run's scripted seat: no model is asked",
    "files": [
     "tools/lib/app-look/standin.mjs"

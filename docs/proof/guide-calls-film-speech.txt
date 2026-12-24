@@ -1,0 +1,8 @@
+== call: draft, 22274 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== call: review, 22369 characters
+whole docs/benchmarks/makers/sound-elevenlabs.md: yes
+== sent https://api.elevenlabs.io/v1/text-to-speech/made-up-voice?output_format=mp3_44100_128
+{"text":"[warmly] Fresh from the oven at seven, come by.","model_id":"eleven_v4","language_code":"en"}
+== sent https://api.elevenlabs.io/v1/text-to-speech/made-up-voice?output_format=mp3_44100_128
+{"text":"[warmly] Fresh from the oven at seven, come by.","model_id":"eleven_v4","language_code":"en"}
