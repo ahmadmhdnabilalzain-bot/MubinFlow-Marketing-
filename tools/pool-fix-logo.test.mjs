@@ -117,7 +117,8 @@ test('the card pack states the ban-compliant numbers', () => {
     'skills/business-kit-designer/playbooks/make-the-business-card.md');
   assert.match(card, /90 x 50 mm/);
   assert.match(card, /at most 14 mm/);
-  assert.match(card, /two by default, English on one and Arabic/);
+  assert.match(card, new RegExp('two by default \\(4tb\\); where the client'
+    + ' chose English and\\s+Arabic, one on each'));
   const spec = read(
     'skills/business-kit-designer/frameworks/kit-spec-table.md');
   assert.match(spec, /6 to 8 mm/);
