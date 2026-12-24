@@ -209,3 +209,5 @@ One line a fault: file, line after mending, said, now, why.
   books photography; now: a print run; why: no shoots.
 - skills/project-manager/playbooks/tender-costing.md line 149: said: price
   weekly client reports; now: monthly and live dashboard; why: 4wz.
+- skills/project-manager/uae.md line 67: said: book client calls in Ramadan;
+  now: send client asks; why: no calls.
