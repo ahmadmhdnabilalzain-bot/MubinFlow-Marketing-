@@ -39,7 +39,8 @@ that governs the message into the message, in the client's language.
 
 1. List the rules the reply touches: a free round, the delivery clock, the
    48-hour content approval, who may approve.
-2. For each, write one sentence with its number: "one free round on a social
+2. For each, write one sentence with its number: "one round of changes on a
+   social
    piece; a third round on a website or logo is refused plainly".
 3. State the clock for what you send back (social posts only: approved after
    48 hours of silence).
@@ -48,7 +49,7 @@ that governs the message into the message, in the client's language.
 5. For extra work, say it is a new order the client places and pays first.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
-"only the music". Reply: the free round is used; a new version is a new
+"only the music". Reply: the round of changes is used; a new version is a new
 order, placed and paid first, with no price quoted; the date is set when the
 order is paid.
 
