@@ -1701,7 +1701,7 @@ replaced is left out. The full entry is in LEDGER.md
   (sign up and order there once it launches).
 - 4sx: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its Start links
   to the MubinFlow - Marketing client app built in this repo (sign-in and
-  start), not to Contact.
+  start), not to Contact. (The "Live" mark is replaced by 5bk.)
 - 4sy: "make sure the workflow has no gaps cause i am expecting 0 bugs".
 - 4sz: no visual work proceeds until check-ui-bans is on keen and wired into
   `npm run check` over lab/ and apps/; every visual commit runs it; a visual
@@ -2683,4 +2683,4 @@ replaced is left out. The full entry is in LEDGER.md
   "coming soon"); a product that is named is ready. The word stays free where it
   means something else, such as a record that updates as people work. The
   reviews of this order already have his word in 4yq ("allow all"), one recorded
-  entry a review.
+  entry a review. This replaces the "Live" mark of 4sx; its Start link stands.
