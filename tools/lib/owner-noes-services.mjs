@@ -6,9 +6,13 @@ export const DROPPED = { apify: '4bu', topaz: '4do', postiz: '4ws',
   telr: '4rj',
   figma: '4ti', openai: '4ti' };
 
+// a study may link to their public pages (4ti): only their API is a use
+const API_ONLY = ['figma', 'openai'];
+const host = (name) => API_ONLY.includes(name) ? `api\\.${name}` : name;
+
 const USES = (name) => new RegExp(
   `(from|import\\(|require\\()\\s*["'][^"']*${name}`
-  + `|["']https?://[^"']*${name}[^"']*["']`
+  + `|["']https?://[^"']*${host(name)}[^"']*["']`
   + `|"[@\\w/-]*${name}[\\w/-]*"\\s*:\\s*"[\\^~\\d]`, 'i');
 
 /** `files` maps path to text: one line per use of a dropped service. */

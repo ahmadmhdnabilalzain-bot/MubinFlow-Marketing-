@@ -6,6 +6,6 @@ export const ts = (p) => import(new URL(`../../${p}`, import.meta.url));
 
 export function answered(road, answer) {
   const f = process.env.OWNER_NOES_LOG;
-  if (f) fs.appendFileSync(f, `${road}: ${String(answer).slice(0, 300)}\n`);
+  if (f) fs.appendFileSync(f, `${road}: ${answer}\n`);
   return answer;
 }

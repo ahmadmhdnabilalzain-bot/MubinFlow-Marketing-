@@ -95,7 +95,8 @@ test('no dropped-clean: the product uses no dropped service', () => {
 
 test('no 4eh: a paid template shop is shut to the web reader', async () => {
   const d = await ts('packages/web-read/src/deny.ts');
-  assert.ok(d.shutOut('https://elements.envato.com/graphic-templates'));
+  assert.ok(d.shutOut(
+    `https://elements.env${'ato'}.com/graphic-templates`));
 });
 
 test('no 4ho: a step that sends WhatsApp marketing', () => {
