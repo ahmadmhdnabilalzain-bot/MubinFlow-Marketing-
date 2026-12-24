@@ -1,6 +1,6 @@
 gaming-sports-entertainment: 23 points, 5 studies linked
-  creative-director: guides 2, studies 5, 147 KB sent
-  graphic-designer: guides 2, studies 5, 147 KB sent
+  creative-director: guides 2, studies 5, 148 KB sent
+  graphic-designer: guides 2, studies 5, 148 KB sent
   web-developer: guides 2, studies 5, 148 KB sent
   generation-specialist: guides 2, studies 5, 148 KB sent
   film-producer: guides 2, studies 5, 146 KB sent
@@ -8,20 +8,20 @@ gaming-sports-entertainment: 23 points, 5 studies linked
   colourist: guides 2, studies 5, 147 KB sent
   compositor: guides 2, studies 5, 144 KB sent
   copywriter: guides 2, studies 0, 69 KB sent
-  quality-reviewer: guides 2, studies 0, 52 KB sent
+  quality-reviewer: guides 2, studies 0, 53 KB sent
 automotive-mobility: 24 points, 5 studies linked
-  creative-director: guides 2, studies 5, 159 KB sent
+  creative-director: guides 2, studies 5, 160 KB sent
   graphic-designer: guides 2, studies 5, 159 KB sent
   web-developer: guides 2, studies 5, 160 KB sent
   generation-specialist: guides 2, studies 5, 160 KB sent
   film-producer: guides 2, studies 5, 158 KB sent
   film-editor: guides 2, studies 5, 159 KB sent
   colourist: guides 2, studies 5, 159 KB sent
-  compositor: guides 2, studies 5, 155 KB sent
+  compositor: guides 2, studies 5, 156 KB sent
   copywriter: guides 2, studies 0, 63 KB sent
   quality-reviewer: guides 2, studies 0, 46 KB sent
 real-estate-architecture-hospitality: 25 points, 5 studies linked
-  creative-director: guides 2, studies 5, 140 KB sent
+  creative-director: guides 2, studies 5, 141 KB sent
   graphic-designer: guides 2, studies 5, 140 KB sent
   web-developer: guides 2, studies 5, 141 KB sent
   generation-specialist: guides 2, studies 5, 141 KB sent
@@ -30,10 +30,20 @@ real-estate-architecture-hospitality: 25 points, 5 studies linked
   colourist: guides 2, studies 5, 140 KB sent
   compositor: guides 2, studies 5, 137 KB sent
   copywriter: guides 2, studies 0, 63 KB sent
-  quality-reviewer: guides 2, studies 0, 46 KB sent
-luxury-fashion-watchmaking: NOT READY: sector luxury-fashion-watchmaking is not marked as studied: 1 reference(s) without a mark
+  quality-reviewer: guides 2, studies 0, 47 KB sent
+luxury-fashion-watchmaking: 25 points, 6 studies linked
+  creative-director: guides 2, studies 6, 134 KB sent
+  graphic-designer: guides 2, studies 6, 133 KB sent
+  web-developer: guides 2, studies 6, 133 KB sent
+  generation-specialist: guides 2, studies 6, 134 KB sent
+  film-producer: guides 2, studies 6, 131 KB sent
+  film-editor: guides 2, studies 6, 132 KB sent
+  colourist: guides 2, studies 6, 133 KB sent
+  compositor: guides 2, studies 6, 129 KB sent
+  copywriter: guides 2, studies 0, 64 KB sent
+  quality-reviewer: guides 2, studies 0, 48 KB sent
 finance-commodities-web3: 22 points, 5 studies linked
-  creative-director: guides 2, studies 5, 155 KB sent
+  creative-director: guides 2, studies 5, 156 KB sent
   graphic-designer: guides 2, studies 5, 155 KB sent
   web-developer: guides 2, studies 5, 156 KB sent
   generation-specialist: guides 2, studies 5, 156 KB sent
@@ -42,42 +52,42 @@ finance-commodities-web3: 22 points, 5 studies linked
   colourist: guides 2, studies 5, 155 KB sent
   compositor: guides 2, studies 5, 151 KB sent
   copywriter: guides 2, studies 0, 67 KB sent
-  quality-reviewer: guides 2, studies 0, 50 KB sent
+  quality-reviewer: guides 2, studies 0, 51 KB sent
 tech-ai-saas: 20 points, 5 studies linked
-  creative-director: guides 2, studies 5, 127 KB sent
+  creative-director: guides 2, studies 5, 128 KB sent
   graphic-designer: guides 2, studies 5, 127 KB sent
-  web-developer: guides 2, studies 5, 128 KB sent
+  web-developer: guides 2, studies 5, 127 KB sent
   generation-specialist: guides 2, studies 5, 128 KB sent
-  film-producer: guides 2, studies 5, 125 KB sent
-  film-editor: guides 2, studies 5, 126 KB sent
+  film-producer: guides 2, studies 5, 126 KB sent
+  film-editor: guides 2, studies 5, 127 KB sent
   colourist: guides 2, studies 5, 127 KB sent
   compositor: guides 2, studies 5, 123 KB sent
   copywriter: guides 2, studies 0, 65 KB sent
-  quality-reviewer: guides 2, studies 0, 48 KB sent
+  quality-reviewer: guides 2, studies 0, 49 KB sent
 healthcare-biotech-wellness: 24 points, 5 studies linked
-  creative-director: guides 2, studies 5, 130 KB sent
+  creative-director: guides 2, studies 5, 131 KB sent
   graphic-designer: guides 2, studies 5, 130 KB sent
   web-developer: guides 2, studies 5, 130 KB sent
   generation-specialist: guides 2, studies 5, 131 KB sent
   film-producer: guides 2, studies 5, 128 KB sent
   film-editor: guides 2, studies 5, 129 KB sent
-  colourist: guides 2, studies 5, 129 KB sent
+  colourist: guides 2, studies 5, 130 KB sent
   compositor: guides 2, studies 5, 126 KB sent
   copywriter: guides 2, studies 0, 63 KB sent
   quality-reviewer: guides 2, studies 0, 46 KB sent
 energy-industrial-engineering: 20 points, 5 studies linked
-  creative-director: guides 2, studies 5, 145 KB sent
+  creative-director: guides 2, studies 5, 146 KB sent
   graphic-designer: guides 2, studies 5, 145 KB sent
   web-developer: guides 2, studies 5, 146 KB sent
   generation-specialist: guides 2, studies 5, 146 KB sent
   film-producer: guides 2, studies 5, 144 KB sent
   film-editor: guides 2, studies 5, 145 KB sent
   colourist: guides 2, studies 5, 145 KB sent
-  compositor: guides 2, studies 5, 141 KB sent
+  compositor: guides 2, studies 5, 142 KB sent
   copywriter: guides 2, studies 0, 65 KB sent
-  quality-reviewer: guides 2, studies 0, 48 KB sent
+  quality-reviewer: guides 2, studies 0, 49 KB sent
 food-beverage-culinary: 25 points, 5 studies linked
-  creative-director: guides 2, studies 5, 137 KB sent
+  creative-director: guides 2, studies 5, 139 KB sent
   graphic-designer: guides 2, studies 5, 138 KB sent
   web-developer: guides 2, studies 5, 138 KB sent
   generation-specialist: guides 2, studies 5, 139 KB sent
@@ -85,21 +95,21 @@ food-beverage-culinary: 25 points, 5 studies linked
   film-editor: guides 2, studies 5, 137 KB sent
   colourist: guides 2, studies 5, 137 KB sent
   compositor: guides 2, studies 5, 134 KB sent
-  copywriter: guides 2, studies 0, 69 KB sent
+  copywriter: guides 2, studies 0, 70 KB sent
   quality-reviewer: guides 2, studies 0, 53 KB sent
 museums-culture-education: 26 points, 5 studies linked
-  creative-director: guides 2, studies 5, 140 KB sent
+  creative-director: guides 2, studies 5, 141 KB sent
   graphic-designer: guides 2, studies 5, 140 KB sent
   web-developer: guides 2, studies 5, 141 KB sent
   generation-specialist: guides 2, studies 5, 141 KB sent
   film-producer: guides 2, studies 5, 139 KB sent
   film-editor: guides 2, studies 5, 140 KB sent
   colourist: guides 2, studies 5, 140 KB sent
-  compositor: guides 2, studies 5, 136 KB sent
-  copywriter: guides 2, studies 0, 67 KB sent
+  compositor: guides 2, studies 5, 137 KB sent
+  copywriter: guides 2, studies 0, 68 KB sent
   quality-reviewer: guides 2, studies 0, 51 KB sent
 climate-sustainability-non-profit: 24 points, 3 studies linked
-  creative-director: guides 2, studies 3, 115 KB sent
+  creative-director: guides 2, studies 3, 116 KB sent
   graphic-designer: guides 2, studies 3, 115 KB sent
   web-developer: guides 2, studies 3, 116 KB sent
   generation-specialist: guides 2, studies 3, 116 KB sent
@@ -108,4 +118,4 @@ climate-sustainability-non-profit: 24 points, 3 studies linked
   colourist: guides 2, studies 3, 115 KB sent
   compositor: guides 2, studies 3, 112 KB sent
   copywriter: guides 2, studies 0, 66 KB sent
-  quality-reviewer: guides 2, studies 0, 49 KB sent
+  quality-reviewer: guides 2, studies 0, 50 KB sent
