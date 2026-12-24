@@ -1,0 +1,170 @@
+{
+ "site": "tracing-art",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 15
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 49
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 72.7
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 107
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 186
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 207
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 218
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 236
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 249
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 272
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 300
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 312
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 6
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 6.9
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 7.7
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 8.2
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 8.7
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 9.8
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 179
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 181
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 182.5
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 184
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 188
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 204
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 295.5
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 297
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 300
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 302
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 303.8
+    },
+    {
+     "video": "20261223-142113-study-a-rec-098-desktop.mp4",
+     "t": 305.8
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 520,
+   "stills": [
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 6.7
+    },
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 10
+    },
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 23.3
+    },
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 30
+    },
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 33.3
+    },
+    {
+     "video": "20261223-144517-study-a-rec-016-phone.mp4",
+     "t": 37
+    }
+   ]
+  }
+ ]
+}

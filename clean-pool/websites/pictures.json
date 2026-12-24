@@ -1,36 +1,1828 @@
 {
- "igloo-inc": {
-  "sheets": [
-   {
-    "file": "igloo-inc-1-visit.webp",
-    "stills": [
-     1,
-     10
-    ],
-    "sha256": "2f50ffd22751a18a5f4a857472ba56b8dc570da22428954fa5acd145db50f5f6",
-    "bytes": 329536,
-    "stored": "20261224-195222-model-igloo-inc-1-visit.webp"
-   },
-   {
-    "file": "igloo-inc-2-motion.webp",
-    "stills": [
-     11,
-     28
-    ],
-    "sha256": "91b67fb029729def3802808b8d4bf59ea7aea119052ddec449d36daa6425ca9c",
-    "bytes": 298408,
-    "stored": "20261224-195232-model-igloo-inc-2-motion.webp"
-   },
-   {
-    "file": "igloo-inc-3-phone.webp",
-    "stills": [
-     29,
-     34
-    ],
-    "sha256": "1d807a18315232966e52de5a16f36f90dbfc983d6f78973a2628799d67410504",
-    "bytes": 205502,
-    "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
-   }
-  ]
- }
+  "igloo-inc": {
+    "sheets": [
+      {
+        "file": "igloo-inc-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "2f50ffd22751a18a5f4a857472ba56b8dc570da22428954fa5acd145db50f5f6",
+        "bytes": 329536,
+        "stored": "20261224-195222-model-igloo-inc-1-visit.webp"
+      },
+      {
+        "file": "igloo-inc-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "91b67fb029729def3802808b8d4bf59ea7aea119052ddec449d36daa6425ca9c",
+        "bytes": 298408,
+        "stored": "20261224-195232-model-igloo-inc-2-motion.webp"
+      },
+      {
+        "file": "igloo-inc-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "1d807a18315232966e52de5a16f36f90dbfc983d6f78973a2628799d67410504",
+        "bytes": 205502,
+        "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
+      }
+    ]
+  },
+  "anima-wellness": {
+    "sheets": [
+      {
+        "file": "anima-wellness-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "3811c30a8db78b82e4ec4e64bcd11e161bd46bb81e987274932d20b80e69fe1c",
+        "bytes": 250188,
+        "stored": "20261224-202012-a-anima-wellness-1-visit.webp"
+      },
+      {
+        "file": "anima-wellness-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "701cac2e3ad7ca3ec3ffe5026aa95ec6ed74088c35555732b6e2b7511b0e67ea",
+        "bytes": 221566,
+        "stored": "20261224-202019-a-anima-wellness-2-motion.webp"
+      },
+      {
+        "file": "anima-wellness-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "34c6bcf485bf619f23e8b3972fd1ab7c404eb8f2e9a670c3038d61687b56b3d4",
+        "bytes": 245876,
+        "stored": "20261224-202021-a-anima-wellness-3-phone.webp"
+      }
+    ]
+  },
+  "vibrant-wellness": {
+    "sheets": [
+      {
+        "file": "vibrant-wellness-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "c9634cf4ff019b1398fb78c9d0d677e785132e6e8500eb4fca5b1c94ac0e2805",
+        "bytes": 287164,
+        "stored": "20261224-202319-a-vibrant-wellness-1-visit.webp"
+      },
+      {
+        "file": "vibrant-wellness-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "e6a6d47abe7e7fdecdb7fe59517ba0d893edf04c294f7d4884e9850320918519",
+        "bytes": 241502,
+        "stored": "20261224-202327-a-vibrant-wellness-2-motion.webp"
+      },
+      {
+        "file": "vibrant-wellness-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "c66efe9aa7b94ce6372e457c7365b7ccd0c627a4b2d41a48c8591fb62a2d94e5",
+        "bytes": 131334,
+        "stored": "20261224-202329-a-vibrant-wellness-3-phone.webp"
+      }
+    ]
+  },
+  "m2-clinic": {
+    "sheets": [
+      {
+        "file": "m2-clinic-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "013eb4cb7ce9ce88be4e081f6fc3f83e835df85b91db3e6a8a39ccaebe1507cf",
+        "bytes": 256868,
+        "stored": "20261224-202333-a-m2-clinic-1-visit.webp"
+      },
+      {
+        "file": "m2-clinic-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "c41fff01598aa1eb55cc2a149ff5988d62f30649cc4c0d89851bedda8ef6dfcb",
+        "bytes": 279136,
+        "stored": "20261224-202341-a-m2-clinic-2-motion.webp"
+      },
+      {
+        "file": "m2-clinic-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "ec611899ee07ef645b4adbf6dd2f585b0936b8ce75b2dea6742891ca4af59089",
+        "bytes": 283018,
+        "stored": "20261224-202342-a-m2-clinic-3-phone.webp"
+      }
+    ]
+  },
+  "google-cloud-healthcare": {
+    "sheets": [
+      {
+        "file": "google-cloud-healthcare-1-visit.webp",
+        "stills": [
+          1,
+          9
+        ],
+        "sha256": "5432756176d5a8f7b63f3eeb00e3d7cbeba0c4072227d5df5c3c6d28bb552a17",
+        "bytes": 176948,
+        "stored": "20261224-203216-a-google-cloud-healthcare-1-visit.webp"
+      },
+      {
+        "file": "google-cloud-healthcare-2-motion.webp",
+        "stills": [
+          10,
+          27
+        ],
+        "sha256": "01ad1342fdee1f5e72384adc16200f5c834dd5805fddc4b8e76b7d78769522fe",
+        "bytes": 180234,
+        "stored": "20261224-203219-a-google-cloud-healthcare-2-motion.webp"
+      }
+    ]
+  },
+  "good-meat": {
+    "sheets": [
+      {
+        "file": "good-meat-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "e10d34dfd94d476c456230c48737d4d89bab5f150388b857687141d4d2a1f0e2",
+        "bytes": 597558,
+        "stored": "20261224-203547-a-good-meat-1-visit.webp"
+      },
+      {
+        "file": "good-meat-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "062eb628435bf19d0f2c70e9c8460264a2af914165a4479782d0afb9ec5ddff8",
+        "bytes": 634046,
+        "stored": "20261224-203558-a-good-meat-2-motion.webp"
+      },
+      {
+        "file": "good-meat-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "16798aebf796e4c697b6546d88fec60ce349edf9e59bcf3e795478829c81abfe",
+        "bytes": 597846,
+        "stored": "20261224-203559-a-good-meat-3-phone.webp"
+      }
+    ]
+  },
+  "seed": {
+    "sheets": [
+      {
+        "file": "seed-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "1244db62b2b62ed97a6d0e25c50a0f29794a51045e7dc2459a1335edfc295ef3",
+        "bytes": 421036,
+        "stored": "20261224-204128-a-seed-1-visit.webp"
+      },
+      {
+        "file": "seed-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "d22fa83741161b9dbd76015d2fd3d3baca19ef5d1514c73563180905bad85150",
+        "bytes": 348030,
+        "stored": "20261224-204135-a-seed-2-motion.webp"
+      },
+      {
+        "file": "seed-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "b1236dbc6345b8a8c69eadb4dbf2bf462cde690b770f21999f37daee4bef39ca",
+        "bytes": 218408,
+        "stored": "20261224-204136-a-seed-3-phone.webp"
+      }
+    ]
+  },
+  "navigate": {
+    "sheets": [
+      {
+        "file": "navigate-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "71d308960d924f6903b3ccbb02fa690f672c3d1e10761f4d7ed7f88c6949e5e3",
+        "bytes": 321944,
+        "stored": "20261224-204741-a-navigate-1-visit.webp"
+      },
+      {
+        "file": "navigate-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "754f675a528b8810efb6e2dced3457feea9cc4987e3f8e66fbee0df73b9eb8f1",
+        "bytes": 213696,
+        "stored": "20261224-204744-a-navigate-2-motion.webp"
+      }
+    ]
+  },
+  "artis-milky-way": {
+    "sheets": [
+      {
+        "file": "artis-milky-way-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "79b53634b2e51d987af5071c86b2381ee9c61b0e811d651b4647fa3a082e3adc",
+        "bytes": 486792,
+        "stored": "20261224-205109-a-artis-milky-way-1-visit.webp"
+      },
+      {
+        "file": "artis-milky-way-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "cd9c18cc6926137d7bd7db5208a915eab9c4ef454132301091f8bbd56d78da8b",
+        "bytes": 383656,
+        "stored": "20261224-205120-a-artis-milky-way-2-motion.webp"
+      },
+      {
+        "file": "artis-milky-way-3-phone.webp",
+        "stills": [
+          31,
+          35
+        ],
+        "sha256": "f29774c6945064a8499a7e15dcaf262bac555bb53868297c4a361dcc08251a90",
+        "bytes": 216008,
+        "stored": "20261224-205121-a-artis-milky-way-3-phone.webp"
+      }
+    ]
+  },
+  "esa-eclipse-trio": {
+    "sheets": [
+      {
+        "file": "esa-eclipse-trio-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "8802d473e70a6070c836138dd3176ac1f5e17720a808e7ec0d7f52c744ce6684",
+        "bytes": 279104,
+        "stored": "20261224-205438-a-esa-eclipse-trio-1-visit.webp"
+      },
+      {
+        "file": "esa-eclipse-trio-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "ef28635506706128cc7deb79a7372dcd3c6e1ef35eadbe69bb86c96a4fbe3ba4",
+        "bytes": 145390,
+        "stored": "20261224-205446-a-esa-eclipse-trio-2-motion.webp"
+      },
+      {
+        "file": "esa-eclipse-trio-3-phone.webp",
+        "stills": [
+          31,
+          35
+        ],
+        "sha256": "7bb88057218394fd03dc9f9e0e2b85e9299db4abf6d2416187d9ee6c4230db8a",
+        "bytes": 213874,
+        "stored": "20261224-205447-a-esa-eclipse-trio-3-phone.webp"
+      }
+    ]
+  },
+  "polestar": {
+    "sheets": [
+      {
+        "file": "polestar-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "5dfe0469007a253845121ef0b5bb0bfbf1de8e76d313880798b155a212d249de",
+        "bytes": 376508,
+        "stored": "20261224-202520-b-polestar-1-visit.webp"
+      },
+      {
+        "file": "polestar-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "a2968253f16266372433059e1d8952011c701e1b290bb0ed54c645cde84c7f24",
+        "bytes": 286148,
+        "stored": "20261224-202528-b-polestar-2-motion.webp"
+      },
+      {
+        "file": "polestar-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "8cb8d74ab8d2a05924f5a898248fd83765008d0bc2e1fab0bcaac48a6eee1717",
+        "bytes": 313124,
+        "stored": "20261224-202530-b-polestar-3-phone.webp"
+      }
+    ]
+  },
+  "rivian": {
+    "sheets": [
+      {
+        "file": "rivian-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "072695ca3d922fe1fa4872b265ef683492c88c0214bd795e7184bdfcfb28bad5",
+        "bytes": 418298,
+        "stored": "20261224-202755-b-rivian-1-visit.webp"
+      },
+      {
+        "file": "rivian-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "9b791bacd6d2cb0af825d7b0931086e46312b34ccbd5a641793939fd81111d81",
+        "bytes": 341850,
+        "stored": "20261224-202804-b-rivian-2-motion.webp"
+      },
+      {
+        "file": "rivian-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "5565e30ae3422f85e583884bf58bab9e4e6f527bcecf8d6e86c1319fa55c299b",
+        "bytes": 279204,
+        "stored": "20261224-202805-b-rivian-3-phone.webp"
+      }
+    ]
+  },
+  "lightship": {
+    "sheets": [
+      {
+        "file": "lightship-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "d78233bafe8a740d60a1678b8406cacb68aead914f62db92db0127f074dbb627",
+        "bytes": 486898,
+        "stored": "20261224-203528-b-lightship-1-visit.webp"
+      },
+      {
+        "file": "lightship-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "cfd26207f0b9a1392247279f97c6e036cc7602acc7885e18899aa481c1cf0428",
+        "bytes": 440172,
+        "stored": "20261224-203536-b-lightship-2-motion.webp"
+      },
+      {
+        "file": "lightship-3-phone.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "62fb9c004226d6c5a37674c64e20832342ec6f6d396cf343cb02a3a4232acc30",
+        "bytes": 270638,
+        "stored": "20261224-203537-b-lightship-3-phone.webp"
+      }
+    ]
+  },
+  "forge-automotive": {
+    "sheets": [
+      {
+        "file": "forge-automotive-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "8e0dd175b895c0b5cdb76f3d345cf42f6d5637cf8a24e7631b670f0fe28055a2",
+        "bytes": 471414,
+        "stored": "20261224-204246-b-forge-automotive-1-visit.webp"
+      },
+      {
+        "file": "forge-automotive-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "909b302f2420a3d10f9dbf4dff14bfb4f4cea71786932d6c24c821be068fbaea",
+        "bytes": 349112,
+        "stored": "20261224-204256-b-forge-automotive-2-motion.webp"
+      },
+      {
+        "file": "forge-automotive-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "bf02c1f8fae1d56a41bfa6bd6eb77dd8c5cab6c1678986450e5ba21d5fe54acb",
+        "bytes": 224728,
+        "stored": "20261224-204257-b-forge-automotive-3-phone.webp"
+      }
+    ]
+  },
+  "general-fusion": {
+    "sheets": [
+      {
+        "file": "general-fusion-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "2ae1769b7c46cd9143634f7c9d37327fafb32fa4f53080330b78a8bc953d2176",
+        "bytes": 646060,
+        "stored": "20261224-204842-b-general-fusion-1-visit.webp"
+      },
+      {
+        "file": "general-fusion-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "fb6b0a02543ff1f37341894fbe5fd6851e934d95dfad726c3c0bc88e78c83895",
+        "bytes": 563044,
+        "stored": "20261224-204852-b-general-fusion-2-motion.webp"
+      },
+      {
+        "file": "general-fusion-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "2334a1b5d6d8b0f72474eb861114fbe08db1e4ae37a0491e9eefffab0d5eab2f",
+        "bytes": 287514,
+        "stored": "20261224-204853-b-general-fusion-3-phone.webp"
+      }
+    ]
+  },
+  "zettajoule": {
+    "sheets": [
+      {
+        "file": "zettajoule-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "0c06b901c591c45dd5b8a320f718fd00cce4759934274d94d684aa1067ad8a79",
+        "bytes": 583500,
+        "stored": "20261224-205330-b-zettajoule-1-visit.webp"
+      },
+      {
+        "file": "zettajoule-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "eae8087909c74afe547cf247c120f8f131cdc0474eedd76888dbb5ee72d6ead4",
+        "bytes": 288374,
+        "stored": "20261224-205337-b-zettajoule-2-motion.webp"
+      },
+      {
+        "file": "zettajoule-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "6be86c2e081bd806f17ac59c0482e478070cacc34f0dad4dd66a11bcc5b8cb00",
+        "bytes": 233794,
+        "stored": "20261224-205338-b-zettajoule-3-phone.webp"
+      }
+    ]
+  },
+  "on-energy": {
+    "sheets": [
+      {
+        "file": "on-energy-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "afbb975aedd430ba71f6d47fb4c8b9f61da18fc3f2fc26b06b5d257ae9b4a6c9",
+        "bytes": 643808,
+        "stored": "20261224-210004-b-on-energy-1-visit.webp"
+      },
+      {
+        "file": "on-energy-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "e3243f42f835cf0fc978324f9e9b8f345d66e8ba2bdd23fb0781e24c7fcd2069",
+        "bytes": 661756,
+        "stored": "20261224-210014-b-on-energy-2-motion.webp"
+      },
+      {
+        "file": "on-energy-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "a40caadeac6266142eb4136e115ec999261df9486e2f39926e83be9d15e4c690",
+        "bytes": 207892,
+        "stored": "20261224-210016-b-on-energy-3-phone.webp"
+      }
+    ]
+  },
+  "cartier-le-choeur-des-pierres": {
+    "sheets": [
+      {
+        "file": "cartier-le-choeur-des-pierres-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "d4c03d379607b917f86f28ee79f23ce1082e254cacf366836ba982e1ce3847f8",
+        "bytes": 422018,
+        "stored": "20261224-201505-c-cartier-le-choeur-des-pierres-1-visit.webp"
+      },
+      {
+        "file": "cartier-le-choeur-des-pierres-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "82e51557c05be3e4de00b3e4b0239aa1a2e45f78b98eb617688a0d93870bba42",
+        "bytes": 236172,
+        "stored": "20261224-201516-c-cartier-le-choeur-des-pierres-2-motion.webp"
+      },
+      {
+        "file": "cartier-le-choeur-des-pierres-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "0bb33965fbab7aefc2770c84f61f5bdf483a4e2328a72b02ab1c85b973b829bb",
+        "bytes": 143902,
+        "stored": "20261224-201518-c-cartier-le-choeur-des-pierres-3-phone.webp"
+      }
+    ]
+  },
+  "cartier-watches-and-wonders": {
+    "sheets": [
+      {
+        "file": "cartier-watches-and-wonders-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "846d5888a5f03a5d6243b75592acb9b9ef8ac0e8537920025d32cb22d5c836ad",
+        "bytes": 351404,
+        "stored": "20261224-201820-c-cartier-watches-and-wonders-1-visit.webp"
+      },
+      {
+        "file": "cartier-watches-and-wonders-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "6b600e2ecbf991ba55687783a108da7ba3cec0b61aa8bda823984d2cde3c5e5a",
+        "bytes": 281596,
+        "stored": "20261224-201832-c-cartier-watches-and-wonders-2-motion.webp"
+      },
+      {
+        "file": "cartier-watches-and-wonders-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "1aa89353a2365e1f22e3ef1d94481feb64714cb2f0b3cddf38af5797989124fb",
+        "bytes": 194602,
+        "stored": "20261224-201834-c-cartier-watches-and-wonders-3-phone.webp"
+      }
+    ]
+  },
+  "dior-dioriviera": {
+    "sheets": [
+      {
+        "file": "dior-dioriviera-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "e6060f8a895889fde45c0be3ce80630df62892d32de4941a9b2f738b4c9d637e",
+        "bytes": 534344,
+        "stored": "20261224-202325-c-dior-dioriviera-1-visit.webp"
+      },
+      {
+        "file": "dior-dioriviera-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "4e6aaf7626756d8226b7d46f17ced403ba9a0ba65ed6ba029f58daeb65be64c0",
+        "bytes": 669360,
+        "stored": "20261224-202329-c-dior-dioriviera-2-motion.webp"
+      },
+      {
+        "file": "dior-dioriviera-3-print.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "fb173de7b77b834a648dccfbd3dddac9af8d40b634f8c5a656ad8e51f23b90e8",
+        "bytes": 182904,
+        "stored": "20261224-202331-c-dior-dioriviera-3-print.webp"
+      },
+      {
+        "file": "dior-dioriviera-4-phone.webp",
+        "stills": [
+          35,
+          40
+        ],
+        "sha256": "1e5dba280aaa32c77e0bf7f3ae62db29f854378c7ac9639f3c69006d64297d62",
+        "bytes": 190670,
+        "stored": "20261224-202332-c-dior-dioriviera-4-phone.webp"
+      }
+    ]
+  },
+  "dior-rouge-dior": {
+    "sheets": [
+      {
+        "file": "dior-rouge-dior-1-visit.webp",
+        "stills": [
+          1,
+          10
+        ],
+        "sha256": "dbb8a78827b4dc0b19c2a744a46e1e15f9039d5e827febf799b33666b89912ff",
+        "bytes": 136068,
+        "stored": "20261224-202428-c-dior-rouge-dior-1-visit.webp"
+      },
+      {
+        "file": "dior-rouge-dior-2-motion.webp",
+        "stills": [
+          11,
+          28
+        ],
+        "sha256": "d86f4a65f56ae8c451363f5ef32e16cf4e4fcf5ba2907f7ea05a2426a4fc1b7c",
+        "bytes": 103716,
+        "stored": "20261224-202433-c-dior-rouge-dior-2-motion.webp"
+      },
+      {
+        "file": "dior-rouge-dior-3-gallery.webp",
+        "stills": [
+          29,
+          34
+        ],
+        "sha256": "35e13049e9a89cf8515d70c1d402ddc18e1fb9c25581c820b952248aa7bbae4e",
+        "bytes": 106108,
+        "stored": "20261224-202435-c-dior-rouge-dior-3-gallery.webp"
+      },
+      {
+        "file": "dior-rouge-dior-4-phone.webp",
+        "stills": [
+          35,
+          40
+        ],
+        "sha256": "afa224be2731f7c4fc55c80cdbeba57303f6043e4f418322952e83864a66e443",
+        "bytes": 98460,
+        "stored": "20261224-202436-c-dior-rouge-dior-4-phone.webp"
+      }
+    ]
+  },
+  "gucci-dive": {
+    "sheets": [
+      {
+        "file": "gucci-dive-1-stills.webp",
+        "stills": [
+          1,
+          3
+        ],
+        "sha256": "0214f22c8ef6b9cfac70f904f66f634eed8432449af71109d676fccad904c1e4",
+        "bytes": 90646,
+        "stored": "20261224-203304-c-gucci-dive-1-stills.webp"
+      },
+      {
+        "file": "gucci-dive-2-visit.webp",
+        "stills": [
+          4,
+          12
+        ],
+        "sha256": "b88643573d267793a417a390956763ef85bf41fc75acca76f98d1f4ee22e357f",
+        "bytes": 267476,
+        "stored": "20261224-203306-c-gucci-dive-2-visit.webp"
+      },
+      {
+        "file": "gucci-dive-3-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "8ac8dc5f849b732fd9f9e24a598d62c8846d84332ad272a97c2b585a6d0a0e0e",
+        "bytes": 341592,
+        "stored": "20261224-203309-c-gucci-dive-3-motion.webp"
+      }
+    ]
+  },
+  "moncler-mondogenius": {
+    "sheets": [
+      {
+        "file": "moncler-mondogenius-1-visit.webp",
+        "stills": [
+          1,
+          9
+        ],
+        "sha256": "197f138d7824255b79a46d481149d2d78fc62dc15e5e87d8533885a1ecf81623",
+        "bytes": 215050,
+        "stored": "20261224-203357-c-moncler-mondogenius-1-visit.webp"
+      },
+      {
+        "file": "moncler-mondogenius-2-motion.webp",
+        "stills": [
+          10,
+          21
+        ],
+        "sha256": "9c89908a063c3ff9d3fca46c0c6f614af9179482b7946ea6e18278ce3c610173",
+        "bytes": 291564,
+        "stored": "20261224-203400-c-moncler-mondogenius-2-motion.webp"
+      },
+      {
+        "file": "moncler-mondogenius-3-phone.webp",
+        "stills": [
+          22,
+          25
+        ],
+        "sha256": "94fa63ed87029b78359d196d6fc9594eaca69d6a2be707b5ece900ce5bc33980",
+        "bytes": 78454,
+        "stored": "20261224-203401-c-moncler-mondogenius-3-phone.webp"
+      }
+    ]
+  },
+  "chartogne-taillet": {
+    "sheets": [
+      {
+        "file": "chartogne-taillet-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "12fbbf6ba80a656cd095f315160a26288c2e552ccc4b5b4080591354414f4ade",
+        "bytes": 298814,
+        "stored": "20261224-203951-c-chartogne-taillet-1-visit.webp"
+      },
+      {
+        "file": "chartogne-taillet-2-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "bfc32f3bb1928a19b1a4f2efc345a0c5e09de00c85825f2d8fccd687bf69dfc2",
+        "bytes": 260222,
+        "stored": "20261224-203959-c-chartogne-taillet-2-motion.webp"
+      },
+      {
+        "file": "chartogne-taillet-3-phone.webp",
+        "stills": [
+          25,
+          30
+        ],
+        "sha256": "e9d424c748e18d4c34756746f063bf5ac9803b99ab0f4dff4d585c8e2355e880",
+        "bytes": 117088,
+        "stored": "20261224-204001-c-chartogne-taillet-3-phone.webp"
+      }
+    ]
+  },
+  "santioni-spirits": {
+    "sheets": [
+      {
+        "file": "santioni-spirits-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "fc11c753279f84d1752034d5e7a6a831470dfc39444cef682ddad709cf1d48a4",
+        "bytes": 436726,
+        "stored": "20261224-204212-c-santioni-spirits-1-visit.webp"
+      },
+      {
+        "file": "santioni-spirits-2-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "229af88858e3dea4a2f7ff0843ad1ce43e07d989a803cca20e5d6e2d355a9267",
+        "bytes": 369246,
+        "stored": "20261224-204221-c-santioni-spirits-2-motion.webp"
+      },
+      {
+        "file": "santioni-spirits-3-phone.webp",
+        "stills": [
+          25,
+          30
+        ],
+        "sha256": "1482e728dbebd0232730d25f5a00e2d279078447b4006baa28d5bedbc580c256",
+        "bytes": 132298,
+        "stored": "20261224-204223-c-santioni-spirits-3-phone.webp"
+      }
+    ]
+  },
+  "kombu": {
+    "sheets": [
+      {
+        "file": "kombu-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "e6bfd38316514dee12a3c2f281d5e8b0aafd96d166d61b4e262d6e7f70239205",
+        "bytes": 206248,
+        "stored": "20261224-204653-c-kombu-1-visit.webp"
+      },
+      {
+        "file": "kombu-2-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "889fff6ac126e09106d8c1ffb3291aedac1c4b26194a1ede8544f9f3298cb5b8",
+        "bytes": 184152,
+        "stored": "20261224-204659-c-kombu-2-motion.webp"
+      },
+      {
+        "file": "kombu-3-phone.webp",
+        "stills": [
+          25,
+          30
+        ],
+        "sha256": "4888160e100dfb9d792b08de83a43a1471695c66502e05b4b1530efd102af7aa",
+        "bytes": 66732,
+        "stored": "20261224-204701-c-kombu-3-phone.webp"
+      }
+    ]
+  },
+  "bbf": {
+    "sheets": [
+      {
+        "file": "bbf-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "5e3af6f178e66941ea1a33e9429c9f6c1d09e06fba5b5c85d6423d248878855f",
+        "bytes": 338740,
+        "stored": "20261224-201631-d-bbf-1-visit.webp"
+      },
+      {
+        "file": "bbf-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "c763999589526a7f1a3570d02963da1cfce374e6913b23a90cc5ef2117e51c2d",
+        "bytes": 207022,
+        "stored": "20261224-201639-d-bbf-2-motion.webp"
+      },
+      {
+        "file": "bbf-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "2f8f8c4070c952494ef1f918fbaaf024746314229ecf73e5f582efd060a0d6d7",
+        "bytes": 264642,
+        "stored": "20261224-201641-d-bbf-3-phone.webp"
+      }
+    ]
+  },
+  "springs": {
+    "sheets": [
+      {
+        "file": "springs-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "bc6fd8bf1bc7237dec4acbea7cf460de0f47347a3dfa71baf133c066c66deb6b",
+        "bytes": 637822,
+        "stored": "20261224-202022-d-springs-1-visit.webp"
+      },
+      {
+        "file": "springs-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "77c9563fc1519b95989375c03ed5aaef15d9996a6e0c6d3c260feec6bf892dda",
+        "bytes": 594352,
+        "stored": "20261224-202028-d-springs-2-motion.webp"
+      },
+      {
+        "file": "springs-3-phone.webp",
+        "stills": [
+          37,
+          40
+        ],
+        "sha256": "9435aab499ddf5c88e74daacf592156ec347a279f96c49ab59d457fa33191851",
+        "bytes": 112498,
+        "stored": "20261224-202029-d-springs-3-phone.webp"
+      }
+    ]
+  },
+  "umami-land": {
+    "sheets": [
+      {
+        "file": "umami-land-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "2e07a65178c4027ef7eef2addd71444ef1aab4455c7da580129b852e649473fa",
+        "bytes": 546830,
+        "stored": "20261224-202255-d-umami-land-1-visit.webp"
+      },
+      {
+        "file": "umami-land-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "e47e037a7993c829c0412c5fcbcee3fb13538646bd710b9beb2fee665d792c92",
+        "bytes": 338542,
+        "stored": "20261224-202259-d-umami-land-2-motion.webp"
+      }
+    ]
+  },
+  "explore-primland": {
+    "sheets": [
+      {
+        "file": "explore-primland-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "6666613bde5eb3f3f091ba687a1768ef2895ccfaa79c152d9e4e1a1ec977a8fb",
+        "bytes": 1790222,
+        "stored": "20261224-202936-d-explore-primland-1-visit.webp"
+      },
+      {
+        "file": "explore-primland-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "aeec413d4cac9dc3e9e069a114bc26666ce33b010b66c2aab897e71d8abae642",
+        "bytes": 1043684,
+        "stored": "20261224-203001-d-explore-primland-2-motion.webp"
+      },
+      {
+        "file": "explore-primland-3-phone.webp",
+        "stills": [
+          37,
+          40
+        ],
+        "sha256": "ddc6c8446070f5dfcdce44ae465060d09aa109fb45b1003c2b96c1260a8d0d5d",
+        "bytes": 358960,
+        "stored": "20261224-203003-d-explore-primland-3-phone.webp"
+      }
+    ]
+  },
+  "casa-momo": {
+    "sheets": [
+      {
+        "file": "casa-momo-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "620ef8a81128c5100ebf75d35e5c33eb58aed1b901409783961703d1c8728454",
+        "bytes": 432084,
+        "stored": "20261224-203451-d-casa-momo-1-visit.webp"
+      },
+      {
+        "file": "casa-momo-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "4c359478c2eed9556a1804f63f611e5267d8c474a15d1c2d4872dbd4c14ff79d",
+        "bytes": 193862,
+        "stored": "20261224-203503-d-casa-momo-2-motion.webp"
+      },
+      {
+        "file": "casa-momo-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "825af65c072b3d9825bff47cba88f3c94a56dffd6abea89da2c4f2e47ee1b89c",
+        "bytes": 326130,
+        "stored": "20261224-203506-d-casa-momo-3-phone.webp"
+      }
+    ]
+  },
+  "siena-film": {
+    "sheets": [
+      {
+        "file": "siena-film-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "dc55171c5970927c720b86ccbd97ba988039308747fddde0807439d9c8dd7798",
+        "bytes": 363180,
+        "stored": "20261224-204040-d-siena-film-1-visit.webp"
+      },
+      {
+        "file": "siena-film-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "6ba95db0394502e1cd6a5aa4bb4c6085099a2bee6dc403bc9733b81347bdb265",
+        "bytes": 209956,
+        "stored": "20261224-204057-d-siena-film-2-motion.webp"
+      },
+      {
+        "file": "siena-film-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "677840313fac065e9344ad8cd92666c892fb85789b027a2f9f72f403482b16be",
+        "bytes": 292944,
+        "stored": "20261224-204059-d-siena-film-3-phone.webp"
+      }
+    ]
+  },
+  "pendereckis-garden": {
+    "sheets": [
+      {
+        "file": "pendereckis-garden-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "ada28c23c41a1092cec0cb5a1fcde0f849cc818728f8f528d9b3a9df67e3e444",
+        "bytes": 1039474,
+        "stored": "20261224-204932-d-pendereckis-garden-1-visit.webp"
+      },
+      {
+        "file": "pendereckis-garden-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "71ce3709a8a74a7a3f14d69504d9c211b6256dced0a8dff749935273f74c4515",
+        "bytes": 421280,
+        "stored": "20261224-204948-d-pendereckis-garden-2-motion.webp"
+      },
+      {
+        "file": "pendereckis-garden-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "420363d032083c0f491da127f70404a5b149e2e2ff45e66067934cbc80db6b89",
+        "bytes": 553840,
+        "stored": "20261224-204951-d-pendereckis-garden-3-phone.webp"
+      }
+    ]
+  },
+  "monet-100": {
+    "sheets": [
+      {
+        "file": "monet-100-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "a8c98cbfd4eb8f5bb974902c01acab62db96bd43d14d576c5877fdd98e23722d",
+        "bytes": 551386,
+        "stored": "20261224-205346-d-monet-100-1-visit.webp"
+      },
+      {
+        "file": "monet-100-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "b0ad496bbbe9904d6222666bb16c89ffa8b36b67d598501c89364866778f46f7",
+        "bytes": 302962,
+        "stored": "20261224-205401-d-monet-100-2-motion.webp"
+      },
+      {
+        "file": "monet-100-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "ba8ddc8ad592320bf0fec412d161144d74e60338b7bd1f023dc8f36e0812a383",
+        "bytes": 259692,
+        "stored": "20261224-205403-d-monet-100-3-phone.webp"
+      }
+    ]
+  },
+  "floema": {
+    "sheets": [
+      {
+        "file": "floema-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "5eb18b8b100a678365335d9f69423611f0b66bb27c7472b6c562709d8ecf8933",
+        "bytes": 501170,
+        "stored": "20261224-205817-d-floema-1-visit.webp"
+      },
+      {
+        "file": "floema-2-motion.webp",
+        "stills": [
+          13,
+          36
+        ],
+        "sha256": "cf578aa1b2121eaef06c600e61b473e1d2cba221c9adea0b7b83451e22a8cfd3",
+        "bytes": 370848,
+        "stored": "20261224-205829-d-floema-2-motion.webp"
+      },
+      {
+        "file": "floema-3-phone.webp",
+        "stills": [
+          37,
+          42
+        ],
+        "sha256": "c9e48bc5cdc58c4833fdc5dfca5925374c9db324d65c7839ffb9298ff571f07a",
+        "bytes": 217630,
+        "stored": "20261224-205831-d-floema-3-phone.webp"
+      }
+    ]
+  },
+  "anduril": {
+    "sheets": [
+      {
+        "file": "anduril-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "ccc78007ee42112b6470934d8367d2c2a16c505157d92fad4cb3a6ce38ebf670",
+        "bytes": 453818,
+        "stored": "20261224-201941-e-anduril-1-visit.webp"
+      },
+      {
+        "file": "anduril-2-motion.webp",
+        "stills": [
+          13,
+          24
+        ],
+        "sha256": "559a0eeef53a08f75fb30ae2d6d387aadea9d2e3b66eef7b870ab92669b3c8ad",
+        "bytes": 164566,
+        "stored": "20261224-201945-e-anduril-2-motion.webp"
+      },
+      {
+        "file": "anduril-3-phone.webp",
+        "stills": [
+          25,
+          32
+        ],
+        "sha256": "adee5dd2a0d4944ec969ec628f9f1d4b9eeb272ff5117e7bd61254dfe157e94e",
+        "bytes": 230194,
+        "stored": "20261224-201947-e-anduril-3-phone.webp"
+      }
+    ]
+  },
+  "autopilot": {
+    "sheets": [
+      {
+        "file": "autopilot-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "4f5eea6ea1fb4719aee73f637385b83ba33ef66b485a7821f89558a4c1dbfdf0",
+        "bytes": 363724,
+        "stored": "20261224-202340-e-autopilot-1-visit.webp"
+      },
+      {
+        "file": "autopilot-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "ebc3b55e4c636aaef03704d15b99797aa4e5d7f173d53e0b77ed93d7461a6b52",
+        "bytes": 354566,
+        "stored": "20261224-202350-e-autopilot-2-motion.webp"
+      },
+      {
+        "file": "autopilot-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "cebaa51712505b363898431e3bbac950d8c015efc4fbad84b16124d7e7a2b6fa",
+        "bytes": 286676,
+        "stored": "20261224-202352-e-autopilot-3-phone.webp"
+      }
+    ]
+  },
+  "everswap": {
+    "sheets": [
+      {
+        "file": "everswap-1-visit.webp",
+        "stills": [
+          1,
+          11
+        ],
+        "sha256": "d605fbc3af4de83b83fa553a86ca487852b2b822260e0d862f70493608d84d4d",
+        "bytes": 369240,
+        "stored": "20261224-202756-e-everswap-1-visit.webp"
+      },
+      {
+        "file": "everswap-2-motion.webp",
+        "stills": [
+          12,
+          29
+        ],
+        "sha256": "7e9e1eb358ed29bce40cc9611b29d1cb34722261c348d7a957bc37da55a346c2",
+        "bytes": 326584,
+        "stored": "20261224-202805-e-everswap-2-motion.webp"
+      },
+      {
+        "file": "everswap-3-phone.webp",
+        "stills": [
+          30,
+          37
+        ],
+        "sha256": "a901ea12dcf3442a84c49a14660ac7940201245ad5cb7fa24d9199014009fd54",
+        "bytes": 292880,
+        "stored": "20261224-202807-e-everswap-3-phone.webp"
+      }
+    ]
+  },
+  "hubtown": {
+    "sheets": [
+      {
+        "file": "hubtown-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "1d02cc9af3140449b371a5a0ff4a01f445aae0694127a17ce64276caadca9c15",
+        "bytes": 315220,
+        "stored": "20261224-203446-e2-hubtown-1-visit.webp"
+      },
+      {
+        "file": "hubtown-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "55181b6ac491cdef6f1c2bb47945e67d5758a9b2de37f59c2e783cc4117c473d",
+        "bytes": 239190,
+        "stored": "20261224-203455-e2-hubtown-2-motion.webp"
+      },
+      {
+        "file": "hubtown-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "d9cc9680a3c53aab3f99ab89bf7080a198a1ffc5b3a810b4a3891642d4b29ffe",
+        "bytes": 178062,
+        "stored": "20261224-203457-e2-hubtown-3-phone.webp"
+      }
+    ]
+  },
+  "kpr": {
+    "sheets": [
+      {
+        "file": "kpr-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "f861dfec169dc6ee4c13971dd174a50f1e1870955446f480ad9c87a2a6f30d61",
+        "bytes": 480202,
+        "stored": "20261224-203937-e-kpr-1-visit.webp"
+      },
+      {
+        "file": "kpr-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "75702266c377cc7e7f829f6e2e46a28a880b1df94e8134e418a56d0c2970dc67",
+        "bytes": 423696,
+        "stored": "20261224-203946-e-kpr-2-motion.webp"
+      },
+      {
+        "file": "kpr-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "c76cd076b3b3c2e1623f5f2ff271e4243103a59a1842abc2cf0e1cb968cbd13e",
+        "bytes": 270506,
+        "stored": "20261224-203948-e-kpr-3-phone.webp"
+      }
+    ]
+  },
+  "kriss-ai": {
+    "sheets": [
+      {
+        "file": "kriss-ai-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "0b1a259d6a7988d4e4727b11a8bb59d0140a4aff05f6a924936cce2079965138",
+        "bytes": 332096,
+        "stored": "20261224-204353-e-kriss-ai-1-visit.webp"
+      },
+      {
+        "file": "kriss-ai-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "554d4ce73cd5cec85fc738b66cac63b6b7b658a1506f075c1fe005a50bdace46",
+        "bytes": 295120,
+        "stored": "20261224-204404-e-kriss-ai-2-motion.webp"
+      },
+      {
+        "file": "kriss-ai-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "cb8ee65a8beb13c804815ed9bf2a99bb018d5ce4b204f9ce07aafc843fdef612",
+        "bytes": 192292,
+        "stored": "20261224-204406-e-kriss-ai-3-phone.webp"
+      }
+    ]
+  },
+  "montfort": {
+    "sheets": [
+      {
+        "file": "montfort-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "821a4b6f7e40dda9009adc4a31a088c30fb9fbb1e02d055713a6f9e02cc899e6",
+        "bytes": 347846,
+        "stored": "20261224-204731-e-montfort-1-visit.webp"
+      },
+      {
+        "file": "montfort-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "005e39d6cf6c20a61428f044d55c84d60675ea64d6800659a3edde9e8de36dd2",
+        "bytes": 347428,
+        "stored": "20261224-204738-e-montfort-2-motion.webp"
+      },
+      {
+        "file": "montfort-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "b7bcf39332ff20caab8d40a7edb10be04cfa03438a4b5a87eb198f89e2b93d60",
+        "bytes": 441836,
+        "stored": "20261224-204740-e-montfort-3-phone.webp"
+      }
+    ]
+  },
+  "pebble": {
+    "sheets": [
+      {
+        "file": "pebble-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "660e65d3f3ad1a7dabc5137ea90ff08b1763dbff73dc1f9ad28d750134d79294",
+        "bytes": 400790,
+        "stored": "20261224-205317-e-pebble-1-visit.webp"
+      },
+      {
+        "file": "pebble-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "ad4ef3b06cc77dcdc098091120851d16d912ff901f049409cdb788f30f9a3524",
+        "bytes": 379066,
+        "stored": "20261224-205324-e-pebble-2-motion.webp"
+      },
+      {
+        "file": "pebble-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "6bc740431566319375fb227efcbc984968c26884dd59eecdf32924d038b12723",
+        "bytes": 352398,
+        "stored": "20261224-205326-e-pebble-3-phone.webp"
+      }
+    ]
+  },
+  "star-atlas": {
+    "sheets": [
+      {
+        "file": "star-atlas-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "ef57078b4a80a205c213a6e74539ce4e758e7f0fdab730fcdda1fcfdb81a440a",
+        "bytes": 408548,
+        "stored": "20261224-205900-e-star-atlas-1-visit.webp"
+      },
+      {
+        "file": "star-atlas-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "c65d95c42524beaa7ab28820c2c5434680dee41e129d99a52e307dfc1ebeb516",
+        "bytes": 182360,
+        "stored": "20261224-205906-e-star-atlas-2-motion.webp"
+      },
+      {
+        "file": "star-atlas-3-phone.webp",
+        "stills": [
+          31,
+          38
+        ],
+        "sha256": "90fe3d1e72298802482478823d4641de2f5ff93292b0c3ebc874f3bf20248a5b",
+        "bytes": 296482,
+        "stored": "20261224-205909-e-star-atlas-3-phone.webp"
+      }
+    ]
+  },
+  "bennos-light": {
+    "sheets": [
+      {
+        "file": "bennos-light-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "76a9854aff5300ba97636f6101bf591e8b8704688d3cae921d236c23fc3e3e6e",
+        "bytes": 375118,
+        "stored": "20261224-201434-f-bennos-light-1-visit.webp"
+      },
+      {
+        "file": "bennos-light-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "cbb1f0bdf267cbb4eb22396053fd04ca9c5044925528fa414249217465206d80",
+        "bytes": 209176,
+        "stored": "20261224-201441-f-bennos-light-2-motion.webp"
+      },
+      {
+        "file": "bennos-light-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "542ebf715d9fa9f45157df031811ebf35ef2afa055dc4eabb83a240c30b9e786",
+        "bytes": 196776,
+        "stored": "20261224-201443-f-bennos-light-3-phone.webp"
+      }
+    ]
+  },
+  "landonorris": {
+    "sheets": [
+      {
+        "file": "landonorris-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "98339e1d626fb091d13c975b8ef434bc3ed48f4dc302b6ad9007f280cca88922",
+        "bytes": 433160,
+        "stored": "20261224-201921-f-landonorris-1-visit.webp"
+      },
+      {
+        "file": "landonorris-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "238e4f3ca126be458c124e8056a53d8c3570d0f3d688978ad8f45475b3ec8449",
+        "bytes": 280058,
+        "stored": "20261224-201928-f-landonorris-2-motion.webp"
+      },
+      {
+        "file": "landonorris-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "887b3c4a9137b0b5634b83a7cb5ef81bde9cf4b575b80d8b5db52740126d9bc7",
+        "bytes": 307866,
+        "stored": "20261224-201930-f-landonorris-3-phone.webp"
+      }
+    ]
+  },
+  "messenger-abeto": {
+    "sheets": [
+      {
+        "file": "messenger-abeto-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "38dd516bea319ae77f5230ec31dc10af30d677da11a9ab39553d1b386cb5e160",
+        "bytes": 545336,
+        "stored": "20261224-202228-f-messenger-abeto-1-visit.webp"
+      },
+      {
+        "file": "messenger-abeto-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "d6ff95feb19d424faf5718d6c535d98148a3a7c8864d90b3b82e3c8e7aea8cc9",
+        "bytes": 301820,
+        "stored": "20261224-202237-f-messenger-abeto-2-motion.webp"
+      },
+      {
+        "file": "messenger-abeto-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "0e807eda0642d5abf77cc6f84b44dc8029412ce4496c3ee9fc411eb9a87bf0cf",
+        "bytes": 213812,
+        "stored": "20261224-202238-f-messenger-abeto-3-phone.webp"
+      }
+    ]
+  },
+  "rspca-animal-futures": {
+    "sheets": [
+      {
+        "file": "rspca-animal-futures-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "caf1299aa465a2f4bb672fe59185048d3db105537849604451d142012bb45a8a",
+        "bytes": 572836,
+        "stored": "20261224-202705-f-rspca-animal-futures-1-visit.webp"
+      },
+      {
+        "file": "rspca-animal-futures-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "a518830661a3ea3641755d82f78454436635e0c5ad5ea5e0a8692dedc62344e2",
+        "bytes": 401428,
+        "stored": "20261224-202714-f-rspca-animal-futures-2-motion.webp"
+      },
+      {
+        "file": "rspca-animal-futures-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "35e1670d47d4bd774f67fb67342967ad42266b893555b07a584a3a2df864e25f",
+        "bytes": 232424,
+        "stored": "20261224-202715-f-rspca-animal-futures-3-phone.webp"
+      }
+    ]
+  },
+  "sea-shepherd-no-fishing-net": {
+    "sheets": [
+      {
+        "file": "sea-shepherd-no-fishing-net-1-visit.webp",
+        "stills": [
+          1,
+          11
+        ],
+        "sha256": "d59eea13a7543f4776fb67e2e8e31beb3fcf2960cdaba29a80580f0fb8af3232",
+        "bytes": 646436,
+        "stored": "20261224-203608-f-sea-shepherd-no-fishing-net-1-visit.webp"
+      },
+      {
+        "file": "sea-shepherd-no-fishing-net-2-motion.webp",
+        "stills": [
+          12,
+          29
+        ],
+        "sha256": "266a1be210f24e4f4d6a5009f999b1bcaa63d8a73474d89cf403c86e480f8f83",
+        "bytes": 528044,
+        "stored": "20261224-203619-f-sea-shepherd-no-fishing-net-2-motion.webp"
+      },
+      {
+        "file": "sea-shepherd-no-fishing-net-3-phone.webp",
+        "stills": [
+          30,
+          35
+        ],
+        "sha256": "2b853fd4ca78491f1265c536bd9ddc02409ef8d1f6326f17852df0ed66fce415",
+        "bytes": 494506,
+        "stored": "20261224-203622-f-sea-shepherd-no-fishing-net-3-phone.webp"
+      }
+    ]
+  },
+  "tracing-art": {
+    "sheets": [
+      {
+        "file": "tracing-art-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "cf612c616fe0bc16141d07c3bb9a17364be44e85a04011b4235b0d63751f3f20",
+        "bytes": 373524,
+        "stored": "20261224-204158-f-tracing-art-1-visit.webp"
+      },
+      {
+        "file": "tracing-art-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "a5ab38a71bbffed856e62f59c4d75995734988580d388d15de8ef4ed9ed095d6",
+        "bytes": 304516,
+        "stored": "20261224-204206-f-tracing-art-2-motion.webp"
+      },
+      {
+        "file": "tracing-art-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "be486ecaab5d0f209b3a687deb0cb802958f9728bd13374adee7c7da7dbaad73",
+        "bytes": 179956,
+        "stored": "20261224-204207-f-tracing-art-3-phone.webp"
+      }
+    ]
+  },
+  "zentry": {
+    "sheets": [
+      {
+        "file": "zentry-1-visit.webp",
+        "stills": [
+          1,
+          11
+        ],
+        "sha256": "8b982d26e4f76d1f506d9adb46a67df720f77be8fd298217945de089a9ff2488",
+        "bytes": 242204,
+        "stored": "20261224-204833-f-zentry-1-visit.webp"
+      },
+      {
+        "file": "zentry-2-motion.webp",
+        "stills": [
+          12,
+          29
+        ],
+        "sha256": "39597d92547555e18de5d2ad0e85f952c64a7cafb475ec2fc66e1377a006646f",
+        "bytes": 164296,
+        "stored": "20261224-204840-f-zentry-2-motion.webp"
+      },
+      {
+        "file": "zentry-3-phone.webp",
+        "stills": [
+          30,
+          35
+        ],
+        "sha256": "8bef67f56fc29dda3bb8cb65a200d96877a39df1d86451cfc21317a3d4cd0abc",
+        "bytes": 274480,
+        "stored": "20261224-204842-f-zentry-3-phone.webp"
+      }
+    ]
+  },
+  "oryzo": {
+    "sheets": [
+      {
+        "file": "oryzo-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "fb3c3c5dcace40cde46382d11ebb101b802d15da96478c5649e06ca3a8378b0a",
+        "bytes": 538802,
+        "stored": "20261224-205158-f-oryzo-1-visit.webp"
+      },
+      {
+        "file": "oryzo-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "e2d903e533d817ca89db95c6a115c98deae60ba29250544f404d4af0bb0a8f78",
+        "bytes": 252500,
+        "stored": "20261224-205204-f-oryzo-2-motion.webp"
+      },
+      {
+        "file": "oryzo-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "120bc57b46cbfe896962c1308dae9c5af72b2d9a9204dcb543db3c9e0e2b2149",
+        "bytes": 259980,
+        "stored": "20261224-205206-f-oryzo-3-phone.webp"
+      }
+    ]
+  },
+  "hanwha-ocean": {
+    "sheets": [
+      {
+        "file": "hanwha-ocean-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "ba1b24185bb103d435d8f5ceb58fe5a634daedc592482c4d3f4d959e78714249",
+        "bytes": 884506,
+        "stored": "20261224-210704-b-hanwha-ocean-1-visit.webp"
+      },
+      {
+        "file": "hanwha-ocean-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "fedf4a2ee7dc2518699c933aa7f1cebc98ee581e4722f3c036649ab40c66879b",
+        "bytes": 496556,
+        "stored": "20261224-210714-b-hanwha-ocean-2-motion.webp"
+      },
+      {
+        "file": "hanwha-ocean-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "e0071cda5228031d04fe24e17702b8cd08f52ac51b846b1502656050d4870892",
+        "bytes": 299642,
+        "stored": "20261224-210716-b-hanwha-ocean-3-phone.webp"
+      }
+    ]
+  },
+  "terminal-industries": {
+    "sheets": [
+      {
+        "file": "terminal-industries-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "b08e83267565a67a72f2539e854af64d8c1a76e9061760b74147be869d21e3e5",
+        "bytes": 465830,
+        "stored": "20261224-211151-b-terminal-industries-1-visit.webp"
+      },
+      {
+        "file": "terminal-industries-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "fef2936001240d51eabe4263f25c4d1b5eae57182973f03b4d7991f2736e3aec",
+        "bytes": 476338,
+        "stored": "20261224-211200-b-terminal-industries-2-motion.webp"
+      },
+      {
+        "file": "terminal-industries-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "6bbc3bc05480e18231192cc6c581dbbb634887cc889670425825f6c49110dfdd",
+        "bytes": 167934,
+        "stored": "20261224-211202-b-terminal-industries-3-phone.webp"
+      }
+    ]
+  }
 }

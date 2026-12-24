@@ -1,0 +1,51 @@
+{
+ "site": "explore-primland",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "r.mp4", "t": 5},
+   {"video": "r.mp4", "t": 15},
+   {"video": "s.mp4", "t": 10},
+   {"video": "s.mp4", "t": 80},
+   {"video": "s.mp4", "t": 125},
+   {"video": "r.mp4", "t": 189},
+   {"video": "s.mp4", "t": 137},
+   {"video": "r.mp4", "t": 229.5},
+   {"video": "r.mp4", "t": 234},
+   {"video": "r.mp4", "t": 256.5},
+   {"video": "r.mp4", "t": 279},
+   {"video": "r.mp4", "t": 337.5}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "s.mp4", "t": 6.5},
+   {"video": "s.mp4", "t": 6.8},
+   {"video": "s.mp4", "t": 7.1},
+   {"video": "s.mp4", "t": 7.4},
+   {"video": "s.mp4", "t": 7.7},
+   {"video": "s.mp4", "t": 8.0},
+   {"video": "s.mp4", "t": 8.6},
+   {"video": "s.mp4", "t": 9.2},
+   {"video": "s.mp4", "t": 112.0},
+   {"video": "s.mp4", "t": 112.4},
+   {"video": "s.mp4", "t": 112.8},
+   {"video": "s.mp4", "t": 113.1},
+   {"video": "s.mp4", "t": 113.4},
+   {"video": "s.mp4", "t": 113.7},
+   {"video": "s.mp4", "t": 114.0},
+   {"video": "s.mp4", "t": 114.4},
+   {"video": "r.mp4", "t": 225.6},
+   {"video": "r.mp4", "t": 226.1},
+   {"video": "r.mp4", "t": 226.4},
+   {"video": "r.mp4", "t": 229.6},
+   {"video": "r.mp4", "t": 230.6},
+   {"video": "r.mp4", "t": 231.1},
+   {"video": "r.mp4", "t": 232.1},
+   {"video": "r.mp4", "t": 233.6}
+  ]},
+  {"name": "phone", "cols": 4, "width": 497, "stills": [
+   {"video": "p.mp4", "t": 6},
+   {"video": "p.mp4", "t": 18},
+   {"video": "p.mp4", "t": 42},
+   {"video": "p.mp4", "t": 45}
+  ]}
+ ]
+}

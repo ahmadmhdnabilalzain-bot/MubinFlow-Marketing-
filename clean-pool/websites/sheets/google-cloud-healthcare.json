@@ -1,0 +1,36 @@
+{
+ "site": "google-cloud-healthcare",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "rec-252-desktop.mp4", "t": 347.2},
+   {"video": "rec-252-desktop.mp4", "t": 348.6},
+   {"video": "rec-252-desktop.mp4", "t": 250},
+   {"video": "rec-252-desktop.mp4", "t": 257},
+   {"video": "rec-252-desktop.mp4", "t": 259},
+   {"video": "rec-252-desktop.mp4", "t": 260},
+   {"video": "rec-252-desktop.mp4", "t": 240},
+   {"video": "rec-252-desktop.mp4", "t": 342},
+   {"video": "rec-252-desktop.mp4", "t": 305}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "rec-252-desktop.mp4", "t": 344.2},
+   {"video": "rec-252-desktop.mp4", "t": 345.2},
+   {"video": "rec-252-desktop.mp4", "t": 346.2},
+   {"video": "rec-252-desktop.mp4", "t": 347.2},
+   {"video": "rec-252-desktop.mp4", "t": 348.2},
+   {"video": "rec-252-desktop.mp4", "t": 349.0},
+   {"video": "rec-252-desktop.mp4", "t": 337},
+   {"video": "rec-252-desktop.mp4", "t": 338},
+   {"video": "rec-252-desktop.mp4", "t": 339.5},
+   {"video": "rec-252-desktop.mp4", "t": 340.5},
+   {"video": "rec-252-desktop.mp4", "t": 341.5},
+   {"video": "rec-252-desktop.mp4", "t": 343},
+   {"video": "rec-252-desktop.mp4", "t": 253.2},
+   {"video": "rec-252-desktop.mp4", "t": 254.4},
+   {"video": "rec-252-desktop.mp4", "t": 255.6},
+   {"video": "rec-252-desktop.mp4", "t": 257.4},
+   {"video": "rec-252-desktop.mp4", "t": 258.2},
+   {"video": "rec-252-desktop.mp4", "t": 258.8}
+  ]}
+ ]
+}

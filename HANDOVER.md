@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T21:15Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T22:03Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -19,27 +19,23 @@ WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
 properly, "no way the agent will not use it", a blacklist with every
 cheap look that really stops work, and the merge. He was told: likely by
 his morning. He then picks the next subject. No new old-pool reading.
-- JOINED: blacklist.md (B1-B55), rules.md (R1-R31), Igloo, the picture tool.
-- CASES, 53 of 54 on six branches claude/w-clean-pool-<lane>; the last,
-  terminal-industries, by lane b (2e2dgHubPSyFPbgyET). SECOND READING of
-  each against its sheets: A by e (626 statements, 16 faults, a mends),
-  B by c, C by a, E by f, F by d; D IS STILL TO BE ASSIGNED (to b when its
-  nine are written). Reports: docs/verification/clean-pool/lane-*.md.
-- FINDER 2h6vEg2TPHVr8PMwfr, w-clean-pool-finder 16bb0c276: finder.md
-  (by business, need, movement; "when no case is near"), standard.md
-  (ranges), tool; 6 pickers and 10 broken plans passed. Read whole by the
-  lead: good. Merges the lanes again at the end.
-- DOOR 2gGuUdgGoSbJAAd6Tj, w-clean-pool-door: 17 website step groups read
-  only the clean pool; 5 side roads to close; a step without opened cases
-  is refused; it sends the list of working knowledge the clean pool lacks,
-  which the lead has written as how-to.md. Then a live proof on two
-  invented businesses (one no case is near), at most 10 Claude calls,
-  after the lead's word.
-- CHEAP LOOKS 2fXQKsK8mej718dWpP, w-clean-pool-cheap c119150f9: list C1 to
-  C113 read by the lead; sent back: lines too broad (must not forbid what
-  his own two lists ask, app-look-owner*.md) and missing kinds. Now the
-  block: code measures, a reviewer who sees the picture answers every
-  line, one broken line stops the piece. Proof on pictures he rejected.
+- JOINED: blacklist.md, rules.md, Igloo, the picture tool. The rest below
+  waits on branches claude/w-clean-pool-<name>.
+- CASES: all 54 written, read against their pictures by a second reader,
+  about 160 faults mended; JOINED with finder, rules and store (da21f3367).
+- HOW-TO JOINED (129a50994): how-to-think, how-to-build, how-to-move; two
+  concepts for two unlike firms read whole by the lead and accepted.
+- STORE 5cb7800c3 DONE: sheets from the app's own private storage; the lead
+  fills staging after b (docs/verification/clean-pool/store.md there).
+- DOOR 2gGuUdgGoSbJAAd6Tj 7982cdd00: gate built; closes studies choice,
+  interaction index, agent files; rewrites tests that demanded the old
+  bar (door-tests.md, the lead reads each). Then the live proof on two
+  invented businesses, at most 10 Claude calls, after the lead's word.
+- CHEAP LOOKS 2fXQKsK8mej718dWpP 90f862b47: list C1 to C113 being mended
+  and extended, code checks made, reviewer by eye and gates to come. EXAM
+  2h8mbnDrnYyNx9sKv6 e5240cb86: 47 pieces, answers hidden from the
+  builder; eye run approved once the reviewer stands.
+- TRIAL JOIN 2hFUgCaqgBywcKBgrd: the waiting branches on a side branch.
 - THEN the lead reads what the seats made, joins all (pictures.json: keys
   of both sides), settles a private place for the pictures, merges, tells him.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
@@ -92,22 +88,19 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
      logo, website, search, on stand-ins only; holds picture-direction
      (no generation at all; no picture without its chain). RESTS.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676 ACCEPTED; one
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676, not yet reviewed; one
      reader by meaning for site pages, films, people being added; word
      lists refuse until it is proved.
    - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
      pictures; generated block pages and trend posts now; then
      `w-families-out` deletes the 16 stock layouts, separately.
    - 2dakwh5asjG3Mb2v2x `w-hunt-service` 3a746464a: final check.
-   - 2fsJuJ4wt18PDPqMjS `w-no-operator` 28ea374bc: cost shown before each
-     call; 20 usage lines of our site without a spend line, being traced.
-   - 2h15W48oRRzPv1Gu9j `w-rule-order`: two reds for main, then five
-     client documents need a scored pass.
-   - 2ciitCvbN4zt2nGcSD: browser reds green 4ccd88031; now `w-page-code`.
-   - 2cidvc2yT79PdCtRuQ `w-review-today` 7240bf9f1 (closed a words-only
-     film road): reviewing red-tools-2 and hunt-visuals.
-   - 2fugHNxiJibBiim1Rf `w-live-chat` 31fa66c38: chat never silent or
-     lost, five planted faults stopped; browser suite ending.
+   - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
+     call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
+   - 2h15W48oRRzPv1Gu9j `w-rule-order` 37633fc305, not yet reviewed, rests.
+   - 2ciitCvbN4zt2nGcSD `w-page-code` 91b2ef62a: whole suite running.
+   - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
+     lost, five planted faults stopped; rests.
 3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
    Marketing only (advice: all three; the other two need his permission
    to change their repositories). His lists: docs/standards/app-look*.md.
@@ -121,12 +114,11 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: head bfacb8c8c5 ran whole on GitHub: 29 of 32 green. Mended
-  since: 5cf in the rules list, stale step table (now in regen.sh). LEFT:
-  journeys (2), website-launch.test.ts passes 480 s in both languages: slow,
-  not stuck. red-tools-2 2fcmHqKT2ComYMwMTz shortens it (32 s off by
-  21:06Z); no limit raised, no step dropped. Then push WITHOUT [skip ci],
-  merge when green (4bb).
+- PR 69: 64b183793 is running on GitHub; the next push carries the website
+  journey split in two tests (en 200 + 106 s, ar 199 + 113 s here, 480 s
+  each, no check dropped) and the clean pool. Its slowness on GitHub is NOT
+  explained; best guess: 3D drawn without a graphics card. If journeys (2)
+  is red, send its log to 2fcmHqKT2ComYMwMTz. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
   (hunt-website, last hole of the payment gate open: an unpaid month's
