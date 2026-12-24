@@ -13,8 +13,9 @@ describe("an ads line", () => {
       + "\u0645\u0627\u0639" })).toThrow(/4wz/);
   });
   it("passes the word for social media", () => {
-    const line = { en: "social media", ar: "\u0627\u0644\u062A\u0648\u0627\u0635\u0644 "
-      + "\u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A" };
+    const line = { en: "social media",
+      ar: "\u0627\u0644\u062A\u0648\u0627\u0635\u0644 "
+        + "\u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A" };
     expect(refuseCallOffer(line)).toBe(line);
   });
   it("passes a count of calls the ad brought", () => {
