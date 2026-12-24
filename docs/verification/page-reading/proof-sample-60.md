@@ -31,3 +31,7 @@ Flagged by a reader and not counted (a stricter judge might count the
 first three): the cinema EXR page and the event delivery page (both open
 with "advice only"), the naming test step (same), and the dropped-piece
 line in media-generation/fallbacks (our own replacement, not a swap).
+
+The lead's stricter rule (a page that tells an agent to act on a service
+we do not sell, or to contact people, counts even under "advice only"):
+**20 of 60**, adding the cinema EXR, event delivery and naming test pages.
