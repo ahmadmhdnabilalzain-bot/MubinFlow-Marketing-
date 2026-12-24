@@ -88068,7 +88068,7 @@
   },
   {
    "id": "skills/performance-lead/frameworks/allocation-and-pacing.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "([marginal returns](marginal-returns.md)). Needs at least ",
@@ -88084,7 +88084,7 @@
   },
   {
    "id": "skills/performance-lead/frameworks/automation-governance.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "social-campaigns",
    "words": [
     "needs at least 15 conversions in the past 30 days at the ⏎ ",
@@ -88347,8 +88347,8 @@
    "rules": 12,
    "kinds": "social-campaigns",
    "words": [
-    "never on CPC. ⏎ ([unit economics](unit-economics.md)) ",
-    "times the index, but never"
+    "never on CPC. ⏎ never above the allowable CPA ([unit ",
+    "economics](unit-economics.md))."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88406,7 +88406,7 @@
   },
   {
    "id": "skills/performance-lead/library/g1/alert-rules.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "210 per cent with ad set budget sharing, and never above ",
@@ -88879,11 +88879,12 @@
   },
   {
    "id": "skills/performance-lead/library/m14/team-and-commercial.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Advice only: not a service we sell. Never quote a fee, a ",
-    "percentage of"
+    "For reading a client's other contracts; not a service we ",
+    "sell. Never ⏎ a hybrid, which carries a bonus we never ",
+    "offer."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89174,7 +89175,7 @@
     "skills/performance-lead/playbooks/platform-negotiation-b",
     "rief.md"
    ],
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "product, earlier planning. Never give: data without ",
@@ -89237,12 +89238,12 @@
   },
   {
    "id": "skills/performance-lead/playbooks/specialist-review-notes.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
-    "do not manage people. You write notes that teach, keep a ",
-    "pattern log ⏎ 2. **At most three points**, in order of ",
-    "money at stake. Each point:"
+    "2. **At most three points**, in order of money at stake. ",
+    "Each point: ⏎ - Comment on evidence, never on the person. ",
+    "\"The target CPA of AED"
    ],
    "check": "review",
    "reasonKey": "guidance",

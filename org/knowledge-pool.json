@@ -629,7 +629,7 @@
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900548
+   "bytes": 13900607
   },
   "website/craft": {
    "files": 1745,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10612433
+   "bytes": 10612597
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11208619
+   "bytes": 11208562
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10248873
+   "bytes": 10248971
   },
   "website/order-steps": {
    "files": 61,
@@ -34381,9 +34381,9 @@
      "rimal-budget-allocation.md": [
       "Budget allocation (`budget-allocation`)",
       "media\" (envelope AED 35,000, excluding VAT and...",
-      "99b8d29393928e26",
+      "62ac4f63eef64182",
       "studies",
-      9413
+      9488
      ],
      "sadaf-sweets-small-account.md": [
       "Worked example: Sadaf Sweets, AED 4,000 a month",
@@ -34397,16 +34397,16 @@
      "allocation-and-pacing.md": [
       "Allocation methods and pacing arithmetic",
       "Use this to choose how a month's media is split...",
-      "8db259dae1b41ae9",
+      "0e89fdb6b57812f9",
       "craft",
-      5495
+      5564
      ],
      "automation-governance.md": [
       "Governing platform automation",
       "Verified: 2026-12-13. The learning-phase volume...",
-      "b1ff178f79686f70",
+      "76523ece7e6c0e79",
       "craft",
-      12915
+      12599
      ],
      "blended-vs-platform.md": [
       "Blended efficiency against platform-reported re...",
@@ -34418,65 +34418,65 @@
      "channel-roles.md": [
       "Channel roles across every channel",
       "Verified: 2026-12-10. Platform facts come from...",
-      "e01015beea4d43ca",
+      "22ae2f348e5b3762",
       "craft",
-      5983
+      6018
      ],
      "creative-lever.md": [
       "Creative as the main lever under automated bidding",
       "Verified: 2026-12-14 (Google responsive search...",
-      "9fa795e0e374f999",
+      "d56a9d0ef6739d52",
       "craft",
-      8362
+      8495
      ],
      "demand-creation-capture.md": [
       "Demand creation and demand capture",
       "Verified: 2026-12-14 (Performance Max help read...",
-      "0007c06eefcb5db7",
+      "c8257823eac534b2",
       "craft",
-      6984
+      7006
      ],
      "forecasting-ranges.md": [
       "Forecasting with ranges",
       "Verified: 2026-12-14 against Hyndman and Athana...",
-      "44635e0f93aecd30",
+      "469a64741ade5bf7",
       "craft",
-      9015
+      9016
      ],
      "geo-test-power.md": [
       "Power of a geo test when weeks are correlated",
       "Verified: 2026-12-14 (pages read 2026-12-14: [S...",
-      "f2729610de611d02",
+      "ef922ccc03afbc97",
       "studies",
-      6909
+      6773
      ],
      "guaranteed-buy-pacing.md": [
       "Delivery pacing for guaranteed and direct buys",
       "Verified: 2026-12-14 (MRC guideline and Ad Mana...",
-      "334d4e567ce0495c",
+      "9ac82585440f480c",
       "craft",
-      6437
+      6435
      ],
      "incrementality-and-holdouts.md": [
       "Incrementality and holdouts in a plan",
       "Verified: 2026-12-14. Vendor lift and MMM pages...",
-      "c2117ec220c41140",
+      "4d0e6377fad116a4",
       "craft",
-      8664
+      8699
      ],
      "ltv-and-payback.md": [
       "Lifetime value and payback",
       "Verified: 2026-12-14 (Target ROAS help [S15710]...",
-      "20fb29eb095808cc",
+      "efc3c778fecb1704",
       "craft",
-      9069
+      9070
      ],
      "marginal-returns.md": [
       "Marginal against average returns",
       "Verified: 2026-12-14 (impression share and Targ...",
-      "6aafdc21f74d43f7",
+      "8be6e611b1eac34d",
       "craft",
-      9503
+      9522
      ],
      "new-brand-split-and-tests.md": [
       "New brand, several platforms: the split and the...",
@@ -34488,37 +34488,37 @@
      "our-fee.md": [
       "Our fee: when a client offers a bonus or asks f...",
       "Opened from the `SKILL.md` section \"Our fee\"....",
-      "daa069da49ce53c0",
+      "37dcf5e06472c80e",
       "craft",
-      1211
+      1265
      ],
      "platform-rep-advice.md": [
       "Weighing advice from platform representatives",
       "Verified: 2026-12-14. The programme notes below...",
-      "33b1e3d5e7de8d33",
+      "a7d55b9e38ee31a3",
       "craft",
-      8176
+      8186
      ],
      "rejected-practices.md": [
       "Rejected practices: what you never sign, fund o...",
       "Verified: 2026-12-14 (Meta pages re-read: [S182...",
-      "93cb80ae86e5f484",
+      "588ee12c2a85fd58",
       "craft",
-      5435
+      5437
      ],
      "risk-controls.md": [
       "Risk controls: caps, alerts and the change log",
       "Verified: 2026-12-14 (Google bidding pages read...",
-      "7c958b47e61d466a",
+      "bd778d00eb46ed97",
       "craft",
-      8905
+      8958
      ],
      "seasonality-auction.md": [
       "Seasonality adjustments and auction dynamics",
       "Verified: 2026-12-06 for dates; Google Ads mech...",
-      "a0d74929c83d58cd",
+      "c8ca602c8809978c",
       "craft",
-      10146
+      10152
      ],
      "testing-roadmap.md": [
       "Prioritising a testing roadmap",
@@ -34547,9 +34547,9 @@
       "alert-rules.md": [
        "Playbook: alert rules for spend and tracking, b...",
        "Verified: 2026-12-14 (budget pages re-read toda...",
-       "284cafb900359d4e",
+       "5dad6c6027808fd0",
        "studies",
-       5899
+       5905
       ],
       "attribution-windows-consent.md": [
        "Attribution windows and consent modelling",
@@ -34561,16 +34561,16 @@
       "bigquery-ad-data.md": [
        "Ad data in BigQuery: transfer, queries, dashboard",
        "Verified: 2026-12-14 (read today: [S18235], [S1...",
-       "a2ce35491b3f0d43",
+       "0050796ac6babeb7",
        "studies",
-       8636
+       8658
       ],
       "conversion-setup-by-platform.md": [
        "Conversion set-up by platform: events, server d...",
        "Verified: 2026-12-14 (every vendor page below r...",
-       "b6de4d6ca449f3cb",
+       "082ecae0c6e92eb4",
        "studies",
-       10833
+       10832
       ],
       "example-marsa-conversion-plan.md": [
        "Worked example: conversion plan for a clinic's...",
@@ -34589,18 +34589,18 @@
       "index.md": [
        "G1 index: conversion set-up, windows, warehouse...",
        "Verified: 2026-12-13.",
-       "fb79fa7bd65f53de",
+       "c9b615f276e3d265",
        "studies",
-       1687
+       1715
       ]
      },
      "l1": {
       "account-recovery.md": [
        "Playbook: a suspended or restricted ad account,...",
        "Verified: 2026-12-14. Trigger: an account is su...",
-       "a59270cdfaf15ff2",
+       "84c8aac8349f5e0b",
        "studies",
-       4723
+       4732
       ],
       "api-versions-and-spend-cap.md": [
        "API versions with sunset dates, and the Meta ac...",
@@ -34612,16 +34612,16 @@
       "bidding.md": [
        "Bidding: strategies, data needs, targets, margin",
        "Verified: 2026-12-14. Read when a specialist pr...",
-       "394d59569a116beb",
+       "c0a72acbff3db392",
        "studies",
-       4386
+       4401
       ],
       "billing.md": [
        "Billing, roles and account safety: set up so no...",
        "Verified: 2026-12-14. Read before a client's fi...",
-       "22354f749864dc34",
+       "7805807d9a141948",
        "studies",
-       5069
+       5076
       ],
       "conversion-adjustments.md": [
        "Conversion adjustments: restate, retract and th...",
@@ -34633,16 +34633,16 @@
       "example-bayt-recovery.md": [
        "Worked example: a billing suspension, Bayt Furn...",
        "Verified: 2026-12-14. Fictional online furnitur...",
-       "cfdbf2ef56e01660",
+       "1053c5c9446acc35",
        "studies",
-       1526
+       1520
       ],
       "example-reem-bidding.md": [
        "Worked example: bidding and budget choice, Reem...",
        "Verified: 2026-12-14. Fictional kitchen fitter...",
-       "0b64d76dab87ca80",
+       "8d39e36dce001896",
        "studies",
-       1993
+       1991
       ],
       "google-ads-mechanics.md": [
        "Google Ads mechanics: campaign types, search st...",
@@ -34654,23 +34654,23 @@
       "index.md": [
        "L1 index: paid-platform mechanics and account s...",
        "Verified: 2026-12-14.",
-       "890ccdc15dfe0ef1",
+       "caae8199655eef49",
        "studies",
-       2721
+       2709
       ],
       "linkedin-tiktok-in-depth.md": [
        "LinkedIn and TikTok ads in depth: exact rules",
        "Verified: 2026-12-14. Read after [the platform...",
-       "b929cacf3a2dc940",
+       "741ddd162beeecf3",
        "studies",
-       8541
+       8648
       ],
       "meta-structure.md": [
        "Meta structure: how to arrange an account and r...",
        "Verified: 2026-12-14. Read when you review a Me...",
-       "cd0a68ce9a0c0719",
+       "83942460ecca1584",
        "studies",
-       3402
+       3430
       ],
       "pmax.md": [
        "Performance Max: what to control, what to read,...",
@@ -34689,9 +34689,9 @@
       "short-video-and-b2b-platforms.md": [
        "TikTok, Snapchat, LinkedIn, Microsoft and Apple...",
        "Verified: 2026-12-14. Read when a brief asks fo...",
-       "be3c5c390e18e79c",
+       "3206658afbbab6d4",
        "studies",
-       4926
+       4939
       ],
       "verification.md": [
        "Verification: brand safety, viewability, invali...",
@@ -34712,16 +34712,16 @@
       "choosing-automation.md": [
        "Choosing automation or manual control, per plat...",
        "Verified: 2026-12-14 (vendor pages read today:...",
-       "bff54163c0aeaec4",
+       "1894a85ae0769dc5",
        "studies",
-       3621
+       3628
       ],
       "creative-testing-at-volume.md": [
        "Creative testing at volume: pipeline, cadence,...",
        "Verified: 2026-12-14 (platform pages [S18201],...",
-       "c0d6eaf92779a910",
+       "60d56edfe01fa32d",
        "studies",
-       3803
+       3851
       ],
       "dashboards.md": [
        "Dashboards that get read: chart choice and Look...",
@@ -34747,9 +34747,9 @@
       "experiments-at-scale.md": [
        "Experiments at scale: power, peeking, many test...",
        "Verified: 2026-12-14. Read when a client or spe...",
-       "6a298f571acdddab",
+       "193efee1081321ad",
        "studies",
-       4204
+       4224
       ],
       "funnel-cro-handoff.md": [
        "Funnel and CRO partnership: from paid result to...",
@@ -34761,21 +34761,21 @@
       "index.md": [
        "M14 index: causal methods, creative and the tea...",
        "Verified: 2026-12-14.",
-       "8e3ee9fcbd463a92",
+       "a0262c3527daaaaf",
        "studies",
-       2363
+       2353
       ],
       "mmm-in-practice.md": [
        "Marketing mix modelling in practice: data, prio...",
        "Verified: 2026-12-14. Read when a client asks...",
-       "a33dc579d94d0238",
+       "132ae9a97a0f8838",
        "studies",
-       4991
+       5018
       ],
       "playbook-mmm-engagement.md": [
        "Playbook: a marketing mix model engagement, bri...",
        "Verified: 2026-12-14. Read when a client with s...",
-       "e0284597ac67a96e",
+       "12043a8282fd1298",
        "studies",
        3031
       ],
@@ -34789,16 +34789,16 @@
       "team-and-commercial.md": [
        "The performance team and the commercial model",
        "Verified: 2026-12-14 (training pages read [S209...",
-       "08e697673d4fbf5f",
+       "a9ed9f32f741b7f3",
        "studies",
-       3903
+       3670
       ],
       "video-ctv-audio.md": [
        "YouTube, connected TV, audio and DOOH for perfo...",
        "Verified: 2026-12-14 (Reach Planner, Brand Lift...",
-       "ffe5355b5524f307",
+       "2ca8e37b29c8df95",
        "studies",
-       3646
+       3689
       ]
      }
     },
@@ -34820,9 +34820,9 @@
      "board-and-cmo-reporting.md": [
       "Playbook: the board and CMO pack, with question...",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "2189d39b8b951e0f",
+      "38bba46c70ea5a26",
       "craft",
-      6181
+      6130
      ],
      "budget-allocation.md": [
       "Playbook: allocate budget and set pacing",
@@ -34848,16 +34848,16 @@
      "launch-readiness-gate.md": [
       "Playbook: the launch-readiness gate",
       "Verified: 2026-12-14 (learning guides re-read:...",
-      "e298c523d2d3d84e",
+      "3f8e7ddc0c3f147f",
       "craft",
-      4202
+      4217
      ],
      "lead-quality-loop.md": [
       "Playbook: close the lead-quality loop",
       "Verified: 2026-12-14 (vendor pages re-read: [S1...",
-      "94099a4143f0e1a1",
+      "0b794aa965a19d1e",
       "craft",
-      4511
+      4482
      ],
      "lead-to-revenue-reconciliation.md": [
       "Playbook: reconcile leads to revenue with a CRM...",
@@ -34869,9 +34869,9 @@
      "measurement-governance.md": [
       "Playbook: govern measurement with the analyst",
       "Verified: 2026-12-14 (vendor pages re-read toda...",
-      "cde31525012a8c45",
+      "cc46df29144fc31e",
       "craft",
-      5257
+      5253
      ],
      "paid-organic-overlap-read.md": [
       "Playbook: find the queries paid should stop buying",
@@ -34890,16 +34890,16 @@
      "peak-season-plan.md": [
       "Playbook: plan a peak or seasonal window",
       "Verified: 2026-12-14 (dates re-read: [S18230],...",
-      "c477d09bd6fb4cd3",
+      "335c82451b698b3c",
       "craft",
-      5235
+      5255
      ],
      "performance-story.md": [
       "Playbook: tell the performance story",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "b7a2b4cdb7953e61",
+      "ae5e60f2481d79b7",
       "studies",
-      4489
+      4493
      ],
      "plan-signoff.md": [
       "Playbook: sign off a specialist's plan",
@@ -34916,11 +34916,11 @@
       2926
      ],
      "platform-negotiation-brief.md": [
-      "Playbook: brief the person who meets platforms...",
+      "Playbook: written questions to platforms and ve...",
       "Verified: 2026-12-14 (TikTok pages read with th...",
-      "40f5422d1563573e",
+      "c56e50209b02de1f",
       "craft",
-      7372
+      7030
      ],
      "qualified-lead-ranking.md": [
       "Playbook: rank channels on qualified lead cost",
@@ -34932,9 +34932,9 @@
      "scale-decision.md": [
       "Playbook: decide to scale spend up or down",
       "Verified: 2026-12-14 (budget and Advantage+ pag...",
-      "88ef94abe4d0a1a8",
+      "8758cb31e8c44cff",
       "craft",
-      6909
+      6905
      ],
      "seo-paid-programme.md": [
       "Playbook: run SEO and paid search as one programme",
@@ -34953,14 +34953,14 @@
      "specialist-review-notes.md": [
       "Playbook: review notes that coach the specialists",
       "Verified: 2026-12-14 (vendor pages re-read: [S1...",
-      "da15fe0391b68bf2",
+      "57cc220a6f6afb15",
       "craft",
-      5089
+      5063
      ],
      "strategy-review.md": [
       "Playbook: review the channel strategy",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "a362e97cd8176399",
+      "7a4dd2a09e6f4272",
       "craft",
       5179
      ],
@@ -35012,17 +35012,17 @@
     "uae.md": [
      "The UAE angle for the Performance Lead",
      "Verified: 2026-12-14 (read today: [S18221], [S1...",
-     "68098cd88971752f",
+     "749b37584eb102c3",
      "craft",
-     7853
+     7881
     ],
     "worked": {
      "dental-clinic-fee-case.md": [
       "Fee case: a dental clinic offers a bonus (ficti...",
       "Client: Najma Dental (fictional), Dubai, three...",
-      "48b7cb71948a6c0a",
+      "1be15cd038e26a3c",
       "craft",
-      1618
+      1586
      ],
      "sahaab-diagnosis.md": [
       "Example: diagnosing a clinic with weak tracking",
@@ -35034,9 +35034,9 @@
      "tharwa-strategy-review.md": [
       "Example: strategy review for Tharwa Advisory (f...",
       "A review of the draft `marketing-strategy` unde...",
-      "d33752f56936b2ef",
+      "93f547b5269ff125",
       "craft",
-      4264
+      4347
      ]
     }
    },
@@ -35059,23 +35059,23 @@
      "amazon-ads.md": [
       "Amazon ads: sponsored, display, video, streamin...",
       "Verified: 2026-12-14",
-      "02ac581d7e475783",
+      "90716b4f8ddc7e10",
       "craft",
-      6613
+      6640
      ],
      "audio-ads.md": [
       "Audio ads: Spotify, Anghami and Amazon",
       "Verified: 2026-12-14",
-      "f2fc2e2c75050e51",
+      "ca03ce944bb45f26",
       "craft",
-      5250
+      5261
      ],
      "broadcast-cinema-and-anghami.md": [
       "Masters for UAE TV, cinema and Gulf audio",
       "Verified: 2026-12-14",
-      "875fd15420a91c6a",
+      "822d90bdeca3f107",
       "craft",
-      6318
+      6313
      ],
      "ceilings-ads.md": [
       "Paid delivery ceilings",
@@ -35129,9 +35129,9 @@
      "meta-ads.md": [
       "Meta ads: Facebook and Instagram placements",
       "Verified: 2026-12-14",
-      "3b431cc4236aebf8",
+      "f6550eab01ec4bb5",
       "craft",
-      8712
+      8653
      ],
      "meta-advantage-creative.md": [
       "Meta Advantage+ creative: what the system changes",
@@ -35164,23 +35164,23 @@
      "microsoft-apple-ads.md": [
       "Microsoft Advertising and Apple Ads",
       "Verified: 2026-12-14",
-      "5055558f992316c0",
+      "a53e2f9347d81918",
       "craft",
-      5501
+      5526
      ],
      "noon-talabat-careem.md": [
       "noon Ads, talabat and Careem Ads",
       "Verified: 2026-12-14",
-      "de8e791ce0f6ab54",
+      "eedc51e3f498a935",
       "craft",
-      5531
+      5555
      ],
      "tiktok-snap-ads.md": [
       "TikTok and Snapchat ads",
       "Verified: 2026-12-14",
-      "4fc3d40e125669cb",
+      "7405a4bfd62eaf4c",
       "craft",
-      4933
+      4975
      ],
      "youtube-ctv.md": [
       "YouTube and connected TV",
@@ -35200,23 +35200,23 @@
     "delivery-ceilings.md": [
      "Delivery ceilings: the rule for choosing an output",
      "Verified: 2026-12-14",
-     "b8c41ad85bd423a6",
+     "e48fdd4e58c1e9b9",
      "craft",
-     8398
+     8391
     ],
     "email.md": [
      "Email: widths, weights, client quirks, dark mode",
      "Advice only: not a service we sell.",
-     "73f06f270c162668",
+     "97366405b9e3f2c1",
      "craft",
-     6038
+     6066
     ],
     "encoding-settings.md": [
      "Encoding settings: bit rate, keyframes, frame rate",
      "Verified: 2026-12-14",
-     "07ae29c8ebfabc8a",
+     "2509023a562042f7",
      "craft",
-     11940
+     11923
     ],
     "organic": {
      "ai-content-labels.md": [
@@ -35229,16 +35229,16 @@
      "ceilings-organic.md": [
       "Organic delivery ceilings",
       "Verified: 2026-12-14",
-      "cad1e770ee2c3b78",
+      "99bdfdd25d098e8e",
       "craft",
-      9153
+      9146
      ],
      "creator-partnerships.md": [
       "Paid creator partnerships: Instagram and TikTok",
       "Verified: 2026-12-14 (Instagram and TikTok help...",
-      "bcbb99ab3309860b",
+      "e422326babac98a8",
       "craft",
-      4914
+      4988
      ],
      "facebook.md": [
       "Facebook: feed, Reels, Stories, cover, events",
@@ -35257,9 +35257,9 @@
      "hashtags-and-handles.md": [
       "Hashtags, handles and caption search: Arabic",
       "Verified: 2026-12-14",
-      "688a8daf7f3f0a56",
+      "5218128b641a26c4",
       "craft",
-      5700
+      5724
      ],
      "instagram.md": [
       "Instagram: feed, carousel, Reels, Stories, profile",
@@ -35278,16 +35278,16 @@
      "pinterest-threads.md": [
       "Pinterest and Threads",
       "Verified: 2026-12-14",
-      "72db87d42177a2df",
+      "08496ff0e26aaf4b",
       "craft",
-      3974
+      3985
      ],
      "snapchat.md": [
       "Snapchat: Snaps, Spotlight, public profile",
       "Verified: 2026-12-14",
-      "36db21e334abe1fc",
+      "df730d8f30e691c9",
       "craft",
-      2491
+      2507
      ],
      "tiktok.md": [
       "TikTok: video, photo mode, profile",
