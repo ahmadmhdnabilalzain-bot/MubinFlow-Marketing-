@@ -6,13 +6,14 @@ import { readPiece, settled } from "./meaning-reader.mjs";
 import { withUsage } from "./usage.mjs";
 
 /** `(kind, piece) => faults`. `ctx` is what the usage line records. */
-export function meaningPort({ ask = claudeAsk, ...ctx }) {
+export function meaningPort({ ask = claudeAsk, service, ...ctx }) {
   const kept = new Map();
   return async (kind, piece) => {
     const key = `${kind}${JSON.stringify(piece)}`;
     if (!kept.has(key)) {
-      kept.set(key, await withUsage({ role: "quality-reviewer", ...ctx,
-        step: `meaning-${kind}` }, () => readPiece({ kind, piece, ask,
+      kept.set(key, await withUsage({ ...ctx, service,
+        role: "quality-reviewer", step: `meaning-${kind}` },
+      () => readPiece({ kind, piece, ask,
         model: loopModels(loopConfig()).draft })));
     }
     return kept.get(key);

@@ -30,7 +30,8 @@ test('a product name in Arabic letters is put right for free', async () => {
 
 test('another fault goes back with its reason, then passes', async () => {
   const why = [];
-  const a = inTerms({ write: async () => [post('نص', 'By MubinFlow Marketing now.')],
+  const a = inTerms({
+    write: async () => [post('نص', 'By MubinFlow Marketing now.')],
     repair: async (_b, w, x) => { why.push(...x);
       return { ...w, caption: post('نص').caption }; } });
   const [w] = await a.write(BOTH, ['d'], 'instagram', '');

@@ -345,6 +345,9 @@
   "social-script-read": {
    "does": "judge",
    "actions": ["film-script", "buyer-reading"]},
+  "social-script-meaning": {
+   "does": "judge",
+   "actions": ["film-script", "buyer-reading"]},
   "comment-read": {
    "does": "make",
    "artefact": "reading",
