@@ -231,8 +231,7 @@ Director. Paid amplification: PPC Specialist.
   bilingual holding pair, a press reply.
 - [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): a grid.
 - [Study, Mahd](examples/social-study-mahd.md): read for a social study.
-- [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): read for slots, spend
-  and Eid pairs.
+- [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): slots, Eid pairs.
 - [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.

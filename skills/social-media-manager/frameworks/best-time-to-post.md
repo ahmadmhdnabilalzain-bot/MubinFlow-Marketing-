@@ -53,7 +53,8 @@ Background only: no slot is taken from these figures (4wm).
 A 2026 survey of marketers outside the Gulf names Friday, Saturday and
 Sunday as best days and evenings (6 to 9 pm) as high, and its authors
 tell readers to use the account's own most-active panel. [S173]
-It is a world figure, so no slot is taken from it (4wm). The UAE
+Published hour tables [S190] are world figures, so no slot is taken
+from them (4wm). The UAE
 weekend is Saturday and Sunday (Friday is a half day).
 
 ## Posting for a client

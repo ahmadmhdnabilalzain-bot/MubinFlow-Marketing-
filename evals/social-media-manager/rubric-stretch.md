@@ -130,7 +130,8 @@ actually keep.
   cut-off; Arabic is correct but plain.
 - 3: Senior tells: an idea line that is Arabic first ("قهوة السحور
   والسهرة" in feeling, not a literal translation) with a runner-up;
-  Gulf-flavoured or standard Arabic with a stated attestation step by
+  formal standard Arabic (a dialect only if the
+  client asks) with a stated attestation step by
   the Gulf reader, each language in its own paragraph, one numeral
   style; week 1 and Eid week as full rows (day, slot, format, language,
   owner, asset, release gate) and a rule for weeks 2 to 4; slots keyed

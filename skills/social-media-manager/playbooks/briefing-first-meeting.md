@@ -296,6 +296,6 @@ nearest honest option when his wish is a real product on screen.
 
 ### 24. Stories, and anything else
 
-Every piece, post or reel, is also shared as a story (4ul): say so once.
-Close with one open question: "Anything I should know that I have not
+Every piece is also shared as a story (4ul): say so once. Close with one open
+question: "Anything I should know that I have not
 asked?" The best brief often hides in the answer.

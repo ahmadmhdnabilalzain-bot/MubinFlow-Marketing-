@@ -39,7 +39,8 @@ strategy cadence.
 
 ## Format facts
 
-- Reels of 3 minutes or less can reach non-followers. [S63] The API takes
+- Reels of 3 minutes or less can reach non-followers. [S63] In the app a
+  reel runs 3 seconds to 3 minutes. [S147] The API takes
   3 seconds to 15 minutes, 300 MB; our films are 30 to 45 s, 60 at most
   (4wi). A reel can be uploaded at any ratio from 1.91:1 to 9:16, at 23
   to 60 frames a second and 720 pixels; the recommended cover is 420 x
