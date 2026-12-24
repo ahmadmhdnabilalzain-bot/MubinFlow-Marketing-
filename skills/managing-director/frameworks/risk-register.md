@@ -67,7 +67,7 @@ owner, an indicator, a trigger and a response.
 
 - An agent publishes or sends without the client's required release.
   Indicator: any item without an approval record. Response: stop the
-  agent's autonomous mode for that client; review the last 30 days.
+  service for that client (level 0); review the last 30 days.
 - Model or tool change alters quality unnoticed. Indicator: first-time
   approval rate drops by 10 points. Response: roll back and re-test.
 - Over-reliance on one supplier (a platform, a model provider). Keep an
