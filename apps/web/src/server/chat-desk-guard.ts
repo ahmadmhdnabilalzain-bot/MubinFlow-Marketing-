@@ -2,7 +2,7 @@
 // be running; whatever it tries to write after that is refused, so two
 // answers never pass each other (LEDGER 5bz).
 const WRITES = new Set<PropertyKey>(["create", "replace",
-  "transaction"]);
+  "transaction", "put"]);
 const STOPPED = { ok: false, code: "stopped",
   message: "this turn was stopped" } as const;
 
@@ -17,10 +17,13 @@ export function guardedStore<T extends object>(store: T,
   } });
 }
 
-/** The host kit whose store refuses a stopped turn's writes. */
-export function guardedKit<K extends { ports: { store: object } }>(kit: K,
-  wanted: () => boolean): K {
+/** The host kit whose records, files and notices refuse a stopped
+ * turn: nothing it made is published. */
+export function guardedKit<K extends { ports: { store: object;
+  files: object; notify: object } }>(kit: K, wanted: () => boolean): K {
   const ports = { ...kit.ports,
-    store: guardedStore(kit.ports.store, wanted) };
+    store: guardedStore(kit.ports.store, wanted),
+    files: guardedStore(kit.ports.files, wanted),
+    notify: guardedStore(kit.ports.notify, wanted) };
   return Object.assign(Object.create(kit) as K, { ports });
 }

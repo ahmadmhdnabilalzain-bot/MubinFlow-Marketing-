@@ -54,10 +54,10 @@ export const ALLOW = [
   ...stays('loop and batch bound, against a run without end', [
     ['concept-more.mjs', 'mine.length > MORE_LIMIT'],
     ['concept-more.mjs', '>= MORE_LIMIT'],
-    ['visual-flow-make.mjs', 'MAX_RUNS'],
     ['social-motion-after.mjs', 'MAX_ROWS'], ['rival-scan.mjs', 'SCAN_MAX'],
     ['capacity-rate.mjs', '4000'],
     ['step-gates.mjs', 'PATCH_LIMIT'],
+    ['prompt-set.mjs', 'jobs.length > SET_LIMIT'],
   ]),
   ...stays('owner rule: a quality or design rule, not a size', [
     ['concept-breadth.mjs', 'SCREEN_MAX'], ['ui-bans-rules-e.mjs', '150'],
@@ -136,6 +136,10 @@ export const ALLOW = [
   ...stays('a floor, not a cut: a quoted guide line long enough to count', [
     ['card-prompt-write.mjs', 'flat(l).length > 15'],
     ['prompt-record.mjs', 'flat(l).length > 15'],
+    ['maker-write.mjs', 'l.length > 40'],
+  ]),
+  ...stays('a floor, not a cut: a reason long enough to say something', [
+    ['interaction-index.mjs', 'trim().length > 10'],
   ]),
   ...stays('a stand-in writer at no cost: which guide lines it quotes', [
     ['card-prompt-write.mjs', 'l.length > 40'],

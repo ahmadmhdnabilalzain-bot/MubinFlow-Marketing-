@@ -2,21 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ac33783f42",
+   "hash":"d4c38a7370",
    "tags":[
-   "read","buying","media","planning","measurement","client","outdoor",
+   "read","buying","media","planning","client","measurement","outdoor",
    "screens"
   ],"sections":[
    [16,1,"UAE media buying"],
-   [26,2,"How to use this pack"],
-   [44,2,"Principles"],
-   [59,2,"Router"],
-   [92,2,"Definition of done"],
-   [102,2,"Acting alone"]
+   [27,2,"How to use this pack"],
+   [45,2,"Principles"],
+   [60,2,"Router"],
+   [93,2,"Definition of done"],
+   [103,2,"Acting alone"]
   ]},
   {"file":
    "audio-radio.md",
-   "hash":"4565140212",
+   "hash":"e5e123c0e9",
    "tags":[
    "stations","radio","audio","judgment","language","rates","currency",
    "budget"
@@ -27,23 +27,23 @@
    [34,2,"Streaming audio and podcasts"],
    [45,2,"Streaming audio, read today (2026-12-14)"],
    [76,2,"How a senior buys radio"],
-   [90,2,"Choosing"],
-   [111,2,"Judgement calls"],
-   [120,2,"Failure modes"]
+   [92,2,"Choosing"],
+   [113,2,"Judgement calls"],
+   [122,2,"Failure modes"]
   ]},
   {"file":
    "buying-procedure.md",
-   "hash":"642c46332f",
+   "hash":"d0bc6b79f1",
    "tags":[
-   "done","dates","permit","check","client","approval","order","route"
+   "client","done","dates","permit","check","approval","order","route"
   ],"sections":[
    [1,1,"Buying procedure"],
-   [9,2,"Steps"],
-   [49,2,"Choosing the route to order"],
-   [64,2,"Decision rules"],
-   [77,2,"Contract terms checklist"],
-   [91,2,"Failure modes"],
-   [99,2,"Records to keep"]
+   [13,2,"Steps"],
+   [53,2,"Choosing the route to order"],
+   [68,2,"Decision rules"],
+   [81,2,"Contract terms checklist"],
+   [95,2,"Failure modes"],
+   [103,2,"Records to keep"]
   ]},
   {"file":
    "connected-tv.md",
@@ -64,20 +64,20 @@
   ]},
   {"file":
    "dooh-proof-of-play.md",
-   "hash":"aeb5c70d66",
+   "hash":"e80acac2a2",
    "tags":[
-   "screens","play","seller","impression","judgment","sensors","clause",
+   "screens","play","seller","impression","judgment","clause","sensors",
    "creative"
   ],"sections":[
    [1,1,"Screens, programmatic and proof of play"],
    [9,2,"Terms a buyer must define"],
    [22,2,"What the UAE sellers offer"],
    [37,2,"The proof-of-play clause (put it in the order)"],
-   [55,2,"Programmatic out-of-home: when and how"],
-   [68,2,"Choosing"],
-   [81,2,"Privacy"],
-   [88,2,"Failure modes"],
-   [97,2,"What to check first when results are bad"]
+   [57,2,"Programmatic out-of-home: when and how"],
+   [70,2,"Choosing"],
+   [83,2,"Privacy"],
+   [90,2,"Failure modes"],
+   [99,2,"What to check first when results are bad"]
   ]},
   {"file":
    "measurement.md",

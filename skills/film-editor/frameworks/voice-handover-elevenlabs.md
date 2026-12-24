@@ -110,5 +110,6 @@ vendor's history is not sent.
 - **WAV or PCM back** fits any cut that goes to a mixer. MP3 back fits a
   same-day social edit with no mix pass; say so in the note.
 - **A real narrator** fits a founder's own voice, a recitation or a
-  legal read. The near alternative, a generated clone, is rejected unless
+  legal read. The near alternative, a clone of a real voice is rejected; a
+  generated voice is rejected unless
   consent and rights are on file.

@@ -96,7 +96,7 @@ takes it off their outside margin [S61].
    with its sum: per leaf, c is the leaf; per folded sheet, the leaf is
    c / 2; per page, the leaf is 2c. If the stem or the printer does not
    say, show all the results, say which one the printer's own stock
-   sheet supports, and ask the account manager to confirm with the
+   sheet supports, and ask the client to confirm it with their
    printer before the margin is fixed [judgment].
 1. Sheets: total pages, cover included, divided by 4. A count not
    divisible by 4 is rounded up to the next multiple and the blank

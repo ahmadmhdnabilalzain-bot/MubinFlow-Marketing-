@@ -70,7 +70,8 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
 11. **Publish a named version**, after the client releases it. Version
    name states what changed and the date. Done when you recorded the
    version number in the build.
-12. **Watch.** Compare event counts with the prior week after 24 hours
+12. **Watch** (our own site; a client gets these checks, 4rz). Compare event
+    counts with the prior week after 24 hours
     and after 7 days; investigate any difference over 20%. [judgment]
 
 ## The test that closes the playbook

@@ -19,9 +19,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"6cdd8e9880",
+   "hash":"fbdafdc683",
    "tags":[
-   "round","client","never","terms","free","hours","owner","price"
+   "round","client","never","price","terms","free","hours","owner"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -189,9 +189,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"31a1765d4b",
+   "hash":"052158808e",
    "tags":[
-   "arabic","fonts","client","limits","profile","marks","open","file"
+   "arabic","fonts","limits","marks","profile","client","open","file"
   ],"sections":[
    [1,1,"Tools"],
    [8,2,"packages/brand-kit"],
@@ -230,9 +230,9 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"92768255fb",
+   "hash":"bb24ef5c10",
    "tags":[
-   "every","file","checked","arabic","item","line","note","sheet"
+   "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
    [1,1,"Checklist: before a kit job goes to the Creative Direct…"],
    [6,2,"Direction"],
@@ -257,7 +257,7 @@
  {"dir":"examples","files":[
   {"file":
    "hadaf-book-plan.md",
-   "hash":"f30285b914",
+   "hash":"7177d123c1",
    "tags":[
    "pages","proof","method","foil","november","ribbon","slipcase","base"
   ],"sections":[
@@ -294,7 +294,7 @@
   ]},
   {"file":
    "request-recorded-in-task.md",
-   "hash":"f3979326c4",
+   "hash":"d7de8fd471",
    "tags":[
    "request","flyer","recorded","task","file","send","line","maker"
   ],"sections":[
@@ -353,7 +353,7 @@
   ]},
   {"file":
    "wahat-fleet-and-facade-sizing.md",
-   "hash":"38042ed524",
+   "hash":"860bfd1d49",
    "tags":[
    "side","days","facade","rear","method","read","august","monday"
   ],"sections":[
@@ -365,13 +365,13 @@
   ]},
   {"file":
    "warda-small-budget-triage.md",
-   "hash":"2f8601a74b",
+   "hash":"67055c7bf1",
    "tags":[
-   "method","printer","days","sprig","stickers","bags","cards","free"
+   "method","printer","days","printed","sprig","stickers","bags","cards"
   ],"sections":[
    [1,1,"Example: small-budget triage, Warda Bakes"],
    [9,2,"Idea and spend"],
-   [21,2,"Free digital kit"],
+   [21,2,"Digital kit, no print cost"],
    [26,2,"Requests"],
    [35,2,"Dates"]
   ]}
@@ -379,7 +379,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-setting-and-kashida.md",
-   "hash":"79f8facf02",
+   "hash":"94279aa08c",
    "tags":[
    "line","wording","arabic","joined","kashida","text","column","letters"
   ],"sections":[
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "bilingual-options.md",
-   "hash":"1ecc901335",
+   "hash":"c367c1726c",
    "tags":[
    "pages","arabic","edition","option","english","object","profile",
    "blocks"
@@ -603,7 +603,7 @@
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"9232ef17e4",
+   "hash":"3ec0d93f52",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"bdd2828a62",
+   "hash":"3ab572daf1",
    "tags":[
    "client","docx","file","indesign","written","formats","idml","marks"
   ],"sections":[
@@ -714,7 +714,7 @@
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"58cd7de9eb",
+   "hash":"c2e9fc7bda",
    "tags":[
    "page","sheet","modules","version","leaf","margins","bytes","capacity"
   ],"sections":[
@@ -799,10 +799,10 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"c81386116b",
+   "hash":"c31836a4f6",
    "tags":[
-   "menus","capacities","client","page","photography","show","client's",
-   "hospitality"
+   "menus","capacities","client","page","photography","room","show",
+   "client's"
   ],"sections":[
    [1,1,"Framework: sector page, hospitality"],
    [5,2,"When to use it"],
@@ -915,7 +915,7 @@
  {"dir":"library/f2","files":[
   {"file":
    "colour-and-proofs.md",
-   "hash":"7222867d83",
+   "hash":"cee3389298",
    "tags":[
    "colour","proofing","spot","coated","press","swatch","uncoated","cmyk"
   ],"sections":[
@@ -931,7 +931,7 @@
   ]},
   {"file":
    "finishes-reference.md",
-   "hash":"9169e3cb6d",
+   "hash":"a81f0bb899",
    "tags":[
    "foil","s5211","spot","matt","cost","emboss","lamination","stock"
   ],"sections":[
@@ -942,10 +942,10 @@
    [40,2,"Emboss and deboss"],
    [47,2,"Spot UV"],
    [56,2,"Die cut"],
-   [66,2,"Lamination"],
-   [75,2,"Edge painting, letterpress, others"],
-   [82,2,"Choosing"],
-   [98,2,"Worked example (invented)"]
+   [67,2,"Lamination"],
+   [76,2,"Edge painting, letterpress, others"],
+   [83,2,"Choosing"],
+   [99,2,"Worked example (invented)"]
   ]},
   {"file":
    "imposition.md",
@@ -978,7 +978,7 @@
   ]},
   {"file":
    "make-certificates-and-vouchers.md",
-   "hash":"e89567c897",
+   "hash":"1a1dbfca02",
    "tags":[
    "name","code","client","vouchers","done","list","terms","number"
   ],"sections":[
@@ -1028,7 +1028,7 @@
   ]},
   {"file":
    "make-id-and-passes.md",
-   "hash":"ce794f098b",
+   "hash":"c6338cd821",
    "tags":[
    "cards","done","staff","access","lanyards","photos","edge","slot"
   ],"sections":[
@@ -1109,7 +1109,7 @@
   ]},
   {"file":
    "paper-stocks.md",
-   "hash":"c0b30a1bd8",
+   "hash":"4afe91df4d",
    "tags":[
    "sheet","grain","fold","uncoated","card","stocks","fits","long"
   ],"sections":[
@@ -1260,19 +1260,19 @@
   ]},
   {"file":
    "image-rules.md",
-   "hash":"6ad48d6264",
+   "hash":"cc230a84ad",
    "tags":[
-   "image","picture","gave","staff","client","compliance","cropping",
-   "keep"
+   "image","picture","gave","product","staff","client","compliance",
+   "cropping"
   ],"sections":[
    [1,1,"Framework: photography and image rules for documents"],
    [5,2,"When to use"],
    [12,2,"Rule: image chosen for a job, then checked"],
    [33,2,"Starting points [judgment]"],
    [43,2,"When to depart"],
-   [51,2,"Trap"],
-   [56,2,"Choosing"],
-   [65,2,"Worked example (invented)"]
+   [52,2,"Trap"],
+   [57,2,"Choosing"],
+   [66,2,"Worked example (invented)"]
   ]},
   {"file":
    "index.md",
@@ -1334,7 +1334,7 @@
   ]},
   {"file":
    "office-templates.md",
-   "hash":"c7bbed382c",
+   "hash":"1d279624d1",
    "tags":[
    "template","fonts","main","theme","word","application","files",
    "styles"
@@ -1351,7 +1351,7 @@
   ]},
   {"file":
    "sector-events.md",
-   "hash":"7b781dca3a",
+   "hash":"f915d8e291",
    "tags":[
    "printed","invitation","name","cards","events","client","date","list"
   ],"sections":[
@@ -1485,7 +1485,7 @@
   ]},
   {"file":
    "einvoice-layout.md",
-   "hash":"bdb9583ec6",
+   "hash":"f264dccc14",
    "tags":[
    "invoice","layout","note","credit","field","slot","client","decision"
   ],"sections":[
@@ -1710,9 +1710,10 @@
  {"dir":"playbooks","files":[
   {"file":
    "build-the-data-sheet.md",
-   "hash":"64fdc481b5",
+   "hash":"c7a5d48e9d",
    "tags":[
-   "client","name","sheet","documents","licence","arabic","every","value"
+   "client","name","documents","sheet","licence","arabic","client's",
+   "every"
   ],"sections":[
    [1,1,"Playbook: build the client data sheet"],
    [3,2,"Trigger"],
@@ -1745,7 +1746,7 @@
   ]},
   {"file":
    "find-the-direction.md",
-   "hash":"dd5f34bca9",
+   "hash":"71a8b276ba",
    "tags":[
    "direction","done","idea","card","real","build","first","lines"
   ],"sections":[
@@ -1853,7 +1854,7 @@
   ]},
   {"file":
    "make-social-and-whatsapp-kit.md",
-   "hash":"8d7dd27a06",
+   "hash":"580c535267",
    "tags":[
    "client","done","text","number","platforms","profile","sizes",
    "business"
@@ -1986,9 +1987,9 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"6edceb309c",
+   "hash":"314933f112",
    "tags":[
-   "client","items","logo","note","order","done","director","stamp"
+   "client","items","logo","note","order","done","stamp","director"
   ],"sections":[
    [1,1,"Playbook: open the kit job"],
    [3,2,"Trigger"],
@@ -2112,9 +2113,9 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"ca41fa394d",
+   "hash":"1434ab6d15",
    "tags":[
-   "item","budget","idea","number","never","price","carries","finishes"
+   "item","budget","idea","number","never","price","carries","digital"
   ],"sections":[
    [1,1,"Playbook: triage a small-budget kit"],
    [3,2,"Trigger"],

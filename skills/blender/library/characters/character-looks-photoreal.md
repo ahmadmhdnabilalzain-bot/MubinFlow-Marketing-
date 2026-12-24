@@ -81,7 +81,7 @@ that is nearly right looks wrong [judgment].
   holes [S723]; ears, nostrils and mouth interiors need thickness.
 - Weight should be 0 or 1, not in between [S723].
 - Maps: a colour map from a painted or scanned skin tile
-  (Poly Haven and similar CC0 sources, see [S737]), a roughness
+  (our own, never from a free library), a roughness
   map around 0.35 to 0.5 with oilier T-zone, a normal or
   displacement map for pores. Never one tiled texture over the whole
   face; break repetition with a mask [judgment].
@@ -105,7 +105,7 @@ that is nearly right looks wrong [judgment].
 ## Light for faces
 
 - Large soft key about 45 degrees to the side and above, a fill at
-  one quarter of the key, a rim from behind; a Poly Haven CC0 HDRI
+  one quarter of the key, a rim from behind; a built sky
   for the surround [S737].
 - Check the light on three skin tones, and on the darkest at the
   exposure that keeps the brightest unclipped.

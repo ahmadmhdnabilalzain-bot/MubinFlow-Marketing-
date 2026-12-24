@@ -185,3 +185,97 @@
 - skills/graphic-designer/library/j10/seasonal-visual-codes.md
 - skills/gulf-reader/frameworks/emirati-markers.md line 17: said: "map line
   numbers 4 to 5 lines off"; now: "numbers corrected"; why: broken pointer.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/graphic-designer/library/f1/tools-figma-depth.md L16: was "developer
+  hand-off is `dev-handoff.md`."; now "developer hand-off is `dev-handoff.md`.
+  The agents hold no Figma connection: this page...". Why: no Figma connection.
+- skills/graphic-designer/library/j10/stand-design.md L20: was "- Ask: stand
+  size"; now "- Find in the venue manual and brief, and ask only what is
+  missing: stand size". Why: interview is open, no fixed list; never ask what
+  can be found.
+- skills/graphic-designer/library/m7/brief-to-handin.md L29: was "5. If it goes
+  to a store: export per [store screenshots]( store-screenshots.md) and
+  run..."; now "5. If it goes to a store (advice only: app-store listings are
+  not a service): follow [s...". Why: no app-store listings as a service
+  (advice only).
+- skills/graphic-designer/library/m7/store-screenshots.md L6: was "Use when: an
+  app, a booking tool or a game needs store listing screenshots."; now "Advice
+  only: app-store listings are not a service we sell. Use when: an app, a
+  booking...". Why: every order asks the client's language(s); none added.
+- skills/graphic-designer/library/m7/store-screenshots.md L63: was "- Make an
+  Arabic set and an English set; the listing language sets the text,"; now "-
+  Make a set in each language the client chose; the listing language sets the
+  text,". Why: every order asks the client's language(s); none added.
+- skills/graphic-designer/playbooks/art-direction-and-junior-review.md L98: was
+  "Creative Director with the examples; staffing, freelancer terms and hiring
+  go to the Cr..."; now "Creative Director with the examples. We hire no one; a
+  client's own staffing and hiring...". Why: we hire no staff; no person on our
+  side is waited for.
+- skills/graphic-designer/playbooks/export-handoff.md L24: was "needed (see
+  tools): Figma images API, Canva export job, or a sharp or ImageMagick
+  batch."; now "needed (see tools): a sharp or ImageMagick batch from the
+  source files.". Why: no Figma or ChatGPT connection.
+- skills/graphic-designer/playbooks/flows-and-wireframes.md L86: was "table and
+  prototype map in the deliverable, and the client's designer builds it. Say
+  so..."; now "table and prototype map in the deliverable, and the site build
+  follows them.". Why: client never sees how work was made; never refuse, offer
+  a way (we build the website).
+- skills/graphic-designer/playbooks/present-and-defend-design.md L71: was "Say
+  yes to a request that serves the brief, "yes, and here is the cost" to a
+  request th..."; now "Say yes to a request that serves the brief, "yes, as a
+  new order, and here is what it a...". Why: no change orders, no manual price;
+  price is shown before paying.
+- skills/graphic-designer/playbooks/press-and-screen-on-site.md L115: was "The
+  designer asks the printer for the measured numbers, asks to adjust the press
+  curve..."; now "The designer writes the questions; the client asks the
+  printer for the measured numbers...". Why: nobody of ours contacts a vendor;
+  we send nobody.
+- skills/graphic-designer/playbooks/press-and-screen-on-site.md L131: was
+  "printer's uncoated characterisation, or a proof made on the job stock), not
+  against the..."; now "printer's uncoated characterisation, or a proof made on
+  the job stock), not against the...". Why: no concession by any agent;
+  contacting real people and spending money go to the owner.
+- skills/graphic-designer/playbooks/press-and-screen-on-site.md L136: was
+  "stock, the agency re-separates at its own cost, and the managing director
+  settles any s..."; now "stock, the agency re-separates the file; any claim on
+  the printer is the client's to ma...". Why: no concession by any agent;
+  contacting real people and spending money go to the owner.
+- skills/graphic-designer/playbooks/release-unsigned-work.md L95: was
+  "unchanged signed claim. Price the change as a new order, paid first (4qr).";
+  now "unchanged signed claim. The change uses the free round if unused, else
+  is a new order,...". Why: no page or agent states a price; no manual price.
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md L72: was "-
+  Phase 3: the extras (animated, print, extra languages)."; now "- Phase 3: the
+  extras (animated, print). Every language the client chose is in phase 1...".
+  Why: the client's languages: none dropped.
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md L75: was
+  "number of concepts, file formats, stock cost, printing cost)."; now "number
+  of concepts, file formats, printing cost).". Why: no stock photographs or
+  stock video.
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md L189: was
+  "18.0. If the hours run out, build three posts from the template, not five,
+  and say so p..."; now "18.0. If the hours run out, use the buffer; all five
+  posts ordered are made (each post...". Why: full price paid for the order; no
+  concession or manual change; offer a way.
+- skills/graphic-designer/playbooks/template-system.md L30: was "6. Build in
+  the client's tool: Canva brand templates with data fields, Figma
+  components..."; now "6. For the client's own tool (Canva, Figma or Adobe),
+  give the field specification; we...". Why: no Figma connection; never ask for
+  a login.
+- skills/graphic-designer/tools.md L88: was "(above 2K only for print or a crop
+  that truly needs it, the reason on the job,"; now "(above 2K only for a still
+  for print, the reason on the job,". Why: no 4K anywhere except a still for
+  print; no upscaling past 1080p.
+- skills/graphic-designer/tools.md L254: was "Lettering for a title is drawn or
+  set by hand and judged as artwork."; now "Lettering for a title is set by
+  code and judged as artwork.". Why: no person on our side; code draws
+  lettering.
+- skills/graphic-designer/tools.md L274: was "- Animated banner or lower third:
+  After Effects with a template for editors (see [After..."; now "- Animated
+  banner or lower third: hand it to `motion-design` (see Motion templates
+  above).". Why: no templates; no hired editors; films only Muse Video 2 /
+  Happy Wan.

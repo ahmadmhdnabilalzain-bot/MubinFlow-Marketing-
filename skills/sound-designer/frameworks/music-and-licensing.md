@@ -52,9 +52,8 @@ the page's headline.
 - Free to Pro plans: individuals only; Scale: individuals or entities
   with fewer than 10 employees; Business: fewer than 50; the two
   enterprise rows have no limit. [S10] Whether an agency's account on
-  a client's behalf meets "individual use" is not stated, so no
-  client piece carries generated music until the Scale plan is in place;
-  a new plan needs the owner. [unverified]
+  a client's behalf meets "individual use" is not stated, and no client piece
+carries generated music. [unverified]
 - Media rights, re-read 2026-12-14 (terms still dated 2026-10-09):
   every plan up to and including "Enterprise Music Lite" permits
   online and offline commercial use except film, TV, radio and
@@ -111,8 +110,7 @@ with the spot. Steps and an example:
 By brief:
 
 - Organic or paid social, website, in-store screen, under a minute:
-  a licensed library track today; a generated track (exact length and
-  mood) only once the plan allows client work (rule above).
+  a licensed library track today; no generated track (rule above).
 - TV, radio or cinema spot: a licensed library track with the tier
   "all media" in writing, or a commission. A generated track does not
   fit: the plan's media rights exclude these media.

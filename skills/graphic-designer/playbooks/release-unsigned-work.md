@@ -92,10 +92,10 @@ Work these steps before building and again before the notes go out.
 6. List each unavailable brand font and the stand-in used.
 7. A client change to an approved claim. Hold the files. Question the
    supplied figure against the client's own document. Offer the
-   unchanged signed claim. Price the change as a new order, paid
-   first (4qr). Ask the client's authorised user for written
-   confirmation that the client holds whatever approval the claim
-   needs. The agency neither holds nor judges that approval;
+   unchanged signed claim. The change uses the free round if unused,
+   else is a new order, paid first (4qr); state no figure. Ask the client's
+   authorised user for written confirmation that the client holds whatever
+   approval the claim needs. The agency neither holds nor judges that approval;
    compliance is read for what to ask. A matter the protocol sends
    upward is settled by the managing director, never sent to the
    owner (4gi). Done when the held files, the offer, the request-routing

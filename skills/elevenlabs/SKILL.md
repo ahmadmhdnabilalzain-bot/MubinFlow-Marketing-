@@ -56,8 +56,7 @@ release (the client releases: release level, LEDGER 4a).
    markers for pauses; fix the script before touching settings.
 5. Change one setting at a time and keep the seed and the text
    fixed when comparing takes.
-6. Cloning a real person's voice needs that person's recorded
-   consent; the product never clones a voice without it.
+6. The product never clones a real person's voice, consent or not.
 7. Arabic is a language with many spoken forms: say which form the audience
    speaks, check the voice on the exact lines (free previews, transcript), and
    let the gulf-reader's
@@ -100,7 +99,7 @@ release (the client releases: release level, LEDGER 4a).
 - [Transcription and alignment](transcription-and-alignment.md): read
   when captions, a transcript or timings are needed.
 - [Dubbing](dubbing.md): read when a finished piece must exist in other
-  languages with the same voices.
+  languages with designed voices.
 - [Voice design and remix](voice-design.md): read when a voice must be
   made from a description or an existing voice altered.
 - [Studio, projects and agents](studio-and-agents.md): read when a brief

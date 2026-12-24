@@ -99,9 +99,8 @@ country [judgment].
 
 ## Decision points
 
-- Country variants (`en-AE`, `en-GB`): add them only when the copy
-  genuinely differs; one `en` page is cleaner than two near-copies
-  [judgment].
+- Country variants (`en-AE`, `en-GB`): out of scope for UAE-only
+  work; keep one `en` page [judgment].
 - `x-default` on a language selector page: yes. On a page that is
   simply the English version: usually leave it with `en`.
 - An Arabic page that is only a machine translation: report that to

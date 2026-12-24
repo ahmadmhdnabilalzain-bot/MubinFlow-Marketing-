@@ -72,7 +72,7 @@ batch of 25, one batch). [S34005][S34006]
 
 - Gateway in test mode left on after launch.
 - Orders stuck because a scheduled-actions job stopped (host cron
-  disabled): check Scheduled Actions status weekly.
+  disabled): the guide tells the client to check Scheduled Actions weekly (4rz).
 - Plugin conflict after an update on the checkout: roll back the
   plugin, not the database, so orders survive.
 - Stock oversold during sales: set a hold-stock minutes limit and test

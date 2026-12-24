@@ -32,12 +32,8 @@ Starting point: the scene is a picture or a model that already exists.
   with the mark set in afterwards.
 - A supplied 3D model with a record, rendered with the mark as its
   texture through `media_render` route `shot`.
-- A free mock-up set from a site: read its licence before use; many
-  forbid use in client work or require a link back, and the licence
-  can change after download. Keep the licence page with the file
-  [judgment]. Run here: the licence page of one free mock-up site was
-  fetched and returned a not-found page, so no licence could be
-  confirmed; the set was not used.
+- No downloaded mock-up set: a ready-made scene is a stock picture and
+  a template (4sg); make the surface with one of the routes above.
 Depart to a paid set (needs the owner) only when a scene the client
 must see cannot be built any other way.
 Trap: a mock-up with photographs of real brands or real people puts

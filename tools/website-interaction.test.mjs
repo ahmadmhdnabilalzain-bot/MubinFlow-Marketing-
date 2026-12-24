@@ -89,9 +89,28 @@ test('planted: a picture made by code, or with no source, is refused',
     assert.match(faults(planOf({ materials: [] })), /no materials/);
     assert.match(faults(planOf({ materials: [{ what: 'sky', from: 'code' }] })),
       /from supplied/);
+  });
+
+const LIQUID = 'a liquid ground of light drifts behind the frame';
+
+test('planted: a picture drawn by code is stopped by the reading',
+  async (t) => {
     const made = planOf();
-    made.plan.rest = 'a liquid ground of light drifts behind the frame';
-    assert.match(faults(made), /code would make the picture \("liquid"\)/);
+    made.plan.rest = LIQUID;
+    assert.equal(faults(made), '', 'no word stops a plan by itself (5br)');
+    const read = [];
+    const d = deps(list, { plan: () => made, adjust: () => made,
+      review: () => ({ score: 40, adjustments: [{ what: 'code draws the '
+        + 'ground', where: 'rest', rule: 'code never makes it' }] }) });
+    const { ask } = d;
+    d.ask = (c) => {
+      if (c.task.startsWith('You did not write')) read.push(c.task);
+      return ask(c);
+    };
+    const got = await interactionStep(scratch(t).ctx, d);
+    assert.equal(got.ok, false);
+    assert.match(got.message, /stays under 90/);
+    assert.match(read[0], /words a script noticed[^]*"word":"liquid"/);
   });
 
 test('planted: the client asked for their own idea and lost it', () => {

@@ -28,7 +28,8 @@ Rule: seven checks, in order; one fail stops a name.
    in a line [judgment]; compare it with the zone.
 5. The look-alike screen ([trade mark search](trade-mark-search.md)).
 6. The domain and the handles.
-7. Say it over a phone line: if it needs spelling twice, record that.
+7. The client says it over a phone line (their step): if it needs
+   spelling twice, record that.
 
 ## The tagline
 

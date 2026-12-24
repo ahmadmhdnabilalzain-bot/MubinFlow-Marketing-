@@ -72,9 +72,9 @@ Storefront API"; the choice from "Choosing".
   development store, never the live theme.
 - Trap: editing the live theme directly. Duplicate it, work on the copy,
   preview, then publish; keep the old theme as the rollback (see
-  [staging and rollback](../../frameworks/staging-and-rollback.md)). A theme
-  goes live on agent sign-off or a code gate, after the client approves its
-  own steps.
+  [staging and rollback](../../frameworks/staging-and-rollback.md)). The client
+  publishes their
+  theme from the zip and guide (4rz).
 
 ## Hydrogen and the Storefront API
 
@@ -103,7 +103,7 @@ Storefront API"; the choice from "Choosing".
   several back ends.
 - Trap: headless drops what a theme gives free: checkout customisation
   hooks, app blocks, the theme editor, the SEO defaults and the
-  merchant's ability to change layout. Price the rebuild of each.
+  merchant's ability to change layout. List the rebuild of each.
 - Trap: caching. A headless storefront decides its own cache rules
   per query (see [React and Next.js](react-and-nextjs.md)); stale
   stock or price is a refund problem.

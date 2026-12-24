@@ -48,7 +48,10 @@ test('the two gates agree on whose a sum is (5ca)', () => {
   const theirs = ['My budget is three thousand dirhams.', 'كيكة ١٥٠ درهم'];
   for (const t of ['It is AED 5,000.', 'Around 5k dirhams.', 'AED 3,000.',
     'It comes to 3,000.', 'الكيكة بـ 150 درهم.', 'ثمانية آلاف درهم.',
-    'Your budget is AED 3,000 a month.', '12 pieces a month.']) {
+    'Your budget is AED 3,000 a month.', '12 pieces a month.',
+    "Say it's 5,000.", 'Yes, 5,000.',
+    'We suggest AED 50 a day, paid to Google.',
+    'نقترح ٥٠ درهماً لميتا.']) {
     assert.deepEqual(TS.marketingOwnerTermClientFaults(t, 'reply', theirs),
       clientTextFaults(t, 'reply', theirs), t);
   }

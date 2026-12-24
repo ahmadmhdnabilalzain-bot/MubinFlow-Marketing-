@@ -1,5 +1,9 @@
 # Framework: directing a shoot and an edit suite
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Shoot and on-set parts: advice only: not a service we sell. The edit
 suite steps apply to the films we make.
 
@@ -7,8 +11,8 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it when you are on set, on a call with the director, or in the
-edit and grade reviewing cuts. It extends
+Use it when advising on a set, or reviewing cuts and grades of our
+films. It extends
 [production direction](../../playbooks/production-direction.md) (budgets
 and quotes) with what happens in the room. The film producer agent
 holds permits and call sheets; the film editor and colourist run the
@@ -71,7 +75,7 @@ brief.
   director; not a routine product day. Nearest alternative: remote.
 - **Remote monitoring with a link.** Fits routine days and distant
   teams; not for hard eyeline or label checks (the feed lags).
-- **Edit-suite review in person.** Fits cuts where rhythm matters.
+- **Review played through in order.** Fits cuts where rhythm matters.
 - **Review links with timecoded notes.** Fits a multi-reviewer chain;
   not a conversation about feeling.
 - **Client on set.** Allow it only with a single voice and a monitor

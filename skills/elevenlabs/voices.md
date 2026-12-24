@@ -81,12 +81,10 @@ either [S10]. This governs Arabic: see
    that the voice's licence allows commercial use for this client; where
    the library page says nothing, refuse the voice [unverified].
 
-## Consent file for a cloned voice
+## No clone of a real person
 
-A consent record holds: the speaker's name, the client, the exact uses
-and channels, languages, a term, how to withdraw, signature and date,
-and the original sample files. Without it, no clone is made [S14]
-[judgment].
+The product clones no real person's voice, consent or not. The vendor's
+clone features above are recorded as facts only [S14].
 
 ## Things the voice cannot fix
 

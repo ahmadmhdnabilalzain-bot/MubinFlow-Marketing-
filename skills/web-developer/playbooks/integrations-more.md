@@ -85,7 +85,7 @@ and the client's fees. Telr is the worked example below.
 - **Click to chat**: `https://wa.me/<number>?text=<encoded>`; the
   number in full international format with no plus, zeros or dashes.
   [S231] Track the click as an event, not a lead. [judgment]
-- **Cloud API** (confirmations, reminders, replies): needs a Meta app,
+- **Cloud API** (confirmations, reminders): needs a Meta app,
   a business account and a phone number; Meta gives a test number and
   a limited recipient list [S230]. Read 2026-12-14: create the app
   with the "Connect with customers through WhatsApp" use case, link
@@ -96,7 +96,8 @@ and the client's fees. Telr is the worked example below.
   number IDs, a system-user token and the app secret. Client only:
   business verification, number, display name approval, paying Meta.
   Consented contacts only, approved templates only. We sell no
-  WhatsApp campaigns: confirmations, reminders and replies only.
+  WhatsApp campaigns: confirmations and reminders only; the client's own people
+  reply.
 
 ## Booking
 
@@ -143,7 +144,7 @@ Each: what the client owns, where the key lives, the test, the trap.
 All [judgment]; keys follow rule 2 of [integrations](integrations.md).
 
 - **Marketing automation**: we sell no email or WhatsApp campaigns; we
-  only wire the client's own account. It owns the lists. A
+  set up no flow. The client's own account owns the lists; advise that a
   flow starts only from a consented event; every email has an
   unsubscribe path. Test: a send to a staff address. Trap: a flow
   firing for contacts who never opted in.

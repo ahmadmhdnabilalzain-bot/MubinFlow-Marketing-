@@ -18,7 +18,7 @@ languages, the tools available.
 1. Decide the type job: lettering of the name, adapted licensed face,
    custom display font, or licensed face as is
    ([custom typeface](custom-typeface.md)).
-   Done when the choice states why and what it costs.
+   Done when the choice states why and what it takes.
 2. Pick or build the type in the tools named ([tools](tools-open-vector.md)).
    For a font: build, run `validate()`, correct, generate, read back.
 3. Pair Arabic and Latin for weight and height
@@ -38,7 +38,7 @@ languages, the tools available.
 
 ## Quality gate
 
-- The type job is chosen with its cost and its reason.
+- The type job is chosen with its reason.
 - Every font file passes `validate()` with 0x0, or the open flags are
   named.
 - Every text pair has a ratio at or above 4.5:1 or is not used for text.

@@ -56,9 +56,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"6cdd8e9880",
+   "hash":"fbdafdc683",
    "tags":[
-   "round","client","never","terms","free","hours","owner","price"
+   "round","client","never","price","terms","free","hours","owner"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -1892,7 +1892,7 @@
  {"dir":"library/l8","files":[
   {"file":
    "ad-script-shapes.md",
-   "hash":"50987f7ada",
+   "hash":"f15dd7e560",
    "tags":[
    "seconds","https","script","launch","step","lines","product","date"
   ],"sections":[

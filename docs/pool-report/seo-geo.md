@@ -5,33 +5,35 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
-- Rule hunt, websites: mend header, card, depth and drop wording
-- Rule hunt, websites: mend depth, stock, naming and access wording
-- Film rules: grades and records after the second round
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Rule hunt, websites: mend pages that offer what was refused
-- Owner terms: no price is stated while none is set (5ca)
-- Rule cards under the digest limit; social report needs replies only with ads
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
+- maker-refusals in every service's rules; the lead pushes only after the
+  quick checks
+- Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 333 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 359 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2106 sources, 12707 KB.
+2106 sources, 12710 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 208 KB |
-| craft | 945 | 6416 KB |
+| craft | 945 | 6418 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4385 KB |
+| studies | 814 | 4386 KB |
 | review-bar | 257 | 1423 KB |
 | order-steps | 21 | 145 KB |
 
@@ -44,8 +46,8 @@ Ingest journal: 333 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
-215 (1358 KB) are shared with some services; 95 (708 KB) are this service's
+1796 sources (10657 KB) are common to every service and copied into this one;
+215 (1358 KB) are shared with some services; 95 (709 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -65,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77933 |
-| review | 220 KB | 56290 |
-| plan | 183 KB | 46906 |
-| study | 289 KB | 73860 |
-| all | 181 KB | 46221 |
+| make | 305 KB | 77971 |
+| review | 220 KB | 56321 |
+| plan | 183 KB | 46938 |
+| study | 289 KB | 73891 |
+| all | 181 KB | 46252 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 282003 | 70501 |
+| stable door prefix (cached) | 282148 | 70537 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

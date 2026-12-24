@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read for: reviewing or scoring a finished render against the quality
 bar (`docs/standards/quality-bar.md`). The bar is a gate, not a
 release; the recorded score is the Quality Reviewer agent's, never the maker's.

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d48537591a",
+   "hash":"4f2315660f",
    "tags":[
    "read","voice","calls","models","audio","every","music","speech"
   ],"sections":[
@@ -10,7 +10,7 @@
    [18,2,"What this pack is for"],
    [37,2,"How to use it"],
    [46,2,"Operating principles"],
-   [72,2,"Router"]
+   [71,2,"Router"]
   ]},
   {"file":
    "adapter-and-gaps.md",
@@ -75,9 +75,9 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"4f74f1213b",
+   "hash":"c9c869da50",
    "tags":[
-   "dubbing","language","project","languages","target","transcript",
+   "dubbing","language","project","target","languages","transcript",
    "audio","video"
   ],"sections":[
    [1,1,"Dubbing"],
@@ -87,8 +87,8 @@
    [56,2,"Limits and behaviour"],
    [74,2,"Price"],
    [81,2,"When to use it"],
-   [93,2,"Traps"],
-   [111,2,"Choosing"]
+   [94,2,"Traps"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "errors-and-recovery.md",
@@ -154,7 +154,7 @@
   ]},
   {"file":
    "music-craft.md",
-   "hash":"710ada9674",
+   "hash":"3d1e9c6180",
    "tags":[
    "prompt","instrumental","track","answers","judgment","voice","words",
    "drums"
@@ -222,10 +222,10 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"a48da956a9",
+   "hash":"c2f356d0ea",
    "tags":[
    "route","speech","voice","judgment","adapter","check","prompt",
-   "recorded"
+   "dialogue"
   ],"sections":[
    [1,1,"Recipes by piece"],
    [10,2,"1. Short reel voice-over (English, 10 to 20 s)"],
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "sound-effects.md",
-   "hash":"c58bf3703e",
+   "hash":"673102be00",
    "tags":[
    "loop","prompt","judgment","sound","music","effects","clip","count"
   ],"sections":[
@@ -366,20 +366,20 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"5ff03160f4",
+   "hash":"7dd393d81f",
    "tags":[
-   "music","terms","voice","plan","consent","rights","client","needs"
+   "music","voice","terms","plan","rights","client","consent","output"
   ],"sections":[
    [1,1,"Terms and rights"],
    [11,2,"Ownership of what you make"],
    [21,2,"Training and data"],
    [46,2,"Commercial use"],
-   [70,2,"What may not go in a prompt (music)"],
-   [78,2,"Voices, consent and impersonation"],
-   [99,2,"Disclosure and marking"],
-   [112,2,"Traps"],
-   [127,2,"Choosing"],
-   [140,2,"Operating rules"]
+   [69,2,"What may not go in a prompt (music)"],
+   [77,2,"Voices, consent and impersonation"],
+   [96,2,"Disclosure and marking"],
+   [109,2,"Traps"],
+   [124,2,"Choosing"],
+   [137,2,"Operating rules"]
   ]},
   {"file":
    "transcription-and-alignment.md",
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"c6cf0a9384",
+   "hash":"c7ddcb1ebd",
    "tags":[
    "voice","design","description","previews","default","remix","eleven",
    "generated"
@@ -414,9 +414,9 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"4b89bf7a7c",
+   "hash":"166a7cb484",
    "tags":[
-   "voice","dubbing","changer","consent","isolation","recording","right",
+   "voice","dubbing","changer","isolation","recording","right","consent",
    "file"
   ],"sections":[
    [1,1,"Which tool for a voice job: isolation, changer or dubbi…"],
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "voices.md",
-   "hash":"053947cc2f",
+   "hash":"74a2bb720d",
    "tags":[
    "voice","clone","voices","library","line","models","cannot","clones"
   ],"sections":[
@@ -456,23 +456,23 @@
    [43,2,"Professional clones [S19][S10]"],
    [57,2,"v4 accent rule"],
    [65,2,"Choosing a voice (procedure)"],
-   [84,2,"Consent file for a cloned voice"],
-   [91,2,"Things the voice cannot fix"],
-   [99,2,"Traps"]
+   [84,2,"No clone of a real person"],
+   [89,2,"Things the voice cannot fix"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"29857a5da2",
+   "hash":"54bc0f7b5c",
    "tags":[
    "voice","clients","line","arabic","characters","example","music",
    "brand"
   ],"sections":[
    [1,1,"Worked examples"],
    [10,2,"Example 1: Rimal Roastery, 15-second reel voice-over an…"],
-   [52,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
-   [90,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
-   [116,2,"Choosing, as the examples show"],
-   [133,2,"Traps"]
+   [53,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
+   [91,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
+   [117,2,"Choosing, as the examples show"],
+   [134,2,"Traps"]
   ]}
  ]}
 ]}

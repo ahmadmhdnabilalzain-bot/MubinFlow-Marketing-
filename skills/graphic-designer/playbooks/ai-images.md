@@ -95,8 +95,8 @@ free-library photograph is used (4sg).
 
 ## Decision points
 
-- Generate vs retouch: if the base photo exists, retouch; generative
-  fill for small extensions only.
+- Generate vs retouch: if the base photo exists, retouch; a Nano
+  Banana 3 edit for small extensions only.
 - Photoreal people: avoid; where used for a concept, label and
   record; for a regulated sector refuse and ask the Creative Director.
 - Version drift: if a model update changes your look, freeze on the

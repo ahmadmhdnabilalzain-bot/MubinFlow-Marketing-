@@ -15,10 +15,10 @@ The sprig, on the sticker that seals every bag. Printed: stickers 75,
 cards 85, bags 290 = 450; left 200. Reserve one reprint of the
 smallest item with a code, the card at 85, leaving 115 free. Dropped:
 menus 150, roll-up 210 and flyers 140 (none fits in 115); a QR on the
-bag does the flyer's work and the menu is a free digital price list.
+bag does the flyer's work and the menu is a digital price list.
 The bags are not reserved: the proof protects them.
 
-## Free digital kit
+## Digital kit, no print cost
 
 Messaging profile picture and catalogue cover with the sprig, receipt
 and price-list template, vCard and QR to the client's page.
@@ -37,5 +37,6 @@ phone for orders: confirm in writing, both agree.
 Method: printer days + proof day + the client's order day, counted
 back from the market.
 Day 1 proof; day 2 the client orders and pays; two printer days; ready
-day 4, the market morning, so no spare day: ask the printer in writing
-for the date, and offer pick-up on day 3 if the printer allows.
+day 4, the market morning, so no spare day: the client asks the
+printer in writing for the date, and offer pick-up on day 3 if the printer
+allows.

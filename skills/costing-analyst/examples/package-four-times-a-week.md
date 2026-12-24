@@ -18,7 +18,7 @@ Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
 - Claude carousels x4: 17.51 (counted runs)
 - Claude films x8: 59.67 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
-- Nano Banana 3 stills x57 at 0.133 on fal, x1/0.9: 8.42
+- Nano Banana 3 stills x57 at 0.059 on fal, x1/0.9: 3.74
 - Film 160 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 35.56
 - Gemini film reads x8: 0.26 (Gemini 4 Carbon)
 - ElevenLabs voice 5336 chars at 0.08/1,000, x1/0.9: 0.47 (Eleven v4)
@@ -29,21 +29,20 @@ Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 149.98.
+Total: USD 145.30.
 Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
 actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
-- All pictures and carousels (9 and 8): USD 87.69.
-- As assumed: USD 149.98.
-- All 17 films: USD 220.33.
+- All pictures and carousels (9 and 8): USD 83.66
+- As assumed: USD 145.30.
+- All 17 films: USD 214.74
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
 
 ## Unverified and assumptions
-- The music line is costed; no generated track goes to a client until
-  the agency holds the plan that covers it.
+- The music line is costed; no generated track goes to a client.
 - No `[unverified]` rate on this sheet.
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line
@@ -54,4 +53,4 @@ actual cost is known. The sheet shows the cost only.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 179.98
+month more than 20% over [judgment]: actual above USD 174.36

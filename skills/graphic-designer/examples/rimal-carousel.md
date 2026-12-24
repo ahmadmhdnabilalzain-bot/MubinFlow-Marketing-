@@ -78,16 +78,17 @@ Not applicable: no test; one concept, one control.
 
 ## Design specification
 
-- Canvas and grid: 1080 x 1350, margin 72, 6 columns of 112, gutters 24.
+- Canvas and grid: 1080 x 1350, margin 72, 6 columns of 136, gutters 24.
 - Type: English Inter 700 and 400. Arabic IBM Plex Sans Arabic 700 and
   400, sized and spaced as the Rimal brand guidelines give.
 - Colour: green #12372A, cream #F7F1E8, ink #1B1B18, amber #F2A33A.
   #F7F1E8 on #12372A = 11.6:1; #F2A33A on #12372A = 6.3:1; #1B1B18 on
   #F7F1E8 = 15.4:1; #6B6B63 on #F7F1E8 = 4.8:1; #1B1B18 on #F2A33A =
   8.3:1.
-- Slide 1: green field, amber crescent 220 px top right, headline Inter
-  700 96/105 cream at y = 360, support Inter 400 44/58, swipe arrow
-  72 px at x = 936, y = 1190, logo 140 px bottom left.
+- Slide 1: green field, a cream card with a large "4" (minutes), amber
+  crescent 220 px top right, headline Inter 700 96/105 cream at y = 360,
+  support Inter 400 44/58, swipe arrow 72 px at x = 936, y = 1190, logo 140 px
+  bottom left.
 - Slide 2: cream; box photo 936 x 640 at y = 144, radius 24; three
   lines Inter 700 56/64 with 20 px amber dots, gap 32.
 - Slide 3: green; amber "3" Inter 700 420 px at y = 160; three brew
@@ -117,9 +118,10 @@ Not applicable: no test; one concept, one control.
 - Fonts: Inter and IBM Plex Sans Arabic, source Google Fonts; licence
   open licence; holder open to all users; limits none for commercial
   use [S25]; date 2026-12-06; proof the Google Fonts licence page.
-- Icons and illustrations: crescent line art, source drawn in-house;
-  licence agency work for hire; holder Rimal Roastery on delivery;
-  limits none; date 2026-12-04; proof source file in 02-source.
+- Icons and illustrations: crescent line art, source a picture model
+  (Nano Banana 3), cleaned as a vector; licence per the vendor's terms; holder
+  Rimal Roastery on delivery; limits none; date 2026-12-04; proof source file
+  in 02-source.
 - Music and footage: Not applicable: still images only.
 - Templates: Not applicable: built from the grid, no template used.
 - Smart-tool output: slide 3 picture only; see Generated pictures above.

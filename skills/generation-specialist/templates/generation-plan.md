@@ -30,8 +30,8 @@ One block per asset, in the order they will be made. Fields, in order:
 - id: lower case with hyphens, unique in the plan.
 - purpose: the shot or picture of the production plan it serves, in one
   line; never "background".
-- kind: picture | film-from-still | film-from-words | voice | effects |
-  music.
+- kind: picture | film-from-still | voice | effects (no film from words
+  alone; no generated music).
 - model: provider, model, variant and mode as the host lists them (for
   example the model and the workflow); the host's name, not a nickname.
 - why: the route and its source: the rule or the fact that chose this
@@ -59,8 +59,7 @@ One block per asset, in the order they will be made. Fields, in order:
 
 ## Risks
 One block per asset with a risk: what may fail the first time, the
-trigger, the fall-back (another model, a changed shot, a composite, a cheaper
-test) and the cost of it.
+trigger, the fall-back (a changed shot or a composite) and the cost of it.
 
 ## Alternatives rejected
 One block per asset, named with the asset id. Fields, in order:

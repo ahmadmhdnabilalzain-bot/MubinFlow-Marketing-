@@ -1,11 +1,19 @@
 # Handover
 
-Updated: 2026-12-24T15:55Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T16:30Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
+
+## FREEZE (24 Dec, 16:20Z)
+
+73 of the last 100 GitHub runs were cancelled by the lead's own pushes, so
+faults stayed hidden and piled up. Until PR 69 is green and merged, only
+mends of the main check are joined (red-tools-2 owns the green, live-3d-step
+owns website-launch). Reported work waits on its branch and then joins a few
+branches at a time, each run whole first.
 
 ## THE ORDER IN FORCE (5bh)
 
@@ -59,34 +67,39 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE. The method works at last: parts of at most 40 pages,
-   one fresh reader each, a line per page: 5 of 5 hidden faults found in
-   the visual pages, 4 of 5 in service. About 365 of 5,100 pages read so.
-   The rest runs since 15:50Z (`docs/briefs/w-page-reading.md`), branches
-   `claude/w-reading-1` to `-9`: 1 2cYTFCscbr2E4ucPRM web developer,
-   2 2eWRmhNfkH7PPhfbQG taste, 3 2eoUgwybSwkZRiLFGD strategy and copy,
-   4 2h7WxHfPn12mqUa2tE community and platforms, 5 2fQLRa32M8JVuQtsTd ads,
-   6 2gs5YUAmDoho8sovVo search and web library, 7 2cbixMsK2Wgc8wdqtT
-   design roles, 8 2gGrFAmGhzRRxm4o16 reviewer, standards, exams A to L,
-   9 2gjGjSDmQxdtjThhAn exams M to Z. Films and pictures:
-   2gM1nS9LG5xqCTht5z `w-hunt-visuals`; client roles, costing, law:
-   2dakwh5asjG3Mb2v2x `w-hunt-service` (f36c2cd38d not joined yet).
-   480 files then need their stamp (`node tools/line-audit.mjs status`).
+1. AUDIT, NOT DONE. Every page is read by a fresh reader with planted
+   faults (`docs/briefs/w-page-reading.md`). READ WHOLE, all planted
+   faults found: readings 1 (367 pages), 2 (384), 3 (495), 5 (469),
+   6 (about 380), 7 (512), 9 (565), films and pictures (1,113, 5 of 5),
+   client roles (165, 4 of 5; `w-hunt-service` goes on). STILL READING:
+   4 2h7WxHfPn12mqUa2tE community and platforms, 8 2gGrFAmGhzRRxm4o16
+   reviewer, standards, exams A to L (824 pages). NOW: every reader has
+   the lead's rulings on its clashes, a second fresh reader reads the
+   changed pages, then the stamps (`node tools/line-audit.mjs status`,
+   589 files open at 16:08Z). Joined: 1, 2, 6, 7, 9, first half of 5,
+   `w-hunt-visuals` f4112232a (it must still rewrite about 180 pages that
+   got only an override line). WAITING: 3 at 3dcfe908a, 5 at 88199551d.
+   The weekly usage limit stopped readers at 15:52Z for minutes only:
+   four readers at a time.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
-   passes the design step, now in the build; join it first when green.
+   passes the design step; the site check refuses the stand-in site's
+   picture loading and margins, being mended; then the card writers read
+   less (243,000 tokens a call today).
 4. PROOF that agents use the pool: waits for the site order's agents
    (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE.
    - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 94,
      Marketing 93, Projects 98 (90 needed), 22.54 dollars spent. They
      join the site with the walk-in build; three small notes stay open.
-   - 2fSHW2wf5vguEizvWB `w-walk-in`: composition equal to the picture; the
-     lead's nine mends: engraved Projects plate at rest, cool graphite,
-     let-in hinges, notch, smooth edges, dark text, gold thread.
-   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: may buy its five pictures
-     now (pay road mended); stop at 8 dollars; then the pair to the lead.
+   - 2fSHW2wf5vguEizvWB `w-walk-in` 9ba0ff9fe1: near the picture; seven
+     mends sent at 16:14Z (Projects plate dark and dense, thread, edge
+     light, names, Brokers screen, floor), then the unfolding on arrival,
+     the phone, a private trial copy. English screens on Arabic pages.
+   - 2h5B4HsvWVQB35i87b `w-marketing-showcase` f8372fea0: home with bought
+     pictures, 5.35 of 8 dollars; eight mends sent (approved example, no
+     watermark exception; better website lead). Then the pair to him.
    - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: amendments reader.
 
 ## Other sessions
@@ -96,30 +109,31 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
   could not run at all, mended. Next: rules without stages, then four
   practice clients (25 dollars). A paying client cannot start before one
   round passes.
-- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` joined; goes on with a lost
-  server, order chats, really stopping a call, one live proof (3 dollars).
-- WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website`: concept, preview and
-  logo roads marked in code; seven roads still open.
-- NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` joined;
-  last leftovers in shader catalogues.
-- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` joined,
-  goes on: team queue, regulated ad words, second read everywhere.
+- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` joined at e6689cd4b; one live
+  proof in the browser with a made-up client left (3 dollars).
+- WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website` joined, every road
+  closed; now 48 hours' silence for social only (4ry), ads, paid by order.
+- NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`: list
+  from the page readers (starters, web blocks, falling icons).
+- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` joined at
+  a843a33c03, five points to 17:15Z. Regulated ad words:
+  2gQmW6yyiYjLi8YcB7 on `claude/w-meaning-check`.
 - RUBRICS: 2h15W48oRRzPv1Gu9j `w-rule-order` joined; the review step must
   now score by them.
-- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`. UPLOADS AND RED LIST:
+- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`; the web app must run the
+  same watch as the practice chats. UPLOADS AND RED LIST:
   2fcmHqKT2ComYMwMTz `w-red-tools-2` joined; now the tools shards.
-- Finished, closed: hunt-content, prompt-door, opened-sources (62 source
-  entries stay marked unverified), real-material.
+- Closed: hunt-content, prompt-door, real-material, opened-sources (62
+  source entries stay marked unverified).
 
 ## Code
 
-- Pull request 69 is red: website-launch journey and a few tools tests.
-  Merge to `main` when green (4bb).
+- Pull request 69 is red (types, tools shards, both journeys). Run to
+  read: 40472db232. Merge to `main` when green (4bb).
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - OPEN: the social-briefing check still expects a price; adsListen and
   adsCommerce joined nowhere; a film's music from the brief.
-- Arabic of the payment messages is held.
 - NOT joined on purpose: `claude/w-measured-costs` (public repository).
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
@@ -152,7 +166,6 @@ green and merged". Tell him only when every line is on `main`:
 - Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
   the endpoint `gpu-studio`. Nothing in the store is deleted.
 - The repository is public: no private word, no list of weaknesses.
-- About 25 sessions run at once. All workers are Sonnet 5.6.
 
 ## Promised to him, still owed
 
@@ -226,14 +239,10 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volumes: mf-site-study (140 GB, our recordings),
-  mubinflow-gpu-studio and jewelry-agent (never touch).
+- RunPod volume of ours: mf-site-study (140 GB, our recordings).
 - No Anthropic API until go-live (4us).
 
 ## Reporting to the owner
 
-Short plain text: what changed, what it means, what is next, and any
-decision that is theirs. The owner is not technical: make technical
-calls and report outcomes. Ask once, with a recommendation, only for
-what changes the public face, spends money, contacts people or
-deletes live data.
+Short plain text, no technical words: what changed, what it means, what is
+next, and the one decision that is his (CLAUDE.md, "The owner").

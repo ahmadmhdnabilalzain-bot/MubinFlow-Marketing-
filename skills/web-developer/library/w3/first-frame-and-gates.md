@@ -102,8 +102,8 @@ export async function mountScene(host, load) {
 
 LCP does not count a canvas [S717]; two canvas-led sites in the teardown
 had no LCP and a third reported 0.36 s with its scene still loading.
-[S724] Add a mark after the first rendered frame and read it in the
-field with a `PerformanceObserver` for `mark` entries. Built and run:
+[S724] Add a mark after the first rendered frame and read it in our
+test runs with a `PerformanceObserver` for `mark` entries (4rz). Built and run:
 the mark exists after two animation frames.
 
 ```js

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5a7ae6a4d8",
+   "hash":"84d597fdaa",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"6cdd8e9880",
+   "hash":"fbdafdc683",
    "tags":[
-   "round","client","never","terms","free","hours","owner","price"
+   "round","client","never","price","terms","free","hours","owner"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -237,7 +237,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d0ad40ae43",
+   "hash":"0390e97d34",
    "tags":[
    "read","reporting","platform","conversions","spend","change","client",
    "budget"
@@ -275,10 +275,10 @@
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"ef20c6a48d",
+   "hash":"ababaecb58",
    "tags":[
-   "client's","data","platform","client","media","accounts","agency",
-   "contracts"
+   "client's","data","client","platform","media","accounts","contracts",
+   "exit"
   ],"sections":[
    [1,1,"Checklist: agency and vendor contracts"],
    [15,2,"Parties and scope"],
@@ -308,7 +308,7 @@
   ]},
   {"file":
    "launch-readiness.md",
-   "hash":"b5ef769647",
+   "hash":"bafa1001e3",
    "tags":[
    "event","launch","page","pass","budget","conversion","date","policy"
   ],"sections":[
@@ -382,7 +382,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"62ebac34ec",
+   "hash":"7aaf5fdc39",
    "tags":[
    "line","tiers","paid","document","lifecycle","measures","access",
    "agree"
@@ -390,16 +390,16 @@
    [1,1,"Checklist: consult on the agency recommendation"],
    [16,2,"What we saw"],
    [26,2,"The programme"],
-   [39,2,"The tiers"],
-   [52,2,"Measures and what we will not do"],
-   [60,2,"The note"],
-   [69,2,"When the win-plan reaches you as a reviewer"]
+   [40,2,"The tiers"],
+   [53,2,"Measures and what we will not do"],
+   [61,2,"The note"],
+   [70,2,"When the win-plan reaches you as a reviewer"]
   ]},
   {"file":
    "sign-assessments.md",
-   "hash":"628779328a",
+   "hash":"ea2e71ff00",
    "tags":[
-   "reads","judged","looks","pages","count","every","first","listed"
+   "reads","judged","looks","pages","client's","count","every","first"
   ],"sections":[
    [1,1,"Checklist: sign the four outside assessments"],
    [9,2,"Every assessment"],
@@ -445,9 +445,9 @@
   ]},
   {"file":
    "layali-fashion-peak-day.md",
-   "hash":"d02a0ca6a3",
+   "hash":"13dd72940b",
    "tags":[
-   "hour","cent","order","plan","return","against","delivered","pace"
+   "hour","cent","order","plan","return","against","days","delivered"
   ],"sections":[
    [1,1,"Worked example: Layali Fashion, day 1 of a 3-day sale"],
    [20,2,"Read"],
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"d500cb84c5",
+   "hash":"e0274c645c",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -484,10 +484,10 @@
    [34,2,"Unit economics"],
    [57,2,"Allocation"],
    [112,2,"Pacing"],
-   [141,2,"Measurement and counting"],
-   [153,2,"Seasonal and capacity notes"],
-   [168,2,"Open items"],
-   [178,2,"Hand-off"]
+   [142,2,"Measurement and counting"],
+   [154,2,"Seasonal and capacity notes"],
+   [169,2,"Open items"],
+   [179,2,"Hand-off"]
   ]},
   {"file":
    "sadaf-sweets-small-account.md",
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "our-fee.md",
-   "hash":"eddaccaf20",
+   "hash":"8d94e6fcbd",
    "tags":[
    "advice","bonus","price","client","leave","offers","asks","checklist"
   ],"sections":[
@@ -780,7 +780,7 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"f3a5c33d31",
+   "hash":"63bb37cab3",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
@@ -874,7 +874,7 @@
  {"dir":"library/g1","files":[
   {"file":
    "alert-rules.md",
-   "hash":"67f40b0c47",
+   "hash":"cabb84a159",
    "tags":[
    "alert","rules","budget","result","cent","days","daily","median"
   ],"sections":[
@@ -904,9 +904,9 @@
   ]},
   {"file":
    "bigquery-ad-data.md",
-   "hash":"877b787ad1",
+   "hash":"01800e6de3",
    "tags":[
-   "campaign","cost","spend","bigquery","stat","transfer","date",
+   "campaign","cost","spend","stat","transfer","bigquery","date",
    "results"
   ],"sections":[
    [1,1,"Ad data in BigQuery: transfer, queries, dashboard"],
@@ -920,7 +920,7 @@
   ]},
   {"file":
    "conversion-setup-by-platform.md",
-   "hash":"5b78031aa3",
+   "hash":"ac89c9afa7",
    "tags":[
    "events","data","conversion","server","fits","sends","form","route"
   ],"sections":[
@@ -928,13 +928,13 @@
    [18,2,"1. The rule"],
    [28,2,"2. Choosing the route"],
    [48,2,"3. Google Ads"],
-   [110,2,"4. Meta"],
-   [147,2,"5. TikTok"],
-   [158,2,"6. Snapchat"],
-   [166,2,"7. LinkedIn"],
-   [176,2,"8. Values"],
-   [187,2,"9. Offline upload practice"],
-   [200,2,"10. The hand-in"]
+   [111,2,"4. Meta"],
+   [148,2,"5. TikTok"],
+   [159,2,"6. Snapchat"],
+   [167,2,"7. LinkedIn"],
+   [177,2,"8. Values"],
+   [188,2,"9. Offline upload practice"],
+   [203,2,"10. The hand-in"]
   ]},
   {"file":
    "example-marsa-conversion-plan.md",
@@ -953,7 +953,7 @@
   ]},
   {"file":
    "example-rawda-alerts.md",
-   "hash":"5b0af742ae",
+   "hash":"19d82e870f",
    "tags":[
    "alert","results","cent","event","platform","budget","days","last"
   ],"sections":[
@@ -980,15 +980,15 @@
  {"dir":"library/l1","files":[
   {"file":
    "account-recovery.md",
-   "hash":"23ada58d19",
+   "hash":"d022aa0e70",
    "tags":[
    "appeal","account","policy","pages","s9008","billing","change","done"
   ],"sections":[
    [1,1,"Playbook: a suspended or restricted ad account, brief t…"],
    [12,2,"What the platform says (Google, read today)"],
    [33,2,"Steps"],
-   [65,2,"Choosing the route"],
-   [82,2,"Quality gate"]
+   [66,2,"Choosing the route"],
+   [83,2,"Quality gate"]
   ]},
   {"file":
    "api-versions-and-spend-cap.md",
@@ -1004,7 +1004,7 @@
   ]},
   {"file":
    "bidding.md",
-   "hash":"9f6b69011d",
+   "hash":"a90e1c02bf",
    "tags":[
    "targets","margin","maximize","results","conversions","cost","manual",
    "roas"
@@ -1018,18 +1018,18 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"5844d71e7a",
+   "hash":"73c4ba39f1",
    "tags":[
-   "account","billing","card","client","monthly","payments","manager",
-   "platform"
+   "account","billing","card","client","monthly","payments","platform",
+   "invoicing"
   ],"sections":[
    [1,1,"Billing, roles and account safety: set up so nothing st…"],
    [11,2,"Roles and access (Google Ads wording)"],
-   [29,2,"Payment models"],
-   [52,2,"UAE angle: currency, VAT and invoices"],
-   [64,2,"Billing failures that suspend accounts"],
-   [73,2,"Billed-cost report (Google Ads, monthly invoicing only)"],
-   [86,2,"Choosing"]
+   [30,2,"Payment models"],
+   [53,2,"UAE angle: currency, VAT and invoices"],
+   [65,2,"Billing failures that suspend accounts"],
+   [74,2,"Billed-cost report (Google Ads, monthly invoicing only)"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "conversion-adjustments.md",
@@ -1045,7 +1045,7 @@
   ]},
   {"file":
    "example-bayt-recovery.md",
-   "hash":"792d0ed1f4",
+   "hash":"57534b582e",
    "tags":[
    "billing","card","balance","client","suspension","appeal","google",
    "would"
@@ -1150,7 +1150,7 @@
   ]},
   {"file":
    "short-video-and-b2b-platforms.md",
-   "hash":"11f57cd312",
+   "hash":"9a7cc2c11c",
    "tags":[
    "cost","budget","results","linkedin","lead","tiktok","google",
    "learning"
@@ -1339,16 +1339,16 @@
   ]},
   {"file":
    "team-and-commercial.md",
-   "hash":"30182e3119",
+   "hash":"3fd4b2e7a2",
    "tags":[
-   "client","bonus","client's","media","work","count","fits","read"
+   "client","client's","read","bonus","contracts","media","work","count"
   ],"sections":[
    [1,1,"The performance team and the commercial model"],
-   [9,2,"Scoring a specialist's work"],
-   [30,2,"Fee types"],
-   [51,2,"Performance-fee terms (starting point)"],
-   [58,2,"Conflicts"],
-   [67,2,"Choosing"]
+   [8,2,"Scoring a specialist's work"],
+   [29,2,"Fee types"],
+   [49,2,"Performance-fee terms (starting point)"],
+   [59,2,"Conflicts"],
+   [68,2,"Choosing (reading a client's other contracts; we offer …"]
   ]},
   {"file":
    "video-ctv-audio.md",
@@ -1383,7 +1383,7 @@
   ]},
   {"file":
    "board-and-cmo-reporting.md",
-   "hash":"cd7d1e08c9",
+   "hash":"16a957ad8c",
    "tags":[
    "answers","decision","order","pages","numbers","owner","pack",
    "platform"
@@ -1392,10 +1392,10 @@
    [17,2,"The shape: six pages, in this order"],
    [41,2,"Steps"],
    [59,2,"Question rehearsal (Rimal Roastery as the fixture)"],
-   [96,2,"Choosing"],
-   [106,2,"Board and CMO differences"],
-   [119,2,"Failure modes"],
-   [127,2,"Effort"]
+   [95,2,"Choosing"],
+   [105,2,"Board and CMO differences"],
+   [118,2,"Failure modes"],
+   [126,2,"Effort"]
   ]},
   {"file":
    "budget-allocation.md",
@@ -1449,9 +1449,9 @@
   ]},
   {"file":
    "launch-readiness-gate.md",
-   "hash":"4191924a1e",
+   "hash":"352a0ef8f9",
    "tags":[
-   "launch","budgets","test","time","conversion","fail","first","lead"
+   "launch","budgets","lead","test","time","conversion","fail","first"
   ],"sections":[
    [1,1,"Playbook: the launch-readiness gate"],
    [16,2,"The five blocks"],
@@ -1575,22 +1575,22 @@
   ]},
   {"file":
    "plan-signoff.md",
-   "hash":"c88e163a87",
+   "hash":"f4f17c6933",
    "tags":[
    "note","sign","block","checklist","returned","review","decision",
    "fails"
   ],"sections":[
    [1,1,"Playbook: sign off a specialist's plan"],
-   [14,2,"Steps"],
-   [60,2,"Decision rules"],
-   [75,2,"Choosing"],
-   [83,2,"Quality gate"],
-   [88,2,"Failure modes"],
-   [94,2,"Effort"]
+   [15,2,"Steps"],
+   [61,2,"Decision rules"],
+   [76,2,"Choosing"],
+   [84,2,"Quality gate"],
+   [89,2,"Failure modes"],
+   [95,2,"Effort"]
   ]},
   {"file":
    "planted-flaw-read.md",
-   "hash":"5f2a721c65",
+   "hash":"69db1515aa",
    "tags":[
    "flaws","line","checklist","read","score","artifact","clean","found"
   ],"sections":[
@@ -1699,10 +1699,10 @@
   ]},
   {"file":
    "strategy-review.md",
-   "hash":"fce8d5ae70",
+   "hash":"b14c2be723",
    "tags":[
    "goal","budget","channel","allowable","change","target","client",
-   "date"
+   "client's"
   ],"sections":[
    [1,1,"Playbook: review the channel strategy"],
    [18,2,"Choosing"],

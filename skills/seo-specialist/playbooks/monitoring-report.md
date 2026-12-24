@@ -19,9 +19,8 @@ Verified: 2026-12-14.
 2. Build the brand regex ([KPIs](../frameworks/kpis-share-of-search.md)).
 3. Create the dashboard: clicks, impressions, non-brand split, top
    pages, conversions by landing page, indexed pages, vitals pass rate.
-4. Set alerts: indexed pages down more than 10 per cent in a week,
-   a spike in 5xx or 404, a drop of more than 25 per cent in
-   non-brand clicks week on week for two weeks, a manual action
+4. Set alerts: a spike in 5xx or 404, the clicks and indexing lines under
+   Advanced methods, a manual action
    [judgment]. The client's team or the web-developer sets the alerts
    from your list.
 
@@ -107,8 +106,8 @@ A report for an order 3 to 6 hours; the client's weekly check 30 minutes
 
 1. Alert thresholds: 5xx for bots above 2 per cent of requests in an
    hour, indexed share of mapped URLs falling below 90 per cent,
-   non-brand clicks down more than 20 per cent week on week with no
-   season; each alert has an owner and a first action.
+   non-brand clicks down 20 per cent week on week for two weeks running
+   with no season; each alert has an owner and a first action.
 2. Annotated chart: one chart of non-brand clicks with the change log
    and update windows drawn on it.
 3. One-page template: outcome (leads and revenue), visibility range,

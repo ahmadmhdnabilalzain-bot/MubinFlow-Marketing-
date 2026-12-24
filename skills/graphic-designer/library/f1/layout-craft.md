@@ -7,7 +7,7 @@ Verified: 2026-12-14 (limits read in the format files: email clipping
 ## Trigger
 
 A piece needs a layout system rather than one post: a multi-page
-document, a deck, an email, a share image, a sticker set, or any
+document, a deck, a share image, a sticker set, or any
 page that must follow a grid and stay consistent across versions.
 
 ## Inputs

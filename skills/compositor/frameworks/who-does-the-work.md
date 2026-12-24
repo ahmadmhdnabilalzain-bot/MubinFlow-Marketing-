@@ -2,6 +2,10 @@
 
 Verified: 2026-12-06
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## When to use
 
 For every task on a shot, to route it. The agent works with the

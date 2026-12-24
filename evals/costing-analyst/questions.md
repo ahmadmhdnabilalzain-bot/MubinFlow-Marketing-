@@ -32,7 +32,7 @@ File: frameworks/rate-card.md.
 
 ### Q7
 How is a Nano Banana 3 still priced? In dollars through fal, USD
-0.133 an image at 4K (18 December 2026), never a credit (4pc). File:
+0.059 an image at 2K (18 December 2026), never a credit (4pc). File:
 frameworks/rate-card.md.
 
 ### Q8

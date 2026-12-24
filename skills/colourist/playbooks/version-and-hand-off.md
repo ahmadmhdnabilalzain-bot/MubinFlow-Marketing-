@@ -1,5 +1,9 @@
 # Playbook: version and hand off
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 You finish a grade or revise one; the Film Editor, a quality reviewer

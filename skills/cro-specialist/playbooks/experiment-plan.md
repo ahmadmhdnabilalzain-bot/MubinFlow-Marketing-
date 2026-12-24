@@ -125,8 +125,8 @@ backwards from the date the change must serve everyone.
    the read is of the whole 14 days.
 4. Read once, at day 14. Week 1 against week 2 for novelty. Before
    then only the sample-ratio check and the guardrail harm stop.
-5. Ramp a winner: 10% for two days, 50% for two days, 100%, with the
-   old version switchable by the web-developer in minutes. Check the
+5. Ramp a winner: 10% for two days, 50% for two days, 100%, with the old
+   version switchable by the client's developer in minutes. Check the
    guardrails between steps.
 6. Freeze: no other change to the money path from the ramp until a
    week after the peak (after Eid for a Ramadan sale). A second change
@@ -145,7 +145,7 @@ backwards from the date the change must serve everyone.
    client's own test, and show the forecast as a range.
 10. Release: the client's authorised user releases the programme (pages,
     traffic share, guardrails, end date); `experiment-stats` and the
-    Arabic gate pass first. Hand-offs: web-developer builds and
+    Arabic gate pass first. Hand-offs: the client's developer builds and
     switches, marketing-analyst the events and the ratio check,
     ppc-specialist the pages ads point to.
 
@@ -203,8 +203,8 @@ Method: each step below is a decision with a number or a date.
    the result at p below 0.001; no early stop except a guardrail
    harm; nothing else before day 14.
 8. **Ramp.** If positive: 10 per cent Tue 19 January, 50 per cent Thu
-   21, 100 per cent Sat 23, the old checkout switchable by the
-   web-developer in minutes; guardrails read between steps.
+   21, 100 per cent Sat 23, the old checkout switchable by the client's
+   developer in minutes; guardrails read between steps.
 9. **Freeze.** No other change to checkout, price display or payment
    methods from Tue 19 January to Wed 17 March (a week after Eid).
 10. **Ramadan stocking risk.** The window ends before the stocking-up
@@ -220,7 +220,7 @@ Method: each step below is a decision with a number or a date.
     on the low end of the client's own interval, shown as a range.
 12. **Release.** The client's authorised user releases pages, split,
     guardrails and dates; `experiment-stats` and the Arabic gate
-    pass first. Hand-offs: web-developer builds and switches,
+    pass first. Hand-offs: the client's developer builds and switches,
     marketing-analyst events and ratio check, ppc-specialist the
     pages ads point to.
 

@@ -87,7 +87,7 @@
   ]},
   {"file":
    "google-app-campaigns.md",
-   "hash":"869adf91aa",
+   "hash":"564e54bd14",
    "tags":[
    "campaigns","installs","assets","google","judgment","conversions",
    "learning","events"
@@ -124,9 +124,9 @@
   ]},
   {"file":
    "launch-and-audit-playbook.md",
-   "hash":"3428aa6e6e",
+   "hash":"9cd3398ecc",
    "tags":[
-   "plan","launch","listing","installs","audit","goal","event","arabic"
+   "listings","plan","launch","installs","audit","goal","event","store"
   ],"sections":[
    [1,1,"App marketing: launch plan and audit playbook"],
    [8,2,"Inputs"],
@@ -141,7 +141,7 @@
   ]},
   {"file":
    "meta-app-promotion.md",
-   "hash":"2809cbbe2b",
+   "hash":"6db162a977",
    "tags":[
    "campaigns","read","event","page","promotion","advantage","judgment",
    "skadnetwork"
@@ -151,10 +151,10 @@
    [22,2,"iOS limits (SKAdNetwork and AEM)"],
    [37,2,"Re-read 2026-12-14 [S14435]"],
    [48,2,"Decision rules"],
-   [67,2,"Failure modes"],
-   [80,2,"Choosing"],
-   [92,2,"Traps"],
-   [97,2,"Read log 2026-12-14"]
+   [68,2,"Failure modes"],
+   [81,2,"Choosing"],
+   [93,2,"Traps"],
+   [98,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "paywalls-and-upgrade-screens.md",
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "push-and-in-app-messages.md",
-   "hash":"c8569937cb",
+   "hash":"77154bd16d",
    "tags":[
    "push","judgment","android","messages","first","notifications","read",
    "sends"
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "store-listing.md",
-   "hash":"3ac8d1a0a0",
+   "hash":"506030f7f7",
    "tags":[
    "screenshots","arabic","characters","page","text","name","read",
    "description"
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "uae-app-sectors.md",
-   "hash":"83e5e247a3",
+   "hash":"ec9af728e0",
    "tags":[
    "judgment","page","clients","users","cent","check","million","percent"
   ],"sections":[

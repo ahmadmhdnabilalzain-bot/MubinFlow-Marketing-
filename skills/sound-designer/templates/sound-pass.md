@@ -28,8 +28,8 @@ Rows, one per spoken line: id; line (the script line id and its
 words; for Arabic the text, a transliteration and a gloss); language
 and register (formal Arabic (MSA), or the dialect the client asked for: quoted
 from the brand
-sheet); voice (id and how it was made: library, designed, cloned with
-consent); model; settings as pairs (stability, similarity, style,
+sheet); voice (id and how it was made: library, designed; never a clone);
+model; settings as pairs (stability, similarity, style,
 speed); seed; asset (the generation-plan asset id of the accepted
 take); start and end in frames and seconds; the transcript check
 (equal to the script, or the difference and its cure); right (the

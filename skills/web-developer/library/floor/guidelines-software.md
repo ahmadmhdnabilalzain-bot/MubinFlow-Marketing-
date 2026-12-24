@@ -11,7 +11,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 - **software-product-in-first-screen** (imagery): The first screen shows the
   real product with believable sample content, cropped so it still reads on a
-  phone, or a drawn mechanism with figures on it.
+  phone, or a generated or supplied picture of the mechanism with real figures
+  set on it.
   Gate: picture. Sites: granola.ai, baseten.co, linear.app.
 
 - **software-working-action** (interaction): The first action does some work: a

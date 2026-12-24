@@ -215,10 +215,10 @@ newer Data Platform; newer campaigns use a different report engine
 - Shop changing delivery thresholds and prices. Fits: a flag platform
   or the shop's server-side route. Does not fit: a visual editor (price
   shown but not charged). Near alternative: a before-after: weaker.
-- Agency with many small clients and no budget. Fits: GrowthBook
-  self-hosted or PostHog's free start. Does not fit: a paid tool per
-  client (needs the owner). Near alternative: hand-coded splits: no
-  statistics safeguards.
+- Agency with many small clients and no budget. Fits: PostHog's free
+  start, or a GrowthBook the client's developer hosts. Does not fit: a
+  paid tool per client (needs the owner). Near alternative: hand-coded
+  splits: no statistics safeguards.
 - Client wants to read results daily and decide early. Fits: a
   sequential type (Convert Sequential, Wingify Sequential) or a
   Bayesian read with a written threshold. Does not fit: a fixed

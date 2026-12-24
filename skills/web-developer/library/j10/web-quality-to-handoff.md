@@ -20,8 +20,8 @@ audit asks for them. Files for each step are in [index](index.md).
 5. Assistive technology: print the tree and tab through each template
    (see [screen-reader tests](screen-reader-tests.md)); list the reader
    pass as not run.
-6. Retrofit of a client's site with third-party tags only: triage a
-   report-only week, then enforce.
+6. Retrofit of a client's site with third-party tags only: hand the client
+   the report-only steps; they run the week and enforce (4rz).
 7. If an award entry is wanted, do the jury pass in
    [award jury model](award-jury-model.md).
 8. Write the Engineering note and hand over.
@@ -38,7 +38,7 @@ audit asks for them. Files for each step are in [index](index.md).
 
 Host and CDN; policy value and what it does not cover; cache table;
 readers not run; keys and owners; what the host would
-not allow; next review date.
+not allow.
 
 ## Misfit
 

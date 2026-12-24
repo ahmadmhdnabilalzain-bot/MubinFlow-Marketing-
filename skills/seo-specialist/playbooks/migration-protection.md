@@ -185,10 +185,10 @@ set against the baseline. [judgment]
 | Enquiries (form, call) | analytics | under 60% for 7 days |
 | Robots, noindex | fetch every 15 min | any live block on a template |
 
-A single trigger hit means the owner stops and decides within an
-hour: fix forward if the cause is a rule, roll back if it is not
-understood. A rollback keeps the new site built and puts the redirects
-and DNS back.
+A single trigger hit means the client's named rollback owner stops
+and decides within an hour: fix forward if the cause is a rule, roll
+back if it is not understood. A rollback keeps the new site built and
+puts the redirects and DNS back.
 
 ## Launch runbook by clock time
 

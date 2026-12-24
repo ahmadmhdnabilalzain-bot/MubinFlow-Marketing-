@@ -48,8 +48,8 @@ variable), quantities, the sign-off person, the stock and process from
    microtext at 4 pt or under in the border (some copiers blur it,
    [judgment]), a unique code, a QR to a client page that confirms the
    holder (the client builds and keeps the page), a numbered series,
-   UV ink or a hologram foil (the printer supplies; ask, needs the
-   owner's approval to spend). Done when the features are listed with
+   UV ink or a hologram foil (the printer supplies; the client decides
+   and pays). Done when the features are listed with
    cost and the nearest alternative named.
 6. Voucher terms: value or service, validity, redemption place,
    non-transferable or not, no cash back or not. The client writes the

@@ -15,8 +15,8 @@ developer asks for a CSP, fast pages and an accessibility pass.
 2. Secrets: the payment key was in a front-end variable. It moved to
    the server and was rotated; `.env.example` added.
 3. CSP: nonce plus `strict-dynamic` from the storefront server; the
-   chat widget loaded through the tag manager. Report-only for 7 days
-   (their existing site); two old tags were removed.
+   chat widget loaded through the tag manager. Two old tags were
+   named for the client to remove (4rz).
    `csp-check.mjs` passed, one warning (reporting kept on) explained.
 4. Caching: assets a year and `immutable`; public category pages 5
    minutes at the edge; `/cart`, `/checkout`, `/account` bypassed. The
