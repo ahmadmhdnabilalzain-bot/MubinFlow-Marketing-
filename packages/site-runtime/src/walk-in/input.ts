@@ -88,8 +88,12 @@ function links(o: Inputs, signal: AbortSignal): void {
     }, { signal });
     const over = () => { o.stage?.hover(i); o.mark(i); };
     const out = () => { o.stage?.hover(null); o.mark(o.walk.facing()); };
-    link.addEventListener("focus", () => { turnTo(o, i); over(); },
-      { signal });
+    // only the keyboard's focus turns the page: a tap's would move the
+    // link from under the finger before it is a click
+    link.addEventListener("focus", () => {
+      if (link.matches(":focus-visible")) turnTo(o, i);
+      over();
+    }, { signal });
     link.addEventListener("blur", out, { signal });
     link.addEventListener("pointerenter", over, { signal });
     link.addEventListener("pointerleave", out, { signal });

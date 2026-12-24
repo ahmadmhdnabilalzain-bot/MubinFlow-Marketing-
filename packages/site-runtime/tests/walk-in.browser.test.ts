@@ -192,6 +192,16 @@ describe("other ways in", () => {
   });
 });
 
+describe("placed under a site's header", () => {
+  it("a tap on a name goes in, without the page jumping first",
+    async () => {
+      const { page } = await open("", PHONE);
+      await page.addStyleTag({ content: "body{padding-top:80px}" });
+      await press(page, "a");
+      await arrived(page, "a");
+    });
+});
+
 describe("how the leaves move", () => {
   const leaves = async (p: Page) => (await state(p)).leaves;
   const still = () => window.walkIn!.stage!.state().leaves
