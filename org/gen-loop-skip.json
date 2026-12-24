@@ -208,6 +208,10 @@
  ],
  "notGeneration": [
   {
+   "why": "a plan, not a made piece: Opus plans, Opus scores (4ty drafts Sonnet)",
+   "files": ["tools/lib/website-interaction.mjs"]
+  },
+  {
    "why": "free voice list reads: names, traits and expiry",
    "files": [
     "tools/lib/voice-cast.mjs"

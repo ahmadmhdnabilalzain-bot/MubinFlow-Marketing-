@@ -1,0 +1,33 @@
+// What the build step takes from the interaction step: the directed plan
+// (made first, when the site carries live 3D), its note for the builder,
+// the guides of a live scene and the browser check of the built page. A
+// site with no live 3D gets nothing and builds as before.
+import { interactionFaults } from './interaction-check.mjs';
+import { planNote } from './interaction-plan.mjs';
+import { interactionStep, needsInteraction }
+  from './website-interaction.mjs';
+
+const LIVE = ['live-3d-scene', 'opening-interaction'];
+const nothing = (actions) => ({ actions, note: '', check: async () => [] });
+
+/** { actions, note, check, costUsd } or { refusal }. `deps.interaction`
+ * and `deps.interact` are a test's stand-ins for the step and the
+ * check. A dry build plans nothing: it calls no model. */
+export async function openingFor(ctx, deps, actions) {
+  if (!deps.live || !needsInteraction(ctx.order)) return nothing(actions);
+  const got = await (deps.interaction ?? interactionStep)(ctx, deps);
+  if (!got.ok) return { refusal: got };
+  const { plan, record } = got;
+  const check = deps.interact ?? interactionFaults;
+  return { actions: [...actions, ...LIVE], note: planNote(plan),
+    costUsd: (record?.calls ?? []).reduce((n, c) => n + (c.costUsd ?? 0), 0),
+    check: (file, root) => check(file, plan, { root }) };
+}
+
+/** The plan's calls are part of what the build cost. */
+export function withPlanCost(opening, made) {
+  if (!opening.costUsd || !made?.records) return made;
+  const [first, ...rest] = made.records;
+  return { ...made, cost: (made.cost ?? 0) + opening.costUsd, records: [
+    { ...first, costUsd: (first.costUsd ?? 0) + opening.costUsd }, ...rest] };
+}
