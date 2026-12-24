@@ -167,7 +167,11 @@ async function expand(file, order) {
 const makers = makersFor({ live: true, ask, image: picture, loop: config,
   jobsRoot: DIR, arabicGate: standInGate,
   'website-motion': motionMaker({ ...film, ask }),
-  cards: { live: false, ask, expand: expandViaFlow, jobsRoot: DIR } });
+  cards: { live: false, ask, expand: expandViaFlow, jobsRoot: DIR },
+  // STEPPED OVER, only when asked: nothing places the planned opening on a
+  // code-composed site yet, so the steps after the build cannot be reached
+  ...process.env.MF_REHEARSE_NO_OPENING
+    ? { interact: async () => [], trial: async () => [] } : {} });
 
 /** The client's moves of the rehearsal, made only on the scratch copy. */
 async function clientMove(step) {
