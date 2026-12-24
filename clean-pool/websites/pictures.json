@@ -202,5 +202,39 @@
     "stored": "20261224-204853-b-general-fusion-3-phone.webp"
    }
   ]
+ },
+ "zettajoule": {
+  "sheets": [
+   {
+    "file": "zettajoule-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "0c06b901c591c45dd5b8a320f718fd00cce4759934274d94d684aa1067ad8a79",
+    "bytes": 583500,
+    "stored": "20261224-205330-b-zettajoule-1-visit.webp"
+   },
+   {
+    "file": "zettajoule-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "eae8087909c74afe547cf247c120f8f131cdc0474eedd76888dbb5ee72d6ead4",
+    "bytes": 288374,
+    "stored": "20261224-205337-b-zettajoule-2-motion.webp"
+   },
+   {
+    "file": "zettajoule-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "6be86c2e081bd806f17ac59c0482e478070cacc34f0dad4dd66a11bcc5b8cb00",
+    "bytes": 233794,
+    "stored": "20261224-205338-b-zettajoule-3-phone.webp"
+   }
+  ]
  }
 }
