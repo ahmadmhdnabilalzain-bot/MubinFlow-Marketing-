@@ -98,8 +98,24 @@ skills/compliance/copyright-performers-and-recordings.md	159	0d0607d6db5f	-	0	Li
 skills/compliance/data-breach-communications.md	131	5075656a49e3	900f0ebf59b7	1	Drafts the breach statement for the client; never sends it.
 skills/compliance/data-protection-choosing.md	53	857fa745005b	-	0	Picks regime, lawful basis and action for a list.
 skills/compliance/data-protection.md	300	1d5113c2a8b1	-	0	Holds consent, rights, transfer and breach rules by regime.
-skills/compliance/digital-accessibility.md	136	185b84bd9ab1	9da24092176a	1	Sets the WCAG level to build and bans compliance claims.
-skills/compliance/e-invoicing-agency-invoices.md	218	a9df56b34450	-	0	Tracks e-invoicing dates, credit notes and late penalties.
+skills/compliance/digital-accessibility.md	136	185b84bd9ab1	f681f717fc5c	2	Sets the WCAG level to build and bans compliance claims.
+skills/compliance/e-invoicing-agency-invoices.md	218	a9df56b34450	c298caa06bbc	1	Tracks e-invoicing dates, credit notes and late penalties.
 skills/compliance/education-advertising.md	229	35ee9809b891	-	0	Holds school adverts for regulator approval and sourced claims.
 skills/compliance/electronic-marketing-choosing.md	56	4e22fd457b0e	-	0	Picks channel, message type and send window by consent.
 skills/compliance/electronic-marketing.md	300	014d885152bd	925e46c31f86	1	Stops texts, calls and emails without proven consent and windows.
+skills/compliance/financial-promotion-regimes.md	268	006df96bc428	-	0	Picks which financial regulator binds a piece.
+skills/compliance/financial-promotion.md	232	ea3b25b8a304	8e6407c5cef6	1	Stops financial promotion until licence, scope and audience are proven.
+skills/compliance/food-supplements-cosmetics.md	274	60eee82b840d	a971ea452aa2	1	Checks food, supplement, halal and cosmetic claims before adverts.
+skills/compliance/free-delivery-and-dated-claims.md	263	124aa3f3da27	-	0	Sets conditions and proof for free, delivery and date claims.
+skills/compliance/healthcare-advertising.md	282	7cc96bfba184	-	0	Holds clinic posts to licence, director approval and claim limits.
+skills/compliance/ip-and-likeness-more.md	300	d88bba976af6	-	0	Clears people, places, drones, AI images and national symbols.
+skills/compliance/ip-and-likeness.md	288	2201366c07e6	-	0	Clears marks, copyright, music, stock, reposts and landmarks.
+skills/compliance/labour-and-admin-dates.md	84	720d29b10169	75550d444a4b	2	Sends agency labour and filing dates to the operations pack.
+skills/compliance/licence-record.md	242	8766d49b191a	d607ba3beab9	2	Logs scope, term and paid use for every licensed asset.
+skills/compliance/map-of-regulators.md	243	0dd8eba0de81	207bb926123b	1	Routes each marketing action to its regulator and topic file.
+skills/compliance/media-access-and-retention.md	215	2e9b68fe796b	ffc11a023532	2	Sets who sees media, how long it stays, removal requests.
+skills/compliance/media-content-standards.md	271	da64db4fb9bf	-	0	Screens ads and posts for content standards and labels.
+skills/compliance/minors-capacity-and-age-rules.md	136	3ba193175c59	-	0	Sets age, guardian consent and under-15 account limits.
+skills/compliance/music-and-broadcast-rights.md	148	2994db686312	-	0	Picks a cleared music route by where it is heard.
+skills/compliance/national-symbols-and-sacred-text.md	93	ed05fdd9ca35	edeb47fb1e05	1	Keeps flags, emblems, leaders and sacred text out of ads.
+skills/compliance/online-content-cybercrime.md	236	e7f29e9409b9	-	0	Sets comment removal, rumour and crisis rules for brand pages.

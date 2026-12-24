@@ -648,6 +648,10 @@ joined across line breaks and cut short where long.
 
 ## skills/compliance/digital-accessibility.md
 
+- skills/compliance/digital-accessibility.md line 43: garbled instruction.
+  Said: "a Dubai or sector rule may exist. A system asks the client for their
+  regulator's or lawyer's written answer." Now: "a Dubai or sector rule may
+  exist. Ask the client for their regulator's or lawyer's written answer."
 - skills/compliance/digital-accessibility.md line 95: the Arabic gate decides
   Arabic, not a reader check. Said: "4. Attested-usage check (the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`)) of alt
@@ -655,9 +659,76 @@ joined across line breaks and cut short where long.
   messages go through the Arabic gate (4me), with the attested-usage check
   (`../gulf-reader/frameworks/atteste..."
 
+## skills/compliance/e-invoicing-agency-invoices.md
+
+- skills/compliance/e-invoicing-agency-invoices.md line 134: names who decides:
+  the owner. Said: "revenue band, registers on the portal or files anything. A
+  person does, with the accountant." Now: "revenue band, registers on the
+  portal or files anything. The owner does, with the accountant."
+
 ## skills/compliance/electronic-marketing.md
 
 - skills/compliance/electronic-marketing.md line 247: there is no person of
   ours to ask. Said: "general chat assistant behind a client's WhatsApp number;
   ask a person." Now: "general chat assistant behind a client's WhatsApp
   number; ask the client in writing."
+
+## skills/compliance/financial-promotion.md
+
+- skills/compliance/financial-promotion.md line 158: no agency lead of ours to
+  send it to. Said: "to the client's compliance officer and the agency lead
+  when:" Now: "to the client in writing, for its compliance officer, when:"
+
+## skills/compliance/food-supplements-cosmetics.md
+
+- skills/compliance/food-supplements-cosmetics.md line 238: the agency files
+  nothing with a regulator. Said: "status; send the draft to DM approval before
+  boosting." Now: "status; the client sends the draft for DM approval before
+  any boost."
+
+## skills/compliance/labour-and-admin-dates.md
+
+- skills/compliance/labour-and-admin-dates.md line 20: these are the agency's
+  own dates, not a client's. Said: "- The client uses the same text for
+  licences, visas and corporate renewals." Now: "- The owner's licences, visas
+  and corporate renewals use the same text."
+- skills/compliance/labour-and-admin-dates.md line 27: the agency's own filings
+  are the owner's, not a client's. Said: "Never file, pay, sign or contact a
+  regulator or bank. The client does, with their accountant" Now: "Never file,
+  pay, sign or contact a regulator or bank. The owner does, with their
+  accountant"
+
+## skills/compliance/licence-record.md
+
+- skills/compliance/licence-record.md line 118: no person of ours decides; the
+  mark owner does. Said: "of the IP file. A rival's marks need a person." Now:
+  "of the IP file. A rival's marks stay out without the owner's written
+  permission."
+- skills/compliance/licence-record.md line 121: named a file that does not
+  exist. Said: "(see the `video-production` pack's creator-content file)." Now:
+  "(see `ugc-and-rights.md` in the video-production pack)."
+
+## skills/compliance/map-of-regulators.md
+
+- skills/compliance/map-of-regulators.md line 163: the agency has no compliance
+  person. Said: "a financial-promotion question for a licensed compliance
+  person." Now: "a financial-promotion question for the client's own licensed
+  compliance officer, in writing."
+
+## skills/compliance/media-access-and-retention.md
+
+- skills/compliance/media-access-and-retention.md line 34: the statement it
+  cites is below. Said: "seven years on the corporate tax statement above, or
+  the" Now: "seven years on the corporate tax statement below, or the"
+- skills/compliance/media-access-and-retention.md line 95: the client releases.
+  Said: "Done when the embargo is on the schedule the person released." Now:
+  "Done when the embargo is on the schedule the client released."
+
+## skills/compliance/national-symbols-and-sacred-text.md
+
+- skills/compliance/national-symbols-and-sacred-text.md line 83: no compliance
+  lead of ours; the piece goes on without the element. Said: "issuing UAE
+  authority first; the compliance lead confirms, not the agency. Do not start
+  the work before the permit exists." Now: "issuing UAE authority first; the
+  client holds and shows it. The piece is made without the flag until the
+  permit is on file."
