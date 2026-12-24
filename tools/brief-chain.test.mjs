@@ -53,3 +53,38 @@ test('planted: a website whose five fit any firm is refused before any '
   assert.match(r.faults.join('; '), /any business of the trade/);
   assert.match(asked[0], /willNotMake: a coffee cup/);
 });
+
+// the wiring itself: the order's wire builds its own chain (a loose
+// wire lets the planted case through)
+const { wired } = await import('./lib/concept-wire-run.mjs');
+
+async function website(anyFirm) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wired-'));
+  const five = Array.from({ length: 5 }, (_x, i) => ({ headline: `H${i}`,
+    lead: 'l', buttons: ['b'], proof: 'p', heroVisual: 'h',
+    layout: ['a'] }));
+  const asked = [];
+  const chainAsk = async ({ task }) => (asked.push(task), { text:
+    JSON.stringify(task.includes('file a short strategy')
+      ? { ...strategy, pillars: [{ pillar: 'Fit', purpose: 'p',
+        proofSources: ['none'], formats: ['page'], topics: ['t'],
+        constraints: ['none'] }] }
+      : { follows: true, anyFirm, why: anyFirm ? 'any cafe' : '' }) });
+  const order = { judgeBy: 'owner', intake: { brief: { offer: 'cafe' } } };
+  const r = await wired({ jobsRoot: root, chainAsk,
+    ask: async () => ({ text: JSON.stringify({ concepts: five }) }) },
+  order, { picks: [] }, 'INT-t', path.join(root, 'w', 'wire.json'));
+  return { wire: r.wire, asked };
+}
+
+test('a website order builds its own chain and files it', async () => {
+  const x = await website(false);
+  assert.equal(x.wire.ok, true, x.wire.faults?.join());
+  assert.ok(x.asked.length >= 2);
+});
+
+test('planted: a website any cafe could carry is refused', async () => {
+  const x = await website(true);
+  assert.equal(x.wire.ok, false);
+  assert.match(x.wire.faults.join('; '), /any business of the trade/);
+});

@@ -171,7 +171,7 @@ async function bar(deps, ctx, dirs) {
 export async function runWire(deps, ctx0, cfg = wireConfig()) {
   // the strategy is filed before a concept is written (5cm)
   const ctx = ctx0.chain ? { ...ctx0, brief: `${await ctx0.chain.above(
-    ctx0.brief)}\n\n${ctx0.brief}` } : ctx0;
+    ctx0.brief, ctx0.sector)}\n\n${ctx0.brief}` } : ctx0;
   // the five are judged against it before any preview picture is paid for
   const judged = async (n, five) => (ctx.chain ? ctx.chain.faults(
     `concepts-${n}`, five.map((d) => d.headline), five) : []);

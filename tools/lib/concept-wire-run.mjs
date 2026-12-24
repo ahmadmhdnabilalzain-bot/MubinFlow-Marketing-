@@ -14,9 +14,13 @@ import { json } from './make-util.mjs';
 /** The strategy and its judge for a website order (5cm). */
 async function websiteChain(deps, job, dir) {
   const { chainSeats } = await import('./social-chain-seats.mjs');
-  return briefChain({ dir, service: 'website', seats: chainSeats(claudeAsk),
+  return briefChain({ dir, service: 'website',
+    seats: chainSeats(deps.chainAsk ?? claudeAsk),
+    // the strategist is handed the strategy's pages (5cm)
     metered: (step, role, fn) => withUsage({ job, step, role,
-      service: 'website', root: deps.jobsRoot }, fn) });
+      service: 'website', root: deps.jobsRoot,
+      ...(role === 'marketing-strategist' ? { actions: ['strategy'] }
+        : {}) }, fn) });
 }
 
 /** The wire for this order: `{ cfg, ctx, wire }`; `wire.ok` is false
@@ -31,12 +35,13 @@ export async function wired(deps, order, run, job, file) {
     if (had.fingerprint === fp) return { cfg, ctx, wire: had };
   }
   // the bar test's answers are kept beside the wire's own file
-  // a test's own network asks no chain seat; the real one always does
-  const chain = deps.ask ? undefined
+  // a test's own network brings its own chain model, never a paid one
+  const chain = deps.ask && !deps.chainAsk ? undefined
     : await websiteChain(deps, job, path.dirname(file));
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
     { ...ctx, keep: path.join(path.dirname(file), 'bar-kept'),
-      ...(chain ? { chain } : {}) }, cfg);
+      ...(chain ? { chain, sector: order.sector }
+        : {}) }, cfg);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));
