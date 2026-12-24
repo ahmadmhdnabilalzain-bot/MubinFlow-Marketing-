@@ -212,6 +212,14 @@
  ],
  "notGeneration": [
     {
+      "why": "a judge: the director reviews named pages of an order",
+      "files": ["tools/lib/copy-review-command.mjs"]
+    },
+    {
+      "why": "practice talks: played clients and judges, metered; no order",
+      "files": ["packages/e2e-agency/src/practice/sessions.ts"]
+    },
+    {
       "why": "a no-paid proof: media_make with the writer and fal stood in",
       "files": ["tools/prompt-door-make-scenario.mjs"]
     },

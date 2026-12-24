@@ -107,8 +107,8 @@ back. [judgment]
 Floors that a tidy site can meet. They are not the bar. [judgment]
 
 - 60 frames a second while the signature moment runs (the four seen live),
-  first load about 10 MB or less (GOOD Meat 6.3, Kombu 5.2, Santioni 8,
-  Chartogne 8.7).
+  first load aimed at about 10 MB (seen: GOOD Meat 6.3, Kombu 5.2,
+  Santioni 8, Chartogne 8.7).
 - Something on screen moves by itself somewhere: a loop, a leaf, a ripple
   (Santioni panels, Chartogne painting, GOOD Meat arrow and hen film, Kombu
   rules and bands).

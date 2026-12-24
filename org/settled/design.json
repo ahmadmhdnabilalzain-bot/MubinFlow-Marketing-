@@ -2366,11 +2366,11 @@
 {
 "question": "How large must a touch target be?",
 "answer": [
-"On a phone, 44 x 44 px or more for anything tapped; 48 px",
-"preferred for icon-only buttons. 24 x 24 px is the WCAG 2.2 AA",
-"floor, not the target."
+"On a phone, 44 x 44 px or more for anything tapped; 48 px for",
+"the main action. Only a link inside a running sentence is",
+"exempt. No 24 px floor."
 ],
-"condition": "Desktop-only controls may sit at the 24 px floor.",
+"condition": "Lead ruling of 24 December: the 24 px floor is gone.",
 "authority": "Owner UI ban 4sh, rule 133, held by the tap-target gate",
 "date": "2026-12-20",
 "places": [

@@ -29,8 +29,8 @@ OWNER_TERMS in build-role.mjs. Edit there. -->
 3. **No further round.** A round past the free ones (the second on a social
    piece, the third on a website or logo) is refused plainly (4rq, 5ba).
    Correcting the client's own facts (phone, address, staff, prices, hours) is
-   free and never a round (4rl). A website pick has no lock window: the client
-   may pick again within the day (4yc).
+   free and never a round (4rl). A website client picks when ready, within the
+   day; the build starts at the pick, which is then final (4yc).
 4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
    the work needs next to the hours offered. Never absorb a round into a
    reserve.

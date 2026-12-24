@@ -388,7 +388,7 @@ export function doorOf(c, dir) {
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, gate: c.gate, order, byStep,
+      query: c.query, queries: c.queries, gate: c.gate, order, byStep,
       stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
@@ -770,7 +770,7 @@ async function asked(run, k) {
  * has a reader (`withUsage({ reader })`): picked before, handed in. */
 async function handedDoor(c, dir) {
   const k = doorOf(c, dir);
-  if (!c.reader || !k.wants) return k;
+  if (!c.reader || !k.wants || c.queries) return k;
   const { pickedPages } = await import("./picked-pages.mjs");
   const picked = await pickedPages({ ...k.wants, query: c.query,
     reader: c.reader });
@@ -832,6 +832,7 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    queries: spec.queries,
     barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };

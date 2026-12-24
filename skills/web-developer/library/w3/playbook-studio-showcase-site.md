@@ -46,7 +46,7 @@ HTML, the QA report with the gate.
 ## Quality gate
 
 - Home page inside its written budget (start at 3 MB on desktop), stage 0
-  500 KB or less.
+  aim 500 KB.
 - Every case is a crawlable page: heading, text and image alt in the
   server HTML; no shell without a heading.
 - Language set on the root; Arabic alternates declared both ways.

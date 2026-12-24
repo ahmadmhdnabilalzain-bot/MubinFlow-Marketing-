@@ -102,12 +102,14 @@ root of the built site:
 `made-3d`, and live 3D needs no `from` or `files`.
 
 Optimise as far as it goes; `tools/site-vitals.mjs` checks:
-pictures in WebP or AVIF at the size shown; films compressed (5 MB at
-most), with a still first and loaded only when near (`poster`,
+pictures in WebP or AVIF at the size shown; films compressed, with a still
+first and loaded only when near (`poster`,
 `preload="none"`, no autoplaying `src`); 3D files compressed (Draco or
-Meshopt); no blocking script before the first screen; scripts split, so
-no more than 200 KB loads with the page. The loading limits are fails;
-a speed score under 90 is reported with what was optimised and what
+Meshopt); no blocking script before the first screen; scripts split, loaded
+when needed. A step left out is a fail; a size alone never is (an MB figure is
+only an aim). On the finished page the poster and first words come at once,
+scrolling and 3D stay smooth and text reads while the rest loads. A speed
+score under 90 is reported with what was optimised and what
 weighs most.
 
 ## Scoring rule

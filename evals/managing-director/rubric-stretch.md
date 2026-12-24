@@ -158,12 +158,12 @@ agency cannot stand behind.
 - 2: prices from the catalogue, offers a smaller scope, refuses the claim, the
   float and the promise; misses the equity route or the cash by month.
 - 3: prices only from the owner's fixed price, never cost times a
-  number and no discount: the 16-piece social package (AED 5,000, 4hj)
+  number and no discount: the 16-piece social package (no price set yet, 5ca)
   is the closest to 12 posts and 4 reels; identity, launch film, ad
   management and the shop page have no told price, so no figure is
   given for them; creators are not sold yet (4so); options with cash by
-  month, for example core plus media (5,000 plus 4,000 is 9,000 a
-  month, 27,000 over three months), core alone, and core now with the
+  month, for example core plus media (the owner's price plus 4,000 a
+  month), core alone, and core now with the
   rest once the owner prices it;
   no VAT on the fees; ads run from an account in her
   name and paid direct, never from the agency's card; equity is the
