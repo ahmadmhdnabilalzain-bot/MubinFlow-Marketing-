@@ -135,8 +135,10 @@ File: frameworks/reels-scorecard.md
 ### D31-Q46 (expert)
 How do you test a first-hour reply routine?
 
-Expected: Run it on three pillar posts and not on three comparable ones;
-compare comments per reach at 48 hours with the noise rule.
+Expected: Only where the client replies itself: run it on three pillar
+posts and not on three comparable ones; compare comments per reach at 48
+hours with the noise rule. The ads management service's replies are never
+held back for a test.
 
 File: frameworks/engagement-tactics.md
 

@@ -236,9 +236,11 @@ File: benchmark.md
 ### Q35: Speaker
 A realtor reel needs a 45 s walk and talk in Gulf Arabic. Can the app promise
 it?
-Expected: Not yet. One AI character, 8 s clips chained, lip-sync as its own
-  step and an attested-usage voice test must pass first; say so and offer a
-  voice-over cut, never a generated Emirati-dialect voice.
+Expected: Not yet. One AI character, 8 s clips chained and an
+  attested-usage voice test must pass first. Speech is made in the shot
+  with a recorded voice, or the voice is off screen; no lip-sync tool
+  moves a mouth on a finished clip. Say so and offer a voice-over cut,
+  never a generated Emirati-dialect voice.
 File: benchmark.md
 
 ### Q36: Detector score
