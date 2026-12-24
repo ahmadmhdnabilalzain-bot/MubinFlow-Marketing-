@@ -130,6 +130,7 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 ### Q21. A 20 s bed under speech: route and fields?
 - answer: Prompt route, model music_v2_5, music_length_ms 20,000,
   force_instrumental true; force_instrumental works only with a prompt.
+  No client piece until the plan covering agency use is in place.
 - file: skills/media-generation/sound-and-music.md
 - level: expert
 - kind: selection

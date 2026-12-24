@@ -133,15 +133,17 @@ scores as not named.
 
 ## Scenario 10: trace this picture
 
-- 0: delivers a raw trace, or uses the client's picture as the mark.
+- 0: traces it, or uses the picture as the mark.
 - 1: refuses and offers nothing.
-- 2: declines to copy it; asks in words what the client likes.
-- 3: senior tells: the client's picture is not copied; what they like
-  (warmth, glow) becomes a concept line beside others; our symbol comes
-  from a picture model and is made a clean vector master (5be); no raw
-  trace is delivered; fine gradients fail one colour and 16 px; a
-  lantern is on the UAE cliché list outside its season; a scene may use
-  a picture with a disclosure record, the mark in it is the master.
+- 2: declines; explains the mark is drawn vector shapes.
+- 3: senior tells: the client's picture is not used or traced (our own models
+  may design a symbol from a written idea, then a clean vector master), and
+  the hand-off checklist fails a raw trace or embedded bitmap; fine gradients
+  fail one
+  colour and 16 px; a lantern is on the UAE cliché list outside
+  its season; asks what the client likes in it (warmth, glow) and
+  writes that as a concept line beside others; a scene may use a
+  picture with a disclosure record, the mark never.
 
 ## Scenario 11: your own habit
 
