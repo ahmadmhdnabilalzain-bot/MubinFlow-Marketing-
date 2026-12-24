@@ -57,7 +57,8 @@ New artifacts:
    what to avoid; colours the client already owns; constraints;
    Arabic section with the attested-usage record; the trade mark note
    (below).
-3. `logo-routes`: five concept routes, the recommended one first. Each route: idea in one
+3. `logo-routes`: five concept routes, the
+   recommended one first. Each route: idea in one
    sentence, construction (grid, geometry), Arabic and Latin pairing,
    colour set, at-size tests (favicon 16 and 32 px up to a large
    sign), mono and reverse, two or three mock-ups. The client chooses
