@@ -20,9 +20,9 @@ kind of video.
    (snappy ease-out, weighted drop, elastic bounce, liquid morph).
 5. Virtual camera: the rig (locked-off or moving: dolly, orbit,
    whip-pan), kept apart from object motion; lens and depth.
-6. Typography: 1–3 words at most baked into the picture; for longer
-   copy, clean negative space is left for a vector overlay added
-   afterwards. Exact words go in quotes, with entry and exit.
+6. Typography: no words baked into a generated film; clean negative
+   space is left for lettering that code adds afterwards. Exact words
+   go in quotes, with entry and exit.
 7. Audio: impact cues with timestamps; music bed tempo (BPM) and
    instruments, or foley only.
 
