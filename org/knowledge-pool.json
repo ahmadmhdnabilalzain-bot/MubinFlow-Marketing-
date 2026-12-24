@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676996
+   "bytes": 15676995
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200113
+   "bytes": 11200112
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12886266
+   "bytes": 12886265
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848717
+   "bytes": 13848716
   },
   "website/craft": {
    "files": 1722,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434222
+   "bytes": 5434221
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492271
+   "bytes": 4492270
   },
   "social-content/rules": {
    "files": 34,
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "474e7bff6e89051f",
+      "c4f3a01c493c3932",
       "studies",
-      5729
+      5728
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
