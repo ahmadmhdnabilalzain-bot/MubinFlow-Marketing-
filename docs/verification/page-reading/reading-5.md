@@ -1055,6 +1055,21 @@ Pages read: 469 of 469.
   release and prepares any further cut for the client's release."; now "the
   agent proposes a 20% cut of Search budgets for the client's release (level
   1)."; lead's ruling a: level 1 proposes, level 2 acts inside the release.
+- Page line 90: said "90) "Call or WhatsApp now. Technicians across Abu Dhabi,
+  7am-10pm. Price before work." (79);"; now "90) "Call or WhatsApp now.
+  Technicians across Abu Dhabi, 7am-10pm. Price before work." (79), "Free quote
+  with a fixed price. Villa and apartment AC care in Abu Dhabi." (72);";
+  build-from-plan: at least 3 headlines and 2 descriptions.
+- Page line 97: said "tracking template); headline "تصليح مكيفات خلال ساعتين"
+  (AC repair within two hours, 24); description"; now "tracking template);
+  headlines "تصليح مكيفات خلال ساعتين" (AC repair within two hours, 24), "عرض
+  سعر مجاني بسعر ثابت" (Free quote at a fixed price, 23), "صيانة مكيفات للفلل
+  والشقق" (AC care for villas and apartments, 25); descriptions";
+  build-from-plan: at least 3 headlines and 2 descriptions.
+- Page line 104: said "69); assets Not applicable"; now "69), "احصل على عرض سعر
+  مجاني قبل بدء العمل. خدمة للفلل والشقق في أبوظبي." (Get a free quote before
+  work starts. For villas and apartments in Abu Dhabi, 66); assets Not
+  applicable"; build-from-plan: at least 3 headlines and 2 descriptions.
 
 ### skills/ppc-specialist/examples/rimal-report.md
 
