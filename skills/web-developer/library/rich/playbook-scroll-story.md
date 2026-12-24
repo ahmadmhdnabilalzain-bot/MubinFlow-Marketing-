@@ -93,7 +93,7 @@ launch record.
 - LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less at
   the 75th percentile, per rung.
 - No `scroll` listener doing layout work; a trace of a full scroll
-  on the target phone (none held: a throttled profile, labelled so)
+  on the emulated target phone, labelled so (no real-device tool),
   shows no frame over budget
   ([scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md)).
 - Reduced motion: no animation; pinned scene replaced by stills.

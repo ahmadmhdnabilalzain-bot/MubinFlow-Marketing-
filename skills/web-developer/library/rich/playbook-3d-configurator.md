@@ -37,7 +37,7 @@ scene rung, a beacon and a launch record.
 2. **Write the five-line budget** ([scroll and frame
    budgets](../../frameworks/scroll-and-frame-budgets.md)) and the tier row from
    [threads and budgets](threads-and-budgets.md), section 5. Done when it is in
-   the build file, with the phone to test on named.
+   the build file, with the phone profile to test named.
 3. **Map the URLs**: home, one page per product line (bike, car), a
    page per ready-made build, quote, contact, in both languages. A
    configuration is a state, not a URL; a ready-made build is a URL.
@@ -65,9 +65,9 @@ scene rung, a beacon and a launch record.
    font, text in the scene drawn after the face loads, option names in
    both languages from the same data. Done when the Arabic page passes
    every check the English page passes.
-10. **Run the checks** (gate below) on a real phone where one is held,
-    else a throttled profile labelled "not a phone", and on the emulated
-    low tier; record each in the `qa-report`.
+10. **Run the checks** (gate below) on the emulated phone and low tier
+    (no real-device tool exists; say it is emulated); record each in the
+    `qa-report`.
 11. **Launch** behind the usual [staging and
     rollback](../../frameworks/staging-and-rollback.md); keep the previous page
     one switch away for a week.
@@ -82,7 +82,7 @@ All must hold; write the evidence beside each:
 - Poster rung: LCP 2.5 s or less at the 75th percentile in the field;
   layout shift 0.1 or less; every option, price and link in HTML.
 - Scene rung: INP 200 ms or less at the 75th percentile; median frame
-  time under 33 ms on the target phone (or that profile); no
+  time under 33 ms on the emulated target phone, labelled so; no
   `webglcontextlost` in a ten-minute session; draw calls, triangles
   and texture MB inside the tier row.
 - The rich-site rules (read `scripts/rich-site-check.mjs`) hold on

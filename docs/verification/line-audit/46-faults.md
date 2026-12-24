@@ -85,20 +85,31 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/rich/field-measurement.md:28: the beacon
   object lacked the taps array that the later tap snippet pushes to; added.
 - skills/web-developer/library/rich/playbook-3d-configurator.md:68-69: said
-  run checks on the real phone; now one where held, else a labelled
-  throttled profile.
+  run checks on the real phone; now on the emulated phone, since no
+  real-device tool exists.
 - skills/web-developer/library/rich/playbook-3d-configurator.md:84: the gate
-  needed a target phone; now also accepts that profile.
+  needed a target phone; now the emulated one.
 - skills/web-developer/library/rich/playbook-3d-configurator.md:90: said a
   real screen-reader pass is done; now recorded as not run.
 - skills/web-developer/library/rich/playbook-scroll-story.md:41: a brand
   story could ship with no depth; now one of live 3D, film or 3D made in
   advance (5bb).
 - skills/web-developer/library/rich/playbook-scroll-story.md:95: the trace
-  needed a target phone; now a labelled profile when none is held.
+  needed a target phone; now the emulated one, labelled so.
 
 ## Tool guides
 
 - skills/web-developer/library/tools/media-make.md:18-20: said only the web
   developer may use the tool; other callers exist, so the line now says when
   this role calls it.
+
+## Unit W3 files
+
+-
+  skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md:89-90:
+  said never draw Arabic on the canvas, against the fonts file and scene
+  fallbacks; now follows the fonts method.
+-
+  skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md:105-106:
+  said a screen reader completes the task; none is run here, so keyboard and
+  accessibility tree.
