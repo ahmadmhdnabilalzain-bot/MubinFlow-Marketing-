@@ -9,6 +9,7 @@ run pool npm run -s pool:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
+run types pnpm -r --if-present --workspace-concurrency=4 typecheck &
 wait
 bad=0
 for f in "$T"/*.code; do

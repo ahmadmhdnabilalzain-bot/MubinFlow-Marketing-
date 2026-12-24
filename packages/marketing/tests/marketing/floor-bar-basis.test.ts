@@ -22,7 +22,8 @@ function verdict(ids: string[], ours = 9) {
       (id) => [id, 6])) }]));
   return { ...whole, references, aspects, notSeen: ["ref-without-picture"],
     basis: "bar" as const,
-    outcome: ids.length >= 3 && ours > 6 ? "pass" : "fail", cd: v.cd };
+    outcome: ids.length >= 3 && ours > 6 ? "pass" as const
+      : "fail" as const, cd: v.cd };
 }
 const shown = (v: ReturnType<typeof verdict>) =>
   marketingVisualShownProblems([v], { kind: "page", subject: "J1",
