@@ -156,3 +156,6 @@
 - evals/taste/questions.md Q35: said: lip-sync as its own step; now: speech
   made in the shot, or voice off screen; why: no lip-sync tool moves a mouth
   on a finished clip.
+- evals/taste/questions.md Q35: said: chained 8 s clips and a voice
+  test; now: dropped; why: one old model's way, no model is fixed to a
+  kind of shot (lead).
