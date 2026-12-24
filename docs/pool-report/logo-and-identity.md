@@ -6,9 +6,10 @@ measured.
 
 ## What was upgraded (from git)
 
-119 commits touched the pool's map, scope, cards or door in the last day:
+120 commits touched the pool's map, scope, cards or door in the last day:
 - Refreshed files
 - Six bare approvals and asides print no rule; check it
+- Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
 - A type, and refreshed files after seven joins
@@ -18,7 +19,6 @@ measured.
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
 Ingest journal: 526 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
