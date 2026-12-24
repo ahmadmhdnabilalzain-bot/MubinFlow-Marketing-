@@ -42,3 +42,31 @@ One line a fault: file, line after mending, said, now, why.
 - skills/ppc-specialist/uae.md line 12: said: ads in English unless the brief
   asks for Arabic (4yz); now: the client's chosen languages, law 15/2020
   article 26 said in the question; why: 5bf.
+- skills/project-manager/checklists/brief-coverage.md line 22: said: every
+  service the client asked for needs a plan; now: one we do not sell is
+  advice marked not offered; why: creators, events and shoots are not sold.
+- skills/project-manager/checklists/go-live.md line 13: said: Arabic and
+  English (and Urdu or Hindi) versions open; now: every language the client
+  chose; why: 5bf, no language assumed.
+- skills/project-manager/checklists/pre-delivery-gate.md line 43: said: the
+  attested-usage check; now: the Arabic gate and that check; why: the gate
+  is what Arabic must pass (4me, 4mn).
+- skills/project-manager/examples/sahaab-permit-chain.md line 90: said: the
+  attested-usage check only; now: the gate and the check; why: same.
+- skills/project-manager/examples/daleel-project-plan.md line 33: said: an
+  email campaign deliverable and two CRM email tasks; now: removed; why: 4uf,
+  no email or campaign service.
+- skills/project-manager/examples/daleel-project-plan.md line 172: said:
+  risk "Urdu reviewer"; now: Urdu is not Arabic-gated, say so; why: no agency
+  step waits for a person.
+- skills/project-manager/examples/maisan-incident.md line 22: said: the CRM
+  and email specialist holds the push; now: the Account Manager asks the
+  client to hold it; why: we send to no list (4uf).
+- skills/project-manager/examples/maisan-incident.md line 32: said: phone on
+  a missing reply; now: alert in app and email; why: agents make no calls.
+- skills/project-manager/examples/maktab-website-launch.md line 12: said:
+  go-live Sunday 14 March in the estimated Eid week; now: Monday 22 March and
+  dates after it; why: go-live needs working days, the checklist says so.
+- skills/project-manager/examples/tamar-service-plan.md line 41: said: a
+  logo price of AED 2,400; now: unchanged, clash filed; why: held prices
+  against a template that requires one (org/settled/more-line-37.json).

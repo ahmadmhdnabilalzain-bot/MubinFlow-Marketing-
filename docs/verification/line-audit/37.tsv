@@ -11,3 +11,20 @@ skills/ppc-specialist/templates/paid-media-plan.md	158	ce01db1ab7e7	298a971d1c44
 skills/ppc-specialist/templates/paid-report.md	111	09fd5a5430fa	94065c985092	1	Shapes the client paid report with scorecard and reconciliation.
 skills/ppc-specialist/tools.md	225	758bb834cc87	-	0	Says which ad tools and agency tools do, limits, pitfalls.
 skills/ppc-specialist/uae.md	138	c054473a170a	81a140532047	1	Gives UAE language, reach, Ramadan, sector and billing points.
+skills/project-manager/SKILL.md	250	5b3b9689602c	-	0	Routes the project manager's requests to playbooks and sets limits.
+skills/project-manager/checklists/brief-coverage.md	21	b55159c3e193	e9c4ca52a9f9	1	Checks every asked-for service has a plan or dated line.
+skills/project-manager/checklists/cross-document-gate.md	62	b0f938d60f20	-	0	Checks a file set agrees on figures, dates and names.
+skills/project-manager/checklists/go-live.md	58	aa3682c3024b	d143c4b515be	1	Blocks launch until tracking, approvals and budgets are proven.
+skills/project-manager/checklists/plan-review.md	57	be57addc6f81	-	0	Passes a plan only with owners, dates, buffers and risks.
+skills/project-manager/checklists/pre-delivery-gate.md	69	e474f600fcf5	b8c4766aa30b	1	Fails delivery on unmatched brief, facts, permits or Arabic.
+skills/project-manager/checklists/review-recommendation.md	39	4c0383f1458b	-	0	Advises the strategist whether dates and owners are workable.
+skills/project-manager/examples/bahar-recovery.md	22	565c56c531d2	-	0	Shows a red week report with causes and decisions.
+skills/project-manager/examples/daleel-project-plan.md	195	88df2269fad8	86dfbfcd0ebd	2	Shows a scheduled five-week plan with critical path.
+skills/project-manager/examples/daleel-task-log.md	55	de92db307c2a	-	0	Shows a week of task state moves with reasons.
+skills/project-manager/examples/maisan-incident.md	39	bccf622c2b1a	e461821ce73d	2	Shows containing a wrong live price within minutes.
+skills/project-manager/examples/maktab-website-launch.md	55	2a13b2c6aee0	36cfb382fe54	1	Shows a go-live sign-off with checks and watch times.
+skills/project-manager/examples/meeting-notes-rimal.md	60	185deaa1fcf5	-	0	Records a two-round ideas meeting with actions and dissent.
+skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows an amber status report with red item decisions.
+skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
+skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	-	1	Shows a logo service plan with scope, rounds and price.
+skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Shows a client-facing service update with next choices.
