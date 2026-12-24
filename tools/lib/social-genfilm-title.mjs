@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
+import { END_709 } from './rec709.mjs';
 import { shapeOfFilm } from './social-genfilm-shape.mjs';
 
 const KEYS = ['words', 'sub', 'style', 'brand'];
@@ -58,7 +59,7 @@ export function overlayTitle(film, title, at) {
   const out = `${film}.titled.mp4`;
   ffmpeg(['-i', film, '-itsoffset', String(at), '-i', title,
     '-filter_complex', '[0:v][1:v]overlay=format=auto:eof_action=pass,'
-    + 'format=yuv420p[v]', '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264',
+    + `${END_709}[v]`, '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264',
     '-c:a', 'copy', out]);
   fs.renameSync(out, film);
 }
