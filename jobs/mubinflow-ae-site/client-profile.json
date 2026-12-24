@@ -1928,54 +1928,81 @@
   {
    "id": "f161-my0sow00",
    "area": "answer",
+   "key": "opening-arrival",
    "say": "opening arrival: 2. Scroll-Driven Unfold (Entering the Viewport) Instead of the cards sitting static on load, have them settle into their angled positions as the user loads or scrolls the page. * How it works: Start the left and right cards folded inward (`rotateY(35deg)` and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a spring physics curve (`stiffness: 100, damping: 20`).",
-   "at": "2026-12-24T00:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "amendment 15 of order mubinflow-ae-site",
     "seat": "account-manager",
     "words": "these are the options to animate this i believe: 1. Interactive Mouse-Tilt (Parallax Hover) This gives the cards a tactile, physical feel as the user moves their cursor across the hero section. * How it works: Wrap the three-card container in `perspective: 1200px`. Track the user's cursor `(x, y)` coordinates relative to the center of the screen and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and `8deg`). * Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher `translateZ(30px)` value than the side cards so it pops forward as the group tilts. 2. Scroll-Driven Unfold (Entering the Viewport) Instead of the cards sitting static on load, have them settle into their angled positions as the user loads or scrolls the page. * How it works: Start the left and right cards folded inward (`rotateY(35deg)` and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a spring physics curve (`stiffness: 100, damping: 20`). 3. Hover Focus Pop-Out When a user hovers over one specific product card, bring it to the front. * How it works: On hover of an individual card, smoothly transition its `rotateY` to `0deg` (facing flat toward the user), scale it up slightly (`scale(1.04)`), and brighten its border glow while slightly dimming the other two cards. why didnt the agent think of any of these? I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
    },
-   "key": "opening-arrival"
+   "at": "2026-12-24T00:00:00.000Z"
   },
   {
    "id": "f162-my0sow00",
    "area": "answer",
+   "key": "opening-pointer",
    "say": "opening pointer: 1. Interactive Mouse-Tilt (Parallax Hover) This gives the cards a tactile, physical feel as the user moves their cursor across the hero section. * How it works: Wrap the three-card container in `perspective: 1200px`. Track the user's cursor `(x, y)` coordinates relative to the center of the screen and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and `8deg`). * Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher `translateZ(30px)` value than the side cards so it pops forward as the group tilts.",
-   "at": "2026-12-24T00:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "amendment 15 of order mubinflow-ae-site",
     "seat": "account-manager",
     "words": "these are the options to animate this i believe: 1. Interactive Mouse-Tilt (Parallax Hover) This gives the cards a tactile, physical feel as the user moves their cursor across the hero section. * How it works: Wrap the three-card container in `perspective: 1200px`. Track the user's cursor `(x, y)` coordinates relative to the center of the screen and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and `8deg`). * Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher `translateZ(30px)` value than the side cards so it pops forward as the group tilts. 2. Scroll-Driven Unfold (Entering the Viewport) Instead of the cards sitting static on load, have them settle into their angled positions as the user loads or scrolls the page. * How it works: Start the left and right cards folded inward (`rotateY(35deg)` and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a spring physics curve (`stiffness: 100, damping: 20`). 3. Hover Focus Pop-Out When a user hovers over one specific product card, bring it to the front. * How it works: On hover of an individual card, smoothly transition its `rotateY` to `0deg` (facing flat toward the user), scale it up slightly (`scale(1.04)`), and brighten its border glow while slightly dimming the other two cards. why didnt the agent think of any of these? I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
    },
-   "key": "opening-pointer"
+   "at": "2026-12-24T00:00:00.000Z"
   },
   {
    "id": "f163-my0sow00",
    "area": "answer",
+   "key": "opening-hover-focus",
    "say": "opening hover-focus: 3. Hover Focus Pop-Out When a user hovers over one specific product card, bring it to the front. * How it works: On hover of an individual card, smoothly transition its `rotateY` to `0deg` (facing flat toward the user), scale it up slightly (`scale(1.04)`), and brighten its border glow while slightly dimming the other two cards.",
-   "at": "2026-12-24T00:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "amendment 15 of order mubinflow-ae-site",
     "seat": "account-manager",
     "words": "these are the options to animate this i believe: 1. Interactive Mouse-Tilt (Parallax Hover) This gives the cards a tactile, physical feel as the user moves their cursor across the hero section. * How it works: Wrap the three-card container in `perspective: 1200px`. Track the user's cursor `(x, y)` coordinates relative to the center of the screen and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and `8deg`). * Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher `translateZ(30px)` value than the side cards so it pops forward as the group tilts. 2. Scroll-Driven Unfold (Entering the Viewport) Instead of the cards sitting static on load, have them settle into their angled positions as the user loads or scrolls the page. * How it works: Start the left and right cards folded inward (`rotateY(35deg)` and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a spring physics curve (`stiffness: 100, damping: 20`). 3. Hover Focus Pop-Out When a user hovers over one specific product card, bring it to the front. * How it works: On hover of an individual card, smoothly transition its `rotateY` to `0deg` (facing flat toward the user), scale it up slightly (`scale(1.04)`), and brighten its border glow while slightly dimming the other two cards. why didnt the agent think of any of these? I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
    },
-   "key": "opening-hover-focus"
+   "at": "2026-12-24T00:00:00.000Z"
   },
   {
    "id": "f164-my0sow00",
    "area": "answer",
+   "key": "opening-press",
    "say": "opening press: I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen",
-   "at": "2026-12-24T00:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "amendment 15 of order mubinflow-ae-site",
     "seat": "account-manager",
     "words": "these are the options to animate this i believe: 1. Interactive Mouse-Tilt (Parallax Hover) This gives the cards a tactile, physical feel as the user moves their cursor across the hero section. * How it works: Wrap the three-card container in `perspective: 1200px`. Track the user's cursor `(x, y)` coordinates relative to the center of the screen and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and `8deg`). * Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher `translateZ(30px)` value than the side cards so it pops forward as the group tilts. 2. Scroll-Driven Unfold (Entering the Viewport) Instead of the cards sitting static on load, have them settle into their angled positions as the user loads or scrolls the page. * How it works: Start the left and right cards folded inward (`rotateY(35deg)` and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a spring physics curve (`stiffness: 100, damping: 20`). 3. Hover Focus Pop-Out When a user hovers over one specific product card, bring it to the front. * How it works: On hover of an individual card, smoothly transition its `rotateY` to `0deg` (facing flat toward the user), scale it up slightly (`scale(1.04)`), and brighten its border glow while slightly dimming the other two cards. why didnt the agent think of any of these? I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
    },
-   "key": "opening-press"
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f165-my0sow00",
+   "area": "brand",
+   "key": "brand-guidelines",
+   "say": "brand guidelines: All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 16 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "keep all screens in english in terms of app screenshot"
+   },
+   "at": "2026-12-24T00:00:00.000Z",
+   "replacedBy": "f166-my0sow00"
+  },
+  {
+   "id": "f166-my0sow00",
+   "area": "brand",
+   "say": "brand guidelines: Each product page says the system works in English and Arabic, once and plainly on Insurance Brokers. English leads; no page makes Arabic a headline claim (LEDGER 5cj).",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 17 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "all apps have arabic and english but most people in UAE use english for business"
+   },
+   "key": "brand-guidelines"
   }
  ],
  "documents": [

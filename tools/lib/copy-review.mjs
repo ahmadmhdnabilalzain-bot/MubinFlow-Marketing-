@@ -3,6 +3,7 @@
 import { stepLifted } from './generation-lift.mjs';
 import { reviewHeld } from './gen-loop-config.mjs';
 import { SCORE_FLOOR, scoreOf } from './make-rules.mjs';
+import { baselineOf, verdictsOf } from './copy-faults.mjs';
 
 /** Why the review may not run under the owner's hold, or null. */
 export const reviewBlocked = (cfg, orderId, root) => (!reviewHeld(cfg)
@@ -30,8 +31,8 @@ export const reviewTask = (pages, briefs) => [
   + 'the facts support, does it name anything not built, is it specific '
   + 'rather than generic, is it as strong as the best sites in its sector.',
   'For each page answer under a heading "## <page name>", first line '
-  + '"SCORE: n/100", then what is weak and what would fix it, naming the '
-  + 'words. 90 or more means it can go to the client as it stands.',
+  + '"SCORE: n/100", then each fault numbered 1., 2., and what would fix '
+  + 'it, naming the words. 90 or more means it can go to the client.',
   ...pages.map((p) => `[PAGE ${p.name}]\n${briefs[p.name] ?? ''}\n`
     + `${JSON.stringify(p.en)}\n[END PAGE]`),
 ].join('\n\n');
@@ -49,12 +50,20 @@ async function sendBack(page, why, rewrite) {
   }
 }
 
-/** `io.ask(pages)` returns the review's text; `io.rewrite(name, why)`
+/** The faults still open after these rows, for the review after this. */
+const nextBaseline = (rows, base) => (base
+  ? Object.fromEntries(rows.map((r) => [r.name, { points: base[r.name].points,
+    faults: [...r.open, ...r.added] }]))
+  : baselineOf(Object.fromEntries(rows.map((r) => [r.name, r]))));
+
+/** `io.ask(pages)` returns the review's text, against `io.baseline`'s
+ * named faults when an earlier review gave them; `io.rewrite(name, why)`
  * the page written again; `io.save(record, pages)` files both as they
  * come. `had`: the record of an earlier review. */
 export async function reviewPages(pages, had, io) {
   const said = await io.ask(pages);
-  const rows = scoresIn(said, pages.map((p) => p.name));
+  const rows = io.baseline ? verdictsOf(said, pages, io.baseline)
+    : scoresIn(said, pages.map((p) => p.name));
   const scores = Object.fromEntries(rows.map((r) => [r.name, r.score]));
   const record = { scores, sentBack: [...had.sentBack ?? []],
     refused: {} };
@@ -70,5 +79,6 @@ export async function reviewPages(pages, had, io) {
     if (got.refused) record.refused[row.name] = got.refused;
     io.save?.(record, next);
   }
-  return { pages: next, said, record };
+  return { pages: next, said, record,
+    baseline: nextBaseline(rows, io.baseline) };
 }
