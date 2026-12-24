@@ -158,3 +158,108 @@ Line numbers are those of the text as read.
   ([tool-hyperframes.md](tool-hyperframes.md)). The codec and profile flags
   below are Remotion's, read for study only.
   Why: gave only Remotion's flags, a tool that is never used
+- skills/operations-manager/examples/change-price-sharjah.md, line 52.
+  Said: The price of the order is the owner's AED 19,000 (AED 14,000 for the
+  out-of-scope hours and AED 5,000 for the over-volume hours), as a new order
+  for the account manager to carry to the client, paid first, with no
+  discount. The AED 6,890 of cost is the contrast: what the agency carried
+  with no order. It never sets the price. Without the owner's price there is
+  no order: "no price: the owner sets it". Hold any new out-of-scope request
+  until the order is signed.
+  Now: While pricing is parked the account manager gets the hours and the AED
+  6,890 of cost only; no price goes to the client, and the AED 19,000 above
+  only shows how the script runs. The cost is what the agency carried with no
+  order. Hold any new out-of-scope request until a new order is paid.
+  Why: parked price example still told the account manager to carry a price to
+  the client, against 4qq and 4qy
+- skills/operations-manager/examples/margin-memo-ajman.md, line 9.
+  Said: **Case.** Noor Fit-Out, an Ajman interiors brand, adds a monthly
+  Now: **Case.** Sadaf Interiors, an Ajman interiors brand, adds a monthly
+  Why: case named Noor Fit-Out while the table and order limit name Sadaf
+  Interiors
+- skills/operations-manager/examples/margin-memo-ajman.md, line 11.
+  Said: 14 a month. Sadaf Interiors, the agency's client for the line, caps any
+  single order
+  Now: 14 a month. Sadaf caps any single order
+  Why: same client named twice after the mend
+- skills/operations-manager/frameworks/agency-financials.md, line 10.
+  Said: Operations does not set prices or test lines: a price is the Costing
+  Analyst's the owner's fixed price
+  Now: Operations does not set prices or test lines: a price is the owner's
+  fixed price
+  Why: garbled sentence gave the price both to the Costing Analyst and to the
+  owner
+- skills/operations-manager/frameworks/agency-financials.md, line 36.
+  Said: `artifact_read`. A delivery plan and a burn measure; price is the the
+  owner's fixed price (4ml).
+  Now: `artifact_read`. A delivery plan and a burn measure; price is the owner's
+  fixed price (4ml).
+  Why: doubled word
+- skills/operations-manager/frameworks/agency-financials.md, line 67.
+  Said: Managing Director; a price changes only by a new sheet.
+  Now: Managing Director; no price is changed by it (every price comes from the
+  set price list, 4qy).
+  Why: said a price changes by a new cost sheet, against 4qy
+- skills/operations-manager/frameworks/agency-financials.md, line 108.
+  Said: then workflow waste, then price at renewal.
+  Now: then workflow waste, then a note to the owner that the price does not
+  cover the work (only the owner sets prices, 4qy).
+  Why: offered price at renewal as an operations lever, against 4qy
+- skills/operations-manager/frameworks/agency-financials.md, line 232.
+  Said: Standard rate 250, loaded rate 130, overhead 52,000.
+  Now: Standard rate 250, loaded rate 130, overhead 48,000.
+  Why: worked month gave overhead 52,000 but every net figure uses 48,000
+- skills/operations-manager/frameworks/resource-models.md, line 11.
+  Said: - **Freelancer or contractor:** a peak, a specialist skill (video,
+  Arabic copy, illustration, development),
+  Now: - **Freelancer or contractor:** a peak, a specialist skill (video,
+  illustration, development),
+  Why: sent Arabic copy to a freelancer; the agents own Arabic
+- skills/operations-manager/frameworks/resource-models.md, line 44.
+  Said: 1. Is the output reversible before a client sees it? If no, a person
+  approves.
+  Now: 1. Is the output reversible before a client sees it? If no, it waits for
+  an agent sign-off and, where public, the client's release.
+  Why: made a person of ours the gate (4qp; agent sign-off or code)
+- skills/operations-manager/frameworks/resource-models.md, line 50.
+  Said: 5. Does it need cultural nuance, Arabic idiom or local judgement? If
+  yes, a person, with an agent for first draft only.
+  Now: 5. Does it need Arabic idiom or local judgement? If yes, send it through
+  the Arabic gate and the Arabic editor; no step waits for a person.
+  Why: sent Arabic and local judgement to a person; no step waits for one
+- skills/operations-manager/frameworks/corporate-admin-calendar.md, line 133.
+  Said: On 2 January 2027 the agent lists: the VAT return for the quarter ended
+  31 December, due 28 January;
+  Now: On 2 January 2027 the agent lists: the VAT return for the quarter ended
+  31 December, due 28 January (only once registered);
+  Why: worked example filed a VAT return although the agency is not registered
+- skills/operations-manager/library/g12/uae-hr-admin.md, line 53.
+  Said: returns and payments, corporate tax return nine months after period end
+  (UAE tax), economic substance and ultimate-beneficial-owner filings where
+  they apply to the licence,
+  Now: returns and payments (once registered), corporate tax return nine months
+  after period end (UAE tax), ultimate-beneficial-owner filings where they
+  apply to the licence,
+  Why: listed economic substance filings, cancelled for financial years from
+  2023 (Cabinet Decision 98 of 2024)
+- skills/operations-manager/library/g12/g12-example-restore.md, line 21.
+  Said: ## The same log 13 weeks later with no new drill
+  Now: ## The same log 13 weeks after the last drill
+  Why: heading dated the case from the log when the dates count from the last
+  drill
+- skills/operations-manager/library/g12/ai-run-observability.md, line 57.
+  Said: - Plain structured logs: fit one or two agents. Why not later: no cost
+  views or search.
+  Now: - Plain structured logs: fit one or two agents. Why not beyond that: no
+  cost views or search.
+  Why: garbled reason read as a timing
+- skills/operations-manager/library/l5/l5-example-spc.md, line 28.
+  Said: adds a cover line to the rota. The next three weeks stay inside.
+  Now: adds a cover line to the rota. The next two weeks stay inside.
+  Why: claimed three more weeks when the data holds two after week five
+- skills/operations-manager/library/m4/workflow-open-source.md, line 89.
+  Said: - Activepieces fits an agency that wants a free community build it may
+  run for clients, many ready pieces and a sandboxed code step.
+  Now: - Activepieces fits an agency that wants a free community build under MIT
+  for its own flows, many ready pieces and a sandboxed code step.
+  Why: offered running it for clients; a client automation service is not sold
