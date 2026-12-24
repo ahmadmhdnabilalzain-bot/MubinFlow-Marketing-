@@ -22,10 +22,9 @@ to copy. Points marked "owner" rest on the owner's words.
 4. Choose a home: projects, homes or places are chosen by looking or by
    filtering, each with its own page or panel (H map and list; B filter
    words; P pins and houses; S finder by plan or filters; C nine cards).
-5. The land is shown: a map, terrain, plan or facade drawn in the site's own
-   colours, that answers on the pointer or scroll (P terrain with flights of
-   0.6 to 1.4 s; H map that zooms and drags; S map in three zoom states with
-   walking times). Owner (Primland): a live 3D terrain, found.
+5. The land is shown: a map, terrain, plan or facade in the site's own
+    colours, from a real model, a picture model or the client's drawings and
+    never drawn by code, that answers on the pointer or scroll.
 6. Signature moment: one move made for this place, 0.3 to 2 s, that the
    visitor starts or watches (P season spreads over the land in 1.4 s; S
    water bands over 1.2 s; H tiles open from the centre in 0.9 s; B film
@@ -33,9 +32,8 @@ to copy. Points marked "owner" rest on the owner's words.
 7. Changes: between places or pages the ground is covered by the brand's
    colour or mark, never a white flash of loading (P green wipe; B colon,
    1.7 to 2.5 s; C dark olive about 1 s; S and H seamless).
-8. Arrival: the name or mark arrives by its own sequence and the visitor can
-   act within 10 s on a repeat load (B about 3 s; C 5.4 s; P 7 to 9 s; H 6
-   to 12 s, and 64 s cold: the slow end of H is a fault, not a level).
+8. Arrival: does the name or mark arrive by its own sequence while the
+    visitor can already act, with main content within 2.5 s?
 9. Menu or place bar: opens in 0.7 s or less over the dimmed page, and each
    item answers under the pointer (B panel 0.35 s; H panel 0.7 s, words by
    1.2 s; P list 0.5 to 0.7 s; C phone menu 0.6 s).
@@ -63,7 +61,8 @@ to copy. Points marked "owner" rest on the owner's words.
     (B figures; C review count and host; S construction by month; H counts).
 17. Phone: the same places recomposed tall, touch for every pointer action,
     panels that take the screen (P; C; B; H "next" buttons).
-18. Smooth: 60 frames a second at rest (H, B, P, C; not measured for S).
+18. Smooth: does it scroll and answer smoothly on an ordinary laptop and
+    phone (60 frames a second is the aim)?
 
 ## Principles for a scene (never a scene to copy)
 

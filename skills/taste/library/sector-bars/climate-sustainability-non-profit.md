@@ -18,10 +18,12 @@ back. [judgment]
    quality and lit? (No Fishing Net globe with raised land and net texture;
    Animal Futures five low-poly islands about 60% of screen height; Floema
    studio renders with one soft shadow, one turning textured cube)
-2. Arrival: within about 10 seconds, with nothing pressed, is the cause on
-   screen as a picture or a set line with the name, arriving in order? (No
-   Fishing Net globe, logo, headline, button by 5 s; Floema sentence with
-   flying photographs by 2 s; Animal Futures year and stake in three lines)
+2. Arrival: with nothing pressed, is the cause on screen within 2.5 s as a
+    picture or a set line with the name, arriving in order, and nothing
+    holds the content: no loader, counter or gate?
+    (No Fishing Net globe, logo, headline, button by 5 s; Floema sentence
+    with flying photographs by 2 s; Animal Futures year and stake in three
+    lines)
 3. Chapters: does the visitor travel through at least 4 distinct states of
    the story? (No Fishing Net entry, film, globe, fleet, donation; Animal
    Futures five worlds then heal; Floema five home chapters on film, then
@@ -48,10 +50,11 @@ back. [judgment]
    with the next content arriving in turn? (No Fishing Net 0.9 to 3.5 s
    with the globe kept behind panels; Animal Futures 1 to 3 s; Floema 0.6
    to 2.4 s, tiles popping in)
-9. Waiting and long parts: can every intro or film be skipped or passed,
-   and does any wait look like part of the site? (No Fishing Net Skip from
-   the first second of a 14.5 s film; Animal Futures 'skip introduction'
-   badge; Floema no loader, films play in place)
+9. Long parts: can every intro or film be skipped or passed, with the
+    content reachable all the while?
+    (No Fishing Net Skip from the first second of a 14.5 s film; Animal
+    Futures 'skip introduction' badge; Floema no loader, films play in
+    place)
 10. Way about: is the way between views designed, with a state of its own:
     arrows, sheets, pills or cards? (Floema pills pull apart like a drop;
     Animal Futures round arrows and five dashes; No Fishing Net half-screen

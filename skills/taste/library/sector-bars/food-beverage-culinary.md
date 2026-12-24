@@ -92,10 +92,11 @@ back. [judgment]
     moment by touch, with the product still named? (Santioni holds answer a
     finger; GOOD Meat re-stacks halves and wipes; Chartogne village drags;
     Kombu swipe, though its phone shows no flavour name)
-17. Act early: can the visitor press something within 9 seconds of arriving, or
-    skip to the product in one press from anywhere? (Umami Land START on the
-    title screen; GOOD Meat and Kombu at once; Santioni age gate at about 7.4
-    s, COLLECTION top right; Chartogne about 9 s from Enter to the village)
+17. Act early: can the visitor press something as soon as the main content
+    shows (within 2.5 s), or reach the product in one press from anywhere?
+    (Umami Land START on the title screen; GOOD Meat and Kombu at once;
+    Santioni age gate at about 7.4 s, COLLECTION top right; Chartogne about
+    9 s from Enter to the village)
 18. Where to get it: is the shop, the basket or the contact on the first screen
     or in the menu, footer or a corner? (Umami Land 'Near me' on every dish
     card; Kombu basket and price on screen 1; GOOD Meat names a shop on screen

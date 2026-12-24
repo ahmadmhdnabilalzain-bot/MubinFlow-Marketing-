@@ -40,10 +40,8 @@ meet, never a scene to copy.
    light where the product is turned, opened or revealed (W 360 watch; C
    reveal under the pointer; Do sandal 360; Ro open case). Owner (Dior):
    golden-hour light and a turned bottle; no bottle was seen.
-8. Loader and change: the brand's own shape or colour carries the loader or
-   the step between places, never a spinner (W outline morphing through case
-   shapes; C stone blob counter on phone, the stone's colour as the change;
-   M a slanted sweep about 0.6 s; Ro red cloud about 1 s).
+8. Change: does the brand's own shape or colour carry the step between
+    places, never a spinner and never a loader that holds content?
 9. Fixed furniture: name, controls and progress stay in one place on every
    scene (W six dots; C chapters, sound, menu; Ro one white buy pill).
 10. Buttons and cursor: at least 3 controls have a state of their own and a
@@ -52,23 +50,22 @@ meet, never a scene to copy.
 11. Colour: at least 2 whole grounds drawn from the products, one for each
     chapter or product, no stray accent (W six; C four or more; M one per
     city; Do three at a time; Ro near-white and deep red).
-12. Type: two or three families, one distinct for names, the scene headline
-    at least 40 px high at 1920 wide (W about 45; C about 130; Ro name a
-    third of the width; Do two fifths).
+12. Type: two families at most, one distinct for names, the scene headline
+    at least 40 px high at 1920 wide.
 13. Words: a scene screen holds a name and one short line; longer text sits
     behind a choice or further down (C one sentence a screen; W two lines).
 14. Pictures made for this client of three kinds: the hero, the making
     (hands, sketch, workshop or the collection's print) and a close macro
     (W, C; Ro atelier films and lip close-ups; Do mood boards to print).
-15. Sound: offered behind a visible switch that shows off, never before a
-    gesture, and any narration has its words as text (W; C).
+15. Sound: offered behind a visible switch that shows off, heard only after
+    a press on a control that names sound, and any narration has its words
+    as text.
 16. Phone: the same scenes recomposed for a tall screen, touch for every
     pointer action (C stones in a column; W larger watch; Do finger trail;
     Ro lipstick fills the upright screen).
-17. Speed: first picture within 1 s on a fast line, 60 frames a second at
-    rest and a phone load no more than 1% heavier than the desktop's (W
-    0.44 s, phone 38 MB against 59; C 0.45 s, about equal). Not measured for
-    the four film studies.
+17. Speed: main content within 2.5 s (1 s is the aim), smooth scrolling on
+    an ordinary laptop and phone, and what is heavy is optimised as far as
+    it goes.
 18. Sells: from the product's scene a price or "on request", a shop page, a
     boutique or a named person is within 3 actions (W cards and ambassador
     button; Do and Ro "shop"; C fails this and is below the bar here).

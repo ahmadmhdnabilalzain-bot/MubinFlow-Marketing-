@@ -10,6 +10,26 @@ Built from the finished website studies of every sector. Each point names
 some of the sites it was seen on, and where a finished study shows an
 exception that is said. All thresholds are our own bar. [judgment]
 
+## Rules that bind every point, here and in each sector guide
+
+The lead's settled answers (org/settled/README.md) stand above any point
+and any studied site. Where a studied site does otherwise, it is their
+choice, not ours.
+
+- Depth (5bb): one of live 3D, film, or 3D made in advance (stills or a
+  sequence from real models), picked for the idea and recorded. No point
+  asks for more than one; a sequence or film meets a point that speaks of
+  turning, opening or travelling. A flat page fails.
+- Code draws lettering only, at top craft (5bd). "Drawn" in a point means
+  drawn by hand or made by a picture model, never drawn by code.
+- No loader, counter or gate holds content; an age gate only where the
+  trade needs one. Sound only after a press on a control that names it.
+- Native scroll, read and never taken over.
+- Two fonts; three or four links in a header; no rows of equal cards.
+- Speed: a score of 90 is the aim. Main content within 2.5 s, layout shift
+  0.1 at most, blocking 200 ms at most. Pure black is free to use.
+- Where two standards meet, the higher holds, visuals above all (5bh).
+
 ## Yes or no, from looking
 
 A reviewer answers each on desktop and on phone. Any "no" sends the site
@@ -104,7 +124,7 @@ controls, one signature shape and a composed phone view.
 
 Made smaller: photographs or one short rendered sequence instead of live
 3D; three states instead of six; one page with chapters instead of many;
-a drawn loader of their mark instead of a film.
+a short arrival move of their mark instead of a film.
 
 Never dropped to: one video at the top with rows of cards below.
 
