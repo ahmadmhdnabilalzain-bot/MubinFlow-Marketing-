@@ -167,8 +167,8 @@ Ask 2496 x 1664.
 - "End grain visible at the arm, a pencil mark left on the underside rail."
   — the hand that made it, only if their photo shows it; else drop it.
 
-A transparent cut-out would need the `background` field, which our road does
-not send today; the plain sweep is the honest way for now.
+For a cut-out, set `background` to `transparent` and drop the sweep lines
+(part 13 of `make-pictures.md`).
 
 ## 10. A cold store, the long aisle (the unseen job)
 

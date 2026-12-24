@@ -48,6 +48,16 @@ export function marketingMakeProfile(a: MarketingGenerationAsset,
     ...(rate > 0 && r.makes === "video" ? { frameRate: rate } : {}) };
 }
 
+/** How a picture is asked (the owner: top quality): a site picture is
+ * thought about at length, any other at the maker's own level; a
+ * cut-out is ordered by the plan's `background` setting. */
+export const marketingPictureAsk = (a: MarketingGenerationAsset) => ({
+  thinking: settingOf(a, "need") === "site-imagery"
+    ? "high" as const : "medium" as const,
+  ...(settingOf(a, "background") === "transparent"
+    ? { background: "transparent" as const } : {}),
+});
+
 /** The request sheet, version 1, as the media package reads it. */
 export function marketingMakeSheet(a: MarketingGenerationAsset,
   r: MakeRoute, prompt: string, references: { file: string; role?: string }[],

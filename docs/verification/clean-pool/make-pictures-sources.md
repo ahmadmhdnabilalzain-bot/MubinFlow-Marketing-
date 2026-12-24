@@ -80,10 +80,13 @@ out, save views from several angles (P5).
 
 ## Road gaps found (facts of the code, not of the page)
 
-- `fal-picture.ts` sends `thinking_level` "minimal" on every picture, below
-  the maker's default.
-- It drops `background`, so the prompt dialect's transparent field never
-  reaches fal from this road.
+- Mended after the lead's order: thinking was "minimal" on every picture,
+  and `background` was dropped. Now high for site and concept pictures,
+  medium else; a transparent cut-out is carried and its alpha read
+  (`fal-picture-road.test.ts`). Not tried with a paid call.
+- The 12,000 tokens held for high thinking is our own measure: the maker
+  states the price and no count (`lab/landing-concepts/SPEND.md`, most
+  0.1334 USD a 2K picture, about 11,000 tokens over the image).
 - `how-to-think.md` names `cheap-look.md`; the file is not on this base.
 
 ## The fresh reader

@@ -284,6 +284,8 @@ test('4qf: the image call is the typed fal edit, 16:9 at 2K, with the '
   assert.equal(seen[0].op.endpoint, 'google/nano-banana-3/edit');
   assert.equal(seen[0].op.body.aspect_ratio, '16:9');
   assert.equal(seen[0].op.body.resolution, '2K');
+  // a concept picture is thought about at length, and priced so
+  assert.equal(seen[0].op.body.thinking_level, 'high');
   assert.equal(seen[0].op.body.image_urls.length, 2);
   assert.match(seen[0].op.body.image_urls[0], /^data:image\/png;base64,/);
   assert.equal(seen[0].ctx.key, 'x');

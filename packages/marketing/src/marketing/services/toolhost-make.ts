@@ -18,7 +18,8 @@ import {
   marketingMakeRoute, marketingPictureRoute, type MakeRoute,
 } from "./make-routes";
 import {
-  marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
+  marketingMakeProfile, marketingMakeSeed, marketingMakeSheet,
+  marketingPictureAsk, settingOf,
 } from "./make-sheet";
 import type { MakeAttempt } from "./make-attempts";
 import { marketingToolFilm } from "./toolhost-make-film";
@@ -202,7 +203,8 @@ async function ask(c: Ctx, redo: { replaces?: number; why?: string },
   const req: MarketingMediaRequest = { piece: i.piece, step: "generate",
     stepId: asset.id, component: asset.kind, kind: route.makes,
     provider: route.provider, model: route.model,
-    requestSheet: sheet.ref, asked: marketingMakeProfile(asset, route) };
+    requestSheet: sheet.ref, asked: marketingMakeProfile(asset, route),
+    ...(route.makes === "image" ? marketingPictureAsk(asset) : {}) };
   const e = await env.ports.media.estimate(env.run.client, req);
   if (!e.ok) return refusedBy(c, e.code, e.message);
   const stop = early ?? rule(c, e.estimate);

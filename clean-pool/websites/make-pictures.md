@@ -234,7 +234,7 @@ Write sentences, not keywords, in this order. [M] [J]
 | Untouched pixels | frame redrawn (reported) | paste patch back |
 
 A concept's first screen follows R11; a delivered page's picture carries
-no letters or logo. Faults seen at high thinking may be worse at ours. [J]
+no letters or logo. Medium thinking is untried on our road. [J]
 
 [T] rows: five 2K runs at high thinking (`lab/landing-concepts/QA.md`),
 0.09 to 0.13 US dollars each on Google's road (`SPEND.md` beside it).
@@ -250,24 +250,26 @@ It sends only these (`packages/media-gen/src/fal-picture.ts`): [C]
 | `aspect_ratio` | from the width and height asked |
 | `resolution` | `1K` or `2K` from them; 4K refused |
 | `num_images` | 1 unless the sheet says more |
-| `thinking_level` | always `minimal` |
+| `thinking_level` | `high` for site and concept pictures, else `medium` |
+| `background` | `transparent` when the plan sets it: a cut-out |
 | `seed` | only if set |
 | `output_format` | `jpeg` for jpg, else `png` |
 | `image_urls` | edit only: references as data, mask apart |
 | `mask_url` | edit only, when a reference has role `mask` |
 
-- The maker's default thinking is `medium`; `high` for dense text, layouts
-  and layers. [M] We send `minimal`, so write one plain layout a picture. [J]
-- Not sent today: `background`, `system_prompt`, search, `safety_tolerance`
-  (1 strictest to 6, fal's default 4), `image_size`, `limit_generations`
-  (on: one a round). [C] [M] So no transparent cut-out comes off this road.
+- A site picture is one whose `need` is `site-imagery`. Thinking is billed
+  as output text: the estimate holds 12,000 tokens at high, 2,000 else. [C]
+- A cut-out: set `background` to `transparent` in the plan, format png.
+  Write "isolated on a transparent background"; never "white", "solid" or
+  "checkerboard"; say "no cast shadow" or "soft semi-transparent contact
+  shadow", how glass and smoke let light through, and keep gaps in handles
+  clear. Stickers: "thick even white die-cut border, generous margin". [M]
+  The road refuses a file with no alpha, none clear or all clear (alpha
+  under 16 counts as clear); look at the edges yourself. [C] [J]
+- Not sent today: `system_prompt`, search, `safety_tolerance` (1 strictest
+  to 6, fal's default 4), `image_size`, `limit_generations` (on: one a
+  round). [C] [M]
 - Other fal fields and tools, for when the road carries them: [M]
-  - `background: transparent` with `png`: write "isolated on a transparent
-    background"; never "white", "solid" or "checkerboard"; say "no cast
-    shadow" or "soft semi-transparent contact shadow", how glass and smoke
-    let light through, and keep gaps in handles clear. Stickers: "thick even
-    white die-cut border, generous margin". Treat alpha under 16 as empty;
-    check the real alpha, not the preview.
   - `image_size`: exact pixels on edit, up to 2048 x 2048, never with a
     mask. Large or layered calls: allow 300 seconds or more.
   - `system_prompt`: a shared look for a line of pictures.
