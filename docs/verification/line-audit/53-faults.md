@@ -8,3 +8,9 @@
   now no remembered rate (a dated rate is given).
 - `evals/crm-email-specialist/scenarios-bar.md` head: "numbering continues"
   but 19 to 26 repeat numbers in `scenarios.md`; now said so.
+- `evals/cro-specialist/m14-questions.md` M14-Q5: `wait_for_update` keyed as
+  confirmed; the pack marks it unverified on the re-read page.
+- `evals/cro-specialist/questions-bar.md` Q16, Q18, Q19: audience readers, a
+  screener and participants; the pack recruits no one. Keys follow it.
+- `evals/cro-specialist/questions-tools-2.md` Q31: "a lead for a person to
+  check"; now a second source.

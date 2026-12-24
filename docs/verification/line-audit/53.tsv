@@ -8,3 +8,19 @@ evals/crm-email-specialist/scenarios-u06.md	55	d05ee8b0ed78	-	0	Pose list hygien
 evals/crm-email-specialist/scenarios-w3.md	10	91def86903e8	-	0	Ask why a mail logo shows as an attachment
 evals/crm-email-specialist/scenarios-w4.md	8	937efe7636a8	-	0	Ask what the client rendering table says about Outlook
 evals/crm-email-specialist/scenarios.md	184	6ba48cb668e8	-	0	Pose lifecycle, consent, costing and audit cases to answer
+evals/cro-specialist/d16-questions.md	119	00847fd1707b	-	0	Answer test platform, heuristic, funnel and form length questions
+evals/cro-specialist/d38-questions-2.md	236	42ed2aaa61bf	-	0	Recall payment, overlay, accessibility and offer rules for checkouts
+evals/cro-specialist/d38-questions-3.md	155	d249d8b0cb96	-	0	Recall survey, audit, low traffic and usability study rules
+evals/cro-specialist/d38-questions.md	261	f8a58e190d27	-	0	Recall conversion counting, replay privacy and statistics settings
+evals/cro-specialist/d62-questions-2.md	206	73f5f8ef1cf8	-	0	Answer target size, consent, personalisation and page evidence questions
+evals/cro-specialist/d62-questions.md	176	5aeaf1e79be3	-	0	Handle chat attribution, gating, experiments and listing test limits
+evals/cro-specialist/d85-questions.md	74	8f8ff5193c8c	-	0	Quote analytics limits, tool plans and prioritisation scoring values
+evals/cro-specialist/f5-questions-2.md	208	1a0fe55abe82	-	0	Decide test designs, page rules and subscription flow ethics
+evals/cro-specialist/f5-questions.md	176	6005be8b3bdc	-	0	Read switch forces, tree tests, segments and experiment plumbing
+evals/cro-specialist/j8-questions-2.md	167	c4f0d77df3a9	-	0	Diagnose sample ratio faults and run cart, B2B, SaaS work
+evals/cro-specialist/j8-questions.md	170	c56bf8105233	-	0	Read Bayesian, sequential and variance reduction results correctly
+evals/cro-specialist/m14-questions.md	238	f34b613a0852	5e6cc51fe749	1	Choose research methods, tools and consent branches for tests
+evals/cro-specialist/questions-bar.md	91	3866620a1acf	72fee5428a41	3	Recall SEO split, accessibility, research and Arabic review rules
+evals/cro-specialist/questions-growthbook-f6.md	90	e7baea13ce9c	-	0	Run GrowthBook ramps, bandits, holdouts and ratio metrics
+evals/cro-specialist/questions-tools-2.md	155	1d9237425cb4	2569ff2b9ed3	1	Apply split test reading and Clarity recording judgments
+evals/cro-specialist/questions-tools.md	150	6e90debb1fed	-	0	Recall Clarity settings and GrowthBook statistics defaults
