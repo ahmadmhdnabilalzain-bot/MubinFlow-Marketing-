@@ -581,14 +581,14 @@ and loudness are in the shared packs and are not repeated here.
   outdoors; wide colour (P3); playback of Dolby Vision, HDR10 and HLG
 
 ## S7017
-- title: Google Pixel phones compared
+- title: Explore the Google Pixel 11 Phones Family
 - publisher: Google Store
-- url: https://store.google.com/product/pixel_9_pro_specs
+- url: https://store.google.com/us/category/phones
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: X
-- supports: the store page lists 3000 and 3600 nits peak brightness across
-  current Pixel models
+- supports: the store page lists 3600 nits peak brightness on the Pixel
+  11 Pro models and Fold, 3000 on the Pixel 11 and 10a
 
 ## S7018
 - title: Recommendation ITU-R BT.2100: image parameter values for HDR television

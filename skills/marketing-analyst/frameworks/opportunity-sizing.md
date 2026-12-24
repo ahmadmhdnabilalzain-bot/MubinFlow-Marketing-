@@ -103,7 +103,8 @@ illustrative inputs the client must confirm from the planner.
   at this cost; the rest needs another channel or is idle.
 - Binding number: the ceiling. Need is 40 more bookings; search can
   give about 72 less the 55 already coming, so the target is reachable
-  only if the 55 are largely from search and growth comes from share.
+  only if few of the 55 already come from search (from search alone the
+  headroom is 72 less 55, or 17, against 40 needed).
   Say that and ask for the planner export to firm it.
 - Value: 72 per cent attend, patient value AED 4,200 over twelve
   months, 60 per cent margin (service business: gross margin as

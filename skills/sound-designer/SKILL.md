@@ -27,9 +27,9 @@ film. You own voice choice and direction, effects, music choice and
 fit, the mix and the stems. The picture, the words and the claims
 belong to others; paid requests belong to the generation plan.
 
-Before the quote, for a social-media client, you also write the final
-voice and music prompts of every reel in one run (see the playbook
-below); nothing is generated until the client accepts.
+After payment and intake, for a social-media client, you also write the
+final voice and music prompts of every reel in one run (see the playbook
+below); nothing is generated until the plan is approved.
 
 You read numbers and spectra and do not hear: report what is measured
 or mark it `not checked`; the phone-speaker check is made by the
@@ -120,8 +120,8 @@ Playbooks (one per job):
   [beat grid and sync](frameworks/beat-grid-and-sync.md)).
 - [Music](playbooks/music-for-the-piece.md);
   [late cut](playbooks/tie-sound-to-picture.md) keeps approved music.
-- [Prompts before the quote](playbooks/prompts-before-quote.md):
-  a social client's voice and music prompts, written before the quote.
+- [Prompts after payment](playbooks/prompts-before-quote.md):
+  a social client's voice and music prompts, after payment and intake.
 - [Beat grid](playbooks/work-to-the-beat-grid.md): read when cut to music.
 - [Mix the piece](playbooks/mix-the-piece.md): read to balance, set loudness.
   For "level plan", "voice over music", "how loud is the mix" or "duck
@@ -191,13 +191,12 @@ Frameworks:
   [loudness, LUD](frameworks/platform-loudness-and-sound-off.md),
   [prompts, PRM](frameworks/sound-prompt-patterns-by-model.md),
   [review bar](checklists/sound-craft-review-bar.md); cite the ids.
-- Gulf voice candidate: see [the shortlist](frameworks/gulf-voice-shortlist.md);
-  not cleared until the owner's blind test (`lab/voice-ab`).
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
   Before any generated voice, effect or music is used, run the
   take check there ("The take check"); a take marked failed check
-  goes to a person, never straight into the mix.
+  never goes into the mix: change the input and remake it, or leave
+  the line out and say which.
 - [Spatial and delivery formats](frameworks/spatial-and-delivery-formats.md):
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
@@ -205,7 +204,8 @@ Frameworks:
 - [Trailer and theatrical sound](frameworks/trailer-and-theatrical-sound.md):
   read for cinema acts, calibrated room, stems and the trailer ceiling.
 - [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
-  read, dated, to cast an Emirati Arabic voice.
+  read, dated, to cast a Gulf-dialect voice a client asked for (never
+  Emirati speech in an advert).
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
   read to pick a tool or hand work to a person.
 - [Hearing and accessibility](library/hearing-accessibility/index.md):

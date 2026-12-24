@@ -27,8 +27,8 @@ and why the others are weaker.
 
 ## Cheap tests before the shoot
 
-- **Reading test.** Five people from the target group read the
-  treatment and say, in their own words, what the film is for. If
+- **Reading test.** Five model readers, each briefed as a target
+  viewer, read the treatment and say what the film is for. If
   fewer than four say the message, rewrite.
 - **Animatic or board test.** Show boards with a rough voice and
   ask what they remember; see `../../playbooks/previs-and-storyboard.md`.
@@ -74,10 +74,10 @@ spent; test the idea when it is cheap to change.
 ## Worked example (invented)
 
 Tharwa Wealth has two ideas for a 45 s film. The producer writes two
-one-page treatments, shows both to five people in the target group
-with the same question, and also asks the client's compliance lead to
-read both. One idea makes three of five think it promises a return;
-it is dropped before any spend.
+one-page treatments, gives both to five model readers with the same
+question, and sends the client's compliance lead the chosen one. One
+idea makes three of five think it promises a return; it is dropped
+before any spend.
 
 ## Not run
 

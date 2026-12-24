@@ -117,16 +117,34 @@ const send = (over = {}) => ({ client: CLIENT, key: KEY,
   audience: ["ana-1", "ben-2", "cy-3"], subject: "Eid hours",
   body: "We are open from 8 until late.", ...over });
 
+// 4uf: no campaign is sold, so the specialist's own door refuses every
+// send; the order service mail goes out through the order flow alone.
 describe("message_send", () => {
-  it("is held for a person: a one-off send is not alone", async () => {
+  const flow = () => standing("approved-message-flow", CLIENT, { level: 1,
+    limits: undefined, states: { audience: "email-campaign-1",
+      trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
+  const refused = async (over: Record<string, unknown>,
+    opts: Record<string, unknown> = {}) => {
     const m = marketingMessagesScripted();
     const { host } = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true });
-    const a = ask(await host.call("message_send", send()));
-    expect(a.ok, a.message).toBe(true);
-    expect([a.output.sent, a.output.state, a.output.waitsFor])
-      .toEqual([false, "held", "a-person"]);
+      { parts: { messages: m }, people: true, ...opts });
+    const a = ask(await host.call("message_send", send(over)));
+    expect(a.ok).toBe(false);
+    expect(said(a)).toMatch(/action-refused/);
+    expect(said(a)).toMatch(/order service mail/);
     expect(m.log.length).toBe(0);
+  };
+  it("refuses a one-off send", async () => {
+    await refused({});
+  });
+  it("refuses a send inside an approved flow, with a standing release",
+    async () => {
+      await refused({ flow: true, standingRelease: "rec-1" },
+        { standing: flow() });
+    });
+  it("refuses a WhatsApp send", async () => {
+    await refused({ channel: "whatsapp", subject: undefined,
+      template: "eid_hours" });
   });
   it("shape: whatsapp needs a template, email a subject", async () => {
     const { host } = await rig("email-campaign", "crm-email-specialist",
@@ -137,60 +155,11 @@ describe("message_send", () => {
     expect(said(ask(await host.call("message_send",
       send({ subject: undefined }))))).toMatch(/subject/);
   });
-  it("refuses other roles and a plan that is not signed", async () => {
+  it("refuses other roles", async () => {
     const o = await rig("email-campaign", "ppc-specialist",
       { people: true });
     expect(said(ask(await o.host.call("message_send", send()))))
       .toMatch(/not-your-task/);
-    const r = await t9Rig();
-    await storeDoc(r, "email-campaign", 1, "in-review");
-    const run = await r.run("crm-email-specialist", "email-campaign");
-    expect(said(ask(await run.host.call("message_send", send()))))
-      .toMatch(/not-ready/);
-  });
-});
-
-describe("message_send: inside an approved flow", () => {
-  const flow = () => standing("approved-message-flow", CLIENT, { level: 1,
-    limits: undefined, states: { audience: "email-campaign-1",
-      trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
-  async function ready(m = marketingMessagesScripted()) {
-    const x = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true, standing: flow() });
-    return { ...x, m };
-  }
-  const go = (over = {}) => send({ flow: true, standingRelease: "rec-1",
-    ...over });
-  it("writes only to those who consented, once for a key", async () => {
-    const { host, m } = await ready();
-    const a = ask(await host.call("message_send", go()));
-    expect(a.ok, a.message).toBe(true);
-    expect(a.output.why).toBeUndefined();
-    expect([a.output.sent, a.output.count]).toEqual([true, 1]);
-    expect(a.output.excluded).toEqual({ noConsent: 1, withdrawn: 1 });
-    expect(m.log[0]!.audience).toEqual(["ana-1"]);
-    const b = ask(await host.call("message_send", go()));
-    expect(b.output.replayed).toBe(true);
-    expect(m.log.length).toBe(1);
-  });
-  it("refuses a send where no one consented, and names the part "
-    + "when people are off", async () => {
-    const { host, m } = await ready();
-    const none = ask(await host.call("message_send",
-      go({ audience: ["ben-2", "cy-3"] })));
-    expect(said(none)).toMatch(/no-consent/);
-    expect(m.log.length).toBe(0);
-    const off = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: marketingMessagesScripted() },
-        standing: flow() });
-    expect(said(ask(await off.host.call("message_send", go()))))
-      .toMatch(/not-connected/);
-  });
-  it("names the sender as not connected when none is given", async () => {
-    const x = await rig("email-campaign", "crm-email-specialist",
-      { people: true, standing: flow() });
-    expect(said(ask(await x.host.call("message_send", go()))))
-      .toMatch(/not-connected/);
   });
 });
 

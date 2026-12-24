@@ -36,7 +36,7 @@ per field; fill each as a senior would.
 
 ## Card choices (logo package)
 - Faces: <one | two> | Languages: <EN | AR | both> | Size: <value>
-- QR: <yes | no> | link: <value> | tested on two phones: <date>
+- QR: <yes | no> | link: <value> | decoded in code: <date>
 - Draft picked: <1 | 2 | 3> | status
 
 ## Stamp (logo package)

@@ -10,7 +10,8 @@ Arabic equivalent was read, so test Arabic headlines on their own.
 
 Use when writing or testing the first line of a page, an ad's landing promise
 or a section header, and when "the page does not say what we do". Voice and
-brand wording are signed by the brand owner ([microcopy and UX
+brand wording: the creative-director signs off and the client chooses
+([microcopy and UX
 writing](../../frameworks/microcopy-and-ux-writing.md)); this file is the craft
 and the test.
 
@@ -69,7 +70,7 @@ a translation, and keep it as short; send it to the Arabic reader.
 2. Primary metric: the click to the primary action or the lead, not
    scroll or time; guardrail: lead quality.
 3. A first-screen check before the live test: [five-second
-   test](first-click-and-five-second.md) on both lines, 50 people; the headline
+   test](first-click-and-five-second.md) on both lines, 50 runs; the headline
    must pass recall of the purpose.
 4. Check the headline against the ad that sent the visitor ([message
    match](../../frameworks/message-match-and-first-screen.md), [channel

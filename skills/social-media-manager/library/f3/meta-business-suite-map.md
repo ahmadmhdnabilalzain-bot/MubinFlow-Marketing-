@@ -3,8 +3,8 @@
 Verified: 2026-12-13
 
 Extends [the Facebook playbook](../../playbooks/platform-facebook.md) and
-[tools](../../tools.md). Account recovery is an operations runbook and
-is not taught here.
+[tools](../../tools.md). Account recovery has its own
+[runbook](../m6/account-recovery.md).
 
 ## When to use, and when not
 
@@ -52,7 +52,8 @@ All from Meta's business help. [S5307][S5308][S5309]
    client then needs the agency's permission to own its own brand.
    Never do it.
 - Two-step login for every person with access; recovery steps for a
-  lost account are an operations runbook outside this file.
+  lost account are in the [account recovery](../m6/account-recovery.md)
+  runbook.
 
 ## Business Suite daily use
 

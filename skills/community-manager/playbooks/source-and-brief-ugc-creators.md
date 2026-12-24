@@ -55,9 +55,8 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    date, review step, usage rights, payment terms. Done when the Arabic
    Editor has read any Arabic. [judgment]
 5. Contract in writing: usage rights (where, how long, paid use),
-   exclusivity, edits, takedown, payment date. A person on the
-   agency or client side signs; the signature is theirs, and you
-   never promise money or rights.
+   exclusivity, edits, takedown, payment date. The client signs;
+   the signature is theirs, and you never promise money or rights.
 6. Manage: acknowledge in 4 hours in duty hours, send the product or
    access, track delivery, read the draft against the brief with the
    [reply before sending](../checklists/reply-before-sending.md) eye

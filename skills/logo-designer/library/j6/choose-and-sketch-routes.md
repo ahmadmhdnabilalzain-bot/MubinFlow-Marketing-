@@ -20,7 +20,8 @@ kind, position sentence and a step note.
    ([mascots](mascots.md)); else skip.
 6. Round two with the Arabic and Latin names together; judge by
    [judging a mark](../../frameworks/judging-a-mark.md); pick five.
-7. Build the five in vector; show all five with the recommendation
+7. Build the five in vector, a symbol coming from a picture model
+   (5be); show all five with the recommendation
    first ([present the routes](../../playbooks/present-the-routes.md)).
 
 ## Quality gate
@@ -35,7 +36,8 @@ Before showing:
 - Day-one read tested by the machine stranger test, or recorded as
   "not tested".
 - Arabic and Latin drawn together in every route.
-- No raw picture or raw trace in any mark (the rule is in the
+- Every symbol came from a picture model and has a clean vector
+  master; no raw trace in any mark (the rule is in the
   [skill](../../SKILL.md)).
 
 ## Choosing

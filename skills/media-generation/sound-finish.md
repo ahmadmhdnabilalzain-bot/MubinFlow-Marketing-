@@ -18,8 +18,10 @@ absent:
 1. Music with a licence. Cleared for the account type and the use:
    the music file of the video-production pack decides. ElevenLabs
    describes its music as cleared for nearly all commercial uses on
-   paid plans [S4][S17624]; the host confirms the plan and records the licence
-   with the file.
+   paid plans [S4][S17624]; for a company only on Scale or above, and
+   film, TV and radio need enterprise terms. No client piece carries
+   generated music until then. The host confirms the plan and records
+   the licence with the file.
 2. Designed effects for each action on screen: each visible action
    (a pour, a cup set down, a door, a footstep, a button) has a sound
    placed at its frame. Effects come from sound-effect requests

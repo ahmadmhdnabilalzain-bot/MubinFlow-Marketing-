@@ -26,7 +26,7 @@ customer is), the platform's window rules.
 4. Qualify with at most three questions: what, where, when. A clinic
    asks only for a consultation time, never for symptoms. Done when you
    hold the three answers or the person has gone quiet.
-5. Hand to the booking route inside 60 minutes in duty hours: phone,
+5. Hand to the booking route inside 15 minutes, any hour: phone,
    form or the client contact's WhatsApp. Done when a named person has
    the lead with the details the person gave.
 6. Close the loop: tell the person who will contact them and when;
@@ -46,7 +46,7 @@ customer is), the platform's window rules.
 - Out of hours: a holding line inside the platform's window; the lead
   goes to the client contact first thing; do not quote.
 - Price haggling: give the public price and the next step; discounts
-  are the owner's.
+  are the client's.
 - The person is rude but wants to buy: hand over; manners are not a
   gate.
 - A health question inside a booking message: book the consultation,

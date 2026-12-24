@@ -46,7 +46,7 @@ File: frameworks/voice-led-timing.md
 Which timed items does the re-timer not move, and what do you do?
 
 Expected: camera moves and finish steps carry no anchor; the report
-names them and a person re-times them against the new scenes.
+names them and you re-time them against the new scenes.
 
 File: frameworks/voice-led-timing.md
 

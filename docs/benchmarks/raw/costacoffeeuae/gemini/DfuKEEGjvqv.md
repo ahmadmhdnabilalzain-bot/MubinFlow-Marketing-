@@ -20,6 +20,7 @@ Answer, unedited apart from line wrapping:
   a red Costa cap, red polo, and denim apron with pins. AI must hold her exact
   facial likeness, joyful smile, accurate five-fingered hand gestures, and
   seamless continuity across the jump cut.
+  (their answer; we never recreate a real person)
 - product_shots: At 00:05, the barista holds up a white Costa paper bag with
   pink/blue waves and a branded Costa takeaway cup.
 - set_and_location: Outdoor patio of a Costa Coffee shop with burgundy

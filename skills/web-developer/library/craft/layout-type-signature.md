@@ -55,17 +55,18 @@ this serif need 7 columns. Do not use on body text.
 
 ## Drawn stroke
 
+A line that draws itself under one word. Draw it in CSS: the build
+refuses inline SVG that is not one of our icons or the logo file (5ad).
+
 ```css
-.hl svg { position: absolute; inset-inline: -4%; bottom: -0.18em;
-  width: 108%; height: 0.32em; overflow: visible; }
-.hl path { fill: none; stroke: var(--signal); stroke-width: 4;
-  stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
-  vector-effect: non-scaling-stroke;
+.hl { background: linear-gradient(var(--signal), var(--signal))
+  no-repeat left bottom / 0 0.12em;
   animation: draw 1.1s var(--ease) 0.3s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+[dir='rtl'] .hl { background-position: right bottom; }
+@keyframes draw { to { background-size: 100% 0.12em; } }
 ```
-`pathLength="1"` on the path makes the dash one unit. Under reduced
-motion set `stroke-dashoffset: 0`.
+Under reduced motion set `background-size: 100% 0.12em` with no
+animation.
 
 ## Oversized wordmark
 

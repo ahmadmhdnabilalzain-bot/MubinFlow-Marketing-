@@ -127,11 +127,11 @@ finding is a defect to explain.
 
 ## Decision rules
 
-- Rule: detect, then look: the detector finds times, a person judges.
+- Rule: detect, then look: the detector finds times, a viewer judges.
 - Default: black `d=0.1`, freeze `d=1`, silence `n=-50dB d=0.5`.
 - Depart when: a stylised film with long holds: raise `d`.
 - Trap: a detector's silence on a file where the audio is quiet but
-  present; confirm with `astats` and by listening.
+  present; confirm with `astats` and the listening tool.
 
 ## Advanced: thresholds that hold up
 
@@ -169,5 +169,5 @@ candidate time: open the frame at that time
   a phone speaker.
 - Final gate on every delivery: all three in one pass against the
   expected list; not one detector per run.
-- Near alternative: a human scrub of a contact sheet finds faults
+- Near alternative: a viewer's scan of a contact sheet finds faults
   no detector names, such as a wrong logo; use both on a paid job.

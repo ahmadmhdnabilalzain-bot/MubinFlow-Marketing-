@@ -122,7 +122,7 @@ Not applicable: no test; one concept, one control.
   limits none; date 2026-12-04; proof source file in 02-source.
 - Music and footage: Not applicable: still images only.
 - Templates: Not applicable: built from the grid, no template used.
-- Smart-tool output: Not applicable: no AI imagery is used.
+- Smart-tool output: slide 3 picture only; see Generated pictures above.
 
 ## Checks
 

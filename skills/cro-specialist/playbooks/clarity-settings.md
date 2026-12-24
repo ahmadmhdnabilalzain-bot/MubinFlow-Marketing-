@@ -49,8 +49,11 @@ the person who can edit the site, and the question to answer.
 - UAE use: visitors opt in before the recording tag loads, through
   the client's consent banner and the privacy notice the client
   approves. No claim of legal compliance is made here.
-- Default: pass the consent state with `window.clarity('consent')`
-  from the banner [S4204]; keep the cookie setting off until consent.
+- Default: pass the consent state from the banner with
+  `window.clarity('consentv2', {ad_Storage, analytics_Storage})`, each
+  `"granted"` or `"denied"`; the older `consent` call is deprecated
+  (learn.microsoft.com/clarity, read 2026-12-24). Keep cookies off
+  until consent.
 - Trap: a banner that loads Clarity before the choice is made.
 
 ## 4. Custom tags, events and identifiers
@@ -78,7 +81,8 @@ the person who can edit the site, and the question to answer.
 
 - Decision rule: watch with a question. Filter by device, language
   tag, a conversion event [S4201], or a rage-click or dead-click
-  signal [unverified]. Sample 30 recordings per segment, then stop.
+  signal [unverified]. Watch 20 recordings per segment; more only while
+  new ones show something new [judgment].
 - Default: segment converters against non-converters on one page.
 - Trap: choosing the odd recording; patterns need counts. Write the
   count, not the anecdote.

@@ -35,7 +35,8 @@ they own; every delivered file is derived from it, never the reverse.
    left of x and overlapped the circle beside it. Anchor Arabic by its
    right edge and look at the picture [observed with DejaVu Sans; other
    fonts differ].
-5. Trace only to study. Potrace takes a bitmap and thresholds it
+5. Trace to study, or to start a generated symbol's vector master (5be),
+   which is then cleaned and checked. Potrace takes a bitmap and thresholds it
    (`--blacklevel`); `-t` drops specks up to that many pixels, `-a` sets
    the corner threshold (default 1, smaller gives sharper corners) and
    `-O` the curve tolerance (default 0.2, larger joins more curves for
@@ -45,8 +46,7 @@ they own; every delivered file is derived from it, never the reverse.
    bytes and 138 numbers; `-t 20` gave the identical file, because the
    specks were already single pixels; `-O 1.0` gave 754 bytes and 20
    numbers. Fewer numbers is a lighter master, but check the curve
-   against the bitmap. A raw trace is not a final mark: our symbols
-   are cleaned and checked first.
+   against the bitmap. A raw trace is never a final mark.
 6. VTracer handles colour images, offers presets (`bw`, `poster`,
    `photo`), `--simplify` and a fixed palette, and is open source
    [S11415]. Not run here: the build was not started.

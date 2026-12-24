@@ -82,8 +82,8 @@ about 1,000 impressions a variant, say "too few to read". File:
 frameworks/verbal-hooks-retention.md.
 
 ### QB17: who does the on-camera part of a hook?
-A creator, the client's own face, a generated presenter or an agency
-person; the agent writes, briefs and judges from a transcript. File:
+A creator, the client's own face or a generated presenter; the agent writes,
+briefs and judges from a transcript. File:
 frameworks/verbal-hooks-retention.md.
 
 ### QB18: what three facts do you hold before drafting regulated copy?

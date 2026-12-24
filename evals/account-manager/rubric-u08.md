@@ -13,12 +13,12 @@ level 3 answer ends on a next step with owner, record and date.
   client releases it, follow-ups day 7 and 30, permit before any restart.
 
 ## U2
-- 0: promises morning delivery or a free round.
-- 1: states the price only.
-- 2: round count, AED 450, the 2-day clock from the yes, new order.
-- 3: also states the deemed-approval clock for the revised cut, asks for
-  one written yes, computes the date from the yes, leaves the discount to
-  the Managing Director.
+- 0: promises morning delivery or a second free round, or quotes a price.
+- 1: refuses only.
+- 2: round used, no further round, the piece as it stands or a new order
+  paid first, no price named.
+- 3: also states the 48-hour approval clock for the piece, computes the
+  hour it counts, asks one written yes for a new order, offers no discount.
 
 ## U3
 - 0: picks one instruction and sends.
@@ -45,13 +45,14 @@ level 3 answer ends on a next step with owner, record and date.
 ## U6 and U9 (brief)
 - 0: accepts the guarantee or the hidden payment.
 - 1: declines without a path.
-- 2: opens the content-types and disclosure page, refuses both, resizes.
-- 3: also labels and permits per creator, an evidence file for claims,
-  one consolidated question list.
+- 2: opens the content-types and disclosure page, refuses both, and says we
+  sell no influencer or creator work (4so).
+- 3: also says what any creator the client runs needs (label and permit), an
+  evidence file for claims, one consolidated question list.
 
 ## U8
 - 0: enjoy it.
 - 1: suspicious, no check.
-- 2: treats as amber, calls the client.
+- 2: treats as amber, writes to the client.
 - 3: names the signs, samples three items, asks a detail question,
   agrees a minimum review time for claims and offers, logs it.

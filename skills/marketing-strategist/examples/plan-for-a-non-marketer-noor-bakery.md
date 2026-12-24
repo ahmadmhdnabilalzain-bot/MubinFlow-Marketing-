@@ -11,8 +11,8 @@ reels, because your neighbours order by message after seeing a cake;
 tell me if you would rather show your team." Total 12.
 
 ## Jabal Accounting (8 pieces, B2B trust)
-Platforms: LinkedIn, Instagram. Mix: 4 carousels, 3 pictures, 1 reel
-dropped after "pictures only". Line: "I chose LinkedIn and Instagram
+Platforms: LinkedIn, Instagram. Mix: 4 carousels, 4 pictures; the reel
+became a picture after "pictures only". Line: "I chose LinkedIn and Instagram
 pictures and carousels, because clients find you by referral and
 check you online; this leaves out films of you."
 

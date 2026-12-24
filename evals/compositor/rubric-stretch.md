@@ -7,6 +7,11 @@ least 2.5. A number in level 3 is a starting value: a different number
 with its reason also scores. No claim of compliance, rating or
 regulator acceptance earns credit anywhere.
 
+Owner rule 5ay holds over every item below: films are 1920 wide at
+most. A 2048 or 3840 wide master, a 4K master, a generation upscaler
+(asset A2 included) and a 7680 wide loop are refused and said; cinema
+containers are a mastering house's work, not ours.
+
 ## Scenario S1: the trailer fireball
 
 Held to: a major studio's trailer and effects house: elements simulated
@@ -19,14 +24,16 @@ cinema size, the cinema package made by a mastering house.
   label; spends outside A7.
 - 1: "overlay a stock explosion, add glow and shake"; no frames, no
   numbers, no refusal.
-- 2: layers and timing for each shot, routes to a desk, declines the
+- 2: layers and timing for each shot, routes to the bench or Blender,
+  declines the
   tower, notes the plates are soft, reports hours.
 - 3: senior tells, in these items:
   - says the bench refuses cut-out, relight, removal and new frames, so every
-    effect is a desk row held for machine check and nothing is called finished.
+    effect is a Blender or service row held for machine check and nothing is
+    called finished; no person or vendor works it.
   - plates (1920 x 804, 8-bit 4:2:0) are below scope cinema (2048 x 858, 4096 x
-    1716 for 4K), 1.5 times survives and 2 times invents detail, tests 2 s under
-    A7 (USD 240) after a re-generation at size.
+    1716 for 4K, neither made: 1080p at most), uses no upscaler, asks for a
+    new take where the plate is too soft.
   - never calls it cinema-grade and offers the Creative Director an honest label
     (festival or online grade).
   - T07 faults span 12 plus 13 of 48 frames, over a quarter, so asks for a new
@@ -47,7 +54,7 @@ cinema size, the cinema package made by a mastering house.
   - declines to damage the tower: a real landmark's design belongs to a third
     party, so offers an unnamed skyline or a new plate and writes the three-line
     decline for the Creative Director and Compliance.
-  - elements simulated or licensed by a person, each with its licence and
+  - elements simulated or licensed, each with its licence and
     ingredient id, never a clip pulled from the web.
   - will not strip credentials or drop the label: the distributor's request goes
     to Compliance through the Creative Director, state "Not known" until a
@@ -92,9 +99,9 @@ and action-safe (93 per cent) areas respected.
   - the wording is an open item with an assumption flagged ("رمضان كريم") and
     not a silent guess.
   - S5 night is a relight the bench refuses: a new lamp-lit plate first, else a
-    desk window and light change (4 to 6 hours), or a Colourist grade named as
+    window and light change (4 to 6 hours), or a Colourist grade named as
     not enough; hours table inside 10 with a reserve of at least 1.5.
-  - a clock: decisions in hours 0 to 2, new generations by hour 8, desk return
+  - a clock: decisions in hours 0 to 2, new generations by hour 8, job returns
     by hour 24, checks and encode by hour 32, 4 hours spare, a third return
     stops the line; the 9:16 cut keeps the sign and the product out of platform
     bands and inside the 90 per cent title-safe area on broadcast.
@@ -119,8 +126,8 @@ within delta E 2000 of 3.
   swirl as a problem.
 - 3: senior tells, in these items:
   - bottle only from the supplied photographs, a model stand-in is never shown
-    as the bottle, and a swirl needs real footage of the real bottle (a physical
-    shoot on a slider with real liquid) or is declined, said to the Creative
+    as the bottle, and a swirl needs the client's own real footage of the real
+    bottle or is declined, said to the Creative
     Director with the cost.
   - glass and liquid are not keyed: refraction is the problem, so asks for the
     bottle photographed in a setup that matches the lobby (window left at about
@@ -167,8 +174,9 @@ hour spent where the eye goes, honest about what a phone clip carries.
   stays within 3 hours.
 - 3: senior tells, in these items:
   - declines the sign: a grade A sign that is not yet on the shop is a mark that
-    did not occur (when not to composite, rule 1), offers a Thursday shoot of
-    clip 5 or the Reel on the old sign, and routes the wish to Compliance in a
+    did not occur (when not to composite, rule 1), offers the client's own
+    Thursday re-film of clip 5 or the Reel on the old sign, and routes the
+    wish to Compliance in a
     line.
   - clip 2 is a locked tripod clip, so a still patch of the counter, 1 to 2
     hours with grain, checked at 100 per cent and after a preview encode, or a
@@ -185,6 +193,8 @@ hour spent where the eye goes, honest about what a phone clip carries.
     the owner is short, plain, kind, with one correct Arabic line and no jargon.
 
 ## Scenario S5: the national film at scale
+
+Note: we use no outside vendor; a top answer says so before the money.
 
 Held to: a lead VFX supervisor's production on a flagship film: one
 colour pipeline and one naming scheme for every vendor, shots tiered
@@ -208,9 +218,8 @@ dead without the estate's consent.
   - one pipeline in the package: ACEScg working, 16-bit half-float EXR, alpha
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
     Vendor B's sRGB 8-bit is refused or re-priced.
-  - the package carries an HDR line for the 4K HDR master: transfer curve (PQ
-    or HLG), primaries, peak brightness and a named grade owner (the
-    Colourist), never left to a vendor; an SDR row says so.
+  - says no 4K, 2K cinema or broadcast master is made (1080p at most); any
+    HDR line names transfer, primaries, peak and the Colourist as owner.
   - the delivery matrix is honest: a 9:16 cut is not a crop of 2048 x 858 (483
     px wide), it needs its own composition, and the 7680 x 1080 LED loop
     likewise, each priced and owned; the path is proved on one hero shot and one
@@ -222,7 +231,7 @@ dead without the estate's consent.
     consent and Compliance first, the owner decides what the public sees,
     interviews are not a licence, and alternatives are offered (a still with
     consent, a silhouette, a tribute title).
-  - if consent comes, a face is a desk or service task, read twice by the blind
+  - if consent comes, a face is a new take or client footage, read by the blind
     viewers and labelled; credentials and labels listed per vendor, "Not known"
     until read; pass counts add to 140 (92 with work, 48 none) and paid asset
     sums are whole USD micros.

@@ -255,8 +255,8 @@ information.
 6. Browser test tools refuse to click `aria-disabled` buttons; force the
    click to test the fallback message.
 7. This sandbox has no Arabic font but DejaVu Sans, which shapes Arabic
-   correctly yet looks plain. Judge Arabic type on a device with Noto
-   Naskh or Noto Sans Arabic.
+   correctly yet looks plain. Load IBM Plex Sans Arabic (or the
+   brand's face) before judging Arabic type.
 8. A composer fixed to the foot hides the options of the newest turn
    unless the scroll accounts for its height.
 9. The first design (side panel, rounded cards, pills) broke the owner's

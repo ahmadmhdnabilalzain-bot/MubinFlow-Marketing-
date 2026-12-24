@@ -70,7 +70,7 @@ and why.
 - Piece estimate: US dollars in millionths (USD micros), whole number:
   the sum of the steps' estimates, the figure the product reserves.
 - Steps: Markdown table, one row for every paid call the piece may need,
-  edits, extends, upscales and repairs included: Step id | Kind |
+  edits, extends and repairs included: Step id | Kind |
   Provider | Estimate | Request sheet. Step id is lower case with
   hyphens; Kind is one of generate, edit, extend, upscale, repair,
   test-line, train-reference; Estimate is USD micros; Request sheet is
@@ -94,6 +94,8 @@ Markdown table: Task | Done by | Owner. Done by is agent or person;
 Owner is an agent id, `client` or a named person with their role.
 
 ## Shoots
+
+We sell no shoot until talent signs up: write Not applicable.
 The project manager fills it. Or "Not applicable:" and why, when no
 shoot is booked. One row per shoot: Shooter | Date | Place | Items |
 Price line | Permit. Shooter is an agent id or the name of an outside
@@ -110,7 +112,8 @@ The sheet of the video-production pack (plan scoring).
   brand, platform, cost, risk. Each gives its score from 1 to 10, its
   evidence, and what would raise it.
 - Average: the mean of the seven scores, to one decimal.
-- Verdict: to sign-off or returned.
+- Verdict: to sign-off (average 9 or more, no line under 8) or
+  returned.
 
 ## Open items
 | Item | Owner | Due |

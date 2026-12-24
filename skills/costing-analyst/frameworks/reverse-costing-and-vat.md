@@ -26,8 +26,8 @@ gives, with or without VAT in it, is the most the package may come to.
    a. Shorter films (a shorter film loses a shot: its seconds x the
       coverage ratio / 0.9 x the unit price).
    b. Fewer films, swapped for pictures or carousels; a film costs
-      several times a picture at one take a shot and eight to twelve
-      times with planned coverage.
+      about three to nine times a picture, by its length and takes
+      ([coverage](coverage-and-film-seconds.md)).
    c. Fewer languages on voice only if the client agrees; this is a
       package change, not a discount.
    d. Fewer posts.

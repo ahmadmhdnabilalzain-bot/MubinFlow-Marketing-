@@ -63,9 +63,8 @@ squashed to the speech rules.
   LUFS, 12 dB gap. Fits most briefs; does not fit broadcast or cinema,
   which take their own sheet (levels framework, "Loudness by
   destination").
-- Music-led piece with one spoken line: gap 8 to 10 dB, duck 6 dB,
-  because the music is the message. Does not fit a piece whose line
-  carries a price or a name: that line wins, 12 dB.
+- Music-led piece with one spoken line: the gap is still 12 dB or more
+  at the line; let the bed open again after it.
 - Sound-alone craft piece: the wide-dynamics section. Does not fit
   anything that must survive a phone speaker.
 - Two destinations: mix once from stems per destination, never

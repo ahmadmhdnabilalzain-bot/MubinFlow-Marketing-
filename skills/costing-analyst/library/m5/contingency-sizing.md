@@ -10,9 +10,9 @@ Where it is allowed: the agency's cost sheet carries none and the
 price is the owner's fixed price with nothing added (owner, LEDGER 4ml;
 [price rule](../../frameworks/price-rule.md)). It is a line in a
 shoot or licence budget kept apart from the sheet
-([budget structure](../g5/production-budget-structure.md)), and a
-reporting figure for margin at risk. For the sheet, the same sizing
-sets the retry allowance, which is already priced.
+([budget structure](../g5/production-budget-structure.md)). For the
+sheet, the same sizing only checks the retry allowance, which is
+already counted.
 
 ## Three ways, in order of preference
 
@@ -57,7 +57,7 @@ Apart shoot budget, likely sum USD 244, Class 3 with a new film
 route: by class 15% = USD 36.60; simulated P80 gave USD 91.39. The
 gap shows the class figure is thin for this film-heavy mix: take the
 simulated figure for the contingency line. On the agency sheet the
-same USD 91.39 is only the margin-at-risk reading.
+same USD 91.39 is only a reading of the spread, never a line.
 
 ## Choosing
 

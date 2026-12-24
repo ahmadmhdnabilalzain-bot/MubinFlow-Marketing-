@@ -39,8 +39,8 @@ are the copywriter's (named in plain text).
 - Start the language with the longest review chain first: Arabic
   review and the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`).
-- Gates before the Arabic version goes out: Arabic reviewed by a
-  speaker the client's audience would accept; calendar checked; permit
+- Gates before the Arabic version goes out: the Arabic gate and editor
+  passed (agents own Arabic); calendar checked; permit
   or licence verified before spend.
 
 ## 3. Calendar
@@ -72,8 +72,9 @@ approval.
 
 ### Questions for the client, in both languages
 
-When the brief leaves out a budget, a creator fee or an approver, ask
-one question each, in English and in Arabic, for the Account Manager to
+When the brief leaves out a budget, a creator fee (advice only: we sell
+no creator work) or an approver, ask one question each, in each language
+the client reads, for the Account Manager to
 send. The Arabic is marked for the Arabic editor to review first and
 is never sent as it stands. Brackets are filled from the brief.
 
@@ -124,15 +125,15 @@ master.
 
 Eid gifting for the UAE. Master: offer, claims, gift-box imagery,
 locked by 22 January. Rows: English and Arabic. Calendar: UAE Eid
-blocks (estimates). Review: English read by a person; the Arabic passes
+blocks (estimates). Review: English by the editor; the Arabic passes
 the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 
 ## Choosing
 
 Verified: 2026-12-14. One locked master and derived versions is a
-house method [judgment]; Arabic and English are the two languages in
-scope. Any other country is out of scope (LEDGER 4fq).
+house method [judgment]; the languages are the ones the client chose
+(5bf), none assumed. Any other country is out of scope (LEDGER 4fq).
 
 - Legal lines, specifications, prices: translate; the Arabic editor
   reads.
@@ -152,5 +153,5 @@ scope. Any other country is out of scope (LEDGER 4fq).
 - Starting versions before the claims are locked.
 - Counting transcreation as translation time.
 - Two glossaries; the versions drift in a month.
-- Arabic reviewed by a speaker the client's audience would not accept.
+- Arabic released without the Arabic gate and editor pass.
 - A date table with holidays shown as fixed; mark estimates.

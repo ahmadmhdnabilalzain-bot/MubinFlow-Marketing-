@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14. Read after [the platform fit file](
 short-video-and-b2b-platforms.md) has picked the channel, and before
-a plan, list upload, lead form or creator post is signed. Lead
+a plan, list upload, lead form or client-arranged post is signed. Lead
 form and custom audience limits for both platforms are kept in
 [platform-specs](
 ../../../platform-specs/ads/linkedin-tiktok-forms-audiences.md);
@@ -124,6 +124,9 @@ CRM list, not with look-alike names.
   condition name. For a clinic client see the compliance pack.
 
 ## TikTok: Spark Ads authorisation
+
+We sell no creator work until talent signs up: these rules cover a post a
+client arranged itself.
 
 - A creator authorises a post with a code generated in the TikTok app
   (video, three dots, Ad settings, Generate) [S39021].

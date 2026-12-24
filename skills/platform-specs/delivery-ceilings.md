@@ -163,6 +163,6 @@ against the page text by script, with every mismatch read by hand: [S74] [S77]
 [S53] [S45] [S38] [S41] [S37] [S44] [S82] [S75].
 Not readable today (bot check, script-only page or empty): [S30] [S79]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

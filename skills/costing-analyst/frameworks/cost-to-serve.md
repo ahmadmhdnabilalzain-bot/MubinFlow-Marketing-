@@ -24,7 +24,8 @@ method; "Client profitability"; "Break-even"; "What to do with a loss";
 
 Example: a social package with a sheet S of USD 545 and an actual C
 of USD 709 has an overrun of USD 164, 30% of the sheet. An overrun
-over 20% of the sheet is flagged to the Managing Director.
+over 20% of the sheet is flagged to the Operations Manager, who tells
+the Managing Director.
 
 ## Capacity rate and time equations
 
@@ -87,15 +88,16 @@ reruns and pieces and prints the gap against the sheet.
 
 ## Break-even
 
-**For a package line.** Packages needed to cover fixed monthly cost F =
-F / (P - S) per package, where P is whatever the owner sets (parked
-here) and S the sheet; this file holds no figure for P. The cost side
-is shown on its own: fixed monthly lines of USD 11,400 (shared tools
-and a share of the operator's cost) are spread over the packages
-actually run, and the sheet shows each package's share.
+**For a package line.** Packages needed to cover fixed monthly cost F = F /
+(P - S) per package, where P is whatever the owner sets (parked here) and S
+the sheet; this file holds no figure for P. The cost side is shown on its
+own: in an invented example, fixed monthly lines of USD 11,400 (shared tools
+and a share of the operator's cost) are spread over the packages actually
+run, and the sheet shows each package's share.
 
 **For a new tool or service.** Months to recover = outlay / monthly
-contribution it adds. A tool that costs USD 980 a year
+contribution it adds. In an invented example, a tool that costs USD
+980 a year
 and saves two sheet hours a month is judged on those hours; a tool
 that adds no sold package and saves no hours does not pay back at any
 volume.
@@ -107,7 +109,7 @@ volume increase to repay a discount d at margin m is d / (m - d).
 
 1. Re-estimate the package with actual counts; if the equation was
    wrong, correct it for all clients.
-2. If the client's behaviour made the cost (more rounds, changes), bill
+2. If the client's behaviour made the cost (more changes asked), bill
    new orders from now; log the past ones.
 3. If the package shape is wrong, offer a variant at the next renewal
    ([price ladder and cuts](price-ladder-and-cuts.md)).

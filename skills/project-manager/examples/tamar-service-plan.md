@@ -13,18 +13,19 @@
 ## Scope
 
 - Languages: ar, en
-- Deliverables: 2 concept routes (one idea each, Arabic and Latin drawn
-  together); 1 final mark file set (vector, print, screen, favicon and
+- Deliverables: 5 concept routes, recommended first (one idea each,
+  Arabic and Latin drawn together); 1 final mark file set (vector,
+  print, screen, favicon and
   app icon files); 1 brand guidelines document.
-- Rounds sold: 1.
+- Rounds sold: 2.
 - Exclusions: a tagline, trade mark search or registration, printing,
-  and any use of the mark beyond the file set. More routes or a second
-  revision round are sold as a new order.
+  and any use of the mark beyond the file set. There is no third
+  revision round; more routes are a new order.
 
 ## Milestones
 
 - Brief confirmed: 2027-02-05
-- Two routes shown: 2027-02-12
+- Five routes shown: 2027-02-12
 - Revised mark and files delivered: 2027-02-22
 
 ## Approvals
@@ -37,8 +38,8 @@
 
 ## Price
 
-- AED 2,400.00, sheet date 2027-02-01, paid in full before any paid
-  work; terms shown on 2027-02-01.
+- Price not set yet: the order waits for it, then is paid in full before
+  any paid work; terms shown on 2027-02-01.
 
 ## Paid by the client
 

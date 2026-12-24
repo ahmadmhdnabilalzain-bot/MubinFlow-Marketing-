@@ -75,7 +75,7 @@ unknown size (see [adapter-and-gaps.md](adapter-and-gaps.md)).
 
 ## Escalation
 
-Report to the person who released the job, with: endpoint, model,
+Record in the job's report for whoever releases it: endpoint, model,
 voice id, characters or seconds, `code`, `param`, `request_id` and the
 time. Never include the key.
 

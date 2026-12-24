@@ -123,4 +123,4 @@ are stated per segment.
 ## Effort
 
 One to two days with data in hand; interviews add a week of elapsed
-time. Start booking them on day one.
+time. Ask the client to start booking them on day one.

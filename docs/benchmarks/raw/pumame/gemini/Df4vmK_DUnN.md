@@ -5,6 +5,9 @@ https://www.instagram.com/p/Df4vmK_DUnN/
 Model gemini-3.6-flash; tokens in 2231, out 528.
 Response id Ywoba9x9zauR1Q-yoeKxDw.
 
+Note (2026-12-24): data.json lists 10 slides for this post; the answer
+below describes 8.
+
 {
   "format_length": "Carousel post containing 8 static image slides.",
   "hook_first_2s": "A muscular athlete looking directly at the camera

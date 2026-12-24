@@ -115,7 +115,8 @@ of scene, with layers, prompt wording and the trap. It extends
 
 - A sound for something not in the frame: cut it.
 - A bed with a voice in it: the generated beds smuggle crowd
-  murmur. Ask "no voices, no music" and listen for the first 3 s.
+  murmur. Ask "no voices, no music" and have the listening tool check the first
+  3 s.
 - Close sound with a far picture: a close tap on a wide shot. Pick
   the sound distance to match the shot size.
 - A prayer-time or religious sound used as colour: not ours to use

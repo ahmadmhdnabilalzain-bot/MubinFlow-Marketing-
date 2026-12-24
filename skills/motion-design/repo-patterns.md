@@ -28,8 +28,9 @@ generation](code-or-generation.md).
 - One complete film in one request, all timed shots inside it; many
   shots are not many jobs. Split only after a verified limit, and say so
   [S72].
-- Default for a new launch film: 15 seconds, 16:9, 30 fps, instrumental
-  music with matching effects, no narration unless asked [S72].
+- Default for a new launch film: 15 seconds, 16:9, 30 fps, licensed
+  instrumental music (no generated music in a client piece before the
+  Scale plan) with matching effects, no narration unless asked [S72].
 - References are optional. Prompt-only for type and abstract motion;
   real assets when a product's look must match; a style frame only to
   settle one named doubt. A style image must not silently become the first

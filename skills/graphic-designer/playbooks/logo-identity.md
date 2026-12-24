@@ -79,13 +79,15 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-The symbol is designed by a picture model and made a clean master
-(5be); the rule is in `skills/logo-designer/SKILL.md`. A client's
-logo supplied as a bitmap is redrawn as shapes on a grid.
+A new symbol is designed by one of our picture models from a written
+idea, one colour first and without letters, then made a clean vector
+master and checked against the picture; the letters are code. No image
+model draws letters, Arabic or a client's existing logo. A client's logo
+supplied as a bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
-- A logo as a bitmap, a raw trace, or an SVG with live text, an
+- A logo as a bitmap, a traced picture, or an SVG with live text, an
   embedded image, a reference, a gradient or a transform.
 - A colour outside the palette in any file (SVG, PDF, PNG).
 - A text and background pair under WCAG AA, with the ratio stated.
@@ -108,7 +110,7 @@ reasons, and the fix is made in the decision, not in the files.
 - Gradient logos: provide a flat version at the same time.
 - Wordmark vs symbol: if the name is longer than about 14 characters,
   provide a compact symbol for small spaces.
-- Generated marks: none (4r, 4k, 4qg).
+- Generated marks: the symbol only, never letters or a raw trace.
 
 ## Quality gate
 
@@ -132,13 +134,14 @@ Creative Director in rounds.
 
 ## Choosing
 
-- New brand, no mark: build from the idea sentence in vector on a grid,
-  Arabic wordmark in the same pass, only for the client's own Arabic
+- New brand, no mark: the symbol is model-made from the idea sentence,
+  then made a vector master on a grid; the letters are code, the Arabic
+  wordmark in the same pass, only for the client's own Arabic
   name. Not a Latin mark with Arabic
   typed beside it.
 - Existing poor file: rebuild the mark in vector from the client's
-  best artwork. Near alternative: auto-trace, only for a rough mark; it
-  leaves wobble and node clutter that fails at 16 px.
+  best artwork. Not auto-trace: it is for our own generated symbol only,
+  and on a client's mark leaves wobble that fails at 16 px.
 - Printed on one colour or stamped: a one-colour variant drawn on
   purpose. Not a greyscale conversion.
 - A client who prints spot colour: record the nearest Pantone

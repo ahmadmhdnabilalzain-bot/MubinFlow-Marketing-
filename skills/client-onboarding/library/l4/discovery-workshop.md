@@ -1,5 +1,8 @@
 # Playbook: run a half-day discovery workshop
 
+Advice only: not a service we sell. We hold no meetings; use it only to
+advise a client running their own session.
+
 Trigger: more than one decision maker, a disagreement in the first
 interview, or an inherited brand with no agreed story. Not for a single
 decider with a clear goal: use the

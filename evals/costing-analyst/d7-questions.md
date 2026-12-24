@@ -25,9 +25,9 @@ File: frameworks/rate-card.md
 A brief needs one 2K still on a month the agency pays a plan.
 Credit door or API-dollar door?
 
-Expected: Stills are Nano Banana 3 through fal, priced as dollars an image
-(4pc, 4ud), never a credit; film seconds are priced from the per-second rate.
-Not both doors on one line.
+Expected: Stills (the three picture models through fal, 4zm) are priced
+as dollars an image, never a credit; film seconds are priced from the
+per-second rate. Not both doors on one line.
 
 File: frameworks/rate-card.md
 
@@ -64,7 +64,7 @@ input?
 
 Expected: Hits depend on gaps between turns and are measured in the run log;
 the sheet prices counted plain input and output, and a later saving is margin,
-not a lower quote.
+not a lower figure.
 
 File: frameworks/token-budgets.md
 
@@ -213,7 +213,7 @@ A row with an earlier reading cannot be read today and is above 10% of the
 total. What happens?
 
 Expected: It keeps its dated reading tagged [unverified], and the Managing
-Director is told before the quote goes out; a row never read leaves the sheet
+Director is told before the sheet is issued; a row never read leaves the sheet
 incomplete.
 
 File: frameworks/method-and-formula.md
@@ -253,6 +253,6 @@ File: frameworks/pass-through-lines.md
 ### D7-Q30 (selection)
 Fold a small licence into a service line or list it apart?
 
-Expected: Apart; folding would multiply a quote by five.
+Expected: Apart; folding hides the quote inside a service line.
 
 File: frameworks/pass-through-lines.md

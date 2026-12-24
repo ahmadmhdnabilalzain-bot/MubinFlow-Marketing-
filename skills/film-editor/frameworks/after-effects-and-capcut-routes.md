@@ -18,10 +18,11 @@ rely on; its output is judged as a source, never trusted as a master.
 - Titles and lower thirds: studio title layers in the suite, an
   Arabic-capable font, looked at in a render [S17].
 - Logo reveal: the `motion-design` pack's numbers (its logo reveals
-  file); a person builds a custom one.
+  file); our agents build it from them.
 - Composite, clean-up, cut-out: the `compositor`; the suite refuses these
   as `not-connected` [S19].
-- Template with live text: a person with a seat; the agent writes the spec.
+- Template with live text: not made by us in After Effects; write the spec
+  if the client's own editor will build it.
 - Alpha hand-over: a rendered file with alpha, named and probed.
 
 - What you write for a person who has After Effects: the composition size
@@ -35,8 +36,8 @@ rely on; its output is judged as a source, never trusted as a master.
   order, no letter animated alone (joining breaks), the brand colour
   within tolerance of the token. A returned element that moves the picture
   is a change after lock.
-- The Blender compositor is named in the blender pack; part 2 is not
-  credited here. Until it lands, every composite goes to a person.
+- The `compositor` does composites with the Blender engine; a need it
+  cannot meet is written in Open items. No step waits for a person.
 
 ## CapCut
 
@@ -71,15 +72,16 @@ rely on; its output is judged as a source, never trusted as a master.
 
 ## Choosing
 
-- **A person with an After Effects seat** fits a custom logo reveal, a
-  live-text template or a composite the suite refuses; the agency has no
-  seat (LEDGER 4bv), so the agent writes the spec and a person builds it.
+- **A person with an After Effects seat** (the client's own) is an optional
+  hand-over only; the agency has no seat (LEDGER 4bv) and waits for no
+  person.
 - **Studio title layers in the suite** fit a title or lower third in an
   Arabic-capable font.
 - **The `compositor`** fits cut-out, clean-up and composite; **code-
   rendered video** (see [code-rendered
   video](code-rendered-video.md)) fits many versions of a fixed graphic.
 - **CapCut output is a source**, judged and probed, never a master; a
-  creator's CapCut cut is rebuilt in the suite or hand-checked.
+  creator's CapCut cut is rebuilt in the suite or put through the final
+  film audit.
 - **A render with alpha, named and probed** is the only form in which an
   After Effects result returns.

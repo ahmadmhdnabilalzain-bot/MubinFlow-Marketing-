@@ -1,8 +1,10 @@
 # Playbook: present the plan and the field work to a client
 
+Advice only: not a service we sell (we sell no shoots).
+
 ## Trigger
 The strategist chose the plan for a client who is not a marketer, or a
-quotation holds a shoot or another real-world service, or the client
+plan holds a shoot or another real-world service, or the client
 asks for a redo of shot work.
 
 ## Inputs
@@ -25,8 +27,9 @@ one-line choice; the media source per piece; the costing desk's lines
 6. Say when the shoot is booked: before the first piece that needs it,
    and the date the client confirms. Done when the date is in the
    message.
-7. Explain a counted round in plain words: two rounds on clear
-   feedback (4qr); a reshoot is never in it. Done when the example is given.
+7. Explain a counted round in plain words: one round of changes on a social
+   piece, two on a website or logo (4qr); a reshoot is never in it. Done when
+   the example is given.
 8. If a line waits for a price, say which line, why and the date
    expected; send the rest as ready. Done when no line is guessed.
 9. Say what happens if they change their mind: a new plan and a

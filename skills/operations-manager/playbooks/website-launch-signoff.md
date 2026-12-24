@@ -18,7 +18,7 @@ this file adds what a whole site needs.
 The `website-brief`, `website-concept`, `website-concept-pictures`,
 `website-copy`, `website-visuals`, `website-motion`, every
 `website-build` round with its reviews, the
-`qa-report`, the step records, the quote and the cost to date, the
+`qa-report`, the step records, the price paid and the cost to date, the
 domain, hosting and tag lists, the old site's address list if one
 exists.
 
@@ -30,7 +30,7 @@ exists.
    not yet defined for the order, say so; do not invent it.
 1. Read the record before the site. Every step has a producer, its
    reviewers' verdicts and a sign-off; no step is `held`; the rounds,
-   time and cost sit beside the quote. A missing record is a decline:
+   time and cost sit beside the price paid. A missing record is a decline:
    what is not recorded cannot be seen or improved. Done when the
    [launch checklist](../checklists/signoff-website-launch.md) rows
    1 and 2 pass. A row nobody can look at yet is UNKNOWN, not ticked.
@@ -65,9 +65,9 @@ exists.
    both editions.
 8. Keep the way back. The previous version and the data are backed up;
    the rollback was rehearsed once; the domain, hosting, certificate and
-   tag accounts each have an owner and a second admin recorded; DNS
-   changes are planned for a quiet hour with a lowered cache time
-   [judgment].
+   tag accounts are the client's, each with a second admin recorded. We
+   never host or edit DNS: send the client the records, for a quiet hour
+   with a lowered cache time [judgment].
 9. Watch plan. Name who looks at what in the first week: uptime alert
    and its contact, 404 and redirect log, form deliveries, Search
    Console coverage. Field speed data does not exist at launch; write
@@ -79,7 +79,7 @@ exists.
     go under the maintenance mandate if one is signed, else the client's
     release.
 11. Close the record: the launch step's own record (who, what, rounds,
-    time, cost), the cost against the quote, and the handover list of
+    time, cost), the cost against the price paid, and the handover list of
     owners, with no passwords in it.
 
 ## Failure modes
@@ -89,7 +89,7 @@ exists.
 - `noindex` left from staging: the site never appears.
 - Hiding a page with `robots.txt` alone.
 - Calling the consent notice "compliant": say what was checked.
-- Launching on a Thursday evening with nobody watching the weekend.
+- Launching on a Friday afternoon with nobody watching the weekend.
 
 ## Effort
 

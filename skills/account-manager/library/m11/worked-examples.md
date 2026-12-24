@@ -33,8 +33,8 @@ report for the brand leads.
 
 ## Najm Gym: choosing the scope option
 
-The client asks for a second language on all posts mid-month. Options:
-new order, swap with the video, defer to next month. The client
+The client asks for eight more posts mid-month. Options: new content
+order, swap with agreed pieces, defer to the next period. The client
 defers; the record notes the new order was declined for budget.
 
 ## Choosing

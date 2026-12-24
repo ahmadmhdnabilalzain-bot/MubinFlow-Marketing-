@@ -55,8 +55,9 @@ scheduling rules below.
   calendar buffer of two working days on either side for Eid. When the
   announcement arrives, return unused days to the buffer, not to scope
   [judgment].
-- Holidays near a weekend may be moved by the Cabinet; the market pack
-  states which. Private clients may follow or not: confirm per client.
+- A holiday that meets a weekend is not moved. The Cabinet may still
+  announce a moved day: check before fixing a date and confirm per
+  client.
 
 ## Ramadan
 
@@ -65,7 +66,7 @@ scheduling rules below.
   [S1].
 - Planning rules [judgment]: convert durations to hours and use
   reduced capacity (about 75 per cent of normal output) for agencies
-  and clients; book client calls in the morning; move approvals to
+  and clients; send client asks in the morning; move approvals to
   the first half of the day; expect evening spikes in consumer
   engagement (Rimal's buying moves to the evening) so that
   publishing and paid pacing change, not production.
@@ -145,17 +146,17 @@ date read before acting.
 
 ## Client behaviour that changes plans [judgment]
 
-- Approvals travel by WhatsApp or phone more often than by tool;
-  record them the same day in the decision log.
+- We hold no calls or meetings with a client: asks, previews and
+  approvals go in writing, in the app and by email.
 - The owner often approves personally. The approval stays the
   client's: plan a single decision-maker slot, not a committee, and
   record in the stakeholder map who at the client can approve when the
   owner is away.
-- Relationship first: a call to ask for a late input frequently works
-  better than a third message. The Account Manager makes the call.
-- Arabic, English and Urdu or Hindi versions need separate review time;
-  the reviewer for each language must exist before the plan assumes
-  one.
+- A late input is chased by the written reminder ladder, never a call
+  ([client input chasing](playbooks/client-input-chasing.md)).
+- Arabic, English and Urdu or Hindi versions need separate review time:
+  Arabic passes the automated gate and the editor; no person or native
+  reader is planned.
 
 ## Worked mini-example
 

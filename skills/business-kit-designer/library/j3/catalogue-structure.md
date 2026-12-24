@@ -63,7 +63,7 @@ Product codes stay in Western digits and Latin letters in both.
 
 A cell designed with a three-word name breaks on a twelve-word name
 and an Arabic name that runs longer. Test the cell with the longest
-real name, in both languages, before laying out the book.
+real name, in each chosen language, before laying out the book.
 
 ## Choosing
 

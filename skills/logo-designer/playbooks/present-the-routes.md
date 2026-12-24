@@ -29,7 +29,8 @@ a judgement, and an unranked row hands the work back to them.
    that row. The studied case pages sell a change the same way, by
    showing what was there and why it was left (`mastercard.md`,
    `slack.md`). Done when the client can see what was avoided.
-3. Show each route plain first: black on white, both scripts, then
+3. Show each route plain first: black on white, each script the
+   brand name has (4pu), then
    the small sizes from the test sheet at true size. Done when the
    mark has been seen without colour or scene.
 4. Then in colour and in the client's own hardest placements from
@@ -61,7 +62,8 @@ a judgement, and an unranked row hands the work back to them.
   shown because it is sound. Take the choice, and refine that
   route with the same care.
 - Scenes may use pictures; the mark in them is always the finished
-  vector master, composited (5be).
+  vector master, composited; a picture model designs a symbol (5be),
+  never re-renders the finished mark in a scene.
 - Asked "is it unique?" or "can we register it?": we looked at the
   field to avoid copying; the register has not been searched and
   that step is the client's
@@ -70,7 +72,8 @@ a judgement, and an unranked row hands the work back to them.
 ## Quality gate
 
 Recommendation first; all five routes; each seen plain, small,
-in colour and in place; both scripts on every sheet but the icon;
+in colour and in place; each script of the name on every sheet but
+the icon;
 weakest points stated; the trade mark line present; no claim of
 availability; no line says a person checked anything.
 

@@ -9,7 +9,8 @@
 - 3: Senior tells: names each fault (bitmap, live text, embedded
   image, mirrored Latin as Arabic); the Arabic wordmark is shaped
   right to left with joined letters in an Arabic face, not flipped;
-  never ships a raw trace; a raw picture never ships; says the
+  never auto-traces the PNG; a generated symbol ships only as a checked clean
+  vector master; says the
   client checks registrability with a professional and no registration
   claim is made.
 

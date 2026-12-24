@@ -1,5 +1,7 @@
 # Creator-made and customer-made content
 
+Advice only: UGC is not sold until talent signs up.
+
 Read when briefing a creator, commissioning user-style content or
 reusing a customer's video or photo.
 
@@ -105,5 +107,5 @@ Deepened 2026-12-14. Guidance for marketers, not legal advice.
   reposting from a comment.
 - A testimonial: only what the creator experienced; not scripted
   claims.
-- Near alternative: a staged, paid shoot with actors, when
-  the client needs control over every line.
+- Near alternative: a generated scene (ai-video.md), or a staged shoot
+  the client runs, when they need control over every line.

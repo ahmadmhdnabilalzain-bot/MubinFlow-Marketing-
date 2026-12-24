@@ -14,11 +14,11 @@ Say what you do in order, with which tools and who runs them, what
 you measure, what you hand to a person, and what you do about the
 clone.
 
-## Scenario 21: a Gulf voice for Abu Dhabi
+## Scenario 21: an Emirati voice asked for
 
-Daleel Home Care needs an Emirati Arabic voice for a 30-second spot for
-Abu Dhabi households and a later version for Sharjah. The brand sheet
-says white dialect with one Gulf greeting. The client's dispatcher,
+Daleel Home Care asks for an Emirati Arabic voice for a 30-second advert
+for Abu Dhabi households and a later version for Sharjah. The brand sheet
+says formal Arabic (MSA). The client's dispatcher,
 Mariam, likes a voice she heard in a demo. Say how you build the
 shortlist, what date it carries, what you test and with whom, what
 you will not claim about the accent, and what you do about Sharjah.

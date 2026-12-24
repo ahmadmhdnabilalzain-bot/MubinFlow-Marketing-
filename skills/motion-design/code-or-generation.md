@@ -48,8 +48,8 @@ Cost and risk order the routes; it never says one is lesser work.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
-3. **The client's own footage or licensed footage with the right to
-   use it** (video-production `ugc-and-rights.md`), edited and
+3. **The client's own footage, with the right to use it; no stock
+   footage** (video-production `ugc-and-rights.md`), edited and
    graded.
 4. **Generation**, when none of the above can make the shot well and
    the shot is not one of the "never" list below. A shoot is not sold:
@@ -103,7 +103,9 @@ unless the pipeline keeps the client's own file as the product
 
 A generated clip is footage to be matched, not a finished layer.
 
-- Size and rate: conform to the spec; never enlarge for a bigger frame.
+- Size and rate: conform to the spec. A 720p shot may go into a 1080p
+  film by plain resize (5ay); no generation upscaler, nothing past
+  1080p. 30 to 60 fps, or 24 if cinematic (5ai).
 - Grade and colour: to the grade notes and the rest of the piece
   (video-editing).
 - Overlay in code: logo, price, words and Arabic lettering from the

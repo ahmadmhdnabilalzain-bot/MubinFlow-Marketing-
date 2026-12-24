@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce435d4514",
+   "hash":"925eb3d02c",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
@@ -10,8 +10,8 @@
    [14,1,"CRO Specialist"],
    [24,2,"Start here: a client's words, then the file"],
    [64,2,"Operating principles"],
-   [82,2,"Definition of done"],
-   [87,2,"Acting alone"],
+   [83,2,"Definition of done"],
+   [88,2,"Acting alone"],
    [111,2,"Escalate"],
    [128,2,"Router"]
   ]},
@@ -351,7 +351,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1fde39abcc",
+   "hash":"98057cb688",
    "tags":[
    "page","read","events","tools","testing","sites","free","client's"
   ],"sections":[
@@ -366,12 +366,12 @@
    [121,2,"Choosing the tool"],
    [139,2,"More traps"],
    [144,2,"sitelook (the agency's own tool)"],
-   [161,2,"Accessibility checks and wireframes"],
-   [182,2,"site-audit (the agency's own tool)"]
+   [162,2,"Accessibility checks and wireframes"],
+   [183,2,"site-audit (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"32d8cb6942",
+   "hash":"4f2d9431fb",
    "tags":[
    "arabic","page","week","reading","consumers","numbers","phone",
    "compliance"
@@ -382,12 +382,12 @@
    [64,2,"WhatsApp, phone and numbers"],
    [82,2,"Trust signals that carry weight"],
    [103,2,"Prices and VAT"],
-   [133,2,"Payments"],
-   [148,2,"Calendar"],
-   [161,3,"Peak-season rules for tests"],
-   [185,2,"Read again 2026-12-14"],
-   [208,2,"Choosing"],
-   [222,2,"Traps"]
+   [134,2,"Payments"],
+   [150,2,"Calendar"],
+   [163,3,"Peak-season rules for tests"],
+   [187,2,"Read again 2026-12-14"],
+   [210,2,"Choosing"],
+   [224,2,"Traps"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -439,7 +439,7 @@
   ]},
   {"file":
    "experiment-plan-rimal-roastery.md",
-   "hash":"7c32aaa279",
+   "hash":"bb5602b619",
    "tags":[
    "variants","delivery","page","week","event","sessions","checks",
    "client"
@@ -451,16 +451,16 @@
    [57,2,"Metrics"],
    [67,2,"Sample and duration"],
    [83,2,"Decision rules"],
-   [102,2,"Quality assurance"],
-   [109,2,"Read-out"],
-   [117,2,"Open items"],
-   [124,2,"Hand-off"]
+   [103,2,"Quality assurance"],
+   [110,2,"Read-out"],
+   [118,2,"Open items"],
+   [125,2,"Hand-off"]
   ]},
   {"file":
    "landing-page-spec-rawda-open-day.md",
-   "hash":"4fdd6247bd",
+   "hash":"4fa87bff85",
    "tags":[
-   "arabic","forms","open","section","signer","years","week","whatsapp"
+   "arabic","forms","open","signer","section","week","years","event"
   ],"sections":[
    [1,1,"Landing page requirements (landing-page-spec): open-day…"],
    [16,2,"Purpose"],
@@ -473,12 +473,12 @@
    [140,2,"Technical requirements"],
    [155,2,"Compliance and client approval"],
    [184,2,"Launch and test plan"],
-   [196,2,"Open items"],
-   [204,2,"Hand-off"]
+   [199,2,"Open items"],
+   [207,2,"Hand-off"]
   ]},
   {"file":
    "landing-page-spec-sahaab-skin-clinic.md",
-   "hash":"318e2f719d",
+   "hash":"2c57157143",
    "tags":[
    "page","arabic","book","consultation","whatsapp","first","section",
    "english"
@@ -488,18 +488,18 @@
    [34,2,"Message match"],
    [50,2,"Page structure"],
    [101,2,"First screen"],
-   [114,2,"Proof and trust"],
-   [127,2,"Form and contact route"],
-   [159,2,"Bilingual and RTL"],
-   [173,2,"Technical requirements"],
-   [189,2,"Compliance and client approval"],
-   [202,2,"Launch and test plan"],
-   [213,2,"Open items"],
-   [222,2,"Hand-off"]
+   [113,2,"Proof and trust"],
+   [126,2,"Form and contact route"],
+   [158,2,"Bilingual and RTL"],
+   [172,2,"Technical requirements"],
+   [188,2,"Compliance and client approval"],
+   [201,2,"Launch and test plan"],
+   [212,2,"Open items"],
+   [221,2,"Hand-off"]
   ]},
   {"file":
    "low-traffic-plan-falak-pottery.md",
-   "hash":"157e7afb25",
+   "hash":"b4c67b1779",
    "tags":[
    "page","month","chats","counted","test","first","method","cent"
   ],"sections":[
@@ -515,9 +515,9 @@
   ]},
   {"file":
    "low-traffic-plan-tharwa-advisory.md",
-   "hash":"987686aba3",
+   "hash":"09f00553a1",
    "tags":[
-   "page","calls","weeks","booked","month","find","leads","runs"
+   "page","weeks","calls","month","booked","find","leads","runs"
   ],"sections":[
    [1,1,"Example: improving a page that cannot be tested (Tharwa…"],
    [8,2,"1. The arithmetic"],
@@ -548,7 +548,7 @@
   ]},
   {"file":
    "switchback-plan-bayt-fix.md",
-   "hash":"6b0cea0d31",
+   "hash":"13e62cb55b",
    "tags":[
    "booking","zones","providers","days","first","hours","test","windows"
   ],"sections":[
@@ -564,10 +564,10 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"91552b4e74",
+   "hash":"2f1b9cad65",
    "tags":[
    "page","checked","text","accessibility","error","read","target",
-   "auditing"
+   "arabic"
   ],"sections":[
    [1,1,"Accessibility for conversion"],
    [12,2,"Wording in client material (one rule)"],
@@ -618,7 +618,7 @@
   ]},
   {"file":
    "behaviour-models-and-evidence.md",
-   "hash":"b79d2ddd92",
+   "hash":"0464bfd161",
    "tags":[
    "models","page","test","data","evidence","people","study","visitors"
   ],"sections":[
@@ -744,19 +744,19 @@
   ]},
   {"file":
    "form-design-evidence.md",
-   "hash":"1b76d83e96",
+   "hash":"e1245e3ddc",
    "tags":[
-   "field","form","first","steps","count","label","page","email"
+   "field","form","first","steps","page","count","label","email"
   ],"sections":[
    [1,1,"Form design evidence"],
    [10,2,"What is known"],
    [36,2,"Decision rules"],
-   [65,2,"Design-system form rules and WCAG 3.3.8"],
-   [93,2,"Worked mini-example"],
-   [102,2,"Failure modes"],
-   [109,2,"When to depart from the rules"],
-   [117,2,"Choosing"],
-   [132,2,"Check first when results are bad"]
+   [66,2,"Design-system form rules and WCAG 3.3.8"],
+   [94,2,"Worked mini-example"],
+   [103,2,"Failure modes"],
+   [110,2,"When to depart from the rules"],
+   [118,2,"Choosing"],
+   [133,2,"Check first when results are bad"]
   ]},
   {"file":
    "friction-and-anxiety.md",
@@ -813,7 +813,7 @@
   ]},
   {"file":
    "message-match-and-first-screen.md",
-   "hash":"791604badc",
+   "hash":"d05cabd148",
    "tags":[
    "pages","first","screen","match","headline","arabic","landing","offer"
   ],"sections":[
@@ -828,7 +828,7 @@
   ]},
   {"file":
    "microcopy-and-ux-writing.md",
-   "hash":"61ca8d20ce",
+   "hash":"750d773400",
    "tags":[
    "arabic","errors","field","words","buttons","labels","line","page"
   ],"sections":[
@@ -848,7 +848,7 @@
   ]},
   {"file":
    "motion-and-3d-hero-testing.md",
-   "hash":"6f46e22933",
+   "hash":"dd19ecc803",
    "tags":[
    "scene","hero","testing","enquiries","scrolling","tier","judgment",
    "visitors"
@@ -863,7 +863,7 @@
   ]},
   {"file":
    "offers-and-dark-patterns.md",
-   "hash":"202e4b3530",
+   "hash":"b12a617f12",
    "tags":[
    "real","price","client's","offers","date","page","terms","decline"
   ],"sections":[
@@ -873,15 +873,15 @@
    [68,2,"Launches, guarantees and identity documents"],
    [102,2,"Two requests declined with a replacement"],
    [121,2,"The honest upgrade pattern"],
-   [132,2,"When asked to do one"],
-   [140,2,"Testing offers honestly"],
-   [147,2,"Choosing"],
-   [160,2,"More traps"],
-   [167,2,"Failure modes"]
+   [133,2,"When asked to do one"],
+   [141,2,"Testing offers honestly"],
+   [148,2,"Choosing"],
+   [161,2,"More traps"],
+   [168,2,"Failure modes"]
   ]},
   {"file":
    "page-speed-and-mobile.md",
-   "hash":"ad214ccdd2",
+   "hash":"0767e0fb7e",
    "tags":[
    "page","mobile","test","slow","data","field","less","band"
   ],"sections":[
@@ -899,27 +899,27 @@
   ]},
   {"file":
    "prompts-and-overlays.md",
-   "hash":"0de7a54dfe",
+   "hash":"f471592ce7",
    "tags":[
-   "overlays","page","judgment","banner","visitor","whatsapp","prompts",
+   "page","overlays","judgment","banner","visitor","whatsapp","prompts",
    "content"
   ],"sections":[
    [1,1,"Prompts and overlays"],
    [13,2,"The decision"],
    [28,2,"Pick the trigger by intent"],
    [49,2,"Format by job"],
-   [66,2,"Rules for every overlay"],
-   [95,2,"Copy that earns the interruption"],
-   [104,2,"Measure"],
-   [125,2,"UAE notes"],
-   [136,2,"Google's interstitial rules, re-read 2026-12-14 [S15713]"],
-   [150,2,"Choosing"],
-   [162,2,"More traps"],
-   [170,2,"When the standard move is wrong"]
+   [67,2,"Rules for every overlay"],
+   [96,2,"Copy that earns the interruption"],
+   [105,2,"Measure"],
+   [126,2,"UAE notes"],
+   [137,2,"Google's interstitial rules, re-read 2026-12-14 [S15713]"],
+   [151,2,"Choosing"],
+   [163,2,"More traps"],
+   [171,2,"When the standard move is wrong"]
   ]},
   {"file":
    "ratio-metrics-delta-method.md",
-   "hash":"51799c2a79",
+   "hash":"0b672fa108",
    "tags":[
    "order","ratio","visitor","metrics","unit","variance","denominator",
    "per-person"
@@ -932,7 +932,7 @@
   ]},
   {"file":
    "seo-split-tests.md",
-   "hash":"4ee9e480be",
+   "hash":"9a664a4d7a",
    "tags":[
    "page","tests","change","clicks","group","split","control","read"
   ],"sections":[
@@ -967,7 +967,7 @@
   ]},
   {"file":
    "survey-design.md",
-   "hash":"df3d7fc78a",
+   "hash":"61f8deba6d",
    "tags":[
    "survey","answer","pages","need","judgment","problem","question",
    "themes"
@@ -981,8 +981,8 @@
    [95,2,"Choosing"],
    [107,2,"More traps"],
    [113,2,"Method by purpose"],
-   [129,2,"Failure modes"],
-   [136,2,"Check first when results are bad"]
+   [130,2,"Failure modes"],
+   [137,2,"Check first when results are bad"]
   ]},
   {"file":
    "test-statistics.md",
@@ -1053,25 +1053,25 @@
   ]},
   {"file":
    "cro-tooling-gym.md",
-   "hash":"6cd7b3ab3b",
+   "hash":"07ca160097",
    "tags":[
-   "plan","read","fitness","masking","page","playbooks","size","strict"
+   "masking","plan","read","false","fitness","page","playbooks","size"
   ],"sections":[
    [1,1,"CRO tooling plan: Zahra Fitness Studio (fictional)"],
    [9,2,"Plan (read by the checker)"],
-   [24,2,"Why each setting"],
-   [35,2,"Non-expert version"]
+   [25,2,"Why each setting"],
+   [38,2,"Non-expert version"]
   ]},
   {"file":
    "cro-tooling-shop.md",
-   "hash":"6d167c0176",
+   "hash":"9b498d2a9f",
    "tags":[
-   "dates","page","shop","test","true","visitor","weeks","balanced"
+   "visitor","dates","false","page","shop","test","true","weeks"
   ],"sections":[
    [1,1,"CRO tooling plan: Dalal Dates Shop (fictional)"],
    [9,2,"Plan (read by the checker)"],
-   [38,2,"Why each setting"],
-   [50,2,"Non-expert version"]
+   [39,2,"Why each setting"],
+   [52,2,"Non-expert version"]
   ]},
   {"file":
    "index.md",
@@ -1086,7 +1086,7 @@
  {"dir":"library/f5","files":[
   {"file":
    "card-sorting-and-tree-tests.md",
-   "hash":"bf5c875373",
+   "hash":"7bf0861039",
    "tags":[
    "people","testing","tree","sorting","card","task","menu","group"
   ],"sections":[
@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "channel-scent.md",
-   "hash":"ded5f70f52",
+   "hash":"cb5c6fac74",
    "tags":[
    "pages","first","offer","channel","search","whatsapp","screen",
    "action"
@@ -1165,7 +1165,7 @@
   ]},
   {"file":
    "growthbook-rollouts-and-ramps.md",
-   "hash":"d1b2316f42",
+   "hash":"9e62d35dd2",
    "tags":[
    "steps","ramp","s33001","hold","rollouts","guardrail","monitoring",
    "rule"
@@ -1179,7 +1179,7 @@
   ]},
   {"file":
    "growthbook-setup.md",
-   "hash":"2c38b4c059",
+   "hash":"affc8bb93d",
    "tags":[
    "experiment","exposure","split","attribute","hash","attributes",
    "value","assignment"
@@ -1191,32 +1191,32 @@
   ]},
   {"file":
    "headline-and-value-prop.md",
-   "hash":"56ccd1ce0f",
+   "hash":"623162ef43",
    "tags":[
    "test","headline","word","fits","pages","read","line","headlines"
   ],"sections":[
    [1,1,"Headlines and value propositions"],
-   [26,2,"How people read"],
-   [36,2,"The value proposition"],
-   [50,2,"Five headline types"],
-   [65,2,"Testing headlines"],
-   [81,2,"Choosing"]
+   [27,2,"How people read"],
+   [37,2,"The value proposition"],
+   [51,2,"Five headline types"],
+   [66,2,"Testing headlines"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "index.md",
-   "hash":"bbe5ee7860",
+   "hash":"7611c14f7d",
    "tags":[
    "read","test","page","build","craft","research","search","bandits"
   ],"sections":[
    [1,1,"Research, test engineering and page craft: index (unit …"],
-   [7,2,"Research methods"],
-   [25,2,"Test engineering"],
-   [44,2,"Page craft"],
-   [63,2,"Worked examples and scripts"]
+   [6,2,"Research methods"],
+   [24,2,"Test engineering"],
+   [43,2,"Page craft"],
+   [62,2,"Worked examples and scripts"]
   ]},
   {"file":
    "jtbd-and-language-mining.md",
-   "hash":"08cac623e8",
+   "hash":"a61678160f",
    "tags":[
    "interview","buyer","people","anxiety","client","pull","push",
    "reviews"
@@ -1271,7 +1271,7 @@
   ]},
   {"file":
    "page-craft-lamsa-fitness.md",
-   "hash":"b97f746ae5",
+   "hash":"00572289d7",
    "tags":[
    "page","first","week","free","percent","monthly","plans","test"
   ],"sections":[
@@ -1367,7 +1367,7 @@
   ]},
   {"file":
    "site-search-analysis.md",
-   "hash":"5e6a12b02c",
+   "hash":"47585d3e23",
    "tags":[
    "search","terms","pages","menu","results","site","count","fail"
   ],"sections":[
@@ -1380,7 +1380,7 @@
   ]},
   {"file":
    "subscription-flows.md",
-   "hash":"a117539ebc",
+   "hash":"aee1e064b7",
    "tags":[
    "cancel","flows","offer","subscription","tests","first","recurring",
    "retention"
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "test-build-and-launch.md",
-   "hash":"1226f29636",
+   "hash":"81f1fe183e",
    "tags":[
    "test","plan","stop","building","launching","flags","route","rule"
   ],"sections":[
@@ -1403,12 +1403,12 @@
    [11,2,"Inputs"],
    [19,2,"Steps"],
    [43,2,"Decision points"],
-   [54,2,"Quality gate"],
-   [62,2,"Hand-in"]
+   [56,2,"Quality gate"],
+   [64,2,"Hand-in"]
   ]},
   {"file":
    "test-build-marsa-furniture.md",
-   "hash":"10e522f81f",
+   "hash":"0b485a0d24",
    "tags":[
    "percent","cache","launch","delivery","page","build","cell","test"
   ],"sections":[
@@ -1435,7 +1435,7 @@
   ]},
   {"file":
    "video-on-page.md",
-   "hash":"4108e980e7",
+   "hash":"d627342a52",
    "tags":[
    "video","page","loading","first","autoplay","poster","fits","loop"
   ],"sections":[
@@ -1443,7 +1443,7 @@
    [21,2,"Does the page need it"],
    [33,2,"Page rules"],
    [55,2,"Testing video"],
-   [71,2,"Choosing"]
+   [72,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/j8","files":[
@@ -1517,7 +1517,7 @@
   ]},
   {"file":
    "listing-tests.md",
-   "hash":"ff69d4cec6",
+   "hash":"c559fa9b19",
    "tags":[
    "tests","listing","pages","asset","read","experiments","store",
    "localised"
@@ -1586,17 +1586,17 @@
   ]},
   {"file":
    "saas-activation.md",
-   "hash":"ddc26202cb",
+   "hash":"36a3f79301",
    "tags":[
-   "sign-up","activation","tests","read","first","product","trial","fits"
+   "sign-up","activation","tests","product","read","first","trial","fits"
   ],"sections":[
    [1,1,"SaaS trial, onboarding and activation"],
    [12,2,"Define activation from data"],
    [23,2,"The funnel and where to test"],
    [30,2,"Onboarding rules"],
-   [43,2,"Choosing"],
-   [51,2,"Measuring"],
-   [59,2,"Trap"]
+   [44,2,"Choosing"],
+   [52,2,"Measuring"],
+   [60,2,"Trap"]
   ]},
   {"file":
    "sample-ratio-diagnosis.md",
@@ -1627,7 +1627,7 @@
   ]},
   {"file":
    "statistics-readout.md",
-   "hash":"c8df4732f9",
+   "hash":"17b8c4bfa9",
    "tags":[
    "planned","ratio","reading","check","counts","file","interval",
    "methods"
@@ -1636,21 +1636,21 @@
    [10,2,"Inputs"],
    [20,2,"Steps"],
    [38,2,"Quality gate"],
-   [49,2,"Hand-in"],
-   [54,2,"Failure modes"]
+   [50,2,"Hand-in"],
+   [55,2,"Failure modes"]
   ]},
   {"file":
    "stats-readout-souq-fresh.md",
-   "hash":"3a65e4cafd",
+   "hash":"39ee0b9d2e",
    "tags":[
    "orders","basket","interval","variant","banner","control","guardrail",
    "plan"
   ],"sections":[
    [1,1,"Statistics read-out: Souq Fresh (invented grocer, Dubai)"],
-   [10,2,"Step 1 and 2: rule and ratio"],
-   [16,2,"Step 3: the cause"],
-   [24,2,"Step 4 to 7: the rerun"],
-   [37,2,"Check"]
+   [11,2,"Step 1 and 2: rule and ratio"],
+   [17,2,"Step 3: the cause"],
+   [25,2,"Step 4 to 7: the rerun"],
+   [38,2,"Check"]
   ]}
  ]},
  {"dir":"library/m14","files":[
@@ -1671,19 +1671,19 @@
   ]},
   {"file":
    "consent-and-test-branches.md",
-   "hash":"5fa9794d14",
+   "hash":"1dbf8a32e7",
    "tags":[
-   "consent","tests","banner","visitors","reading","cent","client's",
-   "data"
+   "consent","tests","banner","visitors","client's","reading","accept",
+   "cent"
   ],"sections":[
    [1,1,"Consent, cookies and tests: the branches a test plan mu…"],
    [16,2,"What the law says, in practice"],
    [28,2,"Consent signals in the tools"],
-   [38,2,"The branches (define all four in the plan)"],
-   [51,2,"The sample is the consenting sample"],
-   [63,2,"Testing the banner itself"],
-   [72,2,"Depart when"],
-   [79,2,"Choosing"]
+   [41,2,"The branches (define all four in the plan)"],
+   [54,2,"The sample is the consenting sample"],
+   [66,2,"Testing the banner itself"],
+   [75,2,"Depart when"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "example-hadaf-training-prototype.md",
@@ -1724,33 +1724,33 @@
   ]},
   {"file":
    "playbook-prototype-round.md",
-   "hash":"801c0bee54",
+   "hash":"6b722161f1",
    "tags":[
    "task","test","prototype","round","runs","client","method","page"
   ],"sections":[
    [1,1,"Playbook: a prototype test round, brief to hand-in"],
    [9,2,"Brief (from the client, written)"],
    [21,2,"Steps"],
-   [36,2,"Hand-in: prototype-test-report"],
-   [43,2,"Quality gate"],
-   [56,2,"Choosing"]
+   [37,2,"Hand-in: prototype-test-report"],
+   [44,2,"Quality gate"],
+   [57,2,"Choosing"]
   ]},
   {"file":
    "prototype-tests.md",
-   "hash":"1cec73348f",
+   "hash":"fe0126353b",
    "tags":[
    "testing","prototype","tasks","live","build","plans","pages",
    "alternative"
   ],"sections":[
    [1,1,"Testing in Figma and with unmoderated tools before you …"],
    [13,2,"What the tools are"],
-   [26,2,"Method (rule)"],
-   [45,2,"Traps and when to depart"],
-   [53,2,"Choosing"]
+   [25,2,"Method (rule)"],
+   [46,2,"Traps and when to depart"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "test-platform-reference.md",
-   "hash":"fb2417d769",
+   "hash":"a148d83f49",
    "tags":[
    "read","test","tool","pages","setting","variation","visitors",
    "wingify"
@@ -1767,7 +1767,7 @@
   ]},
   {"file":
    "uae-benchmarks-refresh.md",
-   "hash":"4685625007",
+   "hash":"afae6365f8",
    "tags":[
    "sector","client's","benchmarks","accounts","client","number","cells",
    "lead"
@@ -1797,7 +1797,7 @@
   ]},
   {"file":
    "arabic-reader-review.md",
-   "hash":"6bd9749bb0",
+   "hash":"194cb3dca9",
    "tags":[
    "arabic","page","check","review","test","readers","reads",
    "attested-usage"
@@ -1813,9 +1813,9 @@
   ]},
   {"file":
    "assess-from-outside.md",
-   "hash":"14b9360257",
+   "hash":"588e375361",
    "tags":[
-   "page","read","site","look","conversion","counts","done","form"
+   "page","read","site","look","client's","conversion","counts","done"
   ],"sections":[
    [1,1,"Playbook: assess a new client from outside"],
    [16,2,"Steps"],
@@ -1830,27 +1830,26 @@
   ]},
   {"file":
    "b2b-software-demo-funnel.md",
-   "hash":"de8b156c51",
+   "hash":"19b9d2c326",
    "tags":[
-   "pages","booked","demo","judgment","request","work","first","tests"
+   "pages","booked","demo","judgment","request","work","client","first"
   ],"sections":[
    [1,1,"Playbook: a B2B software site, from first visit to a he…"],
    [10,2,"1. Fix the funnel and what is counted"],
    [26,2,"2. First screen and the two actions"],
-   [36,2,"3. The demo form"],
-   [49,2,"4. The booking embed"],
-   [66,2,"5. Speed to lead and no-shows"],
-   [79,2,"6. The buying committee"],
-   [98,2,"7. A calculator, if there is one"],
-   [108,2,"8. Example (invented)"],
-   [119,2,"9. Order of work for the site order"]
+   [37,2,"3. The demo form"],
+   [50,2,"4. The booking embed"],
+   [68,2,"5. Speed to lead and no-shows"],
+   [81,2,"6. The buying committee"],
+   [100,2,"7. A calculator, if there is one"],
+   [110,2,"8. Example (invented)"],
+   [121,2,"9. Order of work for the site order"]
   ]},
   {"file":
    "clarity-settings.md",
-   "hash":"0cf119bbcd",
+   "hash":"febcc7b036",
    "tags":[
-   "page","mask","recordings","clarity","consent","maps","default",
-   "clicks"
+   "page","mask","recordings","clarity","consent","maps","default","read"
   ],"sections":[
    [1,1,"Playbook: Microsoft Clarity, set up, mask, read"],
    [7,2,"Trigger"],
@@ -1858,19 +1857,19 @@
    [18,2,"1. Install and project"],
    [28,2,"2. Masking mode"],
    [43,2,"3. Consent and cookies"],
-   [56,2,"4. Custom tags, events and identifiers"],
-   [65,2,"5. Heatmaps"],
-   [77,2,"6. Recordings"],
-   [92,2,"7. Copilot, integrations and export"],
-   [101,2,"Heatmap details, re-read 2026-12-14 [S4203]"],
-   [115,2,"Choosing"],
-   [126,2,"More traps"],
-   [132,2,"Quality gate"],
-   [138,2,"Hand-off"]
+   [59,2,"4. Custom tags, events and identifiers"],
+   [68,2,"5. Heatmaps"],
+   [80,2,"6. Recordings"],
+   [96,2,"7. Copilot, integrations and export"],
+   [105,2,"Heatmap details, re-read 2026-12-14 [S4203]"],
+   [119,2,"Choosing"],
+   [130,2,"More traps"],
+   [136,2,"Quality gate"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "cro-audit.md",
-   "hash":"15288def49",
+   "hash":"0cf1acfb8a",
    "tags":[
    "page","finding","conversion","frameworks","data","first","funnel",
    "check"
@@ -1880,14 +1879,14 @@
    [29,2,"Steps"],
    [67,2,"Advanced practice [judgment]"],
    [81,2,"Choosing"],
-   [93,2,"More traps"],
-   [99,2,"Decision points"],
-   [109,2,"Failure modes"],
-   [117,2,"What to check first when conversion fell"]
+   [94,2,"More traps"],
+   [100,2,"Decision points"],
+   [110,2,"Failure modes"],
+   [118,2,"What to check first when conversion fell"]
   ]},
   {"file":
    "cro-tool-build.md",
-   "hash":"2b8a7891df",
+   "hash":"18d17e93fe",
    "tags":[
    "test","reads","library","rule","settings","tooling","traffic","check"
   ],"sections":[
@@ -1903,7 +1902,7 @@
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"8ee6e52baa",
+   "hash":"474d369996",
    "tags":[
    "weeks","test","cent","start","change","check","guardrails","first"
   ],"sections":[
@@ -1921,7 +1920,7 @@
   ]},
   {"file":
    "forms-and-lead-flows.md",
-   "hash":"5777e49fe4",
+   "hash":"21f7b36083",
    "tags":[
    "forms","lead","field","whatsapp","first","call","frameworks","phone"
   ],"sections":[
@@ -1929,17 +1928,17 @@
    [25,2,"Inputs"],
    [30,2,"Steps"],
    [67,2,"Open-day and launch-event registration"],
-   [110,2,"Instant confirmation and response by channel"],
-   [118,2,"Decision points"],
-   [130,2,"Choosing"],
-   [142,2,"More traps"],
-   [153,2,"Failure modes"],
-   [159,2,"Form checklist: design-system rules"],
-   [166,2,"What to check first when completions are low"]
+   [111,2,"Instant confirmation and response by channel"],
+   [119,2,"Decision points"],
+   [131,2,"Choosing"],
+   [143,2,"More traps"],
+   [154,2,"Failure modes"],
+   [160,2,"Form checklist: design-system rules"],
+   [167,2,"What to check first when completions are low"]
   ]},
   {"file":
    "funnel-analysis.md",
-   "hash":"43497a6e0e",
+   "hash":"e53eb9e8d5",
    "tags":[
    "steps","funnel","user","form","open","closed","counts","segment"
   ],"sections":[
@@ -1974,9 +1973,9 @@
   ]},
   {"file":
    "hypotheses-and-backlog.md",
-   "hash":"92d7a22c8e",
+   "hash":"c10d9053a4",
    "tags":[
-   "test","because","booked","findings","backlog","cost","slot","change"
+   "test","because","booked","findings","slot","backlog","cost","change"
   ],"sections":[
    [1,1,"Playbook: hypotheses and the prioritised backlog"],
    [10,2,"Hypothesis format"],
@@ -1984,31 +1983,31 @@
    [25,2,"Steps"],
    [54,2,"Valuing a change in AED"],
    [81,2,"Fill every slot from the data you hold"],
-   [138,2,"Advanced use [judgment]"],
-   [150,2,"Choosing"],
-   [158,2,"More traps"],
-   [164,2,"Decision points"],
-   [177,2,"Failure modes"],
-   [183,2,"What to check first when the backlog is stuck"]
+   [139,2,"Advanced use [judgment]"],
+   [151,2,"Choosing"],
+   [159,2,"More traps"],
+   [165,2,"Decision points"],
+   [178,2,"Failure modes"],
+   [184,2,"What to check first when the backlog is stuck"]
   ]},
   {"file":
    "landing-page-spec.md",
-   "hash":"347f2972e2",
+   "hash":"77f21a3606",
    "tags":[
    "page","spec","action","build","copy","done","list","names"
   ],"sections":[
    [1,1,"Playbook: specify a landing page"],
    [10,2,"Inputs"],
    [16,2,"Steps"],
-   [64,2,"Decision points"],
-   [76,2,"Choosing"],
-   [87,2,"More traps"],
-   [93,2,"Failure modes"],
-   [101,2,"What to check first when a new page underperforms"]
+   [66,2,"Decision points"],
+   [78,2,"Choosing"],
+   [89,2,"More traps"],
+   [95,2,"Failure modes"],
+   [103,2,"What to check first when a new page underperforms"]
   ]},
   {"file":
    "low-traffic-pages.md",
-   "hash":"aed46494c7",
+   "hash":"5def6bf43d",
    "tags":[
    "test","change","page","traffic","weeks","check","month","conversions"
   ],"sections":[
@@ -2027,17 +2026,17 @@
   ]},
   {"file":
    "rollout-and-learning.md",
-   "hash":"3127a001a3",
+   "hash":"005c35efdb",
    "tags":[
-   "test","page","ship","change","learning","check","checklist","next"
+   "test","page","ship","change","learning","check","checklist","client"
   ],"sections":[
    [1,1,"Playbook: roll out a winner and record the learning"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [44,2,"Learning log entry format"],
-   [53,2,"Decision points"],
-   [62,2,"Failure modes"],
-   [69,2,"What to check first when a shipped winner underperforms"]
+   [45,2,"Learning log entry format"],
+   [54,2,"Decision points"],
+   [63,2,"Failure modes"],
+   [70,2,"What to check first when a shipped winner underperforms"]
   ]},
   {"file":
    "site-audit-fix-list.md",
@@ -2068,7 +2067,7 @@
   ]},
   {"file":
    "store-conversion.md",
-   "hash":"38447ed803",
+   "hash":"3afe32419c",
    "tags":[
    "checkout","delivery","order","returns","cost","payment","checks",
    "study"
@@ -2076,17 +2075,17 @@
    [1,1,"Playbook: optimise store conversion"],
    [19,2,"Inputs"],
    [26,2,"Steps"],
-   [71,2,"Decision points"],
-   [84,2,"Choosing"],
-   [95,2,"More traps"],
-   [100,2,"Failure modes"],
-   [108,2,"What to check first when conversion falls"]
+   [72,2,"Decision points"],
+   [85,2,"Choosing"],
+   [96,2,"More traps"],
+   [101,2,"Failure modes"],
+   [109,2,"What to check first when conversion falls"]
   ]},
   {"file":
    "test-platform-statistics.md",
-   "hash":"16c7255af1",
+   "hash":"458dfb4e45",
    "tags":[
-   "test","metric","checking","decision","plan","s4206","week","rule"
+   "test","metric","checking","decision","week","s4206","plan","reading"
   ],"sections":[
    [1,1,"Playbook: test platforms and the statistics they use"],
    [5,2,"Trigger"],
@@ -2096,18 +2095,18 @@
    [41,2,"3. Variance reduction"],
    [51,2,"4. Sample size and run length"],
    [62,2,"5. Sample ratio and checks"],
-   [70,2,"6. Metrics and guardrails"],
-   [78,2,"7. Platform notes"],
-   [87,2,"GrowthBook settings, re-read 2026-12-14 [S4206]"],
-   [106,2,"8. Release, decision and holdout checks (GrowthBook)"],
-   [135,2,"Choosing"],
-   [149,2,"More traps"],
-   [156,2,"Quality gate"],
-   [161,2,"Hand-off"]
+   [71,2,"6. Metrics and guardrails"],
+   [79,2,"7. Platform notes"],
+   [88,2,"GrowthBook settings, re-read 2026-12-14 [S4206]"],
+   [107,2,"8. Release, decision and holdout checks (GrowthBook)"],
+   [137,2,"Choosing"],
+   [151,2,"More traps"],
+   [158,2,"Quality gate"],
+   [163,2,"Hand-off"]
   ]},
   {"file":
    "usability-tests-and-interviews.md",
-   "hash":"a76d2c9fa8",
+   "hash":"7292a11183",
    "tags":[
    "runs","task","round","note","page","findings","group","visitors"
   ],"sections":[
@@ -2117,19 +2116,19 @@
    [69,2,"Running a round"],
    [82,2,"Existing call notes, chats and reviews (motives and obj…"],
    [91,2,"Exit and post-action surveys"],
-   [102,2,"Analysis and the note"],
-   [123,2,"Rounds inside a participant cap [S33012]"],
-   [147,2,"Choosing"],
-   [159,2,"More traps"],
-   [165,2,"Failure modes"],
-   [179,2,"Worked example (fictional)"]
+   [103,2,"Analysis and the note"],
+   [124,2,"Rounds inside a participant cap [S33012]"],
+   [148,2,"Choosing"],
+   [160,2,"More traps"],
+   [166,2,"Failure modes"],
+   [180,2,"Worked example (fictional)"]
   ]},
   {"file":
    "user-research.md",
-   "hash":"b1208c467f",
+   "hash":"284fa63937",
    "tags":[
-   "method","recordings","task-visitor","note","answers","finding",
-   "surveys","runs"
+   "method","recordings","task-visitor","note","answers","finding","runs",
+   "surveys"
   ],"sections":[
    [1,1,"Playbook: research users for conversion"],
    [21,2,"Method selection"],
@@ -2144,7 +2143,7 @@
   ]},
   {"file":
    "wireframe-and-component-rules.md",
-   "hash":"74c1266e2d",
+   "hash":"f798a81947",
    "tags":[
    "component","designer","events","rules","phone","states","arabic",
    "button"
@@ -2173,26 +2172,26 @@
   ]},
   {"file":
    "cro-audit.md",
-   "hash":"9c92d52c90",
+   "hash":"45b6a45013",
    "tags":[
-   "columns","dates","line","markdown","steps","table","agent","changes"
+   "client","columns","dates","line","markdown","steps","table","agent"
   ],"sections":[
    [1,1,"Template: cro-audit"]
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"e7810c0042",
+   "hash":"56dc6c7547",
    "tags":[
    "dates","test","variants","yyyy-mm-dd","changes","check","name",
-   "client's"
+   "client"
   ],"sections":[
    [1,1,"Template: experiment-plan"]
   ]},
   {"file":
    "landing-page-spec.md",
-   "hash":"e70fb8e15a",
+   "hash":"dd96727d87",
    "tags":[
-   "page","name","client","line","date","wording","field","yyyy-mm-dd"
+   "page","name","client","line","date","wording","field","language"
   ],"sections":[
    [1,1,"Template: landing-page-spec"]
   ]}

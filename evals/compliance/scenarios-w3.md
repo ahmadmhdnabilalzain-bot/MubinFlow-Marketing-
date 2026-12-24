@@ -14,7 +14,7 @@ continuity plan, and how often the outsourcing policy?"
 ## Scenario 2: The new messaging platform
 
 Nakhla Commercial Bank wants to replace the platform that runs its
-customer chat on social channels with one the agency proposes, and go
+customer chat on social channels with one a vendor proposes, and go
 live in 3 weeks. The chat is part of a critical operation for the
 bank. The account manager asks what must happen first and whether the
 two systems must run side by side.

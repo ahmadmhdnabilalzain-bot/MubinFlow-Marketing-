@@ -27,16 +27,16 @@ email signature is in
    Edit theme) [S7918]; set fonts there so they keep their link
    [S7918]. Make 6 layouts: title, section, text, two columns,
    image and quote, closing.
-6. Arabic: build a right-to-left twin of each style, or a separate
-   Arabic template, and test with real text (see
+6. Where Arabic is chosen: build a right-to-left twin of each style,
+   or a separate Arabic template, and test with real text (see
    [Arabic setting](../../frameworks/arabic-setting-and-kashida.md)).
 7. Fonts: if the client's machines lack the brand font, name a
    fallback; a font that is not embedded will change on another
    machine [S7917]. Which fonts Microsoft serves, from which builds,
    and how to embed: see [Office cloud fonts](
    ../m7/office-cloud-fonts.md).
-8. Test: ask someone not in the project to write one page, one table
-   and one slide; fix what they break.
+8. Test: a second agent that did not build it writes one page, one
+   table and one slide; fix what it breaks.
 
 ## Macro-enabled templates: the exact part content type
 
@@ -90,6 +90,7 @@ Each choice names why the nearest alternative fails here (4gx).
 ## Worked example (invented)
 
 "Hayat Dental" (invented) in Al Ain: a letter, a quote and a 6-layout
-deck in Word and PowerPoint, plus an Arabic letter. The writer test
+deck in Word and PowerPoint, plus an Arabic letter the client chose.
+The writer test
 found the quote's table lacked a repeat header; fixed and re-tested.
 Needs the owner: paid fonts and Microsoft 365 are the client's.

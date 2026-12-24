@@ -1,5 +1,10 @@
 # Routes, GC2: gaps 11 to 20 and the items listed apart
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used. Gemini no longer checks
+Arabic (4mn).
+
 Dated 2026-12-10. Verdicts are set on samples watched or heard (second pass);
 the first pass used catalogue listings only and is replaced. People are AI
 characters (LEDGER 4cq). Arabic is checked by the attested-usage route, not by

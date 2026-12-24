@@ -32,7 +32,7 @@ fee reaches the bank in week 7, not week 5. Week 13 closes at -40.
 The week-5 breach is a timing gap (the fee is late), the week-13
 shortfall is structural: after week 10 no receipts are planned. Order
 of action: invoice the fee the day it is due and chase on day 1; ask a
-supplier for 14 days in week 5; do not start the planned hire. Then
+supplier for 14 days in week 5; defer the planned tool spend. Then
 close the week-13 gap of 90 with a new package or a credit line from
 [banking](banking-and-credit.md) before week 12.
 

@@ -1,5 +1,8 @@
 # Playbook: run a price study and hand it in
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Trigger: the managing director asks "what will the
 market pay for this package", a standard package or tier set is being
 designed, or a rival's price is brought as proof that ours is high. Not
@@ -15,7 +18,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 ## Steps
 
 1. **State the question in one sentence**: "Is the reference level for the
-   period inside the fair-price range for the 12-post and 2-film
+   period inside the fair-price range for the 16-piece
    package, and which variant would sit inside it?" Done when it names
    the package, the unit and the decision it feeds.
 2. **Choose the method** with "Choosing" in price research and write why
@@ -57,7 +60,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 
 Before hand-in: the question names a package, a unit, VAT treatment and
 a decision; the sample size and dates are stated; the script output is
-attached; every price quoted is the owner's fixed price;
+attached; every price named is a told package price;
 no sentence proposes a discount or a lower price; what the study
 cannot show is written in a line; sources are tagged.
 

@@ -30,16 +30,16 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   and with or without diacritics; definite article prefixes; singular
   and plural. Search the results for each variant; do not assume Google
   merges them. [judgment]
-- Arabic written in Latin letters ("arabizi", with numbers for letters)
-  has no fixed spelling and no public figure for its share of UAE
-  queries was found. Method per client [judgment]: (1) list the
-  client's top 20 Arabic head terms; (2) write each in three plausible
-  Latin spellings (for example ta7rir, tahrir, tahreer); (3) check each
-  in the keyword tool and in Search Console queries; (4) search each on
-  mobile and note whether results are English pages, Arabic pages or
-  mixed; (5) keep a variant only if it shows impressions or a distinct
-  results page. If none do, do not build pages for it; mention the
-  variants once in natural body text where the English page fits.
+- Arabic written in Latin letters ("arabizi", with numbers for letters) has no
+  fixed spelling and no public figure for its share of UAE queries was found.
+  Method per client [judgment]: (1) list the client's top 20 Arabic head terms;
+  (2) write each in three plausible Latin spellings (for example ta7rir,
+  tahrir, tahreer); (3) check each with `web_search` and in Search Console
+  queries (`platform_read` where linked); (4) note for each whether results are
+  English pages, Arabic pages or mixed (a phone check is the client's team's);
+  (5) keep a variant only if it shows impressions or a distinct results page.
+  If none do, do not build pages for it; mention the variants once in natural
+  body text where the English page fits.
 - English search terms with Arabic modifiers and the reverse are common;
   keep a mixed-script list.
 - Tools: language and location settings differ by tool; verify Arabic
@@ -160,15 +160,17 @@ announced; say so in client documents. What changes for SEO:
 
 ## Advanced methods
 
-1. Language of purchase test: ask the client's last 20 buyers which
-   language they searched in; set the keyword split from the answers.
+1. Language of purchase test: read the language of the client's last
+   20 enquiries (the client supplies them) and set the keyword split
+   from that.
 2. Calendar overlay: lay Search Console weekly clicks over Ramadan, Eid,
    National Day and summer weeks for three years.
 3. Domain decision table: .ae versus .com with folders, scored on brand
    control, authority sharing and registrar rules; the decision is
    written down.
-4. Latency check: field LCP and time to first byte for UAE mobile users
-   by template, from the CrUX API [S14067].
+4. Latency check: field LCP and time to first byte by template from
+   `site_speed`, which gives Google's field data where it has it
+   [S14067].
 5. Regulated copy gate: before publishing healthcare, tax or finance
    copy, the compliance file is read and the reviewer signs with a
    date.
@@ -196,8 +198,8 @@ announced; say so in client documents. What changes for SEO:
 
 ## Regulation touching SEO
 
-- Healthcare content needs the regulator's approval and the doctor's check;
-  before-and-after claims are restricted; see
+- Healthcare advertising needs the regulator's licence and the medical
+  director's sign-off; before-and-after claims are restricted; see
   [compliance](../compliance/SKILL.md). Do not write outcome promises
   into titles or descriptions.
 - Tax and finance content must be accurate and dated; state the check

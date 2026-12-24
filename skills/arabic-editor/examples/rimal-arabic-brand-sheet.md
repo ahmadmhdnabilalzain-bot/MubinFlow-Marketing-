@@ -43,11 +43,11 @@ All names are fictional.
 
 - Channel: Reel voice-over.
 - Register: msa.
-- Where and why: The Arabic voice is chosen from a library and the agency cannot
-  hear it; standard Arabic stays safe until a Gulf voice has passed the voice
-  step of the Arabic gate (4me).
-- Sample line: من الحبة إلى الفنجان، كل شيء طازج (From the bean to the
-  cup, everything is fresh).
+- Where and why: The Arabic voice is chosen from a library; standard Arabic,
+  as no dialect was asked for. The voice reading is checked with the listening
+  tool and the Arabic gate (4me).
+- Sample line: نحمّص حسب الطلب، وتصلك قهوتك طازجة (We roast to order,
+  and your coffee reaches you fresh).
 
 - Address: impersonal.
 - Address rule: Use nouns and possessives that carry no gender
@@ -176,7 +176,7 @@ All names are fictional.
 
 ## Client confirmation
 - Confirmed by: Layla Al Rashid, founder, for the names.
-- Method: One call on 2026-12-10, entry by entry, then her written
+- Method: One written message on 2026-12-10, entry by entry, then her written
   agreement by email.
 - Only the client or the check can settle:
   - How the brand name is said in the Arabic voice-over.

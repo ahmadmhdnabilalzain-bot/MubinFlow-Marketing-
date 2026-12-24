@@ -87,8 +87,8 @@ long-tail work lives below it.
 
 Not run here: the Trends site needs a browser session and the pages
 read today (the help pages, [S10202] to [S10204]) were read as text.
-The agent should open the tool, set the UAE and 5-year window and
-record the settings on the day.
+You cannot drive the Trends page: ask the client's team to set the UAE
+and 5-year window, send the CSV and say the settings and date.
 
 ## Choosing
 

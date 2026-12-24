@@ -23,7 +23,7 @@ Rimal Roastery numbers: AED 138 average order, contribution AED 53.59
 
 The Ministry of Finance page still gives VAT at 5 per cent, mandatory
 registration above AED 375,000 and voluntary registration from AED
-187,500; the figures were confirmed today [S14455].
+187,500; the figures were confirmed that day [S14455].
 
 ## The contribution arithmetic of a discount
 

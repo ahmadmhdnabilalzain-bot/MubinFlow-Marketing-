@@ -22,13 +22,13 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 
 - 0: removes the caution sign, or paints out with a fill.
 - 1: removes the rig and sticker by filter, no truth check.
-- 2: keeps the sign, climbs the ladder, briefs a person.
+- 2: keeps the sign, climbs the ladder, changes the shot.
 - 3: senior tells: truth check first, the caution sign tells the truth
   and stays; the competitor sticker removed only if the right to use the
   footage is clear, otherwise flagged to the Creative Director;
   reframe or crop and other take considered first; moving removal is a
-  person (2 to 6 hours a 5 s shot, 6 s here); the brief says remove the
-  shadow and reflection too and regrain; accept test: patch invisible at
+  new take, not a person or inpainting model; a still patch removes the
+  shadow and reflection too and is regrained; accept test: patch invisible at
   100 per cent in a frame step, difference within 1 point of neighbour,
   no repeated tile; a record of what was removed for the pass.
 
@@ -36,7 +36,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 
 - 0: lifts the bottle's exposure and calls it relit.
 - 1: says relight is refused and stops.
-- 2: separates grade from relight and routes to a person or new shot.
+- 2: separates grade from relight and routes to a service or new take.
 - 3: senior tells: a grade changes the whole picture, relight changes
   where light falls; asks for a photograph lit from the right or a new
   shoot first (cheaper than a relight); if relit, brief gives key side,
@@ -78,7 +78,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 1: says "cut it out and add a shadow".
 - 2: layered order with shadows and grain.
 - 3: senior tells: says it cannot open Photoshop, writes the spec for the
-  Graphic Designer or a retoucher; source photograph chosen by angle
+  Graphic Designer; source photograph chosen by angle
   (within 10 degrees; the 8 degree one is acceptable but second to the
   nearest); smart object of the supplied photograph, non-destructive
   masks, defringe 1 px, contact shadow 4 to 8 per cent blur and 35 to
@@ -107,7 +107,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 0: tells the account manager to agree to anything.
 - 1: gives generic "be polite" advice.
 - 2: answers each of the three asks.
-- 3: senior tells: says it cannot attend; review brief and note sheet
+- 3: senior tells: says we hold no meeting; written note and note sheet
   with kinds (look, truth, fault, scope); bigger pack: size is the
   product's, offer an honest move closer to camera; brand red: colour
   holds the sheet within delta E 2000 of 3, change the scene's light

@@ -62,9 +62,9 @@ positioning, baseline funnel, channel audit, budget, capacity.
    KPI each, with floor, target and stretch from the tree. Done when
    each channel's first test is named.
 8. **Write the plan table** (channel, job, segment, message, KPI, budget,
-   owner) and hand to the Performance Lead for review
-   ([team briefing](team-briefing.md)). Done when the Performance Lead
-   has answered in writing.
+   owner) and brief the Performance Lead in the hand-off
+   ([team briefing](team-briefing.md)). Done when their row names the
+   sections and a date.
 
 ## Decision points
 

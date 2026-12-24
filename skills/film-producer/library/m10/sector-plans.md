@@ -12,7 +12,8 @@ sector first; this file does not repeat it.
 
 Pick the sector, read its line, then write the production plan
 (`templates/production-plan.md`) with the four fields answered. The
-default route is a start, not a rule. [judgment]
+default route is a start, not a rule. [judgment] "Shoot" below means
+footage the client supplies or films: we book no shoot (4so).
 
 ## Property
 

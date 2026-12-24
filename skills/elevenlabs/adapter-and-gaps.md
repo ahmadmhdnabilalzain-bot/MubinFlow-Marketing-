@@ -50,7 +50,7 @@ table, never from the response.
 ## What it also does (code read 2026-12-14)
 
 The code in `packages/media-gen/src` moved on after the first reading
-of this file. Read today, it holds besides the three adapters above:
+of this file. Read that day, it holds besides the three adapters above:
 
 - `eleven-settings.ts`: voice settings (stability, similarity boost,
   style, speed, speaker boost, clone strength), checked against the

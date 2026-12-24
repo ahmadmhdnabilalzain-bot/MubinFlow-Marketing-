@@ -21,8 +21,9 @@ Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
   waits, at 85 per cent attainment. Log n = 46: net 85th percentile 2.8;
   about 7 of 46 miss. For 95 per cent attainment the figure is 4 days
   (95th percentile 3.9). Best month (2.0) is not used.
-- **Client duties:** one approver and a deputy; approval in two working
-  days; the clock pauses on a recorded client wait.
+- **Client duties:** one approver and a deputy; a target of two working
+  days for their own yes, never by silence; the clock pauses on a recorded
+  client wait.
 - **Escalation:** level 1 owner; level 2 project manager at 100 per
   cent of target; level 3 account manager and operations at 150; level 4
   Managing Director at 200 or any tier 1.
@@ -35,15 +36,15 @@ Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
 | One hour, 24/7 | tiered targets | log: 52 minutes with no rota |
 | 99.9 per cent | 85 per cent at 3 days | about 43 min of failure a month |
 | "Guarantee" | هدف الخدمة, "target" | the word creates a duty |
-| 10 per cent credit, no cap | no credit; redo in a counted round | below |
+| 10 per cent credit, no cap | no credit; redo our miss | below |
 
 ## What we refuse to offer, priced from the log
 
 15.3 tier-3 items a month x 15 per cent miss = about 2.3 misses; 2.3 x
 5,500 = about AED 12,800, 23 per cent of the fee and about half of the
 margin: this is what the buyer's credit would cost, so it is declined.
-The remedy is a redo within the two rounds (4qr), or a new order priced at the
-owner's fixed price; no credit, no discount (4ml). Counsel
+The remedy is a redo of our own miss, or a new order for a new direction; no
+credit, no discount (4ml, 4qr). Counsel
 reads any remedy clause and "Arabic prevails";
 the Arabic lines (see
 [service levels in Arabic](../playbooks/service-levels-arabic.md)) go to

@@ -32,7 +32,7 @@ headings and one real paragraph in each language.
    client: the cover picture, the colours, the chart style, the
    Arabic treatment, the card layout. Use the "weak version" section
    of the studies and `topshelf-reports.md` as the benchmark, and
-   `skills/taste/defaults.md` once it is in the repository. Done when
+   `skills/taste/defaults.md`. Done when
    the list is specific enough that you could recognise it in a
    draft.
 4. Look for the idea in three places, in this order: the signed
@@ -50,8 +50,8 @@ headings and one real paragraph in each language.
    that differ most in idea, not the two you like most; one may be
    quieter and one bolder. Done when the reasons name the client,
    not taste.
-7. Build each as a cover, one spread and both card faces, in Arabic
-   and English at once, with the real name and real headings. Use
+7. Build each as a cover, one spread and both card faces, in the
+   order's languages at once, with the real name and real headings. Use
    the HTML and CSS writer in `packages/business-kit`
    ([tools](../tools.md)) so the Arabic is shaped and the output is
    a real PDF and PNG. Governed facts stay as empty slots

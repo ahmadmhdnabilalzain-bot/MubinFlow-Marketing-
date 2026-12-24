@@ -85,8 +85,8 @@ change often and none is quoted. Platform limits are in
   documentation before choosing it. [unverified]
 
 Selecting a scheduler [judgment]: choose the one whose approval flow
-fits the sign-off chain, whose Arabic text handling you tested on a
-phone preview, and that publishes your formats natively; run one test
+fits the sign-off chain, whose Arabic text handling you tested in a
+phone-size preview, and that publishes your formats natively; run one test
 post on a spare account.
 
 ## Listening and trend tools
@@ -139,7 +139,8 @@ equivalent, the agent says "not available" and writes the spec.
 - Premiere Pro, CapCut, DaVinci Resolve, After Effects: cutting,
   captions, grade and effects. Spec: the edit brief in
   [direct a video](playbooks/direct-the-video.md). Result: a master and
-  exports the agent judges by frames, never by ear. Edit craft sits in
+  exports the agent judges from the measures and the video reader's
+  report, never by ear. Edit craft sits in
   the film-editor pack.
 - Figma, Canva, Adobe Creative Suite: carousels, covers, thumbnails.
   Spec: [carousel brief](playbooks/carousel-and-thumbnail-brief.md).
@@ -171,7 +172,7 @@ equivalent, the agent says "not available" and writes the spec.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor

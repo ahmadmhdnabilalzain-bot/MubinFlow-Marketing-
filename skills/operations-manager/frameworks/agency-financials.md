@@ -7,8 +7,8 @@ board act on. Definitions and test lines come from the managing-director
 pack's agency-economics file (delivery margin test line 45 per cent,
 measured only; never sets or changes a price (4ch); target 55; net
 margin target 15, red below 8; utilisation 70 to 75).
-Operations does not set prices or test lines: a price is the Costing
-Analyst's the owner's fixed price (hours are a delivery plan and a burn
+Operations does not set prices or test lines: a price is the
+owner's fixed price (hours are a delivery plan and a burn
 measure only; they never set or discount a price), and Operations
 measures against it, says early when a client or the agency crosses
 one, and prepares the decision. The Managing Director (the owner's
@@ -34,7 +34,7 @@ seat) signs the numbers that leave the agency.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
   `artifact_read`. A delivery plan and a burn measure; price is the
-  the owner's fixed price (4ml).
+  owner's fixed price (4ml).
 - Estimate to check against: the Costing Analyst's cost sheet for
   each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see
@@ -58,13 +58,14 @@ paid services the sheet lists (model tokens, Gemini, fal,
 ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
 Analyst's estimate for that month.
 
-1. Read the sheet the client was quoted from, with its rate-card date.
+1. Read the sheet the package was costed on, with its rate-card date.
 2. Sum actual spend per line from the run log and provider bills.
 3. Flag the client when actual is more than 20% over the sheet
    [judgment]; name the line that moved and why (retries, a rate, a
    changed brief).
 4. Send the flag to the Costing Analyst for a new sheet and to the
-   Managing Director; a price changes only by a new sheet.
+   Managing Director; no price is changed by it (every price comes from
+   the set price list, 4qy).
 
 Operations never re-prices; it reports the gap with the method.
 
@@ -105,7 +106,8 @@ Operations never re-prices; it reports the gap with the method.
    Done when each client under the test line has a cause: scope creep
    first (see
    [scope and new orders](../playbooks/scope-and-new-orders.md)),
-   then workflow waste, then price at renewal.
+   then workflow waste, then a note to the owner that the price does not
+   cover the work (only the owner sets prices, 4qy).
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
    margin, revenue per head (humans only, AI agents counted apart),
    utilisation by role against the 80 per cent knee in
@@ -154,7 +156,8 @@ the agency.
 
 ## Worked example (Rimal Roastery content package, November)
 
-Illustrative numbers invented for this example; the client is a fixture.
+Illustrative numbers invented for this example; the client is a fixture,
+and the fees are not prices we sell.
 
 - Package AED 30,000 for 120 hours sold. Standard rate AED 250.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
@@ -223,12 +226,12 @@ and each one is checked against the books before it is sent.
 Credits are cost. Expected misses a month x credit = monthly cost; set it
 against the fee and the margin. 2.3 misses x AED 5,500 = about AED
 12,800: 23 per cent of a AED 55,000 fee and about half of AED 26,400
-margin. Operations brings this to the Managing Director with a proposed
-cap; see [service levels](../playbooks/client-service-levels.md).
+margin. Operations brings this to the Managing Director to decline the
+clause; see [service levels](../playbooks/client-service-levels.md).
 
 ## Worked month: four clients, forecast and error
 
-Standard rate 250, loaded rate 130, overhead 52,000. Delivery margin =
+Standard rate 250, loaded rate 130, overhead 48,000. Delivery margin =
 (fees - logged x 130 - tools - freelancer) / fees.
 
 | Client | Fees | Sold | Logged | Margin % | Scope real. % |

@@ -69,7 +69,8 @@ The count is 3.
 
 6. Measure loudness on each delivery (audio-loudness.md); adjust the
    final gain by under 1 LU or go back to the mix. Done when each
-   file is inside the target and under the ceiling.
+   file is within 2 LU of the target and under the ceiling
+   [judgment].
 7. Run the spec checker and the hand-off check on every file
    (judging-an-ffmpeg-output.md). Done when each passes or is held.
 8. Name files `client-slug_piece_ratio_length_v01.mp4`; write the
@@ -87,8 +88,8 @@ The count is 3.
 ## Quality gate
 
 Probe matches the spec; loudness in tolerance; no detector findings
-that are not listed; frame grabs present; captions held for the
-Arabic editor if Arabic; file names consistent.
+that are not listed; frame grabs present; Arabic captions passed by
+the Arabic gate; file names consistent.
 
 ## Output
 
@@ -106,7 +107,7 @@ ratio, with their probe JSON, logs and a table of measures.
 ## Effort
 
 A set of nine files: about ten minutes of compute for short clips on
-one machine, and a viewer pass of every cut.
+one machine, and a reviewing-agent pass of every cut.
 
 ## Advanced: the set, measured (2026-12-14)
 

@@ -32,8 +32,8 @@ sales-office set and outdoor boards. Brochure library:
    [document typography](document-typography.md)): a date column and a
    percentage column, totals check to 100 per cent. Run a sum before
    release.
-5. Language: English first for international buyers, Arabic complete
-   in its own edition; ask [judgment].
+5. Language: the languages the order chooses, no default; Arabic, if
+   chosen, complete in its own edition [judgment].
 
 ## Starting points [judgment]
 

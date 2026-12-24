@@ -1,7 +1,7 @@
 # Consolidating feedback, rounds and versions
 
-**Trigger:** the client's comments arrive on a draft (often by
-WhatsApp, voice note, email, and from more than one person); a round
+**Trigger:** the client's comments arrive on a draft (in the app, or
+by email or WhatsApp to be copied in, maybe from several people); a round
 count nears its cap; two people disagree; a "final" returns.
 **Output:** one consolidated feedback sheet per round, a decision on
 every comment, and a version trail. The Account Manager is the client's
@@ -17,8 +17,8 @@ client.
    [documentation standard](../frameworks/documentation-standards.md).
    Version control is recording and managing the configuration of
    different versions of the project's products [S24].
-3. Rounds are bought: the price includes two rounds with
-   clear, workable feedback. The cap is shown in every brief and on
+3. Rounds are bought: two on a website or logo, one on each social
+   piece, with clear, workable feedback. The cap is shown in every brief and on
    every review request.
 
 ## Steps
@@ -55,17 +55,18 @@ client.
    [gate](../checklists/pre-delivery-gate.md) on the new version; show
    each row with its outcome (done, declined with reason, waiting).
 8. **Version and cap.** Increase the version number; archive the
-   previous. A counted round returns with the cap shown: "revision 1 of 2".
-   After it, a third round is refused plainly; the Account Manager
-   decides how to say it.
+   previous. A counted round returns with the cap shown: "revision 1 of 2"
+   (website, logo) or "1 of 1" (social). After the cap, a further round
+   is refused plainly; the Account Manager decides how to say it.
 
 ## Revisions in the package
 
 Previews are shown only after the client has paid. The price includes
-two rounds with clear, workable feedback (4qr). A new
+two rounds on a website or logo and one on a social piece (4qr). A new
 direction after the pick is not included: it is refused, see
 [change control](change-control.md). Show
-the allowance on every review request ("revision 1 of 2"), count it in
+the allowance on every review request ("revision 1 of 2", or "1 of 1"
+on a social piece), count it in
 the `task-log`, and re-run only the pieces named, never the batch.
 
 ## Approver away, or two batches
@@ -79,9 +80,9 @@ two never reopens batch one. A launch armed on a sighting
 ## The second-round rule
 
 If a second round is asked for, or the same item returns twice, stop the
-cycle [judgment]: ask the Account Manager to hold a short call with the
-decider (agenda: the criteria, the trade-off, who decides); a new direction
-after the pick is refused: the pick is locked (4rk). Most
+cycle [judgment]: ask the Account Manager to send the decider one
+written question (the criteria, the trade-off, who decides); a new
+direction after the pick is refused: the pick is locked (4rk). Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English
@@ -91,17 +92,16 @@ client's edit before changing. Conflicts between a client's preference
 and the arabic-editor's finding are escalated through the Account
 Manager. Review time for each language is a task, not a surprise.
 
-## Silence and WhatsApp approvals
+## Silence and approvals
 
-A preview the client has not answered after 48 hours (a final
-preview, 24) is approved and goes out as it stands (ledger 4ft).
-Say the hour sent and the hour it counted. A regulated review by a
-named reviewer is the exception: no silence rule applies. An approval
-by WhatsApp or phone is still recorded
-the same day in the decision log, with a screenshot reference, the
-person and the time. If the client's approver is away, the plan names
-the delegate at kick-off
-([stakeholder map](stakeholder-map-and-contact-report.md)).
+A preview the client has not answered after 48 hours, the final one too, is
+approved and goes out as it stands (ledger 4ry; a reminder goes at 24). Say the
+hour sent and the hour it counted. A regulated client's review, and any
+website, logo, brief or payment, are never approved by silence. An approval
+given outside the app does not count: ask the client to approve it in the app,
+and record the time it was given. If the client's approver is away, the plan
+names the delegate at kick-off ([stakeholder
+map](stakeholder-map-and-contact-report.md)).
 
 ## Failures
 
@@ -120,4 +120,4 @@ shows three rows, one conflict, the decider (Hessa); the Account
 Manager asks her to choose between A (deadline in the first line,
 dated and reviewed) and B (no date, link to the guidance), with the
 trade-off: A is more useful but must be rechecked before it posts. She
-chooses B; logged. The two rounds go back with one consolidated brief.
+chooses B; logged. The one round goes back with one consolidated brief.

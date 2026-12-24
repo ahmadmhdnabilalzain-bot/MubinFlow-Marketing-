@@ -96,12 +96,13 @@ or no way to hold the quality yet. Nothing was generated for this study.
 - 10 s cinematic skyline or architecture film, golden hour, whip pans,
   flare, end card: needs real footage of the client's own buildings.
   Film-editor, colourist, motion-design for the end card. Can today as
-  an edit of supplied footage. Generated: generation-specialist on
-  Seedance 2.5 for a fictional or generic skyline. Close (an Emaar-grade
-  glossy real-looking tower needs the client's reference pictures; a
-  real named tower cannot be invented).
+  an edit of supplied footage. Generated: generation-specialist on Muse
+  Video 2 or Happy Wan for a fictional or generic skyline. Close (an
+  Emaar-grade glossy real-looking tower needs the client's reference
+  pictures; a real named tower cannot be invented).
 - Long-exposure light streaks, whip-pan blur, speed ramps, rack focus,
-  lens flare: colourist and compositor, or Seedance 2.5 prompts. Close.
+  lens flare: colourist and compositor, or Muse Video 2 or Happy Wan
+  prompts. Close.
 - Burj Khalifa-type LED and laser projections, fireworks, fountains:
   real events; generated pyrotechnics at this scale are Close at best.
 - Event teaser, 8 cuts a 10 s, beat-matched, 3D gold logo reveal with
@@ -109,13 +110,13 @@ or no way to hold the quality yet. Nothing was generated for this study.
   blender or motion-design. Close: beat-matching to a track is in the
   packs, not yet seen run on a real cut.
 - Orchestral-electronic hybrid score, ambient synth, synthwave: ElevenLabs
-  music through sound-designer. Close; "trailer" quality not proven.
+  music through sound-designer, once the plan that covers agency use is in
+  place. Close; "trailer" quality not proven.
 - Arabic and English stacked titles, Arabic first: arabic-editor and
   motion-design overlay. Can today.
 - Arabic and English caption: copywriter plus arabic-editor. Can today.
-- Emirati female Arabic voice-over, warm, Gulf dialect: sound-designer on
-  ElevenLabs. Close: the Seedance and voice packs call generated Arabic
-  unreliable; ElevenLabs Gulf delivery needs an Arabic editor's ear.
+- Emirati female Arabic voice-over: not generated for an ad; only a
+  client's own Emirati speaker, recorded.
 - English narrator voice, calm, reflective: ElevenLabs. Can today.
 - Chapter films with a lead woman or man across 60 to 80 s, consistent
   coat, bun, face: generation-specialist plus references. Gap for 70 s
@@ -124,8 +125,9 @@ or no way to hold the quality yet. Nothing was generated for this study.
   today: needs the client's archive; compositor and film-editor. Can
   today with supplied footage.
 - Single pictures and carousels: a woman on a promenade, a skyline, a
-  flag against the tower: real photography or Nano Banana 2.1 through
-  graphic-designer. Close.
+  flag against the tower: real photography or a generated picture (Nano
+  Banana 3, Flux 3.1 or Muse Image 2) through graphic-designer; no UAE
+  flag in an advert without written permission. Close.
 
 ## People as AI characters
 
@@ -135,9 +137,9 @@ or no way to hold the quality yet. Nothing was generated for this study.
   for short shots; Gap across 70 s.
 - Performers (acrobats, Cirque artists) and the real crowd: real event
   footage; not generated.
-- Emirati women and men in national dress: the character must hold
-  headwear, abaya, ghutra folds; the pack's rule is no rulers or
-  national figures; a lone figure is allowed.
+- Emirati women and men in national dress: not generated, and no one
+  generated is presented as Emirati; a client may supply their own Emirati
+  people.
 - The one speaker in the speech film is a real leader in a recorded
   speech: never generated.
 

@@ -12,7 +12,7 @@ brochure is a different piece. Keep the core order in
 ## Lead with the place [judgment]
 
 - Photography leads and the text is short. Only the client's own
-  photography, licensed or with a disclosure record if generated.
+  photography, or a generated picture with a disclosure record.
 - One hero picture per page spread, captioned with the room or space
   name.
 
@@ -42,8 +42,8 @@ rating body shows it. All through the confirm gate.
 
 ## Layout notes
 
-- A capacities table must survive Arabic: right-aligned columns, digits
-  unmirrored. Test with the long Arabic room names.
+- Where Arabic was chosen, a capacities table must survive it: right-aligned
+  columns, digits unmirrored. Test with the long Arabic room names.
 - Menus change; the profile shows packages, not live menus. A QR to the
   current menu is the client's link.
 - Photographs of people (guests, staff) need consent; avoid them where
@@ -52,15 +52,17 @@ rating body shows it. All through the confirm gate.
 ## Worked mini-example
 
 Fictional boutique hotel with 62 rooms and a ballroom: 14 pages, a
-fact sheet on pages 12 to 13 with a capacities table in both languages,
+fact sheet on pages 12 to 13 with a capacities table in the two chosen
+languages,
 three photographs per spread, two awards shown with year and body from
 the client's certificates, the star rating `to confirm`. Menu route is a
 QR the client owns.
 
 ## When the standard move is wrong
 
-A venue with poor photography should not lead with the place. Commission
-or ask for better pictures before layout; a weak first spread costs the
+A venue with poor photography should not lead with the place. Ask the client
+for better pictures, or make generated ones with a disclosure record,
+before layout; a weak first spread costs the
 meeting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
@@ -72,7 +74,7 @@ date read before acting.
   Misfit: a guest brochure, which is a different piece.
 - Packages with a QR to the live menu: menus change. Misfit: printing
   a live menu in the profile.
-- Capacities table in both languages: a planner fact sheet. Misfit: a
+- Capacities table in the chosen languages: a planner fact sheet. Misfit: a
   restaurant with no hall.
-- Own or licensed photography only. Misfit: web images or unconsented
-  photographs of people.
+- Own photography or disclosed generated pictures only. Misfit: web images or
+  unconsented photographs of people.

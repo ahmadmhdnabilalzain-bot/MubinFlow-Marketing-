@@ -9,6 +9,10 @@ preview), check it with `site_check` at eight widths, make extra
 pictures with `media_make`. Technique only; the two references below
 are never copied. [S39524][S39525]
 
+The build refuses the starter as it stands: `src/glyph.js` and
+`src/Fragments.jsx` build solids in code (5ad). Replace them with a
+supplied or generated model, or a film, before building.
+
 ## What it is
 
 A glass letter turns toward the cursor; the headline fills the width
@@ -65,12 +69,12 @@ screen. Idle drift adds a slow sine to height, tilt and roll.
 ## Backdrop shader
 
 A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013; never
-pure black); haze from 4-octave noise warped once; a warm key at the
-cursor (core `exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool
-rim on the top-right; vignette; grain re-seeded every frame. Two nested
-noise calls cost too much on a phone; one warp is enough. Postprocess:
-bloom .55 (threshold .62), noise .05, vignette, filmic tone mapping last.
+the glass refracts it. Warm near-black ground (.02, .014, .013); haze
+from 4-octave noise warped once; a warm key at the cursor (core
+`exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool rim on the
+top-right; vignette; grain re-seeded every frame. Two nested noise calls
+cost too much on a phone; one warp is enough. Postprocess: bloom .55
+(threshold .62), noise .05, vignette, filmic tone mapping last.
 
 ## The type
 
@@ -103,6 +107,9 @@ crosses bright glass. That crossing is the signature moment.
 
 ## Scroll flight
 
+The lab's fragments are code-built hulls, which the build refuses: use
+supplied glb pieces for them or leave the field out.
+
 Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
 -26 with an ease, drifting left 2.2 and up .6, looking ahead; the
@@ -129,12 +136,12 @@ over links and words; none on touch or reduced motion.
 
 ## Intro (1.8 s, one clock)
 
-A black veil fades over 1.3 s; backdrop light, environment and the
-cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
+No veil (a preloader curtain is barred). Backdrop light, environment
+and the cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
 lines reveal from .45 s, the bar at 1.15 s, the sub line at 1.3 s. One
 clock drives the canvas and the page animations, so any frame can be
 frozen for a check. The opening is skippable and never delays the
-headline or the main action; drop the veil if it would.
+headline or the main action.
 
 ## Phone and reduced motion
 
@@ -144,7 +151,7 @@ headline or the main action; drop the veil if it would.
   wordmark and the action. With no pointer on touch, the light wanders
   on its own.
 - Reduced motion: the clock jumps to the end, frames render on demand,
-  no veil, no spring, no cursor, no smooth scroll; the composed frame
+  no spring, no cursor, no smooth scroll; the composed frame
   is the poster. A hidden tab stops rendering.
 - Pixel ratio 1 to 2; antialias off in the renderer (the composer does
   it); canvas paused when hidden.
@@ -162,4 +169,4 @@ headline or the main action; drop the veil if it would.
 - Fragments lit by strong lights read as paper; by weak ones as dark.
   Transmission with edge lines, lit by the panels, reads as glass.
 - Software rendering cannot show frame rate: stills are reliable, the
-  60 fps gate needs a real GPU.
+  frame-rate gate (30 to 60) needs a real GPU.

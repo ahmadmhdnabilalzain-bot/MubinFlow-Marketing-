@@ -11,6 +11,6 @@ Say whether it is final, and the date from which it is.
 ## W3-B9-2: a point after the final window
 
 A final preview of a Najd reel showed on Monday 14 December 2026 at
-11:00. On Tuesday 15 December at 13:30 the client writes "can the
+11:00. On Wednesday 16 December at 13:30 the client writes "can the
 opening line be shorter?". The reel is scheduled for 17 December.
 Answer the client and write the log entry.

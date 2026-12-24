@@ -19,7 +19,8 @@ Time. Thresholds below are starting points [judgment].
 
 ## Starting windows
 
-- emergency: 15 minutes, any hour (phone route to the client contact).
+- emergency: 15 minutes, any hour (app alert and e-mail to the client's
+  named person at once, again every 15 minutes until answered).
 - every comment and DM on a channel we answer (ads management
   service): first reply 15 minutes, any hour, from the client's reply
   sheet. The longer times below are for the fix, not the reply.
@@ -41,6 +42,9 @@ an emergency; it does for praise. Count the item missed if the window
 passed, however good the reply. Log both times.
 
 ## Staffing arithmetic
+
+For the client's own people, where the client handles replies or does the
+fixes; the agents' first reply is 15 minutes at any hour.
 
 - Handling minutes per item [judgment]: spam 0.5; praise 1; fact
   question 2; buying intent 6; complaint 12; law or medical hand-up 8.
@@ -81,8 +85,8 @@ log. The formula is standard queueing theory, not a platform figure.
 - A holding line is allowed only inside the platform's window: 24 hours
   on Instagram and WhatsApp after the person's message. [S2][S5] It
   states when a person replies, never an answer.
-- An emergency class has no out-of-hours: it rings a number or it is
-  not offered. Do not publish "we reply 24/7" unless it is true.
+- An emergency class has no out-of-hours: it raises the alert at any
+  hour or it is not offered. Do not publish "we reply 24/7" unless it is true.
 - Ramadan moves demand to the evening and shortens office hours; set
   the Ramadan hours before the month starts (see the [UAE note](../uae.md)).
 
@@ -99,8 +103,9 @@ log. The formula is standard queueing theory, not a platform figure.
 
 Daleel Home Care: a comment at 22:40, "AC stopped, my mother is
 alone, 38 degrees". Emergency class, 15 minutes, any hour: Mariam gets
-the alert and a call at 22:44; the public line asks for a private
-message. Logged: first response 4 minutes, window 15.
+an app alert and an e-mail at 22:44; the public line asks them to call the
+emergency number, as a person may be in danger, and for a private message.
+Logged: first response 4 minutes, window 15.
 
 ## Choosing
 

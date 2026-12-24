@@ -15,7 +15,7 @@ work on a site that cannot be indexed is wasted money.
 
 1. Obtain access and tracking verification. Done when Search Console
    (domain property), analytics, tag manager and CMS are confirmed and
-   the conversion events fire (test one lead yourself).
+   the conversion events fire (the client's team sends one test lead).
 2. Agree in writing what counts as a qualified lead (for example, for
    Tharwa: a company with at least AED 3 million turnover that booked a
    discovery call) and which analytics event records it; no reporting
@@ -71,9 +71,9 @@ target clusters, crawl errors, review velocity. Do not promise a ranking.
 ## Settings that set the pace, read 2026-12-14
 
 - Search Console shows the last 3 months by default; change the range
-  on day 1 and export, then schedule the daily bulk export to
-  BigQuery, which carries all performance data except anonymised
-  queries [S14001][S14013].
+  on day 1 and export, then ask about the daily bulk export to BigQuery (the
+  client's billing; needs the owner), which carries all performance data
+  except anonymised queries [S14001][S14013].
 - A Domain property needs DNS verification, so ask for DNS access in
   week 1, not week 3 [S14011].
 - Indexing fixes: "Validate fix" runs up to about two weeks or

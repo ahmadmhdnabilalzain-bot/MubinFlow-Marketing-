@@ -92,7 +92,7 @@ empty until the tool has run.
   runs it; date to be filled.
 - Share of search, Arabic: Not known:. Same.
 - Prompt-set mention rate, English and Arabic, each: Not known:. A
-  person runs the set.
+  `ai-visibility` package runs the set.
 - Search Console clicks, 16 months: Not known:. Client adds the user,
   then the analyst exports.
 - Business Profile rating: 4.3 from 212 reviews (the fixture's stated

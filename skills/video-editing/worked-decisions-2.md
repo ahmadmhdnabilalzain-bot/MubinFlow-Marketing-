@@ -53,7 +53,8 @@ Numbers are starting points. [judgment]
 - Options: leave as is; convert on the timeline; convert once from the
   originals.
 - Senior: convert each phone clip first to constant 30 (its own rate)
-  from the original, then to 24 by a named conversion chosen on purpose,
+  from the original, then to 24 by a named conversion with true in-between
+  frames, never repeated ones,
   log the original name, rename proxies to match their originals, store the
   font and its licence, export an interchange file and test an import on a
   second machine. Why: drift and judder follow variable rates, and a

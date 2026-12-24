@@ -30,7 +30,7 @@ Seasonal and capacity-limited. Follows the
 | --- | --- | --- | --- | --- | --- |
 |M1|Call tracking on|`marketing-analyst`|2027-03-22|none|5 test calls seen|
 |M2|Ads rebuilt by city|`ppc-specialist`|2027-03-26|M1|no excluded spend|
-|M3|Reply rule in use|Mariam, dispatcher|2027-03-29|none|mystery call passes|
+|M3|Reply rule in use|Mariam, dispatcher|2027-03-29|none|client test call ok|
 |M4|Capacity table, throttle|`marketing-strategist`|2027-04-05|M1|Khalid agrees|
 |M5|Profiles updated|`social-media-manager`|2027-04-09|none|25 new reviews|
 |M6|Contract priced|`marketing-strategist`|2027-04-13|M4| Khalid, owner, signs |

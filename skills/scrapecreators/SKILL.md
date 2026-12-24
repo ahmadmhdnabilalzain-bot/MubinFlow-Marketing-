@@ -20,7 +20,7 @@ description: >-
 
 This pack is held. No paid credits are bought, no call to the API is
 made and no TikTok data is purchased. Competitor and trend research
-uses public pages only, read with `tools/web.mjs`. The
+uses public pages only, read with the `web_read` tool. The
 material below stays as reference for when the hold is lifted.
 
 ## What this pack is for
@@ -37,7 +37,7 @@ The agent reads public data only. It cannot see private accounts,
 direct messages, real-time audience analytics or a client's own
 insights. Every figure is what a public page showed on the day of the
 call (reading-the-data.md). Paid calls are within the budget the
-client set (credits-and-costs.md).
+order's budget (credits-and-costs.md).
 
 ## Operating principles
 
@@ -68,11 +68,12 @@ is marked a single read.
 ## Acting alone
 
 - Alone: read-only discovery of the contracts (free), cached reads,
-  single paid reads inside the budget the client set, analysis,
+  single paid reads inside the order's budget, analysis,
   drafting
   and internal hand-offs.
-- Prepared for the client to release (release level, LEDGER 4a): any
-  batch above the stated budget, any contact or outreach built on a
+- A batch above the order's budget is the owner's decision (4gi).
+- Prepared for the client to release (release level, LEDGER 4a):
+  any contact or outreach built on a
   read email or handle,
   anything public that quotes another account's content. Buying
   credits is the owner's alone, never a client's release.

@@ -5,8 +5,9 @@ whatever it is (owner, LEDGER 4cl); the post type decides the calls.
 Models and limits come from the generation packs; this file only maps.
 
 ## Every post, any type
-Claude runs by the post's agents: Copywriter (Arabic and English),
-Arabic Language Editor, Gulf Arabic Reader, Creative Director review,
+Claude runs by the post's agents: Copywriter (each language the client
+chose), Arabic Language Editor and Gulf Arabic Reader where there is
+Arabic, Creative Director review,
 Quality Reviewer, Social Media Manager (scheduling to up to three
 platforms). Done when each run has a token budget
 ([budgets](token-budgets.md)).
@@ -17,11 +18,14 @@ platforms). Done when each run has a token budget
 - **Carousel**: the same agents; five stills, one per slide.
 - **Story**: the picture route, one still, or the short-film route
   for a moving story; cost it as what it is.
-- **Short film, 15 to 30 seconds**: Generation Specialist, Film
+- **Short film (reel)**, 30 to 45 seconds, up to 60 (4wi):
+  Generation Specialist, Film
   Editor, Sound Designer and Compositor runs; start stills (one per
   shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
-  language at a minute per 1,000 characters; one music track.
+  language at a minute per 1,000 characters; one music track (no
+  generated track goes to a client until the agency holds the music
+  plan that covers it).
   Generated film seconds are seconds generated: shots by class and
   takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
   5 seconds above are the first-pass line.
@@ -43,8 +47,8 @@ read of that film plus one ScrapeCreators credit, its own monthly
 line and never a post's ([coverage](coverage-and-film-seconds.md)).
 
 ## Languages and platforms
-Arabic and English each need copy, edit and read runs, and a voice
-track per film. One piece serves every platform (owner, LEDGER 4df):
+Each language the client chose needs copy, edit and read runs, and a
+voice track per film. One piece serves every platform (owner, LEDGER 4df):
 each post is generated once, and the other platforms get the same
 piece resized.
 - Plain crop or re-trim by the agency's own tools: zero cost, one

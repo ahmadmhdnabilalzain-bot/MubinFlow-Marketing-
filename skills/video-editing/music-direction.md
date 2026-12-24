@@ -61,7 +61,9 @@ rules are in the compliance pack and video-production `music-and-sound.md`):
   not cleared.
 - **Generated**: the tool, its terms for commercial and paid use, the
   prompt and the output file, any disclosure the platform or law
-  requires (video-production `ai-video.md`).
+  requires (video-production `ai-video.md`). No client piece carries
+  generated music until the Scale plan is in place; film, TV and radio
+  need enterprise terms (sound-designer music-and-licensing).
 - If the record is incomplete, the track does not go in.
 
 ## Sound inside the scene and outside it
@@ -100,7 +102,8 @@ Craft practice [judgment]; confirm against the brief.
 - A brand with a recurring motif: reuse the motif across pieces and vary
   the arrangement, not the motif.
 - A tight deadline: licensed library music matched to the brief's emotion
-  curve; a bespoke score only where the brief and budget say so.
+  curve; a bespoke score is the client's to commission and pay, and is
+  used only with its written licence.
 - Music under speech: sparse arrangement and a mid register that leaves
   room for the voice.
 - Music that fights the edit: change the track, not the picture.

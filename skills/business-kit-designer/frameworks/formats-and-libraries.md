@@ -26,10 +26,10 @@ phone number or a page.
   PptxGenJS [S8].
 - Google Docs and Slides: cloud copies by upload to the client's own
   Drive; export types include Word, OpenDocument and PowerPoint [S6].
-- IDML, INDD: InDesign only; not promised; IDML only as an outside
-  designer's paid job, an owner decision; we do not check it.
-- AI, EPS: Adobe tools; a native `.ai` is not written; SVG and PDF
-  masters open in Illustrator.
+- IDML: our own templates written by the kit, marked "not yet opened
+  in InDesign"; no IDML of a client job. INDD is not promised.
+- AI, EPS: a native `.ai` is not written. SVG, EPS (flat RGB) and PDF
+  masters are delivered; CMYK values travel in the PDF.
 - ODT, ODP: open office formats by export on request.
 
 ## Libraries
@@ -39,8 +39,8 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 - `docx` 9.16.2, MIT [S7]; PptxGenJS 4.0.1, MIT [S8]; pdf-lib 1.17.1,
   MIT [S9]; fontkit 3.0.0 on the registry, MIT [S10] (the repository
-  pins its own version); a QR encoder such as `qrcode` 1.5.4, MIT [S11],
-  which the writer package must vet before use.
+  pins its own version). QR codes: the business kit uses
+  `qrcode-generator`, MIT, pinned in its package file.
 - Ghostscript is used only as an unmodified separate program, as the
   brand kit's print code does now. The licence question is the owner's.
 - LibreOffice (as a check tool), Scribus, sharp's bundled libraries and
@@ -56,11 +56,11 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 ## Worked mini-example
 
-Client asks for "the InDesign files". Answer: we deliver PDF, SVG, DOCX,
-PPTX, fonts and licences, which Illustrator and InDesign can place; an
-IDML file needs an outside designer with InDesign and is a
-separate decision for the owner. The reply is in the hand-off note,
-in plain words.
+Client asks for "the InDesign files". Answer: we deliver PDF, SVG, EPS, DOCX,
+PPTX, fonts and licences, which Illustrator and InDesign can place, and
+our own IDML templates; an IDML of this job needs an outside designer
+with InDesign, a separate decision for the owner. The reply is in the hand-off
+note, in plain words.
 
 ## When the standard move is wrong
 
@@ -74,7 +74,7 @@ PDF placed in their templates. Ask who edits before packing.
 - DOCX or PPTX: a client in Office. Misfit: a client on Google only;
   upload to their own Drive and check the Arabic.
 - SVG: marks, signs and QR. Misfit: photographs.
-- IDML or INDD: refused. Misfit: a client who owns a DTP seat; offer
-  PDF, SVG, DOCX, PPTX, fonts and licences.
+- IDML of a client job or INDD: not promised. A client with a DTP seat
+  gets PDF, SVG, EPS, DOCX, PPTX, fonts and licences.
 - MIT, ISC, BSD or Apache-2.0 libraries only. Misfit: any other
   licence, which is not used.

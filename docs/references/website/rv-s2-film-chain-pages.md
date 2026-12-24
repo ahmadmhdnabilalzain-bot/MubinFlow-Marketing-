@@ -11,8 +11,8 @@ page is checked.
 Trigger: a brief that says scroll through, fly through, walk through,
 "scroll story" or "world" for a business with three to eight places.
 Inputs: the places in order with one line each, the client's own
-photographs of each place, the brand look, the budget the owner has
-approved, whether a phone version is wanted.
+photographs of each place, the brand look, the order's spend cap,
+whether a phone version is wanted.
 Output: one clip per leg, the frames, a timeline, a seam report, the
 page written by the scroll kit, a verification note.
 
@@ -28,8 +28,9 @@ ourselves carry `[unverified]`.
 ## 1. Spending comes first
 
 Generated clips cost money for every attempt. The number of legs and
-attempts is stated to the owner as a figure before anything runs, and
-the owner approves it (spend is the owner's call). Every call goes
+attempts is written on the order as a figure before anything runs,
+inside the order's spend cap; no order step waits on a person from our
+side. Make legs with Muse Video 2 or Happy Wan only. Every call goes
 through the usage gateway; no direct model call is made from a page
 builder. A leg that fails the safety filter is re-run with a calmer
 wording, at most three attempts, before the plan changes.
@@ -98,7 +99,7 @@ wording, at most three attempts, before the plan changes.
 
 - Make the phone chain natively in portrait (9:16), leg by leg, with
   the same hand-off rules; a centre crop of the landscape film is a
-  fallback to name to the owner, never a silent choice.
+  fallback to name on the order, never a silent choice.
 - The phone posters are the portrait chain's first frames, so there
   is no landscape-to-portrait flash when the canvas paints.
 - A phone's address bar showing or hiding fires a resize that only

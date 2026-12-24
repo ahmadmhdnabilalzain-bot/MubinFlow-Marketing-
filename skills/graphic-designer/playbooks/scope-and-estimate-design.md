@@ -49,7 +49,8 @@ reviewers.
      layout; plus the attested-usage check.
    - No templates or tokens: plus 50 per cent on the first job.
    - Client with many reviewers: extra reviewers feed one
-     consolidated list in the two rounds; more rounds are
+     consolidated list in the order's rounds (two on a website or logo,
+     one on a social piece); more rounds are
      new orders, priced at the owner's price and paid first.
    - Regulated sector (healthcare, finance): plus the
      time for compliance review and waiting (1 to 3 working days).
@@ -109,7 +110,7 @@ When the client says "can we do it in five days", "halve the fee" or
 "we need it cheaper" [judgment]:
 1. The floor = the checks that are never cut (contrast, rights,
    Arabic read, compliance flag) + one hero asset + the template +
-   the two rounds. Add its hours from the table: that number
+   the order's rounds. Add its hours from the table: that number
    is the minimum scope, in hours.
 2. Cut in this order: extras, then variants, then contingency. The
    floor itself is never cut.
@@ -199,8 +200,8 @@ tested with the real strings, not placeholder text.
 Decisions: "pure" and "doctor recommended" are not shown: the first is
 a claim that needs proof and the second an endorsement; both go to
 `compliance`. Photographs of the shopkeeper with no release are held
-(`frameworks/photo-release.md`). A stock bee-farm picture from abroad
-is not shown as the shop's own place. Fonts: only open-licence faces,
+(`frameworks/photo-release.md`). No stock bee-farm
+picture is used (4sg). Fonts: only open-licence faces,
 for example Noto Naskh Arabic, Tajawal or IBM Plex Sans Arabic, with
 the licence line recorded; a font "from an old job" stays out until its
 licence is seen in writing. The client reply says what they get, what is

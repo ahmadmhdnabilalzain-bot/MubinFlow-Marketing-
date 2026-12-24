@@ -31,14 +31,13 @@ the second page.
 
 ## Production
 
-- Viewed: 31 pieces (24 films, 7 stills or carousels). Plainer than the other
-  accounts: talking heads, event audio and fight clips; 8 of 24 films have no
-  music; 16 have a male voice, mostly English from creators.
+- Viewed: 28 pieces (21 films, 7 stills or carousels); three more films were
+  not seen (the viewer never received them). Plainer than the other
+  accounts: talking heads, event audio and fight clips; 8 of 21 films have no
+  music; 15 have a male voice, mostly English from creators.
 - Arabic type appears in 5 records (fight cards, lower thirds). Pace: 3 to 5
   cuts per 10 s in most films, slower than the other sport accounts.
-- Mixed content: creator talk pieces, event recaps, fight clips, and one piece
-  the viewer read as an unrelated skin-care ad with a female English voice-
-  over, which suggests paid or shared content on the feed.
+- Mixed content: creator talk pieces, event recaps and fight clips.
 - People: fighters and creators speaking to camera with real lip-sync.
 - Piece records: ufcmena-pieces-1.md to ufcmena-pieces-6.md.
 
@@ -50,14 +49,16 @@ the second page.
   fighters named in Arabic.
 - Calls to action: "choose your fighter" (a poll-like carousel); the event
   date as the urgency.
-- Dialect: appears MSA with light drama; not confirmed by a native editor.
+- Dialect: appears MSA with light drama [judgment].
 
 ## The 5 best pieces (by public engagement in the sample)
 
 - https://www.instagram.com/reel/Dgp72aOIfj6/ 4.4K likes, 613K plays, 85 s.
-  The best reel by far; long form works for a fighter story.
+  The best reel by far; long form works for a fighter story
+  (from its caption and counts; not seen).
 - https://www.instagram.com/reel/DgvR-9PtB-6/ 2.5K likes, 35K plays, 53 s.
-  "The king defends his throne"; fight-night teaser.
+  "The king defends his throne"; fight-night teaser (from its
+  caption; not seen).
 - https://www.instagram.com/p/DgxA-U3iInv/ 1.8K likes. "Choose your fighter"
   carousel; works by an interactive ask.
 - https://www.instagram.com/p/DgpF4wQqYR6/ 954 likes. A single picture of the
@@ -81,11 +82,12 @@ Capability: agent and tool: verdict.
 
 What closes each Gap or Close:
 
-- Talking head: face, hands, and lip-sync must hold for 20 to 85 s; test long
-  runs per voice and language.
+- Talking head: face, hands, and lip-sync must hold for 20 s and more;
+  test long runs per voice and language.
 - Fighters: a fighter's body, scars and gloves in combat motion are beyond
   what is proven; fight footage comes from the rights holder.
-- Arabic voice-over: needs a dialect check by a person and a test set.
+- Arabic voice-over: needs the Arabic gate and a test set; formal MSA
+  unless the client asks for a dialect.
 
 ## Needs real filming, people or products
 

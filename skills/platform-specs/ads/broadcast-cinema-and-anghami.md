@@ -82,7 +82,7 @@ house.
   companion image size and safe area; Arabic copy and
   approval rules; lead time; reporting (impressions, listen-
   through) and who sends it. Record the answer in
-  [audio ads](audio-ads.md) with the date and the name.
+  the order's notes with the date and the name.
 
 ## When the standard move is wrong
 
@@ -97,7 +97,7 @@ exhibitor before delivery.
 
 ## Advanced methods
 1. **Three-meter workflow.** Measure integrated LUFS and true peak for
-   broadcast; measure Leq(m) with a room meter for cinema; measure
+   broadcast; ask the sales house for the Leq(m) reading for cinema; measure
    loudness range for radio and keep it under about 8 LU [judgment].
 2. **Delivery pack.** Per destination: master file, stems, a one-page
    spec record with the date and the name of the person who gave it,
@@ -126,6 +126,6 @@ against the page text by script, with every mismatch read by hand: [S14481]
 [S123] [S124] [S121] [S125].
 Not readable today (bot check, script-only page or empty): [S122]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

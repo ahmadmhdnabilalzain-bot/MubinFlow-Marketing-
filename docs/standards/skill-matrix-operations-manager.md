@@ -139,7 +139,7 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 
 ### OM06. SOPs and automation
 
-- Mastery: writes a procedure a new person or agent follows exactly,
+- Mastery: writes a procedure a fresh agent follows exactly,
   and automates only what is stable, with a stop for what is not.
 - Proof task: write the SOP for one daily task; give it to a fresh
   agent and watch.

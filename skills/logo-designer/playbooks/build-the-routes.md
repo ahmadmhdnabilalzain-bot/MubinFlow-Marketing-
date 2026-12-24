@@ -32,15 +32,17 @@ is between ideas and not between finishes.
    `harpercollins.md` and `polene.md` in the studied library were
    drawn this way round. Done when each mark has a module and a
    frame.
-2. Draw the idea and nothing else. Construct from whole shapes on
-   the grid; keep the parts few and alike (`chase.md`, `slack.md`).
-   For a wordmark, begin from a face chosen for a reason, outline
-   it with `outlineText`, and redraw only the letters that carry
-   the move or break the rhythm (`perfume-palace.md`, `mobil.md`).
-   Done when the concept's sentence can be read off the drawing
-   by a blind model reader (`packages/stranger-test`) that has not
-   seen the sentence.
-3. Draw the Arabic and the Latin in the same sitting. Decide the
+2. Draw the idea and nothing else. A symbol is first designed by a
+   picture model from the concept's sentence, one colour and without
+   letters, then made a clean vector master (5be). Construct from whole shapes
+   on the grid; keep the parts few and alike (`chase.md`, `slack.md`). For a
+   wordmark, begin from a face chosen for a reason, outline it with
+   `outlineText`, and redraw only the letters that carry the move or break the
+   rhythm (`perfume-palace.md`, `mobil.md`). Done when the concept's sentence
+   can be read off the drawing by a blind model reader
+   (`packages/stranger-test`) that has not seen the sentence.
+3. Where the brand has an Arabic and a Latin name (4pu), draw both in
+   the same sitting. Decide the
    pairing first: a matched pair (same stroke, height and corner,
    as `nike-fc-dubai.md` and `mira.md`) or balanced opposites
    (`isdar.md`), and which script leads
@@ -99,8 +101,7 @@ is between ideas and not between finishes.
 
 Five marks built to the same level; each ranked for a written
 reason, each with a stated small form; both scripts drawn together;
-paths only; each symbol a clean master with its picture request
-(5be); fonts carry
+paths only; no raw generated picture and no raw trace; fonts carry
 licence lines
 ([rights and fonts](../frameworks/rights-and-fonts.md)).
 

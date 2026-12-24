@@ -1,5 +1,9 @@
 # The price-rise conversation
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+Never sent by an agent: the owner sets and announces any price change.
+
 Verified: 2026-12-13
 
 Read when fees must rise at renewal, after scope growth, or because of
@@ -9,8 +13,8 @@ this file is how to say it.
 
 ## Method
 
-1. Decide the number with the managing director agent before any
-   client talk: the new rate, the floor, and what you trade.
+1. The owner decides the number before any client is told: the new rate
+   and what may be traded.
 2. Check the contract: a fixed price binds for its term; a mid-term
    rise needs the client's agreement, unless the contract sets an
    indexation clause. Courts may adjust a contract for exceptional,

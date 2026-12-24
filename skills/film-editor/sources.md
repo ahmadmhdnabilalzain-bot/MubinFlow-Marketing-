@@ -226,9 +226,10 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: nothing; the pages returned 403 to curl and were not read;
-  every Premiere statement in this pack is [unverified] or rests on
-  S31 of the video-editing pack
+- supports: nothing; this address returned 403 to curl and was not
+  read; the Premiere statements rest on the Adobe pages read through a
+  browser reader on 2026-12-14 (S16703 to S16709), or are marked
+  [unverified]
 ## S28
 - title: Theatrical trailer length cap of two minutes thirty seconds
 - publisher: Motion Picture Association (advertising administration)
@@ -758,52 +759,6 @@ Every source used in this pack. Tags in the pack are source ids.
   deterministic MP4; renderer seeks each frame in headless Chrome and
   encodes with FFmpeg; Node.js 22.19 or later and FFmpeg required;
   compares itself with Remotion (React, source-available licence)
-
-## S14907
-- title: Remotion documentation, creating a project and rendering
-- publisher: Remotion
-- url: https://www.remotion.dev/docs/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: videos built as React code; server-side, client-side and
-  Lambda rendering; an OpenTimelineIO section; a separate commercial
-  licence page (terms not read here)
-
-## S16700
-- title: Remotion documentation, License & Pricing
-- publisher: Remotion AG
-- url: https://www.remotion.dev/docs/license/pricing
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Free licence: individuals and companies of up to 3 people; Company
-  licence from 4; Creators USD 25 a month per seat; Automators USD 0.01 a
-  render, USD 100 a month minimum; Enterprise from USD 500 a month
-
-## S16701
-- title: Remotion documentation, License FAQ
-- publisher: Remotion AG
-- url: https://www.remotion.dev/docs/license/faq
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: agency delivering only a finished file: only the agency's
-  headcount counts; client owning or running the project: headcounts add;
-  hired studios and contractors add; free licence needs no contact and has no
-  feature limit; commercial use allowed unless selling Remotion itself; render
-  telemetry rules
-
-## S16702
-- title: Remotion documentation, 5.0 license changes
-- publisher: Remotion AG
-- url: https://www.remotion.dev/docs/license/5-0-changes
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: from Remotion 5.0 contractors and founders count in headcount;
-  Automators must report usage; automatic billing optional; staying on 4.0 is
-  allowed
 
 ## S16703
 - title: Premiere, Sequence settings reference

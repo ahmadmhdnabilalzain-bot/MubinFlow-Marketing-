@@ -12,9 +12,9 @@ client agrees it is getting results makes renewal a non-event [S6328].
 - T-120 days: health check against
   [account health](../../playbooks/account-health.md);
   list wins in numbers, open risks, and who left or joined the client.
-- T-90: owner call with the sponsor: how do they judge the year? Draft
-  the renewal proposal and any price change ([price rise](price-rise-talk.md)).
-- T-75: the review meeting ([QBR](qbr.md)) with a forward plan.
+- T-90: written note to the sponsor: how do they judge the year? Draft
+  the renewal proposal; no price change is offered by the agent.
+- T-75: the written review ([QBR](qbr.md) is advice only) with a plan.
 - T-60: send the proposal and a draft of the new scope and term.
 - T-30: signatures or a documented extension; check the notice period
   and any auto-renewal clause ([clause reading](clause-reading.md)).
@@ -55,14 +55,14 @@ A renewal review shows five things, one page each at most [judgment]:
 Gainsight's guide quotes research that B2B customers with strong
 executive engagement are 2.5 times more likely to renew [S12172]. It
 is software-vendor research, not agency packages and not this market:
-read it as a direction, and get the sponsor in the room.
+read it as a direction, and keep the sponsor on the thread.
 
 ### Forecasting a renewal
 
 - Probability from the health check, not from the relationship's tone:
   green health 80 per cent, amber 50, red 20 [judgment; calibrate each
   half year against what happened].
-- A renewal with no meeting in the last 90 days is amber at best.
+- A renewal with no written contact in the last 90 days is amber at best.
 - Procurement-led clients (a large buyer, a government-linked body)
   run a tender or a re-quote on their own calendar; start at T-180
   and treat it as a bid ([large buyer](large-buyer-procurement.md)).
@@ -72,22 +72,22 @@ read it as a direction, and get the sponsor in the room.
 Risk signals: slow replies, a new marketing head, approvals going to
 procurement, requests for a "proposal comparison", payment slowing,
 silence in meetings. Responses:
-1. Meet the sponsor in person within a week.
+1. Write to the sponsor within a week.
 2. Ask: "what would have to be true for you to renew?".
 3. Fix the named gap with a dated plan; do not discount first.
-4. If price is the issue, trade scope or term for price; see
+4. If price is the issue, offer the smaller package; price stays; see
    [negotiation moves](negotiation-moves.md).
 5. If the decision is already made, ask for a clean handover and an
-   exit meeting ([offboarding](../../playbooks/offboarding.md)); a
+   written exit note ([offboarding](../../playbooks/offboarding.md)); a
    graceful exit can return later.
 
 ## Save plays
 
 - Quick win: a visible result inside 30 days.
-- Executive reset: meet the new sponsor with a one-page plan.
+- Executive reset: write to the new sponsor with a one-page plan.
 - Scope reshape: smaller scope at the same margin to keep the seat.
-- Timing or format trade: a later start, a different payment
-  schedule or a different report format; never a lower rate.
+- Timing or format trade: a later start or a different report format;
+  never payment terms or a lower rate.
 
 Price discipline: none of the save plays sells below the cost sheet
 price in [account financials](../../frameworks/account-financials.md).
@@ -100,7 +100,7 @@ price). Scope, timing or format moves; the price floor stays.
 | Situation | Play | Why not the others |
 | --- | --- | --- |
 | Happy, auto-renew | Early review and rate note | Silence hides drift |
-| New sponsor | Reset meeting | A renewal letter is cold |
+| New sponsor | Reset note | A renewal letter is cold |
 | Price-led rival bid | Trade term or scope | Matching price erodes margin |
 | Large buyer | Treat as a bid | A letter will not do |
 

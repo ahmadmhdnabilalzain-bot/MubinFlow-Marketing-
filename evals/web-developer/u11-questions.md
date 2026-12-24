@@ -5,7 +5,8 @@ Answer from the pack alone. Each shows the expected answer and file.
 ### Q1
 Which model makes a site picture, which one makes a site picture with
 people, and what setting chooses each?
-Expected: GPT Image 2.6 for `need: site-imagery`; Nano Banana 3 for
+Expected: Nano Banana 3 for both: site pictures through `need:
+  site-imagery` (their layers are lifted out), people through
   `need: people`. The studio GPU model is neither: it is only the
   fallback.
 

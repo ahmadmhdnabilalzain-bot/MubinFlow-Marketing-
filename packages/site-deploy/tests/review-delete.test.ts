@@ -1,5 +1,6 @@
 // A rollback takes back what the publish itself made, by the id it
-// kept, and nothing else.
+// kept, and nothing else. A host of files is never written over: its
+// adapter refuses both, and the switch is the only way there.
 import { describe, expect, it } from "vitest";
 import { wordpressAdapter } from "../src/adapters/wordpress";
 import { fileHost, type FileOps } from "../src/fileHost";
@@ -85,7 +86,7 @@ function disk(start: Record<string, string>, foldCase = false) {
     remove: async (p) => { files.delete(real(p)); },
   };
   const host = fileHost({ type: "sftp", platform: "sftp", root: "/r", ops,
-    stagingDir: "_staging", stagingGuard: [], broad: false });
+    broad: false });
   return { files, host };
 }
 const nothing = { files: [], notes: [], limits: [] };
@@ -93,20 +94,21 @@ const nothing = { files: [], notes: [], limits: [] };
 describe("review-files: what the backup did not hold", () => {
   it("is not removed when the server ignores capitals", async () => {
     const d = disk({ "/r/about.html": "theirs" }, true);
-    const backup = await d.host.backup();
-    const made = await d.host.deploy([{ path: "About.html",
-      bytes: enc("ours") }], "live");
-    await d.host.rollback({ deployed: made, backup });
+    await d.host.backup();
+    await expect(d.host.deploy([{ path: "About.html",
+      bytes: enc("ours") }], "live")).rejects.toThrow(/by the switch/);
     expect([...d.files]).toEqual([["/r/about.html", "theirs"]]);
   });
   it("is not removed when the client added it after the copy",
     async () => {
       const d = disk({});
       d.files.set("/r/late.html", "theirs");
-      const made = await d.host.deploy([{ path: "late.html",
+      await expect(d.host.deploy([{ path: "late.html",
         bytes: enc("ours") }, { path: "a/new.html", bytes: enc("x") }],
-      "live");
-      await d.host.rollback({ deployed: made, backup: nothing });
+      "live")).rejects.toThrow(/by the switch/);
+      await expect(d.host.rollback({ backup: nothing, deployed: {
+        id: "d", target: "live", url: "", created: ["late.html"] } }))
+        .rejects.toThrow(/by the switch/);
       expect([...d.files]).toEqual([["/r/late.html", "theirs"]]);
     });
 });

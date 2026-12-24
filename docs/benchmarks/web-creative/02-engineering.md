@@ -81,8 +81,7 @@ The rule is in `reduced-motion-and-lottie-weight.md`; for 3D add:
 
 - Under `reduce`: no autoplay camera moves, no scroll-hijack, no
   parallax; show the still pose or a slow 2 to 4 degree sway at
-  most; Lenis off (it turns smoothing off by itself from 1.3.26,
-  re-read; verify in the build).
+  most; no smooth-scroll library, with or without `reduce`.
 - Under `reduce`, scroll-driven scenes become a static sequence of
   stills, each with its text.
 - A play or pause control for anything that moves over 5 seconds
@@ -103,7 +102,7 @@ The rule is in `reduced-motion-and-lottie-weight.md`; for 3D add:
   the canvas, with contrast checked against the live background.
   In-canvas text is for display words only and repeated in HTML.
 - Do not trap the keyboard; do not hijack the scroll wheel; keep
-  native scroll position (Lenis does) so find, anchors and the
+  native scroll (no smooth-scroll library) so find, anchors and the
   keyboard keep working.
 - Do not claim the site meets WCAG; list what was checked.
 
@@ -140,8 +139,8 @@ The rule is in `reduced-motion-and-lottie-weight.md`; for 3D add:
   built as a picture or as geometry made with proper shaping
   (`skills/blender/three-d-arabic-text.md`), never typed into an
   unshaped text object. Body Arabic stays HTML. Every Arabic word in
-  a scene is read by a person (`LEDGER.md` 4cx: no native speaker
-  on the team, so the attested-usage check applies).
+  a scene is checked by the Arabic gate and editor, never by a person
+  (`LEDGER.md` 4cx), with the attested-usage check.
 - Layout mirrors: an RTL page mirrors scene composition, scroll
   direction cues and carousels; numbers and Latin names keep their
   direction. `bilingual-rtl-pages.md` has the page rules.

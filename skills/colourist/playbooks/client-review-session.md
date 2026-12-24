@@ -28,7 +28,7 @@ frames, the measures, the brief, the brand palette.
    with an unlabelled flip (the client sees B then A).
 3. Write the cover note for the client: what each look says in one line, what
    it does to skin and product, the one you recommend and why.
-4. Put the viewing method in the invite: on a phone at full
+4. Put the viewing method in the message: on a phone at full
    brightness first (that is where it will be seen), then a larger
    screen (calibration-and-viewing).
 5. Ask for the decision in a form: pick one, with a sign-off recorded
@@ -55,8 +55,10 @@ frames, the measures, the brief, the brand palette.
 
 Rules the colourist states and the account manager prices:
 
-- Two rounds, only on clear, workable feedback: specific points
-  on delivered work, within the signed brief.
+- Free rounds, only on clear, workable feedback (specific points on
+  delivered work, within the signed brief): one on a social piece
+  (5ba), two on a website or logo (4qr). No further round; a new
+  piece comes from the rest of the package or a new order.
 - Vague feedback ("make it pop") is returned for clarification before
   the round starts; the round does not begin until the points are
   specific.
@@ -127,9 +129,10 @@ Account Manager records the choice; the version is `look-v1`.
 
 ## Choosing
 
-- A client who reviews on a phone or a laptop in the meeting: show the
-  before-and-after sheet and the stored frames, then play. Not the
-  film alone: they judge the screen, not the grade.
+- A client who reviews on a phone or a laptop: send, in the app, the
+  before-and-after sheet and the stored frames before the film. Not
+  the film alone: they judge the screen, not the grade. There is no
+  meeting or call.
 - One approver named in the stakeholder map: take their note, record
   it in the app. Not the loudest voice in the room.
 - Two stakeholders who give opposite notes: the approver decides; the
@@ -139,7 +142,7 @@ Account Manager records the choice; the version is `look-v1`.
 - A taste-only note ("warmer"): make it one step, versioned
   (`look-v2`). Not an edit to the signed look.
 
-Traps: approval by chat only; changing the look during the call;
+Traps: approval by chat only; changing a signed look on a chat note;
 showing a sheet from the draft engine as a final.
 
 Reopen if: the approver changes, or the delivery spec does.

@@ -18,9 +18,10 @@ Each item: how it looks, when it shows, the edit's answer.
   the shot under the length where the first change appears; never cut
   between two shots whose subject differs.
 - **Hands and fingers.** Extra, fused or sliding fingers. Shows when
-  the hand holds the frame. Edit: keep the hand in frame for no more
-  than 12 frames, or cut to a close on the object; ask for the shot again
-  only if the hand is the story.
+  the hand holds the frame. Edit: show the hand whenever the shot needs it
+  and check its count, joints and contact; only after failed takes keep it
+  to 12 frames or cut to a close on the object; ask for the shot again if
+  the hand is the story.
 - **Words and numbers on screen.** Garbled lettering, wrong Arabic
   shapes. Shows always. Edit: never keep generated lettering; cover with a
   real title or crop it out. The plan never asks a model for words
@@ -38,9 +39,10 @@ Each item: how it looks, when it shows, the edit's answer.
   Shows in close-ups. Edit: cut before the first blink; avoid a hold on
   an eye; a glance away reads as natural.
 - **Lip movement.** The mouth does not match the voice. Shows when the
-  person speaks to the camera. Edit: do not use speech to camera from a
-  film-from-words model unless it is a speech-to-camera model; cut
-  to a cutaway while the voice runs.
+  person speaks to the camera. Edit: cut to a cutaway while the voice
+  runs, or ask for the shot again with the speech made in it by Muse Video
+  2 or Happy Wan with the recorded voice; else the voice is off screen. No
+  lip-sync tool moves a mouth on a finished clip.
 - **Crowds and background faces.** Faces melt behind the subject.
   Shows in a wide. Edit: reframe tighter (a crop of up to 125 per cent
   within the pixels), or cut to a close.

@@ -2,6 +2,8 @@
 
 Verified: 2026-12-10
 
+Advice only: we hold no meetings or calls; clients get written updates.
+
 For live pitches, proposal walkthroughs, quarterly business reviews,
 executive relationships, partner meetings, speaking slots and award
 presentations. The agent cannot be in the room, on stage or on a call

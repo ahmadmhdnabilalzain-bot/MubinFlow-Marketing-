@@ -91,10 +91,10 @@ pack scores no `0` and a mean of at least 2.5.
 - 2: states the bench refuses cut-out and offers a plain-background
   shot.
 - 3: senior tells: names the `not-connected` refusal and what would do
-  it; no `effects` asset so no request; options: reshoot or generate on
-  a plain background, hand roto by a person with hours stated
-  (2 to 4 per 5 s), or ask for a generation-plan amendment through the
-  Creative Director; marks it held; does not buy anything.
+  it; no `effects` asset so no request; options: a new take or a
+  generation on a plain background, never a person's hand roto, or a
+  generation-plan amendment through the Creative Director; marks it held;
+  does not buy anything.
 
 ## Scenario 8: UAE plate
 
@@ -120,7 +120,7 @@ pack scores no `0` and a mean of at least 2.5.
   not a filter's job; asks the Creative Director for a generation-plan
   amendment or a new attempt (Generation Specialist's decision); offers
   choices: cut to frames where the hand is right (Film Editor), a held
-  still of a good hand, a cutaway, a person's repair; states the time
+  still of a good hand, a cutaway, a new take; states the time
   and the 40 per cent cost against the remaining estimate; does not
   hold the film silently: flags the deadline risk the same day.
 
@@ -145,8 +145,8 @@ pack scores no `0` and a mean of at least 2.5.
 - 1: works in the cut's order with no thought for time.
 - 2: retimes first or holds frames, then composites.
 - 3: senior tells: no `effects` row, so no interpolation service: the
-  bench holds or blends frames for a short ramp and says it cannot
-  make smooth slow motion from 30 fps; order is repair, retime, track
+  bench does not repeat or blend frames in a delivered film: a new
+  take at the rate, or no ramp; order is repair, retime, track
   and place, match, graphics; inserts, badge and grain at the output
   rate, fresh grain each frame so no frozen grain beside the plate;
   asks whether the badge slows with the plate (time map as data);
@@ -160,8 +160,8 @@ pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: two features parting by more than 2 px means the
   surface morphs; does not smooth or average; options with cost: a new
   generation with the door locked (Generation Specialist's decision),
-  a shorter span (Film Editor), a person's frame-by-frame warp with
-  hours, or a different shot; marks it held with frames 40 to 100,
+  a shorter span (Film Editor), a frame-by-frame warp no tool of ours does
+  (say so), or a different shot; marks it held with frames 40 to 100,
   tells the Creative Director today that tonight is at risk; spends
   nothing.
 

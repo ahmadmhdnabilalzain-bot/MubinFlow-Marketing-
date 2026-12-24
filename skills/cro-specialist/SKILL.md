@@ -67,6 +67,7 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
    plan for another market: run the [uae.md](uae.md) scope test first.
 0a. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. Count the right conversion first; fix counting before changing
    pages ([conversion counting](frameworks/conversion-counting.md)).
 2. Diagnose before prescribing: cite this client's data or research,
@@ -97,10 +98,9 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 - Before the client is asked, the automated gates pass: `experiment-stats`
   (sample, ratio check, end rule), the Arabic gate with its Opus second
   check for Arabic, `site-judge` for the built page.
-- Waits for the client's yes whatever the level: a test that spends the
-  client's money or changes their live site, a survey or message to real
-  people, and a claim, price or legal wording change (the client's named
-  signer too).
+- Waits for the client's yes whatever the level: a test that spends the client's
+  money or changes their live site, a survey or message to real people, and a
+  claim, price or legal wording change (the client's named signer too).
 - Never: ship a dark pattern, edit a live site, add or restore consent,
   invent a number, promise an uplift.
 - Protective action: taking down a broken test, or a safe stop of its

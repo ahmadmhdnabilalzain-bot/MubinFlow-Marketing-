@@ -28,8 +28,8 @@ from the camera exists only to match the two.
    clock drift; stretch the sound by the ratio, or re-sync in pieces.
    [judgment]
 
-One tolerance: offset within 1 frame of the project frame rate (40 ms
-at 25 fps, 42 ms at 24 fps); over 1 frame is a fail. [judgment] Sound
+One tolerance: offset within 1 frame of the project frame rate (42 ms
+at 24 fps, 33 ms at 30 fps); over 1 frame is a fail. [judgment] Sound
 ahead of picture is the more noticeable error [judgment], so when an
 offset is doubtful leave sound at zero or slightly late, never early.
 
@@ -42,8 +42,8 @@ offset is doubtful leave sound at zero or slightly late, never early.
   tk1`). Wild tracks (sound recorded with no picture) are marked `WT`
   with the location and are logged like clips.
 - Timecode: all devices on one master at start, jam-synced; log the
-  frame rate and whether drop-frame is in use (conform-and-
-  interchange.md).
+  frame rate and whether drop-frame is in use
+  (conform-and-interchange.md).
 
 ## Several cameras on one scene
 

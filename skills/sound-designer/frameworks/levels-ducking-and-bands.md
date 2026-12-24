@@ -17,8 +17,9 @@ are starting points. [judgment]
 
 ## Gaps against the voice (short-term loudness)
 
-- Music under speech after ducking: 12 to 18 dB below the voice; a
-  music-led spot with one line of speech 8 to 10 dB.
+- Music under speech after ducking: 12 to 18 dB below the voice, never
+  under 12, a music-led spot with one line included (a cinema trailer's
+  third act in a calibrated room is the one exception, below).
 - Music unducked, between lines: 6 to 8 dB below the voice; never above
   the voice.
 - Accent effects 6 to 10 dB below the voice; beds 20 to 30 dB below.
@@ -133,7 +134,9 @@ Each line is the owner of the number, read from its own page today.
 - Vendor tolerances below (Spotify, Netflix, YouTube) are as the
   vendor's page quoted them on 2026-12-14; none is a primary standard
   and each is [unverified] until the live sheet is opened for the job.
-- Spotify (audio ads and music): normalises to -14 LUFS by ITU 1770 at
+- Spotify audio ads follow their own sheet: -16 LUFS plus or minus
+  1.5, peak -2 dBTP.
+- Spotify music: normalises to -14 LUFS by ITU 1770 at
   playback, and asks -14 integrated and -1 dBTP at most; a master
   louder than -14 keeps true peak under -2 dBTP. Softer files are
   lifted only as far as headroom allows, keeping 1 dB spare. Listener
