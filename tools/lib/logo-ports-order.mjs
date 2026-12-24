@@ -135,5 +135,6 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
+    job: id,
     symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }) };
 }

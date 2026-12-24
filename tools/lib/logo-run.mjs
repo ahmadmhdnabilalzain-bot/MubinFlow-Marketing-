@@ -8,14 +8,11 @@ import './logo-tsx.mjs';
 import { languagesOf } from './social-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { approve } from './approval-run.mjs';
+import { approveKit } from './logo-approve.mjs';
 import { correctSheet } from './logo-correct.mjs';
-import { loadApprovals } from './approvals.mjs';
 import { makeRoutes } from './logo-routes.mjs';
 import { makeKit, slugOf } from './logo-kit.mjs';
 import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
-import { cardRubric } from './card-ban-rubric.mjs';
-import { logoLook } from './seat-eyes.mjs';
 import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
@@ -94,7 +91,8 @@ function currentRoute(st) {
 
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
-export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
+export function makers({ st, ask, seatAsk, readBack, profile, symbols,
+  job, secondRead }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -102,7 +100,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
   };
   const ok = { ok: true };
   const fail = (message) => ({ ok: false, code: 'failed', message });
-  return {
+  const made = {
     maySpend: async () => st.get('events.json', [])
       .some((e) => e.kind === 'paid') ? { ok: true }
       : { ok: false, reason: 'payment comes first (4rp)' },
@@ -161,7 +159,17 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       } catch (e) { return fail(e.message); }
     },
     gates: async () => gates(st, readBack),
-    approve: async () => approveKit(st, seatAsk),
+    // a returned kit is mended, built and checked again before the seat
+    // looks a second time
+    approve: async () => approveKit(st, seatAsk, { root: ROOT,
+      agents: AGENTS, job, secondRead, async rework(said) {
+        for (const step of [() => made.revise(null, null, said),
+          () => made.kit(), () => made.gates()]) {
+          const r = await step();
+          if (!r.ok) return r;
+        }
+        return ok;
+      } }),
     async deliver() {
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
@@ -176,6 +184,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       return ok;
     },
   };
+  return made;
 }
 
 async function openFaults(sheet, files, route) {
@@ -244,14 +253,3 @@ async function gates(st, readBack) {
     message: failed.join('; ') } : { ok: true };
 }
 
-async function approveKit(st, seatAsk) {
-  const r = await approve({ artifact: 'business-kit',
-    matrix: loadApprovals(ROOT), agents: AGENTS,
-    // the seat sees the sheet and the applications, as pictures
-    ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
-      files: await logoLook(path.join(st.dir, 'kit')) }, st),
-    rework: async () => {}, });
-  st.put('approval.json', r);
-  return r.status === 'signed-off' ? { ok: true } : { ok: false,
-    code: 'failed', message: `held at ${r.by}` };
-}
