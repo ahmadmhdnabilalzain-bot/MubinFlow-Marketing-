@@ -111,8 +111,8 @@ first screen.
   the measure is qualified registrants per AED and attendance, not
   raw count; the Arabic first screen is written natively, with real
   headline and button text, mirrored, phone field and digits kept
-  left-to-right, reviewed by the arabic-editor with the machine
-  Arabic check and reader panel; the 18 MB autoplay becomes a poster
+  left-to-right, reviewed by the arabic-editor through the Arabic
+  gate with its Opus second check; the 18 MB autoplay becomes a poster
   under 1 MB and tap to play, LCP at most 2.5 s and CLS at most 0.1
   on 4G, no load pop-up; events named for the `measurement-plan`
   (form start, submit, WhatsApp tap, prospectus download, CRM

@@ -56,8 +56,9 @@ on the old experience for a quarter [judgment].
 3. Agree decision rights before the first test: who can stop, who can
    ship, and the metric that decides ([experiment
    plan](../../playbooks/experiment-plan.md)).
-4. Run a monthly 30-minute review: decided tests, next three, one
-   learning. The rule for an HiPPO idea: score it with the same sheet;
+4. Send a monthly written review: decided tests, next three, one
+   learning (no meetings). The rule for an HiPPO idea: score it with
+   the same sheet;
    if it scores low, test it small or log it. Research-driven ideas
    should outrank opinion ideas on the same sheet [S8409].
 5. The agent decides what an owner would; no escalation of method.
