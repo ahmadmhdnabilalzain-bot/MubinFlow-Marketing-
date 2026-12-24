@@ -17,10 +17,10 @@ run weak node tools/weak-tests.mjs &
 run handover node --import tsx --test tools/done-gate.test.mjs \
   tools/rules-4up.test.mjs &
 # types: the packages that differ from what GitHub already has; every one
-# when tools/lib changed, for packages import from it
+# when a tools file that a package reads has changed
 base=origin/$(git rev-parse --abbrev-ref HEAD)
 only=(--filter "[$base]")
-git diff --quiet "$base" -- tools/lib || only=()
+[ "$(node tools/lead/types-reach.mjs "$base")" = changed ] || only=()
 run types pnpm -r "${only[@]}" --if-present typecheck &
 wait
 bad=0

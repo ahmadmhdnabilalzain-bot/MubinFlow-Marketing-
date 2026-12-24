@@ -8,7 +8,9 @@
   "to them (LEDGER 4ot, 4ox). notes: a model is given the note, not",
   "frames. not-claude: code or a person only. open: frames reach a",
   "model through a tool answer or the runner; each is debt under 4ox,",
-  "and the list can only shrink. tools/video-paths.test.mjs holds it."
+  "and the list can only shrink. owner-5cn: the owner's order of 24 Dec:",
+  "agents check the visuals of the clean pool's cases; one tool, no more.",
+  " tools/video-paths.test.mjs holds it."
  ],
  "paths": [
   {
@@ -485,6 +487,11 @@
    "path": "packages/video-tools/src/stills.ts",
    "status": "not-claude",
    "why": "closed: order_pictures refuses sheet and still (4ox)"
+  },
+  {
+   "path": "tools/clean-pool-pictures.mjs",
+   "status": "owner-5cn",
+   "why": "still sheets of the reference website cases; seats see them"
   }
  ]
 }
