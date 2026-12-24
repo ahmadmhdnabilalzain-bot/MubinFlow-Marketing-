@@ -182,9 +182,9 @@ Pitfalls: pseudo-elements belong to `:root`, so write
 (`(*.tile)`) beats `(*)`, so the reduced override must list `(*)`,
 `(*.tile)` and `(hero)`; `display: grid` beats `hidden`, so add
 `.tile[hidden] { display: none }`; `getAnimations({ subtree: true })`
-is needed to see the pseudo animations when debugging. Support (from
-memory, not re-tested here): Chrome and Edge 111+, types 125+; Safari
-18+; Firefox lacks it, and `update()` then simply runs.
+is needed to see the pseudo animations when debugging. Support (our
+judgement from memory, not re-tested here): Chrome and Edge 111+,
+types 125+; Safari 18+; Firefox lacks it, and `update()` then simply runs.
 
 ## Look, and the owner bans it must respect
 

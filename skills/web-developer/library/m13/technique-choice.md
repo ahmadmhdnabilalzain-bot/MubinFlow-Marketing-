@@ -6,7 +6,8 @@ Use when: a brief says "something moving", "a 3D feel" or "like that
 award site" and you must pick the cheapest technique that does the job.
 Whether the effect is justified at all:
 `../../frameworks/open-motion-stack.md`. Default tools are open
-(Motion; LEDGER 4dx, 4sh); GSAP only under the client's licence.
+(Motion; LEDGER 4dx, 4sh). GSAP is never used on a site we build;
+studying a reference that uses it is fine.
 A brand or sales site starts at the top rung: LEDGER 4in,
 `../../frameworks/premium-brand-sites.md`.
 
