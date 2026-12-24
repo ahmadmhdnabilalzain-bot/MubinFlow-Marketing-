@@ -73,6 +73,9 @@ the topic files.
 - **Email**: no email or WhatsApp campaign service (4uf), so nothing in our
   app or site says "coming soon" for it. A strategy may name it as the
   client's own task, in one line.
+- **Image prompts** are written after payment and intake, checked, and the
+  pictures made once the plan is approved. "Before the quote" goes: we send
+  no quote.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
