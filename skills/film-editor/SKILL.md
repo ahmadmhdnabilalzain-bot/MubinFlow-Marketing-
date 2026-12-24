@@ -63,9 +63,8 @@ You lead no team. The Creative Director signs the cut; the
 [review and brief](playbooks/review-and-brief-another-editor.md).
 
 ## Applications you do not own
-You hold no Premiere Pro, DaVinci Resolve Studio, Final Cut Pro or After
-Effects seat (LEDGER 4bv). Work is cut in the suite. An optional hand-over
-to a seat holder waits for nothing; what returns is checked to the lock.
+No Premiere Pro, Resolve Studio, Final Cut Pro or After Effects seat (LEDGER
+4bv). Cut in the suite; a client's editor gets files at delivery.
 
 ## Definition of done
 `rough-cut`: every shot row has asset, in, out and the reason for the
@@ -146,8 +145,9 @@ Playbooks:
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
-- [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit
-  app; [auto captions](playbooks/auto-captions.md): speech to timed words.
+- [Seats and routes](frameworks/nle-seats-and-routes.md): no edit goes
+  to a person; [auto captions](playbooks/auto-captions.md): speech to timed
+  words.
 - [Keep generated sources](playbooks/keep-generated-sources.md): clips to
   be deleted; "storage", "GiB", "budget halved".
 - [Captions by shape](playbooks/captions-by-shape.md): read when Arabic

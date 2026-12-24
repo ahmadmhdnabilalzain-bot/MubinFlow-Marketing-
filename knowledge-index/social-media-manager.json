@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"912f2dc0ff",
+   "hash":"d4b1627819",
    "tags":[
-   "orders","rounds","terms","work","client","never","hours","refund"
+   "orders","rounds","terms","work","client","never","price","starts"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],

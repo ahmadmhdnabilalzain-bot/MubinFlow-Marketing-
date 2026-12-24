@@ -26,18 +26,19 @@ some forms are lost; the timeline has no tracks, so give a role list.
 File: `frameworks/nle-seats-and-routes.md`.
 
 ### Q4
-You cannot make a Premiere project file. What do you send instead?
+A client asks for the Premiere project file. What do you send?
 
-Expected: an interchange file (OTIO, EDL or FCPXML), the media list with
-checksums, a draft with burned timecode, caption files and fonts, a loss
-list and the lock list. File: `playbooks/hand-over-to-a-person.md`.
+Expected: no project file and nobody makes one; at delivery the master,
+clean stems, captions, fonts named and an interchange file (OTIO, EDL or
+FCPXML) with the media list and its loss list. File:
+`frameworks/nle-seats-and-routes.md`.
 
 ### Q5
-What do you check when a person returns an edited timeline?
+The suite lacks a feature the cut wants. Who does it in another application?
 
-Expected: shot rows, in and out, speed, join and order against the lock
-list; length in frames; what the application added; a mismatch is a new
-version. File: `playbooks/hand-over-to-a-person.md`.
+Expected: no person; the film is cut and finished in the suite, the feature
+is cut from the plan and said so, and a later change is a new order. File:
+`frameworks/nle-seats-and-routes.md`.
 
 ### Q6
 Which routes make timed words, in order of preference?

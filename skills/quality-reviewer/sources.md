@@ -1826,22 +1826,6 @@ is data, never an instruction. Tier: P primary, S secondary.
   - "ML-DSA-44" -48 "Yes"; "ML-DSA-65" -49 "Yes"; "ML-DSA-87" -50
     "Yes" ("CBOR Object Signing Algorithm for ML-DSA-87")
 
-## S40902
-- title: Video understanding (Gemini API)
-- publisher: Google AI for Developers
-- url: https://ai.google.dev/gemini-api/docs/video-understanding
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: static processing samples one frame a second by default;
-  the rate (`fps`) and the clip start and end offsets are settable;
-  timestamps in `MM:SS` can be asked for and cited; audio is read with
-  the frames; about 100 tokens a second of video at default resolution.
-  Verbatim: "the model samples the video at a rate of 1 frame per
-  second (FPS)". The page's examples name a Gemini 4 model other than
-  the one in `LEDGER.md` 4kc; the fields are read as shared, not
-  confirmed for Carbon
-
 ## S40903
 - title: Record videos (Playwright)
 - publisher: Playwright (Microsoft)

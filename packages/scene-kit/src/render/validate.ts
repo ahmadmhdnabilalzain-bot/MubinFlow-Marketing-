@@ -3,7 +3,7 @@ import { SpecError, type ObjectSpec, type SceneSpec } from "./spec";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const MODEL = /\.(glb|gltf|obj|stl|ply)$/i;
-const MAX_SIDE = 3840; // no 4K and above unless asked (LEDGER 4dc)
+const MAX_SIDE = 3840; // no 4K and above, asked or not (LEDGER 5ay)
 
 function checkObject(o: ObjectSpec, seen: Set<string>): string[] {
   const p: string[] = [];
@@ -25,7 +25,7 @@ export function validateScene(spec: SceneSpec): SceneSpec {
   const { width: w, height: h } = spec.canvas ?? { width: 0, height: 0 };
   if (!(w > 0 && h > 0)) p.push("canvas needs a width and a height");
   if (w >= MAX_SIDE || h >= MAX_SIDE) {
-    p.push("canvas is 4K or larger: not allowed unless asked");
+    p.push("canvas is 4K or larger: not allowed (5ay)");
   }
   if (!spec.objects?.length) p.push("the scene has no objects");
   const seen = new Set<string>();

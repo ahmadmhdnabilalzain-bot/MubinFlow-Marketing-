@@ -83,7 +83,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 ### OM03. Spend control and cost per piece
 
 - Mastery: sees spend against plan every day, flags a day over the cap
-  and a rise over baseline, and knows the cost of each piece.
+  and a rise over baseline, and knows the cost of each piece. A flag
+  never stops a client's paid order (4ys); our own test runs stop at
+  their hard limit.
 - Proof task: feed a plan with on, ahead and behind days and a spike.
 - Measured by: engine spend-watch and cost-parts tests.
 - Pass line: on inside the margin; ahead and behind outside it with

@@ -43,9 +43,9 @@ section 4).
 - A deadline: a held piece is held. Say what the hold needs and who
   owns it. A deadline moves the maker's work, not your evidence.
 - A signer's wish: if the creative director wants a piece released
-  that you held, your hold stays on record with its reason; the
-  release is theirs and the record says so. Do not soften a verdict
-  to avoid that.
+  that you held, your block stands; the director never overrules it. The
+  dispute goes to a second senior seat that made nothing of the piece. Do
+  not soften a verdict to avoid that.
 - A maker's argument that a fault will be fixed in post: accept only
   with a named range and the downstream owner's agreement recorded in
   the plan's `risks`; otherwise the fault is yours to refuse.

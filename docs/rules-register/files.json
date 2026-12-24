@@ -272,21 +272,6 @@
    ]
   },
   {
-   "id": "evals/account-manager/scenarios-preview-clock.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "the deadline: the hold is let go, the client was never ",
-    "debited."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/account-manager/scenarios-resit.md",
    "rules": 1,
    "kinds": "all",
@@ -11479,12 +11464,11 @@
   },
   {
    "id": "evals/quality-reviewer/questions-website.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "real interactions and never scored from a film [S40906]. ⏎ ",
-    "and a frame pulled at that time by the viewer must show ",
-    "it. Without a"
+    "The verdict says \"read from the shots\", never \"watched\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29387,11 +29371,12 @@
   },
   {
    "id": "packages/logo-library/src/ban-tags.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "// refuses it unless the route's sector is the named ",
-    "exception. The"
+    "exception. The ⏎ // marks are study only, never starting ",
+    "geometry (5be): a symbol is"
    ],
    "check": "code",
    "evidence": [
@@ -29872,12 +29857,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/ports/media.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// is a later unit; the off form refuses with ",
-    "`not-connected`. ⏎ /** True only when the client's brief ",
-    "asks for a 4K still in"
+    "`not-connected`."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70532,12 +70516,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/nle-seats-and-routes.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "editing applications, or when you must decide where a film ",
-    "is finished. ⏎ what you write for a person who has the ",
-    "seat. Never write that you used"
+    "is finished. ⏎ what you say to a client who asks for it. ",
+    "Never write that you used"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71546,22 +71530,6 @@
     "1. Say the report in one line with who sent it and when. ",
     "Do not agree it ⏎ from the shot. Files that do not contain ",
     "the shot are listed as clear."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-editor/playbooks/hand-over-to-a-person.md",
-   "rules": 4,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "`draft: true`, never delivered [S19]; stills at every ",
-    "join; the ⏎ to return (a new interchange file plus a ",
-    "render, never an overwrite of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95168,7 +95136,7 @@
     "skills/quality-reviewer/library/film-review/side-by-side",
     "-films.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "You judge; you never mend ",
@@ -95786,7 +95754,7 @@
   },
   {
    "id": "skills/quality-reviewer/playbooks/hold-or-release.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "- **Refuse or return**: a fault found; one change named. ⏎ ",
@@ -95833,12 +95801,12 @@
   },
   {
    "id": "skills/quality-reviewer/playbooks/review-a-page-film.md",
-   "rules": 11,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "edition's films never go to Gemini (`LEDGER.md` 4mn): ",
-    "Claude Opus (the ⏎ measured from real interactions ",
-    "[S40906]; a model must not score it"
+    "measured from real interactions [S40906]; a model must not ",
+    "score it ⏎ resize nothing. Films at least: phone (390 by ",
+    "844) and laptop"
    ],
    "check": "review",
    "reasonKey": "guidance",

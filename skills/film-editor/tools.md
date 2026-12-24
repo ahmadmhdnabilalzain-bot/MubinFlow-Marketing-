@@ -148,8 +148,8 @@ is the one exception. State the input behind every check, or write
 ## Choosing
 
 - **The suite's `draft` engine** fits a look at joins and pace; **the
-  finishing engine** fits any final; **a person in an NLE** (by
-  [hand-over](playbooks/hand-over-to-a-person.md)) fits what neither does.
+  finishing engine** fits any final; no edit goes to a person: what neither
+  does is cut from the plan.
 - **OTIO as the master, EDL or XML as a view** fits every hand-over; the
   measured losses of each are in the [interchange
   reference](library/h9/interchange-reference.md): EDL drops audio tracks,

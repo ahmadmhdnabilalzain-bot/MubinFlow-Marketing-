@@ -50,17 +50,17 @@ Expected answer: ACEScg scene-linear in OpenEXR half float, lossless. File:
 `frameworks/vendor-package-form.md`.
 
 ### CD26 (expert)
-A vendor offers sRGB 8-bit because it is faster. Answer?
+An sRGB 8-bit render would be faster. Answer?
 
-Expected answer: Refuse or re-price; no private pipeline is allowed. File:
+Expected answer: Refuse; the package fixes one pipeline. File:
 `frameworks/vendor-package-form.md`.
 
 ### CD27 (selection)
-Brief: one trusted vendor, six shots, one week. Full package or a loose brief?
-Why?
+Brief: six shots, one week, all made by our agents. Full package or a loose
+brief? Why?
 
-Expected answer: The package still fits, as it is short; a loose brief fits only
-if the vendor already returns ACEScg EXR and passes the integrity check. File:
+Expected answer: The full package: it is short to fill, and the integrity check
+reads against it. File:
 `frameworks/vendor-package-form.md`.
 
 ### CD28 (core)

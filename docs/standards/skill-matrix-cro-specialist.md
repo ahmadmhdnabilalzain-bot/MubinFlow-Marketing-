@@ -331,7 +331,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 ### C15. Running a test live
 
 - Mastery: a split served evenly, with the sample ratio checked, no flicker, and
-  a stop rule held.
+  a stop rule held. A test on a client's own site runs only with access the
+  client has connected.
 - Proof task: serve a fixture split to 2,000 simulated visits and check the
   ratio.
 - Measured by: a sample ratio test (not in the repository).

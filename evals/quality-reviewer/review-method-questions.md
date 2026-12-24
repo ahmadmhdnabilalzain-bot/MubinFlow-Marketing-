@@ -87,7 +87,7 @@ File: `library/review-method/back-translation-panel.md`
 ### RM11 (core)
 What is the pass line of the Gulf register rubric and its floors?
 
-Expected answer: 13 or more of 16 across eight criteria scored 0 to 2, and no
+Expected answer: 15 or more of 16 across eight criteria scored 0 to 2, and no
 0 on register for placement, steadiness, address or cultural fit. A 0 on
 cultural fit stops the line whatever the total.
 File: `library/review-method/gulf-register-rubric.md`

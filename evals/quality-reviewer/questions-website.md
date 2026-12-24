@@ -13,23 +13,20 @@ real interactions and never scored from a film [S40906].
 File: `review-a-page-film.md`
 
 ### QW2
-A seeing model reads the film at its default rate. What can it miss, and
-what do you do?
+How do you read a page film, and at what rate?
 
-Expected answer: it samples one frame a second [S40902], so a flash, a
-jump or a half-second pop can fall between frames. Ask for a higher rate
-on the motion clip only (the start and end are settable); a static scan
-stays at one frame a second.
+Expected answer: no Google model watches it (5al). Cut it with
+`visit-shots`: ten pictures a second wherever anything moves, thirty for a
+hover, a click or a page change, and open every sheet.
 File: `review-a-page-film.md`
 
 ### QW3
-The model says the Arabic headline is clipped at 00:41. What makes the
-finding count?
+You read on a sheet that the Arabic headline is clipped at 00:41. What
+makes the finding count?
 
-Expected answer: it needs the time and the words it read off the screen,
-and a frame pulled at that time by the viewer must show it. Without a
-checked frame it is struck and the strike is counted; the verdict says
-"model read, frame checked", never "watched".
+Expected answer: the time on the picture and the words read off it, checked
+against a measure or a still; the Arabic words are read by the Opus seat.
+The verdict says "read from the shots", never "watched".
 File: `review-a-page-film.md`
 
 ### QW4
@@ -42,7 +39,7 @@ small type and Arabic dots can be lost; set the size to the viewport.
 File: `review-a-page-film.md`
 
 ### QW5
-Two builds are compared by the model on film. How do you keep position
+Two builds are compared from their films. How do you keep position
 bias out?
 
 Expected answer: run both orders and keep only the findings that hold

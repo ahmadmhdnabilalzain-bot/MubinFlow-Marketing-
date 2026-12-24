@@ -77,17 +77,17 @@ Expected answer: Sum them (262,000), do not sign, ask for an amendment through
 the Creative Director with options. File: `playbooks/run-many-vendors.md`.
 
 ### CD11 (expert)
-When does the line stop for one vendor?
+When does the line stop on a shot set?
 
 Expected answer: A third return of one shot stops the line. File:
 `playbooks/run-many-vendors.md`.
 
 ### CD12 (selection)
-Brief: eight shots in one style, one clean-up kind. One vendor or several? Why
-not the other?
+Eight shots in one style, one clean-up kind, and an outside vendor offers to
+take them. What do you do?
 
-Expected answer: One vendor: one package and one rhythm; several vendors add the
-matrix and weekly dailies for no gain on a small set. File:
+Expected answer: Decline: we use no outside vendor; our agents do the shots in
+one package and one rhythm. File:
 `playbooks/run-many-vendors.md`.
 
 ### CD13 (core)

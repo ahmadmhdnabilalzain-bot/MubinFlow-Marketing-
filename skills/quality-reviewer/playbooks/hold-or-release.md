@@ -88,11 +88,12 @@ whatever the deadline.
 Use when the reviewer and another role disagree, a row has failed,
 two reader runs differ, or a print sheet is thin. Router words
 "disagree", "known failure", "bleed".
-1. **A dispute neither side can overrule** (the reviewer and the
-   creative director, over a contract line or a platform page) goes
-   to the operations manager by role, with both positions written
-   and the source of each. Nothing goes to the owner. Done when the
-   note holds two positions and two sources.
+1. **A dispute** (the reviewer and the creative director, over a
+   contract line or a platform page) goes to a second senior seat that made
+   nothing of the piece, with both positions written and the source of
+   each. The reviewer's block stands until it answers; the director never
+   overrules it. Nothing goes to the owner. Done when the note holds two
+   positions, two sources and the second seat's answer.
 2. **A row that has failed** is fixed, refused, or changed first in
    writing with the spec owner
    ([accept rows](../frameworks/accept-rows.md), "At attempt
@@ -121,7 +122,7 @@ row "no logo within 10 mm of trim" fails by 4 mm; the spec owner, the
 graphic designer, fixes it. The creative director wants it passed
 "with a note": the reviewer cannot overrule the row, and neither can
 the director overrule the print page, so both positions, with the
-printer's sheet, go to the operations manager by role.
+printer's sheet, go to a second senior seat; the hold stands meanwhile.
 
 ## The arithmetic behind a hold [judgment]
 
@@ -183,7 +184,7 @@ made, so the host's record shows neither `accept` nor `refuse`.
 
 ## Hand-in check
 Before sending, ask yourself:
-- Does any dispute go to the operations manager by role, with both
+- Does any dispute go to a second senior seat, with both
   positions, and nothing to the owner?
 - Is any failed row fixed, refused or changed first, never accepted
   with a note?

@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"59d383b6db",
+   "hash":"34824cdcbc",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
-   "lock"
+   "skill"
   ],"sections":[
    [18,1,"Film Editor"],
    [20,2,"Start here"],
@@ -13,17 +13,17 @@
    [39,2,"Operating principles"],
    [58,2,"Team leadership is not yours"],
    [65,2,"Applications you do not own"],
-   [70,2,"Definition of done"],
-   [78,2,"Acting alone"],
-   [94,2,"No people in the loop"],
-   [101,2,"Escalate"],
-   [121,2,"Router"]
+   [69,2,"Definition of done"],
+   [77,2,"Acting alone"],
+   [93,2,"No people in the loop"],
+   [100,2,"Escalate"],
+   [120,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"fbdafdc683",
    "tags":[
-   "round","client","never","hours","terms","free","owner","price"
+   "round","client","never","price","terms","free","hours","owner"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -134,9 +134,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a5fdc99c63",
+   "hash":"fd11849707",
    "tags":[
-   "file","edit","finished","grade","look","draft","loudness","tools"
+   "edit","file","finished","grade","look","draft","loudness","tools"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
@@ -584,18 +584,18 @@
   ]},
   {"file":
    "nle-seats-and-routes.md",
-   "hash":"ba06b9940a",
+   "hash":"acbe448bcd",
    "tags":[
-   "file","person","seats","version","final","premiere","resolve",
-   "project"
+   "file","version","final","premiere","resolve","editing","studio",
+   "fcpxml"
   ],"sections":[
    [1,1,"Premiere Pro, DaVinci Resolve and Final Cut Pro: seats …"],
    [16,2,"The rule for all three"],
-   [28,2,"Premiere Pro"],
-   [63,2,"DaVinci Resolve"],
-   [93,2,"Final Cut Pro"],
-   [116,2,"Choosing a seat for a person"],
-   [127,2,"Sources that stay unread"]
+   [27,2,"Premiere Pro"],
+   [58,2,"DaVinci Resolve"],
+   [88,2,"Final Cut Pro"],
+   [111,2,"Choosing a seat for a person"],
+   [122,2,"Sources that stay unread"]
   ]},
   {"file":
    "pace-by-platform.md",
@@ -1301,23 +1301,23 @@
   ]},
   {"file":
    "auto-captions.md",
-   "hash":"b8459ae752",
+   "hash":"4d154e8b08",
    "tags":[
-   "word","line","route","check","captions","arabic","times","reading"
+   "word","line","route","check","arabic","captions","times","reading"
   ],"sections":[
    [1,1,"Playbook: auto-captions, the speech-to-timed-words route"],
    [5,2,"Trigger"],
    [16,2,"What a senior editor does with auto-captions"],
    [24,2,"The routes, in order of preference"],
-   [62,2,"Comparing routes"],
-   [87,2,"Limits to check a caption file against (read 2026-12-14)"],
-   [113,2,"Choosing the route by the brief"],
-   [128,2,"Steps"],
-   [163,2,"Numbers and traps"],
-   [180,2,"Fixture example"],
-   [193,2,"Output"],
-   [199,2,"Failure modes"],
-   [207,2,"Effort"]
+   [57,2,"Comparing routes"],
+   [82,2,"Limits to check a caption file against (read 2026-12-14)"],
+   [108,2,"Choosing the route by the brief"],
+   [123,2,"Steps"],
+   [158,2,"Numbers and traps"],
+   [175,2,"Fixture example"],
+   [188,2,"Output"],
+   [194,2,"Failure modes"],
+   [202,2,"Effort"]
   ]},
   {"file":
    "batch-from-a-template.md",
@@ -1559,18 +1559,18 @@
   ]},
   {"file":
    "drive-the-edit-suite.md",
-   "hash":"f81bfbed53",
+   "hash":"2257043040",
    "tags":[
-   "look","draft","final","change","edit","frames","joins","need"
+   "look","draft","final","edit","change","need","frames","joins"
   ],"sections":[
    [1,1,"Playbook: drive the edit suite"],
    [9,2,"Trigger"],
    [14,2,"Steps"],
-   [45,2,"Decision points"],
-   [54,2,"Quality gate"],
-   [59,2,"Failure modes"],
-   [65,2,"Effort"],
-   [69,2,"Choosing"]
+   [44,2,"Decision points"],
+   [53,2,"Quality gate"],
+   [58,2,"Failure modes"],
+   [64,2,"Effort"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "fine-cut-and-lock.md",
@@ -1602,22 +1602,6 @@
    [71,2,"Failure modes"],
    [79,2,"Effort"],
    [83,2,"Choosing"]
-  ]},
-  {"file":
-   "hand-over-to-a-person.md",
-   "hash":"dc8f14dd0c",
-   "tags":[
-   "file","person","locked","list","returns","version","frame","media"
-  ],"sections":[
-   [1,1,"Playbook: hand over to a person in an editing applicati…"],
-   [5,2,"Trigger"],
-   [17,2,"Steps"],
-   [60,2,"Taking it back"],
-   [75,2,"The client who wants the project file"],
-   [85,2,"Fixture example"],
-   [105,2,"Failure modes"],
-   [114,2,"Effort"],
-   [117,2,"Choosing"]
   ]},
   {"file":
    "hide-generated-faults.md",
@@ -1684,20 +1668,20 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"39c1242aac",
+   "hash":"7e5dee366f",
    "tags":[
-   "review","brief","change","frames","holds","frame","against","editor"
+   "review","brief","change","frames","holds","editor","frame","against"
   ],"sections":[
    [1,1,"Playbook: review another editor's cut and brief an edit…"],
    [5,2,"Trigger"],
-   [16,2,"Who covers leadership"],
-   [30,2,"Review a cut: steps"],
-   [59,2,"Brief an editor: steps"],
-   [78,2,"Judging smart-assisted or generated rough cuts"],
-   [85,2,"Fixture example"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [105,2,"Choosing"]
+   [15,2,"Who covers leadership"],
+   [29,2,"Review a cut: steps"],
+   [58,2,"Brief an editor: steps"],
+   [77,2,"Judging smart-assisted or generated rough cuts"],
+   [84,2,"Fixture example"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "review-claims-and-samples.md",

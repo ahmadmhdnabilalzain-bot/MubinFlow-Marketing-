@@ -1,8 +1,8 @@
 // Logo gate: ownable marks (LEDGER 4ta ruling 4; owner items 17, 18,
-// 143, 145). A library mark is only a starting geometry: the delivered
-// mark carries a bespoke optical cut or proportion, is not the library
-// mark as it stands, and is never (nor a near copy by shape) delivered
-// to two clients.
+// 143, 145; 5be). A library mark is study only, never starting geometry:
+// the symbol is generated, then cut as a clean vector master. The
+// delivered mark carries a bespoke cut or proportion, is no library mark,
+// and is never (nor a near copy by shape) delivered to two clients.
 import { bboxOf, inkMask, render, viewBoxOf } from './logo-ban-raster.mjs';
 
 const fault = (ban, code, msg) => `ban-${ban} ${code}: ${msg}`;
@@ -47,10 +47,10 @@ export function overlap(a, b) {
 export async function reuseFaults(cand, library = [], delivered = []) {
   const out = [];
   const o = cand.spec?.origin;
-  if (!['library-start', 'drawn', 'generated'].includes(o)) {
+  if (!['drawn', 'generated'].includes(o)) {
     out.push(fault(17, 'origin', `origin "${o ?? 'none'}" is not `
-      + 'library-start, drawn or generated (no stock vectors, even changed '
-      + 'slightly)'));
+      + 'drawn or generated (no library start, 5be; no stock vectors, even '
+      + 'changed slightly)'));
   }
   if (!cand.spec?.cut || !cand.spec?.cut.kind || !cand.spec?.cut.note) {
     out.push(fault(143, 'no-bespoke-cut', 'no bespoke optical cut or '

@@ -61,7 +61,7 @@ test("each topic's method is in its file", () => {
     ["arabic-proof-rows", ["hamza", "tatweel", "060C", "diacritics"]],
     ["back-translation-panel", ["never sees the original", "panel",
       "shifted"]],
-    ["gulf-register-rubric", ["13 or more of 16", "steadiness", "cultural"]],
+    ["gulf-register-rubric", ["15 or more of 16", "steadiness", "cultural"]],
     ["platform-policy-rows", ["three layers", "last updated", "unverified"]],
     ["claim-substantiation", ["E1", "E4", "qualifier", "expiry"]],
     ["provenance-check", ["C2PA", "caBX", "APP11", "trusted", "SynthID"]],

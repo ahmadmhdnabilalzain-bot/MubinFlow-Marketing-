@@ -16,9 +16,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"d45015057b",
+   "hash":"97fd629b75",
    "tags":[
-   "round","client","never","work","hours","price","terms","free"
+   "round","client","never","price","work","terms","writing","free"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
@@ -27,7 +27,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c302a7fd11",
+   "hash":"7a940c9bda",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "understanding"
@@ -197,12 +197,11 @@
    [1758,2,"S39501"],
    [1777,2,"S40900"],
    [1810,2,"S40901"],
-   [1829,2,"S40902"],
-   [1845,2,"S40903"],
-   [1857,2,"S40904"],
-   [1869,2,"S40905"],
-   [1880,2,"S40906"],
-   [1891,2,"S40907"]
+   [1829,2,"S40903"],
+   [1841,2,"S40904"],
+   [1853,2,"S40905"],
+   [1864,2,"S40906"],
+   [1875,2,"S40907"]
   ]},
   {"file":
    "tools.md",
@@ -861,9 +860,9 @@
   ]},
   {"file":
    "independence.md",
-   "hash":"041370b886",
+   "hash":"b6d2c09c6e",
    "tags":[
-   "review","record","same","maker","piece","fault","reviewer","verdict"
+   "review","piece","same","maker","record","fault","reviewer","verdict"
   ],"sections":[
    [1,1,"Independence"],
    [6,2,"Who does what"],
@@ -1143,10 +1142,10 @@
  {"dir":"library/film-review","files":[
   {"file":
    "side-by-side-films.md",
-   "hash":"943ec92ae9",
+   "hash":"c536298299",
    "tags":[
-   "film","page","reference","stills","round","claimed","critique",
-   "frameworks"
+   "film","page","reference","stills","claimed","frameworks","round",
+   "critique"
   ],"sections":[
    [1,1,"Critique a scroll film beside reference films"],
    [12,2,"What a scroll film is"],
@@ -1154,9 +1153,9 @@
    [31,2,"Read order"],
    [44,2,"Five measures, page against reference"],
    [62,2,"Compare at the right grade"],
-   [73,2,"Write the critique"],
-   [88,2,"Verdict"],
-   [100,2,"Failure it prevents"]
+   [74,2,"Write the critique"],
+   [89,2,"Verdict"],
+   [101,2,"Failure it prevents"]
   ]}
  ]},
  {"dir":"library/measured-qc","files":[
@@ -1447,7 +1446,7 @@
   ]},
   {"file":
    "gulf-register-rubric.md",
-   "hash":"e4a9e314f3",
+   "hash":"4a79acd963",
    "tags":[
    "line","word","arabic","criterion","read","register","scored","reader"
   ],"sections":[
@@ -1701,9 +1700,9 @@
   ]},
   {"file":
    "hold-or-release.md",
-   "hash":"ac810fe644",
+   "hash":"f60a8f3df4",
    "tags":[
-   "hold","item","answered","pass","checked","bleed","cost","accept"
+   "hold","answered","item","pass","checked","bleed","cost","accept"
   ],"sections":[
    [1,1,"Playbook: hold, and when not to hold"],
    [3,2,"Trigger"],
@@ -1715,14 +1714,14 @@
    [62,2,"Routes through an automated check"],
    [79,2,"Stops that no date lifts"],
    [86,2,"Disputes, failed rows, reader conflicts, bleed"],
-   [126,2,"The arithmetic behind a hold [judgment]"],
-   [148,2,"Choosing"],
-   [162,2,"Decision points"],
-   [171,2,"Quality gate"],
-   [174,2,"Output"],
-   [178,2,"Failure modes"],
-   [184,2,"Hand-in check"],
-   [191,2,"Effort"]
+   [127,2,"The arithmetic behind a hold [judgment]"],
+   [149,2,"Choosing"],
+   [163,2,"Decision points"],
+   [172,2,"Quality gate"],
+   [175,2,"Output"],
+   [179,2,"Failure modes"],
+   [185,2,"Hand-in check"],
+   [192,2,"Effort"]
   ]},
   {"file":
    "hook-and-journey.md",
@@ -1761,18 +1760,18 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"3e18fc861a",
+   "hash":"4a4391e71f",
    "tags":[
-   "film","arabic","page","read","check","stills","clipped","finding"
+   "film","page","read","arabic","sheets","finding","check","judge"
   ],"sections":[
    [1,1,"Playbook: judge a film of a page"],
    [5,2,"Trigger"],
    [19,2,"What a film settles and what it does not"],
    [31,2,"Steps"],
-   [83,2,"A hero with a scroll-driven scene"],
-   [109,2,"Choosing"],
-   [118,2,"Accept rows"],
-   [125,2,"Failure modes"]
+   [72,2,"A hero with a scroll-driven scene"],
+   [96,2,"Choosing"],
+   [103,2,"Accept rows"],
+   [110,2,"Failure modes"]
   ]},
   {"file":
    "review-a-website.md",

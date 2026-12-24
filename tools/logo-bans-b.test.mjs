@@ -129,6 +129,9 @@ test('planted ruling 4: stock origin, no bespoke cut, as-is, near copy',
       cut: { kind: 'optical-cut', note: 'x' } } };
     assert.deepEqual(await reuseFaults(own, [], []), []);
     has(await reuseFaults({ ...own, spec: { origin: 'stock' } }), 'ban-17');
+    // 5be: the library is study only, never starting geometry
+    has(await reuseFaults({ ...own,
+      spec: { ...own.spec, origin: 'library-start' } }), 'ban-17');
     has(await reuseFaults({ ...own, spec: { origin: 'drawn' } }), 'ban-143');
     has(await reuseFaults(own, [{ id: 'lib-1', svg: MARK }]), 'ban-145');
     has(await reuseFaults(own, [], [{ id: 'job-9', client: 'b', svg: MARK }]),

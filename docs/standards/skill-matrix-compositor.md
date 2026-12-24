@@ -1,6 +1,6 @@
 # Skill matrix: the compositor
 
-Version 4, 2026-12-11 (round 59: K16 and K17 taught; round 58: a
+Version 4, 2026-12-11 (round 59: K16 taught; round 58: a
 Taught in field per row, from the
 files as they stand; round 49 audit; version 1 was round 39).
 Owner direction: `LEDGER.md` 4en (mastery, a
@@ -46,13 +46,13 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 12. Not built: 5. Rows: 19.
+Built: 2 rows. Partly built: 11. Not built: 5. Rows: 18.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: the edit suite
 (81 passed, 2 skipped), media-gen (635 passed, 7 skipped; the matte
 tests are offline) and scene-kit (102 passed, 6 skipped). Blender is
 not installed here, so no render was made. K01 to K12 keep their
-marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
+marks; gaps of K02, K10 and K11 were corrected. K13 to K18 are new.
 
 ## Rows
 
@@ -351,29 +351,7 @@ what a cut-out costs and where it runs, and a check with no person.
 - Gap: delta E and edge checks exist for stills encodes only; nothing
   compares a composite with a photograph. Size M.
 
-### K16. Motion graphics and 3D product shots
-
-- Mastery: a turntable, a gem or tower scene, a title in 3D or a
-  camera move built in a scripted scene, rendered at the profile size.
-- Proof task: render a turntable, a tower title with Arabic letters
-  and a packshot orbit, and read the job numbers.
-- Measured by: the Blender job tests and the scene-kit tests.
-- Pass line: a whole turn over a whole number of frames; 4K always
-  refused (5ay); a title with no Arabic letters refused. Reference:
-  the Blender and OpenColorIO documentation.
-- State: partly built
-- Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
-  packages/edit/src/blender-tpl-turntable.ts,
-  packages/edit/src/blender-tpl-tower.ts,
-  packages/edit/tests/blender-tpl.test.ts,
-  packages/scene-kit/tests/cameras.test.ts
-- Taught in: playbooks/turntable-and-3d-jobs.md (turntable, tower
-  reveal with an Arabic title, packshot orbit), tools.md (the Blender
-  jobs) and playbooks/put-a-product-in-a-scene.md.
-- Gap: the job tests pass without Blender (it is not installed here,
-  and the tests say so); no render has been made or looked at.
-
-### K17. Where a cut-out runs and what it costs
+### K16. Where a cut-out runs and what it costs
 
 - Mastery: a still is cut out on the CPU, a film on a rented GPU only
   when the CPU is too slow, with the price known before the job and
@@ -394,7 +372,7 @@ what a cut-out costs and where it runs, and a check with no person.
 - Gap: none for the routing and cost rules. The live matte test is
   skipped, so no real cut-out was bought.
 
-### K18. Keying and roto of filmed footage
+### K17. Keying and roto of filmed footage
 
 - Mastery: a subject lifted from green screen or by roto with clean
   hair, spill and motion blur, held across every frame.
@@ -411,7 +389,7 @@ what a cut-out costs and where it runs, and a check with no person.
 - Gap: the matte route cuts out subjects by model; no keyer, no spill
   step and no edge measure. Size L.
 
-### K19. The composite check that runs with no person
+### K18. The composite check that runs with no person
 
 - Mastery: every composite is read by the machine checks and the model
   viewer before hand-back, and a failed question blocks it.

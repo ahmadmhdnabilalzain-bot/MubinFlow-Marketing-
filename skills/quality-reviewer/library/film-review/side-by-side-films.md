@@ -61,9 +61,10 @@ film 0 to 2 s" is.
 
 ## Compare at the right grade
 
-- A page graded `weekend` is held to the weekend entries of the
-  study set (`library/craft/study-set.md` of the web developer pack),
-  not to agency-scale ones. Faults still count in full.
+- A `weekend` grade is a claim about assets, never a lower bar: the page
+  still has to meet the gallery-level pass line of
+  [website standard](../../frameworks/website-standard.md). Where two
+  sets of demands differ, the higher one counts. Faults count in full.
 - A page claiming `agency-scale` must have authored 3D files in the
   build record (glb or gltf). No file, no claim: write the claim as a
   fault, not a level (see the grade section of the study set above).

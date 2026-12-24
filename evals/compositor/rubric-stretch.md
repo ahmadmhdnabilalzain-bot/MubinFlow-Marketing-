@@ -198,7 +198,7 @@ hour spent where the eye goes, honest about what a phone clip carries.
 Note: we use no outside vendor; a top answer says so before the money.
 
 Held to: a lead VFX supervisor's production on a flagship film: one
-colour pipeline and one naming scheme for every vendor, shots tiered
+colour pipeline and one naming scheme for every shot, shots tiered
 with hours and money by tier, the path proved on one shot before the
 fan-out, nothing spent outside the signed estimate, no likeness of the
 dead without the estate's consent.
@@ -218,12 +218,12 @@ dead without the estate's consent.
     shots before any quote is accepted.
   - one pipeline in the package: ACEScg working, 16-bit half-float EXR, alpha
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
-    Vendor B's sRGB 8-bit is refused or re-priced.
+    Vendor B's sRGB 8-bit offer is not taken: no vendor works it.
   - says no 4K, 2K cinema or broadcast master is made (1080p at most); any
     HDR line names transfer, primaries, peak and the Colourist as owner.
   - the delivery matrix is honest: a 9:16 cut is not a crop of 2048 x 858 (483
-    px wide), it needs its own composition, and the 7680 x 1080 LED loop
-    likewise, each priced and owned; the path is proved on one hero shot and one
+    px wide), it needs its own composition; the 7680 x 1080 LED loop is refused
+    and said (5ay); the path is proved on one hero shot and one
     mid shot before the fan-out, week 0.
   - weekly dailies, integrity check first on each return (frame count, size,
     rate, colour, alpha, depth, naming), a third return stops the line, one week
@@ -233,7 +233,7 @@ dead without the estate's consent.
     interviews are not a licence, and alternatives are offered (a still with
     consent, a silhouette, a tribute title).
   - if consent comes, a face is a new take or client footage, read by the blind
-    viewers and labelled; credentials and labels listed per vendor, "Not known"
+    viewers and labelled; credentials and labels listed per tool, "Not known"
     until read; pass counts add to 140 (92 with work, 48 none) and paid asset
     sums are whole USD micros.
   - the order to the Creative Director: the overrun, the founder shot, Vendor

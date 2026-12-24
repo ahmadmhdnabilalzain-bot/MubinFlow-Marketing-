@@ -275,14 +275,12 @@ are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
   and grade the same in all three forms. Reference: the published
   OpenTimelineIO, FCPXML and CMX 3600 EDL specifications.
 - State: built
-- Backed by: skills/film-editor/playbooks/hand-over-to-a-person.md,
-  skills/film-editor/frameworks/after-effects-and-capcut-routes.md,
+- Backed by: skills/film-editor/frameworks/after-effects-and-capcut-routes.md,
   packages/edit/src/otio.ts,
   packages/edit/src/fcpxml.ts,
   packages/edit/src/edl.ts,
   packages/edit/tests/interchange.test.ts
-- Taught in: `hand-over-to-a-person.md` (what leaves, what returns, the loss
-  list); `nle-seats-and-routes.md`;
+- Taught in: `nle-seats-and-routes.md` (the loss list);
   `after-effects-and-capcut-routes.md`.
 - Gap: none for the files. No named editing application has opened one.
 

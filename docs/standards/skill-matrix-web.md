@@ -206,13 +206,15 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W08. Shaders
 
-- Mastery: written GLSL for flow, distortion, grain, reveal and light, each with
-  a phone tier and a still fallback.
-- Proof task: three shader backgrounds with typed uniforms, each in four forms
+- Mastery: written GLSL for distortion, grain, reveal and light on a real
+  picture or model, each with a phone tier and a still fallback. No shader
+  background: code builds no visual (5bd).
+- Proof task: three effects on a supplied picture, each in four forms
   (full, phone, reduced motion, no WebGL).
 - Measured by: a browser test of each form; site-judge frame rate.
-- Pass line: all four forms render without error for all three shaders; full
-  form holds at least 30 new frames a second (at most 60) on desktop.
+- Pass line: all four forms render without error for all three effects; full
+  form holds at least 30 new frames a second (at most 60) on desktop; a
+  shader background is refused.
 - State: partly built
 - Taught in: frameworks/scene-craft-techniques.md,
   frameworks/award-techniques.md (open tools for effects),
@@ -447,13 +449,13 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W20. Client editing
 
-- Mastery: the client changes text, images and prices alone, safely, with a
-  published and a draft state and a way back.
-- Proof task: the client edits a heading, swaps an image and reverts, with no
-  developer.
-- Measured by: a browser test of the edit flow; the sheet's detail.
-- Pass line: an edit goes live in under 1 minute; a revert restores the earlier
-  page exactly; the layout cannot be broken by the editor.
+- Mastery: says plainly that we give the client no editor (4qt): the
+  hand-over notes show how text, images and prices change on their own host,
+  and a change from us is a new order.
+- Proof task: a client asks to edit a heading themselves after delivery.
+- Measured by: the hand-over pack read against the answer.
+- Pass line: no editor on our side is offered; the notes say where the
+  heading is and how to keep a way back.
 - State: not built
 - Taught in: playbooks/no-code-and-cms-builds.md, playbooks/handover-notes.md
 - Backed by: skills/web-developer/playbooks/no-code-and-cms-builds.md

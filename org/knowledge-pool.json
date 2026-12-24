@@ -836,55 +836,55 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847863
+   "bytes": 13847922
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249125
+   "bytes": 11249803
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130243
+   "bytes": 6130674
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523752
+   "bytes": 10522830
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571254
+   "bytes": 6571626
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167476
+   "bytes": 11168024
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173935
+   "bytes": 10172392
   },
   "website/order-steps": {
-   "files": 61,
-   "bytes": 431044
+   "files": 60,
+   "bytes": 424460
   },
   "logo-and-identity/order-steps": {
    "files": 34,
    "bytes": 233619
   },
   "social-content/order-steps": {
-   "files": 50,
-   "bytes": 379229
+   "files": 49,
+   "bytes": 372645
   },
   "seo-geo/order-steps": {
    "files": 21,
    "bytes": 148287
   },
   "social-campaigns/order-steps": {
-   "files": 45,
-   "bytes": 308935
+   "files": 44,
+   "bytes": 302351
   },
   "ugc-photo-video/order-steps": {
-   "files": 36,
-   "bytes": 260367
+   "files": 35,
+   "bytes": 253783
   },
   "website/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527219
+   "bytes": 1525818
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1409988
+   "bytes": 1408587
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514455
+   "bytes": 1513054
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456835
+   "bytes": 1455434
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561557
+   "bytes": 1560156
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487256
+   "bytes": 1485855
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -11990,10 +11990,10 @@
     ],
     "skill-matrix-compositor.md": [
      "Skill matrix: the compositor",
-     "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
-     "9cc1caa93f3c33b2",
+     "Version 4, 2026-12-11 (round 59: K16 taught; ro...",
+     "beddaf4e339c0daa",
      "craft",
-     20947
+     19810
     ],
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
@@ -12026,16 +12026,16 @@
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "302de6ee81da306a",
+     "390da9725d9ce2ef",
      "craft",
-     18580
+     18660
     ],
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "c5a79d7e06e32bc9",
+     "d8848b45a6c88f98",
      "craft",
-     26112
+     25998
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
@@ -12089,9 +12089,9 @@
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
      "Version 2, 2026-12-11 (round 58: a \"Taught in...",
-     "17d0a34c8892692b",
+     "33db8d61e6189def",
      "craft",
-     14692
+     14788
     ],
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
@@ -12110,9 +12110,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "2d4d7c47a84453eb",
+     "5d81b883ba0d26ad",
      "craft",
-     13539
+     13697
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -12145,16 +12145,16 @@
     "skill-matrix-trend-analyst.md": [
      "Skill matrix: the trend analyst",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "ad21193a91f0cf4d",
+     "d4e31db354075845",
      "craft",
-     14851
+     14850
     ],
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "0088cf07f228f882",
+     "d07b0e44be95fe1d",
      "craft",
-     35085
+     35193
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
@@ -15365,9 +15365,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17556,9 +17556,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "studies",
-     2131
+     2190
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19642,9 +19642,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -24842,9 +24842,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "bea8d551e319afe6",
+     "d484fe4dbf0ba868",
      "order-steps",
-     14423
+     14355
     ],
     "checklists": {
      "caption-check.md": [
@@ -25043,9 +25043,9 @@
      "nle-seats-and-routes.md": [
       "Premiere Pro, DaVinci Resolve and Final Cut Pro...",
       "Verified: 2026-12-10; Premiere and Final Cut li...",
-      "43ef60e9c3e3397d",
+      "08b5b970cc4f8521",
       "craft",
-      7110
+      6747
      ],
      "pace-by-platform.md": [
       "Pace by platform and length",
@@ -25381,9 +25381,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -25396,9 +25396,9 @@
      "auto-captions.md": [
       "Playbook: auto-captions, the speech-to-timed-wo...",
       "Verified: 2026-12-14",
-      "268997dd06b0a7ae",
+      "99029755a1580cad",
       "craft",
-      10963
+      10673
      ],
      "batch-from-a-template.md": [
       "Playbook: batch versions from a template",
@@ -25501,9 +25501,9 @@
      "drive-the-edit-suite.md": [
       "Playbook: drive the edit suite",
       "Verified: 2026-12-14",
-      "d483b4251c40732b",
+      "873675a4914eaf72",
       "craft",
-      3354
+      3259
      ],
      "fine-cut-and-lock.md": [
       "Playbook: fine cut and lock",
@@ -25518,13 +25518,6 @@
       "26ba7ed7f5b07cfb",
       "craft",
       4205
-     ],
-     "hand-over-to-a-person.md": [
-      "Playbook: hand over to a person in an editing a...",
-      "Verified: 2026-12-14",
-      "d17565c148eabb99",
-      "order-steps",
-      6427
      ],
      "hide-generated-faults.md": [
       "Playbook: hide or expose a fault",
@@ -25557,9 +25550,9 @@
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
-      "49927728c1c5808e",
+      "ff3bab6519127690",
       "order-steps",
-      5827
+      5738
      ],
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
@@ -25658,9 +25651,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-14",
-     "fa96bfcc544cddd5",
+     "cd43012f6dc68520",
      "craft",
-     8183
+     8149
     ],
     "uae.md": [
      "The UAE angle for a film editor",
@@ -26721,9 +26714,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -29516,9 +29509,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -35075,9 +35068,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36384,9 +36377,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37703,9 +37696,9 @@
      "independence.md": [
       "Independence",
       "Read when maker, reviewer and signer meet in on...",
-      "ce206de5c6da4228",
+      "9cb63f060556af5e",
       "review-bar",
-      5647
+      5683
      ],
      "inspection-switching.md": [
       "Switching between normal, tightened and reduced...",
@@ -37818,9 +37811,9 @@
       "side-by-side-films.md": [
        "Critique a scroll film beside reference films",
        "Verified: 2026-12-15",
-       "9dfd20f41fbaaf93",
+       "7d8733350fb92b23",
        "review-bar",
-       4755
+       4830
       ]
      },
      "measured-qc": {
@@ -37962,7 +37955,7 @@
       "gulf-register-rubric.md": [
        "Gulf register and tone: a scored rubric for UAE...",
        "Read when Arabic copy must sound right for a UA...",
-       "db552eb4ebccc35e",
+       "3f012e0fa240640e",
        "review-bar",
        6082
       ],
@@ -38013,9 +38006,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "8bee8e86bfe61169",
+     "9b9053316d2673f6",
      "review-bar",
-     3030
+     3089
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38077,9 +38070,9 @@
      "hold-or-release.md": [
       "Playbook: hold, and when not to hold",
       "An item cannot be answered from the evidence in...",
-      "bab4198aa4c48740",
+      "de3873dacf6cb3c6",
       "review-bar",
-      9331
+      9441
      ],
      "hook-and-journey.md": [
       "Playbook: hook and journey step of the film audit",
@@ -38097,10 +38090,10 @@
      ],
      "review-a-page-film.md": [
       "Playbook: judge a film of a page",
-      "Verified: 2026-12-16",
-      "74fc948ef8742c11",
+      "Verified: 2026-12-24",
+      "b996f6ca5770251a",
       "review-bar",
-      6971
+      6002
      ],
      "review-a-website.md": [
       "Review a website against the minimum standard",
@@ -38169,9 +38162,9 @@
     "sources.md": [
      "Sources",
      "Retrieved by opening each page on the date show...",
-     "b7c44004cb3b8ca7",
+     "5546ec5a65156015",
      "review-bar",
-     68264
+     67552
     ],
     "templates": {
      "disclosure-record.md": [
@@ -39003,9 +38996,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -40189,9 +40182,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "548d5e9ada775b8a",
+     "3c460e300e074fe5",
      "craft",
-     4852
+     4927
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -41040,9 +41033,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "70b780d042d85174",
+     "e65ae72882c8c92c",
      "craft",
-     3651
+     3710
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -47358,9 +47351,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "c49f2c94c2a1b1d8",
+     "55c35b865d5443ce",
      "craft",
-     2131
+     2190
     ],
     "playbooks": {
      "assess-client-site.md": [

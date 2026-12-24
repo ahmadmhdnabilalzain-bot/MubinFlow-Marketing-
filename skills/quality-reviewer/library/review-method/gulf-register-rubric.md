@@ -67,7 +67,7 @@ never score a line you wrote.
    twisters, numbers speakable. 0 when it cannot be said in one breath
    where it must be.
 
-Pass: 13 or more of 16, and no criterion at 0 on 1, 2, 4 or 6. A 0 on
+Pass: 15 or more of 16, and no criterion at 0 on 1, 2, 4 or 6. A 0 on
 criterion 6 (cultural fit) is a stop whatever the total.
 
 Depart when: the brand sheet's voice is deliberately broken or playful. The
@@ -99,7 +99,7 @@ Dar Al Noor Dental, an Instagram caption for a Saturday clinic day:
   Cultural fit: 2. Natural phrasing: 1. Sound: 2. Total 10 of 16.
 - Fails the pass line and has a 0 on criterion 2. One change: choose formal
   Arabic throughout ("عرض خاص يوم السبت، تواصلوا معنا"), keeping the sheet's
-  address form. Re-score after the change: 14 of 16, passes.
+  address form. Re-score after the change: 15 of 16, passes.
 - The first scorer gave 11 and the second 9: the gap is under 2 on each
   criterion, so the mean stands.
 

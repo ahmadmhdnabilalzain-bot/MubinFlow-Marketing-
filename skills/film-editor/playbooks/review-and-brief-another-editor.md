@@ -4,10 +4,9 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A freelancer, a junior, a person at the client or a returned hand-over
-sends a cut for you to judge, or the client or a seat holder takes an
-optional route and cuts something. Nothing in the film waits for a
-person; the default is the suite.
+Another editor agent's cut, or a cut the client made, is sent for you to
+judge. Nothing in the film waits for a person, and no edit of ours goes to
+one.
 Team leadership, hiring and line management are not yours; see "Who
 covers leadership". What you can do, and do well, is set the editorial
 standard in writing, review a cut against it with evidence, and brief an

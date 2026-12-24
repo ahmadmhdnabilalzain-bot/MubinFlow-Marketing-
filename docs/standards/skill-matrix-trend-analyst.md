@@ -146,11 +146,11 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Mastery: decides in hours whether to join a trend, with a reason, a risk and
   a time to stop.
 - Proof task: give 10 fixture trends and a fixture brand; write the call for
-  each and compare with three senior planners.
+  each and compare with three blind model readers.
 - Measured by: the trend-call and trend-check code plus agreement with three
-  planners. Reference: Cannes Lions and Effie real-time marketing case
-  summaries, technique only.
-- Pass line: the agent agrees with at least 2 of 3 planners on at least 8 of
+  blind model readers. Reference: Cannes Lions and Effie real-time marketing
+  case summaries, technique only.
+- Pass line: the agent agrees with at least 2 of 3 readers on at least 8 of
   10 calls; each call names a stop time.
 - Taught in: playbooks/ride-a-trend.md, playbooks/when-not-to-follow.md,
   frameworks/trend-life.md, frameworks/speed-and-timing.md, playbooks/review-
@@ -163,8 +163,8 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
   skills/trend-analyst/playbooks/when-not-to-follow.md,
   skills/trend-analyst/frameworks/trend-life.md,
   packages/engine/tests/marketing/trend-rules.test.ts
-- Gap: trend-rules tests cover the call and its stop; no planner panel exists
-  and, under 4er, none can be paid.
+- Gap: trend-rules tests cover the call and its stop; no reader run exists
+  yet (4er: no person).
 
 ### TA07. Sound and rights in trends
 

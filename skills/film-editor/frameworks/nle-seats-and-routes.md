@@ -9,21 +9,20 @@ Studio and Adobe are not bought; the editor is Blender driven by code,
 with FFmpeg, on a rented machine; free Resolve is held in reserve for a
 type of film a test shows Blender cannot finish). So for each tool this
 file says what a senior gets from it, how you get the same result, and
-what you write for a person who has the seat. Never write that you used
+what you say to a client who asks for it. Never write that you used
 an application you cannot open. Control names per application are in the
 [video-editing](../../video-editing/SKILL.md) pack's tool map.
 
 ## The rule for all three
 
-1. Decide whether the work needs the application at all. It does only if
-   a person outside the agency must open the cut in it, or the film needs
-   a feature the house engine lacks (a magic mask, a grade inside a mask).
-2. If not, cut in the suite and deliver files.
-3. If yes, build the package in
-   [hand over to a person](../playbooks/hand-over-to-a-person.md) and
-   name the person's seat in the `video-deliverable`'s open items.
-4. Take the work back against the lock list. Done when the returned cut's
-   shot rows equal the lock list.
+1. Cut and finish in the suite and deliver files. No edit goes to a
+   person, ours or an outside seat holder.
+2. A feature the house engine lacks (a magic mask, a grade inside a mask)
+   is cut from the plan and said so.
+3. A client who wants files for their own editor gets them at delivery: the
+   master, clean stems, captions, fonts named, and an interchange file
+   (OTIO, EDL or FCPXML) with its loss list. Nothing comes back to us; a
+   change is a new order [S19].
 
 ## Premiere Pro
 
@@ -38,8 +37,7 @@ an application you cannot open. Control names per application are in the
 - How you get the same: a locked cut in the suite is a stack of tracks of
   clips with source ranges, the model OTIO shares [S7][S8]. Write it as
   OTIO, CMX3600 EDL or FCPXML [S19]. Which of these Premiere imports,
-  and in which version, still depends on the person's build: ask the
-  person with the seat to confirm the form before sending, and offer
+  and in which version, depends on the client's build: offer
   more than one (EDL for cuts, FCPXML or OTIO if their import takes
   it). Adobe's own pages read 2026-12-14: Premiere exports CMX 3600 EDL,
   AAF and Final Cut Pro XML [S16704] [S16705] [S16706]; its Import list
@@ -49,13 +47,10 @@ an application you cannot open. Control names per application are in the
   named by the version rule (`..._v2`).
 - What does not come: a native Premiere project file; Essential Graphics
   templates; Dynamic Link; markers beyond the lock list. Say so in the
-  hand-over. The agent cannot produce a `.prproj`; a person with a seat
-  makes it from the interchange file.
+  delivery note. The agent cannot produce a `.prproj` and nobody of ours
+  makes one.
 - A client who "needs the Premiere project": the answer is a conformed
-  package, not a promise. Offer: interchange file, media list, reference
-  render with burned timecode, caption files, fonts; the person at the
-  client with a seat builds the project. Paying an outside seat holder is
-  an owner decision; nothing waits for one.
+  package, not a promise: interchange file, media list, captions and fonts.
 - Failure: a project saved in a newer version will not open in an older
   one [judgment]; ask the person's version before sending anything that
   names one.

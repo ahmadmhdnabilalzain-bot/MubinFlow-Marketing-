@@ -93,12 +93,13 @@ downloading. Results are held for machine check with frame ranges and pass the
 flicker and edge measures first. File: `library/h5/ai-matting.md`
 
 ### Q12 (selection)
-A glass bottle on a still, white background, client wants a cut-out. Which
-method and which fails?
+A glass bottle on a still, white background, client wants it on a new
+background. Which method and which fails?
 
-Expected answer: Key the glass as its own alpha with a refraction pass; a still
-cut-out model such as BiRefNet (MIT) fails on glass by giving an opaque result
-[S7206]. File: `library/h5/ai-matting.md`
+Expected answer: Glass is not keyed: refraction is the problem, so ask for the
+client's photograph of the bottle in a setup that matches the new background. A
+still cut-out model such as BiRefNet (MIT) fails on glass by giving an opaque
+result [S7206]. File: `library/h5/ai-matting.md`
 
 ### Q13 (basic)
 State the order for an undistorted comp and why overscan is needed.

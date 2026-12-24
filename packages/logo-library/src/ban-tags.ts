@@ -2,8 +2,8 @@
 // and 44, vocabulary in org/logo-bans.json). A mark that shows one of
 // these motifs carries the tag; the gate (tools/lib/logo-ban-cliche.mjs)
 // refuses it unless the route's sector is the named exception. The
-// marks are starting geometry only: a delivered mark gets a bespoke cut
-// whatever its tags (ruling 4).
+// marks are study only, never starting geometry (5be): a symbol is
+// generated, then cut as a clean vector master.
 export const BAN_TAGS: Record<string, string[]> = {
   "north-star": ["sparkle"],
   "compass-star": ["sparkle"],
