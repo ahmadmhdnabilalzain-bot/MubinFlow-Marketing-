@@ -24,6 +24,7 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
 import { boundCall } from './social-genfilm-shotrefs.mjs';
+import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -34,7 +35,14 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
+export async function makeGenFilm(a) {
+  const r = await genFilm(a);
+  // every paid call asked for so far, shown with the answer
+  const calls = paidCalls(a.dir, a.id);
+  return calls.length ? { ...r, paidCalls: calls } : r;
+}
+
+async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);

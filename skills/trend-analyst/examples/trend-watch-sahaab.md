@@ -59,6 +59,7 @@ saying no. All figures are invented. Follows the
      other reels (7 and 48 posts); likes hidden on 1 account, views
      used. Second kind: the TikTok beauty hashtag
      search on 2027-01-09 shows its hashtag new.
+   - Rules met: posts, list.
    - First seen: 2026-12-30.
    - Stage: rise.
    - Fit: yes. Voice passes: the doctor speaks plainly.

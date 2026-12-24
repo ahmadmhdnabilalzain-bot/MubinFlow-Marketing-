@@ -886,7 +886,7 @@
             "aim": 120
           },
           "who": {"$ref": "#/$defs/__schema13"},
-          "holder": {"type": "string", "enum": ["agent", "staff", "client"]},
+          "holder": {"type": "string", "enum": ["agent", "client"]},
           "role": {
             "type": "string",
             "minLength": 1,

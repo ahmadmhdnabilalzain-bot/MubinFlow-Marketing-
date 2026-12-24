@@ -14,6 +14,7 @@ export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";
 export * from "./finish-types";
+export { marketingRunPackGates } from "./toolhost-pack-gates";
 export { marketingFinishAct } from "./toolhost-finish";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";

@@ -28,16 +28,27 @@ account-manager	passage L148-242	skills/measurement/SKILL.md
 account-manager	passage L1-37	skills/measurement/naming-conventions.md
 account-manager	passage L1-47	skills/project-manager/templates/service-plan.md
 account-manager	passage L1-43	skills/web-developer/templates/assessment-website.md
+client-onboarding	whole	skills/client-onboarding/frameworks/client-words.md
+client-onboarding	whole	skills/client-onboarding/frameworks/plain-word-intake.md
+client-onboarding	whole	skills/client-onboarding/frameworks/question-design.md
+client-onboarding	whole	skills/client-onboarding/playbooks/discovery-interview.md
+client-onboarding	whole	skills/client-onboarding/playbooks/write-client-brief.md
 client-onboarding	whole	skills/client-onboarding/templates/client-brief.md
-client-onboarding	passage L200-229; passage L1-32	skills/client-onboarding/SKILL.md
+client-onboarding	passage L1-34; passage L136-173	skills/client-onboarding/SKILL.md
 client-onboarding	passage L1-35	skills/client-onboarding/frameworks/enterprise-onboarding.md
-client-onboarding	passage L1-73	skills/client-onboarding/playbooks/baseline-snapshot.md
-client-onboarding	passage L1-52	skills/client-onboarding/playbooks/discovery-interview.md
-client-onboarding	passage L68-106; passage L1-31	skills/client-onboarding/playbooks/regulated-launch-path.md
+client-onboarding	passage L1-31	skills/client-onboarding/library/l4/competitor-baseline.md
+client-onboarding	passage L1-73; passage L148-155	skills/client-onboarding/playbooks/baseline-snapshot.md
+client-onboarding	passage L1-60	skills/client-onboarding/playbooks/project-setup.md
+client-onboarding	passage L1-31	skills/client-onboarding/playbooks/regulated-launch-path.md
 client-onboarding	passage L65-100	skills/client-onboarding/playbooks/takeover-baseline.md
 client-onboarding	passage L1-65	skills/client-onboarding/playbooks/triage-qualify-enquiry.md
 client-onboarding	passage L1-41	skills/client-onboarding/templates/access-checklist.md
-client-onboarding	passage L42-76	skills/client-onboarding/templates/onboarding-pack.md
+client-onboarding	passage L1-40	skills/client-onboarding/templates/onboarding-pack.md
+client-onboarding	used	skills/client-onboarding/templates/client-brief.md
+client-onboarding	said followed	skills/client-onboarding/frameworks/client-words.md
+client-onboarding	said followed	skills/client-onboarding/frameworks/plain-word-intake.md
+client-onboarding	said followed	skills/client-onboarding/frameworks/question-design.md
+client-onboarding	said followed	skills/client-onboarding/playbooks/discovery-interview.md
 marketing-strategist	whole	skills/industry-playbooks/know-the-business.md
 marketing-strategist	passage L47-79; passage L1-46	skills/marketing-strategist/frameworks/content-planning.md
 marketing-strategist	passage L74-105	skills/marketing-strategist/frameworks/emerging-channels.md
@@ -374,7 +385,6 @@ creative-director	passage L209-241; passage L102-138	skills/web-library/webflow-
 creative-director	passage L1-37	skills/website-guide/concept-lessons.md
 creative-director	passage L1-46	skills/website-guide/sources.md
 creative-director	used	skills/copywriter/frameworks/arabic-craft.md
-creative-director	used	skills/graphic-designer/examples/rimal-carousel.md
 copywriter	whole	docs/benchmarks/words/ws1-hooks-first-seconds.md
 copywriter	whole	docs/benchmarks/words/ws4-arabic-gulf-copy.md
 copywriter	whole	skills/arabic-editor/frameworks/checklist-marks.md
@@ -1085,6 +1095,5 @@ generation-specialist	passage L129-164; passage L1-37	skills/website-guide/anti-
 generation-specialist	passage L1-46	skills/website-guide/sources.md
 -	no seat	LEDGER.md
 -	no seat	org/copy-gate.json
--	no seat	org/gen-models.json
 -	no seat	org/mistakes-of-agents.json
 -	no seat	org/pre-make.json
