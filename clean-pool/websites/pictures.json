@@ -32,5 +32,39 @@
     "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
    }
   ]
+ },
+ "anduril": {
+  "sheets": [
+   {
+    "file": "anduril-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "ccc78007ee42112b6470934d8367d2c2a16c505157d92fad4cb3a6ce38ebf670",
+    "bytes": 453818,
+    "stored": "20261224-201941-e-anduril-1-visit.webp"
+   },
+   {
+    "file": "anduril-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "559a0eeef53a08f75fb30ae2d6d387aadea9d2e3b66eef7b870ab92669b3c8ad",
+    "bytes": 164566,
+    "stored": "20261224-201945-e-anduril-2-motion.webp"
+   },
+   {
+    "file": "anduril-3-phone.webp",
+    "stills": [
+     25,
+     32
+    ],
+    "sha256": "adee5dd2a0d4944ec969ec628f9f1d4b9eeb272ff5117e7bd61254dfe157e94e",
+    "bytes": 230194,
+    "stored": "20261224-201947-e-anduril-3-phone.webp"
+   }
+  ]
  }
 }
