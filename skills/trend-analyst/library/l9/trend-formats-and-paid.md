@@ -62,7 +62,8 @@ Rules [judgment unless tagged]:
 7. Read paid and organic apart: paid likes, shares and comments are
    counted within 1 day of a paid view [S9818]; keep the two columns.
 
-Needs the owner: any paid media sum; nothing here is bought.
+Needs the client's signed-in yes: any paid media sum; nothing here
+is bought.
 Trap: boosting to rescue a trend post that did not work. When to
 depart: an event day with a fixed start; a tiny test sum bought early
 is fine if the post is ready.

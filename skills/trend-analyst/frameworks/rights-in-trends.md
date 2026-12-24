@@ -35,8 +35,8 @@ brand's material as part of a ride.
   otherwise [judgment]. A client's own recreation (new shot, same
   idea) is safer than a copy.
 - A person's face in a meme: a private person has not agreed to be
-  in a client's advert. Recreate with an actor or the client's own
-  staff who have agreed in writing.
+  in a client's advert. Recreate with the client's own staff who have
+  agreed in writing, never with that person's likeness.
 - Never use a screenshot of another person's post, even a rival's,
   as client content.
 
@@ -65,9 +65,10 @@ brand's material as part of a ride.
   registered accounts [S12]: a client cannot buy a post "as" a
   creator's account outside the permit.
 - A visitor needs a permit through a licensed advertising or talent
-  agency authorised in the UAE, valid three months [S14]. How long an
-  application takes was not found: a window of days is treated as
-  not met unless the agency already holds the permit.
+  agency authorised in the UAE, valid three months [S14]. The NMA states a
+  decision in 3 working days; plan 21 working days from complete
+  documents. A window of days is not met unless the creator already
+  holds the permit.
 - If a trend needs a creator, ask for the permit number first.
 
 ## Data about people

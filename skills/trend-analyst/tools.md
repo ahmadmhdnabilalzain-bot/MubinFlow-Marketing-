@@ -149,6 +149,7 @@ promise.
 
 - Official route available: use it; a licensed reseller second; "not
   read" third.
-- A feed through ScrapeCreators: label it a feed, never a measure.
+- A feed through ScrapeCreators, once its hold (4ic) lifts: label it a
+  feed, never a measure.
 - A page needing a log-in or a browser: record "not read" with the
   day.

@@ -104,8 +104,8 @@ its allowlist, so report any other package as not built.
 - Latest, released: 1.0.11, 2025-01-27
 - Seen on: not matched
 - Gives: tiny WebGL library for shader-led pages
-- Verdict: use where commercial use is allowed; Unlicense, no licence file at
-  the repository root
+- Verdict: study only: our builds use three.js here (website guide G41);
+  Unlicense, no licence file at the repository root
 
 ## PixiJS
 - Licence: MIT [S741]
@@ -158,8 +158,8 @@ its allowlist, so report any other package as not built.
 - Latest, released: 2.10.3, 2024-08-12
 - Seen on: 1
 - Gives: page transitions on multi-page sites
-- Verdict: use where commercial use is allowed; last release 2024; view
-  transitions are the default now [S712]
+- Verdict: study only: view transitions replace it (website guide G32)
+  [S712]; last release 2024
 
 ## Swup
 - Licence: MIT [S748]
@@ -230,7 +230,8 @@ its allowlist, so report any other package as not built.
 - Latest, released: 2.2.4, 2023-09-19
 - Seen on: 3
 - Gives: audio sprites and playback
-- Verdict: use where commercial use is allowed; last release 2023
+- Verdict: study only: our builds use Web Audio (website guide G35);
+  last release 2023
 
 ## Tone.js
 - Licence: MIT [S756]
@@ -275,11 +276,11 @@ its allowlist, so report any other package as not built.
 
 - Use: three.js, React Three Fiber, drei, postprocessing, Rapier,
   cannon-es, Theatre.js, Motion, anime.js,
-  OGL, PixiJS, Babylon.js, PlayCanvas, Rive, lottie-web, dotLottie,
-  Barba, Swup, glTF Transform, meshoptimizer, Draco, gltfjsx,
-  lil-gui, Tweakpane, three-mesh-bvh, troika-three-text, Howler,
-  Tone.js, r3f-scroll-rig, three-globe.
-- Study only: GSAP (owner rule 4dx), Spline runtime.
+  PixiJS, Babylon.js, PlayCanvas, Rive, lottie-web, dotLottie, Swup,
+  glTF Transform, meshoptimizer, Draco, gltfjsx, lil-gui, Tweakpane,
+  three-mesh-bvh, troika-three-text, Tone.js, r3f-scroll-rig, three-globe.
+- Study only: GSAP (owner rule 4dx), Spline runtime, and OGL, Barba
+  and Howler (website guide G41).
 - Reject: LYGIA for client work; Lenis and Locomotive Scroll in any
   build (they take over scroll).
 
@@ -291,8 +292,8 @@ Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
   read, whose last release is recent and whose gzipped size fits the
   budget; study only GSAP and the Spline runtime; reject LYGIA for
   client work.
-- **Engine by idea**: three.js or R3F for a scene; OGL when only a
-  shader quad is needed; PixiJS for 2D; Babylon.js or PlayCanvas only
+- **Engine by idea**: three.js or R3F for a scene, a lone shader
+  quad included; PixiJS for 2D; Babylon.js or PlayCanvas only
   when the client's team already works in them.
 - **Physics**: Rapier for a visitor-driven pile; none for fixed motion.
 - **Trap**: citing "seen on" counts as quality. They show use, not fit.

@@ -63,7 +63,8 @@ Refuse and write under `passed`:
 
 - A fit fail: `passed` with the test that failed.
 - A screen stop: `passed`, "stopped by the sensitivity screen,
-  question n"; no re-read unless a person clears it.
+  question n"; no re-read, unless it is question 5 to 7 and the
+  client's named person clears it.
 - A rights fail with a fix: `adapt`, with the substitute named.
 - A window missed: `pass` with the date; the format-with-a-life
   option may stay on the watch.

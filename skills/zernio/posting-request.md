@@ -73,7 +73,8 @@ client's approved plan names.
 - Unpublish: `published`, `partial`; supported on Threads, Facebook,
   X, LinkedIn, YouTube (permanent), Pinterest, Reddit, Bluesky,
   Google Business and Telegram [S9]. Not on Instagram or TikTok:
-  take those down by hand and log it.
+  the client takes those down in the app (send them the link, in the
+  app and by e-mail) and it is logged.
 - Edit published text: X (Premium, one hour), Facebook, LinkedIn,
   YouTube, Pinterest, Google Business and others. No edit API on
   Instagram, Threads, TikTok, Snapchat, WhatsApp, Bluesky [S9].

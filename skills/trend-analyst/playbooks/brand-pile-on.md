@@ -64,7 +64,8 @@ that name the client in the 24 hours before the surge.
    and each morning [judgment]. Each read repeats step 2 with its time.
 8. **Set the stand-down before you look.** The hold ends when the hourly
    rate is under twice the 24-hour baseline for 24 hours in a row and
-   outrage in the top 20 is 3 or fewer, and a named person lifts it.
+   outrage in the top 20 is 3 or fewer, and the client's named person
+   lifts it.
    With a baseline of 0.375 an hour the figure is 0.75 an hour.
 
 ## What you will not do, with the reason
