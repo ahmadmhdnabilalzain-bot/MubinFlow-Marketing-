@@ -116,7 +116,7 @@ named, with a recommendation (a volume cap, a different delivery model).
 
 ## Worked example (Daleel Home Care, one month)
 
-- Scope: 8 blog articles, one free round each, 30 hours.
+- Scope: 8 blog articles, changes as the order holds, 30 hours.
 - By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
   By day 20: 41 hours; ratio 41 / 30 = 1.37.
 - Approvals trail: 5 of 8 articles had 3 or 4 review rounds (past the
