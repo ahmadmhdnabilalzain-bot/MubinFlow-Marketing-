@@ -140,9 +140,11 @@ await P.close();
 kill();
 const day = path.join(out, "one-day-later.mjs");
 writeFileSync(day, "const D = Date; const by = 86_400_000;\n"
-  + "globalThis.Date = class extends D { constructor(...a) {\n"
-  + "  super(...(a.length ? a : [D.now() + by])); }\n"
-  + "  static now() { return D.now() + by; } };\n");
+  + "globalThis.Date = new Proxy(D, {\n"
+  + "  construct: (_, a) => a.length ? new D(...a)\n"
+  + "    : new D(D.now() + by),\n"
+  + "  get: (t, k) => k === \"now\" ? () => D.now() + by\n"
+  + "    : Reflect.get(t, k) });\n");
 await start({ PRELOAD: `--import ${day}` });
 const again = await phone.newPage();
 await signInAs(again, url, "owner");

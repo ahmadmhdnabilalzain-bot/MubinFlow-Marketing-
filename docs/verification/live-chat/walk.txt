@@ -1,0 +1,23 @@
+[18s] server up
+[34s] picture 1-laptop-agent-opens: waiting=""
+[35s] client: We are a family bakery in Dubai, like https://example.com/
+[36s] picture 2-laptop-seen-and-writing: waiting="Seen. Writing a reply…"
+[51s] picture 3-laptop-true-step-after-10s: waiting="I am studying what you told me."
+[51s] typed words still there: half typed, not sent
+[51s] client: are you there?
+[55s] picture 4-laptop-are-you-there: waiting="I am studying what you told me."
+[58s] picture 5-phone-same-talk: waiting="I am studying what you told me."
+[60s] picture 6-phone-arabic: waiting="I am studying what you told me."
+[60s] server KILLED
+[65s] picture 7-laptop-server-down: waiting="I am studying what you told me."
+[86s] server up
+[107s] signed out by the restart; signing in again
+[108s] picture 8a-laptop-signed-out: waiting=""
+[112s] signing in led back to /client/chat
+[112s] picture 8-laptop-after-restart: waiting="I am studying what you told me."
+[262s] picture 9-laptop-over-two-and-a-half-minutes: waiting=""
+[265s] picture 10-laptop-answered: waiting=""
+[265s] talk:
+[267s] the second service offers no start: no second order here
+[268s] picture 10b-laptop-second-order: waiting=""
+[268s] server KILLED
