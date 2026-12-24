@@ -11,8 +11,9 @@ brochure is a different piece. Keep the core order in
 
 ## Lead with the place [judgment]
 
-- Photography leads and the text is short. Only the client's own
-  photography, or a generated picture with a disclosure record.
+- Photography leads and the text is short. Rooms and spaces
+  from the client's own photography only; a generated picture, disclosed,
+  never stands for one.
 - One hero picture per page spread, captioned with the room or space
   name.
 
@@ -76,5 +77,5 @@ date read before acting.
   a live menu in the profile.
 - Capacities table in the chosen languages: a planner fact sheet. Misfit: a
   restaurant with no hall.
-- Own photography or disclosed generated pictures only. Misfit: web images or
-  unconsented photographs of people.
+- Own photography; a disclosed generated picture never stands for a
+  room. Misfit: web images or unconsented photographs of people.

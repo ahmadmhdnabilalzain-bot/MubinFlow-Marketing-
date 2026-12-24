@@ -65,6 +65,7 @@ wrong in print, so redirect alone is not enough.
 
 ## Answers
 
-Sticker: no (a covered code fails). Who pays: the owner decides; the
-record shows a client-confirmed value and a signed proof, so the cost
-sits with the client; no promise made. We do not contact the printer.
+Sticker: no (a covered code fails). Who pays: the record shows a
+client-confirmed value and a signed proof, so the reprint is the client's
+print cost; a fault of ours we would redo at no charge. We do not
+contact the printer.

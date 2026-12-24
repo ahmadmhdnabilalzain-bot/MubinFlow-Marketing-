@@ -59,7 +59,8 @@ handling (colour-ocio-aces.md); a client's own product is shown as it is.
 - Reveals: light sweeps across a surface (a moving key light) are
   cheaper and better than a spin.
 - For a table of shots: 1 hero, 2 detail macros, 1 context and 1 end
-  frame with the pack and logo is a complete, cheap film.
+  frame with the pack and logo is one cheap shape; each shot still
+  comes from the script: whom it is for and what it must change.
 
 ## 3D type
 

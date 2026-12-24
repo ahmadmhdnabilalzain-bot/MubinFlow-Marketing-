@@ -106,7 +106,8 @@ takes it off their outside margin [S61].
    leaf of the text stock [judgment]. It reproduces the printer's
    figure of about 0.3 mm at 16 pages when the leaf is 0.1 mm
    [S61]. The caliper comes from the printer's stock sheet.
-3. A cover on heavier stock adds its own caliper: ask the printer.
+3. A cover on heavier stock adds its own caliper: have the client
+   ask the printer.
 4. Do not shift artwork in the file. The imposition software shingles
    the pages, and a shift by you stacks on top [S61]. Use the sum to
    check the outside margin: it must exceed creep by 3 mm or more
@@ -125,8 +126,8 @@ Creep = 6 x 0.15 = 0.9 mm. Margin needed 3.9 mm; the 6 mm default holds.
 
 ## Ramadan and Eid capacity in a schedule
 
-1. Ask the printer in writing for Ramadan hours and Eid closure
-   dates [unverified: hours are the printer's own].
+1. Have the client ask the printer in writing for Ramadan hours and
+   Eid closure dates [unverified: hours are the printer's own].
 2. Capacity of a day = hours open / a normal day's hours. A 6-hour day
    is 0.75.
 3. Spread the job's normal days over the real calendar at each day's

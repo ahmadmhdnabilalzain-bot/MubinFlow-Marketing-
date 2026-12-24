@@ -110,11 +110,10 @@ add-on that is shipped.
 
 - **Poly Haven** (facts only, not used in client work): HDRIs, textures and
   models, all CC0, commercial use
-  allowed [S814][S815]. Starting point for studio and sky HDRIs and for
-  surface textures. Record each asset's name and URL in the job note.
+  allowed [S814][S815]. Not a source for a client piece.
 - **ambientCG** (facts only, not used in client work): PBR textures, HDRIs and
-  models, CC0 [S816]. Starting point
-  for tileable materials (fabric, concrete, metal, wood).
+  models, CC0 [S816]. Not a source for a
+  client piece.
 - Rule: take CC0 only; check the licence line on the asset page on the
   day, because libraries add mixed-licence items. [judgment]
 - Never a real brand's logo, pack or product from a library.

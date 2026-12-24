@@ -42,8 +42,8 @@ check that ran.
 - [ ] Colour values recorded beside the brand values.
 - [ ] Minimum sizes from the identity guide hold on the smallest item.
 - [ ] Editable sources open in the target app and keep their styles.
-- [ ] Fonts and licences are in the delivery; every bought picture has a
-  licence line.
+- [ ] Fonts and licences are in the delivery; every picture the client
+  supplies has a licence line.
 - [ ] QR decoded in code from the rendered proof. A phone, vCard or mail
   app check nobody ran is written "not checked".
 

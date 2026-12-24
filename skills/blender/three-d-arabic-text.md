@@ -3,6 +3,10 @@
 Verified: 2026-12-10 (bpy 5.3.1; uharfbuzz 0.57.0, arabic-reshaper 3.1.0,
 fontTools; test font Amiri, licence OFL per its package record).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: Arabic or other right-to-left words that must exist as 3D
 objects, extruded, beveled or animated. For flat Arabic on a film,
 the rule in arabic-and-uae.md still holds: make it outside Blender

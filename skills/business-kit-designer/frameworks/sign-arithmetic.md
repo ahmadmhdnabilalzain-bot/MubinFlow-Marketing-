@@ -54,14 +54,15 @@ A hex is a screen value and cannot specify a film [judgment].
    swatch in daylight and under shop light. One signed swatch
    governs both; each maker holds a copy. Done when both makers
    hold the same swatch.
-4. Ask the sign maker for the thinnest stroke and the narrowest gap
-   the cutter can weed [unverified: maker's figure].
+4. Have the client ask the sign maker for the thinnest stroke and the
+   narrowest gap the cutter can weed [unverified: maker's figure].
 
 ## Spot colour to process (CMYK)
 
 1. The spot ink on the stock it prints on is the master.
-2. Ask the printer for the CMYK build on that press and stock and for
-   a warning where the spot is out of reach of the process.
+2. Have the client ask the printer for the CMYK build on that press and
+   stock and for a warning where the spot is out of reach of the
+   process.
 3. Write the tolerance as a delta E to the signed proof on the job
    stock; the printer's own figure stands if it is lower. No ratio of
    how much of a spot range CMYK can reach is quoted: none was read

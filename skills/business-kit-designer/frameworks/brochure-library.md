@@ -65,9 +65,10 @@ one design.
   content 6 mm inside trim and 9.5 mm at the fore edge above 32 pages;
   page numbers there too [S61]. A planner recommends no more than 80
   pages stitched [S64]; our default is up to 48.
-- P4, perfect bound (PB, LP): ask for the spine width from the printer's
-  paper and page count; no creep, but a 10 to 12 mm gutter allowance and
-  a spine text only above about 5 mm of spine [judgment].
+- P4, perfect bound (PB, LP): the client gets the spine width from its
+  printer for the paper and page count; no creep, but a 10 to 12 mm
+  gutter allowance and a spine text only above about 5 mm of spine
+  [judgment].
 - P5, digital (DP): RGB for screen, no bleed, links live, fonts embedded,
   a second print version when the client asks [judgment].
 
@@ -81,8 +82,8 @@ read-back and shaping; no person reads).
 
 - A1, two editions: the Arabic edition is built from the same grid; the
   page order, the fold order and the binding edge reverse. The spine and
-  the first page sit on the right [judgment]. Ask the printer which edge
-  it expects; printers of Arabic work impose in house [S64].
+  the first page sit on the right [judgment]. The client asks its printer which
+  edge it expects; printers of Arabic work impose in house [S64].
 - A2, back-to-back: one object, two covers, English from one side and
   Arabic from the other; a booklet only, even page count, the printer
   confirms the binding.

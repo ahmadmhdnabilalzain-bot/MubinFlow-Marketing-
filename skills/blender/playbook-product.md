@@ -10,6 +10,9 @@ Read for: a product shown as a hero, in macro detail and in use, with
 3D packshots, filmed product or both. Example client: Rimal Roastery,
 a 20-second film for a new capsule pack, 16:9 and 9:16.
 
+We never shoot or reshoot: where this page says to film, the client
+sends the footage, or the shot is built or generated.
+
 Fits: a product shown as a hero, in macro detail and in use, with 3D
 packshots, filmed product or both.
 
@@ -45,7 +48,8 @@ the client's own photographs, never built by script (`LEDGER.md` 5bd).
 3. **Build and render 3D shots** in a separate job; three test frames
    first (render-engines-and-cost.md); brand colour check on the
    label (colour-ocio-aces.md).
-4. **Assemble**: 1 hero (3 to 4 s), 2 or 3 detail macros (1.5 to 2 s
+4. **Assemble** from the script (whom each shot is for, what it must
+   change): for example 1 hero (3 to 4 s), 2 or 3 detail macros (1.5 to 2 s
    each), 1 benefit or use shot, 1 end frame with pack and logo (2 to
    3 s). [judgment]
 5. **Retime**: ramp a pour or a splash from 100% to 40% and back

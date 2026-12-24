@@ -24,8 +24,8 @@ phone number or a page.
   Word, Google Docs, LibreOffice; written with `docx` [S7].
 - PPTX: slides; PowerPoint, Keynote, Google Slides; written with
   PptxGenJS [S8].
-- Google Docs and Slides: cloud copies by upload to the client's own
-  Drive; export types include Word, OpenDocument and PowerPoint [S6].
+- Google Docs and Slides: cloud copies the client makes by uploading to
+  its own Drive; export types include Word, OpenDocument and PowerPoint [S6].
 - IDML: our own templates written by the kit, marked "not yet opened
   in InDesign"; no IDML of a client job. INDD is not promised.
 - AI, EPS: a native `.ai` is not written. SVG, EPS (flat RGB) and PDF
@@ -72,7 +72,7 @@ PDF placed in their templates. Ask who edits before packing.
 - PDF with PDF/X marked for print: a printer's file. Misfit: a client
   who edits; give DOCX or PPTX too.
 - DOCX or PPTX: a client in Office. Misfit: a client on Google only;
-  upload to their own Drive and check the Arabic.
+  they upload to their own Drive and check the Arabic.
 - SVG: marks, signs and QR. Misfit: photographs.
 - IDML of a client job or INDD: not promised. A client with a DTP seat
   gets PDF, SVG, EPS, DOCX, PPTX, fonts and licences.

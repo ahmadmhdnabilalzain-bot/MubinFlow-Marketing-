@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: films carried by graphics, type and diagrams rather than
 footage: explainers, announcements, offers, data stories. The
 craft numbers are in [motion-design](../motion-design/SKILL.md).

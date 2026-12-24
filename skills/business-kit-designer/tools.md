@@ -118,9 +118,8 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 - Word, PowerPoint, Google Docs and Slides, Gmail, Outlook, Apple Mail.
   The client tries the files in them; write what was not opened. We
-  never hold the client's mailbox. A Google copy is made
-  by uploading to the client's own Drive with access they grant through
-  the secure form [S6].
+  never hold the client's mailbox. For a Google copy the client uploads
+  the files to its own Drive [S6].
 
 ## What the role does not use
 

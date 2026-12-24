@@ -101,7 +101,7 @@ readable (S12).
 - Stock and finish: magnetic sheet.
 - Says: keep me on the fridge. Not for: a white-collar firm.
 - Arabic: both languages, stacked, large.
-- Print: magnetic stock is a special order; ask the printer.
+- Print: magnetic stock is a special order; the client asks its printer.
 - Seen: V4 magnetic cards.
 
 ### M4 Kraft and trade colour
@@ -139,7 +139,7 @@ readable (S12).
 - Stock and finish: chip stock by a specialist.
 - Says: connected. Not for: a client who cannot host the target page.
 - Arabic: the page behind the chip must carry Arabic too.
-- Print: ask a specialist; print only after a chip test.
+- Print: the client asks a specialist; print only after a chip test.
 - Seen: V4 NFC cards; V2 phygital card.
 
 ### K3 Mono and one colour

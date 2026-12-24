@@ -37,7 +37,7 @@ the sector fit is our judgment.
 - Stock and finish: kraft 300 to 350 gsm, uncoated; no foil on kraft.
 - Says: practical, no frills. Not for: a luxury fit-out firm.
 - Arabic: black Arabic on kraft needs a heavier weight; proof at size.
-- Print: kraft darkens colour; ask for a stock sample before proofing.
+- Print: kraft darkens colour; the client gets a stock sample before proofing.
 - Seen: V1 natural kraft stock (service providers).
 
 ### C5 Square site card
@@ -176,7 +176,8 @@ the sector fit is our judgment.
 - Stock and finish: 600 gsm duplex or painted edge.
 - Says: attention to detail. Not for: a high-volume budget run.
 - Arabic: the plain face leaves room for either script.
-- Print: painted edge is a hand process; ask for lead time.
+- Print: painted edge is a hand process; the client asks the lead
+  time.
 - Seen: V2 specialty finishes (finishing ideas).
 
 ## Trade

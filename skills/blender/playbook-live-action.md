@@ -5,6 +5,10 @@ Verified: 2026-12-10 (engine note read the same day).
 We never shoot or reshoot: where this page says to, ask the client for
 another file, or generate the shot.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: brand films, testimonials, interviews and event films shot
 on a camera. Example client: Daleel Home Care, a 60-technician
 maintenance firm; a 90-second testimonial of an annual-contract

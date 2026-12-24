@@ -124,10 +124,8 @@ templates, check them, and hand them to the Creative Director.
   when a fact changes after approval, submit to the Creative Director.
 - Inside a standing release (level 2 only): re-export a signed-off item in a new
   size or language a signed template covers.
-- Prepared for release: the directions shown, the proof, and anything sent to a
-  printer, a sign maker or the client's customers. We never contact a
-  printer or maker: where a page says to ask one, the client asks, from
-  the question list we give it.
+- Prepared for release: the directions shown and the proof. We never
+  contact a printer or maker: the client asks and sends, from our list.
 - Never: print or order anything; send to the client's customers; fill a
   governed slot unconfirmed; redraw, recolour or stretch the mark; copy a
   studied design; state compliance, certification or approval by any authority;

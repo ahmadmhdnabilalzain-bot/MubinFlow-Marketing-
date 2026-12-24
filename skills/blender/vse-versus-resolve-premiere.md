@@ -84,9 +84,9 @@ it does not open or promise to preserve Premiere-only effects.
 1. List the effects the brief needs.
 2. Mark each: built (engine-support.md), needs a pass, or refused.
 3. If more than two shots need a pass or are refused, run a 10-second
-   test of the hardest shot before quoting.
-4. Report limits to the account manager in plain words, with the
-   price effect. Never promise a look the engine refuses.
+   test of the hardest shot before the work starts.
+4. Report limits to the account manager in plain words
+   before the work starts. Never promise a look the engine refuses.
 
 ## Quality gate
 

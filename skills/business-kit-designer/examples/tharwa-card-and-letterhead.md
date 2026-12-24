@@ -83,11 +83,11 @@ from the maker's sheet. The slip is 210 x 99 mm, no signature block.
 
 ## The email signature
 
-HTML table, 600 px, text for every contact line, hosted logo with alt
-text, an Arabic block in its own table with `dir="rtl"`, 7 KB. Rendered and
-checked in
-code; the client's mail apps are marked not checked; the disclaimer is the
-client's lawyer's text, placed only after it was supplied.
+HTML table, 600 px, text for every contact line, a logo at an address the client
+hosts, with alt text, an Arabic block in its own table with `dir="rtl"`,
+7 KB. Rendered and checked in code; the client's mail apps are marked
+not checked; the disclaimer is the client's lawyer's text, placed only
+after it was supplied.
 
 ## Hand-off note (extract)
 

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10 (bpy 5.3.1, Cycles on the CPU, run headless).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: what a 3D render must hand to the compositor and the
 grader: the passes to write, a multi-layer EXR, camera numbers that
 match a plate, and a product rendered into live footage with its

@@ -46,7 +46,7 @@ Base 250 x 96 = 24,000; room AED 28,000. Foil 250 x 19 + 2,100 =
 3,180. Foil, slipcase and ribbon: 46,350, with the reserve 48,430,
 passes. Slipcase and ribbon: 39,500, leaving AED 12,500 including
 the reserve. Chosen: slipcase and ribbon, because the book sits on a
-shelf; the owner confirms the money.
+shelf; the client confirms the money.
 
 ## Proof and foil
 

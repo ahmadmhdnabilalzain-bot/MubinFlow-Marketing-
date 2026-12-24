@@ -4,7 +4,8 @@ Verified: 2026-12-11
 
 ## When to use it
 
-For the first call to the printer and for the first draft of the file.
+For the question list the client takes to its printer and for the first
+draft of the file.
 Every number is a starting point [judgment]: the printer's or platform's
 own sheet always wins. Never print a number from this page that the
 printer's sheet contradicts.
@@ -89,11 +90,12 @@ at 14 mm or less, and re-run the type minimum on the shorter side.
 ## When the standard move is wrong
 
 An unusual size (square card, folded card) changes the type minimums and
-the die. Ask for the printer's template before touching the layout.
+the die. Have the client get the printer's template before touching the
+layout.
 
 ## Choosing
 
-- This table as the first call to the printer: any new kit job.
+- This table before the printer's sheet arrives: any new kit job.
   Misfit: a printer whose sheet is already in hand; the sheet wins.
 - 90 x 50 card: a standard card. Misfit: a printer stocking 85 x 55
   only, where the sheet decides.

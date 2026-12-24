@@ -133,12 +133,12 @@ node.
 **Poly Haven** (polyhaven.com). Facts only: not used in client work.
 All assets CC0: any purpose,
 commercial included [S417]. HDRIs, textures and models. Verdict:
-**use**; record each file name in the job note.
+**facts only**.
 
 **ambientCG** (ambientcg.com). Facts only: not used in client work.
 All assets CC0, free for any purpose,
 commercial included, without attribution [S425]. Textures and
-materials. Verdict: **use**.
+materials. Verdict: **facts only**.
 
 **Headless render pipelines**: `kajisho5/blender-skill` (MIT, 2026-12-13,
 an agent skill for a local headless Blender pipeline) and
@@ -163,8 +163,8 @@ owner approves a spend.
 4. Never vendor an add-on's code or an asset into this repository;
    link to it here.
 5. A GPL add-on that we change and then give to anyone may oblige us
-   to release the changes; do not change one without the compliance
-   owner. [judgment]
+   to release the changes; do not change one before `compliance`
+   rules on it. [judgment]
 6. An add-on that has not been updated in a year, or that names an
    older Blender, is studied and not run.
 
