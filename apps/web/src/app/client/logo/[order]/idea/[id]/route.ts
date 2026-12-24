@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { ideaPicture } from "../../../../../../server/logo-view";
 import { seatOfRequest } from "../../../../../../server/api-v1";
+import { release }
+  from "../../../../../../../../../tools/lib/release.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9-]{0,59}$/;
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
@@ -20,7 +22,11 @@ export async function GET(req: Request, ctx: { params: Promise<
   if (!p || !TYPES.includes(p.type)) {
     return new NextResponse("not found", { status: 404 });
   }
-  return new NextResponse(new Uint8Array(Buffer.from(p.base64, "base64")),
-    { headers: { "Content-Type": p.type, "Cache-Control":
+  // a logo idea is shown before the work is approved: marked (4kv)
+  const shown = await release({ bytes: Buffer.from(p.base64, "base64"),
+    type: p.type, id: order }, { approved: false });
+  if (!shown) return new NextResponse("not found", { status: 404 });
+  return new NextResponse(new Uint8Array(shown.bytes),
+    { headers: { "Content-Type": shown.type, "Cache-Control":
       "private, no-store", "X-Content-Type-Options": "nosniff" } });
 }

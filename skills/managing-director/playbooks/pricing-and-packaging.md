@@ -87,9 +87,9 @@ logo and brand kit; social content (its scheduling inside it, no price
 of its own, 4ul); SEO and GEO; paid ads with replies (ads
 management is separate and quoted nowhere yet, 4un). No all-in-one
 package, bundle or bundle discount. Ad spend is the client's own money
-on its own ad account, never on the agency's invoice. Only the two
-social content packages have a told price; every other price is held
-until real cost is measured (4vf).
+on its own ad account, never on the agency's invoice. No price
+figure is told for any service (5ca); each is held until real cost is
+measured.
 
 ## Internal sheet
 

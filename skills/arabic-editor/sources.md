@@ -235,8 +235,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: advert wording rules; text did not open on 2026-12-06, and on
-  2026-12-10 the page returned status 200 with no readable text
+- supports: nothing confirmed: on 2026-12-24 the page gave no words on the
+  point. Lines cite it as [unverified] for: advert wording rules; text did not
+  open on 2026-12-06, and on 2026-12-10 the page returned status 200 with no
+  readable text
 
 ## S27
 - title: Arabic Timed Text Style Guide
@@ -468,8 +470,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: a permit for property advertising through the Trakheesi system;
-  excerpt only, the service text was not fully read
+- supports: a permit for property advertising through the Trakheesi system, the
+  service text was not fully read; page opened 2026-12-24 and its terms found
 
 ## S5907
 - title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
@@ -478,8 +480,9 @@ Every volatile fact in this pack cites one of these.
 - published: 2019
 - retrieved: 2026-12-13
 - tier: P
-- supports: the regulator's Arabic name and the term real estate activities;
-  excerpt only
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: the regulator's Arabic name and the term
+  real estate activities
 
 ## S5908
 - title: قرار مجلس الوزراء بشأن نظام الإعلانات الصحية
@@ -579,7 +582,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: the regulator's Arabic name, mobile and 5G wording; excerpt only
+- supports: the regulator's Arabic name, mobile and 5G wording; page opened
+  2026-12-24 and its terms found
 
 ## S5918
 - title: مرسوم بقانون اتحادي بشأن تنظيم علاقات العمل
@@ -609,8 +613,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: hotels, holiday homes and time-share are the named classes;
-  excerpt only
+- supports: nothing confirmed: on 2026-12-24 the named classes were not in the
+  text read. Lines cite it as [unverified] for: hotels, holiday homes and
+  time-share are the named classes
 
 ## S5924
 - title: نظام الحلال الإماراتي (MOIAT halal page)
@@ -619,8 +624,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: halal certificate for final products under Cabinet Resolution 10
-  of 2014; excerpt only
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: halal certificate for final products
+  under Cabinet Resolution 10 of 2014
 
 ## S5925
 - title: General Food Labelling Requirements, Code of Practice No. 5 of 2019
@@ -629,8 +635,9 @@ Every volatile fact in this pack cites one of these.
 - published: 2019
 - retrieved: 2026-12-13
 - tier: P
-- supports: Abu Dhabi food label rules exist and treat production date on
-  pre-packaged food; excerpt only [unverified]
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: Abu Dhabi food label rules exist and
+  treat production date on pre-packaged food [unverified]
 
 ## S5926
 - title: المدارس (KHDA Education Directory, Arabic)
@@ -639,8 +646,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: the directory names curriculum, grades, fee card and school
-  calendar for each school; excerpt only
+- supports: nothing confirmed: on 2026-12-24 the named fields were not in the
+  text read. Lines cite it as [unverified] for: the directory names
+  curriculum, grades, fee card and school calendar for each school
 
 ## S5927
 - title: Language Plural Rules (CLDR charts, Arabic rows)
@@ -962,9 +970,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: shipping format to the UAE is recipient, PO Box, physical
-  address, emirate, phone, no postcode line (read via a search summary;
-  the page itself gave a bot challenge)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: shipping format to the UAE is recipient, PO Box,
+  physical address, emirate, phone, no postcode line; the page itself gave a
+  bot challenge)
 
 ## S13710
 - title: Geospatial data in transportation and route planning (Makani)
@@ -993,8 +1002,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Makani adopted in Ajman, Umm Al Quwain, Fujairah and Ras Al
-  Khaimah (read via a search summary; page body was an image)
+- supports: nothing confirmed: on 2026-12-24 the page is an image with no
+  text. Lines cite it as [unverified] for: Makani adopted in Ajman, Umm Al
+  Quwain, Fujairah and Ras Al Khaimah; page body was an image)
 
 ## S13713
 - title: Al-Azi (UNESCO intangible cultural heritage) and UAE culture
@@ -1003,9 +1013,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Al-Azi recited in call and response without drums,
-  inscribed 2017 for urgent safeguarding; Taghrooda as a poetry duel
-  (read via search summary)
+- supports: nothing confirmed: on 2026-12-24 the site refuses robots and was
+  left alone. Lines cite it as [unverified] for: Al-Azi recited in call and
+  response without drums, inscribed 2017 for urgent safeguarding; Taghrooda as
+  a poetry duel
 
 ## S13714
 - title: Languages supported; Create a glossary; Translate text
@@ -1014,9 +1025,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Arabic for text and glossaries; formality checked on the
-  target only and failing for unsupported targets; check /v3/languages
-  (read via search summary)
+- supports: Arabic is listed for text translation and glossaries; formality
+  behaviour was not on the page; opened again 2026-12-24
 
 ## S13715
 - title: Creating and using glossaries (Advanced); Language support
@@ -1025,10 +1035,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Arabic in translation LLM and adaptive translation;
-  glossaries with adaptive requests; contextual_translation_enabled;
-  10,485,760-byte glossary file limit; Arabic-English custom model
-  (read via search summary)
+- supports: glossaries with adaptive translation requests;
+  contextual_translation_enabled; 10,485,760-byte glossary file limit; Arabic
+  coverage was not on the page; opened again 2026-12-24
 
 ## S13716
 - title: Zero VAT rated supplies (Arabic); VAT for business (Arabic)
@@ -1037,9 +1046,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: zero-rated supplies stay taxable at 0 per cent; exempt
-  supplies lose input-tax recovery; standard rate five per cent (read
-  via search summary)
+- supports: nothing confirmed: on 2026-12-24 the reader could not parse the
+  file. Lines cite it as [unverified] for: zero-rated supplies stay taxable at
+  0 per cent; exempt supplies lose input-tax recovery; standard rate five per
+  cent
 
 ## S13717
 - title: Monitoring of Health Advertisements

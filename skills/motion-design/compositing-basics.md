@@ -104,7 +104,7 @@ An inserted element fails when it differs from the plate in any of:
 
 ## Checks
 
-From sampled frames:
+From code measures and the watching note:
 
 1. Edge strip: sample 1 to 3 px outside the matte edge; luminance
    difference from the plate beyond 8 per cent flags a halo or dark

@@ -10,13 +10,13 @@ legal advice and claims no compliance or regulator acceptance.
 
 ## What we do
 
-- A halal mark or wording is shown only from a certificate the client
-  holds, as the certificate states: the scope, the holder's name, the
-  validity. We show nothing broader than it. The UAE national halal
-  mark is licensed separately from a halal certificate, and the licence
-  for the mark has its own holder and term [S79]; a certificate alone
-  is not a licence to use the mark. Ask for both documents and read
-  what each states [judgment].
+- A halal mark or wording is shown only from a certificate the client holds,
+  as the certificate states: the scope, the holder's name, the validity. We
+  show nothing broader than it. The UAE national halal mark is licensed
+  separately from a halal certificate, and the licence for the mark has its
+  own holder and term [S79] [unverified]; a certificate alone is not a licence
+  to use the mark. Ask for both documents and read what each states
+  [judgment].
 - An authority's name in a sentence ("approved by", "inspected by",
   "licensed by", a grade) is never written by us. The client may state
   a fact from a document; the document's own words are used and
@@ -24,9 +24,9 @@ legal advice and claims no compliance or regulator acceptance.
 - A claim in a regulated area (food, health) goes to `compliance` first.
 - Without the document: `to confirm`, not shown. An empty slot is not a
   placeholder in the file.
-- A trade name on a sign that differs from the licence name is
-  `to confirm` with the landlord and the authority [S79]; never shown
-  until the client confirms in writing.
+- A trade name on a sign that differs from the licence name is `to confirm`
+  with the landlord and the authority [S79] [unverified]; never shown until
+  the client confirms in writing.
 
 ## The request, the reply
 

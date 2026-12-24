@@ -274,9 +274,9 @@
    "id": "S05",
    "question": "What do the two social packages hold?",
    "answer": [
-    "Per month: AED 5,000 is 16 pieces (4 static, 4 carousel, 4",
-    "motion, 4 cinematic); AED 8,000 is 30 (6 static, 8 carousel, 16",
-    "videos, default 8 and 8)."
+    "Per month: 16 pieces (4 static, 4 carousel, 4 motion, 4",
+    "cinematic), or 30 (6 static, 8 carousel, 16 videos, default 8",
+    "and 8). No price figure is stated for either (5ca)."
    ],
    "condition": "Social content and scheduling only.",
    "authority": "LEDGER.md 4wn; org/packages.json",
@@ -297,7 +297,7 @@
     [
      "skills/zernio/pricing-and-cost.md",
      [4],
-     "AED 5,000 (4 a week), AED 8,000 (7 a week)",
+     "4 or 7 a week",
      "16 and 30 a month"
     ]
    ]
@@ -306,11 +306,11 @@
    "id": "S06",
    "question": "May an agent state a price?",
    "answer": [
-    "Only the two social package prices, shown last on the order.",
-    "Every other price is held until real cost is measured."
+    "No. No page or agent states a price figure, the two social",
+    "packages included: the price is shown before paying."
    ],
    "condition": "Ads is quoted nowhere yet. See owner question O1.",
-   "authority": "LEDGER.md 4vf (lifts 4ro for packages only)",
+   "authority": "LEDGER.md 5ca (over 4vf)",
    "date": "2026-12-20",
    "places": [
     [

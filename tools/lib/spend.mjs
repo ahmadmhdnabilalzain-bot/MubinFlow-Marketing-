@@ -69,11 +69,17 @@ const serviceOk = (s) => (Array.isArray(s) ? s : [s]).length > 0
   && (Array.isArray(s) ? s : [s]).every((x) => SPEND_SERVICES
     .includes(x));
 
+// an order's service id (logo-identity) is filed under the roster's
+const ALIASES = JSON.parse(fs.readFileSync(new URL(
+  "../../org/knowledge-map.json", import.meta.url), "utf8")).aliases ?? {};
+const rostered = (s) => (Array.isArray(s)
+  ? s.map((x) => ALIASES[x] ?? x) : ALIASES[s] ?? s);
+
 /** The service a Claude line is filed under: the one it names, else
  * the one the caller gives, else "internal" for an INT- job. */
 export function claudeService(line, given) {
   const s = line.service ?? given;
-  if (s !== undefined && s !== null) return s;
+  if (s !== undefined && s !== null) return rostered(s);
   return /^INT-/.test(line.job ?? "") ? "internal" : null;
 }
 

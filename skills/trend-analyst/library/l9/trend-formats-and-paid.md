@@ -77,10 +77,10 @@ can catch some of it [judgment].
    Arabic and English forms (language-and-search).
 2. Ask what the searcher wants: an explanation, a place, a product.
    Match the page to that, not to the trend's name.
-3. Put the answer first and a large, relevant image; Google's
-   Discover guidance asks for timely, story-led content, no
-   misleading titles, and images at least 1200 px wide with
-   max-image-preview:large [S9819].
+3. Put the answer first and a large, relevant image; Google's Discover
+   guidance asks for timely, story-led content, no misleading titles, and
+   images at least 1200 px wide with max-image-preview:large [S9819]
+   [unverified].
 4. Give a video or a page the term in the title and first line; a
    post on the platform is found by the platform's search
    (social-search).

@@ -8,6 +8,7 @@ import { quoted, writerSystem } from './maker-write.mjs';
 import { buildRecord, fileRecord, recordFaults }
   from './prompt-record.mjs';
 import { mendRound } from './rule-reader.mjs';
+import { passedOf, textSha } from './set-marks.mjs';
 import { readingSections, rulesHeld } from './set-rules.mjs';
 import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
 
@@ -79,17 +80,20 @@ const mender = (o, system) => async (text, found, id) => {
 /** The one reading of the set; `o.ids.reviewCallId` is its last call. */
 async function readSet(o, system, drafts) {
   const sections = readingSections(o.services, o.maker);
+  // the reading that passed each text, by the text's mark
+  const passedBy = new Map();
   const ask = async (q) => {
     const r = await o.ask(q);
     o.costs.push(r.costUsd ?? 0);
     o.ids.reviewCallId = r.callId;
+    for (const sha of passedOf(q.task, r.text)) passedBy.set(sha, r.callId);
     return r;
   };
   const round = await mendRound({ sections, ask,
     write: mender(o, system), drafts: o.jobs.filter((j) => drafts
       .has(j.id)).map((j) => ({ id: j.id,
       text: draftOf(j, o.brand, drafts.get(j.id).prompt) })) });
-  return { round, held: rulesHeld(sections) };
+  return { round, passedBy, held: rulesHeld(sections) };
 }
 
 /** Writes and reads a set: { prompts: { id: { prompt, record } },
@@ -108,11 +112,37 @@ export async function writeSet({ ask, maker, jobs, brand = '',
   const drafts = rows(json(first.text), 'prompts');
   const o = { ask, maker, jobs, brand, services, hold,
     costs: [first.costUsd ?? 0], ids: { writerCallId: first.callId } };
-  const { round, held } = await readSet(o, system, drafts);
+  return finish(o, system, drafts);
+}
+
+/** Reads prompts already written again (their reading left no mark of
+ * the texts, or the rules have changed): the writer is not paid anew.
+ * `records`: what writeSet returned for these jobs. */
+export async function rereadSet({ ask, maker, jobs, brand = '',
+  services = ['social'], hold = () => [], records }) {
+  const had = jobs.filter((j) => records.prompts[j.id]);
+  const writers = new Set(had.map((j) => records.prompts[j.id].record
+    .writerCallId));
+  if (!had.length || writers.size !== 1) {
+    throw new Error('the records hold no one written set of these jobs');
+  }
+  const drafts = new Map(had.map((j) => [j.id, records.prompts[j.id]
+    .record && { prompt: records.prompts[j.id].prompt,
+    followed: records.prompts[j.id].record.followed }]));
+  const o = { ask, maker, jobs: had, brand, services, hold, costs: [],
+    ids: { writerCallId: [...writers][0] } };
+  return finish(o, writerSystem(maker), drafts);
+}
+
+/** The reading of the drafts, and a record for each one it passes. */
+async function finish(o, system, drafts) {
+  const { maker, jobs } = o;
+  const { round, passedBy, held } = await readSet(o, system, drafts);
   const made = jobs.map((j) => {
     const got = round.get(j.id);
     const found = got?.record.history.flatMap((h) => h.findings) ?? [];
-    return { id: j.id, prompt: got ? promptOf(got.draft) : '',
+    const prompt = got ? promptOf(got.draft) : '';
+    return { id: j.id, prompt, reviewCallId: passedBy.get(textSha(prompt)),
       followed: quoted(maker, drafts.get(j.id)?.followed),
       adjustments: found.map((f) => f.why),
       open: got && got.record.status !== 'clear'
@@ -124,7 +154,8 @@ export async function writeSet({ ask, maker, jobs, brand = '',
 
 const recordFor = (maker, m, ids, held) => ({ ...buildRecord({
   prompt: m.prompt, model: maker, followed: m.followed,
-  adjustments: m.adjustments, ...ids }), rulesHeld: held });
+  adjustments: m.adjustments, ...ids,
+  reviewCallId: m.reviewCallId ?? ids.reviewCallId }), rulesHeld: held });
 
 /** True when the lines quoted are all that is wrong with a record. */
 export const onlyQuotes = (faults) => faults.length === 1

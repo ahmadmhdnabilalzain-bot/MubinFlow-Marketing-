@@ -1,14 +1,22 @@
-// No agent places an object, a liquid, a smoke or a scene drawn in code
-// (5ad, 4sf, 4tn, 5bc). A thing a visitor would name is a generated
-// picture or film, the client's own picture, or a generated, scanned or
-// supplied 3D model. Light, colour, grain and particles may stay, and a
-// shader may light, bend or grade a real picture. This file is the one
-// list of what is shut; the assembler, the pickers and the tests read it.
-import { DRAWN_CURSORS, DRAWN_SHADERS } from './own-pieces.mjs';
+// No agent places a picture drawn by code (5ad, 4sf, 4tn, 5bc, 5bd):
+// no object, liquid, smoke, sky, land, light pattern or background. It
+// is a generated picture or film, the client's own material, a supplied
+// 3D model, or a plain ground. Code may light, bend, grade or move a
+// real picture, film or model, and set lettering, menu icons and real
+// figures. This file is the one list of what is shut; the assembler,
+// the pickers, the generator and the test read it.
+import fs from 'node:fs';
+import path from 'node:path';
+import { DRAWN_CURSORS } from './own-pieces.mjs';
 
-export const WHY = 'objects are never drawn in code: ask the picture '
-  + 'seat for a generated picture or film, or use the client\'s own '
-  + 'picture or a supplied 3D model';
+export const WHY = 'objects are never drawn in code, nor any picture or '
+  + 'background: use a generated picture or film from the client\'s own '
+  + 'idea, the client\'s own material or a supplied 3D model, or a plain '
+  + 'ground';
+
+const shader = (what) => `its shader draws ${what} from code alone and `
+  + 'takes no picture, film or model';
+const back = (what) => `code draws ${what} behind the words`;
 
 /** Blocks no page may place, and what each one draws. */
 export const DRAWN_BLOCKS = {
@@ -20,34 +28,43 @@ export const DRAWN_BLOCKS = {
     + 'shapes, not photographed',
   'mockup-screen-clip': 'its device is built from shapes, not '
     + 'photographed',
-  'bg-liquid': 'it draws liquid metal in a shader',
-  'fluid-ink': 'it draws flowing liquid in a shader',
-  'env-scene': 'it draws a whole world in code',
-  'shader-water': 'it draws water in a shader',
-  'shader-sky': 'it draws a sky and a horizon in a shader',
-  'shader-solid': 'it draws solid things in a shader',
+  'env-scene': 'it builds a landscape or a world from code',
+  'shader-aurora': shader('an aurora'),
+  'shader-extra': shader('blobs, panels, dots and smoke'),
+  'shader-fabric': shader('cloth'),
+  'shader-light': shader('beams, flares and plumes of light'),
+  'shader-lines': shader('line fields'),
+  'shader-particles': shader('embers, stars and dust'),
+  'shader-pattern': shader('patterns'),
+  'shader-sky': shader('a sky'),
+  'shader-solid': shader('crystals, paper and glass'),
+  'shader-vortex': shader('a vortex or a tunnel'),
+  'shader-water': shader('water, liquid metal, oil and ink'),
+  'shader-waves': shader('waves and dunes'),
+  'shader-author-loop': 'it has a model write a picture as a shader',
+  'scene-sequence': 'it films shader looks drawn by code',
+  'embed-target': 'it ships a shader that no rule makes take a picture',
+  'bg-liquid': back('liquid'),
+  'bg-retro': back('a screen, a radar or a grid'),
+  'fluid-ink': back('ink in water'),
+  electric: back('bolts of light'),
 };
 
 const solid = 'it draws a solid object in a shader';
-/** A shader named by DRAWN_SHADERS, with its reason. */
-function shaders(...ids) {
-  return Object.fromEntries(ids.filter((id) => DRAWN_SHADERS.includes(id))
-    .map((id) => [id, 'it draws a liquid, smoke or landscape itself']));
-}
+/** Worlds of env-scene a page may place: none. A sky, a coast and a
+ * dune drawn by code are pictures drawn by code. */
+export const LAND_WORLDS = [];
 
 /** Values of a prop that draw an object, by block. */
 export const DRAWN_VALUES = {
-  'shader-extra': { prop: 'shader', values: shaders('melt-metaballs',
-    'facet-gem-smoke') },
-  'shader-light': { prop: 'shader', values: shaders('ember-plume') },
-  'shader-waves': { prop: 'shader', values: shaders('swell-layers',
-    'dune-bands') },
   'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
     sculpt: solid, orb: solid, star: solid,
-    glow: 'it draws arches in a shader' } },
+    glow: 'it draws arches in a shader',
+    beams: shader('beams of light'), mesh: shader('a colour mesh'),
+    noise: shader('a noise field'), grain: shader('a grain field') } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
     DRAWN_CURSORS.map((c) => [c,
-      'it draws an object or a creature in code'])) },
+      'it draws an object, liquid or a creature in code'])) },
 };
 /** Ripples are light over a real picture only: the mount must hold one. */
 export const OVER_PICTURE = ['shader-ripples'];
@@ -95,17 +112,23 @@ function layerFaults(m, props) {
   const layers = Array.isArray(props.layers) ? props.layers : [];
   return layers.filter((l) => l?.kind === 'scene')
     .map((l) => `layer-stack: scene layer "${l.id ?? '?'}" refused, it `
-      + `draws a scene in code; ${WHY}`);
+      + `is a world drawn in code; ${WHY}`);
 }
 
-/** Plain reasons for every mount that would draw a thing. */
+/** Smoke ribbons are drawn smoke; fog and light over the order's own
+ * model stay. */
+const ribbonFaults = (m, props) => (m.id === 'atmos-hero'
+  && props.ribbons === true ? ['atmos-hero: "ribbons" refused, they are '
+    + `smoke drawn by code; ${WHY}`] : []);
+
+/** Plain reasons for every mount that would draw an object. */
 export function drawnFaults(mounts, ctx = {}) {
   return mounts.flatMap((m) => {
     const block = blockReason(m.id);
     if (block) return [block];
     const props = propsOf(m);
     return [...valueFaults(m, props), ...layerFaults(m, props),
-      ...underFaults(m, ctx.files ?? []),
+      ...ribbonFaults(m, props), ...underFaults(m, ctx.files ?? []),
       ...(m.id === 'particle-form' ? pathFaults(props) : [])];
   });
 }

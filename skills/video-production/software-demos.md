@@ -20,7 +20,7 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 - `Agent`: reads the product's own documentation and the brief; writes
   the capture plan, the narration, the demo-data brief, the pre-flight
-  list and the callout list; checks sampled frames and extracted text
+  list and the callout list; checks the watching note, code measures and text
   for secrets, wrong labels and mismatches with the script.
 - `Person: product owner`: confirms the workflow and the version, and
   that the feature exists on the day.
@@ -45,9 +45,10 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 ### 2. Learn the real workflow before scripting
 
-- Use the product yourself through the steps a customer takes, with
-  the owner: the entry point, the order of screens, the failure paths
-  and the time each step takes. Write the steps as a numbered list
+- Follow the steps a customer takes on public pages and, behind a
+  sign-in, on the client's screenshots or recording, never an account
+  of ours (5by): the entry point, the order of screens, the failure
+  paths and the time each step takes. Write the steps as a numbered list
   before the script. Done when each step has the real screen name and
   the button's real label.
 - Script the real route, not the shortest imaginary one; show the
@@ -56,7 +57,8 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 ### 3. Realistic demo data, and no real customer data
 
-- Build a demo account with plausible but invented people, orders and
+- The client builds a demo account on their own product (we never
+  hold its login) with plausible but invented people, orders and
   figures; use a fictional name style that fits the client (for example
   an invented customer called "Customer A" or a clearly sample name,
   never a real person).
@@ -97,7 +99,7 @@ the agent on frames after:
 - Metadata: the file's properties and the exported file's embedded text.
 
 Rule: blur or crop in the edit is a fallback, not a plan; record with a
-clean account. The agent checks sampled frames and OCR text for the
+clean account. The agent checks the watching note and OCR text for the
 list above; a fine detail the check could miss makes the final check
 `viewer-or-check`. A secret that appears even for a single frame is
 treated as exposed: rotate it, then re-record. [judgment]
@@ -182,7 +184,7 @@ writes the six steps with the real button labels from the store, the
 narration in English with Arabic captions, and the pre-flight list. The
 screen operator uses a demo account with an invented customer, hides
 the admin tab, and records at the screen's size. Layla confirms the
-subscription option exists on the day. The agent checks sampled frames:
+subscription option exists on the day. The agent reads the watching note:
 one frame shows the browser's autofill suggestion with a real email
 address: the take is re-recorded with a clean profile. Callouts point to
 "Delivery every 2 weeks" (the store's actual label). Done when frames

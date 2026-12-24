@@ -40,7 +40,7 @@ Name the job first, then take the technique from that row.
   sites.
 - Make one moment memorable: clip-path image reveal (35), shader hover warp
   (68), turntable orbit (71), logo wipe reveal (76). Once per page.
-- Add a quiet atmosphere: noise gradient (70), marquee (40), gradient sweep
+- Add a quiet atmosphere: marquee (40), gradient sweep
   text (58). Slow, low contrast, off for reduced motion.
 
 Frequency decides length: the more often a person sees a move, the shorter
@@ -73,7 +73,7 @@ Budget in bytes and frames on a phone:
 - Scroll-linked CSS timelines can run off the main thread; scroll event
   handlers cannot [S913].
 - One WebGL canvas per page for hover warps; 30 fps is enough for a
-  background shader; render at half size and scale up.
+  shader over a picture; no shader draws a ground of its own (5bc).
 - Particles only over a real picture, never forming one; no blur filter on
   blocks over 2 lines.
 - Lottie aims: icons 30 KB, hero 100 KB; far above 250 KB try video

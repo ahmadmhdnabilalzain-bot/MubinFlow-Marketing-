@@ -103,14 +103,6 @@ export function copyFaults(pages, checks) {
   }));
 }
 
-const sceneOf = (json, theme) => {
-  const s = json?.scene ?? 'none';
-  if (s === 'shader-light') return { block: s, props: { shader:
-    'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
-    colour2: theme.accent } };
-  return null;
-};
-
 /** The staged screens trimmed to content, each with its crops and,
  * where one is filed, its phone twin. */
 const preparedScreens = async (out, whole, ids, captures) => typed(
@@ -203,9 +195,6 @@ export async function buildSite(d) {
     base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
     direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
-    // one signature scene per page: the staged first screen, when the
-    // signed copy gives one, replaces the WebGL scene
-    scene: base.first ? null : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '',
     footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);

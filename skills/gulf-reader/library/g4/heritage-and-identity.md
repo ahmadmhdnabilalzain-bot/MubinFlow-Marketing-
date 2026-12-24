@@ -56,8 +56,8 @@ The Arabic names are the practice's own (`المجلس`, `القهوة العر�
 check each Arabic spelling in the attested-usage check before it runs
 [unverified].
 
-- The Al-Ayyala listing (2014) is a joint inscription [S6600]. Use the
-  listed names; a "tradition" that is not on a list needs a source
+- The Al-Ayyala listing (2014) is a joint inscription [S6600] [unverified].
+  Use the listed names; a "tradition" that is not on a list needs a source
   from the client.
 - Majlis: a sitting place for news, guests, condolences and weddings;
   open to all ages; women have their own majlis; children learn

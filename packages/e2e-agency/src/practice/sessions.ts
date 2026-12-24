@@ -15,11 +15,12 @@ const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 export const asSeat = <T>(role: string, service: string,
   run: () => Promise<T>): Promise<T> =>
   withUsage({ root: path.join(ROOT, PRIVATE_DIR, "usage"),
-    job: "INT-practice", step: "intake", role, service }, run);
+    job: "INT-practice", step: "intake-chat", role, service }, run);
 
 /** Our own agent's session. */
 export const insiderSession = (): ModelSession =>
-  doorSession(sdkSession(), { estimateUsd: 0.5 });
+  doorSession(sdkSession(), { estimateUsd: 0.12,
+    actions: ["client-message", "client-question"] });
 
 /** The session of those outside the agency. Who they are matters to no
  * one: the door hands them nothing. */

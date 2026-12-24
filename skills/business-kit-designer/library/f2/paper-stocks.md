@@ -45,30 +45,26 @@ sheet override every figure here; the figures are the questions to ask.
 ## Grain: the rule, the test, the trap
 
 Rule: fold parallel to the grain. A fold across the grain meets more
-resistance, folds harder and risks cracking [S5200]; with the grain it
-folds easier [S5201].
-Starting point: for a fold running along the long edge of the item,
-cut the item with its long edge parallel to the grain, long grain
-sheet, long edge of the item along the long edge of the sheet. A
-brochure that folds in half along its short dimension wants short
-grain unless it is rotated on the sheet.
-Test a sample here: fold test (one direction folds easier with less
-push-back) and water-curl test (the sheet curls with the grain)
-[S5201]. Makers underline the grain side in the sheet size, so 18 x 20
-is short grain [S5201].
-When to depart: a score before folding on board above about 200 gsm
-lets you fold across the grain with less cracking [judgment]; ask the
-printer to score and, for coated board with heavy ink, to laminate
-after folding. A digital toner press often runs best on long grain
-[S5202]; a job built short grain may need another press.
-Trap: the grain is chosen when the sheet is cut, not when the artwork
-is built. The artwork rotated 90 degrees on the sheet changes the
-grain against every fold. Ask the printer "which way does the grain
-run against the fold", and write it on the spec. A book spine wants
-the grain parallel to the spine, or the pages fan and ripple.
-Run here (13 Dec 2026): `print-checks.mjs grain long long` returned
-parallel true; with `--rotated` it returned parallel false. See
-[the script](../../scripts/print-checks.mjs).
+resistance, folds harder and risks cracking [S5200] [unverified]; with the
+grain it folds easier [S5201]. Starting point: for a fold running along the
+long edge of the item, cut the item with its long edge parallel to the grain,
+long grain sheet, long edge of the item along the long edge of the sheet. A
+brochure that folds in half along its short dimension wants short grain unless
+it is rotated on the sheet. Test a sample here: fold test (one direction folds
+easier with less push-back) and water-curl test (the sheet curls with the
+grain) [S5201]. Makers underline the grain side in the sheet size, so 18 x 20
+is short grain [S5201]. When to depart: a score before folding on board above
+about 200 gsm lets you fold across the grain with less cracking [judgment];
+ask the printer to score and, for coated board with heavy ink, to laminate
+after folding. A digital toner press often runs best on long grain [S5202]; a
+job built short grain may need another press. Trap: the grain is chosen when
+the sheet is cut, not when the artwork is built. The artwork rotated 90
+degrees on the sheet changes the grain against every fold. Ask the printer
+"which way does the grain run against the fold", and write it on the spec. A
+book spine wants the grain parallel to the spine, or the pages fan and ripple.
+Run here (13 Dec 2026): `print-checks.mjs grain long long` returned parallel
+true; with `--rotated` it returned parallel false. See [the
+script](../../scripts/print-checks.mjs).
 
 ## Coated or uncoated
 

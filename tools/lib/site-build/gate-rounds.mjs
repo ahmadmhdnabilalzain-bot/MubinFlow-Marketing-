@@ -54,7 +54,7 @@ const steady = (list) => [...new Set(list.map((f) => f
   .replace(/layout shift [\d.]+ is/, 'layout shift is')))];
 
 /** Repairs only what failed: the failing pages' plans are asked again
- * with all their faults at once; after that their own CSS and scene are
+ * with all their faults at once; after that their own CSS is
  * dropped (the plain design), which costs nothing. */
 async function repair(state, plan, faults, round, c, deps) {
   // a page laid out in code has no plan of a seat to ask again
@@ -80,7 +80,6 @@ async function repair(state, plan, faults, round, c, deps) {
       ?? []);
     if (round > 0) {
       state.ctx.plans[page.key] = fallbackPlan(page, c.screenIds);
-      if (page.key === 'home') state.ctx.scene = null;
       state.ctx.systemCss = '';
       state.fallbacks.push(`${page.key}: refused twice: ${said.join(', ')}`);
       continue;

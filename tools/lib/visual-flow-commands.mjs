@@ -108,7 +108,7 @@ const COMMANDS = {
   'cards-preview': ({ file, opts, flow }) => cardsPreviewCommand(file, opts,
     { read: flow.read }),
   'copy-pages': ({ file, opts, flow }) => copyPagesCommand(file, opts,
-    { read: flow.read }),
+    { read: flow.read, write: flow.write }),
   'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
     { read: flow.read }),
   'cards-expand': ({ file, opts, flow }) => {
