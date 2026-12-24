@@ -89,6 +89,10 @@ export type ScheduleState = { step: Step; since: string;
 
 export const HOUR = 3_600_000;
 export const COLL = "schedule-order";
+
+/** The one lock of a scheduling order: the clock and the client's acts. */
+export const scheduleLock = (client: string, order: string) =>
+  `schedule:${client}/${order}`;
 export const MAX_TRIES = 3;
 /** A post: the first send and one retry, then the client's own hands. */
 export const POST_TRIES = 2;
