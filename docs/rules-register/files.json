@@ -16620,6 +16620,19 @@
    ]
   },
   {
+   "id": "org/film-sizes.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* `480p`) must be in the list, pixels (`3840x2160`) within ",
+    "it. Other"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/film-sizes.test.mjs"
+   ]
+  },
+  {
    "id": "org/intake/conversion.json",
    "rules": 3,
    "kinds": "all",
@@ -33613,8 +33626,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/first-shot.test.ts",
-    "packages/media-gen/tests/route-guard.test.ts"
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/media-gen/tests/first-shot.test.ts"
    ]
   },
   {
@@ -39736,11 +39749,9 @@
     "// (LEDGER 4dc). Never 4K: films are 1080p or 720p only ",
     "(5ay)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/spec-cost/tests/film-sizes.test.ts"
    ]
   },
   {
@@ -40608,8 +40619,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/review-left.test.ts",
-    "packages/studio/tests/scenes/capture.test.ts"
+    "packages/studio/tests/film-sizes.test.ts",
+    "packages/studio/tests/review-left.test.ts"
    ]
   },
   {
