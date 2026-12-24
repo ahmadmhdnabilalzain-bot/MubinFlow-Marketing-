@@ -145,8 +145,8 @@ describe("never silent", () => {
     expect(lines.map((e) => e.code)).toEqual(["still-working"]);
     stuck.open();
     await run;
-    expect((await view(w)).extras.map((e) => e.code))
-      .toEqual(["still-working"]);
+    // the answer is there: the word about waiting is gone
+    expect((await view(w)).extras).toEqual([]);
   });
 });
 
@@ -165,7 +165,10 @@ describe("are you there", () => {
     await run;
     await w.desk.sweep();
     expect(w.calls).toEqual(["reply:hello"]);
-    expect((await view(w)).extras).toHaveLength(2);
+    // the question moves into the talk, the status line goes
+    expect((await view(w)).extras).toEqual([]);
+    expect(await w.desk.asides("c1", "website"))
+      .toEqual([{ base: 0, text: "are you there?" }]);
   });
 
   it("still passes on anything new said with it", async () => {

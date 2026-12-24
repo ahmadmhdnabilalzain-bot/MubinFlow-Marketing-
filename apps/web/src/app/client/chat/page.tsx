@@ -50,7 +50,9 @@ export default async function Messages({ searchParams }: {
   const c = await getTranslations("me.chat");
   const sv = await getTranslations("appServiceChat");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
-  const r = await threadOf(seat, seat.client, sid);
+  const chats = await desk();
+  const r = await threadOf(seat, seat.client, sid,
+    await chats.asides(seat.client, sid));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
   // what was unread is shown as new now, and is read from here on
@@ -78,7 +80,6 @@ export default async function Messages({ searchParams }: {
   // the talk a reply goes to now, and what the desk holds of it
   const talk = th?.reply?.chat === "intake" ? sid
     : th?.reply?.chat === "adjust" ? `adjust:${th.reply.job}` : null;
-  const chats = await desk();
   const live = await chats.view(seat.client, sid);
   const shownLive = talk && talk !== sid
     ? await chats.view(seat.client, talk) : live;

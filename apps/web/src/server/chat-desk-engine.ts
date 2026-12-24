@@ -5,7 +5,10 @@
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { marketingSceneStateStore } from "@payroll/marketing/marketing";
 import { runChat, viewChat } from "./chat";
-import type { DeskEngine, DeskSaid, DeskTurn, Step } from "./chat-desk";
+import type {
+  DeskEngine, DeskSaid, DeskTurn, Step, Wanted,
+} from "./chat-desk";
+import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -47,7 +50,8 @@ type Files = { name: string; ref: string }[];
 /** The files kept at once are read back for the chat, which keeps its
  * own copy; the first copy then goes. */
 async function upload(client: string, talk: string, text: string,
-  files: Files, step: (s: Step) => void): Promise<DeskSaid> {
+  files: Files, step: (s: Step) => void,
+  wanted: Wanted): Promise<DeskSaid> {
   const k: HostKit = await kit();
   const read = [];
   for (const f of files) {
@@ -57,7 +61,7 @@ async function upload(client: string, talk: string, text: string,
     read.push({ name: f.name, bytes: r.bytes });
   }
   const said = await runChat({ kind: "upload", client, text,
-    files: read, service: talk }, step);
+    files: read, service: talk }, step, wanted);
   if (said.ok || said.code === "upload-refused") {
     for (const f of files) await k.ports.files.remove(client, f.ref);
   }
@@ -67,25 +71,28 @@ async function upload(client: string, talk: string, text: string,
 export function deskEngine(): DeskEngine {
   return {
     turns,
-    start: (client, talk, order, step) => runChat({ kind: "start",
-      client, order, service: talk }, step),
-    reply: async (client, talk, text, step, by) => {
+    start: (client, talk, order, step, wanted) => runChat({ kind: "start",
+      client, order, service: talk }, step, wanted),
+    reply: async (client, talk, text, step, by, wanted) => {
       if (tooLong(text, "chat")) return { ok: false, code: "too-long",
         message: "shorten the words and send them again" };
       const n = talkName(talk);
       return n.kind === "intake"
-        ? runChat({ kind: "reply", client, text, service: talk }, step)
-        : orderChat(await kit(), seatOf(client, by), n, text, false);
+        ? runChat({ kind: "reply", client, text, service: talk }, step,
+          wanted)
+        : orderChat(guardedKit(await kit(), wanted), seatOf(client, by),
+          n, text, false);
     },
-    resume: async (client, talk, step, by) => {
+    resume: async (client, talk, step, by, wanted) => {
       const n = talkName(talk);
       if (n.kind === "intake") {
-        return runChat({ kind: "resume", client, service: talk }, step);
+        return runChat({ kind: "resume", client, service: talk }, step,
+          wanted);
       }
       const last = (await turns(client, talk)).filter((t) =>
         t.from === "client").at(-1);
-      return orderChat(await kit(), seatOf(client, by), n,
-        last?.text ?? "", true);
+      return orderChat(guardedKit(await kit(), wanted),
+        seatOf(client, by), n, last?.text ?? "", true);
     },
     upload,
   };

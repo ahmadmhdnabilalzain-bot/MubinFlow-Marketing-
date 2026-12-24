@@ -21,7 +21,7 @@ export type Msg = { id: string; at: number; text: string;
   kind: "reply" | "start" | "upload";
   state: "waiting" | "taken" | "done" | "aside";
   /** Turns the record held when this message was first taken. */
-  base?: number; order?: string; secret?: boolean;
+  base?: number | undefined; order?: string; secret?: boolean;
   /** Who wrote it, for the order chats' own gates. */
   by?: string;
   files?: { name: string; ref: string }[] | undefined };
@@ -32,7 +32,17 @@ export type Line = { id: string; at: number; code: LineCode;
 export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
   lease: { owner: string; until: number } | null;
-  run: { since: number; step: Step } | null };
+  run: { since: number; step: Step;
+    /** The turn's last sign of life. */
+    beat?: number;
+    /** Times it was started again for news. */
+    restarts?: number } | null;
+  /** Lines written before the last answer: their news is old. */
+  cleared?: number };
+/** A turn with no sign of life this long is stopped. */
+export const HUNG_MS = 180_000;
+/** News restarts a running turn at most this often; then it waits. */
+export const MAX_RESTARTS = 3;
 
 export const talkKey = (client: string, service: string) =>
   `${client}/${service}`;

@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
@@ -76,7 +77,7 @@ async function releaseGate() {
 }
 
 export async function runChat(a: ChatAct,
-  step?: ChatPeople["step"]) {
+  step?: ChatPeople["step"], wanted?: () => boolean) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
@@ -85,7 +86,9 @@ export async function runChat(a: ChatAct,
       service: (a as { service?: string }).service,
       preBrief: true },
     async () => {
-      const k = await kit();
+      const held = await kit();
+      // a stopped turn may run on, but writes nothing
+      const k = wanted ? guardedKit(held, wanted) : held;
       const social = (a as { service?: string }).service
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
       const profile = await profileFor(k, p);
