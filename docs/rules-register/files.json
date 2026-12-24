@@ -93176,6 +93176,24 @@
    ]
   },
   {
+   "id": [
+    "skills/project-manager/library/worked-examples/sharjah-f",
+    "urniture-earned-value.md"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "unanswered preview counts at hour 48; a website or logo ",
+    "never does."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/playbooks/assign-and-brief.md",
    "rules": 6,
    "kinds": "all",

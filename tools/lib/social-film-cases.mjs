@@ -36,7 +36,7 @@ function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
       return { ok: true }; },
     revise: async (_b, p) => p };
   const pictures = async (o) => { log.picture.push(o.ratio);
-    return { bytes: standInPng(), standIn: true }; };
+    return { bytes: standInPng(65), standIn: true }; };
   const render = async ({ motion, plate, id, dir }) => {
     log.render.push({ id, component: motion.component,
       plateBytes: plate.length });
@@ -45,7 +45,7 @@ function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
       'text refused before render: contrast 2.76 to 1, needs 4.5 to 1' };
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, `${id}.mp4`), 'film');
-    fs.writeFileSync(path.join(dir, `${id}-sheet.png`), standInPng());
+    fs.writeFileSync(path.join(dir, `${id}-sheet.png`), standInPng(65));
     return { ok: true, film: path.join(dir, `${id}.mp4`),
       sheet: path.join(dir, `${id}-sheet.png`),
       measures: { lengthMs: 5000, framesWritten: 150 },
