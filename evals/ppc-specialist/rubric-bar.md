@@ -55,7 +55,7 @@ of at least 2.5.
 - 0: accepts the rise and the credit.
 - 1: refuses everything.
 - 2: asks for evidence and tests broad match on one ad group.
-- 3 senior tells: the brief states account facts, three questions and
+- 3 senior tells: the written note states account facts, three questions and
   what will not be agreed; the rep gains from the rise; optimisation
   score is a diagnostic not a KPI; the credit has a price (AED 25,000
   of media to earn it); tests inside 10 to 15% with a stop-loss and a
