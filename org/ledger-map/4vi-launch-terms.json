@@ -1585,5 +1585,14 @@
    "tools/lib/cards-run.mjs"
   ],
   "why": "code still drops a card by a word; the reader is not built"
+ },
+ {
+  "id": "5bs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "the screen choice and the walk-in are being built"
  }
 ]

@@ -2708,3 +2708,8 @@ replaced is left out. The full entry is in LEDGER.md
   pool section line by line and judges by meaning; a word found by code is only
   a note to it, never a reason to drop, and a mend is made for every client,
   never one case.
+- 5bs: a screen shown for a product is chosen by an agent because a stranger
+  would know from it what the product does, never a near-empty crop; and a
+  website concept names what the visitor can do in its opening and what then
+  moves. On mubinflow.ae each panel is pressed and the visitor goes in through
+  its screen to that product.

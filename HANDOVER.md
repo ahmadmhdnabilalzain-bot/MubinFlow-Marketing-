@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T11:24Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T11:32Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -99,6 +99,13 @@ subsessions?" Six more started 11:22Z, none pays anything:
   the lead enters its proposed grades.
 - 2cidvc2yT79PdCtRuQ `claude/w-review-today`: independent review of
   today's money and refusal joins.
+
+11:28Z: HE PICKED CONCEPT 1 (5bs), with two changes: screens that show
+what each system does, and an opening that is entered: press a panel and
+walk in through its screen. Concept 2 is "also fine". p-4 is not paid
+again. 2cdbK makes the full concept with his words; a new session builds
+the walk-in (2fSHW2wf5vguEizvWB, `claude/w-walk-in`). ASKED: live 3D for his site (the lead
+recommends it; his walk-in needs it).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -243,7 +250,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bs. A push of notes alone carries [skip ci].
+- Next ledger number: 5bt. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

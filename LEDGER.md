@@ -5199,3 +5199,18 @@ The owner's words are in
   by an agent that reads the service's whole pool section line by line
   and judges by meaning; a word found by code is only a note to it, never
   a reason to drop, and a mend is made for every client, never one case.
+- **5bs** (2026-12-24) Owner, having seen old against new: "I like concept
+  one. Still, it's my favorite concept out of them all." On its screens:
+  "is not the right picture, honestly ... there are many screenshots that
+  can be taken from the system or stuff like that that would represent the
+  system in a better way than just saying your work and one loader bar and
+  that's it". On its movement: "I'm gonna bring in my mouse and press on
+  any of those apps and it will be like a walk in, like it's zooming in
+  inside the screen ... as if I'm entering inside. That sort of effect
+  would be really nice", and "we don't do just pictures. There need to be
+  an animation". Concept 2 is fine too. Rule: a screen shown for a
+  product is chosen by an agent because a stranger would know from it
+  what the product does, never a near-empty crop; and a website concept
+  names what the visitor can do in its opening and what then moves. On
+  mubinflow.ae each panel is pressed and the visitor goes in through its
+  screen to that product.

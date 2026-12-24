@@ -1311,5 +1311,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bs",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "An agent picks each screen by what it tells a stranger; the",
+   "opening's panels are pressed and entered; tests on each."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

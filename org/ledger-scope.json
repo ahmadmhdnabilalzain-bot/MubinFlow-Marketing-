@@ -1267,7 +1267,8 @@
   "5bf": "all",
   "5bp": "lead",
   "5bq": "all",
-  "5br": "all"
+  "5br": "all",
+  "5bs": "all"
  },
  "card": {
   "3g": [
@@ -2400,6 +2401,10 @@
   "5br": [
    "The rule check is an agent reading the whole pool section by",
    "meaning. One word found by code never drops a draft."
+  ],
+  "5bs": [
+   "A product's screen must show a stranger what it does, never a bare",
+   "crop; a site concept names what the visitor does and what moves."
   ]
  },
  "more": {

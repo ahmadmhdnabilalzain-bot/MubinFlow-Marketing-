@@ -30219,6 +30219,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bs",
+   "source": {
+    "ledger": "5bs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I like concept one. Still, it's my favorite concept out ",
+    "of them all.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent picks each screen by what it tells a stranger; ",
+    "the opening's panels are pressed and entered; tests on ",
+    "each."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
