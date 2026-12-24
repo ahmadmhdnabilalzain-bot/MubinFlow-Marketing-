@@ -22,7 +22,7 @@ handle card numbers ([guardrails](guardrails.md)).
   of the last twelve months; Google reviews credit history and sets
   payment terms and a credit line [S114]. The page gives no
   country list, so UAE eligibility is decided on application [S114];
-  ask the Google representative.
+  ask Google in writing.
 - A failed payment suspends ads. Use two payment methods where the
   platform allows, and a calendar reminder for card expiry.
 

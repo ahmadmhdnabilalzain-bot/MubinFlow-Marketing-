@@ -178,6 +178,56 @@ Line numbers are those of the text as read.
 - skills/ppc-specialist/playbooks/demand-gen-youtube.md:66-67 sent the
   agent to a Google representative; now asks in writing.
 
+- skills/ppc-specialist/playbooks/google-ads-build.md:18 made English copy the
+  default with Arabic on request (4yz); now copy in the languages the client
+  chose (5bf).
+- skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md:19 made
+  English the default (4yz); now the chosen languages (5bf).
+- skills/ppc-specialist/playbooks/launch-72h.md:48 told the agent not to stop
+  a campaign with no result at three times target; now alert at twice, pause
+  at three times with tracking confirmed.
+- skills/ppc-specialist/playbooks/linkedin.md:62 picked Arabic by buyer type;
+  the languages are the client's choice on the order (5bf).
+- skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md:71 sent the agent
+  to a marketplace rep without saying in writing; nobody of ours meets or
+  calls one.
+- skills/ppc-specialist/playbooks/media-flowchart.md:34 called Friday and
+  Saturday the leisure weekend; the UAE weekend is Saturday and Sunday.
+- skills/ppc-specialist/playbooks/meta-andromeda.md:58 made English the
+  default (4yz); now the client's choice (5bf).
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:126 put English first
+  for tourists (4yz); no default now (5bf).
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:128 made English the
+  default for residents (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:144 made English the
+  default ad language (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/meta.md:57 added Arabic only where the brief
+  asked (4yz); now where the client chose both.
+- skills/ppc-specialist/playbooks/paid-media-plan.md:85 set the LinkedIn floor
+  at 3 times a cost per click, which any lead cost passes and which clashed
+  with linkedin.md; now 3 times the expected cost per lead, the stricter rule.
+- skills/ppc-specialist/playbooks/pmax-shopping.md:76 sent the agent to a
+  Google representative; now asks Google in writing.
+- skills/ppc-specialist/playbooks/search-term-waste-review.md:15 had a person
+  decide each negative; agents decide and the client releases.
+- skills/ppc-specialist/playbooks/search-term-waste-review.md:67 asked for a
+  second person before a broad negative; no person of ours releases work, so a
+  reviewer's check.
+- skills/ppc-specialist/playbooks/small-budget.md:38 fixed Arabic and English
+  ad groups; now one per chosen language (5bf).
+- skills/ppc-specialist/playbooks/small-budget.md:40 gave one client's
+  answering hours (9 to 6) as a rule for every build; now the owner's own
+  hours.
+- skills/ppc-specialist/playbooks/snapchat-campaign-build.md:108 made English
+  the default (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/snapchat-campaign-build.md:160 said leads
+  reach the client's CRM inside the hour while calling a 5-minute wait waste;
+  now at once.
+- skills/ppc-specialist/frameworks/billing.md:25 said to ask a Google
+  representative; now in writing.
+- skills/ppc-specialist/frameworks/incrementality.md:18 said to ask a platform
+  representative; now in writing.
+
 ## Changed outside the unit
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
