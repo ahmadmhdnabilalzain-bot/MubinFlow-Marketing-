@@ -864,27 +864,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431858
+   "bytes": 431749
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235760
+   "bytes": 235651
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 381491
+   "bytes": 381382
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 150111
+   "bytes": 150002
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 311547
+   "bytes": 311438
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 262447
+   "bytes": 262338
   },
   "website/rules": {
    "files": 31,
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "9c825eb6eacf5268",
+     "568a0de305b3d3ec",
      "order-steps",
-     33424
+     33315
     ]
    },
    "references": {
