@@ -17029,7 +17029,7 @@
   },
   {
    "id": "org/settled/ANSWERS.md",
-   "rules": 111,
+   "rules": 112,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -17091,7 +17091,7 @@
   },
   {
    "id": "org/settled/films.json",
-   "rules": 22,
+   "rules": 23,
    "kinds": "all",
    "words": [
     "\"Upscale past master only if the brief asks for 4K.\" ⏎ \"4K ",
@@ -17229,11 +17229,11 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 40,
+   "rules": 41,
    "kinds": "all",
    "words": [
-    "\"At most 7 words. A platform's own character field\", ⏎ ",
-    "\"says\": \"at most 7\","
+    "\"word count alone refuses a headline (4zc).\" ⏎ \"At most 7 ",
+    "words. A platform's own character field\","
    ],
    "check": "review",
    "reasonKey": "guidance",
