@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ reader. Every later join must bring it back to 0 ",
-    "(a changed guide or"
+    "(4zr). ⏎ project.management (public, read only; demo data; ",
+    "never touch its online"
    ],
    "check": "review",
    "reasonKey": "guidance",

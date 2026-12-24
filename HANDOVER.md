@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T10:22Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T10:42Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -39,9 +39,14 @@ Nobody signs or types words he did not say: his own are recorded.
 10:15Z: "brief confirmed" (version 11), then "the projects product also
 lead to contact form" (5bo): the brief already says so.
 
-WAITING ON HIM NOW: may we take screens of MubinFlow - Projects, with
-demo data, from his repository project.management? Not opened. Needed for
-the build, not for the concepts.
+10:40Z: "Use that repository": screens of MubinFlow - Projects come from
+project.management (public, read only; demo data; never touch its online
+demo). `claude/w-projects-screens`, brief docs/briefs/w-projects-screens.md.
+Only its working parts are shown. That product's own state page lists
+parts still as example pages; he has said it will be complete by the time
+he sells it. Told to him once; to settle before the site goes live.
+
+Nothing waits on him now. Next from him: his pick among the concepts.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -65,10 +70,11 @@ the build, not for the concepts.
 5. OWN SITE. Order `mubinflow-ae-site`, 2cdbKbznsfPMquDmZo on
    `claude/w-own-site-go`. Version 11 is made (1.46 dollars) and passed
    by the account manager (2.28); the lead read it against version 10:
-   only the mark and our own follow-up list changed. He confirmed it. Next:
-   the signature, a coded new round (the old concept is kept), several NEW
-   concepts for the three products by the creative
-   director, pictures by Nano Banana 3 only. The lead looks at them, on
+   only the mark and our own follow-up list changed. He confirmed it. Signed;
+   a new round is open (the old concept is kept); under way: five NEW
+   concepts for the three products by the creative director, previews
+   expected 10:50Z, pictures by Nano Banana 3 only, 0.82 dollars at most.
+   The lead looks at them, on
    laptop and phone, before he does. He picks, then sees the opening
    before anything more is built. Then `docs/briefs/w-site-3d.md`. Free
    rehearsal: docs/verification/own-rehearsal.md on that branch (it
