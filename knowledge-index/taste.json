@@ -2277,27 +2277,27 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "any-site.md",
-   "hash":"2029dad468",
+   "hash":"f1a3e41bce",
    "tags":[
-   "websites","craft","every","library","web-developer","film","chapters",
+   "websites","craft","library","web-developer","every","film","chapters",
    "page"
   ],"sections":[
    [1,1,"Any website: the minimum we make"],
    [13,2,"Rules that bind every point, here and in each sector gu…"],
    [33,2,"Yes or no, from looking"],
-   [72,2,"Principles for a scene"],
-   [83,2,"How it still sells"],
-   [91,2,"Weak versions"],
-   [99,2,"How to build it"],
-   [119,2,"What a small UAE client can have"],
-   [134,2,"Also"]
+   [73,2,"Principles for a scene"],
+   [84,2,"How it still sells"],
+   [92,2,"Weak versions"],
+   [100,2,"How to build it"],
+   [120,2,"What a small UAE client can have"],
+   [135,2,"Also"]
   ]},
   {"file":
    "automotive-mobility.md",
-   "hash":"df055d4569",
+   "hash":"0a00afde36",
    "tags":[
-   "film","picture","scrolling","pages","vehicle","answers","moves",
-   "paint"
+   "picture","film","scrolling","moves","pages","vehicle","answers",
+   "light"
   ],"sections":[
    [1,1,"Sector bar: automotive and mobility"],
    [13,2,"Points a site must meet"],
@@ -2305,14 +2305,14 @@
    [80,2,"How it still sells"],
    [86,2,"Typical weak versions"],
    [94,2,"How to build it"],
-   [110,2,"What a small UAE client can have"],
-   [120,2,"Also"]
+   [115,2,"What a small UAE client can have"],
+   [125,2,"Also"]
   ]},
   {"file":
    "climate-sustainability-non-profit.md",
-   "hash":"886a212e98",
+   "hash":"0eab56a808",
    "tags":[
-   "floema","animal","fishing","futures","film","globe","every","scene"
+   "floema","animal","fishing","futures","film","globe","scene","every"
   ],"sections":[
    [1,1,"Climate, sustainability and non-profit: the minimum web…"],
    [12,2,"Yes or no, from looking"],
@@ -2321,13 +2321,13 @@
    [115,2,"How it still sells"],
    [124,2,"Weak versions"],
    [134,2,"What a small UAE client can have"],
-   [153,2,"How to build it"]
+   [154,2,"How to build it"]
   ]},
   {"file":
    "energy-industrial-engineering.md",
-   "hash":"ffec54afa1",
+   "hash":"6e55c4b52f",
    "tags":[
-   "line","filmed","camera","machine","craft","library","model","part"
+   "line","filmed","model","camera","craft","machine","library","part"
   ],"sections":[
    [1,1,"Energy, industrial and engineering: the minimum website"],
    [14,2,"Yes or no, from looking"],
@@ -2335,15 +2335,15 @@
    [88,2,"How it still sells"],
    [97,2,"Weak versions"],
    [105,2,"How to build it"],
-   [161,2,"What a small UAE client can have"],
-   [176,2,"Also"]
+   [166,2,"What a small UAE client can have"],
+   [181,2,"Also"]
   ]},
   {"file":
    "finance-commodities-web3.md",
-   "hash":"538371678b",
+   "hash":"9d5ea164c1",
    "tags":[
-   "chapters","words","painted","light","camera","craft","library",
-   "screen"
+   "chapters","words","light","painted","craft","camera","library",
+   "model"
   ],"sections":[
    [1,1,"Finance, commodities and Web3: the minimum website"],
    [13,2,"Yes or no, from looking"],
@@ -2351,12 +2351,12 @@
    [100,2,"How it still sells"],
    [111,2,"Weak versions"],
    [120,2,"How to build it"],
-   [183,2,"What a small UAE client can have"],
-   [199,2,"Also"]
+   [188,2,"What a small UAE client can have"],
+   [204,2,"Also"]
   ]},
   {"file":
    "food-beverage-culinary.md",
-   "hash":"e0ed790421",
+   "hash":"21f304b062",
    "tags":[
    "land","good","meat","santioni","chartogne","kombu","screen","umami"
   ],"sections":[
@@ -2367,11 +2367,11 @@
    [135,2,"How it still sells"],
    [144,2,"Weak versions"],
    [158,2,"What a small UAE client can have"],
-   [182,2,"How to build it"]
+   [183,2,"How to build it"]
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"d42c6a229c",
+   "hash":"6ccabbb602",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[
@@ -2386,9 +2386,9 @@
   ]},
   {"file":
    "healthcare-biotech-wellness.md",
-   "hash":"cc779785fd",
+   "hash":"93c3df56cf",
    "tags":[
-   "object","every","camera","model","words","never","organ","phone"
+   "object","every","model","camera","words","client","never","organ"
   ],"sections":[
    [1,1,"Sector bar: healthcare, biotech and wellness"],
    [12,2,"Points a site must meet"],
@@ -2396,8 +2396,8 @@
    [81,2,"How it still sells"],
    [89,2,"Typical weak versions"],
    [98,2,"How to build it"],
-   [114,2,"What a small UAE client can have"],
-   [123,2,"Also"]
+   [119,2,"What a small UAE client can have"],
+   [128,2,"Also"]
   ]},
   {"file":
    "index.md",
@@ -2410,9 +2410,9 @@
   ]},
   {"file":
    "luxury-fashion-watchmaking.md",
-   "hash":"078b181bbc",
+   "hash":"755e4b2973",
    "tags":[
-   "product","scene","colour","light","camera","least","opening","pages"
+   "scene","product","light","colour","camera","least","opening","pages"
   ],"sections":[
    [1,1,"Sector bar: luxury, fashion and watchmaking"],
    [16,2,"Points a site must meet"],
@@ -2420,12 +2420,12 @@
    [83,2,"How it still sells"],
    [89,2,"Typical weak versions"],
    [97,2,"How to build it"],
-   [115,2,"What a small UAE client can have"],
-   [125,2,"Also"]
+   [120,2,"What a small UAE client can have"],
+   [130,2,"Also"]
   ]},
   {"file":
    "museums-culture-education.md",
-   "hash":"131faa1d57",
+   "hash":"ebdbe9a57f",
    "tags":[
    "monet","artis","benno","eclipse","penderecki","chapters","trio",
    "film"
@@ -2441,7 +2441,7 @@
   ]},
   {"file":
    "real-estate-architecture-hospitality.md",
-   "hash":"0532dcc2e0",
+   "hash":"0180457b2b",
    "tags":[
    "phone","place","screen","home","never","price","renders","colours"
   ],"sections":[
@@ -2451,15 +2451,15 @@
    [77,2,"How it still sells"],
    [84,2,"Typical weak versions"],
    [92,2,"How to build it"],
-   [110,2,"What a small UAE client can have"],
-   [121,2,"Also"]
+   [115,2,"What a small UAE client can have"],
+   [126,2,"Also"]
   ]},
   {"file":
    "tech-ai-saas.md",
-   "hash":"37651a3093",
+   "hash":"fbc3b07a4b",
    "tags":[
-   "cards","page","change","craft","library","product","web-developer",
-   "seen"
+   "cards","craft","page","change","library","product","web-developer",
+   "light"
   ],"sections":[
    [1,1,"Tech, AI and SaaS: the minimum website"],
    [15,2,"Yes or no, from looking"],
@@ -2467,8 +2467,8 @@
    [92,2,"How it still sells"],
    [102,2,"Weak versions"],
    [110,2,"How to build it"],
-   [168,2,"What a small UAE client can have"],
-   [185,2,"Also"]
+   [173,2,"What a small UAE client can have"],
+   [190,2,"Also"]
   ]}
  ]},
  {"dir":"library/social","files":[

@@ -104,6 +104,11 @@ back. All thresholds are our own bar. [judgment]
 
 ## How to build it
 
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
+
 "Seen" is from the study; "our reading" is how we would make it.
 
 **Pull back from one unit to a yard (ON).** Seen: film scrubbed by scroll,

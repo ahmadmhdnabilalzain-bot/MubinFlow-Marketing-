@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2835,
-   "bytes": 15735379
+   "bytes": 15738919
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -42172,58 +42172,58 @@
       "any-site.md": [
        "Any website: the minimum we make",
        "The floor for every website we make, whatever t...",
-       "c8c0b47f23603a73",
+       "13fcd5c7ea2ab503",
        "studies",
-       9766
+       9788
       ],
       "automotive-mobility.md": [
        "Sector bar: automotive and mobility",
        "The least a website of ours may be in this sect...",
-       "306114c0bc544835",
+       "d8adc928794b4821",
        "studies",
-       7359
+       7663
       ],
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
-       "4020c3480170913f",
+       "e14b88549ac2a8ca",
        "studies",
-       9524
+       9867
       ],
       "energy-industrial-engineering.md": [
        "Energy, industrial and engineering: the minimum...",
        "The owner's floor for this sector. No site of o...",
-       "eda62b12eca2378b",
+       "0012555b12022e25",
        "studies",
-       9585
+       9889
       ],
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "febaa67b69306986",
+       "ae8b9c3c1c0a7b45",
        "studies",
-       11096
+       11400
       ],
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "93235aa422bdef8c",
+       "39c000971567baf2",
        "studies",
-       12233
+       12601
       ],
       "gaming-sports-entertainment.md": [
        "Gaming, sports and entertainment: the minimum w...",
        "The owner's floor for this sector. No site of o...",
-       "42137f02359db64f",
+       "80301c53c862754d",
        "studies",
-       11830
+       12169
       ],
       "healthcare-biotech-wellness.md": [
        "Sector bar: healthcare, biotech and wellness",
        "The least a website of ours may be in this sect...",
-       "4a379124f36d3a9d",
+       "0d73c48d151c8f0d",
        "studies",
-       7411
+       7715
       ],
       "index.md": [
        "Sector bars: what a website must reach",
@@ -42235,30 +42235,30 @@
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
        "The level of the references, not of a tidy shop...",
-       "19e3ef385292b9f6",
+       "9694dbbeebea457d",
        "studies",
-       7712
+       8016
       ],
       "museums-culture-education.md": [
        "Museums, culture and education: the minimum web...",
        "The owner's floor for this sector. No site of o...",
-       "dc93ab654c3a41a5",
+       "a52f73acb2e81a31",
        "studies",
-       10600
+       10929
       ],
       "real-estate-architecture-hospitality.md": [
        "Sector bar: real estate, architecture and hospi...",
        "The least a website of ours may be in this sect...",
-       "ebd36c1618ac1833",
+       "b24c56eef591f7fa",
        "studies",
-       7464
+       7768
       ],
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "5130f584e7a97542",
+       "33ffdb65bf9a7f38",
        "studies",
-       10072
+       10376
       ]
      },
      "social": {
@@ -43086,9 +43086,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "5cc03d095e65609a",
+       "61c1ba37677cf0a9",
        "studies",
-       17183
+       17194
       ],
       "shaky.md": [
        "Shaky Lab",

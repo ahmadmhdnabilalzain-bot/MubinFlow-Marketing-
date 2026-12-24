@@ -175,11 +175,17 @@ to a plain page. [judgment]
 - A dessert or drinks launch: five drawn or photographed panels, one
   press-and-hold pour, a one-press way to the product (Santioni's idea).
 
-Prices in AED with the client's own pack sizes; Arabic and English pages;
-WhatsApp or a call to order. Real photographs of the client's kitchen,
-farm or counter, or art made for them. [judgment]
+Prices in AED with the client's own pack sizes; pages in the languages the
+client chooses when asked (Arabic right to left where chosen); WhatsApp or a
+call to order. Real photographs of the client's kitchen, farm or counter, or
+art made for them. [judgment]
 
 ## How to build it
+
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
 
 Recipes are our reading of what the screen shows, not the studios' code.
 

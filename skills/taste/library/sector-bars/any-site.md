@@ -48,8 +48,9 @@ back.
    ([Seed][seed]: a capsule parts and closes, a body turns;
    [Lightship][lightship]: paint, camp, road and a 360 turn;
    [Cartier watches][watches]: six rooms, turned by the wheel.)
-4. One colour rule: can it be said in a sentence, and is it held on every
-   chapter and page? ([Rivian][rivian]: one amber for every action;
+4. One colour rule: can it be said in a sentence (one accent, or one
+   colour to each chapter or product), and is it held everywhere?
+   ([Rivian][rivian]: one amber for every action;
    [Forge][forge]: black and one oxblood; [Kombu][kombu]: one colour per
    flavour.)
 5. Changes are designed: do the menu, panels, pictures or chapters that
@@ -141,8 +142,9 @@ Floors that most sites pass, so they are not the bar:
 - One idea to a screen, the words clear of the subject ([Artis][artis]:
   words sit in a corner; [Monet][monet]: the statement clears before the
   painting).
-- A picture or the brand's mark within about 3 s, and the visitor able to
-  act within about 10 s on a fresh load ([Good Meat][goodmeat]: about 1 s;
+- Main content within 2.5 s on a fresh load, the visitor able to act as
+  soon as it shows
+  ([Good Meat][goodmeat]: about 1 s;
   [Forge][forge]: about 5 s. Not to copy: [Hubtown][hubtown], about 64 s
   cold).
 - If something is offered, the next step at most two presses from any
