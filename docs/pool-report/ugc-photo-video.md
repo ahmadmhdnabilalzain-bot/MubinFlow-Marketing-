@@ -20,7 +20,7 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 439 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 359 KB | 91965 |
-| review | 215 KB | 54930 |
-| plan | 178 KB | 45643 |
-| study | 301 KB | 77126 |
-| all | 174 KB | 44519 |
+| make | 359 KB | 91962 |
+| review | 215 KB | 54928 |
+| plan | 178 KB | 45641 |
+| study | 301 KB | 77124 |
+| all | 174 KB | 44516 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356816 | 89204 |
+| stable door prefix (cached) | 356812 | 89203 |
 | pack list after it | 462 | 116 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

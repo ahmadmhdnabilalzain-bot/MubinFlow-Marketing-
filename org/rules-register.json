@@ -1690,9 +1690,11 @@
     "group": "Required instead"
    },
    "words": [
-    "Ambient and decorative elements: WebGL or GLSL shaders, 3D ",
-    "scenes, or soft radial light refraction under a film-grain ",
-    "overlay."
+    "Ambient and decorative elements: a shader that lights, ",
+    "bends or grades a real picture, film or model, or a 3D ",
+    "scene from a supplied model or a Blender render, under a ",
+    "film-grain overlay. Code draws no object, liquid, smoke or ",
+    "scene (5bd)."
    ],
    "applies": [
     "page",

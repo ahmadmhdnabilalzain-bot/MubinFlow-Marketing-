@@ -30465,8 +30465,8 @@
    "file": "docs/standards/hand-offs.md",
    "line": 164,
    "words": [
-    "`org/release-policy/never.json`. A change of terms or ",
-    "price reaches"
+    "`org/release-policy/never.json`. No price is changed or ",
+    "set by hand,"
    ],
    "kinds": "all",
    "check": "code",
@@ -30476,12 +30476,12 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:166",
+   "id": "docs/standards/hand-offs.md:167",
    "file": "docs/standards/hand-offs.md",
-   "line": 166,
+   "line": 167,
    "words": [
-    "the client's gesture there; the account manager never ",
-    "states a price"
+    "there; the account manager never states a price. A ",
+    "procedure that widens a"
    ],
    "kinds": "all",
    "check": "code",
@@ -33710,9 +33710,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:113",
+   "id": "docs/standards/quality-bar.md:112",
    "file": "docs/standards/quality-bar.md",
-   "line": 113,
+   "line": 112,
    "words": [
     "**7. Brand consistency.** `vs` line 9; `ps` line 4; `sr` ",
     "\"Must"
@@ -33725,9 +33725,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:128",
+   "id": "docs/standards/quality-bar.md:127",
    "file": "docs/standards/quality-bar.md",
-   "line": 128,
+   "line": 127,
    "words": [
     "`sr` \"Must pass\", source log, consent, symbols; compliance"
    ],
@@ -33739,9 +33739,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:135",
+   "id": "docs/standards/quality-bar.md:134",
    "file": "docs/standards/quality-bar.md",
-   "line": 135,
+   "line": 134,
    "words": [
     "Any one refuses the piece whatever its total (blueprint ",
     "24.1). A check"
@@ -33754,9 +33754,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:148",
+   "id": "docs/standards/quality-bar.md:147",
    "file": "docs/standards/quality-bar.md",
-   "line": 148,
+   "line": 147,
    "words": [
     "or \"not judged\". Any \"below\" refuses the piece; any \"not ",
     "judged\""
@@ -33769,11 +33769,26 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:167",
+   "id": "docs/standards/quality-bar.md:166",
    "file": "docs/standards/quality-bar.md",
-   "line": 167,
+   "line": 166,
    "words": [
     "`sr` \"Must pass\"; compliance `stop-rules.md`,"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/concept-seat-cut.test.mjs",
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/quality-bar.md:199",
+   "file": "docs/standards/quality-bar.md",
+   "line": 199,
+   "words": [
+    "- **The maker's sheet reports measures only** and never ",
+    "scores craft;"
    ],
    "kinds": "all",
    "check": "code",
@@ -33787,21 +33802,6 @@
    "file": "docs/standards/quality-bar.md",
    "line": 200,
    "words": [
-    "- **The maker's sheet reports measures only** and never ",
-    "scores craft;"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/concept-seat-cut.test.mjs",
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/quality-bar.md:201",
-   "file": "docs/standards/quality-bar.md",
-   "line": 201,
-   "words": [
     "a maker's total is never the piece's score. **The recorded ",
     "score is"
    ],
@@ -33813,9 +33813,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:207",
+   "id": "docs/standards/quality-bar.md:206",
    "file": "docs/standards/quality-bar.md",
-   "line": 207,
+   "line": 206,
    "words": [
     "make the piece, never by the maker or the lead's eye ",
     "alone."
@@ -33828,9 +33828,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:217",
+   "id": "docs/standards/quality-bar.md:216",
    "file": "docs/standards/quality-bar.md",
-   "line": 217,
+   "line": 216,
    "words": [
     "that is not a clear yes returns the cut. An agent never ",
     "says it"
@@ -33843,9 +33843,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:254",
+   "id": "docs/standards/quality-bar.md:253",
    "file": "docs/standards/quality-bar.md",
-   "line": 254,
+   "line": 253,
    "words": [
     "never drawn by a model; a bilingual piece is two ",
     "compositions when one"
@@ -33858,9 +33858,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:290",
+   "id": "docs/standards/quality-bar.md:289",
    "file": "docs/standards/quality-bar.md",
-   "line": 290,
+   "line": 289,
    "words": [
     "pictures. Deliver: requests, two attempts a component at ",
     "most, rejects"
@@ -33974,9 +33974,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:221",
+   "id": "docs/standards/skill-matrix-account-manager.md:222",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 221,
+   "line": 222,
    "words": [
     "the client's window; never a budget, a plan, a non-piece ",
     "or a"
@@ -33988,9 +33988,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:244",
+   "id": "docs/standards/skill-matrix-account-manager.md:245",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 244,
+   "line": 245,
    "words": [
     "paid charge never changes state; an invoice at day 15 ",
     "opens an"
@@ -34608,9 +34608,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:111",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:112",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 111,
+   "line": 112,
    "words": [
     "is found in both languages; unsure is returned when text ",
     "cannot be read, never"
@@ -34624,9 +34624,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:119",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:120",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 119,
+   "line": 120,
    "words": [
     "and permits in `uae.md`; what to refuse or route in"
    ],
@@ -34639,9 +34639,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:284",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:285",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 284,
+   "line": 285,
    "words": [
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
    ],
@@ -34654,9 +34654,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:288",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:289",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 288,
+   "line": 289,
    "words": [
     "`uae.md`; secrets never kept in ",
     "`collect-access-assets.md`."
@@ -35789,9 +35789,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:220",
+   "id": "docs/standards/skill-matrix-film-editor.md:206",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 220,
+   "line": 206,
+   "words": [
+    "new order, never a hand price (4qy)."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-film-editor.md:221",
+   "file": "docs/standards/skill-matrix-film-editor.md",
+   "line": 221,
    "words": [
     "- Gap: the gate refuses a narrated cut with no receipt (4 ",
     "tests pass);"
@@ -35805,9 +35820,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:250",
+   "id": "docs/standards/skill-matrix-film-editor.md:251",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 250,
+   "line": 251,
    "words": [
     "- Pass line: every file passes its profile; a file the ",
     "checker refuses"
@@ -35821,9 +35836,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:322",
+   "id": "docs/standards/skill-matrix-film-editor.md:323",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 322,
+   "line": 323,
    "words": [
     "glyphs; the layers check refuses a card cut by the frame ",
     "or too"
@@ -35837,9 +35852,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:407",
+   "id": "docs/standards/skill-matrix-film-editor.md:408",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 407,
+   "line": 408,
    "words": [
     "restaurant, a property) and list the rules each cut must ",
     "meet."
@@ -35853,9 +35868,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-film-editor.md:502",
+   "id": "docs/standards/skill-matrix-film-editor.md:503",
    "file": "docs/standards/skill-matrix-film-editor.md",
-   "line": 502,
+   "line": 503,
    "words": [
     "- Taught in: `cut-creator-style.md` (the look as ",
     "decisions, what must"
@@ -35967,9 +35982,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:269",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:270",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 269,
+   "line": 270,
    "words": [
     "- Pass line: at most 8 of 40 redone; every variant keeps ",
     "the locked"
@@ -35981,9 +35996,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:288",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:289",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 288,
+   "line": 289,
    "words": [
     "fields and accepts or refuses every piece from the rows ",
     "alone."
@@ -35995,9 +36010,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:364",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:365",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 364,
+   "line": 365,
    "words": [
     "- Mastery: words on screen are laid by the layout, never ",
     "drawn by a"
@@ -36009,9 +36024,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:367",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:368",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 367,
+   "line": 368,
    "words": [
     "refuses the prompt, lay the words by layout and read them ",
     "back."
@@ -36023,9 +36038,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:409",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:410",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 409,
+   "line": 410,
    "words": [
     "where; a spec is built only when the gaps are filled. ",
     "Reference: a"

@@ -840,55 +840,55 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11235590
+   "bytes": 11235703
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129330
+   "bytes": 6129377
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10511279
+   "bytes": 10511349
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570367
+   "bytes": 6570386
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154779
+   "bytes": 11154765
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10151624
+   "bytes": 10151715
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430457
+   "bytes": 430463
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233647
+   "bytes": 233653
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378594
+   "bytes": 378600
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148298
+   "bytes": 148304
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308305
+   "bytes": 308311
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259737
+   "bytes": 259743
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285807
+   "bytes": 285913
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,47 +900,47 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264206
+   "bytes": 264196
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212900
+   "bytes": 212890
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227561
+   "bytes": 227551
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526620
+   "bytes": 1526386
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410317
+   "bytes": 1410018
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513856
+   "bytes": 1513622
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457035
+   "bytes": 1456801
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1560792
+   "bytes": 1560558
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486657
+   "bytes": 1486423
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 242031
+   "bytes": 242009
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205908
+   "bytes": 205898
   },
   "website/taste": {
    "files": 91,
@@ -11823,9 +11823,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "2151d23a319dcbad",
+     "507922d2634acc76",
      "order-steps",
-     20128
+     20134
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11837,16 +11837,16 @@
     "knowledge-pack.md": [
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
-     "0622537ef970e82c",
+     "7787e606d91aa8bd",
      "craft",
-     14843
+     14826
     ],
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",
      "The owner's flagship blacklist for logos (LEDGE...",
-     "094e2eeb95b59425",
+     "03fea67529c97266",
      "rules",
-     20004
+     19992
     ],
     "maker-refusals.md": [
      "What no maker's prompt may ask for",
@@ -11914,9 +11914,9 @@
     "quality-bar.md": [
      "Standard: the quality bar",
      "Version 2, 2026-12-06. It adds to `docs/standar...",
-     "c9184227945234fb",
+     "794672c48c40f758",
      "rules",
-     17323
+     17313
     ],
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
@@ -11935,23 +11935,23 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "de9570d530f70bd1",
+     "1214641e5558a5ef",
      "craft",
-     14647
+     14672
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
      "Version 1, 2026-12-11 (round 59). Owner directi...",
-     "9e5992ee4956650a",
+     "3009370fa68b6a53",
      "craft",
-     8986
+     8975
     ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
      "Version 2, 2026-12-11 (audit 49).",
-     "f38d1df2b92544ae",
+     "a5680457ad8bbf9e",
      "craft",
-     24210
+     24218
     ],
     "skill-matrix-arabic-editor.md": [
      "Skill matrix: the Arabic editor",
@@ -11963,16 +11963,16 @@
     "skill-matrix-business-kit-designer.md": [
      "Skill matrix: the business kit designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "69b70fe1b8db194a",
+     "1bb015a583721ddd",
      "craft",
-     21922
+     21935
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
      "Version 2, 2026-12-11 (round 58 finishing pass:...",
-     "be1b7bfcc2cf68d6",
+     "0f1ecc703cce39e0",
      "craft",
-     14041
+     14082
     ],
     "skill-matrix-colourist.md": [
      "Skill matrix: the colourist",
@@ -11991,23 +11991,23 @@
     "skill-matrix-compositor.md": [
      "Skill matrix: the compositor",
      "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
-     "f325bb2d5c8c46ee",
+     "9cc1caa93f3c33b2",
      "craft",
-     20934
+     20947
     ],
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "d60adc6547dc9281",
+     "978d2c037a54b3ae",
      "craft",
-     21726
+     21749
     ],
     "skill-matrix-costing-analyst.md": [
      "Skill matrix: the costing analyst",
      "Version 2, 2026-12-11 (round 58 finishing pass).",
-     "f4218bb2f62f3a1a",
+     "7d625c62619e1035",
      "craft",
-     13242
+     13213
     ],
     "skill-matrix-creative-director.md": [
      "Skill matrix: the creative director",
@@ -12019,9 +12019,9 @@
     "skill-matrix-crm-email-specialist.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "87fc09345a3b4895",
+     "b998b78061a773b6",
      "craft",
-     15379
+     15393
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
@@ -12033,16 +12033,16 @@
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "751f39031193a709",
+     "c5a79d7e06e32bc9",
      "craft",
-     26068
+     26112
     ],
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "d396f15085614bd6",
+     "1c146b56105d0041",
      "craft",
-     21700
+     21738
     ],
     "skill-matrix-graphic-designer.md": [
      "Skill matrix: the graphic designer",
@@ -12068,9 +12068,9 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "2cf49214cefd98be",
+     "86d887c167471170",
      "craft",
-     14335
+     14311
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
@@ -12096,9 +12096,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "78852c90fe8b6135",
+     "041446f49033cdb2",
      "craft",
-     20856
+     20812
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -12152,9 +12152,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "d12d824dc8937d6a",
+     "0088cf07f228f882",
      "craft",
-     35026
+     35085
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
@@ -12166,9 +12166,9 @@
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
-     "ed61beaf7db7add6",
+     "2ee299adf0d3e80d",
      "rules",
-     8628
+     8744
     ],
     "ui-bans-3.md": [
      "The 200 banned patterns (owner, LEDGER 4sh)",
@@ -37411,7 +37411,7 @@
     "SKILL.md": [
      "Quality Reviewer",
      "You are the reviewer who did not make the piece...",
-     "c6176b9df7612479",
+     "5cd39e8c9fe02f17",
      "review-bar",
      14680
     ],
@@ -37459,9 +37459,9 @@
       3011
      ],
      "logo-sheet.md": [
-      "Logo sheet: 20 points, pass 16, with floors",
+      "Logo sheet: 20 points, pass 18, with floors",
       "Use to score a logo or mark, ours or a referenc...",
-      "8132c617db35bd0a",
+      "fc9371a3ec9c2bcb",
       "review-bar",
       4345
      ],
@@ -37553,10 +37553,10 @@
      ],
      "jazeel-plan-review.md": [
       "Plan review",
-      "Return. Eight assets, five need changes before...",
-      "b0fb87c6bbc5f911",
+      "Return. Eight assets, three need changes before...",
+      "9f50db61d449be6f",
       "review-bar",
-      4379
+      4380
      ],
      "nakhla-reel-beats-field.md": [
       "Example: Nakhla Nursery, a 36-second reel again...",
@@ -37568,9 +37568,9 @@
      "qamar-site-verdict.md": [
       "Example: Qamar Bay, flagship site, English and...",
       "Invented waterfront residences. Launch site hel...",
-      "f12cb9bb7ebd77cc",
+      "5fff68461e325291",
       "review-bar",
-      2908
+      2917
      ],
      "rimal-logo-critique.md": [
       "Critique: two logo routes",
@@ -37581,10 +37581,10 @@
      ],
      "rimal-plan-review.md": [
       "Plan review",
-      "Return. Five assets, three need changes before...",
-      "351eb550541cde3a",
+      "Return. Six assets, three need changes before m...",
+      "83858e33c96a8109",
       "review-bar",
-      3138
+      3137
      ],
      "rimal-shot-attempt.md": [
       "Attempt review",
@@ -37619,9 +37619,9 @@
      "accept-rows.md": [
       "Accept rows",
       "Read to judge a row, and to return a plan whose...",
-      "d328f5a6c143755f",
+      "4493775acfba9ccc",
       "review-bar",
-      7454
+      7438
      ],
      "accessibility-rows.md": [
       "Accessibility rows for the reviewer",
@@ -37668,37 +37668,37 @@
      "critique-rubric.md": [
       "The critique rubric: five levels, each with a p...",
       "Read to give the level in the design director's...",
-      "7effd95c0f6898d7",
+      "e0dd8a6cb6639bc7",
       "review-bar",
-      8644
+      8657
      ],
      "evidence-and-sampling.md": [
       "Evidence and sampling",
       "Read for numbers: how many to check, how to rea...",
-      "b1cd6beeb13e3c20",
+      "a9bf3f312f13f9cb",
       "review-bar",
       4982
      ],
      "expected-spend.md": [
       "Expected spend and the first-attempt share",
       "Read when a plan is reviewed before money moves...",
-      "55a984a519e18c74",
+      "1a67aa39dafe876a",
       "review-bar",
-      5801
+      5784
      ],
      "fault-catalogue.md": [
       "The catalogue of faults",
       "Read to name a fault, to see which input shows...",
-      "3ad72582f02d77fc",
+      "144bb6c9b79f5dcd",
       "review-bar",
-      7118
+      7134
      ],
      "field-data-after-launch.md": [
       "Field data after launch",
       "Read after any website verdict, and before writ...",
-      "6d78687cfd7f52d7",
+      "2d95ac3c89ae4650",
       "review-bar",
-      4573
+      4422
      ],
      "independence.md": [
       "Independence",
@@ -37710,16 +37710,16 @@
      "inspection-switching.md": [
       "Switching between normal, tightened and reduced...",
       "Read when a maker, a template or a client deliv...",
-      "edd60e4a539e845e",
+      "0d9435e634dffacb",
       "review-bar",
-      6699
+      6700
      ],
      "inspection-tables.md": [
       "Inspection tables: code letters and the normal,...",
       "Read when a lot has a lot size and an AQL and s...",
-      "1489111cbb46d679",
+      "850abbf21808e4b3",
       "review-bar",
-      6690
+      6719
      ],
      "judge-calibration.md": [
       "Judge calibration: before a score counts, and a...",
@@ -37827,9 +37827,9 @@
       "artefact-guide.md": [
        "Artefact guide: name the fault, make the test p...",
        "Read when a frame looks wrong and the word for...",
-       "f87fa8adfc37ab0c",
+       "00fca300374d7619",
        "review-bar",
-       7958
+       8010
       ],
       "design-print-qa.md": [
        "Design and print QA: type, layout, preflight an...",
@@ -37848,16 +37848,16 @@
       "measured-qc-run.md": [
        "Measured QC run for a finished film: brief to h...",
        "Read when a film file arrives for the audit and...",
-       "f1a5a2409c6b9418",
+       "fbd7a6a4eacb7633",
        "review-bar",
-       5497
+       5463
       ],
       "measured-qc.md": [
        "Measured film QC: the numbers behind a picture...",
        "Read before a film verdict that rests on a file...",
-       "18c37c96104f14c0",
+       "6d6ad8a837207612",
        "review-bar",
-       12149
+       12159
       ],
       "qc-tools-register.md": [
        "QC tools register: what is free, what it reads,...",
@@ -37869,9 +37869,9 @@
       "timed-text-conformance.md": [
        "Timed text conformance: subtitles and captions...",
        "Read when a film ships with subtitles, captions...",
-       "68b6f61715119145",
+       "ef56ade36e77f84b",
        "review-bar",
-       6920
+       6905
       ],
       "video-metrics.md": [
        "Video metrics: VMAF, SSIM and PSNR for a re-enc...",
@@ -37941,16 +37941,16 @@
       "claim-substantiation.md": [
        "Claim substantiation: grading the evidence behi...",
        "Read when copy says \"best\", \"number one\",...",
-       "4a93f4fd792013fc",
+       "3bc05e949caf29bf",
        "review-bar",
-       7548
+       7547
       ],
       "claims-and-provenance-run.md": [
        "Claims and provenance run: a paid piece, brief...",
        "Read when a piece is going into paid media with...",
-       "f677049c9c5092d0",
+       "c3755ca6b2a34a37",
        "review-bar",
-       4605
+       4625
       ],
       "defect-root-cause.md": [
        "Defect reports and root-cause grouping",
@@ -37962,9 +37962,9 @@
       "gulf-register-rubric.md": [
        "Gulf register and tone: a scored rubric for UAE...",
        "Read when Arabic copy must sound right for a UA...",
-       "96a8a44f950f5a2a",
+       "17230a58cfd44e9d",
        "review-bar",
-       6118
+       6099
       ],
       "index.md": [
        "Review method: index",
@@ -38035,9 +38035,9 @@
      "accept-voice-effects-music.md": [
       "Playbook: accept or refuse a voice, effect or m...",
       "A request of kind `voice`, `effects` or `music`...",
-      "386999413c7049e2",
+      "51888aa7e51de280",
       "review-bar",
-      8415
+      8365
      ],
      "audit-finished-film.md": [
       "Playbook: audit a finished film",
@@ -38049,9 +38049,9 @@
      "beat-the-field-side-by-side.md": [
       "Playbook: beat the client and the rivals, piece...",
       "Every piece we generate for a social package is...",
-      "ad86c91deedc861d",
+      "3e920cbb462c0b8a",
       "review-bar",
-      5786
+      5701
      ],
      "check-contact-points.md": [
       "Playbook: check that phone numbers, URLs and QR...",
@@ -38077,9 +38077,9 @@
      "hold-or-release.md": [
       "Playbook: hold, and when not to hold",
       "An item cannot be answered from the evidence in...",
-      "3f2ebf5d3c6a9287",
+      "bab4198aa4c48740",
       "review-bar",
-      9392
+      9331
      ],
      "hook-and-journey.md": [
       "Playbook: hook and journey step of the film audit",
@@ -38105,9 +38105,9 @@
      "review-a-website.md": [
       "Review a website against the minimum standard",
       "Read when a landing page, site or app interface...",
-      "c35a0bbc9e88b3cf",
+      "d68bc8902a6fa323",
       "review-bar",
-      4812
+      4877
      ],
      "review-cinema-frames.md": [
       "Playbook: review a film for the big screen, fra...",

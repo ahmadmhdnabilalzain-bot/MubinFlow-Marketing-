@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9d2c4d23b5",
+   "hash":"59d0880e7e",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -324,11 +324,11 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"02fe56ea7f",
+   "hash":"c9f03fd989",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
-   [1,1,"Logo sheet: 20 points, pass 16, with floors"],
+   [1,1,"Logo sheet: 20 points, pass 18, with floors"],
    [20,2,"Header"],
    [28,2,"The sheet"],
    [65,2,"Totals"],
@@ -513,9 +513,9 @@
   ]},
   {"file":
    "jazeel-plan-review.md",
-   "hash":"3db7922e0d",
+   "hash":"427b75c5f3",
    "tags":[
-   "pass","assets","label","stop","honey","plan","compliance","consent"
+   "pass","assets","label","stops","honey","plan","compliance","consent"
   ],"sections":[
    [1,1,"Plan review"],
    [10,2,"Summary"],
@@ -544,7 +544,7 @@
   ]},
   {"file":
    "qamar-site-verdict.md",
-   "hash":"e4a885a0fe",
+   "hash":"a4d6d0c552",
    "tags":[
    "against","arabic","designer","field","site","blind","level","checks"
   ],"sections":[
@@ -570,7 +570,7 @@
   ]},
   {"file":
    "rimal-plan-review.md",
-   "hash":"8b91db5f7d",
+   "hash":"2e1917a07d",
    "tags":[
    "names","pass","assets","return","fall-back","hands","total","fail"
   ],"sections":[
@@ -654,7 +654,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"e397eadf79",
+   "hash":"97efc544d4",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
@@ -775,7 +775,7 @@
   ]},
   {"file":
    "critique-rubric.md",
-   "hash":"4ae5bd9774",
+   "hash":"a9ea9b3591",
    "tags":[
    "levels","piece","logo","arabic","idea","library","cards","studied"
   ],"sections":[
@@ -794,7 +794,7 @@
   ]},
   {"file":
    "evidence-and-sampling.md",
-   "hash":"08ae1c2692",
+   "hash":"9e6acb6ecb",
    "tags":[
    "interval","share","accepts","kappa","units","count","asset","first"
   ],"sections":[
@@ -811,7 +811,7 @@
   ]},
   {"file":
    "expected-spend.md",
-   "hash":"bb8084c782",
+   "hash":"6304d114d9",
    "tags":[
    "assets","attempts","expected","plan","share","ceiling","redo","cost"
   ],"sections":[
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"3deaf6a730",
+   "hash":"006fa5c598",
    "tags":[
    "cure","shows","major","code","critical","shot","faults","picture"
   ],"sections":[
@@ -844,20 +844,20 @@
   ]},
   {"file":
    "field-data-after-launch.md",
-   "hash":"b64f638832",
+   "hash":"8609e10980",
    "tags":[
-   "read","field","page","public","data","dataset","site","visitors"
+   "read","field","page","site","public","data","dataset","good"
   ],"sections":[
    [1,1,"Field data after launch"],
    [8,2,"Lab and field"],
    [20,2,"The line to hold"],
    [35,2,"What the verdict says about the field"],
-   [48,2,"How to read it when it arrives"],
-   [63,2,"Outside sites"],
-   [69,2,"Failure modes"],
-   [75,2,"Read on 2026-12-14"],
-   [86,2,"Choosing"],
-   [99,2,"Traps"]
+   [46,2,"How to read it when it arrives"],
+   [61,2,"Outside sites"],
+   [67,2,"Failure modes"],
+   [73,2,"Read on 2026-12-14"],
+   [84,2,"Choosing"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "independence.md",
@@ -878,7 +878,7 @@
   ]},
   {"file":
    "inspection-switching.md",
-   "hash":"acceb364d2",
+   "hash":"85191676aa",
    "tags":[
    "normal","lots","inspection","accepted","tightened","rejected",
    "reduced","limit"
@@ -891,18 +891,18 @@
   ]},
   {"file":
    "inspection-tables.md",
-   "hash":"30e8589608",
+   "hash":"512c413999",
    "tags":[
    "letters","plans","read","s37700","size","level","normal","inspection"
   ],"sections":[
    [1,1,"Inspection tables: code letters and the normal, tighten…"],
    [13,2,"How to read a plan (clause 4.9) [S37700]"],
-   [33,2,"Table I: code letter by lot size [S37700]"],
-   [53,2,"Sample sizes by code letter [S37700]"],
-   [68,2,"Normal inspection (Table II-A): letter and Ac/Re by AQL…"],
-   [91,2,"Tightened inspection (Table II-B): letter and Ac/Re by …"],
-   [114,2,"Reduced inspection (Table II-C): letter and Ac/Re by AQ…"],
-   [139,2,"Worked reads [S37700]"]
+   [34,2,"Table I: code letter by lot size [S37700]"],
+   [54,2,"Sample sizes by code letter [S37700]"],
+   [69,2,"Normal inspection (Table II-A): letter and Ac/Re by AQL…"],
+   [92,2,"Tightened inspection (Table II-B): letter and Ac/Re by …"],
+   [115,2,"Reduced inspection (Table II-C): letter and Ac/Re by AQ…"],
+   [140,2,"Worked reads [S37700]"]
   ]},
   {"file":
    "judge-calibration.md",
@@ -1162,9 +1162,9 @@
  {"dir":"library/measured-qc","files":[
   {"file":
    "artefact-guide.md",
-   "hash":"698324555f",
+   "hash":"b8d3a6f883",
    "tags":[
-   "looks","test","banding","blocking","frame","here","judgment","edges"
+   "looks","test","frame","banding","blocking","here","judgment","edges"
   ],"sections":[
    [1,1,"Artefact guide: name the fault, make the test pattern, …"],
    [15,2,"How to look"],
@@ -1212,7 +1212,7 @@
   ]},
   {"file":
    "measured-qc-run.md",
-   "hash":"22a200e2f3",
+   "hash":"ae28ab9c35",
    "tags":[
    "file","film","pass","done","lines","against","held","steps"
   ],"sections":[
@@ -1226,7 +1226,7 @@
   ]},
   {"file":
    "measured-qc.md",
-   "hash":"ec2a498aa1",
+   "hash":"4f66ccdabe",
    "tags":[
    "read","black","file","freeze","here","frame","clips","film"
   ],"sections":[
@@ -1256,7 +1256,7 @@
   ]},
   {"file":
    "timed-text-conformance.md",
-   "hash":"6c88d72a45",
+   "hash":"e64411351c",
    "tags":[
    "line","file","cues","read","judgment","language","text","film"
   ],"sections":[
@@ -1400,7 +1400,7 @@
   ]},
   {"file":
    "claim-substantiation.md",
-   "hash":"87b977e64b",
+   "hash":"b0e158a339",
    "tags":[
    "claim","compliance","evidence","price","grade","offers","record",
    "results"
@@ -1416,7 +1416,7 @@
   ]},
   {"file":
    "claims-and-provenance-run.md",
-   "hash":"588326cfd8",
+   "hash":"bd10346499",
    "tags":[
    "claims","platform","done","provenance","every","file","piece",
    "record"
@@ -1426,8 +1426,8 @@
    [41,2,"Quality gate"],
    [50,2,"Worked example 1 (invented)"],
    [64,2,"Worked example 2 (invented)"],
-   [74,2,"Rejected alternatives"],
-   [83,2,"Choosing"]
+   [75,2,"Rejected alternatives"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "defect-root-cause.md",
@@ -1447,17 +1447,17 @@
   ]},
   {"file":
    "gulf-register-rubric.md",
-   "hash":"e0c5cc282a",
+   "hash":"d6b07e5009",
    "tags":[
-   "line","word","arabic","register","criterion","read","scored","reader"
+   "line","word","arabic","criterion","read","register","scored","reader"
   ],"sections":[
    [1,1,"Gulf register and tone: a scored rubric for UAE Arabic"],
    [15,2,"What was read"],
    [25,2,"1. The registers"],
    [41,2,"2. The rubric: eight criteria, scored 0 to 2"],
-   [83,2,"3. Who scores, and how many"],
-   [93,2,"4. Worked example (invented)"],
-   [107,2,"5. Choosing"]
+   [82,2,"3. Who scores, and how many"],
+   [92,2,"4. Worked example (invented)"],
+   [106,2,"5. Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1588,9 +1588,9 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"3b459a1d4f",
+   "hash":"7fef01509a",
    "tags":[
-   "audio","voice","test","file","read","sound","track","blocked"
+   "voice","audio","test","file","read","sound","track","blocked"
   ],"sections":[
    [1,1,"Playbook: accept or refuse a voice, effect or music ass…"],
    [3,2,"Trigger"],
@@ -1629,21 +1629,21 @@
   ]},
   {"file":
    "beat-the-field-side-by-side.md",
-   "hash":"22f77a061f",
+   "hash":"ff40484b02",
    "tags":[
-   "piece","dimension","beat","rated","mark","type","same","every"
+   "piece","dimension","beat","rated","type","same","every","fails"
   ],"sections":[
    [1,1,"Playbook: beat the client and the rivals, piece by piece"],
    [3,2,"Trigger"],
    [13,2,"Inputs"],
    [22,2,"The dimensions, by content type"],
    [42,2,"Steps"],
-   [75,2,"Choosing"],
-   [85,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [102,2,"Output"],
-   [107,2,"Failure modes"],
-   [115,2,"Effort"]
+   [73,2,"Choosing"],
+   [83,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [100,2,"Output"],
+   [105,2,"Failure modes"],
+   [113,2,"Effort"]
   ]},
   {"file":
    "check-contact-points.md",
@@ -1701,9 +1701,9 @@
   ]},
   {"file":
    "hold-or-release.md",
-   "hash":"02b0fe028e",
+   "hash":"ac810fe644",
    "tags":[
-   "hold","item","answered","pass","bleed","checked","cost","accept"
+   "hold","item","answered","pass","checked","bleed","cost","accept"
   ],"sections":[
    [1,1,"Playbook: hold, and when not to hold"],
    [3,2,"Trigger"],
@@ -1711,18 +1711,18 @@
    [17,2,"Steps"],
    [27,2,"Hold when"],
    [35,2,"Do not hold when"],
-   [50,2,"A field is missing"],
-   [63,2,"Routes through an automated check"],
-   [80,2,"Stops that no date lifts"],
-   [87,2,"Disputes, failed rows, reader conflicts, bleed"],
-   [127,2,"The arithmetic behind a hold [judgment]"],
-   [149,2,"Choosing"],
-   [163,2,"Decision points"],
-   [172,2,"Quality gate"],
-   [175,2,"Output"],
-   [179,2,"Failure modes"],
-   [185,2,"Hand-in check"],
-   [192,2,"Effort"]
+   [49,2,"A field is missing"],
+   [62,2,"Routes through an automated check"],
+   [79,2,"Stops that no date lifts"],
+   [86,2,"Disputes, failed rows, reader conflicts, bleed"],
+   [126,2,"The arithmetic behind a hold [judgment]"],
+   [148,2,"Choosing"],
+   [162,2,"Decision points"],
+   [171,2,"Quality gate"],
+   [174,2,"Output"],
+   [178,2,"Failure modes"],
+   [184,2,"Hand-in check"],
+   [191,2,"Effort"]
   ]},
   {"file":
    "hook-and-journey.md",
@@ -1776,17 +1776,17 @@
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"ddc17940d4",
+   "hash":"7cc520418e",
    "tags":[
    "page","checks","lines","done","pass","arabic","never","numbers"
   ],"sections":[
    [1,1,"Review a website against the minimum standard"],
    [10,2,"Steps"],
    [51,2,"After launch"],
-   [55,2,"Limits"],
-   [65,2,"Numbers behind the lines (read 2026-12-14)"],
-   [77,2,"Traps"],
-   [86,2,"Choosing"]
+   [56,2,"Limits"],
+   [66,2,"Numbers behind the lines (read 2026-12-14)"],
+   [78,2,"Traps"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "review-cinema-frames.md",

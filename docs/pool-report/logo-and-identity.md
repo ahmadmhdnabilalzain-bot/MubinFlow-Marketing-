@@ -23,7 +23,7 @@ measured.
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 
-Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 561 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86758 |
-| review | 259 KB | 66328 |
-| plan | 214 KB | 54676 |
-| study | 503 KB | 128644 |
-| all | 209 KB | 53550 |
+| make | 339 KB | 86752 |
+| review | 259 KB | 66323 |
+| plan | 214 KB | 54670 |
+| study | 502 KB | 128639 |
+| all | 209 KB | 53544 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 384818 | 96205 |
+| stable door prefix (cached) | 384802 | 96201 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

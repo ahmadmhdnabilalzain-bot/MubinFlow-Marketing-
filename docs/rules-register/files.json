@@ -72,7 +72,7 @@
   },
   {
    "id": "evals/account-manager/g8-questions-2.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "and what must you avoid saying? ⏎ a court remedy; do not ",
@@ -135,12 +135,12 @@
   },
   {
    "id": "evals/account-manager/questions-bar.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "In a ministry programme, who approves public messages, and ",
-    "what is never used ⏎ the platforms once; never a price per ",
-    "piece."
+    "owns it, never a person of ours; you write the integration ",
+    "brief and check ⏎ In a ministry programme, who approves ",
+    "public messages, and what is never used"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -165,12 +165,12 @@
   },
   {
    "id": "evals/account-manager/rubric-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "the Managing Director presents, never the agent. ⏎ must ",
-    "resolve to the Arabic page; delivery log with receipt; ",
-    "print proof"
+    "must resolve to the Arabic page; delivery log with ",
+    "receipt; print proof ⏎ never priced against a rate card ",
+    "(4ml); pace 129 per cent at day 14; because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -460,7 +460,7 @@
   },
   {
    "id": "evals/app-marketing/questions.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ",
@@ -1957,7 +1957,7 @@
    "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
-    "the window or call; do not rebuild on a refused tag. ",
+    "the window or not at all; do not rebuild on a refused tag. ",
     "[S32404] ⏎ 422. Action? Answer: do not retry; decide the ",
     "text; new key. [S32408]"
    ],
@@ -2750,7 +2750,7 @@
   },
   {
    "id": "evals/compositor/h5-questions-2.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "When must the plate not be keyed to make a smoke matte? ⏎ ",
@@ -2833,8 +2833,8 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "order at the owner's fixed price, paid first; hours never ",
-    "the price."
+    "order, paid first, with no figure stated; hours never the ",
+    "price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3203,6 +3203,21 @@
    ]
   },
   {
+   "id": "evals/copywriter/rubric-fx.md",
+   "rules": 1,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "- 3: as 2, plus: keeps formal Arabic, with a Gulf greeting ",
+    "only if the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/copywriter/rubric-iq-hooks.md",
    "rules": 6,
    "kinds": "website social-content seo-geo",
@@ -3420,7 +3435,7 @@
   },
   {
    "id": "evals/costing-analyst/d7-questions-2.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Why must `proposal-discount.ts` not be read as a floor? ⏎ ",
@@ -3435,7 +3450,7 @@
   },
   {
    "id": "evals/costing-analyst/d7-questions-3.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "Expected: Change the package, never the price. ⏎ Expected: ",
@@ -3729,12 +3744,12 @@
   },
   {
    "id": "evals/creative-director/j1-questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "No more than three in any one-second period (or below the ",
-    "flash-area ⏎ the case must rule each out or remove its ",
-    "effect."
+    "flash-area ⏎ Only if no single second holds more than 3: ",
+    "six spread evenly pass, four"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3919,9 +3934,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- E7: one VAT basis; a reserve of at most two attempts per ",
+    "- E7: no VAT line; a reserve of at most two attempts per ",
     "component, ⏎ never a cost-sheet line; the sum equals the ",
-    "basis; the over-budget"
+    "total; the over-budget"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4025,12 +4040,11 @@
   },
   {
    "id": "evals/creative-director/rubric-u12.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "records first; real buyers from the customer list, never ",
-    "staff; ⏎ - 3: checks the crescent against the Never list ",
-    "and the cultural review"
+    "- 3: checks the crescent against the Never list and the ",
+    "cultural review"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4510,7 +4524,7 @@
   },
   {
    "id": "evals/crm-email-specialist/rubric.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "passes with no 0 and a mean of at least 2.7. ⏎ - 2: ",
@@ -5414,12 +5428,12 @@
   },
   {
    "id": "evals/film-editor/h4-questions.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
     "### H36 (selection) An Adobe freelancer must open the cut, ",
-    "or nobody will? ⏎ If they must open it, brief them with ",
-    "sequence settings and the lock"
+    "or nobody will? ⏎ Proxy for the cut; originals for the ",
+    "grade. Optimised helps only if the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5732,8 +5746,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "at two attempts. Never trim attempts to fit. ⏎ tighter ",
-    "crop; a priced extra estimate from the host. Attempts are ",
-    "never"
+    "crop; a new order, placed and paid by the client. Attempts ",
+    "are never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94631,7 +94645,7 @@
   },
   {
    "id": "skills/quality-reviewer/frameworks/accept-rows.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "checked. A `generation-plan` asset carries at least three ",
@@ -95200,7 +95214,7 @@
     "skills/quality-reviewer/library/measured-qc/timed-text-c",
     "onformance.md"
    ],
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "file must pass a platform's or client's rules. The reading ",
@@ -95393,7 +95407,7 @@
     "skills/quality-reviewer/library/review-method/claims-and",
     "-provenance-run.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "2. **Grade each claim**: E1 to E4, run, qualify, refuse or ",
@@ -95430,7 +95444,7 @@
     "skills/quality-reviewer/library/review-method/gulf-regis",
     "ter-rubric.md"
    ],
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Read when Arabic copy must sound right for a UAE reader in ",
@@ -95702,7 +95716,7 @@
   },
   {
    "id": "skills/quality-reviewer/playbooks/hold-or-release.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "- **Refuse or return**: a fault found; one change named. ⏎ ",
