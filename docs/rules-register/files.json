@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -31596,12 +31596,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/site-imagery",
-     "-route.test.ts"
+     "packages/marketing/tests/marketing/services/mk-film-star",
+     "t.test.ts"
     ],
     [
-     "packages/marketing/tests/marketing/services/web-media-ga",
-     "tes.test.ts"
+     "packages/marketing/tests/marketing/services/site-imagery",
+     "-route.test.ts"
     ]
    ]
   },
@@ -34105,6 +34105,19 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/film-start.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// The owner's rule: a film is never made from a prompt ",
+    "only. Every"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/film-start.test.ts"
    ]
   },
   {
@@ -41249,6 +41262,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/spec-cost/tests/film-start.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"
    ]
   },
@@ -41311,12 +41325,12 @@
   },
   {
    "id": "packages/spec-cost/src/shots.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* from the price table (read 2026-12-18), never below it ",
-    "(4hi). */ ⏎ /** A row serves a short side when it is size ",
-    "\"any\" or at least that"
+    "(4hi). */ ⏎ /** Every shot starts from a prepared still: a ",
+    "film is never made from"
    ],
    "check": "code",
    "evidence": [

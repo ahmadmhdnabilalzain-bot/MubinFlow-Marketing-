@@ -2776,3 +2776,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5cj: mubinflow.ae says of every one of the three products that it works in
   English and Arabic; English leads, in the words and in every screen shown
   (5ci).
+- 5ck: those pictures are used nowhere. No picture is asked for on a plain
+  brief: the creative director first names its idea, the studied work it is
+  measured by and what would make it ordinary, the prompt's writer is handed
+  that and those studies, and the takes are judged beside them. Technically
+  clean but ordinary is a refusal.

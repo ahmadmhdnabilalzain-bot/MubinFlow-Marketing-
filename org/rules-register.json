@@ -30663,6 +30663,32 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ck",
+   "source": {
+    "ledger": "5ck",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all the pictures you generated for the furniture and ",
+    "whatever are rejected. This is definitely not how I'm ",
+    "expecting our visuals. And clearly the agents or whatever ",
+    "are not actually using the standards.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A picture call without a filed direction and its studies ",
+    "is refused; the takes are judged beside the studies; ",
+    "planted cases for both."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

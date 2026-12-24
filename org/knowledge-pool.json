@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430534
+   "bytes": 430677
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378719
+   "bytes": 378862
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308425
+   "bytes": 308568
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259857
+   "bytes": 260000
   },
   "website/rules": {
    "files": 33,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "93c50a75232e9b3a",
+   "b11510e7a6bdd760",
    "rules",
-   303068
+   303707
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "87a702e913539b6a",
+     "2c270b6118754aba",
      "order-steps",
-     31957
+     32100
     ]
    },
    "references": {
@@ -19910,21 +19910,21 @@
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "a9762165d09647f2",
+      "02324696d81fbcc4",
       "studies",
       2397
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "7637acf9961d3999",
+      "6d9b977f459de160",
       "studies",
       2398
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "3f2b3b57156ece6e",
+      "7140e0b48e330ad0",
       "studies",
       2382
      ],
