@@ -2,8 +2,6 @@
 // every render does (4tz): with none, nothing is sent.
 import { describe, expect, it } from "vitest";
 import { elevenTools } from "../src/route-eleven";
-import { dubAudio } from "../src/dub-relip";
-import type { CallContext } from "../src/types";
 import { audio, CLIENT, MP3, MP4, rig, scripted } from "./kit";
 
 const fmt = { format: "mp3_44100_128", codec: "mp3", rate: 44100,
@@ -30,15 +28,4 @@ describe("an ElevenLabs tool with no plan id", () => {
       expect(got.message).toMatch(/plan call/);
       expect(s.seen).toHaveLength(0);
     });
-
-  it("a dub for a relip sends nothing either", async () => {
-    const s = scripted();
-    const c = { client: CLIENT, key: "k", http: s.http, timeoutMs: 1000,
-      sleep: async () => {}, ceilings: {}, filmDelivery: "inline",
-      references: [] } as CallContext;
-    const got: any = await dubAudio(c, { film: MP4, seconds: 8,
-      language: "ar" });
-    expect(got.message).toMatch(/plan call/);
-    expect(s.seen).toHaveLength(0);
-  });
 });

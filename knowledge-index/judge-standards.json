@@ -68,11 +68,11 @@
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"b741055680",
+   "hash":"83c26d81bd",
    "tags":[
    "copy","picture","proof","text","business","piece","scores","brand"
   ],"sections":[
-   [1,1,"Standards for a ad"],
+   [1,1,"Standards for an ad"],
    [44,2,"The creative director's rubric"],
    [76,2,"Reference sites"]
   ]},
@@ -107,17 +107,17 @@
   ]},
   {"file":
    "standards-email.md",
-   "hash":"6768a243d5",
+   "hash":"70dcb9b50b",
    "tags":[
    "picture","business","text","copy","reference","scores","sites",
    "against"
   ],"sections":[
-   [1,1,"Standards for a email"],
+   [1,1,"Standards for an email"],
    [51,2,"Reference sites"]
   ]},
   {"file":
    "standards-guide.md",
-   "hash":"1b924f8af8",
+   "hash":"bc0e848f3f",
    "tags":[
    "picture","business","text","copy","reference","scores","against",
    "ground"
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "standards-report.md",
-   "hash":"53498f946a",
+   "hash":"fb61a65fce",
    "tags":[
    "picture","business","text","copy","reference","scores","against",
    "ground"
@@ -187,7 +187,7 @@
   ]},
   {"file":
    "standards-ui-component.md",
-   "hash":"9c0de68cfd",
+   "hash":"b7b83ffd25",
    "tags":[
    "picture","text","business","reference","scores","against","ground",
    "piece"

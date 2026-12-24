@@ -1,9 +1,9 @@
-// The assembly of the generated film (parity T23, asteria dub-relip):
-// cuts on the beat of the music bed, captions burned in, and the dub's
-// mouth re-timing reached from the order. The logic runs with fake
+// The assembly of the generated film (parity T23):
+// cuts on the beat of the music bed and captions burned in, reached from
+// the order. The logic runs with fake
 // doors; the real tools (ffmpeg, the beat grid, faster-whisper, pysubs2)
 // run under tsx in tools/lib/social-genfilm-assemble-cases.mjs on real
-// clips, with the paid calls stood in (a recorded Muse re-timing call).
+// clips, with the paid calls stood in.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
-import { filmRefusal, DUB_MIN } from './lib/social-genfilm-plan.mjs';
+import { filmRefusal } from './lib/social-genfilm-plan.mjs';
 import { assemblyFaults, planCuts, BEAT }
   from './lib/social-genfilm-assemble.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
@@ -126,7 +126,7 @@ test('a bed with no clear beat is still laid; the cuts are left and '
 });
 
 test('captions are burned after the loudness, from the spoken shot, at '
-  + 'its place on the film\'s clock, in the dub language', async () => {
+  + 'its place on the film\'s clock, in the voice\'s language', async () => {
   const log = [];
   const film = { ...SPOKEN, shots: [{ scene: 'A tray', seconds: 3 },
     { ...SPOKEN.shots[0], seconds: 4 }], captions: true };
@@ -154,21 +154,6 @@ test('a caption door that fails leaves the film as joined and says '
   const none = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
     id: 'p2', dir: tmp(), d: doors([], { captions: undefined }) });
   assert.match(none.finish.captions.reason, /no caption door/);
-});
-
-test('a dubbed spoken shot is made at least as long as the re-timing '
-  + 'model takes, and the re-timed shot is the one joined', async () => {
-  const log = [];
-  const film = { ...SPOKEN, dub: 'ar', shots: [
-    { ...SPOKEN.shots[0], seconds: 2 }, SPOKEN.shots[1]] };
-  const x = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
-    id: 'p4', dir: tmp(), d: fakePorts(log, { voiceSeconds: 1 }) });
-  assert.equal(x.error, undefined);
-  const dub = log.find((l) => l.name === 'dubRelip').arg;
-  assert.ok(dub.seconds >= DUB_MIN, `${dub.seconds}`);
-  assert.equal(x.dub.retimed, true);
-  const join = log.find((l) => l.name === 'join').files;
-  assert.match(join[0], /-ar\.mp4$/);
 });
 
 const r = spawnSync(process.execPath, ['--import', 'tsx',
@@ -207,18 +192,6 @@ test('real tools: the words of the spoken shot are burned in with the '
   assert.ok(got.burned.diff > 0, 'the captioned film differs from plain');
   assert.ok(got.loud.after.lufs > -16 && got.loud.after.lufs < -12);
 });
-test('the dub is re-timed through the recorded call and joined',
-  () => {
-    assert.equal(got.dub.retimed, true);
-    assert.ok(got.dub.seconds >= DUB_MIN);
-    assert.ok(got.dub.joined);
-  });
-test('the shortest dubbed shot is the model\'s own least, and a '
-  + 'shorter film is refused before the dub is bought', () => {
-  assert.equal(got.relipMin, DUB_MIN);
-  assert.match(got.shortRefused, /under the 4 seconds/);
-});
-
 // A cut must land on the beat: every shot is ordered with a handle, so
 // the edit has frames to cut later as well as earlier.
 test('a cut may move later, but only into the handle', () => {

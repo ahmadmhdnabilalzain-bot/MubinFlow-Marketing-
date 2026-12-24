@@ -26463,7 +26463,7 @@
    "words": [
     "// rework is one of them, once per piece, for at most a ",
     "quarter of the ⏎ // pieces (rounded down, at least one). ",
-    "More is a change order. A request"
+    "More is a new order. A request"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35026,7 +35026,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-dub-meter.test.ts",
-    "packages/media-gen/tests/audit-eleven-plan.test.ts"
+    "packages/media-gen/tests/audit-matte-discard.test.ts"
    ]
   },
   {

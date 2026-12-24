@@ -18,8 +18,7 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
     // tests use the real check (social-genfilm-prepared.test.mjs)
     prepared: () => [],
     // the order's cap and what it has spent (not a logged call)
-    budget: async () => ({ capUsd: cap, spentUsd: spent,
-      dubMicros: () => 1_400_000 }),
+    budget: async () => ({ capUsd: cap, spentUsd: spent }),
     animatic: step('animatic', async (shots, out) => {
       fs.writeFileSync(out, 'animatic');
       return { seconds: shots.reduce((a, s) => a + s.seconds, 0) };
@@ -35,8 +34,6 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
       fs.writeFileSync(out, png(log.filter((l) => l.name === 'lastFrame')
         .length + 20));
     }),
-    dubRelip: step('dubRelip', async () => ({ bytes: Buffer.from('dub'),
-      costUsd: 1.4 })),
     join: step('join', async (files, out) => {
       fs.writeFileSync(out, 'film');
       log.at(-1).files = files;
