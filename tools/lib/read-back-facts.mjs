@@ -38,7 +38,7 @@ export const FACTS = [
 ];
 
 /** Facts an amendment adds (LEDGER 4te): found in the amendments' text. */
-const SEVEN = ['Insurance Brokers', 'Projects Management', 'Legal', 'F&B',
+const SEVEN = ['Insurance Brokers', 'Projects', 'Legal', 'F&B',
   'Event Management', 'Facilities Management', 'Factories'];
 export const ORDER_FACTS = [
   { id: 'products-list', when: /Products/,
@@ -64,7 +64,7 @@ export const ORDER_FACTS = [
  * (never the repository's own name). */
 const SOURCE = {
   'insurance-brokers': ['Insurance Brokers', 'Live'],
-  'projects-management': ['Projects Management', 'Coming soon'],
+  projects: ['Projects', 'Live'],
   factories: ['Factories', 'Coming soon'],
 };
 export function sourceFacts(materials) {

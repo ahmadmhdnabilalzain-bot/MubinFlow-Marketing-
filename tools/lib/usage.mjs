@@ -28,6 +28,7 @@ import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
 import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
+import { goReason } from "./picture-go.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
@@ -312,6 +313,10 @@ function capReason(c, dir, provider, next) {
 }
 
 function checkCap(c, dir, e, provider) {
+  // 5bj: a picture go on the order holds, whatever the money rule says
+  const out = goReason(c.spend?.pictures, { job: c.job, provider,
+    model: e.model, order: c.order ?? readOrderId(dir) });
+  if (out) fail(out);
   const why = capReason(c, dir, provider, usd(capMicros(e, provider)));
   if (why) fail(why);
 }

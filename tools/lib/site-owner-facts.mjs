@@ -1,6 +1,9 @@
 // What the built mubinflow.ae pages must hold by the owner's word
 // (LEDGER 4xg form inbox, 4xh Start button, 4xi social accounts, 4xk
-// Insurance Brokers page). `pages`: [{ file, html }] of a built site.
+// Insurance Brokers page; 5bi the Projects page and the three products).
+// `pages`: [{ file, html }] of a built site.
+import { slug } from './site-build/pages/slug.mjs';
+
 const hrefs = (html) => [...html.matchAll(/href="([^"]*)"/g)]
   .map((m) => m[1]);
 const SOCIAL = new RegExp('^https?://(www\\.)?(instagram|linkedin|tiktok|'
@@ -48,4 +51,50 @@ export function brokerFaults(pages) {
     ...(hrefs(mainOf(p.html)).some((h) => h.includes('contact')) ? []
       : [`${p.file}: no walkthrough request through the site form`]),
   ]);
+}
+
+const PROJECTS = /(^|\/)projects\.html$/;
+const PRICE = /\bAED\s?\d|\d\s?AED\b|د\.إ\s?\d|\d\s?د\.إ/i;
+const COMING = /coming soon|قريباً|قريبا\b/i;
+
+/** 5bi: the Projects page is booked by the site form with Projects
+ * chosen; no compliance claim, no price, nothing coming. */
+export function projectFaults(pages) {
+  const own = pages.filter((p) => PROJECTS.test(p.file));
+  if (own.length === 0) return ['no Projects page was built'];
+  return own.flatMap((p) => [
+    ...(CLAIM.test(p.html) ? [`${p.file}: claims compliance`] : []),
+    ...(PRICE.test(p.html) ? [`${p.file}: shows a price`] : []),
+    ...(COMING.test(p.html) ? [`${p.file}: marks something coming`] : []),
+    ...(hrefs(mainOf(p.html)).some((h) =>
+      /contact[^#]*\?product=projects(&|#|$)/.test(h)) ? []
+      : [`${p.file}: Book a walkthrough does not choose Projects`]),
+  ]);
+}
+
+const MENU = /<nav[^>]*id="site-menu"[^>]*>([\s\S]*?)<\/nav>/;
+const LIST = /<select[^>]*name="product"[^>]*>([\s\S]*?)<\/select>/;
+const GROUPED = />\s*(Products|المنتجات)\s*</;
+
+/** A menu leaves no product out: a "Products" entry, or each by name. */
+const menuFaults = (p, live) => {
+  const menu = MENU.exec(p.html)?.[1];
+  if (menu === undefined || GROUPED.test(menu)) return [];
+  return live.filter((name) => !menu.includes(`/${slug(name)}`))
+    .map((name) => `${p.file}: the menu leaves out ${name}`);
+};
+
+/** 5bi: every live product has its page, stands in every menu and is a
+ * choice of the contact form. `live`: the order's suite names. */
+export function productSetFaults(pages, live) {
+  const page = (name) => pages.some((p) => p.file.split('/').at(-1)
+    === `${slug(name)}.html`);
+  const forms = pages.filter((p) => LIST.test(p.html));
+  return [...live.filter((n) => !page(n))
+    .map((n) => `no page was built for ${n}`),
+  ...pages.flatMap((p) => menuFaults(p, live)),
+  ...(forms.length ? [] : ['no contact form lists the products']),
+  ...forms.flatMap((p) => live.filter((n) => !LIST.exec(p.html)[1]
+    .includes(`value="${slug(n)}"`))
+    .map((n) => `${p.file}: the form list leaves out ${n}`))];
 }
