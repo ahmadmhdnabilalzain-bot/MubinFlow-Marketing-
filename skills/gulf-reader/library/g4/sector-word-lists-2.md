@@ -76,8 +76,8 @@ line because the figures are right and ignoring the emphasis.
 
 - Claims: `أصلي` (genuine), `عيار` (karat), `حصري` (exclusive),
   `إصدار محدود` (limited edition). Each needs proof on file; the
-  health text names exclusivity superlatives as misleading in health
-  only [S5908].
+  health text names exclusivity superlatives misleading [S5908], and
+  claims of exclusivity are barred in every sector [S16300].
 - `احذروا التقليد` (beware imitations) is on the health list of barred
   lines; elsewhere it is a claim about rivals [S5908].
 - Price shouting reads cheap in luxury (see the register table below).

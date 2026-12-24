@@ -32,7 +32,7 @@ Arabic line: `عيد مبارك` with a date: "Eid is Tuesday 26 May".
 
 ## Verdict
 
-Revise, not refuse. No level 1 cue. Open: the client confirms the
+`failed` (level 3 and 4 findings; no level 1 cue). Open: the client confirms the
 free-coffee draw needs no permit (route to compliance).
 
 ## Choosing

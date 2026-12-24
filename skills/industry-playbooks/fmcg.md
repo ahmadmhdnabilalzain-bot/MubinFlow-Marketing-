@@ -76,9 +76,9 @@ card.
 ## Many-language audiences
 
 - Residents shop in Arabic, English, Hindi, Urdu, Malayalam, Tagalog and
-  more. Pack: Arabic and English as a rule; local-language shelf
-  talkers and social where sales data shows the community buys.
-- Test comprehension per language with the gulf-reader's attested-usage check
+  more. The languages are the client's answer at the order; sales data
+  may support a suggestion, never add a language on its own.
+- Arabic lines go through the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`); do not use a machine
   translation on pack or in print.
 - Community retail (traditional trade, community events) reaches
@@ -98,7 +98,8 @@ card.
   matters, but reaching new buyers is first [judgment].
 - UAE reference: FMCG spend up 5.3 per cent and volume 3.5 per cent in
   the Ramadan 2026 quarter; 53 per cent of categories grew volume,
-  against 64 per cent over the 12 months to March 2026 [S195].
+  against 64 per cent over the 12 months to March 2026 [S195]. The
+  June Worldpanel page gives 6.4 and 4.1 per cent [S194].
 - Search and shopping CPC and CVR: see
   [sector benchmarks](sector-benchmarks.md); global ranges [judgment].
 - See [measurement](../measurement/SKILL.md) for lift and incrementality.

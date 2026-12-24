@@ -71,7 +71,8 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 ## Channels and their roles
 
 - Owned and official: the entity site and app, the official social
-  accounts, SMS where consent or the service relationship allows.
+  accounts, the entity's own SMS where consent or the service relationship
+  allows (we send none).
 - Paid: search for service queries (people look for the service, not
   the campaign); video and social for awareness; out-of-home and screens
   for national occasions and safety messages; radio for commuters;
@@ -137,8 +138,8 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 
 ## Worked case (fictional): Wadi Roads Authority renewal drive
 
-An emirate-level authority wants 90,000 vehicle renewals done online
-before a deadline. All figures are assumptions [judgment].
+An emirate-level authority wants 75 per cent of 150,000 due vehicle
+renewals done online before a deadline. All figures are assumptions [judgment].
 
 - Today: 62 per cent renew online; target 75 per cent. Gap: 13 points
   of 150,000 due vehicles = 19,500 extra online renewals.
@@ -147,7 +148,7 @@ before a deadline. All figures are assumptions [judgment].
 - Ceiling: spend up to half the saving, AED 175,500, so AED 9 per extra
   renewal. A media plan of AED 120,000 at 60 per cent of the gap closed
   (11,700 renewals) is AED 10.3 each: over the ceiling; trim paid and
-  lean on SMS and the site.
+  lean on the entity's own SMS and the site.
 - Test: three emirate zones get the campaign, one holds out; read the
   renewal rate in each at day 14 and at the deadline.
 

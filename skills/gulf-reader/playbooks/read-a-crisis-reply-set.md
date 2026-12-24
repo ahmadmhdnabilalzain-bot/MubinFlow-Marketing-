@@ -54,10 +54,10 @@ the legal position is not yet settled.
    Modern Standard unless the client asked for a dialect; the reply
    does not copy the commenter's accent (below). An Emirati marker
    against the sheet is a level 4 finding.
-6. **Write a holding line for each held reply**: no figure, no day, no
-   cause, no safety word, nothing the client has not signed. Glossed
-   examples, [judgment], never sent without the client's authorised
-   user:
+6. **Write one holding line for the thread**, in the client's released
+   wording: no figure, no day, no cause, no safety word, nothing the
+   client has not signed. It is one line, never one per reply. Choices,
+   [judgment], never sent without the client's authorised user:
    - `نعتذر منكم، ونتواصل معكم برسالة خاصة بأقرب وقت.`
      "We apologise to you and will message you privately as soon as
      we can."

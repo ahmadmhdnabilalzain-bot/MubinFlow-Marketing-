@@ -53,5 +53,4 @@ rewording; rating tone as offence; a date copied from last year.
   announcement decides.
 - A cue read in text and missed in the image: read the pair.
 - Rule: a sacred or ruler cue is never fixed by rewording; it goes up as
-  level 1. Departure: a cue the client's own heritage page shows may be
-  level 4 with the page cited and dated.
+  level 1. The client's own heritage page does not lower it.

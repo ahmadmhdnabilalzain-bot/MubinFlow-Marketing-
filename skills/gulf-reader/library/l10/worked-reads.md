@@ -28,8 +28,8 @@ Reading by method ([read a voice-over](read-a-voice-over.md)):
 6. Telecom claim `فقط` and the price: route to the editor for the
    client's approver ([sector word lists 2](../g4/sector-word-lists-2.md)).
 
-Verdict: `unsure`; the voice-over cannot be settled by text, so the
-audio read-back is named as the check. Fix F1: swap the lockup order.
+Verdict: `failed` (F1 is level 3). The voice-over also cannot be
+settled by text: name the audio read-back. Fix F1: swap the lockup order.
 Why-not: full depth chosen; script-only rejected (numbers spoken);
 titles-only rejected (there is a voice).
 

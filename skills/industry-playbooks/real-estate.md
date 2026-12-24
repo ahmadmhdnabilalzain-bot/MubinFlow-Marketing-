@@ -191,7 +191,8 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
   paper; in practice the lead price rises, so treat as an upper bound.
   Adds launch bursts, overseas campaigns, event support, CRM routing.
 - Abu Dhabi off-plan permits are charged per project per broker:
-  about AED 25,000 for three months [S33][S35]. At AED 56,000
+  press reports about AED 25,000 for three months [S33][S35]
+  [unverified]; read the DARI fee page before using it. At AED 56,000
   commission, two projects cost AED 50,000 in permits, about one sale,
   before any media [judgment].
 

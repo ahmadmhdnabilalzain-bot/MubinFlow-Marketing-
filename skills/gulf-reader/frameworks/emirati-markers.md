@@ -74,7 +74,8 @@ the attested-usage check before you say it to the author as fact.
 1. Find every marker in the line and write where it sits: table,
    sheet or untabled.
 2. Compare with the reader and the sheet in the brief. A marker the
-   sheet does not list is a finding, level 4, with a Gulf-word fix.
+   sheet does not list is a finding, level 4, with a fix in
+   the register the sheet names.
 3. A marker in a persona who is not Emirati (a Filipino technician
    voiced with Emirati words): finding, level 2 if it mocks, level 4
    if merely odd; return `unsure` for the person.

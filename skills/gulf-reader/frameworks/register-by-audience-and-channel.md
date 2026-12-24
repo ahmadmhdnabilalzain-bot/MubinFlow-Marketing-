@@ -108,8 +108,8 @@ Monday, reaching you Thursday, my dearest").
 The sheet always wins. When it is silent, decide in this order and
 write the reason; the facts about who reads what are in
 [UAE market languages](../../uae-market/languages.md) (Arabic is the
-official language; commercial signs carry Arabic and English, so a
-bilingual page is the baseline).
+official language; commercial signs carry Arabic and English; the
+client's language answer still decides which languages a piece has).
 
 1. **Stake.** Does the line promise, price, warn or claim? Then
    Modern Standard, whatever the channel. A promise in dialect can be

@@ -37,7 +37,7 @@ technicians in Abu Dhabi and Al Ain.
 
 - Carry: Google Search with call extensions and call tracking; Google
   Business Profile per city; WhatsApp click-to-chat; referral and
-  contract renewals by SMS or WhatsApp.
+  contract renewals by the client's own SMS or WhatsApp.
 - Local Services Ads: Google limits them by category and location, so
   check eligibility before planning on them [S13].
 - Waste: broad keywords with no negatives (jobs, courses, DIY, parts);
@@ -217,8 +217,8 @@ visits and repeat work). Ads at AED 45 a job could book 600, 101 too
 many, each a late or cancelled job. The paid specialist caps its
 budget near AED 22,500 under the stop rule and safe-stops at zero spare
 slots; the performance lead orders any further pause, prepared for the
-client's release, as is any restart. Send the next 100 enquiries to
-August and keep the saved AED 4,500 (100 x 45) for the March
+client's release, as is any restart. Do not buy about 100 of
+those jobs in July: keep the AED 4,500 (100 x 45) for the March
 contract-renewal push.
 
 ## Lead platforms

@@ -10,9 +10,10 @@ adds the reader's method and does not repeat the lists.
 
 ## 1. Reading translated-sounding Arabic
 
-1. **Run the tells counter first** if the text is a block of more than
-   about 40 words; a high count says where to look, not what is
-   wrong. Done when the count and the lines it flags are noted.
+1. **Read the tells count first** (the check runs on your text) if the
+   text is a block of more than about 40 words; a high count says where
+   to look, not what is wrong. Done when the count and the lines it
+   flags are noted.
 2. **Back-translate each flagged line literally** and set it beside
    the English brief. If the Arabic is a word-for-word of the
    English, the structure was copied; say so.

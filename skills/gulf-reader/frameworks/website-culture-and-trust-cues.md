@@ -72,10 +72,10 @@ audience and the sector
 ([values and imagery](../library/g4/values-and-imagery.md) for dress, family,
 food and drink, and chance imagery).
 
-- **Real over stock.** Real photographs of the entity and its people are
-  preferred to stock, and images should reflect reality [S40302]. Stock with a
-  look that does not belong in the UAE (a foreign street sign, foreign
-  uniforms, a foreign flag) is a finding [judgment].
+- **Real, never stock.** We use no stock photos. Real photographs of the
+  entity and its people should reflect reality [S40302]; one the client
+  supplies with a look that does not belong in the UAE (a foreign street
+  sign, foreign uniforms, a foreign flag) is a finding [judgment].
 - **People.** Pictures of people connect, and the guidance asks for diversity
   and equality [S40302]. The reader checks that dress, mixed settings and
   gestures suit the sector and the audience; the client decides the final
