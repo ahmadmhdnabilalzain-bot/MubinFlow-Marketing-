@@ -3,11 +3,12 @@
 // (web-capture) never signs in, submits or leaves the client's hosts;
 // here the host says who may ask, which hosts are the client's, and
 // where the pictures go.
+import { randomUUID } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  marketingSiteIsSocial, marketingSiteOwn,
+  MARKETING_URL_CHARS, marketingSiteIsSocial, marketingSiteOwn,
   type MarketingOrderPicturesInput,
 } from "@payroll/contract";
 import type { Walk, WalkView } from "@payroll/marketing-web-capture";
@@ -66,7 +67,8 @@ async function hostsOf(env: MarketingToolEnv, start: string):
 }
 
 /** The picture of the view, kept so the agent can be shown it. */
-async function shown(env: MarketingToolEnv, v: WalkView) {
+async function shown(env: MarketingToolEnv, v: WalkView,
+  i: MarketingOrderPicturesInput, what: string) {
   const { picture, controls, ...rest } = v;
   let ref: string | null = null;
   if (picture) {
@@ -75,10 +77,28 @@ async function shown(env: MarketingToolEnv, v: WalkView) {
       extension: "png" });
     ref = put.ok ? put.ref : null;
   }
+  const no = await trail(env, v, i, what, ref);
+  if (no) return no;
   return marketingOk({ output: { asData: true, notice: NOTICE, ...rest,
     picture: ref, controls: controls.map((c) => ({ n: c.n, what: c.tag,
       label: c.label, ...(c.options.length ? { options: c.options } : {}),
       ...(c.refused ? { closed: c.refused } : {}) })) } });
+}
+
+/** The trail outlives the walk: each move, its reason and picture. */
+async function trail(env: MarketingToolEnv, v: WalkView,
+  i: MarketingOrderPicturesInput, what: string, ref: string | null):
+  Promise<MarketingToolAnswer | null> {
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  const made = await env.ports.store.create(env.run.client, "web-walk-step",
+    { client: env.run.client, task: env.run.task.id,
+      id: `${now.instant}-${randomUUID().slice(0, 8)}`, at: now.instant,
+      move: i.do, what: what.slice(0, 200), why: i.why, status: v.status,
+      note: v.why?.slice(0, 300) ?? null,
+      url: v.url.slice(0, MARKETING_URL_CHARS), ref });
+  return made.ok ? null
+    : marketingToolNo("store-failed", "the walk's trail was not kept");
 }
 
 const refused = (why: string) =>
@@ -100,10 +120,10 @@ async function start(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
     size: i.size ?? "desktop", lang: i.lang ?? "en" }, i.why);
   if (!("walk" in r)) {
     rmSync(dir, { recursive: true, force: true });
-    return shown(env, r.view);
+    return shown(env, r.view, i, i.address);
   }
   touch(key, { walk: r.walk, dir, idle: setTimeout(() => undefined, 0) });
-  return shown(env, r.view);
+  return shown(env, r.view, i, i.address);
 }
 
 async function keepShot(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
@@ -117,8 +137,7 @@ async function keepShot(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
   const { keep } = await import("@payroll/marketing-web-capture");
   const r = await keep(l.walk, { name: i.name, shows: i.shows, why: i.why,
     coverOk: i.clientYes !== undefined,
-    ...(i.names ? { names: i.names.map((b) => ({ x: b.x / 2, y: b.y / 2,
-      w: b.w / 2, h: b.h / 2 })) } : {}) });
+    ...(i.names ? { names: i.names } : {}) });
   if (!r.ok) return refused(r.why);
   return marketingFilePicture(env, { file: r.kept.file, name: r.kept.name,
     shows: r.kept.shows, source: r.kept.url, from: "walk", permission,
@@ -149,5 +168,5 @@ export async function marketingWalkMove(env: MarketingToolEnv,
   if (i.do === "keep") return keepShot(env, i, l);
   const v = await move(i, l);
   return typeof v === "string" ? marketingToolNo("bad-input", v)
-    : shown(env, v);
+    : shown(env, v, i, l.walk.last);
 }

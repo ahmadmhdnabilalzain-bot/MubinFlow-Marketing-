@@ -1,7 +1,7 @@
 // `order_pictures`, the files: stills from a recording the client sent,
 // chosen by looking, and pictures it uploaded. Both file by the same
 // road as a walk's pictures.
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -18,6 +18,9 @@ import {
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 /** Narrower than this reads badly on a page. */
 export const MIN_WIDTH = 700;
+/** Pictures longer than this are shrunk before a model sees them
+ * (`@payroll/marketing-vision`, limits). */
+export const SHOWN_LONG_EDGE = 1568;
 
 const tools = () => import("@payroll/video-tools");
 const refused = (why: string) =>
@@ -57,7 +60,11 @@ async function fileIt(env: MarketingToolEnv, r: Road, dir: string):
   let file = r.file;
   if (r.names?.length) {
     if (!r.clientYes) return refused(NO_YES);
-    file = v.coverBoxes(r.file, join(dir, "covered.png"), r.names);
+    // the boxes are in the pixels of the shrunk picture that was shown
+    const k = Math.max(1, Math.max(m.width, m.height) / SHOWN_LONG_EDGE);
+    file = v.coverBoxes(r.file, join(dir, "covered.png"), r.names.map((b) =>
+      ({ x: Math.floor(b.x * k), y: Math.floor(b.y * k),
+        w: Math.ceil(b.w * k), h: Math.ceil(b.h * k) })));
     m = v.measurePicture(file);
   }
   return marketingFilePicture(env, { file, name: r.name, shows: r.shows,
@@ -98,10 +105,10 @@ export async function marketingStills(env: MarketingToolEnv,
       const s = await v.stillSheet(video, join(dir, "sheet"));
       if (i.do === "sheet") return sheetAnswer(env, s);
       const c = s.candidates.find((x) => x.n === i.n);
-      if (!c || !i.name || !i.shows) {
-        return marketingToolNo("bad-input", "still needs n, name, shows");
-      }
+      if (!c) return marketingToolNo("bad-input", "still needs n");
       const still = v.stillAt(video, join(dir, "still.png"), c.seconds);
+      // without a name it is only shown, to be read before filing
+      if (!i.name || !i.shows) return await stillShown(env, still);
       return await fileIt(env, { file: still, name: i.name, shows: i.shows,
         source: `${ref}#t=${c.seconds}`, from: "video",
         clientYes: i.clientYes, names: i.names }, dir);
@@ -112,10 +119,19 @@ export async function marketingStills(env: MarketingToolEnv,
   });
 }
 
+async function stillShown(env: MarketingToolEnv, file: string):
+  Promise<MarketingToolAnswer> {
+  const put = await env.ports.files.put(env.run.client, {
+    purpose: "evidence", bytes: new Uint8Array(readFileSync(file)),
+    extension: "png" });
+  return put.ok ? marketingOk({ output: { asData: true, status: "shown",
+    picture: put.ref, next: "call again with name and shows to file" } })
+    : marketingToolNo("store-failed", put.message);
+}
+
 async function sheetAnswer(env: MarketingToolEnv, s: { sheet: string;
   candidates: { n: number; seconds: number }[] }):
   Promise<MarketingToolAnswer> {
-  const { readFileSync } = await import("node:fs");
   const put = await env.ports.files.put(env.run.client, {
     purpose: "evidence", bytes: new Uint8Array(readFileSync(s.sheet)),
     extension: "png" });

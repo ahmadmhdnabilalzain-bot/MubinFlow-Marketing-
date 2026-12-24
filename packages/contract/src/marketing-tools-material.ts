@@ -18,7 +18,8 @@ const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,60}$/,
 const shows = z.string().min(3).max(300);
 /** The client's own words saying yes, quoted from the chat. */
 const clientYes = z.string().min(4).max(600);
-/** A box over a person's name, in picture pixels. */
+/** A box over a person's name or a figure, in the pixels of the
+ * picture you were shown. */
 const box = z.strictObject({ x: z.number().int().min(0).max(20000),
   y: z.number().int().min(0).max(20000),
   w: z.number().int().min(1).max(20000),
@@ -29,8 +30,9 @@ const address = z.string().min(8).max(MARKETING_URL_CHARS);
 
 /** One tool for all of it: `do` says which.
  * Walk: open, press, choose, scroll, back, keep, end; `store`: the app
- * store page. A recording: `sheet` shows numbered stills, `still` files
- * the one you pick. An upload: `look` shows it, `upload` files it. */
+ * store page. A recording: `sheet` shows numbered stills; `still` with n
+ * shows one, and with name and shows files it. An upload: `look` shows
+ * it, `upload` files it. */
 export const MarketingOrderPicturesInput = z.strictObject({
   do: z.enum(["open", "press", "choose", "scroll", "back", "keep", "end",
     "store", "sheet", "still", "look", "upload"]),
@@ -64,3 +66,19 @@ export const MarketingWebMaterial = z.strictObject({
   covered: z.array(z.string().max(60)).max(12),
 });
 export type MarketingWebMaterial = z.infer<typeof MarketingWebMaterial>;
+
+/** One move of a walk: what was done, why, and what was seen. */
+export const MarketingWalkStep = z.strictObject({
+  client: MarketingClientId,
+  task: z.string().min(1).max(120),
+  id: z.string().min(1).max(60),
+  at: Timestamp,
+  move: z.string().min(1).max(20),
+  what: z.string().max(200),
+  why,
+  status: z.enum(["ok", "refused", "stopped"]),
+  note: z.string().max(300).nullable(),
+  url: z.string().max(MARKETING_URL_CHARS),
+  ref: z.string().max(300).nullable(),
+});
+export type MarketingWalkStep = z.infer<typeof MarketingWalkStep>;

@@ -37,7 +37,7 @@ export type MarketingPictureIn = {
   width: number; height: number; covered: string[];
 };
 
-/** Keeps the picture as the client's file and records it, once a name. */
+/** Keeps the picture as the client's file and records it by name. */
 export async function marketingFilePicture(env: MarketingToolEnv,
   p: MarketingPictureIn): Promise<MarketingToolAnswer> {
   const bytes = readFileSync(p.file);
@@ -53,13 +53,17 @@ export async function marketingFilePicture(env: MarketingToolEnv,
     from: p.from, source: p.source, date: now.instant,
     permission: p.permission, shows: p.shows, width: p.width,
     height: p.height, covered: p.covered };
-  const kept = await env.ports.store.create(env.run.client,
-    "web-material", record);
-  if (!kept.ok) {
-    return marketingToolNo("bad-input", `"${p.name}" is already filed or `
-      + "could not be stored: use another name");
-  }
+  // the same name again is a re-take: it replaces the earlier picture
+  const old = await env.ports.store.get(env.run.client, "web-material",
+    p.name);
+  const kept = old.ok
+    ? await env.ports.store.replace(env.run.client, "web-material", record,
+      old.version)
+    : await env.ports.store.create(env.run.client, "web-material", record);
+  if (!kept.ok) return marketingToolNo("store-failed", kept.message);
+  // `picture` shows the filer what was filed, to check the covers
   return marketingOk({ output: { status: "filed", name: p.name,
+    picture: put.ref,
     ref: put.ref, from: p.from, permission: p.permission,
     covered: p.covered, size: `${p.width}x${p.height}` } });
 }

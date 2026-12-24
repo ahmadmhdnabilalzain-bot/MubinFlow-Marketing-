@@ -13,7 +13,8 @@ export type KeepAsk = {
   name: string; shows: string; why: string;
   /** The client has said yes to covering what is found. */
   coverOk?: boolean;
-  /** People's names the caller sees: boxes in picture pixels. */
+  /** People's names the caller sees: boxes in the pixels of the view
+   * it was shown (page pixels, not the kept picture's). */
   names?: Box[];
 };
 

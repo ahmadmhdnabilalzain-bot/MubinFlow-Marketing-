@@ -5,74 +5,16 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import {
-  marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
-} from "../../../src/marketing";
-import type { MarketingStep } from "@payroll/engine/marketing";
 import { startApp } from
   "../../../../web-capture/tests/fixtures/walk-app.mjs";
-import { CLIENT, PERIOD, m2aRig } from "./m2a-kit";
+import {
+  CLIENT, picture, rig, YES,
+} from "./order-pictures-rig";
 
-const ask = (a: unknown) => a as { ok: boolean; message: string;
-  output?: any };
 let app: Awaited<ReturnType<typeof startApp>>;
 beforeAll(async () => { app = await startApp(); });
 afterAll(async () => { await app.close(); });
-
-const YES = "yes, cover the contact details";
-const dir = mkdtempSync(join(tmpdir(), "op-"));
-function picture(name: string, filter: string, size: string) {
-  const out = join(dir, name);
-  const sep = filter.includes("=") ? ":" : "=";
-  execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i",
-    `${filter}${sep}size=${size}`, "-frames:v", "1", out]);
-  return new Uint8Array(readFileSync(out));
-}
-
-async function rig(agent = "client-onboarding", more: object = {}) {
-  const r = await m2aRig();
-  const w = await r.ports.store.create(CLIENT, "intake", { client: CLIENT,
-    files: [], website: "https://bakery.example/", socialLinks: [],
-    notesData: "", submittedAt: "2026-12-06T09:00:00Z" });
-  if (!w.ok) throw new Error(w.message);
-  const flagger = marketingFlagger({ ...r.ports,
-    classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(r.ports, flagger, {
-    walk: { allowLocal: true, ownHosts: ["127.0.0.1"] }, ...more });
-  const step = { kind: "start", artifact: "client-brief", version: 1,
-    period: PERIOD, by: agent } as MarketingStep;
-  const task = { id: marketingTaskId(CLIENT, step), client: CLIENT,
-    agent: agent as never, artifact: "client-brief" as never,
-    step: "start", version: 1, todo: marketingTodoOf(step), builtFrom: [],
-    period: PERIOD, state: "running" as const,
-    createdAt: "2026-12-06T09:00:00.000Z" };
-  await r.ports.store.create(CLIENT, "task", task);
-  const host = tools.forRun({ client: CLIENT, agent: agent as never, task,
-    step });
-  const call = async (input: object) =>
-    ask(await host.call("order_pictures", { why: "test", ...input }));
-  const said = async (text: string) => {
-    const at = "2026-12-06T09:00:00Z";
-    const c = await r.ports.store.create(CLIENT, "intake-chat", {
-      client: CLIENT, order: "o1", service: "website", status: "open",
-      scenario: "upgrade", turns: [{ from: "client", text, at }],
-      floor: {}, benchmarks: [], brief: {}, briefVersion: 0, uploads: [],
-      study: null, ready: false, startedAt: at } as never);
-    if (!c.ok) throw new Error(c.message);
-  };
-  const filed = async () => {
-    const l = await r.ports.store.list(CLIENT, "web-material");
-    return l.ok ? l.records.map((x) => x.record) : [];
-  };
-  const upload = async (bytes: Uint8Array, ext = "png") => {
-    const p = await r.ports.files.put(CLIENT, { purpose: "other", bytes,
-      extension: ext });
-    if (!p.ok) throw new Error(p.message);
-    return p.ref;
-  };
-  return { r, call, said, filed, upload };
-}
+const dir = mkdtempSync(join(tmpdir(), "op-film-"));
 
 describe("walking through the host", () => {
   it("files a screen with source, date, permission and what it shows",
@@ -97,8 +39,20 @@ describe("walking through the host", () => {
         shows: "today's board", permission: `client: ${YES}` });
       expect(m!.source).toContain("127.0.0.1");
       expect(m!.covered).toContain("email address");
-      expect((await t.call({ ...keep, clientYes: YES })).ok).toBe(false);
+      // the same name again is a re-take: one record, the new picture
+      await t.call({ do: "scroll" });
+      const again = await t.call({ ...keep, clientYes: YES,
+        names: [{ x: 10, y: 10, w: 40, h: 20 }] });
+      expect(again.output.picture).toBeTruthy();
+      const now = await t.filed();
+      expect(now.length).toBe(1);
+      expect(now[0]!.ref).not.toBe(m!.ref);
       await t.call({ do: "end" });
+      // the trail stays after the walk is gone
+      const trail = await t.r.ports.store.list(CLIENT, "web-walk-step");
+      const steps = trail.ok ? trail.records.map((x) => x.record) : [];
+      expect(steps.map((s) => s.move)).toEqual(["open", "scroll"]);
+      expect(steps.every((s) => s.ref && s.why === "test")).toBe(true);
       expect((await t.call({ do: "scroll" })).output.why)
         .toMatch(/no walk/);
     });

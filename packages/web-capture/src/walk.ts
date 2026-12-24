@@ -28,6 +28,8 @@ export class Walk {
   private started = Date.now();
   private gate = makeGate(500);
   private frames = 0;
+  /** What the latest move acted on. */
+  last = "";
   private constructor(private l: Locked, private sc: Scene,
     readonly o: WalkOptions) {}
 
@@ -66,6 +68,7 @@ export class Walk {
 
   private async note(move: string, what: string, why: string,
     v: WalkView): Promise<void> {
+    this.last = what;
     appendFileSync(join(this.o.out, "trail.jsonl"), `${JSON.stringify({
       n: this.moves, at: new Date().toISOString(), move, what, why,
       status: v.status, note: v.why, url: v.url, picture: v.picture })}\n`);
