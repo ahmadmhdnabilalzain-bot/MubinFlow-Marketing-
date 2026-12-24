@@ -1222,5 +1222,301 @@
     "stored": "20261224-204701-c-kombu-3-phone.webp"
    }
   ]
+ },
+ "bbf": {
+  "sheets": [
+   {
+    "file": "bbf-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "5e3af6f178e66941ea1a33e9429c9f6c1d09e06fba5b5c85d6423d248878855f",
+    "bytes": 338740,
+    "stored": "20261224-201631-d-bbf-1-visit.webp"
+   },
+   {
+    "file": "bbf-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "c763999589526a7f1a3570d02963da1cfce374e6913b23a90cc5ef2117e51c2d",
+    "bytes": 207022,
+    "stored": "20261224-201639-d-bbf-2-motion.webp"
+   },
+   {
+    "file": "bbf-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "2f8f8c4070c952494ef1f918fbaaf024746314229ecf73e5f582efd060a0d6d7",
+    "bytes": 264642,
+    "stored": "20261224-201641-d-bbf-3-phone.webp"
+   }
+  ]
+ },
+ "springs": {
+  "sheets": [
+   {
+    "file": "springs-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "bc6fd8bf1bc7237dec4acbea7cf460de0f47347a3dfa71baf133c066c66deb6b",
+    "bytes": 637822,
+    "stored": "20261224-202022-d-springs-1-visit.webp"
+   },
+   {
+    "file": "springs-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "77c9563fc1519b95989375c03ed5aaef15d9996a6e0c6d3c260feec6bf892dda",
+    "bytes": 594352,
+    "stored": "20261224-202028-d-springs-2-motion.webp"
+   },
+   {
+    "file": "springs-3-phone.webp",
+    "stills": [
+     37,
+     40
+    ],
+    "sha256": "9435aab499ddf5c88e74daacf592156ec347a279f96c49ab59d457fa33191851",
+    "bytes": 112498,
+    "stored": "20261224-202029-d-springs-3-phone.webp"
+   }
+  ]
+ },
+ "umami-land": {
+  "sheets": [
+   {
+    "file": "umami-land-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "2e07a65178c4027ef7eef2addd71444ef1aab4455c7da580129b852e649473fa",
+    "bytes": 546830,
+    "stored": "20261224-202255-d-umami-land-1-visit.webp"
+   },
+   {
+    "file": "umami-land-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "e47e037a7993c829c0412c5fcbcee3fb13538646bd710b9beb2fee665d792c92",
+    "bytes": 338542,
+    "stored": "20261224-202259-d-umami-land-2-motion.webp"
+   }
+  ]
+ },
+ "explore-primland": {
+  "sheets": [
+   {
+    "file": "explore-primland-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "6666613bde5eb3f3f091ba687a1768ef2895ccfaa79c152d9e4e1a1ec977a8fb",
+    "bytes": 1790222,
+    "stored": "20261224-202936-d-explore-primland-1-visit.webp"
+   },
+   {
+    "file": "explore-primland-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "aeec413d4cac9dc3e9e069a114bc26666ce33b010b66c2aab897e71d8abae642",
+    "bytes": 1043684,
+    "stored": "20261224-203001-d-explore-primland-2-motion.webp"
+   },
+   {
+    "file": "explore-primland-3-phone.webp",
+    "stills": [
+     37,
+     40
+    ],
+    "sha256": "ddc6c8446070f5dfcdce44ae465060d09aa109fb45b1003c2b96c1260a8d0d5d",
+    "bytes": 358960,
+    "stored": "20261224-203003-d-explore-primland-3-phone.webp"
+   }
+  ]
+ },
+ "casa-momo": {
+  "sheets": [
+   {
+    "file": "casa-momo-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "620ef8a81128c5100ebf75d35e5c33eb58aed1b901409783961703d1c8728454",
+    "bytes": 432084,
+    "stored": "20261224-203451-d-casa-momo-1-visit.webp"
+   },
+   {
+    "file": "casa-momo-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "4c359478c2eed9556a1804f63f611e5267d8c474a15d1c2d4872dbd4c14ff79d",
+    "bytes": 193862,
+    "stored": "20261224-203503-d-casa-momo-2-motion.webp"
+   },
+   {
+    "file": "casa-momo-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "825af65c072b3d9825bff47cba88f3c94a56dffd6abea89da2c4f2e47ee1b89c",
+    "bytes": 326130,
+    "stored": "20261224-203506-d-casa-momo-3-phone.webp"
+   }
+  ]
+ },
+ "siena-film": {
+  "sheets": [
+   {
+    "file": "siena-film-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "dc55171c5970927c720b86ccbd97ba988039308747fddde0807439d9c8dd7798",
+    "bytes": 363180,
+    "stored": "20261224-204040-d-siena-film-1-visit.webp"
+   },
+   {
+    "file": "siena-film-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "6ba95db0394502e1cd6a5aa4bb4c6085099a2bee6dc403bc9733b81347bdb265",
+    "bytes": 209956,
+    "stored": "20261224-204057-d-siena-film-2-motion.webp"
+   },
+   {
+    "file": "siena-film-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "677840313fac065e9344ad8cd92666c892fb85789b027a2f9f72f403482b16be",
+    "bytes": 292944,
+    "stored": "20261224-204059-d-siena-film-3-phone.webp"
+   }
+  ]
+ },
+ "pendereckis-garden": {
+  "sheets": [
+   {
+    "file": "pendereckis-garden-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "ada28c23c41a1092cec0cb5a1fcde0f849cc818728f8f528d9b3a9df67e3e444",
+    "bytes": 1039474,
+    "stored": "20261224-204932-d-pendereckis-garden-1-visit.webp"
+   },
+   {
+    "file": "pendereckis-garden-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "71ce3709a8a74a7a3f14d69504d9c211b6256dced0a8dff749935273f74c4515",
+    "bytes": 421280,
+    "stored": "20261224-204948-d-pendereckis-garden-2-motion.webp"
+   },
+   {
+    "file": "pendereckis-garden-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "420363d032083c0f491da127f70404a5b149e2e2ff45e66067934cbc80db6b89",
+    "bytes": 553840,
+    "stored": "20261224-204951-d-pendereckis-garden-3-phone.webp"
+   }
+  ]
+ },
+ "monet-100": {
+  "sheets": [
+   {
+    "file": "monet-100-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "a8c98cbfd4eb8f5bb974902c01acab62db96bd43d14d576c5877fdd98e23722d",
+    "bytes": 551386,
+    "stored": "20261224-205346-d-monet-100-1-visit.webp"
+   },
+   {
+    "file": "monet-100-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "b0ad496bbbe9904d6222666bb16c89ffa8b36b67d598501c89364866778f46f7",
+    "bytes": 302962,
+    "stored": "20261224-205401-d-monet-100-2-motion.webp"
+   },
+   {
+    "file": "monet-100-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "ba8ddc8ad592320bf0fec412d161144d74e60338b7bd1f023dc8f36e0812a383",
+    "bytes": 259692,
+    "stored": "20261224-205403-d-monet-100-3-phone.webp"
+   }
+  ]
+ },
+ "floema": {
+  "sheets": [
+   {
+    "file": "floema-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "5eb18b8b100a678365335d9f69423611f0b66bb27c7472b6c562709d8ecf8933",
+    "bytes": 501170,
+    "stored": "20261224-205817-d-floema-1-visit.webp"
+   },
+   {
+    "file": "floema-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "cf578aa1b2121eaef06c600e61b473e1d2cba221c9adea0b7b83451e22a8cfd3",
+    "bytes": 370848,
+    "stored": "20261224-205829-d-floema-2-motion.webp"
+   },
+   {
+    "file": "floema-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "c9e48bc5cdc58c4833fdc5dfca5925374c9db324d65c7839ffb9298ff571f07a",
+    "bytes": 217630,
+    "stored": "20261224-205831-d-floema-3-phone.webp"
+   }
+  ]
  }
 }
