@@ -19,6 +19,8 @@ import type { MarketingAdsForm } from "@payroll/contract";
 import { findByName } from "./ads-zernio-find";
 import { planFault } from "./ads-ports-meta";
 import { ZERNIO_PLATFORM } from "./ads-run-door";
+import { apart, bodyOf, CAP } from "./ads-zernio-words";
+export { bodyOf } from "./ads-zernio-words";
 
 export const ZERNIO_WRITERS = ["meta", "tiktok", "x",
   "pinterest"] as const;
@@ -60,24 +62,11 @@ function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
   const goal = GOAL[form.goal];
   return goal ? { goal } : undefined;
 }
-export const CAP = { meta: 2000, tiktok: 100, x: 255, pinterest: 500 } as
-  Record<string, number>;
-
-/** The words sent: every language the client chose, never fewer (5bf);
- * words too long for the platform hold the order instead. */
-export function bodyOf(c: AdsCreative, form: MarketingAdsForm): string {
-  const en = form.languages.includes("english");
-  const ar = form.languages.some((l) => l !== "english");
-  const both = `${c.text.en}\n${c.text.ar}`;
-  if (en && ar) return both;
-  return en ? c.text.en : c.text.ar;
-}
-
 /** What this platform needs beyond the words, or why it cannot be had. */
 type Parts = { why: string; mend: AdsMend; parts?: never;
-  file?: never; video?: never }
+  file?: never; video?: never; second?: never }
   | { why?: never; mend?: never; parts: object; file?: string;
-    video?: boolean };
+    video?: boolean; second?: string };
 
 async function partsOf(d: ZernioPortDeps, client: string,
   form: MarketingAdsForm, c: AdsCreative): Promise<Parts> {
@@ -101,17 +90,21 @@ async function partsOf(d: ZernioPortDeps, client: string,
     return { mend: "other" as const, why: "the picture could not be "
       + "shared" };
   }
-  const body = bodyOf(c, form);
+  const each = apart(c, form);
+  const body = each ? c.text.en : bodyOf(c, form);
+  const second = each ? c.text.ar : undefined;
   const cap = c.platform === "pinterest" ? 100 : 255;
   if (c.platform !== "x" && b.name.length > cap) return {
     mend: "long" as const,
     why: "your business name is too long to be the ad's headline" };
   const two = !!(c.text.en && c.text.ar);
-  if ((c.platform === "x" || two) && [...body].length > CAP[c.platform]!) {
+  if ((c.platform === "x" || two) && [body, second ?? ""].some((t) =>
+    [...t].length > CAP[c.platform]!)) {
     return { mend: "long" as const,
       why: `the words are too long for ${c.platform}` };
   }
-  return { parts: { ...made, body, ...(c.platform === "x" ? {}
+  return { ...(second ? { second } : {}),
+    parts: { ...made, body, ...(c.platform === "x" ? {}
     : { headline: b.name }),
   ...(b.site ? { linkUrl: b.site } : {}),
   ...(c.platform === "meta" ? { callToAction: "LEARN_MORE" } : {}),
@@ -165,7 +158,8 @@ async function create(d: ZernioPortDeps, x: AdsPlatform, at: string,
   ref: string, body: { name: string } & Record<string, unknown>,
   file: string,
   share: () => Promise<object | undefined>):
-Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
+Promise<{ id: string; adSet?: string }
+  | { why: string; mend?: AdsMend; retry?: true }> {
   // the file counts by its own name, never by an address of it
   const hash = createHash("sha256").update(JSON.stringify([body, file]))
     .digest("hex");
@@ -173,7 +167,9 @@ Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
   const now = d.ms?.() ?? Date.now();
   if (held?.hash && held.hash !== hash) return { why: UNKNOWN,
     mend: "unknown" };
-  if (held?.hash) {
+  // one that joins an ad group is sent again under its own key, which
+  // the service answers with the same job
+  if (held?.hash && !body["adSetId"]) {
     const found = await findByName(d, x, ref, body.name);
     if (found.kind === "found") return { id: found.id };
     if (found.kind === "unclear") return { why: `${UNKNOWN}. It is not `
@@ -211,10 +207,13 @@ Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
     return { why: "the platform refused the ad", mend: "refused" };
   }
   const result = (j?.result ?? {}) as { platformCampaignId?: unknown;
+    platformAdSetId?: unknown;
     ads?: { platformCampaignId?: unknown }[] };
   const id = result.platformCampaignId
     ?? result.ads?.[0]?.platformCampaignId;
-  return typeof id === "string" && id ? { id }
+  const set = result.platformAdSetId;
+  return typeof id === "string" && id
+    ? { id, ...(typeof set === "string" && set ? { adSet: set } : {}) }
     : { why: UNKNOWN, mend: "unknown" };
 }
 
@@ -240,24 +239,42 @@ Promise<AdsBuildAnswer> {
   const endDate = plusDays(p.startDate, p.days - 1);
   if (endDate < d.today()) return no("the days of the plan are over",
     "ended");
-  const sent = await create(d, x, `${client}/${order}/${x}/${p.adAccountId}/`
-    + `${p.startDate}/${p.dailyAed}`, p.accountRef, {
-    accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
-    name: `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")
-      .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`)
-      .digest("hex").substring(0, 8)}`,
-    budgetAmount: p.dailyAed, budgetType: "daily",
-    // off at the campaign alone: a resume writes only that switch
-    campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
-    countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
-    endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", async () => {
+  const at = `${client}/${order}/${x}/${p.adAccountId}/`
+    + `${p.startDate}/${p.dailyAed}`;
+  const name = `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")
+    .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`)
+    .digest("hex").substring(0, 8)}`;
+  const share = async () => {
     if (!made.file) return {};
     const url = await d.address(client, made.file);
     if (!url) return undefined;
     return made.video ? { video: { url } } : { imageUrl: url };
-  });
+  };
+  const sent = await create(d, x, at, p.accountRef, {
+    accountId: p.adAccountId, adAccountId: p.accountRef, ...made.parts,
+    name,
+    budgetAmount: p.dailyAed, budgetType: "daily",
+    // off at the campaign alone: a resume writes only that switch
+    campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
+    countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
+    endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", share);
   if (!("id" in sent)) return { ...no(sent.why, sent.mend),
     ...(sent.retry ? { retry: true } : {}) };
+  if (made.second) {
+    // the ad group keeps its goal
+    const { goal: _goal, ...parts } = made.parts as { goal?: string };
+    const set = sent.adSet ?? await d.records.get<string>(SENT, `${at}/set`);
+    if (!set) return no(`the campaign “${name}” is made but its ad group `
+      + "is not known: look in the ad account before the Arabic ad is "
+      + "added", "unknown");
+    await d.records.put(SENT, `${at}/set`, set);
+    const also = await create(d, x, `${at}/ar`, p.accountRef, {
+      ...parts, accountId: p.adAccountId, adAccountId: p.accountRef,
+      body: made.second, name: `${name} ar`, adSetId: set,
+      adStatus: "ACTIVE" }, made.file ?? "", share);
+    if (!("id" in also)) return { ...no(also.why, also.mend),
+      ...(also.retry ? { retry: true } : {}) };
+  }
   await d.records.put(BUILT, `${client}/${sent.id}`,
     { order, platform: x, endDate } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
