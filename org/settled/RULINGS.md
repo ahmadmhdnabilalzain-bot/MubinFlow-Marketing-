@@ -447,9 +447,8 @@ the README settles it.
   its preview email. Video script: 2 UAE working days. Brief, website, logo,
   payment: never (after 7 days the client is asked what is wrong). (By kind of
   thing approved.)
-- **When is Arabic made?** Websites: English and Arabic always. Social pieces:
-  English only unless the brief asks for Arabic. Unchecked Arabic shows
-  English. (Website or social.)
+- **When is Arabic made?** When the client chose it for the order; language is
+  always asked (5bf). Unchecked Arabic is not shown. (Every service.)
 - **What may the intake agent ask?** Whatever this business needs, in open
   conversation; always the buyer, what they use today and why the client is
   different. (Tick boxes remain for the set choices.)
@@ -742,9 +741,8 @@ the README settles it.
 - **How fast are comments and DMs answered (ads service)?** Within 15 minutes,
   any hour, from the client's reply sheet. (Meta channels, not WhatsApp. A
   platform's 24-hour window still applies to late messages.)
-- **Which languages is a social piece made in?** English alone, unless the
-  client's brief asks for Arabic. (Websites keep their own rule: English and
-  Arabic (4rs).)
+- **Which languages is a social piece made in?** The languages the client
+  chose for the order (5bf). (The same for every service (5bf).)
 - **Is a deposit taken?** No. Full price before work starts. (A supplier or
   talent deposit the agency pays on is a different matter; say so where it is
   meant.)
@@ -998,20 +996,20 @@ the README settles it.
 - **May a client ask for a non-Gulf dialect, such as Egyptian?** For
   voiceover, yes: any dialect the client asks for (4um). (Written copy stays
   MSA unless asked. UAE only still governs law, market and calendar.) OWNER
-- **When is a social piece also made in Arabic?** Only when the client's brief
-  asks for it (4yz). (Websites are always English and Arabic (4rs).) OWNER
-- **Must an ad carry both English and Arabic?** Open. The ad gate requires
-  both; 4yz makes social pieces English unless the brief asks and does not
-  name ads. (Paid ads.) OWNER
+- **When is a social piece also made in Arabic?** When the client chose Arabic
+  for the order (5bf). (Websites follow the same answer.) OWNER
+- **Must an ad carry both English and Arabic?** It carries the languages the
+  client chose (5bf). The question tells him the law asks for Arabic in
+  adverts to consumers. (Paid ads.) OWNER
 - **May a client's copy name a rival?** No. Name the category of alternative,
   never the rival. (A client who asks for a named comparison is an owner
   question, not a writer's choice.)
 - **Which address form for a mixed audience in Arabic?** Nouns or the brand's
   'we'; plural where a verb is needed. (Masculine singular only when the
   client chooses it, recorded.)
-- **May we write a language other than Arabic or English?** Yes inside a
-  website order (4rk); not in social or other copy. (Quality cannot be Arabic-
-  gated; say it is not Arabic-checked.) OWNER
+- **May we write a language other than Arabic or English?** Yes, when the
+  client chooses it (4rk, 5bf). (Quality cannot be Arabic-gated; say it is not
+  Arabic-checked.) OWNER
 - **How long are a page title and meta description?** Title 55-60, description
   150-155 characters (owner list item 87). (Google sets no limit; 55-60 is our
   own rule, not Google's.)

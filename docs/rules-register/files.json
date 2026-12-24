@@ -16786,129 +16786,6 @@
    ]
   },
   {
-   "id": "org/owner-noes/client.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"licence document and personal details ",
-    "never in the repo\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/drawn.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/films.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"animation at least 30 fps, at most 60; ",
-    "films 24\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/looks.json",
-   "rules": 9,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"a neon look is banned\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/models.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"do not activate the speed mode\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/money.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/services.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/owner-noes/words.json",
-   "rules": 8,
-   "kinds": "all",
-   "words": [
-    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"how many agents and the cost should ",
-    "never reach the client\""
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/pool-scope-allow/part-01.json",
    "rules": 1,
    "kinds": "all",
@@ -17028,13 +16905,13 @@
    ]
   },
   {
-   "id": "org/settled/ANSWERS.md",
-   "rules": 112,
+   "id": "org/settled/README.md",
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "- **How fast may a TikTok budget rise?** At most 20 per ",
-    "cent, not more often ⏎ place named, as a sanity or ",
-    "planning check; never a target or quote. Client"
+    "authority, and the places that must agree. Where a pack, ",
+    "card or check says ⏎ results; where they do not settle it, ",
+    "one small costed test of the exact"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17044,13 +16921,13 @@
    ]
   },
   {
-   "id": "org/settled/README.md",
-   "rules": 11,
+   "id": "org/settled/RULINGS.md",
+   "rules": 111,
    "kinds": "all",
    "words": [
-    "authority, and the places that must agree. Where a pack, ",
-    "card or check says ⏎ results; where they do not settle it, ",
-    "one small costed test of the exact"
+    "- **How fast may a TikTok budget rise?** At most 20 per ",
+    "cent, not more often ⏎ place named, as a sanity or ",
+    "planning check; never a target or quote. Client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17127,6 +17004,255 @@
     "\"2 UAE working days. Brief, website, logo, payment: ",
     "never\", ⏎ \"Packs add: silence never approves for a ",
     "regulated client. That\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-01.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) Buy at cost, and two attempts at most\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-02.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) What the media agents must master\", ⏎ \"(no ",
+    "quote) A field is a speciality and a grade, never a..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-04.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"and we will never generate 4k media unless c..\", ⏎ \"Weak ",
+    "quality is strictly forbidden. We are b..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-05.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"We don't do trial and error. ... It has to b..\", ⏎ \"you ",
+    "don't have to keep on writing a lot of m..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-06.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"what the client must give\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-07.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"packages/site-check/src/never.ts\", ⏎ \"we don't have VAT\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-08.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"If they don't understand the type of busines..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-09.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do the runs only when you are 100% sure ther..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-10.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"from now on never generate or build for me a..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-11.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) Owner, amends 4ph: the intake agent never ",
+    "sh..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-12.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"No, we don't host. In case someone doesn't h..\", ⏎ \"if a ",
+    "client refuses to approve after the 7 d..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-13.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "[\"4sc\",\"2026-12-20\",\"at least something like ",
+    "this\",\"-\",0,\"\",\"none\"], ⏎ \"100 THINGS TOP BRANDS NEVER DO ",
+    "IN SEO & GEO ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-14.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"We don't do marketing campaigns for emails ...\", ⏎ \"Don't ",
+    "put any cap on anything now. Anything ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-15.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"I don't mind if you send one Fable subsessio..\", ⏎ \"Leave ",
+    "them for later. Don't exclude them tot..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-16.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"Questions will never be worded exactly. Keep..\", ⏎ ",
+    "\"Remove the spending cap. I don't want the wo..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-17.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"don't focus on Arabic. If there's one screen..\", ⏎ \"I ",
+    "don't mind if you use Muse 2 as well, and ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-18.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"all animation in general must be 30 fps at l..\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17229,7 +17355,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 41,
+   "rules": 40,
    "kinds": "all",
    "words": [
     "\"word count alone refuses a headline (4zc).\" ⏎ \"At most 7 ",
@@ -23980,6 +24106,20 @@
    "kinds": "all",
    "words": [
     "* Pillow. Refuses text with no Arabic letter in it. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/edit/tests/blender-tpl.test.ts"
+   ]
+  },
+  {
+   "id": "packages/edit/src/blender-tpl-turntable.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// loop. A model made from a picture is a stand-in the ",
+    "client must ⏎ // approve; it is never presented as the ",
+    "product's exact shape."
    ],
    "check": "code",
    "evidence": [
@@ -34371,21 +34511,6 @@
    ]
   },
   {
-   "id": "packages/media-studio/src/shot-assets.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* name found nowhere is left for the engine to refuse by ",
-    "name. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/media-studio/src/store.ts",
    "rules": 3,
    "kinds": "all",
@@ -37707,8 +37832,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-editor/tests/editor.test.ts",
-    "packages/site-editor/tests/review-offered.test.ts"
+    "packages/site-editor/tests/editor.test.ts"
    ]
   },
   {
@@ -39504,21 +39628,6 @@
    ]
   },
   {
-   "id": "packages/site-shaders/src/fx-art.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// (or one that failed to load) it is a flat brand colour, ",
-    "never a drawn"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/site-shaders/src/runtime.ts",
    "rules": 1,
    "kinds": "website",
@@ -39530,6 +39639,19 @@
    "evidence": [
     "packages/site-shaders/tests/audit-lifecycle.test.ts",
     "packages/site-shaders/tests/pause.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-shaders/src/web-blocks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* refuse it in words (the owner's bans, ui-bans-2 part C). ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-shaders/tests/web-blocks.test.ts"
    ]
   },
   {
@@ -39700,33 +39822,6 @@
    ]
   },
   {
-   "id": "packages/site-workspace/src/look.ts",
-   "rules": 3,
-   "kinds": "website",
-   "words": [
-    "// each starter must have the pictures and models it ",
-    "loads. A picture, ⏎ /** Files that run or lay out the ",
-    "page: a record never excuses them. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/site-workspace/tests/look.test.ts",
-    "packages/site-workspace/tests/starter-look.test.ts"
-   ]
-  },
-  {
-   "id": "packages/site-workspace/src/needs.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// never shown."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/site-workspace/tests/starter-look.test.ts"
-   ]
-  },
-  {
    "id": "packages/site-workspace/src/previews.ts",
    "rules": 1,
    "kinds": "website",
@@ -39751,8 +39846,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-workspace/tests/look.test.ts",
-    "packages/site-workspace/tests/starter-look.test.ts"
+    "packages/site-workspace/tests/starters.test.ts",
+    "packages/site-workspace/tests/tree.test.ts"
    ]
   },
   {
@@ -40396,19 +40491,6 @@
    ]
   },
   {
-   "id": "packages/studio/src/drawn.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// not offer them and refuse them by name."
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/studio/tests/cases.ts",
-    "packages/studio/tests/free-outline.test.ts"
-   ]
-  },
-  {
    "id": "packages/studio/src/examples.ts",
    "rules": 2,
    "kinds": "all",
@@ -40798,19 +40880,6 @@
    ]
   },
   {
-   "id": "packages/studio/src/outline-door.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// A write-on draws path data, so its outline must be our ",
-    "own shaping"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/studio/tests/free-outline.test.ts"
-   ]
-  },
-  {
    "id": "packages/studio/src/prepare.ts",
    "rules": 1,
    "kinds": "all",
@@ -41017,8 +41086,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/free-outline.test.ts",
-    "packages/studio/tests/helpers.ts"
+    "packages/studio/tests/helpers.ts",
+    "packages/studio/tests/sound/kit.test.ts"
    ]
   },
   {
@@ -47068,11 +47137,11 @@
   },
   {
    "id": "skills/blender/SKILL.md",
-   "rules": 9,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "sound and where it must leave ⏎ **Objects are never drawn ",
-    "in code.** For client work, do not build a"
+    "sound and where it must leave ⏎ Pointed to, never ",
+    "restated: loudness targets and mixing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73059,7 +73128,7 @@
   },
   {
    "id": "skills/generation-specialist/templates/website-visuals.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "picture is changed by an edit, never redrawn from zero. ",
@@ -84881,7 +84950,7 @@
   },
   {
    "id": "skills/motion-design/code-or-generation.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "sketch by nature. A paid generation call is never the ",
@@ -100279,6 +100348,22 @@
    ]
   },
   {
+   "id": "skills/studio-catalogue/geo.md",
+   "rules": 3,
+   "kinds": "seo-geo",
+   "words": [
+    "Generated from the families of packages/studio by `npm run ",
+    "gen`. Do not edit ⏎ Never for: Places outside the UAE; ",
+    "turn-by-turn directions; a map with roads"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/studio-catalogue/graphics-2.md",
    "rules": 3,
    "kinds": "all",
@@ -100360,7 +100445,7 @@
   },
   {
    "id": "skills/studio-catalogue/made.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "Generated from the families of packages/studio by `npm run ",
@@ -100396,8 +100481,8 @@
    "kinds": "all",
    "words": [
     "Generated from the families of packages/studio by `npm run ",
-    "gen`. Do not edit ⏎ Never for: A picture of a thing, or a ",
-    "logo (use the logo reveal)."
+    "gen`. Do not edit ⏎ Never for: Shapes with holes or ",
+    "several parts (one outline each); a traced"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100455,6 +100540,22 @@
    ]
   },
   {
+   "id": "skills/studio-catalogue/puppet.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "Generated from the families of packages/studio by `npm run ",
+    "gen`. Do not edit ⏎ Never for: Lip sync; a character the ",
+    "brand has not cleared; a figure whose"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/studio-catalogue/recipes-2.md",
    "rules": 4,
    "kinds": "all",
@@ -100492,8 +100593,8 @@
    "kinds": "all",
    "words": [
     "Generated by `npm run gen` from the studio catalogue. Do ",
-    "not edit by ⏎ are drawn, shot or tracked by the order from ",
-    "the props you give; never name"
+    "not edit by ⏎ puppet-figure builds its own rig; never name ",
+    "their source or track. Text"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104131,12 +104232,11 @@
   },
   {
    "id": "skills/web-blocks/interact.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "Generated by `npm run gen`. Do not edit by hand. ⏎ are ",
-    "never drawn in code: ask the picture seat for a generated ",
-    "picture"
+    "Generated by `npm run gen`. Do not edit by hand. ⏎ the ",
+    "strip never hides it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104208,7 +104308,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 20,
+   "rules": 22,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",
@@ -104224,12 +104324,12 @@
   },
   {
    "id": "skills/web-blocks/scene.md",
-   "rules": 5,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "Generated by `npm run gen`. Do not edit by hand. ⏎ code; ",
-    "objects are never drawn in code: ask the picture seat for ",
-    "a"
+    "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
+    "**Reduced motion:** The text is drawn still; it never ",
+    "moves on its"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105334,11 +105434,11 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-object-craft.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "## Objects are never drawn in code ⏎ 3D model that is ",
-    "generated, scanned or supplied. Do not build one from"
+    "Lusion's tiles are rounded lacquer and satin forms, never ",
+    "raw boxes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105455,12 +105555,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
-    "blobs, arches, ⏎ A real person's likeness or a real ",
-    "brand's logo is never ordered:"
+    "blobs, arches, ⏎ `media_render`; lands as png or mp4. Only ",
+    "where a real object must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105503,11 +105603,28 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-blender-export.md",
-   "rules": 1,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "`bpy` 5.3.1 runs Blender headless (GPL-3.0: a build tool, ",
-    "never"
+    "(Blender runs there, never in the workspace), in this ",
+    "order: ⏎ surface): read `aoMap.channel` per mesh, never ",
+    "assume 1."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/library/craft/cap-blender-model.md",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "run it as a build tool, never ship it. Pillow and numpy ",
+    "draw the ⏎ tone map. Tune per material after load, do not ",
+    "edit the GLB."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105533,11 +105650,11 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-depth.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "gaps show ground, never bright sky. ⏎ fade the canvas in ",
-    "when ready, so first paint is never empty."
+    "depths [S39500]. Plan on made imagery, never drawn shapes. ",
+    "⏎ gaps show ground, never bright sky."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105818,7 +105935,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -107678,7 +107795,7 @@
   },
   {
    "id": "skills/web-developer/library/tools/shot-source.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "JSON text, at most 60,000 characters. You describe what ",
@@ -107967,9 +108084,9 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "light beams or an edge blur. Take it from here. Do not buy ",
-    "a ⏎ (`org/design-rivals.json`) and must score above it ",
-    "before it ships"
+    "tunnel, a film strip or an edge blur. Take it from here. ",
+    "Do not buy a ⏎ (`org/design-rivals.json`) and must score ",
+    "above it before it ships"
    ],
    "check": "review",
    "reasonKey": "guidance",

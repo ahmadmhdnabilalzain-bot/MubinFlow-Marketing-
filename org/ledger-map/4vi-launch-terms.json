@@ -1456,5 +1456,14 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to the logo agents; the road is briefed in w-logo-symbol"
+ },
+ {
+  "id": "5bf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the gates are briefed"
  }
 ]

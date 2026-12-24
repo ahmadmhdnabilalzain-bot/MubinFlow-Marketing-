@@ -29,6 +29,7 @@ const LEDGER = [
 const SCOPE = { active: true, scope: { "1aa": "all", "1ab": "lead",
   "1ac": ["seo-geo"], "1ad": "all" },
 card: { "1ac": ["Write schema before text on every search page."] },
+why: { "1ab": "how the lead branches" },
 first: ["1ad"] };
 const faults = (sc, text = LEDGER) => scopeFaults(sc, text, SVC);
 const withScope = (f) => { const s = structuredClone(SCOPE); f(s); return s; };
@@ -183,4 +184,13 @@ test("a further card may name the services it goes to", () => {
     s.more = { "1aa": [{ services: [], text: "No door." }] };
   });
   assert.match(faults(none)[0], /1aa: a further card names services/);
+});
+
+test("a lead entry needs a written reason, and only a lead entry", () => {
+  const none = withScope((s) => { delete s.why["1ab"]; });
+  assert.match(faults(none)[0], /1ab: filed lead with no reason \(why\)/);
+  const blank = withScope((s) => { s.why["1ab"] = " "; });
+  assert.match(faults(blank)[0], /1ab: filed lead with no reason/);
+  const stray = withScope((s) => { s.why["1aa"] = "kept back"; });
+  assert.match(faults(stray)[0], /1aa: has a lead reason but reaches/);
 });

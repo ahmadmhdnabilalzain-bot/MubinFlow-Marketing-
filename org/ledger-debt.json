@@ -1169,5 +1169,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bf",
+  "grade": "partial",
+  "unit": "w-language-asked",
+  "plan": [
+   "No order starts without the client's language answer;",
+   "every gate reads that answer instead of a default."
+  ],
+  "files": [
+   "org/intake"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

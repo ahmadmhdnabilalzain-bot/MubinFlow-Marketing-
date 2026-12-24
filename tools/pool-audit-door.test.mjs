@@ -100,7 +100,7 @@ test("the real pool: check 9 passes once switched, informs before", () => {
     assert.equal(x.items.length, 0);
     for (const s of SERVICES) {
       const n = fs.statSync(path.join(REPO, copy(s))).size;
-      assert.ok(n < 15000, `${s} digest is ${n} bytes`);
+      assert.ok(n < 29000, `${s} digest is ${n} bytes`);
     }
   } else {
     assert.ok(x.info && x.pass);

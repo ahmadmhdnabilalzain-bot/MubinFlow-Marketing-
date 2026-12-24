@@ -15,7 +15,7 @@
 > start beyond that is refused, the session stays PENDING and needs one
 > message when a place is free. Archive finished ones first.
 > POOL AUDIT (5az). Settled answers: `org/settled/` (README = rulings,
-> stands above all; ANSWERS.md = 306 answers short; topic files = the
+> stands above all; RULINGS.md = 306 answers short; topic files = the
 > places). The topic lists are all in but `found` (last push awaited).
 > Pack lanes read every file whole and mend (brief w-pack-lane, lanes in
 > `docs/briefs/attachments/pack-lanes.txt`): copywriter, web-1, web-2,
