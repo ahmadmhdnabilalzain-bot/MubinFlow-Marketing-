@@ -79,6 +79,9 @@ export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
 
+export type MarketingTurnStep = "studying" | "reading-site"
+  | "reading-files" | "researching" | "checking-brief";
+
 export type ChatPorts = Pick<MarketingPorts, "store" | "files"
   | "clock" | "site" | "publicFigures">;
 export type MarketingIntakeChatDeps = { ports: ChatPorts;
@@ -95,6 +98,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   research?: MarketingPositioningResearcher;
   /** The client's one profile (4zq): read at the start, filed after. */
   profile?: MarketingDossierPort | undefined;
+  /** Told what the turn is truly doing now, as it starts (5bz). */
+  step?: ((s: MarketingTurnStep) => void) | undefined;
   /** Reads every reply before the client does (see the watch file). */
   /** Refuses a paying client while no practice round stands. A host
    * that serves clients must give it. */
