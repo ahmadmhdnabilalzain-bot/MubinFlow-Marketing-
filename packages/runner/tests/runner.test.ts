@@ -39,14 +39,14 @@ describe("the prompt and tools", () => {
       const { runner } = make(s);
       await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
       const r = s.seen[0]!;
-      // The file lists 43 custom tools; the step gets its subset of
+      // The file lists 44 custom tools; the step gets its subset of
       // them (tool-rules.ts), in the file's order, plus the local reads.
       const file = readFileSync(new URL(
         "../../../agents/client-onboarding/agent.md", import.meta.url),
       "utf8");
       const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
         .map((m) => m[1]);
-      expect(custom).toHaveLength(42);
+      expect(custom).toHaveLength(43);
       const got = r.tools.map((t) => t.name);
       expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
         "knowledge_search"]);

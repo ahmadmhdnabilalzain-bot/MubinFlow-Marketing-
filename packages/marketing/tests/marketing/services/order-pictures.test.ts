@@ -52,7 +52,7 @@ describe("walking through the host", () => {
       const trail = await t.r.ports.store.list(CLIENT, "web-walk-step");
       const steps = trail.ok ? trail.records.map((x) => x.record) : [];
       expect(steps.map((s) => s.move)).toEqual(["open", "scroll"]);
-      expect(steps.every((s) => s.ref && s.why === "test")).toBe(true);
+      expect(steps.filter((s) => !s.ref || s.why !== "test")).toEqual([]);
       expect((await t.call({ do: "scroll" })).output.why)
         .toMatch(/no walk/);
     });

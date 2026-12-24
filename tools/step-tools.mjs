@@ -14,13 +14,18 @@ export async function loadStepData(root = path.resolve(HERE, "..")) {
   const load = (f) => import(pathToFileURL(path.join(root, f)).href);
   const { toolNamesFor } = await load("packages/runner/src/subsets.ts");
   const { RULES } = await load("packages/runner/src/tool-rules.ts");
+  const c = await load("packages/contract/src/index.ts");
+  // who the tool host lets call a tool, where a loop shows it to a role
+  // the step rules leave out
+  const host = { web_capture: c.MARKETING_WEB_CAPTURE_CALLERS,
+    order_pictures: c.MARKETING_MATERIAL_CALLERS };
   return { root, needs: json("org/step-needs.json"),
     artifacts: json("org/artifacts.json").artifacts,
     services: json("org/services.json"), contractTools: Object.keys(RULES),
     // a loop shows its tools to any role: the host still refuses a role
     // a tool's rule does not list
     toolNames: (agent, t) => toolNamesFor(root, agent, t).filter((n) =>
-      !RULES[n].roles || RULES[n].roles.includes(agent)
+      !RULES[n].roles || (host[n] ?? RULES[n].roles).includes(agent)
       || (RULES[n].also ?? []).some((x) => x.roles.includes(agent))) };
 }
 

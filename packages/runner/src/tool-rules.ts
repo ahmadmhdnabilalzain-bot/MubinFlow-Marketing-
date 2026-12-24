@@ -47,6 +47,12 @@ const DONE: StepKind[] = ["start", "submit", "review", "sign-off",
 const chairs = [...new Set(Object.values(MARKETING_MEETING_CHAIRS).flat())];
 const finish = [...new Set(Object.values(MARKETING_FINISH_CALLERS).flat())];
 
+/** The interview gets these in its `intake-chat` loop only (below): its
+ * lifecycle steps write documents and stay under twenty tools. */
+function offChat(roles: readonly string[]): string[] {
+  return roles.filter((r) => r !== "client-onboarding");
+}
+
 export const RULES: Record<MarketingToolName, Rule> = {
   artifact_read: { kinds: [...DONE, "meeting-r1", "meeting-r2"] },
   artifact_submit: { kinds: MAKE },
@@ -77,8 +83,9 @@ export const RULES: Record<MarketingToolName, Rule> = {
   site_look: { kinds: SEE },
   site_survey: { kinds: SEE },
   web_read: { kinds: SEE },
-  web_capture: { kinds: SEE, roles: MARKETING_WEB_CAPTURE_CALLERS },
-  order_pictures: { kinds: MAKE, roles: MARKETING_MATERIAL_CALLERS },
+  web_capture: { kinds: SEE, roles: offChat(MARKETING_WEB_CAPTURE_CALLERS) },
+  order_pictures: { kinds: MAKE,
+    roles: offChat(MARKETING_MATERIAL_CALLERS) },
   brand_kit: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.brand_kit },
   ad_build: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.ad_build },
   reply_send: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.reply_send },

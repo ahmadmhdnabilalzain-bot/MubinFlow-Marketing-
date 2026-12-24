@@ -46,7 +46,7 @@ describe("walk", () => {
       .trim().split("\n").map((l) => JSON.parse(l));
     expect(trail.map((t) => t.move)).toEqual(
       ["open", "press", "press", "back", "choose", "scroll"]);
-    expect(trail.every((t) => t.why && t.picture)).toBe(true);
+    expect(trail.filter((t) => !t.why || !t.picture)).toEqual([]);
     await walk.close();
   });
 

@@ -51,5 +51,7 @@ test("a proven ability reads as works, and lines fit", () => {
   const d = data({ needs: { proofs: { walk: "run.md" } } });
   const rows = stepRows(d);
   assert.equal(rows.find((r) => r.ability === "walk").status, "works");
-  assert.ok(stepTable(d, rows).split("\n").every((l) => l.length <= 80));
+  const lines = stepTable(d, rows).split("\n");
+  assert.ok(lines.length > 5);
+  assert.deepEqual(lines.filter((l) => l.length > 80), []);
 });

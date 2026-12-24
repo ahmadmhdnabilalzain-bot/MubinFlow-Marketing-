@@ -97,12 +97,14 @@ export type Picture = { width: number; height: number; spread: number };
 
 /** Size and blankness of a picture file. */
 export function measurePicture(file: string): Picture {
-  const probe = execFileSync("ffprobe", ["-v", "error", "-select_streams",
-    "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", file],
-  { encoding: "utf8", timeout: 60_000 }).trim().split(",").map(Number);
-  const grey = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vf",
-    `scale=${W}:${H},format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"],
-  { maxBuffer: 1024 * 1024, timeout: 60_000 });
+  const ask = ["-v", "error", "-select_streams", "v:0", "-show_entries",
+    "stream=width,height", "-of", "csv=p=0", file];
+  const probe = execFileSync("ffprobe", ask, { encoding: "utf8",
+    ...ffLimit("ffprobe", ask) }).trim().split(",").map(Number);
+  const args = ["-v", "error", "-i", file, "-vf",
+    `scale=${W}:${H},format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"];
+  const grey = execFileSync("ffmpeg", args, { maxBuffer: 1024 * 1024,
+    ...ffLimit("ffmpeg", args) });
   return { width: probe[0] ?? 0, height: probe[1] ?? 0,
     spread: spread(grey) };
 }

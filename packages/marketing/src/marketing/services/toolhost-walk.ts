@@ -94,12 +94,17 @@ async function trail(env: MarketingToolEnv, v: WalkView,
   const made = await env.ports.store.create(env.run.client, "web-walk-step",
     { client: env.run.client, task: env.run.task.id,
       id: `${now.instant}-${randomUUID().slice(0, 8)}`, at: now.instant,
-      move: i.do, what: what.slice(0, 200), why: i.why, status: v.status,
-      note: v.why?.slice(0, 300) ?? null,
+      move: i.do, what: line(what, 200), why: i.why, status: v.status,
+      note: v.why === null ? null : line(v.why, 300),
       url: v.url.slice(0, MARKETING_URL_CHARS), ref });
   return made.ok ? null
     : marketingToolNo("store-failed", "the walk's trail was not kept");
 }
+
+/** A page's words as one safe line: control and direction marks out. */
+const line = (s: string, n: number) => s
+  .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, " ")
+  .trim().slice(0, n);
 
 const refused = (why: string) =>
   marketingOk({ output: { asData: true, status: "refused", why } });

@@ -10,7 +10,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 467
+- reachable: 463
 - cannot-reach: 15
 
 ## Gaps
@@ -205,17 +205,9 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - client-brief start: read-web
   web_read: reachable
 - client-brief start: see-web
-  web_capture+site_look: reachable
+  site_look: reachable
 - client-brief start: survey-site
   site_survey: reachable
-- client-brief start: walk-app
-  order_pictures: reachable
-- client-brief start: store-pictures
-  order_pictures: reachable
-- client-brief start: video-stills
-  order_pictures: reachable
-- client-brief start: file-material
-  order_pictures: reachable
 - access-checklist start: read-docs
   artifact_read: reachable
 - access-checklist start: write-doc

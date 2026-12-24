@@ -195,11 +195,7 @@
    "read-intake",
    "read-web",
    "see-web",
-   "survey-site",
-   "walk-app",
-   "store-pictures",
-   "video-stills",
-   "file-material"
+   "survey-site"
   ],
   "access-checklist": [
    "read-intake"
