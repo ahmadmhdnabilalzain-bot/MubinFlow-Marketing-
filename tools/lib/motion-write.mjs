@@ -8,16 +8,20 @@ import { withUsage } from './usage.mjs';
 const ACTIONS = ['motion-script'];
 const ROLE = 'web-developer';
 
+/** One call of the motion step's seat: this job's, metered and capped.
+ * The model road (motion-model.mjs) runs its own loop over it. */
+export const motionSeat = (ctx, deps, actions) => (c) => withUsage({
+  actions, job: ctx.jobNumber, step: `website-motion-${c.step}`,
+  role: ROLE, service: 'website', root: deps.jobsRoot,
+  spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)(c));
+
 /** ask({ task }) → { text, costUsd }. Throws while the review is held:
  * a draft alone is never used. */
 export const motionAsk = (ctx, deps) => {
   let n = 0;
   return async (q) => {
     n += 1;
-    const call = (c) => withUsage({ actions: ACTIONS, job: ctx.jobNumber,
-      step: `website-motion-${c.step}`, role: ROLE, service: 'website',
-      root: deps.jobsRoot, spend: ctx.order.spend },
-    () => (deps.ask ?? claudeAsk)(c));
+    const call = motionSeat(ctx, deps, ACTIONS);
     const r = await generateWith({ actions: ACTIONS,
       id: `${ctx.jobNumber}:website-motion:${n}`, kind: 'website',
       service: 'website', task: q.task }, call, { config: deps.loop });

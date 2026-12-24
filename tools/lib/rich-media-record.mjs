@@ -5,6 +5,7 @@
 // "made for this order" is proven by the record that made the file (its
 // spend), never claimed on the page. A design with none of the three, or
 // a build that differs from it, is refused.
+import { modelProblems } from './motion-model.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -107,6 +108,18 @@ function filesOf(kind, dir, built, made) {
   });
 }
 
+/** A made-3d render stands only on models that carry their record. */
+function sceneProblems(made) {
+  const scenes = [...made.values()].flatMap((m) => m.rec.renderedFrom ?? []);
+  return [...new Set(scenes)].flatMap((f) => {
+    if (!fs.existsSync(f)) return [`website-build: the scene ${f} is gone`];
+    const { objects = [] } = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!objects.length) return [`website-build: ${f} names no model`];
+    return objects.flatMap((o) => modelProblems(o.model ?? '')
+      .map((p) => `website-build: ${p}`));
+  });
+}
+
 /** The latest motion step's three files, as placed in the build. */
 function placedProblems(order, all, built) {
   const rec = list(order?.records).findLast((r) => r.kind === 'make'
@@ -134,7 +147,7 @@ export function planFromRecords(order, dir) {
   const all = walk(dir);
   const built = all.filter((f) => FILM.test(f) || STILL.test(f))
     .map((f) => ({ path: f, sha: sha(f) }));
-  const problems = [];
+  const problems = sceneProblems(made);
   const routes = choice.routes.map(({ kind, why }) => {
     if (kind === 'live-3d') {
       if (!all.some((f) => /\.(m?js|html)$/i.test(f)

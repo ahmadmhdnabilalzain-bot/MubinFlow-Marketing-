@@ -13,12 +13,12 @@ import path from 'node:path';
 import { orderContext } from './order-context.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
-import { motionAsk } from './motion-write.mjs';
-import { WRITER } from './preview-prompt.mjs';
+import { motionAsk, motionSeat } from './motion-write.mjs';
+import { conceptText, WRITER } from './preview-prompt.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
-import { approvedModels, MODEL_PATH, safeScene, sceneTask }
-  from './motion-scene.mjs';
+import { blenderClean, fileModel } from './motion-model.mjs';
+import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
@@ -70,6 +70,19 @@ function joined(frames, out, each) {
   return clip;
 }
 
+/** The order's models; with none yet, the one road files one (5ad). */
+async function modelsFor(ctx, deps, k, python) {
+  const have = approvedModels(ctx.order);
+  if (have.length) return { models: have, costUsd: 0 };
+  const filed = await fileModel({ what: conceptText(k.concept), ask: k.seat,
+    dir: path.join(k.dir, 'model'), job: ctx.jobNumber, deps,
+    root: deps.jobsRoot, spend: ctx.order.spend,
+    clean: deps.blenderClean ?? blenderClean(python) });
+  if (filed.message) return filed;
+  return { models: approvedModels(ctx.order, [filed.file]),
+    costUsd: filed.costUsd };
+}
+
 /** The quick look, then the desk set and the phone set, and the films
  * and the tar made from them. */
 async function allSets(spec, deps, k) {
@@ -100,21 +113,24 @@ async function allSets(spec, deps, k) {
 
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
 async function rendered(ctx, deps, k) {
-  if (!deps.motionRender && !(deps.findBpy ?? (await kit()).findBpyPython)()) {
+  // the render and the clean need Blender: asked before anything is paid
+  const stood = deps.motionRender && deps.blenderClean;
+  const python = !stood
+    && (deps.findBpy ?? (await kit()).findBpyPython)();
+  if (!stood && !python) {
     return { message: 'no render machine is on: install Blender (bpy)' };
   }
-  const models = approvedModels(ctx.order);
-  if (!models.length) {
-    return { message: `made in advance needs a model made for this order by `
-      + `${MODEL_PATH}: invented shapes are code-drawn (4tn, 5bc)` };
-  }
+  const filed = await modelsFor(ctx, deps, k, python);
+  if (filed.message) return filed;
+  const { models } = filed;
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
     task: `${sceneTask(k.concept, models)}\n\n${orderContext(ctx.order)}`,
     files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
   const made = await allSets(safeScene(told, models), deps, k);
-  return made.message ? made : { ...made, costUsd: said.costUsd ?? 0 };
+  return made.message ? made
+    : { ...made, costUsd: (said.costUsd ?? 0) + filed.costUsd };
 }
 
 async function filmed(ctx, deps, k) {
@@ -139,7 +155,9 @@ export function motionMaker(deps = {}) {
     const dir = path.join(dirOf(ctx.file), 'motion');
     fs.mkdirSync(dir, { recursive: true });
     const ask = motionAsk(ctx, deps);
-    const k = { ask, concept: concept ?? { id: 'none', centralIdea: '' },
+    // the model road runs its own loop: it takes the seat, not motionAsk
+    const seat = motionSeat(ctx, deps);
+    const k = { ask, seat, concept: concept ?? { id: 'none', centralIdea: '' },
       dir, id: `${ctx.jobNumber}-hero` };
     try {
       const made = kind === 'film' ? await filmed(ctx, deps, k)
