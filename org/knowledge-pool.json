@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11248976
+   "bytes": 11249095
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130053
+   "bytes": 6130172
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523547
+   "bytes": 10523666
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571092
+   "bytes": 6571211
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167355
+   "bytes": 11167474
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173701
+   "bytes": 10173820
   },
   "website/order-steps": {
    "files": 61,
@@ -30307,9 +30307,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "c25e27d1b37b34bf",
+      "2e13b13654812dc8",
       "craft",
-      9870
+      9989
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",

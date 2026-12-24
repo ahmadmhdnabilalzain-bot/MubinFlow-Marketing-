@@ -1521,26 +1521,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"17cb6f9c07",
+   "hash":"a7faaf450d",
    "tags":[
    "price","sheet","costing","client","owner's","package","never",
    "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
-   [27,2,"Steps"],
-   [66,2,"Decision points"],
-   [83,2,"Services sold"],
-   [94,2,"Internal sheet"],
-   [101,2,"Sign off a request-routing"],
-   [112,2,"The small-client ladder"],
-   [142,3,"Equity for fees"],
-   [150,3,"Food and health claims at small scale"],
-   [161,3,"The reply"],
-   [167,2,"Quality gate"],
-   [174,2,"Output"],
-   [179,2,"Failure modes"],
-   [188,2,"Effort"],
-   [192,2,"Choosing"]
+   [29,2,"Steps"],
+   [68,2,"Decision points"],
+   [85,2,"Services sold"],
+   [96,2,"Internal sheet"],
+   [103,2,"Sign off a request-routing"],
+   [114,2,"The small-client ladder"],
+   [144,3,"Equity for fees"],
+   [152,3,"Food and health claims at small scale"],
+   [163,3,"The reply"],
+   [169,2,"Quality gate"],
+   [176,2,"Output"],
+   [181,2,"Failure modes"],
+   [190,2,"Effort"],
+   [194,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
