@@ -353,7 +353,10 @@
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
    "referencesDoingIt": [
-    "7 of 53 record #000000."
+    "7 of 53"
+   ],
+   "referenceFiles": [
+    "anduril, general-fusion, on-energy, oryzo, rivian, zentry, zettajoule"
    ]
   },
   {
@@ -412,7 +415,11 @@
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
    "referencesDoingIt": [
-    "At least 9 of 53 load three or more."
+    "9 of 53 (at least)"
+   ],
+   "referenceFiles": [
+    "esa-eclipse-trio, explore-primland, landonorris, m2-clinic, oryzo,",
+    "siena-film, kpr, monet-100, moncler-mondogenius"
    ]
   },
   {
@@ -464,7 +471,11 @@
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
    "referencesDoingIt": [
-    "At least 6 of 53 step or replace scroll."
+    "6 of 53 (at least)"
+   ],
+   "referenceFiles": [
+    "kriss-ai, sea-shepherd-no-fishing-net, pendereckis-garden, kombu,",
+    "messenger-abeto, explore-primland"
    ]
   },
   {
@@ -510,7 +521,12 @@
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
    "referencesDoingIt": [
-    "At least 10 of 53 show film or stills where others use live 3D."
+    "14 of 53 with no live model (at least)"
+   ],
+   "referenceFiles": [
+    "esa-eclipse-trio, forge-automotive, general-fusion, good-meat,",
+    "on-energy, polestar, rivian, pebble, seed, lightship,",
+    "terminal-industries, zettajoule, bbf, siena-film"
    ]
   },
   {
@@ -550,7 +566,11 @@
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
    "referencesDoingIt": [
-    "About 5 of 53."
+    "5 of 53"
+   ],
+   "referenceFiles": [
+    "google-cloud-healthcare, gucci-dive, messenger-abeto,",
+    "rspca-animal-futures, on-energy"
    ]
   },
   {
@@ -576,7 +596,12 @@
      "says": "No stacked flat colour bands",
      "becomes": "Add the chapter case"
     }
-   ]
+   ],
+   "studies": [
+    "good-meat.md:41 flat orange half",
+    "kombu.md:37 one flat screen per flavour"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -613,6 +638,13 @@
      "says": "12 drawings a second as a style",
      "becomes": "At least 30 new frames a second"
     }
+   ],
+   "studies": [
+    "santioni-spirits.md:109 art drawn at a low rate, one site"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "studyNote": [
+    "Only one study bears on this: not a rule from the studies."
    ]
   },
   {
@@ -650,6 +682,9 @@
      "says": "Phone and tablet ranges",
      "becomes": "Stays"
     }
+   ],
+   "studyNote": [
+    "No measured study pair: not settled on study evidence."
    ]
   },
   {
@@ -682,6 +717,9 @@
      "says": "24 by 24 minimum",
      "becomes": "Stays"
     }
+   ],
+   "studyNote": [
+    "No measured study pair: not settled on study evidence."
    ]
   },
   {
@@ -711,7 +749,12 @@
      "says": "Even-handed consent",
      "becomes": "Stays"
     }
-   ]
+   ],
+   "studies": [
+    "rivian.md:34 card dims the page",
+    "pendereckis-garden.md:30 cookie bar on arrival"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -773,6 +816,12 @@
    ],
    "referencesDoingIt": [
     "Not measured by any of the 53 studies."
+   ],
+   "referenceFiles": [
+    "none: no study measured a lab score"
+   ],
+   "studyNote": [
+    "No measured study pair: not settled on study evidence."
    ]
   },
   {
@@ -807,7 +856,12 @@
      "says": "Never a hamburger on desktop",
      "becomes": "Same condition"
     }
-   ]
+   ],
+   "studies": [
+    "springs.md:127 menu button on desktop",
+    "pendereckis-garden.md:46 rooms by menu"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -836,7 +890,12 @@
      "says": "Each field has a reason",
      "becomes": "Stays"
     }
-   ]
+   ],
+   "studies": [
+    "forge-automotive.md:166 long form",
+    "terminal-industries.md:192 six fields"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -938,6 +997,9 @@
      "says": "Two buttons",
      "becomes": "One primary of the two"
     }
+   ],
+   "studyNote": [
+    "No measured study pair: not settled on study evidence."
    ]
   },
   {
@@ -1002,6 +1064,165 @@
      "says": "GSAP with a client licence",
      "becomes": "Remove the exception"
     }
+   ],
+   "studyNote": [
+    "No measured study pair: not settled on study evidence."
+   ]
+  }
+ ],
+ "checkerLimits": [
+  {
+   "at": "org/floor-guidelines.json:769",
+   "limit": [
+    "LCP 1 s unthrottled"
+   ],
+   "againstStudies": [
+    "landonorris:318 7 s, siena-film:235 5 s to the gate (first usable, not",
+    "measured LCP)"
+   ]
+  },
+  {
+   "at": "org/floor-guidelines.json:1782",
+   "limit": [
+    "LCP 2 s (a second figure for LCP)"
+   ],
+   "againstStudies": [
+    "same studies; two figures in one file"
+   ]
+  },
+  {
+   "at": "org/floor-guidelines.json:799",
+   "limit": [
+    "First page under 2 MB"
+   ],
+   "againstStudies": [
+    "kriss-ai:215 28.7 MB, hubtown:295 23.3 MB"
+   ]
+  },
+  {
+   "at": "org/floor-guidelines.json:377",
+   "limit": [
+    "Body 14 px desktop, 16 px phone"
+   ],
+   "againstStudies": [
+    "m2-clinic:156 body from 13 px, esa-eclipse-trio:97 under 15 px"
+   ]
+  },
+  {
+   "at": "org/floor-guidelines.json:1194",
+   "limit": [
+    "Main heading 36 to 68 px"
+   ],
+   "againstStudies": [
+    "zettajoule:165 about 200 px, m2-clinic:155 96 px"
+   ]
+  },
+  {
+   "at": "tools/lib/site-vitals.mjs:18",
+   "limit": [
+    "LCP 2500 ms and vitals"
+   ],
+   "againstStudies": [
+    "not measured by the studies"
+   ]
+  },
+  {
+   "at": "tools/lib/site-vitals.mjs:21",
+   "limit": [
+    "Lab score 0.9"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/site-build/gates.mjs:12",
+   "limit": [
+    "LCP 2500, CLS 0.1"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/site-qa.mjs:26",
+   "limit": [
+    "Tap target 44 px"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/asset-3d/budgets.mjs:5",
+   "limit": [
+    "Prop 40k, 1.5 MB"
+   ],
+   "againstStudies": [
+    "montfort:378 6.7 MB, kriss-ai:215 28.4 MB"
+   ]
+  },
+  {
+   "at": "skills/web-developer/scripts/check-glb-budget.mjs:9",
+   "limit": [
+    "1.5 MiB, 100k triangles"
+   ],
+   "againstStudies": [
+    "montfort:378, kriss-ai:215"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-a.mjs:70",
+   "limit": [
+    "Footer at most 30 links"
+   ],
+   "againstStudies": [
+    "no study counts over 30"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-a.mjs:37",
+   "limit": [
+    "Text line at most 75 characters"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-e.mjs:153",
+   "limit": [
+    "Paragraph at most 150 words"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-e.mjs:16",
+   "limit": [
+    "Section gap 48 px or more"
+   ],
+   "againstStudies": [
+    "not measured"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-c.mjs:103",
+   "limit": [
+    "No pop-up inside 2 s"
+   ],
+   "againstStudies": [
+    "seed pop-up at 21 s passes"
+   ]
+  },
+  {
+   "at": "tools/lib/ui-bans-rules-d.mjs:61",
+   "limit": [
+    "Style rules (header, width)"
+   ],
+   "againstStudies": [
+    "no measured clash found"
    ]
   }
  ]
