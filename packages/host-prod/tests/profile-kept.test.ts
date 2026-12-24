@@ -66,7 +66,8 @@ describe("one account, one profile (4zq)", () => {
       floor: { offer: { value: "Parcel lockers for offices" } } } as never);
     say("3 chat: the client added the product Demo Lockers - Parcel");
     const at = "2026-12-24T10:05:00.000Z";
-    const took = takeLockedPick(file, { pick: "c2",
+    const took = takeLockedPick(file, { client, jobNumber: "J-1", firstAt: at,
+      changes: 0, pick: "c2",
       order: ["c2", "c1", "c3", "c4", "c5"], comments: "the calm one",
       by: { name: "Noor", role: "client-owner" }, at, lockedAt: at },
     "2026-12-24T10:06:00.000Z");
