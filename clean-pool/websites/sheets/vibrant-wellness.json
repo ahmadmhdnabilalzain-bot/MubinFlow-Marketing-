@@ -1,0 +1,45 @@
+{
+ "site": "vibrant-wellness",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "desktop-walk.mp4", "t": 3},
+   {"video": "desktop-walk.mp4", "t": 10},
+   {"video": "desktop-walk.mp4", "t": 120},
+   {"video": "rec-001-desktop.mp4", "t": 96},
+   {"video": "rec-001-desktop.mp4", "t": 104},
+   {"video": "rec-001-desktop.mp4", "t": 120},
+   {"video": "rec-001-desktop.mp4", "t": 144},
+   {"video": "rec-001-desktop.mp4", "t": 192},
+   {"video": "rec-001-desktop.mp4", "t": 288},
+   {"video": "desktop-walk.mp4", "t": 264}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "desktop-walk.mp4", "t": 112.0},
+   {"video": "desktop-walk.mp4", "t": 112.8},
+   {"video": "desktop-walk.mp4", "t": 113.1},
+   {"video": "desktop-walk.mp4", "t": 113.4},
+   {"video": "desktop-walk.mp4", "t": 113.6},
+   {"video": "desktop-walk.mp4", "t": 114.0},
+   {"video": "desktop-walk.mp4", "t": 196},
+   {"video": "desktop-walk.mp4", "t": 198.6},
+   {"video": "desktop-walk.mp4", "t": 199.0},
+   {"video": "desktop-walk.mp4", "t": 199.2},
+   {"video": "desktop-walk.mp4", "t": 199.5},
+   {"video": "desktop-walk.mp4", "t": 200.4},
+   {"video": "rec-001-desktop.mp4", "t": 274},
+   {"video": "rec-001-desktop.mp4", "t": 275.8},
+   {"video": "rec-001-desktop.mp4", "t": 276.0},
+   {"video": "rec-001-desktop.mp4", "t": 276.2},
+   {"video": "rec-001-desktop.mp4", "t": 276.5},
+   {"video": "rec-001-desktop.mp4", "t": 278}
+  ]},
+  {"name": "phone", "cols": 3, "width": 520, "stills": [
+   {"video": "phone-walk.mp4", "t": 1},
+   {"video": "phone-walk.mp4", "t": 6},
+   {"video": "phone-walk.mp4", "t": 14},
+   {"video": "phone-walk.mp4", "t": 20},
+   {"video": "phone-walk.mp4", "t": 28},
+   {"video": "phone-walk.mp4", "t": 36}
+  ]}
+ ]
+}
