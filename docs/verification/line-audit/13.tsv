@@ -73,3 +73,23 @@ skills/account-manager/library/g8/remote-meetings.md	53	2fb842d26ce0	47ea988a5ca
 skills/account-manager/library/g8/renewal.md	110	7fdb3fc27fc2	8001b32a2906	7	Runs a dated renewal calendar from the notice date, price held.
 skills/account-manager/library/g8/upsell-method.md	60	a7cf6c7e3254	18feb35d3a5d	3	Raises growth only on proven results, at fixed prices.
 skills/account-manager/library/g8/vague-ask-hypothesis.md	53	ad9f5c91092d	9a365bc7fde2	1	Turns a vague ask into a testable statement the client agrees.
+skills/account-manager/library/m11/capacity-promising.md	65	86b7c916c515	4e4bb1c8c6d3	1	Promises a date only after hours, load and client dependencies are checked.
+skills/account-manager/library/m11/choosing-by-client-type.md	63	42615de198a1	ee6c46c5744a	3	Picks the written route that fits how each client type decides.
+skills/account-manager/library/m11/choosing-report-format.md	65	e62f501b999a	6d605a33df91	3	Matches a report shape to the reader who has to act on it.
+skills/account-manager/library/m11/choosing-scope-option.md	54	7019a95611c8	8bd7f45f88b8	2	Offers up to three scope options and records the ones refused.
+skills/account-manager/library/m11/client-crisis-desk.md	84	753351c762f6	0f5f9e9ba1cb	2	Gives one owner, five roles and a clock for a public problem.
+skills/account-manager/library/m11/client-workspace.md	79	dd2ceb84b8a1	37f63d0614ce	1	Sets access and hygiene if a client insists on its own workspace.
+skills/account-manager/library/m11/index.md	33	6b95b7c20f32	-	0	Routes crisis, capacity, workspace and report choices to files.
+skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md	70	6da9ae4b5df3	b76c44bc7a26	3	Runs the crisis desk from roles to approved statement and follow-ups.
+skills/account-manager/library/m11/worked-examples.md	55	a3db9acaac2c	d3741340f6f5	1	Shows the crisis clock, a capacity check, a family client and options.
+skills/account-manager/playbooks/account-health.md	117	76aa030800ae	e0751512ef86	9	Scores accounts monthly and runs written reviews, renewal and upsell.
+skills/account-manager/playbooks/deliverable-signoff.md	115	0417946dff1c	04a8f68978f3	1	Signs off or returns each deliverable against a checklist with evidence.
+skills/account-manager/playbooks/escalation-talks.md	246	d1f2ff8c81bf	2f00a7224bf9	21	Escalates on set triggers and writes bad news, never paying anyone.
+skills/account-manager/playbooks/feedback-rounds.md	156	83cf241170d1	1880730eeadb	4	Logs, merges and classes feedback and counts the free rounds.
+skills/account-manager/playbooks/inherited-account-and-billing.md	86	9c6bf207b6e4	-	0	Moves access and ad billing from an old agency without shared logins.
+skills/account-manager/playbooks/integrated-campaign.md	114	a7368d3dd221	7a3c08f0e4ee	3	Ties several workstreams to one message and critical path, advice only.
+skills/account-manager/playbooks/monthly-report.md	105	c5a9a6746a68	7dfc3d296582	1	Checks report numbers, writes the headline and delivers in the app.
+skills/account-manager/playbooks/offboarding.md	145	f9ff5cbc13e9	86086e1c167a	7	Closes a client: access back, files, data, last report, no refunds.
+skills/account-manager/playbooks/partnerships-and-sponsorship.md	133	7c9203068aff	abbe9cd3336d	2	Advises on sponsorship and government work we do not sell.
+skills/account-manager/playbooks/pitch-support.md	140	5765d2a5493a	cc8da25ee5e9	2	Advises on written tender responses with no hand-made price.
+skills/account-manager/playbooks/present-strategy.md	113	9d6dbb5d5ad9	3efb69e2005e	12	Sends a strategy as a written decision memo and waits for approval.

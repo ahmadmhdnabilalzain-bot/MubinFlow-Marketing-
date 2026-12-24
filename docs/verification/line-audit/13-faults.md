@@ -995,3 +995,346 @@ joined across line breaks and cut short where long.
   agent to interview people. Said: "first diverge to understand the problem by
   speaking to people affected," Now: "first diverge to understand the problem
   by reading reviews and comments,"
+
+## skills/account-manager/library/m11/capacity-promising.md
+
+- skills/account-manager/library/m11/capacity-promising.md line 62: no hallway.
+  Said: "A date promised in a hallway before the plan." Now: "A date promised
+  in a thread before the plan."
+
+## skills/account-manager/library/m11/choosing-by-client-type.md
+
+- skills/account-manager/library/m11/choosing-by-client-type.md line 3: no
+  calls. Said: "a bad-news call or an escalation:" Now: "a bad-news message or
+  an escalation:"
+- skills/account-manager/library/m11/choosing-by-client-type.md line 20: we
+  speak to no one. Said: "2. Does the decider read, listen or want to see a
+  sample first?" Now: "2. Does the decider want the short answer or a sample
+  first?"
+- skills/account-manager/library/m11/choosing-by-client-type.md line 38: no
+  workshops. Said: "workshop style, options with trade-offs, a shared board;"
+  Now: "written options with trade-offs for the team;"
+
+## skills/account-manager/library/m11/choosing-report-format.md
+
+- skills/account-manager/library/m11/choosing-report-format.md line 35: no
+  spoken updates. Said: "6. Short spoken update with a written recap." Now:
+  removed.
+- skills/account-manager/library/m11/choosing-report-format.md line 48: no
+  talks. Said: "fits a renewal or strategy talk;" Now: "fits a renewal or
+  strategy note;"
+- skills/account-manager/library/m11/choosing-report-format.md line 50: no
+  spoken updates. Said: "- Spoken update: fits a very small client; does not
+  fit anything with a number someone will quote later (recap in writing)." Now:
+  removed.
+
+## skills/account-manager/library/m11/choosing-scope-option.md
+
+- skills/account-manager/library/m11/choosing-scope-option.md line 38: free
+  extra work is a concession; languages are included. Said: "The three-hour
+  rule: if the extra work is under roughly three hours and the client is in
+  good standing, absorb once and say so in writing [judgment..." Now: "Extra
+  work outside the order is never absorbed: it is a new order, paid first. New
+  pages or languages asked inside an order, and fact corrections, ..."
+- skills/account-manager/library/m11/choosing-scope-option.md line 45: no price
+  set by hand. Said: "option chosen; options not chosen with the reason; price
+  and date;" Now: "option chosen; options not chosen with the reason; date;"
+
+## skills/account-manager/library/m11/client-crisis-desk.md
+
+- skills/account-manager/library/m11/client-crisis-desk.md line 49: missed the
+  urgent comment rule. Said: "A yes given any other way is followed by the
+  words in writing before posting." Now: "A yes given any other way is followed
+  by the words in writing before posting. An urgent level 3 or 4 comment: app
+  alert and email every 15 minutes,..."
+- skills/account-manager/library/m11/client-crisis-desk.md line 76: no calls.
+  Said: "the Managing Director takes the call;" Now: "the Managing Director
+  takes it over;"
+
+## skills/account-manager/library/m11/client-workspace.md
+
+- skills/account-manager/library/m11/client-workspace.md line 9: offered
+  outside tools as our client place. Said: "costs, margins or other clients.
+  Set access before the first upload." Now: "costs, margins or other clients.
+  Set access before the first upload. Our own app holds the client's briefs,
+  approvals and reports. The tools below ..."
+
+## skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md
+
+- skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md line
+  32: implied the Managing Director may grant compensation. Said: "- No blame,
+  no credit or compensation offered without the Managing Director (the pack's
+  rule)." Now: "- No blame, credit or compensation is offered by any agent
+  (4no, 4ro)."
+- skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md line
+  47: two headings named Choosing. Said: "## Choosing - Error on one post,"
+  Now: "## Cases - Error on one post,"
+- skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md line
+  57: an agent settling compensation. Said: "take it to a private channel and
+  let the managing-director agent settle; do not offer in the thread." Now:
+  "take it to a private message; no agent offers or agrees compensation or
+  credit."
+
+## skills/account-manager/library/m11/worked-examples.md
+
+- skills/account-manager/library/m11/worked-examples.md line 36: treated a
+  second language as extra; it is included in the order. Said: "The client asks
+  for a second language on all posts mid-month. Options: new order, swap with
+  the video, defer to next month. The client defers; the ..." Now: "The client
+  asks for eight more posts mid-month. Options: new content order, swap with
+  agreed pieces, defer to the next period. The client defers; t..."
+
+## skills/account-manager/playbooks/account-health.md
+
+- skills/account-manager/playbooks/account-health.md line 43: held a meeting.
+  Said: "5. **Run the quarterly business review** (QBR): 60 minutes. Attendees:
+  the economic buyer, the day-to-day contact, the Account Manager and the
+  Mana..." Now: "5. **Send the quarterly review** (QBR) in writing to the
+  economic buyer and the day-to-day contact, signed by the Managing Director;
+  the Performanc..."
+- skills/account-manager/playbooks/account-health.md line 46: no hand-made
+  cost. Said: "for next quarter, with cost and expected range;" Now: "for next
+  quarter, with the expected range;"
+- skills/account-manager/playbooks/account-health.md line 48: pre-read for a
+  meeting. Said: "Pre-read one page, sent three days before. Done when the
+  buyer has approved" Now: "One page. Done when the buyer has approved"
+- skills/account-manager/playbooks/account-health.md line 57: booking a
+  meeting. Said: "Book the review, collect" Now: "Set the review date, collect"
+- skills/account-manager/playbooks/account-health.md line 59: no conversations
+  by voice. Said: "the renewal conversation has happened" Now: "the renewal
+  note has been answered"
+- skills/account-manager/playbooks/account-health.md line 62: no booking. Said:
+  "Done when the next review date is booked." Now: "Done when the next review
+  date is set."
+- skills/account-manager/playbooks/account-health.md line 73: no invitations to
+  meetings. Said: "30 days by inviting the next level to the review." Now: "30
+  days by adding the next level to the written review."
+- skills/account-manager/playbooks/account-health.md line 74: no meetings.
+  Said: "meet the successor within 10 working days, re-pitch" Now: "write to
+  the successor within 10 working days, restate"
+- skills/account-manager/playbooks/account-health.md line 113: no calls. Said:
+  "- Amber: a call with the day-to-day contact this week" Now: "- Amber: a
+  written note to the day-to-day contact this week"
+
+## skills/account-manager/playbooks/deliverable-signoff.md
+
+- skills/account-manager/playbooks/deliverable-signoff.md line 75: no meetings.
+  Said: "you would not defend in front of the client in person" Now: "you would
+  not defend to the client in writing"
+
+## skills/account-manager/playbooks/escalation-talks.md
+
+- skills/account-manager/playbooks/escalation-talks.md line 35: no invoice runs
+  overdue under payment first. Said: "a mistake reached the public; a client is
+  more than 60 days overdue; or two roles disagree after one conversation."
+  Now: "a mistake reached the public; or two roles disagree after one
+  exchange."
+- skills/account-manager/playbooks/escalation-talks.md line 43: no calls. Said:
+  "and the channel (call first, written recap after)." Now: "and the channel (a
+  written message in the app, with email)."
+- skills/account-manager/playbooks/escalation-talks.md line 47: no
+  conversations by voice. Said: "6. **Hold the conversation within 24 hours of
+  knowing.** Listen first, state" Now: "6. **Write within 24 hours of
+  knowing.** Read their words first, state"
+- skills/account-manager/playbooks/escalation-talks.md line 50: voice test.
+  Said: "Done when the client can repeat the plan." Now: "Done when the client
+  has the plan in writing."
+- skills/account-manager/playbooks/escalation-talks.md line 62: forbade the
+  free redo the owner requires. Said: "- Compensation: no credit, free audit,
+  discount or free work is offered (price is the owner's fixed price, 4ml). The
+  remedy is the fix and a preven..." Now: "- Compensation: no credit, discount
+  or money is offered (price is the owner's fixed price, 4ml). Work spoiled by
+  our fault is done again free, said..."
+- skills/account-manager/playbooks/escalation-talks.md line 67: calls and group
+  chat. Said: "- Client is angry in a group chat: move to a call within the
+  hour; do not argue in the thread; post a short holding line ("We are on it
+  and will ca..." Now: "- Client is angry in a thread: do not argue; post a
+  short holding line within the hour ("We are on it and will write to you by 3
+  pm")."
+- skills/account-manager/playbooks/escalation-talks.md line 84: group and call.
+  Said: "now (a checkout price, a page). - Minutes 15 to 25, you: holding line
+  in the group; fix a call time inside the hour." Now: "now (a checkout price,
+  a page). - Minutes 15 to 25, you: holding line in the app; give the time of
+  the next written update inside the hour."
+- skills/account-manager/playbooks/escalation-talks.md line 90: calls. Said: "-
+  Minutes 40 to 60, you: call the client's decision-maker; one voice; written
+  recap the same evening." Now: "- Minutes 40 to 60, you: write to the client's
+  decision-maker; one voice; recap the same evening."
+- skills/account-manager/playbooks/escalation-talks.md line 93: calls. Said:
+  "Order of the same evening: holding line; call; escalation note" Now: "Order
+  of the same evening: holding line; message; escalation note"
+- skills/account-manager/playbooks/escalation-talks.md line 125: calls. Said:
+  "- Holding line in the group: K + 10 minutes, with a call time inside the
+  hour." Now: "- Holding line in the app: K + 10 minutes, with the next update
+  time inside the hour."
+- skills/account-manager/playbooks/escalation-talks.md line 127: calls. Said:
+  "or before the client call," Now: "or before the client message,"
+- skills/account-manager/playbooks/escalation-talks.md line 130: calls. Said:
+  "- Written recap to the client: within an hour of the call ending and the
+  same evening; never later than 22:00. A call that ends after 21:00 gets a
+  ..." Now: "- Written recap to the client: the same evening, never later than
+  22:00. Facts fixed after 21:00 get a one-line message that night and the
+  recap by..."
+- skills/account-manager/playbooks/escalation-talks.md line 147: no person
+  checks work. Said: "1. A second person checks every price" Now: "1. A second
+  agent checks every price"
+- skills/account-manager/playbooks/escalation-talks.md line 160: calls. Said:
+  "doing and by when you will call." Now: "doing and by when you will write."
+- skills/account-manager/playbooks/escalation-talks.md line 162: calls. Said:
+  "> "We have paused the ad and are checking the facts. We will call > [name]
+  at 19:20" Now: "> "We have paused the ad and are checking the facts. We will
+  write to > [name] at 19:20"
+- skills/account-manager/playbooks/escalation-talks.md line 199: clarified that
+  only money remedies wait. Said: "the last with its counsel." Remedy" Now:
+  "the last with its counsel." Money remedy"
+- skills/account-manager/playbooks/escalation-talks.md line 210: calls. Said:
+  "4. Book the call to the client for a time you can keep, and say to the
+  client who will decide and by when." Now: "4. Give the client the time of the
+  next written update, one you can keep, and say who will decide and by when."
+- skills/account-manager/playbooks/escalation-talks.md line 220: calls. Said:
+  "`escalation` note, client call and written recap, review note." Now:
+  "`escalation` note, written message and recap, review note."
+- skills/account-manager/playbooks/escalation-talks.md line 224: calls. Said:
+  "Fix: call within 24 hours" Now: "Fix: write within 24 hours"
+- skills/account-manager/playbooks/escalation-talks.md line 235: calls. Said:
+  "Note 30 minutes; call prep 20; conversation 30 to 45; review 30." Now: "Note
+  30 minutes; message 20; review 30."
+- skills/account-manager/playbooks/escalation-talks.md line 240: calls. Said:
+  "hear it, record it, call back with facts in a stated time." Now: "record it,
+  write back with facts by a stated time."
+
+## skills/account-manager/playbooks/feedback-rounds.md
+
+- skills/account-manager/playbooks/feedback-rounds.md line 5: no calls. Said:
+  "comments, a call, a voice note," Now: "comments, a voice note,"
+- skills/account-manager/playbooks/feedback-rounds.md line 13: social pieces
+  have one round. Said: "the two rounds in the scope," Now: "the rounds in
+  scope (one social, two website or logo),"
+- skills/account-manager/playbooks/feedback-rounds.md line 49: third round is
+  wrong for social. Said: "on clear, workable feedback; a third is refused
+  plainly." Now: "on clear, workable feedback; a further one is refused
+  plainly."
+- skills/account-manager/playbooks/feedback-rounds.md line 136: second website
+  round is included. Said: "Endless rounds. Detect: a second round with no new
+  order." Now: "Endless rounds. Detect: a round past the limit with no new
+  order."
+
+## skills/account-manager/playbooks/integrated-campaign.md
+
+- skills/account-manager/playbooks/integrated-campaign.md line 32: account
+  manager priced. Said: "- Timeline: project-manager. Price and scope: you,
+  with the Managing Director." Now: "- Timeline: project-manager. Scope: you,
+  with the Managing Director; no agent prices anything."
+- skills/account-manager/playbooks/integrated-campaign.md line 89: we send no
+  quote. Said: "claims; in quote;" Now: "claims; priced line;"
+- skills/account-manager/playbooks/integrated-campaign.md line 90: we send no
+  quote. Said: "building owner; quoted;" Now: "building owner; priced line;"
+
+## skills/account-manager/playbooks/monthly-report.md
+
+- skills/account-manager/playbooks/monthly-report.md line 69: no price by hand.
+  Said: "propose how and what it costs, do not fake it." Now: "propose how, say
+  whether it needs a new order, and do not fake it."
+
+## skills/account-manager/playbooks/offboarding.md
+
+- skills/account-manager/playbooks/offboarding.md line 38: gave the owner's
+  decisions to an agent. Said: "- The managing-director agent settles anything
+  that changes what the public sees under a brand, spends money, contacts
+  people, or deletes live data..." Now: "- The owner decides anything that
+  changes what the public sees under a brand, spends money, contacts real
+  people, or deletes live data or accounts...."
+- skills/account-manager/playbooks/offboarding.md line 58: there is no part
+  payment. Said: "fees invoiced, paid, part-paid, media spend," Now: "fees
+  invoiced and paid, media spend,"
+- skills/account-manager/playbooks/offboarding.md line 81: owner decision.
+  Said: "The managing-director agent approves any deletion of live data," Now:
+  "The owner approves any deletion of live data,"
+- skills/account-manager/playbooks/offboarding.md line 110: refunds do not
+  exist. Said: "finish what is nearly done, stop the rest in writing, and
+  settle pro rata only if the contract says so [judgment]." Now: "finish what
+  is nearly done and stop the rest in writing; no refund or pro-rata sum is
+  offered."
+- skills/account-manager/playbooks/offboarding.md line 113: no overdue payment
+  exists. Said: "- Payment is overdue: follow the late-payment steps in
+  [commercial basics](../frameworks/commercial-basics.md); never hold access,
+  files or data ba..." Now: "- An unpaid order simply does not start
+  ([commercial basics]( ../frameworks/commercial-basics.md)); never hold
+  access, files or data back as leverage."
+- skills/account-manager/playbooks/offboarding.md line 142: no debt exists.
+  Said: "- Client leaving with an unpaid invoice: close pack proceeds; the debt
+  follows the [chase](../library/g8/chase-payment.md) path." Now: "- Client
+  leaving with an unpaid order: it never started; close the case."
+- skills/account-manager/playbooks/offboarding.md line 145: owner decision.
+  Said: "the managing-director agent approves the deletion of live data." Now:
+  "the owner approves the deletion of live data."
+
+## skills/account-manager/playbooks/partnerships-and-sponsorship.md
+
+- skills/account-manager/playbooks/partnerships-and-sponsorship.md line 87:
+  service credit. Said: "any remedy or credit." Now: "any remedy (no credit is
+  given)."
+- skills/account-manager/playbooks/partnerships-and-sponsorship.md line 110: we
+  attend no meetings. Said: "the owner or the Account Manager attends official
+  meetings; the agent prepares the agenda, the briefing note and the follow-up
+  in both languages." Now: "no one of ours attends meetings; the agent prepares
+  the client's agenda, briefing note and follow-up in both languages."
+
+## skills/account-manager/playbooks/pitch-support.md
+
+- skills/account-manager/playbooks/pitch-support.md line 27: we hold no
+  meetings. Said: "- The agent cannot attend a pitch, read a room or phone a
+  buyer, and never presents. The owner or the Account Manager attends, as the
+  managing-dire..." Now: "- We attend no pitch or meeting and phone no buyer; a
+  response is written only. The owner releases any price beforehand."
+- skills/account-manager/playbooks/pitch-support.md line 138: unsold service
+  offered. Said: "decline and offer the paid discovery scope instead." Now:
+  "decline; we sell no discovery scope."
+
+## skills/account-manager/playbooks/present-strategy.md
+
+- skills/account-manager/playbooks/present-strategy.md line 34: meetings. Said:
+  "2. **Pre-wire the approver and the blocker 2 to 5 days ahead**, one to one.
+  Ask for their top worry; do not show slides. Done when" Now: "2. **Ask the
+  approver and the blocker 2 to 5 days ahead**, each in writing, for their top
+  worry. Done when"
+- skills/account-manager/playbooks/present-strategy.md line 45: no attendees.
+  Said: "If any attendee prefers Arabic," Now: "If any reader prefers Arabic,"
+- skills/account-manager/playbooks/present-strategy.md line 50: rehearsal for a
+  meeting. Said: "6. **Rehearse the three hardest questions** (cost, risk, "why
+  not the cheaper option"). Done when each has a 30-second answer" Now: "6.
+  **Write answers to the three hardest questions** (cost, risk, "why not the
+  cheaper option"). Done when each has a short answer"
+- skills/account-manager/playbooks/present-strategy.md line 52: meeting. Said:
+  "7. **Present.** Start with the goal and ask the room to confirm it. Present
+  for at most half the slot, then discuss. Done when each attendee has sp..."
+  Now: "7. **Send it** to the client's app, goal first, and ask for
+  confirmation of the goal. Done when the approver has it."
+- skills/account-manager/playbooks/present-strategy.md line 62: calls and
+  silence handling. Said: "10. **Handle silence.** No reply in two working
+  days: call, then follow up in writing, then involve the economic buyer's
+  delegate." Now: "10. **Handle silence.** One reminder every 24 hours to the
+  sign-up email, no calls; a strategy is never approved by silence; after 7
+  days ask what ..."
+- skills/account-manager/playbooks/present-strategy.md line 67: meetings. Said:
+  "and book the decision date in the meeting." Now: "and ask for a decision
+  date."
+- skills/account-manager/playbooks/present-strategy.md line 68: no table. Said:
+  "at the table:" Now: "at this point:"
+- skills/account-manager/playbooks/present-strategy.md line 72: no one-to-ones.
+  Said: "offer a 1:1 within two days, take no decision." Now: "offer a written
+  reply within two days, take no decision."
+- skills/account-manager/playbooks/present-strategy.md line 95: no rooms. Said:
+  "Detect: the approver is not in the room." Now: "Detect: the approver is not
+  on the thread."
+- skills/account-manager/playbooks/present-strategy.md line 101: pointed at the
+  wrong step. Said: "Fix: step 8." Now: "Fix: step 9."
+- skills/account-manager/playbooks/present-strategy.md line 106: meeting. Said:
+  "Preparation 3 to 6 hours across a week; meeting 45 to 60 minutes." Now:
+  "Preparation 3 to 6 hours across a week."
+- skills/account-manager/playbooks/present-strategy.md line 110: live sessions.
+  Said: "- One decision-maker: a short live walk-through, one recommendation. -
+  Committee: pre-read, then a meeting for decisions only. - Arabic-first
+  group..." Now: "- One decision-maker: one memo with one recommendation. -
+  Committee: one memo, each decider's question answered in writing. -
+  Arabic-first group: A..."
