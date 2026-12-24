@@ -68,8 +68,8 @@ has not confirmed.
 ## Quality gate
 
 Audio approved before animation; closed-lip sounds close; frame rate
-of the script equals the scene's; Arabic line viewed by a native
-reader; the audio and picture finish within one frame; voice rights
+of the script equals the scene's; Arabic line passed by the Arabic
+gate; the audio and picture finish within one frame; voice rights
 and synthetic-voice disclosure noted for the client.
 
 ## Worked example: Sahaab Skin Clinic

@@ -38,7 +38,7 @@ asks to copy a named game or series' character or shader.
    keys [S707]; hair as clumps.
 3. **Shader.** EEVEE: Shader to RGB plus a Color Ramp [S726]; Cycles:
    Toon BSDF [S722]. Outline by inverted hull or Line Art [S724].
-4. **Animate** on twos for body, on ones for camera moves
+4. **Animate** every frame at 30 to 60 fps, no twos (5ai)
    ([character-looks-toon-npr.md](character-looks-toon-npr.md)).
 5. **Test frames** in the final engine: close, wide, hardest.
 6. **Render** the twos frames only, camera shots at full rate.

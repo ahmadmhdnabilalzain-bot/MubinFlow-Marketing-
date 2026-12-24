@@ -67,6 +67,12 @@ Pointed to, never restated: loudness targets and mixing
 11. One piece for every platform (ledger 4df): build and render the
    scene once; other ratios are reframed or extended from it, not new
    scenes.
+12. Blender blocks, lights, moves and renders generated, scanned or
+    supplied models and lettering. It does not build an object from basic
+    shapes for a client's piece, nor draw a logo symbol (`LEDGER.md` 5bd,
+    5be). Grey blocking that only plans a camera, never shown, stays.
+    Where a file here builds a shape by script (bottle, tower, gem, car,
+    mascot), use it for a test or a camera plan only.
 
 ## Definition of done
 

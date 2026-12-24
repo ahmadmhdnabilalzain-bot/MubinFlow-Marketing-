@@ -15,6 +15,9 @@ points, reacts) for a Reel, Story or web banner. Files used:
 [looks](character-looks-photoreal.md), cost in
 [render-engines-and-cost.md](../../render-engines-and-cost.md).
 
+The mascot body is a generated, scanned or supplied model, never built
+from basic shapes for a client piece (`LEDGER.md` 5bd).
+
 ## Choosing
 
 - Fits: a short branded hop, wave or point film with one simple mascot.
@@ -38,7 +41,7 @@ person without consent.
 1. **Design sheet.** Front, side, three expressions, a colour palette,
    a size compared with a product. Done when the line-up check passes
    (the mascot beside the product and the logo) [S735].
-2. **Model.** Simple shapes, sculpt, retopology only if the body bends
+2. **Model.** Take the generated or supplied model; retopology only if it bends
    [S735]. Apply scale; save open-edge report.
 3. **Rig.** A ball or bean body: three bones, a lattice for squash and
    stretch, shape keys for eyes and mouth [S735][S707]. A humanoid:
@@ -71,8 +74,7 @@ the card's time must still be measured on three frames.
   [render-engines-and-cost.md](../../render-engines-and-cost.md)).
 - Rig or shape keys only: if the mascot never moves its body,
   shape keys alone.
-- On ones or on twos: bouncy squash and stretch reads best on ones;
-  stiff talk on twos.
+- Every frame: no twos; 30 to 60 new frames a second (5ai).
 
 ## Quality gate
 

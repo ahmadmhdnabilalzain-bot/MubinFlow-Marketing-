@@ -38,7 +38,7 @@ a real person and a character copied from another work.
    materials.
 3. **Build.** Layers by job; cut-out parts parented to bones
    [S753]; onion skin on [S754].
-4. **Animate** on twos; mouth by the cue list
+4. **Animate** at 30 new frames a second, no twos; mouth by the cue list
    ([character-lipsync.md](character-lipsync.md)).
 5. **Set.** 3D set with a real camera; light to match drawn shadows;
    contact shadow.
