@@ -158,8 +158,8 @@ One line a fault: file, line after mending, said, now, why.
   agency bills by time; now: checks time bills; why: same.
 - skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md
   line 18: said: test two email hours; now: email not offered; why: 4uf.
-- skills/project-manager/library/worked-examples/
-  rak-launch-date-cannot-hold.md line 7: said: the creative lead on leave;
+- skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md
+  line 7: said: the creative lead on leave;
   now: the client's approver away; why: agents take no leave.
 - skills/project-manager/playbooks/consolidate-feedback.md line 4: said:
   comments by WhatsApp and voice; now: in the app, others copied in.
