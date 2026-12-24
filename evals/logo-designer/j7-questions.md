@@ -137,9 +137,10 @@ Knockout, class sweep or the agent's register search?
 Class sweep from us plus the agent's register search, which is the
 client's step. A knockout is for routes only. `trade-mark-search.md`.
 
-### J31 (expert) Why never ship a generated image or its trace as the logo?
-No construction, unclear author (UAE position not found [unverified]),
-unknown look-alike risk, malformed Arabic; the traced file keeps all.
+### J31 (expert) Why never ship a raw generated image or trace as the logo?
+No clean construction, unclear author (UAE position not found
+[unverified]) and unchecked look-alike risk; a symbol is made a clean
+vector master, checked and set with lettering code makes (5be).
 `ai-marks.md`.
 
 ### J32 What must the AI record hold?
