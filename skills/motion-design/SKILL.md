@@ -108,10 +108,9 @@ cannot settle is marked `not checked`.
 - Alone: write ideas, build tests, run the templates, write
   specifications, measure renders, compare candidates, write
   feedback notes.
-- Prepared for the client's own approval: anything public or sent
-  to real people; any real person's likeness; any rebuilt screen that shows
-  product data. A paid generation call stays inside the piece's attempt budget
-  ([attempt budget](../media-generation/attempt-budget.md)).
+- Client's own approval first: anything public or sent to real people,
+  any person's likeness, any rebuilt screen with product data. Paid
+  calls: [attempt budget](../media-generation/attempt-budget.md).
 - Never: put a secret or personal data on screen; redraw or distort
   a guarded logo; assert smoothness from stills; claim any standard
   is met; present a drawn piece as a finished product film; send a render to a
