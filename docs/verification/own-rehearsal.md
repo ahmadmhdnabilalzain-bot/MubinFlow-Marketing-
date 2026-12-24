@@ -40,6 +40,8 @@ any logged figure, so neither is estimated.
 | The third product's screens had no proof rows | `screen-records` |
 | A product page's first picture was told to wait | `site-qa-pictures` |
 | English-marked warning failed the Arabic contact page | `seo-geo-mixed` |
+| A live 3D poster had no width and height | `site-media-poster` |
+| Home buttons took another product's words | `site-home-actions` |
 
 The stand-in text now has real length and varies line to line; no check
 was loosened for it.
