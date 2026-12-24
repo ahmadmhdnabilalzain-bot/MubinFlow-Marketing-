@@ -19,3 +19,10 @@
   screener or recruiting.
 - `evals/cro-specialist/rubric-stretch.md` S5: budget of "hours by task";
   now tasks listed (no price is set by hours).
+- `evals/design-foundations/d41-questions.md` Q5: "UK-style quote"; UAE
+  only, reworded.
+- `evals/ecommerce/d25-questions-2.md` Q44: keyed sampling on Amazon.ae; a
+  free product is compensation there (also mended in
+  `skills/ecommerce/reviews-ugc.md`).
+- `evals/elevenlabs/questions.md` Q30: keyed settings, dictionaries,
+  isolation as missing; the code holds them (adapter-and-gaps).

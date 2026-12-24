@@ -41,3 +41,23 @@ evals/cro-specialist/scenarios-w3.md	19	17daa10542b0	-	0	Ask for decision line a
 evals/cro-specialist/scenarios-w4.md	14	06907b53010d	-	0	Ask threshold behind imbalance warning and form decision
 evals/cro-specialist/scenarios.md	181	3bdf5e1c7f87	-	0	Pose audits, sizing, claims and ethics briefs to answer
 evals/cro-specialist/senior-website-questions.md	106	84fbf7e2c750	-	0	Recall hero, bilingual and demo funnel testing rules
+evals/design-foundations/d41-questions.md	144	fdb4a01e53de	e9e7adfde46b	1	Answer phone layout, type loading, mirroring and review depth
+evals/design-foundations/d59-questions.md	47	87de8706e6f5	-	0	Recall vendor reads on viewport units, images and fonts
+evals/design-foundations/d6-questions.md	149	5e76b7b47a05	-	0	Answer spacing, grids, targets and licence depth questions
+evals/design-foundations/d6b-questions.md	133	f703a0fed4a2	-	0	Recall widths, body sizes, form and modal component rules
+evals/design-foundations/d73-questions.md	75	b906e23f881f	-	0	Quote vendor figures for targets, spacing and feedback limits
+evals/design-foundations/d88-questions.md	36	7e2b15e85a0a	-	0	Check catalogue font licences and reserved name handling
+evals/design-foundations/questions.md	287	70a654f4345f	-	0	Recall type, leading, loading, mirroring and picking faces
+evals/design-foundations/rubric-w4.md	15	aa8704d071c7	-	0	Mark federal gold fill refusal and Roboto weights
+evals/design-foundations/scenarios-w4.md	11	c1de57151ac5	-	0	Pose gold button fill and background pattern questions
+evals/ecommerce/d25-questions-2.md	203	689d33b9ad18	39a01fbb64a2	1	Answer retail media, reviews, delivery, service and seasons
+evals/ecommerce/d25-questions.md	274	86e5842e88c5	-	0	Answer platform, payment, checkout, feed and ads arithmetic
+evals/ecommerce/d47-questions.md	50	cd552802717d	-	0	Recall vendor field limits, referral fees and attribution windows
+evals/ecommerce/d81-questions.md	12	f08bd24e99ad	-	0	Quote only published gateway rates and feed limits
+evals/ecommerce/questions.md	187	349138c45bf2	-	0	Answer factual ecommerce market, fee, rule and programme questions
+evals/elevenlabs/d27-questions-2.md	97	b01e6ee2f053	-	0	Answer dubbing, rights, surcharge and adapter capability questions
+evals/elevenlabs/d27-questions.md	99	1ba5c711f5c5	-	0	Answer Studio, dialogue, voice design and pace fixes
+evals/elevenlabs/d55-questions.md	254	94f40c231e2c	-	0	Choose dubbing, recovery, music, voice and recipe routes
+evals/elevenlabs/questions-2.md	125	5c04d2a0ce09	-	0	Recall cloning, alignment, isolation and dubbing limit facts
+evals/elevenlabs/questions-gaps.md	6	1d1b18924b4e	-	0	Route noisy voice to isolation and accent limits
+evals/elevenlabs/questions.md	239	273db961fae3	ed6edd2f85ec	1	Recall models, settings, plan prices, terms and adapter
