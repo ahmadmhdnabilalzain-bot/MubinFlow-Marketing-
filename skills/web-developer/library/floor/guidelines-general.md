@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## General: every site
 
@@ -43,8 +43,8 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   product, one short line and one main button, with no slider of several
   messages.
   Gate: picture. Sites: visitdubai.com, ouraring.com, arcteryx.com.
-- **layout-container-width** (layout): Page content sits in a container between
-  1100 and 1420 px wide on desktop, with generous margins and no text line
+- **layout-container-width** (layout): Page content sits in a container of 1200
+  px at most on desktop, with a side margin of 32 px or more and no text line
   running edge to edge.
   Gate: page-capture. Sites: rivian.com, turo.com, lucidmotors.com.
 - **layout-one-idea-section** (layout): Each section makes one point with one
@@ -67,9 +67,9 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   screen size.
   Gate: page-capture. Sites: pallmallbarbers.com, abercrombiekent.com,
   lucidmotors.com, blindbarber.com.
-- **nav-short-menu** (navigation): The main menu lists no more than seven
-  entries, on desktop and on the phone, so a visitor can scan it at a glance and
-  find the main action.
+- **nav-short-menu** (navigation): A header shows three or four links; a longer
+  menu sits behind a menu button, on desktop and on the phone, and the main
+  action stays visible.
   Gate: page-capture. Sites: rivian.com, kearney.com.
 - **nav-skip-link** (navigation): A skip-to-content link is the first thing a
   keyboard reaches and it jumps past the header.

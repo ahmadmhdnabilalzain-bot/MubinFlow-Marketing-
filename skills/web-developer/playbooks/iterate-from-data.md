@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-**Trigger**: monthly review, a drop in leads or sales, a launch that
-needs a first-month read, or a result from an experiment.
+**Trigger**: our own site's monthly review, or a client's new order
+about a drop, a first-month read or an experiment result, on exports
+they send; no watch on a delivered site (4qt, 4rz).
 **Inputs**: `measurement-plan`, analytics export or linked-platform
 read, `site_speed` readings, session tools if installed, the previous
 `qa-report`.

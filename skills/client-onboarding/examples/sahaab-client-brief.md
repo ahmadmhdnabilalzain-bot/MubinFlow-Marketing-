@@ -26,7 +26,7 @@ All names are fictional.
 - Markets served: Dubai.
 - Languages of customers: Arabic and English; share Not known: Faisal
   counts from the booking log by 2026-12-11.
-- Service lines: search and AI search, paid ads, social content, website
+- Service lines: SEO and GEO, paid ads, social content, website
   fixes.
   Contract start 2027-01-04, subject to access.
 - Business model: fees per consultation and per treatment
