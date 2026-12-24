@@ -35,9 +35,10 @@ durations, periods); the client's plan of post types if one exists; the
    names its basis and each line its kind and period count.
 7. Total and convert ([formula](../frameworks/method-and-formula.md)),
    then, for one of the two social packages only, show its told price
-   and the margin ([price rule](../frameworks/price-rule.md)). Done
+   ([price rule](../frameworks/price-rule.md)); work no margin. Done
    when the sheet shows USD, AED and the price or "price held".
-8. List the apart lines at cost. Done when each is quoted or "none".
+8. List the apart lines at cost, outside talent + 20% (4hp). Done
+   when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
    [field-work card](../frameworks/field-work-card.md); done when each
    such line is its own line, outside the fixed-price total.
@@ -72,7 +73,7 @@ durations, periods); the client's plan of post types if one exists; the
 - Mix not given: use the assumed mix in the examples, say so at the
   top, and show the all-pictures and all-films prices.
 - An unverified rate above 10% of the total: tell the Operations
-  Manager, who tells the Managing Director before the quote goes anywhere.
+  Manager, who tells the Managing Director before the sheet goes anywhere.
 - The client asks for a lower price: change the package (fewer films,
   shorter, fewer languages); never the price.
 
@@ -98,7 +99,7 @@ About forty minutes for a new package, ten for a mix change.
 - A client who states a ceiling: [fit to a budget](
   fit-a-package-to-a-budget.md), not a discount here.
 - Near alternative, a rate per post: quick to quote, wrong because a
-  film costs about five times a picture; not chosen
+  film costs several times a picture; not chosen
   ([mix](cost-the-post-mix.md)).
 - Costing the plan the agent chose against the plan the client asked
   for: the client's clear request wins (LEDGER 4fy).
