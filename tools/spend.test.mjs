@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= "website";
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // The spend ledger (W-SPEND-LOG): every gated call leaves a spend
 // line; a usage line without one fails the check; an import is once.
 import assert from "node:assert/strict";

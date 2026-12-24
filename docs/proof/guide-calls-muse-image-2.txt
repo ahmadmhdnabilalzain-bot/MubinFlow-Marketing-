@@ -8,7 +8,7 @@ craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   docs/standards/ui-bans-2.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: review, 24564 characters
+== call: review, 24627 characters
 craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
   skills/media-generation/judging.md
@@ -53,7 +53,7 @@ Where the maker differs or is silent, these lines hold.
 - Official: describe subject, setting, style and framing; put every word
   
 == the same job as an edit
-== call: draft, 19947 characters
+== call: draft, 20126 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
@@ -61,7 +61,7 @@ craft pages: skills/media-generation/still-requests.md
   skills/graphic-designer/playbooks/ai-images.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: review, 24564 characters
+== call: review, 24627 characters
 craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
   skills/media-generation/judging.md
@@ -70,7 +70,7 @@ craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: adjust, 20049 characters
+== call: adjust, 20228 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md

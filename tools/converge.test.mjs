@@ -3,6 +3,7 @@
 // (tools/lib/gate-rules*.mjs): `make` runs that list, the agent's
 // `artifact_check` runs the same list on a draft, and the maker's and
 // the reviewer's task text is printed from it.
+import { barLines, withSector } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -107,7 +108,10 @@ test('am-40: the gates of a document tell all their faults in one pass',
   });
 
 test('4xx: attempt 12 is repaired by a two-field patch', async () => {
-  const r = await replayPatch();
+  // the recording predates 5af: its concepts state their scenes now
+  const amend = (body, order) => body.landingConcepts.forEach((c) =>
+    Object.assign(c, barLines(withSector(order))));
+  const r = await replayPatch(FIXTURE, { amend });
   assert.ok(r.before.length > 0, 'the whole check told its faults');
   assert.deepEqual(r.patched, ['landingConcepts.3.headline',
     'landingConcepts.4.headline']);

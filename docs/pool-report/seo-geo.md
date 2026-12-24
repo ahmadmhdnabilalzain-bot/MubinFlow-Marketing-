@@ -5,11 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-89 commits touched the pool's map, scope, cards or door in the last day:
-- Join languages, dates and the film's own approval; refresh
+86 commits touched the pool's map, scope, cards or door in the last day:
 - Regenerate after the merge
 - Refresh generated files
-- Keep the tested social rule; refresh generated files
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -17,21 +15,23 @@ token is counted as four characters unless a line says it was measured.
 - Mend two links of the packs; a worker refreshes the row of what it edits
 - Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
-- Ledger cards: end the clauses that contradicted later entries
+- Mend the red list: cards, product screens, limits, types, stand-ins
+- Ledger entries: rows for the rules a later entry replaced
+- Briefs for the rest of the language work; refresh generated files
 
 Ingest journal: 200 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2102 sources, 12680 KB.
+2103 sources, 12687 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 206 KB |
 | craft | 963 | 6542 KB |
 | taste | 41 | 131 KB |
-| studies | 835 | 4510 KB |
+| studies | 836 | 4517 KB |
 | review-bar | 215 | 1147 KB |
 | order-steps | 21 | 144 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 200 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1794 sources (10644 KB) are common to every service and copied into this one;
-213 (1344 KB) are shared with some services; 95 (707 KB) are this service's
+1793 sources (10638 KB) are common to every service and copied into this one;
+215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 305 KB | 78081 |
 | review | 214 KB | 54684 |
 | plan | 182 KB | 46546 |
-| study | 290 KB | 74134 |
+| study | 290 KB | 74170 |
 | all | 179 KB | 45861 |
 
 - make opens: rules, craft, taste

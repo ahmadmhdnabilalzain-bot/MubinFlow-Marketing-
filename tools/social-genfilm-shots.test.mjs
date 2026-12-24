@@ -166,3 +166,17 @@ test('no shot is left that nothing can back', async () => {
   assert.ok(shots.filter((s) => s.shot === 'test2').every((s) =>
     !s.prompt.includes('refused')));
 });
+
+test('no old picture number is left in a shot with made files', async () => {
+  const list = textList(tmp());
+  list.cast.push({ ...list.cast[0], role: 'helper', lead: false });
+  list.shotList[0].refs.unshift({ name: 'helper', job: 'the face' });
+  const { r, real } = await make({ list, film: { ...FILM,
+    place: 'the counter and its marble top' } });
+  assert.equal(r.error, undefined);
+  for (const s of real) {
+    assert.doesNotMatch(s.prompt, /defines the layout/);
+    // the speaker is image 1, whoever the list names first
+    if (s.shot === 's1') assert.equal(s.names[0], 'p1-cast-1.png');
+  }
+});

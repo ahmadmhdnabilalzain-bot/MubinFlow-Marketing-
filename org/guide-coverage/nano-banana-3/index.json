@@ -27,6 +27,7 @@
   "fal:google/nano-banana-3/video-to-image/llms.txt",
   "fallearn:how-to-use-nano-banana-3",
   "gblog:ultimate-prompting-guide-for-nano-banana",
-  "https://ai.google.dev/gemini-api/docs/pricing.md.txt"
+  "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+  "ai:learn/visual-perception-with-nano-banana-3.md"
  ]
 }

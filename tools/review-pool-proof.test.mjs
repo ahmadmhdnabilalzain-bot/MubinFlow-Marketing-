@@ -10,6 +10,9 @@ import { checkClaims } from './lib/worked-from.mjs';
 import { jobOf } from './lib/pool-proof-records.mjs';
 import { uniqueShingles, usedInJobs } from './lib/pool-proof-used.mjs';
 import { notes } from './lib/pool-proof-notes.mjs';
+import { judgeRow, measure, openTo, poolTexts } from './lib/pool-proof.mjs';
+import { packIds, REPO } from './lib/model-door.mjs';
+import { packOf } from './lib/pool-retrieve.mjs';
 
 test('a file whose text is not sent is not carried', () => {
   const got = carriedOf({ root: '.', files: [], lean: false, mods: [
@@ -48,4 +51,36 @@ test('the report words are all words', () => {
   for (const l of [...notes.head, ...notes.tail]) {
     assert.equal(typeof l, 'string', String(l));
   }
+});
+
+test("a seat's claim alone never proves", () => {
+  const row = { whole: new Set(['a.md']), part: new Map(), jobs: new Map(),
+    named: { shown: new Set(['a.md']) } };
+  const got = judgeRow(row, new Map());
+  assert.deepEqual(got.used, []);
+  assert.deepEqual(got.named, ['a.md']);
+  assert.equal(got.verdict, 'reached but not seen used');
+});
+
+test('a part-sent file is claimed only from what was sent', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'review-'));
+  fs.writeFileSync(path.join(root, 'a.md'),
+    'Send the draft on Monday.\nNever promise a ranking to anyone.\n');
+  const carried = { whole: [], part: { 'a.md': 'passage L1-1' } };
+  const check = (rule, sent) => checkClaims([{ file: 'a.md', rule }],
+    { root, carried, work: '', sent })[0].is;
+  const sent = '### a.md#L1-1\nSend the draft on Monday.';
+  assert.equal(check('Send the draft on Monday', sent), 'checked');
+  assert.equal(check('Never promise a ranking to anyone', sent),
+    'rule not sent');
+  assert.equal(check('Send the draft on Monday', undefined),
+    'rule not sent');
+});
+
+test('every file a seat holds has a road to the door', () => {
+  const road = openTo(REPO).all;
+  const agents = measure(REPO).agents.map((a) => a.id);
+  const held = new Set(agents.flatMap((a) => packIds(REPO, a)));
+  assert.deepEqual([...poolTexts(REPO).keys()]
+    .filter((f) => held.has(packOf(f)) && !road.has(f)), []);
 });
