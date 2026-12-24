@@ -47473,9 +47473,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Register: msa by default; white-dialect, gulf or emirati ",
-    "only if the client ⏎ numbers, prices, years), so that one ",
-    "piece never mixes them. Written"
+    "- Register: msa by default; gulf or emirati only if the ",
+    "client ⏎ numbers, prices, years), so that one piece never ",
+    "mixes them. Written"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76473,8 +76473,8 @@
    "kinds": "all",
    "words": [
     "wrong place, it is MSA where dialect is wanted (never on a ",
-    "website). ⏎ Standard (white dialect only if the client ",
-    "asked) and test any"
+    "website). ⏎ Standard (a dialect only if the client asked) ",
+    "and test any"
    ],
    "check": "review",
    "reasonKey": "guidance",

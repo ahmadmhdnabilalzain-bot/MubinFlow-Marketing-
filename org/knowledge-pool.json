@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14728847
+   "bytes": 14728820
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11303259
+   "bytes": 11303232
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12965062
+   "bytes": 12964992
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13904683
+   "bytes": 13904656
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11371732
+   "bytes": 11371622
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254582
+   "bytes": 6254487
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10613315
+   "bytes": 10613220
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6692444
+   "bytes": 6692349
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11208833
+   "bytes": 11208687
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10249382
+   "bytes": 10249287
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5553721
+   "bytes": 5553694
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4619558
+   "bytes": 4619531
   },
   "social-content/rules": {
    "files": 33,
@@ -13705,9 +13705,9 @@
      "arabic-brand-sheet.md": [
       "Arabic brand sheet (`arabic-brand-sheet`)",
       "Producer: arabic-editor. Checked by: the Arabic...",
-      "605ddfbf7f5dca8e",
+      "0577dafa41cbdc03",
       "craft",
-      5320
+      5305
      ],
      "assessment-arabic.md": [
       "Template: assessment-arabic",
@@ -28070,39 +28070,39 @@
      "anbar-award-entry-read.md": [
       "Gulf read: Anbar anniversary entry",
       "An example for the fixture client Anbar Perfume...",
-      "7173c04bd0ad58cf",
+      "79b104eda9b591e7",
       "studies",
-      3425
+      3416
      ],
      "daleel-reel-read.md": [
       "Gulf read: Daleel summer reel",
       "An example for the fixture client Daleel Home C...",
-      "579cd180682a2772",
+      "8fc5bbe3f115251f",
       "studies",
-      2087
+      2060
      ],
      "hayyak-double-charge-reply-read.md": [
       "Gulf read: Hayyak double-charge replies",
       "An example for the fixture client Hayyak Fitnes...",
-      "c914e9f118c450ed",
+      "355ce4b053262743",
       "studies",
-      4388
+      4370
      ],
      "rimal-caption-read.md": [
       "Gulf read: Rimal Ramadan caption",
       "An example for the fixture client Rimal Roaster...",
-      "077e3a6d9917ba38",
+      "a1505a6135291a40",
       "studies",
-      2135
+      2119
      ]
     },
     "frameworks": {
      "address-and-honorifics.md": [
       "Address and honorifics: who is spoken to, and how",
       "Verified: 2026-12-11",
-      "074db3113d13ec5d",
+      "910471f2e008a52e",
       "craft",
-      8652
+      8648
      ],
      "attested-usage.md": [
       "The attested-usage check",
@@ -28121,9 +28121,9 @@
      "emirati-markers.md": [
       "Emirati markers: what reads Emirati, and a word...",
       "Verified: 2026-12-13",
-      "a60559ebe3315b4b",
+      "d443f27491bb1f7d",
       "craft",
-      9401
+      9348
      ],
      "humour-and-wordplay.md": [
       "Humour and wordplay: will it land?",
@@ -28163,9 +28163,9 @@
      "register-by-audience-and-channel.md": [
       "Audience and channel: which Arabic the reader e...",
       "Read first on every read. It fixes who the read...",
-      "6b3510e6401edcce",
+      "990700dd044e1cd3",
       "craft",
-      8142
+      8091
      ],
      "sector-readings.md": [
       "Sector readings: a word that is safe in general...",
@@ -28191,9 +28191,9 @@
      "words-that-shift-meaning.md": [
       "Words with a second reading for an Emirati reader",
       "Verified: 2026-12-11",
-      "24d86bd4e974e8ae",
+      "4c3aabe74669896a",
       "craft",
-      8726
+      8692
      ]
     },
     "library": {
@@ -28362,9 +28362,9 @@
      "read-a-piece.md": [
       "Read a piece",
       "Finished Arabic arrives for a read: a caption,...",
-      "aefee20793b6f555",
+      "99600f2d6c58e908",
       "craft",
-      7844
+      7840
      ],
      "read-what-a-gulf-audience-says.md": [
       "Read what a Gulf audience says",
