@@ -58,7 +58,8 @@ Prophet's birthday, 12 Rabi' Al-Awwal; National Day, 2 and 3
 December. Islamic dates follow moon sighting. A holiday that meets
 another holiday or the weekend is not moved (Cabinet Resolution 27 of
 2024), unless the
-Cabinet announces a moved day [S12905]. The page applies to the public and private sectors.
+Cabinet announces a moved day [S12905]. The page applies to the public
+and private sectors.
 Release the "next 30 days" with every Islamic date as a window until
 announced.
 
