@@ -145,3 +145,19 @@ not edited. Faults to mend at source:
   `playbooks/hand-off-to-print.md`, `frameworks/card-library.md` to check.
 - Same file K03 (code): business-kit builds the card at 85 x 55 mm; the
   standard is 90 x 50 mm. Already stated in the row; code to change.
+- docs/standards/skill-matrix-client-onboarding.md: "kick-off meeting is the
+  account manager's". Now: no kick-off meeting, it is written. Why: settled
+  "no meeting, call or human review". Packs:
+  `skills/client-onboarding/playbooks/kickoff-meeting.md` and
+  `discovery-interview.md` to check against the same answer.
+- Same file CO01: "before a call" -> before work starts. Same reason.
+- Same file CO09: Arabic intake "when the client writes in Arabic". Now:
+  when the client chose Arabic. Why: 5bf, language is asked, never guessed.
+- docs/standards/skill-matrix-colourist.md C19: refused moves go to "the
+  person". Now: never a person of ours. Why: 4er. Pack:
+  `skills/colourist/playbooks/secondary-grading.md` line 39 says "person
+  who holds it".
+- Same file C20: "the shooter was briefed", with no limit. Now: footage the
+  client films; we book no shoot (4so).
+- Same file C07 (code): finish `DENOISE_BOUNDS` 25 per cent, edit test 30,
+  pass line 30. Stated in the row; code to settle one figure.
