@@ -90,6 +90,9 @@ export async function runChat(a: ChatAct,
     });
 }
 
+/** Whether an agent holds the intake chat on this host at all. */
+export const chatReady = async () => (await people()).agent !== undefined;
+
 export async function viewChat(client: string, service?: string) {
   return chatView((await kit()).ports, client, service);
 }

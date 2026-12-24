@@ -5,6 +5,7 @@
 import { redirect } from "next/navigation";
 import { withoutBase } from "../../../lib/base-path";
 import { runChat } from "../../../server/chat";
+import { postStart } from "../../../server/chat-desk-post";
 import { actOn } from "../../../server/social-view";
 import { threadSay } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
@@ -18,7 +19,8 @@ const svc = (f: FormData) => {
   return s && s !== "website" ? { service: s } : {};
 };
 
-function back(said: { ok: boolean; code?: string; message?: string },
+function back(said: { ok: boolean; code?: string | undefined;
+  message?: string },
   f?: FormData): never {
   const u = new URL("/client/chat", "http://x");
   const s = f ? text(f, "service") : "";
@@ -30,6 +32,14 @@ function back(said: { ok: boolean; code?: string; message?: string },
     // reads only the plain line of the code
   }
   redirect(withoutBase(u.pathname) + u.search);
+}
+
+/** The first turn: it runs behind, the page shows the waiting. */
+export async function startChat(f: FormData) {
+  const seat = await requireClientPerson();
+  const r = await postStart(seat, text(f, "service") || "website",
+    text(f, "order"));
+  back(r.ok ? { ok: true } : { ok: false, code: r.code }, f);
 }
 
 /** The client types the confirming word on the deliverable list. */

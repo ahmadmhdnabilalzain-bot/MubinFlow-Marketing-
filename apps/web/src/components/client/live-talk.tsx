@@ -53,11 +53,14 @@ function SignedOut({ lang }: { lang: Locale }) {
       {w.signIn}</Link></p>;
 }
 
-export function LiveTalk({ talk, first, page, lastWords, compose, button, initial }:
+export function LiveTalk({ talk, first, page, lastWords, compose, button, initial,
+  field }:
   { talk: string; first: DeskView; page: Locale;
     /** The client's latest words on the record, for its language. */
     lastWords?: string | undefined; compose: boolean;
-    button?: string | undefined; initial?: string | undefined }) {
+    button?: string | undefined; initial?: string | undefined;
+    field?: { label: string; inputId: string;
+      sendTestId?: string } | undefined }) {
   const { view, link, read } = useTalk(talk, first);
   const [going, setGoing] = useState<Sent | null>(null);
   useEffect(() => {
@@ -85,7 +88,7 @@ export function LiveTalk({ talk, first, page, lastWords, compose, button, initia
       data-testid="offline">{w.offline}</p> : null}
     {link === "signed-out" ? <SignedOut lang={page} /> : null}
     {compose ? <TalkComposer talk={talk} words={TALK_WORDS[page]}
-      button={button} initial={initial} onSending={setGoing}
+      button={button} initial={initial} {...field} onSending={setGoing}
       onSent={read} /> : null}
   </div>;
 }

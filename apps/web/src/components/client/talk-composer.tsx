@@ -2,6 +2,7 @@
 // The box a client writes in. Words are kept on the device until the
 // server has them, under the same id, so a dropped line or a second
 // press never loses or doubles a message.
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { sendTalk } from "../../app/client/talk/actions";
 import type { TalkWords } from "../../lib/talk-words";
@@ -32,14 +33,18 @@ const hold = (talk: string, d: Draft | null) => {
 };
 
 export function TalkComposer({ talk, words, button, initial = "",
-  onSending, onSent }: {
+  label, inputId, sendTestId, onSending, onSent }: {
   talk: string; words: TalkWords; button?: string | undefined;
   /** Words the server kept from a refused send. */
   initial?: string | undefined;
+  /** A visible label and the ids the page knows its box by. */
+  label?: string | undefined; inputId?: string | undefined;
+  sendTestId?: string | undefined;
   onSending(s: Sent | null): void; onSent(): Promise<void> }) {
   const [draft, setDraft] = useState<Draft>({ id: "", text: initial });
   const [bad, setBad] = useState(false);
   const [going, setGoing] = useState(false);
+  const router = useRouter();
   useEffect(() => setDraft(held(talk)
     ?? { ...empty(), text: initial }), [talk, initial]);
   const type = (text: string) => {
@@ -58,6 +63,9 @@ export function TalkComposer({ talk, words, button, initial = "",
     onSending(now);
     try {
       const r = await sendTalk(talk, now.id, now.text);
+      // nobody is connected to answer: the page says so in its words
+      if (r.code === "unavailable") router.replace(
+        `${window.location.pathname}?e=unavailable`);
       if (!r.ok) throw new Error(r.code);
       hold(talk, null);
       await onSent();
@@ -78,14 +86,16 @@ export function TalkComposer({ talk, words, button, initial = "",
   }
   return <form onSubmit={send} className="grid gap-2"
     data-testid="talk-form">
+    {label ? <label htmlFor={inputId} className="app-t-label">{label}
+    </label> : null}
     <WordGuard kind="chat">
-      <Textarea name="text" dir="auto" required value={draft.text}
-        onChange={(e) => type(e.target.value)} aria-label={words.say}
-        placeholder={words.say} />
+      <Textarea id={inputId} name="text" dir="auto" required
+        value={draft.text} onChange={(e) => type(e.target.value)}
+        aria-label={label ?? words.say} placeholder={words.say} />
     </WordGuard>
     {bad ? <p role="alert" className="app-t-small text-app-bad">
       {words.notSent}</p> : null}
-    <Button type="submit" disabled={going} data-testid="talk-send">
+    <Button type="submit" disabled={going} data-testid={sendTestId ?? "talk-send"}>
       {button ?? words.send}</Button>
   </form>;
 }

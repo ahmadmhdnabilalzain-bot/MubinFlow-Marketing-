@@ -35,6 +35,7 @@ export function JobScene({ job, card, lang, live = QUIET, typed }: {
     <p className="app-t-small mt-3">{w.round}</p>
     <LiveTalk talk={`scene:${job}`} first={live} page={lang}
       compose={card.canSay && card.left > 0} button={w.send}
-      initial={typed?.words} />
+      initial={typed?.words}
+      field={{ label: w.label, inputId: "scene-words" }} />
   </Card>;
 }

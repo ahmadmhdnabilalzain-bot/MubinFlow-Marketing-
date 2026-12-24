@@ -27,11 +27,10 @@ import { filedForm, SOCIAL_SERVICE } from
   "../../../server/data/social-form-write";
 import {
   approveChat, approvePiece, commentPiece, confirmChat, handOverChat,
-  sendThread,
+  sendThread, startChat,
 } from "./actions";
 import { LiveTalk } from "../../../components/client/live-talk";
-import { TalkFiles, TalkStart }
-  from "../../../components/client/talk-extras";
+import { TalkFiles } from "../../../components/client/talk-files";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk } from "../../../server/chat-desk-host";
 import { WordGuard }
@@ -128,8 +127,10 @@ export default async function Messages({ searchParams }: {
         className="grid gap-3">
         <p>{c("begin", { name: shortName(asked?.name[lang]
           ?? "") })}</p>
-        {live.busy ? null : <TalkStart talk={sid} order={website.id}
-          button={c("start")} words={TALK_WORDS[lang]} />}
+        {live.busy ? null : <form action={startChat} className="grid">
+          {svcField}
+          <input type="hidden" name="order" value={website.id} />
+          <Button type="submit">{c("start")}</Button></form>}
         <LiveTalk talk={sid} first={live} page={lang} compose={false} />
       </Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">

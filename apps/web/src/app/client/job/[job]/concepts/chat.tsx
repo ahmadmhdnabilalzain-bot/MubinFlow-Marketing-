@@ -27,7 +27,8 @@ export async function ConceptChat({ job, order, chat, canSay, live }: {
       data-testid="concept-pending">{t("pending")}</p> : null}
     <div className="mt-4">
       <LiveTalk talk={`concept:${job}:${order}`} first={live} page={lang}
-        compose={canSay} button={t("send")} />
+        compose={canSay} button={t("send")} field={{ label: t("say"),
+          inputId: "cc-text", sendTestId: "concept-say" }} />
     </div>
   </section>;
 }

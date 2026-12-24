@@ -34,6 +34,10 @@ async function agentOf(): Promise<MarketingConceptAgent> {
   return (slot.__mubinConcept = m.runnerConceptAgentOf(model));
 }
 
+/** Whether anyone holds the concept chat on this host. */
+export const conceptReady = () => slot.__mubinConcept !== undefined
+  || Boolean(process.env["MARKETING_CHAT_MODEL"]);
+
 type Body = { landingConcepts?: { id: string; headline: string;
   centralIdea: string; status: string }[];
   earlierSets?: { id: string; headline: string; centralIdea: string }[][] };

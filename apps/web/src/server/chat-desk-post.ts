@@ -5,7 +5,8 @@ import { tooLong } from "@payroll/marketing-client-api/limits";
 import {
   marketingCardRefusal, marketingScrubbed,
 } from "@payroll/marketing/marketing";
-import { viewChat } from "./chat";
+import { chatReady, viewChat } from "./chat";
+import { loadServer } from "./load";
 import { talkName, type TalkName } from "./chat-desk-engine";
 import { desk } from "./chat-desk-host";
 import { seatFor } from "./data/common";
@@ -38,6 +39,14 @@ export async function talkDoor(seat: Client, n: TalkName,
     && paid.record.state === "paid" ? { ok: true } : no("unpaid");
 }
 
+/** A host with nobody to answer says so at once, before anything. */
+async function connected(n: TalkName) {
+  if (n.kind === "intake") return chatReady();
+  if (n.kind !== "concept") return true;
+  return (await loadServer<typeof import("./concept-say")>(
+    "concept-say.ts")).conceptReady();
+}
+
 /** Starts the turn without waiting: the ticker takes up what stops. */
 function kick(client: string, talk: string) {
   void desk().then((d) => d.run(client, talk)).catch((e) =>
@@ -57,6 +66,7 @@ export async function postTalk(seat: Client, talk: string,
   if (n.kind === "intake" && !await viewChat(seat.client, n.service)) {
     return no("no-chat");
   }
+  if (!await connected(n)) return no("unavailable");
   const safe = marketingScrubbed(text);
   await (await desk()).post(seat.client, talk, { id: msg.id,
     text: safe.words, secret: safe.seen, by: seat.signer.userId });
@@ -69,6 +79,7 @@ export async function postStart(seat: Client, talk: string,
   order: string): Promise<Posted> {
   const door = await talkDoor(seat, talkName(talk), true);
   if (!door.ok) return door;
+  if (!await connected(talkName(talk))) return no("unavailable");
   await (await desk()).post(seat.client, talk, { id: `start-${order}`,
     text: "", kind: "start", order, by: seat.signer.userId });
   kick(seat.client, talk);
