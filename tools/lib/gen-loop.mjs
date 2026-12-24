@@ -10,6 +10,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
@@ -163,7 +164,9 @@ function noteRender(record, r) {
 const makeSteps = (ctx) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
-  render: async (plan) => {
+  render: async (answer) => {
+    // the bare words, so a road that strips a fence sends what is filed
+    const plan = promptOf(answer);
     sendable(ctx.job, plan);
     recordPlan(ctx, plan);
     const r = await ctx.ports.render({ plan, stage: "final",

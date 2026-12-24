@@ -102,7 +102,9 @@ const VIDEO = /video|muse-video|happy-wan|veo|kling/i;
 const LISTEN = /speech-to-text|scribe|audio-isolation|forced-alignment/;
 const GOOGLE_MAKER = /image|banana|veo|imagen|lyria/i;
 
-const joined = (x) => list(x).map((i) => i.text ?? '').join('\n');
+// a picture part holds no words and adds nothing to the prompt
+const joined = (x) => list(x).map((i) => i.text).filter(Boolean)
+  .join('\n');
 const speechText = (j) => (Array.isArray(j.inputs) ? joined(j.inputs)
   : j.text);
 

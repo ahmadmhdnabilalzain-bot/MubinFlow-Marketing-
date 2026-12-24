@@ -1,6 +1,7 @@
 // W-DOOR items 2 and 5 (LEDGER 4tz): the batch POST is a paid call that
 // carries the pool in EACH request's params; a call that cannot carry
 // the pool is refused, not sent.
+import { fileRecord, speechRecord } from "./lib/prompt-record.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -286,6 +287,8 @@ test("a render naming a pool-carrying plan call goes, and files "
   j.root = path.dirname(path.dirname(j.dir));
   const id = await plan(j);
   assert.match(id, /^[0-9a-f-]{36}$/);
+  fileRecord(speechRecord({ script: "Fresh bread, daily.",
+    approval: "a test's approved script" }));
   const r = await render(j, id);
   assert.equal(r.e, undefined, String(r.e));
   assert.equal(r.sent, 1);

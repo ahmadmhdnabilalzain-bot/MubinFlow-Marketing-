@@ -179,3 +179,10 @@ test('the gateway refuses, before it pays, what has no record', async () => {
     await assert.rejects(pay(PROMPT), /no written record/);
   } finally { globalThis.fetch = real; }
 });
+
+test('reference pictures add nothing to the words on record', () => {
+  const got = makerCall(call('google', '/v1beta/interactions', {
+    model: 'models/gemini-nano-banana-3', input: [{ type: 'image',
+      data: 'x' }, { type: 'text', text: PROMPT }] }));
+  assert.equal(got.prompt, PROMPT);
+});
