@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"871f1a9cd9",
+   "hash":"f3944cf8ee",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
@@ -14,7 +14,7 @@
    [63,2,"Definition of done"],
    [70,2,"Acting alone"],
    [86,2,"Escalate"],
-   [98,2,"Router"]
+   [97,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -1944,7 +1944,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"d8c6ca13ae",
+   "hash":"95b4b2d821",
    "tags":[
    "monthly","client","report","decision","figure","summary","date",
    "done"
@@ -1962,8 +1962,8 @@
    [102,2,"Effort"],
    [105,2,"Methods from the reading record (read 2026-12-14)"],
    [131,2,"Decision rules"],
-   [145,2,"Traps"],
-   [155,2,"Choosing"]
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "monthly-learning-log.md",

@@ -1560,42 +1560,42 @@
  {"dir":"library/styles","files":[
   {"file":
    "depth-and-material.md",
-   "hash":"8f3d35e6d0",
+   "hash":"29a8c5a9f7",
    "tags":[
    "judgment","s50001","blur","arabic","builds","product","faults","fits"
   ],"sections":[
    [1,1,"Styles: depth, material and light"],
-   [6,2,"Isometric miniature"],
-   [24,2,"Soft 3D product ident"],
-   [41,2,"Liquid motion"],
-   [57,2,"Soft gradient and frosted glass"],
-   [74,2,"Tilt-shift miniature"]
+   [10,2,"Isometric miniature"],
+   [28,2,"Soft 3D product ident"],
+   [45,2,"Liquid motion"],
+   [61,2,"Soft gradient and frosted glass"],
+   [78,2,"Tilt-shift miniature"]
   ]},
   {"file":
    "drawn-and-paper.md",
-   "hash":"d08cdc7c59",
+   "hash":"015bb4cee7",
    "tags":[
    "judgment","layers","arabic","paper","frames","grain","s50001","build"
   ],"sections":[
    [1,1,"Styles: hand-drawn, paper and print"],
-   [6,2,"Line boil, frame by frame"],
-   [23,2,"Cut-paper collage"],
-   [42,2,"Marker and whiteboard explainer"],
-   [59,2,"Paper pop-up and cut layers"],
-   [78,2,"Risograph print"]
+   [10,2,"Line boil, frame by frame"],
+   [27,2,"Cut-paper collage"],
+   [46,2,"Marker and whiteboard explainer"],
+   [63,2,"Paper pop-up and cut layers"],
+   [82,2,"Risograph print"]
   ]},
   {"file":
    "flat-and-line.md",
-   "hash":"b2afdb003d",
+   "hash":"0b9e0911a2",
    "tags":[
-   "judgment","s50001","line","arabic","shape","build","colours","faults"
+   "judgment","s50001","line","arabic","shape","colour","draws","build"
   ],"sections":[
    [1,1,"Styles: flat, line and geometry"],
-   [7,2,"Flat vector"],
-   [26,2,"Line art, one continuous line"],
-   [45,2,"Shape morph"],
-   [61,2,"Geometric grid poster"],
-   [79,2,"Pictogram motion"]
+   [11,2,"Flat vector"],
+   [30,2,"Line art, one continuous line"],
+   [49,2,"Shape morph"],
+   [65,2,"Geometric grid poster"],
+   [83,2,"Pictogram motion"]
   ]},
   {"file":
    "index.md",
@@ -1611,29 +1611,29 @@
   ]},
   {"file":
    "information.md",
-   "hash":"4db8fbda7b",
+   "hash":"8044ab2fac",
    "tags":[
-   "judgment","labels","arabic","part","axis","build","draw","faults"
+   "judgment","labels","draws","arabic","part","axis","build","code"
   ],"sections":[
    [1,1,"Styles: information"],
-   [6,2,"Blueprint and teardown"],
-   [22,2,"Data story"],
-   [37,2,"Map explainer"]
+   [10,2,"Blueprint and teardown"],
+   [26,2,"Data story"],
+   [41,2,"Map explainer"]
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"afec3b86af",
+   "hash":"40a870dcf1",
    "tags":[
    "judgment","s50001","arabic","frames","line","build","fits","faults"
   ],"sections":[
    [1,1,"Styles: type, screens and eras"],
-   [6,2,"Reaction captions"],
-   [22,2,"Sticker explainer"],
-   [39,2,"Retro neon"],
-   [55,2,"Pixel art"],
-   [70,2,"Interface overlay"],
-   [87,2,"Dark keynote"],
-   [102,2,"Swiss type grid"]
+   [10,2,"Reaction captions"],
+   [26,2,"Sticker explainer"],
+   [43,2,"Retro neon"],
+   [59,2,"Pixel art"],
+   [74,2,"Interface overlay"],
+   [91,2,"Dark keynote"],
+   [106,2,"Swiss type grid"]
   ]}
  ]}
 ]}

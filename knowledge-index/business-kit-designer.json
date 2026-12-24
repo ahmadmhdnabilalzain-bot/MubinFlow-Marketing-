@@ -413,14 +413,14 @@
   ]},
   {"file":
    "brochure-library-built-environment.md",
-   "hash":"8890358bc9",
+   "hash":"9ad5fe3510",
    "tags":[
-   "cover","pages","colour","arabic","finish","client","grid","type"
+   "cover","pages","colour","arabic","finish","client","grid","printed"
   ],"sections":[
    [1,1,"Framework: brochure library, built environment"],
    [5,2,"When to use it"],
    [14,2,"Contracting and construction (CON)"],
-   [16,3,"CON-1 Capability ledger (PB, 32 to 40 pp)"],
+   [16,3,"CON-1 Capability ledger (stitched or PB as printed, 32 …"],
    [30,3,"CON-2 Equipment and capacity fold (TF)"],
    [42,3,"CON-3 Project gallery bi-fold (BF)"],
    [55,3,"CON-4 Safety and standards booklet (BK, 16 pp)"],
@@ -459,16 +459,16 @@
   ]},
   {"file":
    "brochure-library-people.md",
-   "hash":"58b2aad61d",
+   "hash":"ef461f7eb2",
    "tags":[
-   "page","colour","cover","arabic","grid","says","type","finish"
+   "page","colour","cover","arabic","grid","print","says","type"
   ],"sections":[
    [1,1,"Framework: brochure library, people and place"],
    [5,2,"When to use it"],
    [15,2,"Health and wellness (HEA)"],
    [17,3,"HEA-1 Clinic welcome fold (TF)"],
    [31,3,"HEA-2 Who treats you booklet (BK, 16 pp)"],
-   [41,3,"HEA-3 Specialist centre profile (PB, 40 pp)"],
+   [41,3,"HEA-3 Specialist centre profile (stitched or PB as prin…"],
    [53,3,"HEA-4 Wellness menu-style sheet (OS)"],
    [64,3,"HEA-5 Patient information leaflet (ZF)"],
    [74,2,"Education and training (EDU)"],
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"880250add1",
+   "hash":"6caba6a2e2",
    "tags":[
    "arabic","stock","colour","card","print","finish","type","layout"
   ],"sections":[
@@ -585,25 +585,25 @@
    [76,3,"A5 Digital companion"],
    [85,2,"Home and field services"],
    [87,3,"M1 Emergency line first"],
-   [96,3,"M2 Magnet card"],
-   [105,3,"M4 Kraft and trade colour"],
-   [114,3,"M5 Appointment slip"],
-   [123,2,"Technology and start-ups"],
-   [125,3,"K1 Transparent edge"],
-   [134,3,"K2 NFC plus print"],
-   [143,3,"K3 Mono and one colour"],
-   [152,3,"K4 Founder card, short"],
-   [161,2,"Eco and sustainable brands"],
-   [163,3,"E1 Recycled stock, one ink"],
-   [172,3,"E2 Seed or plant card"],
-   [181,3,"E3 Kraft with deep colour"],
-   [190,3,"E5 Blind emboss on natural paper"],
-   [199,2,"Choosing"],
-   [208,2,"Traps"]
+   [98,3,"M2 Magnet card"],
+   [107,3,"M4 Kraft and trade colour"],
+   [116,3,"M5 Appointment slip"],
+   [125,2,"Technology and start-ups"],
+   [127,3,"K1 Transparent edge"],
+   [136,3,"K2 NFC plus print"],
+   [145,3,"K3 Mono and one colour"],
+   [154,3,"K4 Founder card, short"],
+   [163,2,"Eco and sustainable brands"],
+   [165,3,"E1 Recycled stock, one ink"],
+   [174,3,"E2 Seed or plant card"],
+   [183,3,"E3 Kraft with deep colour"],
+   [192,3,"E5 Blind emboss on natural paper"],
+   [201,2,"Choosing"],
+   [210,2,"Traps"]
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"9e0e48fa74",
+   "hash":"9232ef17e4",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -633,9 +633,9 @@
    [184,3,"T1 Range line and price-list route"],
    [194,3,"T2 Catalogue QR on the back"],
    [203,3,"T3 Product silhouette mark"],
-   [212,3,"T5 Mini card for a sample set"],
-   [222,2,"Choosing"],
-   [231,2,"Traps"]
+   [213,3,"T5 Mini card for a sample set"],
+   [223,2,"Choosing"],
+   [232,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
@@ -697,7 +697,7 @@
   ]},
   {"file":
    "kit-spec-table.md",
-   "hash":"47a0ff3972",
+   "hash":"5e4ed74bc1",
    "tags":[
    "card","item","sheet","printer","printer's","minimums","proof","text"
   ],"sections":[
@@ -1244,7 +1244,7 @@
   ]},
   {"file":
    "document-typography.md",
-   "hash":"bc9cf8c8c2",
+   "hash":"1bc0cba2c6",
    "tags":[
    "sizes","arabic","text","columns","judgment","line","spacing","body"
   ],"sections":[

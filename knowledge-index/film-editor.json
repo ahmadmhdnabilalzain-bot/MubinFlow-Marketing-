@@ -1846,7 +1846,7 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"f9a1a5e535",
+   "hash":"686dd41e86",
    "tags":[
    "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[
@@ -1855,10 +1855,10 @@
    [12,2,"Inputs"],
    [19,2,"Steps"],
    [60,2,"Decision points"],
-   [67,2,"Output"],
-   [72,2,"Failure modes"],
-   [80,2,"Effort"],
-   [84,2,"Choosing"]
+   [68,2,"Output"],
+   [73,2,"Failure modes"],
+   [81,2,"Effort"],
+   [85,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
