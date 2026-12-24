@@ -62,15 +62,12 @@ A damped spring per axis, not a lerp, so it overshoots slightly:
 clamped to .033. Pointer x maps to 1.1 rad, y to .8 rad across the
 screen. Idle drift adds a slow sine to height, tilt and roll.
 
-## Backdrop shader
+## Backdrop
 
-A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013); haze
-from 4-octave noise warped once; a warm key at the cursor (core
-`exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool rim on the
-top-right; vignette; grain re-seeded every frame. Two nested noise calls
-cost too much on a phone; one warp is enough. Postprocess: bloom .55
-(threshold .62), noise .05, vignette, filmic tone mapping last.
+Not used: a haze or light drawn by a shader behind the glass is a picture
+drawn by code (5bc). Behind it stands a generated or real picture, or one
+plain warm near-black ground (.02, .014, .013), and the glass refracts
+that.
 
 ## The type
 

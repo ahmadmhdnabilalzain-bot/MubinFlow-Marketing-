@@ -1,5 +1,9 @@
 # Museums, culture and education: the minimum website
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy. Every
 figure comes from the studies below. [judgment]

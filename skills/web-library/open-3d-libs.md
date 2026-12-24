@@ -1,5 +1,9 @@
 # Open source: libraries that build site-level 3D techniques
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Written from each repository's licence file and README, with the file
 list read for structure. Licence is stated per entry; "technique only"
 means no code may be taken. Not seen running.

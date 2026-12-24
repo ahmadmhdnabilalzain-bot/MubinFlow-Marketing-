@@ -1,5 +1,9 @@
 # Hubtown
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 - Link: https://hubtown.co.in/
 - Kind: corporate site of a property developer: a 3D story on the home page, a
   drawn city map of its projects, and ordinary content pages

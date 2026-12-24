@@ -1,21 +1,17 @@
 // The export choice of a website order (CAP-BAKE-EXPORTS): the intake
-// answer reads into a format, a width and a frame rate; the build's
-// own files are the proof it reaches the bake. Each test fails when
-// the choice cannot get from the order to the hand-off folder.
+// answer reads into a format, a width and a frame rate. The clip it
+// filed was of shader looks, drawn by code: it is refused, in words.
 import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { CLIENT_MAX_WIDTH, exportName, exportsOf, formatsOf,
   parseExports } from './lib/web-exports.mjs';
 import { assemble } from './lib/web-assemble.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
 
-const have = fs.existsSync('/opt/pw-browsers/chromium')
-  || process.env.CHROMIUM_PATH;
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wex-'));
 const page = (props) => `<!doctype html><html lang="en" dir="ltr"><head>`
   + '<title>T</title></head><body><h1>Hi</h1><div data-mf-block='
@@ -82,49 +78,21 @@ test('the export question names 1280 and 1920 and no 4K', () => {
   assert.doesNotMatch(q, /4K|2160|3840/i);
 });
 
-const probe = (f) => JSON.parse(spawnSync('ffprobe', ['-v', 'error',
-  '-count_frames', '-select_streams', 'v:0', '-show_entries',
-  'stream=codec_name,width,height,nb_read_frames,r_frame_rate', '-of',
-  'json', f]).stdout).streams[0];
-
-test('scene-sequence with an export choice files each format in '
-  + 'handoff/exports, probed', { skip: !have }, async () => {
-  // A small size given directly, for speed; a client's words are only
-  // ever read as 1280 or 1920 (5ay).
-  const o = { dir: tmp(), files: [], exports: { format: 'both',
-    width: 320, fps: 60, words: 'mp4 and webm' } };
-  const r = await assemble(page({ looks: ['jade-flute-glass-001',
-    'ember-rays-011'], shotSeconds: 1, joinSeconds: 0.3, width: 320 }), o);
-  assert.equal(r.ok, true, r.faults);
-  const ex = r.baked[0].exports;
-  assert.deepEqual(ex.map((x) => x.format), ['mp4', 'webm']);
-  for (const x of ex) {
-    assert.match(x.file, /^handoff\/exports\/scene-.*-320w-60fps\./);
-    const p = probe(path.join(o.dir, x.file));
-    assert.equal(p.width, 320);
-    assert.equal(Number(p.nb_read_frames), x.frames);
-    assert.equal(p.codec_name, x.format === 'webm' ? 'vp9' : 'h264');
+test('a clip of shader looks, drawn by code, is refused with or without '
+  + 'an export choice, and nothing is written', async () => {
+  for (const exports of [undefined, { format: 'both', width: 320,
+    fps: 60, words: 'mp4 and webm' }]) {
+    const o = { dir: tmp(), files: [], ...(exports ? { exports } : {}) };
+    const r = await assemble(page({ looks: ['jade-flute-glass-001',
+      'ember-rays-011'], width: 320 }), o);
+    assert.equal(r.ok, false);
+    assert.match(r.faults.join(), /scene-sequence: refused, it films/);
+    assert.equal(fs.existsSync(path.join(o.dir, 'handoff')), false);
   }
-  // the page clip stays the page clip: MP4, 320 here, 30 fps
-  const clip = r.baked[0].files.find((f) => f.startsWith('baked/')
-    && f.endsWith('.mp4'));
-  assert.equal(probe(path.join(o.dir, clip)).r_frame_rate, '30/1');
-  assert.doesNotMatch(r.html, /handoff\/exports/);
 });
 
-test('an export the package refuses is refused before anything is '
-  + 'drawn, with its reasons', { skip: !have }, async () => {
-  const o = { dir: tmp(), files: [], exports: { format: 'mp4',
-    width: 3840, fps: 100 } };
-  const r = await assemble(page({ looks: ['jade-flute-glass-001',
-    'ember-rays-011'], width: 320 }), o);
-  assert.equal(r.ok, false);
-  assert.match(r.faults.join(), /export you asked for is refused: .*fps 100 /);
-  assert.equal(fs.existsSync(path.join(o.dir, 'handoff')), false);
-});
-
-test('the build step tells the maker to place the scene clip when '
-  + 'the order holds an export choice, and only then', async () => {
+test('the build step refuses, in words, an export of a shader scene '
+  + 'drawn by code, and only when the order asks for one', async () => {
   const dir = tmp();
   const intake = (v) => { const p = path.join(dir, 'i.json');
     fs.writeFileSync(p, JSON.stringify({ brief: {}, ...v })); return p; };
@@ -136,9 +104,8 @@ test('the build step tells the maker to place the scene clip when '
       artifact: 'website-concept', files: ['c.json'] }], picks: [{
       concept: 'c1' }], intake: { file: intake(v) } } });
   const asked = await make({ exports: 'WebM, 1920, 120 fps' });
-  assert.match(asked.plan.task, /own video file of a shader scene/);
-  assert.match(asked.plan.task, /webm, 1920 px wide, 60 frames/);
-  assert.match(asked.plan.task, /place the block scene-sequence/);
+  assert.equal(asked.ok, false);
+  assert.match(asked.message, /code draws no scene/);
   const none = await make({});
   assert.doesNotMatch(none.plan.task, /own video file/);
 });

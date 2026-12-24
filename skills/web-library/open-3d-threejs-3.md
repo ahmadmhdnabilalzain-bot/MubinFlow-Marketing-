@@ -1,5 +1,9 @@
 # Open source: Three.js official examples (part 3)
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Written from the source of the examples in mrdoob/three.js, whose
 licence file is MIT, so code can be adapted with credit (some example
 models and textures carry their own licences, which must be checked
