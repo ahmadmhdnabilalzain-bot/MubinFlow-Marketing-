@@ -12,7 +12,7 @@ voice guide, the platform's field limits.
 
 1. **Collect the facts.** From the data: name, size, weight, material
    or origin, ingredients, care, compatibility, warranty, delivery
-   conditions, certifications. Missing facts are listed for the
+   conditions. Never claim certification or approval. Missing facts are listed for the
    client, never invented. Done when each product has a fact block.
 2. **Find the reader's question.** For each product, the top three
    questions from reviews, chats and returns reasons. Returns are a
@@ -99,7 +99,7 @@ policy change.
 - **Written with AI.** Text made with generative AI goes in the
   structured title or structured description attribute with its source
   type marked; a title sent both ways uses the plain title [S12411,
-  S12412]. Tell the client; a person still checks every fact.
+  S12412]. Tell the client; check every fact against the product data.
 - **The vendor may rewrite a title** to match a query, using the page and
   images. A title that is already the best fit is left alone [S12411].
   Put the key attribute first so a rewrite has less to correct.
@@ -138,7 +138,7 @@ policy change.
   cent by revenue; does not fit a feed that must pass strict review.
 - Title with benefit words: fits no feed; benefit belongs in the page
   and the ad, not the title [S12411].
-- AI first draft with a human fact check: fits a large catalogue with
+- Drafted first, then checked fact by fact: fits a large catalogue with
   clean data; does not fit one with missing or contested facts.
 Choose by the product's price and doubt, then the channel's rules.
 
