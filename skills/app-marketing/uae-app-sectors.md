@@ -39,8 +39,8 @@ and repeat use. [judgment]
 
 - **Delivery and quick commerce**: users hold several apps and switch
   on price and speed. Lead with the first-order offer in the Apple Ads
-  brand and category campaigns; retain with push at meal times and
-  location-based offers; mind consent for location. Product practice:
+  brand and category campaigns. Push at meal times and location offers
+  are the client's own task; mind consent for location. Product practice:
   [ecommerce](../ecommerce/SKILL.md) and the food and delivery file in
   [industry-playbooks](../industry-playbooks/SKILL.md).
 - **Mobility (ride, rental, scooters)**: demand is local and live;

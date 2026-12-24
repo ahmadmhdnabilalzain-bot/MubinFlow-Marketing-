@@ -9,8 +9,8 @@ How many characters may an App Store app name and subtitle hold?
 
 ### Q2
 How long is the App Store keyword field and how must terms be separated?
-100 characters in total, comma-separated with no spaces; do not repeat words
-from name, subtitle or category. File: store-listing.md.
+100 bytes in total (Arabic letters take about two), comma-separated with no
+spaces; do not repeat words from name, subtitle or category. File: store-listing.md.
 
 ### Q3
 How many screenshots can you upload per device size on the App Store, and in
@@ -209,8 +209,8 @@ trial test is only read after the first charge. File:
 paywalls-and-upgrade-screens.md.
 
 ### Q41
-A keyword sheet puts the same word in the name, the subtitle and the 100
-character field. What is wrong and what is the fix?
+A keyword sheet puts the same word in the name, the subtitle and the
+100-byte field. What is wrong and what is the fix?
 Repeated words waste space; assign each term once, highest relevance to name
 and subtitle, the next tier to the field. File: aso-keywords.md.
 
@@ -234,8 +234,8 @@ platform to lead. File: uae-app-sectors.md.
 
 ### Q45
 What must wait for the client's yes in a launch, and what checks Arabic text?
-All spend, publishing and sends wait for the client's yes; Arabic is checked
-by `packages/arabic-check` and `packages/reader-panel`. File:
+All spend and publishing wait for the client's yes; Arabic passes the Arabic
+gate (`packages/arabic-check`, with its second model check). File:
 launch-and-audit-playbook.md.
 
 ### Q46

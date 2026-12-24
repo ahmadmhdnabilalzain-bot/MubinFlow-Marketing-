@@ -36,13 +36,12 @@ as unread in the files. Metric definitions live in
 ## Acting alone
 
 This pack gives practice, not permission. An agent reads consoles and
-reports, drafts listings, keyword sheets, creative briefs, event plans
-and message copy, and prepares them for release. Arabic text is
-checked by `packages/arabic-check` and the reader panel
-(`packages/reader-panel`), and the work is "checked by automated
-readers". Submitting an app version, publishing a listing, an event
-or a test, starting or changing paid campaigns, sending push or
-messages, and accepting a tracking or data declaration wait for the
+reports, drafts listings, keyword sheets, creative briefs and event
+plans, and prepares them for release. Push and paywall files are
+advice only: not a service we sell. Arabic text passes the Arabic
+gate (`packages/arabic-check`, with its second model check); a reader
+panel is an extra read and passes nothing alone. Submitting an app version, publishing a listing, an event
+or a test, starting or changing paid campaigns, and accepting a tracking or data declaration wait for the
 client's release (release level, LEDGER 4a; the owner's where the
 money or the brand is the agency's own). Inside a standing release
 (named limits, owner, end date) it may apply the changes the release lists.
