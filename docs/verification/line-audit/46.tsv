@@ -57,3 +57,17 @@ skills/web-developer/library/j10/secrets-and-config.md	113	6133fcf3c276	-	0	Keep
 skills/web-developer/library/j10/web-quality-to-handoff.md	57	eb13307e7415	287af62a8182	3	Runs hardening steps from inventory to engineering note
 skills/web-developer/library/j10/souq-launch-hardening.md	51	e3a4cf2c9656	4d9bfd0ab4b7	1	Shows a fictional shop hardening with fixes listed
 skills/web-developer/library/j10/nakheel-gallery-entry.md	46	f9e025dfc593	ee77f1832809	0	Shows a fictional gallery entry fixed after scoring
+skills/web-developer/library/legal/index.md	17	97b7c25abbf4	-	0	Points at the three starting legal pages for sites
+skills/web-developer/library/legal/cookies.md	32	6dc56cd60e45	-	0	Lists only the cookies a site really sets
+skills/web-developer/library/legal/privacy.md	52	c5b5e6e9aa8e	-	0	Gives a plain starting privacy notice to fill
+skills/web-developer/library/legal/terms.md	47	9876eb261f01	-	0	Gives plain starting terms of use to fill
+skills/web-developer/library/m13/index.md	27	24f5e04593e1	-	0	Sends AR, sound, type and data work to files
+skills/web-developer/library/m13/ar-and-model-viewer.md	107	0d232e462089	-	0	Places one product in a visitor's room by phone
+skills/web-developer/library/m13/example-gallery-sound.md	37	04fee05da6b4	-	0	Shows a fictional gallery using opt-in sound cues
+skills/web-developer/library/m13/example-showroom-ar.md	34	8e02d4a2d588	bbe61f24d400	1	Shows a fictional sofa maker using AR placement
+skills/web-developer/library/m13/fluid-type-and-fonts.md	73	7ff99d03ae0f	-	0	Sizes headings with clamp and chooses font display values
+skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md	64	1efeb227b3c4	2e8904840dfe	1	Walks a feature from brief through fallback to note
+skills/web-developer/library/m13/js-modules-and-client-data.md	157	6a726fc5b12a	-	0	Keeps scripts modular and caches server data correctly
+skills/web-developer/library/m13/physics-on-the-web.md	76	7868eb553f5e	-	0	Uses Rapier only when the visitor moves objects
+skills/web-developer/library/m13/technique-choice.md	88	187f18aea57f	fb3176cb5433	3	Picks the cheapest or depth technique a brief needs
+skills/web-developer/library/m13/web-audio.md	99	c37924655a17	-	0	Plays cues only after a press, silent first

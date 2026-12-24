@@ -58,3 +58,22 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/j10/souq-launch-hardening.md:24-26: claimed a
   screen-reader pass and a JAWS spend for the managing-director; now tree
   and keyboard pass, no reader run.
+
+## Interactive features (m13)
+
+- skills/web-developer/library/m13/example-showroom-ar.md:24: said a paid AR
+  service needs the managing-director; now the owner, since it is a new paid
+  service.
+-
+  skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md:44-45:
+  said name paid tools as settled by the managing-director; now needs the
+  owner.
+- skills/web-developer/library/m13/technique-choice.md:11: said a brand site
+  starts at the top rung; now it has depth by one of live 3D, film or 3D
+  made in advance (5bb).
+- skills/web-developer/library/m13/technique-choice.md:19-22: said a brand
+  site starts at live 3D; now one of the three, recorded (5bb).
+- skills/web-developer/library/m13/technique-choice.md:46-49: said film or a
+  still is only the fallback; now film or a sequence are equal picks.
+- skills/web-developer/library/m13/technique-choice.md:65: said Unicorn paid
+  tiers need the managing-director; now the owner.
