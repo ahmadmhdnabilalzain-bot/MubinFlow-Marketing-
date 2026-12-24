@@ -211,6 +211,8 @@ const walk = (lang: Lang) => async () => {
   expect(bar.filed, JSON.stringify(bar.said)).toBe(1);
   t.did("approval");
 
+  // the second test goes on from the order as the first one left it
+  return async () => {
   // 12. the hand-over. The client's domain is "Not yet": the build holds
   // the page only, so the hand-over waits and says so, in words, once
   const early = await s.handOver();
@@ -325,8 +327,17 @@ const walk = (lang: Lang) => async () => {
       step: string }) => x.step))}`);
   if (process.env["GU_PROOF_FILE"]) fs.appendFileSync(
     process.env["GU_PROOF_FILE"]!, `${story.join("\n")}\n`);
+  };
 };
 
 describe.each(LANGS)("website launch journey (%s)", (lang: Lang) => {
-  it("sign-up to the 30-day window", walk(lang), 480_000);
+  let handOver: (() => Promise<void>) | undefined;
+  it("sign-up to the client's approval", async () => {
+    handOver = await walk(lang)();
+  }, 480_000);
+  it("domain, delivery and the 30-day window", async () => {
+    if (!handOver) throw new Error("the first half did not finish: there "
+      + "is no approved order to hand over");
+    await handOver();
+  }, 480_000);
 });
