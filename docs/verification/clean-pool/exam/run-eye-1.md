@@ -13,8 +13,13 @@ Real reviewer calls. Three rejected, three held-out good cases.
 | h03x | good | lines and whole | C21 C29 C34 C36 C51 C91 C95 C99 C122 C127 |
 | h06x | good | lines | C20 C21 C28 C29 C34 C38 C51 C87 C88 C91 C98 C127 |
 
-- The reasons for r06, r08 and r09 agree with the owner's words by
-  meaning: screens too small and boxed, one template with words swapped.
+- r06 ("3 out of 10"): the reasons agree: tiny, flat, cut-off screens and
+  no imagery.
+- r08, r09 ("the screenshot from app looks very cheap"): agree only in
+  part. The block stopped them as one template with the content swapped
+  and a stock split hero; it did not name the screenshot (C55).
+- The later hash 58a677cbb only stops a piece being compared with its own
+  site; this run already never did, so it was not run again.
 - C21, C91 and C127 stopped all three good pieces. A good piece is a sheet
   of stills, some caught mid-scroll, which reads as overlap.
 - The second look did not remove these.
