@@ -11,6 +11,7 @@ import { stampFiles } from './logo-stamp.mjs';
 import { extraFiles } from './logo-extras.mjs';
 import { deliveryFiles } from './logo-kit-files.mjs';
 import { cardBansGate, surfaceBansGate } from './card-bans.mjs';
+import { languagesOf } from './social-languages.mjs';
 
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -59,36 +60,46 @@ export function identityOf(route, sheet) {
     palette.push({ id, name: id, hex: norm(s.fill), role: 'accent' });
   }
   const shapes = drawn.map((s) => ({ d: s.d, fill: idOf[norm(s.fill)] }));
+  // no Arabic lockup or type for a client who did not choose Arabic (5bf)
+  const ar = sheet.languages?.includes('ar') !== false;
   return {
     name: sheet.tradeName.en, slug: slugOf(sheet.tradeName.en), palette,
     ink: 'ink', paper: 'paper', mark: { grid: logo.size[0], shapes },
     wordmark: {
       latin: { text: sheet.tradeName.en, font: 'inter-bold',
         colour: 'primary' },
-      arabic: { text: sheet.tradeName.ar ?? sheet.tradeName.en,
-        font: 'noto-sans-arabic-bold', colour: 'primary' } },
+      ...(ar ? { arabic: { text: sheet.tradeName.ar ?? sheet.tradeName.en,
+        font: 'noto-sans-arabic-bold', colour: 'primary' } } : {}) },
     clearSpace: { unit: 0.25, multiple: 1 },
     minSize: { printMm: 20, screenPx: 96, iconPx: 24 },
     lockups: { gap: 0.8, wordmarkHeight: 0.42 },
     contrast: [{ text: 'ink', background: 'paper', use: 'text' }],
     type: { latin: { heading: 'inter-bold', body: 'inter-bold' },
-      arabic: { heading: 'noto-sans-arabic-bold',
-        body: 'noto-sans-arabic-bold' } },
+      ...(ar ? { arabic: { heading: 'noto-sans-arabic-bold',
+        body: 'noto-sans-arabic-bold' } } : {}) },
     pngWidths: [256] };
 }
 
 export const slugOf = (s) => String(s).toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
 
-/** Builds the kit: files (both languages, cards, signatures, stamps) and
- * the checks it passed. Throws KitRefused, naming every gap, when the
- * sheet is short or any check fails: nothing is then made. */
+/** Builds the kit: files (the sheet's languages only, cards, signatures,
+ * stamps) and the checks it passed. Throws KitRefused, naming every gap,
+ * when the sheet is short or any check fails: nothing is then made. */
 export async function makeKit(route, sheet, pictures = {}) {
+  let langs;
+  try { langs = languagesOf(sheet); } catch (e) {
+    throw new KitRefused([e.message]);
+  }
+  // the lockup is drawn around a Latin name; an Arabic-only one waits
+  if (!langs.includes('en')) {
+    throw new KitRefused(['an Arabic-only logo kit waits for the Arabic '
+      + 'lockup and guide: nothing is made']);
+  }
   const identity = fitIdentity(route, sheet);
   if (!identity) throw new KitRefused([`the mark ${route.mark} is too `
     + 'fine to pass the legibility gate at any size']);
-  const kit = await KIT.buildBusinessKit({ identity, sheet,
-    langs: ['en', 'ar'],
+  const kit = await KIT.buildBusinessKit({ identity, sheet, langs,
     ...(pictures.hero ? { photo: pictures.hero } : {}),
     ...(pictures.detail ? { detail: pictures.detail } : {}) });
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
@@ -96,10 +107,12 @@ export async function makeKit(route, sheet, pictures = {}) {
   // in colour, one colour, reversed and black, as svg, pdf and png
   const logo = (await BKK.buildKitFull(BKK.parseIdentity(identity)))
     .files.map((f) => ({ path: `logo/${f.path}`,
-      bytes: Buffer.from(f.bytes) }));
+      bytes: Buffer.from(f.bytes) }))
+    .filter((f) => langs.includes('ar')
+      || !/arabic|bilingual|-ar\b/i.test(f.path));
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
     ...stamps, ...logo, ...extraFiles(identity),
-    ...deliveryFiles(identity, logo),
+    ...deliveryFiles(identity, logo, langs),
     { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) },
     { path: 'logo/print-colours.txt', bytes: Buffer.from(colourSheet(
       colourRows(markColours(route, sheet.tradeName.en), route.spec))) }];

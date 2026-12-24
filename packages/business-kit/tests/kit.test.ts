@@ -104,7 +104,9 @@ describe("refusals cost nothing and name what is missing", () => {
     const k = await buildBusinessKit({ identity, sheet: r, logo: false,
       langs: ["en"] });
     expect(k.files.some((f) => f.path.includes("-ar."))).toBe(false);
-    expect(k.files.some((f) => f.path.startsWith("print/card"))).toBe(false);
+    // one language: its own card face, never a two-language card (5bf)
+    expect(k.files.some((f) => f.path === "print/card-1-en.pdf"))
+      .toBe(true);
   });
   it("a web address too long for a card QR", async () => {
     const r = edit((x) => {

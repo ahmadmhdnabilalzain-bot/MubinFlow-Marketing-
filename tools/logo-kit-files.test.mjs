@@ -23,7 +23,7 @@ function files(en, ar) {
   const id = identityOf(route, sheet);
   const made = Object.values(manifestNames(slugOf(en)))
     .map((path) => ({ path, bytes: Buffer.from('x') }));
-  return { id, out: deliveryFiles(id, made) };
+  return { id, out: deliveryFiles(id, made, ['en', 'ar']) };
 }
 const bytes = (out, p) => out.find((f) => f.path === p).bytes;
 const boxes = (svg) => [...svg.toString().matchAll(/ d="([^"]*)"/g)]
