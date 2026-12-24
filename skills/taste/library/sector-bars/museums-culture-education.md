@@ -26,11 +26,12 @@ back. [judgment]
 2. One idea: does one visual idea carry hero, sections and menu? (Eclipse
    disc; Penderecki soft point; ARTIS one object that changes; Benno plum
    and newspaper paper; Monet corridor and swash face)
-3. Arrival: within about 5 seconds of arriving or of the first press, is a
-   finished picture of the subject there, acting itself out? (Eclipse Trio
-   day turns to eclipse in 4 s; Monet shutters open then a 2.7 s push
-   through the door; Penderecki dust settles into a garden in about 4 s;
-   Benno title rises in about 3.7 s; ARTIS starfield on the first frame)
+3. Arrival: within 2.5 s of arriving, with nothing pressed, is a finished
+    picture of the subject there, acting itself out?
+    (Eclipse Trio day turns to eclipse in 4 s; Monet shutters open then a
+    2.7 s push through the door; Penderecki dust settles into a garden in
+    about 4 s; Benno title rises in about 3.7 s; ARTIS starfield on the
+    first frame)
 4. Chapters: are there at least 3 distinct places, rooms or chapters to
    move through, each with its own name shown? (Penderecki 7 rooms; ARTIS 7
    scales; Benno 6 chapters; Monet film 3 chapters plus 4 statements;
@@ -58,10 +59,8 @@ back. [judgment]
    jump? (wipes 0.4 s Eclipse Trio and 0.3 to 0.6 s Benno; Penderecki flat
    ground then dust; Monet camera back to the same spot in 1.5 s; ARTIS one
    camera flight)
-10. Waiting: is any wait over about 2 seconds drawn as part of the site,
-    with a count or a scene forming? (ARTIS big count with the galaxy
-    forming behind; Benno 'LOADING' running with a per cent; Monet rolling
-    counter and doorway; Penderecki points assembling)
+10. Waiting: while heavy parts load, is the content already there to read
+    and use, with no loader, counter or gate holding it?
 11. Menu and way about: does the menu or chapter list look made for this
     subject, with a state of its own? (Eclipse rows rise, others dim, a
     photo in the disc; Penderecki rules part around a row; ARTIS five photo
@@ -82,9 +81,11 @@ back. [judgment]
     or moved past? (Monet Skip; Benno pause and space bar; ARTIS Continue
     and scroll; Penderecki arrows between rooms)
 16. Sound: where a room, journey or testimony is told, is there sound made
-    for it and a visible way to stop it? (Penderecki play button and track
-    list; ARTIS slider with mute; Benno bars; Monet 'Sound on' and dots; an
-    event listing such as Eclipse Trio may be silent)
+    for it, heard only after a press on a control that names it, with a
+    visible way to stop it?
+    (Penderecki play button and track list; ARTIS slider with mute; Benno
+    bars; Monet 'Sound on' and dots; an event listing such as Eclipse Trio
+    may be silent)
 17. Words for the record: can the facts be read as text, not only watched?
     (Benno script page per chapter; Monet title, year, size and story; ARTIS
     side cards; Penderecki quote drawer; Eclipse Trio type and visibility)

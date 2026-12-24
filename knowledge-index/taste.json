@@ -2277,49 +2277,51 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "any-site.md",
-   "hash":"eaf4197f7e",
+   "hash":"2029dad468",
    "tags":[
-   "websites","craft","library","web-developer","every","chapters","film",
+   "websites","craft","every","library","web-developer","film","chapters",
    "page"
   ],"sections":[
    [1,1,"Any website: the minimum we make"],
-   [13,2,"Yes or no, from looking"],
-   [52,2,"Principles for a scene"],
-   [63,2,"How it still sells"],
-   [71,2,"Weak versions"],
-   [79,2,"How to build it"],
-   [99,2,"What a small UAE client can have"],
-   [114,2,"Also"]
+   [13,2,"Rules that bind every point, here and in each sector gu…"],
+   [33,2,"Yes or no, from looking"],
+   [72,2,"Principles for a scene"],
+   [83,2,"How it still sells"],
+   [91,2,"Weak versions"],
+   [99,2,"How to build it"],
+   [119,2,"What a small UAE client can have"],
+   [134,2,"Also"]
   ]},
   {"file":
    "automotive-mobility.md",
-   "hash":"9e4801f35f",
+   "hash":"df055d4569",
    "tags":[
-   "film","picture","scrolling","pages","vehicle","moves","paint","price"
+   "film","picture","scrolling","pages","vehicle","answers","moves",
+   "paint"
   ],"sections":[
    [1,1,"Sector bar: automotive and mobility"],
    [13,2,"Points a site must meet"],
-   [71,2,"Principles for a scene (never a scene to copy)"],
-   [79,2,"How it still sells"],
-   [85,2,"Typical weak versions"],
-   [93,2,"How to build it"],
-   [109,2,"What a small UAE client can have"],
-   [119,2,"Also"]
+   [72,2,"Principles for a scene (never a scene to copy)"],
+   [80,2,"How it still sells"],
+   [86,2,"Typical weak versions"],
+   [94,2,"How to build it"],
+   [110,2,"What a small UAE client can have"],
+   [120,2,"Also"]
   ]},
   {"file":
    "climate-sustainability-non-profit.md",
-   "hash":"c51fb916f6",
+   "hash":"886a212e98",
    "tags":[
    "floema","animal","fishing","futures","film","globe","every","scene"
   ],"sections":[
    [1,1,"Climate, sustainability and non-profit: the minimum web…"],
    [12,2,"Yes or no, from looking"],
-   [86,2,"Also"],
-   [100,2,"Principles for a scene"],
-   [112,2,"How it still sells"],
-   [121,2,"Weak versions"],
-   [131,2,"What a small UAE client can have"],
-   [150,2,"How to build it"]
+   [89,2,"Also"],
+   [103,2,"Principles for a scene"],
+   [115,2,"How it still sells"],
+   [124,2,"Weak versions"],
+   [134,2,"What a small UAE client can have"],
+   [153,2,"How to build it"]
   ]},
   {"file":
    "energy-industrial-engineering.md",
@@ -2338,64 +2340,64 @@
   ]},
   {"file":
    "finance-commodities-web3.md",
-   "hash":"c36da37a79",
+   "hash":"538371678b",
    "tags":[
    "chapters","words","painted","light","camera","craft","library",
    "screen"
   ],"sections":[
    [1,1,"Finance, commodities and Web3: the minimum website"],
    [13,2,"Yes or no, from looking"],
-   [89,2,"Principles for a scene"],
-   [99,2,"How it still sells"],
-   [110,2,"Weak versions"],
-   [119,2,"How to build it"],
-   [182,2,"What a small UAE client can have"],
-   [198,2,"Also"]
+   [90,2,"Principles for a scene"],
+   [100,2,"How it still sells"],
+   [111,2,"Weak versions"],
+   [120,2,"How to build it"],
+   [183,2,"What a small UAE client can have"],
+   [199,2,"Also"]
   ]},
   {"file":
    "food-beverage-culinary.md",
-   "hash":"5b9167b219",
+   "hash":"e0ed790421",
    "tags":[
    "land","good","meat","santioni","chartogne","kombu","screen","umami"
   ],"sections":[
    [1,1,"Food, beverage and culinary: the minimum website"],
    [15,2,"Yes or no, from looking"],
-   [104,2,"Also"],
-   [121,2,"Principles for a scene"],
-   [134,2,"How it still sells"],
-   [143,2,"Weak versions"],
-   [157,2,"What a small UAE client can have"],
-   [181,2,"How to build it"]
+   [105,2,"Also"],
+   [122,2,"Principles for a scene"],
+   [135,2,"How it still sells"],
+   [144,2,"Weak versions"],
+   [158,2,"What a small UAE client can have"],
+   [182,2,"How to build it"]
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"20585a81eb",
+   "hash":"d42c6a229c",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[
    [1,1,"Gaming, sports and entertainment: the minimum website"],
    [14,2,"Yes or no, from looking"],
-   [99,2,"Also"],
-   [117,2,"Principles for a scene"],
-   [133,2,"How it still sells"],
-   [141,2,"Weak versions"],
-   [153,2,"What a small UAE client can have"],
-   [177,2,"How to build it"]
+   [101,2,"Also"],
+   [119,2,"Principles for a scene"],
+   [135,2,"How it still sells"],
+   [143,2,"Weak versions"],
+   [155,2,"What a small UAE client can have"],
+   [179,2,"How to build it"]
   ]},
   {"file":
    "healthcare-biotech-wellness.md",
-   "hash":"488b9a71db",
+   "hash":"cc779785fd",
    "tags":[
-   "object","every","camera","model","words","never","organ","room"
+   "object","every","camera","model","words","never","organ","phone"
   ],"sections":[
    [1,1,"Sector bar: healthcare, biotech and wellness"],
    [12,2,"Points a site must meet"],
-   [71,2,"Principles for a scene (never a scene to copy)"],
-   [80,2,"How it still sells"],
-   [88,2,"Typical weak versions"],
-   [97,2,"How to build it"],
-   [113,2,"What a small UAE client can have"],
-   [122,2,"Also"]
+   [72,2,"Principles for a scene (never a scene to copy)"],
+   [81,2,"How it still sells"],
+   [89,2,"Typical weak versions"],
+   [98,2,"How to build it"],
+   [114,2,"What a small UAE client can have"],
+   [123,2,"Also"]
   ]},
   {"file":
    "index.md",
@@ -2408,65 +2410,65 @@
   ]},
   {"file":
    "luxury-fashion-watchmaking.md",
-   "hash":"9be8d7d6ae",
+   "hash":"078b181bbc",
    "tags":[
    "product","scene","colour","light","camera","least","opening","pages"
   ],"sections":[
    [1,1,"Sector bar: luxury, fashion and watchmaking"],
    [16,2,"Points a site must meet"],
-   [76,2,"Principles for a scene (never a scene to copy)"],
-   [86,2,"How it still sells"],
-   [92,2,"Typical weak versions"],
-   [100,2,"How to build it"],
-   [118,2,"What a small UAE client can have"],
-   [128,2,"Also"]
+   [73,2,"Principles for a scene (never a scene to copy)"],
+   [83,2,"How it still sells"],
+   [89,2,"Typical weak versions"],
+   [97,2,"How to build it"],
+   [115,2,"What a small UAE client can have"],
+   [125,2,"Also"]
   ]},
   {"file":
    "museums-culture-education.md",
-   "hash":"9fbd96bd5d",
+   "hash":"131faa1d57",
    "tags":[
    "monet","artis","benno","eclipse","penderecki","chapters","trio",
    "film"
   ],"sections":[
    [1,1,"Museums, culture and education: the minimum website"],
    [15,2,"Yes or no, from looking"],
-   [100,2,"Also"],
-   [114,2,"Principles for a scene"],
-   [125,2,"How it still sells"],
-   [133,2,"Weak versions"],
-   [143,2,"What a small UAE client can have"],
-   [166,2,"How to build it"]
+   [101,2,"Also"],
+   [115,2,"Principles for a scene"],
+   [126,2,"How it still sells"],
+   [134,2,"Weak versions"],
+   [144,2,"What a small UAE client can have"],
+   [167,2,"How to build it"]
   ]},
   {"file":
    "real-estate-architecture-hospitality.md",
-   "hash":"78106560e1",
+   "hash":"0532dcc2e0",
    "tags":[
-   "place","phone","screen","home","never","price","renders","colours"
+   "phone","place","screen","home","never","price","renders","colours"
   ],"sections":[
    [1,1,"Sector bar: real estate, architecture and hospitality"],
    [11,2,"Points a site must meet"],
-   [68,2,"Principles for a scene (never a scene to copy)"],
-   [78,2,"How it still sells"],
-   [85,2,"Typical weak versions"],
-   [93,2,"How to build it"],
-   [111,2,"What a small UAE client can have"],
-   [122,2,"Also"]
+   [67,2,"Principles for a scene (never a scene to copy)"],
+   [77,2,"How it still sells"],
+   [84,2,"Typical weak versions"],
+   [92,2,"How to build it"],
+   [110,2,"What a small UAE client can have"],
+   [121,2,"Also"]
   ]},
   {"file":
    "tech-ai-saas.md",
-   "hash":"be76284cac",
+   "hash":"37651a3093",
    "tags":[
    "cards","page","change","craft","library","product","web-developer",
    "seen"
   ],"sections":[
    [1,1,"Tech, AI and SaaS: the minimum website"],
    [15,2,"Yes or no, from looking"],
-   [81,2,"Principles for a scene"],
-   [91,2,"How it still sells"],
-   [101,2,"Weak versions"],
-   [109,2,"How to build it"],
-   [167,2,"What a small UAE client can have"],
-   [184,2,"Also"]
+   [82,2,"Principles for a scene"],
+   [92,2,"How it still sells"],
+   [102,2,"Weak versions"],
+   [110,2,"How to build it"],
+   [168,2,"What a small UAE client can have"],
+   [185,2,"Also"]
   ]}
  ]},
  {"dir":"library/social","files":[

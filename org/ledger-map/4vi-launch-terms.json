@@ -1427,9 +1427,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "org/ledger-scope.json"
+   "org/ledger-scope.json",
+   "tools/lib/sector-bar-concept.mjs",
+   "tools/sector-bar.test.mjs"
   ],
-  "why": "handed to the website agents; the checks are briefed"
+  "why": "concepts record one of three depths; speed checks open"
  },
  {
   "id": "5bc",

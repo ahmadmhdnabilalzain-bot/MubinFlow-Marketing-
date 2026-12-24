@@ -75,11 +75,12 @@ back. All thresholds are our own bar. [judgment]
     globe, a real tanker; Z: figures on moving tiles, partner names one at
     a time; I: each brand frozen in a crystal; K: all 10,000 pieces in a
     wheel and gallery. E has none and fails this.)
-13. Arrival: is the first picture finished within 10 s, with no button to
-    pass, and does any wait show the brand's shape? (M: 5.7 s; Z: about
-    9 s, the mark as loader; I: about 7 s, a wireframe dome that becomes
-    the scene; E: about 8.4 s, a diamond that becomes a window. K took 31 s
-    once and about 10 s later: a fault, not a model.)
+13. Arrival: is the first picture finished with no button to pass, main
+    content within 2.5 s, and nothing holds the content: no loader, counter
+    or gate?
+    (M: 5.7 s; Z: about 9 s, the mark as loader; I: about 7 s, a wireframe
+    dome that becomes the scene; E: about 8.4 s, a diamond that becomes a
+    window. K took 31 s once and about 10 s later: a fault, not a model.)
 14. Made for this client: are all models, paintings, photographs and film
     made for this business, in one hand? (All five.)
 15. Phone: is it the same world recomposed for a tall screen, every

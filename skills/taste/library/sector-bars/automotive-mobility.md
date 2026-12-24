@@ -62,7 +62,8 @@ so no point asks for either from the sites alone.
     stacked, with the action pinned or in the header and pickers that work by
     touch (S a portrait film of its own cut; F services become full-screen
     photographs; L price bar pinned; R "Design yours" moves into the header).
-16. Smooth: 60 frames a second at rest (all five).
+16. Smooth: does it scroll and answer smoothly on an ordinary laptop and
+    phone (60 frames a second is the aim)?
 17. Sells: order, book or enquire is within 2 actions from every screen, and
     at least one real price or "from" figure is written where the buyer
     compares (L pinned "starting at"; P monthly figure on each hero; R price

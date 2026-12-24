@@ -33,11 +33,13 @@ A reviewer answers each on desktop and on phone, with what they saw. Any
    opens a liquid window to the 3D helmet at 7.1 s; Messenger press to walk and
    the planet dives; Star Atlas click bursts to white and the flight begins;
    Tracing Art a work opens its record; Siena a push spins the reel)
-4. Arrival: is there a loader or gate that is the brand's own object in motion,
-   with the first screen usable within about 10 s? (Lando Norris monogram
-   drawn, usable at 7.1 s; Messenger wobbling envelope, usable at 8 s; Star
-   Atlas emblem and loading line, 3 to 6 s; Tracing Art ribbon of works that
-   bursts, about 10 s; Siena shutter bars, about 5 s)
+4. Arrival: is the brand's own object in motion on the first screen, with
+    main content within 2.5 s, and nothing holds the content: no loader,
+    counter or gate (age only where the trade needs it)?
+    (Lando Norris monogram drawn, usable at 7.1 s; Messenger wobbling
+    envelope, usable at 8 s; Star Atlas emblem and loading line, 3 to 6 s;
+    Tracing Art ribbon of works that bursts, about 10 s; Siena shutter bars,
+    about 5 s)
 5. Page and chapter changes: is every change drawn for this site, about 0.3 to
    3 s? (Lando Norris a lime 4 covers and bursts, about 2.8 s; Messenger
    slanted sheet, 0.5 to 1.3 s; Siena black then the header slides down, 1.3 s;

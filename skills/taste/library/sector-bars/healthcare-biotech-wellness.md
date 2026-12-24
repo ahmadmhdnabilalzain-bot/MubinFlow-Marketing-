@@ -40,9 +40,9 @@ looking, desktop and phone. It is a bar to meet, never a scene to copy.
 8. World: one palette with one accent, held on every chapter (M near-black,
    ivory, gold; Se greens and lime; V pale sky, blue; A dusty violet; G
    white with one colour a demo).
-9. Arrival: the object is there within 10 s and is built or revealed by a
-   composed move with the words following (M about 0.4 s; Se about 0.6 s; V 5
-   to 7 s; A about 7 s cold; G about 2.5 s).
+9. Arrival: is main content there within 2.5 s, the object then built or
+    revealed by a composed move with the words following, and nothing holds
+    the content: no loader, counter or gate?
 10. Menu or map: the parts of the offer are one press away on every screen,
     and hovering shows what will open (V area list with organ glow; M
     header, slider and tabs; Se frosted panels 0.25 to 0.3 s; G home and
@@ -62,7 +62,8 @@ looking, desktop and phone. It is a bar to meet, never a scene to copy.
     3D rooms; no stock faces anywhere).
 15. Phone: composed for itself, object first, one column, full-screen menu or
     bottom drawer, touch for every action (V; M; Se; A).
-16. Smooth: 60 frames a second at rest (V, M, Se, A; G not measured).
+16. Smooth: does it scroll and answer smoothly on an ordinary laptop and
+    phone (60 frames a second is the aim)?
 17. Sells: a visitor can book, buy or ask from every screen, and sees a price
     or "from" figure before contact where the client has one (M prices and a
     booking button everywhere; Se price and sticky buy bar; V has neither and

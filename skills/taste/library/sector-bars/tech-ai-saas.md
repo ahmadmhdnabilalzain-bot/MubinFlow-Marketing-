@@ -52,10 +52,11 @@ back. All thresholds are our own bar. [judgment]
    black scan to white sales page; A: dark story to light proof; Kr: one
    tint a room; N: one flat colour a chapter.)
 8. Arrival: is it a built sequence (a mark or subject assembling, words
-   landing), finished within 8 s with no button? (O: the coaster's outline
-   sweeps and becomes it, about 7 s; T: the mark, then a slot opens, about
-   7 s; A: about 5.7 s with a counter and portrait; Kr: typed greeting,
-   then the house rises, 3 to 5 s.)
+    landing) that runs while the content is already usable, with nothing
+    holds the content: no loader, counter or gate?
+    (O: the coaster's outline sweeps and becomes it, about 7 s; T: the mark,
+    then a slot opens, about 7 s; A: about 5.7 s with a counter and
+    portrait; Kr: typed greeting, then the house rises, 3 to 5 s.)
 9. Changes: is each change of chapter or page designed, not a plain cut?
    (O: sideways card wipes 0.8 s, a card growing to full screen 1.5 s;
    T: grey, route lines, logo, slot, about 4 s; A: the page shrinks into a
