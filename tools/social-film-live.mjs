@@ -58,8 +58,9 @@ const brief = { business: 'Dune Bakery', sector: 'bakery, Al Quoz, Dubai',
   goals: 'One Instagram reel (video) over the next week: the baker '
     + 'speaks to the camera about the morning bake, then the loaves '
     + 'come out. More walk-in customers on weekday mornings',
-  tone: 'warm, local, plain', days: [] };
+  tone: 'warm, local, plain', days: [], languages: ['en'] };
 const SCRIPT = { kind: 'reel', platform: 'instagram', day: '2026-12-23',
+  hashtags: ['#Dubai', '#Bakery', '#DuneBakery'],
   picture: 'A bakery counter in Al Quoz with a tray of loaves, early '
     + 'morning light',
   caption: { en: 'Fresh from the oven at seven. Dune Bakery, Al Quoz.',
