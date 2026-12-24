@@ -1,9 +1,13 @@
 // Which of the two video models makes a clip (LEDGER 4pa, rule 5 of
 // unit w-gen-models): Happy Wan for a start or end frame, 1080p or
 // more than 30 s; Muse Video 2.0 for the rest.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { chooseVideo, VIDEO_RULE } from "../src";
 import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 describe("the rule, as data", () => {
   it("has a reason and a dated source on each row", () => {
