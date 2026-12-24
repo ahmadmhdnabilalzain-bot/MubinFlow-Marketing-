@@ -206,6 +206,12 @@
     "d)."
    ]
   },
+  "payFirst": {
+   "dialect-held": [
+    "Your dialect order waits: we check formal A",
+    "rabic only."
+   ]
+  },
   "signup-error": {
    "order-replaced": [
     "Dates changed: old page closed. Pay this o",
