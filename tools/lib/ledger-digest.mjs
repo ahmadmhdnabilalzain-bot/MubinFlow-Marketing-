@@ -108,3 +108,6 @@ export function digestFiles(root) {
   return fs.existsSync(f) ? [{ file: DIGEST_FILE,
     text: digestOf(fs.readFileSync(f, "utf8")) }] : [];
 }
+
+/** The inputs of the list beside the ledger. A stub until built. */
+export const ruleInputs = () => ({});
