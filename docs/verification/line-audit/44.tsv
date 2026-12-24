@@ -39,7 +39,7 @@ skills/video-production/finding-the-idea.md	221	fc3aa34122b9	-	0	Turns a claim i
 skills/video-production/format-methods-campaigns.md	203	220ec892f167	a9404f12c69a	1	Gives steps for adverts, explainers, photo, property and fashion.
 skills/video-production/format-methods-stories.md	192	3101fff24592	deb6627cf62c	2	Gives steps for brand films, stories, testimonials and events.
 skills/video-production/worked-decisions.md	234	f789fac2c43d	29312aaf5fde	1	Walks through ten forks and the senior choice for each.
-skills/video-production/formats-and-trends.md	237	a113fb3262b1	ac7e4a9c3d3e	1	Picks short formats and runs the monthly UAE trend watch.
+skills/video-production/formats-and-trends.md	237	a113fb3262b1	10b871c850b3	1	Picks short formats and runs the monthly UAE trend watch.
 skills/video-production/framing-composition.md	298	4656d1501b8b	-	0	Sets shot size, subject position and two-shape framing per shot.
 skills/video-production/light-numbers.md	52	1d6398523bf5	-	0	Gives sun heights, distance falloff and filter strengths for Dubai.
 skills/video-production/light.md	259	6d8dd39b500a	95aeb01257f8	1	Plans soft light, skin exposure and mixed-light fixes.
@@ -49,7 +49,7 @@ skills/video-production/performance-rights-and-screens.md	176	825f46c5db39	c3573
 skills/video-production/permits-and-consent.md	141	9e68b4cc1589	6e6f1a3bc80e	1	Clears permits, drone pilot and consent forms before any shoot.
 skills/video-production/phone-shooting.md	104	cb6b13964d44	-	0	Briefs a phone filmer and accepts or rejects their footage.
 skills/video-production/photography.md	106	d6ee2c093f57	5d86a0fc72ee	1	Writes still-photo shot briefs and selection rules by subject.
-skills/video-production/plan-scoring.md	201	31a87cf85922	bca7751fab9f	1	Scores a video plan on seven lines and gates the spend.
+skills/video-production/plan-scoring.md	201	31a87cf85922	a2d47fc37a4c	1	Scores a video plan on seven lines and gates the spend.
 skills/video-production/preproduction.md	97	49cce61f0b6f	085f3cac8802	3	Turns a concept into script, storyboard, shot list, call sheet.
 skills/video-production/production-design.md	209	2e240f5bd190	-	0	Dresses set, wardrobe and product; controls glare and contrast.
 skills/video-production/programmatic-video.md	110	26f1755c8f65	b6ba557d0419	1	Renders template videos from data and ships them as drafts.
@@ -84,7 +84,7 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	501	b59f68441a72	-	1	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	238	7353680dfca9	-	0	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	238	7353680dfca9	5af5a74888a5	1	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.
@@ -93,7 +93,7 @@ skills/web-developer/checklists/master-guide-2.md	4	ad0144327ee7	-	0	Points to m
 skills/web-developer/checklists/master-guide-3.md	4	8b9aede50a5e	-	0	Points to moved build rules 43 to 52.
 skills/web-developer/checklists/master-guide.md	4	1969822beebb	-	0	Points to moved build rules 1 to 21.
 skills/web-developer/checklists/minimum-bar.md	4	05031ef68ec0	-	0	Points to the moved minimum quality bar.
-skills/web-developer/checklists/pre-handoff.md	161	cc242554629a	40062aec2e96	1	Gates a build on evidence before the manager sees it.
+skills/web-developer/checklists/pre-handoff.md	161	cc242554629a	3fb11e727fb3	1	Gates a build on evidence before the manager sees it.
 skills/web-developer/checklists/premium-brand-site.md	4	dd5dca54440a	-	0	Points to the moved premium brand site checklist.
 skills/web-developer/checklists/review.md	50	492dbe9b5d09	-	0	Reviews another builder's site and ranks its defects.
 skills/web-developer/examples/assessment-website-sahaab.md	99	b97320bcf3d2	-	0	Shows a clinic site assessed from outside, findings labelled.

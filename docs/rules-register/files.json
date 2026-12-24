@@ -53324,7 +53324,7 @@
   },
   {
    "id": "skills/community-manager/examples/community-rules-rimal.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
     "Allergy and health items are never a machine row; the ",
@@ -53424,8 +53424,8 @@
    "rules": 14,
    "kinds": "social-content social-campaigns",
    "words": [
-    "offer. The full reply waits for the Arabic Editor. Never ",
-    "an ⏎ Never copy their spelling back."
+    "offer. The full reply follows the Arabic Editor's read. ",
+    "Never an ⏎ Never copy their spelling back."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53866,12 +53866,12 @@
   },
   {
    "id": "skills/community-manager/frameworks/response-windows.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
     "and when a client asks for \"instant replies\". Do not copy ",
-    "a window from ⏎ states when a person replies, never an ",
-    "answer."
+    "a window from ⏎ states when the client's own person ",
+    "replies, never an answer."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53919,7 +53919,7 @@
     "skills/community-manager/frameworks/whatsapp-economics-a",
     "nd-policy.md"
    ],
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content social-campaigns",
    "words": [
     "> Advice only. We do not answer WhatsApp chats; we direct ",
@@ -54820,7 +54820,7 @@
   },
   {
    "id": "skills/community-manager/playbooks/turn-messages-into-leads.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
     "4. Qualify with at most three questions: what, where, ",
@@ -54855,7 +54855,7 @@
   },
   {
    "id": "skills/community-manager/playbooks/write-community-rules.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
     "limits, owner and end date; what it never does; how an ",
@@ -56072,7 +56072,7 @@
   },
   {
    "id": "skills/compositor/frameworks/crop-arithmetic-phone-footage.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "refuses enlargement, so every crop must be paid for in ",
@@ -56313,11 +56313,11 @@
   },
   {
    "id": "skills/compositor/frameworks/who-does-the-work.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "## What it refuses today ⏎ knowledge of the craft, never ",
-    "as a route. We book no shoot: where a"
+    "## What it refuses today ⏎ preview only, never in a ",
+    "delivered film (5ai)."
    ],
    "check": "review",
    "reasonKey": "guidance",

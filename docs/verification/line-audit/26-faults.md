@@ -360,3 +360,13 @@
   7.5 gate; now 9 of 10 with no line under 8.
 - skills/film-producer/checklists/plan-check.md line all: followed the old 7
   7.5 gate; now 9 of 10 with no line under 8.
+
+## gates-reach single-line mends
+
+- skills/film-editor/library/m10/content-credentials-handoff.md
+- skills/film-editor/library/m10/photosensitivity-check.md
+- skills/film-editor/playbooks/keep-generated-sources.md
+- skills/film-editor/playbooks/words-and-captions.md
+- skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md
+- skills/film-producer/library/money-development/playbook-develop-a-concept.md
+- skills/film-producer/library/money-development/talent-and-buyout-terms.md

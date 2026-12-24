@@ -27,17 +27,17 @@ skills/operations-manager/checklists/signoff-qa-report.md	20	537d979ab9ce	-	0	si
 skills/operations-manager/checklists/signoff-website-launch.md	41	82590b86f6f2	-	0	sign-off items for a bilingual site launch
 skills/operations-manager/examples/answers-daleel.md	110	2a6535f595f9	-	0	filled security questionnaire for a home care client
 skills/operations-manager/examples/bottleneck-tharwa.md	95	e52478bf132a	-	0	finding the tax review constraint in a weekly post line
-skills/operations-manager/examples/capacity-bias-abu-dhabi.md	57	badb736718ef	014e4fc176b2	0	estimating bias turns a safe load into an overload
+skills/operations-manager/examples/capacity-bias-abu-dhabi.md	57	badb736718ef	014e4fc176b2	1	estimating bias turns a safe load into an overload
 skills/operations-manager/examples/change-price-sharjah.md	58	09588862337a	b3d40de4fd35	1	parked cost method for out-of-scope hours
 skills/operations-manager/examples/incident-wrong-post-sahaab.md	50	6ca70fb36368	-	0	first thirty minutes after a wrong broadcast to opted-out numbers
-skills/operations-manager/examples/kappa-dubai-agency.md	61	0d3208599899	784f0f73bc4b	0	chance-corrected agreement between two cause coders
+skills/operations-manager/examples/kappa-dubai-agency.md	61	0d3208599899	784f0f73bc4b	1	chance-corrected agreement between two cause coders
 skills/operations-manager/examples/margin-memo-ajman.md	65	ffe302fc383a	2809746e06d2	2	margin memo with a two-way check row
 skills/operations-manager/examples/ops-review-rimal.md	170	7a33a8b73b2e	-	0	computed operations review for a content line
 skills/operations-manager/examples/questionnaire-tharwa.md	73	9b3c687195b9	-	0	security questionnaire answers for an advisory firm
-skills/operations-manager/examples/replay-dubai-clinic.md	48	eb3f8177c55e	48afb978a80d	0	classifying queued reminders after an outage
+skills/operations-manager/examples/replay-dubai-clinic.md	48	eb3f8177c55e	48afb978a80d	1	classifying queued reminders after an outage
 skills/operations-manager/examples/resource-confirmation-sahaab.md	107	46e69fef5788	-	0	people, hours, tools and start date for a clinic
 skills/operations-manager/examples/service-levels-manar.md	51	0703e5737902	-	0	tiered response targets priced from the log
-skills/operations-manager/examples/signoff-draw-video.md	44	186b2bd3133f	917662a1c751	0	sign-offs that overload a video editor
+skills/operations-manager/examples/signoff-draw-video.md	44	186b2bd3133f	917662a1c751	1	sign-offs that overload a video editor
 skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure to slow paid search when technicians are full
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
 skills/operations-manager/frameworks/access-management.md	160	85af5af71393	-	0	joiners, leavers, client roles and urgent recovery
@@ -63,7 +63,7 @@ skills/operations-manager/library/g12/index.md	16	14651c3596f8	-	0	list of unit 
 skills/operations-manager/library/g12/month-end-close.md	58	99d96b122d98	-	0	ten close steps and quality gate
 skills/operations-manager/library/g12/procure-to-pay.md	60	eed6f795661e	-	0	purchase approval limits, payables and receivables
 skills/operations-manager/library/g12/prompt-and-eval-ops.md	72	8c1b535139a1	-	0	versioning prompts and regression tests with gates
-skills/operations-manager/library/g12/restore-and-recovery-drill.md	89	cf303d71659e	318033875875	0	restic commands run and quarterly drill steps
+skills/operations-manager/library/g12/restore-and-recovery-drill.md	89	cf303d71659e	318033875875	1	restic commands run and quarterly drill steps
 skills/operations-manager/library/g12/secrets-and-devices.md	79	a0b5d66c2b86	-	0	password vaults, keys, laptops and leavers
 skills/operations-manager/library/g12/security-controls.md	127	7095b1a01d23	-	0	twenty-five security controls and test intake
 skills/operations-manager/library/g12/uae-hr-admin.md	75	3b6451cabbfc	facfff89b6ef	1	wage rules, hiring steps and company filings
@@ -75,10 +75,10 @@ skills/operations-manager/library/l5/l5-example-spc.md	37	9503cd377918	2c4574ed2
 skills/operations-manager/library/l5/lean-value-stream.md	94	f81ca868c7a4	-	0	mapping waiting time across agency work
 skills/operations-manager/library/l5/rca.md	88	435f677def38	-	0	five whys, fishbone and Pareto choice
 skills/operations-manager/library/l5/service-management.md	121	204a5dcb43ce	-	0	blameless review, problem log and request catalogue
-skills/operations-manager/library/l5/spc.md	105	e41daeceaf6d	5e7e7f447199	0	individuals charts, signals and capability
+skills/operations-manager/library/l5/spc.md	105	e41daeceaf6d	5e7e7f447199	1	individuals charts, signals and capability
 skills/operations-manager/library/m4/backup-restic-borg.md	121	b6a38cf6d94f	-	0	restic and Borg run side by side
 skills/operations-manager/library/m4/index.md	18	049bfe809df6	-	0	list of unit M4 open-source files
-skills/operations-manager/library/m4/m4-example-backup-status.md	40	a00ed9992511	f41276097cf4	0	choosing backup and status tools for a studio
+skills/operations-manager/library/m4/m4-example-backup-status.md	40	a00ed9992511	f41276097cf4	1	choosing backup and status tools for a studio
 skills/operations-manager/library/m4/status-uptime.md	99	c7240a64e60d	-	0	Uptime Kuma and Gatus settings and choice
 skills/operations-manager/library/m4/workflow-open-source.md	98	91cf8cbdb40a	6e7efaac81b3	1	licence reading for Activepieces and n8n
 skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0	How we build, shadow, run and retire an automation safely

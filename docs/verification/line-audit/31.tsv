@@ -61,7 +61,7 @@ skills/marketing-analyst/playbooks/deep-dive.md	131	e1d2e7070411	-	0	Answer one 
 skills/marketing-analyst/playbooks/effectiveness-case.md	142	773729f00771	-	0	Write an effectiveness case from baseline and evidence.
 skills/marketing-analyst/playbooks/experiment-analysis.md	183	193e34d50467	39c806a9a23c	1	Check design, read effect, decide by the preset rule.
 skills/marketing-analyst/playbooks/forecast-and-pacing.md	192	ba627819ccec	-	0	Forecast with a range and judge pacing to date.
-skills/marketing-analyst/playbooks/measurement-method.md	144	a23bf99c857b	889bbbf50407	0	Pick the method, check limits, claim no more.
+skills/marketing-analyst/playbooks/measurement-method.md	144	a23bf99c857b	889bbbf50407	1	Pick the method, check limits, claim no more.
 skills/marketing-analyst/playbooks/measurement-plan.md	212	4353e708b427	-	0	Write the measurement plan with scripted checks.
 skills/marketing-analyst/playbooks/monthly-client-report.md	172	625c3ebf1871	524b16584445	1	Build the monthly report for Account Manager sign-off.
 skills/marketing-analyst/playbooks/monthly-learning-log.md	114	5b4fb9e20252	bde60789bfe5	1	Log tests, findings and recurring corrections monthly.
@@ -86,23 +86,23 @@ skills/marketing-strategist/checklists/review-checks.md	53	266a57f0e890	-	0	Bloc
 skills/marketing-strategist/checklists/review-recommendation.md	42	abe0c5e331c1	-	0	Strategist reviews the recommendation against the dossier and strategy.
 skills/marketing-strategist/examples/audience-survey-daleel-home-care.md	52	be5882e4bd55	9261249d43ff	1	Plan research: interviews and poll the client runs, read cautiously.
 skills/marketing-strategist/examples/borrowed-ratio-khayal-furniture.md	48	f6c86bc5d3a4	-	0	Treat a borrowed 60:40 split as a benchmark tested in stages.
-skills/marketing-strategist/examples/calendar-shift-nujum-tutoring.md	56	6de59416c3de	cc967220d583	0	Re-weight monthly budget when Ramadan moves between years.
+skills/marketing-strategist/examples/calendar-shift-nujum-tutoring.md	56	6de59416c3de	cc967220d583	1	Re-weight monthly budget when Ramadan moves between years.
 skills/marketing-strategist/examples/competitor-watch-daleel.md	188	3a8da3cb43a6	-	0	Read rivals' public ads, prices and reviews into dated implications.
 skills/marketing-strategist/examples/creator-programme-rimal-roastery.md	61	a356b13e0726	9f36d27ffd57	2	Advise a creator budget, contract list and pass lines.
 skills/marketing-strategist/examples/dossier-daleel-home-care.md	208	75d27d78e1a4	9f06ea5058dc	2	Show a full dossier for a capacity-bound local service.
 skills/marketing-strategist/examples/dossier-website-only-wadi-dental.md	169	6b6e91eac8c3	76b71d654875	1	Fill public research and mark client facts Not known, with askee.
 skills/marketing-strategist/examples/effectiveness-case-rimal-roastery.md	64	b469a32cbfea	-	0	Write an effectiveness case with holdout, causes and limits.
-skills/marketing-strategist/examples/forecast-gates-tamr-meal-box.md	71	31440b33c674	2f8d7774c07d	0	Set cost ceiling, three cases, release gates and effect dates.
+skills/marketing-strategist/examples/forecast-gates-tamr-meal-box.md	71	31440b33c674	2f8d7774c07d	1	Set cost ceiling, three cases, release gates and effect dates.
 skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md	112	c61615b384c8	21415cc8480e	1	Gate a launch whose date the client does not control.
-skills/marketing-strategist/examples/odds-and-reach-badiya-tours.md	51	45fe481dd88b	a294c039a119	0	Turn booking mix into odds and cost a niche reach test.
+skills/marketing-strategist/examples/odds-and-reach-badiya-tours.md	51	45fe481dd88b	a294c039a119	1	Turn booking mix into odds and cost a niche reach test.
 skills/marketing-strategist/examples/offline-plan-daleel-home-care.md	35	99088c661869	d7cb535c5779	1	Advise a boards test with a control city and pause clause.
 skills/marketing-strategist/examples/pillars-tharwa-advisory.md	159	b17d3023e70f	08d2121b5f3f	4	Turn B2B segments into dated pillars, ideas and tests.
 skills/marketing-strategist/examples/plan-for-a-non-marketer-noor-bakery.md	28	9f82b2acd514	9bab6e497efa	1	Choose platforms and mix for a vague client, one line why.
-skills/marketing-strategist/examples/replan-lamsa-pilates.md	71	eff8b6474e50	7cf2ef873cbe	0	Re-rank a slipping plan by value per remaining day.
+skills/marketing-strategist/examples/replan-lamsa-pilates.md	71	eff8b6474e50	7cf2ef873cbe	1	Re-rank a slipping plan by value per remaining day.
 skills/marketing-strategist/examples/roadmap-daleel-home-care.md	121	1cf32976f356	88bf6cc10181	1	Sequence a 90-day roadmap with gates, dependencies and reviews.
 skills/marketing-strategist/examples/strategy-rimal-roastery.md	281	e3ce45150eff	-	0	Show a signed e-commerce strategy with KPI tree and scenarios.
 skills/marketing-strategist/examples/strategy-sahaab-clinic.md	272	0636d839c368	c95e46053979	1	Show a regulated appointment strategy with claims register and funnel.
-skills/marketing-strategist/examples/test-sums-safar-luggage.md	54	b2c644e2572f	895b993f768c	0	Run power and margin sums before a geo test or survey.
+skills/marketing-strategist/examples/test-sums-safar-luggage.md	54	b2c644e2572f	895b993f768c	1	Run power and margin sums before a geo test or survey.
 skills/marketing-strategist/examples/win-plan-rimal-roastery.md	77	ecdce61cd70d	5d644d9b3491	2	Write the internal how-we-win plan from the assessments.
 skills/marketing-strategist/frameworks/ai-in-strategy-work.md	81	f4c2f8ef3ec8	-	0	Says what AI drafts, what is checked and what stays judged.
 skills/marketing-strategist/frameworks/angle-log.md	99	42884dda4b5f	-	0	Keep one row per message angle with its result.
@@ -116,7 +116,7 @@ skills/marketing-strategist/frameworks/content-planning.md	165	f26ff9956d18	3667
 skills/marketing-strategist/frameworks/creative-testing.md	119	eb8b82173dd2	-	0	Set a test matrix, sample floor and verdict before launch.
 skills/marketing-strategist/frameworks/creator-programme.md	206	1e5e5fe55b2f	332378113fa6	1	Advise creator choice, fees, contract terms and measures.
 skills/marketing-strategist/frameworks/crisis-and-complaint-response.md	198	59926e97cb6a	-	0	Grade a complaint, draft replies, set who acts by when.
-skills/marketing-strategist/frameworks/decide-under-uncertainty.md	196	2459ed4ba931	1f11b8966120	0	Weigh a decision with ranges, base rates and cost of delay.
+skills/marketing-strategist/frameworks/decide-under-uncertainty.md	196	2459ed4ba931	1f11b8966120	1	Weigh a decision with ranges, base rates and cost of delay.
 skills/marketing-strategist/frameworks/derive-the-plan.md	107	32b3ab5aeb32	b06fb23e8bf8	1	Derive platforms, formats and mix from a plain intake.
 skills/marketing-strategist/frameworks/emerging-channels.md	104	5d09d0c7b11f	4e216997ee2d	1	Test a new channel for buyer, measure, cost and pass line.
 skills/marketing-strategist/frameworks/events-and-sponsorship.md	109	26388079d0b4	-	0	Advise whether to sponsor, with break-even and follow-up.

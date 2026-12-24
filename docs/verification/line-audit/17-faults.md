@@ -165,3 +165,16 @@
 - skills/community-manager/frameworks/patient-enquiries-and-privacy.md, step
   5: was 'by phone'; now app alert and email. Why: urgent matters in the
   comments: nobody phones (settled 2026-12-24).
+
+## gates-reach single-line mends
+
+- skills/community-manager/examples/arabizi-refund-complaint.md
+- skills/community-manager/examples/conflicting-orders-night-delivery.md
+- skills/community-manager/examples/copied-post-surge-zahra.md
+- skills/community-manager/examples/review-strike-dental.md
+- skills/community-manager/examples/sample-hidden-comments-farha.md
+- skills/community-manager/frameworks/affected-families-script.md
+- skills/community-manager/frameworks/arabic-english-mixed.md
+- skills/community-manager/frameworks/holding-statement.md
+- skills/community-manager/frameworks/incident-conflicting-orders.md
+- skills/community-manager/frameworks/measuring-answers.md

@@ -24,7 +24,7 @@ owns Arabic quality; this file says what you decide before asking.
      money, law, a question about religion) or the meaning unclear:
      reply in Arabic script with the editor-approved holding line for
      the class from [holding lines](holding-lines.md), with a phone
-     offer. The full reply waits for the Arabic Editor. Never an
+     offer. The full reply follows the Arabic Editor's read. Never an
      English-only line as the default for the unknown, and no Arabic
      drafted from the comment, because the spelling hides the words.
      Never copy their spelling back.
@@ -108,14 +108,14 @@ the words to avoid.
 
 ## When the automated check is not enough
 
-A complaint window does not wait for the editor's hours. Keep, in
+The Arabic Editor works at any hour, so nothing waits for a duty start;
+a reply that needs release waits only for the client. Keep, in
 `community-rules`, holding lines in Arabic and English that the Arabic
-Editor has already approved (the harm named in a slot, a person, a
-time). At night send only those, inside the window, and queue the full
-reply for the editor's next duty start; log both times. Never send an
-unreviewed Arabic complaint reply to save the clock. The same holds
-for a statement: Arabic marked unreviewed is a draft, never a post
-(see the incident run sheet, rule 10).
+Editor has already approved (the harm named in a slot, a person, a time).
+Send one inside the window while the full reply waits for release; log
+both times. Never send an unreviewed Arabic complaint reply to save the
+clock. The same holds for a statement: Arabic marked unreviewed is a
+draft, never a post (see the incident run sheet, rule 10).
 
 ## When the standard move is wrong
 

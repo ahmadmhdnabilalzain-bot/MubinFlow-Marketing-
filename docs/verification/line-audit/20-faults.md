@@ -341,3 +341,13 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/crisis-and-recall-copy.md line 22: said a UK
   food guide's recall content as fact for the UAE; now marked as our own
   checklist, not a UAE rule. Why: UAE only.
+
+## gates-reach single-line mends
+
+- skills/copywriter/examples/laundry-typical-figure.md
+- skills/copywriter/frameworks/testing-copy.md
+- skills/copywriter/library/g2/insight-and-tension.md
+- skills/copywriter/library/g2/marketplace-copy.md
+- skills/copywriter/library/l8/app-store-copy.md
+- skills/copywriter/library/l8/copy-operations-and-mentoring.md
+- skills/copywriter/playbooks/paid-ad-copy.md

@@ -31,7 +31,7 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | rules | 27 | 201 KB |
 | craft | 1512 | 10017 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5427 KB |
+| studies | 988 | 5428 KB |
 | review-bar | 226 | 1256 KB |
 | order-steps | 36 | 253 KB |
 

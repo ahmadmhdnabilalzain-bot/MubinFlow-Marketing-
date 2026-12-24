@@ -169,3 +169,7 @@ wrong in each goes to the lead in the report.
   map was one line out from "to behaviour" on. Corrected.
 - skills/web-developer/frameworks/brand-design-references.md: 130 told "the
   lead", no client-work role; now the account-manager.
+
+## gates-reach single-line mends
+
+- skills/web-developer/SKILL.md

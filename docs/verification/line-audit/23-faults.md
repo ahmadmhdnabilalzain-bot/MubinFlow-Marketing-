@@ -258,3 +258,11 @@ Line numbers are those of the text as read.
   month gives about 25,000 in 3 weeks, short of 26,032.
 - skills/cro-specialist/library/f5/video-on-page.md, line 68: said "broken link
   split across lines"; now "working link". The file is in frameworks.
+
+## gates-reach single-line mends
+
+- skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md
+- skills/crm-email-specialist/library/g6/build-and-test-an-email.md
+- skills/cro-specialist/SKILL.md
+- skills/cro-specialist/library/f5/growthbook-setup.md
+- skills/cro-specialist/library/j8/listing-tests.md

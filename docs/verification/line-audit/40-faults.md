@@ -532,3 +532,17 @@ One line a fault: file, line after mending, said, now, why.
   ours reads or runs it.
 - skills/social-listening/voice-of-customer-synthesis.md line 17: said: "hand
   reading"; now: "close reading"; why: no person of ours reads.
+
+## gates-reach single-line mends
+
+- skills/social-media-manager/frameworks/response-matrix.md
+- skills/social-media-manager/frameworks/staff-authored-content.md
+- skills/social-media-manager/library/f3/craft-a-short-post.md
+- skills/social-media-manager/library/f3/index.md
+- skills/social-media-manager/library/j2/creator-roi.md
+- skills/social-media-manager/library/j2/index.md
+- skills/social-media-manager/library/j2/plan-the-strategy-layer.md
+- skills/social-media-manager/library/j2/run-a-creator-deal.md
+- skills/social-media-manager/library/m6/capacity-model.md
+- skills/social-media-manager/library/m6/index.md
+- skills/social-media-manager/playbooks/briefing-first-meeting.md

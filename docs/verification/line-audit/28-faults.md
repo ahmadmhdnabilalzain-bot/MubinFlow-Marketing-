@@ -159,3 +159,11 @@
   Commemoration Day date was unconfirmed; uae-market holds it (30 November).
 - skills/graphic-designer/sources.md: kept S37 (US copyright) and S51
   (Firefly), cited nowhere once those lines were mended. Entries removed.
+
+## gates-reach single-line mends
+
+- skills/graphic-designer/library/j10/print-and-site-to-handoff.md
+- skills/graphic-designer/playbooks/art-direction-and-junior-review.md
+- skills/graphic-designer/playbooks/paid-ads.md
+- skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md
+- skills/gulf-reader/sources.md

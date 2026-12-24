@@ -69,7 +69,7 @@ answering a complaint.
   bot.
 - WhatsApp: free text only inside the 24-hour window, templates
   outside it [S5][S15054]; automation needs a route to a human [S4].
-  So a hand-off at 23:00 to a person who starts at 09:00 is
+  So a hand-off at 23:00 to the client's person who starts at 09:00 is
   still inside the window; one that waits past 24 hours needs a template,
   written in advance.
 

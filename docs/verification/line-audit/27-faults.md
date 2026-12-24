@@ -163,3 +163,10 @@
 - skills/graphic-designer/library/f1/tools-canva-depth.md, "Connector": said
   a Canva connector was listed and to use it. The app gives the agent none;
   now the agent specifies and the client's staff build.
+
+## gates-reach single-line mends
+
+- skills/film-producer/sources.md
+- skills/film-producer/templates/production-plan.md
+- skills/graphic-designer/library/f1/free-tool-route.md
+- skills/graphic-designer/library/f1/iconography.md

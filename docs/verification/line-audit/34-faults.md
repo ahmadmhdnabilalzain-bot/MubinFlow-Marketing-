@@ -429,3 +429,13 @@ Line numbers are those of the text as read.
   Said: designer's [print framework](../graphic-designer/frameworks/print.md)
   Now: designer's print framework (the graphic-designer pack's print file)
   Why: linked outside the pack
+
+## gates-reach single-line mends
+
+- skills/operations-manager/examples/capacity-bias-abu-dhabi.md
+- skills/operations-manager/examples/kappa-dubai-agency.md
+- skills/operations-manager/examples/replay-dubai-clinic.md
+- skills/operations-manager/examples/signoff-draw-video.md
+- skills/operations-manager/library/g12/restore-and-recovery-drill.md
+- skills/operations-manager/library/l5/spc.md
+- skills/operations-manager/library/m4/m4-example-backup-status.md

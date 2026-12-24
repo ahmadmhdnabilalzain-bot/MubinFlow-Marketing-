@@ -26,11 +26,11 @@ skills/project-manager/examples/maktab-website-launch.md	55	2a13b2c6aee0	36cfb38
 skills/project-manager/examples/meeting-notes-rimal.md	60	185deaa1fcf5	-	0	Records a two-round ideas meeting with actions and dissent.
 skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows an amber status report with red item decisions.
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
-skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	-	1	Shows a logo service plan with scope, rounds and price.
+skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	3a12db63f469	1	Shows a logo service plan with scope, rounds and price.
 skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Shows a client-facing service update with next choices.
 skills/project-manager/frameworks/budget-and-commercials.md	200	339ded2033d9	f9a8ba58fa1f	4	Tracks budget, spend and forecast; hands facts to the accountant.
 skills/project-manager/frameworks/capacity-and-flow.md	144	9e055e6f4877	a347c3005e1b	1	Limits work in progress and shows overload per agent.
-skills/project-manager/frameworks/critical-path-and-buffers.md	192	2f43d8663d2b	168ae818a91c	0	Finds the critical path and says whether dates hold.
+skills/project-manager/frameworks/critical-path-and-buffers.md	192	2f43d8663d2b	168ae818a91c	1	Finds the critical path and says whether dates hold.
 skills/project-manager/frameworks/delivery-metrics.md	93	09a079299263	-	0	Measures throughput, on-time and rework each week.
 skills/project-manager/frameworks/documentation-standards.md	100	32ea90c4bd6d	f7a13075e645	1	Keeps one source of truth, naming and versions.
 skills/project-manager/frameworks/estimate-at-completion.md	214	e6acb3f6b608	-	0	Gives a forecast range and tests whether it is believable.
@@ -53,8 +53,8 @@ skills/project-manager/library/g10/g10-closure-noor.md	46	001ce7144925	28bba4ce2
 skills/project-manager/library/g10/g10-event-rimal.md	51	43cda7f5d3d2	-	0	Advice-only example of a tasting event back-plan.
 skills/project-manager/library/g10/g10-schedule-sim-rimal.md	80	940cb23a67ce	a498d2bd92d6	2	Shows a schedule risk run and its lever.
 skills/project-manager/library/g10/g10-website-sahaab.md	49	f571b177a565	-	0	Shows site acceptance cases and live checks.
-skills/project-manager/library/g10/index.md	56	e63960ca79a0	f74c7e279797	0	Points each planning brief to its toolkit file.
-skills/project-manager/library/g10/lead-times-uae.md	114	7bca1deb1591	148ab490ed3c	0	Turns authority times into planned permit dates.
+skills/project-manager/library/g10/index.md	56	e63960ca79a0	f74c7e279797	1	Points each planning brief to its toolkit file.
+skills/project-manager/library/g10/lead-times-uae.md	114	7bca1deb1591	148ab490ed3c	1	Turns authority times into planned permit dates.
 skills/project-manager/library/g10/lessons-register.md	111	9247fe5823e5	7eb7b204127b	1	Records lessons, decisions and issues with owners.
 skills/project-manager/library/g10/procurement.md	129	30352bfd2f96	a293107e3212	4	Scores supplier quotes and sets order terms.
 skills/project-manager/library/g10/production-coordination.md	98	8d3687a47b18	113fdaf1d157	2	Advice-only dependency view of a shoot day.
@@ -62,25 +62,25 @@ skills/project-manager/library/g10/project-charter.md	146	d97564cb3e4b	7f6ba2334
 skills/project-manager/library/g10/project-closure.md	97	e0bb32fe0d5a	d3e76072a800	3	Closes acceptance, accounts, access and lessons.
 skills/project-manager/library/g10/quality-plan.md	110	a512cccbc3c8	29bfc3a617c6	1	Sets quality targets and reads defect trends.
 skills/project-manager/library/g10/resource-levelling.md	107	04d4d89c34e0	9bc9df23ee98	2	Levels shared capacity and draws schedules.
-skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	a353251169a9	0	Sizes time and money reserves from simulations.
+skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	a353251169a9	1	Sizes time and money reserves from simulations.
 skills/project-manager/library/g10/website-delivery.md	117	9c1a9b80079e	a5a5d798b24d	1	Runs site build phases through test and switch.
 skills/project-manager/library/m4/index.md	14	ea15987b840b	-	0	Lists the free task and time tool files.
 skills/project-manager/library/m4/m4-example-tool-choice.md	37	a2237b80aa61	-	0	Shows choosing a task tool against listed needs.
 skills/project-manager/library/m4/task-tools-open-source.md	106	6aea7cf5c139	-	0	Compares open task tools and how to set up.
 skills/project-manager/library/m4/time-tracking-kimai.md	101	96e22f22be8f	4e930d15497d	3	Sets up time tracking and reconciles hours.
-skills/project-manager/library/worked-examples/alain-launch-independence.md	37	66cccae65872	792c5dd47376	0	Shows the joint chance with one shared approver.
+skills/project-manager/library/worked-examples/alain-launch-independence.md	37	66cccae65872	792c5dd47376	1	Shows the joint chance with one shared approver.
 skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md	40	34561bde987e	e3622833039c	1	Times a push from the client's own order hours.
 skills/project-manager/library/worked-examples/fujairah-change-batch.md	24	3a0ec8d2f74d	-	0	Splits four change requests item by item.
 skills/project-manager/library/worked-examples/index.md	16	c572e9fb5d76	-	0	Lists the worked examples of the methods.
 skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md	44	9b4acea15dfa	a6d947cf0e29	1	Shows a date that cannot hold with options.
 skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	-	0	Commits a turnaround at the 85th percentile.
-skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	41	e41931e7ca8f	6293e5882159	0	Shows the full earned-value set with silence rule.
+skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	41	e41931e7ca8f	6293e5882159	1	Shows the full earned-value set with silence rule.
 skills/project-manager/playbooks/assign-and-brief.md	146	4ef733eff063	-	0	Picks owner and signer and writes a nine-field brief.
-skills/project-manager/playbooks/change-control.md	175	ec746cc58326	-	0	Costs change options and records who decides.
+skills/project-manager/playbooks/change-control.md	175	ec746cc58326	3b9eb51430c0	1	Costs change options and records who decides.
 skills/project-manager/playbooks/client-input-chasing.md	98	a90c002f8983	-	0	Chases client inputs in writing and moves dates.
 skills/project-manager/playbooks/consolidate-feedback.md	124	b76da20a8a60	5d3ae8ebe7fb	4	Merges feedback into one sheet per counted round.
 skills/project-manager/playbooks/creator-waves.md	96	64c98eee98e4	-	0	Advice-only wave plan for creator posts.
-skills/project-manager/playbooks/estimate-and-schedule.md	157	75606ba7dd28	fb12926bb30e	0	Estimates tasks and gives a date verdict first.
+skills/project-manager/playbooks/estimate-and-schedule.md	157	75606ba7dd28	fb12926bb30e	1	Estimates tasks and gives a date verdict first.
 skills/project-manager/playbooks/incident-response.md	83	3ce85ba1bfdc	e01dae70b663	1	Contains a wrong live item and keeps evidence.
 skills/project-manager/playbooks/launch-runbook.md	162	3a0c17cec4dc	1615a3a3afc7	3	Runs launch tasks, tracking checks and watch hours.
 skills/project-manager/playbooks/meeting-kickoff.md	154	054ff1da1f02	09638217d223	1	Chairs the internal kickoff and records decisions.
@@ -100,17 +100,17 @@ skills/project-manager/playbooks/tender-costing.md	156	b8a3749d03ab	9fe910d847b7
 skills/project-manager/sources.md	730	cf8467dce450	-	0	Dated source register for every cited figure.
 skills/project-manager/templates/meeting-notes.md	51	a919631a1ca6	-	0	Fixed shape of the meeting-notes document.
 skills/project-manager/templates/project-plan.md	125	e37f7c9e020c	-	0	Fixed shape of the project-plan document.
-skills/project-manager/templates/service-plan.md	56	a30d0e503c41	-	0	Fixed shape of the service plan.
+skills/project-manager/templates/service-plan.md	56	a30d0e503c41	a0f571c9341c	1	Fixed shape of the service plan.
 skills/project-manager/templates/service-update.md	52	9531ac0d7ed3	-	0	Fixed shape of the service-update document.
 skills/project-manager/templates/status-report.md	79	0836ceab0346	-	0	Fixed shape of the status-report document.
 skills/project-manager/templates/task-log.md	46	834915a86d1c	-	0	Fixed shape of the task-log document.
 skills/project-manager/templates/website-launch.md	62	9e02111afe26	-	0	Fixed shape of the website-launch document.
 skills/project-manager/tools.md	85	8956f2208955	-	0	States what a tracker tool must do.
 skills/project-manager/uae.md	171	f74aa466bc99	23a08f253723	1	Puts the UAE week, holidays and permits on plans.
-skills/quality-reviewer/SKILL.md	250	12fd9e1f871a	-	0	Judges rendered work fresh and names one move.
+skills/quality-reviewer/SKILL.md	250	12fd9e1f871a	df0945d418a1	1	Judges rendered work fresh and names one move.
 skills/quality-reviewer/checklists/attempt-acceptance.md	55	f9902467df77	-	0	Answers every accept row before refusing or accepting.
 skills/quality-reviewer/checklists/blind-score-sheet.md	61	c1ed7554de4f	-	0	Records one judge's scores and ranks.
-skills/quality-reviewer/checklists/creator-piece.md	79	08f3bfe8f2b5	8c2b2335cfaa	0	Advice-only check of a creator-made piece.
+skills/quality-reviewer/checklists/creator-piece.md	79	08f3bfe8f2b5	8c2b2335cfaa	1	Advice-only check of a creator-made piece.
 skills/quality-reviewer/checklists/design-review.md	61	32be43ca4894	-	0	Returns or holds a design export.
 skills/quality-reviewer/checklists/film-audit.md	98	f29a39c1180c	-	0	Audits a finished film on the export.
 skills/quality-reviewer/checklists/final-listen.md	59	4bdf95d04e6c	-	0	Runs a machine read-back on paid audio.

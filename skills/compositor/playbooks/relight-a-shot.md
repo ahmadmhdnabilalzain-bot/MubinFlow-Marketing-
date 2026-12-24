@@ -18,8 +18,8 @@ grade pass exists, read it; grade is the Colourist's), the brief.
 Relighting that moves or adds a light is refused by the edit bench
 until a service is connected: a grade changes the whole picture, not
 where light falls. The bench can do a shape-masked local correction
-(a lift, a balance, a vignette). Anything more is a service or a
-person. See [who does the work](../frameworks/who-does-the-work.md).
+(a lift, a balance, a vignette). Anything more is a service or a new
+shot. See [who does the work](../frameworks/who-does-the-work.md).
 
 ## Steps
 

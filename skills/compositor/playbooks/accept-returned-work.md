@@ -68,8 +68,7 @@ Shot S<n> frames a-b, task, version v<nn>: ACCEPT | ACCEPT WITH NOTES |
 RETURN. Passed: measure = value (target). Failed: frame f, measure =
 value (target), fix wanted. For the blind viewers: frames to read.
 Hours: briefed x, used y.
-Enlargement or added frames: service, version, factor, cost against
-the estimate.
+Resize or added frames: method, factor, measures.
 ```
 
 ## Worked example (Sahaab Skin Clinic, a cream tub, not a person)

@@ -332,3 +332,11 @@ Line numbers are those of the text as read.
   sentence with no subject: "prices only on 1 January...""; now "Meta changes
   prices only on those dates". an agent could not tell who changes prices or
   what moves.
+
+## gates-reach single-line mends
+
+- skills/creative-director/frameworks/production-budgets.md
+- skills/creative-director/frameworks/production-quotes.md
+- skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md
+- skills/creative-director/library/m15/playbook-line-review.md
+- skills/creative-director/library/m15/playbook-route-for-brief.md

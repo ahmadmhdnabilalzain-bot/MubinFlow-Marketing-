@@ -176,7 +176,9 @@ answers.
 
 Method: take the classes in [intent classes](intent-classes.md); for
 each, write what the agent may do alone, who gets the rest, and the
-clock. Set the person hours first: a call centre on duty 08:00 to
+clock. We do not answer WhatsApp: this map is for the client's own agent
+and people, and its windows and after-hours lines are theirs. Set the
+person hours first: a call centre on duty 08:00 to
 22:00 (invented) means from 22:00 the agent sends only the approved
 holding line, which names the hour a person answers; it answers no
 class itself after hours except by that line, and it never invents a

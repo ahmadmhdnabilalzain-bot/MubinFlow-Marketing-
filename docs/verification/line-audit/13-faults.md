@@ -1737,3 +1737,7 @@ joined across line breaks and cut short where long.
   panel; the file says elsewhere the Arabic gate passes it. Said: "passed by
   the reader panel and client-approved," Now: "passed by the Arabic gate (4me)
   and client-approved,"
+
+## gates-reach single-line mends
+
+- skills/account-manager/templates/client-update.md

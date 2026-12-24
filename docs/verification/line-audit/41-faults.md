@@ -362,3 +362,11 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   because: a text list prints "1 or 2" though the component takes more.
 - skills/studio-catalogue/graphics.md line 96: says: labels: 1 or 2; wrong
   because: a text list prints "1 or 2" though the component takes more.
+
+## gates-reach single-line mends
+
+- skills/sound-designer/examples/peak-ledger-showroom.md
+- skills/sound-designer/frameworks/spatial-and-delivery-formats.md
+- skills/sound-designer/library/sound-craft/mix-space-and-buses.md
+- skills/sound-designer/playbooks/effects-to-picture.md
+- skills/sound-designer/playbooks/make-the-sound-pass.md
