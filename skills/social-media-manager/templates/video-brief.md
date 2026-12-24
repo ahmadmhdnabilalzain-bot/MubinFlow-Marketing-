@@ -64,7 +64,7 @@ it and adds only its own part. No promise of reach.
 - Cut-down derivation: per cut-down, the beats lifted from the master
   and what is re-cut or re-recorded.
 - Deliverables: master, cut-downs, cover frame, caption files.
-- Dates: shoot, first cut, review, publication (YYYY-MM-DD HH:MM).
+- Dates: client filming (if any), first cut, review, publication (YYYY-MM-DD HH:MM).
 
 ## Script
 

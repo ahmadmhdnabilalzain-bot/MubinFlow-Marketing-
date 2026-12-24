@@ -39,7 +39,7 @@ assets; the Project Manager reads Post slots and Post assets.
   (moving dates say "estimate"), the action (post, adapt, stay silent)
   and why, with source tags.
 - Capacity: assets the Graphic Designer and Copywriter can deliver,
-  and the shoot days (dates).
+  and the client filming days (dates).
 - Standing release limits: what the released posts may not do, the
   owner (agent id or named person with role) and end date
   (YYYY-MM-DD); platforms and slots are in the tables below.

@@ -24,7 +24,7 @@ vendor report, not evidence-based targets. [S173]
    and give the median per format. Show your arithmetic."
 2. Caption variants: "Write five caption variants for this topic in
    this tone, each starting with a different first line, in English
-   and in Gulf Arabic, with the keyword in the first sentence."
+   (formal Arabic too only if the brief asks), with the keyword in the first sentence."
 3. Reel ideas: "Give ten reel ideas tied to these three brand values;
    for each give the first three seconds, the on-screen text and who
    would send it to whom."

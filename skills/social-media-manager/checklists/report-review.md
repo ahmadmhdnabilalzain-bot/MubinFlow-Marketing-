@@ -1,6 +1,7 @@
 # Checklist: report review
 
-Run before sending the weekly `social-report`.
+Run before the internal weekly `social-report` goes to the Account
+Manager (the client gets one report a period, not a weekly one).
 
 - [ ] Same week window as last week; time zone stated.
 - [ ] Planned posts equal published posts, or each difference is
