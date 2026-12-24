@@ -57,8 +57,8 @@ export async function raiseHelp(k: HostKit, client: string,
     lang: String(f.get("lang")) === "ar" ? "ar" : "en",
     ...(await stepOfPage(k, client, page).then((s) => s ? { step: s }
       : {})) };
-  const r = await marketingRaiseTicket({ store: k.ports.store,
-    notify: k.ports.notify, now }, client, input);
+  const r = await marketingRaiseTicket({ store: k.ports.store, now },
+    client, input);
   return r.ok ? { ok: true as const }
     : { ok: false as const, code: r.code, message: r.message };
 }
