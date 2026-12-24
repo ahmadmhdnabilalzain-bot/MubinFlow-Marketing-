@@ -86,14 +86,16 @@ await shot("15-back-and-answered");
 
 // the team's question and a file, sent with the server gone
 const question = p.getByTestId("question");
-await p.locator("details summary").first().click();
+const attach = p.locator("details")
+  .filter({ has: p.locator('input[type="file"]') }).first();
+await attach.locator("summary").click();
 stop();
 note("server KILLED again");
 await question.locator("textarea").fill("Licence 123, invented");
 await question.locator("button[type=submit]").click();
-await p.locator('input[type="file"]').setInputFiles({ name: "menu.txt",
+await attach.locator('input[type="file"]').setInputFiles({ name: "menu.txt",
   mimeType: "text/plain", buffer: Buffer.from("honey cake, date cake") });
-await p.locator("details button[type=submit]").click();
+await attach.locator("button[type=submit]").click();
 await p.getByTestId("kept-unsent").nth(1).waitFor({ timeout: 30_000 });
 note("the screen keeps the answer and the file");
 await shot("16-offline-question-and-file");
