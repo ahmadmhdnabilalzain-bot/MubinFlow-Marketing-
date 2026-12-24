@@ -12,13 +12,14 @@ const base = (clips: object[], extra: object) => ({
   safe: { top: 269, bottom: 672, left: 65, right: 65 },
   fonts: [{ id: 'f', lang: 'en', weight: 700, file: 'f.woff2' },
     { id: 'g', lang: 'ar', weight: 700, file: 'g.woff2' }],
-  sources: [],
+  sources: [{ id: 'scene', kind: 'photograph', path: 'scene.jpg' }],
   tracks: [{ id: 'main', clips }],
   ...extra,
 });
 
-const glow = (id: string, from: number, to: number) =>
-  ({ id, component: 'glow', from, to, props: {} });
+// the clips of an example show a real picture: no clip draws its own
+const shot = (id: string, from: number, to: number) =>
+  ({ id, component: 'picture', from, to, props: { source: 'scene' } });
 
 /** The join as one entry of a composition's `joins`. */
 export function joinEntry(def: JoinDef) {
@@ -29,8 +30,8 @@ export function joinEntry(def: JoinDef) {
 
 export function joinExample(def: JoinDef): unknown {
   const e = def.meta.example;
-  return base([glow('clip-a', 0, e.at + e.frames - 1),
-    glow('clip-b', e.at, FRAMES - 1)], { joins: [joinEntry(def)] });
+  return base([shot('clip-a', 0, e.at + e.frames - 1),
+    shot('clip-b', e.at, FRAMES - 1)], { joins: [joinEntry(def)] });
 }
 
 export function moveEntry(def: MoveDef) {
@@ -40,7 +41,7 @@ export function moveEntry(def: MoveDef) {
 }
 
 export function moveExample(def: MoveDef): unknown {
-  return base([glow('clip-a', 0, FRAMES - 1)],
+  return base([shot('clip-a', 0, FRAMES - 1)],
     { camera: { moves: [moveEntry(def)] } });
 }
 
@@ -52,6 +53,6 @@ export function finishEntry(def: FinishDef) {
 }
 
 export function finishExample(def: FinishDef): unknown {
-  return base([glow('clip-a', 0, FRAMES - 1)],
+  return base([shot('clip-a', 0, FRAMES - 1)],
     { finish: [finishEntry(def)] });
 }

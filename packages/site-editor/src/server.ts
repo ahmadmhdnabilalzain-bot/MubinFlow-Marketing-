@@ -25,7 +25,7 @@ const ATLAS = /^(atlas|env)[a-z-]*\.jpg$/;
 class BadRequest extends Error {}
 
 function preset(u: URL): PresetName {
-  const n = u.searchParams.get("preset") ?? "beams";
+  const n = u.searchParams.get("preset") ?? "tilt";
   const drawn = marketingDrawnReason(n);
   if (drawn) throw new BadRequest(drawn);
   if (!(MARKETING_EDITOR_PRESETS as readonly string[]).includes(n))

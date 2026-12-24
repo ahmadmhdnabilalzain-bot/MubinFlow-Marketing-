@@ -1,7 +1,7 @@
 // One system through a carousel, by code (LEDGER 4zd): what the designer
 // drew is brought into line with what the piece holds. A photograph runs
 // to every edge, every photographed frame is laid out alike, one ground
-// and one carried line cross the set, and our made-up data says so once.
+// crosses the set, and our made-up data says so once. Nothing is drawn.
 const PHOTO = (height) => ({ source: 'photo', box: { x: 0, y: 0, w: 1080,
   h: height }, crop: [0, 0, 1, 1], radius: 0, scrim: 'both' });
 const KICKER = 40;
@@ -29,7 +29,7 @@ function framed(f, i, k, like) {
     : { ...f, picture: PHOTO(k.height ?? 1350), text };
 }
 
-/** The document with the piece's carried line, and the example label on
+/** The document as one system, with the example label on
  * a photograph whose monitor shows our made-up data. */
 export function carried(doc, k) {
   if (!Array.isArray(doc?.frames)) return doc;
@@ -39,7 +39,7 @@ export function carried(doc, k) {
     .find((d) => d.id === m.screen)?.label).find(Boolean);
   const { thread: _t, ...rest } = doc;
   const thread = k.w.design.thread;
-  // one system, one ground: a carried line never crosses two darks
+  // one system, one ground
   const ground = thread && doc.frames[0]?.ground;
   const like = textOf(doc.frames);
   return { ...rest, ...(thread ? { thread } : {}),

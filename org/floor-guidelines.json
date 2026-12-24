@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "fe174168860865a0eaee81e9d687e259",
-  "7ca810fea1922d8d5bb002686b9f7a6f"
+  "2e5206e364a1e6a4e2cd2de42db5d15e",
+  "b312fbbb14388026b6729d05325fc7f0"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -3829,6 +3829,43 @@
      "new": [
       "as a working calculator or form, or a supplied card or",
       "screen capture"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "Liquid, smoke, scenes and objects are never drawn by code"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software.md:29",
+     "old": [
+      "or a drawn mechanism"
+     ],
+     "new": [
+      "or a film of it"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:30",
+     "old": [
+      "with live-looking numbers (Baseten, Dust)."
+     ],
+     "new": [
+      "with real figures only; never drawn in code (5bc)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:180",
+     "old": [
+      "A drawn mechanism of the product in the first screen, with",
+      "numbers on it."
+     ],
+     "new": [
+      "The real product in the first screen, with its real figures",
+      "on it."
      ]
     }
    ]

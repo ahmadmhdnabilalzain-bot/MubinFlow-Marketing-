@@ -10,6 +10,7 @@ import { LIMITS, placeable } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 
 const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');
+const { UNPLACEABLE } = await import('./lib/web-runtime/registry.mjs');
 const ROWS = ['post-grade', 'clip-scrub', 'strands-hair', 'ktx2-model',
   'atmos-hero', 'portal-scene', 'shatter-shards', 'alpha-loop',
   'ui-motion-piece', 'layer-stack', 'blur-lens-effects', 'distort-effects',
@@ -21,7 +22,8 @@ const all = Object.values(SETS).flatMap((s) => s.blocks);
 
 test('the orders ask for every block of the rows, each once', () => {
   // a row whose block draws an object in code has no order: it is refused
-  const rows = ROWS.filter((id) => !DRAWN_BLOCKS[id]);
+  const rows = ROWS.filter((id) => !DRAWN_BLOCKS[id]
+    && !UNPLACEABLE[id]);
   assert.ok(rows.length < ROWS.length);
   assert.deepEqual([...all].sort(), [...rows].sort());
 });

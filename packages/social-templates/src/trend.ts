@@ -152,8 +152,7 @@ string {
       + `${fs.readFileSync(photo).toString("base64")})`;
   }
   const t = tokensOf(inp.brand);
-  return `background-image:linear-gradient(${150 + n * 40}deg,`
-    + `${mix(t.g, t.a, 0.2 + n * 0.12)},${mix(t.g, t.i, 0.16)})`;
+  return `background-color:${mix(t.g, t.i, 0.12)}`;
 }
 
 function bodyOf(inp: TrendInput, px: number, w: number): string {

@@ -49,9 +49,9 @@ test('the page assembler and the library shut the same effects',
     const fx = await ts('packages/site-shaders/src/index.ts');
     const shut = fx.MARKETING_EFFECT_NAMES.filter(
       (n) => !fx.MARKETING_OFFERED_EFFECTS.includes(n));
-    // the page assembler also shuts the four grounds drawn by code
-    assert.deepEqual([...shut, 'beams', 'grain', 'mesh', 'noise'].sort(),
-      [...refused('fx-piece')].sort());
+    // the four grounds drawn by code are shut on both sides
+    assert.deepEqual([...new Set([...shut, 'beams', 'grain', 'mesh',
+      'noise'])].sort(), [...refused('fx-piece')].sort());
     const cards = Object.keys(EFFECT_SHOWS)
       .filter((n) => /cards/.test(EFFECT_SHOWS[n]));
     assert.deepEqual(cards.sort(), [...fx.MARKETING_CARD_EFFECTS].sort());

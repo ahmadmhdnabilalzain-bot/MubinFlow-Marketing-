@@ -18,7 +18,6 @@ import { createHash, randomUUID } from 'node:crypto';
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const studioDir = new URL('../../packages/studio/', import.meta.url)
   .pathname;
-const repoDir = new URL('../../', import.meta.url).pathname;
 
 /** The steps a motion may carry, and the props the seam fills itself. */
 export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
@@ -27,9 +26,9 @@ export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
 /** Props of a component that the seam makes; the writer gives none. */
 export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
   'outlineAscent', 'outlineDescent'] };
-/** The Rive files the order may play (name -> file in the repository). */
-export const RIVE_FILES = { birb:
-  'lab/cap-map/video-b/cm-vb-rive-play/source/birb.riv' };
+/** Why no stock Rive character is offered: code draws it (5bc). */
+const RIVE_OWN = 'rive.file is the id of a Rive file the client attached '
+  + 'to the order; a stock character is never offered';
 /** What `alpha` may be, and the studio's kind each one writes. */
 export const ALPHA_KINDS = { true: 'webm-vp9', prores: 'prores-4444' };
 export const LOTTIES = ['loader', 'tick', 'word'];
@@ -47,9 +46,9 @@ export const STEPS_TEXT = [
   '- lottie: { make: loader | tick | word, text, lang }: a light '
   + 'animation written from code and laid over the plate; or { file: '
   + '<id> }: a Lottie the client attached to the order, played as it is.',
-  '- rive: { file: birb, inputs: { dance: true } }: a Rive character '
-  + 'file played over the plate; inputs by name; `file` may be the id '
-  + 'of a Rive file the client attached to the order.',
+  '- rive: { file: <id>, inputs }: a Rive file the client attached to '
+  + 'the order, played over the plate; inputs by name. No stock '
+  + 'character is offered.',
   '- alpha: true or "prores": also deliver the motion alone on a clear '
   + 'background to lay over the client\'s own footage: true gives WebM '
   + 'with alpha, "prores" gives a ProRes 4444 MOV for an editor.',
@@ -148,10 +147,9 @@ export async function stepsRefusal(motion, files) {
     }
   }
   const rv = motion.rive;
-  if (rv && !RIVE_FILES[rv.file]) {
+  if (rv) {
     const g = files?.[rv.file] ? pickFile(files, rv.file, 'rive',
-      'rive.file') : { why: `rive.file is one of ${Object.keys(RIVE_FILES)
-      .join(', ')}${files ? ', or a Rive file of the order' : ''}` };
+      'rive.file') : { why: RIVE_OWN };
     if (g.why) bad(g.why);
   }
   return out;
@@ -258,12 +256,11 @@ async function wordLottie(lk, spec) {
 /** Plays a Rive file to alpha frames (inputs by name). */
 export async function riveFrames(spec, files) {
   const { renderRive } = await import(pkg('studio/src/rive/index.ts'));
-  const own = RIVE_FILES[spec.file] ? undefined : files?.[spec.file];
-  if (!RIVE_FILES[spec.file] && !own) throw new Error('rive.file '
-    + `"${spec.file}" is neither a sample nor a file of this order`);
+  const own = files?.[spec.file];
+  if (!own) throw new Error(`rive.file "${spec.file}": ${RIVE_OWN}`);
   const dir = seqDir(`rive-${JSON.stringify(spec)}-${own?.sha256 ?? ''}`);
-  const r = await renderRive({ file: own ? own.path : path.join(repoDir,
-    RIVE_FILES[spec.file]), outDir: dir, width: 384, height: 384,
+  const r = await renderRive({ file: own.path, outDir: dir, width: 384,
+  height: 384,
   frames: 60, fps: 30, prefix: 'f',
   ...(spec.stateMachine ? { stateMachine: spec.stateMachine } : {}),
   ...(spec.inputs ? { inputs: spec.inputs } : {}) });

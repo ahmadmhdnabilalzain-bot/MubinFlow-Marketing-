@@ -10,6 +10,7 @@ const num = (s: string | undefined) => (s !== undefined && s !== ""
   && Number.isFinite(Number(s)) ? Number(s) : undefined);
 
 // pieces the owner's bans refuse (docs/standards/ui-bans-2.md, part C):
+// a loader on its own is a page wait, which a built site never has;
 // orbs and "thinking" dots stand for "smart" or busy where nothing is
 // being made; an assistant pill is a control that does nothing
 const BANNED: Record<string, string> = {
@@ -17,10 +18,12 @@ const BANNED: Record<string, string> = {
     + "nothing is being made", "loader-dots": "\"thinking\" dots where "
     + "nothing is being made", "assistant-pill": "a pill that stands for "
     + "\"smart\" and does nothing",
+  "loader-bar": "a page wait; a built site has no loading screen",
+  "loader-ring": "a page wait; a built site has no loading screen",
 };
 
 function piece(id: string, n: Nodes, given: Record<string, any>): Fill {
-  const kind = given["id"] ?? "loader-bar";
+  const kind = given["id"] ?? "glow-card";
   if (BANNED[kind]) return no(`${id}: "${kind}" is refused by the UI bans `
     + `(ui-bans-2, part C): ${BANNED[kind]}`);
   const lines = all(n, "p", "h2", "h3", "h4", "strong", "span", "small",

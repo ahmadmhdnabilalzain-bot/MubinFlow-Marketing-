@@ -33,10 +33,6 @@ const css = `
   align-items:center;margin-top:30px}
 .fam-collage .btn{background:var(--a);color:var(--ai);padding:20px 38px;
   border-radius:999px;font:800 30px var(--fb);display:inline-flex;gap:12px}
-.fam-collage .dots{display:flex;gap:10px}
-.fam-collage .dots i{width:14px;height:14px;border-radius:50%;
-  background:rgba(255,255,255,.45)}
-.fam-collage .dots i.on{background:#fff;width:40px;border-radius:99px}
 .fam-collage .top{position:relative;height:56%;border-radius:0 0 56px 56px;
   overflow:hidden;flex:none}
 .fam-collage .top .full{inset:0}
@@ -46,8 +42,6 @@ const css = `
 .fam-collage .lt .txt{padding:46px 56px 52px;flex:1;display:flex;
   flex-direction:column}
 .fam-collage .lt .go{margin-top:auto}
-.fam-collage .lt .dots i{background:var(--is);opacity:.4}
-.fam-collage .lt .dots i.on{background:var(--a);opacity:1}
 .fam-collage .big{font:800 140px/1 var(--fd);color:var(--a)}
 .fam-collage .end{background:var(--a);justify-content:center;gap:28px;
   padding:80px 64px}
@@ -61,28 +55,26 @@ const css = `
 .fam-collage .story .glass{margin-bottom:340px}
 `;
 
-const bar = `<div class="dots"><i class="on"></i><i></i><i></i></div>`;
-
 const post = `<div class="s"><div class="full" style="{bg}"></div>
 <div class="scrim-b"></div><i class="pola ph" style="{bg}"></i>
 <div class="chips"><span class="chip"
 data-if="kicker">{kicker}</span><span class="chip">{brand}</span></div>
 <div class="glass"><h1 data-fit>{headline}</h1><p class="b" data-fit
 data-if="body">{body}</p><div class="go"><span class="btn" data-if="cta">
-{cta}{icon:arrow}</span>${bar}</div></div></div>`;
+{cta}{icon:arrow}</span></div></div></div>`;
 
 const cover = `<div class="s"><div class="full" style="{bg}"></div>
 <div class="scrim-b"></div><div class="chips"><span class="chip"
 data-if="kicker">{kicker}</span><span class="chip">{brand}</span></div>
 <div class="glass"><h1 data-fit>{headline}</h1><div class="go"><span
-class="btn">{icon:swipe}{pair}</span>${bar}</div></div></div>`;
+class="btn">{icon:swipe}{pair}</span></div></div></div>`;
 
 const inner = `<div class="s lt"><div class="top"><div class="full"
 style="{bg}"></div><div class="chips"><span class="chip">{pair}
 </span><span class="chip">{brand}</span></div></div><div class="txt">
 <h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">{body}
-</p><div class="go"><span class="btn" data-if="stat">{stat}</span>
-${bar}</div></div></div>`;
+</p><div class="go"><span class="btn" data-if="stat">{stat}
+</span></div></div></div>`;
 
 const closing = `<div class="s end"><div class="full" style="{bg}"></div>
 <span class="chip" style="align-self:flex-start;background:var(--ai);

@@ -21,9 +21,6 @@ const css = `
 .fam-keepsake .cap{padding:30px 18px 36px}
 .fam-keepsake .cap .b{font-size:32px;line-height:1.42;color:var(--is);
   margin-top:14px}
-.fam-keepsake .tape{position:absolute;top:-14px;inset-inline-start:50%;
-  width:150px;height:38px;background:var(--a);opacity:.85;
-  transform:translateX(-50%) rotate(-2deg);border-radius:4px;z-index:2}
 .fam-keepsake .card{position:relative}
 .fam-keepsake .row{display:flex;justify-content:space-between;
   align-items:center;gap:20px;padding:26px 64px 54px}
@@ -54,7 +51,7 @@ const css = `
 
 const post = `<div class="s grain">
 <div class="top"><span class="k" data-if="kicker">{kicker}</span>{brand}</div>
-<div class="card"><i class="tape"></i><div class="ph" style="{bg}"></div>
+<div class="card"><div class="ph" style="{bg}"></div>
 <div class="cap"><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p></div></div>
 <div class="row"><span class="handle" data-if="handle">{handle}</span>
@@ -62,7 +59,7 @@ const post = `<div class="s grain">
 
 const cover = `<div class="s grain">
 <div class="top"><span class="k" data-if="kicker">{kicker}</span>{brand}</div>
-<div class="card"><i class="tape"></i><div class="ph" style="{bg}"></div>
+<div class="card"><div class="ph" style="{bg}"></div>
 <div class="cap"><h1 data-fit>{headline}</h1>
 <span class="swipe">{icon:swipe}{total}</span></div></div>
 <div class="row"></div></div>`;
@@ -82,7 +79,7 @@ const closing = `<div class="s grain end"><div class="note">{brand}
 
 const story = `<div class="s grain story">
 <div class="top"><span class="k" data-if="kicker">{kicker}</span>{brand}</div>
-<div class="card"><i class="tape"></i><div class="ph" style="{bg}"></div>
+<div class="card"><div class="ph" style="{bg}"></div>
 <div class="cap"><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p></div></div>
 <div class="row"><span class="handle" data-if="handle">{handle}</span>

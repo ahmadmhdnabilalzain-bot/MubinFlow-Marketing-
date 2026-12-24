@@ -1,6 +1,6 @@
 // What the maker may ask of a post's design (LEDGER 4vy, cap map group
 // social-static): a family, a headline with emphasis runs, a look on
-// the picture, overlay layers, a trend layout, platform sizes, a variant
+// the picture, a trend layout, platform sizes, a variant
 // matrix, a loop and a person kept across the set. The spec is checked
 // here, in words, before anything is drawn; a fault goes back to the
 // writer as a reason. Nothing here draws: social-design.mjs does.
@@ -28,16 +28,20 @@ export async function libs() {
   return cache;
 }
 
-/** The family a post may use for this order, or why not: a family on
- * the floor's hold is refused to a client; a studio proof (the wiring's
- * own flag, never the client's or the maker's) reaches it. */
+/** The family a post may use for this order, or why not: a ready-made
+ * family is never a client's (4tj) and a drawn one nobody's (5bd); a
+ * studio proof (the wiring's own flag, never the client's or the
+ * maker's) reaches the ready-made ones. */
 export function familyFault(t, id, proof) {
+  const drawn = t.MARKETING_DRAWN_FAMILIES[id];
+  if (drawn) return `family "${id}": ${drawn}`;
   const f = t.MARKETING_FAMILIES.find((x) => x.id === id);
   if (!f) return `family "${id}" is not one of ${t.MARKETING_FAMILIES
     .map((x) => x.id).join(', ')}`;
   const held = t.MARKETING_HELD_FAMILIES[id];
-  return held && !proof ? `family "${id}" is held (${held}); leave the `
-    + 'family out and the post stays a plain picture' : '';
+  return proof ? '' : `family "${id}" is held (${t.MARKETING_READY_MADE}`
+    + `${held ? `; ${held}` : ''}); leave the family out and the post stays `
+    + 'a plain picture';
 }
 
 function copyFaults(t, c, lang, out, at = `copy.${lang}`) {
@@ -92,23 +96,17 @@ export async function designFaults(d, { proof = false,
   for (const l of languages) copyFaults(t, d.copy?.[l], l, out);
   if (d.look && !looks.includes(d.look)) out.push(`look "${d.look}" is `
     + 'not in the image-effects set');
-  for (const o of d.overlay ?? []) {
-    if (!t.MARKETING_OVERLAY_LAYERS.includes(o.layer)) out.push(
-      `overlay layer "${o.layer}" is not one of ${t
-        .MARKETING_OVERLAY_LAYERS.join(', ')}`);
-    if (!t.MARKETING_OVERLAY_ANCHORS.includes(o.anchor)) out.push(
-      `overlay anchor "${o.anchor}" is not one of ${t
-        .MARKETING_OVERLAY_ANCHORS.join(', ')}`);
-  }
+  for (const o of d.overlay ?? []) out.push(t
+    .marketingOverlayRefusal(String(o?.layer)));
   if (d.trend) trendFaults(t, d, languages, out);
   for (const s of d.sizes ?? []) if (!SIZES.includes(s)) out.push(
     `size ${s} is not one of ${SIZES.join(', ')}`);
   if (d.variants) variantFaults(t, d, proof, out);
   if (d.people) peopleFaults(d, out);
   if (d.slides) slideFaults(t, d, languages, out);
-  if (d.trend && (d.family || d.variants || d.loop || d.overlay?.length)) {
-    out.push('a trend post is its own layout: leave out family, '
-      + 'variants, loop and overlay');
+  if (d.trend && (d.family || d.variants || d.loop)) {
+    out.push('a trend post names no family: the designer lays it out; '
+      + 'leave out family, variants and loop');
   }
   return out;
 }
@@ -122,7 +120,6 @@ function slideFaults(t, d, langs, out) {
   d.slides.forEach((s, i) => { for (const l of langs) copyFaults(t,
     s?.[l], l, out, `slides[${i}].${l}`); });
   const extra = ['trend', 'variants', 'loop', 'sizes'].filter((k) => d[k]);
-  if (d.overlay?.length) extra.push('overlay');
   if (extra.length) out.push(`a carousel takes no ${extra.join(', ')}`);
 }
 

@@ -13,13 +13,6 @@ const make = (mount: any): Adapter => (host, props, env) => {
   const settings = look ? { ...rest, ...marketingShaderLookSettings(look) }
     : rest;
   const cv = layer(host);
-  // ripples are light over the real picture the mount holds, never a
-  // scene of their own: laid above it, adding light only
-  if (host.dataset.mfBlock === "shader-ripples") {
-    cv.style.zIndex = "0";
-    cv.style.mixBlendMode = "screen";
-    cv.style.opacity = "0.6";
-  }
   const m = mount(cv, shader, { settings,
     pointer: env.reducedMotion ? "off" : pointer,
     reducedMotion: env.reducedMotion });

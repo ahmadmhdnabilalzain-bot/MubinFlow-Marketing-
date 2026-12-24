@@ -38,8 +38,8 @@ design seat's choice is `picture` or `none`.
   stays. Instead: 3D model.
 - Liquid, smoke, cloth and drawn-thing cursors. Draws: liquid, creatures.
   Verdict: refused. Instead: type and dot cursors.
-- `particle-form` with an SVG path. Draws: a symbol. Verdict: refused; words
-  stay. Instead: lettering.
+- `particle-form`. Draws: a symbol or word from particles. Verdict: refused.
+  Instead: lettering.
 - Solid, globe, lanyard, hair and mock-up blocks. Draws: objects. Verdict:
   refused. Instead: photo, film, model.
 - CSS mesh, conic and repeating gradients. Draws: patterns. Verdict: refused.
@@ -48,12 +48,60 @@ design seat's choice is `picture` or `none`.
   refused by what it reads. Instead: sample an input.
 - `cap-shaders-starter` template. Draws: shader hero. Verdict: removed.
 
-Counts: 18 roads; 16 refused or removed (two of them keep a safe part), 1
-allowed only with a picture under it, 1 allowed with the order's pictures.
+## Closed by the lead's second ruling
+
+- `particle-form` (words too), `glow-surfaces`, `glow`, `particles`,
+  `physics2d`: refused.
+- `text-gl` mode `assemble` (words made of points): refused.
+- Cursors stardust, particle-web, ascii-field, swirl, pixel-trail,
+  click-burst, dot-grid-warp: refused.
+- Distort trails, stylise-picture, ripples and liquid-glass cursors: kept
+  only over an `<img>` of a file of the order.
+- Library and editor: grain, mesh, noise and beams are not listed and are
+  refused by name; every listed effect shows the order's pictures.
+- Dot, grid, line, check and tile surfaces: removed from the UI elements
+  (13 ids). Style systems name no texture or backdrop.
+- `tools/texture-pack.mjs`: the command line makes no pack.
+- Starters: `cap-gpgpu-starter` is refused at the seed; the drawn line and
+  tick canvases are gone from `cap-aiux-starter` and `micro-starter`, whose
+  grounds are plain.
+- Blender liquid and city pages: simulated or built by script is for study
+  and camera tests, never a client picture.
+- Software study: the real product or a film of it, no drawn mechanism
+  (`--mend`, no paid call).
+
+Later rulings: the dot-trail cursor and the ring, band, zigzag and spot
+surfaces are refused; shockwave and the vignette only over a real picture.
 
 The finished page is checked: `assembledFaults` runs the same list. The
 design pass, which looks at the built pages, is told that a picture drawn
 by code is a fault by what it looks like.
+
+## Social design kit
+
+No drawn mark: the six overlay layers, the mirror family, doodles, tape,
+rings, waves, grids, crop marks, stripes, grain, bubble tails, object icons
+and the carried carousel line are gone. A carousel "walk" is one system of
+full pictures. Ready-made families are never a client's (4tj). Kept:
+straight rules and frames, rounded picture masks, plates that hold words,
+arrow, swipe, phone and web signs. Samples:
+`code-backgrounds-proof/social/families.jpg`.
+
+## Web blocks and guides
+
+- Refused and marked: `loader-intro`, the loader pieces, orb, thinking and
+  assistant pill, `nav-fx` gooey, `live-cursors` (no relay on a built
+  site). `fx-piece` and `shader-ripples` say they need a picture.
+- The stock Rive character is not offered; a client's own file plays.
+- Guides: the physics grid is uneven, a device is a supplied or generated
+  model, no wire sphere, no drawn pattern or calendar ground, no money cap
+  before launch, the language is asked of the client.
+
+Declined: `scroll-hscroll` (native scroll, nothing captured); lettering set
+in code; one-colour service icons; button press and progress feedback.
+
+Open for a ruling: the site starters still lay a grain texture over their
+grounds.
 
 ## Tests that fail when it is broken
 
@@ -61,6 +109,10 @@ by code is a fault by what it looks like.
 - `tools/no-drawn-objects.test.mjs`, `no-drawn-pieces.test.mjs`
 - `tools/code-backgrounds-lines.test.mjs` (no page offers it again)
 - `tools/web-shader-pointer.test.mjs`, `web-bake-gen.test.mjs`
+- `tools/owner-noes-over-picture.test.mjs`, `texture-pack.test.mjs`
+- `tools/no-drawn-guides.test.mjs`, social-templates `drawn.test.ts`
+- in packages: `refused-backgrounds`, `review-offered`, `drawn-surfaces`,
+  `style-systems`, `starters`, `starter-look`
 
 ## Live proof
 
@@ -71,6 +123,9 @@ and on a phone. The design seat asked for `shader-light`, was refused,
 and the build finished with a real product screen on a plain ground. One
 stand-in page is answered with a different first section, as noted in the
 script. Screens were looked at.
+
+The three live scripts that build a shader page were run after the change:
+`code-backgrounds-proof/live-scripts.log`.
 
 ## Knowledge pages corrected
 

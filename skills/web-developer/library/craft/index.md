@@ -83,7 +83,7 @@ media [S39218][S39219][S39220]. Decide live or baked first.
 - [Performance tier](3d-performance-tier.md): read when choosing DPR,
   passes and load order by device.
 - [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
-  spring books, a wire sphere, frosted panels or clay stills.
+  spring books, frosted panels or clay stills.
 - [Gaussian splats](3d-gaussian-splats.md): read for a captured
   property or showroom walk-through; budget, poster, file route.
 - [Licence traps](licence-traps.md): read before using any tool,

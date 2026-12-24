@@ -2644,19 +2644,19 @@
   ]},
   {"file":
    "3d-product-screens.md",
-   "hash":"d78d820cf3",
+   "hash":"717db95e9c",
    "tags":[
-   "screens","phone","device","screenshot","width","anisotropy","camera",
-   "const"
+   "screens","device","phone","screenshot","real","width","anisotropy",
+   "camera"
   ],"sections":[
    [1,1,"Product screens in 3D: readable at 1440 and 375"],
    [5,2,"Technique"],
-   [11,2,"Who uses it"],
-   [17,2,"Minimal code"],
-   [40,2,"Settings that matter"],
-   [55,2,"Failure it prevents"],
-   [61,2,"Phone version"],
-   [68,2,"Sources"]
+   [13,2,"Who uses it"],
+   [19,2,"Minimal code"],
+   [43,2,"Settings that matter"],
+   [58,2,"Failure it prevents"],
+   [64,2,"Phone version"],
+   [71,2,"Sources"]
   ]},
   {"file":
    "3d-scroll-scene.md",
@@ -2677,19 +2677,19 @@
   ]},
   {"file":
    "3d-showcase-patterns.md",
-   "hash":"0722edacf2",
+   "hash":"d7b02a2804",
    "tags":[
-   "demo","cards","open","phone","blur","book","glass","rgba"
+   "demo","cards","open","picture","blur","book","glass","phone"
   ],"sections":[
-   [1,1,"Showcase patterns: fan, spring book, wire sphere, frost…"],
+   [1,1,"Showcase patterns: fan, spring book, frost, clay"],
    [8,2,"Evidence and honesty"],
    [15,2,"1. Fanned cards on a pinned device (Siri), demo 11"],
    [30,2,"2. Spring-rotated bevelled books (Stripe Press), demo 12"],
-   [44,2,"3. Generative wireframe sphere (Fabric), demo 13"],
-   [62,2,"4. Frosted panel stacks (Umbrel), demo 14"],
-   [79,2,"5. Clay stills (Teenage Engineering), demo 15"],
-   [90,2,"Failure it prevents"],
-   [95,2,"Sources"]
+   [44,2,"3. Wireframe sphere (Fabric), demo 13"],
+   [49,2,"4. Frosted panel stacks (Umbrel), demo 14"],
+   [66,2,"5. Clay stills (Teenage Engineering), demo 15"],
+   [77,2,"Failure it prevents"],
+   [82,2,"Sources"]
   ]},
   {"file":
    "3d-studio-look.md",
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "cap-a11y.md",
-   "hash":"3488a5bf9d",
+   "hash":"e58ce8e095",
    "tags":[
    "reduced","motion","full","media","avif","link","none","rules"
   ],"sections":[
@@ -2735,22 +2735,22 @@
    [18,2,"Evidence from the references [S39583][S39584][S39585]"],
    [40,2,"The foundation, five parts"],
    [42,3,"1. Semantics and keyboard"],
-   [67,3,"2. Contrast tokens, four modes plus forced colours"],
-   [97,3,"3. Reduced motion and reduced data, designed"],
-   [133,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
-   [166,3,"5. Weight budget and carbon per view"],
-   [192,2,"Tuned values"],
-   [203,2,"Phone and reduced-motion versions"],
-   [211,2,"Audit result (reports/REPORT.md)"],
-   [222,2,"Pitfalls hit"],
-   [240,2,"Not covered"],
-   [246,2,"Sources"]
+   [68,3,"2. Contrast tokens, four modes plus forced colours"],
+   [98,3,"3. Reduced motion and reduced data, designed"],
+   [134,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
+   [167,3,"5. Weight budget and carbon per view"],
+   [193,2,"Tuned values"],
+   [204,2,"Phone and reduced-motion versions"],
+   [212,2,"Audit result (reports/REPORT.md)"],
+   [223,2,"Pitfalls hit"],
+   [241,2,"Not covered"],
+   [247,2,"Sources"]
   ]},
   {"file":
    "cap-aiux.md",
-   "hash":"14ebcacaff",
+   "hash":"1e9f705ebd",
    "tags":[
-   "streaming","text","parts","lines","lives","real","arabic","events"
+   "streaming","text","parts","lines","real","type","words","arabic"
   ],"sections":[
    [1,1,"AI UX: streaming assistant, generative UI, voice"],
    [14,2,"Using the starter"],
@@ -2760,12 +2760,12 @@
    [79,3,"Mock timing that reads as real"],
    [93,3,"Honest labelling (rule, not style)"],
    [103,2,"2. Guided flow and generative UI"],
-   [156,2,"3. Voice on a live canvas"],
-   [197,2,"Accessibility"],
-   [218,2,"Right to left"],
-   [230,2,"Phone and reduced motion"],
-   [240,2,"Pitfalls hit while building it"],
-   [266,2,"Not covered"]
+   [156,2,"3. Voice as words"],
+   [192,2,"Accessibility"],
+   [213,2,"Right to left"],
+   [225,2,"Phone and reduced motion"],
+   [235,2,"Pitfalls hit while building it"],
+   [261,2,"Not covered"]
   ]},
   {"file":
    "cap-blender-export.md",
@@ -2851,41 +2851,41 @@
   ]},
   {"file":
    "cap-gpgpu-assemble.md",
-   "hash":"9636681174",
+   "hash":"23a5656d92",
    "tags":[
-   "picture","points","canvas","particles","real","recipe","capture",
-   "look"
+   "picture","points","canvas","client's","particle","particles","real",
+   "recipe"
   ],"sections":[
    [1,1,"Particles leaving a real picture"],
-   [10,2,"Technique"],
-   [20,2,"Settings that matter"],
-   [25,2,"Phone version, reduced motion, poster"],
-   [30,2,"Test"],
-   [35,2,"Failure it prevents"]
+   [14,2,"Technique"],
+   [24,2,"Settings that matter"],
+   [29,2,"Phone version, reduced motion, poster"],
+   [34,2,"Test"],
+   [39,2,"Failure it prevents"]
   ]},
   {"file":
    "cap-gpgpu-field.md",
-   "hash":"20a58e7984",
+   "hash":"197b3428dd",
    "tags":[
    "vec3","field","lighting","pointer","displacement","instance",
    "objects","texture"
   ],"sections":[
    [1,1,"Instanced field: 10k+ lit objects with a spring in a te…"],
-   [11,2,"Technique"],
-   [24,2,"Who uses it"],
-   [34,2,"Minimal code"],
-   [85,2,"Settings that matter"],
-   [107,2,"Phone version, reduced motion, poster"],
-   [117,2,"Pitfalls hit"],
-   [130,2,"Test"],
-   [136,2,"Failure it prevents"],
-   [141,2,"Sources"]
+   [15,2,"Technique"],
+   [28,2,"Who uses it"],
+   [38,2,"Minimal code"],
+   [89,2,"Settings that matter"],
+   [111,2,"Phone version, reduced motion, poster"],
+   [121,2,"Pitfalls hit"],
+   [134,2,"Test"],
+   [140,2,"Failure it prevents"],
+   [145,2,"Sources"]
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"7f81e95336",
+   "hash":"01a230dfc9",
    "tags":[
-   "targets","points","noise","tier","float","poster","seed","high"
+   "points","targets","noise","tier","float","poster","seed","high"
   ],"sections":[
    [1,1,"GPU particles: FBO state, curl noise, morph targets"],
    [16,2,"Technique"],
@@ -2960,9 +2960,9 @@
   ]},
   {"file":
    "cap-micro.md",
-   "hash":"870fb80cbe",
+   "hash":"5577bd10bc",
    "tags":[
-   "hover","press","every","change","colour","light","name","rules"
+   "press","hover","every","change","colour","light","name","rules"
   ],"sections":[
    [1,1,"Purposeful microinteractions"],
    [5,2,"Technique"],
@@ -2976,14 +2976,14 @@
    [135,3,"Underline links and filters"],
    [141,3,"Rows that wipe and shift (indexes, lists)"],
    [147,3,"Cursor companion"],
-   [154,3,"Live canvas field"],
-   [164,3,"View Transitions"],
-   [191,2,"Look, and the owner bans it must respect"],
-   [203,2,"Reduced motion keeps feedback"],
-   [218,2,"Phone"],
-   [227,2,"Responsiveness proof"],
-   [239,2,"Side-by-side judgement"],
-   [247,2,"Checks before shipping"]
+   [154,3,"No canvas field"],
+   [160,3,"View Transitions"],
+   [187,2,"Look, and the owner bans it must respect"],
+   [199,2,"Reduced motion keeps feedback"],
+   [214,2,"Phone"],
+   [223,2,"Responsiveness proof"],
+   [235,2,"Side-by-side judgement"],
+   [243,2,"Checks before shipping"]
   ]},
   {"file":
    "cap-perf.md",
@@ -3008,7 +3008,7 @@
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"d3e7d94628",
+   "hash":"9fc9224e90",
    "tags":[
    "bodies","step","cards","pile","pages","motion","every","pointer"
   ],"sections":[
@@ -3021,13 +3021,13 @@
    [114,2,"Pointer-repelled cluster"],
    [135,2,"Magnetic buttons and custom cursor"],
    [152,2,"Cards that fall into place"],
-   [173,2,"Weight without an engine (no physics library)"],
-   [207,2,"Settings that matter"],
-   [231,2,"Phone and low-tier versions"],
-   [249,2,"Pitfalls hit"],
-   [262,2,"Never-list check"],
-   [272,2,"Verify"],
-   [280,2,"Sources"]
+   [175,2,"Weight without an engine (no physics library)"],
+   [209,2,"Settings that matter"],
+   [233,2,"Phone and low-tier versions"],
+   [251,2,"Pitfalls hit"],
+   [264,2,"Never-list check"],
+   [274,2,"Verify"],
+   [282,2,"Sources"]
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
@@ -3100,7 +3100,7 @@
   ]},
   {"file":
    "cap-transitions.md",
-   "hash":"2d79ab7f19",
+   "hash":"8040f744c2",
    "tags":[
    "page","canvas","router","site","camera","model","scene","world"
   ],"sections":[
@@ -3146,7 +3146,7 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"f5d02736a3",
+   "hash":"f774c89f17",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
@@ -3165,7 +3165,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"56eb32e5dc",
+   "hash":"eb757e872b",
    "tags":[
    "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
@@ -3929,7 +3929,7 @@
   ]},
   {"file":
    "guidelines-automotive.md",
-   "hash":"a5b0326515",
+   "hash":"99046f2855",
    "tags":[
    "sites","gate","page-capture","turo","price","rivian","showing",
    "every"
@@ -3939,7 +3939,7 @@
   ]},
   {"file":
    "guidelines-beauty-salons.md",
-   "hash":"219cfbf9a4",
+   "hash":"e80ab2c573",
    "tags":[
    "gate","sites","pallmallbarbers","picture","ayasalon","booking",
    "blindbarber","colour"
@@ -3949,7 +3949,7 @@
   ]},
   {"file":
    "guidelines-construction.md",
-   "hash":"144263f579",
+   "hash":"d4295f1120",
    "tags":[
    "site","arup","gate","laingorourke","alec","page-capture","phone",
    "picture"
@@ -3959,7 +3959,7 @@
   ]},
   {"file":
    "guidelines-consultancy.md",
-   "hash":"461f6d5cfa",
+   "hash":"27d3903baa",
    "tags":[
    "gate","sites","kearney","ideo","phone","picture","content","face"
   ],"sections":[
@@ -3968,7 +3968,7 @@
   ]},
   {"file":
    "guidelines-consumer.md",
-   "hash":"46f3fb48a8",
+   "hash":"f73a9f7633",
    "tags":[
    "gate","sites","product","page-capture","polene-paris","picture",
    "arcteryx","card"
@@ -3978,7 +3978,7 @@
   ]},
   {"file":
    "guidelines-education.md",
-   "hash":"764f0ba2e9",
+   "hash":"ec7bbbc317",
    "tags":[
    "gate","lewagon","sites","page-capture","hyperisland","nyuad",
    "buttons","content"
@@ -3988,7 +3988,7 @@
   ]},
   {"file":
    "guidelines-events.md",
-   "hash":"a39271ff95",
+   "hash":"cb13f46c08",
    "tags":[
    "gate","sites","events","jongjeonglee","offforum","wedding",
    "c2montreal","film"
@@ -3998,7 +3998,7 @@
   ]},
   {"file":
    "guidelines-fashion-jewellery.md",
-   "hash":"36f954a830",
+   "hash":"b14c1c29a2",
    "tags":[
    "gate","sites","mejuri","ounass","picture","tiffany","phone","colour"
   ],"sections":[
@@ -4007,7 +4007,7 @@
   ]},
   {"file":
    "guidelines-finance.md",
-   "hash":"22120439d0",
+   "hash":"38f5a8cbfb",
    "tags":[
    "gate","sites","wise","stripe","page-capture","ziina","action","sits"
   ],"sections":[
@@ -4016,7 +4016,7 @@
   ]},
   {"file":
    "guidelines-fitness-wellness.md",
-   "hash":"f596660bc5",
+   "hash":"ffa1cbeabf",
    "tags":[
    "gate","remedyplace","sites","equinox","page-capture","first","never",
    "picture"
@@ -4026,7 +4026,7 @@
   ]},
   {"file":
    "guidelines-food-drink.md",
-   "hash":"b39799da7f",
+   "hash":"22781dc546",
    "tags":[
    "gate","sites","page-capture","content","thunderbuns","casamalka",
    "page","back"
@@ -4036,7 +4036,7 @@
   ]},
   {"file":
    "guidelines-general.md",
-   "hash":"c24173c9e9",
+   "hash":"4726e0323b",
    "tags":[
    "site","gate","picture","page-capture","phone","every","button",
    "first"
@@ -4056,7 +4056,7 @@
   ]},
   {"file":
    "guidelines-hardware.md",
-   "hash":"4a275f2d6e",
+   "hash":"e93080e2a0",
    "tags":[
    "gate","sites","nothing","page","seasats","tech","daylightcomputer",
    "picture"
@@ -4066,7 +4066,7 @@
   ]},
   {"file":
    "guidelines-health.md",
-   "hash":"b65b1c7e45",
+   "hash":"fe1b15b400",
    "tags":[
    "gate","sites","first","page","asktia","health","page-capture",
    "parsleyhealth"
@@ -4076,7 +4076,7 @@
   ]},
   {"file":
    "guidelines-home-services.md",
-   "hash":"a8c70f015f",
+   "hash":"969af513df",
    "tags":[
    "gate","sites","orkin","button","fantasticservices","page-capture",
    "phone","bellhop"
@@ -4086,7 +4086,7 @@
   ]},
   {"file":
    "guidelines-hotels-hospitality.md",
-   "hash":"e78d606a8a",
+   "hash":"72c9e09a2e",
    "tags":[
    "gate","sites","jumeirah","editionhotels","page-capture","language",
    "checked","colour"
@@ -4096,7 +4096,7 @@
   ]},
   {"file":
    "guidelines-industrial.md",
-   "hash":"dd56b3e186",
+   "hash":"3318ad9b20",
    "tags":[
    "gate","sites","hilti","mcmaster","first","page-capture","product",
    "step"
@@ -4106,7 +4106,7 @@
   ]},
   {"file":
    "guidelines-interiors-architecture.md",
-   "hash":"a7f9b65c65",
+   "hash":"59e7baa2a6",
    "tags":[
    "gate","sites","phone","picture","pictures","study","colour","files"
   ],"sections":[
@@ -4115,7 +4115,7 @@
   ]},
   {"file":
    "guidelines-law.md",
-   "hash":"4c499d81c4",
+   "hash":"32cd309348",
    "tags":[
    "gate","sites","alhlaw","podhurst","page-capture","bicklawllp",
    "button","phone"
@@ -4125,7 +4125,7 @@
   ]},
   {"file":
    "guidelines-logistics.md",
-   "hash":"0f500ee70b",
+   "hash":"647a72ba3c",
    "tags":[
    "gate","sites","dpworld","flexport","project44","layout",
    "page-capture","picture"
@@ -4135,7 +4135,7 @@
   ]},
   {"file":
    "guidelines-property.md",
-   "hash":"395b614284",
+   "hash":"510ba4c886",
    "tags":[
    "gate","sites","agentfrank","compass","first","picture","page-capture",
    "property"
@@ -4145,7 +4145,7 @@
   ]},
   {"file":
    "guidelines-software.md",
-   "hash":"a277ea4263",
+   "hash":"54653af88b",
    "tags":[
    "gate","sites","baseten","page-capture","voiceflow","action","content",
    "customer"
@@ -4155,7 +4155,7 @@
   ]},
   {"file":
    "guidelines-travel-tourism.md",
-   "hash":"bdeb44f7e8",
+   "hash":"0c084cffbb",
    "tags":[
    "gate","intrepidtravel","sites","study","carries","files","floor",
    "layout"
@@ -4341,7 +4341,7 @@
   ]},
   {"file":
    "software.md",
-   "hash":"36cb98c588",
+   "hash":"0b5891c2e8",
    "tags":[
    "button","product","first","screen","action","phone","headline","band"
   ],"sections":[
@@ -6381,7 +6381,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"e1ac79d686",
+   "hash":"00a1f6d772",
    "tags":[
    "adapter","kinetic","mock","model","page","real","script","server"
   ],"sections":[
@@ -6449,10 +6449,10 @@
  {"dir":"templates/cap-physics-starter","files":[
   {"file":
    "README.md",
-   "hash":"c1f335d3e6",
+   "hash":"0ec41ccbba",
    "tags":[
-   "pile-example","stand-in","build","buttons","copy","models","page",
-   "pile"
+   "pile-example","stand-in","build","buttons","cards","copy","grid",
+   "models"
   ],"sections":[
    [1,1,"Physics and touch starter"]
   ]}
@@ -6575,9 +6575,9 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6b712bfa82",
+   "hash":"8ebc3e851b",
    "tags":[
-   "form","site","brief","checks","live","brand","client's","copy"
+   "form","site","brief","checks","brand","client's","copy","every"
   ],"sections":[
    [1,1,"Micro-starter"],
    [11,2,"What is in it"],
@@ -6589,7 +6589,7 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"27ed089fa7",
+   "hash":"48e0db4c8b",
    "tags":[
    "model","motion","scroll","copy","public","scene","build","lighting"
   ],"sections":[
@@ -6604,8 +6604,8 @@
    [99,2,"6. Type overlay"],
    [109,2,"7. Post"],
    [115,2,"8. Subject model"],
-   [122,2,"9. Reduced motion"],
-   [129,2,"Debugging"]
+   [123,2,"9. Reduced motion"],
+   [130,2,"Debugging"]
   ]}
  ]}
 ]}

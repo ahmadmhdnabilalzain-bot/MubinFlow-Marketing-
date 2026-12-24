@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676205
+   "bytes": 15675537
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199401
+   "bytes": 11199558
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885604
+   "bytes": 12885770
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847986
+   "bytes": 13848152
   },
   "website/craft": {
-   "files": 1722,
-   "bytes": 11249501
+   "files": 1720,
+   "bytes": 11240051
   },
   "logo-and-identity/craft": {
    "files": 900,
    "bytes": 6130189
   },
   "social-content/craft": {
-   "files": 1597,
-   "bytes": 10523786
+   "files": 1595,
+   "bytes": 10517880
   },
   "seo-geo/craft": {
    "files": 945,
    "bytes": 6571496
   },
   "social-campaigns/craft": {
-   "files": 1693,
-   "bytes": 11167561
+   "files": 1691,
+   "bytes": 11161655
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173852
+   "bytes": 10174391
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431179
+   "bytes": 431299
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379364
+   "bytes": 379484
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,27 +880,27 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309070
+   "bytes": 309190
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260502
+   "bytes": 260622
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 284257
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433553
+   "bytes": 5433719
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491618
+   "bytes": 4491775
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264148
+   "bytes": 261695
   },
   "seo-geo/rules": {
    "files": 28,
@@ -908,11 +908,11 @@
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 227056
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527742
+   "bytes": 1527696
   },
   "logo-and-identity/review-bar": {
    "files": 250,
@@ -920,7 +920,7 @@
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514978
+   "bytes": 1514932
   },
   "seo-geo/review-bar": {
    "files": 257,
@@ -928,11 +928,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562080
+   "bytes": 1562034
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487779
+   "bytes": 1487733
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -14097,9 +14097,9 @@
     "b4-playbook-liquid.md": [
      "Playbook: liquid, steam and splash shot",
      "Verified: 2026-12-14 (read in full; fluid domai...",
-     "e27f74a86d2e4a11",
+     "9b6fa666fed53717",
      "craft",
-     4977
+     5176
     ],
     "b4-playbook-logo.md": [
      "Playbook: logo sting and 3D type",
@@ -14174,9 +14174,9 @@
     "city-streets-blocks-terrain.md": [
      "Streets, blocks, districts, terrain and water",
      "Verified: 2026-12-13 (bpy 5.3.1; OpenStreetMap...",
-     "6df9bfd8f9013e0e",
+     "12da4fbf09427e99",
      "craft",
-     8513
+     8708
     ],
     "city-traffic-and-crowds.md": [
      "Traffic, crowds and what not to simulate",
@@ -24987,9 +24987,9 @@
      "code-rendered-video.md": [
       "Framework: code-rendered video (HyperFrames)",
       "Verified: 2026-12-14",
-      "e19f0144789384cf",
+      "ea91471b25ddab3e",
       "craft",
-      3470
+      3615
      ],
      "cover-frame.md": [
       "Cover frame",
@@ -25674,9 +25674,9 @@
     "SKILL.md": [
      "Producer-Director",
      "You plan every media piece the agency makes bef...",
-     "e66bcc4ddf547a3e",
+     "e75d56ace4a51d6d",
      "order-steps",
-     13453
+     13476
     ],
     "checklists": {
      "plan-check.md": [
@@ -25705,9 +25705,9 @@
      "tharwa-production-plan.md": [
       "Production plan (`production-plan`)",
       "off), `brand-guidelines` v1",
-      "25dbac4298c82ebd",
+      "ec9b56b17ccaef66",
       "studies",
-      4741
+      4750
      ]
     },
     "frameworks": {
@@ -26100,9 +26100,9 @@
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
       "Verified: 2026-12-14",
-      "6a73670ed9e6af7a",
+      "70c40cf4b0c6c4bd",
       "order-steps",
-      8174
+      8271
      ]
     },
     "sources.md": [
@@ -27758,9 +27758,9 @@
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
        "Verified: 2026-12-13",
-       "0043cb784e8963af",
+       "9892c4a1190219f5",
        "studies",
-       4235
+       4392
       ],
       "grids.md": [
        "Grids: baseline, column and modular layout systems",
@@ -32894,9 +32894,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "15bbf2a224ca48d0",
+     "bb70118c30c28422",
      "review-bar",
-     6351
+     6305
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
@@ -39310,9 +39310,9 @@
     "SKILL.md": [
      "Social design options",
      "How a social post is designed (the `design` of...",
-     "70de8f3253a12d33",
+     "7a5eb083a1551071",
      "rules",
-     7130
+     5124
     ]
    },
    "social-listening": {
@@ -41263,9 +41263,9 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "f79f78c3e6f0dacc",
+     "658be46353e0dc8b",
      "craft",
-     26741
+     25960
     ],
     "brand.md": [
      "Studio catalogue: Brand",
@@ -41351,13 +41351,6 @@
      "craft",
      4748
     ],
-    "particles.md": [
-     "Studio catalogue: Particles",
-     "Generated from the families of packages/studio...",
-     "e59fb6cc23563f00",
-     "craft",
-     2929
-    ],
     "path-morph.md": [
      "Studio catalogue: Path and shape morph",
      "Generated from the families of packages/studio...",
@@ -41365,26 +41358,19 @@
      "craft",
      1964
     ],
-    "physics2d.md": [
-     "Studio catalogue: Baked 2D physics",
-     "Generated from the families of packages/studio...",
-     "09f1d4bb8ca378dd",
-     "craft",
-     1251
-    ],
     "picture-2.md": [
      "Studio catalogue: Picture (part 2)",
      "Generated from the families of packages/studio...",
-     "3775634ba8bb804c",
+     "309d50ce8ece4eb7",
      "craft",
-     8745
+     6846
     ],
     "picture.md": [
      "Studio catalogue: Picture",
      "Generated from the families of packages/studio...",
-     "33637313f14c0348",
+     "67d3e8164da37f89",
      "craft",
-     8150
+     8710
     ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
@@ -41403,9 +41389,9 @@
     "reel-summary.md": [
      "Studio catalogue for reels and stories",
      "Generated by `npm run gen` from the studio cata...",
-     "01f22e9de84e6bd1",
+     "d40d3b6af3de5991",
      "rules",
-     12671
+     12224
     ],
     "stylise.md": [
      "Studio catalogue: Stylise",
@@ -45126,9 +45112,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "4fb3d82ec8c90901",
+     "4a8fd27148637c09",
      "craft",
-     4076
+     4190
     ],
     "background.md": [
      "Web blocks: background",
@@ -45154,9 +45140,9 @@
     "enums.md": [
      "Web block props and enums",
      "Generated by `npm run gen`. Do not edit by hand...",
-     "54e6e0119e4818bc",
+     "b261522f90afc4bd",
      "craft",
-     7382
+     6088
     ],
     "form.md": [
      "Web blocks: form",
@@ -45168,9 +45154,9 @@
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "ce79913e9f76bd37",
+     "9f0e4ae6d752e8c1",
      "craft",
-     6926
+     6511
     ],
     "layers.md": [
      "Web blocks: layers",
@@ -45189,9 +45175,9 @@
     "navigation.md": [
      "Web blocks: navigation",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "dfde604c51c59563",
+     "5c6df1163c3f7bd0",
      "craft",
-     885
+     862
     ],
     "pictures.md": [
      "Web blocks: pictures",
@@ -45203,16 +45189,16 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "a38fe942f9b5976d",
+     "461c36f1152468fd",
      "rules",
-     29129
+     27637
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "a9aa6bb805f667b4",
+     "964a9477d02ddfd5",
      "craft",
-     8707
+     8710
     ],
     "scroll.md": [
      "Web blocks: scroll",
@@ -45231,9 +45217,9 @@
     "shaders.md": [
      "Web blocks: shaders",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "3f9ee79ff7ecb413",
+     "a15dad7a04facd1d",
      "craft",
-     7187
+     5936
     ],
     "style.md": [
      "Web blocks: style",
@@ -45245,23 +45231,23 @@
     "text.md": [
      "Web blocks: text",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "74f8859fb0dff636",
+     "703d71e433b71e41",
      "craft",
-     3629
+     3617
     ],
     "type.md": [
      "Web blocks: type",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "41b80f410c7eb214",
+     "a016ee7888844a65",
      "craft",
-     1969
+     1202
     ],
     "ui.md": [
      "Web blocks: ui",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "8b13d7346f914138",
+     "a85c29226a439832",
      "craft",
-     6992
+     7009
     ],
     "utility.md": [
      "Web blocks: utility",
@@ -45887,9 +45873,9 @@
       "3d-product-screens.md": [
        "Product screens in 3D: readable at 1440 and 375",
        "Verified: 2026-12-14",
-       "fd9151fd183b54b5",
+       "7a1066a9faf571ac",
        "studies",
-       2527
+       2681
       ],
       "3d-scroll-scene.md": [
        "Scroll-driven scene: native scroll plus our own...",
@@ -45899,11 +45885,11 @@
        2467
       ],
       "3d-showcase-patterns.md": [
-       "Showcase patterns: fan, spring book, wire spher...",
+       "Showcase patterns: fan, spring book, frost, clay",
        "Verified: 2026-12-14",
-       "ca01884117502fe2",
+       "661fb21593789bf9",
        "studies",
-       3721
+       3099
       ],
       "3d-studio-look.md": [
        "Studio look: HDRI, tone map, lights, floor, sha...",
@@ -45922,16 +45908,16 @@
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
        "Verified: 2026-12-14",
-       "036e904249ab42b3",
+       "14ba7a4e0c37acdc",
        "studies",
-       11911
+       11974
       ],
       "cap-aiux.md": [
        "AI UX: streaming assistant, generative UI, voice",
        "Verified: 2026-12-14",
-       "16fd58aa180981df",
+       "3ec166c1742049c5",
        "studies",
-       13190
+       12714
       ],
       "cap-blender-export.md": [
        "Load a supplied product model on the web",
@@ -45971,23 +45957,23 @@
       "cap-gpgpu-assemble.md": [
        "Particles leaving a real picture",
        "Verified: 2026-12-24",
-       "e12417138ddb82be",
+       "2c0cf686d07ea627",
        "studies",
-       1326
+       1508
       ],
       "cap-gpgpu-field.md": [
        "Instanced field: 10k+ lit objects with a spring...",
        "Verified: 2026-12-14",
-       "daa05ce582cd49f8",
+       "1f209950cf984c22",
        "studies",
-       6092
+       6274
       ],
       "cap-gpgpu.md": [
        "GPU particles: FBO state, curl noise, morph tar...",
        "Verified: 2026-12-14",
-       "2e6298ecf9c0c4bd",
+       "63013ff6fc362d20",
        "studies",
-       7985
+       7937
       ],
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
@@ -46013,9 +45999,9 @@
       "cap-micro.md": [
        "Purposeful microinteractions",
        "Verified: 2026-12-14",
-       "efdaea8dc42c78a7",
+       "e2753eea9625bed2",
        "studies",
-       11917
+       11575
       ],
       "cap-perf.md": [
        "Performance and loading choreography for a heav...",
@@ -46027,9 +46013,9 @@
       "cap-physics.md": [
        "Physics and tactile interaction: Rapier pile, p...",
        "Verified: 2026-12-14",
-       "4157450e38253674",
+       "2d57b19963d9a522",
        "studies",
-       14109
+       14200
       ],
       "cap-scrollseq-webcodecs.md": [
        "Scroll-scrubbed video with WebCodecs: exact fra...",
@@ -46062,9 +46048,9 @@
       "cap-transitions.md": [
        "Page transitions: one world, the camera travels",
        "Verified: 2026-12-14",
-       "3007fadf237ec8fe",
+       "2405face5657c877",
        "studies",
-       7709
+       7712
       ],
       "css-anchor-positioning.md": [
        "Anchor positioning: tooltips, menus and mega-na...",
@@ -46083,16 +46069,16 @@
       "gpu-studio.md": [
        "GPU studio: generated photography and Blender r...",
        "Verified: 2026-12-15",
-       "cfede2c1b4ada4f4",
+       "55eeb6e61907973a",
        "studies",
-       7383
+       7381
       ],
       "index.md": [
        "Craft: layout, type and motion recipes",
        "Verified: 2026-12-15",
-       "bfe8b44770fa749b",
+       "bad2dfc377d26322",
        "studies",
-       7911
+       7896
       ],
       "layout-beats.md": [
        "Beat sheet: nine section archetypes and how to...",
@@ -46444,161 +46430,161 @@
       "guidelines-automotive.md": [
        "Floor guidelines: automotive",
        "Verified: 2026-12-17",
-       "fc154159b62951ab",
+       "f765fc6ed39d41cc",
        "studies",
        2354
       ],
       "guidelines-beauty-salons.md": [
        "Floor guidelines: beauty-salons",
        "Verified: 2026-12-17",
-       "f311440078e6b6ad",
+       "5355a643d39ef237",
        "studies",
        1939
       ],
       "guidelines-construction.md": [
        "Floor guidelines: construction",
        "Verified: 2026-12-17",
-       "afabb66cb694d630",
+       "70fa0fbc9dc7cfb0",
        "studies",
        2202
       ],
       "guidelines-consultancy.md": [
        "Floor guidelines: consultancy",
        "Verified: 2026-12-17",
-       "27790b0380391617",
+       "dc0e08261ff84ac3",
        "studies",
        2023
       ],
       "guidelines-consumer.md": [
        "Floor guidelines: consumer",
        "Verified: 2026-12-17",
-       "4209848c0e81df81",
+       "b1f78a6f99193a59",
        "studies",
        2334
       ],
       "guidelines-education.md": [
        "Floor guidelines: education",
        "Verified: 2026-12-17",
-       "c2562ac2aa3961cc",
+       "482e817b4e43f329",
        "studies",
        2078
       ],
       "guidelines-events.md": [
        "Floor guidelines: events",
        "Verified: 2026-12-17",
-       "e6c47d6360e978c8",
+       "a794d1b9797ea4e0",
        "studies",
        2617
       ],
       "guidelines-fashion-jewellery.md": [
        "Floor guidelines: fashion-jewellery",
        "Verified: 2026-12-17",
-       "8fa4583c827ae734",
+       "399c6ece1b04ae3c",
        "studies",
        2208
       ],
       "guidelines-finance.md": [
        "Floor guidelines: finance",
        "Verified: 2026-12-17",
-       "c20af66faff30bee",
+       "6407c5bcb009c757",
        "studies",
        1937
       ],
       "guidelines-fitness-wellness.md": [
        "Floor guidelines: fitness-wellness",
        "Verified: 2026-12-17",
-       "1ba85ddd6ae69f15",
+       "2ce3d34be35cfc5f",
        "studies",
        1775
       ],
       "guidelines-food-drink.md": [
        "Floor guidelines: food-drink",
        "Verified: 2026-12-17",
-       "82c9219a927af62e",
+       "8b7536e9a5524e3d",
        "studies",
        2167
       ],
       "guidelines-general.md": [
        "Floor guidelines: every site",
        "Verified: 2026-12-17",
-       "47985bab35879690",
+       "ed716c7bbd5051ed",
        "studies",
        8550
       ],
       "guidelines-hardware.md": [
        "Floor guidelines: hardware",
        "Verified: 2026-12-17",
-       "6313f14cc1aec905",
+       "ce34e44e70c6ffed",
        "studies",
        2602
       ],
       "guidelines-health.md": [
        "Floor guidelines: health",
        "Verified: 2026-12-17",
-       "377b57cc1b374e76",
+       "9c61dbee57bb941e",
        "studies",
        2884
       ],
       "guidelines-home-services.md": [
        "Floor guidelines: home-services",
        "Verified: 2026-12-17",
-       "cec91251c1724392",
+       "105a6fb54feb999a",
        "studies",
        1780
       ],
       "guidelines-hotels-hospitality.md": [
        "Floor guidelines: hotels-hospitality",
        "Verified: 2026-12-17",
-       "6660ef656a3ab8f2",
+       "d2eb0a15e0923f58",
        "studies",
        2260
       ],
       "guidelines-industrial.md": [
        "Floor guidelines: industrial",
        "Verified: 2026-12-17",
-       "8538dc18f76d2ef0",
+       "5c35de8d0fc3a52c",
        "studies",
        1950
       ],
       "guidelines-interiors-architecture.md": [
        "Floor guidelines: interiors-architecture",
        "Verified: 2026-12-17",
-       "78d11f8c82301b0a",
+       "6713c2c2fd8a3b9d",
        "studies",
        1712
       ],
       "guidelines-law.md": [
        "Floor guidelines: law",
        "Verified: 2026-12-17",
-       "caf74161c5abf622",
+       "324cb71b549f220e",
        "studies",
        2629
       ],
       "guidelines-logistics.md": [
        "Floor guidelines: logistics",
        "Verified: 2026-12-17",
-       "75c5fd3f06246557",
+       "87c401c284340999",
        "studies",
        2511
       ],
       "guidelines-property.md": [
        "Floor guidelines: property",
        "Verified: 2026-12-17",
-       "a2f77141799540e7",
+       "2001092f50e22f6b",
        "studies",
        1969
       ],
       "guidelines-software.md": [
        "Floor guidelines: software",
        "Verified: 2026-12-17",
-       "8e0a7c3d8e6f4ca0",
+       "92fd0ca907c8751c",
        "studies",
        2765
       ],
       "guidelines-travel-tourism.md": [
        "Floor guidelines: travel-tourism",
        "Verified: 2026-12-17",
-       "9fcfb58c505946d4",
+       "f2cd79aa944089e9",
        "studies",
        1053
       ],
@@ -46696,9 +46682,9 @@
       "software.md": [
        "Floor sites: software and AI (part 1)",
        "Verified: 2026-12-17",
-       "e66baaaa08476973",
+       "b0acbbc29364b1ce",
        "studies",
-       14854
+       14850
       ],
       "travel-tourism.md": [
        "Floor additions: Travel and tourism",
@@ -47679,9 +47665,9 @@
       "README.md": [
        "Conversational page starter",
        "An editorial conversation page: the newest answ...",
-       "af7d2e87aa1af262",
+       "656513efb1d86599",
        "craft",
-       1391
+       1351
       ]
      },
      "cap-camera-starter": {
@@ -47759,9 +47745,9 @@
       "README.md": [
        "Physics and touch starter",
        "Copy, edit the text and surfaces, build. `main....",
-       "107c811a61f9a103",
+       "6278ded5700fedf4",
        "craft",
-       737
+       793
       ]
      },
      "cap-scrollseq-starter": {
@@ -47873,7 +47859,7 @@
       "README.md": [
        "Micro-starter",
        "A one-page brand site with purposeful microinte...",
-       "53e67cec595c66dd",
+       "dba9d2b8bc2f8ae1",
        "craft",
        2176
       ]
@@ -47889,9 +47875,9 @@
       "README.md": [
        "Spatial starter",
        "A Vite + React + TypeScript project for spatial...",
-       "f2a7eef3a676312a",
+       "431ca22f6e19e2af",
        "craft",
-       5582
+       5650
       ],
       "public": {
        "LICENCE.txt": [

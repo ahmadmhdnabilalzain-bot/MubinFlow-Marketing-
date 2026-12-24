@@ -2,8 +2,8 @@
 
 An editorial conversation page: the newest answer is set as large type,
 choices are ruled lines, the plan and the booking are typography, and
-voice (dictation and read-aloud, English and Arabic) shows on a live
-canvas and as kinetic type. Replies come from a fixed sample script
+voice (dictation and read-aloud, English and Arabic) shows as words
+and kinetic type. Replies come from a fixed sample script
 behind an adapter, so it runs offline; a real model replaces one server
 route. Recipe: `library/craft/cap-aiux.md`.
 
@@ -18,7 +18,7 @@ route. Recipe: `library/craft/cap-aiux.md`.
 | `src/chat.js` | message store, one stream, stop |
 | `src/view.js`, `src/cards.js` | editorial DOM, typographic UI |
 | `src/composer.js`, `src/voice.js`, `src/listen.js` | input and voice |
-| `src/field.js`, `src/kinetic.js` | live canvas, kinetic transcript |
+| `src/kinetic.js` | kinetic transcript |
 | `server/sse-plugin.js` | `POST /api/chat` as an event stream |
 | `server/ai-sdk-route.example.js` | shape of a real model route |
 

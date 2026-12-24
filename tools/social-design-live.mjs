@@ -3,7 +3,7 @@
 // social-static): one real social order through the coded flow (the job
 // machine, the wiring, the seams, the writer on the session with the
 // knowledge door, the creative director, the zip) in which the maker
-// chooses the design of its posts: family, headline runs, look, overlay,
+// chooses the design of its posts: family, headline runs, look,
 // trend layout, sizes, variants, a loop, a person kept across a set.
 // The order's pictures are drawn in code (the loop's final render is
 // held by 4ts, so the fal path makes only stand-ins); the people door is

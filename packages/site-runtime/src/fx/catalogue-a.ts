@@ -152,9 +152,9 @@ export const FX_A: WebBlockDescriptor[] = [
   { id: "nav-fx", package: PKG, family: "navigation", kind: "mount",
     mount: "mountDock",
     what: "A menu effect on the mount's own <nav>: a dock that swells " +
-      "under the pointer, rows that flow, or a gooey pill.",
+      "under the pointer, or rows that flow.",
     props: obj({
-      mode: pick("dock", ["dock", "flowing", "gooey"], "Which menu"),
+      mode: pick("dock", ["dock", "flowing"], "Which menu"),
       max: num(1.7, 1.1, 2.2, "Dock: the biggest scale"),
       radius: num(140, 60, 300, "Dock: reach of the swell in px"),
       repeat: num(4, 1, 8, "Flowing: copies of the row text", "integer"),

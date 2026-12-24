@@ -1,7 +1,8 @@
 // Sound files made in code, with no sound tool and no spend: a short
-// cue (a tone, optionally sliding) or a loopable pad, written as plain
-// 16-bit mono WAV. The maths is the page runtime's own synth, so a file
-// made here sounds as the in-code sound of the block would.
+// cue (a tone, optionally sliding), written as plain 16-bit mono WAV.
+// No ambient bed is made: a bed is a sound file of the order. The maths
+// is the page runtime's own synth, so a file made here sounds as the
+// in-code sound of the block would.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -15,9 +16,6 @@ export const VOICES = {
   low: { freq: 196, ms: 240, wave: 'sine', gain: 0.55 },
   rise: { freq: 330, ms: 320, wave: 'sine', gain: 0.45, slideTo: 660 },
 };
-/** The ambient bed: three partials that loop without a seam. */
-export const PAD = { freqs: [110, 165, 220], seconds: 4, gain: 0.3 };
-
 /** A 16-bit mono WAV from float samples. */
 export function wav(samples, rate = RATE) {
   const n = samples.length, buf = Buffer.alloc(44 + n * 2);
@@ -40,8 +38,4 @@ const synth = () => import(pathToFileURL(path.join(root,
 export async function voiceWav(name) {
   const { renderTone } = await synth();
   return wav(renderTone(VOICES[name], RATE));
-}
-export async function padWav() {
-  const { renderPad } = await synth();
-  return wav(renderPad(PAD, RATE));
 }

@@ -10,8 +10,7 @@ const cat = marketingBuildCatalogue();
 describe("catalogue", () => {
   it("holds every effect, preset, web entry and sound note", () => {
     const n = marketingCounts(cat);
-    expect(n.effect).toBe(PRESET_NAMES.length
-      + MARKETING_OFFERED_EFFECTS.length);
+    expect(n.effect).toBe(MARKETING_OFFERED_EFFECTS.length);
     expect(n.library).toBeGreaterThan(250);
     expect(n.sound).toBeGreaterThan(10);
     expect(n.design).toBe(2);

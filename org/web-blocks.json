@@ -973,27 +973,12 @@
         "properties": {
           "cursor": {
             "type": "string",
-            "default": "silky",
+            "default": "dot-ring",
             "enum": [
-              "aero-arrow",
-              "custom-pointer",
               "bit-arrow",
-              "ghost",
-              "silky",
-              "swirl",
-              "stardust",
-              "pixel-trail",
-              "dot-trail",
               "text-flag",
-              "click-burst",
               "shockwave",
               "flashlight",
-              "particle-web",
-              "rope",
-              "squish",
-              "ascii-field",
-              "magnet-lines",
-              "dot-grid-warp",
               "crosshair",
               "dot-ring",
               "figma",
@@ -1774,7 +1759,7 @@
         "The mount's own words and pictures on a flat ground."
       ],
       "needs": [
-        "none"
+        "picture"
       ]
     },
     {
@@ -3078,8 +3063,7 @@
       "mount": "mountDock",
       "what": [
         "A menu effect on the mount's own <nav>: a dock that",
-        "swells under the pointer, rows that flow, or a gooey",
-        "pill."
+        "swells under the pointer, or rows that flow."
       ],
       "props": {
         "type": "object",
@@ -3089,8 +3073,7 @@
             "default": "dock",
             "enum": [
               "dock",
-              "flowing",
-              "gooey"
+              "flowing"
             ]
           },
           "max": {
@@ -5205,7 +5188,7 @@
         "box."
       ],
       "needs": [
-        "none"
+        "picture"
       ]
     },
     {
@@ -6239,8 +6222,7 @@
             "default": "warp",
             "enum": [
               "warp",
-              "ascii",
-              "assemble"
+              "ascii"
             ]
           },
           "cell": {
@@ -7058,21 +7040,17 @@
       "kind": "markup",
       "mount": "uiMotionPiece",
       "what": [
-        "Small motion pieces (the id prop) as plain HTML and CSS."
+        "Small motion pieces (the id prop) as plain HTML and CSS.",
+        "A wait shows the shape of what comes with one slow sweep",
+        "of light, never dots or a wheel."
       ],
       "props": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "default": "loader-dots",
+            "default": "glow-card",
             "enum": [
-              "loader-dots",
-              "loader-bar",
-              "loader-ring",
-              "thinking",
-              "assistant-pill",
-              "orb",
               "glow-card",
               "chart-bars"
             ]

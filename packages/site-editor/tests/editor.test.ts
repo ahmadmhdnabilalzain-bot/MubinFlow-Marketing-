@@ -43,7 +43,7 @@ async function setRange(p: Page, id: string, v: number) {
 
 run("live preview", () => {
   it("changes the canvas when a slider moves", async () => {
-    const p = await open("preset=beams&lang=en");
+    const p = await open("preset=tilt&lang=en");
     await p.locator("#c-paused").check();
     const a = await shot(p);
     await setRange(p, "c-time", 20);
@@ -54,10 +54,10 @@ run("live preview", () => {
     await p.close();
   }, 60_000);
   it("changes the canvas when a colour changes", async () => {
-    const p = await open("preset=mesh&lang=en");
+    const p = await open("preset=wobble&lang=en");
     await p.locator("#c-paused").check();
     const a = await shot(p);
-    await p.locator("#c-colour1").evaluate((e) => {
+    await p.locator("#c-colour0").evaluate((e) => {
       (e as HTMLInputElement).value = "#ff0000";
       e.dispatchEvent(new Event("input"));
     });
@@ -65,18 +65,18 @@ run("live preview", () => {
     await p.close();
   }, 60_000);
   it("exports what marketingExportEffect makes for the settings", async () => {
-    const p = await open("preset=beams&lang=en");
+    const p = await open("preset=tilt&lang=en");
     await setRange(p, "c-scrollRate", 1.5);
     await p.locator("#export").click();
     await p.waitForFunction(() =>
       (document.getElementById("code") as HTMLTextAreaElement).value);
     const got = await p.locator("#code").inputValue();
-    const s = marketingEditorSchema("beams");
+    const s = marketingEditorSchema("tilt");
     expect(got).toBe(marketingEditorExport(s, { scrollRate: 1.5 }).html);
     await p.close();
   }, 60_000);
   it("edits a section and exports its page", async () => {
-    const p = await open("preset=beams&lang=en&section=1");
+    const p = await open("preset=tilt&lang=en&section=1");
     await p.locator("#c-title").fill("Hello there");
     await p.locator("#c-layout").selectOption("full");
     await p.waitForFunction(() => (document.getElementById("sec") as
@@ -94,7 +94,7 @@ run("live preview", () => {
 run("keyboard", () => {
   it("reaches every control by Tab, in order, and drives a slider",
     async () => {
-    const p = await open("preset=beams&lang=en");
+    const p = await open("preset=tilt&lang=en");
     const want = await p.evaluate(() => Array.from(document.querySelectorAll(
       "header select, header input, aside input, aside select, "
       + "aside button, aside textarea")).map((e) => e.id));
@@ -125,7 +125,7 @@ run("layout, targets and language", () => {
   for (const [w, h] of [[390, 844], [1440, 900]] as const) {
     it(`fits ${w} wide with 44 px targets and no sideways scroll`,
       async () => {
-      const p = await open("preset=beams&lang=en", w, h);
+      const p = await open("preset=tilt&lang=en", w, h);
       const r = await p.evaluate(() => {
         const small: string[] = [];
         for (const e of document.querySelectorAll(
@@ -144,7 +144,7 @@ run("layout, targets and language", () => {
   }
   it("is right to left in Arabic, with the panel on the left at 1440",
     async () => {
-    const p = await open("preset=beams&lang=ar");
+    const p = await open("preset=tilt&lang=ar");
     expect(await p.evaluate(() => document.documentElement.dir))
       .toBe("rtl");
     expect(await p.evaluate(() => document.documentElement.lang))
@@ -157,7 +157,7 @@ run("layout, targets and language", () => {
     await p.close();
   }, 60_000);
   it("shows the wordmark and only palette colours", async () => {
-    const p = await open("preset=beams&lang=en");
+    const p = await open("preset=tilt&lang=en");
     expect(await p.locator("header img").evaluate(
       (e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const css = await (await fetch(`${base}/palette.css`)).text();

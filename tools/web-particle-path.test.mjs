@@ -1,5 +1,5 @@
-// particle-form forms words only (5bd). The shaper still reads a path
-// (T31b), and the page door refuses one: a symbol drawn in particles.
+// particle-form is refused whole (5bc). The shaper still reads a path
+// (T31b); the page door refuses the block, symbol or word.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,11 +24,12 @@ const order = (d) => {
   return { dir, files: ['mark.svg'] };
 };
 
-test('a path is refused: particles form words only (5bc)', async () => {
+test('a particle picture is refused: nothing is drawn (5bc)', async () => {
   for (const ctx of [{ dir: tmp(), files: [] }, order(MARK)]) {
     const r = await assemble(page({ path: MARK }), ctx);
     assert.equal(r.ok, false);
-    assert.match(String(r.faults), /"path" refused.*symbol/);
+    assert.match(String(r.faults),
+      /particle-form: refused.*in code/);
   }
 });
 

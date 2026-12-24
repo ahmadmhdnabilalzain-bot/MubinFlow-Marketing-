@@ -16,6 +16,8 @@ const STAGE = ['cloth-layer', 'depth-relight',
   'scene-events', 'scene-variables'];
 const FILES = ['media/shop.png'];
 const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');
+const { UNPLACEABLE } = await import('./lib/web-runtime/registry.mjs');
+const { stageFaults } = await import('./lib/web-runtime/stage/checks.mjs');
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
 const IMG = '<img src="media/shop.png" alt="The shop front">';
@@ -36,9 +38,10 @@ test('every stage block has an adapter and is placed from its mount',
     assert.equal(a.ok, true, JSON.stringify(a.faults));
     assert.equal(a.blocks.length, 5);
     assert.match(a.html, /data-mf-block="cloth-layer"[^>]*\s+data-mf-at/);
-    const b = await run(page(mount('scene-events', null, '<p>Text</p>'),
-      mount('scene-variables', null, '<p>Text</p>')));
+    const b = await run(page(mount('scene-events', null, '<p>Text</p>')));
     assert.equal(b.ok, true, JSON.stringify(b.faults));
+    assert.match(await say(mount('scene-variables', null, '<p>Text</p>')),
+      /scene-variables: it cannot be placed/);
     assert.ok(b.runtime.gzip < 450000, `runtime ${b.runtime.gzip}`);
     assert.match(await say(mount('env-scene', null, '<p>Text</p>')),
       /env-scene: refused.*in code/);
@@ -98,19 +101,23 @@ test('page parameters must be names a style sheet can read', async () => {
   assert.equal(await say(mount('scene-events', specs('amount'), t)), '');
   const v = (o) => JSON.stringify({ variables: [{ name: 'glow', kind:
     'number', min: 0, max: 1, default: 0.5, ...o }] });
-  assert.match(await say(mount('scene-variables', v({ kind: 'colour',
-    colour: '#12' }), t)), /is a colour and needs a colour like/);
-  assert.match(await say(mount('scene-variables', v({ min: 2 }), t)),
-    /min below max/);
-  assert.match(await say(mount('scene-variables',
-    JSON.stringify({ variant: 'night' }), t)),
-  /starting variant "night" is not defined/);
-  assert.equal(await say(mount('scene-variables', v({}), t)), '');
+  // refused on a page; its own value checks still name each mistake
+  const own = async (props) => (await stageFaults({ id: 'scene-variables' },
+    { variables: [], ...JSON.parse(props) }, t, [], {})).join(' | ');
+  assert.match(await own(v({ kind: 'colour', colour: '#12' })),
+    /is a colour and needs a colour like/);
+  assert.match(await own(v({ min: 2 })), /min below max/);
+  assert.match(await own(JSON.stringify({ variant: 'night' })),
+    /starting variant "night" is not defined/);
+  assert.equal(await own(v({})), '');
+  assert.match(await say(mount('scene-variables', v({}), t)),
+    /it cannot be placed on a client page/);
 });
 
 test('the maker is told which blocks need a picture of the order', () => {
   const s = summaryOf(catalogue());
-  for (const id of STAGE.filter((x) => !DRAWN_BLOCKS[x])) {
+  for (const id of STAGE.filter((x) => !DRAWN_BLOCKS[x]
+    && !UNPLACEABLE[x])) {
     assert.match(s, new RegExp(`- ${id}:`));
   }
   for (const id of ['sdf-solid', 'env-scene']) {

@@ -21,12 +21,12 @@ describe("feature detection", () => {
     expect(m.marketingOfferedFormats()).toEqual(["html", "react"]);
     const cat = m.marketingBuildCatalogue();
     const col = ["#101820", "#2d6bff"];
-    const bad = m.marketingExport(cat, { id: "effect/beams", colours: col,
-      format: "svelte" });
+    const bad = m.marketingExport(cat, { id: "effect/tilt", colours: col,
+      format: "svelte", atlas: "a.jpg" });
     expect(bad).toMatchObject({ ok: false, error: {
       code: "format_unavailable" } });
-    const ok = m.marketingExport(cat, { id: "effect/beams", colours: col,
-      format: "react" });
+    const ok = m.marketingExport(cat, { id: "effect/tilt", colours: col,
+      format: "react", atlas: "a.jpg" });
     expect(ok).toMatchObject({ ok: true, format: "react" });
   });
 });

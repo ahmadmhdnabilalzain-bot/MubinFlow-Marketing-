@@ -8,6 +8,9 @@ export const REFUSED_COMPONENTS = {
   'puppet-figure': 'it draws a person in code',
   'geo-globe': 'it draws a globe in code',
   'geo-route': 'it draws a map of places in code',
+  glow: 'it draws a light field in code',
+  particles: 'it draws a particle picture in code',
+  physics2d: 'it draws objects in code and drops them',
 };
 
 const all = (kind, ids) => Object.fromEntries(
@@ -26,8 +29,7 @@ export const COMPONENT_SHOWS = {
   ...all('the order\'s own picture or film file', 'picture overlay '
     + 'mask-reveal split-grid speed-ramp text-matte cutout-in-scene '
     + 'track-pin pinned-label'),
-  ...all('light, colour, fluid and particles', 'glow particles '
-    + 'liquid-flow physics2d'),
+  ...all('a supplied plate, moved', 'liquid-flow'),
   ...all('lines and marks: a chart, a diagram, a box or a circle',
     'gfx-stroke gfx-chart data-bar-race flow-diagram path-morph'),
   'scene-3d': 'extruded type, or the order\'s own model file',
@@ -38,7 +40,10 @@ export const COMPONENT_SHOWS = {
 export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'butterfly', 'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow',
   'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid', 'fluid-smoke',
-  'ink-fluid', 'cloth'];
+  'ink-fluid', 'cloth', 'dot-trail',
+  'stardust', 'particle-web', 'ascii-field', 'swirl',
+  'pixel-trail', 'click-burst', 'dot-grid-warp', 'ghost', 'silky', 'rope',
+  'squish', 'magnet-lines', 'aero-arrow', 'custom-pointer'];
 
 /** Shaders that draw a liquid or a solid thing themselves (5bc). */
 export const DRAWN_SHADERS = ['melt-metaballs', 'facet-gem-smoke',

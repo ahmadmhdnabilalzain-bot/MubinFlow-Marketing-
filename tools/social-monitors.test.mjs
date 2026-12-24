@@ -19,8 +19,6 @@ import { layoutReasons, leftToDesigner }
 import { carried } from './lib/social-layout.mjs';
 const { marketingCheckDoc } = await import(
   '../packages/social-templates/src/index.ts');
-const { threadHtml, threadTop } = await import(
-  '../packages/social-templates/src/doc/thread.ts');
 const { docPage } = await import(
   '../packages/social-templates/src/doc/page.ts');
 
@@ -142,22 +140,16 @@ const frame = (bottom) => ({ ground: 'dark', mark: { corner: 'bottom-start',
   size: 32 }, text: { box: { x: 72, y: 72, w: 900, h: bottom - 72 },
   stack: [{ slot: 'headline', size: 100 }] } });
 
-test('the carried line keeps its band and meets at every edge', () => {
+test('a carousel is one system with no drawn line (5bd)', () => {
   const doc = (b) => ({ v: 1, thread: 'walk', frames: [frame(b), frame(500),
     frame(600)] });
   const want = { frames: 3, height: 1350, screens: [], photo: true };
   assert.deepEqual(marketingCheckDoc(doc(400), want), []);
-  assert.deepEqual(marketingCheckDoc(doc(1270), want), []);
-  const PATH = /d="M ([\d.]+) ([\d.]+).*?([\d.]+) ([\d.]+)"/;
-  const ends = [0, 1, 2].map((at) => PATH
-    .exec(threadHtml({ at, of: 3 }, 1350, '#f7c948', false)).slice(1)
-    .map(Number));
-  assert.equal(ends[0][2], 1080);
-  assert.deepEqual([ends[1][0], ends[1][2]], [0, 1080]);
-  assert.ok(ends[2][2] < 1080, 'it comes to rest before the last edge');
-  assert.ok(ends[0][1] > 1350 - 50, 'under the name, clear of feet');
-  assert.equal(new Set(ends.flatMap((e) => [e[1], e[3]])).size, 1);
-  assert.ok(ends[0][1] > threadTop(1350));
+  const html = docPage({ lang: 'en', height: 1350, business: undefined,
+    brand: { name: 'N', colours: { ground: '#10151c', ink: '#f4f6f8',
+      accent: '#f7c948' } }, copy: { headline: 'H' }, photo: null,
+    thread: { at: 1, of: 3 }, frame: frame(500) });
+  assert.doesNotMatch(html, /class="thread"|<path|<circle/);
 });
 
 test('a photograph whose monitor shows our data says so', () => {

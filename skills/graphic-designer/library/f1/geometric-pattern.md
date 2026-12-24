@@ -54,6 +54,10 @@ a chosen angle until they meet; the angle sets how pointed the star
 is [unverified, a published method of the Hankin family; check the
 source before teaching it to a client].
 
+Not for client work (5bc): a pattern drawn by code is a drawn
+decoration. A design that needs one takes it from a made picture or the
+client's own artwork.
+
 Ran here: a short Node script wrote an eight-point star as 16
 alternating-radius points, tiled it 3 by 3 in SVG, and Inkscape 1.2.2
 rendered it to PNG [S5126]. Nine stars, repeat unit one square.

@@ -3,7 +3,6 @@
 import { COVER_MIN, FACES, GROUNDS, HIERARCHY, MARGIN, SCRIMS, SIZES,
   SLOTS, THREADS, TONES, WEIGHTS, type Box, type FrameDoc, type Screen }
   from "./types";
-import { threadTop } from "./thread";
 
 export interface Want { frames: number; height: number;
   screens: Screen[]; photo: boolean }
@@ -126,32 +125,35 @@ function setFaults(frames: FrameDoc[]): string[] {
     + "same layout: vary the composition from frame to frame"] : [];
 }
 
-/** A carried line keeps its band: no words and no screen reach into it. */
-function threadFaults(thread: unknown, frames: FrameDoc[], h: number):
-string[] {
+/** The one-system mark of a carousel. No line is drawn for it (5bd). */
+function threadFaults(thread: unknown, frames: FrameDoc[]): string[] {
   if (thread === undefined) return [];
   if (!oneOf(thread, THREADS)) return [`thread is one of ${THREADS
     .join(", ")}`];
-  if (frames.length < 3) return ["a thread needs three frames or more"];
-  const top = threadTop(h);
-  return frames.flatMap((f, i) => [
-    ...(f.text.box.y + f.text.box.h > top ? [`frames[${i}].text.box ends `
-      + `above y ${top}: the carried line runs under it`] : []),
-    ...(f.picture?.source.startsWith("screen:")
-      && f.picture.box.y + f.picture.box.h > top ? [`frames[${i}]: the `
-      + `screen ends above y ${top}: the carried line runs under it`] : [])]);
+  return frames.length < 3 ? ["a thread needs three frames or more"] : [];
+}
+
+/** A design is laid out for its order; it names no ready-made family,
+ * on the document or on a frame (4tj). */
+function familyFaults(doc: Any): string[] {
+  const at = [doc, ...(Array.isArray(doc.frames) ? doc.frames : [])];
+  return at.some((o) => isObj(o) && o.family !== undefined) ? [
+    "a design document names no `family`: lay out this order's own "
+    + "type, grid, picture and rule lines"] : [];
 }
 
 export function checkDoc(doc: unknown, want: Want): string[] {
   if (!isObj(doc) || doc.v !== 1 || !Array.isArray(doc.frames)) {
     return ["a design document is { v: 1, frames: [...] }"];
   }
+  const named = familyFaults(doc);
+  if (named.length) return named;
   if (doc.face !== undefined && !oneOf(doc.face, FACES)) return [
     `face is one of ${FACES.join(", ")}`];
   if (doc.frames.length !== want.frames) return [
     `give exactly ${want.frames} frames, not ${doc.frames.length}`];
   const out = doc.frames.flatMap((f, i) => frameFaults(f, i, want));
   if (out.length) return out;
-  return [...threadFaults(doc.thread, doc.frames as FrameDoc[],
-    want.height), ...setFaults(doc.frames as FrameDoc[])];
+  return [...threadFaults(doc.thread, doc.frames as FrameDoc[]),
+    ...setFaults(doc.frames as FrameDoc[])];
 }

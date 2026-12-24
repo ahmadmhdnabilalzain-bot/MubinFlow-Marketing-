@@ -14,13 +14,18 @@ describe("search ranking", () => {
   it("puts dark tech effects first for a dark, tech brief", () => {
     const ids = top({ mood: ["dark", "tech"], kinds: ["effect"] }, 4);
     expect(ids).toEqual(expect.arrayContaining(["effect/film",
-      "effect/beams"]));
+      "effect/tunnel"]));
   });
   it("prefers light effects when quality is light", () => {
-    const ids = top({ quality: "light", mood: ["calm"],
-      kinds: ["effect"] }, 3);
-    expect(ids.every((i) => ["effect/grain", "effect/mesh",
-      "effect/noise"].includes(i))).toBe(true);
+    const items = [mk({ id: "t/rich", weight: "rich", moods: ["calm"] }),
+      mk({ id: "t/light", weight: "light", moods: ["calm"] })];
+    const ids = marketingScoreItems(items,
+      { quality: "light", mood: ["calm"] }).map((h) => h.item.id);
+    expect(ids[0]).toBe("t/light");
+  });
+  it("finds no calm background drawn by code", () => {
+    const ids = top({ mood: ["calm"], kinds: ["effect"] }, 9);
+    expect(ids).toEqual(["effect/carousel"]);
   });
   it("ranks rich above light when quality is premium", () => {
     const hits = marketingScoreItems(cat.items,

@@ -4,7 +4,9 @@ Verified: 2026-12-14
 
 ## Technique
 
-Put a real screenshot on a lit device as an emissive texture. Use one
+Put a real screenshot on a lit device as an emissive texture. The
+device is a supplied or generated model or picture, or the client's
+real model, never one built from shapes (5ad, 5bc). Use one
 screenshot per breakpoint, fit the camera to the screen, and measure
 the screen's pixel width. Demo: `05-screens`.
 
@@ -23,8 +25,9 @@ const screen = new MeshStandardMaterial({
   color: '#000', emissive: '#fff', emissiveMap: tex,
   emissiveIntensity: 1.15, roughness: 0.2, metalness: 0,
 });
-const face = new Mesh(roundedPlane(W - 0.1, H - 0.1, 0.09), screen);
-face.position.z = T / 2 + 0.002;
+// the screen of the supplied device model, by its node name
+const face = device.getObjectByName('screen');
+face.material = screen;
 ```
 
 Make the shots from a real responsive page, not a mock-up

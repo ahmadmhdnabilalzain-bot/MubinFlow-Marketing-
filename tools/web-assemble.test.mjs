@@ -38,7 +38,7 @@ test('mount parsing: nested divs, both quote styles, an unclosed one', () => {
 });
 
 test('the mount keeps the model\'s own attributes and class', async () => {
-  const m = '<div class="hero big" id="top" data-mf-block="glow-surfaces" '
+  const m = '<div class="hero big" id="top" data-mf-block="micro-tactile" '
     + 'style="min-height:240px"><p>Readable fallback text.</p></div>';
   const r = await run(page(m));
   assert.equal(r.ok, true, JSON.stringify(r.faults));
@@ -61,30 +61,30 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
   async () => {
     const say = async (m) => (await run(page(m))).faults.join(' | ');
     assert.match(await say(mount('no-such-block')), /unknown block/);
-    assert.match(await say(mount('glow-surfaces', '{"mode":"nope"}')),
+    assert.match(await say(mount('micro-tactile', '{"mode":"nope"}')),
       /not one of the listed values/);
-    assert.match(await say(mount('glow-surfaces', '{"radius":"fast"}')),
+    assert.match(await say(mount('micro-tactile', '{"ms":"fast"}')),
       /expected (number|integer)/);
-    assert.match(await say(mount('glow-surfaces', '{"extra":1}')),
+    assert.match(await say(mount('micro-tactile', '{"extra":1}')),
       /not allowed/);
-    assert.match(await say(mount('glow-surfaces', '{bad json')),
+    assert.match(await say(mount('micro-tactile', '{bad json')),
       /not valid JSON/);
-    assert.match(await say(mount('glow-surfaces', '', '  <i></i> ')),
+    assert.match(await say(mount('micro-tactile', '', '  <i></i> ')),
       /no fallback content/);
     assert.match(await say(mount('video-fx-clip')), /must be a file of/);
     assert.match(await say(mount('embed-target')),
       /embed-target: refused/);
     assert.match(await say(mount('ar-viewer')), /must be a file of/);
-    assert.match(await say('<div data-mf-block="glow-surfaces"><p>x'),
+    assert.match(await say('<div data-mf-block="micro-tactile"><p>x'),
       /never closed/);
   });
 
 test('refuses a page over the total budget and too many blocks', async () => {
-  const two = page(mount('glow-surfaces'),
+  const two = page(mount('micro-tactile'),
     '<div data-mf-block="text-gl"><h2>Open all week</h2></div>');
   const r = await run(two, { limits: { declared: 5000 } });
   assert.match(r.faults.join(), /declare \d+ gzip bytes/);
-  const many = page(...Array(3).fill(mount('glow-surfaces')));
+  const many = page(...Array(3).fill(mount('micro-tactile')));
   const m = await run(many, { limits: { mounts: 2 } });
   assert.match(m.faults.join(), /3 blocks that draw; 2 is the most/);
 });
@@ -108,16 +108,17 @@ test('an order file replaces a placeholder path; none is refused', () => {
 test('the runtime holds only the blocks the page uses; no request',
   async () => {
   const dir = tmp();
-  const one = await assemble(page(mount('glow-surfaces')), { dir, shape });
+  const one = await assemble(page(mount('micro-tactile')), { dir, shape });
   assert.equal(one.ok, true, JSON.stringify(one.faults));
   const small = fs.readFileSync(path.join(dir, RUNTIME), 'utf8');
   assert.ok(!small.includes('no shape for the word'));
-  assert.deepEqual(one.blocks, ['glow-surfaces']);
+  assert.deepEqual(one.blocks, ['micro-tactile']);
   const dir2 = tmp();
-  const all = await assemble(page(mount('glow-surfaces'),
-    mount('particle-form', '{"word":"Dubai"}')), { dir: dir2, shape });
+  assert.ok(!small.includes('mf-textgl'));
+  const all = await assemble(page(mount('micro-tactile'),
+    '<div data-mf-block="text-gl"><h2>Open all week</h2></div>'),
+  { dir: dir2, shape });
   const big = fs.readFileSync(path.join(dir2, RUNTIME), 'utf8');
-  assert.ok(big.includes('no shape for the word'));
   assert.ok(big.length > small.length);
   // no request to another address is written in the runtime
   const OUT = new RegExp('(?:fetch|importScripts|import|open)\\(\\s*["\'`]'
@@ -129,7 +130,7 @@ test('the runtime holds only the blocks the page uses; no request',
 test('the CSP hash is the hash of the file; a changed file is caught',
   async () => {
     const dir = tmp();
-    const r = await assemble(page(mount('glow-surfaces')), { dir });
+    const r = await assemble(page(mount('micro-tactile')), { dir });
     assert.equal(r.ok, true, JSON.stringify(r.faults));
     const want = `sha256-${crypto.createHash('sha256').update(
       fs.readFileSync(path.join(dir, RUNTIME))).digest('base64')}`;
@@ -145,7 +146,7 @@ test('the CSP hash is the hash of the file; a changed file is caught',
 test('assembledFaults: only our script, no inline code, none external',
   async () => {
     const dir = tmp();
-    const r = await assemble(page(mount('glow-surfaces')), { dir });
+    const r = await assemble(page(mount('micro-tactile')), { dir });
     const bad = (h) => assembledFaults(h, dir).join(' | ');
     assert.deepEqual(assembledFaults(r.html, dir), []);
     const more = r.html.replace('</body>', '<script>alert(1)</script></body>');
@@ -175,14 +176,15 @@ test('the model\'s own script is still refused before assembly', () => {
     /event attribute/.test(f)));
   assert.ok(pageFaults(mk('<a href="javascript:x()">a</a>')).some((f) =>
     /javascript:/.test(f)));
-  assert.ok(!pageFaults(mk(mount('glow-surfaces'))).some((f) =>
+  assert.ok(!pageFaults(mk(mount('micro-tactile'))).some((f) =>
     /script/.test(f)));
 });
 
 test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
   async () => {
-    const html = page(mount('glow-surfaces', '{"glow":"#112233"}'),
-      mount('particle-form', '{"word":"Dubai Marina","label":"A b c"}'));
+    const html = page(mount('micro-tactile', '{"mode":"slide"}'),
+      '<div data-mf-block="text-gl" data-mf-props=\'{"cell":12}\'>'
+      + '<h2>Dubai Marina</h2></div>');
     const a = tmp(), b = tmp();
     const x = await assemble(html, { dir: a, shape });
     const y = await assemble(html, { dir: b, shape });
@@ -194,20 +196,20 @@ test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
     for (const m of parseMounts(wrapped)) {
       assert.doesNotThrow(() => JSON.parse(m.propsText));
     }
-    const p = parseMounts(wrapped).find((m) => m.id === 'particle-form');
-    assert.equal(JSON.parse(p.propsText).label, 'A b c');
+    const p = parseMounts(wrapped).find((m) => m.id === 'text-gl');
+    assert.equal(JSON.parse(p.propsText).cell, 12);
     assert.deepEqual(assembledFaults(wrapped, a), []);
   });
 
 test('the order\'s files reach the maker as data; the block list does '
   + 'not (it is in the system text)', () => {
   const s = summaryOf();
-  assert.match(s, /- glow-surfaces: .*enums\.md#glow-surfaces/);
+  assert.match(s, /- alpha-loop: .*enums\.md#alpha-loop/);
   assert.ok(/- ar-viewer:/.test(s));
   assert.ok(/alpha-loop/.test(s));
   const n = fileNotes(['assets/a.glb']);
   assert.match(n, /assets\/a\.glb/);
-  assert.ok(!n.includes('glow-surfaces'));
+  assert.ok(!n.includes('micro-tactile'));
   assert.match(fileNotes([]), /holds no files/);
 });
 

@@ -24,8 +24,7 @@ const CSS = '<style>body{margin:0;font:16px system-ui;background:#f2e8dc}'
   + '.b{position:relative;min-height:120px;margin:0 0 16px}'
   + '.vis{opacity:var(--mf-amount,1);transform:translateY(calc('
   + '(1 - var(--mf-amount,1)) * 24px))}'
-  + '.knob{width:calc(var(--mf-v-glow,.5) * 100%);height:8px;'
-  + 'background:#c9803a}</style>';
+  + '</style>';
 const pic = (id, props = '') => `<div class="b" data-mf-block="${id}"${
   props ? ` data-mf-props='${props}'` : ''}>${IMG}<p>${id}: the order's `
   + 'own picture, read without script.</p></div>';
@@ -37,8 +36,6 @@ const doc = (...m) => `<!doctype html>\n<html lang="en" dir="ltr"><head>`
   + `<h1>Marsa Roasters</h1>${m.join('\n')}</body></html>`;
 const EV = '{"specs":[{"kind":"scrollInView","param":"amount","from":0,'
   + '"to":1,"duration":400}]}';
-const VARS = '{"variables":[{"name":"glow","kind":"number","min":0,'
-  + '"max":1,"default":0.5}]}';
 const PAGES = { 'stage-a': [pic('cloth-layer'), pic('depth-relight'),
   pic('blur-lens-effects', '{"effect":"bloom"}'),
   pic('distort-effects', '{"effect":"distort-swirl"}'),
@@ -47,9 +44,6 @@ const PAGES = { 'stage-a': [pic('cloth-layer'), pic('depth-relight'),
 'stage-b': [text('scene-events', EV,
   '<div class="vis"><h2>Appears on scroll</h2>'
   + '<p>This block fades in as it enters the screen.</p></div>'),
-text('scene-variables', VARS, '<div class="knob"></div><input '
-  + 'type="range" data-mf-set="glow" min="0" max="1" step="0.1" '
-  + 'value="0.5"><p>Glow control.</p>'),
 '<div style="height:1400px">spacer</div>'] };
 
 const req = createRequire(path.resolve('packages/site-runtime/package.json'));
@@ -114,11 +108,6 @@ async function probe(dir, w, reduced) {
   await page.waitForTimeout(800);
   rows.amountSeen = await css('[data-mf-block="scene-events"]',
     '--mf-amount');
-  rows.glowBefore = await css('[data-mf-block="scene-variables"]',
-    '--mf-v-glow');
-  await page.fill('input[data-mf-set="glow"]', '0.9');
-  rows.glowAfter = await css('[data-mf-block="scene-variables"]',
-    '--mf-v-glow');
   await b.close(); srv.close();
   return rows;
 }

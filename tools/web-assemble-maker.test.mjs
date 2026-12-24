@@ -55,11 +55,11 @@ const build = async (pages, extra = {}) => {
 
 test('the task names the order\'s files and carries no block list: '
   + 'the list is in the system text (R4, 4vc)', async () => {
-  const { asks } = await build([page(mount('glow-surfaces'))]);
+  const { asks } = await build([page(mount('micro-tactile'))]);
   assert.match(asks[0], /holds no files/);
   assert.match(asks[0], /system text, "Web page build"/);
   assert.ok(!asks[0].includes(poolBlocks()), 'no pool list in the task');
-  assert.ok(!/- glow-surfaces: /.test(asks[0]), 'no block line in the task');
+  assert.ok(!/- micro-tactile: /.test(asks[0]), 'no block line in the task');
   assert.ok(!/blocks you may place \(data/.test(asks[0]));
   assert.ok(!/FALLBACK:/.test(asks[0]));
 });
@@ -67,7 +67,7 @@ test('the task names the order\'s files and carries no block list: '
 test('a page with mounts is filed assembled, before the layer',
   async () => {
     const { r, build: out } = await build([page(mount('text-gl'),
-      mount('glow-surfaces'))], { origin: 'https://example.test',
+      mount('micro-tactile'))], { origin: 'https://example.test',
     now: '2026-12-20' });
     assert.ok(r.records, JSON.stringify(r));
     const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
@@ -77,20 +77,20 @@ test('a page with mounts is filed assembled, before the layer',
     // the technical layer ran after: its head tags are in the page
     assert.match(html, /application\/ld\+json|<link rel="canonical"/);
     const a = r.records[0].assembled;
-    assert.deepEqual(a.blocks, ['text-gl', 'glow-surfaces']);
+    assert.deepEqual(a.blocks, ['text-gl', 'micro-tactile']);
     assert.match(a.hash, /^sha256-/);
   });
 
 test('a refused mount is told in words, once; then the page is dropped',
   async () => {
-    const bad = page(mount('glow-surfaces', '{"mode":"nope"}'));
+    const bad = page(mount('micro-tactile', '{"mode":"nope"}'));
     const { r, asks, build: out } = await build([bad]);
     assert.equal(asks.length, 3);
     assert.match(asks[1], /Your page was refused: .*not one of the listed/);
     assert.equal(r.ok, false);
     assert.ok(!fs.existsSync(path.join(out, 'index.html')));
     assert.ok(!fs.existsSync(path.join(out, RUNTIME)));
-    const heal = await build([bad, page(mount('glow-surfaces'))]);
+    const heal = await build([bad, page(mount('micro-tactile'))]);
     assert.ok(heal.r.records, JSON.stringify(heal.r));
     assert.equal(heal.asks.length, 2);
   });
@@ -102,7 +102,7 @@ test('an aurora mount is refused as drawn by code, not placed', async () => {
 });
 
 test('the model\'s own script is refused; no mount, no runtime', async () => {
-  const s = page(mount('glow-surfaces')).replace('</main>',
+  const s = page(mount('micro-tactile')).replace('</main>',
     '<script>x()</script></main>');
   const r = await build([s]);
   assert.equal(r.r.ok, false);
@@ -117,7 +117,7 @@ test('an order file is copied beside the page and may be named', async () => {
   const [f, spare] = ['shoe.glb', 'spare.glb'].map((n) =>
     path.join(dir, n));
   for (const x of [f, spare]) fs.writeFileSync(x, 'glb');
-  const r = await build([page(mount('glow-surfaces'),
+  const r = await build([page(mount('micro-tactile'),
     '<div data-model="assets/shoe.glb"></div>')], { assets: [f, spare] });
   assert.ok(r.r.records);
   assert.ok(fs.existsSync(path.join(r.build, 'assets', 'shoe.glb')));

@@ -4,11 +4,11 @@
 // reg: plate mis-registration in CSS px (riso).
 export const LOOKS = {
   duotone: { lo: 0.03, hi: 0.97, gamma: 0.95, ramp: 'inkpaper',
-    dot: 0, grain: 0.07, reg: 0 },
+    dot: 0, grain: 0.03, reg: 0 },
   accent: { lo: 0.03, hi: 0.97, gamma: 1.1, ramp: 'inkaccent',
-    dot: 0, grain: 0.07, reg: 0 },
+    dot: 0, grain: 0.03, reg: 0 },
   riso: { lo: 0.04, hi: 0.96, gamma: 1.05, ramp: 'inkpaper',
-    dot: 0, grain: 0.12, reg: 2.5 },
+    dot: 0, grain: 0.03, reg: 2.5 },
   halftone: { lo: 0.03, hi: 0.97, gamma: 1.0, ramp: 'inkpaper',
-    dot: 6, grain: 0.05, reg: 0 },
+    dot: 6, grain: 0.03, reg: 0 },
 };

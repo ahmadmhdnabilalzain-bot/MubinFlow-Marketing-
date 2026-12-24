@@ -9,11 +9,16 @@ const R = "[data-mf-rail]";
 const CSS = `${R}{display:flex;gap:16px;overflow-x:auto;`
   + "scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;"
   + "padding-block:4px 12px;scrollbar-width:thin}"
-  + `${R}>*{flex:0 0 84%;box-sizing:border-box;margin:0;padding:24px;`
-  + `border-radius:16px;border:1px solid ${INK};scroll-snap-align:start}`
+  + `${R}>*{flex:0 0 70%;box-sizing:border-box;margin:0;padding:24px 0;`
+  + `border-block-start:1px solid ${INK};scroll-snap-align:start}`
+  + `${R}>:first-child{flex-basis:88%;padding:24px;border-radius:16px;`
+  + `border:1px solid ${INK}}`
   + `${R}>*>img{max-inline-size:100%;block-size:auto;border-radius:10px}`
-  + `@media (min-width:640px){${R}>*{flex-basis:44%}}`
-  + `@media (min-width:1024px){${R}>*{flex-basis:30%}}`
+  + `@media (min-width:640px){${R}>*{flex-basis:36%}`
+  + `${R}>:first-child{flex-basis:58%}}`
+  + `@media (min-width:1024px){${R}>*{flex-basis:24%}`
+  + `${R}>:nth-child(even){flex-basis:30%}${R}>:first-child{`
+  + `flex-basis:44%}}`
   + "[data-mf-arrows]{display:flex;gap:8px;justify-content:flex-end}"
   + "[data-mf-step]{inline-size:44px;block-size:44px;border-radius:50%;"
   + `border:1px solid ${INK};background:transparent;color:inherit;`

@@ -10,7 +10,7 @@ This starter is a ground, not the depth of a brand website (`LEDGER.md`
 
 ## What is in it
 
-- Hero with a live canvas of marks that follow the pointer.
+- Hero of type and actions on a plain ground (nothing drawn, 5bc).
 - A team list with a filter and a row that becomes its own page, using
   View Transitions in one document.
 - Five process steps (the only numbered list).
@@ -39,7 +39,7 @@ it. Stills of the starter are in `shots/`.
   the client's endpoint, submit a test brief and confirm it arrives.
   "Brief sent" shows only after the endpoint answers with success.
 - Interactions: one small file each in `src/` (button, inputs, cursor,
-  field, light, enter, vt).
+  light, enter, vt).
 
 ## Before it ships
 

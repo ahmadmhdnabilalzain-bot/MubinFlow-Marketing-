@@ -42,7 +42,6 @@ const css = `
   background:var(--ai);color:var(--a);padding:24px 46px;
   border-radius:999px;font:700 34px var(--fb)}
 .fam-hearth .handle{font:600 30px var(--fb);opacity:.9}
-.fam-hearth .row{display:flex;gap:26px;font-size:46px;opacity:.9}
 .fam-hearth .story{padding:250px 64px 340px}
 .fam-hearth .story .arch{flex:1;margin:0}
 .fam-hearth .story .foot{padding:40px 0 0}
@@ -64,10 +63,6 @@ const css = `
 .fam-hearth.f3 .story .k,.fam-hearth.f3 .story .wm,
 .fam-hearth.f3 .story .b{color:var(--ai)}
 .fam-hearth.f3 .story .pill{background:var(--ai);color:var(--a)}
-.fam-hearth .rings{position:absolute;inset:auto -200px -260px auto;
-  width:760px;height:760px;border-radius:50%;opacity:.35;
-  background:repeating-radial-gradient(circle,transparent 0 46px,
-  var(--ai) 46px 48px)}
 `;
 
 const post = `<div class="s grain">
@@ -88,12 +83,11 @@ const inner = `<div class="s grain inner"><span class="num">{n}</span>
 <h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">{body}</p>
 <div class="arch ph" style="{bg}"></div></div>`;
 
-const closing = `<div class="s end grain"><i class="rings"></i>{brand}
+const closing = `<div class="s end grain">{brand}
 <span class="k" data-if="kicker">{kicker}</span>
 <h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="pill" data-if="cta">{cta}{icon:arrow}</span>
-<span class="handle" data-if="handle">{handle}</span>
-<div class="row">{icon:heart}{icon:send}{icon:save}</div></div>`;
+<span class="handle" data-if="handle">{handle}</span></div>`;
 
 const story = `<div class="s grain story"><div class="bgp ph" style="{bg}">
 </div><div class="scrim-t sct"></div><div class="top2"

@@ -8,7 +8,7 @@
 // the mount's own words, so the build can see it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { padWav, voiceWav, VOICES } from './web-reach-wav.mjs';
+import { voiceWav, VOICES } from './web-reach-wav.mjs';
 
 export const CUES_MAX = 8;
 export const SOUND_MAX = 600000;
@@ -68,11 +68,11 @@ function cueFaults(c, i, inner, chapters, files) {
 
 function bedOf(props, files) {
   const b = String(props.bed ?? '');
-  if (!b || b === 'pad') return { faults: [], kind: b };
+  if (!b) return { faults: [], kind: '' };
   return SOUND_FILE.test(b) && files.includes(rel(b))
     ? { faults: [], kind: 'file' }
-    : { faults: [`audio-bed: "bed" is empty, "pad" or a sound file of `
-      + `this order; "${b}" is none of these`], kind: '' };
+    : { faults: [`audio-bed: "bed" is empty or a sound file of this `
+      + `order (no sound is made by code); "${b}" is neither`], kind: '' };
 }
 
 const bindingOf = (c) => POINTER.includes(c.on)
@@ -93,8 +93,6 @@ async function itemsOf(props, cues, bed, ctx) {
       : await write(ctx.dir, `mf-sound-${c.id}.wav`, await voiceWav(c.voice));
     items.push({ id: c.id, role: 'cue', ...f });
   }
-  if (bed.kind === 'pad') items.push({ id: 'bed', role: 'bed',
-    ...await write(ctx.dir, 'mf-sound-bed.wav', await padWav()) });
   if (bed.kind === 'file') items.push({ id: 'bed', role: 'bed',
     url: rel(props.bed), bytes: fs.statSync(path.join(ctx.dir,
       rel(props.bed))).size });

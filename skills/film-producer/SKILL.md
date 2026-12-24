@@ -227,7 +227,7 @@ Templates and examples:
 - [Daleel plan](examples/daleel-production-plan.md): read for a
   generated video in three lengths.
 - [Tharwa plan](examples/tharwa-production-plan.md): read for a motion
-  piece drawn in code.
+  piece of lettering and figures set in code.
 
 When a client reads results split by platform, length or audience and the
 totals disagree with the splits, open
