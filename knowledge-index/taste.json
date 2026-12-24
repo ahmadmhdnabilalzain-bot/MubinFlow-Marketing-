@@ -2277,19 +2277,19 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "any-site.md",
-   "hash":"85a296aa31",
+   "hash":"eaf4197f7e",
    "tags":[
-   "websites","craft","library","web-developer","every","chapters",
-   "lightship","film"
+   "websites","craft","library","web-developer","every","chapters","film",
+   "page"
   ],"sections":[
    [1,1,"Any website: the minimum we make"],
    [13,2,"Yes or no, from looking"],
-   [59,2,"Principles for a scene"],
-   [70,2,"How it still sells"],
-   [78,2,"Weak versions"],
-   [86,2,"How to build it"],
-   [106,2,"What a small UAE client can have"],
-   [121,2,"Also"]
+   [52,2,"Principles for a scene"],
+   [63,2,"How it still sells"],
+   [71,2,"Weak versions"],
+   [79,2,"How to build it"],
+   [99,2,"What a small UAE client can have"],
+   [114,2,"Also"]
   ]},
   {"file":
    "energy-industrial-engineering.md",

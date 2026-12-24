@@ -32,29 +32,22 @@ back.
    chapter and page? ([Rivian][rivian]: one amber for every action;
    [Forge][forge]: black and one oxblood; [Kombu][kombu]: one colour per
    flavour.)
-5. Scale: is one name, claim or figure set very large, at least four times
-   the body size? ([Rivian][rivian]: the model name over film;
-   [Lightship][lightship]: two words that slide to the two edges;
-   [Good Meat][goodmeat]: a very large claim on one column.)
-6. Room: is there one idea to a screen, with the words clear of the
-   subject? ([Artis][artis]: words sit in a corner; [BBF][bbf]: one idea
-   on a screen; [Monet][monet]: the statement clears before the painting.)
-7. Changes are designed: do the menu, panels, pictures or chapters that
+5. Changes are designed: do the menu, panels, pictures or chapters that
    open move in by a move of their own, not only blink?
    ([Lightship][lightship]: the star mark opens as a window, about 1.8 s;
    [Sea Shepherd][sea]: a white sheet in 1.1 s; [Seed][seed]: menu panel
    in 0.25 to 0.3 s, though its pages load plainly.)
-8. Controls answer: does each button, menu word and card answer the
-   pointer or finger with a move or fill of its own within about 0.5 s?
-   ([Pebble][pebble]: a sand pill in 0.2 s; [Siena][siena]: fill and
-   rolling label in 0.3 s; [Cartier watches][watches]: black fill in
+6. Controls answer: does each button, menu word and card answer the
+   pointer or finger with a move or fill of its own, seen within about
+   0.8 s? ([Pebble][pebble]: a sand pill in 0.2 s; [Siena][siena]: fill
+   and rolling label in 0.3 s; [Cartier watches][watches]: black fill in
    0.25 s.)
-9. Phone: is it recomposed for an upright screen, the subject still large
-    and workable, the same story, with no sideways overflow or words over
-    words? ([Monet][monet]: a portrait corridor; [Santioni][santioni]:
-    tall panels, holds still work; [Lightship][lightship]: the same
-    choices with swipe cards. Faults seen: [Casa Momo][momo] and
-    [Chartogne-Taillet][chartogne] print labels over text.)
+7. Phone: is it recomposed for an upright screen, the subject still large
+   and workable, the same story, with no sideways overflow or words over
+   words? ([Monet][monet]: a portrait corridor; [Santioni][santioni]:
+   tall panels, holds still work; [Lightship][lightship]: the same choices
+   with swipe cards. Faults seen: [Casa Momo][momo] and
+   [Chartogne-Taillet][chartogne] print labels over text.)
 
 ## Principles for a scene
 
@@ -122,6 +115,12 @@ mark and colours, real figures and permissions. We invent none.
 
 Floors that most sites pass, so they are not the bar:
 
+- One name, claim or figure set large, at least about 4% of the screen
+  height ([Rivian][rivian]: the model name over film; [Good
+  Meat][goodmeat]: a very large claim on one column).
+- One idea to a screen, the words clear of the subject ([Artis][artis]:
+  words sit in a corner; [Monet][monet]: the statement clears before the
+  painting).
 - A picture or the brand's mark within about 3 s, and the visitor able to
   act within about 10 s on a fresh load ([Good Meat][goodmeat]: about 1 s;
   [Forge][forge]: about 5 s. Not to copy: [Hubtown][hubtown], about 64 s

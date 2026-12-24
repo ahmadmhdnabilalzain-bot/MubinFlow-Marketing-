@@ -52782,25 +52782,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:35",
+   "id": "skills/taste/library/sector-bars/any-site.md:56",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 35,
-   "words": [
-    "5. Scale: is one name, claim or figure set very large, at ",
-    "least four times"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/sector-bars/any-site.md:63",
-   "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 63,
+   "line": 56,
    "words": [
     "- Tie movement to the visitor's hand or to the subject, ",
     "never to ornament."
@@ -52814,9 +52798,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:74",
+   "id": "skills/taste/library/sector-bars/any-site.md:67",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 74,
+   "line": 67,
    "words": [
     "- A price or how to ask for one is never hidden behind the ",
     "show."
@@ -52830,9 +52814,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:75",
+   "id": "skills/taste/library/sector-bars/any-site.md:68",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 75,
+   "line": 68,
    "words": [
     "- The finished studies show faults we do not repeat: a ",
     "dead cart or"
@@ -52846,9 +52830,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:99",
+   "id": "skills/taste/library/sector-bars/any-site.md:92",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 99,
+   "line": 92,
    "words": [
     "- Shader: at most one signature effect for the change ",
     "between chapters."
@@ -52862,9 +52846,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:116",
+   "id": "skills/taste/library/sector-bars/any-site.md:109",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 116,
+   "line": 109,
    "words": [
     "Never dropped to: one video at the top with rows of cards ",
     "below."
@@ -52878,9 +52862,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:129",
+   "id": "skills/taste/library/sector-bars/any-site.md:118",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 129,
+   "line": 118,
+   "words": [
+    "- One name, claim or figure set large, at least about 4% ",
+    "of the screen"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:128",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 128,
    "words": [
     "- If something is offered, the next step at most two ",
     "presses from any"
@@ -52894,9 +52894,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:138",
+   "id": "skills/taste/library/sector-bars/any-site.md:137",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 138,
+   "line": 137,
    "words": [
     "- Accepting or refusing cookies never covers the whole ",
     "phone screen."
