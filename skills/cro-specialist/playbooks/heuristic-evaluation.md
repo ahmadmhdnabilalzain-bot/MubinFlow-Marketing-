@@ -27,7 +27,8 @@ where only the agent reviews, say so and label the list "one reviewer".
 4. Consistency and standards: a button looks like a button; the same
    action has the same label across pages and across Arabic and English.
 5. Error prevention: input masks for phone, an area picker (the
-   UAE has no postcodes), a confirm step before a paid action, no destructive default.
+   UAE has no postcodes), a confirm step before a paid action, no
+   destructive default.
 6. Recognition rather than recall: show the options; a hidden menu
    costs recall, but on a phone it is often the right trade [S13522].
 7. Flexibility and efficiency: saved addresses, wallet pay, autofill,
