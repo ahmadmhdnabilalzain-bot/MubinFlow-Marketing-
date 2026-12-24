@@ -3,7 +3,7 @@
 // outbox with a notice for the client's owner to read. A sender that
 // exists (or stays a stub) reads the outbox; nothing leaves from here.
 import {
-  marketingKeyedId, marketingOwnerTermProblem,
+  marketingKeyedId, marketingOwnerTermProblem, marketingStatedSums,
 } from "@payroll/marketing/marketing";
 import type { ServiceRecords } from "./records";
 import type { ServicePorts } from "./types";
@@ -17,6 +17,24 @@ export type ClientMessage = {
 };
 
 const COLLECTION = "client-message";
+
+/** The second reader of a mail that states a sum: whether a sum in it
+ * is given as our price is a question of meaning (5ca). */
+export type MarketingMailReader = (i: { mail: string;
+  figures: string[] }) => Promise<{ ok: boolean; reason: string }>;
+let reader: MarketingMailReader | undefined;
+export const marketingUseMailReader = (r: MarketingMailReader
+  | undefined): void => { reader = r; };
+
+async function refusedSum(texts: string[]): Promise<string | undefined> {
+  for (const mail of texts) {
+    const figures = marketingStatedSums(mail);
+    if (!reader || figures.length === 0) continue;
+    const v = await reader({ mail, figures });
+    if (!v.ok) return v.reason || "the reader gave no reason";
+  }
+  return undefined;
+}
 
 /** Creative text quoted in a mail sits inside curly quotes: it is the
  * client's own ad wording, not our line, so it is not checked here. */
@@ -63,6 +81,10 @@ export async function queueClientMessage(
   }
   const key = `${m.client}/${m.key}`;
   if (await e.records.get(COLLECTION, key) !== undefined) return false;
+  const ours = await refusedSum([m.en, m.ar]);
+  if (ours !== undefined) {
+    throw new Error(`client message breaks an owner term: 5ca ${ours}`);
+  }
   await e.records.put(COLLECTION, key, { ...m, queued: true });
   const owner = await ownerOf(e.host.ports, m.client);
   if (owner !== undefined) {
