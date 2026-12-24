@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
+import { barLines } from './lib/sector-bar-testkit.mjs';
 import { reviewFile } from './media-review.mjs';
 import { MODEL } from './lib/concept-bench.mjs';
 import { cardPickRecord } from './lib/card-pick.mjs';
@@ -145,9 +146,26 @@ async function versionIn(p) {
   } finally { await w.close(); }
 }
 
+/** The stored concept predates 5af: the copy's store gets a next
+ * version that states its scenes and points, as a maker now would. */
+async function withBarLines(p) {
+  const w = await openMakeHost(p.file, p.order);
+  try {
+    const { record } = await docOf(w, 'website-concept');
+    const lines = barLines(p.order);
+    const made = await w.store.create(w.client, 'document', { ...record,
+      envelope: { ...record.envelope,
+        version: record.envelope.version + 1 },
+      body: { ...record.body, landingConcepts: record.body.landingConcepts
+        .map((c) => ({ ...c, ...lines })) } });
+    assert.equal(made.ok, true, JSON.stringify(made));
+  } finally { await w.close(); }
+}
+
 /** A known start, whatever the live order went through: review 1 asked
  * for changes on the stored version, which is returned. */
 async function sentBack(p) {
+  await withBarLines(p);
   const v = await versionIn(p);
   fs.writeFileSync(path.join(p.dir, 'docs/website-concept-review-1.md'),
     reviewFile({ text: 'VERDICT: changes-asked\nStand-in point one.',

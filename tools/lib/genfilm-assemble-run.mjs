@@ -1,12 +1,10 @@
 // An assembly run on real local tools with the paid calls stood in
-// (parity T23, asteria dub-relip): shared by the cases of the test and
+// (parity T23): shared by the cases of the test and
 // the proof. Real: ffmpeg join, trim and hold, the beat grid of
 // packages/edit, the cut finder, faster-whisper, pysubs2, the burn.
 // Stood in (each is a paid call): the shots (lavfi clips), the voice
 // (a local espeak-ng voice), the music bed (the repository's CC0 bed
-// tools/assets/beds/pulse-96.mp3) and the dub with its mouth re-timing
-// (a recording of the real Muse video-to-video call of 2026-12-20,
-// lab/cap-map/video-a/va-dub-relip/relip-second-call.mp4). Run under tsx.
+// tools/assets/beds/pulse-96.mp3). Run under tsx.
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeGenFilm } from './social-genfilm.mjs';
@@ -15,8 +13,6 @@ import { clip, proofPorts, run, tmpdir } from './genfilm-proof-doors.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const BED = path.join(root, 'tools/assets/beds/pulse-96.mp3');
-const RELIP = path.join(root, 'lab/cap-map/video-a/va-dub-relip/'
-  + 'relip-second-call.mp4');
 export const LINE = 'Fresh bread comes out of the oven at seven. Come '
   + 'by this morning and bring a friend.';
 
@@ -54,13 +50,6 @@ function shotOf(a, n, speech) {
   return fs.readFileSync(path.join(w, 'o.mp4'));
 }
 
-/** The dub and its re-timing, replayed from the recording (no call). */
-export const recordedRelip = (log) => async (a) => {
-  log.push({ name: 'dubRelip', arg: { seconds: a.seconds,
-    language: a.language } });
-  return { bytes: fs.readFileSync(RELIP), costUsd: 0.96, retimed: true };
-};
-
 export const FILM = { speaker: { look: 'A baker in a plain apron at a '
   + 'counter', voice: { id: 'v-en', language: 'en' } }, shots: [
   { scene: 'The baker greets the camera', seconds: 5, line: LINE },
@@ -72,7 +61,7 @@ captions: true };
 
 /** `film` over the real doors; `words`: a saved transcript replaces
  * the engine; `model`: the engine's weights. */
-export async function made({ film = FILM, dub = false, model = 'tiny',
+export async function made({ film = FILM, model = 'tiny',
   words } = {}) {
   const log = []; const dir = tmpdir('assemble-');
   const speech = voice();
@@ -86,11 +75,8 @@ export async function made({ film = FILM, dub = false, model = 'tiny',
   const d = { ...base, ...fin,
     join: async (files, out) => { log.push({ name: 'join', files });
       await base.join(files, out); },
-  speech: async () => ({ bytes: speech, costUsd: 0.0016 }),
-  ...(dub ? { dubRelip: recordedRelip(log) } : {}) };
-  const f = dub ? { ...film, dub: 'ar', captions: undefined,
-    beat: undefined, score: undefined } : film;
-  const r = await makeGenFilm({ w: { film: f }, plate: Buffer.from('p'),
+  speech: async () => ({ bytes: speech, costUsd: 0.0016 }) };
+  const r = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
     id: 'p1', dir, d });
   return { r, dir, log };
 }

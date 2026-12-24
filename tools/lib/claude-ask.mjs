@@ -108,19 +108,21 @@ const warmth = (k, model) => ({ prefix: k.prefix,
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions }) {
+  step, actions, notesRoot }) {
   const alias = aliasOf(model);
   return gatedCommand({ provider: "anthropic", model, query: task,
     actions, actionText: `${system}\n${task}`,
-    stepKind: step === "review" ? "review" : "make", askStep: step,
+    stepKind: ["review", "rank"].includes(step) ? "review" : "make",
+    askStep: step,
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length, warmth(k, model)),
+      withPassages(task, k), files.length, warmth(k, model)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
-      task, files.length) }, async (k) => {
+      withPassages(task, k), files.length) }, async (k) => {
     const full = withKnowledge(system, k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged
-    const content = contentOf(withPassages(task, k), files);
+    const content = contentOf(withPassages(task, k), files,
+      notesRoot);
     const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);

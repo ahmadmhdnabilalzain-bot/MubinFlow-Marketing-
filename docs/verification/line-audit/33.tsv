@@ -6,7 +6,7 @@ skills/measurement/tracking-stack.md	265	5a708640daa5	0d9de4052bd4	6	Set up tags
 skills/measurement/unit-economics.md	209	61f9839bec95	-	0	Compute cost per lead and what a customer is worth
 skills/measurement/utm-case-normalisation.md	58	67e7a2367041	-	0	Merge differently cased campaign tags before reporting
 skills/measurement/utm-convention.md	294	ac5f58225e7e	657321749257	7	Name campaign links the same way every time
-skills/motion-design/SKILL.md	249	6b8cf2e6c59a	0c92440c6899	3	Find the right motion file for the job at hand
+skills/motion-design/SKILL.md	249	0ac7f6ead3f2	671a430d6263	1	route motion design work from idea to measured render
 skills/motion-design/animated-data.md	150	de9cead0d79a	d431ee519170	2	Animate charts and counters without misleading anyone
 skills/motion-design/callouts-and-highlights.md	145	2311855ad9b0	1ae834f450da	1	Point at one part of the frame with a mark
 skills/motion-design/catalogue/canvas-and-3d-1.md	293	b1f315837b95	deab3f81f890	3	Choose a canvas or three-dimensional effect for a page
@@ -32,7 +32,7 @@ skills/motion-design/compositing-basics.md	158	b54f277a8d26	-	0	Stack layers wit
 skills/motion-design/craft-faults-and-fixes.md	154	59705c24ed5a	e2d34799bfa9	2	Match a named craft fault to its fix
 skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	-	0	Set the grid, margins and timing before building
 skills/motion-design/craft-lines.md	214	db73cd1fbe2f	23e19ae3520d	1	Check a piece against numbered motion craft lines
-skills/motion-design/craft-plates-by-model.md	188	e89a2e932ccb	-	0	Ask a model for background plates lettering can sit on
+skills/motion-design/craft-plates-by-model.md	189	1e9476efe05c	-	0	prompt picture and film models for plates with empty zones
 skills/motion-design/depth-and-richness.md	179	4d0320588960	b070f09da473	2	Judge whether a frame has enough depth and tone
 skills/motion-design/device-frames.md	138	2832e1cd153f	d9fb2c100824	7	Show a client's screen capture inside a phone or laptop
 skills/motion-design/easing-and-springs.md	133	dc535f1f92b6	-	0	Choose a curve or spring and compute its progress

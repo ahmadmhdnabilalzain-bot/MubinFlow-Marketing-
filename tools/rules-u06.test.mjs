@@ -168,6 +168,9 @@ test('4dd: a pdf, a digests folder and a long quotation are named', () => {
 
 // ---- 4dg: every tool in the build-in-code brief has our package ----
 const NOT_REPOS = /^(packages|skills|src|three-d|claude)\//;
+// Rebuilt once, then removed with its package code: it drew shapes by
+// code (5ad). The brief still names it as what was asked then.
+const REMOVED = new Set(['hlorus/CAD_Sketcher']);
 export function toolMapProblems(src) {
   const brief = src.read('docs/briefs/build-in-code.md');
   const repos = [...new Set(brief.match(
@@ -177,7 +180,7 @@ export function toolMapProblems(src) {
     .test(f)).map((f) => [f, src.read(f)]);
   const e = repos.length < 8 ? [`brief names only ${repos.length} tools`]
     : [];
-  for (const r of repos) {
+  for (const r of repos.filter((x) => !REMOVED.has(x))) {
     const home = readmes.find(([, t]) => t.toLowerCase()
       .includes(r.toLowerCase()));
     if (!home) e.push(`${r}: no package README names it`);

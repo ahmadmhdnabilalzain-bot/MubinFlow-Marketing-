@@ -151,6 +151,29 @@
     },
     {"say": "Other models and tiers", "leftOut": "not this model"}
    ]
+  },
+  {
+   "url": "ai:learn/visual-perception-with-nano-banana-3.md",
+   "read": "2026-12-24",
+   "sha256": "68316d569c5bd5f432ea1268109e331cdc81bc5ef587b82cebf31297f62064e9",
+   "advice": [
+    {
+     "say": "State what to predict and its colour coding; PNG",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "Say how to treat mirrors, glass, depicted art",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "Box or point prompts name one object",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "Cookbook, decoders, shaders, studio demos",
+     "leftOut": "code and apps, not advice on a picture"
+    }
+   ]
   }
  ]
 }

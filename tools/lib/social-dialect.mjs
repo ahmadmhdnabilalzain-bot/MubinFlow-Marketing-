@@ -14,6 +14,17 @@ const DIALECT = new RegExp(`(?:(?:\\b(?:${KINDS})\\s+)?\\b(?:dialect|`
   + '|\u0628\u0627\u0644(?:\u0625\u0645\u0627\u0631\u0627\u062a\u064a'
   + '|\u062e\u0644\u064a\u062c\u064a|\u0645\u0635\u0631\u064a)', 'i');
 
+/** Whether the words ask for formal Arabic, or for no dialect. */
+export const formalAsked = (text) => typeof text === 'string'
+  && /\bformal\b|\bmsa\b|modern standard|fus.?ha|no dialect|\u0641\u0635\u062d/i
+    .test(text);
+
+/** The dialect typed in the form's own dialect box, or undefined. */
+export function dialectTyped(text) {
+  const t = String(text ?? '').trim();
+  return !t || formalAsked(t) || /^(?:none|no)$/i.test(t) ? undefined : t;
+}
+
 /** The words that ask for a dialect, or undefined. */
 export function dialectAsked(text) {
   if (typeof text !== 'string') return undefined;

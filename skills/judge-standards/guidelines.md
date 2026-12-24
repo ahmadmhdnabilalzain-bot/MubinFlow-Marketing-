@@ -21,9 +21,9 @@ sector.
   black ground, and the photographs or products carry the rest of the colour.
 - layout-first-screen: The first screen holds one picture or product, one
   short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
+- layout-container-width: Page content sits in a container of 1200 px at most
+  on desktop, with a side margin of 32 px or more and no text line running
+  edge to edge.
 - layout-one-idea-section: Each section makes one point with one heading, one
   picture and no more than two sentences, so the page reads as a clear
   sequence.
@@ -33,9 +33,9 @@ sector.
   and shows a visible close mark.
 - nav-main-action-header: The main action (book, buy, enquire or search) stays
   in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
+- nav-short-menu: A header shows three or four links; a longer menu sits
+  behind a menu button, on desktop and on the phone, and the main action stays
+  visible.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
@@ -387,8 +387,9 @@ sector.
 - health-phone-menu-actions: The phone menu panel opens with the care actions
   first (book, check cover, find a clinic) and a phone number stays visible on
   the page.
-- health-popup-delayed-closable: Any strip, pop-up or panel on the page has a
-  visible close or decline mark.
+- health-popup-delayed-closable: No pop-up, chat window or banner over the
+  first screen; any strip or panel further down has a visible close or decline
+  mark.
 - health-calm-ground: A health page uses a soft cream or white ground with one
   deep brand colour and one action colour, and its main text reaches a
   contrast of 9:1 against the ground.
@@ -433,8 +434,9 @@ sector.
   language selector.
 - hotel-proof-band: One proof band carries a loyalty programme, a band of
   numbers or a press quote.
-- hotel-language-arabic: A language selector sits in the header and phone
-  menu, and the Arabic page is built and checked right to left before launch.
+- hotel-language-arabic: A language selector sits in the header and phone menu
+  when the client asked for more than one language, and each page in a
+  language the client asked for is checked before launch.
 
 ## industrial
 
@@ -496,8 +498,9 @@ sector.
   cards or fewer, each with a one-line answer and a link to its page.
 - law-call-in-header: A phone number or call button sits in the desktop
   header, so the firm can be called without scrolling.
-- law-decline-popup: Any intake pop-up or video widget has a visible close and
-  a plain no-thanks link, and it never covers the headline on the phone.
+- law-decline-popup: No pop-up, chat window or banner over the first screen; a
+  consent box may, if small, even-handed and clear of the headline and the
+  main action.
 - law-slider-pause-reduced: Every slider or founder video has a pause control
   and stops under the reduced-motion setting; the page shows a still picture
   instead.

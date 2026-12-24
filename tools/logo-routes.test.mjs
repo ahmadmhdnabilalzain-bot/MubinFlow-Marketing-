@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import {
   makeRoutes, markPool, OFFERED, routeProblems, SET_SIZE,
 } from './lib/logo-routes.mjs';
-import { standInSpec } from './lib/logo-standin-routes.mjs';
+import { standInRoutes } from './lib/logo-standin-routes.mjs';
+import { standInGuide, standInSymbols } from
+  './lib/logo-symbol-sample.mjs';
+import { markColours } from './lib/logo-pantone.mjs';
 
 const pick = (taken) => {
   const left = OFFERED.filter((l) => !taken.includes(l.id));
@@ -19,7 +25,8 @@ const ideas = ['saffron dawn over the dunes', 'a coffee cup as a lighthouse',
   'woven palm leaf craft heritage', 'bold monogram for a busy corner',
   'a quiet geometric tile garden'];
 
-const specced = (r) => ({ ...r, spec: standInSpec(r) });
+const specced = (r) => ({ ...r, spec: Object.fromEntries(markColours(r)
+  .map((h, i) => [h, { pantone: `PANTONE STAND-IN ${i + 1} C` }])) });
 export const good = (taken = []) =>
   Array.from({ length: SET_SIZE }, (_, i) => specced({
   name: `Route ${i}`, idea: ideas[i], story: `${ideas[i]} story number ${i}`,
@@ -62,24 +69,32 @@ test('a second set may not reuse a mark of the first', () => {
   const used = first.map((r) => r.mark);
   assert.ok(routeProblems(first, used).length > 0);
 });
+const written = (set = 1) => standInRoutes(set).routes;
+const symbols = () => standInSymbols(standInGuide(fs.mkdtempSync(
+  path.join(os.tmpdir(), 'routes-'))));
+
 test('makeRoutes retries with the problems and draws real svg',
   async () => {
     const asks = [];
     const ask = async (task) => {
       asks.push(task);
       return JSON.stringify({ routes: asks.length === 1
-        ? good().slice(0, 3) : good() });
+        ? written().slice(0, 3) : written() });
     };
     const r = await makeRoutes({ brief: { offer: 'cafe' }, name: 'Olive',
-      ask });
-    assert.equal(r.ok, true);
+      ask, symbols: symbols() });
+    assert.equal(r.ok, true, r.problems?.join());
     assert.equal(asks.length, 2);
     assert.match(asks[1], /exactly 5/);
+    assert.doesNotMatch(asks[0], /quarter-split/);
     assert.equal(r.routes.length, 5);
-    for (const x of r.routes) assert.match(x.svg, /^<svg/);
+    for (const x of r.routes) {
+      assert.match(x.svg, /^<svg/);
+      assert.ok(x.symbol.request.body.prompt);
+    }
   });
 test('makeRoutes gives up after three weak sets', async () => {
-  const r = await makeRoutes({ brief: {}, name: 'x',
+  const r = await makeRoutes({ brief: {}, name: 'x', symbols: symbols(),
     ask: async () => '{"routes":[]}' });
   assert.equal(r.ok, false);
 });
@@ -88,12 +103,6 @@ test('the pool of kit-ready marks holds a second set of five', () => {
   const first = good().map((r) => r.mark);
   assert.equal(markPool(first).enough, true);
   assert.ok(OFFERED.length >= 20);
-});
-test('with the marks used up, no further set is asked for', async () => {
-  const r = await makeRoutes({ brief: {}, name: 'x', set: 3,
-    earlier: OFFERED.slice(2).map((l) => l.id),
-    ask: async () => { throw new Error('not asked'); } });
-  assert.equal(r.code, 'no-marks');
 });
 test('five marks from only three families are one world: refused', () => {
   const r = good();

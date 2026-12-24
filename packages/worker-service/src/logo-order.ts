@@ -71,13 +71,10 @@ const no = (code: string, message: string): Refusal =>
 /** May the client take this action now? */
 export function mayAsk(ev: LogoEvent[], now: string,
   what: "more" | "pick" | "revision-taste" | "revision-fact",
-  library: { enough: boolean } = { enough: true },
   piece?: string): { ok: true } | Refusal {
   if (!has(ev, "paid")) return no("unpaid", "pay first (4rp)");
   if (what === "revision-fact") return { ok: true };
   if (what === "more") {
-    if (!library.enough) return no("no-marks", "the library has no more "
-      + "kit-ready marks: give feedback and one route is adjusted (4rq)");
     return setsMade(ev) >= MAX_SETS
       ? no("no-third-set", "no third set: adjust one concept (4rq)")
       : has(ev, "more-asked") ? no("more-used", "one more set only (4rf)")

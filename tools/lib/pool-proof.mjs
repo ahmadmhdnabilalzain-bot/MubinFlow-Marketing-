@@ -100,13 +100,31 @@ export function poolTexts(root) {
 
 /** Files the door can give any seat: carried inline, or in a segment
  * that retrieval reads (another craft's pack only through its guides). */
-function openTo(root) {
+export function openTo(root) {
   const map = loadMap(root);
   const read = new Set(Object.values(map.retrieve).flat());
   const rows = sourcesOf(root, map).filter((s) => s.inline
     || (read.has(s.segment) && s.services.length));
   return { inline: rows.filter((s) => s.inline).map((s) => s.path),
-    all: new Set(rows.map((s) => s.path)) };
+    all: new Set([...rows.map((s) => s.path), ...guideFiles(root)]) };
+}
+
+/** Files an action or a document step opens as a guide. */
+function guideFiles(root) {
+  return ["actions.json", "artifact-actions.json"].flatMap((f) => {
+    const p = path.join(root, "org", f);
+    return fs.existsSync(p) ? fs.readFileSync(p, "utf8")
+      .match(/skills\/[\w./-]+\.(?:md|txt)/g) ?? [] : [];
+  });
+}
+
+/** A row's verdict: only words seen in the work prove. What the seat
+ * names is listed beside it and never counts. */
+export function judgeRow(r, only) {
+  const reached = new Set([...r.whole, ...r.part.keys()]).size;
+  const used = usedInJobs(r.jobs, only);
+  return { used, named: [...r.named.shown].sort(),
+    verdict: verdictOf({ reached, used: used.length }) };
 }
 
 /** The pool files a seat can be served. */
@@ -114,8 +132,8 @@ function servedTo(root, agent, pool, open_) {
   const own = new Set(packIds(root, agent));
   const mine = [...pool.keys()].filter((f) => {
     const pack = packOf(f);
-    if (own.has(pack)) return true;
-    return open_.all.has(f) && (!pack || SHARED.includes(pack));
+    return open_.all.has(f)
+      && (own.has(pack) || !pack || SHARED.includes(pack));
   });
   return new Set([...open_.inline.filter((f) => pool.has(f)), ...mine]);
 }
@@ -132,18 +150,12 @@ export function measure(root) {
     const r = records.get(id) ?? row();
     const served = servedTo(root, id, pool, reach);
     for (const f of served) everServed.add(f);
-    const reached = [...new Set([...r.whole, ...r.part.keys()])];
-    const seen = usedInJobs(r.jobs, only);
-    const have = new Set(seen.map(([f]) => f));
-    const used = [...seen, ...[...r.named.shown].filter((f) => !have.has(f))
-      .map((f) => [f, "named by the seat, its rule seen in the work"])];
     return { id, served: served.size, calls: r.calls, lost: r.lost,
       said: [...r.said].sort(), unshown: [...r.named.unshown].sort(),
       false: [...r.named.false].sort(), whole: [...r.whole].sort(),
       part: [...r.part].filter(
-        ([f]) => !r.whole.has(f)).sort(), used, services: r.services,
-      verdict: verdictOf({ reached: reached.length,
-        used: used.length }) };
+        ([f]) => !r.whole.has(f)).sort(), ...judgeRow(r, only),
+      services: r.services };
   });
   const got = new Set(agents.flatMap((a) => [...a.whole,
     ...a.part.map(([f]) => f)]));

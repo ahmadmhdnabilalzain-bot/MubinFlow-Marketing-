@@ -3,6 +3,8 @@
   "picture-write": "a brief that reads as a photograph or a film still",
   "picture-edit": "a change that keeps the person and the light",
   "picture-judge": "the tells a viewer notices, judged on accept rows",
+  "sound-write": "the maker's guide for speech, effects and music",
+  "sound-judge": "the same guide, for the one who hears it back",
   "film-write": "the live-action sheet and the maker's own wording",
   "film-judge": "faults that only show in motion and sound",
   "people": "added whenever a person is in frame: casting, skin, light"
@@ -101,13 +103,6 @@
    ],
    ["MAKER"],
    [
-    "skills/media-generation/muse-prompting.md",
-    "Writing the prompt",
-    "Sound",
-    "People, props and continuity",
-    "Realism habits"
-   ],
-   [
     "skills/media-generation/photographed-people.md",
     "Kinds of picture",
     "Character sheet first"
@@ -122,6 +117,8 @@
     "Step 3: what each family does badly"
    ]
   ],
+  "sound-write": [["MAKER"]],
+  "sound-judge": [["MAKER"]],
   "film-judge": [
    ["MAKER"],
    ["skills/media-generation/film-method.md"],
@@ -186,9 +183,12 @@
   ]
  },
 "notFor": {
-  "skills/media-generation/muse-prompting.md": "happy|wan"
- },
+   },
  "makers": [
+  [
+   "eleven|music_v",
+   [["docs/benchmarks/makers/sound-elevenlabs.md"]]
+  ],
   [
    "flux.?3",
    [
@@ -289,8 +289,13 @@
   "layers": {"model": "nano_banana_3",
    "reason": "4zm: parts lifted out in layers"}
  },
- "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
+ "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0",
+  "sound": "eleven_v4"},
  "notRead": [
+  {
+   "why": "replaced by the maker's whole guide (5aw): one text",
+   "files": ["skills/media-generation/muse-prompting.md"]
+  },
   {
    "why": "replaced by the maker's whole guide (5aw); Wan 3.0 is not allowed",
    "files": [
@@ -355,7 +360,6 @@
   {
    "why": "sound and voice work: no picture or film prompt",
    "files": [
-    "docs/benchmarks/makers/sound-elevenlabs.md",
     "skills/elevenlabs/prompting-and-audio-tags.md",
     "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md",
     "skills/generation-specialist/frameworks/makers-finish-voice-sync.md",

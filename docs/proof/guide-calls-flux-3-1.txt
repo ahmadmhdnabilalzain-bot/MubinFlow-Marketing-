@@ -8,7 +8,7 @@ craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   docs/standards/ui-bans-2.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: review, 26385 characters
+== call: review, 26448 characters
 craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
   skills/media-generation/judging.md
@@ -50,7 +50,7 @@ Where the maker differs or is silent, these lines hold.
 - Owner: 4cq: a real person or a client's product is shown from their own
   photograph; generate the scene aroun
 == the same job as an edit
-== call: draft, 21768 characters
+== call: draft, 21947 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
@@ -58,7 +58,7 @@ craft pages: skills/media-generation/still-requests.md
   skills/graphic-designer/playbooks/ai-images.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: review, 26385 characters
+== call: review, 26448 characters
 craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
   skills/media-generation/judging.md
@@ -67,7 +67,7 @@ craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: adjust, 21870 characters
+== call: adjust, 22049 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md

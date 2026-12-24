@@ -1135,7 +1135,67 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "distinct": {"$ref": "#/$defs/__schema30"}
+          "distinct": {"$ref": "#/$defs/__schema30"},
+          "depth": {
+            "type": "string",
+            "enum": ["live-3d", "film", "pre-made-3d"]
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "camera": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                },
+                "visitor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 300
+                }
+              },
+              "required": ["subject", "source", "camera", "visitor"],
+              "additionalProperties": false
+            }
+          },
+          "barPoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 60
+                },
+                "how": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100000,
+                  "aim": 400
+                }
+              },
+              "required": ["point", "how"],
+              "additionalProperties": false
+            }
+          }
         },
         "required": [
           "id",

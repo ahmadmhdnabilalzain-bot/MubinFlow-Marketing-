@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4td, 4ui: a seat's reply has an expected cost, logged beside
 // the actual one; no cap refuses it. The call is lean: it carries no
 // host skills, commands or tool servers. A fake `claude` stands in for
@@ -15,7 +15,7 @@ import { LEAN, spawnClaude } from './lib/claude-spawn.mjs';
 import { assemble as assembleRaw } from './lib/model-door.mjs';
 // every call names a service (4tz); the website carries every module
 const assemble = (r, root, o) => assembleRaw(r, root,
-  { service: 'website', ...o });
+  { service: 'seo-geo', ...o });
 import { estimateSeatTokens, estimateSeatUsd } from './lib/seat-cost.mjs';
 import * as seatCost from './lib/seat-cost.mjs';
 

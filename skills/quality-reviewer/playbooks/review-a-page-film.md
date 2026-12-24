@@ -33,8 +33,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
 1. Write the film script before shooting, the same for every round:
    load and wait three seconds; scroll in even steps with a pause at
    each section; open the menu; tab to the first button and the form;
-   resize nothing. Four films at least: phone (390 by 844) and laptop
-   (1440 by 900), English and Arabic [judgment]; from the Arabic
+   resize nothing. Films at least: phone (390 by 844) and laptop
+   (1440 by 900) in each language the client asked [judgment]; from Arabic
    ones only stills of the page reach Claude Opus. One more with the
    browser asking for reduced motion: the page must keep its meaning
    and stop non-essential motion [S40907].
@@ -117,7 +117,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 ## Accept rows
 
-- Four films plus the reduced-motion film exist for the round.
+- Both devices in each asked language, plus the reduced-motion film.
 - Every kept finding has a time, quoted words and a check behind it.
 - No number in the verdict came from the model's reading.
 - The judge's calibration is on record and in date.

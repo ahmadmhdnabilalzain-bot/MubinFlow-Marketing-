@@ -55,7 +55,7 @@ Recheck on the day you work.
   or through the `auto_update_plugin` filter in a must-use plugin; use
   it only for plugins that passed staging before. [S23]
 - Weekly: check updates; apply security and minor ones on staging, test
-  forms and tracking, then live (Tier 1 inside a mandate, see
+  forms and tracking, then live (our own site only, Tier 1, see
   [auto-fix limits](../frameworks/auto-fix-limits.md) if staged).
 - Monthly: major updates on staging, full QA, prepared for the client's
   release out of hours.

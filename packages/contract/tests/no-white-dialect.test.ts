@@ -16,4 +16,16 @@ describe("the brand sheet's registers", () => {
     expect(as("gulf")).toBe(true);
     expect(as("white-dialect")).toBe(false);
   });
+  it("holds any dialect the client asks for (4um)", () => {
+    for (const d of ["levantine", "egyptian", "najdi", "maghrebi"]) {
+      expect(as(d)).toBe(true);
+    }
+  });
+  it("is formal Arabic when nothing is asked (4rh)", () => {
+    const got = shape.safeParse({ channels: [{ channel: "social",
+      whereAndWhy: "captions", sampleLine: "مرحبا" }],
+      address: "impersonal", addressRule: "Impersonal.",
+      greetingsAndOccasions: "None." });
+    expect(got.success && got.data.channels[0]?.register).toBe("msa");
+  });
 });

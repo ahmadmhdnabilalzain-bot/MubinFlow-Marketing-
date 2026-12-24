@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"bc2530b2a8",
+   "hash":"3e18fc861a",
    "tags":[
    "film","arabic","page","read","check","stills","clipped","finding"
   ],"sections":[
@@ -1753,9 +1753,9 @@
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"cb374dff7a",
+   "hash":"ddc17940d4",
    "tags":[
-   "page","checks","lines","done","pass","never","numbers","phone"
+   "page","checks","lines","done","pass","arabic","never","numbers"
   ],"sections":[
    [1,1,"Review a website against the minimum standard"],
    [10,2,"Steps"],

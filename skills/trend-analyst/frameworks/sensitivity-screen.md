@@ -76,7 +76,7 @@ and write the hour [judgment]. A tragedy is under the rule below.
   alert. Silence is the default; a condolence is the client's
   decision, drafted on the plain wording of the official
   announcement, with no offer, and released by the client [judgment].
-- The hold-and-phone route [judgment]: (1) at minute 0 send the
+- The hold route [judgment]: (1) at minute 0 send the
   alert, headed `HOLD`, to the Account Manager, the Social Media Manager
   and, for each client, the person on the client's side who can stop a
   post; (2) list every scheduled post, paid advert and auto-reply for
@@ -178,7 +178,7 @@ date read before acting.
   no cheaper route. Near alternative: none for faith or state.
 - Reader panel: fits a dialect or tone doubt; does not clear a faith
   or state matter. Near alternative: avoid the phrase.
-- Hold-and-phone route: fits tragedy and national mourning; a brand
+- Hold route: fits tragedy and national mourning; a brand
   pile-on needs the shorter 24-hour pause.
 - Second screen: fits creator, health and finance fields; skip it
   only when the row touches none.

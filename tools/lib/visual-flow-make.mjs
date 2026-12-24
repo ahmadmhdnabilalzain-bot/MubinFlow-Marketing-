@@ -4,6 +4,7 @@
 // themselves, through the package runner against a product store kept
 // beside the order file, and filed on the order the way `step` files a
 // record. The client's approval is only ever a typed confirming word.
+import { withOrderFile } from './sector-bar-door.mjs';
 import { onCardPath } from './card-path.mjs';
 import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
@@ -387,7 +388,8 @@ async function makeCardPictures(file) {
     + 'card, USD 0');
 }
 
-/** The dispatch of `make` and `signoff` from the flow tool. */
+/** The dispatch of `make` and `signoff` from the flow tool; every
+ * website call of either carries the order's sector bar (5af). */
 export const makeDispatch = (cmd, fileName, artifact, opts, deps) =>
-  (cmd === 'signoff' ? signoffCommand : makeCommand)(fileName, artifact,
-    opts, deps);
+  withOrderFile(fileName, () => (cmd === 'signoff' ? signoffCommand
+    : makeCommand)(fileName, artifact, opts, deps));

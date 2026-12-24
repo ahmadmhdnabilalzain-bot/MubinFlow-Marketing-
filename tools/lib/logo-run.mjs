@@ -11,8 +11,7 @@ import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { correctSheet } from './logo-correct.mjs';
 import { loadApprovals } from './approvals.mjs';
-import { FONTS, LAYOUTS, makeRoutes, one as routeOne } from
-  './logo-routes.mjs';
+import { makeRoutes } from './logo-routes.mjs';
 import { makeKit, slugOf } from './logo-kit.mjs';
 import { kitBanFaults, libraryOf } from './logo-ban-adapter.mjs';
 import { cardRubric } from './card-ban-rubric.mjs';
@@ -20,10 +19,12 @@ import { logoLook } from './seat-eyes.mjs';
 import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
+import { adjustRoute } from './logo-adjust.mjs';
+import { fitted } from './lettering-route.mjs';
+import { withRivals } from './logo-symbol-rivals.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
-import { colourRows, lowerSpec, markColours, onlyPantone,
-  pantoneProblems, SUGGESTED } from './logo-pantone.mjs';
+import { colourRows, markColours, SUGGESTED } from './logo-pantone.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -64,13 +65,6 @@ export function orderStore(dir) {
 }
 
 /** The route in a reply, or null. */
-const routeIn = (text) => {
-  try {
-    const r = JSON.parse(/\{[\s\S]*\}/.exec(text)[0]).route;
-    return r && typeof r === 'object' ? r : null;
-  } catch { return null; }
-};
-
 /** The client's own pictures, when the order has them (JPEG files). */
 export function picturesOf(st) {
   const f = (n) => path.join(st.dir, 'pictures', n);
@@ -79,20 +73,27 @@ export function picturesOf(st) {
 }
 
 /** The route the client has now: its pick, with any adjustment. */
-export function currentRoute(st) {
+export const keepRoute = (st, { id, svg: _s, ...r }) => st.put('overrides.json',
+  { ...st.get('overrides.json', {}), [id]: r });
+
+function pickedRoute(st) {
   const o = st.get('overrides.json', {});
   const sets = st.get('sets.json', []);
   const all = sets.flatMap((s) => s.routes);
   const pick = st.get('pick.json', null);
   const base = all.find((r) => r.id === pick?.concept);
   if (!base) throw new Error('no route is picked');
-  const r = { ...base, ...(o[base.id] ?? {}) };
+  return { ...base, ...(o[base.id] ?? {}) };
+}
+
+function currentRoute(st) {
+  const r = pickedRoute(st);
   return { ...r, svg: drawRoute(r, st.get('sheet.json').tradeName.en) };
 }
 
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
-export function makers({ st, ask, seatAsk, readBack, profile }) {
+export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -106,11 +107,21 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       : { ok: false, reason: 'payment comes first (4rp)' },
     async routes(_c, _o, set) {
       const sets = st.get('sets.json', []);
-      const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark));
+      const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark))
+        .filter((m) => m !== 'symbol');
       const sector = st.get('sheet.json').sector;
       if (!sector) return fail('the sheet records no sector (4ta ruling 8)');
+      // a symbol is made only from a picture request (5be)
+      if (!symbols) {
+        return fail('no picture maker is wired: a symbol is never drawn '
+          + 'by code (5be)');
+      }
       const r = await makeRoutes({ brief: await briefed(),
-        name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector });
+        name: st.get('sheet.json').tradeName.en,
+        nameAr: st.get('sheet.json').tradeName.ar, set, earlier, ask, sector,
+        symbols: { ...await withRivals(symbols, st.dir), taken: sets
+          .flatMap((s) => s.routes)
+          .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });
       if (!r.ok) {
         st.save(`routes/problems-set${set}.txt`, r.problems.join('\n'));
         return fail(r.problems.join('; '));
@@ -119,8 +130,10 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       for (const x of r.routes) st.save(`routes/set${set}/${x.id}.svg`, x.svg);
       return ok;
     },
-    adjust: (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said),
-    revise: (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said),
+    adjust: async (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said,
+      await withRivals(symbols, st.dir)),
+    revise: async (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said,
+      await withRivals(symbols, st.dir)),
     async fix(_c, _o, said) {
       if (said?.length) {
         const r = await correctSheet(st, ask, said);
@@ -133,6 +146,10 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
     },
     async kit() {
       try {
+        const fit = await fitted(pickedRoute(st), st.get('sheet.json'),
+          { letter: symbols?.letter });
+        if (!fit.ok) return fail(fit.faults.join('; '));
+        if (fit.changed) keepRoute(st, fit.route);
         const k = await makeKit(currentRoute(st), st.get('sheet.json'),
           picturesOf(st));
         fs.rmSync(path.join(st.dir, 'kit'), { recursive: true, force: true });
@@ -147,7 +164,8 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
     async deliver() {
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
-      const faults = await openFaults(st.get('sheet.json'), files);
+      const faults = await openFaults(st.get('sheet.json'), files,
+        pickedRoute(st));
       if (faults.length) return fail(faults.join('; '));
       const sheet = st.get('sheet.json');
       const z = buildLogoZip(sheet.tradeName.en, files,
@@ -159,13 +177,14 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
   };
 }
 
-async function openFaults(sheet, files) {
+async function openFaults(sheet, files, route) {
   const ar = languagesOf(sheet).includes('ar') && sheet.tradeName.ar;
   return [...await kitFileFaults(files), ...ar ? await arabicFaults(files,
-    slugOf(sheet.tradeName.en), ar) : []];
+    slugOf(sheet.tradeName.en), ar, { drawn: Boolean(route.lettering?.ar) })
+    : []];
 }
 
-function listKit(dir) {
+export function listKit(dir) {
   const root = path.join(dir, 'kit');
   const out = [];
   const walk = (d) => {
@@ -179,41 +198,6 @@ function listKit(dir) {
   walk(root);
   return out;
 }
-
-/** The agent adjusts the one route in question from the client's words
- * (LEDGER 4rq, 4rl): same checks as a made route, one route only. */
-async function adjustRoute(st, ask, file, said) {
-  if (said?.length) st.save(file, said.join('\n'));
-  const words = fs.readFileSync(path.join(st.dir, file), 'utf8');
-  const pick = st.get('pick.json', null) ?? st.get('target.json');
-  const all = st.get('sets.json', []).flatMap((s) => s.routes);
-  const base = all.find((r) => r.id === pick.concept);
-  const o = st.get('overrides.json', {});
-  const now = { ...base, ...(o[base.id] ?? {}) };
-  const task = `Current route:\n${JSON.stringify(strip(now))}\n\nClient `
-    + `feedback:\n${words}\n\nAdjust THIS ONE route to answer the `
-    + 'feedback. Keep the mark (same id). Faces: '
-    + `${FONTS.join(', ')}. Layouts: ${LAYOUTS.join(', ')}. Palette `
-    + 'values are #rrggbb. Reply with JSON: {"route":{...same fields}}.';
-  let notes = [];
-  for (let n = 0; n < 3; n++) {
-    const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
-      : '';
-    const route = routeIn(await ask(task + more));
-    const next = { ...now, ...route, mark: now.mark };
-    next.spec = lowerSpec(next.spec);
-    notes = route ? routeOne(next, 0, st.get('sheet.json').sector)
-      : ['the reply holds no route as JSON'];
-    // a changed route is asked for its colours' references again
-    if (route && !notes.length) notes = pantoneProblems(next);
-    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
-      st.put('overrides.json', { ...o, [base.id]: strip(next) });
-      return { ok: true };
-    }
-  }
-  return { ok: false, code: 'failed', message: notes.join('; ') };
-}
-const strip = ({ svg: _s, id: _i, ...r }) => r;
 
 const ST = await import(new URL(
   '../../packages/stranger-test/src/index.ts', import.meta.url).href);

@@ -29,6 +29,7 @@ describe.each(["en", "ar"] as const)("a kit in %s only", (lang) => {
         ...paths.filter((p) => /^print\/card-[2-9]/.test(p))]);
     expect(paths.some((p) => new RegExp(`[-/]${other}\\.`).test(p)))
       .toBe(false);
+    expect(k.checks.length).toBeGreaterThan(0);
     expect(k.checks.every((c) => c.ok)).toBe(true);
     const sig = k.files.find((f) => f.path.endsWith("signature-1.html"))!;
     expect(AR.test(sig.bytes.toString())).toBe(lang === "ar");

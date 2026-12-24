@@ -13,6 +13,7 @@ import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 
 /** One repair after the first ask, and one more. */
 const REPAIRS = 2;
@@ -149,7 +150,8 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
  * final counted, and no shot of the film itself (filmCost is the figure
  * to show). `usd`: every picture passes first time and one paired test
  * take with its blocking. `worstUsd`: every picture needs all its tries
- * and the take is made twice. */
+ * and every
+ * framing takes its two test takes. */
 export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
   const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
@@ -157,5 +159,5 @@ export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
-    worstUsd: usd(pictures * (AGAIN + 1), TAKES) };
+    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length) };
 }

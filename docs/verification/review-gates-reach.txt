@@ -31,3 +31,12 @@ named and keep the rest"
 conversion bid or drop broad match.","conversions: No primary conversion action.
  Mark the deepest outcome primary."]
 == campaign Apple Search Ads []
+
+6. In the built web app the gate script import was a stub that always
+threw. The import is now marked for both bundlers.
+Proof: next build of apps/web passes; the built loader, run as compiled,
+loads 16 of 16 gate scripts from the repository root and 0 of 16 from a
+missing root.
+
+7. A landing page build with nothing built is refused at submit:
+"nothing is built to check" (same submit check, empty build).
