@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377252
+   "bytes": 11377277
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6256600
+   "bytes": 6256599
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10617753
+   "bytes": 10617752
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6696795
+   "bytes": 6696794
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11214707
+   "bytes": 11214706
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10257120
+   "bytes": 10257119
   },
   "website/order-steps": {
    "files": 61,
@@ -12650,9 +12650,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "62c0944ec526eaf5",
+      "9bfc5abe989bb088",
       "craft",
-      14951
+      14950
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -12722,9 +12722,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "e8210863295d5e13",
+      "d15024964259d839",
       "craft",
-      6232
+      6258
      ],
      "client-update.md": [
       "Template: client-update",
