@@ -27,7 +27,7 @@ of a public pull-down in the Gulf [judgment].
   of national symbols or public figures without prior approval as a
   breach, and reserves the Emirati kandura in promotional content for
   Emirati citizens [S30]. Our rule: no generated person wears kandura,
-  ghutra or agal or is presented as Emirati, and no generated
+  ghutra, agal, abaya or shayla or is presented as Emirati, and no generated
   Emirati-dialect voice goes in an ad; a client may supply its own
   Emirati people.
 

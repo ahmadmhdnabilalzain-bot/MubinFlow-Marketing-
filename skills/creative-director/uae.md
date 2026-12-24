@@ -95,10 +95,12 @@ date read before acting.
   reads, a back-translation, two dated public sources per phrase) before the
   client sees it. Hindi and Urdu are close in speech but not in script; do not
   mix them in one asset. Check the typeface covers the script [judgment].
-- A minister is quoted (Khaleej Times, 2025) that Emirati national
-  dress in advertising is for Emirati citizens only [S30]; the
-  official text is still to be read. Until then: no generated person
-  wears the kandura, ghutra and agal or is presented as Emirati, and
+- Emirati national dress in an advertisement is for Emirati citizens
+  only: kandura, ghutra and agal; abaya and shayla (settled answers: a
+  Dubai Municipality outdoor manual, and the NMA Secretary-General as
+  reported on 18 May 2026). No generated person wears it or is
+  presented as Emirati, a person who is not Emirati does not speak the
+  dialect, and
   no generated voice speaks Emirati dialect in an ad. A client may
   supply their own Emirati people.
 

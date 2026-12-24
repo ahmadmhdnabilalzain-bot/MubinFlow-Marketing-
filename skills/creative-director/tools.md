@@ -3,6 +3,12 @@
 Verified: 2026-12-06. Features and limits change; confirm in the
 tool before relying on a detail.
 
+## Scripts in this pack
+
+Where a file says to run a script, the step loop or a tool you hold
+runs it. With no way to run commands, apply the same rule by hand and
+say "the check runs on your text"; never say you ran it.
+
 ## Design and whiteboard
 
 - **Canva (and its API tools).** Use for client-editable templates

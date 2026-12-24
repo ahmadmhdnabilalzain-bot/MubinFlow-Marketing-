@@ -24,8 +24,8 @@ reasons. Escalate any "yes" under Escalate to the managing director.
   creative.
 - [ ] Dress, gesture and setting suit a general audience.
 - [ ] Casting reflects the real customer mix; no stereotype roles.
-- [ ] No generated person in kandura, ghutra and agal or presented as
-  Emirati; no generated Emirati voice in an ad.
+- [ ] No generated person in kandura, ghutra, agal, abaya or shayla, or
+  presented as Emirati; no generated Emirati voice in an ad.
 - [ ] Signed consent forms cover every identifiable person.
 
 ## Calendar

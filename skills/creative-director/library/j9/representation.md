@@ -31,9 +31,9 @@ the real audience, truthfully, in roles with agency, without pastiche.
 
 ## Method 3: Emirati and local portrayal
 
-- Rule: no generated person wears the kandura, ghutra and agal or is
-  presented as Emirati, and no generated voice speaks Emirati dialect
-  in an ad. A client may supply their own Emirati people; show them
+- Rule: no generated person wears the kandura, ghutra, agal, abaya or
+  shayla, or is presented as Emirati, and no generated voice speaks Emirati
+  dialect in an ad. A client may supply their own Emirati people; show them
   accurately and follow the cultural checklist.
 - Language: voices match the audience's dialect; see
   [languages](../../../uae-market/languages.md).
