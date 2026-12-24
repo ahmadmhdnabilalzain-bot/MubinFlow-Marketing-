@@ -229,3 +229,29 @@
   listen; nothing waits for a person.
 - skills/film-producer/library/m10/voice-casting.md line 38: made a generated
   voice a fallback; Eleven v4 is the default.
+- skills/film-producer/library/money-development/budget-lines.md line 24: put a
+  tax line on the top sheet, against rule 5 (4ru).
+- skills/film-producer/library/money-development/budget-lines.md line 37:
+  budgeted stock; we use no stock.
+- skills/film-producer/library/money-development/concept-pitch-and-test.md line
+  30: waited for five people; nothing waits for a person.
+- skills/film-producer/library/money-development/concept-pitch-and-test.md line
+  78: ran the test on people.
+- skills/film-producer/library/money-development/playbook-develop-a-concept.md
+  line 24: gave a film two rounds; 4qr is websites and logos.
+- skills/film-producer/library/money-development/playbook-develop-a-concept.md
+  line 51: did not say the readers are models.
+- skills/film-producer/library/money-development/look-book.md line 45: counted
+  two rounds for a film; a social piece has one (5ba).
+- skills/film-producer/library/money-development/index.md line 4: a sentence
+  fragment: "to S7303 are in sources".
+- skills/film-producer/library/money-development/playbook-quote-a-shoot.md line
+  32: listed client kill fees although payment is final.
+- skills/film-producer/library/money-development/playbook-quote-a-shoot.md line
+  68: showed VAT on our price; it has no tax line (4ru).
+- skills/film-producer/library/money-development/talent-and-buyout-terms.md
+  line 67: had the client cancel; payment is final with no cancellation.
+- skills/film-producer/library/money-development/recce-and-sun-windows.md line
+  86: the table holds five months, not every month.
+- skills/film-producer/library/money-development/uae-shoot-windows.md line 95:
+  the table holds five months, not every month.
