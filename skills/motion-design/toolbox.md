@@ -55,7 +55,7 @@ measure the real piece before promising a time.
 ```
 need                 material it comes from      tool(s) chosen
 -------------------  --------------------------  ---------------
-picture under all    footage / photo / drawn     ...
+picture under all    footage / photo / generated ...
 lettering EN + AR    brand fonts with Arabic     ...
 numbers or chart     data file                   ...
 interface on screen  capture / rebuilt           ...
@@ -135,8 +135,8 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 - Licence: rules above. Proof: proved, with alpha; not for client work.
 
 ### Canvas 2D, SVG, WebGL with GLSL [S65]
-- Best at: particles, paths, shader backgrounds and transitions drawn by
-  hand; seeded and frame-pure; no licence.
+- Best at: paths and shader transitions for lettering and figures, seeded
+  and frame-pure; no licence. No particles or backgrounds (lettering only).
 - Cannot: blur or tone by itself; needs a host or a capture loop.
 - Arabic: canvas and SVG text correct; WebGL via a texture.
 - Speed: 19 s (HyperFrames) or 21 s (own loop) for 120 frames.
@@ -200,12 +200,10 @@ Do not install it from here; read that guide first. Not proved here.
    sound in FFmpeg; graphics with alpha from HyperFrames; composite last
    (recipe below). A push-in on a still may sit under graphics in one
    tool.
-3. **Product piece drawn wholly in code** is allowed (4ae): then light,
-   shadow, material, depth and blur are the work: three with shadows and
-   tone mapping, 2x edges, sub-frame blur; Blender where simulation is
-   needed. Judge the result beside its references.
+3. **A product piece** is never drawn in code: use the client's footage
+   or photograph, or a generated shot; code adds the lettering.
 4. **Data piece**: HyperFrames with D3 and anime.js (animated-data.md).
-5. **UI demonstration**: capture or rebuilt HTML, callouts in the graphics
+5. **UI demonstration**: a real capture, callouts in the graphics
    tool, capture cut in FFmpeg (interface-animation.md).
 6. **Templated series**: HyperFrames variables and `--batch`; check every
    variant for overflow in both languages.
@@ -265,8 +263,7 @@ The decision rules above pick by capability; this picks by brief.
 - Forty or more variants from data rows: HyperFrames batch.
 - A scene explained as steps of a diagram: Motion Canvas or Revideo
   for a draft, then rebuilt in HTML if it ships.
-- A shader background or a particle field: Canvas 2D or WebGL by hand
-  inside one of the page tools.
+- A background or particles: not drawn by code; generate or supply them.
 - Footage with graphics over it: render the graphics with alpha, then
   assemble and mix with FFmpeg or the editor.
 - A designer's vector animation in a piece: Lottie in a page host with

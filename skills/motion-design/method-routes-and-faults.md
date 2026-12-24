@@ -26,8 +26,9 @@ for each one. The test is "exact or natural".
 - Logo and guarded marks: the **client's file**, composited, never
   redrawn.
 - Chart, counter, screen: **code** with demo data; it must not mislead.
-- Shapes, grids, patterns: **code**; repeatable at every size.
-- Abstract particles and light: **code** with a seed; same every render.
+- Lettering and bars of real figures: **code**; repeatable at every size.
+- Shapes, patterns, particles, light: **generation** or a supplied file;
+  code does not draw pictures.
 - Product as sold: the **client's photo or file**, shown as it is.
 - Hands, faces, cloth, crowds: **footage**, or generation; code finds
   these hard.

@@ -104,8 +104,8 @@ limits (video-production `accessibility.md`).
   every editor feature [S31][S32]. Strong where the character reacts
   to input; for a fixed video use the runtime's frame export or
   rebuild the rig in code.
-- **Code rig** (SVG or canvas in a renderer): total control and
-  determinism; the cost is authoring time.
+- **Code rig** (SVG or canvas in a renderer): code moves parts that are
+  supplied or generated, it never draws them; the cost is authoring time.
 - **Desktop tool project** (After Effects, Apple Motion): the system
   does not use it; the rig is built in code instead, with parts,
   pivots and a pose list

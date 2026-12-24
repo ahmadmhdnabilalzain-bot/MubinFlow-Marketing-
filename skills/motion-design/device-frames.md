@@ -7,11 +7,11 @@ screen turns in perspective. The screens themselves: rules in
 corner pinning: [tracking-and-repair.md](tracking-and-repair.md);
 matte and blend: [compositing-basics.md](compositing-basics.md).
 
-## Frames: drawn, not borrowed
+## Frames: supplied or generated, not borrowed
 
-- Draw the frame in code or vector: a rounded rectangle for the body,
-  an inner rectangle for the screen, a bezel, a notch or camera dot
-  if the client's audience expects one. A generic frame carries no
+- Code draws lettering only, so the frame is a supplied or generated
+  picture: a body, a screen area, a bezel, a notch or camera dot if the
+  client's audience expects one. A generic frame carries no
   maker's brand.
 - A frame that imitates a particular maker's device, or uses its marketing
   art, follows that maker's own marketing rules; the agent does not

@@ -194,8 +194,7 @@ entrance is a fault the reviewer marks.
   plate at about 60 per cent gain (the studio default), so the 4.5 to 1
   ground holds.
 - **MG-P6 Few particles, short.** Dust, liquid and sparks flicker in
-  Happy Wan: say fewer, or keep the shot short and let the studio's
-  `particles` make the rest.
+  Happy Wan: say fewer, or keep the shot short; code does not add them.
 
 ## Review (R)
 

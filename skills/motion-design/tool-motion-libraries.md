@@ -86,8 +86,8 @@ window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
   = "rtl"`, the loaded font) and use it as a `CanvasTexture`; it
   came out joined and in order on a plane that turned. Wait for
   `document.fonts.load(...)` before drawing the canvas.
-- A product turn needs a real model; a drawn box is a test, not a
-  product ([three-d-literacy.md](three-d-literacy.md)).
+- Use three for 3D lettering only. A product turn is footage or a
+  generated shot, never code ([three-d-literacy.md](three-d-literacy.md)).
 
 ## PixiJS: filtered 2D
 

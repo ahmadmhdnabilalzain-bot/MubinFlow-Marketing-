@@ -1,7 +1,7 @@
 # Canvas 2D, SVG and WebGL with GLSL: drawing frames by hand
 
 Read when a piece, or part of one, is drawn with the browser's own
-drawing APIs: particles and paths in Canvas 2D, strokes and filters in
+drawing APIs: paths in Canvas 2D, strokes and filters in
 SVG, a full-screen shader background or a shader transition in WebGL.
 They need no library and no licence; they need a clock they do not own.
 
@@ -10,11 +10,15 @@ HyperFrames 0.10.15 (latest 0.10.42, read 2026-12-14 [S17800]) and
 by a 30-line capture loop of my own [S52][S65]
 
 Fits: a piece, or part of one, drawn with the browser's own drawing APIs:
-Canvas 2D particles and paths, SVG strokes and filters, a WebGL shader
-background or transition.
+Canvas 2D paths, SVG strokes and filters, a WebGL transition, for
+lettering and figures only: code draws no particles, backgrounds made as
+pictures or objects.
 
 Not for: a piece built in HyperFrames or Remotion, which have their own files
 (tool-hyperframes.md, tool-remotion.md).
+
+**Code draws lettering only.** The particle and background snippets below
+show the method; never use them for a client's picture.
 
 ## The one rule
 
