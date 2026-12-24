@@ -7,11 +7,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Seat } from "../seat";
 import { no, seatFor, yes, type Result } from "./common";
-import { orderOf, repo } from "./mine-motion";
+import { orderOf, repo, type Order } from "./order-file";
 
 type Env = Record<string, string | undefined>;
-type Held = { n: number; text: string; approved: boolean;
-  change?: string };
+type Held = NonNullable<Order["filmScript"]>;
 type Said = { ok: boolean; reason?: string };
 type Flow = {
   approveFilmScript(file: string, n: number): Said;
@@ -32,11 +31,13 @@ const statusOf = (s: Held) => s.approved ? "approved"
 /** The script of the job's own order; null while there is none. */
 export async function scriptCard(seat: Seat, client: string, job: string,
   env: Env = process.env): Promise<Result<ScriptCard | null>> {
+  // nothing to show asks nothing; the seat is checked before any of it
+  // is handed over
+  const got = orderOf(env, client, job);
+  const held = got?.o.filmScript;
+  if (!held) return yes(null);
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
-  const got = orderOf(env, client, job);
-  const held = (got?.o as { filmScript?: Held } | undefined)?.filmScript;
-  if (!held) return yes(null);
   return yes({ n: held.n, text: held.text, status: statusOf(held),
     canAct: (await seatFor(seat, client, ["client-owner"])).ok });
 }
