@@ -35,7 +35,7 @@ Rule: open both reports first, every time, before any other theory.
 2. Find the cause on the whole site, not only the examples: fixing some
    pages earns no partial return. [S124] Typical causes by action:
    - Unnatural links to your site: paid or scheme links. Download links
-     from Search Console, review, ask owners to remove, disavow what
+     from Search Console, review, the client asks owners to remove, disavow what
      cannot be removed, with `domain:` lines; disavowing everything
      without trying removal can get the request rejected. [S124][S104]
    - Unnatural links from your site: remove paid outbound links or

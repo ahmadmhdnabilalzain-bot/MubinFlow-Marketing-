@@ -34,8 +34,8 @@ quoting them. [S111]
 
 For generative AI, Google says it can help research and add structure,
 but many pages made without added value may break the scaled-content
-policy; output may hold hallucinations, so all of it must be fact-checked
-and reviewed by a person, and markup validated. For shops, Merchant
+policy; output may hold hallucinations, so all of it is fact-checked and
+reviewed by automated readers, and markup validated. For shops, Merchant
 Center requires the IPTC TrainedAlgorithmicMedia tag on AI images and
 AI-generated product titles and descriptions labelled as AI-generated
 separately. [S118] The AI-content labelling rules for

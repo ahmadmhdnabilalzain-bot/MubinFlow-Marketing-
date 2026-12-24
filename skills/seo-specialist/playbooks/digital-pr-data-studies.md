@@ -184,7 +184,7 @@ Pick the one the client can defend in public and repeat yearly.
 ## Worked example: Tharwa Advisory (fictional)
 
 Asset: a quarterly "UAE small-business tax readiness" index from an
-anonymised, consented questionnaire to 320 owners in the CRM and a
+anonymised answers the client gathers from 320 consenting CRM owners and a
 partner chamber's list (method and limits published). Headline: the
 share of firms with a registered tax number and a filing calendar
 (figures come from the study, none invented here). Page: study, charts,

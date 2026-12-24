@@ -196,7 +196,7 @@ directories, one marketplace. Gap: both directories and two rivals rank
 for "annual AC maintenance contract Abu Dhabi" (an intent mix of price
 and plan); Daleel has a contract page with no price table and 4 inlinks.
 Action: refresh with a price table and plan comparison (Khalid confirms
-figures), link from the services hub, and ask the two chambers' member
+figures), link from the services hub, the client asks the two chambers' member
 pages for listings. Link gap: three directories link to two rivals. Win
 condition and review date set at 90 days; no rank promised.
 

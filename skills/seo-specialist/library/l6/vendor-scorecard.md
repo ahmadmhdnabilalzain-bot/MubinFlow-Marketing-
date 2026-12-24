@@ -78,7 +78,7 @@ Trap: choosing by price or by a smooth pitch; ask for the evidence line.
 
 ## Advanced methods
 
-1. Reference questions: three written ones to a past client (what changed,
+1. Reference questions: three the client sends to a past client (what changed,
    what was reported, what happened when results dipped).
 2. Sample audit test: give every candidate the same 20-page sample and
    score the findings against ground truth you already know.

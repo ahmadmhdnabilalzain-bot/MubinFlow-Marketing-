@@ -82,7 +82,7 @@ day the status changes from `noindex` to 410 or the redirect.
 
 Worked case (Daleel): the "Ramadan AC service package" page must go.
 The contract gives customers 30 days' notice. Day 0: list clocks;
-send the notice (day 1); release `noindex` and drop the URL from the
+the client sends the notice (day 1); release `noindex` and drop the URL from the
 sitemap (day 3); page still live for customers. Day 31: 410. The
 sequence is 31 days, not 30 + 3 + a recrawl wait in a row.
 

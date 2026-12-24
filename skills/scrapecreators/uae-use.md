@@ -62,7 +62,7 @@ Verified: 2026-12-14
   comments; peaks in April to September.
 - Food and drink (Rimal Roastery): giveaways, discount codes and
   influencer unboxings; check the rules for promotions and
-  disclosure before copying a format.
+  disclosure before using a format.
 
 ## Platforms
 

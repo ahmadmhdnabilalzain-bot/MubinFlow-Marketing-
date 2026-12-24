@@ -107,7 +107,7 @@ same weeks of last year before calling anything "new".
   with two reads a week apart; one read cannot show direction.
 - A music pick for a reel: recipe 2, then hand to the sound designer
   for rights before the client sees it.
-- A reel format to copy: recipe 3, with 20 videos; below that the
+- A reel format to study: recipe 3, with 20 videos; below that the
   tag shares are noise.
 - Not suited: keyword volume, which is the SEO tools' job; and any
   regulated sector, where the trend test in "Judging a trend" ends it.
