@@ -76,7 +76,7 @@ the code was not read.
 - Colour (study): white #ffffff, hero ground #474163, sky #d7af8c, violet
   #968ae0, pink #edbdcb, footer black.
 - Type: heavy wide capitals set very tight, plain sans body, monospaced
-  labels; at 1920 wide hero lines about 90 px, labels 8 to 9 px (study,
+  labels; at 1920 wide hero capitals about 140 px tall, labels 8 to 9 px (study,
   estimates).
 - Layout: menu mark top left, four section names top centre, Sign in top
   right, compass at mid left; full bleed or hairline grid.
@@ -101,4 +101,5 @@ Not ours:
 - A loader that shows 0% for over 20 s (B27).
 - Blank white screens between chapters (B7).
 - Tiny 8 to 9 px labels (B11).
-- Refusing a screen size, and tens of megabytes on mobile data (B31).
+- Refusing a screen size.
+- About 31 s to the first words on a first visit (B31).

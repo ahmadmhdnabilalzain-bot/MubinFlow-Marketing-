@@ -69,10 +69,10 @@ Scroll-driven moves (words, objects, window) follow the hand: not timed.
 - Light: warm window daylight; one grade on every photo.
 - Material: matte, no gloss; rounded tops and soft boxes.
 - Colour: olive #0d1100, cream #fdeec8, terracotta #bc6d44.
-- Type: a flared serif in capitals for the name only (about 130 px in the
-  hero); one plain sans elsewhere: statements 64 px, headings 48, body 18,
-  tags 12.
-- Layout: margins about 28 px; statements alternate left and right; cards two
+- Type: a flared serif in capitals for the name only (about 260 px in the
+  hero); one plain sans elsewhere: statements about 128 px (lines 140 apart),
+  page headings about 180, body about 36, small labels 18 to 23.
+- Layout: margins about 56 px; statements alternate left and right; cards two
   across with uneven tops and wide dark gaps.
 ## 8. Pointer, sound, phone, load
 - Pointer: small pale dot; cards show the chip.
@@ -94,5 +94,5 @@ decide without leaving.
 Not ours:
 - A white first flash before the dark arrival (B8).
 - About 5 s of intro before the line and button show (B27).
-- Tags of 12 px and dim unread words (B11).
+- Dim unread words (B11).
 - Phone headings sliding under the header and clipped by "Menu" (B13).

@@ -30773,6 +30773,29 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5co",
+   "source": {
+    "ledger": "5co",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"that it's organized, it's done properly, and in all cases ",
+    "there is no way the agent will not use it\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The whole list of cheap looks, stopped by code or by a ",
+    "reviewer who sees the picture; and the door that makes ",
+    "website seats read the pool."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

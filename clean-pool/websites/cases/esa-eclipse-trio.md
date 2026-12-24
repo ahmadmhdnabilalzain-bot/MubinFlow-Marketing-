@@ -67,7 +67,8 @@ No 3D model and no canvas; film, plain discs and page movement.
 - Colour: navy #06061e, white, an orange ring for the annular eclipse, cream
   for the pointer disc.
 - Type: condensed widely spaced capitals (Rajdhani, Barlow Condensed) with
-  Geist; headings about 35 px at 1920 wide, body text under 15 px.
+  Geist; at 1920 wide headings about 45 to
+  60 px on 41 to 57 px lines, body about 18 px, menu about 14 px.
 - Layout: a ring in the centre with text either side, very wide margins, two
   columns on reading pages, mark top left and menu top right.
 ## 8. Pointer, sound, phone, load

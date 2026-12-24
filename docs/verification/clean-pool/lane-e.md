@@ -1,28 +1,33 @@
 # Second read, lane E (technology)
 
-Read at 4aec3499ae, then again at 8f10aa2000. Parts 2 to 9 of each case
-were held against its three sheets and its study. No recording was opened
-and no site was visited, so figures newly marked "timed" were not re-timed.
+Read at 4aec3499ae and 8f10aa2000; the mends re-read at 800090504 and
+9505346050. All 29 faults are mended. Parts 2 to 9 of each case were held
+against its three sheets and its study. No recording was opened and no
+site was visited, so figures newly marked "timed" were not re-timed.
+The lines below are kept as first found.
 A statement is one sentence, list item or table row. A figure marked
 "study" was held against the study only, unless a sheet could show it.
 Type sizes were measured on the sheets (a desktop picture is 1000 wide for
 a 1920 screen).
 
-| Case | Statements | Held | Found | Mended | Open |
-|------|-----------:|-----:|------:|-------:|-----:|
-| anduril | 85 | 84 | 3 | 2 | 1 |
-| autopilot | 88 | 86 | 3 | 1 | 2 |
-| everswap | 84 | 81 | 3 | 0 | 3 |
-| hubtown | 76 | 72 | 4 | 0 | 4 |
-| kpr | 79 | 77 | 2 | 0 | 2 |
-| kriss-ai | 71 | 68 | 3 | 0 | 3 |
-| montfort | 65 | 60 | 5 | 0 | 5 |
-| pebble | 69 | 66 | 3 | 0 | 3 |
-| star-atlas | 74 | 72 | 2 | 0 | 2 |
-| all | 691 | 666 | 28 | 3 | 25 |
+| Case | Statements | Held | Faults | Mended |
+|------|-----------:|-----:|-------:|-------:|
+| anduril | 85 | 82 | 3 | 3 |
+| autopilot | 88 | 85 | 3 | 3 |
+| everswap | 84 | 81 | 3 | 3 |
+| hubtown | 76 | 72 | 4 | 4 |
+| kpr | 79 | 77 | 2 | 2 |
+| kriss-ai | 71 | 68 | 3 | 3 |
+| montfort | 65 | 60 | 5 | 5 |
+| pebble | 69 | 66 | 3 | 3 |
+| star-atlas | 74 | 71 | 3 | 3 |
+| all | 691 | 662 | 29 | 29 |
 
 ## anduril
-- A1 and A2: mended at 8f10aa2000.
+- A1, part 7, "Headline text and header are small." The home headline is
+  large in picture 1.
+- A2, part 2, "Every tile on the home page is a moving film". Picture 4 has
+  two posters.
 - A3, part 9, "Pages that run at 14 frames a second (B28)". Only the
   software page did, while recorded. Right: "The software page ran at 14
   frames a second while recorded (B28)."
@@ -31,7 +36,8 @@ a 1920 screen).
 - P1, part 9, "A loader of about five seconds that holds back the headline
   (B27)." Pictures 1, 13, 31: the promise and name show on the loader.
   Right: "... holds back the action; only the promise and name show (B27)."
-- P2: mended at 8f10aa2000.
+- P2, part 2, "Every change is the same sweep of dots". Pictures 7 and 27
+  are not dot sweeps.
 - P3, part 4, "six questions" (new at 8f10aa2000). Picture 11 reads
   "Showing 5 out of 20 items". Right: "five questions".
 
@@ -108,3 +114,5 @@ a 1920 screen).
   and a part 6 line: "Characters: lit cut-outs with a soft floor shadow."
 - S2, part 9, "A landing page of 72 MB (B31)." B31 is a slow page; file
   size alone is no judge. Right: name a measured wait, or give no number.
+- S3, part 3, "phone takes, 3 to 18" (new at 800090504). Pictures 34 and 35
+  are at 30 s and 22 s. Mended by listing each picture's second.

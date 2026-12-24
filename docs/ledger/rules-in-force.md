@@ -2795,3 +2795,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   a report for each case with its pictures, motion speeds and effects, the few
   top rules, and the blacklist. The next subject starts when he has heard that
   websites are done. No new reading of the old pool starts.
+- 5co: the website blacklist names every visual thing that looks poor or cheap;
+  work that does one of them is stopped, not only advised against; a website
+  step without the clean pool opened does not go on; what is missing may be
+  brought in from the old pool, held against the cases.

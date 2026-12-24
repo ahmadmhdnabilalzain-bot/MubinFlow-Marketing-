@@ -4,11 +4,12 @@
 // or, for local runs, the file host's folder (`MF_SHEETS_DIR`). The
 // sheets show other people's sites: they are never in git and have no
 // public address. A sheet missing or altered throws; a step never goes
-// on without its pictures. Needs `node --import tsx` or the app.
+// on without its pictures.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tsImport } from 'tsx/esm/api';
 
 export const REPO = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -25,9 +26,12 @@ export function readPictures(root = REPO) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+/** A package's TypeScript source, also under plain `node`. */
+const source = (file) =>
+  tsImport(`../../packages/${file}`, import.meta.url);
+
 async function folderStore(dir) {
-  const { openFileFiles } = await import(
-    '../../packages/host-file/src/files.ts');
+  const { openFileFiles } = await source('host-file/src/files.ts');
   // the clock serves only upload addresses, which are never asked for
   const files = openFileFiles(dir, { now: async () => ({ ok: false }) });
   return {
@@ -50,8 +54,7 @@ async function folderStore(dir) {
 /** Runs `fn` on the pieces in one transaction with the owner bound, so
  * it works where row-level isolation is on. */
 async function databaseStore(url) {
-  const { connectPg, dbBlobs } = await import(
-    '../../packages/host-pg/src/index.ts');
+  const { connectPg, dbBlobs } = await source('host-pg/src/index.ts');
   const db = await connectPg(url, { max: 2 });
   const bound = (fn) => db.transaction(async (tx) => {
     await tx.query("select set_config('app.client', $1, true)", [OWNER]);

@@ -25,12 +25,12 @@ second of its recording.
 | 2 | walk, 76.5 | inside the ruby: soft bright facets in its colour |
 | 3-4 | walk, 80, 88 | necklace on water light; drawing patches spread |
 | 5-7 | walk, 124 to 144 | one sentence, colour flooding up, a second one |
-| 8-10 | walk, 170 to 252 | necklace from above, photo tile, macro stone |
+| 8-10 | walk, 170 to 252 | necklace from above, drawing tile, macro stone |
 | 11-12 | walk, 292, 324 | the same pattern in sapphire blue |
 | 13-18 | walk, 75.2 to 79.7 | change: chooser, into the stone, out |
 | 19-24 | walk, 81 to 88 | change: white patches eat the photo |
 | 25-30 | walk, 130 to 140 | change: red cloud rises and takes the screen |
-| 31-36 | phone, 2 to 70 | loader, chooser, column of stones, drawing |
+| 31-36 | phone, 2 to 70 | loader, chooser, stones, necklace, drawing |
 
 ## 4. What happens, second by second
 - A cookie box and a country box cover a dimmed chooser; behind them the
@@ -43,8 +43,8 @@ second of its recording.
   among its facets, then the necklace comes out of the colour with its name.
 - Necklace screen: the pointer carries a white disc that shows the gouache
   design drawing under the jewel. It waits until the visitor scrolls.
-- Scroll: white patches spread until the screen is the drawing; one sentence;
-  photos; a cloud of the stone's colour floods up; sister pieces; hands.
+- Scroll: one sentence; the colour cloud; a second sentence; photos; sister
+  pieces; hands.
 - End: the last photo slides away and the chooser rises from below.
 
 ## 5. Speed of motion
@@ -65,7 +65,7 @@ timed in our earlier study; easing curves were not measured.
 How they are built is read from the pictures; the code was not read.
 - **Stones on paper.** Glossy domes with a hard white highlight and a pool of
   their own colour on the paper. Photographs or renders of real stones on a
-  paper ground; a drifting window-shadow layer over everything.
+  paper ground; a drifting window-shadow layer over the paper screens.
 - **Ink halo.** A ragged stain of the stone's colour blooms on hover. A noise
   mask grows from the stone's centre in the stone's sampled colour.
 - **Into the stone.** Camera pushes in, the picture turns into huge soft
@@ -85,8 +85,10 @@ How they are built is read from the pictures; the code was not read.
 - Material: wet-gloss stone, matte paper, metal and pave diamonds sharp.
 - Colour: paper #ededed with #dadada shade; green #163920 to #88b294; ruby
   deep red; sapphire mid to navy blue; white words on colour.
-- Type: tall condensed high-contrast serif, "Le" and "des" italic, capitals
-  about 130 px at 1920; a wide spaced sans in capitals for names and buttons.
+- Type: tall condensed high-contrast serif, "Le" and "des" italic, a wide
+  spaced sans in capitals for names and buttons. Sizes are page
+  pixels at 1920 wide: title capitals 92 px (8.5% of the height), buttons
+  11 px (1.0%).
   Sentences sharpen word by word as scrolled, about 2 s at a quick scroll.
 - Layout: stones on the upper middle line, title at the foot, chapter
   buttons right, "Menu" top left, logo top centre; wide empty paper.

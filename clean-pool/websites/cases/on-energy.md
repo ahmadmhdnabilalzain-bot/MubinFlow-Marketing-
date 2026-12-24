@@ -2,7 +2,8 @@
 ## 1. What it is
 https://www.on.energy/ is the site of a maker of backup power units for AI
 data centres, for developers, utilities and lenders. It ends at "Get in
-touch", on every screen. Seen live on 23 December 2026; written from our
+touch": on desktop on every screen, on the phone in the menu.
+Seen live on 23 December 2026; written from our
 own recordings of it.
 ## 2. Why it is the standard
 One idea: show the machine installed, then up close, then by the hundred,
@@ -35,47 +36,51 @@ number and the second of its recording.
   line by line.
 - A chrome container wall, very close; the camera pulls back and squares
   up, then up and away until dozens of units stand on a lit floor.
-- Four claims on black, a customer's quote, performance, four figures,
+- Four claims on black, a customer's quote, a focus section,
+  performance, four figures,
   news, a yellow footer.
 - AI Workloads page: scroll walks four problems and four answers inside
   one isometric city: the hall roof lifts off, red pulses turn yellow,
   containers drop in, the old power room fills with racks.
+- Technology page (at 938 to 954 s of its recording): see-through units
+  under yellow tags that name the parts and open a panel.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Headline wipe | load | about 0.6 s | blur to sharp | timed |
-| Film shot | itself | 8 to 10 s | hard cuts | timed |
-| Yellow sheet rises | scroll | about 2.4 s | with hand | timed |
+| Headline wipe | load | about 0.5 s | blur to sharp | timed |
+| Film shot | itself | 8 to 10 s | hard cuts | study |
+| Yellow sheet rises | scroll | about 2.2 s | with hand | timed |
 | Statement darkens | scroll | about 1 s | line by line | timed |
-| Unit to yard | scroll | about 25 s of hand | eases to stop | timed |
-| Settling after stop | scroll | under 1 s | soft | timed |
-| Old room refilled | scroll | about 8 s of hand | with hand | timed |
-| Power line pulses | itself | about 1 s | steady | timed |
-| Menu items drop | pointer | about 0.4 s | fade | timed |
-| Page to black | link | 0.45 s, hold 1 s | fade | timed |
-| Side panel | tag | 0.2 s | slides | timed |
-Times come from our study; the yard and city were also seen in the
-recordings. Easing curves were not measured.
+| Unit to yard | scroll | about 25 s of hand | eases to stop | study |
+| Settling after stop | scroll | under 1 s | soft | study |
+| Old room refilled | scroll | about 8 s of hand | with hand | study |
+| Power line pulses | itself | about 1 s | steady | study |
+| Menu items drop | pointer | about 0.4 s | fade | study |
+| Page to black | link | 0.45 s, hold 1 s | fade | study |
+| Side panel | tag | 0.2 s | slides | study |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Pull-back to the yard: the camera moves only with the scroll over one
+- **Pull-back to the yard**: the camera moves only with the scroll over one
   studio scene of the units. A rendered film of the real model, scrubbed.
-- Isometric city: flat white, grey and black buildings with hard shadows,
+- **Isometric city**: flat white, grey and black buildings with hard shadows,
   one live model the camera flies over. A small real 3D model in three.js.
-- Harm and cure: wide bands on the ground run red for the problem and turn
+- **Harm and cure**: wide bands on the ground run red for the problem and turn
   yellow for the answer, with pulses. Bands laid on the model's roads.
-- Sheets sliding over: each chapter is a rounded sheet of one colour that
+- **Sheets sliding over**: each chapter is a rounded sheet of one colour that
   covers the last. Plain page layout.
-- Blurred wipe on headlines: letters sharpen left to right. Real text with
+- **Blurred wipe on headlines**: letters sharpen left to right. Real text with
   a moving soft mask.
-- Tagged hardware: yellow tags on film of the units open a side panel. Film
+- **Tagged hardware**: yellow tags on film of the units open a side panel. Film
   with plain layout pinned on it.
 ## 7. Light, material, colour, type, layout
 - Light: studio top light with a bright pool on a dark floor; dusk on film.
 - Material: brushed silver, glass see-through units, flat drawn city.
 - Colour: yellow #fff314, black #000000, panel grey #1f1f1f, light sheet
   #eeeeee, studio dark #343638; red only for the problem.
-- Type: one light grotesque with a mono face on buttons and tags. At 1920
-  wide the hero capitals are 62 px; body 17 to 24 px.
+- Type: one light grotesque with a mono face on buttons and tags.
+- Measured sizes, in page pixels at 1920 wide:
+  hero capitals 62 px (5.8 percent of screen height), body 13 px (1.2).
 - Layout: 12 px header margin, content 48 px in, hero words left, offer
   card bottom right, two-column chapters, large empty space.
 ## 8. Pointer, sound, phone, load
@@ -92,7 +97,7 @@ Take this:
 - Explain the problem and the cure in one scene with one colour each: the
   change is seen, not argued.
 - Spend one loud colour on whole sheets and on actions.
-- Keep contact in the header on every screen.
+- Keep contact in the desktop header on every screen.
 Go further: end the city story with the visitor's own site size and what
 it would need.
 Not ours:

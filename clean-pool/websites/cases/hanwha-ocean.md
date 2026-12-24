@@ -2,8 +2,8 @@
 ## 1. What it is
 https://www.hanwhaocean.com/en/ is the company site of a shipbuilder, for
 buyers, investors and job seekers. Its strongest part is the FPSO page
-(a floating oil production ship). It ends at performance records and a
-footer; no contact form was seen. Seen live on 23 December 2026; written
+(a floating oil production ship). That page ends on the maker's own model
+and a footer; no contact form was seen. Seen live on 23 December 2026; written
 from our own recordings of it.
 ## 2. Why it is the standard
 One idea: one believable 3D vessel on live water carries a whole product
@@ -32,8 +32,12 @@ shows its number and the second of its recording.
 - 7.8 s: sea film; the headline rises line by line.
 - Hero film loops about 85 s: sea, night FPSO, city, ships, submarine.
 - A small film chip inside a sentence grows into a full-screen bow.
+- A "Record Proven" block: a headline beside a ship at sea (walk, 34 to
+  41 s).
 - Tabs show three ship renders, then a hall with all three, blue and dark
   blocks, five photo strips, surf, news cards, dark footer.
+- Showroom entry: a three-way chooser of moving pictures, LNGC, FPSO and
+  Submarine (pages recording, 838 to 851 s; no sheet shows it).
 - FPSO page: rings, a spinner, then the live ship. The camera swings to a
   side view; scroll goes through three chapters, coming closer and then
   to the stern and along the deck.
@@ -42,28 +46,30 @@ shows its number and the second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Loader | page change | 2 to 15 s, once 46 | fade | timed |
-| Headline rise | load | about 0.4 s | from a mask | timed |
-| Film chip grows | scroll | about 8 s of hand | with hand | timed |
-| Ship tab change | pointer | about 1.5 s | eases | timed |
-| Tab underline | pointer | about 0.3 s | grows | timed |
-| Photo slideshow | scroll | 0.1 s a picture | hard cuts | timed |
-| Camera opening swing | itself | about 1.5 s | soft | timed |
+| Loader | page change | 2 to 15 s, once 46 | fade | study |
+| Headline rise | load | about 0.3 s | from a mask | timed |
+| Film chip grows | scroll | about 8 s of hand | with hand | study |
+| Ship tab change | pointer | words 0.8 s, ships 1.2 | eases | timed |
+| Tab underline | pointer | about 0.4 s | grows | timed |
+| Photo slideshow | scroll | 0.1 s a picture | hard cuts | study |
+| Camera opening swing | itself | about 1.5 s | soft | study |
 | Scroll camera | scroll | with the hand | eases | not measured |
 | Water and sky | itself | never stops | even | seen |
 | Showroom hint | load | 5 s countdown | cuts | seen |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Live ship on water: the ship is mirrored in moving water under a cloudy
+- **Live ship on water**: the ship is mirrored in moving water under a cloudy
   sky. A real 3D vessel with a water surface in three.js.
-- Scroll camera: the view changes with each claim and stops with the hand.
+- **Scroll camera**: the view changes with each claim and stops with the hand.
   Set camera positions on the real model, blended by scroll.
-- Hotspots: orange dots on the hull; the camera flies to one and a panel
+- **Hotspots**: orange dots on the hull; the camera flies to one and a panel
   shows its drawing. Real 3D points with plain layout over the scene.
-- Chip into full screen: a picture inside a headline swells to fill the
+- **Chip into full screen**: a picture inside a headline swells to fill the
   window. A prepared film scaled by scroll.
-- Catalogue renders: ships on pure white with a huge pale word behind.
+- **Catalogue renders**: ships on pure white with a huge pale word behind.
   Made pictures or renders of the same models.
-- Hero loop: cinematic shots under one steady headline. Prepared film.
+- **Hero loop**: cinematic shots under one steady headline. Prepared film.
 ## 7. Light, material, colour, type, layout
 - Light: flat soft daylight on the model; warm low sun and night in film.
 - Material: matte painted steel, red hull, green deck, yellow modules.
@@ -71,6 +77,8 @@ shows its number and the second of its recording.
   #0c0c0c, sea blue #182430, pale model sky #a8b4cc.
 - Type: one rounded geometric sans in sentence case; large two-line
   headlines on the left third.
+- Measured sizes, in page pixels at 1920 wide:
+  hero capitals 74 px (6.8 percent of screen height), body 19 px (1.7).
 - Layout: wide white gutters, words left and picture right or full bleed;
   a numbered side index; chapter marker at the right.
 ## 8. Pointer, sound, phone, load

@@ -48,7 +48,7 @@ Chapters, scrolling down the home page:
 6. "step into exceptional living" and "enquire"; then the footer.
 Changes between pages: everything fades to white, the colon appears alone,
 then the new photo fades or slides up. A project card gives the short form
-(about 1.7 s), a menu link the long form (about 2.5 s).
+(about 1.8 s), a menu link the long form (about 2.5 s).
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
@@ -83,8 +83,9 @@ Not seen: 3D models, particles, glow or grain.
 - Material: glass, white stone, timber, pool water, linen, all filmed.
 - Colour: page #ffffff, black type; colour comes only from the pictures
   (sea #8eb0d5 sampled from picture 7). One light theme.
-- Type: one rounded geometric sans, lower case, one weight. Headlines
-  about 45 px, body 15 to 16 px in narrow columns (study, at 1920 wide).
+- Type: one rounded geometric sans, one weight; headlines and labels lower
+  case, running text in sentence case. Headlines about 45 px, body about
+  23 px in narrow columns (at 1920 wide).
 - Layout: margins about 62 px; logo left, button centre, "menu" right;
   very large gaps, one idea to a screen; two cards across, three on lists.
 ## 8. Pointer, sound, phone, load

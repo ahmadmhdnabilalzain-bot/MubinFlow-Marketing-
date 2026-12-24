@@ -131,6 +131,16 @@ function quoted(data, key, label) {
     round(middle)}, ${round(high.hi)} (${high.slug}).`;
 }
 
+/** Type sizes are stated at several widths; all are scaled to 1920. */
+function typed(data, pick, key, label) {
+  const cases = Object.fromEntries(Object.entries(data.facts.cases)
+    .filter(([, f]) => pick(f)).map(([slug, f]) => [slug, {
+      [key]: f[key].replace(/\d+(\.\d+)?/g,
+        (n) => String(Math.round(n * 1920 / (f.at ?? 1920)))),
+    }]));
+  return quoted({ facts: { cases } }, key, label);
+}
+
 function countLines(data) {
   const all = Object.values(data.facts.cases);
   const n = (test) => all.filter(test).length;
@@ -149,7 +159,12 @@ function countLines(data) {
       do not say).`.replace(/\s+/g, ' '),
     quoted(data, 'load', 'Desktop load, MB'),
     quoted(data, 'first', 'First picture, seconds'),
-    '- Type sizes: held back while the cases are measured again.',
+    typed(data, (f) => f.head && f.cap, 'head',
+      'Largest capitals named, height at 1920 wide, px'),
+    typed(data, (f) => f.head && !f.cap, 'head',
+      'Largest type size named, at 1920 wide, px'),
+    typed(data, (f) => f.body, 'body',
+      'Body or small text named, at 1920 wide, px'),
     `- In no case's sections 4 to 8: ${data.facts.absent.join(', ')}.`,
   ];
 }

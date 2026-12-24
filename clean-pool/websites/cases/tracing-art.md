@@ -41,17 +41,16 @@ Desktop recording, from the first frame:
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Wordmark, ribbon, burst | page load | about 6 s | one after another | timed |
+| Wordmark, ribbon, burst | page load | about 4 s | one after another | timed |
 | Ribbon waving | by itself | about 1.5 s | smooth wave | timed |
 | Burst into headline | by itself | about 2 s | spreads, fades in | timed |
-| Sentence change | scroll | about 1 s | cross-fade | study |
-| Dive into the paint | scroll | about 5 s | follows the scroll | timed |
+| Sentence change | scroll | about 1 s | cross-fade | timed |
+| Dive into the paint | scroll | about 8 s of scroll | follows | timed |
 | Rings regroup to disc | scroll | about 2 s | specks glide | timed |
-| Closing word changes | by itself | every 2 s | fade | study |
-| About panel unrolls | a press | 0.8 s | from the button | study |
-Scroll speeds depend on the hand; these are from our walk. "Study" means
-timed in our earlier study and not re-timed here. Exact easing curves were
-not measured.
+| Closing word changes | by itself | every 2 s | fade | timed |
+| About panel unrolls | a press | 0.8 s | from the button | timed |
+Scroll speeds depend on the hand; these are from our walk. Exact easing curves
+were not measured.
 ## 6. Effects, and how each is made
 - **The ribbon and the burst.** Small artworks stand in a wave, then fly out
   into the depth of the page. Flat planes with real pictures in three.js,
@@ -75,7 +74,9 @@ Objects are real pictures or models, never shapes drawn by code.
 - Colour: white; black and white words; pale cyan #eafeff for one pair, warm
   and blue greys for others. The art brings all other colour.
 - Type: a text serif for story and names, a plain sans for captions. Names
-  span nine tenths of the width; captions under 1% of the height.
+  span three quarters to nine tenths of the width; captions under 1% of the
+  height. At 1920 wide (measured): headline capitals about 50 px, story
+  capitals about 30.
 - Layout: one centre column, free pictures at both edges, small progress
   gauge on the right, year line at the foot.
 ## 8. Pointer, sound, phone, load

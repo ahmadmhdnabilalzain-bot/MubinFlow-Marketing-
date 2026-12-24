@@ -31,7 +31,8 @@ picture shows its number and the second of its recording.
 | 31-36 | phone, 3-91 | gate, claim, craft, principle, car, menu |
 ## 4. What happens, second by second
 - A gate on black: one line builds word by word out of blur, a hairline
-  fills, then "Accept & enter" at about 5 s. Nothing moves until a click.
+  fills, then "Accept & enter" and "Reject & enter" with a cookie line at
+  about 5 s: it is the consent step. The phone shows one "Enter".
 - After the click the home words grow in, ending about 2.8 s later.
 - Scroll: the claim drifts apart; a second claim builds; a photo of hands
   stitching grows from a small card to the full screen.
@@ -43,37 +44,40 @@ picture shows its number and the second of its recording.
   "Ends Here". Then previous builds, stock, and "Refuse Ordinary".
 - Menu: the page breaks into steps and shrinks; Builds, Stock, Contact.
 - Builds and Stock: one full-screen car each, wiped by a flare of light.
-- A build: facts, a paragraph, a film, daylight photos of the same car.
+- A build: facts, a paragraph, a film, daylight photos, "Next Build".
+- Contact: a covered car, ways to reach, the makes, then a "Define Your
+  Specification" form and a numbered process.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Gate sentence builds | load | 2.0 to 4.1 s | out of blur | timed |
-| Home words arrive | click | 2.8 s | small to full | timed |
-| Claim drifts apart | scroll | 0.7 s | blurs away | timed |
-| Photo card to full | scroll | about 6 s of hand | with hand | timed |
+| Gate sentence builds | load | about 3 s | out of blur | timed |
+| Home words arrive | click | 2.8 s | small to full | study |
+| Claim drifts apart | scroll | 0.7 s | blurs away | study |
+| Photo card to full | scroll | about 6 s of hand | with hand | study |
 | Next photo opens | scroll | about 2 s | from centre | timed |
-| Letters fill | scroll | 1.6 s | left to right | timed |
-| Flare wipe, car to car | scroll | 1.5 to 3 s | with hand | timed |
-| Menu opens | button | 0.85 s | steps, then words | timed |
-| Menu word rolls | pointer | 0.35 s | letter by letter | timed |
-| Page from menu | tap | 0.7 s | grows from card | timed |
-| View build | click | 1.4 s | to black, fade up | timed |
-| Button edge lines | itself | every 2.2 s | run round | timed |
+| Letters fill | scroll | 1.6 s | left to right | study |
+| Flare wipe, car to car | scroll | about 2 s here | with hand | timed |
+| Menu opens | button | 0.8 s | steps, then words | timed |
+| Menu word rolls | pointer | 0.35 s | letter by letter | study |
+| Page from menu | tap | 0.7 s | grows from card | study |
+| View build | click | 1.4 s | to black, fade up | study |
+| Button edge lines | itself | every 2.2 s | run round | study |
 | Scroll settling | scroll | about 0.5 s | short lag | estimate |
-Times come from our study. Easing curves were not measured.
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Photo opening in a photo: a small square of the next picture appears in
+- **Photo opening in a photo**: a small square of the next picture appears in
   the middle and grows to the frame. Two photos and a CSS clip mask.
-- Flare wipe: a flat white streak and a soft beam cross the screen and the
+- **Flare wipe**: a flat white streak and a soft beam cross the screen and the
   next car is under them. A prepared light picture laid over two photos,
   moved by the scroll.
-- Page into menu: the page is cut at its edges into steps and scales down
+- **Page into menu**: the page is cut at its edges into steps and scales down
   to the middle while the words come out of blur. CSS clips and scale.
-- Top view passing: a car photographed from above, cut out, sliding up
+- **Top view passing**: a car photographed from above, cut out, sliding up
   between two others on tarmac. A real overhead photo or a model render.
-- Letters filling: each letter turns from dim to white with one red one at
+- **Letters filling**: each letter turns from dim to white with one red one at
   the front. Plain text split into letters, tied to scroll.
-- Smoke line-up: six cars on a wet floor in haze. One prepared picture or
+- **Smoke line-up**: five cars on a wet floor in haze. One prepared picture or
   a render of real models; smoke from film, not code.
 ## 7. Light, material, colour, type, layout
 - Light: low, from one side and above; hard highlights; wet floors.
@@ -81,10 +85,12 @@ Times come from our study. Easing curves were not measured.
 - Colour: home ground #0c0c0c, menu dark red #290204, contact #410306,
   white type, one red-orange letter in a fill.
 - Type: a tall tight serif, italic for car names; clean sans for body;
-  spaced capitals for labels. Capitals about 8 percent of screen height,
-  body about 2, labels about 1.
+  spaced capitals for labels, about 1 percent of screen height.
+- Measured sizes, in page pixels at 1920 wide:
+  headline capitals 86 px (8.0 percent), body 16 px (1.5 percent).
 - Layout: claims centred in black; halves for words and photo; mark at the
-  top centre, social icons left, "Navigate" right; full-screen cars.
+  top centre, social icons left, "Navigate" right (phone: a call button
+  left, icons in the menu); full-screen cars.
 ## 8. Pointer, sound, phone, load
 - Pointer: system arrow; button letters roll, menu neighbours fade.
 - Sound: none, and no sound switch.

@@ -1,5 +1,5 @@
 # Websites: the blacklist
-Every line is a no. A plan, page or step that does it fails. [id] = ledger.
+Every line is a no: a plan, page or step that does it fails. [id]: decision.
 ## The ten that sink a site
 B1 ready-made template look. B14 things drawn by code. B15 stock or empty
 pictures. B17 people looking generated. B20 invented client facts. B25 page
@@ -95,19 +95,19 @@ B43. **Never** a picture model but Nano Banana 3, Flux 3.1 or Muse Image 2, or a
 ## Process and money
 B44. **Never** a visual hand-made outside the order flow; **instead** agents in
   the flow, brief loaded [4lc, 5ad, 4zt]
-B45. **Never** show visual work below the named reference sites, or unchecked;
-  **instead** mend it first [4nt, 4ss]
-B46. **Never** wait on our staff, stop for a missing guide, or turn an enquiry
-  away; **instead** an agent decides and offers a way forward [4qp, 4gi, 4zo]
+B45. **Never** show visual work below the cases in `cases/` that were opened for
+  it, or unchecked; **instead** mend it first [4nt, 4ss]
+B46. **Never** wait on our staff, stop for want of an instruction, or turn an
+  enquiry away; **instead** an agent decides and offers a way [4qp, 4gi, 4zo]
 B47. **Never** a scripted or staged questionnaire, or ask what their pages show,
   or show a sector list; **instead** look first, then talk [5by, 4bp, 4pi]
 B48. **Never** make a concept or build before full payment, or take a deposit;
   **instead** full price first [4re, 4qs]
 B49. **Never** state our price, "0" or "free" while no price is set; **instead**
   say it is shown before paying [5ca]
-B50. **Never** a refund, cancellation, credit, change order, hand-set or
-  hand-marked payment, VAT or non-Stripe; **instead** the set price through
-  Stripe [4ea, 4no, 4qy, 4qx, 4ru, 4rj]
+B50. **Never**, with OUR money, a refund, cancellation, credit, change order,
+  hand-set payment, VAT or non-Stripe; **instead** our set price by Stripe. A
+  client's own refund policy may stand on their page [4ea, 4no, 4qy, 4qx]
 B51. **Never** a third revision round, or third set of five concepts;
   **instead** two [4qr, 4rq]
 B52. **Never** a concept dropping an item of the brief or showing one product as

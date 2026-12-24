@@ -28,8 +28,8 @@ shows its number and the second of its recording.
 | 31-36 | phone, 6 to 66 | loader, hero, message, wall, split, hero |
 ## 4. What happens, second by second
 Desktop main walk:
-- 0 to 7 s: navy, then flat lime with one stroke of the mark and two small
-  words; at 7 s a window shaped like his "4" shows his face, then the page.
+- 0 to 7 s: flat lime with one stroke of the mark and two small words; at 7
+  s a window shaped like his "4" shows his face, then the page.
 - 7 to 40 s: hero. A helmet sweeps over the face in wavy slices and drains
   away, again and again.
 - 41 to 57 s: the hero card shrinks into an olive frame, a quote runs
@@ -46,13 +46,13 @@ Desktop main walk:
 | Window to page | loader end | about 0.2 s | a cut | timed |
 | Helmet slices off face | by itself | about 3 s a go | wavy edges | timed |
 | Mask under pointer | pointer | 0.5 to 1.5 s | pieces fade out | study |
-| Lime bar wipes on text | scroll | 0.3 to 0.8 s | quick, then stops | study |
-| Menu sheet drops | a press | 0.5 s | curved edge | study |
-| Menu names and photos | the sheet | 1 s to 1.45 s | unfold in order | study |
-| Page change | a click | about 2.8 s | grow, hold, burst | study |
+| Lime bar wipes on text | scroll | 0.5 s | quick, then stops | timed |
+| Menu sheet drops | a press | 0.5 s | curved edge | timed |
+| Menu names and photos | the sheet | 0.9 s | unfold in order | timed |
+| Page change | a click | 2.7 s | grow, hold, burst | timed |
 | Square button fill | pointer | 0.35 s | lime pours in | study |
 | Pointer columns | pointer | 1.9 s to rest | fast, long tail | study |
-| Signature draws | scroll | as far as you go | tied to scroll | timed |
+| Signature draws | scroll | as far as you go | tied to scroll | seen |
 | Social cards fan out | scroll | about 1 s | soft stop | study |
 "Study" means timed in our earlier study and not re-timed here. Exact
 easing curves were not measured.
@@ -71,9 +71,9 @@ easing curves were not measured.
 - **Glowing circuit.** A race track as a lime light tube seen at a tilt on
   black. Model the track outline as a ribbon, give it an emissive edge and a
   soft glow, let the camera drift. A real model in three.js.
-- **The new page through lime.** The menu drops, a lime screen covers all,
-  the mark appears, a window bursts open on the next page. Full-screen
-  layers in the site's colour, timed in web code.
+- **The new page through lime.** From the open menu a lime "4" grows over
+  the screen, the mark redraws, and a "4" window opens on the new page.
+  Full-screen layers in the site's colour, timed in web code.
 - **Text wipes.** A lime block slides across a line and leaves the words
   behind it. A small web animation per line.
 Objects are real models or photographs, never shapes drawn by code.
@@ -81,9 +81,10 @@ Objects are real models or photographs, never shapes drawn by code.
 - Light: soft white studio on the face; hard gloss on helmets.
 - Material: gloss paint, chrome visor, matte black cloth, clean paper.
 - Colour: off-white #fbfbf8, lime #d1ff00, olive #272a1e, near black
-  #111111; photos on the wall turn duotone until opened.
+  #111111; some wall photos are sage duotone, others keep colour.
 - Type: Mona Sans variable for the sans, Brier serif for chosen words in
-  lime, tall condensed numbers.
+  lime, tall condensed numbers. At 1920 wide (measured): statement
+  capitals about 100 px, body about 22 px.
 - Layout: name top left, store and menu top right; one centred subject per
   screen; grids only for helmets.
 ## 8. Pointer, sound, phone, load

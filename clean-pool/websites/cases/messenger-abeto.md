@@ -42,7 +42,7 @@ Desktop main walk:
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Envelope wobble | loading | 0.6 s a loop | looping | timed |
-| Planet grows | page load | 0.5 s | settles | timed |
+| Planet grows | page load | about 2 s | still growing | timed |
 | Letters tumble in | page load | 1 s | one by one | timed |
 | Begin button lands | page load | 0.7 s | a bounce | timed |
 | Button tumbles | a press | 0.8 s | falls away | timed |
@@ -79,9 +79,9 @@ Objects are real models, never shapes drawn by code.
 - Material: matte, flat colour with a broken pen outline.
 - Colour: sky #65c0bd, cream letters #ecf0e1, road #6e8e8d, walls #8c8875
   and #aabeb0, one yellow for Begin, one red bag, one blue for tags.
-- Type: the title is 3D maze-like blocks, each about a twelfth of the screen
-  high; all other words are thin hand-lettered capitals. Speech text is
-  about 1 percent of screen height (small, about 12 px at 1440).
+- Type: the title is 3D maze-like blocks, each about a seventh of the screen
+  high; all other words are thin hand-lettered capitals. Speech capitals
+  are about 20 px at 1920 wide, under 2 percent of the height (measured).
 - Layout: the world fills the screen; four paper squares at the right edge,
   speech box at the foot.
 ## 8. Pointer, sound, phone, load

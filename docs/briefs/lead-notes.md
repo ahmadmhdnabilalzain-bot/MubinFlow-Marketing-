@@ -862,3 +862,10 @@ He asked. The causes, so the next lead does not repeat them:
   more ("price on the cards", "every button amber", "one cold grade").
   The writer's own check does not see it: another lane must hold each case
   against its sheets, and the picture table is checked by the tool.
+
+## 24 Dec, 21:15Z
+
+- A list of refusals written from memory forbids good work too: hold each
+  line against the master cases AND against what the owner himself asked
+  (panels that lean, a border that lights) before a block is built on it.
+- Second readers find about two faults a case; no writer found them alone.

@@ -118,4 +118,4 @@ Not ours:
 - A cookie box that lies over the first screen until answered (B32).
 - A "please wait" line before the 3D part can be used (B27).
 - Faint small grey labels and body text on black (B11).
-- Pages that run at 14 frames a second (B28).
+- The software page ran at 14 frames a second while recorded (B28).

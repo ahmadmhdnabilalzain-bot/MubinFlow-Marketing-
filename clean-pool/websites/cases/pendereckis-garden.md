@@ -38,7 +38,7 @@ In the store, listed in `pictures.json`:
   Labyrinth: low flight through hedges with four hidden fragments. Garden
   of Memory: a row of dated film, sound and note cards.
 - A marker opens a photo, a quote with a side drawer, or a film page.
-There is no scroll: the page is one screen.
+The page does not scroll; a long side drawer does.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------------|------------|--------------|------------------|--------|
@@ -67,7 +67,8 @@ Frame rate measured in the study: 60 on desktop and phone.
 - Light: none on the points; size and colour carry depth; photos are dim.
 - Colour: dark aubergine ground, pale warm text, ENTER blue then teal, a
   pale grey cookie bar; markers teal, blue, pink, cream, leaf green.
-- Type: a sharp-wedged serif for names and menu (capitals 62 px high); a
+- Type: a sharp-wedged serif for names and menu (room names 62 px, menu
+  capitals about 52); a
   light geometric sans for story and labels (about 20 px and less).
 - Layout: one centred axis; logo and map position top right; menu top left;
   sky empty above, ground in the lower third; compass bottom right.

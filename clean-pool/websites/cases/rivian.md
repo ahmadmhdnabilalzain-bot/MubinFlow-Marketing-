@@ -5,10 +5,11 @@ buyers who want to choose and order one. It ends at "Design yours", "Book a
 drive" or, for the new R2, "Reserve". Seen live on 23 December 2026;
 written from our own recordings of it.
 ## 2. Why it is the standard
-One idea: the car is the star, and every screen leads to choosing it.
+One idea: the car is the star, and the car pages lead to choosing it.
 - The model name is huge and the car stands in front of the letters.
-- A scene changes by a shape that grows, not by a cut.
-- One amber colour marks every action, and price sits beside it.
+- Two scenes open by a growing shape; others cut or slide.
+- Amber marks the main action in the header and on film, price beside it;
+  on the car stage the two buttons are black and white.
 ## 3. The pictures
 In the store, listed in `pictures.json`: `rivian-1-visit.webp`,
 `rivian-2-motion.webp`, `rivian-3-phone.webp`. Each picture shows its
@@ -23,16 +24,16 @@ number and the second of its recording.
 | 7 | R2 page, 97 | nested pill windows between "R" and "2" |
 | 8 | technology, 148 | road film over flat colour shapes |
 | 9 | technology, 180 | dusk photograph, a calm close |
-| 10 | not found, 175 | a tail lamp makes the 0 of 404 |
+| 10 | not found, 175 | an upright front lamp is the 0 of 404 |
 | 11-16 | US home, 22-38 | change: stage slides sideways, R1S to R2 |
 | 17-22 | model page, 74-83 | change: pill window grows to full screen |
 | 23-28 | R2 page, 90-98 | change: window inside window, by itself |
 | 29-34 | phone, 0-48 | hero, model film, lineup, cabin, menu |
 ## 4. What happens, second by second
 - 0 to 1.5 s: header, then hero film and headline. No loader. A blurred
-  still stands in for about 1 s.
-- Left alone, the hero is a slide show: each slide holds 20 s, the next
-  wipes in from the right.
+  still stands in for about 1 s (study).
+- The hero is a slide show with dots. The wipe between slides is from our
+  study; in our recordings one slide held about 23 s.
 - Scroll: the hero leaves, "R1S" rises in black with the car in front.
 - Scroll again: the stage moves SIDEWAYS, R1S out left, R2 in from the
   right, then R1T. It holds when the hand stops.
@@ -41,50 +42,53 @@ number and the second of its recording.
 - A pill-shaped window of hills grows to full screen as one scrolls; the
   words come one by one and a yellow route draws along the road.
 - R2 page: a window opens between "R" and "2", and a new scene opens inside
-  it every 1.5 to 2 s without scrolling; then the lineup.
+  it about every 2 s without scrolling; then the lineup.
+  "Design yours" opens a configurator: the car, with choices at the side.
 - Technology: flat shapes drift at different speeds, a canyon film, a photo
   row that moves alone, a spoken request lit word by word, a sunset.
 - End: newsletter, model names large, legal row.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Hero slide holds | page load | 20 s | still | timed |
-| Slide wipe | time | about 0.6 s | eases out | timed |
-| Camera sway on film | idle | 1.3 s a sway | in and out | timed |
+| Hero slide holds | page load | 20 s | still | study |
+| Slide wipe | time | about 0.6 s | eases out | study |
+| Camera sway on film | idle | 1.3 s a sway | in and out | study |
 | Model stage sideways | scroll | with the hand | lags, settles | seen |
-| Pill window grows | scroll | about 7 s of hand | corners stay | timed |
-| Words and route line | scroll | words about 1.9 s | one by one | timed |
-| R2 windows | itself | 1.5 to 2 s each | grows from centre | timed |
-| R2 letters part | film | 0.2 s | to screen edges | timed |
-| Car turns on lineup | tab | about 0.7 s | picture set | timed |
-| Name fades in | page load | 0.5 s | letter by letter | timed |
-| Menu panel | pointer | 0.2 s wait, 0.2 s | fades | timed |
-| Phone menu sheet | tap | about 0.2 s | drops | timed |
-Times come from our study; the stage and window ones were also seen again
-in the recordings. Easing curves were not measured.
+| Pill window grows | scroll | about 2.5 s of hand | corners stay | timed |
+| Words and route line | scroll | about 1.5 s | one by one | timed |
+| R2 windows | itself | about 2 s each | grows from centre | timed |
+| R2 letters part | film | 0.6 s | to screen edges | timed |
+| Car turns on lineup | tab | about 0.7 s | picture set | study |
+| Name fades in | page load | 0.5 s | letter by letter | study |
+| Menu panel | pointer | 0.2 s wait, 0.2 s | fades | study |
+| Phone menu sheet | tap | about 0.2 s | drops | study |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Name behind the car: a huge black word sits on a flat two-tone floor
-  (wall #d0d0d0, floor #ebebeb) and the car cut-out with a soft shadow
+- **Name behind the car**: a huge black word sits on a flat #f2f2f2
+  ground and the car cut-out with a soft shadow
   stands over it. One render or photo of the real car, cut out.
-- Sideways model stage: the three cars sit on one long strip that the
+- **Sideways model stage**: the three cars sit on one long strip that the
   scroll slides across, lagging a little. Three cut-outs and native scroll.
-- Growing window: a mask shaped like a stadium grows from small to full
+- **Growing window**: a mask shaped like a stadium grows from small to full
   screen over a film; the corners stay round until late. Real film, a CSS
   clip mask tied to scroll.
-- Window inside window: a smaller stadium opens in the centre with the
+- **Window inside window**: a smaller stadium opens in the centre with the
   next film and grows to cover the last. Prepared film clips, a timer and a
   pause button.
-- Route on the road: a yellow line draws along the real road with a pin at
+- **Route on the road**: a yellow line draws along the real road with a pin at
   its end. One photo and a line drawn over it, matched to the road.
-- Turning car: a set of pictures swapped as the tab or drag changes. Render
+- **Turning car**: a set of pictures swapped as the tab or drag changes. Render
   each angle of the real model; no live 3D is needed.
 ## 7. Light, material, colour, type, layout
 - Light: real daylight in film: low sun, overcast, dusk, one night garage.
 - Material: real paint, seats, road; studio cut-outs with one soft shadow.
 - Colour: white, off-white #f2f2f2, black type, stage grey, amber #fca904
-  for actions; a plum block #432551 and terracotta on some pages.
-- Type: one wide rounded grotesque. At 1280 x 720 the name capitals are
-  about 23 percent of screen height, headline 3.7, body and menu 1.4.
+  for main actions; terracotta on some pages.
+- Type: one wide rounded grotesque. The huge name capitals are about 23
+  percent of screen height (its foot is behind the car).
+- Measured sizes, in page pixels at 1920 wide:
+  model headline capitals 23 px (2.2 percent), price line 11 px (1.0).
 - Layout: full-width media, hero words about 2 percent in from the left,
   price low left, two pills low right, a floating white header with margin.
 ## 8. Pointer, sound, phone, load
@@ -99,7 +103,7 @@ in the recordings. Easing curves were not measured.
 ## 9. Take this, go further, not ours
 Take this:
 - Name, price and two buttons on the first screen: a buyer acts at once.
-- Keep one action colour: the eye learns where to press.
+- Give the main step its own colour: the eye learns where to press.
 - Grow a window into a scene under the hand: the visitor feels they opened
   it, so they look longer.
 - Draw a feature over a real photo: it explains better than a paragraph.

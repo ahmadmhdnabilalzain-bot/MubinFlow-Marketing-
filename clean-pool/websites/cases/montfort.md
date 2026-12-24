@@ -7,7 +7,8 @@ or ring an office.
 Seen live on 23 December 2026; written from our own recordings of it.
 ## 2. Why it is the standard
 One idea: one weather system carries five unlike businesses through a
-single journey, and cloud hides every change.
+single journey, and cloud hides the
+changes from peaks to sea to globe.
 - Peaks, ship, globe and forest are one world seen from one camera.
 - Calm: one idea a screen, a great deal of empty sky, one typeface.
 - A real object for each claim: tanker for trade, globe for reach.
@@ -34,7 +35,7 @@ in the first stills come from the recorder, not the site.
   statement of what the company is comes up bottom right.
 - Scrolls 2 and 3: more statements; the cloud darkens to storm grey.
 - Then a tanker on a dark sea, and one block for each of four divisions:
-  numbered diamond, name, three-line claim, one button, left then right.
+  numbered diamond, name, two- or three-line claim, one button, left then right.
 - The cloud thins and the sea becomes the Earth from orbit with offices.
 - Night sweeps over; leaves with slanting rays carry ethics, sustainability,
   equality and aid; a white footer sheet wipes up over the forest.
@@ -56,8 +57,8 @@ How they are built is read from the pictures and the study's file list;
 the code was not read.
 - **Peaks.** Snow terrain with blue-grey shade and haze for distance. 3D
   models in the browser, one camera driven by scroll.
-- **Cloud as the curtain.** Thick layers drift, thicken and cover each
-  change. Volume or layered plates over the scene.
+- **Cloud as the curtain.** Thick layers drift and thicken over the
+  changes from peaks to sea to globe. Volume or layered plates over the scene.
 - **Ship and sea.** One tanker with a wake crosses the water. A model or a
   cut-out on a water plate (not settled).
 - **Globe.** Relief surface with its own cloud layer and rim glow; office
@@ -73,13 +74,14 @@ the code was not read.
 - Colour (study): brand blue #155c7f, peaks sky #cdd9dd, sea #4e5d6d,
   forest #1a3541, night #0b131c, ridge #e4a073, footer #ffffff.
 - Type: one geometric sans; capitals for headings, spaced wide; statements
-  about 30 px, body 14 to 16 px, labels 11 to 13 px (study, estimates).
+  about 50 px, body about 25 px, labels 11 to 13 px (study, estimates).
 - Layout: nav left, News and Menu right; side margins about 12%.
 ## 8. Pointer, sound, phone, load
 - Pointer: system arrow, later a thin ring that trails it.
 - Sound: silent on arrival; any press starts a low bed (study).
-- Phone (sheet 3): the same world in a tall crop, header cut to News and
-  Menu; one division screen stayed half drawn for about 24 s (study).
+- Phone (sheet 3): the same world in a tall crop, header cut to the division
+  name, News and Menu; one division screen stayed half drawn for about 24 s
+  (study).
 - Load (study): 12.3 MB in 58 requests; 60 frames a second both ways.
 ## 9. Take this, go further, not ours
 Take this:
@@ -93,4 +95,4 @@ Not ours:
 - A scroll that glides long after the push (B26).
 - Faint thin small text over pictures and in the footer (B11).
 - Sound that starts with any press (B30).
-- A bare server "not found" page (B1).
+- A bare server "not found" page.
