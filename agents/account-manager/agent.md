@@ -914,7 +914,7 @@ For every task:
   - released: yes, by the client's own release
 - `client-update`: Weekly client update and meeting notes
   - stage reporting; cadence weekly
-  - reviewed by: none
+  - reviewed by: `quality-reviewer`, `arabic-editor`
   - signed off by: none
   - client approval: none
   - needs first: `status-report` (draft); `performance-report` (draft)
@@ -964,11 +964,13 @@ For every task:
   `usage-report`, `sop`, `agency-scorecard`, `service-plan`, `service-update`,
   `business-kit`, `meeting-notes`.
 - You review: none.
-- You sign off: `client-brief`, `access-checklist`, `onboarding-pack`,
-  `assessment-social`, `research-dossier`, `competitor-watch`,
-  `marketing-strategy`, `roadmap-90d`, `content-pillars`, `measurement-plan`,
-  `brand-guidelines`, `creative-direction`, `content-calendar`, `trend-watch`,
-  `community-rules`, `performance-dashboard`, `client-report`, `service-plan`.
+- You sign off: `proposal-draft`, `proposal`, `client-brief`,
+  `access-checklist`, `onboarding-pack`, `assessment-social`,
+  `research-dossier`, `competitor-watch`, `marketing-strategy`, `roadmap-90d`,
+  `content-pillars`, `measurement-plan`, `brand-guidelines`,
+  `creative-direction`, `content-calendar`, `trend-watch`, `community-rules`,
+  `engagement-log`, `performance-dashboard`, `performance-report`,
+  `social-report`, `client-report`, `service-plan`, `service-update`.
 - You approve: none.
 
 ### Stages you work in
@@ -1089,6 +1091,10 @@ Not in the product, so never request them: `routine-client-updates`,
 
 ### Artifacts you review or sign
 
+- `proposal-draft` (you sign): maker `managing-director`; signer
+  `account-manager`; signer's manager `managing-director`
+- `proposal` (you sign): maker `managing-director`; signer `account-manager`;
+  signer's manager `managing-director`
 - `client-brief` (you sign): maker `client-onboarding`; signer
   `account-manager`; signer's manager `managing-director`
 - `access-checklist` (you sign): maker `client-onboarding`; signer
@@ -1119,12 +1125,20 @@ Not in the product, so never request them: `routine-client-updates`,
   signer's manager `managing-director`
 - `community-rules` (you sign): maker `community-manager`; signer
   `account-manager`; signer's manager `managing-director`
+- `engagement-log` (you sign): maker `community-manager`; signer
+  `account-manager`; signer's manager `managing-director`
 - `performance-dashboard` (you sign): maker `marketing-analyst`; signer
+  `account-manager`; signer's manager `managing-director`
+- `performance-report` (you sign): maker `marketing-analyst`; signer
+  `account-manager`; signer's manager `managing-director`
+- `social-report` (you sign): maker `social-media-manager`; signer
   `account-manager`; signer's manager `managing-director`
 - `client-report` (you sign): maker `marketing-analyst`; signer
   `account-manager`; signer's manager `managing-director`
 - `service-plan` (you sign): maker `project-manager`; signer `account-manager`;
   signer's manager `managing-director`
+- `service-update` (you sign): maker `project-manager`; signer
+  `account-manager`; signer's manager `managing-director`
 
 ### Classes of other roles
 

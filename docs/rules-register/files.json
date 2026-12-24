@@ -60369,7 +60369,7 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "mix; a cheaper shape lowers the cost and never the amount. ",
+    "and a cheaper shape lowers the cost and never the amount. ",
     "⏎ client. Method: say so plainly; never cost a person we ",
     "do not hire."
    ],
@@ -96477,10 +96477,10 @@
   },
   {
    "id": "skills/seo-specialist/examples/rimal-change-set.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "## Do not touch"
+    "themselves; we never hold a password. ⏎ ## Do not touch"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98240,10 +98240,12 @@
   },
   {
    "id": "skills/seo-specialist/templates/seo-change-set.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "seo-geo",
    "words": [
-    "## Do not touch"
+    "applied through a connection the client made themselves; ",
+    "we never hold a ⏎ connection the client made; we never ",
+    "hold a password."
    ],
    "check": "review",
    "reasonKey": "guidance",

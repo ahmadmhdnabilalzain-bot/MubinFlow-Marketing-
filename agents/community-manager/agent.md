@@ -843,8 +843,8 @@ For every task:
   - released: yes, by the client's own release
 - `engagement-log`: Log of community replies and escalations
   - stage execution; cadence weekly
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `quality-reviewer`, `arabic-editor`
+  - signed off by: `account-manager`
   - client approval: none
   - needs first: `community-rules` (signed-off)
   - hands off to: `account-manager`, `marketing-analyst`, `social-media-manager`

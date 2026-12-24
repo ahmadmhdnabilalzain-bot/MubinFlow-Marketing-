@@ -36,6 +36,13 @@ rubric = `tools/deliverable-rubrics.test.mjs`.
 | 7 costing and scope pages | 5ba | silent | method only | none |
 | `org/settled/README.md` screen | 4br, 5by | holds offers | talk | order |
 | `org/deliverable-rubrics.json` | own rubric | 2 kinds | all 15 | rubric |
+| `org/artifacts.json` 7 items | review | unreviewed | two named | rubric |
+| qahwa picture and fixture | 4qg | asks letters | no words | depth |
+| `website-launch` title | 4qt, 4rz | go-live | hand-over | depth |
+| SEO change set and example | 4rz | silent | no password | depth |
+| 5 film chain examples, 3 fixtures | 4wi | 18-24 s | 30-36 s | depth |
+| 6 costing sheets | 4wi | 20 s films | 30 s, recosted | depth |
+| `org/approvals.json` | 4rd | 6 unseated | seated | rubric |
 | `nakhla-reel-beats-field.md` | 4wi | 24 s | 36 s | depth |
 | `budget-trend-bahar.md` | 4wi | 20 s | 30 s | depth |
 | `video-brief-sahaab.md` | 4wi | 24 s | 36 s | depth |

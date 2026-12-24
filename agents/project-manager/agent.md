@@ -863,7 +863,7 @@ For every task:
     route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
-- `website-launch`: Website launch: go-live sign-off and client approval
+- `website-launch`: Website hand-over: release zip, guide and client approval
   - stage execution; cadence once
   - reviewed by: none
   - signed off by: `operations-manager`
@@ -889,8 +889,8 @@ For every task:
   - released: yes, by the client's own release
 - `service-update`: Update on one standalone service
   - stage reporting; cadence weekly
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `quality-reviewer`, `arabic-editor`
+  - signed off by: `account-manager`
   - client approval: none
   - needs first: `service-plan` (signed-off); `usage-report` (signed-off)
   - hands off to: `account-manager` (one Hand-off row for each, and no other;

@@ -833,8 +833,8 @@ For every task:
 
 - `proposal-draft`: Proposal draft: scope of work only, no prices or figures
   - stage onboarding; cadence once
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `quality-reviewer`
+  - signed off by: `account-manager`
   - client approval: none
   - needs first: nothing
   - hands off to: `client-onboarding`, `account-manager` (one Hand-off row for
@@ -844,8 +844,8 @@ For every task:
   - released: no, this kind of document is never released
 - `proposal`: Costed proposal with pricing and scope of work
   - stage onboarding; cadence once
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `costing-analyst`, `quality-reviewer`
+  - signed off by: `account-manager`
   - client approval: always
   - needs first: `cost-model` (signed-off)
   - hands off to: `account-manager`, `client-onboarding`, `operations-manager`

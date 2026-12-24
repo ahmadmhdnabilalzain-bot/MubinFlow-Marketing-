@@ -15,6 +15,7 @@ The Marketing Analyst reads Numbers and Conversion path.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Built from (only sources used): `publishing-log` v<n>,
   `engagement-log` v<n> (ads service orders only), `content-calendar` v<n>
 

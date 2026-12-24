@@ -859,8 +859,10 @@ For every task:
 - You consume: `client-brief`, `marketing-strategy`, `project-plan`, `sop`,
   `logo-brief`, `meeting-notes`.
 - You review: `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
-  `video-deliverable`, `video-brief`, `community-rules`, `landing-page-spec`,
-  `website-copy`, `client-report`, `logo-brief`, `logo-routes`, `business-kit`.
+  `video-deliverable`, `video-brief`, `community-rules`, `engagement-log`,
+  `landing-page-spec`, `website-copy`, `performance-report`, `social-report`,
+  `client-report`, `client-update`, `service-update`, `logo-brief`,
+  `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 
@@ -903,11 +905,21 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `community-rules` (you review): maker `community-manager`; signer
   `account-manager`; signer's manager `managing-director`
+- `engagement-log` (you review): maker `community-manager`; signer
+  `account-manager`; signer's manager `managing-director`
 - `landing-page-spec` (you review): maker `cro-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
 - `website-copy` (you review): maker `copywriter`; signer `creative-director`;
   signer's manager `managing-director`
+- `performance-report` (you review): maker `marketing-analyst`; signer
+  `account-manager`; signer's manager `managing-director`
+- `social-report` (you review): maker `social-media-manager`; signer
+  `account-manager`; signer's manager `managing-director`
 - `client-report` (you review): maker `marketing-analyst`; signer
+  `account-manager`; signer's manager `managing-director`
+- `client-update` (you review): maker `account-manager`; signer none; signer's
+  manager none
+- `service-update` (you review): maker `project-manager`; signer
   `account-manager`; signer's manager `managing-director`
 - `logo-brief` (you review): maker `logo-designer`; signer `creative-director`;
   signer's manager `managing-director`
