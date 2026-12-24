@@ -28,3 +28,16 @@ no picture shows stands on the first reading.
 | cartier-le-choeur-des-pierres | 0 | nothing |
 | cartier-watches-and-wonders | 0 | nothing |
 | chartogne-taillet | 0 | nothing |
+
+## Lane c, last six
+
+| Case | Faults | What was mended |
+|------|--------|-----------------|
+| dior-dioriviera | 0 | nothing |
+| dior-rouge-dior | 1 | part 8: no pill on the two phone note screens |
+| gucci-dive | 0 | nothing |
+| kombu | 0 | nothing |
+| moncler-mondogenius | 0 | nothing |
+| santioni-spirits | 1 | part 7: sound bars seen in the phone stills only |
+
+In all: 18 cases, 4 mends.

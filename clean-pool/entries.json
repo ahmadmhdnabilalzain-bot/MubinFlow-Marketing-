@@ -196,7 +196,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -204,13 +207,16 @@
   },
   {
    "path": "clean-pool/websites/cases/dior-rouge-dior.md",
-   "sha256": "72210a5df66a35c80197d7c37b4723eab6ba0569e46a4f673261bb6046986327",
+   "sha256": "002eff3866981166f8c6078a632f8062abb04bc33f2007f7877aac7a494d4e8e",
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: no pill on the two phone note screens"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -360,7 +366,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -425,7 +434,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -541,7 +553,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -719,13 +734,16 @@
   },
   {
    "path": "clean-pool/websites/cases/santioni-spirits.md",
-   "sha256": "6e99de92fa019c4841d7388a019f8d4325279fb18ca3a82aeb0680e5553faf5f",
+   "sha256": "89ae3dfc52c62b25664fbe48937ea612b132bdef0095e6f6cf9aebffad4d76b5",
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 7: sound bars seen in the phone stills only"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
