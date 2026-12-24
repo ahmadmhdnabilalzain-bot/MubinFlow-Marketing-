@@ -1289,6 +1289,12 @@
   "5cj": "lead",
   "5cl": "lead",
   "5cn": "lead",
+  "5cu": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns"
+  ],
   "5ct": "lead",
   "5cs": "lead",
   "5cr": "lead",
@@ -1312,6 +1318,10 @@
   ]
  },
  "card": {
+  "5cu": [
+   "No client font: pick the faces that suit the client best, English and",
+   "Arabic together; file the reason. Inter is a choice, not the default."
+  ],
   "5cm": [
    "Make no piece without its filed reason: whom it is for, what it must",
    "change, its scenario and script, why this picture and not another."
