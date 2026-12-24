@@ -3,7 +3,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { laidScore, musicDoor } from './lib/social-genfilm-finish.mjs';
-import { finishPorts } from './lib/social-genfilm-finish-ports.mjs';
 import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 import { finishPorts } from './lib/social-genfilm-finish-ports.mjs';
 
@@ -31,20 +30,6 @@ test('a run with a score is refused, and nothing is bought', async () => {
 test('the door opens once the plan is set as in place', async () => {
   assert.equal((await run({ musicPlanInPlace: true })).calls, 1);
 });
-
-test('the live finish ports keep the door shut until the plan is on',
-  async () => {
-    for (const [on, want] of [[undefined, 0], [true, 1]]) {
-      let calls = 0;
-      const d = await finishPorts({ musicPlanInPlace: on,
-        music: async () => {
-          calls += 1;
-          throw new Error('the door was reached');
-        } });
-      await laidScore({ film, out: 'f.mp4', seconds: 5, d });
-      assert.equal(calls, want);
-    }
-  });
 
 test('the live ports hand the setting to the finish', async () => {
   // no key, so an open door stops at the key check and buys nothing

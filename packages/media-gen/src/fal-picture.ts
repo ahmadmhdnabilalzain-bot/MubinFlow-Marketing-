@@ -6,7 +6,7 @@ import craft from "../../../org/craft-handover.json";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
 import { refuseArabic } from "./arabic-guard";
-import { FAL_ENDPOINTS } from "./fal-ops";
+import { LIMITS } from "./prompt-limits";
 import { pickNb3Size } from "./fal-sizes";
 import type { Sheet } from "./sheet";
 import type { CallContext, Failure } from "./types";
@@ -28,11 +28,8 @@ function nanoBanana({ w, h }: Size, sheet: Sheet): Body {
     ...(sheet.seed === undefined ? {} : { seed: sheet.seed }) };
 }
 
-const FLUX = "blackforestlabs/flux-3.1/text-to-image";
-const fluxRatios = () => {
-  const on = FAL_ENDPOINTS[FLUX]!.params.aspect_ratio!.e as string[];
-  return on.filter((r) => r !== "auto");
-};
+const fluxRatios = () =>
+  LIMITS.flux.aspects!.filter((r) => r !== "auto");
 const near = (ratio: string, w: number, h: number) => {
   const [a, b] = ratio.split(":").map(Number) as [number, number];
   return Math.abs(a / b - w / h) <= 0.01 * (a / b);
