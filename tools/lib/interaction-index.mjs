@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './actions.mjs';
 import { catalogue } from './own-module.mjs';
-import { CODE_PICTURE } from './interaction-plan.mjs';
+import { planNotes } from './interaction-notes.mjs';
 
 const STUDIES = 'skills/taste/library/websites';
 const LIBRARY = 'skills/web-library';
@@ -41,7 +41,8 @@ function studies(root) {
     });
 }
 
-// a technique that makes the picture by code is not offered (owner)
+// a technique whose line suggests code makes the picture carries a note
+// for the chooser, who reads it by meaning (5br)
 function techniques(root) {
   return fs.readdirSync(path.join(root, LIBRARY))
     .filter((f) => /^open-(3d|motion)-.*\.md$/.test(f)).sort()
@@ -51,7 +52,9 @@ function techniques(root) {
           .replace(/ \((https?:|github\.com)[^)]*\)$/, '')}`,
         line: `${bullet(body, 'Idea')}; for ${bullet(body, 'Use for')}`,
         body, file: `${LIBRARY}/${f}` })))
-    .filter((e) => !CODE_PICTURE.test(`${e.id} ${e.line}`));
+    .map((e) => (planNotes(`${e.id} ${e.line}`).length
+      ? { ...e, line: `${e.line} [open only if code does not make the `
+        + 'picture]' } : e));
 }
 
 function parts(root) {

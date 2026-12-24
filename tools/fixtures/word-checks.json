@@ -136,6 +136,7 @@
     "tools/lib/gen-models.mjs",
     "tools/lib/guide-coverage.mjs",
     "tools/lib/intake-plain.mjs",
+    "tools/lib/interaction-plan.mjs",
     "tools/lib/live-only.mjs",
     "tools/lib/logo-ban-colour.mjs",
     "tools/lib/logo-ban-svg.mjs",
