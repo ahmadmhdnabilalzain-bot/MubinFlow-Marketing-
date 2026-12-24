@@ -19,20 +19,20 @@ token is counted as four characters unless a line says it was measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 4306 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4389 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28710 KB.
+5011 sources, 28714 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 31 | 279 KB |
 | craft | 1723 | 10978 KB |
 | taste | 91 | 276 KB |
-| studies | 2822 | 15271 KB |
-| review-bar | 283 | 1484 KB |
+| studies | 2822 | 15273 KB |
+| review-bar | 283 | 1485 KB |
 | order-steps | 61 | 422 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,14 +44,14 @@ Ingest journal: 4306 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
+1792 sources (10643 KB) are common to every service and copied into this one;
 2412 (12639 KB) are shared with some services; 807 (5432 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/marketing-analyst/sources.md (67 KB)
 
 ## How an agent uses it
 

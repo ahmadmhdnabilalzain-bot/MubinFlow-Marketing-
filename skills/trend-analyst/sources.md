@@ -272,18 +272,21 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: UAE listings: Arabic kohl 2025, Al Sadu weaving 2025, Arabic
-  coffee 2024, falconry 2021, majlis 2015, Al-Ayyala 2014 (page excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the listings were not in the text
+  read. Lines cite it as [unverified] for: UAE listings: Arabic kohl 2025, Al
+  Sadu weaving 2025, Arabic coffee 2024, falconry 2021, majlis 2015, Al-Ayyala
+  2014
 
 ## S6606
 - title: 2026 Social Commerce Trends
 - publisher: DHL eCommerce
 - url: https://www.dhl.com/global-en/microsites/ec/ecommerce-insights/insights/reports/social-commerce-trends.html
 - published: 2026
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: S
 - supports: UAE online shoppers who buy through: Facebook 68%, Instagram 67%,
-  TikTok 57%, YouTube 41%; 1,000 respondents a country (excerpt read)
+  TikTok 57%, YouTube 41%; 1,000 respondents a country; page opened 2026-12-24
+  and its terms found
 
 ## S6607
 - title: Global AI Diffusion Report, June 2026
@@ -292,62 +295,64 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: 2026-06
 - retrieved: 2026-12-13
 - tier: P
-- supports: UAE first of 147 economies: 73.3% of the working-age population
-  used generative AI in June 2026, up from 70.1% in Q1 (excerpt
-  read)
+- supports: nothing confirmed: on 2026-12-24 the figures were not in the text
+  read. Lines cite it as [unverified] for: UAE first of 147 economies: 73.3%
+  of the working-age population used generative AI in June 2026, up from 70.1%
+  in Q1
 
 ## S6608
 - title: Arab Youth Center study: family centrality 81.4, digital influence 59.4
 - publisher: Al Etihad
 - url: https://en.aletihad.ae/news/uae/4706854/arab-youth-center-study-finds-family-centrality-score-at-81
 - published: 2026-11-18
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: S
 - supports: Family Centrality Index in major life decisions 81.4 of 100
-  against Digital Influence Index 59.4 among participants (excerpt read;
-  sample not read)
+  against Digital Influence Index 59.4 among participants (sample not read);
+  page opened 2026-12-24 and its terms found
 
 ## S6609
 - title: Young Emiratis prioritise work-life balance
 - publisher: Al Etihad
 - url: https://en.aletihad.ae/news/uae/4635093/young-emiratis-prioritise-work-life-balance--flag-private-se
 - published: 2026-01-05
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: S
 - supports: 46% of young Emiratis surveyed say parents and family are the
-  strongest influence on career; 53% put work-life balance first (excerpt
-  read)
+  strongest influence on career; 53% put work-life balance first; page opened
+  2026-12-24 and its terms found
 
 ## S6610
 - title: Formula 1 schedule, Abu Dhabi
 - publisher: Abu Dhabi Grand Prix
 - url: https://www.abudhabi.gp/en/time-schedule-22
 - published: 2026
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: P
 - supports: 2027 race weekend 10 to 12 December at Yas Marina, a sprint
-  weekend; the 2026 weekend ran 3 to 6 December (excerpts read)
+  weekend; the 2026 weekend ran 3 to 6 December; page opened 2026-12-24 and
+  its terms found
 
 ## S6611
 - title: Dubai Summer Surprises
 - publisher: Visit Dubai
 - url: https://www.visitdubai.com/en/festivals-and-events/dss
 - published: 2026
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: P
 - supports: 29th edition ran 2 July to 30 August 2026: shopping, dining,
-  family entertainment (excerpt read)
+  family entertainment; page opened 2026-12-24 and its terms found
 
 ## S6615
 - title: Ramadan
 - publisher: UAE Government portal
 - url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
 - published: 2026
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: P
 - supports: children in traditional clothes visit neighbouring houses reciting
-  songs; meals at mosques and tents; Red Crescent counters for giving (excerpt
-  read)
+  songs; meals at mosques and tents; Red Crescent counters for giving; page
+  opened 2026-12-24 and its terms found
 
 ## S6601
 - title: Majlis, a cultural and social space
@@ -409,10 +414,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - publisher: NIST
 - url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: an outlier may be bad data or a real extreme; do not delete without
-  a cause (excerpt read)
+- supports: an outlier may be bad data or a real extreme; do not delete
+  without a cause; page opened 2026-12-24 and its terms found
 
 ## S9804
 - title: Explore results by region
@@ -421,9 +426,11 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: regional map shades by share of searches for the leading term;
-  popularity is relative to all searches at that time and place; metros only for
-  some countries; an unshaded region does not mean no interest (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 only a page shell was returned.
+  Lines cite it as [unverified] for: regional map shades by share of searches
+  for the leading term; popularity is relative to all searches at that time
+  and place; metros only for some countries; an unshaded region does not mean
+  no interest
 
 ## S9805
 - title: Compare Trends search terms (re-read for quotes and filters)
@@ -441,43 +448,46 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - publisher: Pew Research Center
 - url: https://www.pewresearch.org/our-methods/u-s-surveys/writing-survey-questions/
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
 - supports: pretest; open versus closed questions change answers; primacy and
-  recency order effects; double-barrelled questions;
-  agree-disagree acquiescence; social desirability; keep wording for
-  comparison over time. Method only: its figures are not UAE (excerpt read)
+  recency order effects; double-barrelled questions; agree-disagree
+  acquiescence; social desirability; keep wording for comparison over time.
+  Method only: its figures are not UAE; page opened 2026-12-24 and its terms
+  found
 
 ## S9807
 - title: Diffusion of innovations
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: Rogers adopter categories: innovators, early adopters, early
   majority, late majority, laggards; critical mass; the chasm between early
-  adopters and early majority (excerpt read)
+  adopters and early majority; page opened 2026-12-24 and its terms found
 
 ## S9808
 - title: Bass diffusion model
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Bass_diffusion_model
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: adopters are innovators or imitators; coefficients p (innovation)
-  and q (imitation) set speed and timing of adoption (excerpt read)
+  and q (imitation) set speed and timing of adoption; page opened 2026-12-24
+  and its terms found
 
 ## S9809
 - title: Exponential decay
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Exponential_decay
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
-- supports: decay constant; mean lifetime; half-life as the time for a quantity
-  to fall by half; mean lifetime about 1.44 half-lives (excerpt read)
+- supports: decay constant; mean lifetime; half-life as the time for a
+  quantity to fall by half; mean lifetime about 1.44 half-lives; page opened
+  2026-12-24 and its terms found
 
 ## S9810
 - title: About Know Your Meme
@@ -495,63 +505,67 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Meme
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
-- supports: Dawkins's unit of culture spread by imitation; replication, mutation
-  and survival; Shifman on internet memes: no two instances are the same, all
-  are mimicry and remix (excerpt read)
+- supports: Dawkins's unit of culture spread by imitation; replication,
+  mutation and survival; Shifman on internet memes: no two instances are the
+  same, all are mimicry and remix; page opened 2026-12-24 and its terms found
 
 ## S9812
 - title: Semiotics
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Semiotics
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: study of signs and meaning; signifier and signified; code;
-  denotation and connotation; encoding and decoding (excerpt read)
+  denotation and connotation; encoding and decoding; page opened 2026-12-24
+  and its terms found
 
 ## S9813
 - title: Roland Barthes
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Roland_Barthes
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: Mythologies: ordinary cultural items read as myths; denotation and
-  connotation as two orders of meaning (excerpt read)
+  connotation as two orders of meaning; page opened 2026-12-24 and its terms
+  found
 
 ## S9814
 - title: Scenario planning
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Scenario_planning
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: scenarios are alternative futures, not forecasts; factors must be
   genuinely variable and predictable ones go in the introduction; driving
-  forces; Shell's use; critics call it heuristic and unexamined (excerpt read)
+  forces; Shell's use; critics call it heuristic and unexamined; page opened
+  2026-12-24 and its terms found
 
 ## S9815
 - title: Horizon scanning
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Horizon_scanning
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
-- supports: systematic examination of threats, opportunities and developments at
-  the margins of current planning; weak signals, trends, wild cards (excerpt
-  read)
+- supports: systematic examination of threats, opportunities and developments
+  at the margins of current planning; weak signals, trends, wild cards; page
+  opened 2026-12-24 and its terms found
 
 ## S9816
 - title: PEST analysis
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/PEST_analysis
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: political, economic, social and technological factors; extended
-  forms PESTLE, STEEP and STEEPLE add legal and environmental (excerpt read)
+  forms PESTLE, STEEP and STEEPLE add legal and environmental; page opened
+  2026-12-24 and its terms found
 
 ## S9817
 - title: Futures toolkit for policymakers and analysts
@@ -584,8 +598,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: timely, story-led content; no misleading titles; large images at
-  least 1200 px wide with max-image-preview:large (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the figures were not in the text
+  read. Lines cite it as [unverified] for: timely, story-led content; no
+  misleading titles; large images at least 1200 px wide with
+  max-image-preview:large
 
 ## S9820
 - title: Cohort effect
@@ -594,18 +610,19 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: a cohort effect is a difference tied to when a group was born or
-  came of age, apart from age itself (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: a cohort effect is a difference tied to
+  when a group was born or came of age, apart from age itself
 
 ## S9821
 - title: Ethnography
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Ethnography
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
 - supports: participant observation, thick description, reflexivity, emic and
-  etic views (excerpt read)
+  etic views; page opened 2026-12-24 and its terms found
 
 ## S12900
 - title: FAQ about Google Trends data
@@ -642,18 +659,20 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Exponential_smoothing
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
-- supports: smoothing factor, Holt linear, Holt-Winters seasonal (excerpt read)
+- supports: smoothing factor, Holt linear, Holt-Winters seasonal; page opened
+  2026-12-24 and its terms found
 
 ## S12904
 - title: Diffusion of innovations
 - publisher: Wikipedia
 - url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: S
-- supports: adopter categories and the chasm (excerpt read)
+- supports: adopter categories and the chasm; page opened 2026-12-24 and its
+  terms found
 
 ## S12905
 - title: Public holidays

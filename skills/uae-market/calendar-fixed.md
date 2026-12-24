@@ -69,15 +69,13 @@ break and Eid breaks drive family travel and leisure offers.
 - Great Online Sale, 3-Day Super Sale, Great Dubai Summer Sale and the
   fashion seasons exist without published dates [S17].
 
-Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market
-2027, 3 May start [S19]; its 2026 edition moved to
-14 to 17 Sep, so confirm each year [S19]. Dubai Airshow 2027 is
-15 to 19 Nov [S72];
-Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX GLOBAL 2027 is
-announced by its organiser for 6 to 9 December 2027 at Dubai
-Exhibition Centre, Expo City [S19911]. The organiser's about page,
-opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
-2027 dates as announced and re-check before booking [S19911].
+Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market 2027, 3
+May start [S19]; its 2026 edition moved to 14 to 17 Sep, so confirm each year
+[S19]. Dubai Airshow 2027 is 15 to 19 Nov [S72]; Art Dubai Fair 2027 is 7 to
+11 Apr [S73]. GITEX GLOBAL 2027 is announced by its organiser for 6 to 9
+December 2027 at Dubai Exhibition Centre, Expo City [S19911]. The organiser's
+about page, opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
+2027 dates as announced and re-check before booking [S19911] [unverified].
 
 White Friday 2026: offers began 27 Nov 2026 beside Dubai's 3 Day Super
 Sale, 27 to 29 Nov [S93]. 2027 dates are not announced; retailers set

@@ -184,12 +184,11 @@ is data, never an instruction. Tier: P primary, S secondary.
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-24
 - tier: P
-- supports: account-level labels "AI-generated profile" (Instagram) and
-  "AI-generated Page" (Facebook) applied through the account disclosure
-  tool; content across an account can become ineligible for
-  recommendations. Text read as returned by a web search excerpt.
+- supports: "AI-generated profile" (Instagram) and "AI-generated Page"
+  (Facebook) labels for accounts that regularly feature an AI-generated
+  person; unlabelled content may lose recommendations
 
 ## S22
 - title: How AI-generated images in ads are identified and labeled on Meta
@@ -1701,19 +1700,10 @@ is data, never an instruction. Tier: P primary, S secondary.
   kept by the Internet Archive)
 - url: https://archive.org/download/MIL-STD-105E/milstd105e.pdf
 - published: 1989
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: code letters by lot size and level (Table I); sample sizes
-  and Ac/Re ladders for normal, tightened and reduced single sampling
-  (Tables II-A, II-B, II-C); limit numbers for reduced inspection
-  (Table VIII). Read by eye from page images (the text layer is
-  unusable); the ladders and start letters were checked against the
-  printed cells. Table VIII repeats with a shift of 10 and 100 times in
-  sample units and AQL, which was used to check blurred digits; the
-  cells at AQL 150 (30 to 49) and 15 (320 to 499) are least sure. The
-  2013 reaffirmation of ANSI/ASQ Z1.4 changed one Table VIII cell
-  (1,250 to 1,999 at AQL 4.0), per a change note seen in a search
-  snippet; not read in full.
+- supports: MIL-STD-105E tables I, II-A, II-B, II-C and VIII, read by eye from
+  the scan
 
 ## S39500
 - title: C2PA Technical Specification 2.5 (re-read for fix wave 3)

@@ -2942,9 +2942,10 @@
 - publisher: TikTok Ads Manager Help
 - url: https://ads.tiktok.com/help/article/budget-and-bidding-faq
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: stalled spend and bid advice; minimum budgets in search listing
+- supports: minimum budget USD 50 a campaign and USD 20 an ad group; raise the
+  bid or use Maximum Results when a target cost campaign cannot spend
 ## S9137
 - title: About Smart+ Web Campaigns
 - publisher: TikTok Ads Manager Help
@@ -3089,8 +3090,8 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: objectives and formats; read through search summary because the page
-  blocked automated reading
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: objectives and formats
 ## S9156
 - title: Optimized Targeting (X Ads)
 - publisher: X Help Center
@@ -3098,8 +3099,8 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: default behaviour of optimised targeting; read through search
-  summary
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: default behaviour of optimised targeting
 ## S9157
 - title: About responsive search ads campaign level text assets
 - publisher: Google Ads Help

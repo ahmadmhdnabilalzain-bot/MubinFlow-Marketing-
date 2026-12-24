@@ -18,7 +18,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"32180937e3",
+   "hash":"f223b63710",
    "tags":[
    "support","google","retrieved","tier","https","published","publisher",
    "title"
@@ -252,9 +252,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"0875422294",
+   "hash":"4c2c755566",
    "tags":[
-   "events","read","reports","figure","client","data","limits","weeks"
+   "events","read","reports","client","figure","tools","data","limits"
   ],"sections":[
    [1,1,"Tools the Marketing Analyst operates"],
    [6,2,"Google Analytics 4"],
@@ -262,13 +262,14 @@
    [32,2,"Looker Studio"],
    [41,2,"Spreadsheets"],
    [49,2,"Ad platform reporting"],
-   [61,2,"Search Console"],
-   [69,2,"Commerce and CRM"],
-   [78,2,"Warehouse (where one exists)"],
-   [85,2,"Choosing"],
-   [98,2,"Chart and design"],
-   [102,2,"socialreport (the agency's own tool)"],
-   [128,2,"Rivals' public figures: official routes before any scra…"]
+   [61,2,"What reaches the agent"],
+   [68,2,"Search Console"],
+   [76,2,"Commerce and CRM"],
+   [85,2,"Warehouse (where one exists)"],
+   [92,2,"Choosing"],
+   [105,2,"Chart and design"],
+   [109,2,"socialreport (the agency's own tool)"],
+   [135,2,"Rivals' public figures: official routes before any scra…"]
   ]},
   {"file":
    "uae.md",

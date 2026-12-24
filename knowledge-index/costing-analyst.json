@@ -31,10 +31,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4940a05eb6",
+   "hash":"9f19c9e662",
    "tags":[
-   "pricing","tier","published","supports","title","https","publisher",
-   "retrieved"
+   "tier","pricing","published","supports","https","publisher",
+   "retrieved","title"
   ],"sections":[
    [1,1,"Sources"],
    [5,2,"S1"],
@@ -60,9 +60,9 @@
    [195,2,"S5828"],
    [205,2,"S5829"],
    [215,2,"S6000"],
-   [228,2,"S6001"],
-   [240,2,"S6002"],
-   [251,2,"S6003"],
+   [226,2,"S6001"],
+   [238,2,"S6002"],
+   [249,2,"S6003"],
    [262,2,"S6004"],
    [273,2,"S6005"],
    [283,2,"S6006"],
@@ -846,7 +846,7 @@
   ]},
   {"file":
    "example-bakehouse-creator.md",
-   "hash":"a03b175d94",
+   "hash":"e93dadab77",
    "tags":[
    "creator","quote","days","dollars","shoot","billboard","brief","card"
   ],"sections":[

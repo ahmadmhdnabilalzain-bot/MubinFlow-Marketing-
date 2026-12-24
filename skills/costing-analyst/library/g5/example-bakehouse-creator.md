@@ -22,8 +22,8 @@ to the dollar, rounded to the dollar.
   for each story; paid use 30 days, USD 163; whitelisting window
   30 days, USD 272. In practice these come from the creator's
   quote, not from this file.
-- Permit: Compliance confirms the creator holds the advertiser
-  permit [S6003]; no fee line unless quoted.
+- Permit: Compliance confirms the creator holds the advertiser permit [S6003]
+  [unverified]; no fee line unless quoted.
 - Billboard: card USD 10,892 gross, 15% agency commission; net =
   10,892 x 0.85 = USD 9,258 [S6005]; production and posting
   quoted apart.

@@ -1114,10 +1114,10 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - publisher: SciPy manual
 - url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-24
 - tier: X
-- supports: BH and BY adjusted p-values; FDR definition (search excerpt only)
-  (read as a search excerpt only `[unverified]`)
+- supports: Benjamini-Hochberg and Benjamini-Yekutieli adjusted p-values;
+  definition of the false discovery rate
 
 ## S6221
 - title: Synthetic control methods for comparative case studies

@@ -48933,13 +48933,35 @@
   {
    "id": [
     "skills/performance-lead/checklists/challenge-platform-st",
-    "ructure.md:53"
+    "ructure.md:42"
    ],
    "file": [
     "skills/performance-lead/checklists/challenge-platform-st",
     "ructure.md"
    ],
-   "line": 53,
+   "line": 42,
+   "words": [
+    "cost per result matters; its daily budget is at least 10 ",
+    "times the CPA bid"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/performance-lead/checklists/challenge-platform-st",
+    "ructure.md:51"
+   ],
+   "file": [
+    "skills/performance-lead/checklists/challenge-platform-st",
+    "ructure.md"
+   ],
+   "line": 51,
    "words": [
     "- [ ] Compare a platform goal with platform terms, never ",
     "with the real"
@@ -48955,13 +48977,13 @@
   {
    "id": [
     "skills/performance-lead/checklists/challenge-platform-st",
-    "ructure.md:59"
+    "ructure.md:57"
    ],
    "file": [
     "skills/performance-lead/checklists/challenge-platform-st",
     "ructure.md"
    ],
-   "line": 59,
+   "line": 57,
    "words": [
     "- [ ] Daily budget is at least about 7.1 times the target ",
     "cost on"
@@ -49037,25 +49059,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:43",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:64",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 43,
-   "words": [
-    "enough. Do not rank eight website events: Meta's help ",
-    "page, read 11"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:62",
-   "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 62,
+   "line": 64,
    "words": [
     "## Policy and claims (must pass)"
    ],
@@ -49068,9 +49074,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:71",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:73",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 71,
+   "line": 73,
    "words": [
     "- [ ] At least three angles per channel are live."
    ],
@@ -49083,9 +49089,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:77",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:79",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 77,
+   "line": 79,
    "words": [
     "## Landing page and follow-up (must pass)"
    ],

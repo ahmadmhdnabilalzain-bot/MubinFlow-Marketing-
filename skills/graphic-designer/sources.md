@@ -888,11 +888,10 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: proof.de
 - url: https://shop.proof.de/en/Profile-Conversion-via-DeviceLink.html
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-24
 - tier: S
-- supports: a listing of 280% total area coverage for PSO Uncoated
-  v3 and 300% for PSO Coated v3 (search result excerpt only; the
-  printer's figure rules)
+- supports: a device-link service lists total area coverage of 280% to PSO
+  uncoated v3 and 300% to PSO coated v3
 
 ## S114
 - title: Creating signage that sells

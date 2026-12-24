@@ -19,10 +19,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9f0b5ff977",
+   "hash":"ea9698d1c3",
    "tags":[
-   "support","https","publisher","retrieved","title","published","tier",
-   "read"
+   "support","https","published","publisher","retrieved","title","tier",
+   "terms"
   ],"sections":[
    [1,1,"Sources"],
    [6,2,"S1"],
@@ -52,58 +52,58 @@
    [247,2,"S25"],
    [257,2,"S26"],
    [268,2,"S6600"],
-   [278,2,"S6606"],
-   [288,2,"S6607"],
-   [299,2,"S6608"],
-   [310,2,"S6609"],
-   [321,2,"S6610"],
-   [331,2,"S6611"],
-   [341,2,"S6615"],
-   [352,2,"S6601"],
-   [363,2,"S6602"],
-   [373,2,"S9800"],
-   [385,2,"S9801"],
-   [396,2,"S9802"],
-   [407,2,"S9803"],
-   [417,2,"S9804"],
-   [428,2,"S9805"],
-   [439,2,"S9806"],
-   [451,2,"S9807"],
-   [462,2,"S9808"],
-   [472,2,"S9809"],
-   [482,2,"S9810"],
-   [493,2,"S9811"],
-   [504,2,"S9812"],
-   [514,2,"S9813"],
-   [524,2,"S9814"],
-   [535,2,"S9815"],
-   [546,2,"S9816"],
-   [556,2,"S9817"],
-   [567,2,"S9818"],
-   [580,2,"S9819"],
-   [590,2,"S9820"],
-   [600,2,"S9821"],
-   [610,2,"S12900"],
-   [620,2,"S12901"],
-   [630,2,"S12902"],
-   [640,2,"S12903"],
-   [649,2,"S12904"],
-   [658,2,"S12905"],
-   [668,2,"S12906"],
-   [678,2,"S12907"],
-   [687,2,"S12908"],
-   [697,2,"S34600"],
-   [708,2,"S34601"],
-   [719,2,"S34602"],
-   [729,2,"S34603"],
-   [739,2,"S34604"],
-   [749,2,"S34605"],
-   [761,2,"S38500"],
-   [772,2,"S38501"],
-   [782,2,"S38502"],
-   [792,2,"S38503"],
-   [802,2,"S38504"],
-   [811,2,"S38505"]
+   [281,2,"S6606"],
+   [292,2,"S6607"],
+   [305,2,"S6608"],
+   [316,2,"S6609"],
+   [327,2,"S6610"],
+   [338,2,"S6611"],
+   [348,2,"S6615"],
+   [359,2,"S6601"],
+   [370,2,"S6602"],
+   [380,2,"S9800"],
+   [392,2,"S9801"],
+   [403,2,"S9802"],
+   [414,2,"S9803"],
+   [424,2,"S9804"],
+   [438,2,"S9805"],
+   [449,2,"S9806"],
+   [462,2,"S9807"],
+   [473,2,"S9808"],
+   [484,2,"S9809"],
+   [495,2,"S9810"],
+   [506,2,"S9811"],
+   [517,2,"S9812"],
+   [528,2,"S9813"],
+   [539,2,"S9814"],
+   [551,2,"S9815"],
+   [562,2,"S9816"],
+   [573,2,"S9817"],
+   [584,2,"S9818"],
+   [597,2,"S9819"],
+   [610,2,"S9820"],
+   [622,2,"S9821"],
+   [632,2,"S12900"],
+   [642,2,"S12901"],
+   [652,2,"S12902"],
+   [662,2,"S12903"],
+   [672,2,"S12904"],
+   [682,2,"S12905"],
+   [692,2,"S12906"],
+   [702,2,"S12907"],
+   [711,2,"S12908"],
+   [721,2,"S34600"],
+   [732,2,"S34601"],
+   [743,2,"S34602"],
+   [753,2,"S34603"],
+   [763,2,"S34604"],
+   [773,2,"S34605"],
+   [785,2,"S38500"],
+   [796,2,"S38501"],
+   [806,2,"S38502"],
+   [816,2,"S38503"],
+   [826,2,"S38504"],
+   [835,2,"S38505"]
   ]},
   {"file":
    "tools.md",
@@ -548,7 +548,7 @@
  {"dir":"library/g11","files":[
   {"file":
    "consumer-trends-uae.md",
-   "hash":"4a9254548d",
+   "hash":"f668dfc170",
    "tags":[
    "read","check","report","trends","changing","plan","sales","social"
   ],"sections":[
@@ -562,7 +562,7 @@
   ]},
   {"file":
    "cultural-codes.md",
-   "hash":"0ecb3328b2",
+   "hash":"458d1579f0",
    "tags":[
    "codes","brand","group","read","test","majlis","arabic","fail"
   ],"sections":[
@@ -589,7 +589,7 @@
   ]},
   {"file":
    "example-culture-map-nakhla-bakehouse.md",
-   "hash":"2323b0ee15",
+   "hash":"1624ca84f0",
    "tags":[
    "arabic","emirati","groups","test","instagram","invented","january",
    "neighbourhood"
@@ -601,11 +601,11 @@
    [31,2,"Codes"],
    [40,2,"Calendar strip"],
    [48,2,"Trends"],
-   [57,2,"Gate result"]
+   [56,2,"Gate result"]
   ]},
   {"file":
    "generations.md",
-   "hash":"5a7c9ec96f",
+   "hash":"7dc02cfa78",
    "tags":[
    "youth","family","check","decision","emirati","generations","group",
    "read"
@@ -645,7 +645,7 @@
   ]},
   {"file":
    "uae-subcultures.md",
-   "hash":"27cea716a2",
+   "hash":"0956561737",
    "tags":[
    "judgment","community","uae-market","data","dubai","first","geography",
    "people"
@@ -653,9 +653,9 @@
    [1,1,"UAE subcultures and emirate geography"],
    [13,2,"What a subculture is for a trend reader"],
    [21,2,"The working map"],
-   [57,2,"Emirate and community geography"],
-   [79,2,"Choosing"],
-   [91,2,"Quality check"]
+   [56,2,"Emirate and community geography"],
+   [78,2,"Choosing"],
+   [90,2,"Quality check"]
   ]}
  ]},
  {"dir":"library/l9","files":[
@@ -758,7 +758,7 @@
   ]},
   {"file":
    "platform-trend-lists.md",
-   "hash":"7bd3718631",
+   "hash":"d8784b0633",
    "tags":[
    "lists","trend","read","search","count","creators","group","hashtag"
   ],"sections":[
@@ -839,7 +839,7 @@
   ]},
   {"file":
    "trend-formats-and-paid.md",
-   "hash":"cbdea65233",
+   "hash":"c2023b4549",
    "tags":[
    "post","trend","fits","boost","page","search","misfit","needs"
   ],"sections":[
@@ -851,7 +851,7 @@
   ]},
   {"file":
    "trend-statistics.md",
-   "hash":"7e21e56ce0",
+   "hash":"d1ccfe656b",
    "tags":[
    "baseline","read","rules","days","lambda","points","trend","counts"
   ],"sections":[
@@ -862,7 +862,7 @@
    [64,2,"Cross-platform triangulation"],
    [75,2,"Sentiment and share of voice, tied to a decision"],
    [90,2,"Who is driving it"],
-   [103,2,"Choosing"]
+   [102,2,"Choosing"]
   ]},
   {"file":
    "trend-to-insight.md",
