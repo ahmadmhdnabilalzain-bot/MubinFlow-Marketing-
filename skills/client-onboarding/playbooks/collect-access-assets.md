@@ -56,7 +56,8 @@ is asked of them; the agency handles whatever sits behind it.
 ## The reply sheet (ads management service, LEDGER 4uo)
 
 The ads management service includes replies, within 15 minutes at any
-hour, to comments and direct messages on the client's own social accounts (WhatsApp stays
+hour, to comments and direct messages on the client's own social accounts
+(WhatsApp stays
 out); the content creation and scheduling service has none.
 Ask these before the first reply; the answers are the reply sheet the
 community manager works inside. One question at a time, in the

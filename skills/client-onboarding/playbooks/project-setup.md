@@ -23,7 +23,8 @@ the intake screen.
 4. Set the communication rules: the client's inbox in the product is
    the channel; write the response times, the escalation route and
    the report dates (content package: once a period, 48 hours after it
-   ends; ads management: a written monthly report and a live dashboard). Done when the client can read the rules on the
+   ends; ads management: a written monthly report and a live dashboard). Done
+   when the client can read the rules on the
    set-up screen.
 5. Prepare the timeline hand-off to the project manager: milestones,
    client dependencies (access, approvals, assets), fixed dates

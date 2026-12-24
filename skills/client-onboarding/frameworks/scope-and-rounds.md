@@ -142,7 +142,8 @@ send it to the account manager, whose scope-change playbook (file
 routes it: inside the signed brief it is a counted round; new pages and
 languages are taken in the order; other extra work is a new order the
 client places and pays first. No change order. Never answer "yes" or "no"
-in a message, and never agree a price. A reply that holds the line and keeps goodwill:
+in a message, and never agree a price. A reply that holds the line and keeps
+goodwill:
 
 > "Thank you, Faisal: noted, and we can look at it. It sits outside
 > the current scope, so I have passed it to the account manager, who
