@@ -33,7 +33,7 @@ fails more often than the same page in the HTML. [S6][S47]
 
 1. List templates and their mode. Ask the developer, then verify:
    switch JavaScript off in a browser, or fetch the page with a tool
-   that does not run scripts (`curl`); if the main text is missing,
+   that does not run scripts (your `web_fetch`); if the main text is missing,
    the template is CSR. Done when each template has a mode.
 2. Compare raw HTML with rendered HTML for one URL per template: the
    crawler in text-only and JavaScript modes, or URL Inspection "View
@@ -103,11 +103,11 @@ fails more often than the same page in the HTML. [S6][S47]
 ## Tools and how this agent gets the result
 
 - Crawler in JavaScript mode (Screaming Frog, Sitebulb): the
-  agent has no crawler of its own; it asks the client or a person on the
-  agency side to run one from the agent's written spec and send the
+  agent has no crawler of its own; it asks the client or the
+  web-developer to run one from the agent's written spec and send the
   export, or it reads Search Console. Details in [tools](../tools.md).
-- URL Inspection and Rich Results Test: the person with Search Console
-  access runs them; the API returns the indexed state of a URL, but
+- URL Inspection and Rich Results Test: the client's team with Search
+  Console access runs them; the API returns the indexed state of a URL, but
   does not run a live test. [S52]
 - `site_look`: shows a page as a person sees it and measures title,
   headings, links and errors in the console; it cannot show Google's
@@ -138,8 +138,9 @@ fails more often than the same page in the HTML. [S6][S47]
    resources; a blocked script or API call explains missing content.
 3. Link extraction both ways: count `<a href>` in raw and in rendered
    HTML; a large gap means navigation built by script.
-4. Timing test: throttle the CPU and network in the browser and see
-   what text is present at load; slow script risks being skipped.
+4. Timing test (the web-developer runs it): throttle the CPU and network in
+   the browser and see what text is present at load; slow script risks being
+   skipped.
 5. State test: load a URL cold (no cookies, no local storage) and check
    the content; a login or consent wall can hide it.
 6. Framework map: list per template whether it is server-rendered,
