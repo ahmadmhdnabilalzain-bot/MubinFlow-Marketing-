@@ -1,5 +1,6 @@
 // Four built modules reach an order (LEDGER lead ruling of 21 December,
-// unit gs-web-enums): glyph columns (bg-retro), metal paint (bg-liquid),
+// unit gs-web-enums): glyph columns (bg-retro), metal paint (bg-liquid,
+// now refused),
 // the squish switch and scrub control (micro-tactile) and the exit prompt
 // (site-utils). Each is in the catalogue, accepted by the real assembler
 // when its mount holds what the mode drives, and refused in words when not.
@@ -50,20 +51,14 @@ test('the glyph palette is grey and paper, never a hue', async () => {
   }
 });
 
-test('metal paint is placed when the mount holds words, refused when not',
-  async () => {
-    const ok = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      '<h2>Dorata</h2>')));
-    assert.equal(ok.ok, true, JSON.stringify(ok.faults));
-    assert.ok(ok.html.includes('Dorata'), 'the words stay');
-    const arabic = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      '<h2>دورا</h2>')));
-    assert.equal(arabic.ok, true, JSON.stringify(arabic.faults));
-    const none = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      '<div></div>')));
-    assert.equal(none.ok, false);
-    assert.match(none.faults.join(' '), /metal paints the mount's own words/);
-  });
+test('metal paint is refused: a liquid drawn in code', async () => {
+  for (const inner of ['<h2>Dorata</h2>', '<h2>دورا</h2>']) {
+    const r = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
+      inner)));
+    assert.equal(r.ok, false);
+    assert.match(r.faults.join(' '), /bg-liquid: refused, it draws liquid/);
+  }
+});
 
 test('squish needs a checkbox and scrub needs a range', async () => {
   const box = '<label>Send me the monthly note</label>'

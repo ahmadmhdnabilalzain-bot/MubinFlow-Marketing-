@@ -396,13 +396,13 @@ tools:
   - type: custom
     name: media_make
     description: Make the media an asset of your signed generation plan names
-      (act make), or, as quality reviewer, accept or refuse an attempt (act
-      judge). The host picks the model, checks money and attempts, keeps every
-      try and has it looked at.
+      (act make), file a film the film flow made (act film), or, as quality
+      reviewer, accept or refuse an attempt (act judge). The host picks the
+      model, checks money and attempts, keeps every try and has it looked at.
     input_schema: {type: object,properties:{client: *s1,act:{type: string,enum:
-      [make,judge]},piece: *s44,plan: *s8,asset: *s12,key: &s47 {type: string,
-      pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"},promptData:{type: string,
-      minLength: 1,maxLength: 100000,pattern: *s31,aim: 4000},references:
+      [make,film,judge]},piece: *s44,plan: *s8,asset: *s12,key: &s47 {type:
+      string,pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"},promptData:{type:
+      string,minLength: 1,maxLength: 100000,pattern: *s31,aim: 4000},references:
       {maxItems: 14,type: array,items: *s14},redo:{type: object,properties:
       {replaces: &s48 {type: integer,minimum: 1,maximum: 2},why: *s13,cause:
       &s49 {type: string,enum:[brief-gap,prompt-fault,wrong-route,rules-break,
@@ -932,6 +932,7 @@ For every task:
 ### Tools of your own
 
 - `media_make`, act `make`: make each asset of a signed generation plan
+- `media_make`, act `film`: file a film flow result against a plan film asset
 
 ### Action classes you own
 

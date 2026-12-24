@@ -8,6 +8,7 @@ import path from 'node:path';
 import {
   ambitionOf, conceptAmbitionFaults, readAmbitionFaults, sizeFaults,
 } from './lib/ambition-gate.mjs';
+import { wordNotes } from './lib/word-notes.mjs';
 import { makeTodo } from './lib/make-text.mjs';
 import { conceptShared } from './lib/make-concept.mjs';
 import { orderContext } from './lib/order-context.mjs';
@@ -22,12 +23,13 @@ const GOOD = 'Ambition: to be the system every UAE sector runs on, the '
   + 'S3 The work must make true that the look is world class.\n\n'
   + 'Checks after writing: honest about what is live.';
 
-test('4rb: a read that calls the client a small, simple system is caught',
-  () => {
+test('4rb, 5br: a small, simple system is noted for the reader, not '
+  + 'refused by the word', () => {
     const bad = GOOD.replace('to be the system every UAE sector runs on',
       'MubinFlow is a small, simple system');
-    const f = readAmbitionFaults(bad);
-    assert.ok(f.some((x) => /small, simple system/.test(x)), f.join('\n'));
+    assert.deepEqual(readAmbitionFaults(bad), []);
+    assert.ok(wordNotes(bad, ['website'])
+      .some((n) => /small, simple system/.test(n.word)));
     assert.ok(sizeFaults('The client is just a small shop.').length > 0);
     assert.ok(sizeFaults('نظام بسيط للشركات').length > 0);
   });
@@ -55,11 +57,13 @@ test('4rb: the real mubinflow.ae business read, remade, passes', () => {
   assert.deepEqual(readAmbitionFaults(t), []);
 });
 
-test('4rb: statements that are mostly guardrails are refused', () => {
+test('4rb, 5br: mostly guardrail statements are noted to the reader', () => {
   const g = 'Ambition: the best business system in the region, led by '
     + 'Arabic.\n\nS1 You approve every step.\nS2 Honest about what is '
     + 'live.\nS3 See the cost of each piece.\nS4 A calm premium look.';
-  assert.ok(readAmbitionFaults(g).some((x) => /guardrails/.test(x)));
+  assert.deepEqual(readAmbitionFaults(g), []);
+  assert.ok(wordNotes(g, ['website'])
+    .some((n) => /guardrail/.test(n.why) && /You approve/.test(n.word)));
 });
 
 const heads = (h, extra = {}) => ({ landingConcepts: h.map((headline, i) =>
@@ -117,7 +121,8 @@ test('4rb: the gate is wired into the read and the concept checks', () => {
   const gates = fs.readFileSync('tools/lib/gate-rules-concept.mjs', 'utf8');
   const runs = fs.readFileSync('tools/lib/concept-gates.mjs', 'utf8');
   assert.match(read, /\.\.\.readAmbitionFaults\(t\)/);
-  assert.match(gates, /run: \(c\) => conceptAmbitionFaults\(c\.body\)/);
+  // the concept gate is a rule the reader judges, not a word run (5br)
+  assert.match(gates, /id: 'ambition', ledger: '4rb', by: 'host'/);
   assert.match(runs, /gateFaults\(ART,/);
 });
 

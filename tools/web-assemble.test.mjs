@@ -38,7 +38,7 @@ test('mount parsing: nested divs, both quote styles, an unclosed one', () => {
 });
 
 test('the mount keeps the model\'s own attributes and class', async () => {
-  const m = '<div class="hero big" id="top" data-mf-block="fluid-ink" '
+  const m = '<div class="hero big" id="top" data-mf-block="shader-vortex" '
     + 'style="min-height:240px"><p>Readable fallback text.</p></div>';
   const r = await run(page(m));
   assert.equal(r.ok, true, JSON.stringify(r.faults));
@@ -75,15 +75,15 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
     assert.match(await say(mount('embed-target')),
       /must be a file of this order/);
     assert.match(await say(mount('ar-viewer')), /must be a file of/);
-    assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
+    assert.match(await say('<div data-mf-block="shader-vortex"><p>x'),
       /never closed/);
   });
 
 test('refuses a page over the total budget and too many blocks', async () => {
-  const two = page(mount('shader-aurora'), mount('fluid-ink'));
+  const two = page(mount('shader-aurora'), mount('shader-vortex'));
   const r = await run(two, { limits: { declared: 5000 } });
   assert.match(r.faults.join(), /declare \d+ gzip bytes/);
-  const many = page(...Array(3).fill(mount('fluid-ink')));
+  const many = page(...Array(3).fill(mount('shader-vortex')));
   const m = await run(many, { limits: { mounts: 2 } });
   assert.match(m.faults.join(), /3 blocks that draw; 2 is the most/);
 });
@@ -128,7 +128,7 @@ test('the runtime holds only the blocks the page uses; no request',
 test('the CSP hash is the hash of the file; a changed file is caught',
   async () => {
     const dir = tmp();
-    const r = await assemble(page(mount('fluid-ink')), { dir });
+    const r = await assemble(page(mount('shader-vortex')), { dir });
     assert.equal(r.ok, true, JSON.stringify(r.faults));
     const want = `sha256-${crypto.createHash('sha256').update(
       fs.readFileSync(path.join(dir, RUNTIME))).digest('base64')}`;
@@ -144,7 +144,7 @@ test('the CSP hash is the hash of the file; a changed file is caught',
 test('assembledFaults: only our script, no inline code, none external',
   async () => {
     const dir = tmp();
-    const r = await assemble(page(mount('fluid-ink')), { dir });
+    const r = await assemble(page(mount('shader-vortex')), { dir });
     const bad = (h) => assembledFaults(h, dir).join(' | ');
     assert.deepEqual(assembledFaults(r.html, dir), []);
     const more = r.html.replace('</body>', '<script>alert(1)</script></body>');
@@ -174,7 +174,7 @@ test('the model\'s own script is still refused before assembly', () => {
     /event attribute/.test(f)));
   assert.ok(pageFaults(mk('<a href="javascript:x()">a</a>')).some((f) =>
     /javascript:/.test(f)));
-  assert.ok(!pageFaults(mk(mount('fluid-ink'))).some((f) =>
+  assert.ok(!pageFaults(mk(mount('shader-vortex'))).some((f) =>
     /script/.test(f)));
 });
 
@@ -201,12 +201,12 @@ test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
 test('the order\'s files reach the maker as data; the block list does '
   + 'not (it is in the system text)', () => {
   const s = summaryOf();
-  assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
+  assert.match(s, /- electric: .*props: kind:bolt\|border="bolt"/);
   assert.ok(/- ar-viewer:/.test(s));
   assert.ok(/alpha-loop/.test(s));
   const n = fileNotes(['assets/a.glb']);
   assert.match(n, /assets\/a\.glb/);
-  assert.ok(!n.includes('fluid-ink'));
+  assert.ok(!n.includes('electric'));
   assert.match(fileNotes([]), /holds no files/);
 });
 
