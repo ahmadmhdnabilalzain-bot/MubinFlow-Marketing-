@@ -10,6 +10,10 @@ each turns a brief into checked job data, then runs one script in
 `packages/edit/engines/blender/tpl_*.py`. Product truth, claims and
 fonts go through [compliance](../compliance/SKILL.md).
 
+Fits: a client's model shown whole, turned, in macro or in a tower
+reveal. Does not fit: no model (ask for one or a scan), or a shot a
+photograph and compositing already give.
+
 Client pieces: the object comes from a generated, scanned or supplied
 model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
 here are for tests and camera plans only.

@@ -13,8 +13,8 @@ const slidesOf = (k: PieceKind) => (k === "carousel" ? SLIDES
 
 type Lang = "ar" | "en";
 
-/** Language and voice rotate over the languages allowed, so a month
- * that may use Arabic has both, and both voices. */
+/** Language and voice rotate over the languages chosen, so a month
+ * in both has both, and both voices. */
 function dress(kind: PieceKind, n: number, allowed: readonly Lang[]) {
   const film = kind === "reel" || kind === "motion";
   const lang = allowed[n % allowed.length]!;
@@ -26,18 +26,15 @@ function dress(kind: PieceKind, n: number, allowed: readonly Lang[]) {
   };
 }
 
-/** The month's pieces. `languages` is what the client may have
- * (`LEDGER.md` 4bm): English only unless a ground for Arabic is
- * recorded, and then the caller passes both (from the engine's
- * `marketingPlanLanguages`). Arabic with no English is not a plan.
- * `stories` is the number sold beside the package's count (4nm). */
+/** The month's pieces, in the languages the client chose and no other
+ * (`LEDGER.md` 5bf): nothing here assumes one. `stories` is the number
+ * sold beside the package's count (4nm). */
 export async function planPackage(
-  pkg: PackageId, writer: Writer, findings: StudyFindings = {},
-  topics: string[] = ["the range"], languages: readonly Lang[] = ["en"],
-  stories = 0,
+  pkg: PackageId, writer: Writer, findings: StudyFindings,
+  topics: string[], languages: readonly Lang[], stories = 0,
 ): Promise<PieceSpec[]> {
-  if (!languages.includes("en")) {
-    throw new Error("a plan holds English; Arabic is added to it");
+  if (!languages.length) {
+    throw new Error("the client has not said which language they want");
   }
   if (!Number.isInteger(stories) || stories < 0) {
     throw new Error(`stories must be a whole number, got ${stories}`);

@@ -24,8 +24,8 @@ live (Level AA) [S7440].
 Arabic and bilingual captions, line breaks and the libass rendering:
 [Arabic captions with libass](../../../ffmpeg/arabic-captions-libass.md);
 the conformance rows in
-[timed text conformance](
-../../../quality-reviewer/library/measured-qc/timed-text-conformance.md).
+timed text conformance (
+`../../../quality-reviewer/library/measured-qc/timed-text-conformance.md`).
 
 ## 2. The sound designer's rules for captions
 

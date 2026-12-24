@@ -39,11 +39,14 @@ anatomy](../frameworks/prompt-method.md); words:
    resolution for the destination, bitrate mode, audio on or off [judgment].
    Done when each costly field is set ([settings and
    cost](settings-and-cost.md)).
-6. No draft route and no Flash on client work (`LEDGER.md` 4db). Fix the
-   motion in the prompt and the still, render once at the delivery tier,
-   and if it fails read the
+6. No Flash or cheaper model (`LEDGER.md` 4db). No request goes before
+   the prepared list and a complete guide record are on file, and a hard
+   movement gets one cheap test take in the same model first ([film
+   method](../../media-generation/film-method.md), 5ax). Then render at
+   the delivery tier, one call a shot, two paid takes at most, and if the
+   first fails read the
    [fault catalogue](../frameworks/fault-catalogue.md) before a second
-   attempt. Every render counts.
+   take. Every render counts.
 7. Write accept rows: the first frame equals the still; the product's shape
    and label unchanged at the last frame; only the named things move; the
    ending state reached; sound as asked (see [accept
@@ -82,8 +85,10 @@ three accept rows; attempts 1 or 2 with the reason.
 ## Output
 
 The asset row: `kind: film-from-still`, `after: [still id]`, `model`
-Happy Wan image to video, `promptData`, `references` (the stills),
-`settings`, `estimate`, `accept`, `attempts`.
+Muse Video 2 or Happy Wan image to video, chosen for this shot from
+kept results (Happy Wan if the ending is fixed by a second still),
+`promptData`, `references` (the stills), `settings`, `estimate`,
+`accept`, `attempts`.
 
 ## Failure modes
 

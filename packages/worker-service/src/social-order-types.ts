@@ -2,6 +2,7 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
@@ -198,7 +199,11 @@ export interface SocialOrderPorts {
    * refused in words, else kept with the order and named by an id the
    * writer's reels use. Absent where the host keeps no files. */
   attachFile?(client: string, order: string, file: { name: string;
-    bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
+    bytes: Uint8Array;
+    /** What a photograph shows; a person's needs their consent. */
+    of?: "product" | "place" | "person";
+    consent?: { name: string; bytes: Uint8Array } }): Promise<
+  | { ok: true; file: SocialAttached }
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
@@ -231,6 +236,9 @@ export interface SocialOrderPorts {
   checkScript?(client: string, order: string, p: SocialPiece,
     text: string): Promise<{ ok: true; script: Words }
     | { ok: false; reasons: string[] }>;
+  /** What a caption is checked against before the seat reads it. */
+  captionRules?(client: string, order: string):
+  Promise<CaptionRules | undefined>;
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;

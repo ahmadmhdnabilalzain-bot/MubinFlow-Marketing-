@@ -57,6 +57,7 @@ export type MetaOptions = {
 
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "instagram" | "facebook"; kind: string;
   file: string; bytes?: Uint8Array;
   /** A film is checked where it lies on disk, never held whole. */

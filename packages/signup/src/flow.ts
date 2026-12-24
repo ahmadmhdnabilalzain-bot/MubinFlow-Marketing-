@@ -49,10 +49,11 @@ export type FlowDeps = {
    * intake and confirmed the brief. Absent: not confirmed. */
   briefConfirmed?: (client: string, order: Order) => Promise<boolean>;
   /** WLA-06: a reason the order cannot be paid yet (a form that is
-   * not filled), in plain words for the client; absent or undefined:
-   * nothing stands in the way. */
+   * not filled), in plain words for the client, with its own code
+   * when it is another hold; absent or undefined: nothing stands in
+   * the way. */
   readyToPay?: (client: string, order: Order) =>
-  Promise<string | undefined>;
+  Promise<string | { code: string; message: string } | undefined>;
   /** WLA-05: called once an order is saved, so the host may carry
    * forward what an earlier order of the client already holds (the
    * ads form, as the content package is carried). */
@@ -87,7 +88,8 @@ export function createFlow(d: FlowDeps) {
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     if (o.service === undefined) return { ok: true, order: o };
     const wait = await d.readyToPay?.(o.client, o);
-    if (wait) return refuse("form-not-filled", wait);
+    if (typeof wait === "string") return refuse("form-not-filled", wait);
+    if (wait) return refuse(wait.code, wait.message);
     const ask = marketingPayAsk(o, {
       briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,

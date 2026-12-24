@@ -63,8 +63,8 @@ Organisation
 4. Supplier list with risk grade ([vendor register](vendor-risk-register.md)).
 
 People
-5. Screening of staff and freelancers at the level the contract allows.
-6. Confidentiality in every contract and freelancer agreement.
+5. Screening of staff at the level the contract allows.
+6. Confidentiality in every contract.
 7. Joining and leaving steps done the same day (see
    [secrets and devices](secrets-and-devices.md)).
 8. Short training at joining and each year: phishing, data handling,

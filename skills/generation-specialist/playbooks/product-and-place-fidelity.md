@@ -30,8 +30,9 @@ The client's product photographs and pack files, the venue references
 3. Real text is never generated: label copy, the logo and any Arabic on
    a surface are composited from the client's file, not drawn by a
    model ([Arabic text test](../frameworks/arabic-in-images.md)).
-4. Place fidelity rule: a film that names a real place is shot there or
-   built from references of it. A generated plate of the harbour, the
+4. Place fidelity rule: a film that names a real place uses the client's
+   own footage of it or is built from references. A generated plate of the
+   harbour, the
    skyline, the shop or the street is not the place. Done when each
    named place has references and a stated hour and light direction.
 5. If the place cannot be had, do not substitute and still name it:
@@ -71,8 +72,8 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
    the shadow.
 3. Turning shots (a pack that rotates, a camera that orbits): a model
    cannot be trusted to hold a label across angles. Build a 3D model
-   from the client's pictures (our connector: `generate_3d`, or the
-   `blender` pack), use it for pose, perspective and motion, and put
+   from the client's pictures (the `blender` pack), use it for pose,
+   perspective and motion, and put
    the real label pixels on it by compositing; a generated texture
    is a drawing and fails the rule.
 4. Where only one picture exists, the turning shot waits or becomes
@@ -97,7 +98,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
   direction, wall colour, window view and hour all stay fixed while the
   camera moves. Name them on the sheet.
 - A real place named in the film comes from the client's own pictures or
-  a shoot; a generated layout of a real place is not that place. Where
+  footage; a generated layout of a real place is not that place. Where
   the layout must match from every angle, build it in 3D from the
   references and render the angles.
 
@@ -110,7 +111,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
   label area still; does not fit a hero close-up at the last frame.
 - Generated plate of an invented setting: fits when the brief names no
   real place; does not fit a named venue or skyline, which come from
-  the client's own pictures or a shoot.
+  the client's own pictures or footage.
 - Near alternative: a reference-based generation of the product; only
   for a plain shape with no print, and the proportions are measured.
 

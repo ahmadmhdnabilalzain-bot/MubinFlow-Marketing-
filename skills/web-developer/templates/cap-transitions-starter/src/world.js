@@ -1,8 +1,7 @@
-// The 3D world: a sand floor, three stations with real CC0 models,
+// The 3D world: sand-coloured air, three stations with real CC0 models,
 // studio lighting from a CC0 HDRI. Built once, never rebuilt.
 import {
-  Box3, CircleGeometry, DirectionalLight, Fog, Group, Mesh,
-  MeshStandardMaterial, PMREMGenerator, PCFSoftShadowMap, Vector3,
+  Box3, DirectionalLight, Fog, Group, PMREMGenerator, PCFSoftShadowMap, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -24,14 +23,10 @@ export function lightRig(scene, renderer) {
   return sun;
 }
 
-export function makeFloor(scene) {
-  const mat = new MeshStandardMaterial({ color: '#d8ccb5', roughness: 0.96 });
-  const floor = new Mesh(new CircleGeometry(90, 64), mat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
+/** The air the stations stand in: one fog colour, no floor plane. */
+export function makeAir(scene) {
   scene.fog = new Fog('#d8ccb5', 11, 34);
-  return { floor, fogColor: scene.fog.color, floorColor: mat.color };
+  return { fogColor: scene.fog.color };
 }
 
 /** Soft studio light from a built-in room; swap in an HDRI if wanted. */

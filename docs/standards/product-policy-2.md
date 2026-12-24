@@ -55,13 +55,6 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: managing director (host queue `operator`).
 
-#### `move-work-to-freelancer`
-Move work to a freelancer
-Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: freelancer-roster.
-Person: managing director (host queue `operator`).
-
 #### `buy-or-change-tool`
 Buy, upgrade or cancel a tool
 Agent: operations-manager. Kind: paid. In product: no.
@@ -79,13 +72,6 @@ Person: managing director (host queue `operator`).
 #### `release-automation-that-writes-or-spends`
 Release an automation that writes, posts, emails or spends
 Agent: operations-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: managing director (host queue `operator`).
-
-#### `hire-or-exit`
-Hire, engage or exit a person
-Agent: operations-manager. Kind: paid. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: managing director (host queue `operator`).
@@ -250,7 +236,7 @@ Person: client.
 ### seo-specialist
 
 #### `edit-live-site-for-seo`
-Edit a live site for SEO
+Edit our own site for SEO
 Agent: seo-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
@@ -285,3 +271,17 @@ Agent: ppc-specialist. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
+
+#### `optimise-bids-and-budgets`
+Auto-optimise bids and budgets in limits
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: budget-and-bid-limits.
+Person: client.
+
+#### `run-ab-tests-in-test-reserve`
+Run A/B tests inside the test reserve
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: budget-and-bid-limits.
+Person: client.

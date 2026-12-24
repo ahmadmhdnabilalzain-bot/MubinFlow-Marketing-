@@ -41,6 +41,7 @@ import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
 import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
+import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems,
 } from './lib/brand-source.mjs';
@@ -53,6 +54,7 @@ import {
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 import { NO_REFERENCES, optionsOf } from './lib/visual-flow-args.mjs';
 import { runCommand } from './lib/visual-flow-commands.mjs';
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
@@ -207,6 +209,9 @@ async function build(file, recFile) {
   const bad = [...startProblems('website-build', standsOn(order), needs),
     ...payProblems(row, order), ...seoGeoRefusals(rec, file),
     ...cardDesignFaults(order, rec),
+    // 5bi: our own site's pages, menu and form list, at the build too
+    ...ownSiteProductFaults({ ...order, records: [...order.records,
+      { ...rec, artifact: 'website-build' }] }, file),
     // 5bb: the build's plan is the one the design and the records give
     ...(rec.buildDir ? buildPlanProblems(order,
       path.resolve(path.dirname(file), rec.buildDir)) : [])];
@@ -265,10 +270,16 @@ export async function main(argv) {
     const run = cmd === 'init'
       ? (await import('./lib/visual-flow-init.mjs')).init
       : (await import('./lib/visual-flow-reintake.mjs')).reintake;
-    await run(file, opts);
-    await intakeRivalStep(file); // LEDGER 4yj
+    // the new order's own website calls carry its bar (5af)
+    await withOrderFile(file, async () => {
+      await run(file, opts);
+      await intakeRivalStep(file); // LEDGER 4yj
+    });
   } else {
-    await runCommand(cmd, file, rec, opts, { ...makeDeps(), step, build });
+    // every website call of the command carries the order's sector
+    // bar (5af): the order is the file the command names
+    await withOrderFile(file, () => runCommand(cmd, file, rec, opts,
+      { ...makeDeps(), step, build }));
   }
 }
 

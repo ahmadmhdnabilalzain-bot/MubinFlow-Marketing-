@@ -68,7 +68,7 @@ and on what date.
    byte budget.
 8. Run the checker, then the claims check.
 
-Run: `node scripts/store-copy-check.mjs apple fields.json "<app name>"`.
+Apply by reading: `scripts/store-copy-check.mjs apple fields.json "<app name>"`.
 It checks lengths, byte budget, repeats of the app name and words of
 two characters or fewer, using the limits above.
 

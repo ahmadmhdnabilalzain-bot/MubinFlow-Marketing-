@@ -95,7 +95,7 @@ class Live implements Session {
   constructor(
     readonly guard: Guard, readonly pages: PageState[],
     readonly video: VideoSpec, private browser: Browser,
-    private limits: SceneLimits,
+    private limits: SceneLimits, private transparent = false,
   ) {}
 
   async seek(p: PageState, t: number, m?: FrameMeta): Promise<void> {
@@ -124,7 +124,8 @@ class Live implements Session {
 
   async shot(p: PageState, t: number, m?: FrameMeta): Promise<Buffer> {
     await this.seek(p, t, m);
-    return p.page.screenshot({ type: 'png' });
+    return p.page.screenshot({ type: 'png',
+      omitBackground: this.transparent });
   }
 
   async close(): Promise<void> {
@@ -168,6 +169,8 @@ export interface OpenOptions {
   scale: number;
   workers: number;
   limits: SceneLimits;
+  /** Screenshots keep what the page leaves empty as transparent. */
+  transparent?: boolean;
 }
 
 /** Opens the pool. The first page reads window.VIDEO, and the others
@@ -196,7 +199,8 @@ export async function openSession(o: OpenOptions): Promise<Session> {
       const one = await openPage(browser, o.scale, guard, { errors }, size);
       pages.push(one.state);
     }
-    const live = new Live(guard, pages, v, browser, o.limits);
+    const live = new Live(guard, pages, v, browser, o.limits,
+      o.transparent);
     live.errors = errors;
     return live;
   } catch (e) {

@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4na, 4nb, 4mn: the gateway refuses every Google text call but
 // the ai-visibility measurement, and any Arabic script to Google.
 import assert from "node:assert/strict";

@@ -1,0 +1,70 @@
+{
+ "topic": "more-line-50",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "one-call-per-shot-or-multi-shot",
+   "question": [
+    "May one film call hold several shots, or is each shot its own?"
+   ],
+   "status": "settled",
+   "answer": [
+    "Each shot is its own call where the pieces say so;",
+    "one multi-shot call only when the shot list plans it and the",
+    "kept results show the model holds the order."
+   ],
+   "condition": [
+    "choosing-models.md and video-from-image.md: one clip is one",
+    "take, each shot its own call. worked-decisions.md case 6: one",
+    "multi-shot call, two steps against ten. muse-prompting.md",
+    "(Meta's guide): about 16 quick shots fit one request."
+   ],
+   "authority": [
+    "The lead, 24 December 2026: org/settled/README.md."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/media-generation",
+     "file": "choosing-models.md",
+     "line": 44,
+     "says": [
+      "- Multi-shot sequence: one clip is one take. Plan each shot as its",
+      "  own call and cut them in the edit (video-from-image.md, sequences);"
+     ]
+    },
+    {
+     "dir": "skills/media-generation",
+     "file": "video-from-image.md",
+     "line": 95,
+     "says": [
+      "2. Choose the route: one clip is one take, so each shot is its own",
+      "   step with its own two attempts, and the piece's ceiling covers"
+     ]
+    },
+    {
+     "dir": "skills/media-generation",
+     "file": "worked-decisions.md",
+     "line": 68,
+     "says": [
+      "Senior: plan the shots on paper; one multi-shot call from one start",
+      "image is two steps (four calls at worst) against ten steps for five"
+     ]
+    },
+    {
+     "dir": "skills/media-generation",
+     "file": "muse-prompting.md",
+     "line": 46,
+     "says": [
+      "- A quick-cut piece at about 1.5 s a shot: about 16 shots or fewer in",
+      "  a request; denser ones omit subjects. official"
+     ]
+    }
+   ]
+  }
+ ]
+}

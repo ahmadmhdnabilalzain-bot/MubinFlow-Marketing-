@@ -13,8 +13,7 @@ Verified: 2026-12-14.
 1. Crawl with the [reference settings](screaming-frog-reference.md):
    desktop and smartphone, raw and, if needed, rendered. Done when both
    exports are saved.
-2. URLs: have the web-developer run `scripts/check-url-design.mjs` on
-   the export; apply
+2. URLs: the gate runs `scripts/check-url-design.mjs` on the export; apply
    [pagination](pagination-and-urls.md) and
    [Arabic URL](arabic-url-design.md) rules. Done when each finding has
    a fix.

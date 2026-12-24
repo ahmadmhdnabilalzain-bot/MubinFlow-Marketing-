@@ -1,0 +1,1655 @@
+{
+  "envelope": {
+    "artifact": "website-concept",
+    "client": "mubinflow-ae-site",
+    "version": 2,
+    "date": "2026-12-24",
+    "author": "creative-director",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 4
+      },
+      {
+        "artifact": "assessment-website",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Run the dated rival scan of large multi-solution software companies before the chosen design is built; rivals are never named on the site.",
+        "owner": "marketing-strategist",
+        "due": "2026-12-31"
+      },
+      {
+        "item": "Set the form inbox address in the order account.",
+        "owner": "client",
+        "due": "2026-12-31"
+      },
+      {
+        "item": "Check each MubinFlow - Marketing screen for a visible price before any page picture is made; where one shows, use another filed Marketing screen.",
+        "owner": "graphic-designer",
+        "due": "2026-12-28"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Write English and Arabic page copy to the chosen concept, with smart as the leading word.",
+        "by": "2026-12-31"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Plan the graphics and the mirrored Arabic composition for the chosen concept, after the price check on the Marketing screens.",
+        "by": "2026-12-31"
+      },
+      {
+        "to": "generation-specialist",
+        "next": "Review the five page picture prompts before any picture is made.",
+        "by": "2026-12-28"
+      },
+      {
+        "to": "web-developer",
+        "next": "Estimate the scenes, weight and fallbacks of each approved concept.",
+        "by": "2026-12-31"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Read the two action routes: Marketing to the client app, Insurance Brokers to Contact preselected.",
+        "by": "2026-12-31"
+      }
+    ]
+  },
+  "body": {
+    "theIdea": {
+      "bigIdea": "MubinFlow is an all-in-one business solution built sector by sector, shown with the presence of an international technology company.",
+      "whyItFits": "Five different ways in: a precision instrument, two built worlds, one unbroken ribbon, a question, and a day of changing light. Each carries both live products, each with its own mark, line and action. None is a dashboard template, a feature list or a sheet of floating cards.",
+      "swapTest": "Change the name and logo and each fails: the two named products, their two different actions, the real MubinFlow - Marketing screens beside the real MubinFlow - Insurance Brokers screens, and the MubinFlow flow belong to this company."
+    },
+    "business": {
+      "sector": "Software: technology-and-software, sector systems for UAE companies",
+      "software": true,
+      "reactionWanted": "Within seconds a UAE owner or manager sees an advanced technology company with a complete system for their sector, and reaches it in one step."
+    },
+    "sourcesRead": [
+      {
+        "source": "client-brief",
+        "cited": "Version 4, signed: pages, actions, brand files and colours, footer and licence lines, English and Arabic, no prices; later amendments on the order win."
+      },
+      {
+        "source": "assessment-website",
+        "cited": "Version 2, signed: the current home page is one long catalogue page with no Contact page and no sector structure (f1, f2, f3, f9)."
+      },
+      {
+        "source": "product-screen-inventory",
+        "cited": "Filed screens of the live apps, with fictional data. MubinFlow - Insurance Brokers: client-claims, company-overview, client-home, company-medical, client-cover, company-fleet, broker-home, broker-renewals. MubinFlow - Marketing: marketing-approvals, marketing-content-calendar, marketing-order-timeline, marketing-concepts, marketing-results."
+      }
+    ],
+    "lessonsShown": [],
+    "brand": {
+      "logo": "mubinflow-wordmark-ink.svg",
+      "files": [
+        "mubinflow-wordmark-ink.svg",
+        "mubinflow-wordmark-paper.svg",
+        "favicon.svg",
+        "app-icon-180.png"
+      ],
+      "colours": [
+        "10151C",
+        "232B36",
+        "F4F6F8",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F7C948"
+      ]
+    },
+    "landingConcepts": [
+      {
+        "id": "council-1",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "statement": "S1",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "F7C948",
+          "232B36",
+          "F4F6F8",
+          "434C59",
+          "5B6471",
+          "AEB7C4"
+        ],
+        "screenIds": [
+          "client-claims"
+        ],
+        "shows": "product",
+        "angle": "Engineering: one precision body, a plate cut for each sector.",
+        "sectorPattern": "suite-first",
+        "elementFamily": "lighting",
+        "elementMood": "precise",
+        "headline": "Your sector, engineered into one system.",
+        "centralIdea": "An astrolabe is one body with interchangeable plates, each cut for a different place; MubinFlow is one platform with a system cut for each sector.",
+        "message": "MubinFlow builds complete business systems for UAE companies, each one made for a single sector: insurance brokerage and company marketing.",
+        "leadBelief": "A company that builds sector by sector should present itself like a precision instrument, not a product brochure.",
+        "lookAndFeel": "Monumental and machined. Ground #10151C with a soft pool of #232B36 light, hairline rules, wide margins. Headline #F4F6F8 on #10151C, body #AEB7C4 on #10151C. Yellow fills the main action, label #10151C on #F7C948; the second action is outlined, label #F4F6F8 on #10151C.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Latin display 88 px, tracking -0.02em; body 18/1.6; labels 13 px. Arabic display line height 1.3, body line height 1.7, letter spacing 0."
+        },
+        "heroTreatment": "A contemporary astrolabe almost the height of the screen: graphite body, two finely milled plates, one pale brushed steel pointer, hard key light from the upper left. The front plate is MubinFlow - Insurance Brokers, with the real client claims screen set into its face and captioned 'MubinFlow - Insurance Brokers · Example data', the customer's view. The second plate is MubinFlow - Marketing.",
+        "layout": [
+          "Header: paper wordmark; Products, About, Contact; language switch",
+          "Hero start side: headline, message, yellow button 'Start MubinFlow - Marketing', outline button 'Book a MubinFlow - Insurance Brokers demo'",
+          "Hero end side: the astrolabe, cropped by the screen edge, the claim screen set into its front plate, captioned 'MubinFlow - Insurance Brokers · Example data'",
+          "Proof line: the two Live marks and 'Made by QuotesDone Technologies, Dubai'",
+          "Plate selector: two named positions, MubinFlow - Marketing and MubinFlow - Insurance Brokers, that turn the instrument to either plate",
+          "Plate one: 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', the customer's claim screen, outline button 'Book a MubinFlow - Insurance Brokers demo'",
+          "Plate two: 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.', the approvals screen, yellow button 'Start MubinFlow - Marketing'",
+          "Company and aim: the milled edge beside 'We aim to be the strongest and most advanced software solution provider in the region.'",
+          "Arabic page: mirrored, words on the right and the astrolabe on the left, plates part from right to left; screens, engraving and logo are never flipped",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark and is one plate. 'Live · MubinFlow - Insurance Brokers' carries the button 'Book a MubinFlow - Insurance Brokers demo', to Contact preselected. 'Live · MubinFlow - Marketing' carries 'Start MubinFlow - Marketing', which opens the client app."
+        },
+        "productAndWork": "MubinFlow - Insurance Brokers is shown by its real client claims screen, the customer's view, labelled Example data: a customer opens a claim and follows its status. MubinFlow - Marketing is shown by its real approvals screen (marketing-approvals), labelled Example data, set into the second plate.",
+        "motion": "Scroll turns the instrument and draws the two plates apart along one axis; each settles beside its product. Buttons answer with a spring. Reduced motion: a finished still, half open.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full-length desktop landing page, one page from header to footer, ground #10151C with a soft pool of #232B36. Header: the supplied paper wordmark; Products, About, Contact; a language switch lettered 'EN / AR'. Hero left: headline 'Your sector, engineered into one system.' in #F4F6F8 on #10151C; lead 'MubinFlow builds complete business systems for UAE companies, each one made for a single sector: insurance brokerage and company marketing.' in #AEB7C4 on #10151C; yellow button 'Start MubinFlow - Marketing' with label #10151C on #F7C948; outline button 'Book a MubinFlow - Insurance Brokers demo' in #F4F6F8 on #10151C. Hero right: a monumental machined graphite astrolabe with two milled plates and a pale brushed steel pointer, hard key light from upper left; set into the face of the front plate, the supplied file client-claims.webp exactly as supplied, captioned 'MubinFlow - Insurance Brokers · Example data'. Proof row: 'Live · MubinFlow - Insurance Brokers', 'Live · MubinFlow - Marketing', 'Made by QuotesDone Technologies, Dubai'. Selector row: two positions lettered 'MubinFlow - Marketing' and 'MubinFlow - Insurance Brokers'. Next row: the first plate large, with the line 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', the same supplied claim screen captioned 'Example data', and the outline button 'Book a MubinFlow - Insurance Brokers demo'. Next row: the second plate, with the line 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.', the supplied screen marketing-approvals set into its face exactly as supplied, captioned 'Example data', and the yellow button 'Start MubinFlow - Marketing'. Next row: close view of the milled edge beside the words 'We aim to be the strongest and most advanced software solution provider in the region.' Footer in #AEB7C4 on #10151C, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Use supplied screen files unchanged; draw no interface."
+        },
+        "distinct": {
+          "name": "The Instrument",
+          "idea": "One machined astrolabe takes a plate for each sector.",
+          "story": "The instrument is whole, then opens, and each plate is a complete system.",
+          "structure": "chaptered-sections",
+          "visualWorld": "product-macro",
+          "heroDevice": "3d-object",
+          "paletteFamily": "mono",
+          "differsFrom": "The sole concept built on a precision object taken apart."
+        },
+        "scenes": [
+          {
+            "subject": "The astrolabe assembled with the claim screen on its front plate",
+            "source": "3D model made in Blender, graphite and brushed steel, baked light; supplied screen client-claims",
+            "camera": "Slow push from three-quarter view to near front",
+            "visitor": "Tilts it by pointer or finger"
+          },
+          {
+            "subject": "Plate one with the claim screen",
+            "source": "Same model; supplied screen client-claims",
+            "camera": "Turns to face the front plate as it lifts",
+            "visitor": "Scrubs the separation and presses the demo button"
+          },
+          {
+            "subject": "Plate two with the approvals screen",
+            "source": "Same model; filed screen marketing-approvals",
+            "camera": "Travels along the axis to the second plate",
+            "visitor": "Presses Start MubinFlow - Marketing"
+          },
+          {
+            "subject": "The milled edge",
+            "source": "Close render of the same model",
+            "camera": "Lateral glide along the edge",
+            "visitor": "Drags the light across the metal"
+          }
+        ],
+        "barPoints": [
+          {
+            "point": "any-1",
+            "how": "The astrolabe returns in hero, both plates and company chapter."
+          },
+          {
+            "point": "any-2",
+            "how": "A model made for MubinFlow carrying its own app screens, graded under one key light."
+          },
+          {
+            "point": "any-3",
+            "how": "Plates part and turn by scroll; the pointer tilts the body."
+          },
+          {
+            "point": "any-4",
+            "how": "Ink and graphite everywhere; yellow marks the main action."
+          },
+          {
+            "point": "any-5",
+            "how": "Menu and chapters open as a turning plate."
+          },
+          {
+            "point": "any-6",
+            "how": "Buttons fill and lift within 0.3 s; menu words brighten."
+          },
+          {
+            "point": "any-7",
+            "how": "Phone: astrolabe rises full width below the words; plates stack vertically."
+          },
+          {
+            "point": "tech-ai-saas-1",
+            "how": "A machined astrolabe, nameable within three seconds."
+          },
+          {
+            "point": "tech-ai-saas-2",
+            "how": "It runs through four chapters and opens as it goes."
+          },
+          {
+            "point": "tech-ai-saas-3",
+            "how": "Scroll moves the camera around and along the axis."
+          },
+          {
+            "point": "tech-ai-saas-4",
+            "how": "A plate lifts and the real claim screen on it becomes readable."
+          },
+          {
+            "point": "tech-ai-saas-5",
+            "how": "The instrument follows the pointer or finger."
+          },
+          {
+            "point": "tech-ai-saas-6",
+            "how": "Headline lines rise as the pointer of the instrument passes."
+          },
+          {
+            "point": "tech-ai-saas-7",
+            "how": "The ground lifts from ink to ink-2 as each plate opens."
+          },
+          {
+            "point": "tech-ai-saas-8",
+            "how": "Plates assemble into the body within 4 s; no preloader."
+          },
+          {
+            "point": "tech-ai-saas-9",
+            "how": "Each chapter change is one quarter turn of the instrument."
+          },
+          {
+            "point": "tech-ai-saas-10",
+            "how": "Header items answer with a sliding hairline within 0.2 s."
+          },
+          {
+            "point": "tech-ai-saas-11",
+            "how": "Same story upright, turned by swipe."
+          },
+          {
+            "point": "tech-ai-saas-12",
+            "how": "The model is made for this site and carries this client's screens."
+          },
+          {
+            "point": "tech-ai-saas-13",
+            "how": "The visitor operates the two-position plate selector that brings up either product."
+          }
+        ],
+        "corrections": [
+          {
+            "field": "message",
+            "was": "Council wording ran to sectors no longer on the site",
+            "now": "Names insurance brokerage and company marketing",
+            "rule": "Live products only (4ya); any company may use MubinFlow - Marketing"
+          },
+          {
+            "field": "leadBelief",
+            "was": "builds for every sector, like the index of an economy",
+            "now": "builds sector by sector, like a precision instrument",
+            "rule": "One coherent idea; no claim beyond the two live products"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Pale paper, type index and glass lens",
+            "now": "Ink ground around the astrolabe",
+            "rule": "One coherent idea; paper logo sits on dark; named text pairs"
+          },
+          {
+            "field": "type",
+            "was": "Mono label face and index scale",
+            "now": "Approved families, Arabic line height set",
+            "rule": "Owner font rule; Arabic design rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "Longer plate stack with a gold mark and three glass cards",
+            "now": "Two plates, the claim screen set into the front one",
+            "rule": "Live products only; yellow on the action; product on the first screen"
+          },
+          {
+            "field": "layout",
+            "was": "Council rows written for a longer product list",
+            "now": "Rows for two live products with lines, buttons, selector, Arabic page and footer",
+            "rule": "Signed brief primary action; S7; live products only"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products, each with its mark and action",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Claim screen under a lens",
+            "now": "Claim screen and approvals screen on the two plates",
+            "rule": "Both products carried (4xs)"
+          },
+          {
+            "field": "motion",
+            "was": "Lens moving down an index",
+            "now": "Instrument opening",
+            "rule": "Motion follows the concept's subject"
+          },
+          {
+            "field": "pagePicture",
+            "was": "Type index page",
+            "now": "Astrolabe page described row by row",
+            "rule": "Every row to the footer; screens as supplied"
+          }
+        ]
+      },
+      {
+        "id": "council-2",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "statement": "S5",
+        "logo": "mubinflow-wordmark-ink.svg",
+        "palette": [
+          "F4F6F8",
+          "10151C",
+          "232B36",
+          "434C59",
+          "AEB7C4",
+          "F7C948",
+          "5B6471"
+        ],
+        "screenIds": [
+          "company-overview"
+        ],
+        "shows": "product",
+        "angle": "Recognition: each trade seen as its own built world on shared ground.",
+        "sectorPattern": "industry-led",
+        "elementFamily": "world",
+        "elementMood": "calm",
+        "headline": "Whatever you run, brokerage or marketing: MubinFlow.",
+        "centralIdea": "Every business is a world with its own rules, so the page shows two of them in exquisite miniature, standing on the one platform that runs beneath them both.",
+        "message": "Complete business systems for UAE companies, built sector by sector: insurance brokerage and company marketing.",
+        "leadBelief": "Trust is earned in the first read: a technology leader writes both its scripts at full size, in its own voice, with nothing translated down.",
+        "lookAndFeel": "Daylight architectural photography on paper ground #F4F6F8. Headline #10151C on #F4F6F8, body #434C59 on #F4F6F8, fine text #5B6471 on #F4F6F8. Pale stone, dark timber and brushed steel; yellow fills the main action, label #10151C on #F7C948; the second action is outlined, label #10151C on #F4F6F8.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Latin display 80 px; body 18/1.6; labels 13 px. Arabic display line height 1.3, body line height 1.7, letter spacing 0, matched visual size."
+        },
+        "heroTreatment": "A long slab of pale honed stone crosses the screen in one continuous row carrying two architectural miniatures: a brokerage office and the marketing room inside a company. Under both, one continuous polished steel inlay shows in the cut edge. Low side light, long soft shadows.",
+        "layout": [
+          "Header: ink wordmark; Products, About, Contact; language switch",
+          "Upper third: headline, message, yellow button 'Start MubinFlow - Marketing', outline button 'Book a MubinFlow - Insurance Brokers demo'",
+          "Chooser at the slab edge: two named stops, MubinFlow - Insurance Brokers and MubinFlow - Marketing",
+          "One continuous slab row, travelled sideways, with both worlds on the same stone",
+          "Slab row, brokerage office: 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', renewals screen on the desk (the brokerage's view), company overview beside it (the corporate client's view), outline demo button",
+          "Slab row, company marketing room: 'MubinFlow - Marketing: posts, ads, logos, websites and search content, and you approve every piece before it is used', content calendar screen, yellow Start button",
+          "The steel inlay: the shared platform, the company and 'We aim to be the strongest and most advanced software solution provider in the region.'",
+          "Arabic page: the slab travels from right to left, Arabic display type set at matched visual size to the Latin; screens and logo are never flipped",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark and has its own world. 'Live · MubinFlow - Insurance Brokers' sits by the office with 'Book a MubinFlow - Insurance Brokers demo'. 'Live · MubinFlow - Marketing' sits by the marketing room with 'Start MubinFlow - Marketing', which opens the client app."
+        },
+        "productAndWork": "On the office desk, MubinFlow - Insurance Brokers shows its renewals screen (broker-renewals), the brokerage's view, and beside it the company overview screen, the corporate client's view. In the company's marketing room, MubinFlow - Marketing shows its content calendar screen (marketing-content-calendar). All are labelled Example data.",
+        "motion": "Native scroll or swipe moves the camera along the slab and lowers it to desk height at each world. A lamp lights the world in view. Reduced motion: separate finished stills.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full-length desktop landing page in fine architectural model photography, one page from header to footer, ground #F4F6F8. Header: supplied ink wordmark; Products, About, Contact; a language switch lettered 'EN / AR'. Headline 'Whatever you run, brokerage or marketing: MubinFlow.' in #10151C on #F4F6F8; lead 'Complete business systems for UAE companies, built sector by sector: insurance brokerage and company marketing.' in #434C59 on #F4F6F8; yellow button 'Start MubinFlow - Marketing' with label #10151C on #F7C948; outline button 'Book a MubinFlow - Insurance Brokers demo' in #10151C on #F4F6F8. Chooser row: two stops lettered 'MubinFlow - Insurance Brokers' and 'MubinFlow - Marketing'. Below, one continuous horizontal row: a long pale honed stone slab running past both edges over one polished steel inlay. On its left, a photoreal miniature brokerage office with the mark 'Live · MubinFlow - Insurance Brokers', the line 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', the supplied screen broker-renewals on the desk exactly as supplied, beside it the supplied file company-overview.webp exactly as supplied labelled 'Corporate client view', both captioned 'Example data', and the outline button 'Book a MubinFlow - Insurance Brokers demo'. On its right, in the same row, a miniature of the marketing room inside a company with the mark 'Live · MubinFlow - Marketing', the line 'MubinFlow - Marketing: posts, ads, logos, websites and search content; you approve every piece before it is used.', the supplied screen marketing-content-calendar exactly as supplied, captioned 'Example data', and the yellow button 'Start MubinFlow - Marketing'. Next row: the steel inlay beside the words 'We aim to be the strongest and most advanced software solution provider in the region.' Footer in #5B6471 on #F4F6F8, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Use supplied screen files unchanged; draw no interface."
+        },
+        "distinct": {
+          "name": "Two Worlds, One Ground",
+          "idea": "Each sector is a built world; one platform runs beneath.",
+          "story": "Walk the slab from office to marketing room, then look under it.",
+          "structure": "horizontal-gallery",
+          "visualWorld": "architectural",
+          "heroDevice": "scroll-scene",
+          "paletteFamily": "cool",
+          "differsFrom": "The sole concept set inside recognisable places you travel between."
+        },
+        "scenes": [
+          {
+            "subject": "The slab with both worlds",
+            "source": "3D miniatures modelled for MubinFlow, baked daylight",
+            "camera": "Wide establishing view drifting sideways",
+            "visitor": "Swipes or scrolls along the slab"
+          },
+          {
+            "subject": "The brokerage office",
+            "source": "Same model; screens broker-renewals and company-overview",
+            "camera": "Descends to desk height toward the screens",
+            "visitor": "Turns on the desk lamp and presses the demo button"
+          },
+          {
+            "subject": "The company marketing room",
+            "source": "Same model; screen marketing-content-calendar",
+            "camera": "Arcs across the room to the calendar",
+            "visitor": "Turns on the lamp and presses Start MubinFlow - Marketing"
+          },
+          {
+            "subject": "The steel inlay",
+            "source": "Section render of the same slab",
+            "camera": "Sinks below the surface and follows the line",
+            "visitor": "Runs the light along the inlay"
+          }
+        ],
+        "barPoints": [
+          {
+            "point": "any-1",
+            "how": "The stone slab carries every chapter."
+          },
+          {
+            "point": "any-2",
+            "how": "Miniatures built for these two products, one light."
+          },
+          {
+            "point": "any-3",
+            "how": "Lamps light and the camera moves by the visitor's hand."
+          },
+          {
+            "point": "any-4",
+            "how": "Paper, stone and ink; yellow marks the main action."
+          },
+          {
+            "point": "any-5",
+            "how": "Menu opens as a lifted slab face sliding down."
+          },
+          {
+            "point": "any-6",
+            "how": "Buttons fill within 0.3 s; world labels rise."
+          },
+          {
+            "point": "any-7",
+            "how": "Phone: one world fills the width, the next by swipe."
+          },
+          {
+            "point": "tech-ai-saas-1",
+            "how": "A stone model of two workplaces."
+          },
+          {
+            "point": "tech-ai-saas-2",
+            "how": "The slab runs through four chapters, from surface to section."
+          },
+          {
+            "point": "tech-ai-saas-3",
+            "how": "Scroll travels and lowers the camera."
+          },
+          {
+            "point": "tech-ai-saas-4",
+            "how": "The office desk screen grows into the real renewals view."
+          },
+          {
+            "point": "tech-ai-saas-5",
+            "how": "Lamps answer touch."
+          },
+          {
+            "point": "tech-ai-saas-6",
+            "how": "Words appear as the camera reaches each world."
+          },
+          {
+            "point": "tech-ai-saas-7",
+            "how": "Daylight ground; it darkens to ink under the slab."
+          },
+          {
+            "point": "tech-ai-saas-8",
+            "how": "The inlay draws, then both worlds rise, within 5 s."
+          },
+          {
+            "point": "tech-ai-saas-9",
+            "how": "Every change is a camera dive or pull back."
+          },
+          {
+            "point": "tech-ai-saas-10",
+            "how": "Menu words underline from the start side within 0.2 s."
+          },
+          {
+            "point": "tech-ai-saas-11",
+            "how": "Upright crop of each world, moved by touch."
+          },
+          {
+            "point": "tech-ai-saas-12",
+            "how": "Every object is modelled for this site."
+          },
+          {
+            "point": "tech-ai-saas-13",
+            "how": "The chooser at the slab edge takes the visitor to either world."
+          }
+        ],
+        "corrections": [
+          {
+            "field": "headline",
+            "was": "Whatever you run, run it on MubinFlow.",
+            "now": "Whatever you run, brokerage or marketing: MubinFlow.",
+            "rule": "The hook's promise is kept; two live products (4ya)"
+          },
+          {
+            "field": "centralIdea",
+            "was": "A larger count of worlds",
+            "now": "Two worlds, one per live product",
+            "rule": "Live products only (4ya)"
+          },
+          {
+            "field": "message",
+            "was": "Council wording listed sectors no longer on the site",
+            "now": "Insurance brokerage and company marketing",
+            "rule": "Live products only; removed items"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Paper with hairline axis and one product plate",
+            "now": "Daylight miniature photography with named text pairs",
+            "rule": "Picture matches the idea; contrast rule"
+          },
+          {
+            "field": "type",
+            "was": "Serif display and naskh pairing",
+            "now": "Inter Display, Inter and IBM Plex Sans Arabic",
+            "rule": "Owner font rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "A longer row of miniatures with a gold inlay",
+            "now": "Two miniatures, the second a company's marketing room, with a steel inlay",
+            "rule": "Live products only; the buyer is a company, not an agency; yellow on the action"
+          },
+          {
+            "field": "layout",
+            "was": "Rows written for a longer product list",
+            "now": "One slab row for both worlds with lines, buttons, chooser, Arabic page and footer",
+            "rule": "Signed brief primary action; S7; live products only"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products with marks and actions",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Overview screen on an axis",
+            "now": "Renewals and overview screens in the office, calendar screen in the marketing room, each view named",
+            "rule": "Both products carried (4xs); the buyer's own view shown"
+          },
+          {
+            "field": "motion",
+            "was": "Axis shifting weight",
+            "now": "Camera along the slab",
+            "rule": "Motion follows the concept's subject"
+          },
+          {
+            "field": "pagePicture",
+            "was": "First screen with one screen rising",
+            "now": "Whole page described row by row",
+            "rule": "Every row to the footer; screens as supplied"
+          }
+        ]
+      },
+      {
+        "id": "council-3",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "statement": "S2",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "434C59",
+          "5B6471",
+          "AEB7C4",
+          "F7C948",
+          "F4F6F8"
+        ],
+        "screenIds": [
+          "client-home"
+        ],
+        "shows": "product",
+        "angle": "Continuity: the name made visible as one unbroken flow.",
+        "sectorPattern": "suite-first",
+        "elementFamily": "section-transitions",
+        "elementMood": "calm",
+        "headline": "Run the whole business in one flow.",
+        "centralIdea": "The company's name becomes its picture: one continuous ribbon of metal that never breaks as it passes through every part of a business, in each sector we build for.",
+        "message": "MubinFlow brings a UAE company's work into one software system, built for the sector it works in: insurance brokerage or company marketing.",
+        "leadBelief": "A technology company shows its scale in its structure: each system built to one standard proves the standard of the whole.",
+        "lookAndFeel": "Dark and fluid. Ground falls from #232B36 at the top to #10151C at the foot. Hero headline #F4F6F8 on #232B36, hero body #AEB7C4 on #232B36; lower chapters #F4F6F8 on #10151C and #AEB7C4 on #10151C. Satin graphite metal with a pale steel edge; film grain; yellow fills the main action, label #10151C on #F7C948; the second action is outlined, label #F4F6F8 on #232B36.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Latin display 104 px, weight 400; body 18/1.6; labels 13 px. Arabic display line height 1.3, body line height 1.7, letter spacing 0."
+        },
+        "heroTreatment": "One broad ribbon of satin graphite enters from the start side, loops across the full width of the screen and leaves at the far edge, with true thickness, brushed grain and a contact shadow. The real MubinFlow - Marketing order timeline screen is set into the flat of the loop, captioned 'MubinFlow - Marketing · Example data'. The headline runs along the foot of the screen beneath the loop.",
+        "layout": [
+          "Header: paper wordmark; Products, About, Contact; language switch",
+          "Hero: the ribbon loop across the full width with the order timeline screen set into it",
+          "Foot of the hero: headline along the width, message, yellow button 'Start MubinFlow - Marketing', outline button 'Book a MubinFlow - Insurance Brokers demo', the two Live marks",
+          "A two-stop control on the line, named MubinFlow - Marketing and MubinFlow - Insurance Brokers",
+          "Ribbon stands tall: 'MubinFlow - Marketing: posts, ads, logos, websites and search content, and you approve every piece before it is used', campaign picture, yellow Start button",
+          "Ribbon lies flat: 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', client home screen (the customer's view), outline demo button",
+          "Ribbon becomes a hairline under the company and 'We aim to be the strongest and most advanced software solution provider in the region.'",
+          "Arabic page: the ribbon enters from the right and flows left, words aligned from the right; screens and logo are never flipped",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark and has its own stretch of ribbon. 'Live · MubinFlow - Marketing' with 'Start MubinFlow - Marketing', which opens the client app. 'Live · MubinFlow - Insurance Brokers' with 'Book a MubinFlow - Insurance Brokers demo'."
+        },
+        "productAndWork": "MubinFlow - Marketing shows its real order timeline screen (marketing-order-timeline) on the hero loop, then a made photograph of campaign posters curving with the standing ribbon. MubinFlow - Insurance Brokers shows its real client home screen, the customer's view, riding the flat stretch. Screens are labelled Example data.",
+        "motion": "The ribbon moves as slowly as breathing, flexes toward the pointer and is drawn onward by scroll. A pause control is visible. Reduced motion: one composed still per chapter.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full-length desktop landing page with one unbroken ribbon of satin graphite metal travelling from header to footer; ground falls from #232B36 to #10151C. Header: supplied paper wordmark; Products, About, Contact; a language switch lettered 'EN / AR'. Hero: one large ribbon loop across the full width of the page, with the supplied screen marketing-order-timeline set into the flat of the loop exactly as supplied, captioned 'MubinFlow - Marketing · Example data'. Along the foot of the hero: headline 'Run the whole business in one flow.' in #F4F6F8 on #232B36; lead 'MubinFlow brings a UAE company's work into one software system, built for the sector it works in: insurance brokerage or company marketing.' in #AEB7C4 on #232B36; yellow button 'Start MubinFlow - Marketing' with label #10151C on #F7C948; outline button 'Book a MubinFlow - Insurance Brokers demo' in #F4F6F8 on #232B36; marks 'Live · MubinFlow - Marketing' and 'Live · MubinFlow - Insurance Brokers'. Next row: a two-stop control on the line lettered 'MubinFlow - Marketing' and 'MubinFlow - Insurance Brokers'. Next row: the ribbon stands as a curved wall holding unlettered campaign posters, with the line 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.' and the yellow button 'Start MubinFlow - Marketing'. Next row: the ribbon lies flat carrying the supplied file client-home.webp exactly as supplied, captioned 'Example data', with the line 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.' and the outline button 'Book a MubinFlow - Insurance Brokers demo'. Next row: the ribbon thins to a steel hairline under the words 'We aim to be the strongest and most advanced software solution provider in the region.' Footer in #AEB7C4 on #10151C, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Use supplied screen files unchanged; draw no interface."
+        },
+        "distinct": {
+          "name": "One Flow",
+          "idea": "The company name drawn as one unbroken ribbon.",
+          "story": "Follow one line as it changes shape for each system.",
+          "structure": "long-scroll-story",
+          "visualWorld": "motion-led",
+          "heroDevice": "looping-motion",
+          "paletteFamily": "brand-led",
+          "differsFrom": "The sole concept where one moving form is the page itself."
+        },
+        "scenes": [
+          {
+            "subject": "The full-width loop with the order timeline screen",
+            "source": "Shader and 3D ribbon built for the site; screen marketing-order-timeline",
+            "camera": "Still frame while the form breathes",
+            "visitor": "Flexes it with pointer or finger"
+          },
+          {
+            "subject": "Standing ribbon with posters",
+            "source": "Same ribbon; made campaign photograph",
+            "camera": "Arcs round the curve",
+            "visitor": "Slides the posters and presses Start MubinFlow - Marketing"
+          },
+          {
+            "subject": "Flat ribbon with the client home screen",
+            "source": "Same ribbon; supplied screen client-home",
+            "camera": "Tips to look down the flat stretch",
+            "visitor": "Drags the screen along the ribbon and presses the demo button"
+          },
+          {
+            "subject": "Ribbon as hairline",
+            "source": "Same ribbon, final state",
+            "camera": "Pulls back to show the whole path",
+            "visitor": "Jumps to any chapter along the line"
+          }
+        ],
+        "barPoints": [
+          {
+            "point": "any-1",
+            "how": "The ribbon returns in every chapter."
+          },
+          {
+            "point": "any-2",
+            "how": "Ribbon and pictures made for MubinFlow in one grade."
+          },
+          {
+            "point": "any-3",
+            "how": "It flexes by hand and changes shape by scroll."
+          },
+          {
+            "point": "any-4",
+            "how": "Graphite and ink; yellow marks the main action."
+          },
+          {
+            "point": "any-5",
+            "how": "Menu unrolls from the ribbon."
+          },
+          {
+            "point": "any-6",
+            "how": "Buttons fill along a flowing edge within 0.3 s."
+          },
+          {
+            "point": "any-7",
+            "how": "Phone: ribbon falls vertically behind a clear text zone."
+          },
+          {
+            "point": "tech-ai-saas-1",
+            "how": "A metal ribbon, nameable at once."
+          },
+          {
+            "point": "tech-ai-saas-2",
+            "how": "One line through four chapters, changing shape."
+          },
+          {
+            "point": "tech-ai-saas-3",
+            "how": "Scroll moves the camera along its path."
+          },
+          {
+            "point": "tech-ai-saas-4",
+            "how": "The loop flattens and the real order timeline settles into it."
+          },
+          {
+            "point": "tech-ai-saas-5",
+            "how": "The ribbon bends to the pointer."
+          },
+          {
+            "point": "tech-ai-saas-6",
+            "how": "Headline words arrive as the ribbon passes."
+          },
+          {
+            "point": "tech-ai-saas-7",
+            "how": "Ground deepens from ink-2 to ink toward the end."
+          },
+          {
+            "point": "tech-ai-saas-8",
+            "how": "The ribbon draws itself in within 4 s; no preloader."
+          },
+          {
+            "point": "tech-ai-saas-9",
+            "how": "Every change is the ribbon reshaping."
+          },
+          {
+            "point": "tech-ai-saas-10",
+            "how": "Menu words ride a short curve within 0.2 s."
+          },
+          {
+            "point": "tech-ai-saas-11",
+            "how": "Vertical path moved by touch."
+          },
+          {
+            "point": "tech-ai-saas-12",
+            "how": "The form is drawn for this name and carries this client's screens."
+          },
+          {
+            "point": "tech-ai-saas-13",
+            "how": "The two-stop control on the line takes the visitor to either product."
+          }
+        ],
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "every part of a business",
+            "now": "every part of a business, in each sector we build for",
+            "rule": "Whole offer (4xr)"
+          },
+          {
+            "field": "message",
+            "was": "Listed record types of one product for the family",
+            "now": "A UAE company's work in one software system, naming both fields",
+            "rule": "Whole offer (4xr); offer named on the first screen"
+          },
+          {
+            "field": "leadBelief",
+            "was": "A count of systems and the one to follow",
+            "now": "Each system built to one standard",
+            "rule": "Live products only (4ya)"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Tower model and lit floors",
+            "now": "Fluid ribbon on dark ground with hero text pairs on ink-2",
+            "rule": "Look matches the idea; named text pairs"
+          },
+          {
+            "field": "type",
+            "was": "Geist pairing",
+            "now": "Inter Display, Inter and IBM Plex Sans Arabic",
+            "rule": "Owner font rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "Ribbon with three glass cards",
+            "now": "Full-width loop with one screen set into it and the headline along the foot",
+            "rule": "No floating card sheet; product on the first screen; unlike the instrument"
+          },
+          {
+            "field": "layout",
+            "was": "Rows written for a longer product list",
+            "now": "Marketing met first, rows with lines and buttons, Arabic page and footer",
+            "rule": "Signed brief primary action; S7; live products only"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products with marks and actions",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Screen as a tower floor",
+            "now": "Order timeline and client home screens on the ribbon",
+            "rule": "Both products carried (4xs)"
+          },
+          {
+            "field": "motion",
+            "was": "Camera climbing a tower",
+            "now": "Ribbon flow with pause control",
+            "rule": "Motion follows the concept's subject"
+          },
+          {
+            "field": "pagePicture",
+            "was": "Tower first screen",
+            "now": "Ribbon page described row by row",
+            "rule": "Every row to the footer; screens as supplied"
+          }
+        ]
+      },
+      {
+        "id": "council-4",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "statement": "S4",
+        "logo": "mubinflow-wordmark-ink.svg",
+        "palette": [
+          "F7C948",
+          "10151C",
+          "232B36",
+          "F4F6F8",
+          "434C59",
+          "5B6471",
+          "AEB7C4"
+        ],
+        "screenIds": [
+          "company-medical"
+        ],
+        "shows": "product",
+        "angle": "Listening: the visitor's answer rebuilds the page.",
+        "sectorPattern": "product-catalogue",
+        "elementFamily": "choices",
+        "elementMood": "bold",
+        "headline": "Which business do you run?",
+        "centralIdea": "A company that builds sector by sector should open with the customer, so the first screen is a question and the whole page becomes its answer.",
+        "message": "Choose your business and meet the MubinFlow software system built for it: one complete place to run that work in a UAE company.",
+        "leadBelief": "Software that runs a whole company should look as engineered as it is.",
+        "lookAndFeel": "Type as a physical object on paper ground #F4F6F8. Question #10151C on #F4F6F8, body #434C59 on #F4F6F8. The answers stand in relief on a dark drum, lettering #F4F6F8 on #10151C. Yellow fills the main action, label #10151C on #F7C948; the second action is outlined, label #10151C on #F4F6F8.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Latin answers 180 px, question 64 px; body 18/1.6. Arabic display line height 1.3, body line height 1.7, letter spacing 0, drawn at its own scale."
+        },
+        "heroTreatment": "A great dark anodised drum, wider than the screen, with two answers cut in solid relief: 'An insurance brokerage' and 'Any other UAE company'. The second opens MubinFlow - Marketing. It turns with real weight by drag, keys or scroll, and both answers also exist as page text.",
+        "layout": [
+          "Header: ink wordmark; Products, About, Contact; language switch",
+          "Question and message in one calm row",
+          "The drum with two answers across the full width",
+          "Under the drum: yellow button 'Start MubinFlow - Marketing', outline button 'Book a MubinFlow - Insurance Brokers demo', following the chosen answer",
+          "Answer one: 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.' and the group medical screen (the corporate client's view)",
+          "Answer two: 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.', the concepts screen and a made picture",
+          "Company and aim: the drum's edge beside 'We aim to be the strongest and most advanced software solution provider in the region.'",
+          "Arabic page: mirrored, the answers lettered in Arabic on their own drum and aligned from the right; screens and logo are never flipped",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark and is one answer. 'Live · MubinFlow - Insurance Brokers' with 'Book a MubinFlow - Insurance Brokers demo'. 'Live · MubinFlow - Marketing' with 'Start MubinFlow - Marketing', which opens the client app. Both sections follow for a visitor who does not choose."
+        },
+        "productAndWork": "MubinFlow - Insurance Brokers shows its real company group medical screen, the corporate client's view, full width under its answer. MubinFlow - Marketing shows its real concepts screen (marketing-concepts) beside a made macro photograph of letterpress campaign proofs. Screens are labelled Example data.",
+        "motion": "The drum turns and settles with a precise stop; the chosen section rises to the top of the order. Buttons answer with a spring. Reduced motion and no script: two large links.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full-length desktop landing page led by monumental physical lettering, one page from header to footer, ground #F4F6F8. Header: supplied ink wordmark; Products, About, Contact; a language switch lettered 'EN / AR'. Headline 'Which business do you run?' in #10151C on #F4F6F8; lead 'Choose your business and meet the MubinFlow software system built for it: one complete place to run that work in a UAE company.' in #434C59 on #F4F6F8. Hero: a great dark anodised drum wider than the page with raised letters 'An insurance brokerage' facing front and 'Any other UAE company' curving below, lettering #F4F6F8 on #10151C. Under the drum: yellow button 'Start MubinFlow - Marketing' with label #10151C on #F7C948; outline button 'Book a MubinFlow - Insurance Brokers demo' in #10151C on #F4F6F8. Next row: mark 'Live · MubinFlow - Insurance Brokers', the line 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.' and the supplied file company-medical.webp exactly as supplied, captioned 'Example data'. Next row: mark 'Live · MubinFlow - Marketing', the line 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.', the supplied screen marketing-concepts exactly as supplied, captioned 'Example data', beside a macro photograph of pressed campaign proofs without lettering. Next row: the drum's edge beside the words 'We aim to be the strongest and most advanced software solution provider in the region.' Footer in #5B6471 on #F4F6F8, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Use supplied screen files unchanged; draw no interface."
+        },
+        "distinct": {
+          "name": "The Question",
+          "idea": "The page opens by asking and becomes the answer.",
+          "story": "Ask, choose, then the chosen system takes the stage.",
+          "structure": "interactive-tool",
+          "visualWorld": "type-led",
+          "heroDevice": "typographic-wall",
+          "paletteFamily": "high-contrast",
+          "differsFrom": "The sole concept the visitor's choice reorders."
+        },
+        "scenes": [
+          {
+            "subject": "The drum of answers",
+            "source": "3D lettering modelled for both languages",
+            "camera": "Front, fixed, with a slight parallax",
+            "visitor": "Drags or keys the drum to an answer"
+          },
+          {
+            "subject": "The brokerage answer",
+            "source": "Supplied screen company-medical",
+            "camera": "Drum rolls up and the screen comes forward",
+            "visitor": "Presses the demo button"
+          },
+          {
+            "subject": "The marketing answer",
+            "source": "Screen marketing-concepts and a made macro photograph of proofs",
+            "camera": "Close travel from paper grain to the screen",
+            "visitor": "Presses Start MubinFlow - Marketing"
+          },
+          {
+            "subject": "The drum's edge",
+            "source": "Close render of the drum",
+            "camera": "Glide along the machined rim",
+            "visitor": "Turns the drum back to change the answer"
+          }
+        ],
+        "barPoints": [
+          {
+            "point": "any-1",
+            "how": "The drum opens, divides and closes the page."
+          },
+          {
+            "point": "any-2",
+            "how": "Lettering and photograph made for these two products."
+          },
+          {
+            "point": "any-3",
+            "how": "The visitor turns the drum and the page changes."
+          },
+          {
+            "point": "any-4",
+            "how": "Paper and ink; yellow marks the main action."
+          },
+          {
+            "point": "any-5",
+            "how": "Menu rolls down on the drum's curve."
+          },
+          {
+            "point": "any-6",
+            "how": "Buttons and answers respond within 0.3 s."
+          },
+          {
+            "point": "any-7",
+            "how": "Phone: the drum becomes a thumb wheel."
+          },
+          {
+            "point": "tech-ai-saas-1",
+            "how": "A lettered drum, nameable at once."
+          },
+          {
+            "point": "tech-ai-saas-2",
+            "how": "It returns as selector, header of each section and close."
+          },
+          {
+            "point": "tech-ai-saas-3",
+            "how": "Scroll and swipe rotate the subject."
+          },
+          {
+            "point": "tech-ai-saas-4",
+            "how": "The answer turns and the real member screen arrives."
+          },
+          {
+            "point": "tech-ai-saas-5",
+            "how": "The drum is a working control."
+          },
+          {
+            "point": "tech-ai-saas-6",
+            "how": "The question letters in, then the answers roll up."
+          },
+          {
+            "point": "tech-ai-saas-7",
+            "how": "Paper for the question, ink around the chosen system."
+          },
+          {
+            "point": "tech-ai-saas-8",
+            "how": "The drum spins once and settles within 4 s."
+          },
+          {
+            "point": "tech-ai-saas-9",
+            "how": "Each section change is a roll of the drum."
+          },
+          {
+            "point": "tech-ai-saas-10",
+            "how": "Menu words roll within 0.2 s."
+          },
+          {
+            "point": "tech-ai-saas-11",
+            "how": "Same question, answered by thumb."
+          },
+          {
+            "point": "tech-ai-saas-12",
+            "how": "Every letterform and picture is made for this site."
+          },
+          {
+            "point": "tech-ai-saas-13",
+            "how": "The chooser is the hero and the visitor operates it."
+          }
+        ],
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "builds for every sector",
+            "now": "builds sector by sector",
+            "rule": "No claim beyond the two live products"
+          },
+          {
+            "field": "message",
+            "was": "Choose your sector, one system",
+            "now": "Choose your business, one software system",
+            "rule": "Honest offer; offer named on the first screen"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Graphite engine and lit chambers",
+            "now": "Paper with a lettered drum",
+            "rule": "One coherent idea; named text pairs"
+          },
+          {
+            "field": "type",
+            "was": "Caps labels and longer display scale",
+            "now": "Approved families with Arabic line height",
+            "rule": "Arabic design rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "Drum with a longer list of names and glass cards",
+            "now": "Drum with two answers that every company can give",
+            "rule": "Live products only; the hook's promise is kept; no card sheet"
+          },
+          {
+            "field": "layout",
+            "was": "Rows written for a longer product list",
+            "now": "Rows for two live products with lines, buttons, Arabic page and footer",
+            "rule": "Signed brief primary action; S7; live products only"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products with marks and actions",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Member screen in an engine chamber with function names",
+            "now": "Member screen and concepts screen under their answers",
+            "rule": "Both products carried (4xs)"
+          },
+          {
+            "field": "motion",
+            "was": "Camera path along a block",
+            "now": "Drum turning and section reorder",
+            "rule": "Motion follows the concept's subject"
+          },
+          {
+            "field": "pagePicture",
+            "was": "Engine block page",
+            "now": "Drum page described row by row",
+            "rule": "Every row to the footer; screens as supplied"
+          }
+        ]
+      },
+      {
+        "id": "council-5",
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "statement": "S6",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "434C59",
+          "AEB7C4",
+          "F4F6F8",
+          "F7C948",
+          "5B6471"
+        ],
+        "screenIds": [
+          "client-cover"
+        ],
+        "shows": "product",
+        "angle": "The owner's view: calm and clarity across one day.",
+        "sectorPattern": "authority-badge",
+        "elementFamily": "surfaces",
+        "elementMood": "quiet",
+        "headline": "Begin every day knowing where you stand.",
+        "centralIdea": "The true luxury for an owner in each sector we build for is a clear view before the day begins, so the page runs from first light to evening in one room, around one calm pane of glass.",
+        "message": "MubinFlow gives UAE business owners one software system for their sector, with that sector's work in a single view: insurance brokerage or company marketing.",
+        "leadBelief": "A buyer trusts software most when a real, named, licensed Dubai company stands plainly behind it, and the work shows it.",
+        "lookAndFeel": "Cinematic photography of one quiet office in pale neutral light. Headline #F4F6F8 on #10151C over the shaded wall, body #AEB7C4 on #10151C; in daylight chapters #10151C on #F4F6F8 and #434C59 on #F4F6F8. Yellow fills the main action, label #10151C on #F7C948; the second action is outlined, label #F4F6F8 on #10151C.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Latin display 84 px, weight 300; lead 20 px; body 17/1.6. Arabic display line height 1.3, body line height 1.7, letter spacing 0."
+        },
+        "heroTreatment": "A tall pane of thick optical glass stands on a dark stone desk just after sunrise, holding the real brokerage home screen, captioned 'MubinFlow - Insurance Brokers · Example data'. A chair is pushed back and a coffee cup half full. Low, pale, neutral sun. The shaded wall on the start side carries the words.",
+        "layout": [
+          "Header: paper wordmark over shaded wall; Products, About, Contact; language switch",
+          "Sunrise: headline, message, yellow button 'Start MubinFlow - Marketing', outline button 'Book a MubinFlow - Insurance Brokers demo', the pane with the brokerage home screen, the two Live marks",
+          "Midday: 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', the cover screen (the customer's view), outline demo button",
+          "Afternoon: 'MubinFlow - Marketing: posts, ads, logos, websites and search content, and you approve every piece before it is used', the results screen on the desk among campaign proofs, yellow Start button",
+          "Evening: the company, the licence and 'We aim to be the strongest and most advanced software solution provider in the region.'",
+          "Arabic page: a mirrored room, words on the right and the pane on the left; screens and logo are never flipped",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark and has its own part of the day. 'Live · MubinFlow - Insurance Brokers' with 'Book a MubinFlow - Insurance Brokers demo'. 'Live · MubinFlow - Marketing' with 'Start MubinFlow - Marketing', which opens the client app."
+        },
+        "productAndWork": "At sunrise the pane holds the MubinFlow - Insurance Brokers home screen (broker-home), the brokerage's own view. At midday it shows the client cover screen, the customer's view. In the afternoon the same desk holds the MubinFlow - Marketing results screen (marketing-results) among campaign proofs. Screens are labelled Example data.",
+        "motion": "Sunrise crosses the desk within 4 s, with content usable at once; after that the light moves as the visitor scrolls. The pane brightens as it is read. Reduced motion: four finished stills, one for each time of day.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Full-length desktop landing page of cinematic photography of one quiet office across a day in pale neutral sun, one page from header to footer. Header over a shaded wall #10151C: supplied paper wordmark; Products, About, Contact; a language switch lettered 'EN / AR'. Sunrise row: headline 'Begin every day knowing where you stand.' in #F4F6F8 on #10151C; lead 'MubinFlow gives UAE business owners one software system for their sector, with that sector's work in a single view: insurance brokerage or company marketing.' in #AEB7C4 on #10151C; yellow button 'Start MubinFlow - Marketing' with label #10151C on #F7C948; outline button 'Book a MubinFlow - Insurance Brokers demo' in #F4F6F8 on #10151C; at right a tall glass pane on a dark stone desk holding the supplied file broker-home.webp exactly as supplied, captioned 'MubinFlow - Insurance Brokers · Example data'; low pale neutral sun, pushed-back chair, half-full cup, an empty room; marks 'Live · MubinFlow - Insurance Brokers' and 'Live · MubinFlow - Marketing'. Midday row: the line 'MubinFlow - Insurance Brokers: sales, service, claims, finance and payroll in one place.', the supplied file client-cover.webp exactly as supplied inside the pane, captioned 'Customer view · Example data', and the outline button 'Book a MubinFlow - Insurance Brokers demo'. Afternoon row: the line 'MubinFlow - Marketing: posts, ads, logos, websites and search content. You approve every piece before it is used.', the desk with the supplied screen marketing-results exactly as supplied, captioned 'Example data', among campaign proofs without lettering, and the yellow button 'Start MubinFlow - Marketing'. Evening row: the room darkening beside the words 'We aim to be the strongest and most advanced software solution provider in the region.' Footer in #AEB7C4 on #10151C, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'. Use supplied screen files unchanged; draw no interface."
+        },
+        "distinct": {
+          "name": "First Light",
+          "idea": "A clear view before the day begins, in one room.",
+          "story": "Sunrise to evening, each hour carrying one part of the company.",
+          "structure": "timeline",
+          "visualWorld": "photography",
+          "heroDevice": "cinemagraph",
+          "paletteFamily": "brand-led",
+          "differsFrom": "The sole concept told through time and the owner's feeling."
+        },
+        "scenes": [
+          {
+            "subject": "The pane at sunrise",
+            "source": "Made photograph with depth map; screen broker-home",
+            "camera": "Slow push toward the pane",
+            "visitor": "Moves the light with pointer or finger"
+          },
+          {
+            "subject": "The cover screen at midday",
+            "source": "Same room and pane; screen client-cover",
+            "camera": "Comes square to the glass",
+            "visitor": "Presses the demo button"
+          },
+          {
+            "subject": "The desk in the afternoon",
+            "source": "Made photograph of the same desk; screen marketing-results",
+            "camera": "Tilts down to the desk",
+            "visitor": "Spreads the proofs and presses Start MubinFlow - Marketing"
+          },
+          {
+            "subject": "The room at evening",
+            "source": "Made photograph, same room",
+            "camera": "Pulls back to the whole room",
+            "visitor": "Drags the sun to any hour"
+          }
+        ],
+        "barPoints": [
+          {
+            "point": "any-1",
+            "how": "The same room and pane return in every chapter."
+          },
+          {
+            "point": "any-2",
+            "how": "One set of photographs made for MubinFlow."
+          },
+          {
+            "point": "any-3",
+            "how": "Light changes by hand and by scroll."
+          },
+          {
+            "point": "any-4",
+            "how": "Ink, paper and pale daylight; yellow marks the main action."
+          },
+          {
+            "point": "any-5",
+            "how": "Menu slides in as a pane of glass."
+          },
+          {
+            "point": "any-6",
+            "how": "Buttons lift in light within 0.3 s."
+          },
+          {
+            "point": "any-7",
+            "how": "Phone: a portrait composition, words above, pane below."
+          },
+          {
+            "point": "tech-ai-saas-1",
+            "how": "A glass pane on a desk."
+          },
+          {
+            "point": "tech-ai-saas-2",
+            "how": "The pane and desk run through four hours."
+          },
+          {
+            "point": "tech-ai-saas-3",
+            "how": "Scroll moves camera and sun."
+          },
+          {
+            "point": "tech-ai-saas-4",
+            "how": "Morning light strikes the pane and the brokerage screen becomes readable."
+          },
+          {
+            "point": "tech-ai-saas-5",
+            "how": "The light follows the visitor."
+          },
+          {
+            "point": "tech-ai-saas-6",
+            "how": "Headline surfaces from the shaded wall as light arrives."
+          },
+          {
+            "point": "tech-ai-saas-7",
+            "how": "Ground follows the hour from ink to paper to ink."
+          },
+          {
+            "point": "tech-ai-saas-8",
+            "how": "Sunrise crosses the desk within 4 s; content usable at once."
+          },
+          {
+            "point": "tech-ai-saas-9",
+            "how": "Each change is the sun moving on."
+          },
+          {
+            "point": "tech-ai-saas-10",
+            "how": "Menu words catch a highlight within 0.2 s."
+          },
+          {
+            "point": "tech-ai-saas-11",
+            "how": "Same day, upright, moved by touch."
+          },
+          {
+            "point": "tech-ai-saas-12",
+            "how": "Every photograph is made for this site."
+          },
+          {
+            "point": "tech-ai-saas-13",
+            "how": "A sun control the visitor drags to see each product's hour."
+          }
+        ],
+        "corrections": [
+          {
+            "field": "headline",
+            "was": "Opened on an action word",
+            "now": "Opens on 'Begin'",
+            "rule": "An action label names its product (signed-facts)"
+          },
+          {
+            "field": "centralIdea",
+            "was": "for an owner",
+            "now": "for an owner in each sector we build for",
+            "rule": "Whole offer (4xr)"
+          },
+          {
+            "field": "message",
+            "was": "Listed record types of one product for the family",
+            "now": "That sector's work in a single view, one software system, both fields named",
+            "rule": "Whole offer (4xr); offer named on the first screen"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Obsidian monolith",
+            "now": "One photographed room in pale neutral light",
+            "rule": "Look matches the idea; named text pairs; kept brand"
+          },
+          {
+            "field": "type",
+            "was": "Fixed pixel list",
+            "now": "Approved families with Arabic line height",
+            "rule": "Arabic design rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "Pane with glass cards",
+            "now": "Pane holding the brokerage's home screen",
+            "rule": "The owner's own view; no card sheet"
+          },
+          {
+            "field": "layout",
+            "was": "Rows written for a longer product list",
+            "now": "Rows for two live products with lines, buttons, Arabic page and footer",
+            "rule": "Signed brief primary action; S7; live products only"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products with marks and actions",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Screen on a monolith facet",
+            "now": "Brokerage, customer and Marketing screens across the day, each view named",
+            "rule": "Both products carried (4xs)"
+          },
+          {
+            "field": "motion",
+            "was": "Camera around a monolith",
+            "now": "The sun across one room, automatic movement ending within 4 s",
+            "rule": "Motion follows the concept's subject; motion pause rule"
+          },
+          {
+            "field": "pagePicture",
+            "was": "Monolith first screen",
+            "now": "A day described row by row",
+            "rule": "Every row to the footer; screens as supplied"
+          }
+        ]
+      },
+      {
+        "id": "council-6",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "The council did not put it among its five; the five differ more from one another.",
+        "statement": "S3",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "232B36",
+          "5B6471",
+          "AEB7C4",
+          "F4F6F8",
+          "F7C948",
+          "434C59"
+        ],
+        "screenIds": [
+          "company-fleet"
+        ],
+        "shows": "product",
+        "angle": "A typographic index of sectors.",
+        "sectorPattern": "proof-wall",
+        "elementFamily": "lists",
+        "elementMood": "editorial",
+        "headline": "Start with your sector.",
+        "centralIdea": "The Index. Huge sector names stand as a typographic index on the first screen. Pick one and the page answers with that system. A MubinFlow - Insurance Brokers pick travels to Contact already chosen. The live MubinFlow - Insurance Brokers entry opens the real fleet screen.",
+        "message": "Choose your sector and take one step. For MubinFlow - Insurance Brokers, the form already knows your choice. MubinFlow - Insurance Brokers is live.",
+        "leadBelief": "An owner trusts a platform that starts from their own business, and a working first action proves it before any claim does.",
+        "lookAndFeel": "Editorial type on ground #10151C: names #F4F6F8 on #10151C, notes #AEB7C4 on #10151C, hairline rules.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Index names 88 px; body 16 px. Arabic line height 1.3, letter spacing 0."
+        },
+        "heroTreatment": "Two product names stand as a tall index; the chosen one opens its system beside it.",
+        "layout": [
+          "Header: paper wordmark; Products, About, Contact; language switch",
+          "Index of the two products with headline and message",
+          "MubinFlow - Insurance Brokers entry with fleet screen",
+          "MubinFlow - Marketing entry with made picture",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark: 'Live · MubinFlow - Insurance Brokers' with 'Book a MubinFlow - Insurance Brokers demo'; 'Live · MubinFlow - Marketing' with 'Start MubinFlow - Marketing'."
+        },
+        "productAndWork": "The real company fleet screen, labelled Example data, under MubinFlow - Insurance Brokers; a made picture under MubinFlow - Marketing.",
+        "motion": "Choosing a name slides the index and brings its system in. Reduced motion: still frames.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page, ground #10151C. Header: supplied paper wordmark, Products, About, Contact, a language switch lettered 'EN / AR'. Index of 'MubinFlow - Insurance Brokers' and 'MubinFlow - Marketing' in #F4F6F8 on #10151C; supplied file company-fleet.webp as supplied; unlettered campaign photograph. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'."
+        },
+        "distinct": {
+          "name": "The Index",
+          "idea": "Sector names as a typographic index.",
+          "story": "Read the index, open an entry.",
+          "structure": "grid-index",
+          "visualWorld": "editorial-print",
+          "heroDevice": "headline-only",
+          "paletteFamily": "brand-led",
+          "differsFrom": "Type set as a printed index with no object."
+        },
+        "corrections": [
+          {
+            "field": "centralIdea",
+            "was": "Short product name; every pick travels to Contact",
+            "now": "Exact product name; the Insurance Brokers pick travels to Contact",
+            "rule": "Suite record; signed actions"
+          },
+          {
+            "field": "message",
+            "was": "The form already knows your choice",
+            "now": "Tied to MubinFlow - Insurance Brokers",
+            "rule": "Signed actions; suite record"
+          },
+          {
+            "field": "lookAndFeel",
+            "was": "Light pool and amber selection",
+            "now": "Type and rules",
+            "rule": "Yellow on the action only; named text pairs"
+          },
+          {
+            "field": "type",
+            "was": "Mono labels",
+            "now": "Approved families",
+            "rule": "Owner font rule"
+          },
+          {
+            "field": "heroTreatment",
+            "was": "A longer index",
+            "now": "Two names",
+            "rule": "Live products only"
+          },
+          {
+            "field": "layout",
+            "was": "Rows written for a longer product list",
+            "now": "Two products and footer",
+            "rule": "Live products only; S7"
+          },
+          {
+            "field": "suite",
+            "was": "Council suite record",
+            "now": "Two live products",
+            "rule": "Suite record"
+          },
+          {
+            "field": "productAndWork",
+            "was": "Fleet screen only",
+            "now": "Both products",
+            "rule": "4xs"
+          },
+          {
+            "field": "motion",
+            "was": "Light pool",
+            "now": "Index slide",
+            "rule": "Matches the hero"
+          },
+          {
+            "field": "pagePicture",
+            "was": "First screen",
+            "now": "Page with footer",
+            "rule": "Footer lines word for word"
+          }
+        ]
+      },
+      {
+        "id": "two-doors",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "It reads as two separate companies sharing a page, against the one-family idea.",
+        "statement": "S2",
+        "logo": "mubinflow-wordmark-ink.svg",
+        "palette": [
+          "F4F6F8",
+          "10151C",
+          "F7C948"
+        ],
+        "screenIds": [],
+        "shows": "none",
+        "angle": "Two entrances.",
+        "sectorPattern": "industry-led",
+        "elementFamily": "cards",
+        "elementMood": "editorial",
+        "headline": "Two sectors, one standard of work.",
+        "centralIdea": "Two doors stand side by side and the visitor walks through the one that fits.",
+        "message": "MubinFlow has a complete system for UAE insurance brokerages and one for company marketing.",
+        "leadBelief": "People find their own entrance faster than they read a list.",
+        "lookAndFeel": "Paper collage, text #10151C on #F4F6F8.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Display 72 px; Arabic line height 1.3, letter spacing 0."
+        },
+        "heroTreatment": "Two tall collaged doorways of paper and print.",
+        "layout": [
+          "Header: ink wordmark; Products, About, Contact; language switch",
+          "Two doors with their buttons",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark: 'Live · MubinFlow - Insurance Brokers' and 'Live · MubinFlow - Marketing', one door each."
+        },
+        "productAndWork": "Collaged print stands in for both products.",
+        "motion": "A door widens under the pointer.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page on #F4F6F8 with the supplied ink wordmark, a language switch lettered 'EN / AR', two collaged doorways named 'MubinFlow - Insurance Brokers' and 'MubinFlow - Marketing' in #10151C on #F4F6F8, and a footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'."
+        },
+        "distinct": {
+          "name": "Two Doors",
+          "idea": "Choose a doorway.",
+          "story": "Stand between two entrances and pass through one.",
+          "structure": "split-screen",
+          "visualWorld": "collage",
+          "heroDevice": "collage",
+          "paletteFamily": "pastel",
+          "differsFrom": "A split of two halves."
+        }
+      },
+      {
+        "id": "live-desk",
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "It reads as one product's dashboard.",
+        "statement": "S4",
+        "logo": "mubinflow-wordmark-paper.svg",
+        "palette": [
+          "10151C",
+          "F4F6F8",
+          "F7C948"
+        ],
+        "screenIds": [
+          "company-overview"
+        ],
+        "shows": "product",
+        "angle": "The product as the page.",
+        "sectorPattern": "proof-wall",
+        "elementFamily": "figures",
+        "elementMood": "precise",
+        "headline": "See your company's work at once.",
+        "centralIdea": "The working screen itself is the front page.",
+        "message": "MubinFlow gives UAE companies complete sector systems with their work in view.",
+        "leadBelief": "Seeing the product settles doubt.",
+        "lookAndFeel": "Dark interface field, text #F4F6F8 on #10151C.",
+        "type": {
+          "families": "Inter Display headings, Inter text, IBM Plex Sans Arabic for Arabic",
+          "scale": "Display 64 px; Arabic line height 1.3, letter spacing 0."
+        },
+        "heroTreatment": "The company overview screen fills the first screen.",
+        "layout": [
+          "Header: paper wordmark; Products, About, Contact; language switch",
+          "Full screen of MubinFlow - Insurance Brokers",
+          "MubinFlow - Marketing section",
+          "Footer: maker, licence, copyright, Privacy, Terms"
+        ],
+        "suite": {
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": [],
+          "coming": [],
+          "how": "Each live product shows a Live mark: 'Live · MubinFlow - Insurance Brokers' and 'Live · MubinFlow - Marketing'."
+        },
+        "productAndWork": "The real company overview screen, labelled Example data, from MubinFlow - Insurance Brokers.",
+        "motion": "The screen pans with scroll.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "Desktop page on #10151C with the supplied paper wordmark, a language switch lettered 'EN / AR', the supplied file company-overview.webp as supplied captioned 'Example data', a section named 'MubinFlow - Marketing' in #F4F6F8 on #10151C, and a footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', 'Privacy', 'Terms'."
+        },
+        "distinct": {
+          "name": "The Live Desk",
+          "idea": "The product is the page.",
+          "story": "Scroll through one working screen.",
+          "structure": "dashboard-first",
+          "visualWorld": "data-ui",
+          "heroDevice": "live-product-ui",
+          "paletteFamily": "earthy",
+          "differsFrom": "An interface with no scene around it."
+        }
+      }
+    ],
+    "conceptComments": [
+      {
+        "concept": "council-1",
+        "by": "creative-director",
+        "point": "Review 1, points 1 to 15: primary action, Marketing screen, whose view, product lines and row buttons, aim words, 'EN / AR', Arabic row, product on the first screen, message, lead belief, proof row, plate selector.",
+        "status": "done",
+        "answer": "All made. Yellow is on Start MubinFlow - Marketing; the approvals screen is on the second plate and the claim screen, named as the customer's view, on the front plate."
+      },
+      {
+        "concept": "council-2",
+        "by": "creative-director",
+        "point": "Review 1, points 1 to 8, 11 and 17 to 20: shared corrections, one slab row for both worlds, company marketing room, broker and client views, Arabic row, chooser row.",
+        "status": "done",
+        "answer": "All made. The renewals screen is on the broker's desk, the company overview is named as the corporate client's view, and the calendar screen is in the marketing room."
+      },
+      {
+        "concept": "council-2",
+        "by": "creative-director",
+        "point": "Review 1, point 16: headline 'Run your brokerage or marketing on MubinFlow.'",
+        "status": "done",
+        "answer": "The suggested line shares 50% of the council's words, under the 60% floor, so it reads 'Whatever you run, brokerage or marketing: MubinFlow.', which keeps the council's words and limits the promise to the two products."
+      },
+      {
+        "concept": "council-3",
+        "by": "creative-director",
+        "point": "Review 1, points 1 to 11 and 21 to 24: shared corrections, full-width loop, Marketing first, suite-first, message, hero text pairs, palette family.",
+        "status": "done",
+        "answer": "All made. The message names insurance brokerage and company marketing, and the central idea says it covers each sector we build for."
+      },
+      {
+        "concept": "council-4",
+        "by": "creative-director",
+        "point": "Review 1, points 1 to 8, 25 and 26: shared corrections, the two answers, 'software' in the message.",
+        "status": "done",
+        "answer": "All made. The concepts screen is in the Marketing answer and the buttons stay under the drum."
+      },
+      {
+        "concept": "council-5",
+        "by": "creative-director",
+        "point": "Review 1, points 1 to 9 and 27 to 31: shared corrections, screen at sunrise, broker view, fields of work, motion within 5 seconds, brand-led palette.",
+        "status": "done",
+        "answer": "All made. The brokerage home screen is in the pane at sunrise, the sunrise ends within 4 s and the sun is pale and neutral."
+      },
+      {
+        "concept": "live-desk",
+        "by": "creative-director",
+        "point": "Review 1, point 32: remove the claim that Marketing has no filed screens.",
+        "status": "done",
+        "answer": "Removed."
+      },
+      {
+        "concept": "council-6",
+        "by": "creative-director",
+        "point": "Review 1, point 33: the form claim holds for MubinFlow - Insurance Brokers only.",
+        "status": "done",
+        "answer": "Message and central idea tied to MubinFlow - Insurance Brokers."
+      },
+      {
+        "concept": "council-1",
+        "by": "creative-director",
+        "point": "Review 1, point 34: name the Marketing screens in the swap test.",
+        "status": "done",
+        "answer": "Named."
+      }
+    ],
+    "conceptReview": {
+      "job": "agency-only"
+    }
+  }
+}

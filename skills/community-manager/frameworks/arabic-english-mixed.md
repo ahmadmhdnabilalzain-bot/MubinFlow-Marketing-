@@ -66,7 +66,7 @@ owns Arabic quality; this file says what you decide before asking.
 | "وصلني الطلب" (no marker) | "شكراً لتواصلكم" (neutral plural) |
 
 Written by this rule [judgment]; run the automated Arabic check
-(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+(the gate runs `skills/arabic-editor/scripts/text-hygiene.mjs`
 and `dialect-markers.mjs`; steps in
 `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
 ; no

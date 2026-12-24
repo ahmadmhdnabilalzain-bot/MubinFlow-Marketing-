@@ -1422,12 +1422,14 @@
     "next level, harness the power, navigate the landscape, ",
     "delve, tapestry, testament, journey (for a purchase), \"in ",
     "today's fast-paced world\", \"look no further\", \"whether ",
-    "you're X or Y\", \"it's not just X, it's Y\"."
+    "you're X or Y\", \"it's not just X, it's Y\". The one shared ",
+    "list, both languages: `org/stock-words.json`."
    ],
    "applies": [
     "page",
     "picture",
-    "arabic"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "gate": [
@@ -29703,6 +29705,11 @@
     "allowed model; a check fails when a page, a line or its ",
     "hand-over is missing."
    ],
+   "also": [
+    "tools/guide-coverage.test.mjs",
+    "tools/review-guide-gate.test.mjs",
+    "packages/media-gen/tests/review-guide-door.test.ts"
+   ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
@@ -29822,7 +29829,8 @@
     "tools/site-bar-check.test.mjs",
     "tools/rich-media-record.test.mjs",
     "tools/site-optimise.test.mjs",
-    "tools/order-wiring.test.mjs"
+    "tools/order-wiring.test.mjs",
+    "tools/sector-bar.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

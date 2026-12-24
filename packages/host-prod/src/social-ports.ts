@@ -25,6 +25,7 @@ import {
   mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
   type SocialForm,
 } from "./social-form";
+import { socialDialect } from "./social-dialect";
 import { requestedLanguages }
   from "../../../tools/lib/social-languages.mjs";
 import { briefFacts, plain, socialRules, type FactsBody }
@@ -109,11 +110,30 @@ export function briefOfBook(h: ProdHost) {
     const asked = await askedLanguages(h, c, o,
       forms ? (await readSocialForm(forms, c, o))?.answers : undefined,
       doc.body);
+    // 5bf: no social work starts until the client has said which
+    // language (the ads order answers on its own form)
+    // only a signup for another service answers elsewhere; with no
+    // signup record at all, nobody has answered: hold and ask
+    const order = await h.ports.store.get(c, "signup-order", o);
+    if (!asked && !(order.ok && order.record.service !== SOCIAL_SERVICE)) {
+      throw new Error(`order ${o}: the client has not said which `
+        + "language they want; ask before any work starts");
+    }
+    // a dialect asked for goes to the writer, which holds (5bf)
+    const dialect = await socialDialect(h.ports.store, c, o);
     return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
-        ...(asked ? { languages: asked } : {}) }, o);
+        ...(asked ? { languages: asked } : {}),
+        ...(dialect ? { dialect } : {}) }, o);
   };
 }
+
+/** The caption gates' view of a brief: both languages only when asked
+ * (none means English alone, 4yz). */
+export const captionRulesOf = (b: { languages?: ("en" | "ar")[];
+  mustNotSay?: string[] }) => ({ languages: b.languages ?? ["en" as const],
+  never: b.mustNotSay ?? [], said: JSON.stringify({ ...b,
+    mustNotSay: undefined, claimRules: undefined }) });
 
 type Floor = { floor?: { language?: { value?: string } } };
 
@@ -125,10 +145,11 @@ async function askedLanguages(h: ProdHost, c: string, o: string,
     marketingChatKey(c, "organic-social"));
   const chat = r.ok && r.record.order === o ? r.record : undefined;
   const fromSite = chat?.prefilled?.["language"] === "site-study";
+  // 5bf: "English" on the form is an answer too, when nothing else says
   return requestedLanguages({ form: form?.languages,
     voice: form?.voiceover?.language,
     ...(fromSite ? {} : { chat: chat?.floor["language"]?.value,
-      brief: (body as Floor).floor?.language?.value }) });
+      brief: (body as Floor).floor?.language?.value }) }) ?? form?.languages;
 }
 
 /** The runner's wiring: the seams, and (an older wiring) its own reader
@@ -159,6 +180,10 @@ SocialOrderPorts {
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
+    // what a caption is checked against: the order's signed-off brief
+    captionRules: async (c, o) => await orderOf(c, o)
+      ? captionRulesOf(await briefOfBook(h)(c, o))
+      : base?.captionRules?.(c, o),
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
     bestHours: acts.bestHours!,

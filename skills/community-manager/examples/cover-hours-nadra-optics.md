@@ -18,7 +18,7 @@ Hours with a name against them: 4 x 5 + 2 = 22. Off: 168 - 22 = 146,
 87 per cent of the week. The shop logs 5 to 6 health-related questions
 a week (eye pain after lenses, a swollen lid).
 
-Run: `node scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6`
+Apply by reading: `scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6`
 gives `expected: [4, 5]` (4.35 and 5.21, rounded). Written: "4 to 5
 of them a week arrive with nobody on the list." The reception's 66
 hours do not set this.

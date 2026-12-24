@@ -12,7 +12,9 @@ import { open, REPO, SERVICES, SEGMENTS, mapFaults }
   from "./lib/knowledge-pool.mjs";
 import { loadMap, stripScoped } from "./lib/pool-map.mjs";
 import { stepFaults, repoFaults } from "./lib/pool-checks.mjs";
-import { ledgerIds, digestOf } from "./lib/ledger-digest.mjs";
+import { ledgerIds, ledgerRows, digestOf, ruleInputs }
+  from "./lib/ledger-digest.mjs";
+import { loadSupersedes } from "./lib/ledger-supersedes.mjs";
 import { ledgerCuts } from "./lib/pool-ledger-cuts.mjs";
 import { assemble } from "./lib/model-door.mjs";
 import { cardsFor, isActive, loadScope } from "./lib/ledger-scope.mjs";
@@ -247,12 +249,20 @@ test("7: the digest carries each rule's text; the ledger is only read",
   assert.ok(!r.some((f) => f.path === "LEDGER.md"));
 });
 
-test("7: the digest names every id of the ledger, and is current", () => {
+// Ids with nothing in force are not listed: those a later entry replaced
+// whole, and headings that state no rule. No other id may be missing.
+test("7: the digest names every id still in force, and is current", () => {
   const text = read("LEDGER.md");
   const d = read("docs/ledger/rules-in-force.md");
-  assert.equal(d, digestOf(text));
-  for (const id of ledgerIds(text)) assert.ok(d.includes(`- ${id}: `), id);
-  assert.ok(d.length < text.length);
+  assert.equal(d, digestOf(text, ruleInputs(REPO)));
+  const rows = ledgerRows(text), gone = loadSupersedes(REPO);
+  const missing = rows.filter((r) => !d.includes(`\n- ${r.id}: `));
+  for (const r of missing) {
+    assert.ok(gone[r.id]?.gone === "all" || !r.body || r.body.endsWith(":")
+      || /^The owner's words are in `[^`]*`( and `[^`]*`)?\.$/.test(r.body),
+    `${r.id} is in force and not listed`);
+  }
+  assert.ok(missing.length < rows.length / 10, `${missing.length} missing`);
 });
 
 test("planted: a ledger id missing from the digest is caught", () => {

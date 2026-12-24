@@ -581,3 +581,28 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/marketing-analyst/frameworks/list-health-and-deliverability.md line 9.
   Said: the CRM and email specialist sends and fixes. Now: the specialist
   advises; the client sends. Why: we send no campaign (4uf).
+- skills/managing-director/frameworks/contract-terms.md: let a small change be
+  absorbed free and a second favour go unpaid; now only a fact correction is
+  free, all other extra work is a new order.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md: spoke of
+  affording and delaying a hire; we hire nobody: now cost and spend.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md: worked
+  example showed net 30 invoices as if credit were given; now says we give
+  none.
+- `skills/managing-director/frameworks/contract-terms.md`:
+  New orders: a change under AED 10 absorbed free; no concession. Now every
+  change outside the free rounds is priced.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  failure modes: cap unpaid fees at one month; fees are paid in advance. Now
+  says so.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  the invoice-date method used net 30 terms with no word that orders are
+  paid before work. Added.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  line 121: the 31 January figure of 148,000 relied on a December invoice it
+  did not name; named
+
+## gates-reach review mends
+
+- skills/logo-designer/templates/logo-brief.md
+- skills/managing-director/examples/positioning-and-catalogue-case.md

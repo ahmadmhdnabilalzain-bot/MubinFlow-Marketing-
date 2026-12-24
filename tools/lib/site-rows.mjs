@@ -33,10 +33,13 @@ const brandLine = (f) => String(f.brand ?? '').split(/(?<=\.)\s+/)[0]
 function sentencesOf(name, f) {
   const own = productOf(name, f);
   if (name.toLowerCase() === 'home') {
-    const names = list(f.products).map((p) => p.name).join(' and ');
+    const all = list(f.products).map((p) => p.name);
+    const names = [all.slice(0, -1).join(', '), all.at(-1)]
+      .filter(Boolean).join(' and ');
     return { must: [brandLine(f)
       || 'Say what the business offers and lead to the main action.',
-    ...(names ? [`Shows both live products: ${names}.`] : [])],
+    ...(names ? [`Shows ${all.length > 2 ? 'every' : 'both'} live product${
+      all.length > 2 ? '' : 's'}: ${names}.`] : [])],
     may: list(f.products).filter((p) => p.kind)
       .map((p) => stop(oneAction(p))) };
   }

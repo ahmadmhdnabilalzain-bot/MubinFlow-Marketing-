@@ -26,7 +26,7 @@ From two secondary compilations, [S5311], and the pack's own
 - **YouTube title**: 100; description 5,000. [S5311]
 - **Threads post**: 500 characters. [S5311]
 
-Run `node skills/social-media-manager/scripts/caption-check.mjs` with
+The gate runs `skills/social-media-manager/scripts/caption-check.mjs` with
 `--platform instagram --text "..."` to test a caption. It reports the
 length, the characters before the cut, the hashtag count, and
 whether the text mixes two languages in one block. Run here; see its

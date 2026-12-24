@@ -1,0 +1,72 @@
+== call: draft, 48991 characters
+craft pages: skills/media-generation/film-method.md
+  skills/generation-specialist/frameworks/prompt-method.md
+  skills/media-generation/video-from-image.md
+  skills/video-editing/performance-prompts.md
+  skills/generation-specialist/frameworks/camera-and-motion-words.md
+  skills/video-editing/performance-prompts.md
+  docs/benchmarks/makers/video-muse.md
+  docs/benchmarks/makers/video-muse-road.md
+  docs/benchmarks/makers/video-muse-owner.md
+  skills/media-generation/muse-prompting.md
+  skills/media-generation/photographed-people.md
+  skills/media-generation/video-from-text.md
+  skills/media-generation/choosing-models.md
+whole docs/benchmarks/makers/video-muse.md: yes
+whole docs/benchmarks/makers/video-muse-road.md: yes
+whole docs/benchmarks/makers/video-muse-owner.md: yes
+== call: review, 41969 characters
+craft pages: skills/video-editing/performance-prompts.md
+  docs/benchmarks/makers/video-muse.md
+  docs/benchmarks/makers/video-muse-road.md
+  docs/benchmarks/makers/video-muse-owner.md
+  skills/media-generation/film-method.md
+  skills/media-generation/judging.md
+  skills/taste/slop-picture-film.md
+  skills/video-editing/performance-failures.md
+  skills/generation-specialist/frameworks/fault-causes-film.md
+whole docs/benchmarks/makers/video-muse.md: yes
+whole docs/benchmarks/makers/video-muse-road.md: yes
+whole docs/benchmarks/makers/video-muse-owner.md: yes
+== call: adjust, 49093 characters
+craft pages: skills/media-generation/film-method.md
+  skills/generation-specialist/frameworks/prompt-method.md
+  skills/media-generation/video-from-image.md
+  skills/video-editing/performance-prompts.md
+  skills/generation-specialist/frameworks/camera-and-motion-words.md
+  skills/video-editing/performance-prompts.md
+  docs/benchmarks/makers/video-muse.md
+  docs/benchmarks/makers/video-muse-road.md
+  docs/benchmarks/makers/video-muse-owner.md
+  skills/media-generation/muse-prompting.md
+  skills/media-generation/photographed-people.md
+  skills/media-generation/video-from-text.md
+  skills/media-generation/choosing-models.md
+whole docs/benchmarks/makers/video-muse.md: yes
+whole docs/benchmarks/makers/video-muse-road.md: yes
+whole docs/benchmarks/makers/video-muse-owner.md: yes
+== start of the guide as the writer receives it
+# Muse Video 2: how to write
+
+Meta's guide and cookbook, read 2026-12-24, in our words. Fields:
+[video-muse-road.md](video-muse-road.md). The owner's points:
+[video-muse-owner.md](video-muse-owner.md).
+
+## Order and wording
+
+- Official: write it like a shot: who, where, what happens, the camera.
+- Official: describe only what is seen and heard; notes to an editor
+  ("add a title later") get rendered into the picture or sound.
+- Official: say what is wanted, not what is not; naming an unwanted thing
+  can bring it in. Plain "no speech" and "no music" are the exception.
+- Official: keep the client's own wording; heavy rewriting makes it
+  worse.
+- Official: one idea a clip: one clear action or a short run of beats.
+
+## Length, shots and clock
+
+- Official: about 10 s gives the best quality and following.
+- Official: a longer single take suits one continuous action with few
+  beats; detailed
+== builder fields {"mode":"generate","duration":8,"aspect_ratio":"9:16"}
+== fal plan {"endpoint":"meta/muse-video-2/text-to-video","model":"muse_video_2_0","fn":"text-to-video","body":{"prompt":"Medium shot. Camera: slow push-in. A baker in a plain white ...","duration":8,"resolution":"720p","aspect_ratio":"9:16"},"cost":640000,"uploads":[]}

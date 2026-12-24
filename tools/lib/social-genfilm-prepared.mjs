@@ -120,11 +120,25 @@ export const readMade = (file) => {
 const refused = (name, why) => ({ unprepared: true, prepared: name, error:
   `the film is not prepared, so nothing paid was sent: ${why.join('; ')}` });
 
+/** The shot a test take shows: the hardest of those nothing backs yet,
+ * else the hardest of the film. */
+function tested(list, open, plan) {
+  const shots = Array.isArray(list.shotList) ? list.shotList : [];
+  const wanted = shots.filter((e) => open.includes(e.shot));
+  const from = wanted.length ? wanted : shots;
+  return from.find((e) => e.hardest) ?? from.find((e) => e.person)
+    ?? shots.find((e) => e.shot === plan[0]?.id);
+}
+
 /** Whether one short test take may be asked for instead of refusing: all
- * else is on file, the script approved, at most one judged take before. */
-function takeAllowed({ rest, takes, approved }) {
-  const last = takes.at(-1);
-  if (rest.length || takes.length >= 2 || last?.pass === true) return false;
+ * else is on file, the script approved, and for this framing no take has
+ * passed and at most one was judged before. A verdict backs one framing
+ * only, so each framing that nothing backs has its own. */
+function takeAllowed({ rest, takes, shot, approved }) {
+  const mine = takes.filter((t) => !t.shot?.framing || !shot?.framing
+    || t.shot.framing === shot.framing);
+  const last = mine.at(-1);
+  if (rest.length || mine.length >= 2 || last?.pass === true) return false;
   return (!last || (last.pass === false && str(last.judged))) && approved;
 }
 
@@ -155,13 +169,14 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   const name = `${id}-prepared.json`;
   fs.writeFileSync(path.join(dir, name), `${JSON.stringify({ list,
     missing: why }, null, 1)}\n`);
-  if (!why.length) return { models: Object.fromEntries(shotList.map((e) =>
+  if (!why.length) return { list, models: Object.fromEntries(shotList.map((e) =>
     [e.shot, { model: e.model, modelReason: e.reason,
       said: saidOf(e) }])) };
   const rest = all.filter((x) => !x.startsWith('testTake')
     && x !== 'the list has no testTake');
-  if (takeAllowed({ rest, takes, approved })) return { test: { list, takes,
-    pair: open.length > 0, name } };
+  const shot = list && tested(list, open, plan);
+  if (takeAllowed({ rest, takes, shot, approved })) return { test: { list,
+    takes, shot, pair: open.length > 0, name } };
   return { refused: refused(name, [...why, ...approved ? []
     : ['the script is not approved, so no test take is asked']]) };
 }

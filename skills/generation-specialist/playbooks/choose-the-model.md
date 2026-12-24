@@ -58,13 +58,16 @@ or Happy Wan. No other model is named in any plan.
   4K (`LEDGER.md` 5ay). Default output is the platform's
   delivery size, e.g. 1080x1920 for Reels. Take the smallest tier that
   reaches the delivery size [judgment].
-- Film where live action, UGC or a cinematic feel at 720p serves, with
-  reference pictures, videos or audio: start with Muse Video 2.0; keep
-  results side by side and move the shot to Happy Wan when they say so.
-- Film that needs a start or end frame, 1080p, or more than 30 s: Happy
-  Wan.
-- A clip from an accepted still: Happy Wan image to video, with the end
-  frame when the ending is fixed.
+- A film shot: chosen for that shot from kept results
+  (`org/film-model-results.json`), else one small test of both; no model
+  is fixed to a kind of shot. Where a person's realism is not in question
+  Muse Video 2 is the default ([film method](
+  ../../media-generation/film-method.md)).
+- Film that needs an end frame, 1080p, or more than 30 s: Happy Wan.
+- A clip from an accepted still: image to video on the shot's model
+  (Happy Wan when the ending is fixed by a second still).
+- A model without its complete guide record makes no paid film or
+  picture (5aw): write the record first or use one that has it.
 - A fix to an accepted clip: video edit on the same model, with the scope
   and the content to keep.
 - Vector or interface motion, walkthroughs, exact CGI: not a model; our

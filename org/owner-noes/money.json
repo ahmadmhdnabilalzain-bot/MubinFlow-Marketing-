@@ -194,12 +194,12 @@
     "fixed package prices"
    ],
    "block": {
-    "file": "tools/price-truth.test.mjs",
-    "fn": "codeProblems"
+    "file": "packages/engine/src/marketing/proposal-price.ts",
+    "fn": "marketingFixedPriceFils"
    },
    "attempt": {
-    "file": "tools/price-truth.test.mjs",
-    "test": "planted: a price computed from cost"
+    "file": "packages/engine/tests/marketing/proposal.test.ts",
+    "test": "refuses an item not in the table: no price"
    }
   }
  ]

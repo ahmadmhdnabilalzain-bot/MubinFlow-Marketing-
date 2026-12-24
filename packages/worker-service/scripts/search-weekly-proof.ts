@@ -38,7 +38,7 @@ const row = JOBS.find((j) => j.id === "search-order")!;
 const tick = (at: string) => searchJobs(e, row, "demo", at);
 
 await startSearchOrder(records, "demo", "S1", "https://demo-bakery.example/",
-  true);
+  true, undefined, ["en", "ar"]);
 await tick("2026-12-21T08:00:00Z");
 for (const [s, p] of [["brief"], ["readback", "yes"], ["payment",
   "evt"]] as const) await recordClientStep(records, "demo", "S1", s, p);

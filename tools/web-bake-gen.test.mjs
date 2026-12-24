@@ -88,8 +88,8 @@ test('scene-sequence bakes a clip of its looks, with a poster, and '
     'stream=nb_read_frames,codec_name', '-of', 'json',
     path.join(o.dir, mp4)]).stdout);
   assert.equal(j.streams[0].codec_name, 'h264');
-  // two 1 s shots joined by 0.3 s at 24 fps: 1.7 s = 41 frames
-  assert.equal(Number(j.streams[0].nb_read_frames), 41);
+  // two 1 s shots joined by 0.3 s at 30 fps: 1.7 s = 51 frames
+  assert.equal(Number(j.streams[0].nb_read_frames), 51);
   assert.match(r.html, /data-mf-block="baked-video"/);
   assert.ok(fs.existsSync(path.join(o.dir, mp4.replace('.mp4', '.jpg'))));
 });

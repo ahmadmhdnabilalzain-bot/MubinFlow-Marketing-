@@ -84,10 +84,10 @@ person has looked at it inside the cut.
 
 ## Worked example: Daleel Home Care, 20-second ad
 
-Live: a technician at a villa door, shot at 25 fps, key from the right.
+Live: a technician at a villa door, shot at 30 fps, key from the right.
 Generated: a 4-second establishing view of the villa at golden hour.
 Brief: Happy Wan image to video from an accepted still, key from the
-right, low sun, slow push-in matched to the live pace, audio off, 25 fps
+right, low sun, slow push-in matched to the live pace, audio off, 30 fps
 noted; the editor conforms; the Colourist brings it to the grade. Accept
 rows: key side agrees with the live door shot; no haze invented over the
 roofline; no readable sign or number plate.

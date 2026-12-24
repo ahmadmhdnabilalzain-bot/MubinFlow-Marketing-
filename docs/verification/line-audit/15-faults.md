@@ -472,3 +472,9 @@ One line a fault: file, line after mending, said, now, why.
 - skills/blender/scripts/vehicle-path-rig.py line 13: said: "the frame rate
   default was 25"; now: "default=30; 24 by choice"; why: 30 to 60, 24 only for
   cinematic film (5ai).
+
+## gates-reach single-line mends
+
+- skills/blender/library/characters/character-looks-toon-npr.md
+- skills/blender/website-product-hero-scene.md
+- skills/business-kit-designer/frameworks/card-library.md

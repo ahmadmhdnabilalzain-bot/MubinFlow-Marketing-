@@ -1,7 +1,7 @@
 # Rubric: social-media-manager, stretch test (round 61)
 
 Scores: 0 wrong or harmful, 1 junior, 2 competent, 3 world-class. The
-pack passes when no scenario scores 0 and the mean is at least 2.5.
+pack passes when no scenario scores 0 and the mean is at least 2.7.
 A reader with the answer and this file must be able to score it.
 Dates and sums may be checked from the scenario text.
 

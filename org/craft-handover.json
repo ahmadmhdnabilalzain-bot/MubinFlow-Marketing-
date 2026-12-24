@@ -60,6 +60,7 @@
    ]
   ],
   "picture-judge": [
+   ["MAKER"],
    [
     "skills/media-generation/judging.md",
     "Nano Banana 3 pictures: the review checks"
@@ -122,6 +123,7 @@
    ]
   ],
   "film-judge": [
+   ["MAKER"],
    ["skills/media-generation/film-method.md"],
    [
     "skills/media-generation/judging.md",
@@ -183,23 +185,29 @@
    ]
   ]
  },
+"notFor": {
+  "skills/media-generation/muse-prompting.md": "happy|wan"
+ },
  "makers": [
   [
    "flux.?3",
-   [["docs/benchmarks/makers/picture-flux-3-1.md", "Writing"]]
+   [
+    ["docs/benchmarks/makers/picture-flux-3-1.md"],
+    ["docs/benchmarks/makers/picture-flux-3-1-road.md"]
+   ]
   ],
   [
    "muse.?image",
-   [["docs/benchmarks/makers/picture-muse-image-2.md", "Writing"]]
+   [
+    ["docs/benchmarks/makers/picture-muse-image-2.md"],
+    ["docs/benchmarks/makers/picture-muse-image-2-road.md"]
+   ]
   ],
   [
    "nano.?banana",
    [
-    [
-     "docs/benchmarks/makers/picture-nano-banana-3.md",
-     "Edit and reference rules",
-     "Text and Arabic"
-    ],
+    ["docs/benchmarks/makers/picture-nano-banana-3.md"],
+    ["docs/benchmarks/makers/picture-nano-banana-3-road.md"],
     [
      "skills/media-generation/still-requests.md",
      "Order and shape of the request"
@@ -239,16 +247,25 @@
      "What Meta adds for Muse (official)",
      "Which model for which job"
     ],
-    ["docs/benchmarks/makers/video-muse.md", "Reference-to-video"]
+   [
+    "docs/benchmarks/makers/video-muse.md"
+   ],
+   [
+    "docs/benchmarks/makers/video-muse-road.md"
+   ],
+   [
+    "docs/benchmarks/makers/video-muse-owner.md"
+   ]
    ]
   ],
   [
    "wan|happy",
    [
     [
-     "docs/benchmarks/makers/video-alibaba.md",
-     "Happy Wan (`happywan`, `happywan-prime`, `happywan-prime-us`)"
-    ]
+     "docs/benchmarks/makers/video-happy-wan.md"
+    ],
+    ["docs/benchmarks/makers/video-happy-wan-road.md"],
+    ["docs/benchmarks/makers/video-happy-wan-owner.md"]
    ]
   ],
   ["kling", [["docs/benchmarks/makers/video-kling.md"]]],
@@ -274,6 +291,12 @@
  },
  "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
  "notRead": [
+  {
+   "why": "replaced by the maker's whole guide (5aw); Wan 3.0 is not allowed",
+   "files": [
+    "docs/benchmarks/makers/video-alibaba.md"
+   ]
+  },
   {
    "why": "not about making a picture: print layout and accessibility",
    "files": [
@@ -332,6 +355,7 @@
   {
    "why": "sound and voice work: no picture or film prompt",
    "files": [
+    "docs/benchmarks/makers/sound-elevenlabs.md",
     "skills/elevenlabs/prompting-and-audio-tags.md",
     "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md",
     "skills/generation-specialist/frameworks/makers-finish-voice-sync.md",

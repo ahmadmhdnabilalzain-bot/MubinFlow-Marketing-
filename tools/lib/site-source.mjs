@@ -62,8 +62,21 @@ function labelOf(deliverables, short, kind) {
   return hit ?? (kind === 'app' ? 'Start' : 'Request a demo');
 }
 
+/** The action an amendment states for a product by name ("Actions: <name>"),
+ * the latest; null when none does. It stands before the older lists, which
+ * cannot name a product added after them. */
+function amendedAction(order, name) {
+  const to = changesOf(order?.amendments, 'service')
+    .findLast((c) => c.name === `Actions: ${name}` && c.to)?.to;
+  const label = /^(Book|Start)[^,;.]*/.exec(to ?? '')?.[0].trim();
+  if (!label) return null;
+  const kind = /client app/i.test(to) ? 'app'
+    : /site form|contact/i.test(to) ? 'contact' : null;
+  return kind ? { kind, label } : null;
+}
+
 /** Each live product with its own action and what it covers. */
-export function productsOf(brief, live, deliverables) {
+export function productsOf(brief, live, deliverables, order) {
   const rules = [...list(brief?.constraintsAndPermits?.claimsRestrictions),
     ...list(brief?.offerAndSalesProcess?.heroStock)
       .map((s) => `${s.product}: ${s.source}`)];
@@ -75,8 +88,9 @@ export function productsOf(brief, live, deliverables) {
     const about = new RegExp(`${esc(name)} \\(([^)]*)\\)`)
       .exec(brief?.snapshot?.business ?? '')?.[1].split(/;\s*/)
       .find((s) => /^covers/i.test(s)) ?? '';
+    const said = amendedAction(order, name);
     return { name, short, kind, about,
-      label: kind ? labelOf(deliverables, short, kind) : '' };
+      label: kind ? labelOf(deliverables, short, kind) : '', ...said };
   });
 }
 
@@ -119,7 +133,7 @@ export function sourceOf({ brief, order, live, deliverables }) {
       text: sectionText(amendments, s) }))]));
   return { pages, sections, footer: footerOf(deliverables),
     ...peopleOf(brief),
-    products: productsOf(brief, live, deliverables),
+    products: productsOf(brief, live, deliverables, order),
     conflicts: conflictsOf(brief, amendments, named, live),
     brand: brandOf(brief, amendments),
     drivers: list(brief?.snapshot?.revenueDrivers),

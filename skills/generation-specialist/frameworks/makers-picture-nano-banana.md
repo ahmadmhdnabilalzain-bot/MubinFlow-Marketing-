@@ -11,8 +11,9 @@ found". Back to [makers-picture.md](makers-picture.md).
 ## Use it for / avoid it for
 
 - Use it for: a photographic still, an exact-area edit (hard mask), a
-  transparent PNG, a direct upscale, 4K and 8K output, up to 14
-  references, a layer split, a layered SVG draft [S31].
+  transparent PNG, a direct upscale, 4K and 8K output (stills for print
+  only; films stay 1080p at most, 5ay), up to 14 references, a layer
+  split, a layered SVG draft [S31].
 - Avoid it for: any Arabic or logo in the picture
   ([rule](arabic-in-images.md)), exact image counts (the model does not
   always give the number asked for) [S3].
@@ -44,9 +45,9 @@ found". Back to [makers-picture.md](makers-picture.md).
 
 ## Edits and references
 
-- Up to 14 references [S17630]. An older page split them into 10 objects
-  and 4 characters [S3]; Google's new guide does not repeat it, so treat
-  the split as unconfirmed. At 14, small details slipped in a test
+- Up to 14 references [S17630]: up to 10 objects and 4 characters, as
+  Google's image generation page states (read 2026-12-24). At 14,
+  small details slipped in a test
   (reported) [S17633].
 - Hard mask: one base image and a same-size binary mask; edits stay inside
   the white [S3].
@@ -81,9 +82,9 @@ Official means fal's page [S17631] unless another source is named.
 - `aspect_ratio`: `auto` and 14 fixed ratios, 8:1 to 1:8. Check the
   returned width and height against the tier set. A test saw portrait
   files with 16:9 set (reported) [S17633].
-- `thinking_level`: minimal, medium, high. `high` is the default and the
-  advice for layers and perception, and for segment runs of several
-  objects.
+- `thinking_level`: minimal, medium, high. Our code's default is medium,
+  high for layers and depth maps [S31]; fal's page advises high for those
+  and for segment runs of several objects.
 - `background` transparent needs `output_format` png and gives a true RGBA
   PNG. Full-range alpha allows a soft contact shadow if asked for.
 - `limit_generations` is on by default: one image a round, any count in

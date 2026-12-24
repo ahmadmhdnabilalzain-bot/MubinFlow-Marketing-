@@ -4,7 +4,7 @@ Use when a bilingual site chooses its URL pattern, when a developer asks
 "Arabic or transliterated slugs", or when copied Arabic URLs show as long
 percent strings.
 
-Verified: 2026-12-14. Run: `scripts/check-url-design.mjs`.
+Verified: 2026-12-14. The gate runs: `scripts/check-url-design.mjs`.
 
 Decision rule: put the audience's language in the URL, keep it stable,
 percent-encode non-ASCII characters in every link, and use one form per
@@ -61,7 +61,7 @@ the same page then appears under two strings. Check with the script.
 The web-developer runs it on the URL list (you have no shell):
 
 ```
-node skills/seo-specialist/scripts/check-url-design.mjs urls.json
+skills/seo-specialist/scripts/check-url-design.mjs urls.json
 ```
 
 It flags raw non-ASCII, mixed case, underscores and fragments.

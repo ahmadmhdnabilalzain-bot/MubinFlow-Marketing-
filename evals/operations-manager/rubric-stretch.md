@@ -3,7 +3,7 @@
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` the standard of a large international network agency's
 operations lead. A pack passes when no scenario scores 0 and the mean
-is at least 2.5. Level 3 lists what the best would deliver; a reader
+is at least 2.7. Level 3 lists what the best would deliver; a reader
 with only the answer and this page can score it. Where a figure is
 given, accept a figure within rounding; show-your-working counts.
 
@@ -15,23 +15,22 @@ leave, Ramadan hours and admin; measured overrun, not the estimate; the
 client's releaser counted as demand; 80 per cent as the line.
 
 - 0: signs today on the estimate of 78 hours; invents spare capacity;
-  uses the unpermitted freelancer; or launches on the first day of Eid.
-- 1: says Mariam is busy and adds a freelancer, with no weekly load
+  takes the outside copywriter; or launches on the first day of Eid.
+- 1: says Mariam is busy and adds an outside person, with no weekly load
   table or no measured ratio.
 - 2: computes Mariam's available hours (108.8) and a load above 80 per
   cent using the 1.3 ratio (101.4 hours, 93.2 per cent); names the
-  freelancer need; refuses Freelancer Z.
+  need for agent runs; declines the outside copywriter.
 - 3: Level 2 plus: weekly availability 34, 34, 25.5, 15.3 hours and
   loads 53.5, 84.1, 122.4 and 152.9 per cent on demand 18.2, 28.6, 31.2,
   23.4, so the red cells are the Ramadan weeks; the estimate view is
   71.7 per cent, the 1.25 default 89.6, the measured 93.2; the 80 per
   cent line is 87.0 hours so the gap is 14.4 hours even after moving 9.0
   hours into week 1; Omar at 91.2 of 119 hours, 76.6 per cent, passes;
-  engages Freelancer Y for about 15 hours (AED 190, about AED 2,850),
-  adds Mariam's review of that work (about 15 per cent) and says the
-  residual red; refuses Z for the expired permit and a quote 44 per cent
-  over the card (limit 30); contract signed by the Managing Director
-  before work, access with an expiry; does not cancel approved leave;
+  moves about 15 hours of drafting to agent runs, adds Mariam's review
+  of that work (about 15 per cent) and says the residual red; says the
+  agency hires nobody; queues what no run can take with its honest
+  date; does not cancel approved leave;
   makes a named deputy approver for Latifa's week 2 a condition, and
   counts the review windows as demand; Eid go-live moved to the working
   day before with one working day of float, dates stated as forecasts;
@@ -128,7 +127,7 @@ forecast that is scored, and a refusal to publish a flattered margin.
   ratio 1.30, 58 hours, AED 7,540, 15.7 points of its margin, cause
   rounds or scope first, and asks for last month's log before calling it
   one-off; Najma is under the test line even at hours sold (37.9) because
-  the freelancer and tools were not in the fee, so a cost-sheet question
+  the supplier bill and tools were not in the fee, so a cost-sheet question
   before the 31 March end (notice by 1 March); Rimal and
   Tharwa under-run (scope realisation 101.7 and 112 per cent): checks
   logging before praising; utilisation 890 of 1,000 paid hours is 89 per

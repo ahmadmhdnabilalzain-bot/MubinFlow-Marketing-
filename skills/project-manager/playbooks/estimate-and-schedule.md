@@ -49,7 +49,7 @@ cycle-time log, agent availability, the calendar facts in
    (worked case: [Ras Al Khaimah launch](
 ../library/worked-examples/rak-launch-date-cannot-hold.md)):
    1. Back-plan from the due date in working days (UAE week, holidays,
-      leave); run `node scripts/back-plan.mjs --due <date> --days <n>
+      leave); apply by reading `scripts/back-plan.mjs --due <date> --days <n>
       [--holidays d1,d2] [--brief-start <date>]`. Compare the start it
       gives with the brief's own dates, kick-off and campaign window;
       name any contradiction in days. Done when the gap is a number.
@@ -76,7 +76,7 @@ cycle-time log, agent availability, the calendar facts in
    2. Nothing shared: the joint chance is the product. Shared resource
       or approver: the product misstates it; the joint chance lies
       between the product and the lower of the two. Give both figures.
-      Run `node scripts/joint-chance.mjs <p1> <p2> [--shared]
+      Apply by reading `scripts/joint-chance.mjs <p1> <p2> [--shared]
       [--buffer-days n]`.
    3. Promise the date at the product's confidence (the lower figure)
       and say which assumption you made and what would change it.

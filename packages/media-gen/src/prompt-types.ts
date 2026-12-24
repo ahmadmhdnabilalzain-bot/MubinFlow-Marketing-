@@ -6,7 +6,8 @@
 export type FilmFamily =
   | "muse" | "happy-wan";
 /** Picture models whose prompts we build. */
-export type PictureFamily = "nano-banana";
+export type PictureFamily = "nano-banana" | "flux"
+  | "muse-image";
 export type Family = FilmFamily | PictureFamily;
 
 /** How the clip is made: from words, a still, two stills, references,

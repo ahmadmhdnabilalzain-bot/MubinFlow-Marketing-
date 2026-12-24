@@ -1380,9 +1380,13 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "org/craft-handover.json"
+   "tools/lib/guide-coverage.mjs",
+   "tools/guide-coverage.test.mjs",
+   "tools/lib/guide-gate.mjs",
+   "tools/review-guide-gate.test.mjs",
+   "packages/media-gen/tests/review-guide-door.test.ts"
   ],
-  "why": "maker pages are handed over in part; no record of each page exists"
+  "why": "paid makes refused without a full record; some models not read"
  },
  {
   "id": "5ax",
@@ -1431,7 +1435,8 @@
    "tools/site-bar-check.test.mjs",
    "tools/rich-media-record.test.mjs",
    "tools/site-optimise.test.mjs",
-   "tools/order-wiring.test.mjs"
+   "tools/order-wiring.test.mjs",
+   "tools/sector-bar.test.mjs"
   ],
   "why": "black, one of three in the order, speed reported: in code"
  },

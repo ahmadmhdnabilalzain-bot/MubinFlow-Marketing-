@@ -590,7 +590,6 @@ export const MARKETING_SCREENS = {
     person: "named-on-grant",
     gesture: "Make a standing release no plan document creates.",
     grants: [
-      { standing: "maintenance-mandate", person: "client" },
       { standing: "test-programme", person: "client" },
       { standing: "research-pull-rules", person: "client" },
       { standing: "template-reexport-rules", person: "client" },

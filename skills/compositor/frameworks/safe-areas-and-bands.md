@@ -26,10 +26,6 @@ The percentages as pixels:
   area is 1786 x 1004.
 - Graphics safe (5%): 96 px each side, 54 lines; area 1728 x 972.
 
-3840 x 2160:
-- Action safe: 134 px each side, 76 lines.
-- Graphics safe: 192 px each side, 108 lines.
-
 Arithmetic: 1920 x 0.035 = 67.2, so 67; 1080 x 0.035 = 37.8, so 38;
 1920 x 0.05 = 96; 1080 x 0.05 = 54. R 95 itself gives 67 pixels for
 the 3.5 per cent at the side of a 1920 raster [S48].

@@ -1,9 +1,10 @@
 // Frame extraction: a film in, numbered still files and a manifest
 // out. Defaults follow the pack file motion-design/repo-patterns.md
-// section 5 (18 fps, 1280 px wide, WebP at quality 78, numbered from
+// section 5 (30 fps, 1280 px wide, WebP at quality 78, numbered from
 // zero), read 2026-12-10; encoder options (`-quality` 0 to 100 for
 // libwebp, `-q:v` for mjpeg) from `ffmpeg -h encoder=...` of the
 // installed ffmpeg 6.1, same day.
+import { CLASSES, MAKER_FPS } from '../../../tools/lib/frame-rate.mjs';
 import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -35,7 +36,8 @@ export function extractArgs(o: Required<Omit<ExtractOptions, "run" |
 }
 
 function check(o: ExtractOptions): string | null {
-  if (o.fps !== undefined && !(o.fps >= 1 && o.fps <= 60)) return "fps 1-60";
+  if (o.fps !== undefined && !(o.fps >= MAKER_FPS.min
+    && o.fps <= MAKER_FPS.max)) return `fps ${MAKER_FPS.min}-${MAKER_FPS.max}`;
   if (o.width !== undefined && !(o.width >= 160)) return "width 160-1920";
   const big = o.width === undefined ? null
     : filmSizeProblem(o.width, Math.min(o.width, 1080));
@@ -58,7 +60,7 @@ export async function extractFrames(o: ExtractOptions):
   const run = o.run ?? nodeRun;
   const p = await probe(o.source, run);
   if (!p.ok) return p;
-  const fps = o.fps ?? 18;
+  const fps = o.fps ?? CLASSES.animation.deliver;
   const expect = Math.floor(p.value.durationSec * fps);
   const cap = o.maxFrames ?? 600;
   if (expect > cap) return no("too-many-frames",

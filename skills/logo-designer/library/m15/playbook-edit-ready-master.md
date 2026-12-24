@@ -19,7 +19,7 @@ list of versions from the brief.
 
 1. Open the file in the tool that made it; list the live text, linked
    images and effects by eye. Done when the list exists.
-2. Export a plain SVG. Run `node scripts/master-check.mjs file.svg`.
+2. Export a plain SVG. Apply by reading `scripts/master-check.mjs file.svg`.
    Done when the first report is saved.
 3. Delete hidden items; replace each effect by flat shapes; drop
    gradients from the mark file (a flat version is required, and a

@@ -5,11 +5,11 @@ skills/business-kit-designer/library/f2/make-id-and-passes.md	114	cd944c8ecaba	-
 skills/business-kit-designer/library/f2/make-labels-and-bags.md	114	20715339d9d8	-	0	Chooses label stock and marks legal fields for client confirmation.
 skills/business-kit-designer/library/f2/make-promo-products.md	99	a0aadef193c1	-	0	Picks promo gifts and the decoration method per surface.
 skills/business-kit-designer/library/f2/make-uniform-marks.md	114	64edb739a02d	-	0	Specifies embroidery and print marks with minimum text sizes.
-skills/business-kit-designer/library/f2/najma-print-spec.md	75	98bd8e9cb8df	-	0	Shows an invented opticians print spec with script outputs.
+skills/business-kit-designer/library/f2/najma-print-spec.md	75	98bd8e9cb8df	a4693e3e9393	0	Shows an invented opticians print spec with script outputs.
 skills/business-kit-designer/library/f2/paper-stocks.md	147	c3e96174c9c4	-	0	Chooses paper weight and grain before anything is written down.
 skills/business-kit-designer/library/f2/print-condition-data-sets.md	212	0fa1b8b76e5b	-	0	Picks the colour data set for coated, uncoated or laminated.
 skills/business-kit-designer/library/f2/print-processes.md	110	f24e184b303a	-	0	Chooses a print process from quantity quotes and needs.
-skills/business-kit-designer/library/f2/specify-the-print-job.md	120	bd0a9237dcb6	-	0	Writes one spec per item before any hand-off to print.
+skills/business-kit-designer/library/f2/specify-the-print-job.md	120	bd0a9237dcb6	85352c2088be	0	Writes one spec per item before any hand-off to print.
 skills/business-kit-designer/library/f2/sustainable-print.md	100	ce7eacda922f	-	0	Allows green wording only when a certificate or declaration exists.
 skills/business-kit-designer/library/f2/uae-print-vendors.md	120	005e4b99c583	-	0	Compares vendor types on one spec; the client orders.
 skills/business-kit-designer/library/j3/annual-report-structure.md	79	66ff226fc7d3	-	0	Structures annual reports while the client owns every figure.
@@ -111,7 +111,7 @@ skills/client-onboarding/frameworks/question-banks.md	112	055d18d4e5b5	-	0	Picks
 skills/client-onboarding/frameworks/question-design.md	90	15e60cee0c8f	-	0	Teaches open, behavioural questions and forbids asking for secrets.
 skills/client-onboarding/frameworks/risk-flags.md	80	f229533f7e93	-	0	Scores twelve risk flags and names blocking ones.
 skills/client-onboarding/frameworks/scope-and-rounds.md	187	0117426b164f	6b5b06e815c2	0	Compares scope documents and states the round and price rules.
-skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	-	0	Writes DNS, SPF, DKIM and DMARC records for clients.
+skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	9d241b6f5db9	0	Writes DNS, SPF, DKIM and DMARC records for clients.
 skills/client-onboarding/frameworks/setup-ga4-bigquery.md	99	ae44e6356e18	-	0	Decides whether and how to link GA4 to BigQuery.
 skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	-	0	Gives creation order and click paths for Google assets.
 skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	e4cf222d8dc6	1	Gives Meta portfolio, verification and WhatsApp set-up steps.

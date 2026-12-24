@@ -7,22 +7,22 @@ Invented agency, invented figures. Use it with step 4a of the
 puts the constraint at the edit stage: one part-time editor with 18
 available hours a week, 13 hours of editing planned: 72 per cent. The
 queue still grows. The editor also gives a short sign-off on every
-freelance mix, every grade and every cut the agent drafts.
+sound mix, every grade and every cut the agent drafts.
 
 ## Step 1. Count each approval step a week
 
 | Approver | Items | Minutes each | Hours |
 |---|---|---|---|
-| Freelance sound mixer | 8 | 15 | 2 |
+| Sound mixes | 8 | 15 | 2 |
 | Agent-drafted cuts awaiting a human | 12 | 10 | 2 |
 | Colourist | 5 | 12 | 1 |
 
 ```
-node scripts/signoff-draw.mjs --stage-hours 13 --available 18 \
-  --signoff "freelance sound mixer:8:15" \
+scripts/signoff-draw.mjs --stage-hours 13 --available 18 \
+  --signoff "sound mixes:8:15" \
   --signoff "agent-drafted cuts:12:10" --signoff "colourist:5:12"
 sign-off draw per week:
-  freelance sound mixer: 2 h
+  sound mixes: 2 h
   agent-drafted cuts: 2 h
   colourist: 1 h
 draw 5 h; stage hours now 18

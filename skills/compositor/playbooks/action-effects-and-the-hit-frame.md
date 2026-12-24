@@ -22,8 +22,9 @@ shape overlay. Say so in the pass.
 ## Step 1: judge the plate before any effect
 
 1. Size: effects are built at the delivery size of the job and never
-   below it ([cinema delivery](../frameworks/cinema-delivery-exr-acescg
-   .md) for a cinema job; the network's size for a social one). Work
+   below it ([cinema delivery](
+   ../frameworks/cinema-delivery-exr-acescg.md) for a
+   cinema job; the network's size for a social one). Work
    out the factor: delivery width over plate width. 1.5 or less
    survives; 2.0 invents detail ([enlargement](
    ../frameworks/enlargement-and-added-frames.md)). A plate that needs

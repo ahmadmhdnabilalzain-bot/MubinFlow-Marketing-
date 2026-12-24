@@ -26,7 +26,7 @@ same message what it will do the day the money arrives.
   theirs.
 - Day 45: evidence file complete; legal route chosen (below).
 
-Run `node skills/managing-director/scripts/agency-sums.mjs ageing` for
+Apply by reading `skills/managing-director/scripts/agency-sums.mjs ageing` for
 the ageing table; a payment due today is not overdue. Starting point
 for the tone: the first two messages assume an error in the client's
 payment run, because most are.

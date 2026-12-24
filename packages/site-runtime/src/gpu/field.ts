@@ -1,6 +1,9 @@
 // The particle field, mounted into an element. It tries WebGPU, then
 // WebGL2, then settles on the poster, and logs each step. A rung that
 // throws, or loses its device, hands over to the next one.
+import {
+  nextFrame,
+} from "../../../../tools/lib/governor.mjs";
 import { detectEnv, type Env } from "../capabilities";
 import { disableFromSearch, plan } from "./ladder";
 import { drive, type Drive } from "./loop";
@@ -127,6 +130,6 @@ function makeCanvas(el: HTMLElement): HTMLCanvasElement {
   c.style.cssText = "position:absolute;inset:0;inline-size:100%;" +
     "block-size:100%;display:block;opacity:0;transition:opacity .6s";
   el.append(c);
-  requestAnimationFrame(() => { c.style.opacity = "1"; });
+  nextFrame(() => { c.style.opacity = "1"; });
   return c;
 }

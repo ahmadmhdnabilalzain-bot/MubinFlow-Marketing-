@@ -14,7 +14,7 @@ export const EXPLAINER_TYPES = ["product", "service", "how-to"];
 export const BEATS = ["problem", "solution", "step", "step", "step",
   "proof", "cta"];
 export const MAX_WORDS_PER_SECOND = 2.5;
-export const MAX_LINE_WORDS_PER_SECOND = 3;
+export const MAX_LINE_WORDS_PER_SECOND = 2.5;
 export const CUTDOWNS = [6, 15, 30];
 export const BEAT_TOLERANCE = 0.2;
 export const REVEAL_BY = 8;

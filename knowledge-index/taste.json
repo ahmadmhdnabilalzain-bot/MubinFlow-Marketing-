@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d5ecb37572",
+   "hash":"486aaee9c1",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -12,7 +12,7 @@
    [57,2,"Definition of done"],
    [66,2,"Router"],
    [97,2,"Studied library"],
-   [115,2,"Routing from agents"]
+   [117,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -2274,6 +2274,203 @@
    [59,2,"Suits and does not suit"]
   ]}
  ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "any-site.md",
+   "hash":"f1a3e41bce",
+   "tags":[
+   "websites","craft","library","web-developer","every","film","chapters",
+   "page"
+  ],"sections":[
+   [1,1,"Any website: the minimum we make"],
+   [13,2,"Rules that bind every point, here and in each sector gu…"],
+   [33,2,"Yes or no, from looking"],
+   [73,2,"Principles for a scene"],
+   [84,2,"How it still sells"],
+   [92,2,"Weak versions"],
+   [100,2,"How to build it"],
+   [120,2,"What a small UAE client can have"],
+   [135,2,"Also"]
+  ]},
+  {"file":
+   "automotive-mobility.md",
+   "hash":"0a00afde36",
+   "tags":[
+   "picture","film","scrolling","moves","pages","vehicle","answers",
+   "light"
+  ],"sections":[
+   [1,1,"Sector bar: automotive and mobility"],
+   [13,2,"Points a site must meet"],
+   [72,2,"Principles for a scene (never a scene to copy)"],
+   [80,2,"How it still sells"],
+   [86,2,"Typical weak versions"],
+   [94,2,"How to build it"],
+   [115,2,"What a small UAE client can have"],
+   [125,2,"Also"]
+  ]},
+  {"file":
+   "climate-sustainability-non-profit.md",
+   "hash":"0eab56a808",
+   "tags":[
+   "floema","animal","fishing","futures","film","globe","scene","every"
+  ],"sections":[
+   [1,1,"Climate, sustainability and non-profit: the minimum web…"],
+   [12,2,"Yes or no, from looking"],
+   [89,2,"Also"],
+   [103,2,"Principles for a scene"],
+   [115,2,"How it still sells"],
+   [124,2,"Weak versions"],
+   [134,2,"What a small UAE client can have"],
+   [154,2,"How to build it"]
+  ]},
+  {"file":
+   "energy-industrial-engineering.md",
+   "hash":"6e55c4b52f",
+   "tags":[
+   "line","filmed","model","camera","craft","machine","library","part"
+  ],"sections":[
+   [1,1,"Energy, industrial and engineering: the minimum website"],
+   [14,2,"Yes or no, from looking"],
+   [79,2,"Principles for a scene"],
+   [88,2,"How it still sells"],
+   [97,2,"Weak versions"],
+   [105,2,"How to build it"],
+   [166,2,"What a small UAE client can have"],
+   [181,2,"Also"]
+  ]},
+  {"file":
+   "finance-commodities-web3.md",
+   "hash":"9d5ea164c1",
+   "tags":[
+   "chapters","words","light","painted","craft","camera","library",
+   "model"
+  ],"sections":[
+   [1,1,"Finance, commodities and Web3: the minimum website"],
+   [13,2,"Yes or no, from looking"],
+   [90,2,"Principles for a scene"],
+   [100,2,"How it still sells"],
+   [111,2,"Weak versions"],
+   [120,2,"How to build it"],
+   [188,2,"What a small UAE client can have"],
+   [204,2,"Also"]
+  ]},
+  {"file":
+   "food-beverage-culinary.md",
+   "hash":"21f304b062",
+   "tags":[
+   "land","good","meat","santioni","chartogne","kombu","screen","umami"
+  ],"sections":[
+   [1,1,"Food, beverage and culinary: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [105,2,"Also"],
+   [122,2,"Principles for a scene"],
+   [135,2,"How it still sells"],
+   [144,2,"Weak versions"],
+   [158,2,"What a small UAE client can have"],
+   [183,2,"How to build it"]
+  ]},
+  {"file":
+   "gaming-sports-entertainment.md",
+   "hash":"6ccabbb602",
+   "tags":[
+   "lando","norris","star","atlas","messenger","tracing","siena","screen"
+  ],"sections":[
+   [1,1,"Gaming, sports and entertainment: the minimum website"],
+   [14,2,"Yes or no, from looking"],
+   [101,2,"Also"],
+   [119,2,"Principles for a scene"],
+   [135,2,"How it still sells"],
+   [143,2,"Weak versions"],
+   [155,2,"What a small UAE client can have"],
+   [179,2,"How to build it"]
+  ]},
+  {"file":
+   "healthcare-biotech-wellness.md",
+   "hash":"93c3df56cf",
+   "tags":[
+   "object","every","model","camera","words","client","never","organ"
+  ],"sections":[
+   [1,1,"Sector bar: healthcare, biotech and wellness"],
+   [12,2,"Points a site must meet"],
+   [72,2,"Principles for a scene (never a scene to copy)"],
+   [81,2,"How it still sells"],
+   [89,2,"Typical weak versions"],
+   [98,2,"How to build it"],
+   [119,2,"What a small UAE client can have"],
+   [128,2,"Also"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"6124fac79e",
+   "tags":[
+   "website","floor","sector","any-site","automotive",
+   "automotive-mobility","bars","beverage"
+  ],"sections":[
+   [1,1,"Sector bars: what a website must reach"]
+  ]},
+  {"file":
+   "luxury-fashion-watchmaking.md",
+   "hash":"755e4b2973",
+   "tags":[
+   "scene","product","light","colour","camera","least","opening","pages"
+  ],"sections":[
+   [1,1,"Sector bar: luxury, fashion and watchmaking"],
+   [16,2,"Points a site must meet"],
+   [73,2,"Principles for a scene (never a scene to copy)"],
+   [83,2,"How it still sells"],
+   [89,2,"Typical weak versions"],
+   [97,2,"How to build it"],
+   [120,2,"What a small UAE client can have"],
+   [130,2,"Also"]
+  ]},
+  {"file":
+   "museums-culture-education.md",
+   "hash":"ebdbe9a57f",
+   "tags":[
+   "monet","artis","benno","eclipse","penderecki","chapters","trio",
+   "film"
+  ],"sections":[
+   [1,1,"Museums, culture and education: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [101,2,"Also"],
+   [115,2,"Principles for a scene"],
+   [126,2,"How it still sells"],
+   [134,2,"Weak versions"],
+   [144,2,"What a small UAE client can have"],
+   [167,2,"How to build it"]
+  ]},
+  {"file":
+   "real-estate-architecture-hospitality.md",
+   "hash":"0180457b2b",
+   "tags":[
+   "phone","place","screen","home","never","price","renders","colours"
+  ],"sections":[
+   [1,1,"Sector bar: real estate, architecture and hospitality"],
+   [11,2,"Points a site must meet"],
+   [67,2,"Principles for a scene (never a scene to copy)"],
+   [77,2,"How it still sells"],
+   [84,2,"Typical weak versions"],
+   [92,2,"How to build it"],
+   [115,2,"What a small UAE client can have"],
+   [126,2,"Also"]
+  ]},
+  {"file":
+   "tech-ai-saas.md",
+   "hash":"fbc3b07a4b",
+   "tags":[
+   "cards","craft","page","change","library","product","web-developer",
+   "light"
+  ],"sections":[
+   [1,1,"Tech, AI and SaaS: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [82,2,"Principles for a scene"],
+   [92,2,"How it still sells"],
+   [102,2,"Weak versions"],
+   [110,2,"How to build it"],
+   [173,2,"What a small UAE client can have"],
+   [190,2,"Also"]
+  ]}
+ ]},
  {"dir":"library/social","files":[
   {"file":
    "apple-airpods-pro.md",
@@ -2842,6 +3039,67 @@
    [62,2,"Suits and does not suit"]
   ]},
   {"file":
+   "anduril.md",
+   "hash":"424f101830",
+   "tags":[
+   "page","black","film","open","arrows","line","lime","phone"
+  ],"sections":[
+   [1,1,"Anduril"],
+   [12,2,"1. Page list"],
+   [22,2,"2. Arrival"],
+   [33,2,"3. Shot list"],
+   [107,2,"4. Models and scenes"],
+   [116,2,"5. Materials, light, effects"],
+   [124,2,"6. Colour and theme"],
+   [131,2,"7. Type"],
+   [138,2,"8. Layout"],
+   [144,2,"9. Menu and moving about"],
+   [157,2,"10. Page changes"],
+   [163,2,"11. Buttons, links, cursor"],
+   [182,2,"12. Play"],
+   [195,2,"13. Pictures and film"],
+   [200,2,"14. Sound"],
+   [205,2,"15. Words"],
+   [211,2,"16. How it sells"],
+   [217,2,"17. Phone"],
+   [240,2,"18. Speed"],
+   [249,2,"19. The owner's words"],
+   [257,2,"20. Why it feels expensive"],
+   [265,2,"21. For our agents"],
+   [281,2,"Second look"]
+  ]},
+  {"file":
+   "anima-wellness.md",
+   "hash":"b895241db3",
+   "tags":[
+   "page","words","button","link","second","sound","rooms","scroll"
+  ],"sections":[
+   [1,1,"Anima (therapy practice world)"],
+   [21,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [47,2,"3. Shot list"],
+   [87,2,"4. Models and scenes"],
+   [94,2,"5. Materials, light, effects"],
+   [103,2,"6. Colour and theme"],
+   [109,2,"7. Type"],
+   [117,2,"8. Layout"],
+   [123,2,"9. Menu and moving about"],
+   [129,2,"10. Page changes"],
+   [133,2,"11. Buttons, links, cursor"],
+   [154,2,"12. Play"],
+   [160,2,"13. Pictures and film"],
+   [164,2,"14. Sound"],
+   [176,2,"15. Words"],
+   [182,2,"16. How it sells"],
+   [190,2,"17. Phone"],
+   [199,2,"18. Speed"],
+   [207,2,"19. The owner's words"],
+   [215,2,"20. Why it feels expensive"],
+   [225,2,"21. For our agents"],
+   [239,2,"Second look"],
+   [266,2,"Where this stands"]
+  ]},
+  {"file":
    "arcord.md",
    "hash":"73307342ac",
    "tags":[
@@ -2855,6 +3113,39 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "artis-milky-way.md",
+   "hash":"bdaec5a68e",
+   "tags":[
+   "park","phone","menu","desktop","journey","screen","visit","fades"
+  ],"sections":[
+   [1,1,"ARTIS, from the Milky Way to a microbe"],
+   [16,2,"1. Page list"],
+   [38,2,"2. Arrival"],
+   [61,2,"3. Shot list"],
+   [93,2,"4. Models and scenes"],
+   [99,2,"5. Materials, light, effects"],
+   [106,2,"6. Colour and theme"],
+   [112,2,"7. Type"],
+   [118,2,"8. Layout"],
+   [124,2,"9. Menu and moving about"],
+   [132,2,"10. Page changes"],
+   [138,2,"11. Buttons, links, cursor"],
+   [154,2,"12. Play"],
+   [162,2,"13. Pictures and film"],
+   [167,2,"14. Sound"],
+   [180,2,"15. Words"],
+   [187,2,"16. How it sells"],
+   [192,2,"17. Phone"],
+   [237,2,"18. Speed"],
+   [243,3,"Figures"],
+   [250,2,"19. The owner's words"],
+   [256,2,"20. Why it feels expensive"],
+   [269,2,"21. For our agents"],
+   [281,2,"Return visit"],
+   [302,2,"Second look"],
+   [357,2,"Where this stands"]
   ]},
   {"file":
    "atlas-motion.md",
@@ -2873,19 +3164,204 @@
    [67,2,"Suits and does not suit"]
   ]},
   {"file":
-   "breakpoint-club.md",
-   "hash":"19f79f255e",
+   "autopilot.md",
+   "hash":"f0ac04622c",
    "tags":[
-   "club","type","courts","film","members","suits","book","real"
+   "page","cards","phone","pill","pilots","steps","name","scroll"
+  ],"sections":[
+   [1,1,"Autopilot"],
+   [13,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [47,2,"3. Shot list"],
+   [80,2,"4. Models and scenes"],
+   [89,2,"5. Materials, light, effects"],
+   [96,2,"6. Colour and theme"],
+   [106,2,"7. Type"],
+   [116,2,"8. Layout"],
+   [123,2,"9. Menu and moving about"],
+   [137,2,"10. Page changes"],
+   [148,2,"11. Buttons, links, cursor"],
+   [163,2,"12. Play"],
+   [172,2,"13. Pictures and film"],
+   [179,2,"14. Sound"],
+   [184,2,"15. Words"],
+   [193,2,"16. How it sells"],
+   [205,2,"17. Phone"],
+   [217,2,"18. Speed"],
+   [225,2,"19. The owner's words"],
+   [238,2,"20. Why it feels expensive"],
+   [247,2,"21. For our agents"],
+   [264,2,"Second look"]
+  ]},
+  {"file":
+   "bbf.md",
+   "hash":"1ac42795b3",
+   "tags":[
+   "page","projects","colon","film","white","card","list","wording"
+  ],"sections":[
+   [1,1,"BBF"],
+   [19,2,"1. Page list"],
+   [33,2,"2. Arrival"],
+   [52,2,"3. Shot list"],
+   [87,2,"4. Models and scenes"],
+   [92,2,"5. Materials, light, effects"],
+   [100,2,"6. Colour and theme"],
+   [106,2,"7. Type"],
+   [114,2,"8. Layout"],
+   [121,2,"9. Menu and moving about"],
+   [137,2,"10. Page changes"],
+   [150,2,"11. Buttons, links, cursor"],
+   [169,2,"12. Play"],
+   [180,2,"13. Pictures and film"],
+   [187,2,"14. Sound"],
+   [192,2,"15. Words"],
+   [199,2,"16. How it sells"],
+   [219,2,"17. Phone"],
+   [239,2,"18. Speed"],
+   [245,2,"19. The owner's words"],
+   [255,2,"20. Why it feels expensive"],
+   [266,2,"21. For our agents"],
+   [286,2,"Second look"],
+   [315,2,"Where this stands"]
+  ]},
+  {"file":
+   "bennos-light.md",
+   "hash":"6005cfa9a9",
+   "tags":[
+   "chapters","page","card","film","title","content","sound","blue"
+  ],"sections":[
+   [1,1,"Benno's Light"],
+   [16,2,"1. Page list"],
+   [26,2,"2. Arrival"],
+   [51,2,"3. Shot list"],
+   [89,2,"4. Models and scenes"],
+   [98,2,"5. Materials, light, effects"],
+   [106,2,"6. Colour and theme"],
+   [113,2,"7. Type"],
+   [123,2,"8. Layout"],
+   [130,2,"9. Menu and moving about"],
+   [143,2,"10. Page changes"],
+   [153,2,"11. Buttons, links, cursor"],
+   [176,2,"12. Play"],
+   [182,2,"13. Pictures and film"],
+   [188,2,"14. Sound"],
+   [201,2,"15. Words"],
+   [207,2,"16. How it sells"],
+   [212,2,"17. Phone"],
+   [228,2,"18. Speed"],
+   [235,2,"19. The owner's words"],
+   [243,2,"20. Why it feels expensive"],
+   [255,2,"21. For our agents"],
+   [268,2,"Return visit"],
+   [286,2,"Second look"],
+   [300,2,"Where this stands"]
+  ]},
+  {"file":
+   "breakpoint-club.md",
+   "hash":"90a5097238",
+   "tags":[
+   "club","type","courts","members","suits","book","film","real"
   ],"sections":[
    [1,1,"Break Point tennis club"],
    [11,2,"What you see"],
-   [29,2,"The idea"],
-   [33,2,"Why it works"],
-   [44,2,"Why it sells"],
-   [50,2,"What a weak version does instead"],
-   [55,2,"Lessons for our agent"],
-   [63,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [36,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "cartier-le-choeur-des-pierres.md",
+   "hash":"186289ad09",
+   "tags":[
+   "colour","page","stone","necklace","chapters","scroll","chooser",
+   "phone"
+  ],"sections":[
+   [1,1,"Cartier, Le Choeur des Pierres"],
+   [22,2,"1. Page list"],
+   [58,2,"2. Arrival"],
+   [77,2,"3. Shot list"],
+   [136,2,"4. Models and scenes"],
+   [144,2,"5. Materials, light, effects"],
+   [155,2,"6. Colour and theme"],
+   [164,2,"7. Type"],
+   [175,2,"8. Layout"],
+   [182,2,"9. Menu and moving about"],
+   [198,2,"10. Page changes"],
+   [209,2,"11. Buttons, links, cursor"],
+   [225,2,"12. Play"],
+   [231,2,"13. Pictures and film"],
+   [240,2,"14. Sound"],
+   [249,2,"15. Words"],
+   [258,2,"16. How it sells"],
+   [264,2,"17. Phone"],
+   [276,2,"18. Speed"],
+   [285,2,"19. The owner's words"],
+   [293,2,"20. Why it feels expensive"],
+   [304,2,"21. For our agents"],
+   [326,2,"Second look"]
+  ]},
+  {"file":
+   "cartier-watches-and-wonders.md",
+   "hash":"2517efd00e",
+   "tags":[
+   "rooms","watches","pages","film","black","sound","item","names"
+  ],"sections":[
+   [1,1,"Cartier at Watches and Wonders"],
+   [21,2,"1. Page list"],
+   [37,2,"2. Arrival"],
+   [65,2,"3. Shot list"],
+   [146,2,"4. Models and scenes"],
+   [156,2,"5. Materials, light, effects"],
+   [170,2,"6. Colour and theme"],
+   [179,2,"7. Type"],
+   [193,2,"8. Layout"],
+   [202,2,"9. Menu and moving about"],
+   [211,2,"10. Page changes"],
+   [227,2,"11. Buttons, links, cursor"],
+   [253,2,"12. Play"],
+   [260,2,"13. Pictures and film"],
+   [272,2,"14. Sound"],
+   [283,2,"15. Words"],
+   [292,2,"16. How it sells"],
+   [316,2,"17. Phone"],
+   [337,2,"18. Speed"],
+   [346,2,"19. The owner's words"],
+   [355,2,"20. Why it feels expensive"],
+   [368,2,"21. For our agents"],
+   [392,2,"Second look"]
+  ]},
+  {"file":
+   "casa-momo.md",
+   "hash":"4684afef43",
+   "tags":[
+   "page","book","dark","apartments","name","words","line","phone"
+  ],"sections":[
+   [1,1,"Casa Momo"],
+   [19,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [77,2,"4. Models and scenes"],
+   [83,2,"5. Materials, light, effects"],
+   [91,2,"6. Colour and theme"],
+   [97,2,"7. Type"],
+   [105,2,"8. Layout"],
+   [112,2,"9. Menu and moving about"],
+   [123,2,"10. Page changes"],
+   [133,2,"11. Buttons, links, cursor"],
+   [152,2,"12. Play"],
+   [160,2,"13. Pictures and film"],
+   [166,2,"14. Sound"],
+   [170,2,"15. Words"],
+   [177,2,"16. How it sells"],
+   [189,2,"17. Phone"],
+   [199,2,"18. Speed"],
+   [206,2,"19. The owner's words"],
+   [214,2,"20. Why it feels expensive"],
+   [224,2,"21. For our agents"],
+   [241,2,"Second look"],
+   [268,2,"Where this stands"]
   ]},
   {"file":
    "cat-labs.md",
@@ -2901,6 +3377,38 @@
    [48,2,"What a weak version does instead"],
    [53,2,"Lessons for our agent"],
    [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "chartogne-taillet.md",
+   "hash":"20691e973f",
+   "tags":[
+   "plots","pages","sheets","desktop","phone","engraved","menu","village"
+  ],"sections":[
+   [1,1,"Chartogne-Taillet"],
+   [23,2,"1. Page list"],
+   [34,2,"2. Arrival"],
+   [56,2,"3. Shot list"],
+   [127,2,"4. Models and scenes"],
+   [133,2,"5. Materials, light, effects"],
+   [139,2,"6. Colour and theme"],
+   [145,2,"7. Type"],
+   [152,2,"8. Layout"],
+   [158,2,"9. Menu and moving about"],
+   [166,2,"10. Page changes"],
+   [171,2,"11. Buttons, links, cursor"],
+   [184,2,"12. Play"],
+   [202,2,"13. Pictures and film"],
+   [208,2,"14. Sound"],
+   [219,2,"15. Words"],
+   [226,2,"16. How it sells"],
+   [231,2,"17. Phone"],
+   [266,2,"18. Speed"],
+   [271,3,"Figures"],
+   [277,2,"19. The owner's words"],
+   [286,2,"20. Why it feels expensive"],
+   [299,2,"21. For our agents"],
+   [309,2,"Second look"],
+   [342,2,"Where this stands"]
   ]},
   {"file":
    "chef-masa.md",
@@ -2920,18 +3428,18 @@
   ]},
   {"file":
    "colors-la-garriga.md",
-   "hash":"39dee7280e",
+   "hash":"9340ae3326",
    "tags":[
-   "colour","names","screen","venue","entry","gate","mood","site"
+   "colour","names","page","screen","venue","choice","entry","gate"
   ],"sections":[
    [1,1,"Colors La Garriga"],
    [13,2,"What you see"],
-   [27,2,"The idea"],
-   [32,2,"Why it works"],
-   [40,2,"Why it sells"],
-   [46,2,"What a weak version does instead"],
-   [51,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"What a weak version does instead"],
+   [54,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
   ]},
   {"file":
    "content-software.md",
@@ -2965,19 +3473,175 @@
    [62,2,"Suits and does not suit"]
   ]},
   {"file":
+   "dior-dioriviera.md",
+   "hash":"7d7f84cc29",
+   "tags":[
+   "films","product","print","white","reason","unseen","link","sites"
+  ],"sections":[
+   [1,1,"Dioriviera (Christian Dior, collection world)"],
+   [21,2,"1. Page list"],
+   [31,2,"2. Arrival"],
+   [40,2,"3. Shot list"],
+   [59,2,"4. Models and scenes"],
+   [65,2,"5. Materials, light, effects"],
+   [76,2,"6. Colour and theme"],
+   [83,2,"7. Type"],
+   [89,2,"8. Layout"],
+   [95,2,"9. Menu and moving about"],
+   [102,2,"10. Page changes"],
+   [109,2,"11. Buttons, links, cursor"],
+   [118,2,"12. Play"],
+   [123,2,"13. Pictures and film"],
+   [129,2,"14. Sound"],
+   [135,2,"15. Words"],
+   [139,2,"16. How it sells"],
+   [146,2,"17. Phone"],
+   [156,2,"18. Speed"],
+   [161,2,"19. The owner's words"],
+   [169,2,"20. Why it feels expensive"],
+   [180,2,"21. For our agents"],
+   [194,2,"Second look"],
+   [207,2,"Where this stands"]
+  ]},
+  {"file":
+   "dior-rouge-dior.md",
+   "hash":"0a70a95ecc",
+   "tags":[
+   "films","product","cards","opened","scrolling","page","case","unseen"
+  ],"sections":[
+   [1,1,"Rouge Dior (Christian Dior Parfums)"],
+   [25,2,"1. Page list"],
+   [34,2,"2. Arrival"],
+   [43,2,"3. Shot list"],
+   [68,2,"4. Models and scenes"],
+   [75,2,"5. Materials, light, effects"],
+   [84,2,"6. Colour and theme"],
+   [90,2,"7. Type"],
+   [97,2,"8. Layout"],
+   [104,2,"9. Menu and moving about"],
+   [111,2,"10. Page changes"],
+   [115,2,"11. Buttons, links, cursor"],
+   [128,2,"12. Play"],
+   [136,2,"13. Pictures and film"],
+   [145,2,"14. Sound"],
+   [154,2,"15. Words"],
+   [159,2,"16. How it sells"],
+   [166,2,"17. Phone"],
+   [179,2,"18. Speed"],
+   [184,2,"19. The owner's words"],
+   [194,2,"20. Why it feels expensive"],
+   [205,2,"21. For our agents"],
+   [222,2,"Second look"],
+   [234,2,"Where this stands"]
+  ]},
+  {"file":
+   "esa-eclipse-trio.md",
+   "hash":"11ad53ac1f",
+   "tags":[
+   "eclipse","disc","white","ring","sheets","page","events","open"
+  ],"sections":[
+   [1,1,"Eclipse Trio 2026-2028 (the ESA-backed outreach site)"],
+   [18,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [37,2,"3. Shot list"],
+   [78,2,"4. Models and scenes"],
+   [83,2,"5. Materials, light, effects"],
+   [88,2,"6. Colour and theme"],
+   [93,2,"7. Type"],
+   [99,2,"8. Layout"],
+   [104,2,"9. Menu and moving about"],
+   [112,2,"10. Page changes"],
+   [117,2,"11. Buttons, links, cursor"],
+   [130,2,"12. Play"],
+   [136,2,"13. Pictures and film"],
+   [141,2,"14. Sound"],
+   [145,2,"15. Words"],
+   [150,2,"16. How it sells"],
+   [155,2,"17. Phone"],
+   [164,2,"18. Speed"],
+   [168,3,"Figures"],
+   [173,2,"19. The owner's words"],
+   [178,2,"20. Why it feels expensive"],
+   [190,2,"21. For our agents"],
+   [198,2,"Second look"],
+   [210,2,"Where this stands"]
+  ]},
+  {"file":
    "estheet.md",
-   "hash":"14d20f3a18",
+   "hash":"951ba24a2d",
    "tags":[
    "black","dark","frame","phone","screen","small","suits","wordmark"
   ],"sections":[
    [1,1,"Estheet"],
    [13,2,"What you see"],
-   [29,2,"The idea"],
-   [33,2,"Why it works"],
-   [42,2,"Why it sells"],
-   [48,2,"What a weak version does instead"],
-   [52,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [36,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "everswap.md",
+   "hash":"07ad5531d3",
+   "tags":[
+   "diamond","page","phone","scroll","launch","camera","chapters",
+   "desktop"
+  ],"sections":[
+   [1,1,"EverSwap"],
+   [19,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [101,2,"4. Models and scenes"],
+   [107,2,"5. Materials, light, effects"],
+   [115,2,"6. Colour and theme"],
+   [129,2,"7. Type"],
+   [138,2,"8. Layout"],
+   [144,2,"9. Menu and moving about"],
+   [153,2,"10. Page changes"],
+   [157,2,"11. Buttons, links, cursor"],
+   [173,2,"12. Play"],
+   [179,2,"13. Pictures and film"],
+   [183,2,"14. Sound"],
+   [190,2,"15. Words"],
+   [196,2,"16. How it sells"],
+   [204,2,"17. Phone"],
+   [225,2,"18. Speed"],
+   [239,2,"19. The owner's words"],
+   [247,2,"20. Why it feels expensive"],
+   [258,2,"21. For our agents"],
+   [273,2,"Second look"],
+   [296,2,"Where this stands"]
+  ]},
+  {"file":
+   "explore-primland.md",
+   "hash":"47a5d5c786",
+   "tags":[
+   "panel","phone","first","green","return","clouds","house","open"
+  ],"sections":[
+   [1,1,"Explore Primland"],
+   [26,2,"1. Page list"],
+   [46,2,"2. Arrival"],
+   [73,2,"3. Shot list"],
+   [121,2,"4. Models and scenes"],
+   [134,2,"5. Materials, light, effects"],
+   [144,2,"6. Colour and theme"],
+   [154,2,"7. Type"],
+   [166,2,"8. Layout"],
+   [175,2,"9. Menu and moving about"],
+   [190,2,"10. Page changes"],
+   [208,2,"11. Buttons, links, cursor"],
+   [231,2,"12. Play"],
+   [242,2,"13. Pictures and film"],
+   [249,2,"14. Sound"],
+   [270,2,"15. Words"],
+   [277,2,"16. How it sells"],
+   [288,2,"17. Phone"],
+   [323,2,"18. Speed"],
+   [333,2,"19. The owner's words"],
+   [340,2,"20. Why it feels expensive"],
+   [351,2,"21. For our agents"],
+   [374,2,"Second look"]
   ]},
   {"file":
    "factura.md",
@@ -2996,6 +3660,191 @@
    [69,2,"Suits and does not suit"]
   ]},
   {"file":
+   "floema.md",
+   "hash":"576fa100b3",
+   "tags":[
+   "product","page","line","phone","card","photographs","turns","colour"
+  ],"sections":[
+   [1,1,"Floema"],
+   [19,2,"1. Page list"],
+   [38,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [116,2,"4. Models and scenes"],
+   [133,2,"5. Materials, light, effects"],
+   [141,2,"6. Colour and theme"],
+   [150,2,"7. Type"],
+   [158,2,"8. Layout"],
+   [166,2,"9. Menu and moving about"],
+   [181,2,"10. Page changes"],
+   [193,2,"11. Buttons, links, cursor"],
+   [212,2,"12. Play"],
+   [224,2,"13. Pictures and film"],
+   [230,2,"14. Sound"],
+   [243,2,"15. Words"],
+   [249,2,"16. How it sells"],
+   [257,2,"17. Phone"],
+   [274,2,"18. Speed"],
+   [285,2,"19. The owner's words"],
+   [294,2,"20. Why it feels expensive"],
+   [307,2,"21. For our agents"],
+   [323,2,"Second look"]
+  ]},
+  {"file":
+   "forge-automotive.md",
+   "hash":"c56f5b0973",
+   "tags":[
+   "page","builds","word","scroll","menu","photos","stock","button"
+  ],"sections":[
+   [1,1,"Forge Automotive"],
+   [20,2,"1. Page list"],
+   [37,2,"2. Arrival"],
+   [61,2,"3. Shot list"],
+   [180,2,"4. Models and scenes"],
+   [187,2,"5. Materials, light, effects"],
+   [196,2,"6. Colour and theme"],
+   [204,2,"7. Type"],
+   [214,2,"8. Layout"],
+   [221,2,"9. Menu and moving about"],
+   [240,2,"10. Page changes"],
+   [249,2,"11. Buttons, links, cursor"],
+   [268,2,"12. Play"],
+   [273,2,"13. Pictures and film"],
+   [280,2,"14. Sound"],
+   [284,2,"15. Words"],
+   [292,2,"16. How it sells"],
+   [305,2,"17. Phone"],
+   [331,2,"18. Speed"],
+   [338,2,"19. The owner's words"],
+   [348,2,"20. Why it feels expensive"],
+   [360,2,"21. For our agents"],
+   [382,2,"Second look"],
+   [410,2,"Where this stands"]
+  ]},
+  {"file":
+   "general-fusion.md",
+   "hash":"8d6f4e531d",
+   "tags":[
+   "card","page","machine","white","filmed","fusion","line","photograph"
+  ],"sections":[
+   [1,1,"General Fusion"],
+   [11,2,"1. Page list"],
+   [21,2,"2. Arrival"],
+   [31,2,"3. Shot list"],
+   [113,2,"4. Models and scenes"],
+   [121,2,"5. Materials, light, effects"],
+   [127,2,"6. Colour and theme"],
+   [134,2,"7. Type"],
+   [140,2,"8. Layout"],
+   [146,2,"9. Menu and moving about"],
+   [158,2,"10. Page changes"],
+   [162,2,"11. Buttons, links, cursor"],
+   [175,2,"12. Play"],
+   [181,2,"13. Pictures and film"],
+   [186,2,"14. Sound"],
+   [190,2,"15. Words"],
+   [196,2,"16. How it sells"],
+   [203,2,"17. Phone"],
+   [224,2,"18. Speed"],
+   [232,2,"19. The owner's words"],
+   [238,2,"20. Why it feels expensive"],
+   [246,2,"21. For our agents"],
+   [260,2,"Second look"]
+  ]},
+  {"file":
+   "good-meat.md",
+   "hash":"7b1ac9805b",
+   "tags":[
+   "page","phone","line","arrow","black","desktop","meat","menu"
+  ],"sections":[
+   [1,1,"GOOD Meat"],
+   [19,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [37,2,"3. Shot list"],
+   [119,2,"4. Models and scenes"],
+   [125,2,"5. Materials, light, effects"],
+   [130,2,"6. Colour and theme"],
+   [135,2,"7. Type"],
+   [142,2,"8. Layout"],
+   [149,2,"9. Menu and moving about"],
+   [169,2,"10. Page changes"],
+   [181,2,"11. Buttons, links, cursor"],
+   [201,2,"12. Play"],
+   [209,2,"13. Pictures and film"],
+   [215,2,"14. Sound"],
+   [221,2,"15. Words"],
+   [227,2,"16. How it sells"],
+   [235,2,"17. Phone"],
+   [248,2,"18. Speed"],
+   [253,3,"Figures"],
+   [259,2,"19. The owner's words"],
+   [267,2,"20. Why it feels expensive"],
+   [277,2,"21. For our agents"],
+   [297,2,"Second look"],
+   [307,2,"Where this stands"]
+  ]},
+  {"file":
+   "google-cloud-healthcare.md",
+   "hash":"a81222a0a7",
+   "tags":[
+   "demos","films","white","card","accent","coloured","button","steps"
+  ],"sections":[
+   [1,1,"Google Cloud healthcare demos"],
+   [19,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [36,2,"3. Shot list"],
+   [67,2,"4. Models and scenes"],
+   [74,2,"5. Materials, light, effects"],
+   [80,2,"6. Colour and theme"],
+   [86,2,"7. Type"],
+   [93,2,"8. Layout"],
+   [98,2,"9. Menu and moving about"],
+   [103,2,"10. Page changes"],
+   [108,2,"11. Buttons, links, cursor"],
+   [122,2,"12. Play"],
+   [127,2,"13. Pictures and film"],
+   [131,2,"14. Sound"],
+   [136,2,"15. Words"],
+   [142,2,"16. How it sells"],
+   [147,2,"17. Phone"],
+   [151,2,"18. Speed"],
+   [155,2,"19. The owner's words"],
+   [163,2,"20. Why it feels expensive"],
+   [171,2,"21. For our agents"],
+   [186,2,"Second look"],
+   [192,2,"Where this stands"]
+  ]},
+  {"file":
+   "gucci-dive.md",
+   "hash":"352fcfd0cf",
+   "tags":[
+   "play","button","page","clips","films","screen","craft","three"
+  ],"sections":[
+   [1,1,"Gucci Dive"],
+   [19,2,"1. Page list"],
+   [26,2,"2. Arrival"],
+   [33,2,"3. Shot list"],
+   [41,2,"4. Models and scenes"],
+   [49,2,"5. Materials, light, effects"],
+   [56,2,"6. Colour and theme"],
+   [62,2,"7. Type"],
+   [67,2,"8. Layout"],
+   [74,2,"9. Menu and moving about"],
+   [81,2,"10. Page changes"],
+   [100,2,"11. Buttons, links, cursor"],
+   [113,2,"12. Play"],
+   [127,2,"13. Pictures and film"],
+   [132,2,"14. Sound"],
+   [138,2,"15. Words"],
+   [144,2,"16. How it sells"],
+   [154,2,"17. Phone"],
+   [162,2,"18. Speed"],
+   [169,2,"19. The owner's words"],
+   [176,2,"20. Why it feels expensive"],
+   [186,2,"21. For our agents"],
+   [200,2,"Second look"],
+   [219,2,"Where this stands"]
+  ]},
+  {"file":
    "gulf-aldar.md",
    "hash":"eaaa03d65e",
    "tags":[
@@ -3012,7 +3861,7 @@
   ]},
   {"file":
    "gulf-bateel.md",
-   "hash":"3191fad411",
+   "hash":"8359d68777",
    "tags":[
    "page","arabic","gift","hero","shop","black","logo","packaging"
   ],"sections":[
@@ -3028,9 +3877,9 @@
   ]},
   {"file":
    "gulf-ccad.md",
-   "hash":"181f98c4f5",
+   "hash":"d8f0c152d9",
    "tags":[
-   "patients","cards","four","phone","hospital","arabic","first","clinic"
+   "patients","four","phone","cards","hospital","arabic","first","clinic"
   ],"sections":[
    [1,1,"Cleveland Clinic Abu Dhabi"],
    [13,2,"What you see"],
@@ -3039,7 +3888,7 @@
    [57,2,"Why it sells"],
    [64,2,"What a weak version does instead"],
    [69,2,"Lessons for our agent"],
-   [77,2,"Suits and does not suit"]
+   [78,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-dmcc.md",
@@ -3058,7 +3907,7 @@
   ]},
   {"file":
    "gulf-emaar.md",
-   "hash":"90d9ece234",
+   "hash":"59796f9a88",
    "tags":[
    "search","arabic","page","bedrooms","black","price","buyers",
    "community"
@@ -3070,11 +3919,11 @@
    [54,2,"Why it sells"],
    [61,2,"What a weak version does instead"],
    [67,2,"Lessons for our agent"],
-   [77,2,"Suits and does not suit"]
+   [78,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-emirates-nbd.md",
-   "hash":"a1a3692e2b",
+   "hash":"619af1890f",
    "tags":[
    "arabic","bank","page","calculator","consent","rate","apply","button"
   ],"sections":[
@@ -3085,7 +3934,7 @@
    [51,2,"Why it sells"],
    [57,2,"What a weak version does instead"],
    [62,2,"Lessons for our agent"],
-   [71,2,"Suits and does not suit"]
+   [72,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-jumeirah.md",
@@ -3104,7 +3953,7 @@
   ]},
   {"file":
    "gulf-mashreq-neo.md",
-   "hash":"73c05196ba",
+   "hash":"0f68995c45",
    "tags":[
    "bank","numbers","arabic","hero","page","beside","card","offers"
   ],"sections":[
@@ -3115,7 +3964,7 @@
    [50,2,"Why it sells"],
    [56,2,"What a weak version does instead"],
    [61,2,"Lessons for our agent"],
-   [69,2,"Suits and does not suit"]
+   [70,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-mediclinic.md",
@@ -3163,6 +4012,36 @@
    [66,2,"Suits and does not suit"]
   ]},
   {"file":
+   "hanwha-ocean.md",
+   "hash":"b13586df66",
+   "tags":[
+   "page","fpso","showroom","white","camera","text","desktop","film"
+  ],"sections":[
+   [1,1,"Hanwha Ocean (FPSO)"],
+   [17,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [43,2,"3. Shot list"],
+   [111,2,"4. Models and scenes"],
+   [120,2,"5. Materials, light, effects"],
+   [127,2,"6. Colour and theme"],
+   [134,2,"7. Type"],
+   [140,2,"8. Layout"],
+   [146,2,"9. Menu and moving about"],
+   [157,2,"10. Page changes"],
+   [163,2,"11. Buttons, links, cursor"],
+   [180,2,"12. Play"],
+   [186,2,"13. Pictures and film"],
+   [191,2,"14. Sound"],
+   [195,2,"15. Words"],
+   [202,2,"16. How it sells"],
+   [209,2,"17. Phone"],
+   [220,2,"18. Speed"],
+   [228,2,"19. The owner's words"],
+   [234,2,"20. Why it feels expensive"],
+   [242,2,"21. For our agents"],
+   [259,2,"Second look"]
+  ]},
+  {"file":
    "hodl-swiss.md",
    "hash":"fb4f2ccafd",
    "tags":[
@@ -3178,47 +4057,92 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
-   "igloo-inc.md",
-   "hash":"f25ffdefbf",
+   "hubtown.md",
+   "hash":"53af42ef73",
    "tags":[
-   "change","crystals","camera","igloo","page","ring","words","lights"
+   "projects","page","button","panel","light","chapters","cube","opens"
+  ],"sections":[
+   [1,1,"Hubtown"],
+   [22,2,"1. Page list"],
+   [49,2,"2. Arrival"],
+   [65,2,"3. Shot list"],
+   [113,2,"4. Models and scenes"],
+   [123,2,"5. Materials, light, effects"],
+   [134,2,"6. Colour and theme"],
+   [141,2,"7. Type"],
+   [153,2,"8. Layout"],
+   [160,2,"9. Menu and moving about"],
+   [176,2,"10. Page changes"],
+   [192,2,"11. Buttons, links, cursor"],
+   [215,2,"12. Play"],
+   [232,2,"13. Pictures and film"],
+   [237,2,"14. Sound"],
+   [253,2,"15. Words"],
+   [259,2,"16. How it sells"],
+   [271,2,"17. Phone"],
+   [299,2,"18. Speed"],
+   [309,2,"19. The owner's words"],
+   [318,2,"20. Why it feels expensive"],
+   [328,2,"21. For our agents"],
+   [348,2,"Second look"],
+   [381,2,"Where this stands"]
+  ]},
+  {"file":
+   "igloo-inc.md",
+   "hash":"42b3267cea",
+   "tags":[
+   "change","crystals","page","sheet","ring","first","light","blocks"
   ],"sections":[
    [1,1,"Igloo Inc."],
    [15,2,"1. Page list"],
-   [22,2,"2. Arrival"],
-   [32,2,"3. Shot list"],
-   [84,2,"4. Models and scenes"],
-   [97,2,"5. Materials, light, effects"],
-   [108,2,"6. Colour and theme"],
-   [115,2,"7. Type"],
-   [123,2,"8. Layout"],
-   [129,2,"9. Menu and moving about"],
-   [134,2,"10. Page changes"],
-   [140,2,"11. Buttons, links, cursor"],
-   [154,2,"12. Play"],
-   [163,2,"13. Pictures and film"],
-   [167,2,"14. Sound"],
-   [174,2,"15. Words"],
-   [181,2,"16. How it sells"],
-   [187,2,"17. Phone"],
-   [198,2,"18. Speed"],
-   [212,2,"19. The owner's words"],
-   [223,2,"20. Why it feels expensive"],
-   [233,2,"21. For our agents"]
+   [23,2,"2. Arrival"],
+   [39,2,"3. Shot list"],
+   [109,2,"4. Models and scenes"],
+   [121,2,"5. Materials, light, effects"],
+   [133,2,"6. Colour and theme"],
+   [141,2,"7. Type"],
+   [150,2,"8. Layout"],
+   [159,2,"9. Menu and moving about"],
+   [167,2,"10. Page changes"],
+   [175,2,"11. Buttons, links, cursor"],
+   [194,2,"12. Play"],
+   [204,2,"13. Pictures and film"],
+   [208,2,"14. Sound"],
+   [221,2,"15. Words"],
+   [228,2,"16. How it sells"],
+   [235,2,"17. Phone"],
+   [251,2,"18. Speed"],
+   [265,2,"19. The owner's words"],
+   [274,2,"20. Why it feels expensive"],
+   [284,2,"21. For our agents"],
+   [304,2,"Second look"],
+   [356,2,"Where this stands"]
   ]},
   {"file":
    "index.md",
-   "hash":"491787704b",
+   "hash":"6116ecc77c",
    "tags":[
-   "seen","pages","sites","arabic","round","tool","contrast","english"
+   "seen","pages","sites","study","arabic","kind","rounds","tool"
   ],"sections":[
    [1,1,"Websites: studied library"],
-   [18,2,"Pieces"],
-   [76,2,"Ten patterns that separate the top from the average"],
-   [128,2,"Gulf and Arabic pieces"],
+   [17,2,"Pieces"],
+   [73,2,"Ten patterns that separate the top from the average"],
+   [125,2,"Gulf and Arabic pieces"],
    [183,2,"Gulf government services"],
-   [216,2,"Not studied"],
-   [265,2,"Choosing"]
+   [214,2,"Not studied"],
+   [263,2,"Choosing"],
+   [278,2,"The sector references (23 December 2026)"],
+   [283,3,"gaming-sports-entertainment"],
+   [293,3,"automotive-mobility"],
+   [303,3,"real-estate-architecture-hospitality"],
+   [313,3,"luxury-fashion-watchmaking"],
+   [324,3,"finance-commodities-web3"],
+   [334,3,"tech-ai-saas"],
+   [344,3,"healthcare-biotech-wellness"],
+   [354,3,"energy-industrial-engineering"],
+   [364,3,"food-beverage-culinary"],
+   [374,3,"museums-culture-education"],
+   [384,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",
@@ -3251,19 +4175,144 @@
    [68,2,"Suits and does not suit"]
   ]},
   {"file":
-   "kvart-cafe.md",
-   "hash":"ea29a0553f",
+   "kombu.md",
+   "hash":"2f14f0edf7",
    "tags":[
-   "product","locals","business","name","time","words","café","line"
+   "pages","cart","flavour","colour","phone","band","cans","left"
+  ],"sections":[
+   [1,1,"Kombu"],
+   [19,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [38,2,"3. Shot list"],
+   [101,2,"4. Models and scenes"],
+   [110,2,"5. Materials, light, effects"],
+   [116,2,"6. Colour and theme"],
+   [124,2,"7. Type"],
+   [130,2,"8. Layout"],
+   [136,2,"9. Menu and moving about"],
+   [148,2,"10. Page changes"],
+   [154,2,"11. Buttons, links, cursor"],
+   [172,2,"12. Play"],
+   [196,2,"13. Pictures and film"],
+   [201,2,"14. Sound"],
+   [206,2,"15. Words"],
+   [212,2,"16. How it sells"],
+   [218,2,"17. Phone"],
+   [237,2,"18. Speed"],
+   [251,3,"Figures"],
+   [256,2,"19. The owner's words"],
+   [263,2,"20. Why it feels expensive"],
+   [274,2,"21. For our agents"],
+   [292,2,"Second look"],
+   [302,2,"Where this stands"]
+  ]},
+  {"file":
+   "kpr.md",
+   "hash":"e2d2f0d6c5",
+   "tags":[
+   "white","page","cards","painted","lines","keeps","opens","sheet"
+  ],"sections":[
+   [1,1,"KPR"],
+   [27,2,"1. Page list"],
+   [54,2,"2. Arrival"],
+   [82,2,"3. Shot list"],
+   [123,2,"4. Models and scenes"],
+   [133,2,"5. Materials, light, effects"],
+   [142,2,"6. Colour and theme"],
+   [155,2,"7. Type"],
+   [164,2,"8. Layout"],
+   [171,2,"9. Menu and moving about"],
+   [190,2,"10. Page changes"],
+   [198,2,"11. Buttons, links, cursor"],
+   [219,2,"12. Play"],
+   [244,2,"13. Pictures and film"],
+   [251,2,"14. Sound"],
+   [267,2,"15. Words"],
+   [273,2,"16. How it sells"],
+   [280,2,"17. Phone"],
+   [307,2,"18. Speed"],
+   [321,2,"19. The owner's words"],
+   [331,2,"20. Why it feels expensive"],
+   [343,2,"21. For our agents"],
+   [361,2,"Second look"],
+   [389,2,"Where this stands"]
+  ]},
+  {"file":
+   "kriss-ai.md",
+   "hash":"f4b6602766",
+   "tags":[
+   "rooms","phone","cards","page","button","book","types","house"
+  ],"sections":[
+   [1,1,"Kriss.ai"],
+   [18,2,"1. Page list"],
+   [36,2,"2. Arrival"],
+   [48,2,"3. Shot list"],
+   [80,2,"4. Models and scenes"],
+   [92,2,"5. Materials, light, effects"],
+   [100,2,"6. Colour and theme"],
+   [109,2,"7. Type"],
+   [118,2,"8. Layout"],
+   [126,2,"9. Menu and moving about"],
+   [140,2,"10. Page changes"],
+   [146,2,"11. Buttons, links, cursor"],
+   [161,2,"12. Play"],
+   [175,2,"13. Pictures and film"],
+   [180,2,"14. Sound"],
+   [185,2,"15. Words"],
+   [192,2,"16. How it sells"],
+   [204,2,"17. Phone"],
+   [217,2,"18. Speed"],
+   [225,2,"19. The owner's words"],
+   [233,2,"20. Why it feels expensive"],
+   [243,2,"21. For our agents"],
+   [262,2,"Second look"],
+   [289,2,"Where this stands"]
+  ]},
+  {"file":
+   "kvart-cafe.md",
+   "hash":"39aaa7a7dc",
+   "tags":[
+   "product","locals","business","name","opening","time","café","line"
   ],"sections":[
    [1,1,"Kvart café"],
    [12,2,"What you see"],
-   [33,2,"The idea"],
-   [37,2,"Why it works"],
-   [47,2,"Why it sells"],
-   [53,2,"What a weak version does instead"],
-   [57,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [36,2,"The idea"],
+   [40,2,"Why it works"],
+   [50,2,"Why it sells"],
+   [56,2,"What a weak version does instead"],
+   [60,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "landonorris.md",
+   "hash":"86e66899ba",
+   "tags":[
+   "helmet","lime","pages","track","screen","phone","lines","photo"
+  ],"sections":[
+   [1,1,"Lando Norris"],
+   [18,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [50,2,"3. Shot list"],
+   [126,2,"4. Models and scenes"],
+   [142,2,"5. Materials, light, effects"],
+   [156,2,"6. Colour and theme"],
+   [171,2,"7. Type"],
+   [183,2,"8. Layout"],
+   [192,2,"9. Menu and moving about"],
+   [229,2,"10. Page changes"],
+   [239,2,"11. Buttons, links, cursor"],
+   [262,2,"12. Play"],
+   [278,2,"13. Pictures and film"],
+   [284,2,"14. Sound"],
+   [289,2,"15. Words"],
+   [297,2,"16. How it sells"],
+   [305,2,"17. Phone"],
+   [319,2,"18. Speed"],
+   [331,2,"19. The owner's words"],
+   [342,2,"20. Why it feels expensive"],
+   [353,2,"21. For our agents"],
+   [373,2,"Second look"],
+   [397,2,"Where this stands"]
   ]},
   {"file":
    "lexis-world.md",
@@ -3279,6 +4328,44 @@
    [48,2,"What a weak version does instead"],
    [53,2,"Lessons for our agent"],
    [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lightship.md",
+   "hash":"128ec5ed2e",
+   "tags":[
+   "card","pages","view","photographs","white","film","line","product"
+  ],"sections":[
+   [1,1,"Lightship"],
+   [28,2,"1. Page list"],
+   [49,2,"2. Arrival"],
+   [65,2,"3. Shot list"],
+   [70,3,"Home"],
+   [92,3,"AE.1"],
+   [109,3,"Technology"],
+   [133,3,"Specs"],
+   [143,3,"Experience"],
+   [163,3,"Company"],
+   [174,3,"Journal, article, Build, Contact, FAQs, not found"],
+   [191,2,"4. Models and scenes"],
+   [201,2,"5. Materials, light, effects"],
+   [210,2,"6. Colour and theme"],
+   [219,2,"7. Type"],
+   [229,2,"8. Layout"],
+   [235,2,"9. Menu and moving about"],
+   [252,2,"10. Page changes"],
+   [259,2,"11. Buttons, links, cursor"],
+   [280,2,"12. Play"],
+   [320,2,"13. Pictures and film"],
+   [326,2,"14. Sound"],
+   [331,2,"15. Words"],
+   [338,2,"16. How it sells"],
+   [347,2,"17. Phone"],
+   [362,2,"18. Speed"],
+   [369,2,"19. The owner's words"],
+   [378,2,"20. Why it feels expensive"],
+   [386,2,"21. For our agents"],
+   [403,2,"Second look"],
+   [439,2,"Where this stands"]
   ]},
   {"file":
    "likuid-studio.md",
@@ -3311,6 +4398,36 @@
    [66,2,"Suits and does not suit"]
   ]},
   {"file":
+   "m2-clinic.md",
+   "hash":"c4b325fbb6",
+   "tags":[
+   "page","tooth","line","implant","words","visiting","list","phone"
+  ],"sections":[
+   [1,1,"M2 Clinic"],
+   [23,2,"1. Page list"],
+   [33,2,"2. Arrival"],
+   [46,2,"3. Shot list"],
+   [123,2,"4. Models and scenes"],
+   [132,2,"5. Materials, light, effects"],
+   [144,2,"6. Colour and theme"],
+   [151,2,"7. Type"],
+   [159,2,"8. Layout"],
+   [166,2,"9. Menu and moving about"],
+   [172,2,"10. Page changes"],
+   [177,2,"11. Buttons, links, cursor"],
+   [194,2,"12. Play"],
+   [204,2,"13. Pictures and film"],
+   [210,2,"14. Sound"],
+   [214,2,"15. Words"],
+   [222,2,"16. How it sells"],
+   [231,2,"17. Phone"],
+   [246,2,"18. Speed"],
+   [257,2,"19. The owner's words"],
+   [265,2,"20. Why it feels expensive"],
+   [277,2,"21. For our agents"],
+   [297,2,"Second look"]
+  ]},
+  {"file":
    "made-good.md",
    "hash":"ba1f54747b",
    "tags":[
@@ -3327,19 +4444,130 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
-   "monet-100.md",
-   "hash":"c22fea3bc7",
+   "messenger-abeto.md",
+   "hash":"d19c09978a",
    "tags":[
-   "title","loader","page","arch","scene","sound","suits","type"
+   "button","walk","second","camera","opening","arrows","letter","begin"
+  ],"sections":[
+   [1,1,"Messenger (Abeto)"],
+   [19,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [45,2,"3. Shot list"],
+   [75,2,"4. Models and scenes"],
+   [85,2,"5. Materials, light, effects"],
+   [97,2,"6. Colour and theme"],
+   [105,2,"7. Type"],
+   [114,2,"8. Layout"],
+   [122,2,"9. Menu and moving about"],
+   [130,2,"10. Page changes"],
+   [135,2,"11. Buttons, links, cursor"],
+   [158,2,"12. Play"],
+   [181,2,"13. Pictures and film"],
+   [185,2,"14. Sound"],
+   [206,2,"15. Words"],
+   [213,2,"16. How it sells"],
+   [219,2,"17. Phone"],
+   [240,2,"18. Speed"],
+   [249,2,"19. The owner's words"],
+   [258,2,"20. Why it feels expensive"],
+   [269,2,"21. For our agents"],
+   [285,2,"Second look"],
+   [300,2,"Where this stands"]
+  ]},
+  {"file":
+   "moncler-mondogenius.md",
+   "hash":"3deea6af27",
+   "tags":[
+   "names","films","city","pass","world","show","phone","grenoble"
+  ],"sections":[
+   [1,1,"Moncler Mondogenius (nearest project found for Moncler …"],
+   [16,2,"1. Page list"],
+   [24,2,"2. Arrival"],
+   [29,2,"3. Shot list"],
+   [42,2,"4. Models and scenes"],
+   [47,2,"5. Materials, light, effects"],
+   [52,2,"6. Colour and theme"],
+   [57,2,"7. Type"],
+   [62,2,"8. Layout"],
+   [67,2,"9. Menu and moving about"],
+   [74,2,"10. Page changes"],
+   [80,2,"11. Buttons, links, cursor"],
+   [88,2,"12. Play"],
+   [94,2,"13. Pictures and film"],
+   [99,2,"14. Sound"],
+   [105,2,"15. Words"],
+   [109,2,"16. How it sells"],
+   [114,2,"17. Phone"],
+   [122,2,"18. Speed"],
+   [127,2,"19. The owner's words"],
+   [133,2,"20. Why it feels expensive"],
+   [143,2,"21. For our agents"],
+   [154,2,"Second look"],
+   [171,2,"Where this stands"]
+  ]},
+  {"file":
+   "monet-100.md",
+   "hash":"7f1da6bc96",
+   "tags":[
+   "painting","years","return","gallery","framed","phone","works",
+   "corridor"
   ],"sections":[
    [1,1,"100 Years Without Monet"],
-   [13,2,"What you see"],
-   [31,2,"The idea"],
-   [35,2,"Why it works"],
-   [47,2,"Why it sells"],
-   [53,2,"What a weak version does instead"],
-   [58,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [16,2,"1. Page list"],
+   [32,2,"2. Arrival"],
+   [54,2,"3. Shot list"],
+   [98,2,"4. Models and scenes"],
+   [109,2,"5. Materials, light, effects"],
+   [121,2,"6. Colour and theme"],
+   [135,2,"7. Type"],
+   [152,2,"8. Layout"],
+   [165,2,"9. Menu and moving about"],
+   [181,2,"10. Page changes"],
+   [200,2,"11. Buttons, links, cursor"],
+   [225,2,"12. Play"],
+   [239,2,"13. Pictures and film"],
+   [247,2,"14. Sound"],
+   [262,2,"15. Words"],
+   [272,2,"16. How it sells"],
+   [277,2,"17. Phone"],
+   [335,2,"18. Speed"],
+   [342,3,"Figures"],
+   [348,2,"19. The owner's words"],
+   [358,2,"20. Why it feels expensive"],
+   [369,2,"21. For our agents"],
+   [387,2,"Second look"],
+   [414,2,"Where this stands"],
+   [424,2,"Kept from the 2026-12-11 look"]
+  ]},
+  {"file":
+   "montfort.md",
+   "hash":"d97fd0a142",
+   "tags":[
+   "white","page","left","menu","footer","right","division","name"
+  ],"sections":[
+   [1,1,"Montfort"],
+   [24,2,"1. Page list"],
+   [53,2,"2. Arrival"],
+   [64,2,"3. Shot list"],
+   [157,2,"4. Models and scenes"],
+   [169,2,"5. Materials, light, effects"],
+   [180,2,"6. Colour and theme"],
+   [198,2,"7. Type"],
+   [210,2,"8. Layout"],
+   [221,2,"9. Menu and moving about"],
+   [248,2,"10. Page changes"],
+   [265,2,"11. Buttons, links, cursor"],
+   [292,2,"12. Play"],
+   [300,2,"13. Pictures and film"],
+   [307,2,"14. Sound"],
+   [324,2,"15. Words"],
+   [332,2,"16. How it sells"],
+   [340,2,"17. Phone"],
+   [371,2,"18. Speed"],
+   [388,2,"19. The owner's words"],
+   [397,2,"20. Why it feels expensive"],
+   [409,2,"21. For our agents"],
+   [428,2,"Second look"]
   ]},
   {"file":
    "motive-one.md",
@@ -3357,19 +4585,49 @@
    [67,2,"Suits and does not suit"]
   ]},
   {"file":
+   "navigate.md",
+   "hash":"a5a6bb0f35",
+   "tags":[
+   "unseen","data","pages","clips","black","chapter","colour","site"
+  ],"sections":[
+   [1,1,"Navigate"],
+   [14,2,"1. Page list"],
+   [24,2,"2. Arrival"],
+   [29,2,"3. Shot list"],
+   [59,2,"4. Models and scenes"],
+   [64,2,"5. Materials, light, effects"],
+   [69,2,"6. Colour and theme"],
+   [75,2,"7. Type"],
+   [80,2,"8. Layout"],
+   [86,2,"9. Menu and moving about"],
+   [93,2,"10. Page changes"],
+   [98,2,"11. Buttons, links, cursor"],
+   [107,2,"12. Play"],
+   [112,2,"13. Pictures and film"],
+   [117,2,"14. Sound"],
+   [122,2,"15. Words"],
+   [128,2,"16. How it sells"],
+   [136,2,"17. Phone"],
+   [142,2,"18. Speed"],
+   [146,2,"19. The owner's words"],
+   [153,2,"20. Why it feels expensive"],
+   [161,2,"21. For our agents"],
+   [178,2,"Second look"]
+  ]},
+  {"file":
    "nether.md",
-   "hash":"5f223e661b",
+   "hash":"730e2104f6",
    "tags":[
    "card","company","window","logo","glass","suit","door","firm"
   ],"sections":[
    [1,1,"Nether Inc."],
    [13,2,"What you see"],
-   [31,2,"The idea"],
-   [36,2,"Why it works"],
-   [45,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [34,2,"The idea"],
+   [39,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
   ]},
   {"file":
    "nova-pharmaceuticals.md",
@@ -3387,6 +4645,36 @@
    [67,2,"Suits and does not suit"]
   ]},
   {"file":
+   "on-energy.md",
+   "hash":"b67a7fbf1d",
+   "tags":[
+   "page","yellow","black","card","grey","panels","button","film"
+  ],"sections":[
+   [1,1,"ON.energy"],
+   [17,2,"1. Page list"],
+   [34,2,"2. Arrival"],
+   [47,2,"3. Shot list"],
+   [168,2,"4. Models and scenes"],
+   [185,2,"5. Materials, light, effects"],
+   [201,2,"6. Colour and theme"],
+   [208,2,"7. Type"],
+   [218,2,"8. Layout"],
+   [233,2,"9. Menu and moving about"],
+   [248,2,"10. Page changes"],
+   [272,2,"11. Buttons, links, cursor"],
+   [304,2,"12. Play"],
+   [328,2,"13. Pictures and film"],
+   [341,2,"14. Sound"],
+   [346,2,"15. Words"],
+   [355,2,"16. How it sells"],
+   [365,2,"17. Phone"],
+   [411,2,"18. Speed"],
+   [420,2,"19. The owner's words"],
+   [433,2,"20. Why it feels expensive"],
+   [444,2,"21. For our agents"],
+   [467,2,"Second look"]
+  ]},
+  {"file":
    "one-grain.md",
    "hash":"681d49441f",
    "tags":[
@@ -3400,6 +4688,131 @@
    [48,2,"What a weak version does instead"],
    [53,2,"Lessons for our agent"],
    [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "oryzo.md",
+   "hash":"4c2adcb19a",
+   "tags":[
+   "coaster","page","scroll","sheets","cards","hand","phone","screen"
+  ],"sections":[
+   [1,1,"Oryzo AI"],
+   [16,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [45,2,"3. Shot list"],
+   [113,2,"4. Models and scenes"],
+   [125,2,"5. Materials, light, effects"],
+   [138,2,"6. Colour and theme"],
+   [150,2,"7. Type"],
+   [162,2,"8. Layout"],
+   [172,2,"9. Menu and moving about"],
+   [189,2,"10. Page changes"],
+   [196,2,"11. Buttons, links, cursor"],
+   [213,2,"12. Play"],
+   [229,2,"13. Pictures and film"],
+   [238,2,"14. Sound"],
+   [245,2,"15. Words"],
+   [254,2,"16. How it sells"],
+   [263,2,"17. Phone"],
+   [284,2,"18. Speed"],
+   [294,2,"19. The owner's words"],
+   [304,2,"20. Why it feels expensive"],
+   [312,2,"21. For our agents"],
+   [335,2,"Second look"],
+   [374,2,"Where this stands"]
+  ]},
+  {"file":
+   "pebble.md",
+   "hash":"75bde589fc",
+   "tags":[
+   "pages","cards","order","film","button","tour","white","phone"
+  ],"sections":[
+   [1,1,"Pebble"],
+   [26,2,"1. Page list"],
+   [53,2,"2. Arrival"],
+   [60,2,"3. Shot list"],
+   [160,2,"4. Models and scenes"],
+   [170,2,"5. Materials, light, effects"],
+   [177,2,"6. Colour and theme"],
+   [184,2,"7. Type"],
+   [193,2,"8. Layout"],
+   [199,2,"9. Menu and moving about"],
+   [218,2,"10. Page changes"],
+   [225,2,"11. Buttons, links, cursor"],
+   [242,2,"12. Play"],
+   [263,2,"13. Pictures and film"],
+   [270,2,"14. Sound"],
+   [274,2,"15. Words"],
+   [281,2,"16. How it sells"],
+   [290,2,"17. Phone"],
+   [307,2,"18. Speed"],
+   [314,2,"19. The owner's words"],
+   [323,2,"20. Why it feels expensive"],
+   [334,2,"21. For our agents"],
+   [351,2,"Second look"],
+   [384,2,"Where this stands"]
+  ]},
+  {"file":
+   "pendereckis-garden.md",
+   "hash":"5d42c49b24",
+   "tags":[
+   "rooms","markers","lines","phone","garden","menu","name","points"
+  ],"sections":[
+   [1,1,"Penderecki's Garden"],
+   [15,2,"1. Page list"],
+   [25,2,"2. Arrival"],
+   [50,2,"3. Shot list"],
+   [87,2,"4. Models and scenes"],
+   [95,2,"5. Materials, light, effects"],
+   [101,2,"6. Colour and theme"],
+   [109,2,"7. Type"],
+   [120,2,"8. Layout"],
+   [129,2,"9. Menu and moving about"],
+   [147,2,"10. Page changes"],
+   [153,2,"11. Buttons, links, cursor"],
+   [183,2,"12. Play"],
+   [191,2,"13. Pictures and film"],
+   [197,2,"14. Sound"],
+   [210,2,"15. Words"],
+   [220,2,"16. How it sells"],
+   [225,2,"17. Phone"],
+   [241,2,"18. Speed"],
+   [250,2,"19. The owner's words"],
+   [258,2,"20. Why it feels expensive"],
+   [272,2,"21. For our agents"],
+   [284,2,"Return visit"],
+   [307,2,"Second look"],
+   [321,2,"Where this stands"]
+  ]},
+  {"file":
+   "polestar.md",
+   "hash":"ab20e9a0a2",
+   "tags":[
+   "film","pages","grey","polestar","black","white","renders","three"
+  ],"sections":[
+   [1,1,"Polestar"],
+   [24,2,"1. Page list"],
+   [130,2,"2. Arrival"],
+   [140,2,"3. Shot list"],
+   [200,2,"4. Models and scenes"],
+   [213,2,"5. Materials, light, effects"],
+   [223,2,"6. Colour and theme"],
+   [232,2,"7. Type"],
+   [241,2,"8. Layout"],
+   [250,2,"9. Menu and moving about"],
+   [270,2,"10. Page changes"],
+   [280,2,"11. Buttons, links, cursor"],
+   [304,2,"12. Play"],
+   [316,2,"13. Pictures and film"],
+   [341,2,"14. Sound"],
+   [349,2,"15. Words"],
+   [354,2,"16. How it sells"],
+   [361,2,"17. Phone"],
+   [389,2,"18. Speed"],
+   [401,2,"19. The owner's words"],
+   [410,2,"20. Why it feels expensive"],
+   [420,2,"21. For our agents"],
+   [433,2,"Second look"],
+   [464,2,"Where this stands"]
   ]},
   {"file":
    "rasa-mantle.md",
@@ -3417,6 +4830,67 @@
    [65,2,"Suits and does not suit"]
   ]},
   {"file":
+   "rivian.md",
+   "hash":"b5697321d6",
+   "tags":[
+   "film","pages","card","model","buttons","home","white","grey"
+  ],"sections":[
+   [1,1,"Rivian"],
+   [18,2,"1. Page list"],
+   [30,2,"2. Arrival"],
+   [40,2,"3. Shot list"],
+   [133,2,"4. Models and scenes"],
+   [141,2,"5. Materials, light, effects"],
+   [149,2,"6. Colour and theme"],
+   [160,2,"7. Type"],
+   [169,2,"8. Layout"],
+   [176,2,"9. Menu and moving about"],
+   [195,2,"10. Page changes"],
+   [203,2,"11. Buttons, links, cursor"],
+   [221,2,"12. Play"],
+   [232,2,"13. Pictures and film"],
+   [239,2,"14. Sound"],
+   [244,2,"15. Words"],
+   [252,2,"16. How it sells"],
+   [268,2,"17. Phone"],
+   [288,2,"18. Speed"],
+   [294,2,"19. The owner's words"],
+   [303,2,"20. Why it feels expensive"],
+   [312,2,"21. For our agents"],
+   [329,2,"Second look"],
+   [361,2,"Where this stands"]
+  ]},
+  {"file":
+   "rspca-animal-futures.md",
+   "hash":"6d1f28b630",
+   "tags":[
+   "world","cards","island","turn","lobby","three","arrow","back"
+  ],"sections":[
+   [1,1,"RSPCA, Animal Futures"],
+   [18,2,"1. Page list"],
+   [40,2,"2. Arrival"],
+   [60,2,"3. Shot list"],
+   [117,2,"4. Models and scenes"],
+   [137,2,"5. Materials, light, effects"],
+   [146,2,"6. Colour and theme"],
+   [166,2,"7. Type"],
+   [175,2,"8. Layout"],
+   [184,2,"9. Menu and moving about"],
+   [202,2,"10. Page changes"],
+   [225,2,"11. Buttons, links, cursor"],
+   [262,2,"12. Play"],
+   [278,2,"13. Pictures and film"],
+   [283,2,"14. Sound"],
+   [304,2,"15. Words"],
+   [312,2,"16. How it sells"],
+   [320,2,"17. Phone"],
+   [337,2,"18. Speed"],
+   [347,2,"19. The owner's words"],
+   [357,2,"20. Why it feels expensive"],
+   [368,2,"21. For our agents"],
+   [385,2,"Second look"]
+  ]},
+  {"file":
    "sail-racing.md",
    "hash":"e2843671c7",
    "tags":[
@@ -3430,6 +4904,98 @@
    [51,2,"What a weak version does instead"],
    [56,2,"Lessons for our agent"],
    [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "santioni-spirits.md",
+   "hash":"e53d1f81fd",
+   "tags":[
+   "screen","phone","desktop","bottle","holds","panel","sound","line"
+  ],"sections":[
+   [1,1,"Santioni Spirits, the Notturno experience"],
+   [21,2,"1. Page list"],
+   [39,2,"2. Arrival"],
+   [65,2,"3. Shot list"],
+   [112,2,"4. Models and scenes"],
+   [122,2,"5. Materials, light, effects"],
+   [129,2,"6. Colour and theme"],
+   [137,2,"7. Type"],
+   [146,2,"8. Layout"],
+   [155,2,"9. Menu and moving about"],
+   [166,2,"10. Page changes"],
+   [173,2,"11. Buttons, links, cursor"],
+   [189,2,"12. Play"],
+   [212,2,"13. Pictures and film"],
+   [217,2,"14. Sound"],
+   [231,2,"15. Words"],
+   [240,2,"16. How it sells"],
+   [249,2,"17. Phone"],
+   [274,2,"18. Speed"],
+   [281,2,"19. The owner's words"],
+   [289,2,"20. Why it feels expensive"],
+   [301,2,"21. For our agents"],
+   [314,2,"Second look"],
+   [347,2,"Where this stands"]
+  ]},
+  {"file":
+   "sea-shepherd-no-fishing-net.md",
+   "hash":"b17bcfd81b",
+   "tags":[
+   "globe","button","donation","white","ships","fleet","left","film"
+  ],"sections":[
+   [1,1,"Sea Shepherd, no-fishing.net"],
+   [19,2,"1. Page list"],
+   [37,2,"2. Arrival"],
+   [55,2,"3. Shot list"],
+   [97,2,"4. Models and scenes"],
+   [110,2,"5. Materials, light, effects"],
+   [122,2,"6. Colour and theme"],
+   [139,2,"7. Type"],
+   [151,2,"8. Layout"],
+   [160,2,"9. Menu and moving about"],
+   [183,2,"10. Page changes"],
+   [200,2,"11. Buttons, links, cursor"],
+   [223,2,"12. Play"],
+   [238,2,"13. Pictures and film"],
+   [243,2,"14. Sound"],
+   [253,2,"15. Words"],
+   [265,2,"16. How it sells"],
+   [275,2,"17. Phone"],
+   [296,2,"18. Speed"],
+   [306,2,"19. The owner's words"],
+   [317,2,"20. Why it feels expensive"],
+   [328,2,"21. For our agents"],
+   [350,2,"Second look"]
+  ]},
+  {"file":
+   "seed.md",
+   "hash":"769b62d652",
+   "tags":[
+   "page","product","card","capsule","film","desktop","line","cart"
+  ],"sections":[
+   [1,1,"Seed"],
+   [19,2,"1. Page list"],
+   [29,2,"2. Arrival"],
+   [41,2,"3. Shot list"],
+   [91,2,"4. Models and scenes"],
+   [101,2,"5. Materials, light, effects"],
+   [111,2,"6. Colour and theme"],
+   [118,2,"7. Type"],
+   [127,2,"8. Layout"],
+   [135,2,"9. Menu and moving about"],
+   [152,2,"10. Page changes"],
+   [173,2,"11. Buttons, links, cursor"],
+   [194,2,"12. Play"],
+   [212,2,"13. Pictures and film"],
+   [222,2,"14. Sound"],
+   [229,2,"15. Words"],
+   [237,2,"16. How it sells"],
+   [249,2,"17. Phone"],
+   [264,2,"18. Speed"],
+   [273,2,"19. The owner's words"],
+   [282,2,"20. Why it feels expensive"],
+   [292,2,"21. For our agents"],
+   [308,2,"Second look"],
+   [336,2,"Where this stands"]
   ]},
   {"file":
    "shaky.md",
@@ -3447,34 +5013,96 @@
    [60,2,"Suits and does not suit"]
   ]},
   {"file":
+   "siena-film.md",
+   "hash":"2aa19a53e9",
+   "tags":[
+   "film","black","pages","cards","press","lines","phone","cream"
+  ],"sections":[
+   [1,1,"Siena Film Foundation"],
+   [17,2,"1. Page list"],
+   [30,2,"2. Arrival"],
+   [56,2,"3. Shot list"],
+   [102,2,"4. Models and scenes"],
+   [107,2,"5. Materials, light, effects"],
+   [115,2,"6. Colour and theme"],
+   [128,2,"7. Type"],
+   [137,2,"8. Layout"],
+   [144,2,"9. Menu and moving about"],
+   [159,2,"10. Page changes"],
+   [168,2,"11. Buttons, links, cursor"],
+   [189,2,"12. Play"],
+   [196,2,"13. Pictures and film"],
+   [201,2,"14. Sound"],
+   [211,2,"15. Words"],
+   [217,2,"16. How it sells"],
+   [223,2,"17. Phone and tablet"],
+   [245,2,"18. Speed"],
+   [251,2,"19. The owner's words"],
+   [258,2,"20. Why it feels expensive"],
+   [270,2,"21. For our agents"],
+   [284,2,"Second look"],
+   [298,2,"Where this stands"]
+  ]},
+  {"file":
    "simetra-bio.md",
-   "hash":"cb5c9cc960",
+   "hash":"b43333951a",
    "tags":[
    "intro","number","shows","animal","skip","suits","colour","cream"
   ],"sections":[
    [1,1,"Simetra Biosciences"],
    [11,2,"What you see"],
-   [30,2,"The idea"],
-   [35,2,"Why it works"],
-   [45,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [64,2,"Suits and does not suit"]
+   [33,2,"The idea"],
+   [38,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
   ]},
   {"file":
    "slx-management.md",
-   "hash":"4493442837",
+   "hash":"4973eb334a",
    "tags":[
-   "field","black","first","person","question","suits","action","bottom"
+   "field","black","first","opens","person","question","suits","action"
   ],"sections":[
    [1,1,"SLX Management"],
    [11,2,"What you see"],
-   [28,2,"The idea"],
-   [32,2,"Why it works"],
-   [41,2,"Why it sells"],
-   [47,2,"What a weak version does instead"],
-   [52,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "springs.md",
+   "hash":"c7a16b7514",
+   "tags":[
+   "films","flat","still","page","unseen","change","pictures","reason"
+  ],"sections":[
+   [1,1,"Springs"],
+   [20,2,"1. Page list"],
+   [30,2,"2. Arrival"],
+   [48,2,"3. Shot list"],
+   [74,2,"4. Models and scenes"],
+   [84,2,"5. Materials, light, effects"],
+   [98,2,"6. Colour and theme"],
+   [108,2,"7. Type"],
+   [117,2,"8. Layout"],
+   [125,2,"9. Menu and moving about"],
+   [133,2,"10. Page changes"],
+   [150,2,"11. Buttons, links, cursor"],
+   [160,2,"12. Play"],
+   [175,2,"13. Pictures and film"],
+   [181,2,"14. Sound"],
+   [185,2,"15. Words"],
+   [192,2,"16. How it sells"],
+   [203,2,"17. Phone"],
+   [212,2,"18. Speed"],
+   [218,2,"19. The owner's words"],
+   [228,2,"20. Why it feels expensive"],
+   [239,2,"21. For our agents"],
+   [260,2,"Second look"],
+   [273,2,"Where this stands"]
   ]},
   {"file":
    "stanza27.md",
@@ -3493,20 +5121,143 @@
    [60,2,"Suits and does not suit"]
   ]},
   {"file":
-   "the-great-harvest.md",
-   "hash":"e304f3e6d3",
+   "star-atlas.md",
+   "hash":"9444f19e44",
    "tags":[
-   "name","colour","poster","screen","language","opening","subtitle",
-   "suits"
+   "page","main","sites","mark","left","rings","experience","three"
+  ],"sections":[
+   [1,1,"Star Atlas"],
+   [18,2,"1. Page list"],
+   [33,2,"2. Arrival"],
+   [59,2,"3. Shot list"],
+   [112,2,"4. Models and scenes"],
+   [120,2,"5. Materials, light, effects"],
+   [130,2,"6. Colour and theme"],
+   [143,2,"7. Type"],
+   [152,2,"8. Layout"],
+   [161,2,"9. Menu and moving about"],
+   [189,2,"10. Page changes"],
+   [195,2,"11. Buttons, links, cursor"],
+   [223,2,"12. Play"],
+   [244,2,"13. Pictures and film"],
+   [250,2,"14. Sound"],
+   [262,2,"15. Words"],
+   [271,2,"16. How it sells"],
+   [283,2,"17. Phone and tablet"],
+   [303,2,"18. Speed"],
+   [312,2,"19. The owner's words"],
+   [319,2,"20. Why it feels expensive"],
+   [331,2,"21. For our agents"],
+   [353,2,"Second look"],
+   [374,2,"Where this stands"]
+  ]},
+  {"file":
+   "terminal-industries.md",
+   "hash":"89b5445183",
+   "tags":[
+   "page","calculator","cards","dark","lines","yards","film","opens"
+  ],"sections":[
+   [1,1,"Terminal Industries"],
+   [18,2,"1. Page list"],
+   [39,2,"2. Arrival"],
+   [52,2,"3. Shot list"],
+   [78,2,"4. Models and scenes"],
+   [91,2,"5. Materials, light, effects"],
+   [100,2,"6. Colour and theme"],
+   [107,2,"7. Type"],
+   [118,2,"8. Layout"],
+   [126,2,"9. Menu and moving about"],
+   [143,2,"10. Page changes"],
+   [149,2,"11. Buttons, links, cursor"],
+   [163,2,"12. Play"],
+   [171,2,"13. Pictures and film"],
+   [177,2,"14. Sound"],
+   [181,2,"15. Words"],
+   [188,2,"16. How it sells"],
+   [199,2,"17. Phone"],
+   [212,2,"18. Speed"],
+   [223,2,"19. The owner's words"],
+   [228,2,"20. Why it feels expensive"],
+   [237,2,"21. For our agents"],
+   [254,2,"Second look"],
+   [278,2,"Where this stands"]
+  ]},
+  {"file":
+   "the-great-harvest.md",
+   "hash":"b1b92903bd",
+   "tags":[
+   "name","colour","poster","screen","choice","language","opening","page"
   ],"sections":[
    [1,1,"The Great Harvest (La Grande Récolte)"],
    [12,2,"What you see"],
-   [29,2,"The idea"],
-   [34,2,"Why it works"],
-   [44,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [64,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "tracing-art.md",
+   "hash":"1c5822095f",
+   "tags":[
+   "painting","line","opening","link","page","scroll","phone","pictures"
+  ],"sections":[
+   [1,1,"Tracing Art"],
+   [19,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [45,2,"3. Shot list"],
+   [84,2,"4. Models and scenes"],
+   [91,2,"5. Materials, light, effects"],
+   [97,2,"6. Colour and theme"],
+   [111,2,"7. Type"],
+   [120,2,"8. Layout"],
+   [128,2,"9. Menu and moving about"],
+   [143,2,"10. Page changes"],
+   [147,2,"11. Buttons, links, cursor"],
+   [165,2,"12. Play"],
+   [176,2,"13. Pictures and film"],
+   [181,2,"14. Sound"],
+   [186,2,"15. Words"],
+   [193,2,"16. How it sells"],
+   [198,2,"17. Phone and tablet"],
+   [209,2,"18. Speed"],
+   [218,2,"19. The owner's words"],
+   [226,2,"20. Why it feels expensive"],
+   [239,2,"21. For our agents"],
+   [256,2,"Second look"],
+   [275,2,"Where this stands"]
+  ]},
+  {"file":
+   "umami-land.md",
+   "hash":"494fea625c",
+   "tags":[
+   "cards","films","dish","land","pictures","sweet","guide","name"
+  ],"sections":[
+   [1,1,"Umami Land (studied from films, not visited)"],
+   [20,2,"1. Page list"],
+   [29,2,"2. Arrival"],
+   [43,2,"3. Shot list"],
+   [64,2,"4. Models and scenes"],
+   [74,2,"5. Materials, light, effects"],
+   [82,2,"6. Colour and theme"],
+   [91,2,"7. Type"],
+   [99,2,"8. Layout"],
+   [108,2,"9. Menu and moving about"],
+   [118,2,"10. Page changes"],
+   [124,2,"11. Buttons, links, cursor"],
+   [136,2,"12. Play"],
+   [145,2,"13. Pictures and film"],
+   [151,2,"14. Sound"],
+   [157,2,"15. Words"],
+   [165,2,"16. How it sells"],
+   [172,2,"17. Phone"],
+   [180,2,"18. Speed"],
+   [187,2,"19. The owner's words"],
+   [194,2,"20. Why it feels expensive"],
+   [206,2,"21. For our agents"],
+   [217,2,"Second look"],
+   [236,2,"Where this stands"]
   ]},
   {"file":
    "varazdin-novogradnja.md",
@@ -3539,6 +5290,36 @@
    [65,2,"Suits and does not suit"]
   ]},
   {"file":
+   "vibrant-wellness.md",
+   "hash":"983e0bfd6d",
+   "tags":[
+   "sound","overview","organs","right","opens","panel","body","phone"
+  ],"sections":[
+   [1,1,"Vibrant Wellness (interactive body)"],
+   [21,2,"1. Page list"],
+   [36,2,"2. Arrival"],
+   [59,2,"3. Shot list"],
+   [96,2,"4. Models and scenes"],
+   [110,2,"5. Materials, light, effects"],
+   [121,2,"6. Colour and theme"],
+   [128,2,"7. Type"],
+   [137,2,"8. Layout"],
+   [146,2,"9. Menu and moving about"],
+   [157,2,"10. Page changes"],
+   [163,2,"11. Buttons, links, cursor"],
+   [180,2,"12. Play"],
+   [190,2,"13. Pictures and film"],
+   [219,2,"14. Sound"],
+   [236,2,"15. Words"],
+   [251,2,"16. How it sells"],
+   [257,2,"17. Phone"],
+   [274,2,"18. Speed"],
+   [283,2,"19. The owner's words"],
+   [291,2,"20. Why it feels expensive"],
+   [304,2,"21. For our agents"],
+   [321,2,"Second look"]
+  ]},
+  {"file":
    "weflash-studio.md",
    "hash":"b6cf1d0a9d",
    "tags":[
@@ -3555,9 +5336,9 @@
   ]},
   {"file":
    "wf-flipcards.md",
-   "hash":"78775640ee",
+   "hash":"3a45cc515a",
    "tags":[
-   "cards","offer","plus","demo","page","suits","terms","webflow"
+   "cards","offer","plus","page","demo","suits","terms","webflow"
   ],"sections":[
    [1,1,"Flipping Cards (Webflow demo)"],
    [14,2,"What you see"],
@@ -3566,7 +5347,7 @@
    [40,2,"Why it sells"],
    [46,2,"What a weak version does instead"],
    [51,2,"Lessons for our agent"],
-   [59,2,"Suits and does not suit"]
+   [60,2,"Suits and does not suit"]
   ]},
   {"file":
    "wf-glassmorphism.md",
@@ -3615,18 +5396,18 @@
   ]},
   {"file":
    "wix-studio-agency.md",
-   "hash":"54a28ba6ad",
+   "hash":"ebce204c09",
    "tags":[
    "cubes","platform","screen","agency","glass","page","site","suits"
   ],"sections":[
    [1,1,"Wix Studio for Agency (Japan)"],
    [13,2,"What you see"],
-   [29,2,"The idea"],
-   [34,2,"Why it works"],
-   [42,2,"Why it sells"],
-   [48,2,"What a weak version does instead"],
-   [53,2,"Lessons for our agent"],
-   [62,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
   ]},
   {"file":
    "woodbase.md",
@@ -3657,6 +5438,66 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "zentry.md",
+   "hash":"b860b30232",
+   "tags":[
+   "page","violet","black","word","products","card","pale","pill"
+  ],"sections":[
+   [1,1,"Zentry"],
+   [21,2,"1. Page list"],
+   [35,2,"2. Arrival"],
+   [51,2,"3. Shot list"],
+   [122,2,"4. Models and scenes"],
+   [132,2,"5. Materials, light, effects"],
+   [139,2,"6. Colour and theme"],
+   [154,2,"7. Type"],
+   [164,2,"8. Layout"],
+   [171,2,"9. Menu and moving about"],
+   [193,2,"10. Page changes"],
+   [227,2,"11. Buttons, links, cursor"],
+   [255,2,"12. Play"],
+   [261,2,"13. Pictures and film"],
+   [268,2,"14. Sound"],
+   [273,2,"15. Words"],
+   [280,2,"16. How it sells"],
+   [287,2,"17. Phone"],
+   [308,2,"18. Speed"],
+   [324,2,"19. The owner's words"],
+   [332,2,"20. Why it feels expensive"],
+   [348,2,"21. For our agents"],
+   [366,2,"Second look"]
+  ]},
+  {"file":
+   "zettajoule.md",
+   "hash":"3c56fdad5a",
+   "tags":[
+   "filmed","sheet","blue","page","card","opened","scroll","vessel"
+  ],"sections":[
+   [1,1,"ZettaJoule"],
+   [11,2,"1. Page list"],
+   [22,2,"2. Arrival"],
+   [35,2,"3. Shot list"],
+   [140,2,"4. Models and scenes"],
+   [150,2,"5. Materials, light, effects"],
+   [157,2,"6. Colour and theme"],
+   [165,2,"7. Type"],
+   [171,2,"8. Layout"],
+   [179,2,"9. Menu and moving about"],
+   [189,2,"10. Page changes"],
+   [204,2,"11. Buttons, links, cursor"],
+   [223,2,"12. Play"],
+   [241,2,"13. Pictures and film"],
+   [247,2,"14. Sound"],
+   [252,2,"15. Words"],
+   [258,2,"16. How it sells"],
+   [265,2,"17. Phone"],
+   [281,2,"18. Speed"],
+   [286,2,"19. The owner's words"],
+   [296,2,"20. Why it feels expensive"],
+   [302,2,"21. For our agents"],
+   [313,2,"Second look"]
   ]}
  ]}
 ]}

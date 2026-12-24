@@ -9,7 +9,7 @@ skills/platform-specs/sources.md	3039	2bcb783e6f32	-	0	Resolve platform-spec sou
 skills/ppc-specialist/SKILL.md	250	0a2d9b7865c7	569bf4cb22cf	3	Run paid media work: which file, order and limits
 skills/ppc-specialist/checklists/brief-edge-checks.md	87	a0e68b259e85	-	0	Catch missing or risky facts before accepting an ads brief
 skills/ppc-specialist/checklists/io-and-traffic-sheet.md	38	7cd526c3f989	-	0	Fill the insertion order and traffic sheet for buys
-skills/ppc-specialist/checklists/pre-launch.md	77	a7c7908ee10b	8faaaff37f66	1	Pass every tracking, page and policy check before launch
+skills/ppc-specialist/checklists/pre-launch.md	77	a7c7908ee10b	3458e879b016	1	Pass every tracking, page and policy check before launch
 skills/ppc-specialist/checklists/rep-meeting-brief.md	104	368b2d227aa1	9515f6289de3	1	Send platform reps written questions and log answers
 skills/ppc-specialist/checklists/sign-off.md	39	fbdc804e350e	-	0	Get the client release recorded before money moves
 skills/ppc-specialist/examples/daleel-assessment-paid.md	94	21c1fb8049e2	-	0	Assess a home care ads account from outside
@@ -89,7 +89,7 @@ skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md	59	aa77b11197
 skills/ppc-specialist/library/l2/example-marjan-movers-calls.md	54	c00aa0e668cc	f92f110758ba	1	Count only real calls and booked moves as conversions
 skills/ppc-specialist/library/l2/example-tilal-tiles-google.md	54	a11247b0371a	-	0	Order audit fixes: measurement, feed, targeting, assets
 skills/ppc-specialist/library/l2/google-account-campaign-settings.md	123	047aab2a26b1	-	0	Set each Google campaign setting on purpose
-skills/ppc-specialist/library/l2/google-assets-reference.md	105	11c43c879c16	58e48249f012	1	Add sitelinks, callouts, images and chat assets
+skills/ppc-specialist/library/l2/google-assets-reference.md	104	c84c2d4d0e97	-	1	Add sitelinks, callouts, images and chat assets
 skills/ppc-specialist/library/l2/google-editor-and-planners.md	94	1d1b75c42334	c9c04f60421e	1	Edit in bulk and forecast keywords or video reach
 skills/ppc-specialist/library/l2/google-settings-audit.md	82	a1f9c6767dfe	-	0	Score an inherited Google account red, amber, green
 skills/ppc-specialist/library/l2/index.md	51	df13485f6fa5	-	0	Open the right Google or other-channel reference
@@ -111,7 +111,7 @@ skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	-	0	Res
 skills/ppc-specialist/library/m17/index.md	28	6933f169dd5a	-	0	Open the rescue, scorecard or tool method
 skills/ppc-specialist/library/m17/options-rejected-record.md	62	a0a9e6479fe2	fe6bb73da3bf	1	Record each rejected option with a reverse trigger
 skills/ppc-specialist/library/m17/paid-tool-stack.md	71	467ee1ebcf0c	-	0	Try free tools before asking for paid ones
-skills/ppc-specialist/library/m17/rescue-an-account.md	98	043f553aff77	32cf5ce95407	1	Secure, stop waste and repair a failing account
+skills/ppc-specialist/library/m17/rescue-an-account.md	98	043f553aff77	d20dd05e98dd	1	Secure, stop waste and repair a failing account
 skills/ppc-specialist/owner-terms.md	37	1cc82ceec72c	-	0	Refuse every concession on payment and revisions
 skills/ppc-specialist/playbooks/ai-max-and-search-automation.md	143	cc62ecc6890a	-	0	Adopt AI Max through a controlled experiment
 skills/ppc-specialist/playbooks/assess-from-outside.md	174	88510408d832	56e529d1f9b8	1	Judge paid media from public pages and ads
@@ -122,18 +122,18 @@ skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md	175	63ca64216c7
 skills/ppc-specialist/playbooks/demand-gen-youtube.md	101	30eaee23217a	f1266987f4a8	1	Build Demand Gen and YouTube reach campaigns
 skills/ppc-specialist/playbooks/direct-publisher-buys.md	107	1358e308ca82	-	0	Buy publisher inventory through written orders only
 skills/ppc-specialist/playbooks/disapproval.md	135	7a2967fa91dd	-	0	Fix a rejected ad or suspension at its root
-skills/ppc-specialist/playbooks/google-ads-build.md	229	5c33468f388d	640de190a99c	1	Set every Google Search campaign setting with a reason
+skills/ppc-specialist/playbooks/google-ads-build.md	229	5c33468f388d	96ed590c88c4	1	Set every Google Search campaign setting with a reason
 skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md	179	02058b919812	e3f6c9133b46	1	Build Performance Max, Demand Gen and YouTube video campaigns
-skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md	96	dfaa21794c87	-	0	Verify the Google advertiser and gate restricted sectors first
+skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md	96	dfaa21794c87	c268c7097ea3	1	Verify the Google advertiser and gate restricted sectors first
 skills/ppc-specialist/playbooks/google-search.md	111	b525aabd58e2	-	0	Build or rebuild Google Search from the keyword map
 skills/ppc-specialist/playbooks/high-ticket-launch.md	136	800df32daea6	ebda3e98e24d	1	Plan a long-lag high-ticket launch on cost per sale
 skills/ppc-specialist/playbooks/launch-72h.md	86	b3be2e1a22ad	8b8045b551e3	1	Launch a signed build and watch the first three days
 skills/ppc-specialist/playbooks/linkedin.md	102	4607c333739c	f7530d2d7925	1	Build LinkedIn campaigns only when B2B economics allow them
 skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md	104	980948cfeae9	e5ec699acbf8	1	Pair marketplace and outdoor buys with paid search and social
-skills/ppc-specialist/playbooks/media-flowchart.md	73	7bb7182591ec	54f27763e15a	1	Draw a weekly media flowchart with marked planning assumptions
+skills/ppc-specialist/playbooks/media-flowchart.md	73	7bb7182591ec	14f8990f5313	1	Draw a weekly media flowchart with marked planning assumptions
 skills/ppc-specialist/playbooks/meta-account-setup.md	109	606913dd766b	-	0	Set up client-owned Meta access and tracking before building
 skills/ppc-specialist/playbooks/meta-andromeda.md	131	e39619be80aa	9c0905701f16	1	Plan distinct Meta ad concepts and read concept fatigue
-skills/ppc-specialist/playbooks/meta-campaign-build.md	242	247e70f2c659	5dae590acfc6	3	Set every Meta campaign setting with default and trap
+skills/ppc-specialist/playbooks/meta-campaign-build.md	242	247e70f2c659	0176ce1f51e6	3	Set every Meta campaign setting with default and trap
 skills/ppc-specialist/playbooks/meta-creative-formats.md	198	52a0cdcca027	-	0	Choose Meta ad formats, concepts and the test order
 skills/ppc-specialist/playbooks/meta.md	146	14634243b8aa	e85e2f7129dc	1	Run the Meta build steps for leads, sales or reach
 skills/ppc-specialist/playbooks/optimisation.md	136	bf989a559473	-	0	Run daily, weekly and monthly optimisation on live campaigns

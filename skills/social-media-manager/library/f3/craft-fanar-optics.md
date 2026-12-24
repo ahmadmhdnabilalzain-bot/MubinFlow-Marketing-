@@ -47,8 +47,8 @@ Instagram caption (English block):
 > Book a child's eye test before school restarts: link in bio.
 
 Arabic block follows after a blank line, written by the copywriter,
-not translated. Run:
-`node skills/social-media-manager/scripts/caption-check.mjs
+not translated. The gate runs:
+`skills/social-media-manager/scripts/caption-check.mjs
 --platform instagram --file caption-en.txt`
 Run for this example: length 170 of 2,200, the cut at 125 falls after
 "Book a child's", between words, hashtags 0, no flags; the question

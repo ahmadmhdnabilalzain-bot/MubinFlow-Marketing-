@@ -1,7 +1,9 @@
 Assets in this starter
 - public/grain.svg: made for this pack (noise filter), no third-party
   source, free to use.
-No models, images or fonts are shipped. The pile example expects a
-model and an HDRI supplied by the project, each with its own licence.
+No images or fonts are shipped. The only model is our stand-in. The
+pile example expects a model and an HDRI supplied by the project, each
+with its own licence.
 Dependencies: three (MIT), @dimforge/rapier3d-compat (Apache-2.0),
 vite (MIT).
+- public/models/stand-in.glb: our own placeholder, to be replaced.

@@ -1,4 +1,5 @@
 // Proves the E1R3 operations-manager fixes landed (F1 to F6).
+import { spawnSync } from 'node:child_process';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -211,17 +212,25 @@ test("replay-count: two fresh cases", async () => {
 test("signoff-draw: two fresh cases", async () => {
   const { draw } = await import(scriptUrl("signoff-draw.mjs"));
   const a = draw({ stageHours: 14, available: 20, signoffs: [
-    { approver: "freelancer", items: 6, minutes: 20 },
+    { approver: "client releaser", items: 6, minutes: 20 },
     { approver: "agent queue", items: 9, minutes: 10 },
   ] });
   assert.equal(a.drawHours, 3.5);
   assert.equal(a.newHours, 17.5);
   assert.equal(a.oldLoad, 0.7);
   assert.equal(a.newLoad, 0.875);
-  assert.equal(a.perApprover["freelancer"], 2);
+  assert.equal(a.perApprover["client releaser"], 2);
   // edge: draw tips the stage past 100 per cent
   const b = draw({ stageHours: 18, available: 20, signoffs: [
     { approver: "editor", items: 30, minutes: 5 }] });
   assert.equal(b.newLoad, 1.025);
   assert.equal(b.over100, true);
+});
+
+test('we hire nobody: no freelancer capacity in pack or policy', () => {
+  const out = spawnSync('git', ['grep', '-liI', 'freelanc', '--',
+    'skills/operations-manager', 'evals/operations-manager',
+    'agents/operations-manager', 'org/release-policy'],
+  { cwd: root, encoding: 'utf8' });
+  assert.equal(out.status, 1, out.stdout);
 });

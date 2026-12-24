@@ -101,8 +101,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
   ([scroll films](../library/film-review/side-by-side-films.md) holds the gate).
 - Whether the Arabic page mirrors the order of its subjects is the
   designer's stated rule; with none stated, the row is `not checked`.
-- Sideways scroll and clipped text by width come from the eight-width
-  render, not from a film.
+- Sideways scroll and clipped text by width come from the all-width render,
+  not from a film.
 - With one judge family (`LEDGER.md` 4kc), scores stay `provisional`
   after a one-film calibration; say so in the record.
 

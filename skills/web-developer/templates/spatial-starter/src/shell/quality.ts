@@ -1,5 +1,5 @@
 // Module 7 switch: a single quality level drives post, glass samples,
-// fragment count and pixel ratio. PerformanceMonitor moves it at run
+// pixel ratio. PerformanceMonitor moves it at run
 // time; ?quality=low|medium|high forces it (used by the shot tool).
 import { createStore } from '../store';
 import type { Quality } from '../types';

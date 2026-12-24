@@ -12,8 +12,7 @@ time, so results compare like with like. Start from the starter:
 `site_workspace` act `seed` with `templates/cap-transitions-starter`
 gives the client-routing version (world, router, words, magnet links, smooth
 scroll). Put a real model in `public/models/<name>/` and name it in
-`src/config.js`. The build refuses the starter as it stands (`src/world.js`
-builds a floor with `CircleGeometry`, 5ad): replace that floor first.
+`src/config.js`.
 
 ## What the reference does
 
@@ -31,8 +30,9 @@ cannot quote its timings; ours are our own.
 ## The design that passes the owner's rules
 
 - Real material, not drawn shapes: three CC0 Poly Haven models (a
-  camera, a brass lantern, a field radio) lit by a CC0 HDRI, on a sand
-  floor that takes real shadows. Licences: `public/models/LICENCE.txt`.
+  camera, a brass lantern, a field radio) lit by a CC0 HDRI, in
+  sand-coloured fog with no floor plane (5ad). Licences:
+  `public/models/LICENCE.txt`.
 - Typography is the page: a 17vw italic serif headline over the
   canvas, mono captions, an index of projects set as ruled lines.
 - No cards, pills, thumbnails or boxed panels. The nav is a hairline
@@ -74,7 +74,7 @@ Rules of thumb:
 `shared/scene.js` and `shared/world.js` serve all four variants:
 
 - `createScene(canvas, { route, resumeAt })` builds the renderer, the
-  HDRI, the floor, the sun and the three stations once.
+  HDRI, the fog, the sun and the three stations once.
 - `setRoute(route)` only sets targets. A damped value `u` runs along
   two Catmull-Rom paths (eye and aim) through the stations, so the
   camera flies a curve, never cuts. Page colour and fog follow.
@@ -96,8 +96,9 @@ Rules of thumb:
 
 ## Checks every variant must pass
 
-Build and preview with `site_workspace`, then use `site_check` (eight
-widths) and `site_look` before and after each navigation:
+Build and preview with `site_workspace`, then use `site_check` (every width of
+the list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
+`site_look` before and after each navigation:
 
 - Canvas mark survives the navigation (not in cross-document).
 - Focus lands on `main` or its heading after a router navigation.

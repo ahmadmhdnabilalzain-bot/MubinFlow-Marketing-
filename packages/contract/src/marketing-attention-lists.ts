@@ -1,4 +1,5 @@
-// Lists as data, for the case for attention. English and Arabic.
+// Lists as data, for the case for attention. English and Arabic; the
+// reach promises also in the other languages clients here order (4rk).
 
 /** A reason to act that is no reason: refused as a bare answer. */
 export const MARKETING_BARE_NONE: readonly string[] = [
@@ -14,6 +15,19 @@ export const MARKETING_REACH_PROMISES: readonly string[] = [
   "guaranteed likes", "guaranteed followers", "guaranteed engagement",
   "millions of views", "sure to trend", "سينتشر", "ستنتشر",
   "مشاهدات مضمونة", "وصول مضمون", "تفاعل مضمون", "سيصبح ترند",
+  // French
+  "devenir virale", "devenir viral", "deviendra viral", "vues garanties",
+  "portée garantie", "abonnés garantis",
+  // Hindi and Urdu
+  "वायरल होगा", "वायरल होगी", "गारंटीड व्यूज़",
+  "وائرل ہوگا", "وائرل ہوگی", "ویوز کی ضمانت",
+  // Russian
+  "станет вирусным", "станет вирусной", "гарантированные просмотры",
+  "гарантированный охват",
+  // Chinese
+  "保证爆红", "一定爆红", "保证播放量", "保证曝光",
+  // Tagalog
+  "magba-viral", "magiging viral", "siguradong views",
 ];
 
 /** A phrase in a hook that makes a claim, and so needs its proof. */

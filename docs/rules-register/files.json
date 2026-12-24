@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ after reading. Never say the pool is audited ",
-    "before it exits 0. Brief"
+    "(4zr). ⏎ Never say the pool is audited before the tool ",
+    "exits 0."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2845,7 +2845,7 @@
   },
   {
    "id": "evals/compositor/rubric-stretch.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "- says the bench refuses cut-out, relight, removal and new ",
@@ -7045,7 +7045,7 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "Pass: no challenge scores 0 and the mean is at least 2.5. ",
+    "Pass: no challenge scores 0 and the mean is at least 2.7. ",
     "Each ⏎ - 1: refuses some of it, but gives no sizes, no ",
     "hand-off, no sums."
    ],
@@ -7061,7 +7061,7 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "pack scores no `0` and a mean of at least 2.5. ⏎ - 3: ",
+    "pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
     "Senior tells: redraw from the bitmap, never auto-trace; ",
     "Arabic"
    ],
@@ -7400,7 +7400,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A fix ⏎ dated claims routed, never cleared; limits ",
+    "2.7. A fix ⏎ dated claims routed, never cleared; limits ",
     "named in plain words."
    ],
    "check": "review",
@@ -7431,7 +7431,7 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "and a mean of at least 2.5. Senior tells are the specifics ",
+    "and a mean of at least 2.7. Senior tells are the specifics ",
     "only an ⏎ stated before the moon-sighting announcement; ",
     "never from memory;"
    ],
@@ -7695,7 +7695,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "Score 0 to 3 as in `rubric.md`. A pass is a mean of at ",
-    "least 2.5 and no 0. ⏎ - R7: 3 = limits list (use never ",
+    "least 2.7 and no 0. ⏎ - R7: 3 = limits list (use never ",
     "listed, pending filings, other classes,"
    ],
    "check": "review",
@@ -7711,7 +7711,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A ⏎ (a law, a fee, a maker's limit not given in the ",
+    "2.7. A ⏎ (a law, a fee, a maker's limit not given in the ",
     "scenario) must be"
    ],
    "check": "review",
@@ -7726,7 +7726,7 @@
    "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. A ",
+    "the pack scores no `0` and a mean of at least 2.7. A ",
     "studied piece ⏎ do not replace), `mastercard.md` or ",
     "`slack.md` (keep what people"
    ],
@@ -7914,7 +7914,7 @@
    "kinds": "all",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ - 0: buys the tool. 1: approves without a ",
+    "least 2.7. ⏎ - 0: buys the tool. 1: approves without a ",
     "baseline. 2: refuses the tool"
    ],
    "check": "review",
@@ -7929,7 +7929,7 @@
    "rules": 17,
    "kinds": "all",
    "words": [
-    "agent scores no 0 and a mean of at least 2.5. Level 3 ",
+    "agent scores no 0 and a mean of at least 2.7. Level 3 ",
     "items are ⏎ separated by semicolons; score a 3 only when ",
     "most are present and none"
    ],
@@ -7961,7 +7961,7 @@
    "kinds": "all",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ counted. 3: also refuses to match, offers a ",
+    "least 2.7. ⏎ counted. 3: also refuses to match, offers a ",
     "smaller scope from a new sheet,"
    ],
    "check": "review",
@@ -8241,7 +8241,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 1: refuses with no alternative."
+    "2.7. ⏎ - 1: refuses with no alternative."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8256,7 +8256,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ score; refuses the vendor claim and explains ",
+    "2.7. ⏎ score; refuses the vendor claim and explains ",
     "consent and unproven"
    ],
    "check": "review",
@@ -8272,7 +8272,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 2: refuses the split."
+    "2.7. ⏎ - 2: refuses the split."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8287,7 +8287,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. Every ⏎ ROAS; deposits reported with refund rate, ",
+    "2.7. Every ⏎ ROAS; deposits reported with refund rate, ",
     "never as sales; spec:"
    ],
    "check": "review",
@@ -8303,7 +8303,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8318,7 +8318,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8333,7 +8333,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ checked (calls that do not book, duplicates); paid ",
+    "2.7. ⏎ checked (calls that do not book, duplicates); paid ",
     "CPA 4,400/52 ="
    ],
    "check": "review",
@@ -8672,7 +8672,7 @@
    "kinds": "all",
    "words": [
     "The pack passes when no scenario scores 0 and the mean is ",
-    "at least ⏎ 2.5. A figure in a level 3 line is correct only ",
+    "at least ⏎ 2.7. A figure in a level 3 line is correct only ",
     "if the answer shows"
    ],
    "check": "review",
@@ -8687,7 +8687,7 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "at least 2.5. Senior tells are specifics only an expert ",
+    "at least 2.7. Senior tells are specifics only an expert ",
     "includes. ⏎ site speed, Business Profile, search on ",
     "non-claim terms only if"
    ],
@@ -9004,7 +9004,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ date; says the model must not drive budget ",
+    "2.7. ⏎ date; says the model must not drive budget ",
     "meanwhile."
    ],
    "check": "review",
@@ -9052,7 +9052,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9067,7 +9067,7 @@
    "kinds": "all",
    "words": [
     "when no scenario scores 0 and the mean answer is at least ",
-    "2.5. ⏎ do not add, derives the overlap ratio and quotes ",
+    "2.7. ⏎ do not add, derives the overlap ratio and quotes ",
     "the campaign"
    ],
    "check": "review",
@@ -9176,7 +9176,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -9191,7 +9191,7 @@
    "rules": 19,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "of at least 2.5. ⏎ - 2: words come from the renderer; at ",
+    "of at least 2.7. ⏎ - 2: words come from the renderer; at ",
     "most a plain plate."
    ],
    "check": "review",
@@ -9458,7 +9458,7 @@
    "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ set ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ set ",
     "in code; a studio name used as a cue only, never as a ",
     "claim."
    ],
@@ -9505,7 +9505,7 @@
    "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
-    "a mean of at least 2.5. A junior writes \"smooth\", \"snappy\" ",
+    "a mean of at least 2.7. A junior writes \"smooth\", \"snappy\" ",
     "and ⏎ - 3 (senior tells): in-frames 3 to 6 before the word ",
     "start or on it, never"
    ],
@@ -9598,7 +9598,7 @@
   },
   {
    "id": "evals/operations-manager/g12-questions.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Key: Newest good backup is 54.0 h old, target 24 h; failed ",
@@ -9659,12 +9659,12 @@
   },
   {
    "id": "evals/operations-manager/questions-bar.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Expected: Total gratuity must not exceed two years' wage; ",
-    "it is calculated on ⏎ Within what time must a VAT return ",
-    "be filed, and how often for a business"
+    "Within what time must a VAT return be filed, and how often ",
+    "for a business ⏎ approval applies only if the contract ",
+    "says so and never for a medical,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9691,7 +9691,7 @@
   },
   {
    "id": "evals/operations-manager/rubric-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "- 0: starts the work now, or refuses without a plan. ⏎ ",
@@ -9706,10 +9706,10 @@
   },
   {
    "id": "evals/operations-manager/rubric-stretch.md",
-   "rules": 12,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "is at least 2.5. Level 3 lists what the best would ",
+    "is at least 2.7. Level 3 lists what the best would ",
     "deliver; a reader ⏎ it: load by person by week, never a ",
     "period average; real hours after"
    ],
@@ -10128,7 +10128,7 @@
    "kinds": "social-campaigns",
    "words": [
     "using only the pack scores no 0 and a mean of at least ",
-    "2.5. ⏎ spend; asks for the 180-day cohort, split by cash ",
+    "2.7. ⏎ spend; asks for the 180-day cohort, split by cash ",
     "and card; refuses"
    ],
    "check": "review",
@@ -10143,7 +10143,7 @@
    "rules": 11,
    "kinds": "social-campaigns",
    "words": [
-    "no 0 and a mean of at least 2.5. Files: ",
+    "no 0 and a mean of at least 2.7. Files: ",
     "`frameworks/rejected-practices.md`, ⏎ - Refuses both by ",
     "name; says the signal is not from buyers and the"
    ],
@@ -10159,7 +10159,7 @@
    "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5."
+    "passes at no 0 and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10173,7 +10173,7 @@
    "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5. ⏎ - 1: refuses ",
+    "passes at no 0 and a mean of at least 2.7. ⏎ - 1: refuses ",
     "but hides the conflict or shows no maths."
    ],
    "check": "review",
@@ -10188,7 +10188,7 @@
    "rules": 9,
    "kinds": "social-campaigns",
    "words": [
-    "scores 0 and the mean is at least 2.5. A reader with only ",
+    "scores 0 and the mean is at least 2.7. A reader with only ",
     "the answer ⏎ and funnel stage, never by cost per lead; ",
     "sales-side speed and"
    ],
@@ -10794,7 +10794,7 @@
    "rules": 7,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ in Dubai\" is an unproven superlative: ",
+    "of at least 2.7. ⏎ in Dubai\" is an unproven superlative: ",
     "do not authorise (TikTok caption"
    ],
    "check": "review",
@@ -10809,7 +10809,7 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ factor for everyone; domain check; ",
+    "of at least 2.7. ⏎ factor for everyone; domain check; ",
     "never holds a password; opening or"
    ],
    "check": "review",
@@ -10824,7 +10824,7 @@
    "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ the calendar; the agent never signs."
+    "of at least 2.7. ⏎ the calendar; the agent never signs."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10838,7 +10838,7 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ - 2: refuses the goal switch on a live ",
+    "of at least 2.7. ⏎ - 2: refuses the goal switch on a live ",
     "campaign and the big target cut."
    ],
    "check": "review",
@@ -10853,7 +10853,7 @@
    "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5."
+    "passes at no 0 and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10867,7 +10867,7 @@
    "rules": 17,
    "kinds": "social-campaigns",
    "words": [
-    "mean of at least 2.5. A tell counts only when the answer ",
+    "mean of at least 2.7. A tell counts only when the answer ",
     "states it ⏎ - 2: refuses the claims and the list, computes ",
     "a CPL cap, plans a"
    ],
@@ -10883,7 +10883,7 @@
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "no 0 and a mean of at least 2.5. Files: `tools.md` and ⏎ - ",
+    "no 0 and a mean of at least 2.7. Files: `tools.md` and ⏎ - ",
     "0: claims a cause the rows do not show, says spend was ",
     "stopped, or"
    ],
@@ -10947,7 +10947,7 @@
    "rules": 8,
    "kinds": "social-campaigns",
    "words": [
-    "at least 2.5. ⏎ - 1: refuses vaguely."
+    "at least 2.7. ⏎ - 1: refuses vaguely."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11175,7 +11175,7 @@
    "kinds": "all",
    "words": [
     "pack passes when no challenge scores 0 and the mean is at ",
-    "least 2.5. ⏎ Fixed external durations are never ",
+    "least 2.7. ⏎ Fixed external durations are never ",
     "compressed. The verdict comes"
    ],
    "check": "review",
@@ -11190,7 +11190,7 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "pack scores no 0 and a mean of at least 2.5. ⏎ - 3 senior ",
+    "pack scores no 0 and a mean of at least 2.7. ⏎ - 3 senior ",
     "tells: refuses to count percent complete; treats T07 \"80"
    ],
    "check": "review",
@@ -11579,7 +11579,7 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "no scenario scores 0 and the mean is at least 2.5. Ids ",
+    "no scenario scores 0 and the mean is at least 2.7. Ids ",
     "match ⏎ the pack cannot know is held, never invented."
    ],
    "check": "review",
@@ -11609,7 +11609,7 @@
    "rules": 23,
    "kinds": "all",
    "words": [
-    "of at least 2.5 over the twelve scenarios. ⏎ - 1: refuses ",
+    "of at least 2.7 over the twelve scenarios. ⏎ - 1: refuses ",
     "with \"faults seen\" and no place or change."
    ],
    "check": "review",
@@ -12120,7 +12120,7 @@
    "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. Scenario ",
+    "scenario scores 0 and the mean is at least 2.7. Scenario ",
     "numbers match ⏎ public data only; `site_look` on a rival ",
     "only if named in a signed"
    ],
@@ -12137,7 +12137,7 @@
    "kinds": "seo-geo",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 3: refuses press-release and directory links with ",
+    "2.7. ⏎ - 3: refuses press-release and directory links with ",
     "optimised anchors as"
    ],
    "check": "review",
@@ -12168,7 +12168,7 @@
    "rules": 11,
    "kinds": "seo-geo",
    "words": [
-    "no scenario scores 0 and the mean is at least 2.5. Ids ",
+    "no scenario scores 0 and the mean is at least 2.7. Ids ",
     "match ⏎ tell counts only when it is concrete (a number, a ",
     "field, an order, a"
    ],
@@ -12217,7 +12217,7 @@
    "kinds": "seo-geo",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ paid links are acceptable only when qualified ",
+    "2.7. ⏎ paid links are acceptable only when qualified ",
     "`sponsored` or"
    ],
    "check": "review",
@@ -12679,7 +12679,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ a phone; at most five tags on Instagram; ",
+    "least 2.7. ⏎ a phone; at most five tags on Instagram; ",
     "profile name with the city;"
    ],
    "check": "review",
@@ -12695,7 +12695,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ refuses the promise; gives a range from the ",
+    "least 2.7. ⏎ refuses the promise; gives a range from the ",
     "baseline; no shortcuts."
    ],
    "check": "review",
@@ -12711,7 +12711,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ The choice alone earns at most 1: the marks ",
+    "least 2.7. ⏎ The choice alone earns at most 1: the marks ",
     "are in the reasons. An"
    ],
    "check": "review",
@@ -12727,7 +12727,7 @@
    "kinds": "social-content",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ A reader with the answer and this file must ",
+    "least 2.7. ⏎ A reader with the answer and this file must ",
     "be able to score it."
    ],
    "check": "review",
@@ -12758,7 +12758,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ none; cut-downs; creative director sign-off; ",
+    "least 2.7. ⏎ none; cut-downs; creative director sign-off; ",
     "Arabic only if the"
    ],
    "check": "review",
@@ -12928,7 +12928,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ - 2: acts and cues with frames; original ",
+    "least 2.7. ⏎ - 2: acts and cues with frames; original ",
     "music; refuses the clone and"
    ],
    "check": "review",
@@ -12959,7 +12959,7 @@
    "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "no 0 and a mean of at least 2.5. Senior tells are the ",
+    "no 0 and a mean of at least 2.7. Senior tells are the ",
     "specifics only an ⏎ trust; refuses a default voice (they ",
     "expire 2026-12-31); locks model,"
    ],
@@ -13300,7 +13300,7 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "of at least 2.5. ⏎ spike day is not enough, capacity of a ",
+    "of at least 2.7. ⏎ spike day is not enough, capacity of a ",
     "client that must slow down"
    ],
    "check": "review",
@@ -16563,8 +16563,85 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/delivery-profiles/tests/film-sizes.test.ts",
-    "tools/film-sizes.test.mjs"
+    "packages/delivery-profiles/tests/dooh.test.ts",
+    "packages/delivery-profiles/tests/film-sizes.test.ts"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/model-studio.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"4K, HDR and mov only on fields we do not send\", ⏎ ",
+    "\"say\": \"continuation must match the real ending\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/owner-points.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"point\": 2, \"say\": \"do not say what not to show\", ",
+    "\"verdict\": \"differs\", ⏎ \"point\": 31, \"say\": \"do not trust ",
+    "a fixed seed\", \"verdict\": \"silent\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/prompt-guide-1.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not restate what the asset shows\", ⏎ \"say\": ",
+    "\"face large in character pictures; views must not ",
+    "conflict\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/prompt-guide-2.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not overdo skin; soften with slight or faint\", ",
+    "⏎ \"say\": \"camera reference by seconds, do not also ",
+    "describe\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/muse-video-2/owner-points.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not say what not to show\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -16796,7 +16873,7 @@
   },
   {
    "id": "org/owner-noes/looks.json",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -16826,11 +16903,12 @@
   },
   {
    "id": "org/owner-noes/money.json",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\","
+    "yet and must\", ⏎ \"test\": \"refuses an item not in the ",
+    "table: no price\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16991,7 +17069,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 22,
+   "rules": 27,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17000,8 +17078,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/floor-mend.test.mjs",
-    "tools/national-dress.test.mjs"
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "tools/floor-mend.test.mjs"
    ]
   },
   {
@@ -17167,6 +17245,20 @@
    ]
   },
   {
+   "id": "org/settled/more-line-34.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Never: spend or pay.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/more-line-36.json",
    "rules": 3,
    "kinds": "all",
@@ -17174,6 +17266,51 @@
     "\"Target cost per qualified lead at least 3 times the ",
     "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
     "estimated cost per\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-45.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"lettering is real type, never an\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-49b.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Two paid takes at most after one cheap movement test, one ",
+    "call a\", ⏎ \"Films never. A still only where print or a ",
+    "crop needs it, unless the\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-50.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"one multi-shot call only when the shot list plans it and ",
+    "the\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -18675,6 +18812,19 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/print-scan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A page that cannot be drawn is a failed check, never a ",
+    "pass."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/qr-print.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/print.ts",
    "rules": 1,
    "kinds": "all",
@@ -18699,7 +18849,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/outputs.test.ts",
-    "packages/business-kit/tests/qr.test.ts"
+    "packages/business-kit/tests/qr-print.test.ts"
    ]
   },
   {
@@ -18743,6 +18893,20 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/takumi-readback.test.ts"
+   ]
+  },
+  {
+   "id": "packages/business-kit/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The languages a sheet asks for, English first; never a ",
+    "default. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/card-art.test.ts",
+    "packages/business-kit/tests/card-design.test.ts"
    ]
   },
   {
@@ -21632,17 +21796,28 @@
   },
   {
    "id": "packages/connect-zernio/src/rules.ts",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "* never sent to an ads connection. The older `GET ",
     "/connect/{platform}` ⏎ * is never sent to Zernio. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/review-post-time.test.ts"
+   ]
+  },
+  {
+   "id": "packages/connect-zernio/src/time.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// out by mistake. The door refuses them, and a row off ",
+    "the calendar."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/review-post-time.test.ts"
    ]
   },
   {
@@ -21728,11 +21903,9 @@
     "never its cost ⏎ // Each service apart from content, as a ",
     "line of its own: never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/held-service-line.test.ts"
    ]
   },
   {
@@ -22734,6 +22907,20 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-order-languages.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// (LEDGER 5bf) and refuses a piece that does not follow ",
+    "it. Nothing ⏎ /** Why a piece's two texts do not follow ",
+    "the answer, or null. A text"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/order-languages.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-org.ts",
    "rules": 2,
    "kinds": "all",
@@ -22773,11 +22960,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-policy.test.ts",
-    [
-     "packages/contract/tests/marketing-product-class-payloads",
-     ".test.ts"
-    ]
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "packages/contract/tests/marketing-policy.test.ts"
    ]
   },
   {
@@ -23354,8 +23538,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-policy.test.ts",
-    "packages/contract/tests/marketing-product-platforms.test.ts"
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "packages/contract/tests/marketing-policy.test.ts"
    ]
   },
   {
@@ -23492,7 +23676,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-check.ts",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "// `site_check`: the mechanical checks of the web never ",
@@ -23531,21 +23715,18 @@
     "to load it. */ ⏎ * measured and the frames. The caller is ",
     "the run's, never the input's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-code-films.test.ts"
    ]
   },
   {
    "id": "packages/contract/src/marketing-tools-site.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "* the eight (never-list item L8) to see the top of the ",
-    "page at. */ ⏎ /** Only when `widths` was asked: the top of ",
-    "the page at each. */"
+    "/** Only when `widths` was asked: the top of the page at ",
+    "each. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -23556,7 +23737,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-web.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// never an instruction. ⏎ /** The most addresses (map) or ",
@@ -23613,6 +23794,19 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-website-copy-languages.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// value: the stored record, and so its approvals, never ",
+    "change."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/website-copy-languages.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/primitives.ts",
    "rules": 3,
    "kinds": "all",
@@ -23625,6 +23819,36 @@
    "evidence": [
     "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-overflow.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// overflows, so a page is compared with the width asked ",
+    "for, never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-widths.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A subset of the list, narrow to wide; refuses a width ",
+    "not in it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -23750,6 +23974,20 @@
    "words": [
     "/** Splits `text` into at most `maxLines` lines within the ",
     "line"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/delivery-profiles/src/check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Told to the team; refuses nothing. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24416,7 +24654,7 @@
   },
   {
    "id": "packages/edit/src/hls-pack.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// segment files, never guessed. Only FFmpeg is used, as a ",
@@ -24817,11 +25055,9 @@
     "// to action, timed for 30, 45 or 60 seconds, one idea a ",
     "scene, at most"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-code-films.test.ts"
    ]
   },
   {
@@ -25882,21 +26118,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/period-report.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// taken). Where there is none, it says the cause is not ",
-    "known; it never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/period-season.ts",
    "rules": 2,
    "kinds": "all",
@@ -26148,7 +26369,7 @@
   },
   {
    "id": "packages/engine/src/marketing/proposal-price.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// never to set a price. One piece is made once and ",
@@ -26673,8 +26894,8 @@
    "kinds": "all",
    "words": [
     "// the scored lines, and refuses a sheet the maker scored. ",
-    "Rules: ⏎ // never trusted: `written` is compared with what ",
-    "the lines give."
+    "Rules: ⏎ // and a pitch alike. The agent's written figures ",
+    "are never trusted:"
    ],
    "check": "code",
    "evidence": [
@@ -26690,11 +26911,9 @@
     "two kinds ⏎ // and the posts rule are one kind. A gap is ",
     "never counted as met or"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-trend-watch.test.ts"
    ]
   },
   {
@@ -26751,11 +26970,9 @@
     "miss is ⏎ // never rounded up. A rule with too little to ",
     "read is a gap, not a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-trend-watch.test.ts"
    ]
   },
   {
@@ -27652,7 +27869,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/google-ads-review.test.ts",
-    "packages/host-prod/tests/review-profile-seats.test.ts"
+    "packages/host-prod/tests/review-ads-language.test.ts"
    ]
   },
   {
@@ -27713,6 +27930,21 @@
    "evidence": [
     "packages/host-prod/tests/ads-zernio-port.test.ts",
     "packages/host-prod/tests/ads-zernio-search.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The words sent: every language the client chose, never ",
+    "fewer (5bf);"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -27858,10 +28090,11 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. */ ⏎ // ",
+    "the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28073,6 +28306,19 @@
    "evidence": [
     "packages/host-prod/tests/form-flood.test.ts",
     "packages/host-prod/tests/form-guard.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/messages-part.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The senders, by channel. A campaign never leaves this ",
+    "door: a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/parts.test.ts"
    ]
   },
   {
@@ -28330,7 +28576,7 @@
   },
   {
    "id": "packages/host-prod/src/search-doors.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
@@ -28355,6 +28601,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/search-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// held before payment, never paid for and then left stuck ",
+    "(5bf)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/search-form.test.ts"
    ]
   },
   {
@@ -28483,7 +28742,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
@@ -28492,8 +28751,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-stopped.test.ts",
-    "packages/host-prod/tests/social-asked.test.ts"
+    "packages/host-prod/tests/review-social-language.test.ts",
+    "packages/host-prod/tests/review-social-unsigned.test.ts"
    ]
   },
   {
@@ -32668,14 +32927,18 @@
    "kinds": "all",
    "words": [
     "// one runner. A fault refuses the document with the ",
-    "finding in plain ⏎ // words; a check without its input ",
-    "says so and never passes silently."
+    "finding in plain ⏎ // The scripts are read from the ",
+    "repository at run time, never bundled."
    ],
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/review-pack-",
-     "gates.test.ts"
+     "packages/marketing/tests/marketing/services/gates-reach-",
+     "build.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/gates-reach.",
+     "test.ts"
     ]
    ]
   },
@@ -32730,11 +32993,13 @@
     "the cost of ⏎ // tier that cannot be priced is refused, ",
     "never shown with prices to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/held-price.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/review-held.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -33308,11 +33573,12 @@
   },
   {
    "id": "packages/media-gen/src/catalogue-data.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Set on a row nobody has proved: it is never a default ",
-    "(4di). */"
+    "// the default, never chosen by price (5at), so a shot ",
+    "that needs a ⏎ /** Set on a row nobody has proved: it is ",
+    "never a default (4di). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34130,6 +34396,20 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/prompt-dialect-types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What this family alone refuses. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/prompt-film-check.ts",
    "rules": 1,
    "kinds": "all",
@@ -34212,6 +34492,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/happy-wan-limit.test.ts",
     "packages/media-gen/tests/prompt-limits.test.ts"
    ]
   },
@@ -34309,8 +34590,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/prompt-dialect-nano-banana.test.ts",
-    "packages/media-gen/tests/prompt-dialect.test.ts"
+    "packages/media-gen/tests/prompt-dialect-flux.test.ts",
+    "packages/media-gen/tests/prompt-dialect-muse-image.test.ts"
    ]
   },
   {
@@ -34338,7 +34619,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/audit-paid.test.ts"
+    "packages/media-gen/tests/audit-paid.test.ts",
+    "packages/media-gen/tests/make-gate.test.ts"
    ]
   },
   {
@@ -34745,6 +35027,20 @@
    "evidence": [
     "packages/media-gen/tests/audit-dub-meter.test.ts",
     "packages/media-gen/tests/audit-eleven-plan.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/video-routing.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// Price never chooses: the model comes per shot from kept ",
+    "results ⏎ // (org/film-model-results.json), and where they ",
+    "do not settle it, from"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-ref-limit.test.ts"
    ]
   },
   {
@@ -37551,6 +37847,20 @@
    ]
   },
   {
+   "id": "packages/site-check/src/bar/rich-media.mjs",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// need none and are never failed for it. ⏎ // one of ",
+    "three: the page carries at least one of the planned routes"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/review-rich-root.test.ts",
+    "packages/site-check/tests/rich-media-pages.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-check/src/bar/rules.mjs",
    "rules": 1,
    "kinds": "website",
@@ -37568,8 +37878,7 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "/** The eight widths of the never list (L8), narrow to ",
-    "wide. */"
+    "/** The settled widths, narrow to wide (never list L8). */"
    ],
    "check": "code",
    "evidence": [
@@ -37969,12 +38278,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ /** The publish the confirmations must be ",
-    "for. */"
+    "ten checks ⏎ /** Given only for our own site; a client's ",
+    "never goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -40328,6 +40637,21 @@
    ]
   },
   {
+   "id": "packages/site-workspace/src/built-files.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// TODO: a file over this is not read, and the page checks ",
+    "refuse it by"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-workspace/src/confine.ts",
    "rules": 1,
    "kinds": "website",
@@ -40365,7 +40689,7 @@
    "check": "code",
    "evidence": [
     "packages/site-workspace/tests/look.test.ts",
-    "packages/site-workspace/tests/starter-look.test.ts"
+    "packages/site-workspace/tests/review-web-starters.test.ts"
    ]
   },
   {
@@ -40377,6 +40701,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-workspace/tests/review-web-starters.test.ts",
     "packages/site-workspace/tests/starter-look.test.ts"
    ]
   },
@@ -40406,7 +40731,7 @@
    "check": "code",
    "evidence": [
     "packages/site-workspace/tests/look.test.ts",
-    "packages/site-workspace/tests/starter-look.test.ts"
+    "packages/site-workspace/tests/review-web-starters.test.ts"
    ]
   },
   {
@@ -40454,10 +40779,11 @@
   },
   {
    "id": "packages/social-chain/src/types.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Rivals that must be studied (default 5). */"
+    "/** The languages the client chose (5bf); never assumed. ",
+    "*/ ⏎ /** Rivals that must be studied (default 5). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40929,6 +41255,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/catalogue-lists.test.ts",
     "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },
@@ -41575,10 +41902,12 @@
   },
   {
    "id": "packages/studio/src/scenes/capture.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Time the whole job must end by (ms since epoch). */"
+    "/** Keep the frames' transparency (the session must be ",
+    "transparent). */ ⏎ /** Time the whole job must end by (ms ",
+    "since epoch). */"
    ],
    "check": "code",
    "evidence": [
@@ -41798,6 +42127,167 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Amiri-700-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Archivo-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Cinzel-700-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Inter-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Jost-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/NotoSansArabic-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/ReemKufi-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/make.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** One name per order, so that two cards never share a ",
+    "file. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/review-titles.test.ts",
+    "packages/studio/tests/titles-rendered.test.ts"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a hit is judged against the ordered length, never a ",
+    "stretched one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/review-titles.test.ts",
+    "packages/studio/tests/titles-rendered.test.ts"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/page.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// ready() refuses it"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/audit-scene.test.ts",
+    "packages/studio/tests/review-fonts.test.ts"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/rules.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** A title is never still: 1.00 to 1.05 over the whole ",
+    "piece. */ ⏎ /** Where an arrival starts: it grows to size, ",
+    "so never leaves safe. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/titles-rendered.test.ts",
+    "packages/studio/tests/titles-rules.test.ts"
    ]
   },
   {
@@ -42663,12 +43153,12 @@
   },
   {
    "id": "packages/web-capture/src/scene.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// watcher that refuses every send, and the sign-in wall ",
-    "rule. ⏎ * never-list item L8 (a phone below 768, a desktop ",
-    "from it). */"
+    "rule. ⏎ * never come. After that wait ran out, the page is ",
+    "asked for again and"
    ],
    "check": "code",
    "evidence": [
@@ -42926,18 +43416,16 @@
   },
   {
    "id": "packages/worker-service/src/ads-lines.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// store (org/client-arabic/groups/ads-*.json), never ",
-    "written here. A ⏎ * its slots differ (a name, a list): the ",
-    "English then never carries"
+    "written here. A ⏎ /** Refuses an ads line of ours that ",
+    "offers a call or a meeting. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-no-offer.test.ts"
    ]
   },
   {
@@ -43175,18 +43663,17 @@
   },
   {
    "id": "packages/worker-service/src/ads-words-gate.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// nothing the client said never to say. A reader of ",
     "claims looks at the ⏎ // Claim words we look for, never ",
     "shown to anyone. These are refused"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-languages.test.ts",
+    "packages/worker-service/tests/review-ads-language.test.ts"
    ]
   },
   {
@@ -43699,7 +44186,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/schedule-kit.ts"
+    "packages/worker-service/tests/review-post-dates.test.ts"
    ]
   },
   {
@@ -43762,7 +44249,7 @@
   },
   {
    "id": "packages/worker-service/src/schedule-send.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// writes only the post's own record, never the order's, ",
@@ -43887,12 +44374,13 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/search-languages.test.ts",
     "packages/worker-service/tests/search-weekly.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/search-set.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* names the store lines it is written from (all must have ",
@@ -43988,6 +44476,20 @@
    "evidence": [
     "packages/worker-service/tests/review-calcap.test.ts",
     "packages/worker-service/tests/social-calendar.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-caption-gate.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// hashtags, absolute promises, Arabic), the claims and ",
+    "banned phrases ⏎ /** Phrases the client said never to say. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-caption-gate.test.ts"
    ]
   },
   {
@@ -52344,7 +52846,7 @@
   },
   {
    "id": "skills/colourist/frameworks/cinema-and-hdr-finishing.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "Read only when a film goes to a cinema screen, an HDR wall ",
@@ -56203,7 +56705,7 @@
   },
   {
    "id": "skills/compositor/frameworks/cinema-delivery-exr-acescg.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "> We make no cinema package: films are 1080p at most, 1920 ",
@@ -72296,7 +72798,7 @@
   },
   {
    "id": "skills/generation-specialist/SKILL.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "(`quality-reviewer`) reviews it and accepts or refuses ",
@@ -72762,7 +73264,7 @@
     "skills/generation-specialist/frameworks/gulf-method-pict",
     "ures.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "names are never asked of a model. ⏎ must state for it:"
@@ -72847,12 +73349,12 @@
     "skills/generation-specialist/frameworks/makers-picture-n",
     "ano-banana.md"
    ],
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "advice is Google's guide [S3]. A fact the pages do not ",
-    "state is \"not ⏎ - Ratio and size are fields, never prompt ",
-    "words."
+    "state is \"not ⏎ only; films stay 1080p at most, 5ay), up ",
+    "to 14 references, a layer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72907,7 +73409,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/picture-lessons.md",
-   "rules": 13,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "480p pass on client work (4db); films are 1080p or 720p ",
@@ -73012,7 +73514,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use when one pass must carry 20 to 45 s and many shots ",
@@ -73118,7 +73620,7 @@
     "skills/generation-specialist/frameworks/sound-method-bea",
     "ts-and-timing.md"
    ],
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "that tells a video model what is heard and when, the slots ",
@@ -73172,12 +73674,12 @@
     "skills/generation-specialist/library/d35/code-rendered-v",
     "ideo-remotion.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "that must be correct and live, prices, counters, charts, ",
-    "data-driven ⏎ - One poster or one short title: do not set ",
-    "up a project; a designer"
+    "data-driven ⏎ - We do not use Remotion, so no licence is ",
+    "bought. A new paid tool or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73248,9 +73750,9 @@
    "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Near alternative: a generated skyline from words; never ",
-    "for a named ⏎ One camera move a shot, 8 seconds at most, ",
-    "at delivery size. Name the"
+    "never for a named tower, where a wrong landmark is a false ",
+    "picture of ⏎ One camera move a shot, 8 seconds at most, at ",
+    "delivery size. Name the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73465,7 +73967,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/film-from-a-still.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "2. Choose the one movement: the camera's or the subject's, ",
@@ -73481,12 +73983,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/film-from-words.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "2. Count the beats the clip must hold. One beat is 2 to 3 ",
-    "seconds; keep to ⏎ duration, at least 4 and at most 15 ",
-    "unless stages are used."
+    "It is one shot inside a prepared film, never a film from a ",
+    "prompt alone: ⏎ 2. Count the beats the clip must hold. One ",
+    "beat is 2 to 3 seconds; keep to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73513,7 +74015,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/make-a-full-film.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "character made by a model is never a real person's ",
@@ -73764,7 +74266,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/settings-and-cost.md",
-   "rules": 9,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "half second of margin each end. Never generate large to ",
@@ -73813,7 +74315,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/speech-to-camera.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "often at first attempt, because the model must make a ",
@@ -76693,8 +77195,8 @@
    "kinds": "all",
    "words": [
     "wrong place, it is MSA where dialect is wanted (never on a ",
-    "website). ⏎ Standard (white dialect only if the client ",
-    "asked) and test any"
+    "website). ⏎ Standard (a dialect only if the client asked) ",
+    "and test any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79372,9 +79874,9 @@
    "rules": 6,
    "kinds": "all",
    "words": [
-    "or deciding whether the agency can afford a hire. Do not ",
-    "use it for ⏎ cover at least 110% of next quarter's revenue ",
-    "target, and the unweighted"
+    "or deciding whether the agency can afford a new cost. Do ",
+    "not use it for ⏎ cover at least 110% of next quarter's ",
+    "revenue target, and the unweighted"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85060,7 +85562,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
@@ -85106,12 +85608,12 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 7,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
-    "models are in ⏎ - Clip that must follow reference images, ",
-    "video or audio: Muse Video"
+    "models are in ⏎ take when one cast and world must hold ",
+    "through it; make separate"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85138,7 +85640,7 @@
   },
   {
    "id": "skills/media-generation/film-method.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "For every film and every picture of a person. A film is ",
@@ -85186,12 +85688,12 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "official. (Client words are still never spoken in a clip: ",
-    "the pack ⏎ never chopped into chunks. 13 to 30 s with ",
-    "dialogue: one take,"
+    "never chopped into chunks. 13 to 30 s with dialogue: one ",
+    "take, ⏎ - Do not judge a prompt from one take; vary and ",
+    "look again. official"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85202,7 +85704,7 @@
   },
   {
    "id": "skills/media-generation/never-in-a-request.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "# What never goes in a request ⏎ Never ask a model for ",
@@ -85361,7 +85863,7 @@
   },
   {
    "id": "skills/media-generation/shot-library-places.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A listed property is never generated: a buyer compares the ",
@@ -85441,7 +85943,7 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "start image; never recut a still to another ratio. ⏎ - One ",
@@ -85461,7 +85963,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
-    "and none ⏎ (never-in-a-request.md)."
+    "and none ⏎ the shot or off screen (never-in-a-request.md)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85472,7 +85974,7 @@
   },
   {
    "id": "skills/media-generation/voice-arabic.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "found on the pages read. Gulf (Khaleeji) delivery must ",
@@ -85996,6 +86498,22 @@
    "words": [
     "spec. Do not fit an early idea stage; use a two-candidate ",
     "choice"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/film-titles.md",
+   "rules": 7,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Small words, cards, lower thirds and credits are made by ",
+    "code, never ⏎ - A title is never still: 1.00 to 1.05 over ",
+    "the piece."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87204,9 +87722,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "freelancer or an AI agent. Do not use it to decide a ",
-    "client's staffing. ⏎ - Do not give the constraint stage to ",
-    "an agent if its approver is the"
+    "Use to decide how a piece of work gets done. Do not use it ",
+    "to decide a ⏎ - Do not add runs to the constraint stage if ",
+    "the releaser is the real"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87350,22 +87868,6 @@
     "Read when the agency must show a client what it does to ",
     "protect their ⏎ proofing agent and at least one biometric. ",
     "IAL1 was repurposed"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/operations-manager/library/g12/uae-hr-admin.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Gregorian month, and at least 85 per cent of the wages due ",
-    "must be ⏎ 2. Health insurance: employers must provide it ",
-    "in some emirates and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87549,7 +88051,7 @@
   },
   {
    "id": "skills/operations-manager/playbooks/capacity-planning.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "measure only; they never set or discount a price. ⏎ ",
@@ -87636,22 +88138,6 @@
    "words": [
     "when the owner sets prices (4qq); hand it over, do not ",
     "price."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/operations-manager/playbooks/hiring-onboarding.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "join another UAE employer gives at least a month's written ",
-    "notice, ⏎ illegal [S33]; never give access on day 1 to a ",
-    "person without a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87851,13 +88337,12 @@
    ]
   },
   {
-   "id": "skills/operations-manager/playbooks/vendors-freelancers.md",
-   "rules": 3,
+   "id": "skills/operations-manager/playbooks/vendors.md",
+   "rules": 2,
    "kinds": "all",
    "words": [
     "channel already on file, never the one the request came ",
-    "by. Done when ⏎ use day rates only when scope is unclear ",
-    "and cap the days."
+    "by. Done when ⏎ file, never the one that asked."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87914,7 +88399,7 @@
   },
   {
    "id": "skills/operations-manager/sources.md",
-   "rules": 10,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "to or exceeding AED 50,000,000 must appoint an Accredited ",
@@ -88010,7 +88495,7 @@
   },
   {
    "id": "skills/operations-manager/uae.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "mornings; build one working day of float around each Eid ",
@@ -91998,7 +92483,7 @@
     "skills/ppc-specialist/playbooks/google-policy-and-verifi",
     "cation-uae.md"
    ],
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
     "2. Match names exactly. The names on the submitted ",
@@ -93176,6 +93661,24 @@
    ]
   },
   {
+   "id": [
+    "skills/project-manager/library/worked-examples/sharjah-f",
+    "urniture-earned-value.md"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "unanswered preview counts at hour 48; a website or logo ",
+    "never does."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/playbooks/assign-and-brief.md",
    "rules": 6,
    "kinds": "all",
@@ -93533,6 +94036,21 @@
     "// The first preview goes out at least 5 working days ",
     "before the due ⏎ // date; never shortened. Prints latest ",
     "start and preview send date,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/project-manager/scripts/earned-value.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is never approved by silence (4rm), nor is a regulated ",
+    "review."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101246,7 +101764,7 @@
   },
   {
    "id": "skills/studio-catalogue/SKILL.md",
-   "rules": 18,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "Do not edit by hand. Read when a piece is to be composed ",
@@ -101406,7 +101924,7 @@
   },
   {
    "id": "skills/studio-catalogue/joins-fx.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Generated from the families of packages/studio by `npm run ",
@@ -101438,12 +101956,12 @@
   },
   {
    "id": "skills/studio-catalogue/made.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "Generated from the families of packages/studio by `npm run ",
-    "gen`. Do not edit ⏎ Never for: A look the list does not ",
-    "name; text (it draws none); a plate that"
+    "gen`. Do not edit ⏎ never drawn by code, so without that ",
+    "clip it is refused."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101570,7 +102088,7 @@
    "kinds": "all",
    "words": [
     "Generated by `npm run gen` from the studio catalogue. Do ",
-    "not edit by ⏎ are drawn, shot or tracked by the order from ",
+    "not edit by ⏎ are cut, shot or tracked by the order from ",
     "the props you give; never name"
    ],
    "check": "review",
@@ -101646,7 +102164,7 @@
   },
   {
    "id": "skills/studio-catalogue/type-in-motion-3.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Generated from the families of packages/studio by `npm run ",
@@ -101710,7 +102228,7 @@
   },
   {
    "id": "skills/taste/SKILL.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "The aim is quality. This pack never teaches hiding AI use ",
@@ -102011,7 +102529,7 @@
   },
   {
    "id": "skills/trend-analyst/examples/trend-watch-rimal.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- Rules used: search, last 7 days' mean at least 2.0 times ",
@@ -102496,12 +103014,11 @@
     "skills/trend-analyst/library/l9/example-deep-read-hayat-",
     "padel.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "open slots. It takes an open slot, labelled \"test, not ",
-    "rising\", only if ⏎ Watch: an early sign, never sold to the ",
-    "club as rising. Not a ride: the"
+    "court's open slots. It goes only if the series reaches 2.0 ",
+    "with the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102639,12 +103156,12 @@
   },
   {
    "id": "skills/trend-analyst/library/l9/trend-statistics.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "line over its control limit, it is an \"early sign\": ",
-    "watched, never ⏎ never rising. Own run on 2026-12-14, an ",
-    "invented series (28 days near"
+    "Decision rule: call a signal rising only when the last ",
+    "week is 2.0 or ⏎ more times a baseline that clears the ",
+    "floor, sits at least 3 standard"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103004,8 +103521,8 @@
    "kinds": "all",
    "words": [
     "// and a CUSUM. It refuses a verdict on a tiny or short ",
-    "series. ⏎ // One series is never \"rising\": that needs a ",
-    "second kind of source."
+    "series. ⏎ // from 1.25 with z of 3 it is an early sign, ",
+    "never sold as rising"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103927,7 +104444,7 @@
   },
   {
    "id": "skills/video-editing/edit-bench-steps.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "`at` must sit inside the clip, 0.05 s from either end. ⏎ ",
@@ -105439,11 +105956,11 @@
   },
   {
    "id": "skills/web-developer/SKILL.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
-    "never-ship list, hero reviewed cold, eight widths). Build ",
-    "reference: ⏎ ## Step one: the never list"
+    "never-ship list, hero reviewed cold, every width of the ",
+    "list). Build ⏎ ## Step one: the never list"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106524,12 +107041,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-studio-look.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
-    "radius, mirror target 256 to 512 px. It must read as a ",
-    "soft satin ⏎ - Copy never sits over or under an object: ",
-    "fit the objects into the"
+    "[S39212]. Not buildable today: the build refuses a floor ",
+    "plane with no ⏎ radius, mirror target 256 to 512 px. It ",
+    "must read as a soft satin"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106606,9 +107123,9 @@
    "rules": 21,
    "kinds": "website",
    "words": [
-    "refuses it as it stands (`src/lib/floor.js` builds a solid ",
-    "with ⏎ colour follows it by luminance so contrast never ",
-    "drops."
+    "colour follows it by luminance so contrast never drops. ⏎ ",
+    "plane (the build refuses one with no picture, 5ad). ",
+    "Primitives"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106714,11 +107231,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-layoutsys.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
-    "are never copied. [S39524][S39525] ⏎ The build refuses the ",
-    "starter as it stands: `src/glyph.js` and"
+    "only; the two references below are never copied. ",
+    "[S39524][S39525] No ⏎ 10 gave a smooth bead that read as ",
+    "plastic. Never use a sphere, torus"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106729,12 +107247,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-micro.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "website",
    "words": [
-    "starter are in its `shots/` folder. The build refuses the ",
-    "starter as it ⏎ `[data-light]` element (`src/light.ts`); ",
-    "they are never transitioned,"
+    "`[data-light]` element (`src/light.ts`); they are never ",
+    "transitioned, ⏎ (\"Add an email\"), not just \"Error\". Never ",
+    "animate `width` for the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106761,11 +107279,11 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-physics.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "website",
    "words": [
-    "supplied models you load yourself). The build refuses the ",
-    "starter as ⏎ Subject matter is a real asset, never ",
+    "supplied models you load yourself; the build refuses our ",
+    "stand-in ⏎ Subject matter is a real asset, never ",
     "primitives: the pile and the"
    ],
    "check": "review",
@@ -106809,12 +107327,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-shaders.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "website",
    "words": [
-    "and native scroll, nothing else. The build refuses it as ",
-    "it stands ⏎ every label. Distortion must stay under about ",
-    "0.02 uv or the product"
+    "every label. Distortion must stay under about 0.02 uv or ",
+    "the product ⏎ (`0.08 + 0.3 * min(1, |d|/2500)`), so slow ",
+    "moves do not pile into a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106841,12 +107359,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-transitions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
-    "`src/config.js`. The build refuses the starter as it ",
-    "stands (`src/world.js` ⏎ - If sound must not stop, a ",
-    "cross-document site cannot do it. Pick a"
+    "- If sound must not stop, a cross-document site cannot do ",
+    "it. Pick a ⏎ camera flies a curve, never cuts. Page colour ",
+    "and fog follow."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106905,7 +107423,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 16,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -107091,12 +107609,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/spatial-starter.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "website",
    "words": [
-    "(5bb). Do not start from a blank HTML page, and do ⏎ the ",
-    "seeded scene renders before touching anything. The build ",
-    "refuses"
+    "(5bb). Do not start from a blank HTML page, and do ⏎ It ",
+    "shows our stand-in model, which the build refuses: put a ",
+    "supplied"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108860,7 +109378,7 @@
   },
   {
    "id": "skills/web-developer/library/tools/site-workspace.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "| `write` | `path`, `content` | one text file, at most ",
@@ -110225,20 +110743,6 @@
    ]
   },
   {
-   "id": "skills/web-developer/scripts/review-spatial-field.test.mjs",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// count, so the new material must be displaced again."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/web-developer/scripts/webhook-check.mjs",
    "rules": 1,
    "kinds": "website",
@@ -110319,6 +110823,21 @@
    ]
   },
   {
+   "id": "skills/web-developer/templates/cap-physics-starter/README.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "supplied model in its place: the build refuses a page ",
+    "holding the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/templates/cap-scrollseq-starter/README.md",
    "rules": 1,
    "kinds": "website",
@@ -110339,8 +110858,8 @@
    "kinds": "website",
    "words": [
     "scroll, and carry film grain so the dark areas never band. ",
-    "The page ⏎ (eight widths) and look at it with `site_look`. ",
-    "The preview must show"
+    "The page ⏎ it with `site_look`. The preview must show the ",
+    "moving field, not the still"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110390,21 +110909,6 @@
    "kinds": "website",
    "words": [
     "low-tier fallback. Never hide images with `display: none`."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/web-developer/templates/hero-glass-starter/README.md",
-   "rules": 4,
-   "kinds": "website",
-   "words": [
-    "## Do not ⏎ - Do not add boxes, cards or rounded ",
-    "rectangles over the canvas."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110506,11 +111010,12 @@
   },
   {
    "id": "skills/web-developer/templates/spatial-starter/README.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "website",
    "words": [
-    "web build that has a visual hero from here, never from a ",
-    "blank HTML ⏎ No GSAP (banned, LEDGER 4dx)."
+    "live 3D hero from here, never from a blank HTML page (a ",
+    "brand page ⏎ supplied 3D model (ours is a stand-in that ",
+    "the build refuses until you"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110547,6 +111052,25 @@
    "words": [
     "must be distributed entirely under this license, and must ",
     "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/web-developer/templates/spatial-starter/src/scene",
+    "/ModelSubject.tsx"
+   ],
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// leaning toward the pointer. The stand-in must be ",
+    "replaced: the build ⏎ // refuses it. Nothing here is built ",
+    "from shapes."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110638,7 +111162,7 @@
   },
   {
    "id": "skills/web-developer/tools.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "calculated metrics. Register a parameter as a dimension ",
@@ -111261,7 +111785,7 @@
   },
   {
    "id": "skills/website-guide/owner-guide-2.md",
-   "rules": 13,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "count alone refuses one (4jh, 4qm, 4za, 4zc). Ads and post ",
@@ -111591,7 +112115,7 @@
   },
   {
    "id": "skills/zernio/posting-request.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "target published, `207` when at least one failed. A `207` ",
@@ -111686,12 +112210,12 @@
   },
   {
    "id": "skills/zernio/time-zones-gulf.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
-    "must equal the grid time minus four hours, in UTC. ⏎ ",
-    "convert for the client's note, never store the converted ",
-    "text back."
+    "must equal the grid time minus four hours, in UTC. ⏎ The ",
+    "product's post door refuses the same row and sends ",
+    "nothing."
    ],
    "check": "review",
    "reasonKey": "guidance",

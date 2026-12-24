@@ -272,9 +272,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/funding.test.ts,
   packages/host-prod/src/vendors.ts,
   packages/watch/src/rules.ts,
-  skills/operations-manager/playbooks/vendors-freelancers.md
-- Taught in: `playbooks/vendors-freelancers.md`,
-  `frameworks/tool-selection.md`, `uae.md` (freelancers and payment).
+  skills/operations-manager/playbooks/vendors.md
+- Taught in: `playbooks/vendors.md`,
+  `frameworks/tool-selection.md`, `uae.md` (payment).
 - Gap: sums and marks are proven; no live balance is read; a
   fallback per provider is not checked by any tool.
 

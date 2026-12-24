@@ -307,6 +307,24 @@
     "file": "tools/owner-noes-doors.test.mjs",
     "test": "no drawn-preview-record:"
    }
+  },
+  {
+   "id": "drawn-made-3d",
+   "no": "4tn",
+   "words": [
+    "no made-in-advance 3D of shapes drawn by code"
+   ],
+   "instead": [
+    "a model made from an approved picture"
+   ],
+   "block": {
+    "file": "tools/lib/motion-scene.mjs",
+    "fn": "safeScene"
+   },
+   "attempt": {
+    "file": "tools/review-site-motion.test.mjs",
+    "test": "made 3D of invented shapes is refused"
+   }
   }
  ]
 }

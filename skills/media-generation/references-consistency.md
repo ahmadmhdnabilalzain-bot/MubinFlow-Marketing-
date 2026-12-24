@@ -73,8 +73,8 @@ to reuse; an image cannot be added to it later.
 2. A real person or voice: only with consent on file
    (`video-production/permits-and-consent.md`).
 3. A character who is not a real person: make one reference set,
-   have it accepted (by the viewer's report if sure, otherwise a
-   person), and attach it to every later piece. Do not describe the
+   have it accepted (by the viewer's report if sure, otherwise the
+   reader panel), and attach it to every later piece. Do not describe the
    character afresh each time. The agent cannot accept it alone.
 4. Reference by position or label, consistently: bind each subject
    to an asset with a label and use the same label every time; bind

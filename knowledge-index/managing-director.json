@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"441b9cce5a",
+   "hash":"9a68257ce4",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -408,17 +408,16 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"ec60c3bbf3",
+   "hash":"cb46ff4f1a",
    "tags":[
-   "brand","clients","line","catalogue","content","four","margin",
-   "social"
+   "brand","clients","line","content","four","margin","social","wins"
   ],"sections":[
    [1,1,"Worked case: positioning and service catalogue"],
-   [10,2,"Inputs (twelve months, 14 clients served)"],
-   [30,2,"Reading"],
-   [41,2,"Position chosen"],
-   [49,2,"Catalogue"],
-   [62,2,"What the record says"]
+   [11,2,"Inputs (twelve months, 14 clients served)"],
+   [31,2,"Reading"],
+   [42,2,"Position chosen"],
+   [50,2,"Catalogue"],
+   [63,2,"What the record says"]
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
@@ -442,7 +441,7 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"6a10a64ff0",
+   "hash":"4abc6f897f",
    "tags":[
    "client","managing-director","daleel","days","delivery","margin",
    "months","none"
@@ -474,7 +473,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"0787ee6917",
+   "hash":"d96fdbd3bf",
    "tags":[
    "margin","cost","agency","revenue","targets","price","profit",
    "delivery"
@@ -495,7 +494,7 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"9d8fc84250",
+   "hash":"4d3ce9fbe6",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
@@ -598,7 +597,7 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"91a255b5b7",
+   "hash":"af0270a9cc",
    "tags":[
    "s5804","work","court","clause","days","interest","orders","payment"
   ],"sections":[
@@ -623,7 +622,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"3f85ed6f27",
+   "hash":"20ce8581d8",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -649,7 +648,7 @@
   ]},
   {"file":
    "decision-rights.md",
-   "hash":"9fb0b03600",
+   "hash":"3bb5cfdae0",
    "tags":[
    "limits","client","decision","decide","delegate","spend","account",
    "judgment"
@@ -757,9 +756,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"9aa0dd74c7",
+   "hash":"766e92a55c",
    "tags":[
-   "client","cash","months","date","days","forecasting","weight","agency"
+   "cash","client","months","days","date","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -768,10 +767,10 @@
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
    [86,2,"Read the invoice dates before the cash plan"],
-   [125,2,"Fee receivable at net 90"],
-   [136,2,"Pass-through and float"],
-   [142,2,"Worked mini-example"],
-   [150,2,"Failure modes"]
+   [130,2,"Fee receivable at net 90"],
+   [141,2,"Pass-through and float"],
+   [147,2,"Worked mini-example"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -830,7 +829,7 @@
   ]},
   {"file":
    "pricing-under-pressure.md",
-   "hash":"593fac8574",
+   "hash":"7864b502c1",
    "tags":[
    "price","tiers","cost","client","hold","sheet","worked","line"
   ],"sections":[
@@ -918,7 +917,7 @@
   ]},
   {"file":
    "sector-choice-and-advice.md",
-   "hash":"2634c2e564",
+   "hash":"9f9ed81353",
    "tags":[
    "compliance","client","sectors","luxury","checks","enters","pack",
    "price"
@@ -1148,7 +1147,7 @@
   ]},
   {"file":
    "l5-example-scenarios.md",
-   "hash":"582e016e4f",
+   "hash":"5c8613b0f4",
    "tags":[
    "month","cost","model","clients","fixed","floor","never","percent"
   ],"sections":[
@@ -1279,7 +1278,7 @@
   ]},
   {"file":
    "m4-example-licence.md",
-   "hash":"551241aba1",
+   "hash":"08617acc2c",
    "tags":[
    "true","kind","name","service","clients","docuseal","plan","plane"
   ],"sections":[
@@ -1288,9 +1287,9 @@
   ]},
   {"file":
    "stack-choice.md",
-   "hash":"6ab32dae35",
+   "hash":"fb0c8d7911",
    "tags":[
-   "need","tools","owner","agency","backup","client","project","read"
+   "need","tools","owner","read","agency","backup","client","project"
   ],"sections":[
    [1,1,"Choosing the open-source stack by agency need"],
    [9,2,"Playbook"],
@@ -1302,7 +1301,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"0b01a0f0e0",
+   "hash":"a57884de05",
    "tags":[
    "price","sheet","package","costing","done","pricing","check","fixed"
   ],"sections":[

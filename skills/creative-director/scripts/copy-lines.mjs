@@ -18,6 +18,9 @@ export function checkLine(row, { maxWords = 7, band = [0.5, 1.5] } = {}) {
   const en = words(row.en || '');
   const ar = words(row.ar || '');
   if (en.length > maxWords) f.push(`English has ${en.length} words`);
+  if (!en.length && ar.length > maxWords) {
+    f.push(`Arabic has ${ar.length} words`);
+  }
   if (!ar.length) f.push('no Arabic line');
   else if (!hasArabic(row.ar)) f.push('Arabic line has no Arabic letters');
   else if (en.length && (ar.length / en.length < band[0]

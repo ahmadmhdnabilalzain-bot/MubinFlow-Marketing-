@@ -106,7 +106,7 @@ from November time entries (actual 4.6 days against estimates of 3.7).
 | Person or agent | Avail | Plan | Load | Decision | Decides |
 |---|---|---|---|---|---|
 | copywriter | 80 | 68 | 85% | agent drafts | Samira Haddad, agency director |
-| designer | 60 | 54 | 90% | freelancer | Samira Haddad, agency director |
+| designer | 60 | 54 | 90% | agent drafts | Samira Haddad, agency director |
 | Layla, founder of Rimal | 16 | 9 | 56% | hold | account-manager |
 
 ## Quality and cost
@@ -123,7 +123,7 @@ Escape rate 0 of 4 = 0 per cent: none reached the client.
 | model spend | 214 | 300 | 71 |
 | tool seats | 120 | 150 | 80 |
 
-Margin per client: Not known: freelancer invoices for November are due
+Margin per client: Not known: supplier invoices for November are due
 2026-12-04; margin = package less cost to serve. Price lists:
 Not applicable: spend was read from the run log, not recalculated.
 Drivers: the four reworked items used 18 of the 38 runs (47 per cent).
@@ -159,7 +159,7 @@ first review of the line.
 |------|-------|-----|
 | Second brand voice reviewer trained | `account-manager` | 2026-12-14 |
 | Second admin on the Meta asset | `account-manager` | 2026-12-07 |
-| November freelancer invoices, for margin | `operations-manager` | 2026-12-04 |
+| November supplier invoices, for margin | `operations-manager` | 2026-12-04 |
 | Decide the WIP cap of 3 | Samira Haddad, agency director | 2026-12-07 |
 
 ## Hand-off

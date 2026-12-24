@@ -323,6 +323,7 @@
    "byPiece": true,
    "actions": ["caption", "headline-hook"]},
   "build-match": {"does": "judge", "actions": ["page-layout"]},
+  "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
   "card-preview": {

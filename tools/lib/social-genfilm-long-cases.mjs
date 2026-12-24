@@ -89,7 +89,7 @@ const out = {};
   agents, base, platform: 'instagram',
       pictures: async () => ({ bytes: standInPng(), standIn: true }),
       jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
-      briefOf: async () => ({ business: 'K',
+      briefOf: async () => ({ languages: ['en'], business: 'K',
   offer: 'from 7 am to 3 pm', sector: 'bakery',
         goals: 'orders', tone: 'warm' }), catalogue: 'CAT',
       describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
