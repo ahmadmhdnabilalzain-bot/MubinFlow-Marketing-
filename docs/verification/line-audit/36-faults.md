@@ -162,6 +162,22 @@ Line numbers are those of the text as read.
 - skills/ppc-specialist/library/l2/tiktok-ads-reference.md:56 judged at about
   50 results; the settled TikTok mark is 25 in 7 days.
 
+- skills/ppc-specialist/library/m17/rescue-an-account.md:60 waited 30
+  days before pausing a no-result campaign; the settled mark is spend
+  at three times target.
+- skills/ppc-specialist/library/m17/options-rejected-record.md:36 quoted
+  a 50-a-month bidding rule that file does not hold; now 30.
+- skills/ppc-specialist/playbooks/assess-from-outside.md:167 named a
+  first call with a prospect; we hold no calls.
+- skills/ppc-specialist/playbooks/audit.md:110 waited for a person to read
+  the queue; agents and code release, no person of ours.
+- skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md:21-22
+  had our roles source creators we do not sell; the client arranges.
+- skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md:69
+  defaulted subtitles to English; now the client's choice (5bf).
+- skills/ppc-specialist/playbooks/demand-gen-youtube.md:66-67 sent the
+  agent to a Google representative; now asks in writing.
+
 ## Changed outside the unit
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
