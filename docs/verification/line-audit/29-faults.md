@@ -51,3 +51,32 @@ Each entry: file, line, what it said, what it says now, why.
 - skills/judge-standards/guidelines.md: lines 70, 176, 577: the speed pass
   lines differ from the settled speed rule (from org/floor-guidelines.json, not
   edited).
+- skills/logo-designer/SKILL.md, lines 88-96, 128-129: "No image model
+  touches a logo", "no bitmap is traced; the kit refuses both". Now 5be: the
+  symbol comes from a picture model and is made a clean vector master; code
+  draws letters only (5bd). The kit refuses an embedded bitmap, not a trace.
+- skills/logo-designer/checklists/pre-handoff.md, line 51: "No generated
+  picture or traced bitmap is in the mark". Now checks the 5be route.
+- skills/logo-designer/frameworks/rights-and-fonts.md, lines 17-26, 77, 85:
+  banned picture models for logos and said no generated picture is in the
+  mark. Now 5be; "registrable" dropped from a design choice; the symbol's
+  model and idea are recorded.
+- skills/logo-designer/frameworks/rights-and-fonts.md, line 15: the Arabic
+  face differs from the settled default (already filed in
+  org/settled/more-logo.json, not changed).
+- skills/logo-designer/frameworks/construction-and-grids.md, lines 7, 46, 63:
+  build a symbol from shapes by code; "kit refuses a traced bitmap". Now code
+  builds letters and only cleans a generated symbol.
+- skills/logo-designer/frameworks/optical-correction.md, line 78: any traced
+  shape called wrong. Now: a raw trace is cleaned first (5be).
+- skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md,
+  line 37: "routes meeting". Now "with the routes". We hold no meetings.
+- skills/logo-designer/frameworks/brand-architecture.md, lines 86, 139: "with
+  the cost", "price it". Pricing is parked (4qq); no figure in a design job.
+- skills/logo-designer/frameworks/brief-and-routes-fields.md, line 69: an
+  example symbol used a pour and a crescent, both on the same client's
+  cliche list in examples/rimal-logo-routes.md. Now the drum seen end-on.
+- skills/logo-designer/frameworks/lettering-and-letterforms.md, line 74:
+  "merging the two Ls"; "Rimal Roastery" has none. Now the dot of the i.
+- skills/logo-designer/frameworks/monograms.md, line 116: told the agent to
+  check trade mark classes, while we run no register search. Now field and web.
