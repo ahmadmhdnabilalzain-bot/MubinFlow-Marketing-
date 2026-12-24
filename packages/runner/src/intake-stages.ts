@@ -154,7 +154,10 @@ export function stagedChatRules(
     + "answered, take that recommended answer, record it, say plainly "
     + "that you took it, and move on: the client corrects it at the "
     + "read-back. Never recommend or take a language: ask until the "
-    + "client names it, and the order waits. A choice between directions "
+    + "client names it, and the order waits. We build sites in English "
+    + "or Arabic: if the client names another language, say so plainly "
+    + "before payment, never drop it or add one, and record its answer "
+    + "as said. A choice between directions "
     + "or routes is worded in everyday words, never as a number to reply "
     + "with alone.",
     "Each turn call `reply` once: `say` is what the client reads. Keep "
