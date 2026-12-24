@@ -19,16 +19,16 @@ a{color:var(--paper)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 h1{font-size:clamp(2rem,3.5vw,4.4rem);font-weight:600;line-height:1.14;
 margin:0;letter-spacing:-.022em;text-wrap:balance}
-.wi-head{padding:clamp(1.2rem,5vh,4rem) 7vw 0;position:relative;z-index:2;
+.wi-head{padding:clamp(1.2rem,10vh,8rem) 7vw 0;position:relative;z-index:2;
 pointer-events:none}
 .wi-head a{pointer-events:auto}
 .wi-brand{font-weight:600;font-size:1.5rem;margin:0 0 4.5vh}
 .wi-brand img{display:block;width:clamp(8rem,10.5vw,13rem);height:auto}
 .wi-intro{display:grid;grid-template-columns:1.45fr 1fr;gap:4vw;
 align-items:center}
-.wi-lead{color:var(--slate);margin:0 0 1.2rem;
+.wi-lead{color:var(--slate);margin:0 0 1.2rem;max-width:28.5rem;
 font-size:clamp(.9rem,1.05vw,1.2rem)}
-.wi-links{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;
+.wi-links{display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap;
 font-size:.92rem}
 .wi-links a{font-weight:500}
 .wi-button,.wi-outline{padding:.65rem 1.05rem;border-radius:.5rem;
@@ -54,16 +54,15 @@ touch-action:pan-y;display:flex;flex-direction:column}
 .wi-canvas{display:none}
 .wi-3d .wi-canvas{display:block;position:absolute;inset:0;width:100%;
 height:100%}
-.wi-3d .wi-slot{flex:1;margin:3vh 7vw 7vh}
+.wi-3d .wi-slot{flex:1;margin:0 7vw 12vh}
 .wi-3d:not([data-ready]) .wi-leaves{position:absolute;left:0;right:0;
 bottom:7vh;margin:0;grid-template-columns:repeat(3,1fr)}
 .wi-3d[data-ready] .wi-leaves{display:contents}
 .wi-3d[data-ready] .wi-leaf{position:absolute;left:0;top:0;z-index:3;
 white-space:nowrap;will-change:transform}
 .wi-3d[data-ready] .wi-card{display:none}
-.wi-3d .wi-name{font-size:clamp(.75rem,1.15vw,1.4rem);
+.wi-3d .wi-name{font-size:clamp(.75rem,1.08vw,1.3rem);font-weight:400;
 text-shadow:0 1px 2px var(--ink)}
-.wi-3d .wi-leaf.on .wi-name{box-shadow:inset 0 -2px var(--accent)}
 .wi-head,.wi-3d .wi-leaf{transition:opacity .25s}
 .wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,
 .wi[data-leaving] .wi-head,.wi[data-leaving] .wi-leaf{opacity:0}
@@ -71,6 +70,7 @@ text-shadow:0 1px 2px var(--ink)}
 .wi-head{padding-inline:6vw}
 .wi-intro{grid-template-columns:1fr;gap:.8rem}
 .wi-lead{margin-bottom:.9rem}
+.wi-head{padding-top:3.5vh}
 .wi-brand{margin-bottom:2vh}
 .wi-links{gap:.5rem;flex-wrap:nowrap;justify-content:space-between;
 font-size:clamp(.7rem,3.1vw,.9rem);white-space:nowrap}

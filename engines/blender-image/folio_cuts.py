@@ -21,7 +21,8 @@ def box(name, a, b, width, depth, mats):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     mesh.materials.append(mats[0])
-    mesh.materials.append(mats[2])
+    mesh.materials.append(mats[4] if name.startswith("plan")
+                          else mats[2])
     mesh.polygons.foreach_set("material_index", [1] * len(faces))
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -39,25 +40,35 @@ def cut(target, cutters):
         bpy.data.objects.remove(cutter)
 
 
+def frame(x, z, w, h):
+    return [((x, z), (x + w, z)), ((x + w, z), (x + w, z + h)),
+            ((x + w, z + h), (x, z + h)), ((x, z + h), (x, z))]
+
+
 def plan_lines():
-    """An invented site plan: two roads, plots, a hatched block and
-    broken boundary lines. Segments in the leaf's x, z."""
-    out = [((-0.96, 0.06), (-0.6, 0.38)), ((-0.86, 0.04), (-0.5, 0.36)),
-           ((-0.96, 0.36), (-0.66, 0.06)), ((0.5, 0.04), (0.5, 0.38)),
-           ((0.57, 0.04), (0.57, 0.38)), ((0.57, 0.2), (0.96, 0.2)),
-           ((0.57, 0.14), (0.96, 0.14))]
-    for x, z, w, h in ((-0.42, 0.09, 0.2, 0.14), (-0.3, 0.19, 0.2, 0.15),
-                       (0.66, 0.25, 0.22, 0.11)):
-        out += [((x, z), (x + w, z)), ((x + w, z), (x + w, z + h)),
-                ((x + w, z + h), (x, z + h)), ((x, z + h), (x, z))]
-    out += [((0.02 + k * 0.045, 0.24), (0.11 + k * 0.045, 0.37))
-            for k in range(7)]
-    for k in range(9):
-        out.append(((-0.02 + k * 0.055, 0.07 + k * 0.012),
-                    (0.015 + k * 0.055, 0.0776 + k * 0.012)))
+    """An invented site plan filling the plate: two junctions of double
+    roads, a footprint, plots, a hatched block and broken boundary
+    lines. Segments in the leaf's x, z."""
+    out = [((-0.95, 0.05), (-0.6, 0.39)), ((-0.87, 0.04), (-0.52, 0.38)),
+           ((-0.95, 0.37), (-0.6, 0.04)), ((-0.9, 0.39), (-0.55, 0.06)),
+           ((0.5, 0.03), (0.5, 0.4)), ((0.57, 0.03), (0.57, 0.4)),
+           ((0.57, 0.22), (0.96, 0.22)), ((0.57, 0.16), (0.96, 0.16))]
+    for x, z, w, h in ((-0.46, 0.08, 0.18, 0.13), (-0.34, 0.18, 0.22, 0.16),
+                       (-0.3, 0.22, 0.14, 0.08), (0.64, 0.27, 0.28, 0.11),
+                       (0.64, 0.05, 0.13, 0.08), (0.81, 0.05, 0.12, 0.08)):
+        out += frame(x, z, w, h)
+    for k in range(10):
+        x = -0.06 + k * 0.05
+        out.append(((x, 0.25), (x + 0.09, 0.39)))
+    for k in range(11):
+        x = -0.52 + k * 0.092
+        out.append(((x, 0.035), (x + 0.05, 0.035)))
+    for k in range(7):
+        x = -0.02 + k * 0.07
+        out.append(((x, 0.09 + k * 0.014), (x + 0.045, 0.099 + k * 0.014)))
     return out
 
 
 def plan_cutters(mats):
-    return [box(f"plan{i}", a, b, 0.01, 0.007, mats)
+    return [box(f"plan{i}", a, b, 0.0095, 0.009, mats)
             for i, (a, b) in enumerate(plan_lines())]

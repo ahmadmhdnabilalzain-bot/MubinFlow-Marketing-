@@ -23,13 +23,14 @@ export function studioLight(renderer: WebGLRenderer): Texture {
   const room = new Scene();
   room.add(new Mesh(new BoxGeometry(30, 30, 30),
     new MeshBasicMaterial({ color: 0x1d2027, side: BackSide })));
-  room.add(panel(24, 7, 1.5, "#d2d6de", [0, 7, 11]),
-    panel(7, 5, 5, "#fff6e8", [-7, 7, 6]),
-    panel(14, 0.8, 4, "#ffffff", [0, 8, 2]),
-    panel(16, 4, 1.1, "#b4bac4", [0, 1.5, 10]),
-    panel(20, 4, 0.55, "#979da8", [0, -2.5, 10]),
-    panel(3, 8, 1.6, "#c4d2ea", [10, 3, -3]),
-    panel(2, 8, 0.9, "#ffffff", [-11, 2, -1]));
+  // even from side to side, so the three leaves read as one metal
+  room.add(panel(30, 6, 1.3, "#d2d6de", [0, 7, 11]),
+    panel(12, 3, 2.6, "#fff8ee", [0, 9, 6]),
+    panel(20, 0.7, 3, "#ffffff", [0, 8, 1]),
+    panel(30, 4, 1.2, "#b4bac4", [0, 1.5, 11]),
+    panel(30, 4, 0.55, "#979da8", [0, -2.5, 10]),
+    panel(2, 9, 1.4, "#dfe5f0", [11, 3, 3]),
+    panel(2, 9, 1.4, "#dfe5f0", [-11, 3, 3]));
   const pmrem = new PMREMGenerator(renderer);
   const env = pmrem.fromScene(room, 0.035).texture;
   pmrem.dispose();
@@ -43,8 +44,8 @@ export function studioLight(renderer: WebGLRenderer): Texture {
 }
 
 export function keyLight(): DirectionalLight {
-  const key = new DirectionalLight(0xfff2df, 2.6);
-  key.position.set(-4, 6, 5);
+  const key = new DirectionalLight(0xfff2df, 1.1);
+  key.position.set(-1, 7, 4);
   return key;
 }
 
@@ -87,12 +88,17 @@ export function floor(model: Object3D, ink: string): Group {
   });
   const rgb = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
   const a = (v: number) => `rgba(${rgb.join(",")},${v})`;
-  const veil = sheet(fade([[0, a(0.9)], [0.3, a(0.93)], [0.55, a(1)],
+  const veil = sheet(fade([[0, a(0.955)], [0.3, a(0.975)], [0.55, a(1)],
     [0.8, a(1)], [1, a(0)]], true), 30, 14, 0.001, 1);
   const shadow = sheet(fade([[0, "rgba(0,0,0,0.75)"],
     [0.55, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]], true),
     7.6, 1.5, 0.002, 2);
   shadow.position.z = -0.15;
-  g.add(mirror, veil, shadow);
+  // the soft pool of light on the floor in front of the folio
+  const pool = sheet(fade([[0, "rgba(128,140,160,0.3)"],
+    [0.6, "rgba(128,140,160,0.13)"], [1, "rgba(120,132,152,0)"]], true),
+    9, 2.6, 0.0015, 2);
+  pool.position.z = 0.6;
+  g.add(mirror, veil, pool, shadow);
   return g;
 }

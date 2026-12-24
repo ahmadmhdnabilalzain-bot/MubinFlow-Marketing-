@@ -22,7 +22,7 @@ SCREEN_W, SCREEN_H, SCREEN_Z = 1.80, 1.17, 1.22
 # the lit screen, 16:10, inside a thin black margin of glass
 LIT_W, LIT_H = 1.72, 1.075
 DEPTH, BEVEL, GAP = 0.03, 0.022, 0.012
-ANGLE, SEAM = math.radians(16), 0.44
+ANGLE, SEAM = math.radians(24), 0.425
 
 
 def rounded(w, h, r, cx, cz, seg=12):
@@ -59,7 +59,7 @@ def mesh_from_loops(name, loops, caps, materials):
     uv = mesh.uv_layers.new(name="UVMap")
     for loop in mesh.loops:
         x, y, z = mesh.vertices[loop.vertex_index].co
-        uv.data[loop.index].uv = ((x + y) * 0.45, z * 0.9 + y * 0.45)
+        uv.data[loop.index].uv = ((x + y) * 0.9, z * 1.8 + y * 0.9)
     bmesh_normals(mesh)
     mesh.shade_smooth()
     mesh.set_sharp_from_angle(angle=math.radians(40))
@@ -98,8 +98,8 @@ def body(name, mats):
              for s, c in arc()]
     loops += [outline(BEVEL * (1 - c), front + BEVEL * (1 - s), 2)
               for s, c in arc()]
-    loops += [lip(0.05, front, 0), lip(0.034, front - 0.005, 2),
-              lip(0.014, front - 0.003, 2), lip(0.0, front + 0.006, 1),
+    loops += [lip(0.05, front, 0), lip(0.034, front - 0.0015, 2),
+              lip(0.014, front - 0.001, 2), lip(0.0, front + 0.006, 1),
               lip(-0.015, front + DEPTH, 1)]
     return mesh_from_loops(name, loops, [(0, 0, False),
                            (len(loops) - 1, 1, True)], mats)
@@ -122,7 +122,7 @@ def knuckle(name, x, y, z0, height, radius, mats):
               tuple((len(loops) - 1) * 24 + i for i in range(24))]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
-    mesh.materials.append(mats[2])
+    mesh.materials.append(mats[3])
     mesh.shade_smooth()
     mesh.set_sharp_from_angle(angle=math.radians(40))
     obj = bpy.data.objects.new(name, mesh)
@@ -141,7 +141,7 @@ def brushed(size=512):
                          np.fft.rfft(kernel), n=size, axis=1)
     smear = (smear + np.roll(smear, 1, 0)) / 2
     lines = (smear - smear.mean()) / np.abs(smear - smear.mean()).max()
-    rough = np.clip(0.34 + lines * 0.035, 0, 1)
+    rough = np.clip(0.42 + lines * 0.07, 0, 1)
     slope = (np.roll(lines, -1, 0) - np.roll(lines, 1, 0)) * 0.12
     normal = np.dstack([np.zeros_like(slope), -slope, np.ones_like(slope)])
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
@@ -176,7 +176,7 @@ def material(name, colour, metal, rough, maps=None):
         tex = nodes.new("ShaderNodeTexImage")
         tex.image = maps[1]
         nmap = nodes.new("ShaderNodeNormalMap")
-        nmap.inputs["Strength"].default_value = 0.5
+        nmap.inputs["Strength"].default_value = 0.55
         links.new(tex.outputs["Color"], nmap.inputs["Color"])
         links.new(nmap.outputs["Normal"], b.inputs["Normal"])
     return m
@@ -194,7 +194,7 @@ def leaf(i, x, y, turn, mats):
     root.rotation_euler = (0, 0, turn)
     part = body(f"body{i}", mats)
     cutters = [box(f"seam{i}", (-LEAF_W / 2, SEAM), (LEAF_W / 2, SEAM),
-                   0.011, 0.009, mats)]
+                   0.014, 0.01, mats)]
     if i == 2:
         cutters += plan_cutters(mats)
     cut(part, cutters)
@@ -207,9 +207,11 @@ def leaf(i, x, y, turn, mats):
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     maps = brushed()
-    mats = [material("metal", (0.175, 0.182, 0.196), 1.0, 0.4, maps),
+    mats = [material("metal", (0.19, 0.196, 0.208), 1.0, 0.42, maps),
             material("glass", (0.002, 0.002, 0.003), 0.0, 0.08),
-            material("edge", (0.28, 0.29, 0.31), 1.0, 0.32)]
+            material("edge", (0.3, 0.31, 0.33), 1.0, 0.3),
+            material("pin", (0.11, 0.115, 0.125), 1.0, 0.38),
+            material("cut", (0.62, 0.64, 0.68), 1.0, 0.36)]
     half = LEAF_W / 2
     hinge = half + GAP / 2
     # outer leaves swing their free edge toward the visitor
@@ -222,7 +224,7 @@ def build():
         for j, z in enumerate((0.14, 1.12)):
             for k in range(3):
                 knuckle(f"hinge{side}{j}{k}", side * hinge, -0.048,
-                        z + k * 0.125, 0.119, 0.025, mats)
+                        z + k * 0.124, 0.123, 0.028, mats)
     bake_occlusion(bodies, mats)
 
 
