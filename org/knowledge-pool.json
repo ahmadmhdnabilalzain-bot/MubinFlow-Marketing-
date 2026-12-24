@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2820,
-   "bytes": 15561341
+   "files": 2825,
+   "bytes": 15612752
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 93,
-   "bytes": 300824
+   "files": 100,
+   "bytes": 363074
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 153,
+   "bytes": 514854
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 89,
+   "bytes": 348109
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 53,
+   "bytes": 246464
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 89,
+   "bytes": 348109
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 53,
+   "bytes": 246464
   }
  },
  "tree": {
@@ -42120,6 +42120,92 @@
        "0569d657a7e948e6",
        "taste",
        2558
+      ]
+     },
+     "sector-bars": {
+      "any-site.md": [
+       "Any website: the minimum we make",
+       "The floor for every website we make, whatever t...",
+       "407df40f874c6009",
+       "taste",
+       8652
+      ],
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website of ours may be in this sect...",
+       "6d5f40a5b308ce5c",
+       "studies",
+       7294
+      ],
+      "climate-sustainability-non-profit.md": [
+       "Climate, sustainability and non-profit: the min...",
+       "The owner's floor for this sector. No site of o...",
+       "9c43758f676bf36a",
+       "studies",
+       9475
+      ],
+      "energy-industrial-engineering.md": [
+       "Energy, industrial and engineering: the minimum...",
+       "The owner's floor for this sector. No site of o...",
+       "eda62b12eca2378b",
+       "taste",
+       9585
+      ],
+      "finance-commodities-web3.md": [
+       "Finance, commodities and Web3: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "097d9ff84e2afe52",
+       "taste",
+       11061
+      ],
+      "food-beverage-culinary.md": [
+       "Food, beverage and culinary: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "0fea7eae9fdbdd22",
+       "studies",
+       12211
+      ],
+      "gaming-sports-entertainment.md": [
+       "Gaming, sports and entertainment: the minimum w...",
+       "The owner's floor for this sector. No site of o...",
+       "ba13a1137d303dfc",
+       "studies",
+       11750
+      ],
+      "healthcare-biotech-wellness.md": [
+       "Sector bar: healthcare, biotech and wellness",
+       "The least a website of ours may be in this sect...",
+       "bf7a139f664433cb",
+       "taste",
+       7368
+      ],
+      "luxury-fashion-watchmaking.md": [
+       "Sector bar: luxury, fashion and watchmaking",
+       "The level of the references, not of a tidy shop...",
+       "2eff8a21b90241a6",
+       "taste",
+       7996
+      ],
+      "museums-culture-education.md": [
+       "Museums, culture and education: the minimum web...",
+       "The owner's floor for this sector. No site of o...",
+       "64f0a3a024753323",
+       "studies",
+       10681
+      ],
+      "real-estate-architecture-hospitality.md": [
+       "Sector bar: real estate, architecture and hospi...",
+       "The least a website of ours may be in this sect...",
+       "fcf7b43f8ac08cff",
+       "taste",
+       7594
+      ],
+      "tech-ai-saas.md": [
+       "Tech, AI and SaaS: the minimum website",
+       "The owner's floor for this sector. No site of o...",
+       "42686c0ab23f8244",
+       "taste",
+       9994
       ]
      },
      "social": {

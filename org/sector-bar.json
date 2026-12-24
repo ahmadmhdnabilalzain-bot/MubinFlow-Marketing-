@@ -8,7 +8,7 @@
  "sectors": [
   {
    "id": "gaming-sports-entertainment",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/gaming-sports-entertainment.md",
    "references": [
     {
      "name": "Lando Norris",
@@ -77,7 +77,7 @@
   },
   {
    "id": "automotive-mobility",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/automotive-mobility.md",
    "references": [
     {
      "name": "Forge Automotive",
@@ -141,7 +141,7 @@
   },
   {
    "id": "real-estate-architecture-hospitality",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/real-estate-architecture-hospitality.md",
    "references": [
     {
      "name": "Hubtown",
@@ -211,7 +211,7 @@
   },
   {
    "id": "luxury-fashion-watchmaking",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/luxury-fashion-watchmaking.md",
    "references": [
     {
      "name": "Cartier Watches & Wonders",
@@ -283,7 +283,7 @@
   },
   {
    "id": "finance-commodities-web3",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/finance-commodities-web3.md",
    "references": [
     {
      "name": "Montfort",
@@ -357,7 +357,7 @@
   },
   {
    "id": "tech-ai-saas",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/tech-ai-saas.md",
    "references": [
     {
      "name": "Oryzo AI",
@@ -432,7 +432,7 @@
   },
   {
    "id": "healthcare-biotech-wellness",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/healthcare-biotech-wellness.md",
    "references": [
     {
      "name": "Vibrant Wellness",
@@ -504,7 +504,7 @@
   },
   {
    "id": "energy-industrial-engineering",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/energy-industrial-engineering.md",
    "references": [
     {
      "name": "ON Energy",
@@ -573,7 +573,7 @@
   },
   {
    "id": "food-beverage-culinary",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/food-beverage-culinary.md",
    "references": [
     {
      "name": "Santioni Spirits",
@@ -647,7 +647,7 @@
   },
   {
    "id": "museums-culture-education",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/museums-culture-education.md",
    "references": [
     {
      "name": "Penderecki's Garden",
@@ -720,7 +720,7 @@
   },
   {
    "id": "climate-sustainability-non-profit",
-   "guide": null,
+   "guide": "skills/taste/library/sector-bars/climate-sustainability-non-profit.md",
    "references": [
     {
      "name": "Sea Shepherd, No Fishing Net",
