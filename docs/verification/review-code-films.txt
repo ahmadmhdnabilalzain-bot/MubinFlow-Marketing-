@@ -12,3 +12,7 @@ higher rate
 
 Speech: beat room is 2.5 words a second, rounded down; one
 script line is held to 2.5 (tests/review-code-films.test.ts).
+
+Joined with the author's last work, same day:
+beat at 4.5 s, next shot from last-frame: cut at 4 s
+beat at 4.5 s, next shot from speaker: cut at 4.5 s
