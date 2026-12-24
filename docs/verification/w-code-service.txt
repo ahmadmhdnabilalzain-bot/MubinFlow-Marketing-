@@ -49,3 +49,7 @@ Arabic list joined (head 0710c06eb).
   Orders asking for Emirati or khaleeji wording are held the same
   way; an order asking for formal Arabic is paid as usual.
   (tests/social-dialect.test.ts, 4 of 4, real flow, stand-in payment)
+
+4. After the four send rules were deleted and the five campaign
+playbooks left the pool: road.test on the joined head, 23 of 23
+steps pass (step 12 now passes).

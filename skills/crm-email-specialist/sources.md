@@ -81,14 +81,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: per-message pricing, categories, free windows, 2026 changes
-## S11
-- title: Template categorization
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
-- published: 2026-12-03
-- retrieved: 2026-12-06
-- tier: P
-- supports: marketing, utility, authentication definitions and recategorisation
 ## S12
 - title: Service messages
 - publisher: Meta for Developers
@@ -313,30 +305,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: BIMI requirements
-## S43
-- title: Interactive reply buttons messages
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: reply button limits
-## S44
-- title: Interactive list messages
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: list message limits
-## S45
-- title: Throughput
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: default 80 messages per second
 ## S46
 - title: Template quality and pausing
 - publisher: Meta for Developers
@@ -2095,25 +2063,6 @@
   authentication and utility stay on Cloud API; reclassified utility messages
   must route to the Marketing Messages API; features: GIFs, time-to-live,
   delivery optimisation, benchmarks
-## S17931
-- title: Interactive reply buttons and list messages
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
-- published: 2026-11-04
-- retrieved: 2026-12-14
-- tier: P
-- supports: up to 3 reply buttons, title up to 20 characters, body up to
-  1,024; list message up to 10 sections with 10 rows in total, one list button
-## S17932
-- title: Send messages
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
-- published: 2026-11-04
-- retrieved: 2026-12-14
-- tier: P
-- supports: a 24-hour customer service window starts when a user messages or
-  calls and resets on each new message; inside it free-form service messages
-  need no template; outside it only approved templates
 ## S17933
 - title: WhatsApp setup
 - publisher: Braze

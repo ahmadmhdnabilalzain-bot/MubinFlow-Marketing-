@@ -104,7 +104,9 @@ test('planted: a message goes to someone else than its named address '
 test('4uf: the client-send path is defined nowhere', () => {
   const gone = /email-campaign|approved-message-flow|message_send|/.source
     + /send-in-approved-flow|send-one-off-campaign|/.source
-    + /write-copy-inside-approved-flow/.source;
+    + /write-copy-inside-approved-flow|go-live-flow|/.source
+    + /send-above-release-gate|restart-sends-or-flows|/.source
+    + /use-new-segment-for-send/.source;
   const at = ['org/artifacts.json', 'org/artifact-actions.json',
     'org/approvals.json', 'org/services.json', 'org/product.json',
     'org/release-policy/standing.json', 'org/release-policy/copywriter.json',
