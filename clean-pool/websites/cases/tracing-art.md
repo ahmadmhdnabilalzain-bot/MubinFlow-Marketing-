@@ -49,8 +49,8 @@ Desktop recording, from the first frame:
 | Rings regroup to disc | scroll | about 2 s | specks glide | timed |
 | Closing word changes | by itself | every 2 s | fade | timed |
 | About panel unrolls | a press | 0.8 s | from the button | timed |
-Scroll speeds depend on the hand; these are from our walk. Exact easing curves were
-not measured.
+Scroll speeds depend on the hand; these are from our walk. Exact easing curves
+were not measured.
 ## 6. Effects, and how each is made
 - **The ribbon and the burst.** Small artworks stand in a wave, then fly out
   into the depth of the page. Flat planes with real pictures in three.js,

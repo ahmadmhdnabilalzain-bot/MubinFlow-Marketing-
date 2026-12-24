@@ -49,7 +49,8 @@ Desktop recording, from the first frame:
 | Statement, word by word | scroll | 0.6 s, 9 words | tilt, settle | timed |
 | List item hands over | scroll | about 0.45 s | swaps | timed |
 | Ground turns black | scroll | 0.25 s | fade | timed |
-The card's time depends on the hand on the wheel. Exact easing curves were not measured.
+The card's time depends on the hand on the wheel. Exact easing curves were not
+measured.
 ## 6. Effects, and how each is made
 - **The living net.** A fine triangle net in violet, cyan and pink folds like
   cloth under water, bright where folds cross. A real mesh made in a 3D
