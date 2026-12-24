@@ -4,7 +4,7 @@ skills/ppc-specialist/playbooks/tracking-check.md	87	7ff56cb30698	-	0	Proves eve
 skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md	154	431d8a09fe7b	682e2206007b	2	Stops overspend, repairs tracking, reconciles to orders, tells the cost.
 skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md	98	2a639e21bbbb	fd4e8e7af8cb	4	Loads and tests ad server tags, then goes live with proof.
 skills/ppc-specialist/playbooks/whatsapp-lead-forms.md	125	b4be8b25f85b	d47952726017	1	Sets chat and lead form campaigns around the client reply process.
-skills/ppc-specialist/sources.md	3643	7a5134cb31d4	-	0	Lists every source id with publisher, address, date and support.
+skills/ppc-specialist/sources.md	3653	bb17f5f24082	291e83dc0f2a	1	Lists every source id with publisher, address, date and support.
 skills/ppc-specialist/templates/assessment-paid.md	116	7d260b5be9ac	-	0	Shapes the outside-view paid assessment with rows and grades.
 skills/ppc-specialist/templates/campaign-build.md	136	e858c4167ab7	-	0	Shapes the upload-ready build sheet with every field filled.
 skills/ppc-specialist/templates/paid-media-plan.md	158	ce01db1ab7e7	298a971d1c44	1	Shapes the paid plan with break-even, forecast and guardrails.
