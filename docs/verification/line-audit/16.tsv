@@ -75,3 +75,20 @@ skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
 skills/business-kit-designer/tools.md	157	e1f9d74fc031	bc8f049707b1	1	Tells which packages and programs the kit can run.
 skills/business-kit-designer/uae.md	106	e1244cbaaf53	-	0	Adds UAE licence, Arabic, calendar and sector angles.
+skills/client-onboarding/SKILL.md	249	bd0ded2963fa	4fa047b3d8c5	2	Routes intake into brief, access list and onboarding pack.
+skills/client-onboarding/checklists/onboarding-metrics.md	104	1973bb9bb1c3	-	0	Sets onboarding service levels, action log and day-30 review.
+skills/client-onboarding/checklists/pre-handoff.md	48	b83cdb704c0c	-	0	Gates the three onboarding artifacts before account manager sees them.
+skills/client-onboarding/checklists/signoff-review.md	49	7815e1e9b9ac	-	0	Tells account manager what to pass or return on sign-off.
+skills/client-onboarding/checklists/tracking-audit.md	98	174aec5fe7d1	-	0	Blocks first paid click until tracking and consent pass.
+skills/client-onboarding/examples/blocked-account-worked.md	74	0d5648f37a73	-	0	Shows first day of recovery when a former employee owns accounts.
+skills/client-onboarding/examples/daleel-access-checklist.md	131	849d2baa57df	-	0	Shows a finished access checklist after a password was offered.
+skills/client-onboarding/examples/g1-setup-marsa-dental.md	77	129950e79b3d	-	0	Walks a dental clinic's set-up, failed tests and fixes.
+skills/client-onboarding/examples/g1-setup-zaitoon-bakery.md	59	cbf9d188dd02	cef0f68f4047	1	Shows bakery set-up, email record fixes and refused extras.
+skills/client-onboarding/examples/noor-bakery-plain-intake.md	39	029d35c4a4b1	1830adf79c11	1	Shows choosing for vague clients without booking any shoot.
+skills/client-onboarding/examples/property-permit-ask-worked.md	54	061f36defe40	-	0	Words one permit ask and holds only property pieces.
+skills/client-onboarding/examples/regulated-launch-worked.md	152	c2e2ac59a5d5	-	0	Works a licence-gated clinic launch backward from opening.
+skills/client-onboarding/examples/rimal-onboarding-pack.md	112	e89c06484db1	-	0	Shows a finished welcome, set-up walk-through and timeline.
+skills/client-onboarding/examples/sahaab-client-brief.md	212	668168003286	f8910ad04679	1	Shows a finished regulated-sector client brief with open questions.
+skills/client-onboarding/examples/takeover-worked.md	84	beb0693c0aec	-	0	Tests an inherited return claim against VAT, returns, renewals.
+skills/client-onboarding/examples/tharwa-triage.md	53	5f67167d831b	-	0	Qualifies a lead request while refusing any guaranteed number.
+skills/client-onboarding/examples/visibility-baseline-worked.md	127	5cab2b3da4a1	-	0	Records search visibility as not known until tools run.

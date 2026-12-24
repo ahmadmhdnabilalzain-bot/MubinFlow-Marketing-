@@ -36,3 +36,18 @@ Line numbers are those of the text as read.
 - skills/business-kit-designer/tools.md
   lines 128-129. Said: Scribus is not used. Now: used only as the DTP
   tools file says. Why: the m7 file of 14 December ran it and offers it.
+- skills/client-onboarding/SKILL.md
+  line 219. Said: Launch path: Sidra Gardens. Now: Sidra Dental. Why: the
+  linked example is Sidra Dental.
+- skills/client-onboarding/SKILL.md
+  line 214. Said: three non-marketers. Now: adds the product set. Why:
+  the example holds four cases.
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md
+  lines 1-3. Said: three clients, naming three. Now: four, with Jabal. Why:
+  the file holds four cases.
+- skills/client-onboarding/examples/sahaab-client-brief.md
+  line 177. Said: without the VAT basis a fifth could be counted wrongly.
+  Now: 5 per cent. Why: UAE VAT is 5 per cent.
+- skills/client-onboarding/examples/g1-setup-zaitoon-bakery.md
+  lines 5-6. Said: our plan sends a weekly newsletter. Now: the client
+  sends its own. Why: email campaigns are not sold.
