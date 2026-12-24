@@ -47,8 +47,8 @@ the copywriter (the copywriter produces `copy-deliverable`).
   structure.
 - Length is an outcome, not a target: Google has no preferred word
   count. [S28]
-- Arabic: a separate brief written for an Arabic native; not a
-  translation ([multilingual](multilingual-seo.md)).
+- Arabic: a separate brief for the Arabic copy, from Arabic research;
+  not a translation ([multilingual](multilingual-seo.md)).
 
 ## Decision points
 

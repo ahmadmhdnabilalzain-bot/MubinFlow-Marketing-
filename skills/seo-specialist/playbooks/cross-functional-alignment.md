@@ -109,11 +109,11 @@ in outcomes, not in rank.
 - Figma or Miro: the agent cannot open them. Designers share exports or
   text descriptions; the agent annotates in a document or in the
   `seo-change-set`. [tools](../tools.md)
-- Jira, Linear, Asana or the client's backlog: a person with access
+- Jira, Linear, Asana or the client's backlog: the client's team
   creates the tickets; the agent writes them in a form to paste.
 - Staging checks: `site_look` works only on the client's own public
-  addresses; a staging site behind a sign-in is "not seen"; a person
-  runs the staging crawl.
+  addresses; a staging site behind a sign-in is "not seen"; the
+  web-developer runs the staging crawl.
 
 
 ## Settings read 2026-12-14
