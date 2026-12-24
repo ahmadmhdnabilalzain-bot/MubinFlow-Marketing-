@@ -102,8 +102,9 @@ describe("the adjustment reaches the order (4rq)", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cc-"));
     const file = path.join(dir, "order.json");
     fs.writeFileSync(path.join(dir, "intake.txt"), "A family bakery.");
+    // 5bf: an order with no language answer is not worked on
     fs.writeFileSync(file, JSON.stringify({ client: CLIENT, orderId: "o1",
-      brand: { kind: "existing" }, orderVersion: 1, signed: [],
+      languages: ["en", "ar"], brand: { kind: "existing" }, orderVersion: 1, signed: [],
       records: [], intake: { kind: "form", file: path.join(dir,
         "intake.txt") } }));
     const picks = storePicks(w.kit.ports.store, () => new Date()
