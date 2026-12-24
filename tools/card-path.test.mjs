@@ -2,7 +2,8 @@
 // orders take it, what comes next, and that old orders keep the old path.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardNext, cardNeeds, onCardPath } from './lib/card-path.mjs';
+import { CARD_STEPS, cardNext, cardNeeds, onCardPath }
+  from './lib/card-path.mjs';
 import { nextStep } from './lib/brand-source.mjs';
 import { heldNeeds } from './lib/order-wiring.mjs';
 import { chainProblems } from './lib/step-loop.mjs';
@@ -67,4 +68,20 @@ test('no council is asked of a card order downstream', () => {
   assert.deepEqual(chainProblems('website-visuals', ['client-brief'],
     'new', true), []);
   assert.equal(chainProblems('website-visuals', ['client-brief']).length, 1);
+});
+
+// 5bu: after the pick the agents go on alone, whatever way the card moves
+test('no motion question stands between the pick and the build', () => {
+  for (const kind of ['live-3d', 'film', 'made-3d']) {
+    const order = { cards: true, picks: [{ pick: 'x' }], payments: [],
+      records: [], ownerPick: { card: { id: 'x' } },
+      motion: { motion: kind, from: 'pick' }, signed: [...CARD_STEPS] };
+    const walked = [];
+    while (walked.at(-1) !== 'website-build' && walked.length < 12) {
+      walked.push(cardNext(order).step);
+      order.signed.push(walked.at(-1));
+    }
+    assert.equal(walked.at(-1), 'website-build', kind);
+    assert.ok(!walked.includes('website-motion-choice'), walked.join(' '));
+  }
 });
