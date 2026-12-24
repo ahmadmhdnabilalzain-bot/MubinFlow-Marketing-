@@ -46719,7 +46719,7 @@
   },
   {
    "id": "skills/ai-search/geo-decision-test.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "cent with at least two competitors above 50 per cent means ",
@@ -46914,8 +46914,8 @@
    "kinds": "seo-geo",
    "words": [
     "useful answers by a named staff member; do not astroturf. ",
-    "⏎ plain fact sheet the editor can check. Never pay for a ",
-    "place that is"
+    "⏎ fits the list, with a plain fact sheet the editor can ",
+    "check. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65445,7 +65445,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/arabic-rtl-evidence.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "style guides leave gaps [S89]. Do not quote any \"Arabic ",
@@ -68057,9 +68057,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "door is at most 4 days. Show the date on the product page ",
-    "and in the ⏎ offers must follow the festival's rules if ",
-    "registering."
+    "Roast to door is at most 4 days. Show the date on the ",
+    "product page and ⏎ offers must follow the festival's rules ",
+    "if registering."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96490,7 +96490,7 @@
    "words": [
     "Arabic term is never a translated English term. [S85] ⏎ 6. ",
     "Arabic copy is written in Arabic from the brief, never ",
-    "machine-translated;"
+    "machine"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96533,7 +96533,7 @@
   },
   {
    "id": "skills/seo-specialist/frameworks/clusters-eeat.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "seo-geo",
    "words": [
     "5. Demand test before writing a spoke [judgment]: it ",
@@ -97530,24 +97530,6 @@
    ]
   },
   {
-   "id": [
-    "skills/seo-specialist/library/s3/research-example-hamsa-",
-    "cooling.md"
-   ],
-   "rules": 1,
-   "kinds": "seo-geo",
-   "words": [
-    "- Why not BigQuery: history under two years and the volume ",
-    "do not"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/seo-specialist/library/s3/scaled-content-policy.md",
    "rules": 10,
    "kinds": "seo-geo",
@@ -98222,8 +98204,8 @@
    "kinds": "seo-geo",
    "words": [
     "and plural. Search the results for each variant; do not ",
-    "assume Google ⏎ (5) keep a variant only if it shows ",
-    "impressions or a distinct results page."
+    "assume Google ⏎ check is the client's team's); (5) keep a ",
+    "variant only if it shows"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111711,11 +111693,12 @@
   },
   {
    "id": "skills/web-library/open-motion-grid.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Read from published source code (public repositories), ",
-    "never from a"
+    "never from a ⏎ - Speed: decode the images early; the page ",
+    "is never held for them"
    ],
    "check": "review",
    "reasonKey": "guidance",
