@@ -29627,6 +29627,9 @@
     "shot refused while any prepared part of the film is ",
     "missing."
    ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -29672,6 +29675,9 @@
     "The model of each shot is chosen from kept side-by-side ",
     "results or a small test of both; a test fails when a shot ",
     "has neither on file."
+   ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29721,6 +29727,9 @@
     "The guide reaches every film agent's call, the shape set ",
     "by platform; Blender blocking, title kit and finishing ",
     "steps, each with a check."
+   ],
+   "also": [
+    "tools/social-genfilm-rules.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

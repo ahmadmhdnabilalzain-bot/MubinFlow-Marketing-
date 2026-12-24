@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750001
+   "bytes": 14751736
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -625,35 +625,35 @@
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12979503
+   "bytes": 12981238
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13923612
+   "bytes": 13925347
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378063
+   "bytes": 11378551
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257280
+   "bytes": 6257615
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10620886
+   "bytes": 10621374
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697565
+   "bytes": 6697900
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216452
+   "bytes": 11216940
   },
   "ugc-photo-video/craft": {
-   "files": 1512,
-   "bytes": 10258244
+   "files": 1513,
+   "bytes": 10271029
   },
   "website/order-steps": {
    "files": 61,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 375890
+   "bytes": 377641
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -685,7 +685,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5557786
+   "bytes": 5559521
   },
   "seo-geo/studies": {
    "files": 836,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243601
+   "bytes": 1243583
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128083
+   "bytes": 1128065
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231131
+   "bytes": 1231113
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174586
+   "bytes": 1174568
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278148
+   "bytes": 1278130
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203966
+   "bytes": 1203948
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -32582,9 +32582,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "099e645d5a48a065",
+     "8426a8df7679a3b8",
      "craft",
-     9054
+     9163
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32649,6 +32649,13 @@
      "craft",
      4349
     ],
+    "film-method.md": [
+     "A film is prepared before any request is written",
+     "Verified: 2026-12-23",
+     "3495d9c4c9ae1113",
+     "craft",
+     12091
+    ],
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
@@ -32666,9 +32673,9 @@
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-21",
-     "f5003473129faf34",
+     "abc372aff197f3a1",
      "craft",
-     5878
+     5930
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
@@ -32679,10 +32686,10 @@
     ],
     "photographed-people.md": [
      "People who read as photographed",
-     "Verified: 2026-12-22",
-     "12bbe8a7869ed5b1",
+     "Verified: 2026-12-23",
+     "679e5ea162e6b0cf",
      "craft",
-     4092
+     4318
     ],
     "preflight.md": [
      "Pre-flight checklist",
@@ -32771,9 +32778,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "284e8cb9a8accf9b",
+     "6e6c7164177a2542",
      "studies",
-     11302
+     13037
     ],
     "still-requests.md": [
      "Requests for still pictures",
@@ -33503,9 +33510,9 @@
      "signoff-website-launch.md": [
       "Checklist: sign off a website-launch",
       "For a whole site, in each order language. Evide...",
-      "86d00aac412065ca",
+      "264eb5bd0563ab32",
       "review-bar",
-      2325
+      2307
      ]
     },
     "examples": {
@@ -40025,9 +40032,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "90615a5256a50a8c",
+      "2ee9ddf85a7d6011",
       "order-steps",
-      6312
+      8063
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -40497,9 +40504,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "d44e4b672f0ff753",
+      "1d84dbd1b21a5156",
       "craft",
-      6694
+      6795
      ],
      "pace-and-breath.md": [
       "Pace and breath",
@@ -44355,9 +44362,9 @@
     "storyboards-and-shot-lists.md": [
      "Storyboards and shot lists",
      "Read when turning a script into the two documen...",
-     "84d97fda679747de",
+     "0788c0b064b6189a",
      "craft",
-     13655
+     13861
     ],
     "structure.md": [
      "Short-form structure: hook, hold, pay-off",

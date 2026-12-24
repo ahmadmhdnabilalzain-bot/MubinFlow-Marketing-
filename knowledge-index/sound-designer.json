@@ -503,19 +503,19 @@
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"e71beae3aa",
+   "hash":"1eaff1b8b0",
    "tags":[
-   "beat","tempo","frame","last","first","frames","music","whole"
+   "beat","tempo","frame","frames","last","first","music","whole"
   ],"sections":[
    [1,1,"Music beds and cutting to the beat"],
    [12,2,"Pick the tempo before the track"],
-   [30,2,"The shape of a short bed"],
-   [49,2,"Cutting to the beat"],
-   [68,2,"Fitting a bed to a new length"],
-   [85,2,"UAE taste and timing [judgment]"],
-   [102,2,"Checks a reviewer can apply"],
-   [113,2,"Choosing"],
-   [123,2,"Failure modes"]
+   [32,2,"The shape of a short bed"],
+   [51,2,"Cutting to the beat"],
+   [70,2,"Fitting a bed to a new length"],
+   [87,2,"UAE taste and timing [judgment]"],
+   [104,2,"Checks a reviewer can apply"],
+   [115,2,"Choosing"],
+   [125,2,"Failure modes"]
   ]},
   {"file":
    "pace-and-breath.md",
