@@ -1,0 +1,26 @@
+Live run, 24 December 2026: the concept step's three writer seats on a
+made-up order (a clinic software firm), real models through our gateway,
+no paid picture. Command: node lab/w-review-studies/run.mjs
+The cost figures are the command line's own estimates.
+
+BAR healthcare-biotech-wellness ready true points 24
+ORDER acme-clinics (made up), sector health
+SENT 199602 characters
+  guides sector-bars/any-site.md sector-bars/healthcare-biotech-wellness.md
+  studies vibrant-wellness m2-clinic seed google-cloud-healthcare anima-wellness
+SENT 196029 characters
+  guides sector-bars/any-site.md sector-bars/healthcare-biotech-wellness.md
+  studies vibrant-wellness m2-clinic seed google-cloud-healthcare anima-wellness
+SENT 199579 characters
+  guides sector-bars/any-site.md sector-bars/healthcare-biotech-wellness.md
+  studies vibrant-wellness m2-clinic seed google-cloud-healthcare anima-wellness
+SEAT product-led claude-sonnet-5-6 cards 4 cost estimate reported 0.373328100000
+SEAT sector-led claude-sonnet-5-6 cards 4 cost estimate reported 0.3732081 
+SEAT brand-led claude-sonnet-5-6 cards 4 cost estimate reported 0.36430419999999
+GATES kept 10 dropped 2
+CARD card-p-1 Clinic booking from people who run clinics
+CARD card-p-2 Bring your clinic's bookings into focus
+CARD card-p-3 Booking software for the chair, lens and couch
+LINE copywriter ok expected tokens 238431 bar healthcare-biotech-wellness points
+LINE creative-director ok expected tokens 238699 bar healthcare-biotech-wellness
+LINE marketing-strategist ok expected tokens 237071 bar healthcare-biotech-welln
