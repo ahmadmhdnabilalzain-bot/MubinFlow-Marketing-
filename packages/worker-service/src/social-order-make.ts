@@ -213,8 +213,13 @@ export async function releaseHeld(c: Ctx) {
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
     const a = await judge(c, plain(p));
     p.checkedAt = c.at;
-    if (!a.ok) p.reasons = a.reasons;
-    else {
+    if (!a.ok) {
+      p.reasons = a.reasons;
+      // refused for another reason: told, and read once a day again
+      if (p.need && !a.need) await tellHold(c, p);
+      if (a.need) p.need = a.need;
+      else delete p.need;
+    } else {
       delete p.need;
       Object.assign(p, a.piece ?? {}, { check: "passed" });
       keepStory(c.rec, p);

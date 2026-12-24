@@ -32,7 +32,9 @@ export type AdLawPort = {
 /** Where a creative stands with the law reading. */
 export type AdLawState = {
   /** The words that passed, hashed: a change is read again. */
-  ok?: string; tries?: number; need?: string };
+  ok?: string; tries?: number; need?: string;
+  /** The words the number was asked for, hashed. */
+  asked?: string };
 /** Two rewrites, then two other roads, then the ad stays held. */
 const REWRITES = 2, ROADS = 2;
 
@@ -91,6 +93,8 @@ export async function lawPass(r: AdsRun): Promise<void> {
 async function one(r: AdsRun, law: AdLawPort, id: string,
   c: CreativeState) {
   const st = c.law ??= {};
+  // words changed while waiting were never read: read them
+  if (st.need && st.asked !== hash(wordsOf(c.creative))) delete st.need;
   if (st.need && await release(r, id, c)) return;
   if (st.need) return;
   const q = { client: r.client, platform: c.creative.platform,
@@ -101,6 +105,7 @@ async function one(r: AdsRun, law: AdLawPort, id: string,
     delete r.s.held[id];
   } else if (v.verdict === "number") {
     st.need = v.need;
+    st.asked = hash(q.words);
     if (await release(r, id, c)) return;
     await askNumber(r.e.records, r.client, v.need, r.at);
     r.s.held[id] = [`waiting for your ${v.name.en} number`];

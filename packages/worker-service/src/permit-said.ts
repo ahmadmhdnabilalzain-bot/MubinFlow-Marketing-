@@ -17,13 +17,19 @@ export function numberOf(said: string): string | null {
 }
 
 const NAMED = /permit|licen[cs]e|تصريح|ترخيص|رخصة/i;
-const TOKEN = /(?:[A-Za-z]{1,8}[-/ ]?)?[0-9٠-٩][0-9٠-٩/\-]{2,}/;
+const TOKEN =
+  /(?:(?:[A-Za-z]{1,8}[-/])+|[A-Z]{2,6} )?[0-9٠-٩][0-9٠-٩/\-]{2,}/;
+/** A line that is a number and nothing else: no words, no price and no
+ * spaced-out telephone number. */
+const ALONE = new RegExp("^(?!(?:AED|DHS?) )(?:[A-Z]{2,6} )?"
+  + "(?:[A-Za-z0-9]{1,8}[-/.])*[A-Za-z]{0,3}\\d[\\d\\-/.]*$");
 
 /** The number in a chat line: the line itself, or the number in a line
  * that names a permit or licence. */
 function found(text: string): string | null {
   const whole = numberOf(text);
-  if (whole || !NAMED.test(text)) return whole;
+  if (whole && ALONE.test(whole)) return whole;
+  if (!NAMED.test(text)) return null;
   return numberOf(TOKEN.exec(text)?.[0] ?? "");
 }
 
