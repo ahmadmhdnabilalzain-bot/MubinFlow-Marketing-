@@ -971,6 +971,7 @@
             "tools/lib/website-state.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
@@ -1992,6 +1993,7 @@
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
