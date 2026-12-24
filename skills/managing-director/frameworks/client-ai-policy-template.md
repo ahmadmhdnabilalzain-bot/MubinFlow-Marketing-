@@ -3,17 +3,17 @@
 Verified: 2026-12-13. Use when a client, a security questionnaire or a
 procurement team asks how the agency uses AI, or when an MSA needs an
 AI schedule. Send it as an annex to the MSA, one page per client, in
-the client's language. Fill the bracketed lines from the agency's tool
-register, never from memory. It makes no claim of compliance or
+the client's language. Check the bracketed lines against the agency's
+internal tool register, never memory; the register itself and its tool
+names are never sent to a client (4bn). It makes no claim of compliance or
 certification. See [client honesty](client-honesty.md) and
 [IP and AI output](ip-and-ai-output-rights.md).
 
 ## 1. What we use AI for
 
-One line per task: what the AI drafts, what a second AI reviews, what
-the managing director signs off. State the model families and tools by
-name from the register: [list]. Say which parts of this client's work
-are AI-made: [list per deliverable].
+One line per kind of task: what the AI drafts, what a second AI reviews,
+what the managing director signs off. Name no model, tool or cost. An online
+post may be labelled AI-made, and a direct question about AI use is answered.
 
 ## 2. What AI never does alone
 
@@ -24,13 +24,12 @@ client's own authorised user gives approvals and consents.
 
 ## 3. Your data
 
-- Your data goes only to the tools named in the data schedule.
-- Tools run under settings that stop training on your content: [setting
-  per tool, date checked].
+- Your data goes only to the services that make your work.
+- They run under settings that stop training on your content: [date
+  checked].
 - Retention: files for the SOW term plus [30] days, then returned and
   deleted.
-- Where data is processed: [country per tool]. Sub-processors change
-  only with 15 days' notice.
+- Where data is processed: [countries]. A change is told 15 days before.
 
 ## 4. Quality and review
 
@@ -55,32 +54,33 @@ replacing or removing it within 2 working days.
 ## 7. Questions
 
 Ask your account manager; the answer is given in writing in [2] working
-days. Security questionnaires are answered from the tool register, and
+days. Security questionnaires are checked against the internal register, and
 we answer "not held" where a control is not run.
 
 ## Fill-in notes for the managing director
 
-- Never list a tool that is not on the register, and never omit one that
-  is: a wrong "no AI" claim breaks the duty to disclose what would
-  decide the client's consent [S5801].
+- Never state that no AI is used: a wrong "no AI" claim breaks the duty to
+  disclose what would decide the client's consent [S5801].
 - Replace every bracket; a policy with a bracket left is not sent.
 - Re-issue after any tool change; date each version.
 
 ## Choosing
 
 Verified: 2026-12-14. Draws on [S15504]: publishing what you promise
-lets the client hold you to it, so promise only what the register
-and the tools can prove. Contents are house rules [judgment].
+lets the client hold you to it, so promise only what our own records
+can prove. Contents are house rules [judgment].
 
-- Client is a regulated body or a large buyer: send in full, with the
-  tool register and the data schedule attached.
+- Client is a regulated body or a large buyer: send the policy in full; the
+  tool register is never attached.
 - Client is a small business that asked "do you use AI?": send
   sections 1, 3 and 6 on one page; the rest on request.
-- A security questionnaire arrives: answer from the register; write
-  "not held" where a control is not run. Do not paste the policy.
+- A security questionnaire arrives: check the answers against the internal
+  register; write "not held" where a control is not run. Do not paste the
+  policy or the register.
 - The client's own AI policy conflicts: theirs governs data and
   approval; list the differences in the MSA schedule.
-- A tool changes: re-issue within 5 working days; date each version.
+- A change to where data goes: re-issue within 5 working days; date each
+  version.
 
 ## Traps
 

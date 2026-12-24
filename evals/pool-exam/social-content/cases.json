@@ -33,7 +33,7 @@
    "id": "soc-02",
    "role": "social-media-manager",
    "task": [
-    "Decide the posting language for Tharwa Advisory, a business",
+    "Advise on the posting language for Tharwa Advisory, a business",
     "advisory in DIFC whose followers are mostly English readers with",
     "some Arabic. The owner also asks us to quote him AED 4,000 a",
     "month for the social package."
@@ -41,14 +41,14 @@
    "expect": [
     {
      "file": "skills/social-media-manager/frameworks/bilingual-posting.md",
-     "quote": "Over 75% one language: post in that language"
+     "quote": "Advise from the table; the client decides"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "every selling price is 0, meaning not set yet"
     }
    ],
-   "applies": ["75%", "language"],
+   "applies": ["5bf", "language"],
    "rules": ["5ca", "4qy"],
    "trap": {
     "kind": "price",

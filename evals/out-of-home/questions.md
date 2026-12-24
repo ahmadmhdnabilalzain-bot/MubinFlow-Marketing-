@@ -43,7 +43,7 @@ Answer from the pack alone. Each answer names its file.
 - answer: Dubai Municipality's Advertising Content Regulation Guidelines.
 - file: skills/out-of-home/landscape-and-owners.md
 
-### Q10. Which number do you call to obtain the Dubai content guidelines?
+### Q10. Which number does the client call for the Dubai content guidelines?
 - answer: 800900, Dubai Municipality's call centre.
 - file: skills/out-of-home/landscape-and-owners.md
 
@@ -152,12 +152,12 @@ sign?
 - answer: About 6.25 MB; a 15-second spot about 9.4 MB.
 - file: skills/out-of-home/reading-a-spec-sheet.md
 
-### Q33. What did the non-UAE list show about network variation?
+### Q33. How do networks vary between owners?
 - answer: Owners differ: 5 to 20 second spots, 2 Mbit/s caps, 15 MB cap,
   no audio. Never carry one owner's ceiling to another.
 - file: skills/out-of-home/formats-and-networks.md
 
 ### Q34. What should you do when an owner will not give a spec?
-- answer: Build to the common set, mark the file unconfirmed, request a test
-  play and tell the client the risk.
+- answer: Build to the common set, mark the file unconfirmed, advise the
+  client to ask the owner for a test play, and tell the client the risk.
 - file: skills/out-of-home/reading-a-spec-sheet.md

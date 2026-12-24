@@ -3,52 +3,56 @@
 Answer from the pack alone. Each shows the expected answer and file.
 
 ### Q1
-What range does UAE labour law set for the contract notice period?
+An agent seat's post goes out with a wrong price. Which five steps follow?
 
-Expected: Not less than 30 and not more than 90 days (Article 43).
+Expected: Drop that client to level 0 at once; tell the client the same day
+what happened and what is fixed; correct the public item and keep the record;
+review the last 30 days of that agent's output for the same fault; a
+root-cause note within 14 days that changes the prompt, rule or gate.
 
-File: checklists/uae-hiring-and-exit-steps.md
+File: frameworks/ai-operated-agency.md
 
 ### Q2
-How is the end-of-service gratuity of a full-time foreign worker set,
-and what is the cap?
+When may level 2 be advised for a client, and who stays at level 1?
 
-Expected: 21 days of basic wage per year for the first five years, 30
-days a year after; part years pro rata; whole benefit not above two
-years' wage (Article 51).
+Expected: Only after 60 days with first-time approval of 85 per cent or more
+and no reportable error; health, finance, tax and legal stay at level 1 for
+all claims; the default is level 1.
 
-File: checklists/uae-hiring-and-exit-steps.md
+File: frameworks/ai-operated-agency.md
 
 ### Q3
-What are the probation limits in the pack's checklist?
+An agent seat's output quietly changes after a model update. How is it found?
 
-Expected: Up to six months; an employer ending it gives 14 days'
-written notice; not repeated with the same employer.
+Expected: A weekly sample against a fixed test set, and the first-time
+approval rate.
 
-File: checklists/uae-hiring-and-exit-steps.md
+File: frameworks/ai-operated-agency.md
 
 ### Q4
-How long may a non-compete run after the contract ends?
+Name what is never automatic at any release level.
 
-Expected: At most two years, limited in time, place and type of work;
-counsel checks the wording.
+Expected: Spend above a limit; a price or contract term; a reply to a
+complaint or to a medical, legal or financial question; a regulated-sector
+advert without the client's approval on record; a change to consent records;
+deletion of data or accounts.
 
-File: checklists/uae-hiring-and-exit-steps.md
+File: frameworks/ai-operated-agency.md
 
 ### Q5
-What must the agent never claim to have done in a hiring
-case?
+A client asks for a person on your team to check every item. What is said?
 
-Expected: Any filing, permit or visa step; the owner does them and the
-agent drafts the list.
+Expected: We have none, so none is promised and the check is not dropped:
+automated readers check each item with a record, the client's named release
+person approves in their hours, nothing waits past the release.
 
-File: checklists/uae-hiring-and-exit-steps.md
+File: frameworks/ai-operated-agency.md
 
 ### Q6
 How is a package priced, and what is quoted apart from it?
 
-Expected: The owner's fixed price (4hj, 4ho), never cost times a number (4ml);
-an item in no table has no price until the owner sets one; the cost sheet
+Expected: The owner sets it (4hj, 4ho), never cost times a number (4ml); every
+selling price is not set yet (5ca), so none is stated or guessed; the cost sheet
 stays internal. Ad spend is the client's own; permits, third-party licences
 and printing are separate lines at cost. The client sees kinds and counts,
 never a model or tool.
@@ -56,7 +60,7 @@ never a model or tool.
 File: frameworks/ai-agency-pricing.md
 
 ### Q7
-Who attends a pitch with a fee above AED 20,000 a month, and may an
+Who attends a client's pitch walkthrough, and may an
 avatar present?
 
 Expected: No one of ours attends: it goes in writing, with price and legal

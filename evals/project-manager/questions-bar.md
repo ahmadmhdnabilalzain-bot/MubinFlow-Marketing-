@@ -33,7 +33,8 @@ Expected: one calendar; one definition of done; one change route.
 File: frameworks/methodology-choice.md
 
 ### Q6
-In tender costing, how do you size contingency, and where is it shown?
+In a delivery estimate for a long brief, how do you size contingency, and
+where is it shown?
 Expected: identified risks by probability times cost, plus the estimate
 spread; 10, 15 to 20 or 25 per cent by novelty [judgment]; a separate
 visible line.
@@ -46,8 +47,9 @@ logged actuals.
 File: playbooks/tender-costing.md
 
 ### Q8
-You lack the agency rate card. What do you do in a costing?
-Expected: give days and ask; never invent a rate.
+No price is set for the work a brief asks for. What do you do in an estimate?
+Expected: give days, say the price is shown before the client pays (5ca) and
+never invent a rate or figure.
 File: playbooks/tender-costing.md
 
 ### Q9
@@ -117,9 +119,9 @@ Expected: within 24 hours; decisions and actions only, numbered.
 File: playbooks/stakeholder-map-and-contact-report.md
 
 ### Q20
-What is the master and adaptation rule for a Gulf plan?
-Expected: lock the master first; adapt per market and language; changing
-the master restarts rows; one calendar and reviewer per market.
+What is the master and adaptation rule for an English and Arabic plan?
+Expected: lock the master first; adapt per language; changing the master
+restarts rows; one calendar and reviewer per language.
 File: playbooks/multi-market-adaptation.md
 
 ### Q21

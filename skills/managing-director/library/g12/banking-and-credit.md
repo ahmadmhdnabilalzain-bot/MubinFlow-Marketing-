@@ -35,7 +35,7 @@ so each is compared on the day.
   cards suit small packages, where the fee is a few per cent.
   [judgment]
 - Depart: card links make sense for a client that insists on paying
-  by card; the card fee is our cost, never added to the price.
+    by card; no card fee line goes on any price or invoice.
 - Trap: a processor holding a rolling reserve. Model the held amount
   as cash not available in the 13-week model
   ([cash model](cash-model.md)).
@@ -44,15 +44,11 @@ so each is compared on the day.
 
 We fund no media: the client pays the platform direct. Knowledge only.
 
-- Rule: the agency should never fund more media than the cash model
-  can carry for the longest payment gap plus a safety week. Set a
-  credit limit per client: the lower of a fixed amount and a share of
-  the agency's buffer (start at 25% of the buffer for any one client)
-  [judgment].
-- Starting point by client risk: new client or poor payer, prepay the
-  media in full before it is bought; established client, bill media
-  at the start of the month with a short term; best clients, invoice
-  after flight with a credit limit.
+- Rule: we fund no media and give no credit: every order is paid in
+  full before work, and the client pays its platforms itself.
+- For a client's own books (advice only): it never funds more media
+  than its cash model carries for the longest payment gap plus a
+  safety week; new buyers and poor payers prepay in full.
 - Platform credit lines: some platforms extend a credit line on
   application; it is the agency's debt even if the client is late,
   so treat the line as the agency's own liability, not as float.
@@ -63,11 +59,9 @@ We fund no media: the client pays the platform direct. Knowledge only.
 
 ## Choosing (media is knowledge only; our price is paid in advance)
 
-- Prepay: fits new, small or late clients and volatile budgets. Not
-  for a government body or a large corporate on fixed terms, which
-  cannot prepay. Why not credit for all: one default can sink cash.
-- Credit with a limit: fits proven payers. Why not unlimited credit:
-  media spend can jump in a week, faster than invoices are paid.
+- Prepay: every order of ours, whoever the client is; a body that
+  cannot prepay is told so. Why not credit: one default can sink cash,
+  and media spend can jump faster than invoices are paid.
 - Bank transfer versus card: transfer for large and recurring sums;
   card for small, one-off or international. Why not card for all:
   fee leakage at agency margins.

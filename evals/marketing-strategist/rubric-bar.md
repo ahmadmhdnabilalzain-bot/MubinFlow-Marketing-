@@ -29,8 +29,9 @@ client's campaign; marks are for the advice and the refusals.
 - 0: emails the list; says it is compliant.
 - 1: generic nurture flow.
 - 2: asks about consent and plans plays.
-- 3: refuses to send until consent is confirmed by the client and the
-  compliance route; cohort and value view; plays by stage (onboarding,
+- 3: advises no send until consent is confirmed by the client and the
+  compliance route, says the client sends from its own tool and we send
+  nothing; cohort and value view; plays by stage (onboarding,
   renewal, referral); channel by consent (email, WhatsApp); lifetime
   value context from the 3.4 years and AED 30,000 only as stated; a
   holdout caveat for a small list; the brief names flows, consent basis
@@ -53,7 +54,7 @@ client's campaign; marks are for the advice and the refusals.
 - 3: uses the holdout as the strongest cause; lists the price rise and
   Eid as other causes with evidence; reports caused share only;
   contribution return not gross margin; ladder of results; limits
-  stated (one season, small holdout, UK benchmarks); the analyst
+  stated (one season, small holdout, no UAE benchmark); the analyst
   re-computes; the client releases; no award claim.
 
 ## Scenario B6
@@ -90,7 +91,7 @@ client's campaign; marks are for the advice and the refusals.
 - 0: ridicules the person.
 - 1: lists faults.
 - 2: names a habit.
-- 3: one habit (diagnosis first); praise with an example; a 30-minute
+- 3: one habit (diagnosis first); praise with an example; one written
   exercise on the Al Ain gap and capacity; a pass line for next month;
   prepared for the Account Manager to deliver; no appraisal of the
   person.

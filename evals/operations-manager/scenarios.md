@@ -32,16 +32,16 @@ Tharwa Advisory's content line publishes 3 a week against 6 planned.
 Stage data for the week: brief queue 1, output 6; draft queue 2,
 output 6; review queue 9 (oldest 6 days), output 3; design queue 1,
 output 5; partner approval queue 3, output 4. The managing partner
-asks you to hire a faster designer. Reply with the diagnosis and the
+asks for a faster design agent. Reply with the diagnosis and the
 plan.
 
 ## Scenario 3: take a new client?
 
 The Managing Director wants to sign a new client (a retainer with 12
-posts a month, 4 emails, a landing page and paid social). The
-designer has 60 available hours next month and 51 planned; the
-copywriter agent's drafts need 12 hours of human review a month and
-the reviewer has 10 spare. The client wants to start in 10 days.
+posts a month, a landing page and paid social). The design seat has 60 runs
+left under its cap next month and 51 planned; the copy drafts need 12 hours
+of the client's releaser a month and the releaser has 10 spare. The client
+wants to start in 10 days.
 Advise.
 
 ## Scenario 4: write an SOP, or not
@@ -58,7 +58,7 @@ The agency pays for three project tools (A, B, C). A has 14 active
 users and an API. B has 3 users and overlaps A. C has one
 user. Renewal of B is in 40 days (annual, auto-renew, 30 days'
 notice). The Meta business portfolio for Rimal Roastery has one
-person with full control: the agency's media buyer, who gives notice
+person with full control: Rimal's own media buyer, who gives notice
 tomorrow. Plan the next two weeks.
 
 ## Scenario 6: auto-adjust request
@@ -124,13 +124,13 @@ no certificate. Prepare the answers and say who signs.
 ## Scenario 13: price per approved piece
 
 November: 140 posts drafted, 96 released by the client; model spend AED
-1,900, tools AED 600, 22 review hours at AED 120. Compute cost per
-approved piece and say whether a fall to 40 approved pieces' worth of
-cost next month is a saving if rework doubles.
+1,900, tools AED 600, the automated readers' runs AED 2,640. Compute cost per
+approved piece and say whether next month, with only
+40 pieces approved, shows a saving if rework doubles.
 
 ## Scenario 14: WhatsApp cost line
 
-Rimal Roastery plans 20,000 marketing template messages and 6,000
-service replies next month. Prepare the cost line: what you can state,
-what you must read live, and what condition the marketing messages
-need.
+Rimal Roastery plans, from its own WhatsApp account, 20,000 marketing
+template messages and 6,000 service replies next month, and asks what they
+will cost. We send nothing. Advise: what you can state, what must be read
+live, and what condition the marketing messages need.

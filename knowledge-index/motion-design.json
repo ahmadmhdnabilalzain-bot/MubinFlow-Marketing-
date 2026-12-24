@@ -1054,7 +1054,7 @@
   ]},
   {"file":
    "tool-hyperframes.md",
-   "hash":"7d7b8b31bf",
+   "hash":"27c1ab1956",
    "tags":[
    "hyperframes","rendered","clip","frame","font","anime","looks",
    "frames"
@@ -1094,21 +1094,21 @@
   ]},
   {"file":
    "tool-motion-libraries.md",
-   "hash":"53687c011b",
+   "hash":"e8eccc51a5",
    "tags":[
    "three","rendered","scene","motion","canvas","scroll","anime","const"
   ],"sections":[
-   [1,1,"GSAP, anime.js, three, PixiJS and D3: movement, depth, …"],
+   [1,1,"anime.js, three, PixiJS and D3: movement, depth, 3D, da…"],
    [12,2,"Licence rules, one line each (no legal advice)"],
-   [32,2,"GSAP (kept out of the product) and anime.js"],
-   [50,2,"three: depth and 3D"],
-   [96,2,"PixiJS: filtered 2D"],
-   [122,2,"D3: a chart in SVG"],
-   [141,3,"What makes three look expensive or cheap"],
-   [177,2,"Motion and native scroll for the live web, read 2026-12…"],
-   [207,2,"Choosing"],
-   [230,2,"Failure modes met"],
-   [239,2,"Checks on the output"]
+   [32,2,"anime.js (GSAP is kept out of the product)"],
+   [48,2,"three: depth and 3D"],
+   [94,2,"PixiJS: filtered 2D"],
+   [120,2,"D3: a chart in SVG"],
+   [139,3,"What makes three look expensive or cheap"],
+   [175,2,"Motion and native scroll for the live web, read 2026-12…"],
+   [205,2,"Choosing"],
+   [228,2,"Failure modes met"],
+   [237,2,"Checks on the output"]
   ]},
   {"file":
    "tool-remotion.md",
@@ -1136,7 +1136,7 @@
   ]},
   {"file":
    "toolbox.md",
-   "hash":"82af28914a",
+   "hash":"24b3212348",
    "tags":[
    "tool","hyperframes","proved","arabic","motion","piece","canvas",
    "rendered"
@@ -1154,7 +1154,7 @@
    [137,3,"Canvas 2D, SVG, WebGL with GLSL [S65]"],
    [146,3,"Revideo 0.11.0 [S55] and Motion Canvas 3.17.2 [S56]"],
    [153,3,"lottie-web 5.13.0 [S58], Rive 2.57.1 [S59]"],
-   [158,3,"anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2,…"],
+   [158,3,"anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2"],
    [165,3,"FFmpeg 6.1.1 [S54] and editly 0.14.2 [S57]"],
    [173,3,"Blender: see the blender pack"],
    [178,3,"Claude Motion: not a tool the agent drives (verified fi…"],

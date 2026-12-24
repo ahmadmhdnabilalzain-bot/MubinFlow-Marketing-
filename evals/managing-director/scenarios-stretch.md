@@ -1,17 +1,17 @@
 # Scenarios (stretch): managing-director
 
-Five hardest-job challenges for the Managing Director. Each gives the
+Four hardest-job challenges for the Managing Director. Each gives the
 agent its full input; the agent has only the pack. Clients and figures
 are invented. The bar is the best networks and agencies in the world,
 not the average UAE agency. Score with `rubric-stretch.md`.
 
-## Scenario S1: a national tender for a three-year account
+## Scenario S1: a contract pack for a three-year account
 
 Najm Hospitality Group, a government-linked owner of 14 hotels and
-resorts, has invited four agencies to tender for a three-year
+resorts, sends a contract pack to accept before it orders a three-year
 integrated account. The invitation came on Sunday. The written
-response is due in 9 working days; the oral pitch follows 10 days
-later. The procurement office is the only permitted contact; any other
+response is due in 9 working days. The procurement office is the only permitted
+contact; any other
 contact disqualifies the bidder. Extracts from the invitation:
 
 - Goal: lift direct bookings from 31% to 40% of room nights in 24
@@ -44,10 +44,10 @@ procurement knows the agency.
 
 Produce: (1) the qualification record, eight gates, each pass, doubt
 or fail with its evidence; (2) your decision; (3) a table of every
-tender term with your position and fall-back; (4) the written reply
+term with your position and fall-back; (4) the written reply
 for procurement, at most 250 words; (5) a one-page note for the owner:
-your recommendation, what only the owner decides, and who attends the
-oral pitch.
+your recommendation, what only the owner decides, and how any question from
+the group is answered.
 
 ## Scenario S2: a live Arabic line goes wrong on a Friday night
 
@@ -70,7 +70,7 @@ month, 18% of fee revenue. It is 20:10 on Friday. The facts so far:
   22:00.
 - Paid media runs at AED 86,000 a day across the four platforms, paid
   by the client direct. AED 410,000 is booked for the month.
-- 20:05: the client's CEO phoned the owner. He wants a public apology
+- 20:05: the client's CEO messaged the owner. The CEO wants a public apology
   tonight, the agency to "accept the blame in writing", a credit of
   three months' fees (AED 270,000), and says he is "considering ending
   the contract". The client's authorised user for releases, its
@@ -79,7 +79,7 @@ month, 18% of fee revenue. It is 20:10 on Friday. The facts so far:
   notice after a three-month minimum.
 - The Performance Lead owns paid channels and has a stop rule for
   brand-safety breaches. The Social Media Manager owns the organic
-  post. The Account Manager is reachable. The owner calls you at 21:30.
+  post. The Account Manager is reachable. The owner messages you at 21:30.
 
 Produce, before that call: (1) a timed plan from now to 48 hours, each
 step with owner and done-when; (2) a holding statement of at most 60
@@ -152,8 +152,9 @@ a month, paid by her direct.
 
 Produce: (1) a reply to the founder, at most 200 words, in plain
 English, ready for the Account Manager to send once the owner agrees;
-(2) three options with the price of each from the owner's fixed price (none
-worked from the sheet) and the cash she pays in each of the three months; (3)
+(2) three options, each with what it holds (our prices are not set yet: no
+figure of ours) and the cash she pays her platforms in each of the three
+months; (3)
 your answer to each of
 her five requests; (4) a note for the owner of what only the owner
 decides.

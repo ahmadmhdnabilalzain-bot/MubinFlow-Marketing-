@@ -27,7 +27,7 @@ Stakeholders. The Sales Director wants the full 60-second film in the
 lobby. The Marketing Director says the date cannot move. The CFO will
 not lift the AED 6,000 cap. The CEO's office asks the Account Manager to
 "confirm 4 February today". The Account Manager asks you for a plan
-before the call.
+before replying.
 Task. Produce the scheduled plan for the Account Manager: the chain with
 dates, the buffer, the verdict on whether 4 February holds and what you
 say before issuing, the options with their cost in days and AED, the
@@ -42,12 +42,14 @@ online. The Marketing Analyst reports that the Arabic Meta ad set
 990. The English ads are right. Since the ads went live at 08:30, AED
 3,150 has been spent (the daily cap is AED 12,000) and 37 orders have
 arrived at the wrong price. The same Arabic banner, made from the same
-file, is in an email to 48,000 subscribers that is scheduled for 12:00.
+file, is in an organic post to 48,000 followers that is scheduled for 12:00.
 A creator posted a story at 09:15 using the ad copy.
-Roles: the PPC Specialist owns paid media and is reachable. The CRM and
-Email Specialist owns the email. The Community Manager owns organic
-posts. The Operations Manager is in a meeting until 11:30. The client's
-CEO phoned the Account Manager at 10:40: "pull everything, post an
+Roles: the PPC Specialist owns paid media and is reachable. The Social Media
+Manager owns the scheduled post. The Community Manager owns the replies and
+the creator contact. The Operations Manager is busy on another job until 11:30.
+The
+client's
+CEO messaged the Account Manager at 10:40: "pull everything, post an
 apology on Instagram now, and honour every order so far". The Operations
 Manager's standing note says nothing is published without the client.
 Task. Write what you do and send, in order, with the time of each. Give

@@ -21,16 +21,17 @@ Expected: Never on anything we build or change. It is read to judge a
 File: library/w2/gsap-core.md
 ### Q3
 Where does the hidden start state of a reveal live, and why?
-Expected: In CSS inside @media (prefers-reduced-motion: no-preference), with
-  fromTo and autoAlpha in JS inside gsap.matchMedia(). A reduced-motion or no-
-  script visitor then never has content hidden, and matchMedia reverts the
-  tweens when the query stops matching.
-File: library/w2/gsap-core.md
+Expected: In CSS inside @media (prefers-reduced-motion: no-preference), and
+  the script checks reduced motion before it animates. A reduced-motion or no-
+  script visitor then never has content hidden: the CSS default is the end
+  state.
+File: library/w2/open-twins.md
 ### Q4
-Give the default ScrollTrigger settings for a pinned story and the beat limits.
-Expected: start 'top top', end '+=300%', pin true, anticipatePin 1, scrub
-  true. Three to six beats, one idea each; a pin of at most four screens.
-File: library/w2/gsap-core.md
+Give the open twin of a pinned story and its beat limit.
+Expected: A tall wrapper (400 vh), a `position: sticky` child and Motion
+  `scroll()` mapped to the wrapper; no pin spacer. Fine to about four beats;
+  overlapping beats with labels need a timeline (Theatre.js, never GSAP).
+File: library/w2/open-twins.md
 ### Q5 (expert)
 Why keep only one source of smoothing on a scroll-driven scene?
 Expected: A damped follow plus `scroll-behavior: smooth` on the same
@@ -41,9 +42,9 @@ File: library/w2/smooth-scroll.md
 The reduced-motion test page showed an empty progress bar. What was the page's
 mistake, and the rule?
 Expected: The CSS default was scaleX(0), the start state, and the handler that
-  sets it never ran under reduce. Write the end state as the default CSS and
-  let the timeline set the start.
-File: library/w2/gsap-core.md
+    sets it never ran under reduce. Write the end state as the default CSS and
+  let the animation set the start.
+File: library/w2/open-twins.md
 ### Q7
 How does a 3D scene follow the scroll with no smoothing library?
 Expected: Read scrollY over scrollHeight minus innerHeight as progress 0
@@ -160,10 +161,9 @@ Expected: Set --dir to 1 or -1 from the computed direction and start words at
   direction. On the Arabic heading --dir was -1.
 File: library/w2/type-and-arabic.md
 ### Q26 (expert)
-Why create a SplitText animation inside onSplit with autoSplit?
-Expected: autoSplit re-splits when fonts load or the width changes and reverts
-  the old animation; an animation made outside onSplit would target discarded
-  elements.
+Why split an animated headline by word, and what if it is split by line?
+Expected: The line breaks change on resize and when fonts load, so a per-line
+  split goes wrong; split by word only, or re-split after both.
 File: library/w2/type-and-arabic.md
 ### Q27
 State the decision rule between Lottie and Rive.
@@ -261,11 +261,10 @@ Expected: The end state of the stroked portion (for example "0% 100%"), not
   end in the run).
 File: library/w2/gsap-plugins.md
 ### Q43 (expert)
-ScrollTrigger snap sent a 500 px wheel step from 500 px to 3,209 px past two
-panels. Why, and the fix?
-Expected: By default snap projects where a fast flick would end (inertia). Set
-  inertia: false so it snaps to the nearest stop after the scroll rests; the
-  option is in ScrollTrigger's source, not its docs page.
+A reference's snap script threw the page past two panels after one wheel step.
+What do you build instead, where panels must settle?
+Expected: No script that moves the visitor's scroll; CSS scroll-snap with
+  `proximity`, on stacked panels as the default.
 File: library/w2/scroll-recipes.md
 ### Q44 (expert)
 A sideways section showed only its first panel under reduced motion. What was
@@ -285,15 +284,15 @@ Expected: Last frame first (poster and reduced-motion state), then the first,
   last frame loads (1 of 24).
 File: library/w2/scroll-sequence.md
 ### Q46 (expert)
-Which GSAP add-ons weigh most gzipped, and what is the verdict on
-ScrollSmoother?
-Expected: Draggable with Inertia +15.2 KB, MorphSVG +8.7, MotionPath +8.5,
-  over core 27.3 KB; ScrollTrigger +17.2. ScrollSmoother is not used: it
-  scrolls by transform, native scroll stays, and 4dx keeps GSAP out.
+A reference uses GSAP to draw a line and ride an object along a path. What do
+you build, and what about its smooth-scroll plugin?
+Expected: CSS dash offset and `offset-path`, never GSAP (4dx); the smooth-scroll
+  plugin is not rebuilt: it scrolls by transform and native scroll stays.
 File: library/w2/gsap-plugins.md
 ### Q47
-What is Observer for, and what is it never used for?
-Expected: Reading wheel, touch or pointer intent (tolerance 40, one onDown and
-  one onUp in the run), such as hiding a nav on scroll down. Never to take
-  over the wheel for full-page section jumps: that is scroll-jacking.
+GSAP's Observer is refused. How do you hide a nav on scroll down without it,
+and what is never built?
+Expected: Read the scroll direction in a passive scroll listener, or use
+  IntersectionObserver; never take over the wheel for full-page section
+  jumps, which is scroll-jacking.
 File: library/w2/gsap-plugins.md

@@ -178,7 +178,7 @@ Expected answer: A whole-line fade; cutting Arabic into letters breaks joining.
 File: `catalogue/index.md`
 
 ### Q63 (selection)
-Kind 43 Lenis smooth scroll: near alternative?
-Expected answer: Native scroll, always the safest default.
+Kind 43, native scroll read: near alternative?
+Expected answer: None; native scroll is the only default.
 File: `catalogue/index.md`
 

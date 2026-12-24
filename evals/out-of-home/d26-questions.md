@@ -5,16 +5,16 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 
 ### Q1. A brief wants a three-frame story on a Dubai roadside face. Answer?
 - answer: Not as a story. The manual bars story-boarding: consecutive frames
-  may not build a story or anticipation. Buy frames that each stand
-  alone, or confirm in writing with the owner that the rule does not
-  apply.
+    may not build a story or anticipation. Advise frames that each stand
+  alone, or that the client gets the owner's written word that the rule
+  does not apply.
 - file: skills/out-of-home/loops-and-motion.md
 - level: expert
 - kind: selection
 
 ### Q2. One table says 1-second transitions, another instantaneous. Action?
 - answer: Say the two differ, design for a clean cut that also works as a
-  1-second change, and have the owner state which applies.
+  1-second change, and advise the client to have the owner state which.
 - file: skills/out-of-home/loops-and-motion.md
 - level: expert
 
@@ -213,18 +213,20 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - kind: selection
 
 ### Q34. First UAE OOH brief: what first?
-- answer: Find the owner covering the audience's route and ask for the sheet.
+- answer: Advise which owner covers the audience's route and that the client
+  asks it for the sheet.
 - file: skills/out-of-home/landscape-and-owners.md
 - level: basic
 - kind: selection
 
 ### Q35. Dubai rules for a Sharjah board?
-- answer: Do not assume: other emirates differ; name the emirate and ask.
+- answer: Do not assume: other emirates differ; name the emirate and advise
+  the client to ask its authority.
 - file: skills/out-of-home/landscape-and-owners.md
 - level: expert
 
 ### Q36. Landmark screen: skip the test card?
-- answer: No: run the full card on site, with the pixel map first.
+- answer: No: ask the owner to play the full card on site, pixel map first.
 - file: skills/out-of-home/led-wall-test-card.md
 - level: expert
 - kind: selection

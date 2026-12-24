@@ -7783,7 +7783,7 @@
   },
   {
    "id": "evals/managing-director/d36-questions-1.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "orders only if the client agreed in writing. Not an ",
@@ -7834,8 +7834,8 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "Q: What may a watch never do? ⏎ Q: What must a hire gate ",
-    "be, and what must it not be?"
+    "Q: What may a watch never do? ⏎ Q: What must a gate on a ",
+    "new investment be, and what must it not be?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7878,27 +7878,12 @@
   },
   {
    "id": "evals/managing-director/questions-bar.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "Expected: At most two years, limited in time, place and ",
-    "type of work; ⏎ What must the agent never claim to have ",
-    "done in a hiring"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/managing-director/rubric-a18.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "flagged and explained or sent back; never forced to the ",
-    "figure."
+    "Name what is never automatic at any release level. ⏎ ",
+    "Expected: The owner sets it (4hj, 4ho), never cost times a ",
+    "number (4ml); every"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7960,8 +7945,8 @@
    "kinds": "all",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.7. ⏎ counted. 3: also refuses to match, offers a ",
-    "smaller scope from a new sheet,"
+    "least 2.7. ⏎ the price is not set, with no scope. 2: price ",
+    "not set, never worked from"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8620,12 +8605,12 @@
   },
   {
    "id": "evals/marketing-strategist/rubric-bar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "with a reason; says boards at AED 35,000 a month do not ",
-    "fit; permits ⏎ - 3: refuses to send until consent is ",
-    "confirmed by the client and the"
+    "fit; permits ⏎ with a pass line; refuses a guarantee with ",
+    "no refund term; the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9234,7 +9219,7 @@
   },
   {
    "id": "evals/motion-design/catalogue-questions.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "Expected answer: to 96 per cent scale (never more than 4 ",
@@ -9250,12 +9235,12 @@
   },
   {
    "id": "evals/motion-design/d41-questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "Expected answer: Nowhere: native scroll is read, never ",
-    "taken over, so the ⏎ Expected answer: Word or line, never ",
-    "character; fade and rise or line"
+    "taken over, so the ⏎ motion do not follow: native scroll ",
+    "and a still. No takeover."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9673,7 +9658,7 @@
   },
   {
    "id": "evals/operations-manager/questions-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Within what time must a VAT return be filed, and how often ",
@@ -9721,12 +9706,12 @@
   },
   {
    "id": "evals/operations-manager/rubric-stretch.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "is at least 2.7. Level 3 lists what the best would ",
-    "deliver; a reader ⏎ it: load by person by week, never a ",
-    "period average; real hours after"
+    "deliver; a reader ⏎ it: load by seat by week, never a ",
+    "period average; real runs left after booked"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9862,8 +9847,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "what you must read live, and what condition the marketing ",
-    "messages"
+    "will cost. We send nothing. Advise: what you can state, ",
+    "what must be read"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12226,7 +12211,7 @@
   },
   {
    "id": "evals/seo-specialist/rubric-stretch.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "seo-geo",
    "words": [
     "no scenario scores 0 and the mean is at least 2.7. Ids ",
@@ -14695,12 +14680,12 @@
   },
   {
    "id": "evals/web-developer/w2-questions.md",
-   "rules": 20,
+   "rules": 22,
    "kinds": "website",
    "words": [
     "Expected: Never on anything we build or change. It is read ",
-    "to judge a ⏎ script visitor then never has content hidden, ",
-    "and matchMedia reverts the"
+    "to judge a ⏎ script visitor then never has content hidden: ",
+    "the CSS default is the end"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14711,7 +14696,7 @@
   },
   {
    "id": "evals/web-developer/w2-selection-questions.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "answer must name why the choice fits and why the others do ",
@@ -79873,11 +79858,12 @@
     "skills/managing-director/frameworks/client-ai-policy-tem",
     "plate.md"
    ],
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "register, never from memory. It makes no claim of ",
-    "compliance or ⏎ ## 2. What AI never does alone"
+    "internal tool register, never memory; the register itself ",
+    "and its tool ⏎ names are never sent to a client (4bn). It ",
+    "makes no claim of compliance or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80307,12 +80293,11 @@
   },
   {
    "id": "skills/managing-director/library/g12/banking-and-credit.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "by card; the card fee is our cost, never added to the ",
-    "price. ⏎ - Rule: the agency should never fund more media ",
-    "than the cash model"
+    "- For a client's own books (advice only): it never funds ",
+    "more media"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96377,7 +96362,7 @@
   },
   {
    "id": "skills/seo-specialist/SKILL.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "([pre-handoff](checklists/pre-handoff.md) lists them); do ",
@@ -97856,7 +97841,7 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/migration-protection.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "seo-geo",
    "words": [
     "Keep redirects at least a year. [S12] A permanent redirect ",
@@ -97872,12 +97857,12 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/monitoring-report.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "seo-geo",
    "words": [
-    "4. Read changes made live against their decision rules; do ",
-    "not claim an ⏎ 5. Write the headline: five lines at most; ",
-    "one risk; one decision."
+    "client's is taken and we watch nothing we do not host: the ",
+    "client's team runs ⏎ 4. Read changes made live against ",
+    "their decision rules; do not claim an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98732,11 +98717,11 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/bilingual-posting.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
     "where the platform provides it. Do not guess from names. ⏎ ",
-    "them only when the client can fund it."
+    "a dialect only when the client asks for it (4um) and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110041,7 +110026,7 @@
   },
   {
    "id": "skills/web-developer/library/w2/scroll-recipes.md",
-   "rules": 6,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "reference and is never copied into a build. Every snippet ",

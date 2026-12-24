@@ -112,21 +112,22 @@ dispute goes to the account manager, Managing Director and counsel.
 File: client-offboarding.md
 
 ### Q17
-Which disciplinary time limits apply in the private sector?
+An agent repeats the same error in its work. What is done?
 
-Expected: No accusation more than 30 days after discovery; no penalty more
-than 60 days after the investigation is confirmed. Written notice, a hearing
-and a file entry come first.
+Expected: The process is checked first, then the agent's instructions or
+tests are changed and its autonomy is demoted until the test passes; no
+warning or penalty applies to an agent.
 
 File: team-leadership.md
 
 ### Q18
-When may an employer dismiss without notice, and what must come first?
+After a material error by a sending agent, what follows and by when?
 
-Expected: In listed cases such as failing basic duties after two warnings of
-dismissal; a written investigation first and a written, reasoned notice.
+Expected: The agent drops to level 0 until review; severity S2 or higher; a
+blameless review within five working days with dated actions; what was
+stopped is logged and the manager and account manager are told at once.
 
-File: team-leadership.md
+File: frameworks/ai-agent-operations.md
 
 ### Q19
 What does a score of 0.6 to 0.7 mean on a stretch key result?

@@ -16,7 +16,7 @@ scale factor 1. [S635]
 
 Map: why letters break, line 21; the
 splitter, line 47; GSAP SplitText, line
-93; type motion rules, line 151.
+93; type motion rules, line 126.
 
 ## What breaks Arabic, measured
 
@@ -104,33 +104,8 @@ animation. [S602][S600] Rules from its docs: split only what you
 animate; with `autoSplit`, create the animation in `onSplit` and
 return it. [S602]
 
-One call serves both scripts; the script decides the type:
-
-```js
-import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
-
-gsap.registerPlugin(SplitText);
-const rtl = (el) => el.closest('[dir="rtl"]') !== null;
-const mm = gsap.matchMedia();
-
-mm.add('(prefers-reduced-motion: no-preference)', () => {
-  document.querySelectorAll('[data-split]').forEach((el) => {
-    SplitText.create(el, {
-      type: rtl(el) ? 'words' : 'lines, words',
-      mask: rtl(el) ? 'words' : 'lines',
-      autoSplit: true,
-      onSplit(self) {
-        const parts = rtl(el) ? self.words : self.lines;
-        return gsap.from(parts, {
-          yPercent: 110, duration: 0.8, ease: 'power4.out',
-          stagger: 0.07,
-        });
-      },
-    });
-  });
-});
-```
+A page that splits with it chooses the type by script: words only for Arabic,
+lines and words for English, the split inside the no-preference branch.
 
 Measured at a 420 px column, 40 px type: the English heading was split
 into 22 `aria-hidden` pieces and kept its full `aria-label`; the

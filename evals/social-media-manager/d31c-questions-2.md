@@ -116,14 +116,14 @@ File: playbooks/video-brief.md
 What is the brief test?
 
 Expected: A new editor answers five questions without asking; any gap is fixed
-before the shoot.
+before the client films.
 
 File: playbooks/video-brief.md
 
 ### D31c-Q48 (selection)
 A talking head with a claim: when is the script checked?
 
-Expected: Before the shoot by the approver.
+Expected: Before the client films, by the approver.
 
 File: playbooks/video-brief.md
 
@@ -185,8 +185,8 @@ File: owner-terms.md
 ### D31c-Q56 (expert)
 What is the written restatement?
 
-Expected: Two columns, hours or cost needed and offered, sent before work
-starts.
+Expected: Two columns, the work removed and the work kept, with no hours,
+cost or price figure, sent before work starts.
 
 File: owner-terms.md
 

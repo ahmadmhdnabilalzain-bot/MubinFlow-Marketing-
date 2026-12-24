@@ -26,7 +26,8 @@ level 3 answer also ends on a next step with owner, record and date.
 - 2: asks for the rival's scope, asks the Costing Analyst for sheets,
   trades scope, uses the discount check.
 - 3: runs the break-even (d x F against F x margin x T / 12), tests the
-  threat as written, plans the tender and the concentration reduction.
+    threat as written, answers it without a bid or a figure of ours and plans
+  the concentration reduction.
 
 ## U4 and U6
 - 0: one margin figure with no caveat, or the project-tool figure only.
@@ -38,16 +39,16 @@ level 3 answer also ends on a next step with owner, record and date.
 ## U5 and U7
 - 0: accepts a pure share.
 - 1: refuses, no arithmetic.
-- 2: catalogue price, no bonus; peak and quiet month sums.
+- 2: no bonus, price not set yet (5ca); peak and quiet month sums.
 - 3: refuses any share or bonus on top, shows the quiet-month cash risk,
   asks for the data by a date.
 
 ## U8
 - 0: approves it.
 - 1: flags Starter only.
-- 2: per-piece prices, calls Starter a decoy, asks for sheets per tier.
-- 3: rebuilds contents not the price, flags the sheets that disagree,
-  a "who is it for" line per tier, owner and date.
+- 2: cost per reel by tier, calls Starter a decoy, asks for sheets per tier.
+- 3: rebuilds contents, states no price (5ca), flags the sheets that
+  disagree, a "who is it for" line per tier, owner and date.
 
 ## U9
 - 0: overspends or part-funds a mitigation that works whole.

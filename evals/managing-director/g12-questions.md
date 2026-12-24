@@ -101,15 +101,15 @@ paid first. File: library/g12/banking-and-credit.md.
 
 ### QG16 [selection]
 Q: A client insists on paying a AED 60,000 invoice by card. What is done?
-Key: Nothing is added by hand: the client pays the shown price on the
-payment page. Card fee leakage matters at agency margins, so it is for the
+Key: Nothing is added: no card fee line; the client pays the shown price on
+the payment page. Fee leakage matters at agency margins, so it is for the
 owner to weigh when setting the price. File: library/g12/banking-and-credit.md.
 
 ### QG17 [core]
-Q: What credit limit per client does the pack start with?
-Key: None for our clients: every order is paid in full before work. The
-pack's lower of a fixed amount and 25 per cent of the buffer is a figure for
-a client's own books. File: library/g12/banking-and-credit.md.
+Q: What credit does the agency give a client, and why?
+Key: None, and no credit limit is set: every order is paid in full before
+work, because one default can sink cash and media spend can jump faster than
+invoices are paid. File: library/g12/banking-and-credit.md.
 
 ### QG18 [expert]
 Q: A platform extends a credit line to the agency for a client's media. Whose

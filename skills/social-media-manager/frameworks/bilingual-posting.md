@@ -18,17 +18,15 @@ are chosen.
 1. Count the audience: ask the client for the split of followers or
    customers by language, or read it from platform audience insights
    where the platform provides it. Do not guess from names.
-2. Choose by the table.
+2. Advise from the table; the client decides, whatever the shares are.
 
-- Over 75% one language: post in that language; add the other only on
-  posts where the other segment is the target.
-- Both between 25% and 75%, one channel: one post with both languages
-  in the caption, the language of the video voice first, the other
-  below a line break; subtitles in the second language [judgment].
-- Both large and tone differs by language (luxury, medical): two
-  separate posts a few hours apart, or two accounts, when the team can
-  moderate both. Two accounts double the community workload; choose
-  them only when the client can fund it.
+- One language chosen: post in it.
+- Two chosen, one channel: one post with both languages in the caption,
+  the language of the video voice first, the other below a line break;
+  subtitles in the second language [judgment].
+- Two chosen and tone differs by language (luxury, medical): advise two
+  separate posts a few hours apart, or two accounts, when the client can
+  moderate both. Two accounts double the community workload.
 
 ## Craft rules
 

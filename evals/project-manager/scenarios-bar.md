@@ -22,14 +22,14 @@ A teammate says "run it all as Scrum". Task: say what method you use
 for each part, what gates and ceremonies run, and how the client sees
 one picture.
 
-## Scenario 16: read and cost a tender (Daleel Home Care)
+## Scenario 16: read and size a long brief (Daleel Home Care)
 
-Input. Daleel's RFP asks for Arabic and English search and Meta, a
-landing page, weekly reports and "unlimited creative changes", due
-for submission Thursday 14 January, with start on 1 February. Payment
+Input. Daleel's brief asks for Arabic and English search and Meta, a
+landing page, weekly reports and "unlimited creative changes", wants an
+answer by Thursday 14 January, with start on 1 February. Payment
 terms: 90 days, with 10 per cent retained until the end. The
-Managing Director asks: can we do it, and what do we cost it on?
-Task: write your reading of the document and the costing approach.
+Managing Director asks: can we do it, and what effort does it take?
+Task: write your reading of the document and the delivery estimate.
 
 ## Scenario 17: conflicting client feedback (Tharwa Advisory)
 

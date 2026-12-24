@@ -111,7 +111,8 @@ are tagged; the artifact follows its template; the
 The client's switch sets the level (1 by default, 2 when off).
 - Alone: look at the client's own site with `site_look` and write
   `assessment-search` without access; read data; crawl, audit, analyse;
-  draft artifacts; monitor rankings and indexing weekly and raise alerts;
+  draft artifacts; read the client's exports and public results for a report
+  (no login of a client's is taken, and we watch nothing we do not host);
   re-rank the items of its own `seo-change-set` and `keyword-map` (the
   automated "adjust strategy" task); review the `landing-page-build`,
   `qa-report` and `copy-deliverable`, verdict on that document's Reviews

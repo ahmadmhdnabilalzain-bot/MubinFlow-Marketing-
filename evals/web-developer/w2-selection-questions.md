@@ -7,8 +7,9 @@ for reading a reference only: our build uses no GSAP.
 ### S1 (expert)
 A five-page bilingual clinic site wants smooth transitions between pages.
 Which approach, and why not the others?
-Expected: Native cross-document view transitions with @view-transition. Under
-  five pages with nothing persistent, so a client router (Astro ClientRouter,
+Expected: Native cross-document view transitions with @view-transition. A
+handful of
+pages with nothing persistent, so a client router (Astro ClientRouter,
   Swup) adds script for no gain; Next.js or SvelteKit hooks do not apply; a
   transition on checkout or a slow server would feel like a frozen click.
 File: library/w2/page-transitions.md
@@ -17,8 +18,7 @@ A restaurant wants a sideways menu section on its landing page. What do you
 choose, and what do you refuse?
 Expected: A stacked default with a sticky Motion scroll() row only at 900 px
   and wider without reduced motion, three to six panels. Refuse it if diners
-  must compare dishes side by side, and refuse GSAP pin and snap under 4dx;
-  snap needs inertia false if ever used.
+  must compare dishes side by side, and refuse GSAP pin and snap under 4dx.
 File: library/w2/scroll-recipes.md
 ### S3 (expert)
 A bike workshop wants a bike that turns as visitors scroll, with a 1 MB
@@ -36,7 +36,8 @@ File: library/w2/smooth-scroll.md
 ### S5 (expert)
 An Arabic headline should animate in. Which split, and why not the near
 options?
-Expected: Split by word with the open splitter or SplitText type words. Per-
+Expected: Split by word with the open splitter (SplitText is GSAP and is
+  never built with). Per-
   letter splits break joins (11,032 px differ), letter-spacing changes the
   shapes, and an LCP headline gets a CSS-only rise instead.
 File: library/w2/type-and-arabic.md

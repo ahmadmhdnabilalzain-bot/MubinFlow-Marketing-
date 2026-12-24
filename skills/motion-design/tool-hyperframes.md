@@ -14,8 +14,8 @@ Not for: choosing the tool (toolbox.md) or shared rules (in-code.md).
 ## What it is
 
 A page of HTML whose timed elements carry `data-start` and
-`data-duration` in seconds. One paused timeline per scene (GSAP,
-anime.js, WAAPI and others) is seeked to each frame in a browser, the
+`data-duration` in seconds. One paused timeline per scene (anime.js,
+WAAPI and others) is seeked to each frame in a browser, the
 frame is captured and FFmpeg encodes it, so the picture at time `t` depends
 only on `t` [S52].
 The package carries its own agent skills (`dist/skills/hyperframes`);

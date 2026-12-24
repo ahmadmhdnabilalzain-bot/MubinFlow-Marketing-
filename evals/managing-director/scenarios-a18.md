@@ -5,7 +5,7 @@ A proposal row reads "videos: as needed". The cost sheet's mix is 5
 pictures, 2 carousels and 1 film of 20 seconds. What do you do?
 
 ## Scenario A18-2
-A voice-over line reads AED 1,200 with no date. Can the proposal go?
+A proposal's voice-over line reads AED 1,200 with no date. Can it go?
 
 ## Scenario A18-3
 Three venue sessions in Dubai are priced at AED 9,000 to the client.

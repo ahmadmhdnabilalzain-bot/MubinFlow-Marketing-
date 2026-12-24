@@ -26,7 +26,8 @@ clicks.
 File: library/g10/project-charter.md
 
 ### QP4 [core]
-What capacity does the levelling method start with for a person with meetings?
+What capacity does the levelling method start with for an agent that only
+takes queued tasks, and for a client's person with meetings?
 Working days minus holidays and leave, times a focus factor; start at 0.8 for
 people with meetings, 1.0 for an agent that only takes queued tasks.
 File: library/g10/resource-levelling.md
@@ -87,8 +88,8 @@ Reserve 6.3 days; promise day 27 (85 per cent in the run) or reduce risk; day
 File: library/g10/g10-schedule-sim-rimal.md
 
 ### QP14 [expert]
-In the Rimal run the shoot is never critical. What follows?
-Money spent speeding the shoot buys nothing; act on the page path, the widest
+In the Rimal run the client's own filming is never critical. What follows?
+Money spent speeding the filming buys nothing; act on the page path, the widest
 spread (5 to 15 days).
 File: library/g10/g10-schedule-sim-rimal.md
 
@@ -99,7 +100,7 @@ widens the real spread.
 File: library/g10/schedule-risk-simulation.md
 
 ### QP16 [expert]
-Risks: reshoot AED 6,000 at 20 per cent; permit refusal AED 4,000 at 10 per
+Risks: re-render AED 6,000 at 20 per cent; permit refusal AED 4,000 at 10 per
 cent. Reserve under the pack's rule?
 Expected costs 1,200 and 400, both at 10 per cent or more: 1,600 plus the full
 largest risk 6,000 = AED 7,600.
@@ -131,7 +132,8 @@ from the venue, not this sum.
 File: library/g10/event-delivery.md
 
 ### QP21 [expert]
-18 set-ups at 20 minutes, lunch 60, two moves at 30, set-up 60, wrap-down 30.
+The client's own filming day: 18 set-ups at 20 minutes, lunch 60, two moves at
+30, set-up 60, wrap-down 30.
 Does it fit a 10-hour day?
 360 + 60 + 60 + 60 + 30 = 570 minutes, 9 h 30; 30 minutes of slack, less than
 one re-take: cut set-ups or add a half-day.
@@ -200,8 +202,8 @@ Service plan, plus the benefit owner field; a charter duplicates the plan.
 File: library/g10/project-charter.md
 
 ### QP32 [selection]
-Brief: one scarce designer on three jobs, versus many short agent tasks. Which
-levelling tool each?
+Brief: a client's one designer on three jobs, versus many short agent tasks.
+Which levelling tool each?
 Weekly table for the person; queue limits for agents. A queue limit does not
 fix a double-booked person.
 File: library/g10/resource-levelling.md

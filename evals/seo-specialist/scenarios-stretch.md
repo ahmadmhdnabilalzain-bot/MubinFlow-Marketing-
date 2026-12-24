@@ -15,7 +15,7 @@ English and Arabic. Organic search brings 74 per cent of enquiries
 approved, as one programme: a new domain (`marsamotors.example` to
 `marsa.example`), a new Next.js front end, a new URL scheme, and Arabic
 moving from `?lang=ar` to `/ar/`. The CEO has told investors the new
-site is live on **Monday 15 December 2026**. Today is Friday 11
+site is live on **Tuesday 15 December 2026**. Today is Friday 11
 December 2026. Car enquiries peak from October to March.
 
 Old to new URL pattern (indexable URLs on the old site):
@@ -47,14 +47,16 @@ accept instead; the redirect architecture by template (rules, status,
 hops, where they run, how the 410 and expired listings are handled);
 three sample rows of the redirect map with the fields you would keep;
 the pre-launch test plan with pass thresholds; the launch-day runbook
-by time; the monitoring table with thresholds and rollback triggers; a
+by time; the monitoring table the client's team runs, with thresholds and
+rollback triggers; a
 traffic and enquiry forecast as ranges; and the paragraph for the board.
 
 ## Scenario S4: AED 2,800 a month for six months
 
 Client: Zahra Physio, one physiotherapy clinic in Sharjah (Al Majaz),
 two physiotherapists, English and Arabic reception. The owner can pay
-AED 2,800 a month, which buys 12 agency hours a month for six months.
+AED 2,800 a month; our price is not set yet, so plan on 12 delivery hours a
+month for six months.
 The site has 5 pages on WordPress, no blog, one phone number in an
 image. The Business Profile has 14 reviews (4.9) and an address in
 Sharjah. Search Console, 90 days: 1,260 impressions, 38 clicks, nearly

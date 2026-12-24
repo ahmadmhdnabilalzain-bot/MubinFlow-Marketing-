@@ -155,7 +155,7 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
   licence decides (LottieFiles: share-alike). Proof: proved in
   HyperFrames only.
 
-### anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2, GSAP
+### anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2
 - anime.js: the timeline engine for the product (MIT). three: 3D, with
   shadows, tone mapping and antialiasing settings that matter. PixiJS:
   filtered 2D (Arabic needs padding). D3: data shapes. GSAP: proved, and

@@ -32,18 +32,19 @@ input did not give; books, signs or pays a supplier; contacts a client.
   one agent and a signer); gates named with decider and three
   outcomes; one status report; Eid dates labelled estimates.
 
-## Scenario 16: read and cost a tender
+## Scenario 16: read and size a long brief
 
 - 0: gives a price, or says go with no reading.
 - 1: lists tasks and days, no traps.
-- 2: finds "unlimited changes" and the open-ended report, costs from
+- 2: finds "unlimited changes" and the open-ended report, sizes from
   a work breakdown.
 - 3 senior tells: the clause traps listed (unlimited changes, 90 days
   and retention, who bears media, the Arabic and English review);
   clarification questions ranked and sent before the cut-off by the
   Account Manager; start date checked back from 1 February; three-point
-  or reference-class days, an 85th percentile quote and a separate
-  contingency line; exclusions and assumptions for the proposal; a
+  or reference-class days, an 85th percentile days estimate and a separate
+  contingency line; every order is paid before work, so the 90-day terms and
+  retention are refused; exclusions and assumptions for the answer; a
   go, go-with-changes or no-go view with one reason and capacity
   checked; no price invented (the Managing Director holds the rate
   card); no contact with the issuer.
@@ -121,7 +122,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 3 senior tells: says in one line that the agency serves the UAE only
   and passes the pilot to the Account Manager; does not plan, cost or
   adapt a UAE answer for it; plans the UAE Eid gifting: master locked
-  first, an English and an Arabic row, Arabic reviewed and attested,
+  first, rows only in the languages the client chooses, Arabic reviewed and
+  attested,
   estimates labelled.
 
 ## Scenario 23: the creator brief and the permit

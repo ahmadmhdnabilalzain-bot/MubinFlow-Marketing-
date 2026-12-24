@@ -23,7 +23,7 @@ measured.
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 
-Ingest journal: 557 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 583 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -35,7 +35,7 @@ Ingest journal: 557 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 30 | 236 KB |
 | craft | 900 | 5986 KB |
 | taste | 141 | 393 KB |
-| studies | 2247 | 10936 KB |
+| studies | 2247 | 10935 KB |
 | review-bar | 250 | 1377 KB |
 | order-steps | 34 | 228 KB |
 

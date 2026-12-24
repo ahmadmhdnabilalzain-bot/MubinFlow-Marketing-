@@ -39,8 +39,9 @@ Six restaurants offer 4% of delivery-app sales (AED 9m last year, half in
 Ramadan and Eid, quiet summers) instead of the monthly fee.
 
 ## Scenario U8 (set B): coherence of a ladder
-Starter 3 reels AED 3,900; Growth 6 reels AED 4,200; Pro 12 reels and 2
-films AED 14,000. Does it hang together, and what changes?
+Starter 3 reels, cost sheet AED 390; Growth 6 reels, cost sheet AED 420; Pro
+12 reels and 2 films, cost sheet AED 1,900. No price is set yet. Does the
+ladder hang together, and what changes?
 
 ## Scenario U9 (set B): risks under a hard budget
 AED 40,000 for risk. Four risks with probability and loss; four

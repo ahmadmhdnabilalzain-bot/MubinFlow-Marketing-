@@ -49,17 +49,17 @@ File: `tool-lottie-rive.md`
 ### Q7 (selection)
 A booking page and a brand story page. Where does Lenis go?
 Expected answer: Nowhere: native scroll is read, never taken over, so the
-booking page and the story page both keep it (pinned chapters keep the
-visitor speed).
+booking page and the story page both keep it (pinned chapters move at the
+visitor's own scroll speed).
 File: `tool-motion-libraries.md`
 
 ### Q8 (expert)
-Which Lenis options matter first and what do the authors say it cannot
-do?
-Expected answer: duration 1.2 and lerp 0.1 (lerp overrides duration),
-anchors off by default, autoRaf off; no CSS scroll-snap, 60 fps cap on
-Safari, stops over iframes.
-File: `tool-motion-libraries.md`
+Kind 43, native scroll read: what does the page do, what sets the pace, and
+what happens under reduced motion?
+Expected answer: the page scrolls as the browser does and a number follows
+it; scroll-linked, no duration, the scroll sets the pace; under reduced
+motion do not follow: native scroll and a still. No takeover.
+File: `catalogue/scroll-3.md`
 
 ### Q9 (expert)
 Motion spring: duration plus bounce, or visualDuration?

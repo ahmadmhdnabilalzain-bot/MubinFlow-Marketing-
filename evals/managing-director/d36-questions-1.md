@@ -105,7 +105,7 @@ File: frameworks/anti-bribery-and-intermediaries.
 ### QD36-md16 [selection]
 Q: A small client asks only do you use AI. Which parts of the policy go?
 Key: Sections 1, 3 and 6 on one page; the rest on request. Large or regulated
-buyers get the full policy with the register attached.
+buyers get the full policy; the tool register is never sent to a client.
 File: frameworks/client-ai-policy-template.
 
 ### QD36-md17 [expert]
@@ -143,8 +143,8 @@ Key: Do not present; send the signer a short written follow-up first.
 File: frameworks/presenting-and-pitching.
 
 ### QD36-md23 [expert]
-Q: Why protect the last five minutes?
-Key: Decisions are made then; end with a dated next step in writing.
+Q: Why end a written pitch with a dated next step?
+Key: Decisions are made on it; end with a dated next step in writing.
 File: frameworks/presenting-and-pitching.
 
 ### QD36-md24 [expert]

@@ -92,10 +92,10 @@ figure [judgment]:
 3. Plan no more rounds than the order holds: one free round on a social
    piece (5ba); a further round or a remake is a new order.
 
-Write the real hours beside the hours offered: the hours for the lines,
-with the free round; the allocation, which sums to the hours offered;
-the share cut; and what is refused. A hearing or
-amplifier risk is written to the creative director, who passes it on.
+Keep the allocation and the share cut in our own records. Tell the client what
+is kept, with the free round, and what is refused, with no hours, cost or price
+figure. A hearing or amplifier risk is written to the creative director, who
+passes it on.
 See [owner terms](../owner-terms.md).
 
 Never cut: a rights row, the `arabic-editor` read of every spoken

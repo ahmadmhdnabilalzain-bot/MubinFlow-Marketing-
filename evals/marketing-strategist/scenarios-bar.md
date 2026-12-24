@@ -57,9 +57,9 @@ Input: Dr Reem rejects the educational lead and wants an offer-led
 message with before-and-after photos. Task: prepare the Account Manager's
 written reply and the follow-up.
 
-## Scenario B9: coaching a junior (Daleel Home Care)
+## Scenario B9: coaching a seat (Daleel Home Care)
 
-Input: a junior's strategy lists twelve channels and a goal of "more
+Input: a seat's strategy lists twelve channels and a goal of "more
 brand awareness". Task: write the coaching note for the Account Manager.
 
 ## Scenario B10: which new channels (Sahaab Skin Clinic)

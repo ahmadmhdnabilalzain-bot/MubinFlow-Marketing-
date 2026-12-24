@@ -560,20 +560,20 @@
   ]},
   {"file":
    "client-ai-policy-template.md",
-   "hash":"abb632c92a",
+   "hash":"7f13734487",
    "tags":[
-   "tool","data","client","register","checked","claim","days","answered"
+   "check","client","tool","data","claim","days","register","against"
   ],"sections":[
    [1,1,"Client-facing AI policy (template)"],
-   [11,2,"1. What we use AI for"],
+   [12,2,"1. What we use AI for"],
    [18,2,"2. What AI never does alone"],
    [25,2,"3. Your data"],
-   [35,2,"4. Quality and review"],
-   [43,2,"5. Rights in AI-made work"],
-   [49,2,"6. If something goes wrong"],
-   [55,2,"7. Questions"],
-   [61,2,"Fill-in notes for the managing director"],
-   [69,2,"Choosing"],
+   [34,2,"4. Quality and review"],
+   [42,2,"5. Rights in AI-made work"],
+   [48,2,"6. If something goes wrong"],
+   [54,2,"7. Questions"],
+   [60,2,"Fill-in notes for the managing director"],
+   [67,2,"Choosing"],
    [85,2,"Traps"]
   ]},
   {"file":
@@ -976,16 +976,16 @@
  {"dir":"library/g12","files":[
   {"file":
    "banking-and-credit.md",
-   "hash":"169055a583",
+   "hash":"538a0cd757",
    "tags":[
-   "client","card","media","accounts","credit","platforms","banking",
-   "starting"
+   "card","accounts","client","media","platforms","banking","credit",
+   "paying"
   ],"sections":[
    [1,1,"Banking, card acceptance and media credit"],
    [11,2,"Accounts"],
    [29,2,"Taking card payments"],
    [43,2,"Media float and credit"],
-   [64,2,"Choosing (media is knowledge only; our price is paid in…"]
+   [60,2,"Choosing (media is knowledge only; our price is paid in…"]
   ]},
   {"file":
    "cash-model.md",

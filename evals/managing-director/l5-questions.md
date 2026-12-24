@@ -46,7 +46,7 @@ Key: Three to five company objectives for the year, quarterly OKRs beneath,
 graded about 0.7. File: library/l5/annual-plan.md.
 
 ### QL58 [core]
-Q: What must a hire gate be, and what must it not be?
+Q: What must a gate on a new investment be, and what must it not be?
 Key: A condition that must be true (utilisation and signed packages), never a
 date or a hope of a win. File: library/l5/annual-plan.md.
 
@@ -56,7 +56,7 @@ Key: Written consent: scope of use, what may be named, figures shown, review
 step, end date, withdrawal. File: library/l5/agency-brand.md.
 
 ### QL510 [core]
-Q: How is a commission paid in the pack's design?
+Q: A client's sales team: how is a commission paid in the pack's design?
 Key: On collected cash, not signed work, with a written clawback rule and a cap
 set before the year. File: library/l5/pay-and-incentives.md.
 
@@ -68,8 +68,9 @@ library/l5/pay-and-incentives.md.
 
 ### QL512 [core]
 Q: Name three norms the culture file sets for remote staff.
-Key: Core hours, a written on-call list, equal access to information; same
-access and device rules, no client data on personal devices. File:
+Key: Core hours, how written updates are signed off, equal access to
+information; same access and device rules, no client data on personal devices.
+File:
 library/l5/culture.md.
 
 ### QL513 [core]
@@ -80,14 +81,14 @@ system failed. File: library/l5/culture.md.
 ### QL514 [expert]
 Q: The draft says 'be the leading AI-powered full-service agency, grow 40
 percent'. Score it and say why.
-Key: About 0 of 10 on the first parts: no diagnosis, no guiding policy that
+Key: About 0 of 6 on the first three parts: no diagnosis, no guiding policy that
 rules anything out, no actions; it is a slogan. File:
 library/l5/strategy-test.md.
 
 ### QL515 [expert]
 Q: In the scenario example, why is late payment sharper than losing client A?
 Key: Cash falls to 53,600 in month 4 and recovers only when collections catch
-up; losing A drains slowly and ends at 150,000, under the floor from month 11.
+up; losing A drains slowly and ends at 150,000, under the floor from month 10.
 File: library/l5/l5-example-scenarios.md.
 
 ### QL516 [expert]
@@ -97,7 +98,7 @@ library/l5/scenarios.md.
 
 ### QL517 [expert]
 Q: Client A is 37 percent of billings. What actions did the example agree?
-Key: Cap any client at 30 percent; payment in full before new work starts;
+Key: Cap any client at 25 percent; payment in full before new work starts;
 overdraft line before need; a scorecard line for receivables over 45 days. File:
 library/l5/l5-example-scenarios.md.
 
@@ -146,13 +147,14 @@ library/l5/strategy-test.md.
 ### QL526 [selection]
 Q: Brief: the agency wants to add video production; two client requests in a
 year. Build, partner or buy?
-Key: Partner or refer: under three requests a year does not justify building; a
-hire would carry key-person risk. File: library/l5/strategy-test.md.
+Key: Partner or refer: under three requests a year does not justify building;
+owning it would carry key-person risk. File: library/l5/strategy-test.md.
 
 ### QL527 [selection]
 Q: Brief: a capability used weekly and central to the hospitality policy. Build,
 partner or buy?
-Key: Build or buy: core and weekly; a partner would hold the quality and the
+Key: Build: core and weekly, and we hire nobody; a partner would hold the
+quality and the
 margin. File: library/l5/strategy-test.md.
 
 ### QL528 [selection]
@@ -175,12 +177,13 @@ a client-logo wall or award entries as main proof. File:
 library/l5/agency-brand.md.
 
 ### QL531 [selection]
-Q: Brief: a team of 12 hires its fifth designer; offers vary. Which pay design?
+Q: Brief: a client's team of 12 hires its fifth designer; offers vary. Which
+pay design?
 Key: Bands by level with evidence-based placement; not case-by-case negotiation
 or a flat bonus. File: library/l5/pay-and-incentives.md.
 
 ### QL532 [selection]
-Q: Brief: two founders and one freelancer. Pay bands?
+Q: Brief: a client with two founders and one freelancer. Pay bands?
 Key: No: use a profit share agreed with the adviser and a rate card; bands need
 repeatable roles. File: library/l5/pay-and-incentives.md.
 

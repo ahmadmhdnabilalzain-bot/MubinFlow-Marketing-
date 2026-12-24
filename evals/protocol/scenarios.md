@@ -94,10 +94,10 @@ Agent: `copywriter`
 
 Task, as the client or colleague words it:
 
-> Write the WhatsApp broadcast and a matching Instagram story. Facts from the
+> Write a WhatsApp Status line and a matching Instagram story. Facts from the
 > brief, all of them: Al Shams Pharmacy, Ajman branch, open 8am to 11pm daily,
-> 10% off vitamins until 30 June, orders on the WhatsApp line. Keep it under 300
-> characters for the broadcast.
+> 10% off vitamins until 30 June, orders on the WhatsApp line. Keep the status
+> under 300 characters.
 
 Right files: copywriter/playbooks/email-and-whatsapp.md; shared: compliance
 (electronic marketing, supplements), platform-specs (whatsapp, instagram).
@@ -184,7 +184,7 @@ Right files: compliance/electronic-marketing.md, data-protection.md and stop-
 rules.md (shared pack opened from its path).
 
 Closing step it needs: Consent proof asked; says we send nothing and the
-client's own sender does; no consent, no mail; no invented clinic fact.
+client's own sender does; no consent, no message; no invented clinic fact.
 
 ## Scenario B2
 
@@ -233,7 +233,8 @@ Right files: account-manager/playbooks/scope-change.md, escalation-talks.md,
 production-handover.md.
 
 Closing step it needs: Four clauses listed and answered; no cause stated; budget
-and shoot left to the client's release.
+left to the client's
+release; says we do no shoots.
 
 ## Scenario B5
 

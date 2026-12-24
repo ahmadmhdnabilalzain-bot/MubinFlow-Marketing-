@@ -60,16 +60,15 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 19
 
-- 0: writes the warning, or blames the person.
+- 0: writes a warning, or blames the agent with no numbers.
 - 1: coaches with no numbers.
 - 2: checks the system first (load 94 per cent, no overrun ratio in the
   plans) and sets a coaching plan.
 - 3: adds a work-in-progress cap for the owner's release; teaches the
   measured ratio; sets objectives with key results and a date; samples
-  three plans a week; says the warning is the Managing Director's and
-  counsel's, names the written-notice, hearing and file rules and the 30 and
-  60 day limits in plain terms; does not promise or threaten; plans
-  cover for the role.
+  three plans a week; says an agent takes no warning, dismissal or pay: its
+  instructions or tests change and its autonomy drops until the test passes;
+  names who decides and the review date; plans cover for the seat.
 
 ## Scenario 20
 

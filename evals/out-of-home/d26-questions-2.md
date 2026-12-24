@@ -13,7 +13,8 @@ Sources as in part 1; read 2026-12-14.
 - level: expert
 
 ### Q39. Sheet gives resolution but no safe area?
-- answer: Ask once; design to the strictest value meanwhile.
+- answer: Advise the client to ask the owner once; design to the strictest
+  value meanwhile.
 - file: skills/out-of-home/reading-a-spec-sheet.md
 - level: basic
 - kind: selection
@@ -45,7 +46,7 @@ Sources as in part 1; read 2026-12-14.
 - level: basic
 
 ### Q45. Mall screen: do the Dubai items bind?
-- answer: The owner's rules replace them; ask for them.
+- answer: The owner's rules replace them; advise the client to get them.
 - file: skills/out-of-home/review-checklist.md
 - level: expert
 - kind: selection

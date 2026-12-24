@@ -1,4 +1,4 @@
-# GSAP, anime.js, three, PixiJS and D3: movement, depth, 3D, data
+# anime.js, three, PixiJS and D3: movement, depth, 3D, data
 
 Read when a HyperFrames (or other page-based) piece needs easing
 timelines, 3D, filtered 2D graphics or a data chart. All of them ran
@@ -29,23 +29,21 @@ pixi.js 8.23.0, d3 7.9.2 [S53][S60][S61][S62][S65][S66]
   [S66][S65].
 - three and PixiJS: MIT [S60][S61]. D3: ISC, also permissive [S62].
 
-## GSAP (kept out of the product) and anime.js
+## anime.js (GSAP is kept out of the product)
 
-GSAP is the timeline engine HyperFrames' own documents assume; anime.js
+HyperFrames' own documents assume GSAP, which is not used; anime.js
 is the engine of the pack's skeleton ([tool-hyperframes.md]
-(tool-hyperframes.md)). Rules that held in the render [S52][S65], in
-either engine:
+(tool-hyperframes.md)). Rules that held in the render [S52][S65]:
 
 - Place tweens at absolute times; give both ends of every tween
-  (`fromTo` in GSAP, `[from, to]` arrays in anime.js).
+  (`[from, to]` arrays in anime.js).
 - Finite repeats only, no `repeat: -1` or `loop: true`.
 - A counter is a tweened object with `onUpdate`.
-- A path with GSAP's `MotionPathPlugin` and absolute points drew the
-  shape at (0, 0) and off its path at some frames; a hand-written bezier
-  driven by a progress tween was exact (the cubic `(1-p)^3 P0 + 3(1-p)^2
-  p P1 + 3(1-p)p^2 P2 + p^3 P3`, set in `onUpdate`). The same hand-written
-  bezier works in any engine: check frames on a path before trusting a
-  plugin.
+- A path plugin with absolute points drew the shape at (0, 0) and off its
+  path at some frames; a hand-written bezier driven by a progress tween was
+  exact (the cubic `(1-p)^3 P0 + 3(1-p)^2
+    p P1 + 3(1-p)p^2 P2 + p^3 P3`, set in `onUpdate`). Check frames on a path
+  before trusting a plugin.
 
 ## three: depth and 3D
 

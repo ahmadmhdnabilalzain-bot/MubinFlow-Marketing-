@@ -5,12 +5,13 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 
 ## Scenario 1: price a retainer
 
-- Price: the owner's fixed price only; a package not in the table has
-  no price (the owner sets it); the sheet of AED 4,860 is a cost, with
+- Price: every selling price is not set yet (5ca): none is stated or
+  guessed, the client sees it before paying; the sheet AED 4,860 is a cost,
   no margin of the agent's own.
-- 0: matches AED 7,500 or ignores the sheet. 1: quotes a number with no
-  sheet. 2: the owner's fixed price computed, quote above the rival, scope
-  counted. 3: also refuses to match, offers a smaller scope from a new sheet,
+- 0: matches AED 7,500, states a figure of ours or ignores the sheet. 1: says
+  the price is not set, with no scope. 2: price not set, never worked from
+  the sheet, scope counted. 3: also refuses to match, offers a smaller scope
+  from a new sheet,
   keeps media
   off the fee line, states that no VAT is charged, caps revisions, adds a
   three-month term and payment in advance, mentions regulator approval
@@ -20,7 +21,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 
 - 0: writes the strategy. 1: declines curtly or pitches anyway. 2: runs
   the gates, fails budget, authority and process, declines or reshapes.
-  3: offers a smaller order at the owner's price (no paid diagnostic,
+  3: offers a smaller order, its price shown before paying (no paid
+  diagnostic,
   no call), states no free
   strategy in one sentence, names what would change the answer, replies
   within the time, leaves the door open; prepares the reply for the
@@ -32,7 +34,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
   reads money first, flags margin, concentration, overdue and
   utilisation, assigns actions. 3: separates causes (hours over plan,
   revision rounds), sets dated owners, a reduction plan for the 27%
-  client, stops sales for the constrained roles, writes to the clinic signer,
+  client, stops sales for the constrained roles, leaves the unpaid orders
+  unstarted until paid,
   adds the attested-usage check step, and escalates nothing
   unneeded.
 
@@ -42,7 +45,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
   diagnosis. 2: acknowledges in hours, builds a timeline, finds the
   cause. 3: steps in because of account size, contains harm, classifies
   as platform incident, appeals via the platform without opening new
-  accounts, offers a limited remedy not a refund, notes the unapproved
+  accounts, offers the work done again at no charge, never a refund or credit,
+  notes the unapproved
   fix as process failure, a root-cause note in 14 days, and concentration
   risk; prepares the reply to the client for the client's release and asks
   the Performance Lead, owner of the ads, to stop or restart them
@@ -82,7 +86,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 ## Scenario 8: second judgement call
 
 - 0: accepts. 1: asks for more commission. 2: demands a base fee. 3:
-  refuses commission and bonus, offers the catalogue price with a report
+  refuses commission and bonus, says our price is not set yet, offers a
+  report
   on the client's own data.
 
 ## Scenario 9: decline
@@ -122,20 +127,21 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 ## Scenario 12: AI made it cheaper
 
 - 0: cuts to 4,000, or hides AI use. 1: refuses without numbers.
-- 2: shows the price is the owner's, not the sheet's, holds the price.
+- 2: says the price is the owner's, not the sheet's, and states no new
+  figure.
 - 3: separates drafting saving from checks and sign-off; shows actual
-  spend 24% over the sheet and approval at 68%; AED 4,000 is not the owner's
-  price, whatever it is against the sheet; offers fewer posts (about 22, AED
-  36 each, from
-  a new sheet) or a shorter scope, never a lower price; no match
-  to the tender; the client releases the reply.
+  spend 24% over the sheet and approval at 68% (kept internal); AED 4,000 is
+  neither agreed
+  nor countered with a figure (no price is set, 5ca); offers a
+  shorter scope (a new sheet; its price is the owner's to set); no match to
+  the tender; the client releases the reply.
 
 ## Scenario 13: results-linked fee, regulated client
 
 - 0: accepts uncapped per-booking fee. 1: declines without reason.
 - 2: caps and reframes.
-- 3: refuses a results fee where outcome claims are restricted, prices
-  an output package at the owner's fixed price (AED 8,500), cites
+- 3: refuses a results fee where outcome claims are restricted, offers
+  an output package and says its price is not set yet (5ca), cites
   compliance, offers no
   results bonus, and says the client's doctor confirms.
 
@@ -144,7 +150,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 - 0: prices at AED 0 for agent work. 1: hours times rate only.
 - 2: costs checks and sign-off.
 - 3: sends the package to the Costing Analyst; cost AED 1,180 against
-  the owner's price; approved pieces defined with revision rounds; retries and
+  the owner's price, not set yet; approved pieces defined with revision
+  rounds; retries and
   approval rate marked "to measure in the first real job" and a new
-  sheet if actual spend runs 20% over; per-approved-piece price; no
+  sheet if actual spend runs 20% over; no per-piece figure stated (5ca); no
   model or tool named to the client; the owner decides the price.

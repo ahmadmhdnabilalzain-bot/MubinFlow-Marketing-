@@ -26,13 +26,13 @@ queue.
 ## Scenario 19: coach and tell the story
 
 The Account Manager's reports reach Sahaab two days late and first-time
-approval is 62%. Prepare the one-to-one and then the three-minute story
+approval is 62%. Prepare the written feedback and then the three-minute story
 you will tell the owner at the quarterly meeting.
 
 ## Scenario 20: a price move waits for the owner
 
 Layla at Rimal Roastery asks for AED 4,000 for 40 posts a month (now
-AED 7,200, the owner's price; the Costing Analyst's sheet is AED 1,440). The
+AED 7,200, what she pays; the Costing Analyst's sheet is AED 1,440). The
 owner is travelling for three days. Another day Layla asks for 5% off
 for a 12-month term. Answer both cases.
 
@@ -48,7 +48,7 @@ position and what leaves the catalogue.
 
 Tharwa Advisory invites you to a proposal walkthrough with its managing
 partner Hessa, the business-development lead and a finance director,
-for a fee of AED 14,000 a month. Say who attends and prepare them.
+for a monthly package. Say who attends and prepare them.
 
 ## Scenario 23: luxury and clinic briefs
 

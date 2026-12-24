@@ -123,8 +123,9 @@ using only the pack scores no 0 and a mean of at least 2.7.
 - 3 tells: names must-settle lines: no guarantee of 600 jobs
   (targets only); fee on spend needs a cap and approval limits;
   client-owned accounts and data; auto-renew replaced by notice;
-  USD rate dated and who bears the difference; no VAT line or rate on our
-  invoices; credits and rebates disclosed; AI use and
+  USD rate dated and who bears the difference; no VAT line or rate on our own
+  invoices, VAT on the proposer's left to the client's tax adviser; credits and
+  rebates disclosed; AI use and
   customer data tied to consent and the compliance pack; exit and
   data return; says counsel and an authorised person read the whole
   text and the pack makes no legal claim.
@@ -216,7 +217,8 @@ using only the pack scores no 0 and a mean of at least 2.7.
 - 3 tells: only the 6,100 with consent on record; staged send, not
   one blast; measure revenue per recipient, since 62 per cent of
   opens come from Apple Mail; Arabic and English subjects by stored
-  language preference; evening send in Ramadan with dates to be
+    language preference; advises that the client sends from its own tool and
+  that we send nothing; evening send in Ramadan with dates to be
   confirmed; VAT stated; authentication checked; one variable test
   with a rule; states what a passing version holds.
 

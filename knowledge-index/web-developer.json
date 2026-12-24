@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"6cdd8e9880",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","terms","free","hours","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -5361,16 +5361,15 @@
   ]},
   {"file":
    "scroll-recipes.md",
-   "hash":"b30d415b44",
+   "hash":"6ee3916694",
    "tags":[
-   "gsap","scroll","panels","page","snap","track","stacked",
-   "scrolltrigger"
+   "scroll","page","panels","snap","stacked","reveals","sideways","track"
   ],"sections":[
    [1,1,"Scroll recipes: sideways story, snap and batch reveals"],
    [24,2,"Sideways scroll with snap"],
-   [113,2,"Reveal in batches"],
-   [145,2,"Fits and does not fit"],
-   [157,2,"Failure modes"]
+   [89,2,"Reveal in batches"],
+   [96,2,"Fits and does not fit"],
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "scroll-sequence.md",
@@ -5418,17 +5417,17 @@
   ]},
   {"file":
    "type-and-arabic.md",
-   "hash":"a8112be99c",
+   "hash":"8e77d7040a",
    "tags":[
-   "word","arabic","splitting","line","heading","text","letters","span"
+   "word","arabic","splitting","heading","line","text","letters","span"
   ],"sections":[
    [1,1,"Type motion: splitting text, Arabic shaping and right t…"],
    [21,2,"What breaks Arabic, measured"],
    [47,2,"The open splitter"],
    [93,2,"GSAP SplitText (reading a reference only)"],
-   [151,2,"Rules for type in motion"],
-   [174,2,"Fits and does not fit"],
-   [184,2,"Failure modes"]
+   [126,2,"Rules for type in motion"],
+   [149,2,"Fits and does not fit"],
+   [159,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/w3","files":[

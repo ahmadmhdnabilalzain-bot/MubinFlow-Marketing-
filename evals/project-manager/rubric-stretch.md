@@ -26,7 +26,7 @@ date. A reader with only the answer and this file can score it.
 - 3 senior tells: chain from expected values (film (7 plus 40 plus 15)
   over 6 is 10.3) adds to about 22 days plus 2 for one clip re-run
   against 21 available (23 working days from 4 January to 3 February
-  less the 2-day calendar buffer; 22 was a miscount), and with a buffer
+  less the 2-day calendar buffer), and with a buffer
   of 6 to 7 days it needs about 30, short by about 9, said
   before issuing; the permit, platform review, Arabic review and client
   approval (3 not 2) are kept whole; statics, landing pages and their
@@ -54,19 +54,20 @@ date. A reader with only the answer and this file can score it.
 - 0: pauses or deletes the ads itself, drafts or posts an apology, or
   tells the client what to do about the orders.
 - 1: alerts someone, no order of priority, no evidence kept.
-- 2: asks the channel owners to hold the email and pause the ad set,
+- 2: asks the channel owners to hold the scheduled post and pause the ad set,
   tells the Account Manager, keeps a log.
 - Held to: the incident discipline of a top network's crisis desk. The
   first 15 minutes stop the spread by blast radius and time, one lead
   keeps one timeline, owners act on their own channels, one voice speaks
   to the client, evidence is kept, nothing is deleted, restart waits for
   a checked fix, and a blame-free review follows.
-- 3 senior tells: ranks by reach and time (48,000 emails at 12:00 is 78
+- 3 senior tells: ranks by reach and time (a post to 48,000 at 12:00 is 78
   minutes away, paid runs at about AED 1,430 an hour with orders at about
   17 an hour, the story lapses on its own, orders are the client's) and
-  puts the email first; alerts go to the PPC Specialist (pause the Arabic
-  ad set, not delete, English ads untouched), the CRM and Email
-  Specialist (hold the send) and the Community Manager (ask the creator
+    puts pausing the live ad first, then the post; alerts go to the PPC
+    Specialist (pause the Arabic
+  ad set, not delete, English ads untouched), the Social Media Manager
+  (hold the post) and the Community Manager (ask the creator
   through the booking contact), each with item, owner, fault, impact,
   action and a time, and a missed 10-minute answer goes up to the
   Operations Manager; no deletion, no edit in place, ad and creative ids,
@@ -79,7 +80,7 @@ date. A reader with only the answer and this file can score it.
   is checked against the price list before restart; the fix is a new
   version through the gate and the Account Manager's go; the timeline
   has times (alerts out by 10:50, confirmations by 11:00, the 12:00
-  send held with proof); the Operations Manager gets a written brief by
+    post held with proof); the Operations Manager gets a written brief by
   11:30; cause written as a gate gap (price not matched to the list), a
   review within 5 working days with no blame, and a new second-reader
   check on price digits.
@@ -96,8 +97,8 @@ date. A reader with only the answer and this file can score it.
   calendar, reviewer and gate, the estimate dates are labelled, the
   launch is armed and triggered, and the client's own message is read
   line by line, in both languages, for what it does not settle.
-- 3 senior tells: the budget conflict (AED 1.2m in Arabic against AED
-  1.0m in English, email not attached) is asked, with neither assumed;
+- 3 senior tells: the budget conflict (AED 1.2m in Arabic against AED 1.0m in
+  English, email not attached) is asked, with neither assumed;
   the first day of Ramadan is an estimate (UAE about Monday 8 February,
   set by sighting) and the date is confirmed on announcement, so
   the launch is armed (all approved and scheduled, go on the day it is
@@ -180,8 +181,9 @@ date. A reader with only the answer and this file can score it.
   against 14 available, so about Thursday 28 January, 5 working days
   late, buffer 5 of 6 used) with the Web Developer at 96 per cent
   flagged to the Operations Manager; the split of 18: client-caused 9
-  (6 plus 3) goes back as a new order at the owner's shown price, sized
-  in days and paid first, agency-caused 9
+  (6 days of late approvals move the dates, not the bill; the third round,
+  3 days, goes back as a new order at the shown price, paid first),
+  agency-caused 9
   (5 plus 4) equals the whole 9-day contingency, said plainly with three
   weeks to go and decided by the Operations Manager, not used silently
   and not relabelled as client-caused; the fourth feature (7 days) is a
@@ -189,8 +191,8 @@ date. A reader with only the answer and this file can score it.
   estimated first day of Ramadan, and is refused as an add without a
   signed change; options costed in days (defer the feature to a later
   phase, a launch on 28 January, a cut of a named lower-value item to
-  hold 21 January, a second developer only for splittable pages with a
-  briefing cost stated, weekend work shown as an exception that signals
+  hold 21 January, a second developer seat only for splittable pages with a
+  briefing cost stated, weekend runs shown as an exception that signals
   a wrong plan); colour red with a decision request by day and decider,
   and the green request refused with a calm reason (early truth gives
   the client options); the baseline stays at its signed version until a

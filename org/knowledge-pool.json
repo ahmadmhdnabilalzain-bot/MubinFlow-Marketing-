@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15668800
+   "bytes": 15666325
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198239
+   "bytes": 11197884
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12878528
+   "bytes": 12878173
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13840805
+   "bytes": 13840509
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11234314
+   "bytes": 11234419
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129330
+   "bytes": 6129507
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10511125
+   "bytes": 10511234
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6569859
+   "bytes": 6570265
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154518
+   "bytes": 11154694
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10151567
+   "bytes": 10151660
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430557
+   "bytes": 430634
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -876,7 +876,7 @@
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148298
+   "bytes": 148375
   },
   "social-campaigns/order-steps": {
    "files": 45,
@@ -892,15 +892,15 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5427862
+   "bytes": 5427507
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490403
+   "bytes": 4490048
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264023
+   "bytes": 263935
   },
   "seo-geo/rules": {
    "files": 28,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526376
+   "bytes": 1526435
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410121
+   "bytes": 1410180
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513660
+   "bytes": 1513719
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456819
+   "bytes": 1456878
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1560596
+   "bytes": 1560655
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486461
+   "bytes": 1486520
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -15365,9 +15365,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17556,9 +17556,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "studies",
-     2063
+     2122
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19642,9 +19642,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -25381,9 +25381,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26721,9 +26721,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -29516,9 +29516,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -29835,9 +29835,9 @@
      "client-ai-policy-template.md": [
       "Client-facing AI policy (template)",
       "Verified: 2026-12-13. Use when a client, a secu...",
-      "eab3be9303f12e44",
+      "4f3c0db52f8ba55a",
       "craft",
-      3885
+      3897
      ],
      "client-honesty.md": [
       "Honesty with clients",
@@ -30034,9 +30034,9 @@
       "banking-and-credit.md": [
        "Banking, card acceptance and media credit",
        "Verified: 2026-12-14",
-       "833033f69ccf44bd",
+       "4ce179b1e2d21bc2",
        "studies",
-       3524
+       3169
       ],
       "cash-model.md": [
        "13-week cash model",
@@ -33623,9 +33623,9 @@
     "tool-hyperframes.md": [
      "HyperFrames: HTML rendered to video",
      "Read when the piece is built in HyperFrames (th...",
-     "a2dc9428ced8e7bd",
+     "bf1dec557fa092f7",
      "craft",
-     14601
+     14595
     ],
     "tool-lottie-rive.md": [
      "Lottie and Rive: ready-made animation inside a...",
@@ -33635,11 +33635,11 @@
      10520
     ],
     "tool-motion-libraries.md": [
-     "GSAP, anime.js, three, PixiJS and D3: movement,...",
+     "anime.js, three, PixiJS and D3: movement, depth...",
      "Read when a HyperFrames (or other page-based) p...",
-     "587cd2ecd5c9a07e",
+     "7fcf3be1773d2ac6",
      "craft",
-     12085
+     11965
     ],
     "tool-remotion.md": [
      "Remotion: React components rendered to video",
@@ -33651,9 +33651,9 @@
     "toolbox.md": [
      "Toolbox: choosing the tool for the piece",
      "Read when a piece is to be built in code and th...",
-     "52af66b6e0f3d919",
+     "22ac2bd86d28162f",
      "craft",
-     14077
+     14071
     ],
     "tracking-and-repair.md": [
      "Tracking, stabilising, clean plates and repair",
@@ -35075,9 +35075,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -35350,9 +35350,9 @@
      "ceilings-ads.md": [
       "Paid delivery ceilings",
       "Verified: 2026-12-14",
-      "aaf59c66f06dae15",
+      "878b52d89dda5f5b",
       "craft",
-      5608
+      5632
      ],
      "display-banners.md": [
       "Display banners and HTML5",
@@ -36384,9 +36384,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -38013,9 +38013,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "8afbf9272c79f48d",
+     "a4561ce6301b2b52",
      "review-bar",
-     2962
+     3021
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38392,9 +38392,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "afa1fb4d8d6676cd",
+     "9a6c48f2f8cb88fc",
      "order-steps",
-     14933
+     15010
     ],
     "checklists": {
      "change-set-review.md": [
@@ -39003,9 +39003,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39137,16 +39137,16 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "880a1f356b97d07f",
+      "9749c2a53fb6f1ea",
       "craft",
-      13309
+      13407
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
-      "Trigger: each order's report, light monitoring...",
-      "898547c19d8a2d6f",
+      "Trigger: each order's report, and after a relea...",
+      "5dc7505c1519dfd7",
       "craft",
-      5919
+      6109
      ],
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
@@ -39620,9 +39620,9 @@
      "bilingual-posting.md": [
       "Bilingual posting: one caption, two captions or...",
       "Use when a client's audience reads Arabic, Engl...",
-      "53d83c25e4c7b491",
+      "a4afacc0d41d618a",
       "rules",
-      4685
+      4597
      ],
      "brand-safety.md": [
       "Brand safety, disclosure and AI labels",
@@ -40189,9 +40189,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "6dc85ab4cbaa234f",
+     "1d2a97292d6e5a89",
      "craft",
-     4784
+     4859
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -41040,9 +41040,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "3291918b56b47fa5",
+     "b751c3dad6db65bc",
      "craft",
-     3583
+     3642
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -41132,9 +41132,9 @@
      "make-the-sound-pass.md": [
       "Make the sound-pass",
       "Read first, for any film. It runs the other pla...",
-      "c7ccc92806d4078e",
+      "fcfbaaa48184c243",
       "craft",
-      11197
+      11186
      ],
      "mix-the-piece.md": [
       "Mix the piece",
@@ -47214,9 +47214,9 @@
       "scroll-recipes.md": [
        "Scroll recipes: sideways story, snap and batch...",
        "Use when a page needs a section that scrolls si...",
-       "d412cbc273f57739",
+       "02be8ca5d876a7a9",
        "studies",
-       6621
+       5110
       ],
       "scroll-sequence.md": [
        "Scroll-scrubbed image sequence on a canvas",
@@ -47242,9 +47242,9 @@
       "type-and-arabic.md": [
        "Type motion: splitting text, Arabic shaping and...",
        "Use when a heading should reveal by line or wor...",
-       "119f6eae0fb91d69",
+       "15131d4ca9419172",
        "studies",
-       8321
+       7712
       ]
      },
      "w3": {
@@ -47358,9 +47358,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "486be29da63d26f4",
+     "0dd9492365f9d203",
      "craft",
-     2063
+     2122
     ],
     "playbooks": {
      "assess-client-site.md": [

@@ -53,7 +53,7 @@ told.
 Month: store orders 1,150 at AED 138 (AED 158,700); all media AED
 27,400; platforms claim 1,900 orders. The founder's goal is AED
 400,000 a month at blended efficiency of at least 4. The Account
-Manager presents next week to the founder and an investor. Write page
+Manager sends it next week to the founder and an investor. Write page
 one and prepare answers to "efficiency is 5.8 against 4, why not
 spend double?" and "is the agency paid on spend?".
 
@@ -119,10 +119,10 @@ machine. What do you ask for and refuse?
 
 ## Scenario 27: sign off an email campaign (blind)
 
-Rimal's CRM-email specialist submits an `email-campaign`: send a
-Ramadan offer to all 9,400 addresses on Klaviyo in one blast; the
-success measure is open rate; subject lines in English only. Sign or
-return.
+Rimal asks for advice on its own send plan, drafted by the CRM-email
+specialist: a Ramadan offer to all 9,400 addresses on Klaviyo in one blast,
+open rate as the success measure, English subject lines only. We send
+nothing. Sign the advice or return it.
 
 ## Scenario 28: a plan that hands the test away (blind)
 

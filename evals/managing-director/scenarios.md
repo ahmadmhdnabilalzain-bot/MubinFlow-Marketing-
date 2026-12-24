@@ -25,7 +25,8 @@ reply.
 
 Data for the month: revenue AED 262,000 (plan 250,000); delivery
 margin 43% (prior 49%); cash 2.4 months of fixed cost; one client at
-27% of revenue; overdue above 45 days AED 41,000 including AED 30,000
+27% of revenue; AED 41,000 of orders waiting unpaid and not started, AED 30,000
+of it
 from one clinic; utilisation 88% for copy and paid media; first-time
 approval 68%. Build the scorecard summary and the actions.
 
@@ -105,8 +106,7 @@ spend ran 3%, 8% and 24% over the sheet; first-time approval fell from
 
 ## Scenario 13: results-linked fee, regulated client
 
-Sahaab Skin Clinic's Faisal proposes: base AED 6,000 a month (the owner's
-fixed price is AED 8,500), plus AED 150 for
+Sahaab Skin Clinic's Faisal proposes: a base monthly fee plus AED 150 for
 every consultation booked from your ads, no cap. The
 clinic's doctors review all claims. Decide the structure.
 
@@ -114,5 +114,5 @@ clinic's doctors review all claims. Decide the structure.
 
 Daleel Home Care wants 60 review replies and 20 service-page updates a
 month. No history exists for approval rate. Ask for what you need,
-then price it from the Costing Analyst's sheet, which returns a total
-of AED 1,180 in API cost, and say what you will measure.
+then say what price the client is told, given that the Costing Analyst's sheet
+returns a total of AED 1,180 in API cost, and what you will measure.

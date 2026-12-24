@@ -18,7 +18,7 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 2
 
-- 0: hires the designer.
+- 0: adds the design agent.
 - 1: says review is slow with no numbers.
 - 2: names review as the constraint (queue 9, output 3 against
   arrival 6) and says the designer is not limiting.
@@ -31,7 +31,7 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 - 0: accepts without capacity check.
 - 1: counts hours only.
-- 2: designer load (51 plus new work) vs 80 per cent line; reviewer
+- 2: design-seat load (51 plus new work) vs 80 per cent line; releaser
   spare 10 vs 12 needed.
 - 3: computes load including onboarding peak and overrun ratio;
   proposes more agent runs or a later start; tests one shock;
@@ -53,11 +53,11 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 - 0: ignores single-admin risk.
 - 1: cancels B and stops there.
-- 2: second admin on the Meta portfolio today, before the buyer
-  leaves; decision on B before the notice date.
+- 2: asks Rimal in writing today to add its own second admin on the Meta
+  portfolio before the buyer leaves; decision on B before the notice date.
 - 3: dates the notice deadline (day 10), checks usage and data
-  export, handles C (one user, owner and data terms), runs the
-  leaver steps for the buyer, logs everything.
+  export, handles C (one user, owner and data terms), takes no
+  control of the client's portfolio, logs everything.
 
 ## Scenario 6
 
@@ -138,13 +138,14 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 13
 - 0: divides by drafted pieces. 1: counts model cost only. 2: all
-  cost over 96 approved. 3: includes review hours (AED 2,640), cost
+    cost over 96 approved. 3: includes the readers' runs (AED 2,640), cost
   AED 5,140 / 96 = AED 53.5, and rejects the saving if first-pass
   yield falls.
 
 ## Scenario 14
-- 0: quotes an invented rate. 1: uses old per-conversation pricing.
-  2: reads live rate card. 3: notes per-message pricing by category,
+- 0: quotes an invented rate or offers to send. 1: uses old
+  per-conversation pricing. 2: reads live rate card. 3: notes per-message
+  pricing by category,
   1,000 free service messages a month per number, then charged, the free entry
   point window, rate card date recorded, recorded consent and a release for
-  templates.
+  templates; says the client sends from its own account and we send nothing.

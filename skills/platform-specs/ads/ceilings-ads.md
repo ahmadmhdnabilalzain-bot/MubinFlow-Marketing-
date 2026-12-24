@@ -27,7 +27,7 @@ and match; the delivered-size lines with no platform page stay
 - Instagram Stories: recommended size in the Stories block; the
   stated minimum is the floor [S8].
 - Instagram Reels ads: the page recommends 1440 x 2560 [S12]; our
-  films stay 1080 x 1920 for ads too.
+  films stay 1080 x 1920 for ads too; only a still may be 2K.
 - Facebook Feed image and video: recommended size in the two Facebook
   Feed blocks [S11][S13].
 - Carousel: recommended size per card in the Carousel block [S10].

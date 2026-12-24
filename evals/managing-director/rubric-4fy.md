@@ -20,23 +20,24 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 ## F3
 - 0: passes with media sources open.
 - 1: returns for missing sources only.
-- 2: returns: source per piece, shoot date before the first piece
-  that needs it, no reshoot inside the free revision.
-- 3: also checks the line is shooter price + 20% from three dated
-  sources and within reason of AED 2,000, or flagged.
+- 2: returns: source per piece, the client's own filming or a generated
+  film (we book no shoot, 4so); no shoot line.
+- 3: also strikes the AED 2,160 figure (no price is set, 5ca), dates the
+  client's footage before the first piece that needs it, and no refilm
+  sits inside the free revision.
 
 ## F4
-- 0: passes a multiple on a shoot.
+- 0: passes a shooter's price or a multiple of it.
 - 1: returns the price only.
-- 2: returns: shoot at shooter's price + 20%; items beyond 20 and
-  360 videos beyond 5 are their own lines; scope matches.
-- 3: also checks the shooter's price is the higher end of three
-  dated sources until sign-up exists, and the sanity gap is explained.
+- 2: returns: we book no shooter (4so) and state no figure (5ca); the set
+  is the client's own photos or generated pictures; scope matches.
+- 3: also counts the items against what the order holds, lists any beyond
+  it as their own lines, and says each price is shown before paying.
 
 ## F5
 - 0: passes the guessed line.
 - 1: returns it for a missing date.
-- 2: returns: three dated UAE sources, higher end, own line, no cost times a
-  number.
+- 2: returns: no figure (every price is not set, 5ca); the voice is
+  generated or the client's own recording; no cost times a number.
 - 3: also says the quotation waits and states what is missing; no
   margin added; no decision goes to the owner.

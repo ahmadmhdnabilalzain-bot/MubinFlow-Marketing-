@@ -19,7 +19,7 @@ Verified: 2026-12-13. Chromium 158 with Playwright, motion allowed and
 reduced, no console error. Sources: [S601][S657][S610].
 
 Map: sideways scroll, line 24; batch
-reveals, line 113; failures, line 157.
+reveals, line 89; failures, line 108.
 
 ## Sideways scroll with snap
 
@@ -37,32 +37,8 @@ motion are an enhancement for wide screens without reduced motion.
 }
 ```
 
-GSAP version: pin the wrapper, scrub an `x` tween whose distance is a
-function (so it recomputes), and snap to the panels.
-
-```js
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export function horizontal(wrap, track) {
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)',
-    () => {
-      const dist = () => track.scrollWidth - innerWidth;
-      gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: {
-          trigger: wrap, pin: true, scrub: true, end: () => `+=${dist()}`,
-          invalidateOnRefresh: true,
-          snap: { snapTo: 1 / (track.children.length - 1), inertia: false,
-            duration: { min: 0.2, max: 0.6 }, ease: 'power1.inOut' },
-        },
-      });
-    });
-}
-```
+A page that uses GSAP does this with a pinned, scrubbed tween and snap; it
+is read, never built with (4dx). The run of the pattern:
 
 Measured with four 100 vw panels: scrolling 500 px moved the track
 -500 px (linear, scrubbed); the page was 5,280 px tall (3,840 px of
@@ -112,35 +88,10 @@ hiding the other three. Always write the stacked CSS first.
 
 ## Reveal in batches
 
-`ScrollTrigger.batch()` groups elements that enter together and calls
-you once with the group, so a grid reveals in waves instead of one
-trigger per card.
-
-```js
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export function revealBatch(selector) {
-  const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.set(selector, { autoAlpha: 0, y: 30 });
-    ScrollTrigger.batch(selector, {
-      start: 'top 90%', interval: 0.1, batchMax: 4,
-      onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0,
-        stagger: 0.08, duration: 0.6, ease: 'power3.out' }),
-    });
-  });
-}
-```
-
-Measured: five cards were at opacity 0 before they came into range and
-at 1 afterwards; with reduce, they were at 1 throughout because the
-setup ran inside the no-preference branch. Rule: `interval` 0.1 and
-`batchMax` 4 keep a wave short; the stagger inside the wave is 80 ms.
-Open twin: a CSS `view()` reveal per card (see
-[CSS and View Transitions](css-scroll-vt.md)), which needs no script.
+A grid on a reference page may reveal in waves with GSAP's batch trigger; it
+is read, never built with (4dx). Open twin: a CSS `view()` reveal per card
+(see [CSS and View Transitions](css-scroll-vt.md)), which needs no script.
+Keep a wave short: at most four cards, 80 ms apart. [judgment]
 
 ## Fits and does not fit
 

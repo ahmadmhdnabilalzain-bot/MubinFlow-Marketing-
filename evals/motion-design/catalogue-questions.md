@@ -130,8 +130,8 @@ File: `catalogue/routes-and-lists-1.md`
 ### Q15
 How many items should be animated in a stagger list entry and how far apart?
 
-Expected answer: up to 8 rows, 40 ms apart, so the total delay stays at or
-under 240 ms; each row rises 12 px over 320 ms (240 to 420) with out-quart.
+Expected answer: up to 8 rows, 40 ms apart, with the total delay capped at
+240 ms; each row rises 12 px over 320 ms (240 to 420) with out-quart.
 Reduced motion shows all rows with no animation.
 File: `catalogue/routes-and-lists-2.md`
 
@@ -240,13 +240,12 @@ of about 80 ms per card.
 File: `catalogue/scroll-2.md`
 
 ### Q28
-Why is Lenis limited to story sites and what is its default behaviour on
-touch?
+A story site wants smooth scrolling with inertia. Why is it refused, what is
+used instead, and what does it do under reduced motion?
 
-Expected answer: it smooths wheel scroll with inertia (lerp .1), which suits
-scrubbed stories but fights native find, anchors and shop pages. Touch stays
-native by default. Do not start it when reduced motion is set. It takes
-over native scroll, so our pages do not use it.
+Expected answer: inertia takes over native scroll (4sh item 103) and fights
+native find, anchors and shop pages; kind 43 reads native scroll, with a
+number following it; under reduced motion do not follow: a still.
 File: `catalogue/scroll-3.md`
 
 ### Q29

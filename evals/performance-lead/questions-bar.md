@@ -98,7 +98,7 @@ File: playbooks/platform-negotiation-brief.md
 ### Q12
 May the agent attend or negotiate with a platform rep?
 
-Expected: No one of ours meets or calls a rep or vendor, and no one is met:
+Expected: No one of ours meets or calls a rep or vendor:
   written questions only, by the account's written support route (the
   Managing Director for agency-level terms); the agent writes them and checks
   the written reply.
@@ -211,7 +211,7 @@ Expected: The client; we work through the one Connect button and ask for no
 File: checklists/agency-vendor-contract.md
 
 ### Q26
-What VAT rate shows on agency fees and re-billed media?
+What VAT rate shows on agency fees?
 
 Expected: None on our fees: the agency charges no VAT. The client's tax
   adviser, not the pack, confirms foreign platform invoice treatment.
@@ -271,7 +271,8 @@ Expected: Licence number, health licence and credentials, review counts quoted
 File: frameworks/creative-lever.md
 
 ### Q33
-What must an email-campaign report show, and why not opens?
+A client sends its own email campaign. What must its report show, and why not
+opens?
 
 Expected: Revenue or qualified outcomes per recipient; opens are unreliable
   where mail apps preload images (62 per cent of Rimal's opens are Apple

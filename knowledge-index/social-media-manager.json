@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"339821a0d2",
+   "hash":"38ed0e8b78",
    "tags":[
-   "orders","rounds","terms","work","client","hours","never","refund"
+   "orders","rounds","terms","work","client","never","starts","price"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
@@ -734,20 +734,20 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"9bcc432339",
+   "hash":"1a4d2dce2b",
    "tags":[
-   "language","posting","arabic","client","caption","audience","both",
-   "platform"
+   "language","arabic","posting","client","caption","audience","platform",
+   "accounts"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
    [11,2,"Decision rule"],
-   [33,2,"Craft rules"],
-   [51,2,"Community rule"],
-   [58,2,"Worked mini-example"],
-   [67,2,"Platform controls for two languages (read 2026-12-14)"],
-   [80,2,"Traps"],
-   [91,2,"Choosing"]
+   [31,2,"Craft rules"],
+   [49,2,"Community rule"],
+   [56,2,"Worked mini-example"],
+   [65,2,"Platform controls for two languages (read 2026-12-14)"],
+   [78,2,"Traps"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",

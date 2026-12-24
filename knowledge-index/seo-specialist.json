@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"bde42eafa8",
+   "hash":"2aff481d93",
    "tags":[
-   "read","playbooks","frameworks","page","site","audits","indexing",
-   "links"
+   "read","playbooks","frameworks","page","site","audits","links",
+   "indexing"
   ],"sections":[
    [14,1,"SEO Specialist"],
    [16,2,"Role"],
@@ -15,19 +15,19 @@
    [81,2,"Definition of done"],
    [86,2,"Escalate"],
    [109,2,"Acting alone"],
-   [130,2,"Router"],
-   [131,3,"Playbooks"],
-   [180,3,"Frameworks"],
-   [223,3,"Templates"],
-   [229,3,"Examples"],
-   [235,3,"Checklists"],
-   [243,3,"Reference"]
+   [131,2,"Router"],
+   [132,3,"Playbooks"],
+   [181,3,"Frameworks"],
+   [224,3,"Templates"],
+   [230,3,"Examples"],
+   [236,3,"Checklists"],
+   [244,3,"Reference"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"6cdd8e9880",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","terms","free","hours","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -2143,45 +2143,46 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"5becbddac1",
+   "hash":"bf813d47eb",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
    [1,1,"Playbook: protecting SEO through a migration or redesign"],
    [11,2,"Principles"],
    [24,2,"Steps"],
-   [72,2,"Decision points"],
-   [82,2,"Refused after a drop"],
-   [91,2,"Failure modes"],
-   [99,2,"Effort"],
-   [104,2,"When several changes are asked for on one date"],
-   [127,2,"Pre-launch thresholds (one table, one rehearsal)"],
-   [149,2,"Staging that Google has already found"],
-   [161,2,"The old domain's robots.txt stays open"],
-   [172,2,"Numeric rollback triggers"],
-   [192,2,"Launch runbook by clock time"],
-   [215,2,"Forecast as ranges by phase"],
-   [252,2,"The board paragraph"],
-   [262,2,"Settings, methods and choosing"]
+   [73,2,"Decision points"],
+   [83,2,"Refused after a drop"],
+   [92,2,"Failure modes"],
+   [100,2,"Effort"],
+   [105,2,"When several changes are asked for on one date"],
+   [128,2,"Pre-launch thresholds (one table, one rehearsal)"],
+   [150,2,"Staging that Google has already found"],
+   [162,2,"The old domain's robots.txt stays open"],
+   [173,2,"Numeric rollback triggers"],
+   [193,2,"Launch runbook by clock time"],
+   [216,2,"Forecast as ranges by phase"],
+   [253,2,"The board paragraph"],
+   [263,2,"Settings, methods and choosing"]
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"e5ce5a9797",
+   "hash":"9e863bac32",
    "tags":[
-   "report","clicks","week","pages","alerts","brief","changed","check"
+   "report","clicks","weekly","alerts","pages","checks","client's",
+   "brief"
   ],"sections":[
    [1,1,"Playbook: monitoring and the ranking report"],
-   [10,2,"Setup (once)"],
-   [25,2,"Weekly (30 minutes)"],
-   [33,2,"Report (steps)"],
-   [58,2,"Decision points"],
-   [70,2,"Tone for the client"],
-   [76,2,"Failure modes"],
-   [82,2,"Effort"],
-   [89,2,"Settings read 2026-12-14"],
-   [103,2,"Advanced methods"],
-   [119,2,"More Choosing"],
-   [126,2,"Choosing the cadence"]
+   [13,2,"Setup (once)"],
+   [28,2,"Weekly, by the client's team (advice; 30 minutes)"],
+   [36,2,"Report (steps)"],
+   [61,2,"Decision points"],
+   [73,2,"Tone for the client"],
+   [79,2,"Failure modes"],
+   [85,2,"Effort"],
+   [92,2,"Settings read 2026-12-14"],
+   [106,2,"Advanced methods"],
+   [122,2,"More Choosing"],
+   [129,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",

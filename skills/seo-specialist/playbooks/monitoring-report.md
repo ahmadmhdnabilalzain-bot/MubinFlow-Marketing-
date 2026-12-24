@@ -1,9 +1,12 @@
 # Playbook: monitoring and the ranking report
 
-Trigger: each order's report, light monitoring while it runs, and after every
-release or update. Inputs: `optimisation-plan`, `measurement-plan`, `qa-report`,
-Search Console, analytics, rank tracker, change log, `seo-change-set` decision
-rules. Output: `ranking-report` ([template](../templates/ranking-report.md)).
+Trigger: each order's report, and after a release or update. No login of a
+client's is taken and we watch nothing we do not host: the client's team runs
+the alerts and weekly checks below and sends the exports. Inputs:
+`optimisation-plan`, `measurement-plan`, `qa-report`, the client's Search
+Console and analytics exports, public results, change log, `seo-change-set`
+decision rules. Output: `ranking-report`
+([template](../templates/ranking-report.md)).
 
 Verified: 2026-12-14.
 
@@ -22,7 +25,7 @@ Verified: 2026-12-14.
    [judgment]. The client's team or the web-developer sets the alerts
    from your list.
 
-## Weekly (30 minutes)
+## Weekly, by the client's team (advice; 30 minutes)
 
 1. Check alerts, the page indexing report, Crawl Stats errors if
    available, and manual actions.
@@ -32,8 +35,8 @@ Verified: 2026-12-14.
 
 ## Report (steps)
 
-1. Pull data for the full calendar month and the same month last year;
-   exports saved. Done when the numbers reconcile with the dashboard.
+1. Take the client's exports for the full calendar month and the same month
+   last year; save them. Done when the numbers reconcile with the dashboard.
 2. Separate brand and non-brand; separate languages; separate devices
    where the gap matters.
 3. Explain each movement over 15 per cent with evidence, or write
@@ -81,7 +84,7 @@ unexplained.
 
 ## Effort
 
-A report for an order 3 to 6 hours; weekly monitoring 30 minutes
+A report for an order 3 to 6 hours; the client's weekly check 30 minutes
 [judgment].
 
 

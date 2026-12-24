@@ -65,9 +65,10 @@ Verified: 2026-12-14.
 9. Day 0 checks: robots.txt, redirects sample, sitemap submitted,
    indexability of key pages, one canonical host (the other redirects
    permanently to it [S4]), analytics firing, no 5xx.
-10. Weeks 1 to 8: monitor indexed pages, 404 and 5xx, clicks by URL
-    group against baseline; fix unmapped URLs the logs and Search Console
-    reveal.
+10. Weeks 1 to 8, run by the client's team (we hold no login and watch
+    nothing we do not host): indexed pages, 404 and 5xx, clicks by URL group
+    against baseline; unmapped URLs their logs and Search Console reveal are
+    mapped in a new order.
 
 ## Decision points
 
