@@ -31,8 +31,8 @@ criteria (LEDGER 4mg).
 4. Proof inside two screens: 12 or more named customer logos, or a count with a
    named quote (name, role, firm), or a third-party rating with its source.
    Later: cases and a review or quote band.
-5. Type: at most three faces, each with one job (display, text, mono labels or
-   quotes); headline at least four times the body size, usually 56 to 100 px on
+5. Type: at most two families; mono labels or quotes are one of the two
+   (4sh); headline at least four times the body size, usually 56 to 100 px on
    desktop; body 16 px or more on a phone [judgment].
 6. Colour: one neutral ground, one action colour, at most one dark band and one
    art colour; the first screen never needs more than that.

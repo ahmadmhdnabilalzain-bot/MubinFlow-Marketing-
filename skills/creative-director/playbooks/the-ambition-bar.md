@@ -58,7 +58,8 @@ Then the supporting checks, each one line in the review:
 - The headline names a noun the buyer uses.
 - No process word, status line, language claim or inside joke
   (see the copywriter's first-screen playbook).
-- Coming-soon products are visible without taking the hero.
+- Coming-soon products on a client's site are visible without taking the
+  hero; our own site shows live products only (4ya).
 - The five concepts differ in idea, not only in colour.
 
 ## Telling a concept from a rule-follower

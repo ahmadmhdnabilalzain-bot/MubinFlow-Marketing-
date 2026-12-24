@@ -20,6 +20,7 @@ uses Lenis it is studied only: our builds keep native scroll.
 - Sector: fintech
 - Idea: an AI agency page with a neon virtual stage, floating hex
   tiles and a particle model behind pricing and demo sections
+- Not ours: the neon stage (4sd); take the depth and section order.
 - Techniques: 3d-hero, particles, dark-ui, smooth-scroll,
   scroll-scrub
 - Built with: Three.js, Lenis (likely)

@@ -90,8 +90,8 @@ item binds. Copy items hold in English and Arabic alike.
 ### G51. One grade across all media
 - Do: every image, video loop and 3D model shares one colour grade,
   contrast and lighting mood; state the grade in the build notes
-  (black and white points, tint, contrast, light direction). One bright
-  unedited stock photo on a dark WebGL page fails. Media made with
+  (black and white points, tint, contrast, light direction). No stock
+  photograph is used; a bright picture off the grade fails. Media made with
   `media_make` and `media_render` follows the same grade.
 - Check: pictures of the page and each asset side by side; the notes
   name the grade; any asset off it is regraded or cut (I2, I7).

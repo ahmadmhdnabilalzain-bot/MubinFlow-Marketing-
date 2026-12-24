@@ -23,6 +23,8 @@ const barCompareCommand = from('./sector-bar-command.mjs',
 const cardsPreviewCommand = from('./card-preview-command.mjs',
   'cardsPreviewCommand');
 const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
+const copyPagesCommand = from('./copy-pages-command.mjs',
+  'copyPagesCommand');
 const screenChoiceCommand = from('./screen-choice-command.mjs',
   'screenChoiceCommand');
 const cardsExpandCommand = from('./cards-expand-command.mjs',
@@ -52,6 +54,10 @@ const motion = from('./visual-flow-moves.mjs', 'motion');
 const pick = from('./visual-flow-moves.mjs', 'pick');
 const screensCommand = from('./visual-flow-screens.mjs', 'screensCommand');
 const send = from('./visual-flow-send.mjs', 'send');
+const syncFiledScreens = from('./filed-screens.mjs', 'syncFiledScreens');
+/** The commands that read the order's screens. */
+const READS_SCREENS = new Set(['cards', 'cards-preview', 'cards-expand',
+  'build', 'next']);
 
 const io = ({ read, write }) => ({ read, write });
 
@@ -101,6 +107,8 @@ const COMMANDS = {
     { read: flow.read }),
   'cards-preview': ({ file, opts, flow }) => cardsPreviewCommand(file, opts,
     { read: flow.read }),
+  'copy-pages': ({ file, opts, flow }) => copyPagesCommand(file, opts,
+    { read: flow.read }),
   'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
     { read: flow.read }),
   'cards-expand': ({ file, opts, flow }) => {
@@ -143,6 +151,7 @@ export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
   }
+  if (READS_SCREENS.has(cmd)) await syncFiledScreens(file, io(flow));
   // 4zq: no paid step while the profile lacks what the order holds
   if (PAID.has(cmd)) {
     const lacks = profileRefusals(flow.read(file));

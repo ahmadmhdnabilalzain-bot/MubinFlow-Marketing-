@@ -141,7 +141,7 @@ change request. [judgment]
    price. If a brief gives hours or people costs, state no price, name
    the gap and raise it with the operations-manager.
 
-Invented worked case: base 120 hours. Low case: meetings 18, QA 24,
+Invented worked case: base 120 hours. Low case: replies 18, QA 24,
 management 12, contingency 18, so 72 more and 192 hours in all. High
 case: 24, 30, 18, 30, so 102 more and 222 in all. These are the
 delivery plan: 192 to 222 hours. The hours do not change what the

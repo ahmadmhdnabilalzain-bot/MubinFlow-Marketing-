@@ -53,7 +53,8 @@ test('the maker\'s own versions of the lines are replaced', () => {
 test('the words are stated only for what the order holds', () => {
   const bare = 'x'.repeat(400);
   const both = withCardWords(bare, { live: true, demo: true });
-  assert.ok(both.length <= 400);
+  // nothing is cut to fit the label
+  assert.ok(both.startsWith(bare));
   assert.doesNotMatch(both, /Live/);
   assert.match(both, /label Example: demo with fictional data beside/);
   const noDemo = withCardWords('Plates.', { live: true, demo: false });

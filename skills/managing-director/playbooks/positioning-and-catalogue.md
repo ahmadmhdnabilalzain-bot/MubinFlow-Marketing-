@@ -22,7 +22,7 @@ Operations Manager.
    sector, by outcome, or by method; a position of "full-service
    digital" is no position.
 4. **Build the catalogue** from the five services sold: website, logo
-   and brand kit, social content, search and AI search, paid ads with
+   and brand kit, social content, SEO and GEO, paid ads with
    replies. Done when every item has scope
    counts, a price, hours and an owner.
 5. **Remove.** Drop a service if it fails two of: margin at or above

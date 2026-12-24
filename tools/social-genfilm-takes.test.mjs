@@ -168,3 +168,26 @@ test('5as: a silent shot showing another face is taken again, then held; '
   const hidden = await call('held for machine check');
   assert.equal(hidden.took, undefined);
 });
+
+test('5as: a silent shot with two people is compared face by face, and a '
+  + 'wrong or unjudged face holds it', async () => {
+  const dir = tmp();
+  const two = { spoken: false, bound: { sheets: ['a.png', 'b.png'] } };
+  const ref = faceRef({ s: two, dir });
+  assert.deepEqual(ref, ['a.png', 'b.png'].map((f) => path.join(dir, f)));
+  const file = path.join(dir, 'p2-s2.mp4');
+  const gate = (faceCast) => {
+    fs.writeFileSync(file, 'one');
+    return faceGate({ s: { id: 's2', scene: 'x' }, file, ref,
+      got: { costUsd: 1 }, spent: 0, approved: 9, d: { faceCast },
+      make: async () => ({ bytes: Buffer.from('two'), costUsd: 1 }) });
+  };
+  assert.equal((await gate(async () => ({ verdict: 'pass' }))).took,
+    undefined);
+  await assert.rejects(gate(async () => ({ verdict: 'fail',
+    reason: 'b.png' })), /does not match its cast sheet: b.png/);
+  await assert.rejects(gate(async () => ({
+    verdict: 'held for machine check', reason: 'b.png seen once' })),
+  /could not be judged: b.png seen once/);
+  await assert.rejects(gate(undefined), /cannot compare several faces/);
+});

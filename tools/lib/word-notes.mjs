@@ -3,6 +3,7 @@
 // a rule by their meaning. Only the checks moved here are listed; the
 // rest still on the make road are in docs/verification/meaning-check.md.
 import { LATER } from "./live-only.mjs";
+import { copyWordHits } from "./site-copy-gates.mjs";
 import { readinessFaults } from "./readiness-mark.mjs";
 import { bannedIn } from "./social-genfilm-look.mjs";
 import { standInHits } from "./social-piece-faults.mjs";
@@ -42,6 +43,8 @@ export function wordNotes(draft, services = []) {
     out.push(note("live / coming soon", "does this mark a product as live "
       + "or coming soon (5bk), or mean something else?"));
   }
+  if (/website|seo/.test(all)) out.push(...copyWordHits(text)
+    .map((h) => note(h.word, h.why)));
   if (SOCIAL.test(all)) {
     out.push(...bannedIn(text).map((b) => note(b.word, `a ${b.kind} word `
       + "in a scene: does it stand in for a real field?")));
