@@ -1,0 +1,66 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="base.css"><style>
+.track{height:400vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  perspective:1200px}
+.world,.room{position:absolute;inset:0;transform-style:preserve-3d}
+.room{display:grid;place-items:center;
+  transform:translateZ(calc(var(--n)*-1600px))}
+.wall{position:absolute;inset:8%;background:var(--deep);
+  transform:translateZ(-200px)}
+.word{position:relative;color:var(--ground);transform:translateZ(120px)}
+.world{transform:translateZ(calc(var(--p,0)*3200px))}
+/* stand-ins: on a site these are pictures made by a picture model */
+.cloud{position:absolute;inset:-10%;background:var(--ink);
+  opacity:var(--c,0);pointer-events:none}
+.mark{position:absolute;width:48px;height:48px;background:var(--accent);
+  left:calc(5vw + var(--p,0)*(90vw - 48px));
+  top:calc(6svh + var(--p,0)*80svh)}
+.shop{min-height:100svh;display:grid;place-content:center;gap:1rem}
+.object{width:min(60vw,22rem);aspect-ratio:1;background:var(--deep);
+  transition:opacity .3s}
+.object[data-state=b]{background:var(--accent)}
+button{font:inherit;min-height:48px;min-width:48px;padding:0 1.25rem}
+@media (max-width:600px){.wall{inset:4% 2%}}
+@media (prefers-reduced-motion:reduce){.track{height:auto}
+  .stage{position:static;height:auto;perspective:none}
+  .world,.room,.wall,.word{position:static;transform:none}
+  .wall{min-height:30svh}.word{color:var(--ink)}.cloud,.mark{display:none}}
+</style>
+<div class="track"><div class="stage">
+<div class="world">
+<div class="room" style="--n:0"><div class="wall"></div>
+  <h1 class="word">Gate</h1></div>
+<div class="room" style="--n:1"><div class="wall"></div>
+  <h1 class="word">Yard</h1></div>
+<div class="room" style="--n:2"><div class="wall"></div>
+  <h1 class="word">Saddle</h1></div>
+</div><div class="cloud"></div><div class="mark"></div></div></div>
+<section class="shop"><div class="object" data-state="a"></div>
+<div><button aria-pressed="true" data-to="a">First</button>
+<button aria-pressed="false" data-to="b">Second</button></div></section>
+<script>
+const track=document.querySelector('.track'),stage=track.firstElementChild;
+const rooms=[...document.querySelectorAll('.room')];
+let queued=false;
+function draw(){queued=false;
+  const r=track.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-stage.offsetHeight)));
+  track.style.setProperty('--p',p.toFixed(4));
+  const at=p*(rooms.length-1);
+  // the cloud is thickest half way between rooms and hides the change
+  const c=Math.max(0,1-Math.abs(at%1-.5)*5);
+  stage.style.setProperty('--c',(p>0&&p<1?c:0).toFixed(3));
+  rooms.forEach((x,i)=>x.style.visibility=
+    i<at-.5?'hidden':i>at+.6?'hidden':'visible');}
+function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('scroll',ask,{passive:true});
+  addEventListener('resize',ask);draw();}
+const object=document.querySelector('.object');
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  object.dataset.state=b.dataset.to;
+  document.querySelectorAll('button').forEach(o=>
+    o.setAttribute('aria-pressed',o===b));});
+</script>

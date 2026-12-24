@@ -129,11 +129,73 @@ module.exports = {
     await off.close();
     return out;
   },
+  'move-panels': async (p) => {
+    const read = () => p.$$eval('.panel', (l) => l.map((e) => {
+      const m = new DOMMatrix(getComputedStyle(e).transform);
+      const deg = 180 / Math.PI;
+      const ry = Math.round(Math.asin(-m.m13 / Math.hypot(m.m11, m.m12,
+        m.m13)) * deg);
+      return `ry${ry} z${Math.round(m.m43)} rx${Math.round(Math.asin(-m.m32 /
+        Math.hypot(m.m31, m.m32, m.m33)) * deg * -1)} s${Math.round(
+        Math.hypot(m.m11, m.m12, m.m13) * 100) / 100} o${getComputedStyle(e)
+        .opacity}`;
+    }));
+    await p.reload();
+    await p.waitForTimeout(120);
+    const out = { early: await read() };
+    await p.waitForTimeout(1500);
+    out.rest = await read();
+    if ((await p.viewportSize()).width > 600) {
+      await p.mouse.move(1400, 880);
+      await p.waitForTimeout(400);
+      out.lean = (await read())[1];
+      await p.hover('.panel:nth-child(1)');
+      await p.waitForTimeout(1200);
+      out.hover = await read();
+    }
+    await p.click('.panel:nth-child(2)');
+    await p.waitForURL('**/panel-page.html');
+    out.walkedTo = p.url().split('/').pop();
+    return out;
+  },
+  'move-dive': async (p) => {
+    const at = async (screens) => {
+      await scrollTo_(p, screens);
+      return p.evaluate(() => {
+        const s = document.querySelector('.stage');
+        const m = document.querySelector('.mark').getBoundingClientRect();
+        return { cloud: +s.style.getPropertyValue('--c'),
+          rooms: [...document.querySelectorAll('.room')].map((r) =>
+            (r.style.visibility === 'visible' ? 1 : 0)).join(''),
+          mark: `${Math.round(m.left)},${Math.round(m.top)}` };
+      });
+    };
+    const out = { a: await at(0), between: await at(0.75), b: await at(1.5),
+      c: await at(3), back: await at(0) };
+    out.fps = await frames(p);
+    await p.click('button[data-to=b]');
+    out.state = await p.$eval('.object', (e) => e.dataset.state);
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.reload();
+    out.calmStage = await p.$eval('.stage',
+      (e) => getComputedStyle(e).position);
+    return out;
+  },
   model: async (p) => {
     await p.waitForFunction(() => window.info, null, { timeout: 60000 });
-    await p.mouse.move(10, 100);
-    await p.waitForTimeout(1500);
+    const box = await p.$eval('canvas', (e) => e.getBoundingClientRect()
+      .toJSON());
+    const y = box.height / 2;
+    await p.mouse.move(box.width * 0.3, y);
+    await p.mouse.down();
+    await p.mouse.move(box.width * 0.6, y, { steps: 8 });
+    await p.mouse.up();
+    const released = await p.evaluate(() => window.turn);
+    await p.waitForTimeout(2500);
+    const settled = await p.evaluate(() => window.turn);
     const out = await p.evaluate(() => window.info);
+    out.released = +released.toFixed(2);
+    out.coastsTo = +settled.toFixed(2);
     await p.route('**/bottle.glb', (route) => route.abort());
     const failures = [];
     p.removeAllListeners('pageerror');

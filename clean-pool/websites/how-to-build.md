@@ -1,36 +1,53 @@
 # Websites: how to build (pictures, 3D, film, page code, phone, Arabic)
 
-For whoever builds. Direction: `how-to-think.md`. No is in `blacklist.md`
+For whoever builds. Direction: `how-to-think.md`. Movement: `how-to-move.md`. No is in `blacklist.md`
 and `cheap-look.md`. Our tools only: plain HTML, CSS, JavaScript and
 three 0.187.0 for 3D. No GSAP, Remotion, Lenis, OGL, no other 3D library,
 no smooth-scroll library. The code below ran in a browser at 1440 x 900
 and 390 x 844; the box in it stands for the client's own picture. Recipes are
-H1-H14; a bare B or C number is the blacklist's or the cheap list's.
+H1-H12; a bare B or C number is the blacklist's or the cheap list's.
 
 ## Base for every page
+The colours are NAMES. No value is given here: each comes from the client,
+and with none set the page shows magenta, lime and yellow, so it cannot
+ship by accident.
 ```css
-:root{--ink:#1c1a17;--paper:#f4f1ea;--accent:#9a3b12; /* brand's */
-  --h:clamp(2.5rem,8vw,7.5rem);--sub:clamp(1.5rem,3vw,2.5rem);
+:root{--ground:var(--brand-ground,#f0f);--ink:var(--brand-ink,#0f0);
+  --accent:var(--brand-accent,#ff0);--deep:var(--brand-deep,#f0f);
+  --alert:var(--brand-alert,#0ff);
   --body:clamp(1rem,.95rem + .25vw,1.125rem)}
-body{margin:0;background:var(--paper);color:var(--ink);
+body{margin:0;background:var(--ground);color:var(--ink);
   font:400 var(--body)/1.5 Inter,sans-serif}
 h1{font-size:var(--h);line-height:1;letter-spacing:-.02em;
-  text-wrap:balance}h2{font-size:var(--sub);line-height:1.15}p{max-width:66ch}
-a{color:var(--accent)} /* else the browser's blue shows */
+  text-wrap:balance}h2{font-size:var(--sub);line-height:1.15}
+p{max-width:66ch}a{color:var(--accent)}
 ```
-Add `<meta name="viewport" content="width=device-width">`, self-host the
-brand's fonts (else Inter and IBM Plex Sans Arabic, `font-display:swap`).
+| Name | Comes from |
+|---|---|
+| `--brand-ground` | the lightest or darkest calm tone of their material |
+| `--brand-ink` | the far tone from the ground, from logo or photo |
+| `--brand-accent` | the logo's own colour |
+| `--brand-deep` | a second tone of their place or product |
+| `--brand-alert` | a red that reads on their ground, for errors only |
+
+Self-host the brand's fonts (else Inter and IBM Plex Sans Arabic,
+`font-display:swap`); add the `width=device-width` viewport tag.
 
 ## H1. Large type and one accent
-When: every page.
-1. Measured from the base: headline 115 px at 1440, 40 px at 390; second
-   level 40 and 24 px; body 18 and 16.2 px.
+When: every page. Choose a size scale by the idea; three examples, not
+defaults:
+
+| Scale | `--h` | `--sub` | When |
+|---|---|---|---|
+| calm | `clamp(2rem,4vw,3.5rem)` | `1.5rem` | much to read, advice, care |
+| middle | `clamp(2.5rem,6vw,5.5rem)` | `2rem` | a thing shown beside words |
+| huge | `clamp(3rem,13vw,13rem)` | `2rem` | two words are the scene |
+1. Body stays 16-18 px. Headline never under 40 px desktop, 28 phone (C22).
 2. Headline of 2-4 words; rewrite if one word sits alone (C28).
-3. Sample the accent from the logo or the client's own picture. Use it for
-   the action, focus and one emphasis; nothing else. One hue (C31).
-4. Check text contrast 4.5:1 on its real ground; off-white not #FFF (B8).
-Goes wrong: seven and more sizes (C20); tracked lowercase (C25). Case: zentry 1, bennos-light 13-18; colour held then released,
-chartogne-taillet 19-24.
+3. Accent for the action, focus and one emphasis; one hue (C31).
+4. Text contrast 4.5:1 on its real ground; no #FFF (B8).
+Case: huge, zentry 1; capitals, bennos-light 13-18; colour held then
+released, chartogne-taillet 19-24.
 
 ## H2. A scene tied to the native scroll, both ways
 When: a change the visitor drives.
@@ -132,7 +149,9 @@ const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
 r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
-scene.background=new THREE.Color(0x6b6258);
+const ground=getComputedStyle(document.documentElement)
+  .getPropertyValue('--brand-deep').trim(); // fail if empty
+scene.background=new THREE.Color(ground);
 scene.environment=new THREE.PMREMGenerator(r)
   .fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35;
 const key=new THREE.DirectionalLight(0xfff1e0,1.1);
@@ -210,9 +229,9 @@ page) on these tiny pages; a real page must be measured again.
 
 ## H8. Reduced motion
 Under `prefers-reduced-motion:reduce`: tall scroll tracks become plain
-   stacked parts, no masks, no view transition, no film autoplay, no
-   pointer turning. Every word and action stays.
-Keep fades of 0.2 s or less. Goes wrong: the second state exists only in the animation.
+stacked parts; no masks, view transition, film autoplay or pointer
+movement. Every word and action stays. Fades of 0.2 s or less are fine.
+Goes wrong: the second state exists only in the animation.
 
 ## H9. States: hover, press, focus, loading, empty, error
 ```css
@@ -267,7 +286,9 @@ None of the 54 cases is in Arabic: this comes from our own measured page.
 2. Logical properties only: `margin-inline-start`, `padding-inline`,
    `inset-inline-end`, `text-align:start`. Grid and flex mirror themselves.
 3. Font: the brand's Arabic face, else IBM Plex Sans Arabic, loaded.
-4. Line height: body 1.8, headlines 1.6; never track (C102, C103).
+4. Line height, measured with Plex Arabic at 40, 64 and 115 px: body 1.8;
+   a headline without vowel marks 1.4 (least 1.35-1.39); with stacked
+   marks 1.75 (least 1.67 at weight 400, 1.75 at 600). Never track (C102).
 5. Flip arrows and progress (`[dir=rtl] .arrow{transform:scaleX(-1)}`);
    never flip photos, logos, clocks or numbers.
 6. Phone numbers and Latin names inside `<bdi dir="ltr">`. Do not put
@@ -275,26 +296,5 @@ None of the 54 cases is in Arabic: this comes from our own measured page.
    means left and it lands on the wrong side (we measured this).
 7. One digit kind on the page (C106). Mirror scroll movement sideways:
    what enters from the right in English enters from the left.
-Measured: headline 115 on 184 px (1440), 40 on 64 (390); body 18 on 32.4
+Measured: headline 115 on 161 px (1440), 40 on 56 (390); body 18 on 32.4
 and 16.2 on 29.1; link right, number left; no sideways scroll.
-## H13. Text and part entrances, and the script failing
-```html
-<script>document.documentElement.className='js'</script>
-<style>.js .in{opacity:0;transform:translateY(.4em);
-  transition:opacity .6s,transform .6s cubic-bezier(.2,.7,0,1)}
-.js .in.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .in{transform:none}}</style>
-<script type="module">const seen=new IntersectionObserver(l=>{
-  for(const x of l)if(x.isIntersecting){x.target.classList.add('on');
-    seen.unobserve(x.target);}},{threshold:.4});
-document.querySelectorAll('.in').forEach(e=>seen.observe(e));</script>
-```
-Words arrive whole, under 1 s, not the same rise everywhere (C72, C74).
-Hidden only under `.js`, so without script all text shows (measured). A
-model that fails to load leaves the poster and reports the error.
-## H14. Film scrubbed by the scroll
-Encode with a key frame every 6 frames (`-g 6 -an`); H2's wrapper, a
-`muted playsinline` video pinned, then per frame:
-`if(v.duration&&!v.seeking)v.currentTime=p*(v.duration-.05)`, asked again
-on `seeked`. Phone: a 720p or lighter cut; reduced motion: the still.
-Measured: 0 s, about 2.9 of 6 s at half, 0 again. Case: anduril 19-24.

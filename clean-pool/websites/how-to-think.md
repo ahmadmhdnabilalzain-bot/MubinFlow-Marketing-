@@ -89,46 +89,49 @@ Write each concept as this card. An empty line means it is not ready.
 9. What we still need from the client, asked by name.
 
 Figures: first content within 2.5 s (R22); no loader holding the action,
-even where a case opens slower (B27). A scene change about 2 s, text in under 1
-s
-(`standard.md`). Menus and hovers: take the nearest case's time.
+even where a case opens slower (B27). A scene change about 2 s, text in
+under 1 s (`standard.md`). Menus and hovers: take the nearest case's time.
 Goes wrong: a hover that is the only way to learn something (B29); a
 "pointer" moment on a phone left blank (C100); sound that starts itself.
 Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble
 19-24; press lightship 17-22.
 
-## T4. The page as one story, part by part
+## T4. The page as one story: the visitor's questions
 
-1. Give the page one question the visitor arrives with, and answer it in
-   order. Each part has one job; a part without a job goes.
+A visitor arrives with questions. These are NOT parts, NOT sections and
+NOT an order; a page that runs them as six blocks is the template (B1).
 
-   | Part | Job | Must show |
-   |---|---|---|
-   | First screen | "what is this, is it for me" | their thing, one action |
-   | Proof | "can they do it" | real work, a named sourced fact |
-   | How it goes | "what happens to me" | steps, with their real pictures |
-   | Choice or price | "what do I pick" | options, real price or "ask" |
-   | Doubts | "what stops me" | the honest answers, in their words |
-   | Ask | "do it now" | one action, phone and hours |
+| Question | What answers it (real things only) |
+|---|---|
+| What is this, is it for me? | their thing, seen at once |
+| Can they really do it? | real work, one named, sourced fact |
+| What happens to me? | the steps, with their own pictures |
+| What do I pick, what does it cost? | options; a real price or "ask" |
+| What stops me? | honest answers, in their words |
+| How do I start? | one action, phone, hours |
 
-2. Order by what the buyer needs first, not by company habit.
-3. Keep one device from first to last (a light bar, one mark, one path);
-   it changes each part and also carries between parts (C111, C112).
-4. Vary the form of each part: full-bleed, short, tall (C8-C13).
+1. Write the questions in THIS buyer's words; drop those they never ask,
+   add the ones they do.
+2. One scene may answer three of them. A question may run through the whole
+   page (the price that follows the choices).
+3. Across the five concepts no two answer them in the same order or the
+   same form. Put the five side by side and check.
+4. Keep one device from first to last (a light bar, a mark, a path); it
+   answers, and carries between answers (C111, C112).
 5. Every press into a product or service lands on its own page: what it
    is, who it is for, what it does, what to do next (R18).
-   A true quote with a name may be one large line of Proof (C86); never a
-   testimonial section. A licence or qualification is stated as plain fact.
-6. Plan these too: each product's own page in a line, menu, 404, form sent,
-form failed, nothing-to-show,
-   footer with licence number as plain fact (B35).
+6. A true quote with a name may be one large line (C86), never a section.
+7. Also plan: each product's page in a line, menu, 404, sent, failed,
+   nothing-to-show, and the footer with the licence number (B35).
 
-Figures: one idea to a screen; three to eight parts is a working range,
-not a standard. Prices only if the client gave them; never invent.
-Goes wrong: the first screen is strong and the rest are cards (B3, C111);
-a testimonial or logo wall put in by habit.
-Case: casa-momo's end asks for one thing (9-12); forge-automotive shows
-craft, then car, then contact (2-3, 12); on-energy unit then yard (19-24).
+Worked example, not a stack (a dry cleaner): one shirt hangs mid-screen
+for the whole page. It arrives creased and marked; the hand's scroll takes
+the mark out and presses it where it hangs (can they do it); a switch
+turns it into a kandura, then a silk dress, each with its price on a paper
+ticket (what, how much); the ticket is one mark that travels, fills in the
+pick-up time, and ends as the button (how to start). Doubts ("will you
+ruin it?") are pinned to the collar they concern. No section headings.
+Case: lightship one stage (17-22); kombu one layout that changes (13-18).
 
 ## T5. Why a picture is made
 
@@ -154,23 +157,23 @@ and picture were planned as one.
 
 The client picks one; we advise one (R12). Ask in this order:
 
-1. Must the visitor turn, open or choose it? Yes: live 3D (model, light,
+1. Must the visitor turn, open or choose a thing? Live 3D (model, light,
    three 0.187.0). Case: m2-clinic 11-16, rivian 17-22.
-2. Is the proof a real place, hand, machine or person? Yes: film.
+2. Is the place itself the idea, and the visitor moves through it? Live
+   3D. Case: igloo-inc 17-22, messenger-abeto, kriss-ai 19-24.
+3. Is the proof a real place, hand, machine or person? Film.
    Case: on-energy 19-24, forge-automotive 13-18.
-3. Is it a thing that needs perfect light or liquid that a phone cannot
-   draw live? Yes: 3D made in advance, shown as film or stills.
-   Case: kombu 13-18, springs 21-28.
-4. None, or a policy, form or buying page: stills with quiet movement.
+4. Is it a thing needing perfect light or liquid a phone cannot draw live?
+   3D made in advance, as film or stills. Case: kombu 13-18, springs 21-28.
+5. None, or a policy, form or buying page: stills with quiet movement.
 
-Two yes answers: take the one that proves the idea; live 3D only if the
-visitor must work it. Write the reason as: "<choice> because the visitor must
-<verb> <thing>,
-which <other choices> cannot do." Needs live 3D: a clean model of their
-own thing with real materials (B16); if they have none, say what photos a
-model is made from. Needs film: real footage or generated film that shows
-this firm (B18); generated film never stands in for their real job,
-person, animal, premises or result.
+Two yes answers: take the one that proves the idea. Write the reason as:
+"<choice> because the visitor must <verb> <thing>, which <other choices>
+cannot do." Live 3D needs a clean model of their own thing or place with
+real materials (B16); if none, say which photos it is modelled from. Film
+needs real footage, or generated film that shows this firm's kind of
+scene (B18), never standing in for their real job, person, animal,
+premises or result.
 
 ## T7. A full brief, nothing dropped
 
@@ -252,7 +255,7 @@ light passing and the silt gone (the way of m2-clinic, 11-16).
   1350 px (m2-clinic). Spacing 4, 8, 16, 24, 40, 64, 104.
   `grid-template-columns:repeat(12,minmax(0,1fr))`.
 - Pointer: one object answers (C76): ease toward it each frame,
-  `turn+=(want-turn)*.12`, stop when close (`how-to-build.md` H5).
+  `turn+=(want-turn)*.12`, stop when close (`how-to-move.md` M3, M6).
 - Opening: none needed; if one, 2 s at most, any press skips, page loaded
   behind it (B27).
 - Lightest tool first: CSS, then a few lines of script, then film, then

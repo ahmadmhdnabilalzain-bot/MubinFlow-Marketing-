@@ -1,4 +1,5 @@
 <!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="base.css"><style>
 .stage{position:relative;height:100svh}
 canvas{display:block;width:100%;height:100%}
@@ -23,7 +24,10 @@ r.toneMappingExposure=.8;
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene();
 // glass needs a real ground behind it, or it renders flat white
-scene.background=new THREE.Color(0x6b6258);
+const token=getComputedStyle(document.documentElement)
+  .getPropertyValue('--brand-deep').trim();
+if(!token)console.error('no brand colour for the ground');
+scene.background=new THREE.Color(token||'#f0f');
 scene.environment=new THREE.PMREMGenerator(r)
   .fromScene(new RoomEnvironment(),.04).texture;
 scene.environmentIntensity=.35;
@@ -47,12 +51,21 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(6,6),
 floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 cam.position.set(0,.9,phone?3.6:2.8);cam.lookAt(0,.45,0);
 await r.compileAsync(scene,cam);
-let want=0,turn=0,raf=0;
-function draw(){raf=0;turn+=(want-turn)*.12;spin.rotation.y=turn;
-  r.render(scene,cam);
-  if(Math.abs(want-turn)>.001)raf=requestAnimationFrame(draw);}
+// weight: the hand sets a speed, the speed dies away
+let turn=0,speed=0,held=null,raf=0;
+function draw(){raf=0;
+  if(held===null){turn+=speed;speed*=.94;}
+  spin.rotation.y=turn;r.render(scene,cam);window.turn=turn;
+  if(held!==null||Math.abs(speed)>.0005)raf=requestAnimationFrame(draw);}
 function ask(){if(!raf)raf=requestAnimationFrame(draw);}
-addEventListener('pointermove',e=>{want=(e.clientX/innerWidth-.5)*1.2;ask();});
+c.style.touchAction='pan-y'; // a vertical swipe still scrolls the page
+c.addEventListener('pointerdown',e=>{held=e.clientX;speed=0;
+  c.setPointerCapture(e.pointerId);ask();});
+c.addEventListener('pointermove',e=>{if(held===null)return;
+  const d=(e.clientX-held)*.008;turn+=d;
+  speed=Math.max(-.12,Math.min(.12,d));held=e.clientX;ask();});
+for(const t of ['pointerup','pointercancel'])
+  c.addEventListener(t,()=>{held=null;ask();});
 addEventListener('resize',()=>{r.setSize(c.clientWidth,c.clientHeight,false);
   cam.aspect=c.clientWidth/c.clientHeight;
   cam.updateProjectionMatrix();ask();});
