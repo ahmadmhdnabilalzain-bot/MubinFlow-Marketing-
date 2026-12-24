@@ -111,8 +111,10 @@ function pointing(o: StageOptions, b: Built, s: State, sway: Vector2) {
 function walking(o: StageOptions, b: Built, s: State, wake: () => void) {
   const walk = (leaf: number, rect: Rect, dir: 1 | -1, from: number) =>
     new Promise<void>((done) => {
-      const end = arrivalPose(b.leaves[leaf]!.surface,
-        { ...rect, y: rect.y - top(o) }, s.view, FOV);
+      // the screen covers the top of the page's picture, at its width
+      const face = b.leaves[leaf]!.surface;
+      const end = arrivalPose(face, { x: rect.x, y: rect.y - top(o),
+        w: rect.w, h: rect.w * face.height / face.width }, s.view, FOV);
       s.trip = { leaf, t: from, dir, end, done };
       wake();
     });

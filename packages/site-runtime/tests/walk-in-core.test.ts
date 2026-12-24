@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseWalkIn } from "../src/walk-in/spec";
-import { arrivalPose, projectPoint, surfaceSize, targetRect }
+import { arrivalPose, projectPoint, screenCrop, surfaceSize, targetRect }
   from "../src/walk-in/pose";
 import { createFlow, slugOfHash } from "../src/walk-in/flow";
 
@@ -70,6 +70,20 @@ describe("the end of the walk-in", () => {
     const t = surfaceSize(1074, 1376, 1.6, 1.0);
     expect(t.width / t.height).toBeCloseTo(1074 / 1376, 6);
     expect(t.height).toBeCloseTo(1.0, 6);
+  });
+});
+
+describe("a picture on the recess", () => {
+  it("shows a tall capture's top across the whole width", () => {
+    const c = screenCrop(1074, 1376, 1.6, 1.0);
+    expect([c.width, c.height]).toEqual([1.6, 1.0]);
+    // the part shown has the recess' shape: nothing is stretched
+    expect(1074 / (1376 * c.shown)).toBeCloseTo(1.6, 6);
+  });
+  it("shows a wide picture whole", () => {
+    const c = screenCrop(1600, 824, 1.6, 1.0);
+    expect(c.shown).toBe(1);
+    expect(c.width / c.height).toBeCloseTo(1600 / 824, 6);
   });
 });
 

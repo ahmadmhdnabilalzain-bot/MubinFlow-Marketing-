@@ -23,6 +23,7 @@ export async function openPage(root: HTMLElement, stage: Stage | null,
   page.scrollTop = 0;
   root.inert = true;
   root.dataset.inside = String(leaf);
+  delete root.dataset.leaving;
   await picture(page);
   if (mine !== turn) return;
   await stage?.enter(leaf, rectOf(page), instant);
@@ -36,6 +37,7 @@ export async function closePage(root: HTMLElement, stage: Stage | null,
   const mine = ++turn, page = pageOf(leaf);
   const rect = rectOf(page);
   delete root.dataset.inside;
+  root.dataset.leaving = "";
   root.inert = false;
   page.classList.remove("shown");
   page.inert = true;
@@ -48,4 +50,5 @@ export async function closePage(root: HTMLElement, stage: Stage | null,
     if (mine === turn || !root.dataset.inside) page.hidden = true;
   }, 240);
   await left;
+  if (mine === turn) delete root.dataset.leaving;
 }

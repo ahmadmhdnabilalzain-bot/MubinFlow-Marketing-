@@ -52,9 +52,9 @@ transition:transform .25s,color .25s;color:var(--slate)}
 .wi-3d .wi-leaf.on .wi-name{color:var(--paper);transform:scale(1.14)}
 .wi-3d .wi-leaf.on .wi-name{box-shadow:inset 0 -2px var(--accent)}
 .wi-3d .wi-leaf.off{opacity:.55}
-.wi-head,.wi-3d .wi-leaf{transition:opacity .3s .85s}
-.wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf{opacity:0;
-transition-delay:0s}
+.wi-head,.wi-3d .wi-leaf{transition:opacity .3s}
+.wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,
+.wi[data-leaving] .wi-head,.wi[data-leaving] .wi-leaf{opacity:0}
 .wi-page{position:fixed;inset:0;z-index:10;overflow-y:auto;
 overscroll-behavior:contain;background:var(--ink);opacity:0;
 transition:opacity .22s linear;scrollbar-width:thin}

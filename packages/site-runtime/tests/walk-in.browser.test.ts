@@ -124,6 +124,25 @@ describe("walking in and out", () => {
   });
 });
 
+describe("the words on the way out", () => {
+  it("stay hidden until the camera is back", async () => {
+    const { page } = await open("#/a");
+    await arrived(page);
+    await page.keyboard.press("Escape");
+    const seen = await page.evaluate(() => new Promise<string[]>((done) => {
+      const head = document.querySelector(".wi-head")!, early: string[] = [];
+      const look = () => {
+        if (!window.walkIn!.stage!.state().travelling) return done(early);
+        const o = +getComputedStyle(head).opacity;
+        if (o > 0.05) early.push(o.toFixed(2));
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    }));
+    expect(seen).toEqual([]);
+  });
+});
+
 describe("other ways in", () => {
   it("scroll turns the leaves one by one", async () => {
     const { page } = await open();

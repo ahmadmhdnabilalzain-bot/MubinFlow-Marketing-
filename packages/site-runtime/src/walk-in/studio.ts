@@ -77,6 +77,13 @@ export function floor(model: Object3D, ink: string): Group {
   const g = new Group();
   const mirror = model.clone(true);
   mirror.scale.y = -1;
+  // the floor mirrors the metal only: close up, a mirrored screen reads
+  // as a second, upside-down page
+  mirror.traverse((o) => {
+    if (o instanceof Mesh && o.material instanceof MeshBasicMaterial) {
+      o.visible = false;
+    }
+  });
   const rgb = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
   const a = (v: number) => `rgba(${rgb.join(",")},${v})`;
   const veil = sheet(fade([[0, a(0.84)], [0.3, a(0.9)], [0.55, a(1)],

@@ -40,6 +40,18 @@ export function surfaceSize(imgW: number, imgH: number, recessW: number,
   return { width: imgW * k, height: imgH * k };
 }
 
+/** The picture as the recess shows it: whole, or, when it is taller
+ * than the recess, its top at full width. `shown` is the part of the
+ * picture's height on screen. Never stretched. */
+export function screenCrop(imgW: number, imgH: number, recessW: number,
+  recessH: number): { width: number; height: number; shown: number } {
+  const own = imgW / imgH, recess = recessW / recessH;
+  if (own >= recess) {
+    return { ...surfaceSize(imgW, imgH, recessW, recessH), shown: 1 };
+  }
+  return { width: recessW, height: recessH, shown: own / recess };
+}
+
 /** The camera, square to the screen, that draws it into `rect`. */
 export function arrivalPose(s: Surface, rect: Rect, view: Viewport,
   fovDeg: number): Pose {

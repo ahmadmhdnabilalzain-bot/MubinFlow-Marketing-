@@ -6,7 +6,7 @@ import {
   TextureLoader, Vector3, type Object3D, type Texture,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { surfaceSize, type Surface } from "./pose";
+import { screenCrop, type Surface } from "./pose";
 
 export interface Leaf {
   group: Object3D;
@@ -44,8 +44,10 @@ async function leafOf(root: Object3D, i: number, url: string,
   if (!group || !mark) throw new Error(`walk-in: the model has no leaf ${i}`);
   const map = await texture(url, aniso);
   const img = map.image as HTMLImageElement;
-  const size = surfaceSize(img.naturalWidth, img.naturalHeight,
+  const size = screenCrop(img.naturalWidth, img.naturalHeight,
     mark.userData.w as number, mark.userData.h as number);
+  map.repeat.set(1, size.shown);
+  map.offset.set(0, 1 - size.shown);
   const screen = new Mesh(new PlaneGeometry(size.width, size.height),
     new MeshBasicMaterial({ map, toneMapped: false }));
   screen.position.z = 0.002;
