@@ -1,5 +1,4 @@
 # Websites: what looks cheap or poorly designed (all of it is a no)
-
 Read with `blacklist.md`, `rules.md`. Every line stops the piece (LEDGER 5co).
 No score, seat, setting or flag lets one pass; no "minor"; the client never sees
 it. [code] is measured on the rendered page and the plan; [eye] is looked for by
