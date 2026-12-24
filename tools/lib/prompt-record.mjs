@@ -38,14 +38,15 @@ export const requiredGuides = (model) => [...new Set(makerRows(model)
 export const marksOf = (files) => files.map((file) => ({ file,
   sha256: sha(read(file)) }));
 
-/** The record of one written and second-read prompt. `guides`: what the
- * writer was handed beyond the maker's pages. */
+/** The record of one written and second-read prompt. `guides`: the files
+ * the writer was handed; left out, the maker's pages (the road must then
+ * have handed them whole). */
 export function buildRecord({ prompt, model, seat = WRITER_SEAT,
   writerModel, writerCallId, reviewCallId, followed, adjustments = [],
-  guides = [] }) {
+  guides }) {
   return { seat, model: writerModel ?? seatModel(seat), writerCallId,
     reviewCallId, maker: model,
-    guides: marksOf([...new Set([...requiredGuides(model), ...guides])]),
+    guides: marksOf([...new Set(guides ?? requiredGuides(model))]),
     followed: list(followed), adjustments, promptSha: sha(prompt) };
 }
 

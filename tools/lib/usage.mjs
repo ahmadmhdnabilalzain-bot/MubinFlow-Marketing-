@@ -34,6 +34,7 @@ import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
+import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
@@ -637,6 +638,9 @@ export async function gatedFetch(url, init = {}) {
   checkCap(c, dir, e, r.provider);
   if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
     + 'door: give the test a stand-in fetch');
+  // 5bq: a maker is paid only for the words on record
+  const mayPay = takeRecord(r, dir);
+  if (mayPay.why) fail(`job ${c.job ?? "none"}: ${mayPay.why}`);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();

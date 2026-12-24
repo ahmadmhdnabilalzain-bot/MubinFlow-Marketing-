@@ -21,6 +21,8 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
 import { openPool } from "./gen-loop-pool.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
+import { FOLLOWED, fixedWords, followedOf, missingWords, recordPlan }
+  from "./loop-record.mjs";
 import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
   STEPS } from "./gen-loop-record.mjs";
 
@@ -44,7 +46,8 @@ async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
   const seg = carried(ctx.pool.segments);
-  const system = FORM[step];
+  const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
+    : FORM[step];
   const want = step === "review" ? isOpus : isSonnet;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
@@ -58,6 +61,11 @@ async function ask(ctx, step, model, task, files = []) {
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
   if (step !== "review") ctx.planId = a.callId;
+  if (step === "draft") ctx.prompt.writer = a.callId;
+  if (step === "review") {
+    ctx.prompt.review = a.callId;
+    ctx.prompt.followed = followedOf(a.text);
+  }
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
@@ -83,8 +91,8 @@ async function draftStep(ctx, media) {
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
   const bans = isWeb(ctx.job) ? g.text : "";
-  const task = bans ? `${bans}\n\n--- job ---\n${ctx.job.task}`
-    : ctx.job.task;
+  const job = `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
+  const task = bans ? `${bans}\n\n--- job ---\n${job}` : job;
   const first = await readAnswer((t) => ask(ctx, "draft",
     ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
   (text) => text);
@@ -146,6 +154,10 @@ const makeSteps = (ctx) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
   render: async (plan) => {
+    const lacks = missingWords(plan, ctx.job.fixed);
+    if (lacks.length) throw new LoopRefusal("the reviewed prompt lacks "
+      + `the fixed words: ${lacks.join(" ")}`);
+    recordPlan(ctx, plan);
     const r = await ctx.ports.render({ plan, stage: "final",
       job: ctx.job, planId: ctx.planId });
     noteRender(ctx.record, r);
@@ -180,7 +192,7 @@ export async function generate(job, ports) {
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     status: "open" };
-  const ctx = { job, ports, models, pool, record };
+  const ctx = { job, ports, models, pool, record, media, prompt: {} };
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)
