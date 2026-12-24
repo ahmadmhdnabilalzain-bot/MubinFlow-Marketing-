@@ -175,6 +175,8 @@ const WEB = rows("optional", [
     "off"],
   ["MARKETING_CHAT_MODEL", "model of the intake chat", "the default"],
   ["MARKETING_CHAT_STANDIN", "stand-in chat (development)", "off"],
+  ["MARKETING_CHAT_STANDIN_SECONDS", "stand-in reply delay (development)", "0"],
+  ["MARKETING_CHAT_STANDIN_HANG", "stand-in hung turns (development)", "0"],
   ["MARKETING_SCENE_STANDIN", "stand-in scene (development)", "off"],
   ["MARKETING_ADS_FIXTURE", "recorded ads door, refused in production",
     "off"],
