@@ -131,12 +131,12 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   tell no price. (Replaced in part by 4ro, 4vf.)
 - 4bp: Never ask the client what can be found: read their website and linked
   social pages first. (Replaced in part by 4bq.)
-- 4bq: Brief as an open talk, not a fixed list: who buys, what they use today,
-  what differs; never ask figures they hold. Still ask: prices or offers? Leads
-  to WhatsApp or platform messages? Which emirate or all UAE? Who answers
-  messages and comments, us or the client? (Replaced in part by 4um, 4ze, 5by.)
-- 4br: Offer set questions as tick boxes, not chat questions. (Replaced in part
-  by 4um, 4ze, 5by.)
+- 4bq: The interview is an open talk the agent leads (5by), with no list of
+  questions; never ask figures the client holds. (Replaced in part by 4um, 4ze,
+  5by.)
+- 4br: Tick boxes are only for the client's own set-up screen (accounts,
+  language, permissions, approvals), never a script inside the talk. (Replaced
+  in part by 4um, 4ze, 5by.)
 - 4bs: Monthly terms, sign-up, the app's place and look (owner, 2026-12-07) | -
   **The owner is shown the interface**: screens are sent to him, not described.
 - 4bt: Providers: sound (voice, music, effects) from ElevenLabs; editing in
