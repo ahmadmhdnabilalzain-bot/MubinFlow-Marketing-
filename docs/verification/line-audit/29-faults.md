@@ -19,34 +19,35 @@ Each entry: file, line, what it said, what it says now, why.
   shot on site". Now "the client filmed". We do not shoot.
 - skills/industry-playbooks/real-estate.md, line 188: "call listening" as a
   budget item. Now "the client's own call review". We make no calls.
-- skills/judge-standards/standards-ad.md: three findings on generated text, not edited; detail
-  is in the report to the lead (web floor checks, reference count, headline
-  word line).
-- skills/judge-standards/standards-post.md: three findings on generated text, not edited; detail
-  is in the report to the lead (web floor checks, reference count, headline
-  word line).
-- skills/judge-standards/standards-story.md: three findings on generated text, not edited; detail
-  is in the report to the lead (web floor checks, reference count, headline
-  word line).
-- skills/judge-standards/standards-logo.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-ui-component.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-kit.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-deck.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-email.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-report.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-guide.md: web-page floor checks listed for a piece that is
-  not a web page (generated, not edited).
-- skills/judge-standards/standards-page.md: the headline fail line differs from the settled
-  website rule (generated, not edited; clash already filed in
+- skills/judge-standards/standards-ad.md: three findings on generated text, not
+  edited; detail is in the report to the lead (web floor checks, reference
+  count, headline word line).
+- skills/judge-standards/standards-post.md: three findings on generated text,
+  not edited; detail is in the report to the lead (web floor checks, reference
+  count, headline word line).
+- skills/judge-standards/standards-story.md: three findings on generated text,
+  not edited; detail is in the report to the lead (web floor checks, reference
+  count, headline word line).
+- skills/judge-standards/standards-logo.md: web-page floor checks listed for a
+  piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-ui-component.md: web-page floor checks
+  listed for a piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-kit.md: web-page floor checks listed for a
+  piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-deck.md: web-page floor checks listed for a
+  piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-email.md: web-page floor checks listed for a
+  piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-report.md: web-page floor checks listed for
+  a piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-guide.md: web-page floor checks listed for a
+  piece that is not a web page (generated, not edited).
+- skills/judge-standards/standards-page.md: the headline fail line differs from
+  the settled website rule (generated, not edited; clash already filed in
   org/settled/more-copywriter.json).
-- skills/judge-standards/standards-card-page.md: the headline fail line differs from the settled
-  website rule (generated, not edited; clash already filed in
+- skills/judge-standards/standards-card-page.md: the headline fail line differs
+  from the settled website rule (generated, not edited; clash already filed in
   org/settled/more-copywriter.json).
-- skills/judge-standards/guidelines.md: lines 70, 176, 577: the speed pass lines differ from
-  the settled speed rule (from org/floor-guidelines.json, not edited).
+- skills/judge-standards/guidelines.md: lines 70, 176, 577: the speed pass
+  lines differ from the settled speed rule (from org/floor-guidelines.json, not
+  edited).
