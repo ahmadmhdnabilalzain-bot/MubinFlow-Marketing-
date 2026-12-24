@@ -73,3 +73,8 @@
 - docs/standards/app-design-study.md:124-125: cited a design-foundations
   "10 percent" rule that the pack does not have; now points to
   app-design.md. Why: phone-sizes-arabic.md sizes by x-height.
+- docs/standards/card-bans.md:280-282: ruling 4 made English and Arabic
+  faces the default; now the client's answer rules. Why: 5bf.
+- CODE (not edited): tools/lib/card-ban-pair.mjs:23-26 fails any card
+  whose two faces run the same direction, so a one-language two-faced
+  card is refused, against 5bf.
