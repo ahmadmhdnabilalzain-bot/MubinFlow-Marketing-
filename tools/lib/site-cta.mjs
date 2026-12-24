@@ -24,41 +24,46 @@ export const destinationOf = (p, host) => (p.kind === 'app' ? appAt(host)
 export const enquiryAt = (f) => (list(f.pages)
   .some((n) => /^contact/i.test(n)) ? '/contact' : '#form');
 
-/** The products whose actions the page carries, in button order. */
+/** The writer's key of the button at `i`. */
+export const ctaKey = (i) => (i ? `ctaLabel${i + 1}` : 'ctaLabel');
+
+/** The products whose actions the page carries, in button order: the
+ * home page carries every one (5bi). */
 export function actionsOn(name, f) {
   if (isHome(name)) return list(f.products).filter((p) => p.kind)
-    .sort((a, b) => (a.kind === 'app') - (b.kind === 'app')).slice(0, 2);
+    .sort((a, b) => (a.kind === 'app') - (b.kind === 'app'));
   const own = productOf(name, f);
   return own?.kind ? [own] : [];
 }
 
 /** What the writer is told of the page's buttons. */
 export function ctaRule(name, f) {
-  const [one, two] = actionsOn(name, f);
+  const [one, ...more] = actionsOn(name, f);
   if (!one) return '';
   return `\n\`ctaLabel\` is the button "${one.label}" for ${one.name}.`
-    + (two ? ` Also answer "ctaLabel2", the button "${two.label}" for `
-      + `${two.name}.` : '');
+    + more.map((p, i) => ` Also answer "${ctaKey(i + 1)}", the button "${
+      p.label}" for ${p.name}.`).join('');
 }
 
-export function ctaFaults(name, f, a, keys = ['ctaLabel', 'ctaLabel2']) {
+export function ctaFaults(name, f, a) {
   return actionsOn(name, f).flatMap((p, i) => {
-    const said = String(a[keys[i]] ?? '').trim().toLowerCase();
-    return said.startsWith(starts(p.label)) ? [] : [{ field: keys[i],
+    const said = String(a[ctaKey(i)] ?? '').trim().toLowerCase();
+    return said.startsWith(starts(p.label)) ? [] : [{ field: ctaKey(i),
       fault: `must be the "${p.label}" action of ${p.name}` }];
   });
 }
 
-export const secondAr = (name, f) => (actionsOn(name, f).length > 1
-  ? ' Also answer "ctaLabel2Ar" for the second button.' : '');
+export const secondAr = (name, f) => actionsOn(name, f).slice(1)
+  .map((p, i) => ` Also answer "${ctaKey(i + 1)}Ar" for the button of ${
+    p.name}.`).join('');
 
 export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();
   const acts = actionsOn(name, f);
-  const first = { label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
+  const label = (i) => ({ en: t(en[ctaKey(i)]), ar: t(ar[`${ctaKey(i)}Ar`]) });
+  const first = { label: label(0),
     destination: acts[0] ? destinationOf(acts[0], f.host)
       : /^contact/i.test(name) ? '/contact#form' : enquiryAt(f) };
-  return acts[1] ? [first, { label: { en: t(en.ctaLabel2),
-    ar: t(ar.ctaLabel2Ar) }, destination: destinationOf(acts[1], f.host) }]
-    : [first];
+  return [first, ...acts.slice(1).map((p, i) => ({ label: label(i + 1),
+    destination: destinationOf(p, f.host) }))];
 }

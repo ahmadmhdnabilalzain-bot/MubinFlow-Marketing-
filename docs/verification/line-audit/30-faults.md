@@ -538,3 +538,18 @@ Each entry: file, line as read, what it said, what it says now, why.
   advance. Why: 4qs.
 - skills/managing-director/playbooks/pricing-and-packaging.md line 38. Said:
   the quotation. Now: the price. Why: we send no quote.
+
+## Final sweep, part two
+
+- skills/managing-director/checklists/proposal-pre-release.md line 37. Said:
+  voice-over artist listed. Now: removed. Why: no voice actor is hired.
+- skills/managing-director/library/l5/culture.md line 76. Said: a written
+  on-call list. Now: no on-call list. Why: agents work at any hour (RULINGS).
+- skills/managing-director/playbooks/rooms-and-representation.md line 37. Said:
+  fallback is a paid diagnostic or meeting. Now: smaller package or written
+  follow-up. Why: no paid diagnostic (4rw); no meetings.
+- skills/managing-director/playbooks/rooms-and-representation.md line 45. Said:
+  price from the cost sheet; speed traded. Now: owner's price; new order. Why:
+  4ml, 4qy.
+- skills/managing-director/templates/proposal.md line 51. Said: English and
+  Arabic by default. Now: the client's chosen languages. Why: 5bf.

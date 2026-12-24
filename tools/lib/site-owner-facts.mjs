@@ -72,6 +72,12 @@ export function projectFaults(pages) {
   ]);
 }
 
+/** 5bi: the English Projects page's button reads "Book a walkthrough". */
+export const walkthroughFaults = (pages) => pages
+  .filter((p) => PROJECTS.test(p.file) && !/(^|\/)ar\//.test(p.file)
+    && !mainOf(p.html).includes('Book a walkthrough'))
+  .map((p) => `${p.file}: the button is not "Book a walkthrough"`);
+
 const MENU = /<nav[^>]*id="site-menu"[^>]*>([\s\S]*?)<\/nav>/;
 const LIST = /<select[^>]*name="product"[^>]*>([\s\S]*?)<\/select>/;
 const GROUPED = />\s*(Products|المنتجات)\s*</;

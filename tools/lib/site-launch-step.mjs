@@ -14,7 +14,9 @@ import { BACK, LIVE, STAGING, pagesUp, unsettled }
   from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
-import { productSetFaults } from './site-owner-facts.mjs';
+import { productSetFaults, projectFaults, walkthroughFaults }
+  from './site-owner-facts.mjs';
+import { slug } from './site-build/pages/slug.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
 export { note };
@@ -103,7 +105,9 @@ export function ownSiteProductFaults(order, file) {
   const pages = fs.readdirSync(dir, { recursive: true })
     .filter((f) => f.endsWith('.html')).map((f) => ({ file: f,
       html: fs.readFileSync(path.join(dir, f), 'utf8') }));
-  return productSetFaults(pages, live);
+  return [...productSetFaults(pages, live),
+    ...(live.some((n) => slug(n) === 'projects')
+      ? [...projectFaults(pages), ...walkthroughFaults(pages)] : [])];
 }
 
 /** Why the live step cannot start: access, domain, the approved page. */

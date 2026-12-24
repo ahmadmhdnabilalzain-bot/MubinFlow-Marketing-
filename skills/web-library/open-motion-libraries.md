@@ -37,7 +37,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Built with: Motion stagger()
 - Speed: pure arithmetic; cached per list length
 - Phone: pass the real column count so the ripple matches the layout
-- Arabic: from "last" in the DOM becomes the visual start in rtl
+- Arabic: in rtl "first" starts at the right, "last" at the left
 - Use for: grid reveals, menu and card entrances
 
 ### Inertia scroll and its switches (github.com/darkroomengineering/lenis)
