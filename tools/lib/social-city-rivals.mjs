@@ -83,10 +83,13 @@ function proxyHint(note, env = process.env) {
 /** Rivals from the local search; `unsearched` says why there is none. */
 async function found(o) {
   if (!o.find) return { unsearched: 'the local search is not connected' };
+  await o.expect?.(1);
   const { places, note } = await o.find(
     o.sector.replace(/-/g, ' '), o.city);
-  // a lookup the service answered is billed, even an empty answer
-  if (places.length || !/google maps:/i.test(note)) await o.book?.(1);
+  // a lookup the service answered is billed, even one with no place
+  // kept; a note of places left out is an answer, not a refusal
+  const refused = /google maps: (?!\d+ places left out|left out of)/i;
+  if (places.length || !refused.test(note)) await o.book?.(1);
   // many small businesses have only a social page: kept to look at, by
   // id (the service's terms forbid keeping its names)
   const toLook = places.filter((p) => !p.website).map((p) => ({

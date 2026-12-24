@@ -8,6 +8,12 @@ export const FREE_A_MONTH = 1000;
 export const USD_EACH = 0.035;
 const MODEL = 'places-text-search-enterprise';
 
+/** Says what `requests` lookups may cost, before they go. */
+export function expectLookup(requests) {
+  process.stderr.write(`paid call: places lookup: expected up to USD ${
+    (requests * USD_EACH).toFixed(4)}\n`);
+}
+
 /** Writes one line for `requests` lookups; returns it. The free count is
  * of the lookups this ledger holds, not the billing account's. */
 export function bookLookup(o, env = process.env) {

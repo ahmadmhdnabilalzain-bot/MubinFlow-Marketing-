@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { capRefusal, gatedFetch, readUsage }
+import { capRefusal, spendNote, gatedFetch, readUsage }
   from "../../../tools/lib/usage.mjs";
 import { createRunner } from "../src";
 import { ALL_SERVICES, ROOT, TASK, clock, fakeHost, scripted }
@@ -63,14 +63,15 @@ describe("a step's paid call and the usage gateway", () => {
     expect(sent).toBe(1);
     expect(readUsage(dir)).toHaveLength(1);
   });
-  it("keeps the ceiling of our own run that names no order", () => {
+  it("flags our own run past its figure and refuses nothing", () => {
     const own = path.join(jobs, "internal", "INT-proof", "order-file");
     mkdirSync(own, { recursive: true });
     writeFileSync(path.join(own, "cap.json"),
       JSON.stringify({ capUsd: 0.01 }));
-    expect(capRefusal({ job: "INT-proof", step: "access-checklist",
-      role: "client-onboarding", service: "website", root: jobs },
-    "elevenlabs", 1)).toMatch(/the cap is USD/);
+    const who = { job: "INT-proof", step: "access-checklist",
+      role: "client-onboarding", service: "website", root: jobs };
+    expect(capRefusal(who)).toBeNull();
+    expect(spendNote(who, "elevenlabs", 1)).toMatch(/expected figure/);
   });
   it("is refused when the task names no job", async () => {
     await run({ ...TASK } as never);

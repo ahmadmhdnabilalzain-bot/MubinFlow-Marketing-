@@ -2,7 +2,7 @@
 // cap as the writer (LEDGER 4mm, 4mq): held at its ceiling before the
 // call, a line with the reported cost after it.
 import { barLines } from "./with-order";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -64,16 +64,17 @@ describe("the metered checker seat", () => {
       role: "web-developer", provider: "anthropic",
       model: "claude-sonnet-5-6", costUsd: 0.37, outcome: "ok" });
   });
-  it("is held against the one cap at its ceiling before it is called",
-    async () => {
-      const f = job(1);
-      const m = inner(0.4, "google"); // Claude has no cap (LEDGER 4nd)
-      const s = seat(m);
-      await s.ask(ask(0.6));
-      await expect(s.ask(ask(0.7))).rejects.toThrow(/cap/);
-      expect(m.n).toBe(1);
-      expect(lines(f)).toHaveLength(1);
-    });
+  const flags = (f: string) => readFileSync(
+    path.join(path.dirname(f), "spend-flags.jsonl"), "utf8");
+  it("is flagged past the figure and still called (4ys)", async () => {
+    const f = job(1);
+    const m = inner(0.4, "google");
+    const s = seat(m);
+    await s.ask(ask(0.6));
+    await s.ask(ask(0.7));
+    expect(m.n).toBe(2);
+    expect(flags(f)).toMatch(/expected figure/);
+  });
   it("counts what the writer spent in the same job", async () => {
     const f = job(1);
     writeFileSync(f, `${JSON.stringify({ at: "x", job: "INT-floor-seat",
@@ -82,8 +83,9 @@ describe("the metered checker seat", () => {
       priceTable: "t", priceRows: [], costUsd: 0.8, estimateUsd: 0.8,
       basis: "reported", outcome: "ok", status: 200, requestId: "r" })}\n`);
     const m = inner(0.1, "google");
-    await expect(seat(m).ask(ask(0.3))).rejects.toThrow(/cap/);
-    expect(m.n).toBe(0);
+    await seat(m).ask(ask(0.3));
+    expect(m.n).toBe(1);
+    expect(flags(f)).toMatch(/0\.8000 is spent/);
   });
   it("is not held to the cap when it is Claude (LEDGER 4nd)", async () => {
     const f = job(0.5);

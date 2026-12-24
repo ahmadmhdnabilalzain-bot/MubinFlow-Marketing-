@@ -59,15 +59,16 @@ describe("no cost ceiling on a Claude floor call (4nd)", () => {
   });
 });
 
-describe("a pair with a seat that is not Claude keeps its cap", () => {
-  it("refuses a missing cap and one below the worst case", () => {
+describe("a pair with a seat that is not Claude has no money stop", () => {
+  it("is not refused for a missing cap or one spent past (4ys)", () => {
     const i = { root: floorRoot(), job: "INT-floor-test", live: true,
       writer: { id: "w", vendor: "google", model: WRITER_MODEL },
       checker: { id: "c", vendor: "google", model: CHECKER_MODEL },
       prices: { inUsdPerToken: 2e-6, outUsdPerToken: 10e-6 } };
-    expect(marketingFloorPreflight({ ...i, cap: null }).problems.join())
-      .toMatch(/no cap/);
-    expect(marketingFloorPreflight({ ...i, cap: { capUsd: 1,
-      spentUsd: 0 } }).problems.join()).toMatch(/does not cover/);
+    for (const cap of [null, { capUsd: 1, spentUsd: 99 }]) {
+      const p = marketingFloorPreflight({ ...i, cap });
+      expect(p.problems.join()).not.toMatch(/\bcap\b|does not cover/);
+      expect(p.worstUsd).toBeGreaterThan(0);
+    }
   });
 });

@@ -1,6 +1,6 @@
 // The doors of the rival study: the strategist's seat, metered under the
 // order's job, and our own page reader, which keeps to robots.txt.
-import { bookLookup } from './places-book.mjs';
+import { bookLookup, expectLookup } from './places-book.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
@@ -11,7 +11,7 @@ import { withUsage } from './usage.mjs';
 export function rivalDoors({ jobsRoot, job, order, brief, model, root }) {
   const list = JSON.parse(fs.readFileSync(path.join(root,
     'org/category-rivals.json'), 'utf8'));
-  return { list,
+  return { list, expect: expectLookup,
     book: (requests) => bookLookup({ job, order, step: 'social-rivals',
       role: 'marketing-strategist', requests }),
     ask: async ({ role, system, task }) => {

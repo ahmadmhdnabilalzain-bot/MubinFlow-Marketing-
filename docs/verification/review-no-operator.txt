@@ -1,0 +1,12 @@
+# Review no-operator: live proof
+
+Run on 24 December: the real rival doors and spend ledger (a
+temporary one), Google's answer scripted, no paid call.
+
+Fixed: the rival search now says its expected cost before the
+lookup, and books a lookup whose places were all left out.
+
+paid call: places lookup: expected up to USD 0.0350
+places lookup: 1 request(s), USD 0 (999 free left this month)
+study note: the local search gave no business
+booked: google-places 1 request, USD 0
