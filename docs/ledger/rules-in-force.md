@@ -657,19 +657,11 @@ replaced is left out. The full entry is in LEDGER.md
   the senior agents, by the org chart, answer and find a solution. There is no
   plain rejection that loses a client; if something is declined, the reason must
   be clear and a way forward offered.
-- 4gj: Services apart; intake by straight questions (owner, 13 Dec) | -
-  **Owner**: the client dashboard shows each service on its own: UGC content,
-  website design, SEO, and social media as a package. The client clicks one and
-  its own chat and choices follow. There is no open conversation with the
-  client: the agent asks questions with straight answers (any special offer this
-  month and its price; is booking through Instagram or WhatsApp, so the right
-  link goes on each reel; should the agency reply to comments, and if so which
-  details it may confirm, such as the location). - **Owner**: the agency also
-  handles the posting settings and the campaigns: the client connects Meta and
-  the other social accounts. The agency directs people to the client's WhatsApp
-  or booking link but never answers those conversations. It replies to comments
-  only if the client says yes, within the details the client confirmed; a
-  general comment ("great video") needs no reply.
+- 4gj: The dashboard shows each service on its own, with its own chat and
+  choices. Send people to the client's WhatsApp or booking link and never answer
+  those chats. In the ads service, reply to comments when the client says yes,
+  within confirmed details; a general comment needs no reply. (Replaced in part
+  by 4un, 4uo.)
 - 4gk: Clinics, finance, food and education are served: ask for the one sector
   permit or ad approval that settles it, then carry on. (Replaced in part by
   4un, 4rw.)
@@ -1052,16 +1044,10 @@ replaced is left out. The full entry is in LEDGER.md
   lead ranking the four site-v3 routes.
 - 4kb: Route pictures after the creative director's review (owner, 16 Dec) | -
   **Owner**: "Generate after review".
-- 4ke: Website orders use the whole team of seniors (owner, 16 Dec) | -
-  **Owner**: the agents that our process names for a website (copy, Arabic,
-  cultural read, pictures, CRO, SEO, quality, sign-off) "need to be" linked into
-  the process, "otherwise how we will know their efficiency and what they are
-  doing exactly"; verify each one's knowledge is sufficient, add from GitHub or
-  elsewhere if needed, "they need to be seniors in their positions", with
-  knowledge and logic linked so they can use it. - **Owner**: website Arabic is
-  authentic Modern Standard Arabic, as any Arabic newspaper is written: no
-  dialect, no accent. The Gulf reader and dialect voice depend on each client's
-  social media content later, not on websites.
+- 4ke: The seats a website names (copy, Arabic, cultural read, pictures,
+  conversion, SEO, quality, sign-off) are all linked in, each with senior
+  knowledge; website Arabic is Modern Standard Arabic unless the client asks for
+  a dialect. (Replaced in part by 4rh, 5bf.)
 - 4kf: Work moves in loops until everyone agrees (owner, 16 Dec) | - **Owner**:
   "this feels like a real company. It's not just one-way communication ...
   sometimes it takes back and forth communication. So it should be like a loop.
@@ -1363,12 +1349,9 @@ replaced is left out. The full entry is in LEDGER.md
   needs so after who ever approves, then the client payment will be released
   otherwise it will be reversed". Meaning: the client posts one open request
   with their criteria to all matching creators.
-- 4nr: Owner, asked whether to answer the USD 99 a month social offers with a
-  cheap entry plan: "we dont have monthly plans. its per job and our packages".
-  Meaning: we sell per job and as our packages, with no cheap entry plan. A
-  monthly package is one order per month, billed monthly and paid in full in
-  advance (4uo). Owner, also: "a monthly plan is one order per month" Owner,
-  also: "we will decide those later once i get the actual cost of each service"
+- 4nr: Sell per job and as our packages, with no cheap entry plan. A monthly
+  package is one order per month, billed monthly and paid in full in advance
+  (4uo). (Replaced in part by 4uo, 4vf.)
 - 4ns: "extremely cheap design. are you checking the references i am sharing?",
   "i seriously feel like you dont actually check", and "visuals are far more
   important than text".
@@ -1510,15 +1493,11 @@ replaced is left out. The full entry is in LEDGER.md
   sector is added to the list for that order (its guidelines and references are
   gathered then), and the order is never refused for being outside our list. The
   sector list is open, not fixed at 22.
-- 4pj: the order conversation of each service asks set questions in stages.
-  Website: business and conversion goal; brand vibe and taste (two or three
-  sites they love become the order's client benchmarks); scope and tools to
-  connect; technical and launch logistics; local details (trade licence, TRN,
-  sector permit numbers shown as given, never a compliance claim). Guardrails:
-  three style directions when they name no sites; an assets-missing flag that
-  leads to placeholder copy and Nano Banana 3 pictures; and a deliverable list
-  the client must answer "Confirmed" before building starts. Every other service
-  follows the same pattern. Unit w-intake-stages.
+- 4pj: Each service's order chat asks in stages, adding what the business needs.
+  Show permit numbers as given, never as a compliance claim; offer three style
+  directions when no sites are named, flag missing assets, and wait for the
+  client's "Confirmed" on the deliverable list before building. (Replaced in
+  part by 4um, 4vk.)
 - 4pk: Google's video reports are references for how our agents think about
   motion, never templates. A maker never copies a reference's timeline, captions
   or wording into a client's piece; each client is treated on its own. A check

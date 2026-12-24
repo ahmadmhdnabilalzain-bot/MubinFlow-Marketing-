@@ -332,8 +332,7 @@
   "4go": "lead",
   "4gp": "lead",
   "4gq": [
-   "social-content",
-   "social-campaigns"
+   "social-content"
   ],
   "4gr": [
    "social-campaigns"
@@ -1637,8 +1636,8 @@
    "payment only on approval, else reverse it."
   ],
   "4nr": [
-   "Offer no monthly plans or cheap entry plan (USD 99 a month social",
-   "offers): sell per job and as our packages."
+   "Offer no cheap entry plan (USD 99 a month social offers): sell per",
+   "job and as our packages."
   ],
   "4nt": [
    "Never make anything whose visuals fall below the reference list;",
@@ -2585,8 +2584,8 @@
   ],
   "4ke": [
    [
-    "Write website Arabic as authentic Modern Standard Arabic, as a",
-    "newspaper is written: no dialect, no accent."
+    "Write website Arabic as Modern Standard Arabic unless the client",
+    "asks for a dialect."
    ],
    {
     "services": [
@@ -3435,8 +3434,8 @@
   ],
   "4gj": [
    [
-    "Reply to comments only if the client says yes, within confirmed",
-    "details; a general comment needs no reply."
+    "Only the ads service replies to comments, when the client says",
+    "yes, within confirmed details; a general comment needs no reply."
    ],
    [
     "The dashboard shows each service on its own, with its own chat and",
