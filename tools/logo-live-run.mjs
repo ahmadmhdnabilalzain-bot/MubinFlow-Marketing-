@@ -23,6 +23,7 @@ import { markPool } from './lib/logo-routes.mjs';
 import { standInRoutes } from './lib/logo-standin-routes.mjs';
 import { standInGuide, standInSymbols } from
   './lib/logo-symbol-sample.mjs';
+import { symbolPorts } from './lib/logo-symbol-ports.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 
@@ -111,9 +112,10 @@ export async function main() {
   const T0 = Date.parse('2026-12-20T06:00:00Z');
   let clock = T0;
   const iso = () => new Date(clock).toISOString();
-  // A paid run needs a picture maker and the model's guide record (5aw):
-  // neither is wired yet, so only the dry run makes symbols.
-  const symbols = DRY ? standInSymbols(standInGuide(out)) : undefined;
+  // paid: the real picture, judge and reader ports, which refuse while a
+  // hold stands or the model has no guide record (5aw)
+  const symbols = DRY ? standInSymbols(standInGuide(out))
+    : symbolPorts({ job: JOB, dir: jobDir, maxUsd: CAP });
   const m = makers({ st, ask, seatAsk, readBack, symbols });
 
   const WP = '../packages/worker-service/src';
