@@ -136,3 +136,10 @@ skills/quality-reviewer/examples/rimal-shot-attempt.md	63	e62548d8454b	-	0	Accep
 skills/quality-reviewer/examples/sahaab-design-review.md	84	5008fd2a8109	-	0	Returns exports with an unsupported claim.
 skills/quality-reviewer/examples/wahat-cinema-review.md	87	5360adb14480	-	0	Refuses a date and returns a cinema film.
 skills/quality-reviewer/examples/zahra-batch-under-deadline.md	76	4eb6cd8b7600	-	0	Refuses a small sample and plans four hours.
+skills/quality-reviewer/frameworks/accept-rows.md	158	d328f5a6c143	-	0	Returns rows that cannot be passed or failed.
+skills/quality-reviewer/frameworks/accessibility-rows.md	185	4bbb5ff55624	01d47e677aa7	1	Checks alt text, colour, motion and order.
+skills/quality-reviewer/frameworks/arabic-edition-rows.md	86	41eb6539954a	-	0	Checks Arabic page structure and direction.
+skills/quality-reviewer/frameworks/arabic-letterforms.md	129	6c5746b35fd4	-	0	Stops wrong letters, dots and joins.
+skills/quality-reviewer/frameworks/award-entry-hold.md	97	9d47c881bffd	-	0	Holds award entry rows until sourced.
+skills/quality-reviewer/frameworks/blind-comparison.md	156	7e3fc9198bf3	-	0	Runs a blind panel against references.
+skills/quality-reviewer/frameworks/brand-conformance.md	113	6fcd6c943609	-	0	Checks a piece against the brand guideline.

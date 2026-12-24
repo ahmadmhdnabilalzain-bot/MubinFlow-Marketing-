@@ -211,3 +211,6 @@ One line a fault: file, line after mending, said, now, why.
   weekly client reports; now: monthly and live dashboard; why: 4wz.
 - skills/project-manager/uae.md line 67: said: book client calls in Ramadan;
   now: send client asks; why: no calls.
+- skills/quality-reviewer/frameworks/accessibility-rows.md lines 75 and 176:
+  said: HTML email as a reviewed surface; now: web page only; why: 4uf, no
+  email campaigns are sold.
