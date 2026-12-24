@@ -69,6 +69,8 @@ finding a grid) and [music direction](../../video-editing/music-direction.md)
 
 ## Fitting a bed to a new length
 
+How to fit a 30 second music bed to a 15 second cut-down without a click.
+
 - MUS16. Cut on a bar line at a low-energy point (the start of a
   phrase), never through a note. Crossfade 6 to 12 frames, longer on
   pads, shorter on drums.

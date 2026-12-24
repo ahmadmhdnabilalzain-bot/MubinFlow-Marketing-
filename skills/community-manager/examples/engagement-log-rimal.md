@@ -6,6 +6,7 @@
 - Version: v1, 2027-05-15
 - Author: `community-manager`
 - Status: draft
+- Sign-off: `account-manager`, not yet given
 - Built from: `community-rules` v1
 
 ## Items handled

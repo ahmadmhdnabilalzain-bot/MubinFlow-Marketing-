@@ -364,6 +364,12 @@ export function seats(w: World, c: Ctx) {
         for (const r of ran) {
           if (r.why) console.log(`${r.job} ${r.state}: ${r.why}`);
         }
+        // past its limit of tries nothing runs it again: the walk stops
+        if (ran.some((r) => r.state === "gave-up")) {
+          const at = stateOf(readOrder(file)) as { step: string };
+          steps.push(at.step);
+          return { steps, st: at };
+        }
         const st = stateOf(readOrder(file)) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);

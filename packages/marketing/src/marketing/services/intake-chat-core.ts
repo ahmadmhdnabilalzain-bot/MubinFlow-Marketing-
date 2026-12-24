@@ -34,7 +34,7 @@ import { marketingWordTurns } from "./chat-words";
 import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
-  asError, inputOf, reviewInput, stamp, termsOf, theirsOf,
+  asError, inputOf, reviewInput, sourcesOf, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
@@ -56,6 +56,8 @@ type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 type Run = { was: State; cur: State; notice: string | undefined;
   sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[];
   /** Replies the watch has refused in this turn of the client. */
+  /** What the client typed into the order's forms. */
+  form: string[];
   refused: number;
   /** The watch, already reading beside the final review. */
   reading?: Promise<MarketingWatchVerdict | Error> | undefined };
@@ -151,7 +153,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t, theirsOf(r.cur));
+    const owed = termsOf(t, theirsOf(r.cur, r.form));
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;
@@ -230,7 +232,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
-    marketingWatchInput(st, t.say, r.refused > 0)).catch(asError);
+    marketingWatchInput(st, t.say, r.refused > 0, sourcesOf(st, r.form)))
+    .catch(asError);
 
   /** The watch's reading of a reply that passed every other gate. */
   async function watched(r: Run, t: Turn): Promise<Go | "safe"> {
@@ -278,7 +281,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
       : st0;
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
-      bad: [], refused: 0 };
+      bad: [], refused: 0,
+      form: await d.form?.(st1.client, st1.order) ?? [] };
     const files = marketingTurnFiles(st0);
     const known = [await marketingProfileShown(d.profile, st1),
       await marketingEarlierTalks(d.ports.store, st1,

@@ -52,7 +52,7 @@
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"04ff2fb756",
+   "hash":"b8d42e3e79",
    "tags":[
    "fits","frame","rendering","template","film","cost","defaults",
    "formats"
@@ -270,7 +270,7 @@
   ]},
   {"file":
    "city-render-cost.md",
-   "hash":"f5087d5048",
+   "hash":"460b78c2f0",
    "tags":[
    "frame","judgment","city","rendering","memory","samples","fits",
    "frames"
@@ -668,7 +668,7 @@
   ]},
   {"file":
    "judging-a-finish.md",
-   "hash":"d0c3004796",
+   "hash":"54b162f316",
    "tags":[
    "render","check","quality","agent","colour","frame","against","area"
   ],"sections":[
@@ -704,7 +704,7 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"e8fb98ec6f",
+   "hash":"c4caabfdf7",
    "tags":[
    "models","count","frame","size","product","tower","turned","arabic"
   ],"sections":[
@@ -814,7 +814,7 @@
   ]},
   {"file":
    "playbook-product.md",
-   "hash":"f0f23db952",
+   "hash":"8421a5172e",
    "tags":[
    "product","film","packshots","colour","hero","pack","brand","label"
   ],"sections":[
@@ -1507,7 +1507,7 @@
   ]},
   {"file":
    "character-lipsync.md",
-   "hash":"59f9226845",
+   "hash":"9d704d4171",
    "tags":[
    "mouth","arabic","lines","voice","cues","s728","english","rhubarb"
   ],"sections":[
@@ -1565,7 +1565,7 @@
   ]},
   {"file":
    "character-mocap-retarget.md",
-   "hash":"2e4a8a69c5",
+   "hash":"58c0c578b8",
    "tags":[
    "frames","capture","frame","hand","pose","action","cycles","keys"
   ],"sections":[

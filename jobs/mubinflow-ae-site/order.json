@@ -939,6 +939,19 @@
           "to": "All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "all apps have arabic and english but most people in UAE use english for business",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "Each product page says the system works in English and Arabic, once and plainly on Insurance Brokers. English leads; no page makes Arabic a headline claim (LEDGER 5cj)."
+        }
+      ]
     }
   ],
   "spend": {
@@ -2078,13 +2091,13 @@
         {
           "fact": "Book a demo on the site form: it runs on your own lines of business, and the form opens with MubinFlow - Insurance Brokers already chosen.",
           "file": "claude/w-walk-in tools/lib/site-cta.mjs, site-build/pages/client/contact.js"
+        },
+        {
+          "fact": "The system works in English and Arabic.",
+          "file": "amendment 17, the owner's words (LEDGER 5cj)"
         }
       ],
       "never": [
-        "Arabic",
-        "English",
-        "language",
-        "languages",
         "walkthrough",
         "live"
       ]
@@ -2176,13 +2189,41 @@
       "from": "A rejected post goes back to its maker and a new version comes to you.",
       "to": "A rejected post goes back to its maker and a new version comes to you; one round of changes per social post is included.",
       "why": "lead's order, 2026-12-24: the same promise with no price word; the writer left the limit out"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "to": "MubinFlow - Insurance Brokers keeps client records, renewals, quotations from several insurers, premiums, commissions and claims in one system for UAE insurance brokers.",
+      "why": "lead's order, 2026-12-24: the sentence had no verb"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "premiums, receipts, overdue follow-up and commission statements reconciled line by line.",
+      "to": "insurer commission statements are reconciled line by line, alongside premium records, receipts and overdue follow-up.",
+      "why": "lead's order, 2026-12-24: only commission statements are reconciled line by line"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "The demo runs on your own lines of business,",
+      "to": "The system works in English and Arabic. The demo runs on your own lines of business,",
+      "why": "lead's order, 2026-12-24: the owner's answer on languages (LEDGER 5cj)"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Marketing",
+      "from": "set up in your own Cloudflare account.",
+      "to": "set up in your own account with Cloudflare, the service that puts it online.",
+      "why": "lead's order, 2026-12-24: Cloudflare was not explained"
     }
   ],
   "reviewDecided": [
-    "The pages name no language for Insurance Brokers until the owner answers.",
     "A social post: \"one round of changes per social post is included\"; no page says \"free\".",
     "Insurance Brokers calls the meeting a \"demo\"; Projects calls it a \"walkthrough\".",
     "Online purchase is for individuals and families only; companies start a quote.",
-    "No page says that a team answers every request: no file shows it."
+    "No page says that a team answers every request: no file shows it.",
+    "Every product works in English and Arabic; English leads and no page makes Arabic a headline claim."
   ]
 }

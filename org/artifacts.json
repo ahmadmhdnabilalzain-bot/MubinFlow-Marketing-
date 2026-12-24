@@ -8,6 +8,9 @@
       "inProduct": false,
       "producer": "managing-director",
       "consumers": ["client-onboarding", "account-manager"],
+      "reviewers": [
+        "quality-reviewer"
+      ],
       "signOff": null
     },
     {
@@ -20,6 +23,10 @@
         "account-manager",
         "client-onboarding",
         "operations-manager"
+      ],
+      "reviewers": [
+        "costing-analyst",
+        "quality-reviewer"
       ],
       "signOff": null
     },
@@ -783,7 +790,11 @@
         "marketing-analyst",
         "social-media-manager"
       ],
-      "signOff": null
+      "reviewers": [
+        "quality-reviewer",
+        "arabic-editor"
+      ],
+      "signOff": "account-manager"
     },
     {
       "id": "seo-audit",
@@ -1151,7 +1162,7 @@
     },
     {
       "id": "website-launch",
-      "name": "Website launch: go-live sign-off and client approval",
+      "name": "Website hand-over: release zip, guide and client approval",
       "stage": "execution",
       "inProduct": true,
       "producer": "project-manager",
@@ -1235,7 +1246,11 @@
         "marketing-strategist",
         "cro-specialist"
       ],
-      "signOff": null
+      "reviewers": [
+        "quality-reviewer",
+        "arabic-editor"
+      ],
+      "signOff": "account-manager"
     },
     {
       "id": "social-report",
@@ -1247,7 +1262,11 @@
         "marketing-analyst",
         "account-manager"
       ],
-      "signOff": null
+      "reviewers": [
+        "marketing-analyst",
+        "arabic-editor"
+      ],
+      "signOff": "account-manager"
     },
     {
       "id": "ranking-report",
@@ -1331,6 +1350,10 @@
       "consumers": [
         "project-manager",
         "marketing-strategist"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "arabic-editor"
       ],
       "signOff": null
     },
@@ -1436,7 +1459,11 @@
       "consumers": [
         "account-manager"
       ],
-      "signOff": null
+      "reviewers": [
+        "quality-reviewer",
+        "arabic-editor"
+      ],
+      "signOff": "account-manager"
     },
     {
       "id": "logo-brief",

@@ -4,6 +4,7 @@
 - Version: v1, 2026-11-30
 - Author: `marketing-analyst`
 - Status: draft
+- Sign-off: `account-manager`, not yet given
 - Period: 2026-W48
 - Built from: `paid-report` v1, `social-report` v1, `lifecycle-report` v1,
   `publishing-log` v1; Shopify net revenue as the anchor

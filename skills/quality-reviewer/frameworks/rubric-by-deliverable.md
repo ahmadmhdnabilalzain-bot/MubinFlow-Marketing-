@@ -28,6 +28,8 @@ For:  `video-deliverable`, `rough-cut`, `grade-pass`, `sound-pass`,
 - Sound (25): speech clear, mix and music fit the picture.
 - Finish (20): no join, effect or face gives itself away.
 
+Checked by code first: `org/film-bar.json`.
+
 ## logo
 
 For:  `logo-routes`.
@@ -36,6 +38,8 @@ For:  `logo-routes`.
 - Survival (25): holds at 16 px, one colour, reversed, blurred.
 - Two scripts (20): Arabic and Latin drawn as one family.
 - Distinction (20): found at once among its field's marks.
+
+Checked by code first: `tools/lib/logo-bans.mjs`.
 
 ## brand-deck
 
@@ -83,6 +87,8 @@ For:  `proposal-draft`, `proposal`, `agency-recommendation`,
 - True (25): no figure, result or claim without a source.
 - One decision (15): the client knows what to say yes to.
 
+Return at once if it holds a price of ours while none is set (5ca).
+
 ## plan
 
 For:  `win-plan`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
@@ -123,10 +129,14 @@ For:  `performance-report`, `social-report`, `ranking-report`, `paid-report`,
 `effectiveness-case`, `status-report`, `service-update`, `client-update`,
 `ops-review`.
 
-- Right figures (35): each matches its source and period.
-- Answer first (30): what changed and what it means, up top.
-- Causes (20): shown with evidence, or said to be unknown.
-- Next step (15): what happens now and who decides.
+- True figures (30): each has its source and its dates.
+- Meaning (30): what it means for this client, up top.
+- Next step (20): what happens now and who decides.
+- Plain words (20): short, in the client's own language.
+
+Checked by code first: `social-report-check`.
+
+Return at once if it holds a price of ours (5ca), or a figure with no source.
 
 ## reply
 
@@ -135,6 +145,8 @@ For:  `engagement-log`, `community-rules`, `escalation`.
 - Answers (35): the person's question is answered.
 - Safe (35): no private data, promise or claim not released.
 - Voice (30): sounds like this brand, in their language.
+
+Return at once if it holds a price of ours (5ca).
 
 ## brief
 

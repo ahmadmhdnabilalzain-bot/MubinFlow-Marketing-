@@ -86,17 +86,38 @@ test('a starter for a brand site says it is not the whole depth', () => {
   assert.deepEqual(starters.filter((f) => !read(f).includes('5bb')), []);
 });
 
-// A shorter film says it is an ad or a teaser, which keep their own length.
-test('a film under 30 s says why it is not a reel length', () => {
-  const short = {
-    'quality-reviewer/examples/daleel-film-audit': /24 s: a paid\s+ad/,
-    'quality-reviewer/examples/disclosure-record-film': /24-second[^.]*\bad\b/,
-    'quality-reviewer/examples/disclosure-record-voice': /20-second Reels ad/,
-    'generation-specialist/examples/dar-al-hilwa-sweets-film': /ad, 20 s/,
-    'sound-designer/examples/sound-pass-rimal-film': /22-second roast ad/,
-    'film-editor/examples/sahaab-video-deliverable': /22-second teaser/,
+// 4wi: a reel film is 30 to 45 s, up to 60; an ad keeps its own length.
+test('the retimed film chains are reel length', () => {
+  const films = {
+    'quality-reviewer/examples/daleel-film-audit': /Length (\d+) s,/,
+    'quality-reviewer/examples/disclosure-record-film': /(\d+)-second/,
+    'quality-reviewer/examples/disclosure-record-voice': /(\d+)-second reel/,
+    'sound-designer/examples/sound-pass-rimal-film': /(\d+)-second roast/,
+    'film-editor/examples/sahaab-video-deliverable': /(\d+)-second reel/,
   };
-  for (const [file, why] of Object.entries(short)) {
-    assert.match(read(`skills/${file}.md`), why, file);
+  for (const [file, how] of Object.entries(films)) {
+    const n = Number(read(`skills/${file}.md`).match(how)?.[1]);
+    assert.ok(n >= 30 && n <= 60, `${file}: ${n}`);
   }
+  assert.match(read('skills/generation-specialist/examples/'
+    + 'dar-al-hilwa-sweets-film.md'), /Reels ad, 20 s/);
+});
+
+// 4qg, lead Unit B: our type step sets lettering, never a picture model.
+test('no picture prompt asks the model for lettering', () => {
+  const page = read('skills/generation-specialist/examples/qahwa-pictures.md');
+  const prompts = [...page.matchAll(/- prompt: ([\s\S]*?)\n- model:/g)];
+  assert.ok(prompts.length >= 3);
+  const asks = prompts.map((m) => m[1]).filter((p) =>
+    /reading\s+"|lettering that|the words?\s+"/i.test(p));
+  assert.deepEqual(asks, []);
+  assert.doesNotMatch(page, /words in the picture: (?!none)/);
+});
+
+// 4qt, 4rz: we hand over files; we host nothing and hold no password.
+test('launch and change sets hand over, with no password of the client', () => {
+  assert.match(read('skills/project-manager/templates/website-launch.md'),
+    /Website hand-over: release zip/);
+  assert.match(read('skills/seo-specialist/templates/seo-change-set.md'),
+    /we never hold a password/);
 });

@@ -15,10 +15,11 @@ const prices = () => json('org/prices.json');
 const scope = () => json('org/service-scope.json');
 const COST = 'skills/costing-analyst/';
 
+// 5ca: no selling price is set, so every agreed item is held at 0 (unset)
 const WANT = {
-  'social-package-1': 5000, 'social-package-2': 8000, 'seo-geo': 1500,
-  'logo-identity': 1500,
-  website: 2000, 'extra-card-name': 10,
+  'social-package-1': 0, 'social-package-2': 0, 'seo-geo': 0,
+  'logo-identity': 0,
+  website: 0, 'extra-card-name': 0,
 };
 
 export function priceProblems(p) {

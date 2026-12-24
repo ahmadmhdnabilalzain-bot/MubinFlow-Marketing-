@@ -173,7 +173,10 @@ export function packageFaults(pkg, files, cost, price) {
   if (!by.stamp.needsLicence) e.push('stamp: no licence needed');
   if (by.stamp.versions.join() !== 'blue,black') e.push('stamp: versions');
   if (!by.stamp.takenFromLicence.includes('emirate')) e.push('stamp: emirate');
-  if (cost > pkg.costFlagShare * price) e.push('cost over half the price');
+  // a price of 0 is not set (5ca): no share of it can be judged yet
+  if (price > 0 && cost > pkg.costFlagShare * price) {
+    e.push('cost over half the price');
+  }
   return e;
 }
 
@@ -198,6 +201,8 @@ test('4ht/4hu/4hw: the real logo package passes its checks', () => {
 
 test('4ht/4hu/4hw: the checker fails each broken package', () => {
   const good = () => JSON.parse(read(PKG));
+  assert.deepEqual(packageFaults(good(), files, COST, 1),
+    ['cost over half the price'], 'a set price is still judged');
   const step = (p, id) => p.steps.find((s) => s.id === id);
   const faults = [
     (p) => { step(p, 'stamp').after = null; },

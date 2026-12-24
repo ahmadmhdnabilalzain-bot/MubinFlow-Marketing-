@@ -70,8 +70,8 @@ const serviceOk = (s) => (Array.isArray(s) ? s : [s]).length > 0
     .includes(x));
 
 // an order's service id (logo-identity) is filed under the roster's
-const ALIASES = JSON.parse(fs.readFileSync(new URL(
-  "../../org/knowledge-map.json", import.meta.url), "utf8")).aliases ?? {};
+const ALIASES = JSON.parse(fs.readFileSync(path.join(HERE,
+  "../../org/knowledge-map.json"), "utf8")).aliases ?? {};
 const rostered = (s) => (Array.isArray(s)
   ? s.map((x) => ALIASES[x] ?? x) : ALIASES[s] ?? s);
 
