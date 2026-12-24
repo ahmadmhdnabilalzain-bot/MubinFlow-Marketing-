@@ -68,8 +68,8 @@ brackets are ledger entries [S1]; "settled" points to
   site with a set-up guide for every common host and registrar, written
   for the least technical reader (4qt, 4rz, 4rx, 4nf); we help them link
   up in chat, never taking a password (4qt).
-- When he says a site is done, it is: he only checks it (4yx). Do not
-  send him the page text instead.
+- Tell him a site is done only when it is: he then just checks it
+  (4yx). Do not send him the page text instead.
 - Media files may be as large as the work needs (4wj).
 
 ## 9. Studies and checklists
@@ -91,14 +91,17 @@ brackets are ledger entries [S1]; "settled" points to
   removed (4ya, 4qa). Three products: Insurance Brokers and Projects go to
   the contact page for a walkthrough, the Marketing start button to the
   app (5bi, 4sw, 4xh).
-- The company sells full systems per sector, like a module vendor
-  (4yb, 4zf, 4zg); Marketing is the one service that runs on our site.
+- The company sells full systems per sector, never modules (4yb, 4zf,
+  4zg); Marketing is the one service that runs on our site.
 - Headline: "Complete business systems built for the work you do."
   (4zc). Nothing silly or exaggerated:
   the buyer wants to buy the system (4zd).
 - No walkthrough films; app screenshots are allowed (4pm). Contact form
   replies go to the address kept outside the repository (4xg).
 - The website comes first, proven before other work is tested (4yf).
+- Pictures for this site may be paid for and made with Nano Banana 3
+  without asking again, each call logged (5bj); it goes live only after
+  his yes, the opening shown first (5ad).
 
 ## Sources
 
