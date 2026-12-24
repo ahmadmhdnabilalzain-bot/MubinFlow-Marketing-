@@ -892,14 +892,14 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"7f24efac54",
+   "hash":"45f3de3498",
    "tags":[
-   "variants","read","hook","test","text","never","times","caption"
+   "variants","read","hook","test","text","times","caption","never"
   ],"sections":[
    [1,1,"Sound-off editing and test variants"],
    [10,2,"Editing for a phone with the sound off"],
-   [58,2,"Hook and opening variants for a test"],
-   [96,2,"Choosing"]
+   [63,2,"Hook and opening variants for a test"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions-2.md",
