@@ -53,7 +53,7 @@ function pull(root: HTMLElement) {
   }
   const at = () => root.querySelector<HTMLElement>("[data-pull]");
   const set = (name: string) => (v: number) =>
-    at()?.style.setProperty(name, `${v.toFixed(2)}px`);
+    at()?.style.setProperty(name, `${Math.round(v * 100) / 100}px`);
   const x = springOn(set("--pull-x"));
   const y = springOn(set("--pull-y"));
   const move = (e: PointerEvent) => {
