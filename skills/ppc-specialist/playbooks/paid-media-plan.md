@@ -116,8 +116,8 @@ Sign-off checklist passes; performance lead signs off.
 
 ## Spend guardrail
 
-The plan sets the caps; nothing is spent until sign-off, a person's
-release and the [pre-launch checklist](../checklists/pre-launch.md).
+The plan sets the caps; nothing is spent until sign-off, the client's
+approval and the [pre-launch checklist](../checklists/pre-launch.md).
 
 ## Effort
 

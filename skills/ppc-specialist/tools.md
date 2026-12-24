@@ -42,7 +42,7 @@ limits, API, pitfalls.
   which a term counts as waste (`minCost`).
 - Limits: it checks shape, not truth or policy; it reads search terms
   the connector returned and cannot see why a term converted or not;
-  a write needs a separately approved writer and a person's release.
+  a write needs a separately approved writer and the client's approval.
 - Pitfall: a brand-leak proposal assumes a brand campaign exists.
   See [build](playbooks/build-from-plan.md) and
   [waste review](playbooks/search-term-waste-review.md).

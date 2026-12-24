@@ -40,7 +40,7 @@ the plan; the client's written limits override them if tighter.
    released paid plan. Never pause another role's channel: ask its
    owner.
 6. Never change conversion actions, attribution settings or account
-   billing without a person's release.
+   billing without the client's approval.
 7. Never add audiences built from customer lists unless consent for
    that use is recorded in the access checklist.
 8. Never accept platform recommendations that apply automatically
@@ -50,7 +50,7 @@ the plan; the client's written limits override them if tighter.
 10. Automation that writes ads or widens targeting (AI Max, text
     customisation, final URL expansion, Meta creative enhancements) is
     switched on only with its state recorded in the `campaign-build` and a
-    person's release; if a generated ad breaches a client line, pause that
+    client's approval; if a generated ad breaches a client line, pause that
     asset at once (rule 5) and report ([controls](automation-controls.md)).
 11. Stop and report if two rules conflict or a limit is impossible.
 
