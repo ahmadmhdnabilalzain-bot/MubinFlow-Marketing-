@@ -38,19 +38,37 @@ ffmpeg makes a test card for the film and poster; the model is the repo's
 stand-in bottle. No model generated anything. Result:
 
 ```
-desktop scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000","back":"0.5000","top2":"0.0000","fps":61}
-desktop clip-grow {"fcp":32,"start":"circle(6% at 50% 60%)","mid":"circle(41.5% at 50% 60%)","end":"circle(77% at 50% 60%)","fps":61,"reduced":"none"}
-desktop panel-walk {"fcp":32,"url":"panel-page.html","ms":82,"transition":"true","back":"panel-walk.html"}
-desktop states {"fcp":28,"h1":"878x115 115.2px","h2":"351x46 40px","body":"455x27 18px","input":"301x48 18px","button":"138x48 18px","focus":"3px","error":"Enter your mobile, for example 050 123 4567","busy":"Sending","sideways":0}
-desktop arabic {"fcp":40,"h1":"115.2px/184.32px","body":"18px/32.4px","linkLeft":1273,"numberLeft":86,"font":true,"sideways":0}
-desktop film {"fcp":64,"src":"loop-1080.mp4","muted":true,"playing":true,"size":"1920x1080","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
+desktop scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000",
+  "back":"0.5000","top2":"0.0000","fps":61}
+desktop clip-grow {"fcp":32,"start":"circle(6% at 50% 60%)",
+  "mid":"circle(41.5% at 50% 60%)","end":"circle(77% at 50% 60%)","fps":61,
+  "reduced":"none"}
+desktop panel-walk {"fcp":32,"url":"panel-page.html","ms":82,
+  "transition":"true","back":"panel-walk.html"}
+desktop states {"fcp":28,"h1":"878x115 115.2px","h2":"351x46 40px",
+  "body":"455x27 18px","input":"301x48 18px","button":"138x48 18px",
+  "focus":"3px","error":"Enter your mobile, for example 050 123 4567",
+  "busy":"Sending","sideways":0}
+desktop arabic {"fcp":40,"h1":"115.2px/184.32px","body":"18px/32.4px",
+  "linkLeft":1273,"numberLeft":86,"font":true,"sideways":0}
+desktop film {"fcp":64,"src":"loop-1080.mp4","muted":true,"playing":true,
+  "size":"1920x1080","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
 desktop model {"fcp":56,"calls":13,"tris":63428}
-phone scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000","back":"0.5000","top2":"0.0000","fps":61}
-phone clip-grow {"fcp":32,"start":"circle(6% at 50% 60%)","mid":"circle(41.5% at 50% 60%)","end":"circle(77% at 50% 60%)","fps":61,"reduced":"none"}
-phone panel-walk {"fcp":44,"url":"panel-page.html","ms":77,"transition":"true","back":"panel-walk.html"}
-phone states {"fcp":32,"h1":"305x40 40px","h2":"210x28 24px","body":"343x49 16.175px","input":"277x48 16.175px","button":"277x48 16.175px","focus":"3px","error":"Enter your mobile, for example 050 123 4567","busy":"Sending","sideways":0}
-phone arabic {"fcp":44,"h1":"40px/64px","body":"16.175px/29.115px","linkLeft":294,"numberLeft":23,"font":true,"sideways":0}
-phone film {"fcp":48,"src":"loop-720.mp4","muted":true,"playing":true,"size":"1280x720","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
+phone scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000",
+  "back":"0.5000","top2":"0.0000","fps":61}
+phone clip-grow {"fcp":32,"start":"circle(6% at 50% 60%)",
+  "mid":"circle(41.5% at 50% 60%)","end":"circle(77% at 50% 60%)","fps":61,
+  "reduced":"none"}
+phone panel-walk {"fcp":44,"url":"panel-page.html","ms":77,"transition":"true",
+  "back":"panel-walk.html"}
+phone states {"fcp":32,"h1":"305x40 40px","h2":"210x28 24px",
+  "body":"343x49 16.175px","input":"277x48 16.175px",
+  "button":"277x48 16.175px","focus":"3px","error":"Enter your mobile,
+   for example 050 123 4567","busy":"Sending","sideways":0}
+phone arabic {"fcp":44,"h1":"40px/64px","body":"16.175px/29.115px",
+  "linkLeft":294,"numberLeft":23,"font":true,"sideways":0}
+phone film {"fcp":48,"src":"loop-720.mp4","muted":true,"playing":true,
+  "size":"1280x720","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
 phone model {"fcp":52,"calls":13,"tris":63428}
 slow-line states first content ms 344
 slow-line film first content ms 348
