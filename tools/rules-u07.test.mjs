@@ -26,7 +26,7 @@ const CONTENT_AGENT = 'social-media-manager';
 // 4uc: a 0 to 3 rubric passes at 2.7. These packs' stretch rubrics sit in
 // line audit units not yet joined; drop a name when its rubric is mended.
 const AWAITING_JOIN = ['cro-specialist', 'film-editor',
-  'generation-specialist', 'graphic-designer', 'gulf-reader',
+  'graphic-designer', 'gulf-reader',
   'logo-designer', 'managing-director', 'marketing-analyst',
   'marketing-strategist', 'operations-manager', 'performance-lead',
   'ppc-specialist', 'project-manager', 'quality-reviewer',
