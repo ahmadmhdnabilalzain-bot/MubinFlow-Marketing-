@@ -215623,6 +215623,43 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file":
+    "skills/costing-analyst/library/g5/stock-and-font-licence-costing.md",
+   "sha": "b3f2c878cd24ef55",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

@@ -962,10 +962,10 @@
   ]},
   {"file":
    "stock-and-font-licence-costing.md",
-   "hash":"2e113bad28",
+   "hash":"b9158fc800",
    "tags":[
-   "licence","font","rules","stock","client","client's","extended",
-   "needs"
+   "licence","font","rules","stock","client","extended","needs",
+   "client's"
   ],"sections":[
    [1,1,"Stock and font licence costing"],
    [5,2,"When to use, and when not"],

@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637783
+   "bytes": 15637820
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194364
+   "bytes": 11194401
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873327
+   "bytes": 12873364
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836913
+   "bytes": 13836950
   },
   "website/craft": {
    "files": 1723,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424463
+   "bytes": 5424500
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487614
+   "bytes": 4487651
   },
   "social-content/rules": {
    "files": 32,
@@ -20251,9 +20251,9 @@
       "stock-and-font-licence-costing.md": [
        "Stock and font licence costing",
        "Verified: 2026-12-13",
-       "15b29c25275e877f",
+       "b3f2c878cd24ef55",
        "studies",
-       2856
+       2893
       ],
       "talent-usage-and-buyouts.md": [
        "Talent, usage and buy-outs",
