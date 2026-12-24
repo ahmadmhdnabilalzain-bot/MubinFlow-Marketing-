@@ -3625,3 +3625,17 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 - Page line 242: said "1. A product mock in the first screen with real-looking
   numbers."; wanted "1. A product screen in the first view from the client's
   real product (5ce); no invented figures (4yo, 5bv)."; 4yo, 5bv, 5ce.
+
+### Mended after the tool tests
+
+#### skills/marketing-analyst/library/l7/gtm-reference.md
+
+- we host nothing wording tripped the no-hosting check (4qt).
+
+#### skills/ppc-specialist/library/l2/google-account-campaign-settings.md
+
+- Arabic and English ads assumed (5bf).
+
+#### skills/managing-director/frameworks/pricing-models.md
+
+- stale phrase goes to the owner (test wording).

@@ -43,7 +43,7 @@ tag firing once on the right trigger, do not publish.
   plan; does not fit a one-tag site that never changes (a direct tag
   is simpler).
 - Server container: not proposed or set up by us, because somebody
-  must watch it; we host nothing; see `measurement` pack.
+  must watch the server it needs; see `measurement` pack.
 - Data layer events: fit purchase, lead and form steps; clicks on CSS
   classes fit only throwaway tests.
 

@@ -54,8 +54,8 @@ client's own data; more work is a new order.
 
 ## Price increases
 
-- A price moves only when the owner changes it; a rate change goes to the
-  owner as cost information (4ml, 4qy).
+- A price moves only when the owner changes it; a rate change is
+  cost information for the owner (4ml, 4qy).
 - Method: tell the client the new sheet's kinds and counts before the
   next invoice; the other package is the alternative, at the owner's price.
   [judgment]

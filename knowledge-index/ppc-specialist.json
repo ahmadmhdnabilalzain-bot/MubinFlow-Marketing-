@@ -1697,16 +1697,16 @@
   ]},
   {"file":
    "google-account-campaign-settings.md",
-   "hash":"7785f856a1",
+   "hash":"bd4ce5a9c0",
    "tags":[
    "settings","campaign","search","s9100","bids","google","starting",
-   "point"
+   "language"
   ],"sections":[
    [1,1,"Google Ads account and campaign settings, setting by se…"],
    [20,2,"Campaign settings"],
-   [86,2,"Account settings that cause damage"],
-   [101,2,"Audit order"],
-   [109,2,"Choosing"]
+   [87,2,"Account settings that cause damage"],
+   [102,2,"Audit order"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "google-assets-reference.md",

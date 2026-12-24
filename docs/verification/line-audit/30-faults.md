@@ -1080,3 +1080,5 @@ Line numbers are those of the text as read.
   compliance pack's automated checks"; now "- Regulated sectors: health,
   finance and legal work runs the compliance pack's automated checks"; 4zg,
   4gk.
+- `skills/managing-director/frameworks/pricing-models.md`: mended: stale phrase
+  goes to the owner (test wording).

@@ -319,3 +319,5 @@
 - `skills/marketing-analyst/templates/effectiveness-case.md` line 58: said
   "Include the cost of the work."; now "Include the client's ad spend; never
   our price."; lead's ruling on clash 7: our price never appears, ad spend may.
+- `skills/marketing-analyst/library/l7/gtm-reference.md`: mended: we host
+  nothing wording tripped the no-hosting check (4qt).

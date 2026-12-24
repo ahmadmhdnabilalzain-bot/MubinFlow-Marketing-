@@ -836,31 +836,31 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847318
+   "bytes": 13847381
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247223
+   "bytes": 11247219
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128968
+   "bytes": 6128964
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521590
+   "bytes": 10521586
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570125
+   "bytes": 6570121
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167606
+   "bytes": 11167602
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171686
+   "bytes": 10171682
   },
   "website/order-steps": {
    "files": 61,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491957
+   "bytes": 4492020
   },
   "social-content/rules": {
    "files": 34,
@@ -29947,9 +29947,9 @@
      "pricing-models.md": [
       "Pricing models",
       "Verified: 2026-12-06",
-      "a2aa4495d50bc5fd",
+      "ed929b8f73e60f79",
       "craft",
-      4224
+      4220
      ],
      "pricing-under-pressure.md": [
       "Pricing under pressure",
@@ -31008,7 +31008,7 @@
       "gtm-reference.md": [
        "Google Tag Manager reference",
        "Use when a tag, trigger or variable must be bui...",
-       "5db38a5c3b0639c7",
+       "e50a4186120e0db7",
        "studies",
        2378
       ],
@@ -36212,9 +36212,9 @@
       "google-account-campaign-settings.md": [
        "Google Ads account and campaign settings, setti...",
        "Use when you build, audit or inherit a Google A...",
-       "10b81a8f60b15e16",
+       "7e40b1a6286d4b3a",
        "studies",
-       6500
+       6563
       ],
       "google-assets-reference.md": [
        "Google ad assets: sitelinks, callouts, snippets...",

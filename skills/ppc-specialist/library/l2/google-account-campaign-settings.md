@@ -60,10 +60,11 @@ attribution, ad rotation and conversion tracking [S9100].
    Google advises the language you serve customers in [S9101]. Search has no
    language setting from late September 2026: the language of the ads
    decides ([Search](../../playbooks/google-search.md)) [S120]. Write
-   Arabic and English ads apart, in separate campaigns when budgets
-   allow ([UAE angle](../../uae.md)). Trap:
-   multilingual users may see an ad in a language other than the one
-   they typed when Google is confident they understand it [S9101].
+   ads only in the client's chosen language or languages (5bf); where two,
+   write them apart, in separate campaigns when budgets allow ([UAE
+   angle](../../uae.md)). Trap: multilingual users may see an ad in a language
+   other than the one they typed when Google is confident they understand it
+   [S9101].
 7. Ad schedule: days and hours; an over-tight schedule starves
    impressions [S9100]. Starting point: all hours, then cut after 30
    days of data. Depart: call-led services with no one answering at

@@ -762,3 +762,5 @@ Line numbers are those of the text as read.
   والشقق في أبوظبي." (Get a free quote before work starts. For villas and
   apartments in Abu Dhabi, 66); assets Not applicable"; build-from-plan: at
   least 3 headlines and 2 descriptions.
+- `skills/ppc-specialist/library/l2/google-account-campaign-settings.md`:
+  mended: Arabic and English ads assumed (5bf).
