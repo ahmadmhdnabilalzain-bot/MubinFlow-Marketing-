@@ -1621,7 +1621,8 @@
 - tier: P
 - supports: per-message pricing, free entry point window up to 7 days, service
   tier; UAE AED rate card effective 1 Oct 2026 (page updated 2 Dec 2026);
-  a 72-hour click window; service-free conflict, closed by S16900
+  an old 72-hour click window, superseded (up to 7 days, S16900);
+  service-free conflict, closed by S16900
 
 ## S802
 - title: Upcoming pricing updates for Meta Business Agent, service and utility
