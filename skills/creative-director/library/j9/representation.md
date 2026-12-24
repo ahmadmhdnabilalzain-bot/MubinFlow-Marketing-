@@ -31,16 +31,18 @@ the real audience, truthfully, in roles with agency, without pastiche.
 
 ## Method 3: Emirati and local portrayal
 
-- Rule: Emirati people and dress are shown accurately and respectfully;
-  do not costume non-Emiratis as Emiratis; follow the cultural
-  checklist. Use real specialists for dress and dialect.
+- Rule: no generated person wears the kandura, ghutra and agal or is
+  presented as Emirati, and no generated voice speaks Emirati dialect
+  in an ad. A client may supply their own Emirati people; show them
+  accurately and follow the cultural checklist.
 - Language: voices match the audience's dialect; see
   [languages](../../../uae-market/languages.md).
 
 ## Method 4: ability and age
 
 - Show disability as part of life, not as inspiration material or a
-  charity cue; consult people with lived experience and pay them.
+  charity cue; use the client's knowledge and published guidance by disabled
+  people's groups.
   Age: avoid the decline-only image of older adults.
 
 ## Method 5: process
@@ -62,6 +64,6 @@ the real audience, truthfully, in roles with agency, without pastiche.
 ## Worked example
 
 Brief: Hayat Clinics (invented) leaflet. Audit: 9 people: 6 patients
-(Emirati, Indian, Filipino, Arab expat, Pakistani, European), 3 staff.
+(Arab, Indian, Filipino, East African, Pakistani, European), 3 staff.
 Roles: two doctors are not the same group; both speak. Fix: the
 nurse is also shown deciding care. Gate: grid filed with the pack.
