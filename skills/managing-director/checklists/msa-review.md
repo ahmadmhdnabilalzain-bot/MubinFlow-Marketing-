@@ -22,8 +22,8 @@ workable alternative in the same reply (4gi). The method is in
       AED.
 - [ ] Payment in advance is final; no cancellation; no refund of work in
       progress; fixed term; no auto-renewal (4qr).
-- [ ] Two revision rounds with clear, workable feedback; anything else is
-      a new order, paid before work starts.
+- [ ] One free round per social piece, two on a website or logo, on
+      clear feedback; anything else is a new order, paid first.
 - [ ] Media spend sits outside the fee and is never held by the agency.
 - [ ] No discount, finance charge or minimum fee written in anywhere.
 

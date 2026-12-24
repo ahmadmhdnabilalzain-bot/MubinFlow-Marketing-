@@ -27,9 +27,9 @@ When you need X, read from the line of Y:
    number the sheet lacks.
 3. Check each length against the platform's own limit before it is
    sold (the platform specs pack). Done when no length is above it.
-Worked: "8 posts a month" becomes "5 pictures, 2 carousels, 1 film of
-20 seconds, each in Arabic and English"; the sheet's mix is 5, 2, 1
-and 20 seconds, so it passes. A row "videos: as needed" fails.
+Worked: "8 posts a month" becomes "5 pictures, 2 carousels, 1 reel of
+30 seconds, in the language asked"; the sheet's mix is 5, 2, 1
+and 30 seconds, so it passes. A row "videos: as needed" fails.
 
 ## Check 2: a quote with no dated source is held
 
@@ -48,6 +48,8 @@ the Account Manager obtains three dated UAE sources and the line
 returns at the higher end, dated, with a lapse date.
 
 ## Check 3: sanity figure for a shoot
+
+Advice only: not a service we sell (until talent signs up).
 
 1. Take the client's line for the shoot (the total the client sees).
 2. Compare with the two sanity figures, never targets: AED 2,000 for
@@ -77,10 +79,9 @@ a language, a shoot day, a report):
    the client can choose in one sentence.
 4. Record the choice and the date; a later add is a new order paid
    first.
-Worked: budget AED 6,000, package AED 7,200 with one film at AED 1,800.
-The reduced package is AED 5,400 for pictures and carousels; the film
-is "Add: one 20-second film, AED 1,800". The client chooses the
-package, the film or both.
+Worked: a client wants social content and a logo, but the budget holds
+one. Price each from its own sheet; show the logo as "Add: logo and
+brand kit" with what it adds. The client chooses one or both.
 
 ## Fail handling
 - Any check fails: hold, name the check and the row, send it back to

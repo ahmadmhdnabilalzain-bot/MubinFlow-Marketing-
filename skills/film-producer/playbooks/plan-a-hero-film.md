@@ -94,8 +94,7 @@ files). Standards: `frameworks/studio-standards.md`.
   (`compliance` pack, `ai-generated-content.md`).
 - The estimate covers 20 shots at two attempts, not 32: 90 s is
   wrong; plan 60 s and let the master be shorter.
-- The client wants 4K: not offered; films are 1080p or 720p only. Say
-  so plainly.
+- The client wants 4K: no. Films top out at 1080p (5ay); say so.
 - A regulated client: no outcome claim; the plan goes to the client's
   release (LEDGER 4a), never "cleared".
 
@@ -138,7 +137,7 @@ already set by an earlier film.
 
 - Planning 90 seconds on an estimate that covers 20 shots at two
   attempts; plan 60 and let the master be shorter.
-- Promising a 4K film: not offered (1080p or 720p only).
+- Promising 4K: films top out at 1080p (5ay).
 - A hero film with one idea per chapter but no turn.
 - A real person's likeness generated "for speed".
 
@@ -150,7 +149,6 @@ already set by an earlier film.
 - **Film the face** fits a real person on camera; **a stand-in with
   consent rows** fits a role that need not be that person; a generated
   likeness of a real person is never chosen.
-- **1080** fits every master, YouTube included; 4K films are not
-  made.
+- **1080p** is the most any film is delivered at (5ay).
 - **No outcome claim** fits a regulated client; the plan goes to the
   client's own release, never "cleared".

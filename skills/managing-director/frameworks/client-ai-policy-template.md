@@ -37,7 +37,8 @@ client's own authorised user gives approvals and consents.
 Every deliverable passes the agency's checks before you see it: claims
 against the brief, originality and likeness, Arabic read-back where
 Arabic is used, and brand fit. The check log is available to you on
-request. Two revision rounds are included; the rules are in the SOW.
+request. Free rounds (1 per social piece, 2 on a website or logo) are
+set in the SOW.
 
 ## 5. Rights in AI-made work
 

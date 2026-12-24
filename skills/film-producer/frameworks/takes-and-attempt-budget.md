@@ -63,7 +63,7 @@ design, not on volume.
 
 ## Budget arithmetic
 
-1. List the steps. Each shot row and each plate, voice, music, upscale
+1. List the steps. Each shot row and each plate, voice, music
    or repair is one step. Done when the list is complete: nothing may be
    added after the first call.
 2. Write each step's estimate from the host (never guessed; with no
@@ -166,7 +166,7 @@ observed first-attempt rate once the logs hold one.
 - Each of the highest-risk steps has a fallback that costs no paid call.
 - Tripwires are written; the cause rule is in the plan.
 
-## Worked mini-example: Rimal Roastery, a 22-second reel
+## Worked mini-example: Rimal Roastery, a reel the client set at 22 s
 
 Steps and class: bean macro (A), drum push (B), grinder (A), cup and
 steam plate (D), music bed (I). The pour is filmed (class F: hands

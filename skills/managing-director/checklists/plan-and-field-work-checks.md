@@ -2,7 +2,9 @@
 
 Run before signing a package or a quotation for a client who is not a
 marketer, or whose plan holds a shoot or another real-world service
-(LEDGER 4fy, 4fz, 4gc). Each item passes or fails on evidence. A fail
+(LEDGER 4fy, 4fz, 4gc). Shoot and field-work lines are advice only:
+not a service we sell until talent signs up. Each item passes or fails on
+evidence. A fail
 is a row under Open items with owner and date; the work is returned.
 
 ## Fit to the business
@@ -22,7 +24,7 @@ is a row under Open items with owner and date; the work is returned.
       material, or a shoot.
 - [ ] A shoot is booked before the first piece that needs it, with a
       date; the preview dates still hold.
-- [ ] The two rounds are stated as never including a reshoot.
+- [ ] The free rounds are stated as never including a reshoot.
 
 ## Field-work lines (the rules set)
 - [ ] A shoot is the shooter's price + 20%, never cost times a number; before

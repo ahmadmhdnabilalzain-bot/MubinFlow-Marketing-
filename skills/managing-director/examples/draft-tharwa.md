@@ -4,7 +4,7 @@
 - Version: v1, 2026-11-18
 - Author: `managing-director`
 - Status: draft
-- Built from: discovery call notes with Hessa and Arjun
+- Built from: intake notes from Hessa and Arjun
 
 ## Situation
 Goal: 25 qualified leads a month (a company with turnover of at least
@@ -35,13 +35,11 @@ Deliverables:
 |---|---|---|---|
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
-| Emails to the CRM | 2 | monthly | HTML email |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
 | Landing page update | 1 | monthly | live page |
 | Report | 1 | monthly | PDF, 5 pages |
-Diagnostic or phase 0: set-up in weeks 1 to 3 including: tracking
-plan, CRM clean-up, lead definition, landing page.
-Languages: English; Arabic only on request, checked by the
+Set-up in weeks 1 to 3: tracking plan, lead definition, landing page.
+Languages: asked on the order; English chosen. Arabic is checked by the
 gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 
@@ -49,7 +47,7 @@ gulf-reader's attested-usage check
 Access and assets: LinkedIn, CRM and website access within five working
 days of signature.
 Approvals: Hessa, for the client, approves tax content within two
-working days; two rounds of changes included.
+working days; one free round per social piece.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
