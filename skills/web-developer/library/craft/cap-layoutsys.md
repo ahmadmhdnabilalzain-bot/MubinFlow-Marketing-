@@ -162,4 +162,4 @@ headline or the main action; drop the veil if it would.
 - Fragments lit by strong lights read as paper; by weak ones as dark.
   Transmission with edge lines, lit by the panels, reads as glass.
 - Software rendering cannot show frame rate: stills are reliable, the
-  60 fps gate needs a real GPU.
+  frame-rate gate (30 to 60) needs a real GPU.

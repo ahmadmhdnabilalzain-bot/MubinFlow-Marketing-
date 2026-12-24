@@ -31,8 +31,8 @@ the release, tracking links, the platform playbook.
    ([brand safety](../frameworks/brand-safety.md)).
 4. Choose the method: native scheduler where it supports the format;
    a third-party tool when it supports the format and the account's
-   permissions; manual post for stories with stickers, trial reels
-   and anything the tool cannot do. Tools differ in what they publish
+   permissions; a post by the client for stories with stickers, trial
+   reels and anything the tool cannot do. Tools differ in what they publish
    directly; see [tools](../tools.md).
 5. Schedule with a time zone check: Gulf Standard Time is UTC plus 4;
    tools that default to the user's location post at the wrong hour.
@@ -68,7 +68,8 @@ the release, tracking links, the platform playbook.
 
 - A scheduled post when news breaks: safe-stop the queue and check the
   news before resuming ([crisis](crisis.md)).
-- A failed publish: retry once, then publish manually, then log.
+- A failed publish: retry once, then give the client the files to
+  post by hand, then log.
 - A late asset: swap in a reserve post; do not publish a draft.
 
 ## Quality gate

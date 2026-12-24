@@ -1053,9 +1053,9 @@
   ]},
   {"file":
    "volume-ramp.md",
-   "hash":"7092e422a2",
+   "hash":"e1c5385ac1",
    "tags":[
-   "ramp","tier","read","step","domain","cent","sending","batch"
+   "ramp","tier","read","step","cent","domain","sending","batch"
   ],"sections":[
    [1,1,"Framework: the volume ramp for a new domain"],
    [12,2,"The idea"],

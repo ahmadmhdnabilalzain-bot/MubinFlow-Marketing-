@@ -23,8 +23,8 @@ checks the current feature on the day before promising it.
 
 ## What to ask of a mobile editor [judgment]
 
-- **Captions**: auto-captions, then a human reads every Arabic line:
-  auto text in Arabic needs a proof pass (the arabic-editor pack).
+- **Captions**: auto-captions, then every Arabic line passes the Arabic
+  gate: auto text in Arabic is often wrong (the arabic-editor pack).
 - **Template and reframing**: one master, reframed to 9:16, 4:5, 1:1.
 - **Sound**: library music has licence terms; for a brand account use
   the platform's commercial library or cleared audio only (see the
@@ -41,8 +41,8 @@ checks the current feature on the day before promising it.
    at publish.
 3. **Arabic text is checked outside the app.** Trap: joined letters
    broken by an app font.
-4. **Paid tiers.** A paid tier goes to the managing-director agent,
-   who settles under the standing rules; the agent does not subscribe.
+4. **Paid tiers.** A paid tier is a new paid tool and needs
+   the owner; the agent does not subscribe.
 5. **Materials carry a licence.** A template, effect or font may be
    non-commercial; only items marked "commercial use" may go in client
    work, and a file mixing both is non-commercial only [S18502]. Trap:

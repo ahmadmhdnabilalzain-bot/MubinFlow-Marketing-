@@ -13,7 +13,7 @@ by file in `tools/`, `packages/`, `apps/` or `org/`.
 ## Who the site is for and the standard
 
 - "website builder should be able to generate any website like these ... go
-  even further when it comes to 3d" (4dw). `WD/SKILL.md:70`. in force; payment
+  even further when it comes to 3d" (4dw). `WD/SKILL.md:71`. in force; payment
   part replaced by 4re. check:
   packages/marketing/tests/marketing/services/billing-order.test.ts.
 - "he need also to master website designs models including webgl, gsap,
@@ -36,7 +36,7 @@ by file in `tools/`, `packages/`, `apps/` or `org/`.
 - [the designer's jobs: visuals come first; back end later] (4id).
   `WG/owner-guide.md:37`. in force. no check.
 - [agents decide copy and design by best practice; do not ask the owner]
-  (4ik). `WD/playbooks/brief-to-build.md:127`. in force. check:
+  (4ik). `WD/playbooks/brief-to-build.md:128`. in force. check:
   tools/flow-gates.test.mjs.
 - "first Marketing site is worse than basic"; real 3D, advanced animation
   (4in). `WG/minimum-bar.md:107`. narrowed by 5bb; one of three depth routes.
@@ -160,7 +160,7 @@ by file in `tools/`, `packages/`, `apps/` or `org/`.
 ## Intake, scope, money, order flow
 
 - "the questions ... could have been avoided if the agents really checked the
-  website" (4bp). `WD/playbooks/brief-to-build.md:127`. in force; home for
+  website" (4bp). `WD/playbooks/brief-to-build.md:128`. in force; home for
   4bp: owner-guide. check:
   packages/engine/tests/marketing/brief-routes.test.ts.
 - "If they don't understand the type of business ... random concepts" (4jz).

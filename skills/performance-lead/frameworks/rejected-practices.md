@@ -14,7 +14,7 @@ courses still teach these; the platform rules and UAE law do not.
    platform's rules on inauthentic activity [judgment]. Meta's
    Inauthentic Behavior page names fake assets used to deceive about an
    audience's origin, not pods by name [S18219]. Ask for real
-   comment prompts, creator replies and community care instead.
+   comment prompts and community care instead.
 2. **Follow and unfollow loops, and bought followers, likes or
    views.** Same fault: counts rise, buyers do not. A bought audience
    also drags down every rate that uses reach as its base. Report
@@ -90,8 +90,8 @@ courses still teach these; the platform rules and UAE law do not.
   pricing): refuse, offer the replacement above, log it.
 - A shortcut that breaks UAE law (consent, permits, misleading claims):
   refuse and send it to the compliance pack the same day.
-- A client who insists: the managing-director agent settles under the
-  standing rules; the answer stays no for the first two kinds.
+- A client who insists: the managing-director agent settles under the standing
+  rules; the answer stays no where a platform rule or UAE law is broken.
 
 ## How to say no
 

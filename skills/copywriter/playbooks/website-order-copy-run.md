@@ -53,17 +53,18 @@ leaves the desk. One landing page only: use
 6. **Search elements** for every page: title, description, first
    heading, URL words, alt text, link text. Hand them as a table;
    the web developer builds the tags (same file).
-7. **Arabic as its own pages**, never a mirror of the English
+7. **Arabic as its own pages** where Arabic was chosen (5bf), never a
+   mirror of the English
    ([transcreation](../frameworks/localisation-transcreation.md),
    [Arabic copy](arabic-copy-and-transcreation.md)). The register is
-   Modern Standard Arabic as a newspaper writes it: no dialect, no
-   accent (ledger 4ke). Dialect is a client's social media decision
-   and stays out of the site. Done when each Arabic page stands alone
-   and carries the same claims and figures as the other language pages.
+   Modern Standard Arabic as a newspaper writes it (4ke), unless the
+   client asked for a dialect (4rh, 5bf); a social media voice is no
+   such request. Done when each Arabic page stands alone and carries the
+   same claims and figures as the other languages' pages.
 8. **Reconcile figures and claims** across every page and every
-   chosen language (step 9a of [landing page copy](landing-page-copy.md)).
+   language (step 9a of [landing page copy](landing-page-copy.md)).
 9. **Self-check**, then the [AI-tells](../../taste/ai-tells.md) pass on
-   each chosen language, then submit.
+   each language, then submit.
 
 ## The copy deck format
 
@@ -113,8 +114,8 @@ pre-handoff checklist passes: [pre-handoff](../checklists/pre-handoff.md).
 - A card or menu label that promises more than its page says.
 - Search elements left to the developer, so titles read as filenames.
 - A form with labels and no error, empty or confirmation words.
-- Dialect, slang or an accent sneaking into Arabic site copy because
-  the social media voice was loved.
+- Dialect, slang or an accent the client did not ask for, sneaking
+  into Arabic site copy because the social media voice was loved.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
