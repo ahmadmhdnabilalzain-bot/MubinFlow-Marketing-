@@ -617,31 +617,31 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14725910
+   "bytes": 14726334
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11300559
+   "bytes": 11300628
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12961960
+   "bytes": 12962384
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13901756
+   "bytes": 13902180
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11367925
+   "bytes": 11368661
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6253445
+   "bytes": 6253671
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10609333
+   "bytes": 10610069
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11206775
+   "bytes": 11207511
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10247044
+   "bytes": 10247780
   },
   "website/order-steps": {
    "files": 61,
@@ -661,7 +661,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231350
+   "bytes": 231339
   },
   "social-content/order-steps": {
    "files": 50,
@@ -685,7 +685,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5552347
+   "bytes": 5552771
   },
   "seo-geo/studies": {
    "files": 836,
@@ -13946,16 +13946,16 @@
     "eevee-and-layer-settings.md": [
      "EEVEE and Cycles view-layer settings",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "5e55e1790d37f94a",
+     "f7177c3819ae060d",
      "craft",
-     10583
+     10642
     ],
     "effect-and-modifier-reference.md": [
      "Effect strips and strip modifiers: reference",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "7271a337f6b68ee5",
+     "51e93cdeb7dc56eb",
      "craft",
-     10965
+     10964
     ],
     "encoding-and-colour-settings.md": [
      "Encoding and colour settings",
@@ -13967,9 +13967,9 @@
     "engine-support.md": [
      "What the finishing engine builds today",
      "Source: `packages/edit/docs/finishing-blender.m...",
-     "ef31889d13be1b4d",
+     "cf43dcefd595c17f",
      "craft",
-     4350
+     4348
     ],
     "headless-troubleshooting.md": [
      "Headless errors and how to recover",
@@ -13981,9 +13981,9 @@
     "judging-a-finish.md": [
      "Judging a Blender finish",
      "Verified: 2026-12-10.",
-     "809736eb63accb26",
+     "63051ff7e399e156",
      "craft",
-     6193
+     6270
     ],
     "lens-and-finish-effects.md": [
      "Lens and finish effects",
@@ -14004,23 +14004,23 @@
       "character-hair-cloth-crowds.md": [
        "Characters: hair, fur, cloth and crowds",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "3cf9934db9702e5c",
+       "7b93d5a4fbab6b35",
        "studies",
-       13387
+       13314
       ],
       "character-lipsync.md": [
        "Characters: lip sync to an ElevenLabs voice",
        "Read: 2026-12-13 from the Rhubarb Lip Sync READ...",
-       "bf9215a1cb452862",
+       "d92dcd31e6122704",
        "studies",
-       9834
+       9924
       ],
       "character-looks-photoreal.md": [
        "Characters: photoreal skin, eyes and light",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "676b298c35a99342",
+       "6d34d5fe2d11a4ef",
        "studies",
-       7858
+       7902
       ],
       "character-looks-toon-npr.md": [
        "Characters: toon, anime and other non-photoreal...",
@@ -14032,16 +14032,16 @@
       "character-mocap-retarget.md": [
        "Characters: motion capture, retargeting and cycles",
        "Read: 2026-12-13 from the Blender 5.3 manual, M...",
-       "603cefc4cdd23265",
+       "8af7ed9ff9d2459b",
        "studies",
        10435
       ],
       "character-modelling-retopo.md": [
        "Characters: getting a body that can deform",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "d3d95c10c7a52568",
+       "fd0aad31e6dd272c",
        "studies",
-       10284
+       10474
       ],
       "character-rigging-skinning.md": [
        "Characters: rigs, skinning, faces and shape keys",
@@ -14053,9 +14053,9 @@
       "index.md": [
        "Characters and animation: index (unit B3)",
        "Read: 2026-12-13. Read this first for any film...",
-       "7c17670ae089c46f",
+       "43ac1a8652aa0c8f",
        "studies",
-       2911
+       2905
       ],
       "playbook-char-2d-mixed.md": [
        "Playbook: 2D and mixed 2D-in-3D character film",
@@ -14088,16 +14088,16 @@
       "playbook-char-toon-anime.md": [
        "Playbook: a toon or anime-style character film",
        "Read: 2026-12-13; method from the character fil...",
-       "2f51b7e59d5e8966",
+       "116eca1629fb6b4b",
        "studies",
-       3135
+       3194
       ],
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "1c7955da7c374d94",
+       "b2fda9b4a7225edb",
        "studies",
-       11453
+       11471
       ]
      },
      "vehicles-action": {
@@ -14111,9 +14111,9 @@
       "fire-smoke-explosions.md": [
        "Fire, smoke and explosions: Mantaflow, VDB and...",
        "Verified: 2026-12-14 (read in full; Blender 5.3...",
-       "b59c2311bc77b50f",
+       "f8e19fc9aaa7d0f5",
        "studies",
-       9669
+       9632
       ],
       "index.md": [
        "Vehicles and action: index",
@@ -14132,44 +14132,44 @@
       "playbook-destruction-explosion.md": [
        "Playbook: destruction and explosion film, brief...",
        "Verified: 2026-12-14 (read in full; arithmetic...",
-       "587b15272b7ea6e4",
+       "2740b1ded424412b",
        "studies",
-       6228
+       6268
       ],
       "playbook-shooter-style.md": [
        "Playbook: shooter-style action film, brief to F...",
        "Verified: 2026-12-14 (read in full; FFmpeg 6.1....",
-       "e7dff6e9549338b0",
+       "7770e2c2a36ea5ab",
        "studies",
-       5503
+       5596
       ],
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
        "Verified: 2026-12-14 (read in full). Extension...",
-       "8aa784d23d65d5f7",
+       "1a3e17d64b9fab76",
        "studies",
-       8658
+       8682
       ],
       "shooter-style-action.md": [
        "Shooter-style action: flashes, tracers, sparks,...",
        "Verified: 2026-12-14 (read in full; node types...",
-       "2dee7499edfae0d8",
+       "90338fcffe1f1381",
        "studies",
        6438
       ],
       "sim-caches-and-cost.md": [
        "Simulation caches, headless baking and cost",
        "Verified: 2026-12-14 (read in full; bpy 5.3.1 p...",
-       "02bca9310d4f207a",
+       "9a5e7373daa10c98",
        "studies",
-       6395
+       6400
       ],
       "speed-cues-and-camera.md": [
        "Speed cues, motion blur, shake and speed ramps",
        "Verified: 2026-12-14 (read in full; Blender 5.3...",
-       "8e4f85a0dea53f60",
+       "045b430a21786620",
        "studies",
-       7592
+       7569
       ],
       "vehicle-materials-lighting.md": [
        "Vehicles: paint, chrome, glass, tyres, night an...",
@@ -14181,14 +14181,14 @@
       "vehicle-modelling-rigs.md": [
        "Vehicles: modelling, kitbash and rigs",
        "Verified: 2026-12-14 (read in full; the Extensi...",
-       "229fab5ec03ffbbc",
+       "0723260701d0f27f",
        "studies",
        6678
       ],
       "vehicle-motion-paths.md": [
        "Vehicles: driving, chases, camera cars and drones",
        "Verified: 2026-12-14 (read in full; manual page...",
-       "ad4c412b8f674d2c",
+       "cccc54f124f9262e",
        "studies",
        6423
       ]
@@ -14197,14 +14197,14 @@
     "playbook-3d-routes.md": [
      "Playbook: 3D routes (turntable, jewellery macro...",
      "Verified: 2026-12-10 (Blender 5.3.1, bpy; stand...",
-     "f4e5475bb11e2f86",
+     "af27909378423ac6",
      "craft",
-     6558
+     6481
     ],
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "f4bf328389b80bb9",
+     "0d70edb0a3bdd6f4",
      "craft",
      8582
     ],
@@ -14218,16 +14218,16 @@
     "playbook-generated.md": [
      "Playbook: generated film",
      "Verified: 2026-12-10.",
-     "d22498e9010b72f6",
+     "d38afa331a3f7273",
      "craft",
-     4663
+     4646
     ],
     "playbook-live-action.md": [
      "Playbook: live-action film",
      "Verified: 2026-12-10 (engine note read the same...",
-     "274e29178e35d47d",
+     "42b370390032d4c3",
      "craft",
-     5008
+     5007
     ],
     "playbook-motion-led.md": [
      "Playbook: motion-led film",
@@ -14239,9 +14239,9 @@
     "playbook-product.md": [
      "Playbook: product film",
      "Verified: 2026-12-10.",
-     "08434e207a49e7f7",
+     "5d77c56654c6b30c",
      "craft",
-     4585
+     4704
     ],
     "python-headless.md": [
      "Python and headless Blender",
@@ -14253,9 +14253,9 @@
     "python-recipes.md": [
      "Tested recipes: bpy 5.3.1, headless",
      "Verified: 2026-12-10 (bpy 5.3.1 on Python 3.13,...",
-     "f770c16740a5cb2f",
+     "dee1f592a9c82f12",
      "craft",
-     7252
+     7347
     ],
     "render-engines-and-cost.md": [
      "Render engines and cost",
@@ -14274,23 +14274,23 @@
     "repos-and-add-ons.md": [
      "Open repositories, add-ons and free libraries",
      "Verified: 2026-12-13. Licence files were read f...",
-     "f1e106dfbb943cef",
+     "292ce70e38ce09ba",
      "craft",
-     10744
+     10911
     ],
     "repos-b4.md": [
      "Repositories and libraries for product, loops a...",
      "Verified: 2026-12-13 (GitHub search API and sha...",
-     "ad1d550c2e377927",
+     "0e2ee4edef474fb1",
      "craft",
-     7644
+     7642
     ],
     "sound-in-blender.md": [
      "Sound inside Blender, and where it leaves",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "8b516a8d81eab163",
+     "9f78ec0c83e5fdcf",
      "craft",
-     4349
+     4387
     ],
     "sources.md": [
      "Sources",
@@ -14309,7 +14309,7 @@
     "three-d-animation-rigging.md": [
      "Animation and rigging: keyframes, curves, const...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "c6c94dea139ed684",
+     "4e52b111933369df",
      "craft",
      11587
     ],
@@ -14330,23 +14330,23 @@
     "three-d-geometry-nodes.md": [
      "Geometry nodes: scatter, arrays, procedural mot...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "acd9cdce6f5600ad",
+     "44d67df138490602",
      "craft",
-     12334
+     12348
     ],
     "three-d-grease-pencil.md": [
      "Grease pencil: drawn strokes in a 3D scene",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless;...",
-     "532a6b0920a97653",
+     "d0d1f19ef9683166",
      "craft",
      7789
     ],
     "three-d-lighting-camera-choosing.md": [
      "Lighting and camera: choosing",
      "Verified: 2026-12-14.",
-     "b58f8566da7c6a39",
+     "0d14ec90e629068e",
      "craft",
-     1460
+     1471
     ],
     "three-d-lighting-camera.md": [
      "Lighting and camera: product, interior, studio",
@@ -14358,9 +14358,9 @@
     "three-d-marketing.md": [
      "3D for marketing",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "f93bd724578701ea",
+     "5a4661311923c640",
      "craft",
-     5462
+     5528
     ],
     "three-d-materials.md": [
      "Materials and shader nodes: PBR, glass, metal,...",
@@ -14372,16 +14372,16 @@
     "three-d-modelling.md": [
      "3D modelling: product shapes, bevels, modifiers",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless o...",
-     "26f3962b3bb272ae",
+     "7902244246fabffd",
      "craft",
-     9831
+     9955
     ],
     "three-d-simulations.md": [
      "Simulations: cloth, fluid, particles, and what...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless o...",
-     "ab860b2c8b46c442",
+     "4a94072f49a53062",
      "craft",
-     10880
+     10953
     ],
     "tracking-and-stabilisation.md": [
      "Tracking and stabilising",
@@ -14393,9 +14393,9 @@
     "vse-cutting.md": [
      "Cutting in the sequencer",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "b5fd090f88742f5e",
+     "9951f6014914c26a",
      "craft",
-     4835
+     4833
     ],
     "vse-proxies-sync-framerates.md": [
      "Proxies, frame rates and sync",
@@ -14407,9 +14407,9 @@
     "vse-versus-resolve-premiere.md": [
      "Blender against Resolve and Premiere",
      "Verified: 2026-12-10 (Blender 5.3; Resolve 21 p...",
-     "26e0eb747f39cbdf",
+     "13b38ca98b24806d",
      "craft",
-     4276
+     4271
     ],
     "website-product-hero-scene.md": [
      "Playbook: a product packshot scene for a websit...",
@@ -14423,9 +14423,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "7a3be24bda59ad19",
+     "b2788554d350b618",
      "order-steps",
-     15364
+     15353
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14475,9 +14475,9 @@
      "sahaab-profile-and-sheet.md": [
       "Example: health profile and data sheet, Sahaab...",
       "Fictional client from `docs/standards/fixture-c...",
-      "3d7919e91dd8e20c",
+      "0bf3748ab6361234",
       "studies",
-      5491
+      5546
      ],
      "tharwa-business-kit.md": [
       "Business kit (`business-kit`)",
@@ -14496,7 +14496,7 @@
      "wahat-fleet-and-facade-sizing.md": [
       "Example: sizing a fleet and a facade, Wahat Ice...",
       "Fictional client. 18 vans on two models (A: 12,...",
-      "dd05c69a5b1d0e8d",
+      "8717b6cc897a1ee6",
       "studies",
       2458
      ],
@@ -14512,16 +14512,16 @@
      "arabic-setting-and-kashida.md": [
       "Framework: Arabic setting, shaping and kashida",
       "Verified: 2026-12-11",
-      "c70533e7234e6587",
+      "14b3469f049017ec",
       "craft",
-      10293
+      10286
      ],
      "bilingual-options.md": [
       "Framework: bilingual edition options",
       "Verified: 2026-12-11",
-      "567e415063b86633",
+      "cb5d23ffa1104b30",
       "craft",
-      3709
+      3754
      ],
      "brochure-library-built-environment.md": [
       "Framework: brochure library, built environment",
@@ -14547,16 +14547,16 @@
      "brochure-library-services.md": [
       "Framework: brochure library, services and techn...",
       "Verified: 2026-12-11",
-      "3d3d20867cb1f9e8",
+      "5e0cdd5fd9de1dfc",
       "craft",
-      10256
+      10300
      ],
      "brochure-library.md": [
       "Framework: brochure and profile production notes",
       "Verified: 2026-12-11",
-      "e04dfbb3529a6f70",
+      "17a9b0f709b2cd6c",
       "craft",
-      7168
+      7192
      ],
      "card-library-commerce.md": [
       "Framework: card library, shops, food and person...",
@@ -14589,16 +14589,16 @@
      "data-charts.md": [
       "Charts on a card, sheet or report page",
       "A kit item carries a small chart: a \"where you...",
-      "6d43d8da9fd8c45b",
+      "2848cf19dcb4c923",
       "craft",
-      2578
+      2572
      ],
      "formats-and-libraries.md": [
       "Framework: file formats and what code may use",
       "Verified: 2026-12-11",
-      "8aa3fc57a7412b87",
+      "0e4259c44af59ac9",
       "craft",
-      3561
+      3552
      ],
      "halal-and-municipality-claims.md": [
       "Framework: halal and municipality claims",
@@ -14666,9 +14666,9 @@
      "sector-trade.md": [
       "Framework: sector page, trade",
       "Verified: 2026-12-11",
-      "1edfed3a7fac602a",
+      "d70bd16ac3c45320",
       "craft",
-      2825
+      2843
      ],
      "sign-arithmetic.md": [
       "Framework: sign arithmetic",
@@ -14680,9 +14680,9 @@
      "studied-cards.md": [
       "Framework: reading the studied cards",
       "Verified: 2026-12-14",
-      "f7ec0888b8d1077a",
+      "0342ed6feca10d8a",
       "craft",
-      7652
+      7769
      ],
      "studied-profiles.md": [
       "Framework: reading the studied profiles",
@@ -14718,9 +14718,9 @@
       "imposition.md": [
        "Framework: imposition, gang runs and file prepa...",
        "Verified: 2026-12-13",
-       "b220d5481843f338",
+       "ce21bd9db3634e42",
        "studies",
-       6193
+       6207
       ],
       "index.md": [
        "Index: unit F2, print production and the missin...",
