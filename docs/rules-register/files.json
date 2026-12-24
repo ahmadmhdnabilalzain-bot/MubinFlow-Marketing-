@@ -16833,6 +16833,21 @@
    ]
   },
   {
+   "id": "org/owner-noes/logo.json",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/owner-noes/looks.json",
    "rules": 10,
    "kinds": "all",
