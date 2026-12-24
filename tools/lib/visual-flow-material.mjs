@@ -6,7 +6,7 @@
 // clone. The door gives the text to the agents (order-materials.mjs).
 import { execFileSync } from 'node:child_process';
 import {
-  cloneOf, hashOf, materialProblems, readSource,
+  fetchClone, hashOf, materialProblems, readSource,
 } from './order-materials.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
@@ -14,8 +14,14 @@ import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 export function entryOf(opts) {
   const m = { id: opts.id, repo: opts.repo, path: opts.path,
     scope: opts.scope, ledger: opts.ledger };
-  const dir = m.repo && cloneOf(m.repo);
-  if (!dir) return { why: [`material: no local clone of ${m.repo}`] };
+  // only a github.com address is ever cloned
+  if (!m.repo?.startsWith('https://github.com/')) {
+    return { why: [`material: no local clone of ${m.repo}`] };
+  }
+  let dir;
+  try { dir = fetchClone({ ...m, commit: opts.commit }); } catch (e) {
+    return { why: [`material: ${e.message}`] };
+  }
   m.commit = opts.commit ?? execFileSync('git', ['-C', dir, 'rev-parse',
     'HEAD'], { encoding: 'utf8' }).trim();
   try { m.sha256 = hashOf(m, dir); } catch (e) {

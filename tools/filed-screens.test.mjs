@@ -76,3 +76,14 @@ test('the `next` command reads what the product store holds', async () => {
   assert.equal(read(file).agencyCaptures[0].source,
     'https://client.example/');
 });
+
+test('the screens list is written by the step, from each record', () => {
+  const dir = tmp();
+  const one = filed('board', LIVE);
+  one.record.shows = 'The board of open work.';
+  withFiled(bare, [one], dir);
+  withFiled(bare, [one], dir);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,
+    'screens.json'), 'utf8')), [{ id: 'board', file: 'board.png',
+    shows: 'The board of open work.' }]);
+});

@@ -53,20 +53,42 @@ export function stripNames(text, list = stripList()) {
       .join('[name withheld]'), String(text));
 }
 
+const materialsRoot = () => process.env.MF_MATERIALS_ROOT
+  ?? '/home/user/ahmadmhdnabilalzain-bot';
+const git = (args) => execFileSync('git', args, { encoding: 'utf8',
+  stdio: ['ignore', 'pipe', 'pipe'] });
+
 /** The local clone of a repository: MF_MATERIALS_ROOT/<name>. */
-export function cloneOf(repo, root = process.env.MF_MATERIALS_ROOT
-  ?? '/home/user/ahmadmhdnabilalzain-bot') {
+export function cloneOf(repo, root = materialsRoot()) {
   const name = repo.split('/').pop();
   return [name, name.toLowerCase()].map((n) => path.join(root, n))
     .find((d) => fs.existsSync(path.join(d, '.git')));
+}
+
+/** Clones a recorded source's repository where none is yet, at its commit,
+ * so no hand is needed on a new machine. A clone already there is never
+ * moved. Throws what git said when it cannot. */
+export function fetchClone(m, run = git, root = materialsRoot()) {
+  const have = cloneOf(m.repo, root);
+  if (have) return have;
+  const dir = path.join(root, m.repo.split('/').pop());
+  try {
+    fs.mkdirSync(root, { recursive: true });
+    run(['clone', '--quiet', m.repo, dir]);
+    if (m.commit) run(['-C', dir, 'checkout', '--quiet', m.commit]);
+  } catch (e) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    throw new Error(`no local clone of ${m.repo}, and it could not be `
+      + `cloned: ${String(e.stderr ?? e.message).trim().slice(0, 200)}`);
+  }
+  return dir;
 }
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 /** The bytes of a source at its recorded commit, hash-checked; throws a
  * plain reason when the clone, the commit or the hash does not agree. */
-export function readSource(m, dir = cloneOf(m.repo)) {
-  if (!dir) throw new Error(`material ${m.id}: no local clone of ${m.repo}`);
+export function readSource(m, dir = cloneOf(m.repo) ?? fetchClone(m)) {
   const head = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'],
     { encoding: 'utf8' }).trim();
   if (!head.startsWith(m.commit)) {

@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
-  materialProblems, materialsText, readSource, stripNames,
+  fetchClone, materialProblems, materialsText, readSource, stripNames,
 } from './lib/order-materials.mjs';
 import { entryOf } from './lib/visual-flow-material.mjs';
 import { sourceFacts, missingFacts } from './lib/read-back-facts.mjs';
@@ -31,6 +31,18 @@ test('an entry is read from the clone: commit and hash recorded', () => {
   assert.ok(got.m, JSON.stringify(got));
   assert.match(got.m.sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(materialProblems(got.m), []);
+});
+
+test('a missing clone is made at its commit; a failure says why', () => {
+  const asked = [];
+  const at = fs.mkdtempSync(path.join(os.tmpdir(), 'fetch-'));
+  const m = { repo: 'https://github.com/x/other', commit: 'abc1234' };
+  assert.equal(fetchClone(m, (a) => asked.push(a), at),
+    path.join(at, 'other'));
+  assert.deepEqual(asked.map((a) => a.includes('clone') ? 'clone'
+    : a.at(-1)), ['clone', 'abc1234']);
+  assert.throws(() => fetchClone(m, () => { throw new Error('denied'); },
+    at), /could not be cloned: denied/);
 });
 
 test('planted: bad entries are refused', () => {

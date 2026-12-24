@@ -41,6 +41,7 @@ function productOf(record, live) {
 export function withFiled(order, filed, dir) {
   const live = suiteRecordOf(order)?.live ?? [];
   const skipped = [];
+  const shows = new Map();
   const assets = new Map((order.screenAssets ?? []).map((a) => [a.id, a]));
   const captures = new Map((order.agencyCaptures ?? [])
     .map((c) => [c.file, c]));
@@ -54,6 +55,7 @@ export function withFiled(order, filed, dir) {
     fs.mkdirSync(dir, { recursive: true });
     const out = path.join(dir, `${record.name}.png`);
     fs.writeFileSync(out, bytes);
+    if (record.shows) shows.set(record.name, record.shows);
     const rel = path.relative(process.cwd(), out);
     assets.set(record.name, { id: record.name, product, file: rel });
     captures.set(rel, { file: rel,
@@ -61,10 +63,24 @@ export function withFiled(order, filed, dir) {
       source: record.source, date: record.date.slice(0, 10),
       allowedBy: record.permission });
   }
+  listScreens(dir, shows);
   const after = assets.size === 0 ? order : { ...order,
     screenAssets: [...assets.values()],
     agencyCaptures: [...captures.values()] };
   return { after, skipped };
+}
+
+/** screens.json of the filed pictures: what each shows, as its own record
+ * says it, so the pages' writers have it and nobody types the list. */
+function listScreens(dir, shows) {
+  if (shows.size === 0) return;
+  const at = path.join(dir, 'screens.json');
+  const had = fs.existsSync(at) ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
+  const rows = new Map(had.map((s) => [s.id, s]));
+  for (const [id, text] of shows) {
+    rows.set(id, { id, file: `${id}.png`, shows: text });
+  }
+  fs.writeFileSync(at, `${JSON.stringify([...rows.values()], null, 2)}\n`);
 }
 
 /** Records on the order what was filed since the last look. An order with
