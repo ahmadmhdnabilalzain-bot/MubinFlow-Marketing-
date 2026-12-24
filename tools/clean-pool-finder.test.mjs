@@ -38,16 +38,18 @@ function pool(t, finder = FINDER, facts = { one: fact, two: fact }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'finder-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const dir = path.join(root, 'clean-pool', 'websites');
-  fs.mkdirSync(path.join(dir, 'cases'), { recursive: true });
-  const put = (file, text) => fs.writeFileSync(path.join(dir, file), text);
+  const put = (file, text) => {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), text);
+  };
   put('cases/one.md', CASE('about 2 s'));
   put('cases/two.md', CASE('3 to 5 s'));
   put('facts.json', JSON.stringify({ cases: facts, absent: ['sparkle'] }));
   put('times.json', JSON.stringify({ one: { loader: ['Loader'] },
     two: { loader: ['Loader'] } }));
-  put('finder.md', finder);
-  put('standard.md', '');
-  put('standard.md', `${START}\n${computed(load(root))}\n${END}\n`
+  put('cases/finder.md', finder);
+  put('standard/cases-share.md', '');
+  put('standard/cases-share.md', `${START}\n${computed(load(root))}\n${END}\n`
     + '## What makes these good\n1. One idea: one (1-3).\n');
   return { root, put };
 }
@@ -67,6 +69,11 @@ test('the figures name the cases at both ends', (t) => {
   const row = /Loader, timed \| 2 \| 2 one \| 3 \| 5 two/;
   assert.match(computed(load(root)), row);
   assert.deepEqual(problems(root), []);
+});
+
+test('5cq: the block makes no claim of what no case shows', (t) => {
+  // word matching is not proof of absence: cases do carry customers' words
+  assert.doesNotMatch(computed(load(pool(t).root)), /In no case/);
 });
 
 test('a case that stands in no table fails', (t) => {

@@ -1,0 +1,282 @@
+[
+ {
+  "id": "model:Ottoman_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/Ottoman_01/Ottoman_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/O",
+     "ttoman_01/Ottoman_01_1k.gltf"
+    ],
+    "sha": "cb515553924d7ca85b94807aba7d7d5110fafa0fedf7132573b105ac8b900584"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_arm_1k.jpg"
+    ],
+    "sha": "e894458d15a90e22e4290198929c8fb76e872526fe1f0bdf6d395a91d438bc7c"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/Ottoman_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/O",
+     "ttoman_01/Ottoman_01.bin"
+    ],
+    "sha": "ca62a1ee87a30c69142ff15f1bca216842448f57d5b3d64de1d627014b347117"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_diff_1k.jpg"
+    ],
+    "sha": "03f05a4a2e54ea1e6829a7d1b43dcfad5d2873078bd72534dc46e692c01f97a5"
+   },
+   {
+    "to": [
+     "models/Ottoman_01/textures/Ottoman_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ot",
+     "toman_01/Ottoman_01_nor_gl_1k.jpg"
+    ],
+    "sha": "3220215de4173c81c4128619a0000ce5368a3d125409f5e7d64e1269e258d923"
+   }
+  ]
+ },
+ {
+  "id": "model:round_wooden_table_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/round_wooden_table_01/round_wooden_table_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/r",
+     "ound_wooden_table_01/round_wooden_table_01_1k.gltf"
+    ],
+    "sha": "dd09c1663b10d15a1fda12ba4f53743e8b8379b17254a78be22100d584738b48"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_nor_gl_1k.jpg"
+    ],
+    "sha": "5f80ed76e2eccaea8ab7c0cc9c85d29cc9b164aabfa2403304e1ec79dc47150c"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_arm_1k.jpg"
+    ],
+    "sha": "32b5056dc36e3081987c20cd03f15e73298266c1aff3e573b832e9dd0f8145b9"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/textures/round_wooden_table",
+     "_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ro",
+     "und_wooden_table_01/round_wooden_table_01_diff_1k.jpg"
+    ],
+    "sha": "d83659d8d584bbadf160760b825f990c6264901e33051643d19fcd389b0d19ae"
+   },
+   {
+    "to": [
+     "models/round_wooden_table_01/round_wooden_table_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/r",
+     "ound_wooden_table_01/round_wooden_table_01.bin"
+    ],
+    "sha": "c2635368bc86239a73fafdd8bce20b4261155ce7241e95e809a753ed4693f157"
+   }
+  ]
+ },
+ {
+  "id": "model:modern_ceiling_lamp_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01.glt",
+     "f"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/m",
+     "odern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+    ],
+    "sha": "f88b5d0a81fa813457a77474e7e4e812f97ad5fac2109ba03ddb183274be3f8c"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_arm_1k.jpg"
+    ],
+    "sha": "f4c6a8e7c86b1deaaf0f74099539ff635063b63f594b0fadfc3ec8fac805df4e"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_diff_1k.jpg"
+    ],
+    "sha": "c08bfbf7576a86a4a09d386ae9f0a92965fc652bf82f3a8dba1c796b1aa9e535"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/m",
+     "odern_ceiling_lamp_01/modern_ceiling_lamp_01.bin"
+    ],
+    "sha": "ae5140a64e12e639554158901a5e92340bb37c706096ff255804e3220fb96367"
+   },
+   {
+    "to": [
+     "models/modern_ceiling_lamp_01/textures/modern_ceiling_la",
+     "mp_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_ceiling_lamp_01/modern_ceiling_lamp_01_nor_gl_1k.jp",
+     "g"
+    ],
+    "sha": "dd75bd21a901581325f5c363bd89b45430b8531cb27dead314cd087196a33c27"
+   }
+  ]
+ },
+ {
+  "id": "model:potted_plant_02",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/potted_plant_02/potted_plant_02.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/p",
+     "otted_plant_02/potted_plant_02_1k.gltf"
+    ],
+    "sha": "c533dcce0d1aa4379eb7db04601a04983f8df2422b28578de922655a416e64a9"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_leaves_d",
+     "iff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_diff_1k.jpg"
+    ],
+    "sha": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/potted_plant_02.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/p",
+     "otted_plant_02/potted_plant_02.bin"
+    ],
+    "sha": "9c9812482c78a59789ed32fa842b4cbd9365e09c900c31ebb998e5efe627fe97"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_pot_roug",
+     "h_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_rough_1k.jpg"
+    ],
+    "sha": "4e92ad8ee0f098050785d9a025e2c5a7d55bc7a7f7e1916cc7627fc7824a938f"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_leaves_r",
+     "ough_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_rough_1k.jpg"
+    ],
+    "sha": "ac8959f70c0e91e77f3cd6fd3f73578b8aed64ac6c33fc34ac027a4e88276960"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_pot_diff",
+     "_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_diff_1k.jpg"
+    ],
+    "sha": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_leaves_n",
+     "or_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg"
+    ],
+    "sha": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+   },
+   {
+    "to": [
+     "models/potted_plant_02/textures/potted_plant_02_pot_nor_",
+     "gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/po",
+     "tted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg"
+    ],
+    "sha": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+   }
+  ]
+ }
+]

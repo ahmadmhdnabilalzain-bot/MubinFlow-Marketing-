@@ -1,0 +1,97 @@
+[
+ {
+  "id": "hdri:studio_small_09",
+  "kind": "hdri",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "hdri/studio_small_09.hdr"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/stu",
+     "dio_small_09_1k.hdr"
+    ],
+    "sha": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45"
+   }
+  ]
+ },
+ {
+  "id": "hdri:studio_small_08",
+  "kind": "hdri",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "hdri/studio_small_08.hdr"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/stu",
+     "dio_small_08_1k.hdr"
+    ],
+    "sha": "f6a989f89432eb4eee3191364a9c1ceed195c4ec3544173a3c04fd96cb91d0ba"
+   }
+  ]
+ },
+ {
+  "id": "hdri:studio_small_03",
+  "kind": "hdri",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "hdri/studio_small_03.hdr"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/stu",
+     "dio_small_03_1k.hdr"
+    ],
+    "sha": "30933d55e45f0795daf49f3cbefbe0e5ebcb821ee04fb0a2818c02ffc3938817"
+   }
+  ]
+ },
+ {
+  "id": "hdri:brown_photostudio_02",
+  "kind": "hdri",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "hdri/brown_photostudio_02.hdr"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/bro",
+     "wn_photostudio_02_1k.hdr"
+    ],
+    "sha": "469abc5e6035b6c450bae8adbb448f8d1fa7c51d9e384e501516c28352c91b58"
+   }
+  ]
+ },
+ {
+  "id": "hdri:kloofendal_48d_partly_cloudy_puresky",
+  "kind": "hdri",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "hdri/kloofendal_48d_partly_cloudy_puresky.hdr"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/klo",
+     "ofendal_48d_partly_cloudy_puresky_1k.hdr"
+    ],
+    "sha": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+   }
+  ]
+ }
+]

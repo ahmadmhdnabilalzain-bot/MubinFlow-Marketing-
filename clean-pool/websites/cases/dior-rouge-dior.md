@@ -96,7 +96,7 @@ Read from the films; the maker calls it real-time 3D.
 - Sound: page films silent; the campaign film has dense sound (not heard).
 - Phone (sheet 4): the lipstick fills the upright screen under its shade
   number; notes "signature case" and "cannage motif" come over dark fades;
-  the pill stays at the foot.
+  the pill sits at the foot, though not on those two note screens.
 - Load and frame rate: not measured (the site was not opened).
 
 ## 9. Take this, go further, not ours
@@ -111,6 +111,7 @@ Take this:
 Go further: let the visitor pick a shade and see the same lipstick turn that
 colour, with price, before "shop now".
 Not ours:
-- A scroll that drives the camera and the cap (B26).
+- A scroll taken from the visitor while the camera and cap move (B26).
+  The same scene following the native scroll is wanted.
 - Product notes too small to read on a film (B11).
 - A pill button as page furniture; ours uses depth and big type (B4).

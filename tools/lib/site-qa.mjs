@@ -23,6 +23,7 @@ import { readEdges, readLoader, readPictures, readText }
   from './site-qa-read.mjs';
 import { contrastFaults, gapFaults, loaderFaults, motionFaults,
   pictureFaults } from './site-qa-more.mjs';
+import { requestWatch } from './site-qa-requests.mjs';
 import { motionRead } from './site-qa-motion.mjs';
 
 export const QA_WIDTHS = SITE_WIDTHS;
@@ -125,13 +126,10 @@ function watch(page, base, icons = []) {
       && !isOwnIconBlock(m.text(), icons))
       out.push(`console error: ${m.text()}`);
   });
-  page.on('requestfailed', (r) => here(r.url()) && out.push(
-    `request failed: ${r.url().slice(base.length)} `
-    + `(${r.failure()?.errorText})`));
   page.on('response', (r) => here(r.url()) && r.status() >= 400
     && out.push(`request failed: ${r.url().slice(base.length)} `
     + `answers ${r.status()}`));
-  return out;
+  return { out, settle: requestWatch(page, base, out) };
 }
 
 /** From this width the page's grid is narrower than the window, so
@@ -159,7 +157,8 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     // the motion read opens pages of its own: it runs beside the rest
     const moved = motionRead(browser, base, at, width);
     moved.catch(() => {}); // thrown where it is awaited, below
-    const out = watch(page, base, ownIcons(fs.readFileSync(file, 'utf8')));
+    const { out, settle } = watch(page, base,
+      ownIcons(fs.readFileSync(file, 'utf8')));
     await page.goto(`${base}/${at}`,
       { waitUntil: 'domcontentloaded' });
     const early = await page.evaluate(readLoader);
@@ -175,6 +174,10 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
       ...await linkFaults(ctx, base, controls, hrefs),
       ...await tabFaults(page, controls),
       ...(await page.evaluate(a11yRead)).map((x) => `accessibility: ${x}`)];
+    // the page is measured at rest: nothing focused by the keyboard walk
+    await page.evaluate(() => { document.activeElement?.blur();
+      document.getAnimations().forEach((a) => {
+        try { a.finish(); } catch { /* an endless animation stays */ } }); });
     const more = [...loaderFaults([...new Set([...early,
       ...await page.evaluate(readLoader)])]),
     ...contrastFaults(await page.evaluate(readText)),
@@ -185,6 +188,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     const m = await moved;
     more.push(...motionFaults(m.normal),
       ...(m.reduced ? motionFaults(m.reduced) : []));
+    await settle(ctx);
     return [...out, ...rest, ...more].map((f) => `${width} px: ${f}`);
   } finally { await ctx.close(); }
 }

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame trial: one subject, two sizes, one edge</title>
+<style>
+/* TEST VALUES ONLY: the brand's own go here. The box is their picture. */
+:root{--ground:#e9eef0;--ink:#13232b;--accent:#1d5c73;
+  --edge:clamp(1rem,4vw,3.5rem);
+  --big:clamp(3rem,8.6vw,9rem);--small:clamp(1rem,.95rem + .25vw,1.125rem)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);
+  font:400 var(--small)/1.5 Inter,system-ui,sans-serif}
+.frame{position:relative;min-height:100svh;padding:var(--edge);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:auto 1fr auto;column-gap:1.5rem}
+.subject{grid-column:6/-1;grid-row:1/-1;align-self:stretch;
+  margin:calc(var(--edge)*-1);margin-inline-start:0;
+  background:var(--accent);min-height:55svh}
+h1{grid-column:1/6;grid-row:2;align-self:end;z-index:1;
+  font-size:var(--big);line-height:.92;letter-spacing:-.03em;
+  text-wrap:balance}
+.line{grid-column:1/5;grid-row:3;max-width:34ch;padding-block:1.5rem 0}
+.act{grid-column:1/5;grid-row:1;justify-self:start;display:inline-flex;
+  align-items:center;min-height:48px;padding:0 1.25rem;font-weight:600;
+  background:var(--ink);color:var(--ground);text-decoration:none}
+@media (max-width:700px){
+  .frame{grid-template-rows:auto auto auto 1fr}
+  .subject{grid-column:1/-1;grid-row:4;margin:1.5rem calc(var(--edge)*-1)
+    calc(var(--edge)*-1);min-height:48svh}
+  h1{grid-column:1/-1;grid-row:2}
+  .line{grid-column:1/-1;grid-row:3}
+  .act{grid-column:1/-1}}
+</style>
+<section class="frame">
+  <a class="act" href="tel:+97100000000">Call 07 000 0000</a>
+  <h1>Tank full?</h1>
+  <p class="line">Septic tanks and grease traps emptied in
+    Ras Al Khaimah, day or night.</p>
+  <div class="subject" role="img" aria-label="stand-in for their picture">
+  </div>
+</section>
+</html>

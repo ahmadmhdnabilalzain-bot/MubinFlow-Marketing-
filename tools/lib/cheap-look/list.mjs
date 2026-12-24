@@ -1,4 +1,4 @@
-// The blacklist of clean-pool/websites/cheap-look.md as data, and the
+// The C lines of clean-pool/websites/blacklist/ as data, and the
 // one table that ties each [code] or [both] line to its check. A line
 // without a check, or a check without a line, fails the test.
 import fs from 'node:fs';
@@ -10,14 +10,14 @@ import * as surface from './checks-surface.mjs';
 import * as type from './checks-type.mjs';
 
 export const LIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
-  '..', '..', '..', 'clean-pool', 'websites', 'cheap-look.md');
+  '..', '..', '..', 'clean-pool', 'websites', 'blacklist');
 
 /** Lines the plan check alone measures (plan.mjs holds their patterns). */
 export const PLAN_ONLY = ['C47'];
 
 export function parseList(md) {
   const out = [];
-  for (const block of md.split(/\n(?=C\d+\. |## )/)) {
+  for (const block of md.split(/\n(?=[BC]\d+\. |#{1,2} )/)) {
     const m = /^(C\d+)\. ([\s\S]*)/.exec(block);
     if (!m) continue;
     const text = m[2].replace(/\s*\n\s*/g, ' ').trim();
@@ -29,9 +29,21 @@ export function parseList(md) {
   return out;
 }
 
+/** The C lines of every page in the folder, whole, in number order. */
+function gather(dir) {
+  const found = fs.readdirSync(dir).filter((f) => f.endsWith('.md'))
+    .flatMap((f) => fs.readFileSync(path.join(dir, f), 'utf8')
+      .split(/\n(?=[BC]\d+\. |#{1,2} )/))
+    .map((b) => b.trimEnd()).filter((b) => /^C\d+\. /.test(b));
+  if (!found.length) throw new Error(`no C line in ${dir}`);
+  const n = (b) => Number(/^C(\d+)/.exec(b)[1]);
+  return `${found.sort((x, y) => n(x) - n(y)).join('\n')}\n`;
+}
+
 /** The list whole, as the maker and the reviewer are given it. */
-export const listText = (file = LIST) => fs.readFileSync(file, 'utf8');
-export const readList = (file = LIST) => parseList(listText(file));
+export const listText = (from = LIST) => (fs.statSync(from).isDirectory()
+  ? gather(from) : fs.readFileSync(from, 'utf8'));
+export const readList = (from = LIST) => parseList(listText(from));
 
 export const CHECKS = Object.fromEntries(Object.entries({ ...layout,
   ...type, ...surface, ...broken }).filter(([k]) => /^C\d+$/.test(k)));
