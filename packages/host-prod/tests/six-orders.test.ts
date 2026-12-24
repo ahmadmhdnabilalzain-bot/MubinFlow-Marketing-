@@ -44,6 +44,10 @@ beforeAll(() => {
     ["website", "logo-identity", "organic-social-1", "search-optimisation",
       "paid-social"].map((k) => [k, "100.00"]))));
   process.env["MARKETING_PRICES_FILE"] = prices;
+  process.env["MARKETING_WORKING_DAYS_FILE"] ??=
+    new URL(
+      "../../signup/tests/fixtures/working-days-set.json",
+      import.meta.url).pathname;
   // the model command: a plain refusal, never the real process
   useSpawn(fakeSeat(() => { asked += 1;
     return "I cannot do this in this run."; }));

@@ -1453,6 +1453,8 @@
       "law_1": "Where a law gives you a right, the law applies."
     },
     "checkoutHeld": {
+      "daysScripts": "Working days to approve scripts: {approve}",
+      "daysFirst": "First post, working days after payment: {first}",
       "start": "The day your plan starts",
       "days": "How many days it runs",
       "tierChange": "New order",
@@ -1685,7 +1687,8 @@
     "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
-    "no-price": "The price is not set yet. Your order waits here."
+    "no-price": "The price is not set yet. Your order waits here.",
+    "no-days": "We cannot take this order yet: its delivery date is not set."
   },
   "appConcepts": {
     "title": "Choose your direction",

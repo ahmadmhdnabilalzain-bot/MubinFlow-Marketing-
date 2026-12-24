@@ -95,6 +95,10 @@ export async function jobWorld(o: { brief?: boolean;
   writeFileSync(prices, JSON.stringify(o.price === false ? own
     : { ...own, website: TEST_PRICE }));
   process.env["MARKETING_PRICES_FILE"] = prices;
+  process.env["MARKETING_WORKING_DAYS_FILE"] ??=
+    new URL(
+      "../../../packages/signup/tests/fixtures/working-days-set.json",
+      import.meta.url).pathname;
   delete (globalThis as { __signup?: unknown }).__signup;
   writeFileSync(path.join(folder, "decisions.json"), JSON.stringify({
     client: CLIENT, people: {

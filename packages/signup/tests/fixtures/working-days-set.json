@@ -1,0 +1,10 @@
+{
+  "note": ["Invented days for tests that pay for every service."],
+  "services": {
+    "organic-social": { "scriptApproval": 2, "firstPost": 5 },
+    "website": { "scriptApproval": 2, "firstPost": 5 },
+    "logo-identity": { "scriptApproval": 2, "firstPost": 5 },
+    "search-optimisation": { "scriptApproval": 2, "firstPost": 5 },
+    "paid-social": { "scriptApproval": 2, "firstPost": 5 }
+  }
+}

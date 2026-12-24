@@ -1,0 +1,14 @@
+{
+  "note": [
+    "Working days a client is shown before paying (UAE working days).",
+    "null means the owner has not set them: the order cannot be paid,",
+    "as with a price of 0 (5ca). Social: 4xa, 4xb."
+  ],
+  "services": {
+    "organic-social": { "scriptApproval": 2, "firstPost": 5 },
+    "website": null,
+    "logo-identity": null,
+    "search-optimisation": null,
+    "paid-social": null
+  }
+}

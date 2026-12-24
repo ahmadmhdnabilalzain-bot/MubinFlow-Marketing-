@@ -71,6 +71,7 @@ export default async function Checkout({ params, searchParams }: {
   const chosen = serviceChat(q["service"] ?? "website")?.intake
     ?? "website";
   const locale = isLocale(raw) ? raw : "en";
+  const days = order?.service ? w.daysOf(order.service) : null;
   const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
       : t("titleNoName")}
@@ -145,6 +146,11 @@ export default async function Checkout({ params, searchParams }: {
           <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">
             {aed(order.grossFils)}</td></tr></tbody></table>}
+      {days ? <p className="mt-3 text-sm" data-testid="working-days">
+        {held("daysScripts", { approve: num(locale, days.scriptApproval) })}
+        <br />
+        {held("daysFirst", { first: num(locale, days.firstPost) })}</p>
+      : null}
       {order.state === "paid" ? <p className="mt-3" role="status">
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>

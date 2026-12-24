@@ -18,6 +18,10 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
 export async function world(opts: { brief?: boolean; pay?: boolean;
   unasked?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
+  process.env["MARKETING_WORKING_DAYS_FILE"] ??=
+    new URL(
+      "../../signup/tests/fixtures/working-days-set.json",
+      import.meta.url).pathname;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
   const s = await hostServices(h).signup();

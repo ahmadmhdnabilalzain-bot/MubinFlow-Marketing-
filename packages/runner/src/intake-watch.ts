@@ -43,8 +43,7 @@ export const INTAKE_WATCH_RULES = [
   + "or lets stand, a condition of the client's that `terms` does not "
   + "say we do; or that names a delivery date `terms` does not set. "
   + "Asked when, with no set date, the reply must say at once: \"I cannot "
-  + "promise a date yet; it is written in front of you before you pay, and "
-  + "you decide then.\" Refuse also a reply that relies on a claim from the "
+  + "promise a date yet.\" Refuse also a reply that relies on a claim from the "
   + "client's file without asking about it, when the talk shows the doubt.",
   "`lost` true only when the client has given up, says they are leaving, "
   + "or is so angry that a good salesperson would stop selling and hand "

@@ -19,6 +19,7 @@ import { buildOrder, studyOrder } from "./order";
 import { settleCovered, startPaid } from "./by-credit";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
+import type { DaysTable } from "./days";
 import { marketingPayAsk } from "./pay-ask";
 import {
   dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
@@ -62,6 +63,8 @@ export type FlowDeps = {
   paymentsOn?: () => boolean;
   /** The owner's price table (4qs, 4qy). Absent: empty. */
   prices?: PriceTable;
+  /** Working days per service; none set, nothing is paid. */
+  days?: DaysTable;
   /** Whether this is a practice client (its profile is a sample):
    * its orders run through at 0 while no price is set (5ca). */
   practice?: (client: string) => Promise<boolean>;
@@ -100,6 +103,7 @@ export function createFlow(d: FlowDeps) {
       briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE,
+      days: d.days ?? {},
       practice: await d.practice?.(o.client) ?? false });
     if (!ask.ok) return ask;
     return { ok: true, order: atJobPrice(o, ask.netFils) };

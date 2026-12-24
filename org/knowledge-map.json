@@ -3397,6 +3397,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/working-days.json",
+   "why": "days shown before paying: read by the checkout, not a maker"
+  },
+  {
    "match": "org/prices.json",
    "why": "selling prices: read by the engine, never by a maker"
   },

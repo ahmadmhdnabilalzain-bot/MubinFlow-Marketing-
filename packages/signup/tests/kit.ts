@@ -8,7 +8,7 @@ import {
   marketingPeriodKey, type MarketingPlanPeriod,
 } from "@payroll/contract";
 import {
-  createFlow, handleCallback, loadTexts, scriptedPay,
+  createFlow, type DaysTable, handleCallback, loadTexts, scriptedPay,
   scriptedProof, storeBook, storeStudyFee, storeTiers, tierLinesFrom,
   type PriceTable, type Supplier,
 } from "../src";
@@ -35,9 +35,15 @@ export const PERIOD_KEY = "2026-12-20-45d";
 export const keyOf = (o: { period: MarketingPlanPeriod }) =>
   marketingPeriodKey(o.period);
 
+const DAYS: DaysTable = Object.fromEntries(["website", "logo-identity",
+  "organic-social", "search-optimisation", "paid-social"].map((s) =>
+  [s, { scriptApproval: 2, firstPost: 5 }]));
+
 export function world(opts: { fee?: string; strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
+  /** Working days; by default every service has them set. */
+  days?: DaysTable;
   paymentsOn?: boolean;
   /** LEDGER 5ca: a practice client, and who hears of an unset price. */
   practice?: boolean; unpriced?: (client: string) => void } = {}) {
@@ -57,6 +63,7 @@ export function world(opts: { fee?: string; strict?: boolean;
     // a job order is paid for only on a confirmed brief and a price
     briefConfirmed: async () => brief.confirmed,
     ...(opts.prices ? { prices: opts.prices } : {}),
+    days: opts.days ?? DAYS,
     ...(opts.practice ? { practice: async () => true } : {}),
     ...(opts.unpriced
       ? { unpriced: async (c: string) => opts.unpriced!(c) } : {}),

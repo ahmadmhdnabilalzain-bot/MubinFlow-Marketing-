@@ -3,11 +3,12 @@
 // waits at "payment" while payments are off or no price is set (4qq);
 // nothing beyond it runs. Pure: the facts come in, a verdict goes out.
 import type { Order } from "./book";
+import { marketingDaysOf, type DaysTable } from "./days";
 import { marketingPriceOf, priceKeyOf, type PriceTable } from "./prices";
 import { refuse, type R } from "./result";
 
 export type PayAskCode = "brief-not-confirmed" | "payments-off"
-  | "no-price";
+  | "no-price" | "no-days";
 
 /** What the host knows when payment is asked. */
 export type PayAskFacts = {
@@ -16,6 +17,8 @@ export type PayAskFacts = {
   /** MARKETING_PAYMENTS is on. */
   paymentsOn: boolean;
   prices: PriceTable;
+  /** The working days the client is shown before paying. */
+  days: DaysTable;
   /** A practice or rehearsal order: with no price set it runs through
    * at 0 and no provider is called (5ca). */
   practice?: boolean;
@@ -35,5 +38,9 @@ export function marketingPayAsk(o: Pick<Order, "service" | "package">,
     ?? (f.practice ? 0 : null) : null;
   if (net === null) return refuse("no-price",
     "The price is not set yet. Your order waits at payment.");
+  if (!f.practice && !marketingDaysOf(f.days, o.service ?? "")) {
+    return refuse("no-days", "We cannot take this order yet: its delivery "
+      + "date is not set. Nothing is charged.");
+  }
   return { ok: true, netFils: net };
 }

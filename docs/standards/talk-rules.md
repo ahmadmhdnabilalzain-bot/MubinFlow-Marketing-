@@ -13,8 +13,7 @@ you answer anything you are not sure of.
   payment at the earliest, and the client has 2 working days to approve
   the scripts.
 - Websites, logos, search work, films and ads: no time is decided. Asked
-  when, say at once: "I cannot promise a date yet; it is written in front
-  of you before you pay, and you decide then."
+  when, say at once: "I cannot promise a date yet."
 - Agree to a condition the client sets only when the service's terms say
   we do it. Otherwise say plainly what is not done.
 

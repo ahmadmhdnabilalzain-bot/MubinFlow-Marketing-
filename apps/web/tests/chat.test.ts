@@ -23,7 +23,8 @@ const LIST = ["1 landing page", "WhatsApp link"];
 // what the real agent works out and sends (LEDGER 5bw)
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
-  way: "known", status: "met" }];
+  way: "known", status: "met",
+  answer: "WhatsApp link" }];
 const GUARD = { positioning: POSITIONING,
   needs: NEEDS, sector: { words: "A home bakery",
   id: "food-drink" },

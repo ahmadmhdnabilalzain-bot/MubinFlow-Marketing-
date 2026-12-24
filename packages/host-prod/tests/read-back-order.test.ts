@@ -20,6 +20,10 @@ beforeAll(() => {
     "prices.json");
   fs.writeFileSync(file, JSON.stringify({ "logo-identity": "100.00" }));
   process.env["MARKETING_PRICES_FILE"] = file;
+  process.env["MARKETING_WORKING_DAYS_FILE"] ??=
+    new URL(
+      "../../signup/tests/fixtures/working-days-set.json",
+      import.meta.url).pathname;
 });
 
 async function paidLogo(maker: ReadBackMaker) {

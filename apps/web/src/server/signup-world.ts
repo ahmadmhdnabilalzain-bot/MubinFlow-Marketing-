@@ -8,7 +8,8 @@ import { loadServer } from "./load";
 import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
+  invoiceRows, loadTexts, marketingDaysOf,
+  marketingPriceOf, marketingPriceShown, maySpendOn,
   mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, uaeDay, type Supplier, type Tiers,
@@ -18,7 +19,7 @@ import { supplierOf } from "./issuer";
 import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
 import { paySecret } from "./pay-secret";
-import { priceTable } from "./price-table";
+import { daysTable, priceTable } from "./price-table";
 import type { HostKit } from "./kit";
 
 /** Demonstration tiers, in the shape of the recommendation's tier
@@ -88,13 +89,14 @@ async function open(k: HostKit) {
   const now = () => new Date();
   // the owner's price table: a 0 is not set yet (LEDGER 4qq, 5ca)
   const prices = priceTable();
+  const days = daysTable();
   // the holds and the carry-forward are the host's own (5bf, 4un)
   const holds = (await loadServer<Holds>(
     "../../../../packages/host-prod/src/checkout-holds.ts"))
     .checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
-    tiers: tiersOf(k, now), studyFee, prices,
+    tiers: tiersOf(k, now), studyFee, prices, days,
     briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn(),
     ...holds });
   // LEDGER 4rp: a verified payment puts a unit that starts the order
@@ -125,6 +127,8 @@ async function open(k: HostKit) {
     socialPrice, stampPackage,
     shows: (o: Parameters<typeof marketingPriceShown>[1]) =>
       marketingPriceShown(prices, o),
+    /** The working days a service is sold with, shown before paying. */
+    daysOf: (service: string) => marketingDaysOf(days, service),
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,

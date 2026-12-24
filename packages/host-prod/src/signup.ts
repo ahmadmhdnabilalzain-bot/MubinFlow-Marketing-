@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 import {
   applyPayEvent, buildPdf, createFlow, ensureInvoice, finishPaid,
   fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, maySpendOn, mayStudy, scriptedPay,
+  invoiceRows, loadDaysTable, loadPriceTable,
+  loadTexts, maySpendOn, mayStudy, scriptedPay,
   scriptedProof, showAed, storeBook, storeBriefConfirmed, storeStudyFee,
   storeTiers, studyProgress, supplierOf, uaeDay,
   type PayEvent, type Supplier,
@@ -25,6 +26,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 
 export type SignupOptions = { supplier?: Supplier; textsDir?: string;
   now?: () => Date; payHook?: string; pricesFile?: string;
+  daysFile?: string;
   paymentsOn?: () => boolean };
 
 /** The sign-up world over a host. */
@@ -43,6 +45,9 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
+    days: loadDaysTable(o.daysFile
+      ?? process.env["MARKETING_WORKING_DAYS_FILE"]
+      ?? path.join(ROOT, "org", "working-days.json")),
     briefConfirmed: storeBriefConfirmed(h.ports.store),
     planned: async (c) => {
       const l = await h.ports.store.list(c, "period-budget");

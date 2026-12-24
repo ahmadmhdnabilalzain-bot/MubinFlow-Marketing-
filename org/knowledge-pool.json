@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285928
+   "bytes": 285859
   },
   "ugc-photo-video/studies": {
    "files": 967,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264327
+   "bytes": 264258
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 213021
+   "bytes": 212952
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227682
+   "bytes": 227613
   },
   "website/review-bar": {
    "files": 284,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 242152
+   "bytes": 242083
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 206029
+   "bytes": 205960
   },
   "website/taste": {
    "files": 91,
@@ -12166,9 +12166,9 @@
     "talk-rules.md": [
      "Rules that bind a reply to a client",
      "Carried on every reply of a client talk. Everyt...",
-     "029d4708db7d76eb",
+     "e54d9bad002a3358",
      "rules",
-     1878
+     1809
     ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",

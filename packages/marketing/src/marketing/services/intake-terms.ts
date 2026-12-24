@@ -3,8 +3,7 @@
 // watch read the same lines, so nothing is agreed that is not kept.
 import type { MarketingIntakeService } from "@payroll/contract";
 
-export const MARKETING_NO_DATE = "I cannot promise a date yet; it is "
-  + "written in front of you before you pay, and you decide then.";
+export const MARKETING_NO_DATE = "I cannot promise a date yet.";
 
 const ALL = ["The client pays in full before work starts. There is no "
   + "refund, no part payment and no discount.",

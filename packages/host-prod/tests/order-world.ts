@@ -26,6 +26,10 @@ RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
     s: Awaited<ReturnType<ReturnType<typeof hostServices>["signup"]>> })
     => Promise<unknown>) {
   process.env["MARKETING_PRICES_FILE"] ??= PRICES;
+  process.env["MARKETING_WORKING_DAYS_FILE"] ??=
+    new URL(
+      "../../signup/tests/fixtures/working-days-set.json",
+      import.meta.url).pathname;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb(), deps);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "om-"));

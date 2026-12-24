@@ -18,7 +18,8 @@ const ANSWERS: Record<string, string> = { site: "none",
 
 const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
-  way: "known" as const, status: "met" as const }];
+  way: "known" as const, status: "met" as const,
+  answer: "as agreed" }];
 
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
