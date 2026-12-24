@@ -16,7 +16,7 @@ export async function judgePresence(text: string, client: string) {
     role: "client-onboarding", service: "website",
     job: `INT-presence-${client || "chat"}`, preBrief: true },
   () => claudeAsk({ model: SHEET_MODEL, system: SYSTEM,
-    task: `<message>${text.slice(0, 600)}</message>` }));
+    task: `<message>${text}</message>` }));
   const raw = typeof out === "string" ? out
     : (out as { text?: string }).text ?? "";
   const found = /\{[^{}]*\}/.exec(raw);
