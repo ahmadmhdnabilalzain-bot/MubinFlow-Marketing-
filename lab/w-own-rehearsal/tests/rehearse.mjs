@@ -211,6 +211,14 @@ Object.assign(process.env, { LIGHTHOUSE_BIN: lighthouse,
 write(F, { ...read(F), productModel: { file: path.resolve(
   'lab/cap-blender/public/models/bottle.ktx2.glb') } });
 
+// a stand-in for the opening's still: the walk-in's render, which no step
+// records on the order yet
+const still = path.join(DIR, 'rehearsal-still.png');
+fs.copyFileSync('docs/briefs/site-v3-client/screens/projects/'
+  + 'projects-project-home.png', still);
+write(F, { ...read(F), openingStill: { file: path.relative(process.cwd(),
+  still) } });
+
 const CLIENT = ['pick', 'payment', 'brief-confirm', 'approve',
   'website-motion-choice', 'website-film-script', 'hosting',
   'build-match', 'bar-compare'];
