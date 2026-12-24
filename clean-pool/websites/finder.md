@@ -58,6 +58,30 @@ A case is borrowed for how it works, never copied (B2).
 | Sports club or courts | casa-momo, lightship | none close: booking |
 | Vet or animal care | m2-clinic, vibrant-wellness | none close: explain |
 | Law firm or consultancy | montfort, hubtown | none close: by scale and calm |
+| Gym or fitness studio | landonorris, lightship | none close: a person |
+| Travel or desert tours | explore-primland, casa-momo | none close: place |
+| Shipping and logistics | montfort, hanwha-ocean | none close: journey |
+| Interior fit-out | floema, casa-momo | none close: material |
+| Shop with many goods | floema, seed | none close: sorting |
+| Home cleaning, repair, AC | m2-clinic, casa-momo | none close: booking |
+| Training centre | esa-eclipse-trio, navigate | none close: teaching |
+| Accountant, business set-up | montfort | none close: steps |
+|  | google-cloud-healthcare |  |
+| Event company | moncler-mondogenius, vibrant-wellness | none close: show |
+
+## When no case is near
+
+A concept is owed whatever the business. Three steps:
+
+1. Name the need, not the trade: take its row under "By need".
+2. Name the one thing this business can show that no other can: its own
+   place, hands, stock, proof or before and after. Ask for it if missing.
+3. Let the movement come out of that thing: find the effect below that
+   behaves the same way, and make it from the client's own material.
+
+Worked line: a water tank cleaner: take a booking; only they can show their
+own tank jobs, before and after; a band of light passes and the silt is gone
+(the way of m2-clinic, pictures 11-16).
 
 ## By need
 
