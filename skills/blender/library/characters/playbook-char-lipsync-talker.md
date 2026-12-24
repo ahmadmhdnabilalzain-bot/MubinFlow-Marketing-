@@ -6,8 +6,8 @@ bpy 5.3.1 module [S755]; the voice and Rhubarb steps were not run.
 Read in full 2026-12-14: `viseme-keys.mjs --dry-run` re-run on a four-cue
 file (8 events, B keyed at frame 5 for a cue at 0.3 s: the 2-frame lead),
 the job file written, the mux line re-run on FFmpeg 6.1.1 (H.264 and AAC),
-and arithmetic re-done (9,600 s is 2.67 h, USD 2.91, USD 3.49 with 20 per
-cent, AED 12.8); the viseme-keys test passes 9 of 9 with the bpy module.
+and arithmetic re-done (12,000 s is 3.33 h, USD 3.63, USD 4.36 with 20 per
+cent, AED 16); the viseme-keys test passes 9 of 9 with the bpy module.
 
 Read for: an invented character that speaks a script, in English
 or Arabic, for a Reel, an explainer or a welcome message. Files
@@ -44,15 +44,15 @@ has not confirmed.
    `scripts/alignment-cues.mjs`, which turns the alignment json into
    cues json.
 4. **Check the plan.** `scripts/viseme-keys.mjs` in dry-run mode at
-   24 fps prints the plan; read the event count; fix odd cues by hand.
+   30 fps prints the plan; read the event count; fix odd cues by hand.
 5. **Key** in Blender: `scripts/viseme-keys.mjs` writes the job
-   (cues, 24 fps, object Face, save as talk.blend) and the engine
+   (cues, 30 fps, object Face, save as talk.blend) and the engine
    applies it to the character file.
 6. **Act.** Blinks, brows on stressed words, head sway; body gestures
    on key words.
 7. **Test frames,** then render a PNG sequence.
 8. **FFmpeg finish.** Mux with the voice and the end card:
-   `ffmpeg -framerate 24 -i %05d.png -i voice.wav -c:v libx264
+   `ffmpeg -framerate 30 -i %05d.png -i voice.wav -c:v libx264
    -pix_fmt yuv420p -c:a aac -shortest out.mp4`; Arabic captions with
    libass as in
    [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
@@ -82,9 +82,9 @@ in Arabic with English captions.
   runs and a doctor reviews medical content; Dr Reem signs the
   script. No outcome claim, no before-and-after, no promise of
   results. The agent makes no claim that the film is approved.
-- 1080 x 1920, 24 fps, 480 frames. Cycles at an example 20 seconds a
-  frame: 9,600 s, 2.67 hours, USD 2.91 on an L40S, plus 20 per cent
-  USD 3.49, about AED 13 after rounding up.
+- 1080 x 1920, 30 fps, 600 frames. Cycles at an example 20 seconds a
+  frame: 12,000 s, 3.33 hours, USD 3.63 on an L40S, plus 20 per cent
+  USD 4.36, about AED 17 after rounding up.
 - Re-record cost: a changed line re-renders its shot only.
 
 ## Failure modes

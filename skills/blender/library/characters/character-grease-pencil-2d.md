@@ -19,6 +19,9 @@ build-on effects is in
 Toon looks on 3D bodies are in
 [character-looks-toon-npr.md](character-looks-toon-npr.md).
 
+The character's drawing is generated or supplied art (`LEDGER.md` 5bd):
+script keys, shows and moves it, and never draws the character.
+
 ## Choosing
 
 - One expressive moment: fits frame by frame; does not fit cut-out, because
