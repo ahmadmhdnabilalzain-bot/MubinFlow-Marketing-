@@ -8,6 +8,12 @@ export const FREE_A_MONTH = 1000;
 export const USD_EACH = 0.035;
 const MODEL = 'places-text-search-enterprise';
 
+/** Whether a lookup was answered, so billed: a note of places left out
+ * is an answer; any other "google maps:" note with no place is not. */
+const REFUSED = /google maps: (?!\d+ places left out|left out of)/i;
+export const answered = (places, note) => places.length > 0
+  || !REFUSED.test(note);
+
 /** Says what `requests` lookups may cost, before they go. */
 export function expectLookup(requests) {
   process.stderr.write(`paid call: places lookup: expected up to USD ${

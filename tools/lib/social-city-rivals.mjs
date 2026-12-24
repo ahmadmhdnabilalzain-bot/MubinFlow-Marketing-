@@ -6,6 +6,7 @@
 // keeps to robots.txt. No paid service beyond the seat that studies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { answered } from './places-book.mjs';
 import { notOwn } from './rival-own-page.mjs';
 import { pickRivals } from './rivals.mjs';
 import { studySystem } from './study-door.mjs';
@@ -86,17 +87,19 @@ async function found(o) {
   await o.expect?.(1);
   const { places, note } = await o.find(
     o.sector.replace(/-/g, ' '), o.city);
-  // a lookup the service answered is billed, even one with no place
-  // kept; a note of places left out is an answer, not a refusal
-  const refused = /google maps: (?!\d+ places left out|left out of)/i;
-  if (places.length || !refused.test(note)) await o.book?.(1);
+  // a lookup the service answered is billed, even one with no place kept
+  const billed = answered(places, note);
+  if (billed) await o.book?.(1);
   // many small businesses have only a social page: kept to look at, by
   // id (the service's terms forbid keeping its names)
   const toLook = places.filter((p) => !p.website).map((p) => ({
     placeId: p.id, why: 'no website: look at its public social page' }));
   if (!places.length) {
-    return { unsearched: `the local search gave no business: ${note}${
-      proxyHint(note, o.env)}` };
+    const none = `the local search gave no business: ${note}${
+      proxyHint(note, o.env)}`;
+    // an answered search is filed, empty or not: never paid for twice
+    return billed ? { source: 'local search', notOpened: [], toLook: [],
+      sources: [], rivals: [], none } : { unsearched: none };
   }
   const { out, not, sources } = await opened(places, o.read, o.city);
   const studies = out.length ? listOf(await o.ask({
@@ -129,13 +132,15 @@ export async function studyRivals(o) {
     return { sector: o.sector, city: o.city, rivals: [],
       note: got.unsearched };
   }
+  const { none, ...filed } = got;
   const n = got.rivals.length;
   const look = got.toLook?.length ?? 0;
   const short = n >= WANTED ? [] : [`only ${n} of ${WANTED} rivals `
     + 'were opened'];
-  const study = { sector: o.sector, city: o.city, ...got,
-    note: [...short, ...look ? [`${look} more have no website, to be `
-      + 'looked at on their social page'] : []].join('; ') };
+  const study = { sector: o.sector, city: o.city, ...filed,
+    note: [...(none ? [none] : []), ...short, ...look ? [`${look} more `
+      + 'have no website, to be looked at on their social page'] : [],
+    ].join('; ') };
   fs.mkdirSync(o.dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(study, null, 2)}\n`);
   return study;

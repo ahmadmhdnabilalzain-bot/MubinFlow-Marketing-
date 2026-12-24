@@ -6,7 +6,8 @@
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
-import type { MarketingLang } from "@payroll/contract";
+import { marketingClientLine, type MarketingLang }
+  from "@payroll/contract";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import {
   deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
@@ -73,6 +74,9 @@ export type SearchOrder = {
   /** Keyword themes and content briefs, made after the audits. */
   themes?: ThemeSet;
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  /** Why the set waits for its Arabic; the team is told. Not a stop:
+   * it is looked at again each tick, and nothing paid is repeated. */
+  held?: string;
   /** The AI-visibility files made from the pages the geo audit read. */
   geo?: Record<string, string>;
   stuck?: string;
@@ -225,17 +229,20 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
     const back = o.set?.approval?.verdict === "returned" ? o.set : null;
     const asked = o.request && o.set ? o.set : null;
-    o.set = asked && p.revise ? await p.revise(asked, [o.request!])
+    // a held rewrite is kept: writing it again would be paid again
+    const kept = o.held && o.set?.arabicRewritten ? o.set : null;
+    o.set = kept ? kept
+      : asked && p.revise ? await p.revise(asked, [o.request!])
       : back && p.revise ? await p.revise(back, back.approval!.notes)
         : changeSetOf(o.site, at, o.findings, o.brief, o.languages);
     delete o.request;
     if (arabicUnshown(o.set)) {
       await p.tell?.(o, `search/${o.id}/arabic-held`, "stage",
-        ARABIC_HELD, at);
-      o.stuck = "change-set: the Arabic has not passed its gate";
-      o.stuckAt = at;
+        marketingClientLine("search.msg.arabic-checked"), at);
+      o.held = "change-set: the Arabic has not passed its gate";
       return false;
     }
+    delete o.held;
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "approval") {
@@ -270,11 +277,6 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   }
   return true;
 }
-
-const ARABIC_HELD = { en: "Your search changes are held: their Arabic is "
-  + "not ready yet. We have not sent you English in its place.",
-ar: "تغييرات البحث الخاصة بكم محفوظة لدينا لأن نصها العربي لم يجهز بعد. "
-  + "ولم نرسل لكم الإنجليزية بدلاً منه." };
 
 /** The senior seat approves; a return sends the order back to the
  * change set; after the allowed returns the escalation seat decides. */
@@ -317,6 +319,7 @@ export async function tick(o: SearchOrder, p: SearchPorts, at: string,
       const kept = await run(o, s, p, at, r);
       if (kept) o.done.push(s.id);
       ran.push(s.id);
+      if (!kept && s.id === "change-set" && o.held) break;
     } catch (e) {
       o.attempts[s.id] = (o.attempts[s.id] ?? 0) + 1;
       o.log.push(`${s.id}: ${(e as Error).message}`);

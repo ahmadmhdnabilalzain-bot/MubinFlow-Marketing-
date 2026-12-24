@@ -1340,7 +1340,24 @@
     "Your website"
    ]
   },
+  "client-questions": {
+   "city": [
+    "Which city is your business in? We look ",
+    "at who you compete with there. Please an",
+    "swer on the Support page."
+   ],
+   "which": [
+    "We asked you more than one thing and cou",
+    "ld not tell which you answered. Please s",
+    "ay which: {list}"
+   ]
+  },
   "search": {
+   "msg.arabic-checked": [
+    "Your search changes are being checked: ",
+    "their Arabic is not ready yet. We have n",
+    "ot sent you English in its place."
+   ],
    "themes.title": [
     "Keyword themes and content briefs"
    ],

@@ -15,6 +15,7 @@ import { withOrderLock } from "./order-lock";
 import {
   barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
 } from "./client-memory";
+import { recordStop } from "./stops";
 import { jobFailed, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
@@ -162,6 +163,9 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
     o.mark = await changeMark(e, o.client);
   }
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
+  // the team sees why it waits (told once)
+  if (o.held) await recordStop(e, o.client, `search/${o.id}/arabic`,
+    { order: o.id, step: "change-set", why: o.held, at });
   if (o.stuck) {
     // the step alone names the slot; the whole reason is the why
     out.push({ job: `search-order:${o.id}`, slot: o.stuck.split(":")[0]!,

@@ -8,14 +8,17 @@
 // names a handle (the library's places carry none yet, so nothing is
 // guessed).
 import { randomUUID } from "node:crypto";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import {
-  buildRecord, cityById, fixClient, leafById, offReader,
+  buildRecord, cityById, fixClient, leafById, offReader, type Source,
 } from "@payroll/marketing-field-library";
 import { marketingDayPeriodKey } from "@payroll/contract";
 import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgKeyValue } from "./kv";
+import { REPO } from "./model-ask";
 import { ordered } from "./ordered";
 
 const fail = (message: string) => ({ ok: false as const,
@@ -30,6 +33,27 @@ const periodOf = async (h: ProdHost, client: string, week: string) =>
 /** What the read says when Google's maps source is off here. */
 const GAP = "the places of the field are not read: Google's maps source "
   + "is off on this host, so the record holds no rivals from it";
+
+type PlacesBook = {
+  expectLookup(requests: number): void;
+  answered(places: readonly unknown[], note: string): boolean;
+  bookLookup(o: { job: string; step: string; role: string;
+    requests: number }): unknown };
+
+/** The maps source with each lookup said before it goes and, when it
+ * was answered, written in the spend ledger. */
+const booked = (maps: Source): Source => ({ kind: maps.kind,
+  gather: async (leaf, city, today) => {
+    const book = await import(pathToFileURL(path.join(REPO,
+      "tools/lib/places-book.mjs")).href) as PlacesBook;
+    book.expectLookup(1);
+    const found = await maps.gather(leaf, city, today);
+    if (book.answered(found.places, found.note)) {
+      book.bookLookup({ job: `INT-field-${leaf.id}`, step: "field-study",
+        role: "marketing-strategist", requests: 1 });
+    }
+    return found;
+  } });
 
 /** The study jobs over a host. `city` is the place the client's field
  * is read in until the client's profile names one. */
@@ -71,7 +95,7 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       // with the maps source off the study answers with what it has,
       // and the read names the gap (WL-3); it is never "not connected"
       const built = await buildRecord(leaf, where, {
-        sources: maps ? [maps] : [], reader: offReader, today });
+        sources: maps ? [booked(maps)] : [], reader: offReader, today });
       const rec = maps ? built : { ...built, sourceNotes: [GAP,
         ...built.sourceNotes] };
       await kv.put(`${leaf.id}/${where.id}/${quarter}`,

@@ -134,7 +134,7 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
     ...(tried ? { again: new Date(Date.parse(d.at) + AGAIN_MS)
       .toISOString() } : {}),
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
-      act: "taken", note: `${did}: ${choice.why}`.slice(0, 500) }] };
+      act: "taken", note: `${did}: ${choice.why}` }] };
   await d.records.put(TEAM_WORK, key, kept);
   return { key, seat, act: choice.act };
 }

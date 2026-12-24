@@ -82,6 +82,30 @@ export async function queuedMessages(records: ServiceRecords,
     client === undefined || m.client === client);
 }
 
+const CLOSED = "question-closed";
+
+/** A button answered the questions under `prefix`: a later message to
+ * support is never matched to them. */
+export async function closeQuestions(records: ServiceRecords,
+  client: string, prefix: string): Promise<void> {
+  for (const m of await queuedMessages(records, client)) {
+    if (m.kind === "question" && m.key.startsWith(prefix)) {
+      await records.put(CLOSED, `${client}/${m.key}`, true);
+    }
+  }
+}
+
+/** The questions of a client still waiting for an answer. */
+export async function openQuestions(records: ServiceRecords,
+  client: string): Promise<ClientMessage[]> {
+  const out: ClientMessage[] = [];
+  for (const m of await queuedMessages(records, client)) {
+    if (m.kind === "question" && await records.get(CLOSED,
+      `${client}/${m.key}`) === undefined) out.push(m);
+  }
+  return out;
+}
+
 /** `2026-12-23` for a date `days` after an instant. */
 export const dateAfter = (at: string, days: number): string =>
   new Date(Date.parse(at) + days * 86_400_000).toISOString()

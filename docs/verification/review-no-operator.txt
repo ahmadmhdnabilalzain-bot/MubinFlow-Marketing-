@@ -10,3 +10,20 @@ paid call: places lookup: expected up to USD 0.0350
 places lookup: 1 request(s), USD 0 (999 free left this month)
 study note: the local search gave no business
 booked: google-places 1 request, USD 0
+
+## Follow-ups, same day
+
+Real search-order machine and production doors on a fixture
+site, model seats scripted, no paid call:
+
+ ✓ tests/review-study-money.test.ts > the field study's Google lookups > are each written in the spend ledger
+ ✓ tests/review-closed-question.test.ts > a question a button answered > is not matched to a later message
+ ✓ tests/review-team-note.test.ts > a seat's note on a matter > keeps every word the seat wrote
+ ✓ tests/search-doors.test.ts > the seat's answer > is taken only as a verdict
+ ✓ tests/search-doors.test.ts > the search order over its production doors > audits the real site, asks the approving seat, hands over a pack
+ ✓ tests/search-doors.test.ts > the search order over its production doors > reads a site on this machine only when told to (proofs only)
+ ✓ tests/search-doors.test.ts > the search order over its production doors > a seat that answers nothing usable stops the approval, not the order's record
+      Tests  7 passed (7)
+ ✓ tests/review-search-held.test.ts > an English and Arabic search order, Arabic not passed > is held, the team and the client are told, then it delivers
+ ✓ tests/review-search-held.test.ts > an English and Arabic search order, Arabic not passed > keeps a held rewrite and does not pay for it twice
+      Tests  2 passed (2)

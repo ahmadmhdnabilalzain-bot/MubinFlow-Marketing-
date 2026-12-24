@@ -50,7 +50,8 @@ export async function show(o: SearchOrder, p: Outbox, at: string) {
 }
 
 const waiting = (o: SearchOrder) => o.done.includes("preview")
-  && !o.done.includes("client-approval") && !o.closed && !o.stuck;
+  && !o.done.includes("client-approval") && !o.closed && !o.stuck
+  && !o.held;
 
 /** The client approves what they were shown. */
 export function clientApprove(o: SearchOrder):

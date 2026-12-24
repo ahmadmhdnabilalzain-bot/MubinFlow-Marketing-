@@ -8,7 +8,8 @@ import { marketingClientLine } from "@payroll/contract";
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
 import { marketingIntakeSet, marketingIsConfirmWord }
   from "@payroll/marketing/marketing";
-import { queueClientMessage, quoted } from "./client-messages";
+import { closeQuestions, queueClientMessage, quoted }
+  from "./client-messages";
 import type { JobEnv } from "./jobs";
 import { logoLine, pickLockedLine } from "./logo-client";
 import { mayAsk, logoState, openFact } from "./logo-order";
@@ -70,6 +71,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
     const text = a.text.trim();
     if (!fact || !text) return refuse("not-asked", "nothing is asked now");
     await ev.add(client, order, { kind: "facts-given", fact, text, at });
+    await closeQuestions(e.records, client, `logo/${order}/facts/`);
     // read back once, so a wrong answer is seen before the files are made
     const n = list.filter((x) => x.kind === "facts-given").length + 1;
     await queueClientMessage(e, { client,

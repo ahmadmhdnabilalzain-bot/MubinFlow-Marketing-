@@ -3,7 +3,8 @@
 // confirms it; anything else they say is a correction, and the page is
 // made again. The host's step writes the page; the thread writes replies.
 import { marketingClientLine } from "@payroll/contract";
-import { queueClientMessage, quoted } from "./client-messages";
+import { closeQuestions, queueClientMessage, quoted }
+  from "./client-messages";
 import type { ServiceRecords } from "./records";
 
 export const ORDER_READ_BACK = "order-read-back";
@@ -38,6 +39,8 @@ Promise<"confirmed" | "corrected" | null> {
     ...(status === "confirmed"
       ? { confirmedBy: said.by, confirmedAt: said.at }
       : { corrections: [...r.corrections, said.text] }) });
+  await closeQuestions(records, client, `order/${order}/read-back/`);
+  await closeQuestions(records, client, "order/which-page/");
   return status;
 }
 

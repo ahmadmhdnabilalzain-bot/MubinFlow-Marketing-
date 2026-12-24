@@ -151,8 +151,8 @@ export {
   type ReplyModel, type RepliesRun,
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
-export { plainProblems, queueClientMessage, quoted }
-  from "./client-messages";
+export { closeQuestions, openQuestions, plainProblems,
+  queueClientMessage, quoted } from "./client-messages";
 export { searchRevise } from "./search-revise";
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,
   ORDER_READ_BACK,

@@ -109,14 +109,29 @@ test('no city: asked, and the order goes on as before', async () => {
   assert.deepEqual(r.asked, ['city']);
 });
 
-test('no local search, or an empty one: said, nothing filed', async () => {
-  for (const find of [undefined, async () => ({ places: [], note: 'x' })]) {
+test('no local search, or a refused one: said, nothing filed', async () => {
+  const refused = async () => ({ places: [], note: 'google maps: HTTP 403' });
+  for (const find of [undefined, refused]) {
     const r = rig([]);
     r.o.find = find;
     const got = await briefWithRivals(BRIEF, r.o);
     assert.match(got.rivals.note, /local search/);
     assert.throws(() => r.file(), /ENOENT/);
   }
+});
+
+test('an answered empty search is filed, and not made twice', async () => {
+  const r = rig([]);
+  let calls = 0;
+  r.o.find = async () => {
+    calls += 1;
+    return { places: [], note: 'x' };
+  };
+  await briefWithRivals(BRIEF, r.o);
+  const got = await briefWithRivals(BRIEF, r.o);
+  assert.match(got.rivals.note, /local search gave no business/);
+  assert.deepEqual(r.file().rivals, []);
+  assert.equal(calls, 1);
 });
 
 test('a city is read in Arabic too, and two cities settle none', () => {

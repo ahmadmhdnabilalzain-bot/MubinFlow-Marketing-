@@ -3,8 +3,9 @@
 // matches the answer by meaning; when it cannot tell, the client is asked
 // which one, and the answer is given to neither.
 import {
-  queueClientMessage, queuedMessages, quoted, type ServiceRecords,
+  openQuestions, queueClientMessage, quoted, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
+import { marketingClientLine } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { readerOf } from "./model-ask";
@@ -37,8 +38,7 @@ export const modelMatch = (env: Record<string, string | undefined>,
 export async function matched<T extends Entry>(records: ServiceRecords,
   client: string, entries: T[], match: Match,
   askWhich: (entry: T, questions: string[]) => Promise<void>) {
-  const asked = (await queuedMessages(records, client))
-    .filter((m) => m.kind === "question");
+  const asked = await openQuestions(records, client);
   const done = new Set<string>(), out: (T & { about?: string })[] = [];
   for (const e of [...entries].sort((a, b) => a.at.localeCompare(b.at))) {
     const key = `${client}/${e.id}`;
@@ -71,9 +71,6 @@ export const clientWords = (h: ProdHost,
         await queueClientMessage({ host: serviceHost(h), records }, {
           client, key: `which/${e.id}`, kind: "which-question",
           at: h.time.iso(),
-          en: "We asked you more than one thing and could not tell which "
-            + `you answered. Please say which: ${list}`,
-          ar: "طرحنا عليكم أكثر من سؤال ولم يتبين لنا أيها تقصدون. "
-            + `يرجى تحديد السؤال: ${list}` });
+          ...marketingClientLine("client-questions.which", { list }) });
       });
   };

@@ -34,6 +34,8 @@ export const RULES = [
   S('packages/road/src/steps-start.ts', 'made-up client'),
   S('tools/lib/site-fixture.mjs', 'fixture builder'),
   S('tools/lib/site-build-fixture.mjs', 'fixture of the build tests'),
+  M('tools/lib/social-city-rivals.mjs',
+    'city names looked for in what the client wrote; never shown'),
   M('tools/lib/site-build/render.mjs',
     'the Arabic colon and comma that part a title; never shown'),
   M('tools/lib/site-build/face-width.mjs',

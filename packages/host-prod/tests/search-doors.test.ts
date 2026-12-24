@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { newSearchOrder, tickSearchOrder }
   from "@payroll/marketing-worker-service";
 import { searchDoors, verdictOf, type Ask } from "../src";
@@ -33,6 +33,13 @@ afterAll(() => { server?.close(); });
 
 const rules = { seat: "performance-lead", escalateTo: "operations-manager",
   maxReturns: 2 };
+
+// whether the Arabic of the set's lines has passed its gate
+const arabic = vi.hoisted(() => ({ passed: false }));
+vi.mock("../../worker-service/src/search-set", async (actual) => ({
+  ...await actual<typeof import("../../worker-service/src/search-set")>(),
+  arabicUnshown: () => !arabic.passed,
+}));
 
 describe("the seat's answer", () => {
   it("is taken only as a verdict", () => {
@@ -68,7 +75,18 @@ describe("the search order over its production doors", () => {
       }
       // LEDGER 4sy, 4ry: the change set is shown to the client and the
       // order waits for their approval before the hand-over
-      const shown = await tickSearchOrder(o, ports, "2026-12-20", rules);
+      // an unpassed Arabic line holds the set: the reason is kept for
+      // the team and the client is told (4me), then it goes on
+      const told: string[] = [];
+      const run = () => tickSearchOrder(o, { ...ports, tell: async (_o,
+        _k, _kind, line) => { told.push(line.en); } }, "2026-12-20", rules);
+      expect((await run()).waitingFor).toBeNull();
+      expect(o.held).toContain("Arabic");
+      expect(o.done).not.toContain("change-set");
+      expect(told.join()).toContain("being checked");
+      arabic.passed = true;
+      const shown = await run();
+      expect(o.held).toBeUndefined();
       expect(shown.waitingFor).toBe("client-approval");
       expect(o.done).toContain("preview");
       expect(o.done).not.toContain("handover");

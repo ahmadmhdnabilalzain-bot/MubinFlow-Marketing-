@@ -11,6 +11,7 @@
   "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
+  "packages/host-prod/src/team-decide.ts": [1, "d"],
   "packages/worker-service/src/order-read-back.ts": [1, "s"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],

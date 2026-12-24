@@ -218,7 +218,8 @@ describe("the real adapters", () => {
         await r.tick(); await pay(r); await r.tick();
         const o = (await r.records.get<SearchOrder>("search-order",
           "c1/S1"))!;
-        expect(o.stuck).toContain("Arabic");
+        expect(o.held).toContain("Arabic");
+        expect(o.stuck).toBeUndefined();
         expect(o.done).not.toContain("handover");
         const told = (await queuedMessages(r.records, "c1"))
           .filter((m) => m.en.includes("English in its place"));
