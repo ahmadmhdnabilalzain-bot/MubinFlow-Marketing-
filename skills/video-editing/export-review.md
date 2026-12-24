@@ -1,12 +1,11 @@
 # Reviewing a delivered file
 
 Verified: 2026-12-21 (tool run on rendered test files; BT.709 and
+upload settings re-read: S12, S20)
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
-
-upload settings re-read: S12, S20)
 
 Read before a rendered film goes to sign-off, and after any re-encode.
 Output: the check-report lines of [final-check.md](final-check.md)

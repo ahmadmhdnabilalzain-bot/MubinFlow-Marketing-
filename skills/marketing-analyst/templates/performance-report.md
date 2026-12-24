@@ -1,7 +1,8 @@
 # Template: performance-report
 
 Produced by the Marketing Analyst, every week, as an internal read that
-is not sent to the client. No sign-off step. It feeds
+is not sent to the client, so the client signs nothing: the quality reviewer
+and Arabic editor review it and the account manager signs off. It feeds
 the Account Manager, the Performance Lead, the Marketing Strategist and
 the CRO specialist. Playbook:
 [weekly analysis](../playbooks/weekly-analysis.md).

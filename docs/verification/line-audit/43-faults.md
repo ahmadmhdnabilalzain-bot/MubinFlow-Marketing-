@@ -219,3 +219,10 @@ One entry a fault. Line numbers are those before the mend.
 - skills/video-editing/final-check.md
   lines 34, 178, 261 as read: brought to the settled rules, or a plain error
   put right.
+
+## After the lead's rulings on the open points
+
+- skills/video-editing/export-review.md
+  sign-off wording, example rows or a split sentence put right.
+- skills/video-editing/final-check.md
+  sign-off wording, example rows or a split sentence put right.

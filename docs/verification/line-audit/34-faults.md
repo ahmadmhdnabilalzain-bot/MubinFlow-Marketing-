@@ -537,3 +537,8 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+## After the lead's rulings on the open points
+
+- skills/motion-design/transition-timings.md
+  sign-off wording, example rows or a split sentence put right.

@@ -1,6 +1,8 @@
 # Template: service-update
 
-Artifact id `service-update`. Producer: Project Manager. No sign-off. Shown to
+Artifact id `service-update`. Producer: Project Manager. The client signs
+nothing: the quality reviewer and Arabic editor review it and the account
+manager signs off. Shown to
 the client by the account manager, weekly and at each milestone. Counts only:
 never a cost, model or price.
 

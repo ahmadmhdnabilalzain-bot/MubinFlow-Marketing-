@@ -379,3 +379,8 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/frameworks/covers-thumbnails.md
   lines 103 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/graphic-designer/frameworks/covers-thumbnails.md
+  sign-off wording, example rows or a split sentence put right.

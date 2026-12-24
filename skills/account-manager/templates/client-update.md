@@ -1,6 +1,7 @@
 # Template: client-update
 
-Weekly update, produced by the Account Manager. It has no sign-off step. It is
+Weekly update, produced by the Account Manager. The client signs nothing; the
+quality reviewer and Arabic editor review it. It is
 shown to the client in the app's inbox, which is its release (no person's
 gesture, at every level). Send it on the weekly slot; one page, 400 words or
 fewer. Process: [Weekly update](../playbooks/weekly-meeting.md).

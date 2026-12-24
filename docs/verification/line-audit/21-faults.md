@@ -679,3 +679,8 @@ Line numbers are those of the text as read.
 - skills/costing-analyst/examples/three-months-gym.md
   lines 27, 33, 35, 39, 42, 51, 56 as read: brought to the settled rules, or
   a plain error put right.
+
+## After the lead's rulings on the open points
+
+- skills/creative-director/examples/rimal-review-decision.md
+  sign-off wording, example rows or a split sentence put right.

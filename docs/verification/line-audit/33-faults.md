@@ -544,3 +544,8 @@ One line a fault: file, line after mending, said, now, why.
 - skills/motion-design/scoring-sheet.md
   lines 41 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/motion-design/interface-animation.md
+  sign-off wording, example rows or a split sentence put right.

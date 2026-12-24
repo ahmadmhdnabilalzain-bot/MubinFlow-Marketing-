@@ -1,6 +1,8 @@
 # Template: social-report
 
-Produced by you weekly as the internal read; no sign-off step. It
+Produced by you weekly as the internal read; the client signs nothing: the
+marketing analyst and Arabic editor review it and the account manager signs
+off. It
 goes to the Account Manager. The client gets one content report a
 period, 48 hours after it ends. Metric names
 and formulas come from the shared measurement pack; restate none.

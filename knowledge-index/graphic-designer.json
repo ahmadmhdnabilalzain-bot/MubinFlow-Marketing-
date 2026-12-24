@@ -659,22 +659,22 @@
   ]},
   {"file":
    "covers-thumbnails.md",
-   "hash":"defea063a9",
+   "hash":"78cb912760",
    "tags":[
    "covers","title","thumbnails","video","text","frame","sizes","reads"
   ],"sections":[
    [1,1,"Covers and thumbnails as design"],
-   [11,2,"When to use"],
-   [20,2,"What the cover must do"],
-   [31,2,"The frame that earns the tap"],
-   [55,2,"Text in the cover"],
-   [70,2,"Faces and product"],
-   [83,2,"Variants for a test"],
-   [97,2,"Worked mini-example"],
-   [109,2,"Failure modes"],
-   [117,2,"If results are bad, check first"],
-   [123,2,"Choosing"],
-   [136,2,"Traps"]
+   [10,2,"When to use"],
+   [19,2,"What the cover must do"],
+   [30,2,"The frame that earns the tap"],
+   [54,2,"Text in the cover"],
+   [69,2,"Faces and product"],
+   [82,2,"Variants for a test"],
+   [96,2,"Worked mini-example"],
+   [108,2,"Failure modes"],
+   [116,2,"If results are bad, check first"],
+   [122,2,"Choosing"],
+   [135,2,"Traps"]
   ]},
   {"file":
    "cro-aware-layout.md",

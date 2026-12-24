@@ -236,3 +236,8 @@
 - skills/community-manager/examples/engagement-log-sahaab.md
   lines 74 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/community-manager/examples/engagement-log-sahaab.md
+  sign-off wording, example rows or a split sentence put right.

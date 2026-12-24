@@ -165,8 +165,9 @@ Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
 - Real speed or sped up: real speed when the claim is speed; a
   labelled fast-forward when the wait is not the point.
 - Zoom or call-out: zoom when the target text is under 32 px on the
-  final canvas; a call-out ([callouts-and-highlights.md]
-  (callouts-and-highlights.md)) when the context around the target
+  final canvas; a call-out 
+  ([callouts-and-highlights.md](callouts-and-highlights.md)) when the context
+  around the target
   matters and a zoom would hide it.
 - Walkthrough in a video or an embedded live demo: a video fits a
   social or advert cut with a fixed story; an embedded page

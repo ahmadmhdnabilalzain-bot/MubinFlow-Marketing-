@@ -362,7 +362,7 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"81b7735927",
+   "hash":"52230cb6c2",
    "tags":[
    "frames","screens","zooms","product","capture","cursor","reads","real"
   ],"sections":[
@@ -1183,17 +1183,17 @@
   ]},
   {"file":
    "transition-timings.md",
-   "hash":"0586dce045",
+   "hash":"e31b4da86c",
    "tags":[
    "frames","join","reads","s17818","frame","start","grid","resolve"
   ],"sections":[
    [1,1,"Transition timings by job"],
-   [22,2,"How to use the list"],
-   [37,2,"The eight joins"],
-   [85,2,"Decide"],
-   [99,2,"When the standard move is wrong"],
-   [109,2,"UAE"],
-   [116,2,"Failure modes"]
+   [21,2,"How to use the list"],
+   [36,2,"The eight joins"],
+   [84,2,"Decide"],
+   [98,2,"When the standard move is wrong"],
+   [108,2,"UAE"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "transitions.md",

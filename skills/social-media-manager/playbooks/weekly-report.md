@@ -7,8 +7,9 @@ monthly report and the live dashboard (4wz).
 
 ## Trigger
 
-Every Monday for the week before. Output: `social-report`, no sign-off
-step; it goes to the Account Manager. The period's client report is
+Every Monday for the week before. Output: `social-report`, signed off by the
+account manager (the client signs nothing); it goes to the Account Manager. The
+period's client report is
 built from the weekly reads.
 
 ## Inputs

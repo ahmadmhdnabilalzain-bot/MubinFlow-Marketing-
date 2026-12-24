@@ -2100,9 +2100,9 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"bae29b7a65",
+   "hash":"6f6dafeeab",
    "tags":[
-   "yyyy-mm-dd","week","confidence","change","changes","client","days",
+   "yyyy-mm-dd","week","client","confidence","change","changes","days",
    "effort"
   ],"sections":[
    [1,1,"Template: performance-report"]

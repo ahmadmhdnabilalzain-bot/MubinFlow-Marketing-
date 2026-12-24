@@ -1444,10 +1444,10 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"f4dbf32590",
+   "hash":"18390c121b",
    "tags":[
-   "yyyy-mm-dd","client","item","date","next","open","service-update",
-   "account-manager"
+   "yyyy-mm-dd","client","item","date","manager","next","open",
+   "service-update"
   ],"sections":[
    [1,1,"Template: service-update"]
   ]},

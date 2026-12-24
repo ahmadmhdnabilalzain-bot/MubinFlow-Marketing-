@@ -10,7 +10,7 @@
 ## Decision
 
 Sign off. Asset id c0142, version v2, placement Instagram Reels,
-language Arabic.
+language Arabic, length 32 s.
 
 ## What works
 
@@ -98,16 +98,16 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
 
 | Question | Answer | Timecode | Answered by |
 |---|---|---|---|
-| 1 | yes | 00:00:00:00 to 00:00:22:00 | viewer's report |
+| 1 | yes | 00:00:00:00 to 00:00:32:00 | viewer's report |
 | 2 | yes | 00:00:01:00 | viewer's report |
-| 3 | yes | 00:00:05:00 to 00:00:18:00 | viewer's report |
+| 3 | yes | 00:00:05:00 to 00:00:26:00 | viewer's report |
 | 4 | yes | 00:00:01:00 | viewer's report |
-| 5 | yes | 00:00:08:00 to 00:00:14:00 | viewer's report |
-| 6 | yes | 00:00:00:00 to 00:00:22:00 | viewer's report |
-| 7 | yes | 00:00:12:00 | viewer's report |
-| 8 | yes | 00:00:00:00 to 00:00:22:00 | viewer's report |
-| 9 | yes | 00:00:19:00 to 00:00:22:00 | automated reader |
-| 10 | yes | 00:00:00:00 to 00:00:22:00 | automated reader |
+| 5 | yes | 00:00:12:00 to 00:00:20:00 | viewer's report |
+| 6 | yes | 00:00:00:00 to 00:00:32:00 | viewer's report |
+| 7 | yes | 00:00:17:00 | viewer's report |
+| 8 | yes | 00:00:00:00 to 00:00:32:00 | viewer's report |
+| 9 | yes | 00:00:28:00 to 00:00:32:00 | automated reader |
+| 10 | yes | 00:00:00:00 to 00:00:32:00 | automated reader |
 
 ## Open items
 

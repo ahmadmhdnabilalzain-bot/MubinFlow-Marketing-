@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15670891
+   "bytes": 15670903
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11197806
+   "bytes": 11197819
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12880380
+   "bytes": 12880390
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13842692
+   "bytes": 13842710
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11242358
+   "bytes": 11242599
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129991
+   "bytes": 6129990
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10517097
+   "bytes": 10517232
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571298
+   "bytes": 6571297
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11161547
+   "bytes": 11161545
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10165197
+   "bytes": 10165192
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431135
+   "bytes": 431202
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5428241
+   "bytes": 5428253
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490044
+   "bytes": 4490057
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526841
+   "bytes": 1526778
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410598
+   "bytes": 1410535
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514077
+   "bytes": 1514014
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457380
+   "bytes": 1457317
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561179
+   "bytes": 1561116
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486878
+   "bytes": 1486815
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -13034,9 +13034,9 @@
      "client-update.md": [
       "Template: client-update",
       "Weekly update, produced by the Account Manager....",
-      "a562044675f4d34a",
+      "0ea7cf5cbb618b48",
       "craft",
-      4646
+      4697
      ],
      "escalation.md": [
       "Template: escalation",
@@ -14062,9 +14062,9 @@
     "b4-daily-production-line.md": [
      "The daily production line: a new Blender film e...",
      "Verified: 2026-12-14 (read in full; Blender 5.3...",
-     "db961cd052c12704",
+     "bef35a049bdfdcd4",
      "craft",
-     9336
+     9335
     ],
     "b4-generated-hybrid.md": [
      "Combining Blender with generated footage, textu...",
@@ -14502,9 +14502,9 @@
     "playbook-3d-routes.md": [
      "Playbook: 3D routes (turntable, jewellery macro...",
      "Verified: 2026-12-10 (Blender 5.3.1, bpy; stand...",
-     "b7cae3d97d90e136",
+     "eb863569d6185167",
      "craft",
-     6704
+     6703
     ],
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
@@ -16950,9 +16950,9 @@
      "engagement-log-sahaab.md": [
       "Engagement log (`engagement-log`)",
       "request 3; price question 2; medical question 1...",
-      "dc872711db05e6fe",
+      "126f1c5e961303ff",
       "studies",
-      4166
+      4172
      ],
      "incident-run-sheet-rihla.md": [
       "Worked run sheet: Safar Coaches, a stranded coa...",
@@ -20719,9 +20719,9 @@
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
       "Sign off. Asset id c0142, version v2, placement...",
-      "df5c14fca02f2012",
+      "c9d944ba0e2926e1",
       "studies",
-      4485
+      4498
      ],
      "sahaab-creative-direction.md": [
       "Creative direction (`creative-direction`)",
@@ -25808,9 +25808,9 @@
       "clearance-log.md": [
        "Clearance log: every third-party thing in the film",
        "Verified: 2026-12-14. Topic T65. Rules of clear...",
-       "13d50495323e66f8",
+       "6ceab10cc07d85ef",
        "studies",
-       2993
+       2992
       ],
       "dcp-delivery.md": [
        "DCP delivery for cinema",
@@ -27392,9 +27392,9 @@
      "covers-thumbnails.md": [
       "Covers and thumbnails as design",
       "Verified: 2026-12-14 (YouTube thumbnail and tit...",
-      "4de4d40cc11a4f02",
+      "37286316027c1ed1",
       "craft",
-      6244
+      6243
      ],
      "cro-aware-layout.md": [
       "CRO-aware layout and data-driven iteration",
@@ -30372,9 +30372,9 @@
      "proposal-draft.md": [
       "Template: proposal draft",
       "Artifact `proposal-draft`. Producer: Managing D...",
-      "ebdb36107e3bb1b5",
+      "78c2cf31781c25d1",
       "order-steps",
-      1939
+      2006
      ],
      "proposal.md": [
       "Template: proposal",
@@ -31223,9 +31223,9 @@
      "performance-report.md": [
       "Template: performance-report",
       "Produced by the Marketing Analyst, every week,...",
-      "9f8b9d0ba304db66",
+      "7efd04523cc03700",
       "craft",
-      2164
+      2259
      ]
     },
     "tools.md": [
@@ -33367,9 +33367,9 @@
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Frames of a video: no Claude agent reads them (...",
-     "ca463e622b005360",
+     "4df29e43fd837bf3",
      "craft",
-     8812
+     8814
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
@@ -33665,9 +33665,9 @@
     "transition-timings.md": [
      "Transition timings by job",
      "Verified: 2026-12-21 (timings adopted from the...",
-     "b1700f4db0c5b70c",
+     "57de23d7d28a0f3d",
      "craft",
-     6457
+     6456
     ],
     "transitions.md": [
      "Transitions between scenes",
@@ -37366,9 +37366,9 @@
      "service-update.md": [
       "Template: service-update",
       "Artifact id `service-update`. Producer: Project...",
-      "1f67d633769cca3b",
+      "a2cc6c1d1dc0c9f4",
       "craft",
-      1382
+      1479
      ],
      "status-report.md": [
       "Template: status-report",
@@ -37540,9 +37540,9 @@
      "disclosure-record-voice.md": [
       "Disclosure record: Sahaab, your first visit (`d...",
       "Sahaab Skin Clinic (fictional), a 30-second ree...",
-      "8db8ada3ae4c87b5",
+      "a3fdce2b3770b86f",
       "review-bar",
-      3593
+      3530
      ],
      "hayat-routes-review.md": [
       "Example: Hayat Bakeries, three logo routes",
@@ -40540,9 +40540,9 @@
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",
       "The weekly read is internal and is not sent. A...",
-      "9327a260c57a7dc4",
+      "8482b4b383396762",
       "craft",
-      5045
+      5089
      ]
     },
     "sources.md": [
@@ -40576,10 +40576,10 @@
      ],
      "social-report.md": [
       "Template: social-report",
-      "Produced by you weekly as the internal read; no...",
-      "96dabaa15c127992",
+      "Produced by you weekly as the internal read; th...",
+      "b4a70a08abd2ee8b",
       "craft",
-      2536
+      2629
      ],
      "video-brief.md": [
       "Template: video-brief",
@@ -44579,9 +44579,9 @@
     "export-review.md": [
      "Reviewing a delivered file",
      "Verified: 2026-12-21 (tool run on rendered test...",
-     "837be6fc204b6bda",
+     "e25d207be986e525",
      "craft",
-     5068
+     5067
     ],
     "feedback-notes.md": [
      "Feedback notes",
@@ -44593,9 +44593,9 @@
     "final-check.md": [
      "The final check",
      "Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R...",
-     "94786172adf6c739",
+     "9ab8fce16b01a7dc",
      "craft",
-     15225
+     15224
     ],
     "inputs.md": [
      "Inputs the agent needs",
@@ -44709,9 +44709,9 @@
     "pace-review.md": [
      "Pace review of a rough cut",
      "Verified: 2026-12-21 (tool run on rendered test...",
-     "ba08fc2c1d60ea9e",
+     "b9f85a85a4a46b5a",
      "craft",
-     6350
+     6349
     ],
     "performance-action.md": [
      "Action beats and body physics for generated mov...",

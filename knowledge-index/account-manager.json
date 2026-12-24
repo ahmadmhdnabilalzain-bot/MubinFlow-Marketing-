@@ -1737,14 +1737,14 @@
   ]},
   {"file":
    "client-update.md",
-   "hash":"3453993bdb",
+   "hash":"93f475edd1",
    "tags":[
    "date","weekly","client","decisions","name","yyyy-mm-dd","line",
    "correction"
   ],"sections":[
    [1,1,"Template: client-update"],
-   [69,2,"Variant: integrated weekly status, several workstreams"],
-   [88,2,"Variant: correction notice"]
+   [70,2,"Variant: integrated weekly status, several workstreams"],
+   [89,2,"Variant: correction notice"]
   ]},
   {"file":
    "escalation.md",

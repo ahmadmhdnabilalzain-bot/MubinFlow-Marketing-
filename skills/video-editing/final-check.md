@@ -1,12 +1,11 @@
 # The final check
 
 Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
+re-read: S17661, S17656, S17650)
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
-
-re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,

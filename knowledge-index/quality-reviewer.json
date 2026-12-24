@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"196507adba",
+   "hash":"a6d36a12cb",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -495,7 +495,7 @@
    [61,2,"7. Watch"],
    [65,2,"8. Verdict"],
    [69,2,"Open items"],
-   [76,2,"Hand-off"]
+   [75,2,"Hand-off"]
   ]},
   {"file":
    "hayat-routes-review.md",

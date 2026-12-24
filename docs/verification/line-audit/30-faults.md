@@ -687,3 +687,8 @@ Line numbers are those of the text as read.
 - skills/managing-director/templates/proposal.md
   lines 91 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/managing-director/templates/proposal-draft.md
+  sign-off wording, example rows or a split sentence put right.

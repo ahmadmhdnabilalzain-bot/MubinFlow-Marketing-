@@ -1,12 +1,11 @@
 # Pace review of a rough cut
 
 Verified: 2026-12-21 (tool run on rendered test films; the timing
+trials are adopted from the idea source S17818)
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
-
-trials are adopted from the idea source S17818)
 
 Read when a cut feels slow, before locking picture, and when two cuts
 of one film are compared. Output: a pace note with each flagged

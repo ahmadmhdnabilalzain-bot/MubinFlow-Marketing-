@@ -165,3 +165,8 @@
 - `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
+
+## After the lead's rulings on the open points
+
+- skills/marketing-analyst/templates/performance-report.md
+  sign-off wording, example rows or a split sentence put right.

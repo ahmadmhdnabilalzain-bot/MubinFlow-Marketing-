@@ -1,7 +1,6 @@
 # The daily production line: a new Blender film every day
 
 Verified: 2026-12-14 (read in full; Blender 5.3 manual pages S809, S810
-
 and the Poly Haven pages S814, S815 re-read; the overwrite and placeholder
 behaviour and the sampling
 defaults run on bpy 5.3.1 the same day; the line is a design, to be

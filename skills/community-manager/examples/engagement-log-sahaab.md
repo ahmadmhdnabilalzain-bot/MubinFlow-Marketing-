@@ -61,7 +61,7 @@
 |---|---|---|---|---|
 | sah-2705-007 | Dr Reem | app message | 16:52 | she wrote to them 19:10 |
 | sah-2705-009 | Faisal | app alert | 19:41 | call 09:30, visit rebooked |
-| sah-2705-010 | Faisal | message | 10:40 | policy line sent |
+| sah-2705-010 | Faisal | message | 10:40 | policy line sent 16:05 |
 | sah-2705-011 | Dr Reem | app alert | 20:11 | she called 20:20 |
 
 ## Weekly summary

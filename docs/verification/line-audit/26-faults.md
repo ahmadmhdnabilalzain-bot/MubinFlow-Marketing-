@@ -462,3 +462,8 @@
 - skills/film-producer/playbooks/dialogue-and-action-coverage.md
   lines 154 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/film-producer/library/m10/clearance-log.md
+  sign-off wording, example rows or a split sentence put right.

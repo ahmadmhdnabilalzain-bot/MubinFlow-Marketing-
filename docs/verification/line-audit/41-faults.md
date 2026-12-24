@@ -431,3 +431,10 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md
   lines 5, 101, 130 as read: brought to the settled rules, or a plain error
   put right.
+
+## After the lead's rulings on the open points
+
+- skills/social-media-manager/playbooks/weekly-report.md
+  sign-off wording, example rows or a split sentence put right.
+- skills/social-media-manager/templates/social-report.md
+  sign-off wording, example rows or a split sentence put right.

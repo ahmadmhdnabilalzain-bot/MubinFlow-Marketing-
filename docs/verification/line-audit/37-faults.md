@@ -325,3 +325,10 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
 - skills/quality-reviewer/examples/disclosure-record-voice.md
   lines 27 as read: brought to the settled rules, or a plain error put
   right.
+
+## After the lead's rulings on the open points
+
+- skills/project-manager/templates/service-update.md
+  sign-off wording, example rows or a split sentence put right.
+- skills/quality-reviewer/examples/disclosure-record-voice.md
+  sign-off wording, example rows or a split sentence put right.

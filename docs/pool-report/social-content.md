@@ -22,8 +22,8 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 984 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 1002 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24.
 
 ## What it includes
 
@@ -34,7 +34,7 @@ Ingest journal: 984 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 34 | 258 KB |
 | craft | 1597 | 10271 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12578 KB |
+| studies | 2516 | 12579 KB |
 | review-bar | 279 | 1479 KB |
 | order-steps | 50 | 370 KB |
 

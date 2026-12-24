@@ -52,22 +52,22 @@
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"778e610007",
+   "hash":"bc1cd7571e",
    "tags":[
    "film","fits","rendering","template","cost","frame","defaults",
    "formats"
   ],"sections":[
    [1,1,"The daily production line: a new Blender film every day"],
-   [20,2,"Choosing (brief to method)"],
-   [36,2,"1. Why the fast creators are fast"],
-   [44,2,"2. The kit (build once, reuse)"],
-   [65,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
-   [89,2,"4. Settings that look expensive and cost little"],
-   [124,2,"5. Variation without sameness"],
-   [138,2,"6. Batch rendering and recovery"],
-   [155,2,"7. Quality gate (every film, every day)"],
-   [168,2,"8. What to improve each week"],
-   [175,2,"9. Choosing: what fits, what does not (4gx)"]
+   [19,2,"Choosing (brief to method)"],
+   [35,2,"1. Why the fast creators are fast"],
+   [43,2,"2. The kit (build once, reuse)"],
+   [64,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
+   [88,2,"4. Settings that look expensive and cost little"],
+   [123,2,"5. Variation without sameness"],
+   [137,2,"6. Batch rendering and recovery"],
+   [154,2,"7. Quality gate (every film, every day)"],
+   [167,2,"8. What to improve each week"],
+   [174,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-generated-hybrid.md",
@@ -704,20 +704,20 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"c607a0fcf1",
+   "hash":"9b9ef4ad18",
    "tags":[
    "models","count","size","frame","product","tower","turned","brief"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
-   [22,2,"Trigger"],
-   [30,2,"Engine today"],
-   [42,2,"Steps"],
-   [79,2,"Decision points"],
-   [92,2,"Quality gate"],
-   [103,2,"Output"],
-   [109,2,"Failure modes"],
-   [121,2,"Effort"],
-   [128,2,"Choosing"]
+   [21,2,"Trigger"],
+   [29,2,"Engine today"],
+   [41,2,"Steps"],
+   [78,2,"Decision points"],
+   [91,2,"Quality gate"],
+   [102,2,"Output"],
+   [108,2,"Failure modes"],
+   [120,2,"Effort"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "playbook-city-and-environment.md",

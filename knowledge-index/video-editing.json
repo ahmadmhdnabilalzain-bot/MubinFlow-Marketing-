@@ -312,17 +312,17 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"d42abe8cbc",
+   "hash":"588684b931",
    "tags":[
    "frame","file","reads","check","tool","done","colour","film"
   ],"sections":[
    [1,1,"Reviewing a delivered file"],
-   [21,2,"The command"],
-   [34,2,"What --web asks for"],
-   [49,2,"Steps"],
-   [64,2,"Reading the report"],
-   [87,2,"Failure modes"],
-   [101,2,"UAE"]
+   [20,2,"The command"],
+   [33,2,"What --web asks for"],
+   [48,2,"Steps"],
+   [63,2,"Reading the report"],
+   [86,2,"Failure modes"],
+   [100,2,"UAE"]
   ]},
   {"file":
    "feedback-notes.md",
@@ -342,25 +342,25 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"d149079771",
+   "hash":"2ae3245d0f",
    "tags":[
    "input","item","check","frames","frame","reads","viewer-or-check",
    "every"
   ],"sections":[
    [1,1,"The final check"],
-   [23,2,"Order by cost"],
-   [44,2,"Review copy"],
-   [51,2,"Picture and cut"],
-   [78,2,"Sound"],
-   [104,2,"Colour"],
-   [118,2,"Text and legal"],
-   [146,2,"Delivery"],
-   [153,2,"Release safeguards"],
-   [181,2,"Which items apply to which kind of piece"],
-   [221,2,"The final review"],
-   [256,2,"Evidence rules"],
-   [274,2,"Failure modes"],
-   [281,2,"Choosing"]
+   [22,2,"Order by cost"],
+   [43,2,"Review copy"],
+   [50,2,"Picture and cut"],
+   [77,2,"Sound"],
+   [103,2,"Colour"],
+   [117,2,"Text and legal"],
+   [145,2,"Delivery"],
+   [152,2,"Release safeguards"],
+   [180,2,"Which items apply to which kind of piece"],
+   [220,2,"The final review"],
+   [255,2,"Evidence rules"],
+   [273,2,"Failure modes"],
+   [280,2,"Choosing"]
   ]},
   {"file":
    "inputs.md",
@@ -536,18 +536,18 @@
   ]},
   {"file":
    "pace-review.md",
-   "hash":"bcc4aaf27f",
+   "hash":"602974fec9",
    "tags":[
    "reads","quiet","seconds","frames","frame","note","change","check"
   ],"sections":[
    [1,1,"Pace review of a rough cut"],
-   [21,2,"The measure"],
-   [42,2,"Steps"],
-   [59,2,"Reading a flagged passage"],
-   [77,2,"Plan the busy and the quiet together"],
-   [96,2,"Three clocks"],
-   [114,2,"UAE: two languages in one cut"],
-   [124,2,"Failure modes"]
+   [20,2,"The measure"],
+   [41,2,"Steps"],
+   [58,2,"Reading a flagged passage"],
+   [76,2,"Plan the busy and the quiet together"],
+   [95,2,"Three clocks"],
+   [113,2,"UAE: two languages in one cut"],
+   [123,2,"Failure modes"]
   ]},
   {"file":
    "performance-action.md",

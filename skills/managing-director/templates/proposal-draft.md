@@ -1,7 +1,8 @@
 # Template: proposal draft
 
-Artifact `proposal-draft`. Producer: Managing Director. No sign-off
-step. It holds the scope only: no price, no fee and no money figure
+Artifact `proposal-draft`. Producer: Managing Director. The client signs
+nothing: the quality reviewer reviews it and our seat signs it off. It holds
+the scope only: no price, no fee and no money figure
 anywhere. The client brief reads it when the client came by a
 proposal. The costed `proposal` that goes to the client comes later,
 after the cost model is signed off, and holds the fees.

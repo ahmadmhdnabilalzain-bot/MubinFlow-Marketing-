@@ -71,7 +71,6 @@ clear. The record says what was checked, not that the Reel is lawful.
 |------|-------|-----|
 | Raise the Arabic line to 36 px | `graphic-designer` | 2026-12-12 |
 | Set both toggles at set-up | `ppc-specialist` | 2026-12-15 |
-| Send a claim to Dr Reem | `creative-director` | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |

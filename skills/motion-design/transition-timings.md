@@ -1,12 +1,11 @@
 # Transition timings by job
 
 Verified: 2026-12-21 (timings adopted from the idea source S17818 and
+checked against the pace and export tools on test films)
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
-
-checked against the pace and export tools on test films)
 
 Read when a join between two pictures must connect them, not hide the
 cut, and the brief asks for something more than a fade or a wipe.

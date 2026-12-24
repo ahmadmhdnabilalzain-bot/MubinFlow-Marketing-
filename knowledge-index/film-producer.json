@@ -431,18 +431,18 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"bdc3a4be07",
+   "hash":"1b19a0b311",
    "tags":[
    "item","reads","script","date","film","fits","list","pass"
   ],"sections":[
    [1,1,"Clearance log: every third-party thing in the film"],
-   [15,2,"What goes in"],
-   [28,2,"The columns"],
-   [34,2,"Two passes"],
-   [48,2,"Rule of the log"],
-   [53,2,"Check the log with the script"],
-   [61,2,"Trap"],
-   [65,2,"Choosing"]
+   [14,2,"What goes in"],
+   [27,2,"The columns"],
+   [33,2,"Two passes"],
+   [47,2,"Rule of the log"],
+   [52,2,"Check the log with the script"],
+   [60,2,"Trap"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "dcp-delivery.md",

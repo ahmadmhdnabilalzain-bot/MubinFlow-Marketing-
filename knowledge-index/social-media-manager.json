@@ -3002,23 +3002,23 @@
   ]},
   {"file":
    "weekly-report.md",
-   "hash":"18097da1c3",
+   "hash":"82c6c5864f",
    "tags":[
-   "weekly","report","change","metric","posts","date","platform","read"
+   "weekly","report","change","metric","posts","client","date","platform"
   ],"sections":[
    [1,1,"Playbook: write the weekly performance report and act o…"],
    [8,2,"Trigger"],
-   [14,2,"Inputs"],
-   [20,2,"Steps"],
-   [51,2,"What to check first when results are bad"],
-   [61,2,"Decision points"],
-   [68,2,"Quality gate"],
-   [72,2,"Failure modes"],
-   [79,2,"Effort"],
-   [83,2,"Platform reading rules (read 2026-12-14)"],
-   [101,2,"Advanced method: the changes ledger"],
-   [108,2,"Traps"],
-   [115,2,"Choosing"]
+   [15,2,"Inputs"],
+   [21,2,"Steps"],
+   [52,2,"What to check first when results are bad"],
+   [62,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [73,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Platform reading rules (read 2026-12-14)"],
+   [102,2,"Advanced method: the changes ledger"],
+   [109,2,"Traps"],
+   [116,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -3049,9 +3049,10 @@
   ]},
   {"file":
    "social-report.md",
-   "hash":"d132fa5263",
+   "hash":"25b48a9d9e",
    "tags":[
-   "date","weekly","client","metric","numbers","report","angle","names"
+   "client","date","weekly","metric","numbers","report","account",
+   "analyst"
   ],"sections":[
    [1,1,"Template: social-report"]
   ]},

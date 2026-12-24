@@ -1757,3 +1757,8 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+
+## After the lead's rulings on the open points
+
+- skills/account-manager/templates/client-update.md
+  sign-off wording, example rows or a split sentence put right.

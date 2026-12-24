@@ -351,3 +351,8 @@ One line a fault: file, line after mending, said, now, why.
 - skills/blender/compositor-keying-masks.md
   lines 28 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## After the lead's rulings on the open points
+
+- skills/blender/b4-daily-production-line.md
+  sign-off wording, example rows or a split sentence put right.

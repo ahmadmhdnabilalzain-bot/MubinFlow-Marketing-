@@ -1,7 +1,6 @@
 # Playbook: 3D routes (turntable, jewellery macro, tower reveal)
 
 Verified: 2026-12-10 (Blender 5.3.1, bpy; stand-in models, no client
-
 work).
 
 Read for: a product turned on a plinth, a jewellery close-up where the
