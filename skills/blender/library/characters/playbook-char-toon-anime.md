@@ -25,6 +25,9 @@ A script of 15 to 45 seconds, a character idea, a palette, a
 reference of *conventions* (not a named series). Refuse a brief that
 asks to copy a named game or series' character or shader.
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. **Style sheet.** Tone ramp steps (2 or 3), shadow hue shift, rim

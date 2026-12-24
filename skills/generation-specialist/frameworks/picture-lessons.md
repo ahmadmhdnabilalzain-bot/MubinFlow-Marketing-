@@ -82,10 +82,10 @@ Source: Evolink note in RP3. Our rule, stated for the agent:
   receipt is refused until the first is read.
 - Resume by polling the same job id, not by submitting again.
 - After a failure, change neither the model nor the prompt without
-  the lead's say. No silent model switch, ever: a cheaper or
+  the Creative Director's say. No silent model switch, ever: a cheaper or
   different model is a different product and a different bill.
 - On repeated failure, stop and report the job id, the error text
-  and what was tried. The lead decides.
+  and what was tried. The Creative Director decides.
 
 The release side of this sits in
 [automation and release gate](automation-and-release-gate.md).

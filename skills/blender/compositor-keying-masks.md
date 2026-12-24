@@ -5,6 +5,10 @@ Verified: 2026-12-10 (Blender 5.3).
 We never shoot or reshoot: where this page says to, ask the client for
 another file, or generate the shot.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: removing a background, isolating a subject, garbage
 mattes, edge repair. The engine does not build a local grade or a
 `fix` step (engine-support.md), so a key is a separate compositor job

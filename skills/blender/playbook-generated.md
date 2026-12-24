@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: films whose pictures come from a generation service and
 are assembled and finished in Blender. Generation itself is in
 [media-generation](../media-generation/SKILL.md); this file is the
@@ -80,7 +84,7 @@ with the prompt, model, date and licence record.
 
 Every rejected flaw is logged; the product in frame equals the real
 one; text is a layer; the licence and disclosure are recorded;
-frames compared to the references by a viewer agent
+frames compared to the references by the Gemini watching note
 (judging-a-finish.md). Believability is `viewer-or-check`.
 
 ## Output

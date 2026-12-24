@@ -9,6 +9,10 @@ marked [unverified] were not run. Numbers marked [judgment] are examples to
 measure on the render
 machine.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: rendering an invented human or creature so it holds up at
 a closeup, and deciding when not to try. Hair is in
 [character-hair-cloth-crowds.md](character-hair-cloth-crowds.md);

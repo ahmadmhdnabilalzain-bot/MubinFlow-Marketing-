@@ -64,4 +64,4 @@ code holds costs and returns an estimate per exact request.
 ## Decision rule
 
 No plan is signed on a row older than a month. If a field the plan needs
-is not in the row, the plan changes, or the lead is asked.
+is not in the row, the plan changes, or the Creative Director is asked.

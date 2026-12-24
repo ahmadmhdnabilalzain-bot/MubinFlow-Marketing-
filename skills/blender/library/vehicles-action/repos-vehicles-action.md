@@ -18,8 +18,8 @@ in this session unless it says so, so each needs a test first.
 Read for: choosing an add-on, a rig, a library or a method source
 without a licence mistake (LEDGER 4gu). An add-on's own code keeps its
 licence; the render you make is the client's work. Guidance for
-marketers, not legal advice; confirm with the licence text or counsel
-before acting.
+marketers, not legal advice; confirm with the licence text or the
+client's own counsel before acting.
 
 Fits: choosing open add-ons and free assets for vehicles and action work whose
 licence allows client use.
@@ -32,7 +32,7 @@ copy no code instead.
 - Use (commercial use allowed): Cell Fracture, Camera Shakify, Wheel-O-
   Matic, Handheld Loop, Physical Motion Blur, Add Camera Rigs,
   H-Style RBD Nodes, Rigacar, Structura, sketch3d FX, create-tracked-
-  cameras, Poly Haven, ambientCG, FLIP Fluids demo.
+  cameras, FLIP Fluids demo.
 - Study only (method, no code copied): BlastFX, blender-cars, Houdini
   destruction guide.
 - Reject: SPEEDZONE (declared for 4.3 to 5.1 only), Smashing, Jet Fluids,
@@ -112,14 +112,13 @@ copy no code instead.
 - Licence: add-on code GPL-3.0; engine MIT; paid build adds royalty-free
   content. Last push 2026-12-09; about 2,000 stars.
 - Gives: a liquid solver for pours and splashes (another unit).
-- Verdict: use the free demo to test; the managing-director agent settles any
-  purchase.
+- Verdict: use the free demo to test; a purchase needs the owner.
 
 ### Poly Haven and ambientCG
 - Links: https://polyhaven.com , https://ambientcg.com [S615][S616]
 - Licence: CC0 on both; any use, commercial included, no credit.
 - Gives: HDRIs, textures and models for roads, sky and props.
-- Verdict: use; check each asset's page for its own licence.
+- Verdict: facts only, not used in client work.
 
 ## Study only (method, no code copied)
 

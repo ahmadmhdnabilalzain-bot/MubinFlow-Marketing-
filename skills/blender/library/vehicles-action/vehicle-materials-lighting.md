@@ -16,7 +16,7 @@ do not (LEDGER 4gx).
 
 - Studio or closeup film: studio softboxes and strips fit; a plain
   HDRI alone does not (no designed highlights on the body lines).
-- Outdoor film: a sky HDRI plus sun fits; a studio rig does not.
+- Outdoor film: a built sky plus sun fits; a studio rig does not.
 - Night street: wet road with a Coat water film fits; a rough dry road
   does not give the streaks clients expect.
 - Beauty headlight beams: unbiased volume fits; Biased ray marching
@@ -57,7 +57,7 @@ night and rain, read from "Night and wet roads".
 ## Glass, chrome, tyres
 
 - Chrome: metallic 1, roughness 0.02 to 0.06, base colour near white.
-  Trap: chrome in an empty scene reflects black; it needs an HDRI or
+  Trap: chrome in an empty scene reflects black; it needs a built sky or
   big light panels around it. [judgment]
 - Glass: transmission weight 1, IOR 1.45 to 1.52. A single-sided
   windscreen mesh needs Thin Wall on, or it refracts twice and goes
@@ -84,7 +84,7 @@ night and rain, read from "Night and wet roads".
   A built sky gives the base; no downloaded HDRI. [judgment]
 - Studio starting point: one large overhead softbox, two long strips at the
   sides (the strips draw the body lines), a dark floor with a
-  gradient. Depart when: an outdoor film. Use the sky HDRI plus a
+  gradient. Depart when: an outdoor film. Use the built sky plus a
   sun, and keep the horizon in reflections.
 - Dubai light: low sun, dust haze, warm; midday sun is hard and white.
   Shoot "golden hour" with the sun 5 to 15 degrees above the horizon.

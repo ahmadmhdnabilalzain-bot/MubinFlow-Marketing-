@@ -169,9 +169,7 @@ distortion [S627]):
 - FLIP Fluids: strong liquid add-on; the add-on code is GPL, the engine
   MIT, and some content is under a royalty-free licence in the paid
   build; the free demo is limited [S628]. For splash and pours
-  (product film unit). The managing-director agent settles any purchase under
-  the
-  standing rules.
+  (product film unit). A paid tool needs the owner.
 - Jet Fluids add-on: BSD 2-clause, last push December 2023; stale for
   5.3 [S629]; reject.
 - VDBLab: a paid add-on that sets up Mantaflow for explosions [S633];

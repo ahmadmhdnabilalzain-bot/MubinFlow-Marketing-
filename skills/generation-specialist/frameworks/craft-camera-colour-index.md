@@ -77,8 +77,8 @@ patterns, checks and fixes are in the files named below.
 
 ## Gaps (what we lack for this craft)
 
-- No tool measures screen direction or eyeline across a cut; a human
-  reviewer applies CAM-CT-2 and CAM-CT-5.
+- No tool measures screen direction or eyeline across a cut; the
+  Quality Reviewer applies CAM-CT-2 and CAM-CT-5.
 - No tool reports the lens look of a made clip; the reviewer judges it.
 - No automatic match of colour between a Muse Video 2.0 clip and a
   Happy Wan clip; the colourist matches by hand and scopes.

@@ -51,15 +51,10 @@ the general light recipes in three-d-lighting-camera.md.
 
 ## 3. HDRI against procedural sky
 
-- **Decision rule**: procedural sky for a made-up city and any
-  time-of-day animation; an HDRI only to match a plate or to give
-  chosen reflections. [judgment]
-- Poly Haven assets, HDRIs among them, are CC0: any purpose,
-  including commercial work [S417]. They are recorded here as facts only. We
-  build the sky and lamps
-  ourselves and use no downloaded HDRI. Record each file name in the job note
-  even though CC0
-  asks for no credit.
+- **Decision rule**: we build the sky and lamps ourselves and use no
+  downloaded HDRI. An HDRI is used only when the client supplies it or we
+  made it, to match a plate or give chosen reflections. [judgment]
+- Poly Haven assets are recorded here as facts only, not used [S417].
 - **Trap**: an HDRI of a European overcast sky over a Gulf skyline.
   The dust, the white-blue horizon and the sun angle belong to the
   place; choose one shot at a similar latitude. [judgment]
@@ -155,8 +150,8 @@ the general light recipes in three-d-lighting-camera.md.
 Say which approach was chosen, why, and why the near ones do not
 (LEDGER 4gx).
 - **Multiple Scattering sky**: fits made-up cities and time-of-day
-  moves. **HDRI**: fits matching a plate or chosen reflections; does
-  not fit a moving sun.
+  moves. **HDRI** (client's or ours only): fits a plate or chosen
+  reflections; does not fit a moving sun.
 - **Mist-pass haze**: fits a graded film. **World volume**: fits a
   hero still where fog or shafts are the subject.
 - **Emissive windows**: fit many lit windows. **Real lights**: fit

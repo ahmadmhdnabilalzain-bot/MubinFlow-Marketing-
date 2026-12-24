@@ -31,6 +31,8 @@
 - kind: image
 - maker: generation-specialist
 - route: chosen-concept-picture
+- reason: for a parent choosing a clinic, to make them book a first
+  visit; from the home page script
 - prompt: the concept picture the creative director chose, glass-smile,
   taken as it is: a glass tooth sculpture floating above pale oak, soft
   daylight, wide framing with calm ground on the right for the headline

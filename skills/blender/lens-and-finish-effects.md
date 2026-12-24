@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: glow, grain, depth of field, motion blur, denoising, and
 what makes a node tree read as expensive or cheap. Effects named here
 are compositor effects; the engine builds only what

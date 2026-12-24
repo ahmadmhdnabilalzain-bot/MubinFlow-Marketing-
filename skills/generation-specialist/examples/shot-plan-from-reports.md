@@ -1,6 +1,6 @@
 # Example: a shot plan from reports (invented)
 
-Client Rimal Roastery (fictional). Pieces: Reels of 20 s.
+Client Rimal Roastery (fictional). Pieces: Reels of 30 s.
 
 - Shot 1, close on a pouring hand, 0.5 s. Reason: rival A's best reel
   opens close (rival A, row 3). Beats our wide opener at 2 s.

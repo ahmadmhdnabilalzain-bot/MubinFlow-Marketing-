@@ -45,9 +45,10 @@ the Arabic editor's job.
 
 Arabic that must have depth (extruded or beveled) is the one exception:
 shape it with a shaping engine and build curves, as tested in
-three-d-arabic-text.md; the Arabic editor still reviews every frame.
+three-d-arabic-text.md; the Arabic editor still reviews a cropped
+still of the title; code checks its placement.
 
-Done when the layer is a picture, the Arabic editor has passed the frame and the
+Done when the layer is a picture, the Arabic editor has passed the still and the
 attested-usage check has run on its words, and no Blender text object carries
 Arabic.
 

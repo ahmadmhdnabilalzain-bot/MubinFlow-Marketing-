@@ -141,19 +141,17 @@ replaced by P3. Review on the production plan: change, 2027-04-11.
   - Rejected 2: a photograph of the reception. Why: none supplied.
     Tried: no.
   - Reopen when: a showroom photograph arrives.
-- sk-pic-2, sk-pic-2c: Chosen: Nano Banana 3 with a reference and a
-  label edit because the label must read.
-  - Rejected 1: the same picture without the label edit. Why: a
-    hand-held label never survived a first run. Tried: yes.
-  - Rejected 2: a composite of the supplied label. Why: it costs a
-    bench slot and the edit passed. Tried: no.
-  - Reopen when: the label edit fails twice.
+- sk-pic-2, sk-pic-2c: Chosen: Nano Banana 3 with a reference, the real
+  bottle composited, because the label must read.
+    - Rejected 1: a label edit alone. Why: a hand-held label never
+    survived a first run. Tried: yes.
+  - Reopen when: the composite fails the label check twice.
 - sk-pic-3: Chosen: Nano Banana 3 edit because three real products must
   each stay true.
   - Rejected 1: three separate pictures joined. Why: light would differ
     on each. Tried: no.
   - Rejected 2: a studio shoot. Why: not in the budget. Tried: no.
-  - Reopen when: a shoot is funded.
+  - Reopen when: the client supplies a photograph.
 
 ## Total
 - Total: 1540000, within the reserve of 2500000

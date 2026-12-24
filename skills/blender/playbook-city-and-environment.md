@@ -2,6 +2,10 @@
 
 Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: any film or still whose subject is a city, a skyline, a
 district or a large landscape, built and rendered by script on the
 rented GPU machine. Hand-offs to the compositor and the checks on the
@@ -20,7 +24,8 @@ order, the numbers to write down and the stop points.
 
 ## Step 1. Read the brief and fix the type
 
-Write four lines in the job file before anything else:
+Write five lines in the job file before anything else:
+0. Whom it is for, what it must change and the script it comes from.
 1. Real or invented city (city-streets-blocks-terrain.md). Default:
    invented, UAE coastal, named as invented.
 2. Shot type: one hero frame, a flythrough (length in seconds and
@@ -135,9 +140,8 @@ blender -b city.blend -E CYCLES -s 1 -e 450 -a \
   (three-d-compositor-handoffs.md, lens-and-finish-effects.md).
 - Judge against references by viewer; report measures and say what
   was not seen (judging-a-finish.md).
-- Add the OpenStreetMap credit (if used) and our material names to the
-  delivery notes
-  (repos-and-add-ons.md).
+- Add the OpenStreetMap credit (if used) to the delivery notes;
+  material names stay in the job note (repos-and-add-ons.md).
 
 ## Say why this approach
 

@@ -60,8 +60,8 @@ wins.
 - **HDR**: H.265 or AV1, 10-bit, Rec.2100 PQ display; only when the
   destination plays it [S10].
 - **Alpha for editors**: ProRes 4444 or PNG sequence [S11].
-- **Cinema or screen**: ask for a DCP-capable partner; Blender does
-  not deliver a DCP.
+- **Cinema or screen**: we do not make or arrange a DCP; the
+  client gets one from its own supplier.
 
 ## Colour tags
 
@@ -132,5 +132,5 @@ same 50 PNG frames were also encoded by FFmpeg 6.1.1 at CRF 18,
 - A quick review file for the owner of the film: the built-in H.264
   is acceptable, tagged correctly; not for upload.
 - A master: ProRes 422 HQ or an EXR sequence; not H.264.
-- A client who needs a DCP: a partner; Blender does not deliver one.
+- A client who needs a DCP gets it from its own supplier; we make none.
 - Alpha for editors: ProRes 4444 or PNG sequence; not WebM.

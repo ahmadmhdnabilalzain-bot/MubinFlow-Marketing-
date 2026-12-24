@@ -12,7 +12,8 @@
 
 ### Asset th-bg
 - id: th-bg
-- purpose: T1, a quiet abstract background for the VAT-deadline post
+- purpose: T1, a quiet abstract background for the VAT-deadline post, for
+  the client's finance managers, to make them check the date
 - kind: picture
 - model: Nano Banana 3
 - why: an abstract plate with layout held in zones; a series of sizes

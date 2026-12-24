@@ -41,9 +41,13 @@ fits and why the near alternatives do not (4gx).
 
 They do not build a scene a day. They keep a small set of formats, each
 a finished template, and change one thing in it: the object, the
-palette, the motion, the camera or the music [judgment]. The scene,
-lights, render settings and encode are solved once. The daily work is a
-variant, a check and a post.
+palette, the motion, the camera or the music [judgment].
+
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
+The scene, lights, render settings and encode are solved once. The daily
+work is a variant, a check and a post.
 
 ## 2. The kit (build once, reuse)
 
@@ -93,8 +97,8 @@ variant, a check and a post.
 All ordered by effect per cost [judgment unless cited]:
 - **Composition and one good light** beat samples. A large key, a soft
   rim, a dark or graded backdrop [S817].
-- **HDRI for fill and reflections**: a good CC0 HDRI gives rich
-  reflections with no extra lights [S814].
+- **HDRI for fill and reflections**: our own built sky or HDRI gives rich
+  reflections with no extra lights.
 - **Adaptive sampling and the denoiser**: noise threshold 0.05 for
   motion work, lower for macro stills; OpenImageDenoise is the
   quality choice [S810]; DLSS is a viewport tool only

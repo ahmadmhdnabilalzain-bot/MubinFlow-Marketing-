@@ -3,8 +3,9 @@
 Verified: 2026-12-10
 
 A senior builds a repeatable pipeline and knows where it stops. This agent
-writes the pipeline as a specification; the host runs paid requests; a
-person builds anything outside the host and releases anything public.
+writes the pipeline as a specification; the host runs paid requests; the
+client's own people build anything outside the host and release anything
+public.
 
 ## What the role may automate, and what it may not
 
@@ -53,7 +54,7 @@ person builds anything outside the host and releases anything public.
 ## The release gate
 
 Nothing leaves the pipeline to a public place, a paid placement or a real
-person until all are true, each with a named person:
+person until all are true, each with a named owner:
 
 - accepted by the Quality Reviewer, row by row;
 - consent ids on file for any face or voice; compliance cleared where the
@@ -72,7 +73,7 @@ the client's own tool, not this agent's [judgment].
   an HTTP step for the submit, a wait or webhook step, and a storage step
   [S41]. The agent writes the workflow as a numbered spec with each step's
   fields; the client's own account builds and runs it [S31].
-- Remotion and FFmpeg: programmatic video (`video-production`,
+- FFmpeg: programmatic video (`video-production`,
   `programmatic-video.md`); the agent specifies, the render host runs.
 - The model request itself: the code writes the request body (see
   [tools](../tools.md)); keys are held by the host's secrets, never in the

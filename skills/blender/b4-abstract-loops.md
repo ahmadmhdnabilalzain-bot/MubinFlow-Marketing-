@@ -4,6 +4,10 @@ Verified: 2026-12-13 (Blender 5.3 manual and repositories read the
 same day; loop checks are specified, not run, as no Blender is
 installed here).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: the short, silent, endlessly repeating pieces that creators
 post daily: kinetic grids, ripples, morphing forms, audio-reactive
 scenes. Node-building from a script is in `three-d-geometry-nodes.md`;
@@ -147,7 +151,8 @@ fits and why the near alternatives do not (4gx).
   Compositor and lens effects are in `lens-and-finish-effects.md`;
   colour in `colour-ocio-aces.md`.
 - Dark background plus glossy objects: HDRI reflections give richness
-  with few lights. CC0 HDRIs from Poly Haven [S814].
+  with few lights. Use our own built sky; no
+  downloaded HDRI.
 - Cycles noise: threshold 0.05 plus the denoiser is enough for a
   motion piece; clamp indirect rather than raise samples [S809][S810].
 

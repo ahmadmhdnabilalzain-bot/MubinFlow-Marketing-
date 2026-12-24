@@ -63,8 +63,7 @@ from "Steering and body". For add-ons, read from "Add-ons".
 - We take no free-library part; build what we need. For the record,
   Poly Haven models, textures and HDRIs are CC0, any use
   including commercial, no credit needed [S615]; ambientCG assets are
-  CC0 [S616]. Check each asset's own page before use. Cars on those
-  sites may be real makes: use them for props, not as the hero.
+  CC0 [S616]. Check each asset's own page before use. 
 
 ## Wheels
 
@@ -129,4 +128,4 @@ the repository's own LICENSE file. Details are in repos-vehicles-action.md.
   run headless, rebuild its idea with the script, as here.
 
 Guidance for marketers, not legal advice; confirm with the licence
-text or counsel before acting.
+text or the client's own counsel before acting.

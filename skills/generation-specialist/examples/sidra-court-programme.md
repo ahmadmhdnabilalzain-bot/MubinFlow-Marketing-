@@ -26,11 +26,8 @@ stills exceed the 300 on the list. Ask which is true; plan the 408. With
 
 ## Review time
 
-300 stills at 1 minute, 108 clips and aerials at 3 minutes: 624 minutes,
-10.4 hours; with the redo about 12.5 hours. This is the real cost. The
-unused reserve is better spent on a showroom photographer, a 3D model
-from the fit-out contractor's files or reviewer time (said to the
-Creative Director).
+300 stills and 108 clips are checked by the machine checks and the Quality
+Reviewer. The unused reserve is left unspent and said plainly.
 
 ## Waves
 

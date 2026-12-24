@@ -29,9 +29,13 @@ do not (LEDGER 4gx).
 ## Trigger
 
 A scene description, a count of people, the camera plan, and a
-performer who agrees in writing to be filmed. Refuse any real
-person's likeness on the characters, and a film of a performer who
+motion clip the client supplies (it holds the
+performer's consent), or hand keys. Refuse any real
+person's likeness on the characters, and a clip of a performer who
 has not agreed.
+
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
 
 ## Steps
 
@@ -40,7 +44,7 @@ has not agreed.
    character-hair-cloth-crowds.md).
 2. **Source characters.** Invented figures from the MPFB base
    or the studio's own, with no free-library asset; vary by clothes and hair.
-3. **Capture.** Film the performer by the recording rules in
+3. **Capture.** Use the client's clip, taken by the recording rules in
    [character-mocap-retarget.md](character-mocap-retarget.md); run
    MediaPipe pose [S733]; clean, foot lock, loop.
 4. **Retarget and bake** to the rig; save actions in the NLA [S727].
@@ -74,9 +78,8 @@ delivery size; consent on file; tool licences listed.
 
 An invented 20-second film for Rimal Roastery (fixture client): the
 December gifting pop-up, 60 shoppers, eight of them hero figures
-taking bags from a gift wall, the rest as walking extras. A staff
-member agrees in writing to be filmed for the walk and the "pick up
-a bag" gesture.
+taking bags from a gift wall, the rest as walking extras. The
+client supplies a clip of the walk and the "pick up a bag" gesture.
 - 1920 x 1080, 30 fps, 600 frames, Cycles at an example 45 seconds a
   frame: 27,000 s, 7.5 hours, USD 8.18 on an L40S, plus 20 per cent
   USD 9.81, about AED 37 after rounding up. Time three frames, the

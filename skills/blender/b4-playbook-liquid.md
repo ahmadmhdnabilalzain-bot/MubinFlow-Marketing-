@@ -16,6 +16,9 @@ brief to FFmpeg finish. Methods: `b4-liquids-and-sims.md`.
 A liquid hero (coffee, water, syrup, juice), a vessel or product, a
 length, and the look: calm pour, big splash, fizz or steam.
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. **Pick the physics.** Liquid pour, drop and splash, steam, fizz

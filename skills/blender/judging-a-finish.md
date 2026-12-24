@@ -40,8 +40,8 @@ score is the Quality Reviewer's, never the maker's.
 2. **After the render**, build a side-by-side of frames of the piece
    and each reference at the same moments: first frame, product
    moment, end card.
-3. **Ask the five questions** of a viewer agent that did not make
-   it: product reality; light and texture; movement; sound (answered
+3. **Ask the five questions** of the Gemini watching note (4ox):
+   product reality; light and texture; movement; sound (answered
    by the listening tool and code, not by eye); finish.
    Answers: at the level of the references, below, or not judged. Any
    "below" refuses the piece; any "not judged" holds it.
@@ -136,6 +136,6 @@ Deepened 2026-12-14.
   test frames, a draft); not the full render to find a wrong
   setting.
 - The agent's own judgment of taste: limited to the cheap tells and
-  the area table; the viewer (a Claude agent) decides the look.
+  the area table; the Gemini watching note decides the look (4ox).
 - Near alternative: a metric pass (the ffmpeg pack's quality
   metrics) for a rendering regression; not for a creative choice.

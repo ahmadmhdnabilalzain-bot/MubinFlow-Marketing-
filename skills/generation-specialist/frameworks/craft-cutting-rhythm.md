@@ -61,20 +61,20 @@ Rules of the lines (ids CAM-CR):
 - One long take is not a plan: more than 8 s in one clip invites
   drift; use a chain with end states instead.
 
-## A fifteen-second reel: how long each shot runs (fictional client)
+## A thirty-second reel: how long each shot runs (fictional client)
 
-Rimal Roastery, 15 s, 9:16, one idea: the first cup of the day.
+Rimal Roastery, 30 s, 9:16, one idea: the first cup of the day.
 
-- 0.0 to 1.5 s: extreme close-up, beans pouring (hook, face of the
+- 0 to 3 s: extreme close-up, beans pouring (hook, face of the
   product).
-- 1.5 to 4.0 s: medium, the barista tamping (action cut on the press).
-- 4.0 to 6.0 s: close-up, the pour starts (match on the stream).
-- 6.0 to 9.0 s: wide of the roastery floor, a slow track (place).
-- 9.0 to 12.5 s: medium close-up, the first sip, a smile.
-- 12.5 to 15.0 s: hold on the cup with the end card; the logo arrives
+- 3 to 8 s: medium, the barista tamping (action cut on the press).
+- 8 to 12 s: close-up, the pour starts (match on the stream).
+- 12 to 18 s: wide of the roastery floor, a slow track (place).
+- 18 to 25 s: medium close-up, the first sip, a smile.
+- 25 to 30 s: hold on the cup with the end card; the logo arrives
   half a second before the end.
-- Six shots, ASL 2.5 s, a size change every shot, three actions cut
-  on movement. Clips made at 4 s each, trimmed in the edit.
+- Six shots, ASL 5 s, a size change every shot, three actions cut
+  on movement. Clips made at 8 s each, trimmed in the edit.
 
 ## Cut to the beat, and where to hold the end frame
 

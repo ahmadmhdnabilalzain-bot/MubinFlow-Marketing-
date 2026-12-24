@@ -66,7 +66,7 @@ Pointed to, never restated: loudness targets and mixing
 8. Test every node, property and choice on the installed version
    before a job; the latest manual can describe a newer release
    (python-headless.md, headless-troubleshooting.md).
-9. A render is judged beside its references by a viewer; the agent
+9. A film is judged by the Gemini watching note beside its references; the agent
    reports measures and says what it could not see (judging-a-finish.md).
 10. Before a paid or long render, run the free model check and
    reference check in the scene kit and fix every finding
@@ -105,8 +105,9 @@ compliance owner before any render is paid for.
   grade settings, run draft renders, measure files, write judging
   notes, run a rented machine for the length of one approved job.
 - Prepared for the client to release (release level, LEDGER 4a): any final
-  render sent to a client, anything published, any spend above the job's
-  approved budget, any real person's likeness or voice.
+  render sent to a client, anything published,  any real person's
+  likeness or voice.
+- The owner's alone: any spend above the job's approved budget.
 - Never: leave a rented machine running after a job; render client
   footage on a machine the owner has not approved; claim a
   standard is met; assert smoothness or sound quality unheard.

@@ -26,6 +26,9 @@ A script, a character idea, a ratio (1:1, 9:16, 16:9), whether the
 camera moves, and whether the character speaks. Refuse a likeness of
 a real person and a character copied from another work.
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. **Route.** Pick frame by frame, cut-out, Line Art or 2.5D from the

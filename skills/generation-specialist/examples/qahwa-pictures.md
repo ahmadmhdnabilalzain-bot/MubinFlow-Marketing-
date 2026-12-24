@@ -13,6 +13,9 @@
 ## Concepts
 
 The five approved concepts of `website-concept` v1 (eight were written).
+Each concept is for the district's coffee buyers, to make them ask for
+this roastery by name; it comes from the client's roasting-day script.
+
 | Id | Idea | Device | Composition | World |
 |----|------|--------|-------------|-------|
 | bean-path | a bean to the cup | thread of light | low wide line | the floor |
@@ -94,8 +97,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 | Concept | Verdict | Note | Date |
 |---------|---------|------|------|
 | bean-path | agree | Calm ground named; no words asked | 2026-12-20 |
-| drum-glow | change | Spell the plate text in the prompt | 2026-12-20 |
-| drum-glow | agree | Plate text spelled and checked | 2026-12-21 |
+| drum-glow | agree | Plate kept blank; no words asked | 2026-12-20 |
 | quoz-map | agree | Clear and within the plan | 2026-12-20 |
 | cup-layers | agree | Clear and within the plan | 2026-12-20 |
 | sack-skyline | agree | Sack shape is the client's; Blender kept | 2026-12-20 |

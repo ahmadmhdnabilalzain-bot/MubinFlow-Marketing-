@@ -7,6 +7,10 @@ is 240 frames, 8 s; 480 s is 0.133 h, USD 0.145, with 20 per cent
 identical frames prints All:1.000000, and `-stream_loop 2 -c copy` of
 a 1 s clip gave 3.0 s.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: a silent or music-timed loop for daily posting, from brief
 to FFmpeg finish. Methods: `b4-abstract-loops.md`; the line:
 `b4-daily-production-line.md`.
@@ -20,6 +24,9 @@ Not for: a logo sting or a product film, which have their own playbooks
 
 A subject or brand mood, a platform and length, a loop yes or no, and
 music if the loop is timed to it.
+
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
 
 ## Steps
 

@@ -19,6 +19,9 @@ playbook-3d-routes.md.
 A product (dimensions, finish, label artwork, brand colours), a hero
 message and a length; the client has approved building it in 3D.
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. **Fidelity sheet.** List silhouette, finish and label per material,

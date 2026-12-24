@@ -17,6 +17,10 @@ so their habits are study only. Steps marked [S755] were run with the bpy
 5.3.1 module on 2026-12-13; steps marked [unverified] were not run. Numbers
 marked [judgment] are examples to measure on the render machine.
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: grooming hair and fur, dressing a character in simulated
 cloth (including long garments), and filling a scene with many
 people. Generic cloth and particle cost and the bake-before-sending

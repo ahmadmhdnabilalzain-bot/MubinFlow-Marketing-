@@ -154,7 +154,7 @@ the same frame rate.
 ## 9. Choosing: what fits, what does not (4gx)
 
 Say why the choice fits this brief and why the near alternatives do not.
-- **CC0 texture**: fits any ordinary surface. Generated texture fits
+- **Own procedural texture**: fits any ordinary surface. Generated texture fits
   only a pattern that does not exist; not for lettering.
 - **Footage as plate**: fits a real or generated setting behind a CG
   product. Not when the camera moves unmatched.

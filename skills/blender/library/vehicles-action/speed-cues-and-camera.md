@@ -3,6 +3,10 @@
 Verified: 2026-12-14 (read in full; Blender 5.3.1 manual and bpy 5.3.1;
 the FFmpeg 6.1.1 commands below re-run on test clips the same day).
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read for: making a car, a bullet or a debris cloud look fast, setting
 the shutter, adding camera shake, and slowing or speeding a shot.
 

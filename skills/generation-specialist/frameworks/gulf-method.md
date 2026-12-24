@@ -82,8 +82,8 @@ Ask in this order and stop at the first yes:
 ## What models get wrong for the region (and the layer that fixes it)
 
 Each row is a pattern seen in the pack's samples or stated by the
-makers' pages, or marked [judgment] when it is practice only. A person
-verifies each against the piece; no model claims are made beyond the
+makers' pages, or marked [judgment] when it is practice only. The Quality
+Reviewer verifies each against the piece; no model claims are made beyond the
 pages read (see the playbook for the dated claims).
 
 - Arabic letters drawn disjoint or in reversed order (spec, grammar).

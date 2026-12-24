@@ -20,6 +20,9 @@ Not for: a long brand film or a testimonial, which is playbook-live-action.md.
 A hook line, a script or loose outline, a phone or camera original
 at 4K or 1080p, and the destination.
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Engine today
 
 - Supported: reframe (16:9 to 9:16 by `x`, `y`, `zoom`), trims and

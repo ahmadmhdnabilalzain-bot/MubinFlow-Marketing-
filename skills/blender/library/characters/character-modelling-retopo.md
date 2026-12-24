@@ -41,10 +41,9 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   bends on screen. Starting point: sculpt, then retopologise on the sculpt,
   subdivide at render. Depart when: the body never moves, so remesh and
   render. Trap: a voxel remesh used as the final mesh [S712].
-- **MPFB base human.** Decision rule: pick it when many different people are
-  needed. Starting point: the CC0 base mesh with its clothes and rig [S730].
-  Depart when: a hero that must be unique. Trap: topology edited after rigging
-  breaks shape keys [S708].
+- **Many different people.** Decision rule: generated, scanned or
+  client-supplied models only; we take no free-library body [S730]. Trap:
+  topology edited after rigging breaks shape keys [S708].
 - **Skin-modifier blockout.** Decision rule: pick it to test a pose or a
   layout fast. Starting point: layout only. Depart when: never for a final
   body. Trap: a blockout slipping into the film.
@@ -57,10 +56,8 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 Decision rule: choose by how much the character must act, not by how
 it looks in a still.
 
-- Realistic adult, many variants: MPFB base human with its CC0
-  assets; the licence file splits the code (GPLv3) from the bundled
-  assets (CC0 1.0) and says the output, renderings included, is the
-  user's own [S730]. Starting point for human extras and crowds.
+- Realistic adult, many variants: a generated or scanned body,
+  varied by clothes and hair; no library asset.
 - Stylised hero or mascot: sculpt, then retopologise on the sculpt
   [S735]. Starting point for any hero.
 - Blockout in minutes: Skin modifier on an edge skeleton, then

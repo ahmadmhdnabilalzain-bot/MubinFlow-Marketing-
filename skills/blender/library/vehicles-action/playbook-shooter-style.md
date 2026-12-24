@@ -30,6 +30,9 @@ Inputs: the brief; the venue or game (invented); platform and length;
 colour code for each side; sound plan; budget in AED; safety and
 compliance notes ([compliance](../../../compliance/SKILL.md)).
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. Shot list with camera type (first person, over the shoulder, kill
@@ -103,13 +106,13 @@ from slow motion not budgeted.
 
 ## Effort
 
-A 15 s reel: 2 days of agent work; render 1 to 3 hours in EEVEE, 3 to 6
+A 30 s reel: 3 days of agent work; render 1 to 3 hours in EEVEE, 3 to 6
 in Cycles. [judgment]
 
 ## Worked example (invented client)
 
 Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
-15 s vertical reel, 1080 x 1920, 30 fps, first-person run through a
+30 s vertical reel, 1080 x 1920, 30 fps, first-person run through a
 dark arena lit by invented cyan and magenta lamps, three hits, a
 final score board.
 - Shots (450 frames at playback): corridor run 4 s, firefight 5 s,

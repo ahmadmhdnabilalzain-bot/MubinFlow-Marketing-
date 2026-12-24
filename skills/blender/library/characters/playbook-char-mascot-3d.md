@@ -32,8 +32,8 @@ do not (LEDGER 4gx).
 
 A brief with: the product truth, the call to action, the mascot idea
 (a sentence), size and length, sound plan. Refuse early if the mascot
-copies a known character or a real person, if length is over 30
-seconds for a first film, or if the client wants the voice of a real
+copies a known character or a real person, if length is over 60
+seconds, or if the client wants the voice of a real
 person without consent.
 
 ## Steps
@@ -85,7 +85,7 @@ the claim matches the product truth; no real brand or person copied.
 
 ## Worked example: Rimal Roastery
 
-An invented 15-second Reel for Rimal Roastery (fixture client): a
+An invented 30-second Reel for Rimal Roastery (fixture client): a
 round roasted-bean mascot named Habba hops out of a drip bag, tips an
 imaginary hat, and points to the subscription offer.
 - Size 1080 x 1920, 30 fps, 450 frames. Rig: three bones, a lattice,

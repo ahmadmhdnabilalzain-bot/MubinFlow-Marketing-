@@ -99,7 +99,7 @@ seed where the field allows [S31].
 
 ## UAE example (fictional client)
 
-Rimal Roastery, a 20-second reel: one barista (sheet label "Omar",
+Rimal Roastery, a 30-second reel: one barista (sheet label "Omar",
 dark apron, grey cap), screen direction left to right for the pour,
 the cup in his right hand; cut on the lift of the cup; the last shot
 returns to the same wide at the same hour.

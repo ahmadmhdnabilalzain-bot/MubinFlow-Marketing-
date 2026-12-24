@@ -28,6 +28,9 @@ the brief; the object and its material (concrete, glass, wood);
 platform and length; budget in AED; compliance and safety notes
 ([compliance](../../../compliance/SKILL.md)).
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. Beat sheet in seconds: build, trigger, break, aftermath. A break

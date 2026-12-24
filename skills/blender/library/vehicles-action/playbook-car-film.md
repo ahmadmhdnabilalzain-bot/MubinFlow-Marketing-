@@ -29,10 +29,13 @@ design notes; the road and place (invented or a generic UAE desert,
 coast or city road); audio plan; budget in AED; compliance notes
 ([compliance](../../../compliance/SKILL.md)).
 
+The reason comes first: whom it is for, what it must change for them and
+the scenario and script it comes from. Without these there is no film.
+
 ## Steps
 
 1. Shot list. One line per shot: length in seconds, camera, speed in
-   km/h, light. Shots 1.5 to 3 s each; a 15 s reel has 6 to 8
+   km/h, light. Shots 1.5 to 3 s each; a 30 s reel has 12 to 16
    shots. Done when the total is the target length. [judgment]
 2. Proxy previz. Use `scripts/vehicle-path-rig.py` for each driving
    shot (options: camera chase or side, speed in km/h, frames) and
@@ -90,7 +93,7 @@ Codec limits per platform:
 - Speed reads without the speedometer.
 - Legal line: the film shows safe driving as dramatised; no real
   road, plate, person or brand. Guidance for marketers, not legal
-  advice; confirm with the compliance pack or counsel.
+  advice; confirm with the compliance pack or the client's own counsel.
 - Delivery file checked with `ffprobe`; cost note complete.
 
 ## Output
@@ -106,23 +109,24 @@ background does not streak (locked camera, shutter 0); fireflies
 
 ## Effort
 
-A 15 s reel: about 2 days of agent work for one hero car; render
+A 30 s reel: about 3 days of agent work for one hero car; render
 about 2 to 4 hours of machine time. [judgment]
 
 ## Worked example (invented client)
 
 Sahra Auto Rental, a fictional Dubai car-rental company. Brief: a
-15 s vertical reel, Instagram, 1080 x 1920, 30 fps; its invented
+30 s vertical reel, Instagram, 1080 x 1920, 30 fps; its invented
 "Sahra GT" SUV on a coast road at golden hour; end card in
 Arabic and English.
-- Shots (450 frames): 1 low front wheel pass (2 s); 2 chase camera,
-  90 km/h (3 s); 3 side tracking (2 s); 4 drone orbit (3 s); 5 rear
-  with heat shimmer (2 s); 6 end card (3 s, 2D).
-- Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, HDRI sunset,
+- Shots (900 frames; each of setups 1 to 5 used twice, two angles): 1
+  low front wheel pass (2 s); 2 chase camera, 90 km/h (3 s); 3 side
+  tracking (2 s); 4 drone orbit (3 s); 5 rear with heat shimmer (2 s); 6
+  end card (3 s, 2D).
+- Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, built sunset sky,
   shake from Camera Shakify [S623]. Sample timing 22 s a frame on an
-  L40S (an example; measure yours): 360 3D frames x 22 s = 7,920 s,
-  2.2 h, USD 2.40, plus 20% = USD 2.88, about AED 11; two re-renders
-  triple it to about AED 33. [judgment]
+  L40S (an example; measure yours): 810 3D frames x 22 s = 17,820 s,
+  4.95 h, USD 5.40, plus 20% = USD 6.48, about AED 24; two re-renders
+  triple it to about AED 71. [judgment]
 - End card text: "سيارتك جاهزة. الطريق مفتوح." (Your car is ready.
   The road is open.) Arabic set outside Blender or per
   [three-d-arabic-text.md](../../three-d-arabic-text.md).
