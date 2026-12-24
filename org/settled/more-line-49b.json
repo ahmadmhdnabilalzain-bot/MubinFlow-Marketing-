@@ -24,9 +24,9 @@
      ]
     },
     {
-     "file": "skills/generation-specialist/playbooks/write-the-generation-plan.md",
+     "file": "skills/generation-specialist/templates/generation-plan.md",
      "says": [
-      "Set attempts to 1 or 2."
+      "attempts: 1 or 2."
      ]
     }
    ],
