@@ -23,6 +23,9 @@ const Kept = z.strictObject({
     id: MarketingStepId, lens: boundedText(1, 40, "id"), idea: Words,
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
     motion: Words, sectorPattern: Words,
+    /** Both absent from a card filed before them. */
+    suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
+    from: Words.optional(),
   }),
 });
 

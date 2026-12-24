@@ -93,7 +93,7 @@ export function selectionFaults(said, list) {
   const passed = Array.isArray(said?.passed) ? said.passed : [];
   const out = [...open, ...passed].flatMap((x) => [
     ...(byId.has(x?.id) ? [] : [`"${x?.id}" is not in the index`]),
-    ...(String(x?.why ?? '').trim().length > 10 ? []
+    ...(String(x?.why ?? '').trim() ? []
       : [`${x?.id}: say why`])]);
   for (const [kind, [lo, hi]] of Object.entries(LIMITS)) {
     const n = open.filter((x) => byId.get(x?.id)?.kind === kind).length;

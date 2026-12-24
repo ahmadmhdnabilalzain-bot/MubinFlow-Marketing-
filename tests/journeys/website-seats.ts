@@ -15,6 +15,8 @@ import "../../tools/lib/gate-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { standInGate } from "../../tools/lib/arabic-headlines.mjs";
 // @ts-expect-error plain module of the flow's tools
+import { planningSaid } from
+  "../../tools/lib/interaction-journey-seat.mjs";
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
@@ -175,12 +177,17 @@ export function websiteSeams(card?: { order(): string;
     // a whole site's design units are answered by the build's own
     // recorded stand-in; other calls by the recorded page or prompt
     ask: stepAsk(async (r: { system: string; unit?: string;
-      task: string }) => (r.unit ? designSaid({ unit: r.unit, task: r.task,
-      model: "claude-sonnet-5-6" }) : {
+      task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
+      unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
         text: /"routes"/.test(r.task) ? RICH
           : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
+    // the planning agent answers as a real one; the browser tries of the
+    // recorded page (not a design) are stood in, as its page checks are
+    studiesAsk: async (r: { task: string }) => planningSaid(r)!,
+    interact: async () => [], trial: async () => [],
+    momentsCheck: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }
 
