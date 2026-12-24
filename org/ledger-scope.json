@@ -106,7 +106,7 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4ap": "all",
+  "4ap": "lead",
   "4aq": "lead",
   "4ar": "lead",
   "4as": [
@@ -379,7 +379,7 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4hm": "all",
+  "4hm": "lead",
   "4hn": [
    "social-campaigns"
   ],
@@ -1293,9 +1293,6 @@
   "4ao": [
    "Make content fast, and make it earn attention."
   ],
-  "4ap": [
-   "Aim to be stronger than any agency in Dubai on every deliverable."
-  ],
   "4as": [
    "Set the bar for film at a studio's trailer."
   ],
@@ -1629,8 +1626,7 @@
    "Beat the filed social-media rivals in the work."
   ],
   "4no": [
-   "Give no credits or refunds on any service; revision rounds are",
-   "two."
+   "Give no credits or refunds on any service."
   ],
   "4nq": [
    "Let a UGC client post one open request with criteria; release",
@@ -2242,9 +2238,6 @@
    "Nothing in a piece is random: script, picture, caption and",
    "hashtags each have a reason; every piece hooks and aims to spread."
   ],
-  "4hm": [
-   "No service is simplified: aim to be the best agency in the UAE."
-  ],
   "4ho": [
    "Offer no WhatsApp marketing for now; Meta's message fees are the",
    "client's own."
@@ -2344,8 +2337,7 @@
    "build it by code first."
   ],
   "4wa": [
-   "Show no Arabic the check has not passed: passed text is used,",
-   "everything else shows English. No human reader checks it."
+   "Show no Arabic the check has not passed. No human reader checks it."
   ],
   "4wh": [
    "Offer no trained characters, new-frame enlarging or relighting of",
@@ -3167,12 +3159,6 @@
     "internal."
    ]
   ],
-  "4yz": [
-   [
-    "Never write, check, draw or pay for Arabic nobody asked for.",
-    "Websites keep English and Arabic."
-   ]
-  ],
   "4za": [
    [
     "A length or count a writer aims for is told as an aim and never",
@@ -3460,35 +3446,6 @@
     "Where the emirate changes the work (legal offices and their",
     "courts), study the top five in each emirate."
    ]
-  ],
-  "4hm": [
-   {
-    "services": [
-     "seo-geo"
-    ],
-    "text": [
-     "Search work is monthly, keeps climbing the client's rank and",
-     "covers being found in AI answers, not only Google."
-    ]
-   },
-   {
-    "services": [
-     "logo-and-identity"
-    ],
-    "text": [
-     "Logo: five routes; the chosen one carries into the full identity",
-     "(fonts, colours, everything), made to last."
-    ]
-   },
-   {
-    "services": [
-     "social-campaigns"
-    ],
-    "text": [
-     "Paid ads: daily monitoring, comparisons, adjust after three or",
-     "four test days; own targeting, placement and link per post."
-    ]
-   }
   ],
   "4oz": [
    [
@@ -3987,6 +3944,8 @@
   "4lw": "no per-website budget; money limits are ours",
   "4yz": "replaced by 5bf, whose card carries the language rule",
   "4rs": "replaced by 5bf, whose card carries the language rule",
-  "4zn": "its rule stands in the card of 4zt: every call opens its guides"
+  "4zn": "its rule stands in the card of 4zt: every call opens its guides",
+  "4ap": "the same bar stands in the card of 4qo, for every agent",
+  "4hm": "the same bar stands in the card of 4qo, for every agent"
  }
 }

@@ -30,5 +30,5 @@ test("rules the owner named reach the seats they bind", () => {
     assert.ok(has("film", id), `film ${id}`);
   }
   assert.ok(has("website", "5af") && has("website", "4yj"));
-  assert.ok(has("ad", "4yz") && has("carousel", "4zd"));
+  assert.ok(has("ad", "5bf") && has("carousel", "4zd"));
 });
