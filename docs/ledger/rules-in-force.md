@@ -2724,3 +2724,7 @@ replaced is left out. The full entry is in LEDGER.md
   or by capturing what is public with the client's yes; it is checked, filed on
   the order and used; what is missing is asked for again by name, and never
   invented.
+- 5bw: an interview is worked out from what the finished work and its later
+  steps need, for this client, never from a list by kind of business; it looks
+  before it asks, and ends when an agent who reads only the brief has nothing
+  left to guess; every step has a tool its agent can reach, checked by code.

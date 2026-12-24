@@ -5240,3 +5240,15 @@ The owner's words are in
   by asking, or by capturing what is public with the client's yes; it is
   checked, filed on the order and used; what is missing is asked for again
   by name, and never invented.
+- **5bw** (2026-12-24) Owner: "It's not only about a tech company. You have
+  to generalize. I cannot keep on giving you example by example ... Every
+  client will be different. Every business will be different. So how would
+  the agent actually figure out what he needs to ask? And how will he
+  react? How he will take actions? What tools he has to actually go and
+  take screenshots and stuff like that? Is there any missing tool? These
+  are stuff you really need to confirm. And if they're not there, you need
+  to build them." Rule: an interview is worked out from what the finished
+  work and its later steps need, for this client, never from a list by
+  kind of business; it looks before it asks, and ends when an agent who
+  reads only the brief has nothing left to guess; every step has a tool
+  its agent can reach, checked by code.

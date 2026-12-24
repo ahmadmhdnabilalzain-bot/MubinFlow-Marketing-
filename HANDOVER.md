@@ -127,6 +127,12 @@ screens, and only a lead's command files screens on an order. New worker
 on `claude/w-real-material` (150 min). ASKED: may a client give a demo
 account (made-up data) so the agent takes the screens? Recommended: yes.
 
+12:10Z: LEDGER 5bw: generalise. 2ghruswKTZFcLs41pc builds the interview
+worked back from what the order needs (210 min); a new worker on
+`claude/w-agent-tools` (180 min) confirms every agent's tools and builds
+the missing ones. The interview agent already reads and photographs the
+client's public pages; it cannot press through an app or file a screen.
+
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. DONE at 11:01Z: `node tools/line-audit.mjs status` exits 0 on
@@ -270,7 +276,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bw. A push of notes alone carries [skip ci].
+- Next ledger number: 5bx. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

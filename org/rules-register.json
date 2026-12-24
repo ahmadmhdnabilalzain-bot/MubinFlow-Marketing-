@@ -30327,6 +30327,36 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bw",
+   "source": {
+    "ledger": "5bw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only about a tech company. You have to ",
+    "generalize. I cannot keep on giving you example by example ",
+    "... Every client will be different. Every business will be ",
+    "different. So how would the agent actually figure out what ",
+    "he needs to ask? And how will he react? How he will take ",
+    "actions? What tools he has to actually go and take ",
+    "screenshots and stuff like that? Is there any missing ",
+    "tool? These are stuff you really need to confirm. And if ",
+    "they're not there, you need to build them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A needs list worked backwards and a stranger's check; a ",
+    "table of steps and tools that fails on a step with no ",
+    "reachable tool."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

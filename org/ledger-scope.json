@@ -1271,7 +1271,8 @@
   "5bs": "all",
   "5bt": "lead",
   "5bu": "all",
-  "5bv": "all"
+  "5bv": "all",
+  "5bw": "all"
  },
  "card": {
   "3g": [
@@ -2416,6 +2417,10 @@
   "5bv": [
    "Get the client's real material before concepts (an app: its real",
    "screens): ask, or capture public pages with a yes; never invent."
+  ],
+  "5bw": [
+   "Work out what to ask from what the finished work needs, for this",
+   "client; look first; done when a stranger has nothing to guess."
   ]
  },
  "more": {

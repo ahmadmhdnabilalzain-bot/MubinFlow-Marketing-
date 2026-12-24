@@ -1621,5 +1621,14 @@
    "tools/lib/visual-flow-screens.mjs"
   ],
   "why": "screens can be filed on an order; the asking is being built"
+ },
+ {
+  "id": "5bw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "why": "the interview holds tools to look; the method and the missing tools are being built"
  }
 ]

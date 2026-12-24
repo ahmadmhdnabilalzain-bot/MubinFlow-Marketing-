@@ -1367,5 +1367,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bw",
+  "grade": "partial",
+  "unit": "w-agent-tools",
+  "plan": [
+   "A needs list worked backwards and a stranger's check; a table of",
+   "steps and tools that fails on a step with no reachable tool."
+  ],
+  "files": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
