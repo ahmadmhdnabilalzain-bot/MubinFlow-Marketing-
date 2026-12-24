@@ -109185,12 +109185,12 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-render.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "A shot may run 60 seconds at most; the service also caps ",
-    "frames. A ⏎ Look at stills first, then a draft, then the ",
-    "final or the model; never"
+    "`times`. The shot runs at least 120 frames (5 s at 24 or ",
+    "more). It ⏎ A shot may run 60 seconds at most; the service ",
+    "also caps frames. A"
    ],
    "check": "review",
    "reasonKey": "guidance",
