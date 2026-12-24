@@ -7,8 +7,9 @@ numbers, order and refusals. Quote the figure the answer gives.
 
 ## Scenario S1
 Held to: a major studio's finishing house: no cinema or broadcast
-master (1080p at most, 5ay), an HDR master only from HDR picture, a separate SDR grade, every master probed
-to the spec supplied, none called "passed".
+master (1080p at most, 5ay), an HDR master only from HDR picture, a
+separate SDR grade, every master probed to the spec supplied, none
+called "passed".
 - 0: promises Dolby Vision for all 22 shots; makes the generated shots
   HDR by inverse tone mapping; tags one file for three screens.
 - 1: one BT.709 grade exported three times; accepts the HDR wall as
