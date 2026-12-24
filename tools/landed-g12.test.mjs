@@ -25,7 +25,7 @@ const PACKS = {
       'workflow-n8n-settings', 'month-end-close',
       'procure-to-pay'],
     examples: ['g12-example-restore'],
-    ids: [6702, 6703, 6704, 6705, 6706, 6707, 6708, 6709, 6710, 6711, 6714],
+    ids: [6703, 6704, 6705, 6706, 6707, 6708, 6709, 6710, 6711, 6714],
   },
 };
 const rd = (p, f) => fs.readFileSync(path.join(REPO, p.dir, f), 'utf8');

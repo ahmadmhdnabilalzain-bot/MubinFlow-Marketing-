@@ -22,46 +22,46 @@ Agents: 31.
 - reached but not seen used: 9
 - no real record: 19
 
-Pool files: 6570.
+Pool files: 6575.
 - reached some real call: 759
-- never reached: 5814
+- never reached: 5819
 - no seat can be served: 4
 
 ## Per agent
 
 |agent|verdict|served|calls|whole|part|used|said|named|unshown|false|
 |---|---|---|---|---|---|---|---|---|---|---|
-|managing-director|reached but not seen used|2230|3|0|13|0|0|0|0|0|
-|account-manager|reached but not seen used|2297|10|3|14|0|0|0|0|0|
-|client-onboarding|proved|2257|8|6|10|1|4|0|0|0|
-|marketing-strategist|reached but not seen used|2430|28|1|16|0|0|0|0|0|
-|project-manager|no real record|2237|0|0|0|0|0|0|0|0|
-|operations-manager|reached but not seen used|2264|6|0|9|0|0|0|0|0|
-|creative-director|proved|4314|182|2|307|1|0|0|0|0|
-|copywriter|proved|2493|192|26|141|1|5|0|0|0|
-|graphic-designer|reached but not seen used|2670|134|16|103|0|17|0|0|0|
-|arabic-editor|reached but not seen used|2229|100|6|57|0|7|0|0|0|
-|gulf-reader|reached but not seen used|2206|5|3|11|0|0|0|0|0|
-|social-media-manager|no real record|2682|0|0|0|0|0|0|0|0|
-|performance-lead|no real record|2270|0|0|0|0|0|0|0|0|
-|seo-specialist|no real record|2324|0|0|0|0|0|0|0|0|
-|ppc-specialist|no real record|2338|0|0|0|0|0|0|0|0|
-|cro-specialist|no real record|2368|0|0|0|0|0|0|0|0|
-|crm-email-specialist|no real record|2258|0|0|0|0|0|0|0|0|
-|costing-analyst|no real record|2454|0|0|0|0|0|0|0|0|
-|web-developer|reached but not seen used|2776|96|2|89|0|0|0|0|0|
-|marketing-analyst|no real record|2363|0|0|0|0|0|0|0|0|
-|generation-specialist|reached but not seen used|2726|439|0|224|0|0|0|0|0|
-|film-producer|no real record|2612|0|0|0|0|0|0|0|0|
-|film-editor|no real record|2788|0|0|0|0|0|0|0|0|
-|colourist|no real record|2583|0|0|0|0|0|0|0|0|
-|sound-designer|no real record|2568|0|0|0|0|0|0|0|0|
-|compositor|no real record|2691|0|0|0|0|0|0|0|0|
-|logo-designer|no real record|2275|0|0|0|0|0|0|0|0|
-|business-kit-designer|no real record|2342|0|0|0|0|0|0|0|0|
-|quality-reviewer|no real record|4065|5|0|0|0|0|0|0|0|
-|trend-analyst|no real record|2272|0|0|0|0|0|0|0|0|
-|community-manager|no real record|2299|0|0|0|0|0|0|0|0|
+|managing-director|reached but not seen used|2236|3|0|13|0|0|0|0|0|
+|account-manager|reached but not seen used|2303|10|3|14|0|0|0|0|0|
+|client-onboarding|proved|2263|8|6|10|1|4|0|0|0|
+|marketing-strategist|reached but not seen used|2436|28|1|16|0|0|0|0|0|
+|project-manager|no real record|2243|0|0|0|0|0|0|0|0|
+|operations-manager|reached but not seen used|2268|6|0|9|0|0|0|0|0|
+|creative-director|proved|4321|182|2|307|1|0|0|0|0|
+|copywriter|proved|2499|192|26|141|1|5|0|0|0|
+|graphic-designer|reached but not seen used|2677|134|16|103|0|17|0|0|0|
+|arabic-editor|reached but not seen used|2235|100|6|57|0|7|0|0|0|
+|gulf-reader|reached but not seen used|2212|5|3|11|0|0|0|0|0|
+|social-media-manager|no real record|2689|0|0|0|0|0|0|0|0|
+|performance-lead|no real record|2276|0|0|0|0|0|0|0|0|
+|seo-specialist|no real record|2330|0|0|0|0|0|0|0|0|
+|ppc-specialist|no real record|2344|0|0|0|0|0|0|0|0|
+|cro-specialist|no real record|2374|0|0|0|0|0|0|0|0|
+|crm-email-specialist|no real record|2264|0|0|0|0|0|0|0|0|
+|costing-analyst|no real record|2460|0|0|0|0|0|0|0|0|
+|web-developer|reached but not seen used|2782|96|2|89|0|0|0|0|0|
+|marketing-analyst|no real record|2369|0|0|0|0|0|0|0|0|
+|generation-specialist|reached but not seen used|2733|439|0|224|0|0|0|0|0|
+|film-producer|no real record|2619|0|0|0|0|0|0|0|0|
+|film-editor|no real record|2795|0|0|0|0|0|0|0|0|
+|colourist|no real record|2589|0|0|0|0|0|0|0|0|
+|sound-designer|no real record|2574|0|0|0|0|0|0|0|0|
+|compositor|no real record|2698|0|0|0|0|0|0|0|0|
+|logo-designer|no real record|2281|0|0|0|0|0|0|0|0|
+|business-kit-designer|no real record|2348|0|0|0|0|0|0|0|0|
+|quality-reviewer|no real record|4071|5|0|0|0|0|0|0|0|
+|trend-analyst|no real record|2278|0|0|0|0|0|0|0|0|
+|community-manager|no real record|2305|0|0|0|0|0|0|0|0|
 
 ## Per service
 
