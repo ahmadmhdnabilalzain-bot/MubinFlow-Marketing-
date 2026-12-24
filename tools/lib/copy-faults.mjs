@@ -51,14 +51,18 @@ const sections = (said) => new Map(String(said).split(/^## +/m).slice(1)
 /** A new fault stands only on words the page has and a rule or fact. */
 function realNew(line, page) {
   const m = /^NEW:\s*"([^"]+)"\s*\|\s*(rule|fact):\s*\S/.exec(line.trim());
-  return !!m && Object.values(page.en).some((v) => String(v).includes(m[1]));
+  const flat = (t) => String(t).replace(/\s+/g, ' ');
+  return !!m && Object.values(page.en)
+    .some((v) => flat(v).includes(flat(m[1])));
 }
 
 export function verdictsOf(said, pages, base) {
   const by = sections(said);
   return pages.map((page) => {
     const { points, faults } = base[page.name];
-    const lines = by.get(page.name) ?? [];
+    // the answer is wrapped at 80 characters: an indented line carries on
+    const lines = (by.get(page.name) ?? []).join('\n')
+      .replace(/\n[ \t]+/g, ' ').split('\n');
     const open = faults.filter((_, i) => {
       const at = new RegExp(`^\\W*${i + 1}\\s*:\\s*(mended|not)\\b`, 'i');
       const hit = lines.map((l) => at.exec(l.trim())).find(Boolean);

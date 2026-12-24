@@ -926,6 +926,19 @@
           "to": "I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "keep all screens in english in terms of app screenshot",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in."
+        }
+      ]
     }
   ],
   "spend": {
@@ -2156,6 +2169,13 @@
       "from": "Our team answers every request, and the walkthrough",
       "to": "The walkthrough",
       "why": "no file shows that every request is answered; the words came from a review note handed to the writer, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Marketing",
+      "from": "A rejected post goes back to its maker and a new version comes to you.",
+      "to": "A rejected post goes back to its maker and a new version comes to you; one round of changes per social post is included.",
+      "why": "lead's order, 2026-12-24: the same promise with no price word; the writer left the limit out"
     }
   ],
   "reviewDecided": [
