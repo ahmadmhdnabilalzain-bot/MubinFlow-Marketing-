@@ -2,12 +2,14 @@
 // a lease of its own (one holder at a time across processes), its state
 // is a record the console reads, a failure is tried again after a
 // growing wait, and the third failure goes to the auto-triage seat.
+import { randomUUID } from "node:crypto";
 import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
 import { clearMatter, readBackMatter } from "./team-matter";
 import { logError } from "./error-log";
+import { portMatters } from "./port-matters";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
@@ -161,13 +163,32 @@ async function report(e: JobEnv, client: string, s: JobState,
 
 /** Keeps the job's lease while it works: a made step can take far
  * longer than the lease, and a lapsed one is taken by another runner. */
-function renewing(e: JobEnv, client: string, purpose: string) {
+function renewing(e: JobEnv, client: string, purpose: string,
+  owner = e.owner) {
   const ttlSeconds = e.settings.leaseSeconds;
   // a renewal that fails, or throws, never ends the work it keeps
   const renew = async () => e.host.ports.store.renewRunLease(e.host.run,
-    client, { owner: e.owner, ttlSeconds, purpose });
+    client, { owner, ttlSeconds, purpose });
   return setInterval(() => { void renew().catch(() => undefined); },
     ttlSeconds * 1000 / 3);
+}
+
+/** An order job under a lease of the client's: the worker and the runner
+ * both run these, and the one that finds it held passes by. A holder
+ * that died is passed over once its lease lapses. The owner is this
+ * pass's own, so two passes of one process do not share it. */
+async function oneHolder(e: JobEnv, client: string, purpose: string,
+  work: () => Promise<JobRan[]>): Promise<JobRan[]> {
+  const owner = `${e.owner.slice(0, 60)}.${randomUUID().slice(0, 8)}`;
+  const lease = await e.host.ports.store.acquireRunLease(e.host.run,
+    client, { owner, ttlSeconds: e.settings.leaseSeconds, purpose });
+  if (!lease.ok) return [];
+  const beat = renewing(e, client, purpose, owner);
+  try { return await work(); } finally {
+    clearInterval(beat);
+    await e.host.ports.store.releaseRunLease(e.host.run, client,
+      { owner, purpose });
+  }
 }
 
 /** Runs one job's slot under its lease; null when it is not due, or
@@ -257,6 +278,9 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   Promise<JobRan[]> {
   const zone = (await rulesOf(e.records, client)).timeZone;
   const out: JobRan[] = [];
+  try {
+    out.push(...await portMatters(e, client, at));
+  } catch (x) { out.push(jobFailed("port-matters", client, at, x)); }
   for (const row of JOBS) {
     if (row.every === "tick") continue;
     try {
@@ -276,7 +300,8 @@ async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
           : row.id === "social-insights" ? insightsJobs
             : row.id === "schedule-order" ? scheduleJobs
             : ADS_JOBS[row.id] ?? orderJobs;
-    const ran = await run(e, row, client, at, zone);
+    const ran = await oneHolder(e, client, `order-${row.id}`,
+      () => run(e, row, client, at, zone));
     await recordStops(e, client, ran, at);
     out.push(...ran);
     return;

@@ -22,6 +22,11 @@ describe("the jobs' ports on this host", () => {
       expect(on.ports.watchVoices).toBeDefined();
       expect(on.parts.get("job:voice-watch")?.state).toBe("on");
     });
+  it("joins the disk clean where the jobs have a folder", async () => {
+    const { ports, parts } = await partsOf({ MF_JOBS_ROOT: "/nowhere" });
+    expect(ports.cleanDisk).toBeDefined();
+    expect(parts.get("job:disk-clean")?.state).toBe("on");
+  });
   it("fails the health check of a job by name", async () => {
     const { parts } = await partsOf({});
     for (const [job, port] of [["voice-watch", "watchVoices"],
