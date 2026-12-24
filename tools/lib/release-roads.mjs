@@ -16,23 +16,17 @@ const NOT_WORK = {
   'owner/reports/schedule/route.ts': 'the owner\'s reports',
   'client/model/[job]/route.ts': 'the client\'s own uploaded model',
   'client/upload/[token]/route.ts': 'receives a file, sends none',
+  'sign-back/route.ts': 'a redirect to sign-in, with no body',
+  'site/[client]/[...path]/route.ts': 'the client\'s live booking and shop',
 };
-// NOT YET BLOCKED: they send work without asking release(). Each needs the
-// approval and payment facts of the file it sends. This list only shrinks.
-const OPEN = [
-  'api/file/[client]/[...ref]/route.ts',
-  'api/shared/[token]/route.ts',
-  'client/messages/download/[job]/[version]/route.ts',
-  'client/messages/piece/[order]/[piece]/route.ts',
-  'client/tune/[job]/route.ts',
-  'site/[client]/[...path]/route.ts',
-];
+// Nothing is left open: a road is gated or named above with its reason.
+const OPEN = [];
 
 const routes = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? routes(path.join(dir, e.name))
     : e.name === 'route.ts' ? [path.join(dir, e.name)] : []));
 const SENDS = /new (Next)?Response\(|commerceDoor/;
-const GATED = /\brelease\(|\bconceptImage\(/;
+const GATED = /\brelease\(|\bconceptImage\(|\bcopyOfRef\(|\bzipOf\(/;
 // read for a road that gates below its route file
 export const conceptsGated = () => /await release\(/.test(fs.readFileSync(
   path.join(ROOT, 'apps/web/src/server/data/mine-concepts.ts'), 'utf8'));
