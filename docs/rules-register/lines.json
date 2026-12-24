@@ -39055,6 +39055,35 @@
    ]
   },
   {
+   "id": "org/floor-guidelines.json:3919",
+   "file": "org/floor-guidelines.json",
+   "line": 3919,
+   "words": [
+    "\"5. Language switch in the nav only if two languages ",
+    "were\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
+   "id": "org/floor-guidelines.json:3928",
+   "file": "org/floor-guidelines.json",
+   "line": 3928,
+   "words": [
+    "\"the score of 90 is an aim, reported, never a fail\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
    "id": "org/gen-loop-skip.json:340",
    "file": "org/gen-loop-skip.json",
    "line": 340,

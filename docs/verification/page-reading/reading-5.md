@@ -3651,3 +3651,10 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 #### skills/costing-analyst/library/g5/production-budget-structure.md
 
 - offered cost-plus with an open book; now not used (4bn).
+
+### Mended later with floor-guidelines --mend (no model, no cost)
+
+- skills/web-developer/library/floor/fitness-wellness.md
+- skills/web-developer/library/floor/food-drink.md
+
+The three taste studies are not floor study files; the tool refuses them.

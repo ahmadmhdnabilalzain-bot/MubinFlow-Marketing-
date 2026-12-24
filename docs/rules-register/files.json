@@ -108565,12 +108565,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/food-drink.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "brand (green on lime 12.3:1); never body text in a colour ",
-    "under 4.5:1. ⏎ 6. Consent panel with equal accept and ",
-    "refuse buttons."
+    "under 4.5:1. ⏎ 5. Language switch in the nav only if two ",
+    "languages were chosen (5bf)."
    ],
    "check": "review",
    "reasonKey": "guidance",

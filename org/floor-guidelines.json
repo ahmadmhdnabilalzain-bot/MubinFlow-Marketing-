@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "fe174168860865a0eaee81e9d687e259",
-  "7ca810fea1922d8d5bb002686b9f7a6f"
+  "75e0efd2dd4a5b4b023878b9a86f16c3",
+  "c9fe4430bf6cc95a5d0f41594ff41328"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -3829,6 +3829,144 @@
      "new": [
       "as a working calculator or form, or a supplied card or",
       "screen capture"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "keeps its fonts and its logo's colours"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:19",
+     "old": [
+      "1. Dark or warm-black ground with photography as the only",
+      "colour; one neutral or"
+     ],
+     "new": [
+      "1. The client's own colours (4lu, 4dw), else a dark ground;",
+      "one accent;"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:20",
+     "old": [
+      "metal accent; headlines of 60 px or more against small",
+      "tracked caps labels."
+     ],
+     "new": [
+      "headlines of 60 px or more against small tracked caps",
+      "labels."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:78",
+     "old": [
+      "2. Black ground with photography as the only colour."
+     ],
+     "new": [
+      "2. Seen: black ground, photography only; client's own",
+      "colours first (4lu)."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "three or four links in a header"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:40",
+     "old": [
+      "- Menus: five to seven items with the order or shop one",
+      "visible at all times;"
+     ],
+     "new": [
+      "- Menus: three or four header links, the order or shop one",
+      "always visible;"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:41",
+     "old": [
+      "the phone panel lists the same and checkout; a footer with",
+      "places, contact"
+     ],
+     "new": [
+      "the phone panel lists the same and checkout; a footer with",
+      "places, contact"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:42",
+     "old": [
+      "and a language choice (Delta, Thunderbuns)."
+     ],
+     "new": [
+      "and a language choice only where the client chose two (5bf)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:96",
+     "old": [
+      "5. Language switch visible in the nav."
+     ],
+     "new": [
+      "5. Language switch in the nav only if two languages were",
+      "chosen (5bf)."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "the score of 90 is an aim, reported, never a fail"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:25",
+     "old": [
+      "4. People in real rooms, art-directed, 18 to 25 pictures a",
+      "page; first page"
+     ],
+     "new": [
+      "4. People in real rooms, art-directed, pictures as needed;",
+      "first page"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:143",
+     "old": [
+      "4. Hero picture under 400 KB per view; no page ceiling",
+      "(5bb)."
+     ],
+     "new": [
+      "4. Hero picture optimised (size is an aim); no page ceiling",
+      "(5bb)."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "real product is held from their photograph"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:241",
+     "old": [
+      "1. A product mock in the first screen with real-looking",
+      "numbers."
+     ],
+     "new": [
+      "1. The client's real product on the first screen; no",
+      "invented figures."
      ]
     }
    ]

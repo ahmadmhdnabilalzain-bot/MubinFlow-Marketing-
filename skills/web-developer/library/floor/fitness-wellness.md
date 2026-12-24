@@ -16,13 +16,13 @@ record.
 
 ## The floor for fitness and wellness
 
-1. Dark or warm-black ground with photography as the only colour; one neutral or
-   metal accent; headlines of 60 px or more against small tracked caps labels.
+1. The client's own colours (4lu, 4dw), else a dark ground; one accent;
+   headlines of 60 px or more against small tracked caps labels.
 2. The action (visit, join, book) sits in the header and as a fixed phone bar; a
    booking or enquiry control appears in the first two screens.
 3. Enquiry as a dialog: six fields or fewer, the club chosen, consent clear, and
    a direct alternative (book a tour).
-4. People in real rooms, art-directed, 18 to 25 pictures a page; first page
+4. People in real rooms, art-directed, pictures as needed; first page
    light; no page ceiling (5bb).
 5. Hero films have a pause control and are paused under reduced motion.
 6. Phone menu full screen with sub-items open in place; a club finder with a map
@@ -75,7 +75,7 @@ no kept site gave a reason to set a limit.
 - The floor from this site:
   1. One type family, one weight, scale from 72 to 11 px; large headlines tight,
      small labels tracked out.
-  2. Black ground with photography as the only colour.
+  2. Seen: black ground, photography only; client's own colours first (4lu).
   3. Primary action in the header and as a fixed phone bar.
   4. Under reduced motion every film is paused and nothing animates.
   5. Images show people in the rooms, never stock.
