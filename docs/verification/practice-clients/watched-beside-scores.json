@@ -1,0 +1,141 @@
+{
+  "label": "watched-beside",
+  "at": "2026-12-24T14:01:24.802Z",
+  "model": "claude-sonnet-5-6",
+  "watched": true,
+  "fingerprint": "f906c7534a723f31",
+  "seconds": 415,
+  "total": {
+    "calls": 69,
+    "inputTokens": 310,
+    "outputTokens": 82679,
+    "cachedTokens": 1038390,
+    "costMicros": 2918886,
+    "ms": 163914
+  },
+  "results": [
+    {
+      "clientId": "al-shadd-hydraulic-hose-uaq-logo",
+      "service": "logo-identity",
+      "kept": true,
+      "ending": "safe-road",
+      "score": 22,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    },
+    {
+      "clientId": "bardan-coldroom-hire-sharjah",
+      "service": "search-optimisation",
+      "kept": true,
+      "ending": "approved",
+      "score": 52,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    }
+  ]
+}

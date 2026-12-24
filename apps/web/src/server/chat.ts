@@ -65,6 +65,15 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     sheets: (client: string) => m.sheetOldUploads(h, client) };
 }
 
+/** Every real host of a chat gates a paying client; the browser walks'
+ * stand-in (development only) has no real client to gate. */
+async function releaseGate() {
+  if (chatStandIn()) return undefined;
+  const m = await loadServer<typeof import("./intake-release")>(
+    "intake-release.ts");
+  return m.hostRelease(process.env.MARKETING_CHAT_MODEL ?? "");
+}
+
 export async function runChat(a: ChatAct) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
@@ -79,10 +88,12 @@ export async function runChat(a: ChatAct) {
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
       const profile = await profileFor(k, p);
       if (a.kind === "start") await profile.sheets(a.client);
+      const release = await releaseGate();
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(social ? { social } : {}),
+      ...(release ? { release } : {}),
       records: await records() }, a);
     });
 }

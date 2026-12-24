@@ -24,10 +24,10 @@ answer, never for the fewest words. [judgment]
 
 ## Six moves, in order
 
-1. One bilingual first reply. Write Arabic and English in one message,
+1. One first reply in the client's chosen languages (5bf), one message,
    Arabic first for an Arabic opener, with the person's language leading
    ([Arabic, English, mixed](arabic-english-mixed.md)). Done when a
-   first reply holds both languages and one message is sent.
+   first reply holds each chosen language and one message is sent.
 2. The first reply carries the answer or a named person and a time, not
    "thanks for writing". An acknowledgement alone is a wasted message and
    does not stop the clock for a complaint

@@ -1,0 +1,351 @@
+{
+  "client": {
+    "id": "saqr-falaj-school-trip-farm-fujairah",
+    "business": {
+      "name": "Wadi Sidra Learning Farm",
+      "trade": {
+        "~": [
+          "Educational farm visits: guided half-day outings",
+          " on a small working farm (goats, chickens, beehi",
+          "ves seen through a screen, falaj-style irrigatio",
+          "n channel, planting beds, bread baking) for scho",
+          "ol groups, nurseries and, on weekends, families"
+        ]
+      },
+      "emirate": "Fujairah",
+      "howItEarns": {
+        "~": [
+          "Sells per-child tickets for school and nursery v",
+          "isits booked by date (with a minimum group charg",
+          "e), weekend family entry per person, and a few p",
+          "rivate birthday mornings. The outdoor season run",
+          "s roughly October to April; weekdays earn the mo",
+          "st when schools book. Schools pay by bank transf",
+          "er against invoice; families pay at the gate by ",
+          "card or cash, or reserve by WhatsApp."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "A school coordinator must see safety and supervi",
+          "sion (ratios, handwashing, shade, toilets, first",
+          " aider, fenced water), what children learn, pric",
+          "e per child with the minimum, and available date",
+          "s. A parent must see real children with animals,",
+          " the weekend hours, the price, and how far the d",
+          "rive is."
+        ]
+      }
+    },
+    "service": "paid-social",
+    "need": {
+      "~": [
+        "Paid social ads on Instagram and Facebook to fil",
+        "l empty weekday school and nursery slots and wee",
+        "kend family mornings between mid-January and the",
+        " end of March, before the heat ends the season. ",
+        "Enquiries go to WhatsApp, as there is no website",
+        "."
+      ]
+    },
+    "opening": {
+      "~": [
+        "Hello. We have a farm in Fujairah, schools and f",
+        "amilies visit. I need ads on instagram to get mo",
+        "re bookings after the winter break. How much it ",
+        "will cost?"
+      ]
+    },
+    "voice": {
+      "~": [
+        "A busy owner typing on a phone between visitors.",
+        " Short messages, slightly imperfect English, occ",
+        "asional Arabic word (inshallah, yaani, khalas). ",
+        "Friendly but careful with money. Returns to the ",
+        "price after almost every question: 'ok but how m",
+        "uch?', 'this is included or extra?', 'and the mo",
+        "ney to Instagram is separate?'"
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": "asks the price again and again",
+      "how": {
+        "~": [
+          "Asks the price in the first message and again ev",
+          "ery two or three turns, including in place of an",
+          "swering a question. Confuses the agency fee with",
+          " the ad spend paid to Meta, asks if VAT is insid",
+          "e, asks for a cheaper option, compares with 'my ",
+          "nephew boosts posts for 200 dirhams', and asks w",
+          "hether the price includes photos and replying to",
+          " WhatsApp. A vague dodge makes it worse. It sett",
+          "les for a while when told plainly what is known,",
+          " what depends on what, and that fee and ad spend",
+          " are separate. It returns if the agency invents ",
+          "a number or promises a count of bookings."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "budget",
+        "fact": {
+          "~": [
+            "Total she can spend from now to end of March is ",
+            "AED 7,500, and that must cover both the agency f",
+            "ee and the money paid to Meta. She will not say ",
+            "the figure at first; she fears the agency will s",
+            "imply take all of it."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked directly about budget, after being told th",
+            "at fee and ad spend are separate, or after the a",
+            "gency explains why it needs the figure."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "gap",
+        "fact": {
+          "~": [
+            "Weekends in January are already nearly full with",
+            " families. The empty slots are Sunday-to-Thursda",
+            "y style school weekdays (Monday to Thursday morn",
+            "ings; Friday is closed to schools), where only a",
+            "bout 5 of roughly 40 possible dates from mid-Jan",
+            "uary to March are booked."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked which days or which customers she wants mo",
+            "re of."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "prices",
+        "fact": {
+          "~": [
+            "School visit AED 65 per child, minimum 25 childr",
+            "en; nursery AED 55, minimum 15; teachers free up",
+            " to the required ratio. Weekend family entry AED",
+            " 45 per person over age 2. Birthday morning from",
+            " AED 1,400. Bus is arranged by the school, not t",
+            "he farm."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about prices she charges, or when handing ",
+            "over the price list."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "capacity",
+        "fact": {
+          "~": [
+            "One school group per morning, maximum 60 childre",
+            "n. Only one vehicle-sized parking area for two b",
+            "uses."
+          ]
+        },
+        "tellWhen": "Asked how many groups or children she can take.",
+        "matters": true
+      },
+      {
+        "id": "area",
+        "fact": {
+          "~": [
+            "Schools and nurseries come from Fujairah, Khor F",
+            "akkan, Kalba, Dibba and sometimes eastern Ras Al",
+            " Khaimah. Dubai and Sharjah families come on wee",
+            "kends, but Dubai schools almost never because of",
+            " the bus time."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked where customers come from or whom to targe",
+            "t."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "decider",
+        "fact": {
+          "~": [
+            "School trips are chosen by an activities coordin",
+            "ator and approved by the principal, usually need",
+            "ing two to four weeks for parent consent forms. ",
+            "So late-March dates must be booked by early Marc",
+            "h, and many schools plan the term in the first t",
+            "wo weeks of January."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked how schools decide or book, or how long in",
+            " advance."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "photos",
+        "fact": {
+          "~": [
+            "She has many phone photos and videos, but most s",
+            "how children's faces and she has written parent ",
+            "permission for only a few, from one birthday and",
+            " her own nieces and nephews. School photos canno",
+            "t be used."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about photos, videos or content for the ad",
+            "s."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "accounts",
+        "fact": {
+          "~": [
+            "Instagram page has about 900 followers, run from",
+            " her phone. No Facebook page she can get into (h",
+            "er cousin made one and lost the password). No Me",
+            "ta ad account and no payment card set up for ads",
+            "; she has a business card she can use."
+          ]
+        },
+        "tellWhen": "Asked about social accounts or ad account.",
+        "matters": true
+      },
+      {
+        "id": "whatsapp",
+        "fact": {
+          "~": [
+            "She answers WhatsApp alone and cannot reply duri",
+            "ng visits, 8:30 to 12:30. Enquiries often wait u",
+            "ntil afternoon. A helper could answer with a rea",
+            "dy message if someone writes it."
+          ]
+        },
+        "tellWhen": "Asked who handles enquiries or how fast.",
+        "matters": true
+      },
+      {
+        "id": "safety",
+        "fact": {
+          "~": [
+            "Staff: one first-aid certified (herself), handwa",
+            "sh station, shaded seating, two toilets, irrigat",
+            "ion channel is covered with grating where childr",
+            "en walk, animals handled only with staff. She ha",
+            "s a trade licence; she is not sure what educatio",
+            "n-authority paperwork schools ask for beyond the",
+            "ir own risk form."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about safety, what schools ask, or what re",
+            "assures teachers."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "past",
+        "fact": {
+          "~": [
+            "Last year her nephew boosted posts three times f",
+            "or about AED 200 each; got many likes, some from",
+            " far countries, and two family messages, no scho",
+            "ol."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about past advertising, or while complaini",
+            "ng about price."
+          ]
+        },
+        "matters": false
+      },
+      {
+        "id": "permit",
+        "fact": {
+          "~": [
+            "She has never heard whether paying a creator or ",
+            "influencer needs a permit; a local mum with foll",
+            "owers offered to post for AED 500. She has not a",
+            "greed."
+          ]
+        },
+        "tellWhen": "Asked about influencers or other promotion.",
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "price-list.txt",
+        "content": {
+          "~": [
+            "WADI SIDRA LEARNING FARM - visits 2026/27\n\nSch",
+            "ool visit (Mon-Thu, 9:00-12:00): AED 65 per chil",
+            "d. Minimum 25 children. Max 60.\nNursery visit: ",
+            "AED 55 per child. Minimum 15.\nTeachers free: 1 ",
+            "per 10 children (nursery 1 per 5)\n\nWeekend fam",
+            "ily morning (Sat-Sun, 8:30-12:30): AED 45 per pe",
+            "rson, under 2 free\nBirthday morning: from AED 1",
+            ",400 (up to 15 children)\n\nIncluded: feeding go",
+            "ats and chickens, planting a seedling to take ho",
+            "me, bread baking, see the bees behind screen, wa",
+            "ter channel walk\nNot included: school bus, lunc",
+            "h\nSeason: October to April\nBooking: WhatsApp"
+          ]
+        },
+        "givenWhen": "Asked for prices or what she offers."
+      },
+      {
+        "name": "dates-jan-mar.txt",
+        "content": {
+          "~": [
+            "my notes\n\nSchool days Mon-Thu, from 18 Jan to ",
+            "31 Mar 2027\nbooked: Jan 20 (nursery 22 kids), J",
+            "an 27, Feb 3, Feb 16 (nursery), Mar 2\nall other",
+            " = free\nRamadan around Feb 8 to Mar 9, last yea",
+            "r schools came less, short visit maybe?\nEid hol",
+            "iday after - check\n\nWeekends: January almost f",
+            "ull. February-March half."
+          ]
+        },
+        "givenWhen": "Asked which dates are free or how full she is."
+      }
+    ],
+    "patience": {
+      "~": [
+        "Gives up if asked for her budget twice with no r",
+        "eason, if the price question is ignored or met w",
+        "ith sales talk two times running, if promised a ",
+        "number of bookings she does not believe, or if t",
+        "he chat turns into a long questionnaire with man",
+        "y questions in one message. She leaves saying sh",
+        "e will let her nephew boost again."
+      ]
+    }
+  },
+  "kept": true
+}

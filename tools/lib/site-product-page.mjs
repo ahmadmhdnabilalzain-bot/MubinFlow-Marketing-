@@ -44,6 +44,8 @@ const WHOLE_PAGE = ' The page tells a stranger what it is, who it is for, '
   + 'invented figure.';
 
 export function productTask(f, name) {
-  const own = (f.live ?? []).includes(name) ? WHOLE_PAGE : '';
+  // a page carries the short name; `live` lists the full one
+  const own = list(f.live).includes(productOf(f, name)?.name)
+    ? WHOLE_PAGE : '';
   return `${filedTask(f, name)}${own}`;
 }

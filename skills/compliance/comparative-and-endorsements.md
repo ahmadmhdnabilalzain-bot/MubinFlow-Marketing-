@@ -138,7 +138,7 @@ Consumer-law basics are in
 - The December 2025 commentary says the current framework still
   expects influencers to make promotional content explicit and to
   disclose commercial relationships. [S20]
-- Write the label in Arabic and English for a bilingual audience;
+- Write the label in every language the post is in;
   the Guide wants no ambiguity about who paid. [S18][judgment]
 - Permits: the creator needs a valid advertiser permit; see
   [advertiser-and-creator-permits.md](advertiser-and-creator-permits.md)

@@ -39,6 +39,7 @@ import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
 import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
+import { refiled, sealedVersion } from './seal-version.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
@@ -311,6 +312,9 @@ async function loop(w, order, life, base, deps, c) {
     next = revision(start, c, [pointerOf(c.reviews.length)]);
   }
   spent.review = had.reviews.length;
+  if (c.doc && !had.sentBack && !had.approved) {
+    c.doc = await sealedVersion(w, c.doc, c.seal, c.docFile);
+  }
   for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -413,6 +417,7 @@ async function expandCard(w, fileName, order, life, base, deps, council,
   const own = had?.record.body.cardPick?.id === order.ownerPick.card.id;
   const from = had && !own ? { ...life,
     after: had.record.envelope.version } : life;
+  const seal = (body) => sealCardLines(order, body);
   if (!deps.ask) {
     // the lift must name the version this run's review will judge: the
     // stored one, or the next when that one was already sent back
@@ -421,12 +426,13 @@ async function expandCard(w, fileName, order, life, base, deps, council,
       reviewPath(c.dir, ART, 1));
     const held = paid.approved ? null : reviewBlock(order, base.runsDir,
       deps.loopCfg, at === undefined ? (from.after ?? 0) + 1
-        : at + (paid.sentBack ? 1 : 0));
+        // sent back, or filed with other text: judged as the next one
+        : at + (paid.sentBack || (!paid.approved
+          && refiled(seal, had, c.docFile)) ? 1 : 0));
     if (held) return refuse([held]);
   }
   c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
-  Object.assign(c, { extra: 0, directions: '', seat: '',
-    seal: (body) => sealCardLines(order, body) });
+  Object.assign(c, { extra: 0, directions: '', seat: '', seal });
   registerConceptGates(w, order, c.kept);
   return finishMake(w, fileName, order, from, base, deps, council, c, 0);
 }
