@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377906
+   "bytes": 11377911
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6258023
+   "bytes": 6258032
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619248
+   "bytes": 10619257
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6698203
+   "bytes": 6698212
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11215648
+   "bytes": 11215657
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258477
+   "bytes": 10258486
   },
   "website/order-steps": {
    "files": 61,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1326121
+   "bytes": 1326125
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1210666
+   "bytes": 1210670
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1313651
+   "bytes": 1313655
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1257125
+   "bytes": 1257129
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1360685
+   "bytes": 1360689
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1286486
+   "bytes": 1286490
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -19401,9 +19401,9 @@
      "first-screen-company-site.md": [
       "Playbook: first-screen copy for a company site",
       "When you need the job of each line, read from...",
-      "94dbaaacc7df5089",
+      "3c0e226268bb4beb",
       "craft",
-      11425
+      11421
      ],
      "founder-led-scripts.md": [
       "Playbook: founder-led video scripts",
@@ -24794,9 +24794,9 @@
      "picture-side-of-a-dub.md": [
       "The picture side of a dub",
       "Verified: 2026-12-14",
-      "a3460dea2f3ec21f",
+      "0e3a8143e13d502d",
       "craft",
-      10563
+      10559
      ],
      "reading-time.md": [
       "Reading time and timing words with the voice",
@@ -25308,9 +25308,9 @@
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
       "Verified: 2026-12-14",
-      "b9ce74f550c30b7e",
+      "780c9a3f7006c271",
       "craft",
-      6624
+      6628
      ],
      "split-a-two-language-brief.md": [
       "Playbook: split a brief that comes in two langu...",
@@ -33503,9 +33503,9 @@
      "signoff-website-launch.md": [
       "Checklist: sign off a website-launch",
       "For a whole site in English and Arabic. Evidenc...",
-      "82590b86f6f2dd45",
+      "bce1a1709907aad1",
       "review-bar",
-      2295
+      2299
      ]
     },
     "examples": {
@@ -33661,9 +33661,9 @@
      "business-continuity.md": [
       "Business continuity",
       "Verified: 2026-12-06",
-      "f453ce93d7fc0c52",
+      "685e6743b0c74584",
       "craft",
-      3816
+      3827
      ],
      "client-assurance.md": [
       "Client assurance: answering a buyer's security...",
@@ -36449,9 +36449,9 @@
     "SKILL.md": [
      "Project Manager",
      "You turn the strategy and roadmap into one sche...",
-     "5b3b9689602c45f9",
+     "ddaca47cd52f9928",
      "craft",
-     13750
+     13748
     ],
     "checklists": {
      "brief-coverage.md": [
