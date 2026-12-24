@@ -8,7 +8,7 @@
  "infra": [
     {
       "why": "media_make's writer seat: prompt-write.mjs drafts and reviews",
-      "files": ["packages/host-prod/src/prompt-ask.ts"]
+      "files": ["tools/lib/prompt-write.mjs"]
     },
   {
    "why": "the film speech render: the loop's render port",
