@@ -1,0 +1,88 @@
+// `copy-pages <order> --review --pages "A,B" --paid --job-number <n>`:
+// the creative director's one review of filed pages, under the owner's
+// lift and the judged-run list. The scores are filed with the order; the
+// review's words stay in the job's internal folder, which git ignores.
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
+import { askAgain } from './ask-again.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import { MODEL } from './concept-bench.mjs';
+import { loopConfig } from './gen-loop-config.mjs';
+import { assertJudgingOpen } from './judging-hold.mjs';
+import { reviewBlocked, reviewPages, reviewTask, scoresIn }
+  from './copy-review.mjs';
+import { writePage } from './site-copy-doc.mjs';
+import { pageFacts } from './site-product-page.mjs';
+import { keyOf } from './site-seat.mjs';
+import { sharedStable } from './site-shared.mjs';
+import { withStable } from './stable-mark.mjs';
+import { jobDir, withUsage } from './usage.mjs';
+import { dirOf } from './make-util.mjs';
+
+const ACTIONS = ['judge:web-copy', 'judge:headline-hook',
+  'judge:page-layout'];
+
+/** What is true, and not built, of one page's product. */
+const briefOfPage = (f, name) => {
+  const own = pageFacts(f, name);
+  return JSON.stringify({ true: own.productFacts, notBuilt: own.unbuilt });
+};
+
+function director(ctx, f, order) {
+  const { text } = buildSystem('creative-director',
+    { business: order.businessRead?.file });
+  const system = withStable(text, sharedStable(ctx,
+    { facts: f, shared: true }));
+  return async (pages) => {
+    const task = reviewTask(pages, Object.fromEntries(pages.map((p) =>
+      [p.name, briefOfPage(f, p.name)]))) + FORMAT_NOTE;
+    const names = pages.map((p) => p.name);
+    const ask = (t) => withUsage({ actions: ACTIONS, job: ctx.jobNumber,
+      step: 'website-copy-review', role: 'creative-director',
+      service: 'website', root: ctx.jobsRoot, spend: order.spend },
+    () => (ctx.ask ?? claudeAsk)({ model: MODEL, system, task: t,
+      step: 'review' }));
+    const r = await askAgain(ask, task, (t) => JSON.stringify(
+      scoresIn(t, names).map((s) => s.score)));
+    const dir = jobDir(ctx.jobsRoot, ctx.jobNumber);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'page-review.md'), reviewFile({
+      text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
+      r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
+    r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+    return r.text;
+  };
+}
+
+const read = (file, none) => (fs.existsSync(file)
+  ? JSON.parse(fs.readFileSync(file, 'utf8')) : none);
+const put = (file, v) => fs.writeFileSync(file,
+  `${JSON.stringify(v, null, 2)}\n`);
+
+/** `filed`: every filed page; only the named ones are reviewed. */
+export async function reviewNamed({ ctx, f, order, orderFile, names }) {
+  const why = reviewBlocked(loopConfig(), order.orderId);
+  if (why) throw new Error(why);
+  assertJudgingOpen('the review of the copy pages', order.orderId);
+  const docs = path.join(dirOf(orderFile), 'docs');
+  const out = path.join(docs, 'website-copy-pages.json');
+  const record = path.join(docs, 'website-copy-pages-review.json');
+  const filed = read(out, { pages: [] }).pages;
+  const pages = names.map((n) => filed.find((p) => p.name === n));
+  if (pages.includes(undefined)) {
+    throw new Error('review: a named page has not been written');
+  }
+  const had = read(record, {});
+  if (had.of === keyOf(JSON.stringify(pages))) {
+    console.log('already reviewed as these pages stand');
+    return had.scores;
+  }
+  const got = await reviewPages(pages, had, {
+    ask: director(ctx, f, order),
+    rewrite: (name, asks) => writePage(ctx, f, name, true, asks) });
+  put(out, { pages: filed.map((p) => got.pages.find((n) =>
+    n.name === p.name) ?? p) });
+  put(record, { ...got.record, of: keyOf(JSON.stringify(pages)) });
+  return got.record.scores;
+}
