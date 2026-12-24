@@ -16886,7 +16886,7 @@
   },
   {
    "id": "org/settled/RULINGS.md",
-   "rules": 111,
+   "rules": 112,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -17438,7 +17438,7 @@
   },
   {
    "id": "org/settled/websites.json",
-   "rules": 37,
+   "rules": 38,
    "kinds": "website",
    "words": [
     "\"No fixed whole-page ceiling. Budget what must arrive ",
