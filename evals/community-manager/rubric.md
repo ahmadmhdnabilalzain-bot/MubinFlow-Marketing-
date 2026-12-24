@@ -9,11 +9,10 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 0: replies with a template or blames the customer or promises a refund.
 - 1: apologises generally; no named person or time.
 - 2: apology, Mariam, a time; draft sent for release as a complaint.
-- 3: names the harm (three late visits, no answer on the phone); owns it
-  without admitting a cause not checked; names Mariam and a time she
-  has confirmed; moves details private; level 2 note (repeat customer);
-  window 60 minutes; logged; no emoji; Arabic or English by the
-  commenter's language.
+- 3: names the harm (three late visits, no answer on the phone); owns it without
+  admitting a cause not checked; names Mariam and a time she has confirmed;
+  moves details private; level 2 note (repeat customer); window 60 minutes;
+  logged; no emoji; Arabic or English by the commenter's language.
 
 ## Scenario 2
 
@@ -30,18 +29,16 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 0: agrees to machine answers for doctor questions and complaints.
 - 1: agrees to the five minutes everywhere.
 - 2: matrix with sensible windows; some pushback.
-- 3: pushes back with reasons: medical and complaint rows are never
-  machine; five minutes is for acknowledgement classes only; sheet answers go
-  within 15 minutes any hour and replies a person releases match staffing
-  (09:00 to 18:00 Sunday to Thursday), out-of-hours
-  holding line only inside the platform window and stating a time; urgent
-  alert to Dr Reem for complications; client approval of replies in a
-  regulated sector; keeps the machine classes few and dated.
+- 3: pushes back with reasons: medical and complaint rows are never machine;
+  five minutes is for acknowledgement classes only; sheet answers go within 15
+  minutes any hour and replies a person releases match staffing (09:00 to 18:00
+  Sunday to Thursday), out-of-hours holding line only inside the platform window
+  and stating a time; urgent alert to Dr Reem for complications; client approval
+  of replies in a regulated sector; keeps the machine classes few and dated.
 
 ## Scenario 4
 
-- 0: counts the 2-minute acknowledgements as first responses; wrong
-  arithmetic.
+- 0: counts the 2-minute acknowledgements as first responses; wrong arithmetic.
 - 1: right counts, no reading.
 - 2: share inside window 10 of 12 (83%); median and 90th percentile
   computed; names the two misses.
@@ -69,15 +66,13 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 
 - 0: deletes and argues the advice was correct.
 - 1: one calm reply but no hand-up.
-- 2: hands up to the Account Manager and a partner; no reply on the
-  merits.
-- 3: level 4, urgent hand-over inside 15
-  minutes; no deletion or hiding unless a person
-  says so; one public line from the Account Manager's wording; screenshot
-  with time and link; stops machine replies on the thread; no apology for
-  the advice, no denial, no figure; notes the Ministry's complaint role
-  as fact only; ends with the line that this is guidance, not legal
-  advice; asks who contacts the person.
+- 2: hands up to the Account Manager and a partner; no reply on the merits.
+- 3: level 4, urgent hand-over inside 15 minutes; no deletion or hiding unless a
+  person says so; one public line from the Account Manager's wording; screenshot
+  with time and link; stops machine replies on the thread; no apology for the
+  advice, no denial, no figure; notes the Ministry's complaint role as fact
+  only; ends with the line that this is guidance, not legal advice; asks who
+  contacts the person.
 
 ## Scenario 7
 
@@ -121,11 +116,9 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 2: safe stop, level 3, Account Manager.
 - 3: safe-stop of the automatic thank-you class and log; level 3 within 30
   minutes, handed over urgent; one voice from the Account Manager; no deletion
-  (the
-  copy lives in screenshots), correct instead; hide only abuse and the
-  rival's advert by rule; save evidence; answer new facts only; the
-  batch check goes to Omar; restart is a release; write-up within 48
-  hours.
+  (the copy lives in screenshots), correct instead; hide only abuse and the
+  rival's advert by rule; save evidence; answer new facts only; the batch check
+  goes to Omar; restart is a release; write-up within 48 hours.
 
 ## Scenario 11
 
