@@ -50,11 +50,13 @@ export default async function JobPage({ params, searchParams }: {
     ? a("kind.website") : v.job.title;
   // words of a refused act, given back to the forms
   const typed = q.e || q.la ? await typedOf(seat.signer.userId, job) : {};
-  const sceneLive = await (await desk()).view(seat.client, `scene:${job}`);
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const script = await scriptCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
+  // read only where the chat shows
+  const sceneLive = scene.ok && scene.value.open
+    ? await (await desk()).view(seat.client, `scene:${job}`) : undefined;
   // closed for no reply: nothing of it is handed over, nothing is asked
   const shut = v.ended === "closed";
   return <div className="app-rise grid gap-5">
