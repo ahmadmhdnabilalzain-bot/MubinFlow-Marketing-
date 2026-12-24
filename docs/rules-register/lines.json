@@ -51813,6 +51813,22 @@
    ]
   },
   {
+   "id": "skills/performance-lead/checklists/launch-readiness.md:40",
+   "file": "skills/performance-lead/checklists/launch-readiness.md",
+   "line": 40,
+   "words": [
+    "- [ ] Roles are least privilege; two-factor sign-in is ",
+    "advised, never a"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/performance-lead/checklists/launch-readiness.md:64",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
    "line": 64,
@@ -52078,9 +52094,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/review-recommendation.md:65",
+   "id": "skills/performance-lead/checklists/review-recommendation.md:66",
    "file": "skills/performance-lead/checklists/review-recommendation.md",
-   "line": 65,
+   "line": 66,
    "words": [
     "programme gets right or must change."
    ],
@@ -52301,6 +52317,21 @@
    "words": [
     "16. Status live; unit seen in at least three browsers or ",
     "apps, with"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/ppc-specialist/checklists/pre-launch.md:28",
+   "file": "skills/ppc-specialist/checklists/pre-launch.md",
+   "line": 28,
+   "words": [
+    "own it is advised, never a blocker."
    ],
    "kinds": "social-campaigns",
    "check": "review",

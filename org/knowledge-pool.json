@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15668800
+   "bytes": 15668807
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198239
+   "bytes": 11198246
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12878528
+   "bytes": 12878535
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13840805
+   "bytes": 13841297
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11234314
+   "bytes": 11234460
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129330
+   "bytes": 6129476
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10511125
+   "bytes": 10511271
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6569859
+   "bytes": 6570048
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154518
+   "bytes": 11155268
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10151567
+   "bytes": 10151713
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5427862
+   "bytes": 5427869
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490403
+   "bytes": 4490621
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526376
+   "bytes": 1526411
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410121
+   "bytes": 1410156
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513660
+   "bytes": 1513695
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456819
+   "bytes": 1456911
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1560596
+   "bytes": 1560797
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486461
+   "bytes": 1486496
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -30411,16 +30411,16 @@
      "pre-handoff.md": [
       "Checklist: pre-handoff",
       "Run before sending any output to the Account Ma...",
-      "a3738aad54492116",
+      "922f84e9cd942f58",
       "review-bar",
-      1603
+      1604
      ],
      "report-review.md": [
       "Checklist: report review",
       "For reviewing a client or weekly report (yours...",
-      "b40e4d20d4ce9e97",
+      "2f0c738909e92ed4",
       "review-bar",
-      2047
+      2081
      ],
      "review-and-coaching.md": [
       "Checklist: review a junior's work and coach the...",
@@ -30441,9 +30441,9 @@
      "arabic-summary-wajeeh.md": [
       "Worked example: Arabic executive summary for Ra...",
       "Client: Rawnaq Perfumes (fictional, shops in Du...",
-      "f56425b472470203",
+      "748f6f094c6d3afa",
       "studies",
-      2953
+      2944
      ],
      "caveat-khazna.md": [
       "Worked example: Khazna Dates, a caveat for a le...",
@@ -30455,9 +30455,9 @@
      "client-report-daleel.md": [
       "Monthly client report (`client-report`)",
       "dispatcher's job log pulled 2026-04-04",
-      "0b382a62e12afe86",
+      "a8e266b664b82df7",
       "studies",
-      7205
+      7226
      ],
      "dashboard-tharwa.md": [
       "Dashboard specification (`performance-dashboard`)",
@@ -30476,16 +30476,16 @@
      "effectiveness-case-daleel.md": [
       "Effectiveness case: Daleel Home Care summer pea...",
       "Illustrative figures for a fictional client; no...",
-      "404a20ea1f57f7c6",
+      "3f0ec06c55aa349b",
       "studies",
-      3369
+      3365
      ],
      "geo-limits-qasr.md": [
       "Worked example: Qasr Furniture, limits of a geo...",
       "Client: Qasr Furniture (fictional furniture ret...",
-      "a5acfaa067a51556",
+      "39d5f7dd2f60b214",
       "studies",
-      2460
+      2447
      ],
      "incident-layali.md": [
       "Worked example: Fanar Footwear flash sale, 14:0...",
@@ -30511,9 +30511,9 @@
      "measurement-plan-sahaab.md": [
       "Measurement plan (`measurement-plan`)",
       "booking log; window 2026-10-01 to 2026-12-31 (m...",
-      "eeb6467536d46c38",
+      "88a00d1cad6c1dea",
       "studies",
-      7575
+      7600
      ],
      "mix-model-brief-hadiya.md": [
       "Worked example: mix model brief and geo test fo...",
@@ -30560,9 +30560,9 @@
      "wrong-sign-zaytoun.md": [
       "Worked example: Zaytoun Electronics, outdoor re...",
       "Client: Zaytoun Electronics (fictional Dubai el...",
-      "01a27fa5a62a1627",
+      "0ba3edbfcec255ed",
       "studies",
-      2574
+      2561
      ]
     },
     "frameworks": {
@@ -30625,9 +30625,9 @@
      "creative-test-reading.md": [
       "Reading a creative test and the test record",
       "Verified: 2026-12-06 (definitions and platform...",
-      "c4f725b43c6e30fb",
+      "461f505331364304",
       "craft",
-      8304
+      8309
      ],
      "dashboard-tool.md": [
       "Framework: the dashboard tool (Looker Studio)",
@@ -30681,9 +30681,9 @@
      "llm-assisted-analysis.md": [
       "Framework: using an AI model inside analysis",
       "Verified: 2026-12-10",
-      "aada5844b96eba7c",
+      "d41c5f92ba131469",
       "craft",
-      5458
+      5501
      ],
      "media-mix-incrementality.md": [
       "Framework: lightweight media-mix reasoning and...",
@@ -30702,9 +30702,9 @@
      "opportunity-sizing.md": [
       "Framework: size the prize before you chase it",
       "A question arrives as \"how is it doing\" or \"...",
-      "e05eec4e892339a9",
+      "4ee2335eb3a7bdfc",
       "craft",
-      7914
+      7910
      ],
      "personal-data-reports.md": [
       "Framework: personal data in reports and exports",
@@ -32822,9 +32822,9 @@
     "tracking-stack.md": [
      "Tracking stack",
      "Verified: 2026-12-06. Limits and windows change...",
-     "0d9de4052bd47eb8",
+     "e4aba1328aa6737a",
      "craft",
-     13189
+     13227
     ],
     "unit-economics.md": [
      "Unit economics",
@@ -32836,16 +32836,16 @@
     "utm-case-normalisation.md": [
      "UTM case: how mixed case splits rows, and the fix",
      "Verified: 2026-12-14 on Google Analytics Help [...",
-     "67e7a2367041dd1e",
+     "be483989cf145442",
      "craft",
-     2815
+     2876
     ],
     "utm-convention.md": [
      "UTM convention",
      "Verified: 2026-12-14 (Meta, TikTok, Klaviyo mac...",
-     "657321749257e17d",
+     "9780c260789d86a3",
      "craft",
-     13264
+     13310
     ]
    },
    "media-generation": {
@@ -34550,17 +34550,17 @@
     "SKILL.md": [
      "Performance Marketing Lead",
      "You report to the Managing Director and oversee...",
-     "8a23e1f3463391c4",
+     "9984680809afc058",
      "craft",
-     14667
+     14652
     ],
     "checklists": {
      "agency-vendor-contract.md": [
       "Checklist: agency and vendor contracts",
       "Verified: 2026-12-10. Use it when the client or...",
-      "cb350642f6ef44d5",
+      "ef0f551a25b55d04",
       "review-bar",
-      6150
+      6154
      ],
      "challenge-platform-structure.md": [
       "Checklist: challenge a platform structure, bid...",
@@ -34572,9 +34572,9 @@
      "launch-readiness.md": [
       "Checklist: launch readiness",
       "Use with the [launch-readiness gate](../playboo...",
-      "066e2463fe25a370",
+      "d2ef5fd28e8b5bfb",
       "review-bar",
-      4113
+      4155
      ],
      "review-conversion.md": [
       "Checklist: review conversion work",
@@ -34607,16 +34607,16 @@
      "review-recommendation.md": [
       "Checklist: consult on the agency recommendation",
       "Marks: `[!]` is a line whose failure may block...",
-      "5c3160fdb05dbccc",
+      "e019c93e9b3c29a2",
       "review-bar",
-      3577
+      3614
      ],
      "sign-assessments.md": [
       "Checklist: sign the four outside assessments",
       "For `assessment-search`, `assessment-paid`, `as...",
-      "562af1f6d0e63f9b",
+      "5426c175d6e7a950",
       "review-bar",
-      3763
+      3789
      ],
      "tie-out.md": [
       "Tie-out: do the documents agree?",
@@ -34637,9 +34637,9 @@
      "layali-fashion-peak-day.md": [
       "Worked example: Layali Fashion, day 1 of a 3-da...",
       "Verified: 2026-12-11",
-      "97207d4a35253466",
+      "0158d7f9c9b2f803",
       "studies",
-      2789
+      2822
      ],
      "marjan-heights-funnel-read.md": [
       "Worked example: Marjan Academy admissions read",
@@ -34651,9 +34651,9 @@
      "rimal-budget-allocation.md": [
       "Budget allocation (`budget-allocation`)",
       "media\" (envelope AED 35,000, excluding VAT and...",
-      "62ac4f63eef64182",
+      "06e5ca962d0d6a86",
       "studies",
-      9488
+      9512
      ],
      "sadaf-sweets-small-account.md": [
       "Worked example: Sadaf Sweets, AED 4,000 a month",
@@ -34758,9 +34758,9 @@
      "our-fee.md": [
       "Our fee: when a client offers a bonus or asks f...",
       "Opened from the `SKILL.md` section \"Our fee\"....",
-      "37dcf5e06472c80e",
+      "d02039808bacb302",
       "craft",
-      1265
+      1238
      ],
      "platform-rep-advice.md": [
       "Weighing advice from platform representatives",
@@ -34779,9 +34779,9 @@
      "risk-controls.md": [
       "Risk controls: caps, alerts and the change log",
       "Verified: 2026-12-14 (Google bidding pages read...",
-      "5b988bb6f9b4f79b",
+      "89f471eaef20afc1",
       "craft",
-      8903
+      8882
      ],
      "seasonality-auction.md": [
       "Seasonality adjustments and auction dynamics",
@@ -34817,9 +34817,9 @@
       "alert-rules.md": [
        "Playbook: alert rules for spend and tracking, b...",
        "Verified: 2026-12-14 (budget pages re-read toda...",
-       "5dad6c6027808fd0",
+       "e88b0ee0fe8970a9",
        "studies",
-       5905
+       5897
       ],
       "attribution-windows-consent.md": [
        "Attribution windows and consent modelling",
@@ -34831,16 +34831,16 @@
       "bigquery-ad-data.md": [
        "Ad data in BigQuery: transfer, queries, dashboard",
        "Verified: 2026-12-14 (read today: [S18235], [S1...",
-       "0050796ac6babeb7",
+       "fdd74f6bae3e90ee",
        "studies",
-       8658
+       8604
       ],
       "conversion-setup-by-platform.md": [
        "Conversion set-up by platform: events, server d...",
        "Verified: 2026-12-14 (every vendor page below r...",
-       "082ecae0c6e92eb4",
+       "686f80bb646c40b9",
        "studies",
-       10832
+       10903
       ],
       "example-marsa-conversion-plan.md": [
        "Worked example: conversion plan for a clinic's...",
@@ -34852,9 +34852,9 @@
       "example-rawda-alerts.md": [
        "Worked example: alert sheet and a tracking brea...",
        "Verified: 2026-12-14 (platform settings from [S...",
-       "91ce825db538c73d",
+       "89c88fa994f5ad51",
        "studies",
-       2383
+       2379
       ],
       "index.md": [
        "G1 index: conversion set-up, windows, warehouse...",
@@ -34868,9 +34868,9 @@
       "account-recovery.md": [
        "Playbook: a suspended or restricted ad account,...",
        "Verified: 2026-12-14. Trigger: an account is su...",
-       "84c8aac8349f5e0b",
+       "21531ff8815ca21c",
        "studies",
-       4732
+       4775
       ],
       "api-versions-and-spend-cap.md": [
        "API versions with sunset dates, and the Meta ac...",
@@ -34882,16 +34882,16 @@
       "bidding.md": [
        "Bidding: strategies, data needs, targets, margin",
        "Verified: 2026-12-14. Read when a specialist pr...",
-       "c0a72acbff3db392",
+       "6fde995989c21ba6",
        "studies",
-       4401
+       4419
       ],
       "billing.md": [
        "Billing, roles and account safety: set up so no...",
        "Verified: 2026-12-14. Read before a client's fi...",
-       "7805807d9a141948",
+       "863b079393937677",
        "studies",
-       5076
+       5102
       ],
       "conversion-adjustments.md": [
        "Conversion adjustments: restate, retract and th...",
@@ -34903,9 +34903,9 @@
       "example-bayt-recovery.md": [
        "Worked example: a billing suspension, Bayt Furn...",
        "Verified: 2026-12-14. Fictional online furnitur...",
-       "1053c5c9446acc35",
+       "bd85b4143912b639",
        "studies",
-       1520
+       1531
       ],
       "example-reem-bidding.md": [
        "Worked example: bidding and budget choice, Reem...",
@@ -34959,9 +34959,9 @@
       "short-video-and-b2b-platforms.md": [
        "TikTok, Snapchat, LinkedIn, Microsoft and Apple...",
        "Verified: 2026-12-14. Read when a brief asks fo...",
-       "3206658afbbab6d4",
+       "fe796e95ee62150b",
        "studies",
-       4939
+       4948
       ],
       "verification.md": [
        "Verification: brand safety, viewability, invali...",
@@ -35059,9 +35059,9 @@
       "team-and-commercial.md": [
        "The performance team and the commercial model",
        "Verified: 2026-12-14 (training pages read [S209...",
-       "a9ed9f32f741b7f3",
+       "fd7e2e5743520fb8",
        "studies",
-       3670
+       3775
       ],
       "video-ctv-audio.md": [
        "YouTube, connected TV, audio and DOOH for perfo...",
@@ -35090,9 +35090,9 @@
      "board-and-cmo-reporting.md": [
       "Playbook: the board and CMO pack, with question...",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "38bba46c70ea5a26",
+      "88008b169c91d72e",
       "craft",
-      6130
+      6047
      ],
      "budget-allocation.md": [
       "Playbook: allocate budget and set pacing",
@@ -35118,9 +35118,9 @@
      "launch-readiness-gate.md": [
       "Playbook: the launch-readiness gate",
       "Verified: 2026-12-14 (learning guides re-read:...",
-      "3f8e7ddc0c3f147f",
+      "497daf07c19ed1f8",
       "craft",
-      4217
+      4236
      ],
      "lead-quality-loop.md": [
       "Playbook: close the lead-quality loop",
@@ -35174,16 +35174,16 @@
      "plan-signoff.md": [
       "Playbook: sign off a specialist's plan",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "12a3688dd6be5a31",
+      "7589bf012a07eb5c",
       "craft",
-      4504
+      4581
      ],
      "planted-flaw-read.md": [
       "Playbook: read a specialist's artifact for plan...",
       "Verified: 2026-12-14 (Optimization score page r...",
-      "d552560efe6d0ce9",
+      "fd74386f8f5ece0e",
       "craft",
-      2926
+      2936
      ],
      "platform-negotiation-brief.md": [
       "Playbook: written questions to platforms and ve...",
@@ -35230,9 +35230,9 @@
      "strategy-review.md": [
       "Playbook: review the channel strategy",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "3ec1ae5a50cc12b5",
+      "489ad29db0dfe351",
       "craft",
-      5128
+      5162
      ],
      "underperformance-diagnosis.md": [
       "Playbook: diagnose underperformance",
@@ -35275,9 +35275,9 @@
     "tools.md": [
      "Tools the Performance Lead operates",
      "Verified: 2026-12-06. You read and decide in th...",
-     "335b7f169e73995e",
+     "b9081f8a6ab8cac4",
      "craft",
-     7982
+     7987
     ],
     "uae.md": [
      "The UAE angle for the Performance Lead",
@@ -35650,9 +35650,9 @@
      "pre-launch.md": [
       "Checklist: pre-launch",
       "Run before asking for go-live. Each line passes...",
-      "3458e879b01662cc",
+      "003b7c42a4d537df",
       "review-bar",
-      3640
+      3697
      ],
      "rep-meeting-brief.md": [
       "Template: platform rep questions and log",
@@ -35673,23 +35673,23 @@
      "daleel-assessment-paid.md": [
       "Paid media assessment (`assessment-paid`)",
       "given; 2026-12-06 09:00",
-      "21c1fb8049e232bc",
+      "df7aabf18d42e1a1",
       "studies",
-      4063
+      4106
      ],
      "daleel-build.md": [
       "Campaign build (`campaign-build`)",
       "currency AED; time zone Asia/Dubai.",
-      "1b713ae2c0d2f6e2",
+      "f4dfbded8ae599ae",
       "studies",
-      7528
+      7588
      ],
      "rimal-report.md": [
       "Paid report (`paid-report`)",
       "Blended efficiency (all revenue over all market...",
-      "b5c498dfbe49f191",
+      "a26f2986aa8623a6",
       "studies",
-      6961
+      6990
      ],
      "sahaab-plan.md": [
       "Paid media plan (`paid-media-plan`)",
@@ -35731,9 +35731,9 @@
      "arabic-ad-copy.md": [
       "Arabic ad copy: dialect, script variants, polic...",
       "Verified: 2026-12-10",
-      "204aa2423f061884",
+      "7212a771e1baf018",
       "craft",
-      12852
+      12837
      ],
      "attribution.md": [
       "Attribution settings and why platforms disagree",
@@ -35773,16 +35773,16 @@
      "bilingual-tests-and-khda.md": [
       "Small-sample bilingual tests and filing with KHDA",
       "Verified: 2026-12-11",
-      "c619a605da79e411",
+      "34e202071d991f03",
       "craft",
-      4186
+      4177
      ],
      "billing.md": [
       "Billing: payment, invoices, tax and credit",
       "Verified: 2026-12-10",
-      "bc1b23485a253b97",
+      "c636886f5d518249",
       "craft",
-      5387
+      5388
      ],
      "brand-bidding.md": [
       "Brand and competitor bidding",
@@ -35808,9 +35808,9 @@
      "channel-rejections.md": [
       "Named rejections for Google, LinkedIn, TikTok,...",
       "Verified: 2026-12-10",
-      "171b7f6ad9af0430",
+      "78f757439f8f33f5",
       "craft",
-      4085
+      4144
      ],
      "claim-words.md": [
       "Claim words: what each needs on file before it...",
@@ -35941,9 +35941,9 @@
      "meta-automation-controls.md": [
       "Meta automation controls: Advantage+ structure...",
       "Verified: 2026-12-10",
-      "9cd354ae8140c701",
+      "196627ff299db856",
       "craft",
-      6285
+      6444
      ],
      "meta-bid-and-budget.md": [
       "Meta bids and budgets: strategy ladder, budget...",
@@ -36018,9 +36018,9 @@
      "whatsapp-message-costs.md": [
       "WhatsApp message costs and windows",
       "Verified: 2026-12-14",
-      "82251490a434ae8a",
+      "84458927154a3f41",
       "craft",
-      6525
+      6537
      ]
     },
     "library": {
@@ -36035,16 +36035,16 @@
       "fanar-tracking-incident.md": [
        "Example: incident note for Fanar Candles (ficti...",
        "Client: Fanar Candles, online shop. Author: `pp...",
-       "bb3ba0d5819adcab",
+       "33380efd3a94237c",
        "studies",
-       3844
+       3864
       ],
       "google-build-clinic.md": [
        "Google Ads build example: Sama Dental Clinic, S...",
        "Verified: 2026-12-13",
-       "cbe4e36e3eb792da",
+       "b2af23feb611d84d",
        "studies",
-       3701
+       3727
       ],
       "google-build-home-services.md": [
        "Google Ads build example: Najm Cooling, AC repa...",
@@ -36098,9 +36098,9 @@
       "meta-build-home-services.md": [
        "Meta build example: Najd Home Services, AC clea...",
        "Verified: 2026-12-13",
-       "83de35e71d2c4d9e",
+       "937784e661b1ab69",
        "studies",
-       2664
+       2665
       ],
       "meta-build-salon.md": [
        "Meta build example: Nour Salon and Spa, ladies'...",
@@ -36126,23 +36126,23 @@
       "rakan-small-budget.md": [
        "Example: one page for Rakan Carpet Cleaning (fi...",
        "Author: `ppc-specialist`.",
-       "65326210584aa0c4",
+       "4403a11728f62f4a",
        "studies",
-       2734
+       2799
       ],
       "rimal-meta-concepts.md": [
        "Example: Meta concept plan for Rimal Roastery (...",
        "Client: Rimal Roastery. Author: `ppc-specialist...",
-       "de9aefe8a1cdc4fe",
+       "b754c1cb0235fe74",
        "studies",
-       3039
+       2981
       ],
       "snapchat-build-gym.md": [
        "Snapchat build example: Ironhive Gym, January j...",
        "Verified: 2026-12-13",
-       "3f2de453d687a0d8",
+       "5fc5ab6ef1bb788e",
        "studies",
-       2934
+       2959
       ],
       "tamkeen-bilingual-institute.md": [
        "Example: Tamkeen Institute, bilingual plan (fic...",
@@ -36681,9 +36681,9 @@
      "campaign-build.md": [
       "Template: campaign-build",
       "Use with the platform playbooks (Google Search,...",
-      "e858c4167ab7c55d",
+      "abe556d6aa739d3e",
       "craft",
-      6089
+      6091
      ],
      "paid-media-plan.md": [
       "Template: paid-media-plan",
@@ -36695,17 +36695,17 @@
      "paid-report.md": [
       "Template: paid-report",
       "The client gets one written report a month besi...",
-      "94065c9850922180",
+      "9f36798634c40c70",
       "craft",
-      4818
+      4807
      ]
     },
     "tools.md": [
      "Tools the PPC specialist operates",
      "Verified: 2026-12-06",
-     "523e9a72004bf654",
+     "7597ffea30fb0f31",
      "craft",
-     11339
+     11379
     ],
     "uae.md": [
      "The UAE angle for paid media",
@@ -44324,24 +44324,24 @@
    "uae-media-buying": {
     "SKILL.md": [
      "UAE media buying",
-     "Outdoor adverts are advice only, not a service...",
-     "59c19fed52b51e8d",
+     "Outdoor, radio and press adverts are advice onl...",
+     "601b6074403f85de",
      "craft",
-     5567
+     5614
     ],
     "audio-radio.md": [
      "Audio and radio",
      "Verified: 2026-12-14",
-     "7c5afc680fe1daa1",
+     "bccb492b302141fc",
      "craft",
-     6065
+     6129
     ],
     "buying-procedure.md": [
      "Buying procedure",
      "Verified: 2026-12-10",
-     "1780134dc47e03b2",
+     "e32c90a758fff7b5",
      "craft",
-     4737
+     4925
     ],
     "connected-tv.md": [
      "Connected TV and streaming",
@@ -44353,9 +44353,9 @@
     "dooh-proof-of-play.md": [
      "Screens, programmatic and proof of play",
      "Verified: 2026-12-10",
-     "0772599601ea2953",
+     "ede192639b11bcdf",
      "craft",
-     4603
+     4671
     ],
     "measurement.md": [
      "Measurement",
