@@ -28,7 +28,7 @@ type Usage = { withUsage: Function;
   readCap: (d: string) => number | null };
 type Claude = { claudeAsk: (a: { model: string; system: string;
   task: string }) => Promise<{ text: string }> };
-const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
+export const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
   file)).href) as Promise<T>;
 
 /** The metered job a door runs under: a folder of its own under the

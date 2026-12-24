@@ -43,9 +43,10 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
+import { adsMaker, type AdsChain, panelReadOver, preflightedMaker }
+  from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, readerOf } from "./model-ask";
+import { askOf, load, readerOf } from "./model-ask";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -234,6 +235,17 @@ const offAccounts = (why: string): AdsPorts["accounts"] => ({
   linked: async () => [],
   connectUrl: async () => { throw new Error(`accounts: ${why}`); } });
 
+/** The chain seats over the host's doors, each ad's chain filed (5cm). */
+async function chainOf(h: ProdHost, ask: Ask, read: Ask | null):
+Promise<AdsChain> {
+  const { adsChain } = await load<{ adsChain: (d: { ask: Ask;
+    read: Ask | null; keep: (c: string, o: string,
+      x: { piece: string }) => Promise<void> }) => AdsChain }>(
+    "tools/lib/ads-chain.mjs");
+  return adsChain({ ask, read, keep: (c, o, x) => records(h).put(
+    "ads-chain", `${c}/${o}/${x.piece}`, x) });
+}
+
 /** The creative maker of this host (WLA-01): a seam for a test, else
  * the real one over the host's model door, with the ranked preflight in
  * front of the client. With no door the maker throws and the order is
@@ -249,8 +261,11 @@ Promise<CreativeMaker> {
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
+  // a test's own writer asks no chain seat; the real one always does
+  const chain = s.ask === undefined && ask ? await chainOf(h, ask,
+    read ?? null) : undefined;
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
-    media: assets.media,
+    media: assets.media, ...(chain ? { chain } : {}),
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
   h.time.iso);
 }
