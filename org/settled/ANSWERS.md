@@ -192,9 +192,10 @@ the README settles it.
   identity decision declares, never under 80 px; the brand kit default is 96
   px. (A compact or small form is used below it.)
 - **May a picture from an image generator be used as a reference for a logo?**
-  No. It is not traced, refined, fed to a model or kept as a mood picture. Ask
-  the client in words what they like in it and draw from the idea. (A mock-up
-  scene may hold the finished drawn vector.)
+  Our own picture models design the symbol of a logo; it is then made a clean
+  vector master. A generated picture a client sends is not copied: ask in
+  words what they like in it. (A mock-up scene may hold the finished drawn
+  vector.)
 - **Does a design test recruit real people?** No. Tests are automated render-
   and-read runs. A survey or customer sample is a client step or an owner
   decision, never run by the agent. (The client may run its own customer test
@@ -202,10 +203,10 @@ the README settles it.
 - **Does a design scope or audit name a price or a fee?** No. Pricing is
   parked: no figure, fee model or quote is written by anyone in a design job.
   (The scope line still lists routes, rounds, files and rights.)
-- **May a bitmap or scan be auto-traced?** Only as a rough drawing to look at.
-  No trace is ever a master, a delivered file or part of one; the mark is
-  rebuilt as drawn shapes. (Applies to a client logo file, a sketch scan and
-  any generated picture.)
+- **May a bitmap or scan be auto-traced?** Our own generated symbol is turned
+  into a clean vector master and checked against the picture (5be). Any other
+  scan or bitmap is traced only to look at; the client's mark is redrawn. (A
+  raw trace, uncleaned, is never delivered.)
 - **What safe margin does a printed item other than a card keep?** 5 mm inside
   the trim unless the printer sheet gives another; a business card keeps 6 mm.
   (Folds and stitched books keep the larger fold and creep margins.)
@@ -336,32 +337,30 @@ the README settles it.
 - **Has the maker's Muse guide been read?** Yes; media-generation muse-
   prompting.md carries it. (Model-writing rules are settled by the maker-guide
   lane.)
-- **May a small cheap test take be made before the final?** Open: the owner's
-  newer words ask for a small test; an older rule rules out cheap models, and
-  pack lines read it as no test pass. (A test is counted in the estimate and
-  never delivered.)
+- **May a small cheap test take be made before the final?** Yes: one short
+  test of the hard movement, in the same model at its smallest size, counted
+  in the estimate. Never another, cheaper model. (A test is counted in the
+  estimate and never delivered.)
 - **May a 720p Muse shot sit in a 1080p film, and may a generation upscaler be
-  used?** Open for the first part. No generation upscaler: only Muse and Happy
-  Wan make video (4pa). (5ay allows 1080p and 720p and no enlargement past
-  1080p.)
-- **Does a UAE broadcast master stay at 25 fps?** Open: 25 is the pool's
-  broadcast figure; 5ai asks at least 30 for all animation and 24 for
-  cinematic. (Broadcast delivery only; the station's sheet is asked.)
-- **Does the 30 fps floor apply to email and web GIFs?** Open: GIF size limits
-  are met by lowering the rate. (GIF only; video files hold the floor.)
-- **May a drawn character move on twos (12 drawings a second)?** Open: it is
-  an animation style; 5ai asks 30 new frames a second. (Stylised 2D or toon
-  character work only.)
-- **Is a 2K cinema package (2048 wide) allowed?** Open: cinema containers are
-  2048 wide; our film ceiling is 1920 wide (4vz). (Cinema delivery only.)
-- **May live footage be shot in 4K to crop from?** Open: 5ay speaks of films
-  made and delivered; packs advise 4K capture for reframing. (Real camera
+  used?** Yes: enlarged by a plain resize. No generation upscaler: only Muse
+  and Happy Wan make video (4pa). (5ay allows 1080p and 720p and no
+  enlargement past 1080p.)
+- **Does a UAE broadcast master stay at 25 fps?** We make no broadcast master.
+  If a station asks, its own sheet rules. (Broadcast delivery only; the
+  station's sheet is asked.)
+- **Does the 30 fps floor apply to email and web GIFs?** Yes, GIFs hold it too
+  (5ai). Use an MP4 in place of a GIF. (GIF only; video files hold the floor.)
+- **May a drawn character move on twos (12 drawings a second)?** No. 30 new
+  frames a second (5ai). (Stylised 2D or toon character work only.)
+- **Is a 2K cinema package (2048 wide) allowed?** No. Films are 1920 wide at
+  most (5ay). (Cinema delivery only.)
+- **May live footage be shot in 4K to crop from?** The client's own footage
+  may be any size; what we make and deliver is 1080p or 720p. (Real camera
   footage only; shoots are not sold yet (4so).)
-- **Which music plan may the agency make client music on?** Open. The maker's
-  terms (updated 9 October 2026) give Free, Starter, Creator and Pro to
-  individual use only; Scale covers firms under 10 staff, Business under 50.
-  The ledger records Starter. (Music only; applies before any generated track
-  reaches a client.)
+- **Which music plan may the agency make client music on?** None of ours yet:
+  no generated music in a client piece until the plan that covers agency use
+  is in place. (Music only; applies before any generated track reaches a
+  client.)
 - **May generated music go on film, TV or radio?** No, not on any standard
   plan. The maker allows it only on Enterprise Music; use licensed library
   music there. (Online and other commercial use is covered, subject to the
@@ -457,9 +456,9 @@ the README settles it.
 - **Who are a client's rivals?** The biggest companies worldwide in the same
   kind of service; weak sites dropped; studied, never copied or named. (Ruled
   for websites; social not said.)
-- **May a website client choose a static site?** Open: 4lo lets the client
-  choose static, 3D or animated; 4in, 4jb and 5af set 3D and motion as the
-  least a site may be.
+- **May a website client choose a static site?** A simple, booking or shop
+  site may be light. A brand site carries live 3D, film or 3D made in advance
+  (5bb).
 - **When does the client pay?** In full once intake is complete, before any
   concept.
 - **May 'AI' be said on a site?** MubinFlow's site: smart first; AI only in
@@ -483,8 +482,8 @@ the README settles it.
   breaks it.)
 - **Is spend capped per order?** No money limit stops work before launch; each
   call is logged. (After launch: not ruled.)
-- **Are the all-in-one packages still sold?** Open: 4gq made them; 4rw and 4vi
-  list five services only.
+- **Are the all-in-one packages still sold?** No. Five services only (4rw,
+  4vi).
 - **Where is a client site hosted?** Never by us; zip and set-up guides only;
   no domain sales.
 
@@ -942,9 +941,10 @@ the README settles it.
 
 ## words
 
-- **How many words is a website first-screen headline?** Open. Two owner
-  decisions meet: 4jh (2 to 4 words) and 4zc (his approved headline has 9
-  words). (A signed or client-approved headline stands word for word.) OWNER
+- **How many words is a website first-screen headline?** 2 to 4 words is the
+  aim; approved words stand as they are, and no word count alone refuses a
+  headline (4zc). (A signed or client-approved headline stands word for word.)
+  OWNER
 - **At how many words does a headline fail review?** 8 words or more, except
   the signed concept's headline word for word. (Creative director's scoring of
   concepts and pieces.)

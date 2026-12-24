@@ -6,10 +6,10 @@
   ],
   "ceilings": {
     "website": 110039,
-    "logo-and-identity": 97118,
+    "logo-and-identity": 103128,
     "social-content": 117814,
     "seo-geo": 75636,
-    "social-campaigns": 79323,
+    "social-campaigns": 83631,
     "ugc-photo-video": 93596
   },
   "raised": [
@@ -28,6 +28,20 @@
         "The rules, bans and guides an agent must read grew by 2 to",
         "3 per cent since 21 December. Nothing an agent reads is cut for",
         "size; the ceiling is the measured size plus 5 per cent."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "worker w-rule-cards, lead to review",
+      "rule": "5az",
+      "services": [
+        "logo-and-identity",
+        "social-campaigns"
+      ],
+      "why": [
+        "The rule cards for his ledger entries now reach every seat.",
+        "Nothing of his is cut for size; the ceiling is the measured",
+        "size plus 5 per cent."
       ]
     }
   ]

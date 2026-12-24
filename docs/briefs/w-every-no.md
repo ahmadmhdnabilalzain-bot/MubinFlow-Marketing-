@@ -44,8 +44,26 @@ branch into yours, then try to get a code-drawn picture through every road
 yourself (social piece, carousel, card, logo mock-up, website, film plate,
 ad, blog picture, preview, editor, export), one attempt per road, and file
 what each road answered. A road that lets one through is closed by you.
-Layout, type, charts of real figures, icons and a logo's own vector file are
-not pictures: they must still pass, with an attempt for each too.
+
+He then set the edge (5bd): "when its a text like a logo for example i dont
+mind doing it by code but it has to be extremely done well with advanced
+code language. but objects or anything else is a no". So:
+
+- **Lettering passes**: a logo made of letters, a monogram, a headline,
+  moving or 3D type. It passes only through a craft gate: real outlines
+  (never live text in a master), at least one drawn change that belongs to
+  this name, spacing set pair by pair, smooth curves with few points,
+  overshoot, joins and Arabic connections right, sharp at the smallest
+  size, and the judge's look beside top work. A name merely typed in a font
+  fails, with an attempt that shows it. Use what brand-kit and vector-kit
+  have; add no dependency.
+- **A logo symbol drawn in code is refused**: an object, animal, building or
+  abstract shape that is not a letter of the name. He has answered how
+  it is made: "generate the symbol" (5be), by our picture models, then a
+  clean vector. `claude/w-logo-symbol` builds that road; you refuse only the
+  code-drawn one. A client's own logo file is untouched.
+- Small one-colour menu icons (4sf), layout, and bars or lines of real
+  figures are not pictures: they still pass, with an attempt for each.
 
 Other units mend some gaps now; do not do them twice, name them as the
 block to come: film sizes (`claude/w-film-sizes`), Emirati dress, music and

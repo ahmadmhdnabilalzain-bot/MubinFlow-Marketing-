@@ -283,5 +283,6 @@ test("a door ceiling above its first count carries a written review", () => {
     assert.ok(ceil[s] <= v || reviewed(s),
       `${s}: ${ceil[s]} is above ${v} and nobody reviewed the raise`);
   }
-  assert.equal(reviewed("logo-and-identity"), false, "only those raised");
+  // every service has a review now; a name with none has none
+  assert.equal(reviewed("no-such-service"), false, "only those raised");
 });
