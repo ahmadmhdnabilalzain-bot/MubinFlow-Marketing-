@@ -76,9 +76,9 @@ and say how it will be found.
 
 ## 6. Language
 
-English or Modern Standard Arabic by default; Emirati Arabic only where
-the client's voice file asks for it. The Arabic sentence carries the same
-hedges as the English one: a softer Arabic version of a weak result is a
+Write in the language or languages the client asked for on the order.
+Arabic is Modern Standard unless the client asks for a dialect. An
+Arabic sentence carries the same hedges as the English one: a softer Arabic version of a weak result is a
 change of meaning. Figures are written the way the client reads them
 (Western or Arabic-Indic digits as the client's file says), and the
 period's dates are written out in full.
@@ -89,7 +89,7 @@ These are samples for teaching; no client, no figure.
 
 - A cafe in Abu Dhabi, weak attribution: "The platform showed more
   views in March than February. Your till shows more orders on the same
-  weekends. Ramadan began in March, which changes both, so we cannot say
+  weekends. Ramadan fell inside the period, which changes both, so we cannot say
   how much came from the posts."
 - A tutoring centre in Ajman, no records: "This is not measurable yet.
   From next week the front desk will write down how each new family
