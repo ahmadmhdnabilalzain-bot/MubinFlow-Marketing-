@@ -16906,7 +16906,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -16921,8 +16921,23 @@
    ]
   },
   {
+   "id": "org/settled/ads.json",
+   "rules": 14,
+   "kinds": "all",
+   "words": [
+    "\"says\": \"at least about 10 x CPA\", ⏎ \"says\": \"at least 10 ",
+    "x CPA\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/design.json",
-   "rules": 35,
+   "rules": 47,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -16951,6 +16966,21 @@
    ]
   },
   {
+   "id": "org/settled/found.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"says\": \"Never edit DNS\", ⏎ \"question\": \"Must a consumer ",
+    "price shown in the UAE include VAT?\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/owner-1.json",
    "rules": 9,
    "kinds": "all",
@@ -16967,12 +16997,27 @@
    ]
   },
   {
+   "id": "org/settled/owner-2.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"said\": \"questions will never be worded exactly\", ⏎ ",
+    "\"said\": \"nano banana step is a must for me\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/people.json",
-   "rules": 28,
+   "rules": 31,
    "kinds": "all",
    "words": [
     "\"I don't mind if you use Muse 2 as well, and even Flux\", ⏎ ",
-    "\"both where they do not settle it.\""
+    "\"words\": \"in some videos must 2 was more realistic\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16998,7 +17043,7 @@
   },
   {
    "id": "org/settled/service.json",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "\"roundsSold must equal 1\", ⏎ \"roundsSold must equal 1\","
@@ -17028,11 +17073,13 @@
   },
   {
    "id": "org/settled/websites.json",
-   "rules": 21,
+   "rules": 37,
    "kinds": "website",
    "words": [
     "\"No fixed whole-page ceiling. Budget what must arrive ",
-    "before the first\", ⏎ \"How fast must the largest paint be?\""
+    "before the first\", ⏎ \"at\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md:12",
+    "1\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17043,7 +17090,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 31,
+   "rules": 35,
    "kinds": "all",
    "words": [
     "\"At most 7 words. A platform's own character field\", ⏎ ",
