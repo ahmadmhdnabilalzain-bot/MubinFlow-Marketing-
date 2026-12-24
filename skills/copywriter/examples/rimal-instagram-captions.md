@@ -114,7 +114,7 @@
   [judgment]; limits in `platform-specs`.
 - Language: ar.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
-- Headline: "نحمّص يوم الاثنين، وتصلكم يوم الخميس." We roast on Monday and it
+- Headline: «نحمّص يوم الاثنين، وتصلكم يوم الخميس.» We roast on Monday and it
   reaches you on Thursday.
 - Body:
   > نحمّص يوم الاثنين، وتصلكم يوم الخميس.

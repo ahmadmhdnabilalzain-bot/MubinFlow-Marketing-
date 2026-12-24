@@ -1,4 +1,4 @@
-# Playbook: forecast the month, flag the odd run, report the margin
+# Playbook: forecast the month, flag the odd run, report the cost
 
 Verified: 2026-12-14
 
@@ -11,7 +11,7 @@ decides ([price rule](../../frameworks/price-rule.md)).
 ## Brief to hand-in
 
 Brief: the month, the clients, the sheets (with their card dates),
-the run log, the vendor bills. Hand-in: the one-page margin bridge,
+the run log, the vendor bills. Hand-in: the one-page cost bridge,
 the forecast table, the flag list.
 
 ## Steps
@@ -41,7 +41,7 @@ the forecast table, the flag list.
 - Parts add to the total variance to the fil.
 - Each flag has a cause and an owner, or says "cause unknown".
 - No explanation is a word; each is a part and a driver.
-- Margin figure states its cost basis (actual, USD at 3.6725).
+- Each cost figure states its basis (actual, USD at 3.6725).
 
 ## Choosing
 

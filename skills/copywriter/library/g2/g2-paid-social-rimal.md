@@ -38,7 +38,7 @@ is held.
 - Reels text sits under the 44 limit and repeats the hook of the video.
 - Headline on feed: "Fresh beans, roasted in Dubai" (29); button "Shop
   now".
-- Arabic A1: "محمّصة في دبي، وتصلكم خلال 5 أيام من التحميص." (Gloss:
+- Arabic A1: «محمّصة في دبي، وتصلكم خلال 5 أيام من التحميص.» (Gloss:
   roasted in Dubai, reaches you within 5 days of roasting.) Written as
   Arabic, in the plural address Rimal's voice guide fixes.
 

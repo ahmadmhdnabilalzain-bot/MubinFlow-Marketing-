@@ -1,11 +1,15 @@
 # Production budget structure: above and below the line
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Verified: 2026-12-13
 
 A shoot is priced on a sectioned form so that every dirham has one
-home and a supplier quote can be matched to one line. The pack's
-own price rule (the owner's fixed price) covers API cost only; a shoot is a
-quote line apart ([pass-through](../../frameworks/pass-through-lines.md)).
+home and a supplier quote can be matched to one line. The agency's cost
+sheet covers API cost only; a shoot is a quote line apart, at its price
++ 20% to the client (4hp)
+([pass-through](../../frameworks/pass-through-lines.md)).
 
 ## When to use, and when not
 

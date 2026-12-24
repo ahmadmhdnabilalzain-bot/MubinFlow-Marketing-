@@ -40,8 +40,11 @@ wait on a person of its own.
 - The emblem may not be used in advertisements or for commercial
   purposes without permission from the state president [S27].
 - The flag's form and the conditions for printing and using it are set
-  by Cabinet resolution [S28]. We did not locate that resolution; ask
-  the client, or the client's counsel, for it before any flag use.
+  by Cabinet resolution [S28]. We did not locate that resolution.
+- In a client advertisement or product: no flag or emblem. Use a
+  colours-only design that does not copy the flag order or proportions.
+  The one exception is written permission for that use, sent to the
+  account lead. Government clients follow the entity guidelines.
 - A trade mark cannot be registered if it contains state symbols,
   flags, badges or imitations of them, or a religious symbol [unverified].
 - Rules: no flag or emblem on product packs, no flag as a texture or
@@ -147,8 +150,9 @@ wait on a person of its own.
   it is an automated read; it adds, it does not replace.
 - Avoid religion in the idea: fits all ads; religious text, divine
   names and prayer staging are off limits.
-- Show the nation only by the issued rules: flag, emblem and leaders
-  follow the entity's guidelines and the law [S27][S28][S29][S30].
+- Show the nation in colours only: no flag or emblem without written
+  permission; government clients follow entity guidelines
+  [S27][S28][S29][S30].
 - Seasonal rules: fits Ramadan and National Day work; see the Ramadan
   frameworks.
 - Representation in a multinational market: cast from the brand and

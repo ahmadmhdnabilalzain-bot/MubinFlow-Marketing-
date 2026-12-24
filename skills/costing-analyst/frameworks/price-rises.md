@@ -36,8 +36,8 @@ watch ([rate card](rate-card.md)).
 
 - **At renewal**: the owner sets the amount; a rise is the owner's
   decision, never worked out from the sheet.
-- **Mid-term**: none. The fixed term holds its amount (4qr); the cost of
-  a rate rise inside a term sits in the agency's result, and [vendor
+- **Mid-term**: none. The package is paid in full in advance (4qs); the
+  cost of a rate rise inside a term sits in the agency's result, and [vendor
   benchmarking](vendor-benchmarking.md) is the response.
 - **Pass-through lines** (permits, licences, venues): at cost, as
   separate lines ([pass-through lines](pass-through-lines.md)).

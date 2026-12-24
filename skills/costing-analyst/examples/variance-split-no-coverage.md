@@ -57,7 +57,7 @@ must equal A - S before any one-off is set aside.
 
 ## 6. New sheet (7 films, USD)
 - Class plan at the old rate, Claude as sheet: 214.54.
-- Class plan at 0.19, Claude re-counted: 210.65 before the re-count.
+- Class plan at 0.19: 210.65, with Claude not yet re-counted.
 The earlier sheet was 180.37 for eight films. Pricing is parked
 (4qq, 4qy): the Managing Director passes the new cost to the owner,
 and the owner's 90% stays everywhere.
