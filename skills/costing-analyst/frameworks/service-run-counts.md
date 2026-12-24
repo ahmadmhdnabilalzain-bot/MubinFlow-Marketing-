@@ -19,9 +19,9 @@ playbook changes size.
 - Creative Director review 0.580; Arabic Editor, written copy 0.361;
   Gulf Arabic Reader 0.448; Quality Reviewer, accept a picture 0.498.
 - Claude total 6.277. Stills: 3 route stills and 3 mock-up stills,
-  Nano Banana 3 at USD 0.133, / 0.9: 6 x 0.148 = 0.888. Files: exports
+  Nano Banana 3 at USD 0.059, / 0.9: 6 x 0.066 = 0.396. Files: exports
   none paid.
-- Sheet USD 7.17. Pricing is parked (4qq); the sheet shows cost only.
+- Sheet USD 6.68. Pricing is parked (4qq); the sheet shows cost only.
 - Round cost (information only, never a line): Logo Designer revision run
   0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
   The round is on the agency.
