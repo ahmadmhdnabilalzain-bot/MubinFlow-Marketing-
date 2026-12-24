@@ -845,6 +845,19 @@
 "line": 98,
 "says": "Road-sign rule: 30 to 40 ft per inch of letter height.",
 "becomes": "Do not apply to shop or vehicle signs; use 25 mm per 3 m."
+},
+{
+"file":
+"skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md",
+"line": 25,
+"says": "Height = distance x 2.78, x 2.08 or x 8.33.",
+"becomes": "25 mm per 3 m; road-sign rules are not used."
+},
+{
+"file": "skills/business-kit-designer/library/j3/sector-retail.md",
+"line": 25,
+"says": "Window headline at least 100 mm from 3 m.",
+"becomes": "No change; a headline may exceed the floor."
 }
 ]
 },
