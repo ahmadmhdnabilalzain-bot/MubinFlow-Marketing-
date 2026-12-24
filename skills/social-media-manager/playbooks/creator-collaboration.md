@@ -74,8 +74,8 @@ toggle says nothing about the TikTok; Tuesday's post needs its own.
 5. Write the brief: message, must-say, must-not-say, deliverables,
    formats, dates, usage rights, exclusivity, disclosure, client approval,
    metrics, payment terms. Do not script the creator's voice.
-6. Contract points: scope; fee and schedule; two revision rounds per
-   piece (4qr), a further round a new order; approval before posting;
+6. Contract points: scope; fee and schedule; the revision rounds per
+   piece the creator agrees; approval before posting;
    permit number and disclosure duty;
    content ownership and paid usage rights with duration and
    platforms; morality and brand-safety clause; takedown on request;

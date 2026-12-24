@@ -16,10 +16,12 @@ services bought on urgency.
 - Video: 4 seconds to 5 minutes for organic Pins; 9:16 recommended.
   [S101]
 - Up to 10 topic tags; plan two weeks ahead until the account shows a
-  longer scheduling window (the help pages differ); a "mark as AI-modified" option exists. [S102][S107]
+  longer scheduling window (the help pages differ); a "mark as
+  AI-modified" option exists. [S102][S107]
 - Pinterest says keywords belong in Pin titles and descriptions, board
   titles and descriptions and the site URL, in natural wording; it
-  advises about one new original Pin a week, and warns that resaving the same Pins can look like spam.
+  advises about one new original Pin a week, and warns that resaving
+  the same Pins can look like spam.
   [S105][S106]
 - API: Trial tier Pins are visible only to the creator; Standard
   access needs a review with a recorded demo. [S104] Create-Pin limits
@@ -42,9 +44,8 @@ services bought on urgency.
   square or vertical (2:3, 4:5, 9:16). Organic: 4 s to 5 min; video ad:
   4 s to 15 min, best at 6 to 15 s. [S100]
 - Performance page: 15 to 60 second video recommended; one original
-  Pin a week; schedule up to two weeks ahead on that page (the 30 days
-  above came from the Pin creation page; read both before promising);
-  repeated saves of the same Pins or re-uploads can be flagged as spam
+  Pin a week; repeated saves of the same Pins or re-uploads can be
+  flagged as spam
   and limit Pin creation. [S105]
 - Analytics: claim the website, or content saved from it counts only as
   saved content; the "Include saved Pins" filter shows saves not linked

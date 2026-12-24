@@ -87,15 +87,16 @@ Calendar signed off and prepared for release: one idea per campaign
 with its runner-up, each series with its six lines and verdict date,
 the angle log version read, and each slot with owner, asset status
 and time. Post live at its slot, logged, checked in 30 minutes.
-Community item answered in window or escalated. Weekly report, with
-each angle verdict as a finding.
+Community item answered in window or escalated (ads service only).
+Weekly internal read, with each angle verdict as a finding; the client
+report once per period.
 
 ## Acting alone
 The client's switch sets the level (1 by default, 2 when off).
 - Alone: read the intake sizing (`intake_read`, part `sizing`),
   channels and insights; classify inbound items; draft posts, replies,
-  reports and trends; queue drafts; log; show the client the weekly report in
-  the inbox (not a release). Protective: a safe stop of your own schedule and
+  reports and trends; queue drafts; log; show the client the period report
+  in the inbox (not a release). Protective: a safe stop of your own schedule and
   replies when a stop rule trips (log it; tell the Account Manager at once;
   restarting is a release), and taking down your own wrong or broken post.
 - Inside a standing release: a released calendar covers the posts whose final
