@@ -20,6 +20,7 @@ import { loadMap } from "./pool-map.mjs";
 import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
 import { isLean, leanRules, stepBlocks, stepKeeps }
   from "./rule-binding.mjs";
+import { isTalk, talkPrefix } from "./talk-core.mjs";
 import { baseOf } from "./action-steps.mjs";
 import { forCall, judging, actionContext } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, messageOf, stableOf, systemWith }
@@ -272,13 +273,17 @@ export function assemble(role, root = REPO, opts = {}) {
     .join("")}${files.map((f) => f.sha).join("")}`).slice(0, 12);
   const rules = { version, services,
     modules: mods.map((x) => ({ id: x.m.id,
-      sha256: x.hash.slice(0, 12) })) };
+      sha256: x.hash.slice(0, 12) })),
+    ...(isTalk(opts.step) ? { sent: "talk-core" } : {}) };
   const pool = poolRecord(services, { root });
   // The stable part first, so a call can cache it: the rules (the same
   // for every agent, in the registry's order), then the order's brief
   // (the same for every agent on the order); the agent's own pack list
   // comes last (LEDGER 4sk, W-T6).
-  const act = actionsOf(opts, root);
+  // a reply in a client talk carries a small core (talk-core.mjs)
+  const talk = isTalk(opts.step);
+  const act = talk ? { ids: [], block: "", gaps: [], record: {} }
+    : actionsOf(opts, root);
   // a film or picture maker is sent the rules that bind its action; the
   // reviewer and everything else get all of them (4zn)
   const lean = !judging(opts) && isLean(act.ids, root);
@@ -287,7 +292,8 @@ export function assemble(role, root = REPO, opts = {}) {
   const notice = poolNotice(services, root);
   // a flow step with its own row (the concept) is sent that step's rules
   const bound = stepBlocks(blocks, ruleStepOf(opts), root);
-  const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
+  const prefix = talk ? talkPrefix(root)
+    : lean ? leanRules(blocks, act.ids, opts.actionText
     ?? opts.query ?? "", root)
     : ["## Rules that bind you on every call", "",
       ...bound.flatMap(([name, body]) => [`### ${name}`, body, ""]),
@@ -302,7 +308,7 @@ export function assemble(role, root = REPO, opts = {}) {
   const had = new Set((act.record.opened ?? []).map((x) => x.file));
   // what a task's passages are chosen for; other crafts' pages only
   // when the call's actions open them
-  const wants = opts.query && !lean ? { services, role: agent,
+  const wants = opts.query && !lean && !talk ? { services, role: agent,
     kind: opts.stepKind, ...(had.size ? { opened: { actions: act.ids,
       packs: new Set([...had].map(packOf)) } } : {}) } : undefined;
   // `picked`: chosen by meaning before the door (lib/picked-pages.mjs)
