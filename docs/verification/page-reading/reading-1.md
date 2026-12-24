@@ -165,6 +165,31 @@ no fault found. Pages not listed are not signed.
   request, not with every feature (our own site; a client's is theirs, 4rz)."
   (4rz)
 
+### library/j10/csp-and-hardening.md
+
+- said: "Read the reports for a week of real traffic; group by"; says: "On a
+  client's site the client reads the reports (4rz); group by" (4rz)
+- said: "Keep the report endpoint on."; says: "A report endpoint, where kept, is
+  the client's own (4rz)." (4rz)
+
+### library/j10/nakheel-gallery-entry.md
+
+- said: "is compared for two weeks after the intro change."; says: "is the
+  client's to compare after the intro change (4rz)." (4rz)
+
+### library/j10/souq-launch-hardening.md
+
+- said: "Report-only for 7 days (their existing site); two old tags were
+  removed."; says: "Two old tags were named for the client to remove (4rz)."
+  (4rz)
+
+### library/j10/web-quality-to-handoff.md
+
+- said: "triage a report-only week, then enforce."; says: "hand the client the
+  report-only steps; they run the week (4rz)." (4rz)
+- said: "would not allow; next review date."; says: "would not allow (no watch
+  after delivery, 4rz)." (4rz)
+
 ### library/m13/physics-on-the-web.md
 
 - said: "pushes 40 spheres is physics; spheres that float"; says: "pushes 40
