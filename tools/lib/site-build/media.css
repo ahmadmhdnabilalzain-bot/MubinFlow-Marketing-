@@ -1,6 +1,9 @@
 /* The order's made media under the page's own words: one grid cell, the
    medium in its own room (beside the words on a wide screen, below them
    on a phone) on the still's ground, so no edge shows. */
+/* an opening the medium follows fills the first screen: the medium's
+   still is below it at every size, so it loads lazily everywhere */
+.hero:has(+.mf-media){min-height:100svh;display:grid;align-content:center}
 .mf-media{display:grid;position:relative;overflow:clip}
 .mf-media>*{grid-area:1/1;min-width:0}
 .mf-media-host{position:relative;min-height:100svh}
