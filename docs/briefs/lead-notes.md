@@ -844,3 +844,21 @@ He asked. The causes, so the next lead does not repeat them:
   minutes with another load beside it. Never run a second one.
 - regen.sh during a merge drops the other branch's spend rows: commit the
   merge first (mended on w-no-operator).
+
+## 24 December, 20:15Z
+
+- A worker that waits for a brief behind a slow push ends its turn: send
+  the brief whole in the message instead.
+- A worker for one page ran the whole test suite. Every brief now names
+  the few checks it needs.
+- The case list is 54, counted from the files; "52" and "53" were wrong.
+- Two paid Sonnet calls were made by a test run on w-strategy-first before
+  its guard; none since.
+
+## 24 Dec, 20:45Z
+
+- Reading one case of each clean-pool lane beside its sheets found a fault
+  in five of six, never in the pictures, always in a sentence that claims
+  more ("price on the cards", "every button amber", "one cold grade").
+  The writer's own check does not see it: another lane must hold each case
+  against its sheets, and the picture table is checked by the tool.

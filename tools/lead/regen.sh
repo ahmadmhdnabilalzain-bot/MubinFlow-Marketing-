@@ -3,6 +3,7 @@
 cd "${1:-.}" || exit 1
 set -o pipefail
 (npm run -s gen && npm run -s gen:web-blocks && node tools/gen-owner-terms.mjs \
+  && node --import tsx tools/step-tools.mjs --write \
   && node tools/build-pool.mjs \
   && node tools/pool.mjs ingest-generated \
   && node tools/pool.mjs ingest-changed) 2>&1 | tail -12 || echo "GENERATORS FAILED: read the lines above"
