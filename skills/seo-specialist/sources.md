@@ -410,13 +410,14 @@
 - tier: P
 - supports: ccTLD and URL structure for international sites
 ## S42
-- title: Digital 2026: The United Arab Emirates
+- title: Digital 2027: The United Arab Emirates
 - publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
-- published: 2025-11-05
-- retrieved: 2026-12-06
+- url: https://datareportal.com/reports/digital-2027-united-arab-emirates
+- published: 2026-11-04
+- retrieved: 2026-12-10
 - tier: S
-- supports: UAE internet users and penetration
+- supports: 11.5 million internet users, 99 per cent, and 24.9 million
+  cellular connections, October 2026
 ## S43
 - title: Search engine market share, United Arab Emirates
 - publisher: StatCounter Global Stats

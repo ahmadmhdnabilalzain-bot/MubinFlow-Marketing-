@@ -539,3 +539,10 @@ Line numbers are those of the text as read.
   line 26. Said: both editions.
   Now: every edition.
   Why: 5bf.
+- skills/quality-reviewer/library/measured-qc/web-qa-run.md: held a
+  real-iPhone pass for any order; now for the owner's own site only, else
+  emulated.
+- skills/quality-reviewer/library/measured-qc/web-qa.md: offered a device farm
+  or physical phone for clients; now emulated, stated as an engine pass.
+- skills/quality-reviewer/library/measured-qc/web-qa.md: payment-flow run
+  named a real iPhone route; now emulated, real only on the owner's own site.

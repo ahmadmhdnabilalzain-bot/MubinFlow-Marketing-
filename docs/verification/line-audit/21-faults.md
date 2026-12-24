@@ -448,3 +448,5 @@ Each entry: file, line as read, what it said, what it says now, why.
   (RULINGS).
 - skills/costing-analyst/SKILL.md line 81. Said: owner decides on any proposal.
   Now: MD signs it off. Why: no person of ours releases.
+- skills/creative-director/frameworks/coaching-makers.md: said a maker may be
+  a freelancer; now an agent role only. We have no freelancers.
