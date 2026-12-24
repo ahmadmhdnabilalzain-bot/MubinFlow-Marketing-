@@ -20,7 +20,8 @@ export async function hostTeamSeat(env: Env): Promise<TeamSeat> {
   return async (client) => {
     // a config with no switch is held
     if (c.loopConfig().reviewHold?.held !== false) return null;
-    const read = await readerOf(env, { job: `INT-team-${client}` });
+    const read = await readerOf(env, { job: `INT-team-${client}`,
+      service: "social-content" });
     if (!read) return null;
     const seat: Seat = async (a) => ({ text: await read({ role: a.seat,
       system: a.system, task: a.task }) });

@@ -18,9 +18,12 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 /** The job a door is metered under, the variable that sets its cap
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
-  service: string };
-/** A reader judges; the door wants the service it reads for. */
-export type ReadOpts = Omit<AskOpts, "service"> & { service?: string };
+  /** The door refuses a call that names no service (4tz). */
+  service: string;
+  /** The call restates the brief itself, so it comes before the study
+   * and carries no sector bar. */
+  preBrief?: boolean };
+export type ReadOpts = AskOpts;
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -69,7 +72,8 @@ Promise<Ask | null> {
       service: o.service, actions: ACTIONS[o.service] ?? ["ad-copy"],
       task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
-        service: o.service }, () =>
+        service: o.service,
+        ...(o.preBrief ? { preBrief: true } : {}) }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
     if (r.held) throw new Error("review held (4ts): the draft is not final");
@@ -79,13 +83,13 @@ Promise<Ask | null> {
 
 /** A reader's one metered call, no generation loop: it judges, it
  * writes nothing the client sees (a yes-or-no reading). */
-export async function readerOf(env: Env, o: ReadOpts = {}):
+export async function readerOf(env: Env, o: ReadOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root,
-    ...(o.service ? { service: o.service } : {}) }, () => c.claudeAsk({
+    job, step: role, role, root, service: o.service,
+    ...(o.preBrief ? { preBrief: true } : {}) }, () => c.claudeAsk({
     model: "claude-sonnet-5-6", system, task }))).text;
 }

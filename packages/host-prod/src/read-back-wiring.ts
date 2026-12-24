@@ -10,7 +10,8 @@ type Env = Record<string, string | undefined>;
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
 /** Each client's asking is metered and capped on its own. */
 export const readBackJob = (client: string) => ({
-  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD" });
+  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD",
+  service: "website", preBrief: true });
 
 const WRITE = "Restate this client's order on one short page, in plain "
   + "words, in English and Modern Standard Arabic. Use only what is "
@@ -40,7 +41,7 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   page: async (o) => {
     if (held()) return null;
     const job = readBackJob(o.client);
-    const write = await askOf(env, { ...job, service: "website" });
+    const write = await askOf(env, job);
     const check = await readerOf(env, job);
     if (!write || !check) return null;
     const task = JSON.stringify({ order: o.facts,
