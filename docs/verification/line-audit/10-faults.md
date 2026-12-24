@@ -65,3 +65,11 @@
   rival's Arabic register; now the Arabic pack judges. Why: RULINGS.
 - docs/research/taste-and-anti-slop.md:83: said Gulf tells need a native
   reader; now the Arabic gate and editor. Why: RULINGS.
+- docs/standards/automated-review.md:63: let the three-reader panel pass
+  Arabic alone; now says it passes nothing alone, the Arabic gate with
+  the Opus second check does. Why: RULINGS (4me, 4mn).
+- docs/standards/app-design.md:41: "about 8 percent larger"; the CSS
+  is 6 to 17 percent; now says so. Why: app-tokens.css.
+- docs/standards/app-design-study.md:124-125: cited a design-foundations
+  "10 percent" rule that the pack does not have; now points to
+  app-design.md. Why: phone-sizes-arabic.md sizes by x-height.
