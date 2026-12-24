@@ -15,35 +15,50 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Gaps
 
-- design-deliverable/creative-director/sign-off/see-made
+- design-deliverable
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- rough-cut/creative-director/sign-off/see-made
+- rough-cut
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- video-deliverable/creative-director/sign-off/see-made
+- video-deliverable
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- concept-preview/operations-manager/sign-off/see-made
+- concept-preview
+  operations-manager/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- website-concept-pictures/creative-director/sign-off/see-made
+- website-concept-pictures
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- website-visuals/creative-director/sign-off/see-made
+- website-visuals
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- website-design/creative-director/sign-off/see-made
+- website-design
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- website-build/operations-manager/sign-off/see-made
+- website-build
+  operations-manager/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- logo-routes/creative-director/sign-off/see-made
+- logo-routes
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- business-kit/creative-director/sign-off/see-made
+- business-kit
+  creative-director/sign-off/see-made
   size M: signer has no tool that shows it the made pictures
-- logo-routes/logo-designer/start/make-picture
+- logo-routes
+  logo-designer/start/make-picture
   size M: media_make is closed to the logo designer
-- business-kit/business-kit-designer/start/make-picture
+- business-kit
+  business-kit-designer/start/make-picture
   size M: media_make is closed to this role
-- business-kit/business-kit-designer/start/brand-files
+- business-kit
+  business-kit-designer/start/brand-files
   size S: brand_kit lists the graphic designer only
-- brand-guidelines/creative-director/start/brand-files
+- brand-guidelines
+  creative-director/start/brand-files
   size S: brand_kit lists the graphic designer only
-- trend-watch/trend-analyst/start/public-data
+- trend-watch
+  trend-analyst/start/public-data
   size S: public_read does not list the trend analyst
 
 ## account-manager

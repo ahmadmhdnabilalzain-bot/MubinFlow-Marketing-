@@ -28,8 +28,10 @@ const IDLE_MS = 10 * 60_000;
 type Live = { walk: Walk; dir: string; idle: NodeJS.Timeout };
 const open = new Map<string, Live>();
 
-/** For tests and a host that serves its own pages. */
-export type MarketingWalkHost = { allowLocal?: boolean };
+/** For tests and live runs that serve their own pages on this machine:
+ * `ownHosts` stand for the client's. Unset in every real host. */
+export type MarketingWalkHost = { allowLocal?: boolean;
+  ownHosts?: string[] };
 
 export async function marketingWalkEnd(key: string): Promise<void> {
   const l = open.get(key);
@@ -50,6 +52,11 @@ function touch(key: string, l: Live): void {
 /** The client's own hosts: its website and the links it gave. */
 async function hostsOf(env: MarketingToolEnv, start: string):
   Promise<string[] | null> {
+  const mine = env.opts.walk?.ownHosts;
+  if (mine) {
+    const h = new URL(start).hostname.toLowerCase();
+    return mine.includes(h) ? mine : null;
+  }
   const g = await marketingClientGiven(env);
   const links = g.links.filter((u) => !marketingSiteIsSocial(u));
   if (!marketingSiteOwn(start, g.website, links)) return null;

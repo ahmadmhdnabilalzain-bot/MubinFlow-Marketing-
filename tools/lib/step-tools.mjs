@@ -86,7 +86,9 @@ export function stepTable(d, rows) {
     ...Object.entries(count).map(([k, n]) => `- ${k}: ${n}`), "",
     "## Gaps", ""];
   for (const g of d.needs.gaps) {
-    out.push(`- ${g.key}`, `  size ${g.size}: ${g.why}`);
+    const [artifact, ...rest] = g.key.split("/");
+    out.push(`- ${artifact}`, `  ${rest.join("/")}`,
+      `  size ${g.size}: ${g.why}`);
   }
   if (!d.needs.gaps.length) out.push("None listed.");
   let agent = "";

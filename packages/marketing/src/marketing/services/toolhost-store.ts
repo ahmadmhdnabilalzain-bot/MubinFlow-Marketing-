@@ -23,7 +23,8 @@ const refused = (why: string) =>
 async function listingWhy(env: MarketingToolEnv, url: string):
   Promise<string | null> {
   const g = await marketingClientGiven(env);
-  return marketingSiteOwn(url, null, g.links) ? null
+  return marketingSiteOwn(url, null, g.links)
+    || await marketingClientSaid(env, url) ? null
     : "the listing is not one the client gave: ask for its address";
 }
 
