@@ -56,8 +56,8 @@ cinema's check; say "to the spec supplied, probed".
 
 Every piece is graded and delivered at the best upload size of its
 network (packages/delivery-profiles). Films are 1080p or 720p only,
-never 4K
-YouTube (LEDGER 4dc). A social cut is not graded at cinema levels or
+never 4K, whatever
+YouTube allows (LEDGER 4dc). A social cut is not graded at cinema levels or
 sized for a cinema file.
 
 ## One delivery table

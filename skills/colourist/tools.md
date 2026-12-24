@@ -4,10 +4,10 @@ Read when you drive an engine, a probe, or the edit suite. Tool names
 and menu labels move with versions; read the installed manual before
 you rely on one [unverified].
 
-## DaVinci Resolve Studio (finishing engine)
+## DaVinci Resolve Studio (not bought, LEDGER 4bv)
 
-- Use: the grade of record: correction, match, look, scopes, render.
-  Resolve Studio is the paid edition (listed at $295 on the vendor
+- Use: only where a host passes it: correction, match, look, scopes,
+  render. Resolve Studio is the paid edition (listed at $295 on the vendor
   page, 2026-12-07); the vendor describes 32-bit float processing, its
   own colour science and a wide-gamut space [S16]. Which of its
   features are Studio only: the vendor page lists temporal noise
@@ -30,8 +30,8 @@ you rely on one [unverified].
 ## Which engine does what here
 
 `film_finish` runs a Blender engine by default; Resolve runs only
-where the host passes it (a GPU and a Studio licence have been asked
-for, not given). That engine refuses a grade inside a mask and skin
+where the host passes it (Resolve Studio is not bought, LEDGER
+4bv). That engine refuses a grade inside a mask and skin
 protection in a look (secondary-grading). Node-tree work is specified
 in resolve-node-finishing; other tools in tool-fluency.
 

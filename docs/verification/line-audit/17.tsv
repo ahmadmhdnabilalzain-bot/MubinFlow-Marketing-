@@ -1,0 +1,74 @@
+skills/client-onboarding/playbooks/discovery-interview.md	121	961901a1029b	-	0	Derive ten intake questions, ask each gap once or assume
+skills/client-onboarding/playbooks/inherited-account-and-billing.md	113	1e7cfeb602a0	-	0	Move an inherited account without shared logins, client card first
+skills/client-onboarding/playbooks/kickoff-meeting.md	141	cbea1e1f0f40	974bf36e778d	3	Send a written kick-off note, never hold a meeting
+skills/client-onboarding/playbooks/lead-a-non-marketer.md	57	e81cffe425f5	-	0	Recommend answers for clients who do not know marketing
+skills/client-onboarding/playbooks/platform-setup-and-audit.md	135	20099c00459f	fccf4dd51167	1	Set up platform assets and audit tracking before spend
+skills/client-onboarding/playbooks/project-setup.md	125	b77a6e824cfa	-	0	Create workspace, approval rules, dated timeline for the order
+skills/client-onboarding/playbooks/regulated-launch-path.md	161	1c3d64bb1291	a34d428e5820	1	Plan a permit-gated launch backward from the public date
+skills/client-onboarding/playbooks/remove-a-former-agency.md	88	757887978070	-	0	Remove a dismissed agency's access after exports and admin proof
+skills/client-onboarding/playbooks/takeover-baseline.md	127	5658b6b631e3	-	0	Test a former agency's ROAS claim against shop ceilings
+skills/client-onboarding/playbooks/triage-qualify-enquiry.md	109	76446137abca	-	0	Qualify, redirect or decline an intake with evidence
+skills/client-onboarding/playbooks/welcome-and-setup.md	139	717a2cb405f3	-	0	Welcome the client and guide the set-up screens
+skills/client-onboarding/playbooks/write-client-brief.md	146	54fb9f7abc3c	cc839eabd00c	1	Write a labelled client brief from intake and site
+skills/client-onboarding/sources.md	974	c95adde35326	-	0	Lists sources with dates and what each one supports
+skills/client-onboarding/templates/access-checklist.md	80	57cc85df68f0	-	0	Records each access grant, owner and status, no passwords
+skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	d972d9cb3ddd	2	Shapes the signed client brief every agent reads
+skills/client-onboarding/templates/onboarding-pack.md	85	87ce50dc1e2c	-	0	Shapes welcome, walk-through, setup, timeline for the client
+skills/client-onboarding/tools.md	91	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
+skills/client-onboarding/uae.md	194	7b79268ab3a4	95194bed3fac	1	Gives UAE intake rules: licence, language, permits, money
+skills/colourist/checklists/pre-handoff.md	57	3bc5746e94b5	-	0	Makes the colourist check file, tags and records before hand-off.
+skills/colourist/checklists/review-check.md	33	b0e32fb71bde	-	0	Makes a reviewer pass or fail a grade on listed evidence.
+skills/colourist/examples/grade-pass-rimal.md	94	b2ce8c023964	2a79ddc986b1	1	Shows a full grade pass for a fictional coffee film.
+skills/colourist/examples/grade-pass-sahaab.md	81	e0cd22f1d2da	-	0	Shows a clinic grade pass with no treatment claims.
+skills/colourist/frameworks/arabic-and-bilingual.md	159	80fffea5a9a6	3de7d7a18243	1	Keeps Arabic titles and lamps readable through grade and encode.
+skills/colourist/frameworks/cdl-and-lut-discipline.md	110	ee9b1210f05f	-	0	Decides when a CDL or a LUT carries a grade.
+skills/colourist/frameworks/cinema-and-hdr-finishing.md	106	11e492d85974	-	0	Sets what cinema and HDR finishing need and who owns it.
+skills/colourist/frameworks/colour-pipeline.md	172	3bf318507cd2	-	0	Sets input, working and output spaces for each source.
+skills/colourist/frameworks/generated-footage-faults.md	102	23668d901e25	-	0	Lists faults of generated footage and the fix for each.
+skills/colourist/frameworks/hdr-and-wide-gamut.md	179	d6fb9098fe35	dcf8755754f4	1	Decides whether HDR is promised and how it is proved.
+skills/colourist/frameworks/hdr-reference-levels.md	163	c2eb203a7adc	-	0	Gives HDR code and nit levels for reference white.
+skills/colourist/frameworks/looks-by-sector.md	136	3697583b4c8b	-	0	Gives a starting look per business sector, proved on footage.
+skills/colourist/frameworks/masters-and-spec.md	115	4001d4fab680	cd8b68215836	1	Sets master and delivery specs with sizes, rates and tags.
+skills/colourist/frameworks/measures-and-tolerances.md	152	fa1e05acb7c0	-	0	Gives the tolerances a shot must pass before hand-off.
+skills/colourist/frameworks/photosensitivity-flash-tests.md	127	69a18806806d	47a5604c61f9	1	Runs the flash test a film must pass before release.
+skills/colourist/frameworks/platform-re-encoding.md	145	cd20b02380f3	-	0	Tells what platforms do to a file after upload.
+skills/colourist/frameworks/reading-scopes.md	161	2b3c9c5ccc43	baee5723c774	1	Teaches reading scopes so grades are judged by numbers.
+skills/colourist/frameworks/skin-tone-range.md	125	2f0c747ebb35	-	0	Holds skin tones in bands per person across shots.
+skills/colourist/frameworks/tool-fluency.md	79	552fd6f1d574	f4eba9005432	1	Maps the craft onto other tools a client may use.
+skills/colourist/frameworks/two-engines.md	95	394819453a22	5fa16deab4fb	1	Maps the craft onto Blender and Resolve with their limits.
+skills/colourist/library/h3/aces-2-output-ids-and-gamut.md	180	5061a1ae10b0	-	0	Names ACES 2.0 output IDs and when gamut compression applies.
+skills/colourist/library/h3/aces-transforms.md	106	a8ecea2b0db1	-	0	Explains ACES encodings and when to use the ACES route.
+skills/colourist/library/h3/camera-curves.md	126	abd7dfee1dde	-	0	Gives log curve codes to check exposure and decode.
+skills/colourist/library/h3/chroma-and-illuminants.md	94	64041bed5f60	-	0	Explains chroma subsampling and light temperature for grading.
+skills/colourist/library/h3/colour-scripts.md	100	9b82e3427ae0	-	0	Plans and measures a colour arc across a film.
+skills/colourist/library/h3/container-tags.md	123	8c4a409c24ef	-	0	Sets colour tags on files and how to prove them.
+skills/colourist/library/h3/daleel-night-call-film.md	103	b59e85080b93	-	0	Shows day for night on a fictional home care film.
+skills/colourist/library/h3/day-for-night.md	117	5accba43d063	0d9fc9c01364	1	Gives a day to night recipe and its traps.
+skills/colourist/library/h3/delivery-limits.md	124	75e2a48d80b0	-	0	Sets broadcast, screen, print and text contrast limits.
+skills/colourist/library/h3/dolby-vision-and-hdr-trims.md	123	6e67bd925641	-	0	Explains HDR formats, trims and what the owner must buy.
+skills/colourist/library/h3/hdr-master-and-sdr-trim.md	99	b54d08d58475	-	0	Runs an HDR master and a second graded SDR version.
+skills/colourist/library/h3/index.md	65	7e8ec2746d58	-	0	Lists the colour pipeline reference files and when to read.
+skills/colourist/library/h3/look-and-time-of-day.md	89	344492317845	-	0	Turns mood words into numbers and fixes wrong hours.
+skills/colourist/library/h3/looks-catalogue.md	121	3c170de5cfe7	-	0	Gives named looks, glow and grain with measured numbers.
+skills/colourist/library/h3/memory-colours.md	117	2cb1dfafbddf	-	0	Holds familiar colours of skin, sand, sky and sea.
+skills/colourist/library/h3/phone-screens-and-peaks.md	95	0d885885893b	-	0	Judges a grade for phone screens without a phone.
+skills/colourist/library/h3/pipeline-for-a-source.md	105	89ad6749d6e4	-	0	Chooses and proves a colour pipeline for mixed sources.
+skills/colourist/library/h3/relight-and-primaries.md	124	9691c0cb6c40	-	0	Predicts lift, gamma, gain, contrast and relight moves.
+skills/colourist/library/h3/resolve-colour-management.md	131	ec889228d00e	-	0	Explains Resolve colour management modes and presets.
+skills/colourist/library/h3/rimal-phone-launch-pipeline.md	84	f2311c1b87a5	-	0	Shows mixed phone, camera and render sources graded together.
+skills/colourist/library/h3/sahaab-hdr-or-sdr-decision.md	100	c08914d56742	-	0	Shows choosing SDR and a tone map for a clinic film.
+skills/colourist/library/h3/tonemap-operators.md	122	f9a3589eb740	-	0	Compares HDR to SDR tone map operators on numbers.
+skills/colourist/library/h3/video-metadata-messages.md	120	8a3d40c7d0ff	-	0	Records AI usage and signing messages a video can carry.
+skills/colourist/library/m8/alternatives-rejected.md	88	a9d5ab6d5888	-	0	Records rejected looks and routes with evidence.
+skills/colourist/library/m8/example-rimal-recut-handoff.md	108	bdc9080bc802	478b3bac2105	1	Shows a re-cut grade handed to a post house.
+skills/colourist/library/m8/ffmpeg-colour-filters.md	140	d3aaaf00bb79	-	0	Gives measured FFmpeg colour filter effects and traps.
+skills/colourist/library/m8/fusion-and-fairlight-touchpoints.md	89	8e3c4fd337d2	-	0	Sets what the colourist does beside compositing and sound.
+skills/colourist/library/m8/grade-round-trip.md	99	315e9b16856f	-	0	Checks relinks and moves a grade between tools.
+skills/colourist/library/m8/index.md	49	090e4031d242	-	0	Lists tool and hand-off reference files and when to read.
+skills/colourist/library/m8/measure-in-code.md	98	3c9e7c986cac	-	0	Measures a grade per frame and pixel in code.
+skills/colourist/library/m8/ocio-tools-and-lut-baking.md	116	c7044710cefe	-	0	Bakes and checks LUTs with OpenColorIO tools.
+skills/colourist/library/m8/open-colour-tools-stills.md	84	436cc301db8b	-	0	Uses free tools for stills and warns about views.
+skills/colourist/library/m8/playbook-grade-handoff-and-qc.md	95	8709a8982046	-	0	Runs a measured grade hand-off with a quality gate.
+skills/colourist/library/m8/probes-and-profiling.md	109	124b90c1dd02	-	0	States what is unknown when no screen probe exists.
+skills/colourist/library/m8/resolve-node-tree.md	130	b1aa9e6127d2	-	0	Specifies Resolve node trees, mixers and grade levels.
+skills/colourist/library/m8/resolve-studio-colour-tools.md	112	65e5373965ed	-	0	Marks Studio-only tools as needing the owner, with alternatives.

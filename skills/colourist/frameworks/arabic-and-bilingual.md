@@ -125,8 +125,8 @@ cure on the type side is the designer's.
 
 ## Candle flicker against a fault
 
-Real flame moves: its own luma may swing 10 to 20 per cent and the
-light on nearby faces breathes. That is the picture. A fault moves
+Real flame moves: its own luma may swing 10 to 20 per cent [judgment]
+and the light on nearby faces breathes. That is the picture. A fault moves
 what no flame lights.
 
 1. Measure flicker on a patch the flame does not reach (a far wall, a
