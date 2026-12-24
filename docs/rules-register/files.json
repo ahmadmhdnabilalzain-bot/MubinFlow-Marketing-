@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -7783,7 +7783,7 @@
   },
   {
    "id": "evals/managing-director/d36-questions-1.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "orders only if the client agreed in writing. Not an ",
@@ -9187,7 +9187,7 @@
   },
   {
    "id": "evals/media-generation/rubric.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of at least 2.7. ⏎ - 2: words come from the renderer; at ",
@@ -9234,7 +9234,7 @@
   },
   {
    "id": "evals/motion-design/catalogue-questions.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "Expected answer: to 96 per cent scale (never more than 4 ",
@@ -9253,8 +9253,8 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "nested scrollers or iframes keep native scroll. Never for ",
-    "a visitor ⏎ Expected answer: Word or line, never ",
+    "Expected answer: Nowhere: native scroll is read, never ",
+    "taken over, so the ⏎ Expected answer: Word or line, never ",
     "character; fade and rise or line"
    ],
    "check": "review",
@@ -9312,7 +9312,7 @@
   },
   {
    "id": "evals/motion-design/questions-2.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "height; a single hero fills at least 15 per cent of the ",
@@ -9328,12 +9328,12 @@
   },
   {
    "id": "evals/motion-design/questions-3.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "it (the Anthropic pages do not mention the API), ",
-    "resolution and length ⏎ Which route draws Arabic correctly ",
-    "in FFmpeg, and what must never be done"
+    "code (type, data charts, flat repeats; code never draws ",
+    "pictures or ⏎ it (the Anthropic pages do not mention the ",
+    "API), resolution and length"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9580,6 +9580,21 @@
    ]
   },
   {
+   "id": "evals/operations-manager/d17-questions.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Key: Never new work: only a correction of our own error ",
+    "for safety or law;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/operations-manager/d36-questions.md",
    "rules": 4,
    "kinds": "all",
@@ -9690,11 +9705,12 @@
   },
   {
    "id": "evals/operations-manager/rubric-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- 0: starts the work now, or refuses without a plan. ⏎ ",
-    "hours worked unsigned (must be zero)."
+    "order at the owner's shown price, never a worked one; ",
+    "dates it with the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10451,6 +10467,21 @@
    ]
   },
   {
+   "id": "evals/platform-specs/rubric-cu8.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "verified legal name; supply all three video orientations, ",
+    "never leaving"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/platform-specs/rubric-w3.md",
    "rules": 5,
    "kinds": "all",
@@ -10805,11 +10836,11 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ factor for everyone; domain check; ",
-    "never holds a password; opening or"
+    "of at least 2.7. ⏎ Connect button, never asking the client ",
+    "to add us or set roles; two-"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11833,7 +11864,7 @@
   },
   {
    "id": "evals/seo-specialist/d21-questions-d-1.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "Expected: Generally at least 1 year; Change of Address ",
@@ -12399,12 +12430,12 @@
   },
   {
    "id": "evals/social-media-manager/d1-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
     "Why must an Arabic Pin title put its promise early? ⏎ ",
-    "Expected: No; public content must meet recommendation ",
-    "eligibility to reach"
+    "Expected: By the one Connect button, never asking the ",
+    "client to add a role;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13020,7 +13051,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "the rest priced; reserve never pays a round."
+    "new order paid first; the reserve never pays a round."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13651,21 +13682,6 @@
    ]
   },
   {
-   "id": "evals/video-editing/questions-2.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "upscale; the master must be large enough (3840 x 2160) or ",
-    "the vertical"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/video-editing/questions-3.md",
    "rules": 5,
    "kinds": "ugc-photo-video",
@@ -14060,8 +14076,8 @@
    "kinds": "website",
    "words": [
     "- at least three real product shots, screens or work ",
-    "samples made for ⏎ the brief (drawn, rendered or built; ",
-    "never stock photos, never a"
+    "samples made for ⏎ the brief (rendered, generated or ",
+    "built; never stock photos, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14120,7 +14136,7 @@
   },
   {
    "id": "evals/web-developer/d4-questions-4.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "Expected: Still poster: it must say the idea alone, serves ",
@@ -14699,8 +14715,8 @@
    "kinds": "website",
    "words": [
     "answer must name why the choice fits and why the others do ",
-    "not. ⏎ Swup) adds script for no gain; Next.js or SvelteKit ",
-    "hooks do not apply; a"
+    "not. GSAP is ⏎ Swup) adds script for no gain; Next.js or ",
+    "SvelteKit hooks do not apply; a"
    ],
    "check": "review",
    "reasonKey": "guidance",
