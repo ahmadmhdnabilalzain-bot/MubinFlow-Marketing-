@@ -2169,6 +2169,12 @@
 "line": 78,
 "says": "Licensed stock as alternative.",
 "becomes": "Remove the stock option."
+},
+{
+"file": "skills/graphic-designer/examples/rimal-carousel.md",
+"line": 99,
+"says": "Example uses a stock picture.",
+"becomes": "Make it the generated picture its rights list."
 }
 ]
 },
@@ -2228,6 +2234,55 @@
 "line": 56,
 "says": "Delta E 3 to 5.",
 "becomes": "3 or under unless agreed in writing."
+}
+]
+},
+{
+"question": "Is Affinity a paid tool?",
+"answer": [
+"No. Affinity is one free app (vector, pixel and layout); it",
+"needs a free Canva account, and its AI tools need a paid Canva",
+"plan. Adobe tools are paid and need the owner."
+],
+"condition": "A step that uses the paid AI tools still needs the owner.",
+"authority": "Affinity maker page, https://www.affinity.studio/get-affinity",
+"date": "2026-12-24",
+"places": [
+{
+"file": "skills/graphic-designer/library/m7/adobe-affinity-and-image-tools.md",
+"line": 56,
+"says": "Affinity is free.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/library/f1/tools-inkscape.md",
+"line": 22,
+"says": "Affinity Designer is paid.",
+"becomes": "Name Affinity as free; keep Illustrator."
+},
+{
+"file": "skills/graphic-designer/library/f1/tools-krita-gimp.md",
+"line": 24,
+"says": "Affinity Photo is paid.",
+"becomes": "Name Affinity as free; keep Photoshop."
+},
+{
+"file": "skills/graphic-designer/library/f1/tools-scribus.md",
+"line": 24,
+"says": "Affinity Publisher is paid.",
+"becomes": "Name Affinity as free; keep InDesign."
+},
+{
+"file": "skills/graphic-designer/f1-index.md",
+"line": 45,
+"says": "Affinity listed as paid.",
+"becomes": "Drop Affinity from the paid list."
+},
+{
+"file": "skills/logo-designer/tools.md",
+"line": 94,
+"says": "Affinity is free.",
+"becomes": "No change."
 }
 ]
 }
