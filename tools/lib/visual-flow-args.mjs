@@ -49,6 +49,7 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//     [--said "<the sentence the word was in>"]
 //   node --import tsx tools/visual-flow.mjs new-concepts <order.json>
 //     --said "<words>" --by owner  (sets the signed concept round aside)
 //   node tools/visual-flow.mjs make <order.json> website-concept
