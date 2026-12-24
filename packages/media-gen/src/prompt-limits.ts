@@ -31,7 +31,8 @@ export type Limit = {
 };
 
 export const LIMITS: Record<Family, Limit> = {
-  "muse": { softWords: 300, hardChars: 4000, basis: "ours",
+  // fal's smallest endpoint cap (road page); 300 words is our advice
+  "muse": { softWords: 300, hardChars: 31_964, basis: "maker",
     seconds: { min: 4, max: 30 }, aspects: ["16:9", "9:16", "4:3", "3:4",
       "1:1", "21:9"],
     refs: { image: 20, video: 5, audio: 5, all: 30 } },
