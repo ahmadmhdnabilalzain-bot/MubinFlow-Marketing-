@@ -20,10 +20,22 @@ const sharp = createRequire(new URL(
 const workspace = (file) => import(new URL(
   `../../packages/site-workspace/src/${file}.ts`, import.meta.url).href);
 
-/** The writer's scene seen by one camera: an orbit of `count` views. */
+const GROUND = '#101010';
+/** The sharpest change between neighbours that a soft shadow makes,
+ * in levels of 255. */
+const STEP = 12;
+/** Read this far inside: the denoiser leaves odd pixels on the border. */
+const IN = 2;
+
+/** The writer's scene seen by one camera: an orbit of `count` views.
+ * The floor only catches the shadow, so no floor or light edge can be
+ * in a frame; the flat ground is laid under it after the render. */
 export function sceneFor(spec, { width, height, count, fit }) {
   const elevationDeg = spec.camera?.views?.[0]?.elevationDeg ?? 20;
   return { ...spec, canvas: { width, height }, samples: 16,
+    ground: spec.ground ?? spec.background?.color ?? GROUND,
+    background: { transparent: true },
+    floor: { color: spec.floor?.color ?? GROUND, shadowCatcher: true },
     passes: ['beauty'], camera: { ...spec.camera, ...(fit ? { fit } : {}),
       views: [{ type: 'orbit', count, elevationDeg }] } };
 }
@@ -33,8 +45,41 @@ export async function framesOf(render, spec, out) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'scene.json'),
     JSON.stringify(spec, null, 1));
-  const got = await render(spec, out);
-  return got.manifest.frames.map((f) => path.resolve(out, f.files.beauty));
+  const { ground, ...scene } = spec;
+  const got = await render(scene, out);
+  const frames = got.manifest.frames.map((f) =>
+    path.resolve(out, f.files.beauty));
+  for (const f of frames) {
+    const flat = await sharp(fs.readFileSync(f))
+      .flatten({ background: ground }).png().toBuffer();
+    fs.writeFileSync(f, flat);
+  }
+  return frames;
+}
+
+/** Throws where something hard crosses the top or a side of a frame: a
+ * floor edge, or a subject cut by the frame. A soft shadow may. */
+export async function checkEdges(frames) {
+  for (const f of frames) {
+    const { data, info: { width, height, channels } } = await sharp(f)
+      .raw().toBuffer({ resolveWithObject: true });
+    const step = (x, y, x2, y2) => ([0, 1, 2].some((c) => Math.abs(
+      data[(y * width + x) * channels + c]
+      - data[(y2 * width + x2) * channels + c]) > STEP)
+      ? ` at ${x},${y}` : '');
+    let found = '';
+    const last = width - 1 - IN;
+    for (let x = IN + 1; x <= last && !found; x++) {
+      found = step(x, IN, x - 1, IN);
+    }
+    for (let y = IN + 1; y < height - IN && !found; y++) {
+      found = step(IN, y, IN, y - 1) || step(last, y, last, y - 1);
+    }
+    if (found) {
+      throw new Error(`${path.basename(f)}: an edge reaches the side of `
+        + `the frame${found}`);
+    }
+  }
 }
 
 /** True when some frame holds a picture, not one flat colour. */

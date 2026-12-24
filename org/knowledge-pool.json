@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11382944
+   "bytes": 11383072
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378774
+   "bytes": 378747
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -40295,9 +40295,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "9a79849bebfc7e99",
+      "c4aefed17a8a94e8",
       "order-steps",
-      8047
+      8020
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -47768,9 +47768,9 @@
       "README.md": [
        "Scroll sequence starter",
        "A pinned canvas that shows a pre-rendered frame...",
-       "7610bee7d6a0e1b7",
+       "bf6ef3b4c97ce691",
        "craft",
-       1311
+       1439
       ]
      },
      "cap-shaders-starter": {

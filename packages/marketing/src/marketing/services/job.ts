@@ -5,6 +5,7 @@
 import {
   MARKETING_REVISION_ROUNDS,
   MarketingStoredDocument, marketingDocumentStorageKey,
+  MARKETING_OLD_COPY, marketingIsOldCopy,
   marketingJobNumberShown, marketingStepRecordKey,
   type MarketingCostEntry, type MarketingJob, type MarketingJobBy,
   type MarketingJobEvent, type MarketingJobEventKind,
@@ -158,6 +159,9 @@ function fileWith(env: Env, collection: MarketingCollection,
 /** Files a new version of a step's work under the job. */
 export async function marketingSaveVersion(env: Env, by: By,
   doc: unknown): A<{ key: string }> {
+  if (marketingIsOldCopy(doc)) {
+    return marketingRefuse("invalid-record", MARKETING_OLD_COPY);
+  }
   const d = MarketingStoredDocument.safeParse(doc);
   if (!d.success || !d.data.jobNumber) {
     return marketingRefuse("invalid-record", "a document of a job");

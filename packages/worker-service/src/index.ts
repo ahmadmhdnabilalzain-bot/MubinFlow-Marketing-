@@ -173,7 +173,7 @@ export {
 } from "./error-log";
 export { orderClockOf, type OrderClock } from "./order-clock";
 export type { LogoEvent } from "./logo-order";
-export { logoState, mayAsk, pickState } from "./logo-order";
+export { logoState, mayAsk, openFact, pickState } from "./logo-order";
 export type { AdsStep } from "./ads-core";
 export {
   storeApprovedPosts, type ApprovedPost,

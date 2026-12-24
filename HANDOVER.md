@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T06:35Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T07:04Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -89,8 +89,10 @@ Nobody signs, types his words or adds a lift for him.
     most; today draft and final both pay.
   - 2gieHL5TbYQrbf4KoQ `claude/w-frame-set`: the site build places them.
   - 2ebnEMMv5Am42eDeuc `claude/w-every-no`: named holds reach the check.
-  - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: a hard end to the rounds,
-    the client's reply read back. NO spend before the lead says so.
+  - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: the most one logo order can
+    cost fell from about 104 to 39.51 dollars counted worth (pictures, the
+    only money to a maker, 2.06); next, the client answers a question on
+    the thread after the intake. NO spend before the lead says so.
   - 2gXYHnn3mc7C8qMwsb `claude/w-film-music-guide`: the voice is cast per
     film from the live list; the two default voices in our texts end on
     31 December 2026 and go before that.
@@ -100,9 +102,11 @@ Nobody signs, types his words or adds a lift for him.
   - 2dexSmEwVwXGW8Ee7D `claude/w-no-client-password`: no access of a
     client's host is held anywhere; hand-over page seen on screen.
   - 2f5rwAjX4aSJX9bUFR `claude/w-small-code-2`; 2epE5YNCzt3FJdsaDp
-    `claude/w-code-service`; 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`.
-  - 2fWXkXg29aMe7hKANq `claude/w-language-copy`: slices 1 and 2 joined
-    (19a27a1c3e); slice 3, the writer writes only the languages chosen.
+    `claude/w-code-service` (deletes the whole road that sends to a
+    client's customers); 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`.
+  - 2fWXkXg29aMe7hKANq `claude/w-language-copy`: joined up to an
+    English-only site (no Arabic call is made or paid); the Arabic-only
+    site is next.
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the
   repository is public).
 - TRUE COST of a prepared 30-second film: a little over 13 US dollars,

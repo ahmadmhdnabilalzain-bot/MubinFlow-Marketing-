@@ -202,6 +202,12 @@
  ],
  "notGeneration": [
   {
+   "why": "free voice list reads: names, traits and expiry",
+   "files": [
+    "tools/lib/voice-cast.mjs"
+   ]
+  },
+  {
    "why": "builds the symbol's picture request; sends nothing",
    "files": [
     "tools/lib/logo-symbol.mjs"

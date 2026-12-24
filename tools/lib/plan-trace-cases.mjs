@@ -26,7 +26,7 @@ const open = { ...loopConfig(), reviewHold: { held: false, rule: '4ts' } };
 const ids = (t) => [...t.matchAll(/## segment (\S+)/g)].map((m) => m[1]);
 const claim = (id, how) => [{ id, how }];
 const SPEAKER = { look: 'A woman in her thirties in a plain long blouse at a '
-  + 'bakery counter', voice: { id: 'v-en-1', language: 'en' } };
+  + 'bakery counter', voice: { language: 'en' } };
 const SHOTS = [['She greets the camera at the counter', 3,
   'Fresh from the oven at seven, come by.'],
 ['Hands lift a warm loaf from the oven tray', 4],

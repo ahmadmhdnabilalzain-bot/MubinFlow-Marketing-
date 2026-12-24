@@ -29,9 +29,9 @@ async function boot() {
   const R = await loadRapier();
   const stage = makeStage(canvas, tier);
   await loadEnvironment(stage.renderer, stage.scene,
-    '/hdr/studio_small_09_1k.hdr');
+    `${import.meta.env.BASE_URL}hdr/studio_small_09_1k.hdr`);
   // The stand-in model must be replaced: the build refuses it.
-  const model = await loadModel('/models/stand-in.glb',
+  const model = await loadModel(`${import.meta.env.BASE_URL}models/stand-in.glb`,
     tier.name === 'low');
   const app = { R, stage, model, sim: null, meshes: [], grab: null,
     key: addLights(stage.scene, tier) };

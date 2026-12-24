@@ -84,13 +84,17 @@ const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
   camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
 const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
 const asked = [];
+let edge = false;
 const fakeRender = async (s, out) => {
   asked.push(s);
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = s.canvas;
   const size = `${width / 10}x${height / 10}`;
   const n = s.camera.views[0].count;
-  ff(['-f', 'lavfi', '-i', `testsrc=size=${size}:rate=1:duration=${n}`,
+  // a box on the ground; with `edge`, something also reaches the side
+  ff(['-f', 'lavfi', '-i', `color=c=0x101010:size=${size}:rate=1:duration=${n}`,
+    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill'
+      + (edge ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
     path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
@@ -114,6 +118,11 @@ test('made-3d: the scene is rendered and named as the source', async () => {
     [450, 900, 60]]);
   assert.ok(asked[2].camera.fit > (asked[1].camera.fit ?? 1.25));
   assert.match(rec.quickLook, /quick-look\.mp4$/);
+  // the floor only catches the shadow: the ground is one flat colour
+  for (const x of asked) {
+    assert.deepEqual(x.background, { transparent: true });
+    assert.equal(x.floor.shadowCatcher, true);
+  }
   assert.ok(!rec.files.includes(rec.quickLook));
   // the frame set the workspace door takes, counts declared
   const tar = rec.files.find((f) => f.endsWith('.frames.tar'));
@@ -123,6 +132,16 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   assert.deepEqual(JSON.parse(execFileSync('tar', ['-xOf', tar,
     'set.json']).toString()), { source: rec.renderedFrom,
     counts: { desk: 150, phone: 60 } });
+});
+
+test('a set where something but the subject reaches the side', async () => {
+  edge = true;
+  asked.length = 0;
+  const r = await maker({ ask: writer, motionRender: fakeRender })(
+    ctxOf(orderOf('made-3d')));
+  edge = false;
+  assert.match(r.message, /f1\.png: an edge reaches the side of the frame/);
+  assert.equal(asked.length, 1);
 });
 
 test('a quick look that shows nothing stops the full render', async () => {
@@ -154,11 +173,12 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
     order.records[1].files = [order.records[1].files[0]
       .replace(/glb$/, 'obj')];
     fileTestModel(order.records[1].files[0]);
-    // small sizes: the real sizes take over an hour of CPU
+    // small sizes: the real sizes take over an hour of CPU; not tiny,
+    // or a soft shadow steps as hard as an edge between two pixels
     const small = (width, height, count) => ({ width, height, count });
     const r = await maker({ ask: writer, motionSizes: {
-      quick: small(160, 90, 2), desk: small(160, 90, 3),
-      phone: small(90, 180, 2) } })(ctxOf(order));
+      quick: small(480, 270, 2), desk: small(480, 270, 3),
+      phone: { ...small(225, 450, 2), fit: 2 } } })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });
@@ -180,7 +200,7 @@ test('the film port asks the writer and uses the film road', async () => {
     paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
-    return { spendUsd: 0.7, holds: holdsOf(w.film) };
+    return { spendUsd: 0.7, holds: holdsOf(w.film, [4]) };
   };
   const film4 = maker({ filmRoad: road, filmPorts: async () => ({}),
     ask: async () => { written += 1; return { text: JSON.stringify(asked),

@@ -1,6 +1,7 @@
 // `artifact_submit`: a new version by its producer, as a draft or into
 // review, through the status machine and the checks that guard it.
 import {
+  MARKETING_OLD_COPY, marketingIsOldCopy,
   MarketingArtifactSubmitInput, type MarketingArtifactCheckInput,
   type MarketingEnvelope,
 } from "@payroll/contract";
@@ -112,6 +113,10 @@ export async function marketingSubmitFaults(env: MarketingToolEnv,
   const early = submitDoor(env, i) ?? marketingTermsCheck(i,
     env.opts.signedCredits);
   if (early && !early.ok) return { faults: [marketingFaultOf(early)] };
+  if (marketingIsOldCopy(i.document)) {
+    return { faults: [{ code: "invalid-record",
+      message: MARKETING_OLD_COPY }] };
+  }
   const faults = await marketingCheckFaults(env, tx, i);
   if (!checking) {
     const unchecked = uncheckedFault(env, i);

@@ -3,7 +3,7 @@
 // stay in logo-view.ts, which only hands in the seat's own client.
 import {
   logoAct, logoEvents, logoEventsOver, logoState, logoWorkOf, mayAsk,
-  pickState, type LogoAct, type LogoEvent,
+  openFact, pickState, type LogoAct, type LogoEvent,
 } from "@payroll/marketing-worker-service";
 import { serviceRecords, logoDelivery } from "./social-view-node";
 
@@ -69,6 +69,12 @@ export async function pictureOfIdea(client: string, order: string,
   const work = await logoWorkOf(r, client, order) as Kept;
   return work.sets.flatMap((s) => s.concepts).find((c) => c.id === id)
     ?.picture;
+}
+
+/** Whether the order waits for a fact only the client has. */
+export async function waitsForFact(client: string, order: string) {
+  if (!serviceRecords()) return false;
+  return openFact((await eventsOf(client, order)).list) !== undefined;
 }
 
 /** One act of the client on their own logo order. */

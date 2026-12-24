@@ -22,7 +22,8 @@ import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
-import { framesOf, packFrames, sceneFor, showsSomething, SIZES }
+import { checkEdges, framesOf, packFrames, sceneFor, showsSomething,
+  SIZES }
   from './website-frames.mjs';
 
 const kit = () => import(new URL(
@@ -88,16 +89,20 @@ async function allSets(spec, deps, k) {
   const render = deps.motionRender ?? (await kit()).renderScene;
   const size = { ...SIZES, ...deps.motionSizes };
   const at = (n) => path.join(k.dir, n);
-  const set = (name) => framesOf(render, sceneFor(spec, size[name]),
-    at(name));
+  const set = async (name) => {
+    const scene = sceneFor(spec, size[name]);
+    return framesOf(render, scene, at(name));
+  };
   const quick = await set('quick');
   if (!await showsSomething(quick)) {
     return { message: 'the quick look shows nothing: no full render' };
   }
+  await checkEdges(quick);
   const look = at(`${k.id}-quick-look.mp4`);
   fs.copyFileSync(joined(quick, at('quick'), 0.125), look);
   const desk = await set('desk');
   const phone = await set('phone');
+  await checkEdges([...desk, ...phone]);
   const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
   return { renderedFrom, quickLook: path.relative(process.cwd(), look),
     source: joined(desk, at('desk'), 1 / 24),
