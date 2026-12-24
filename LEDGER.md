@@ -5437,9 +5437,9 @@ The owner's words are in
   world? ... make sure that it's there along with his guidelines."
   Rule: the clean website pool holds a full working guide for live 3D
   (three.js, shaders), for animation, for Blender and for Nano Banana 3, and
-  one kit of every tool, library and ready material a website needs, each tried here,
-  free for commercial use, not cheap to look at, with how to use it; the
-  seats that make 3D, films and pictures are given theirs before they start.
+  one kit of every tool, library and ready material a website needs, each
+  tried here, free for commercial use, not cheap to look at, with how to use
+  it; the seats that make 3D, films and pictures are given theirs before they start.
   A library that helps may be added (GSAP stays out, 4ep).
 - **5cq** (2026-12-24) Owner: "I don't mind if you open one sub-session,
   that is Fable 5.2, and you ask it to actually upgrade the existing pool
