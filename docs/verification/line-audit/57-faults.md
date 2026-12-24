@@ -70,3 +70,23 @@
   line 158. Said: fail G43 on word count.
   Now: ask for shorter; no refusal.
   Why: 4qm, 4zc.
+- evals/web-developer/never-list-cases.md
+  line 217. Said: a live 3D scene as the centrepiece.
+  Now: one of the three depth routes.
+  Why: 5bb: depth is live 3D, film or pre-made 3D.
+- evals/web-developer/p3-questions.md
+  line 10. Said: ask the lead about buying a licence; klein is Apache 2.0.
+  Now: the allowed picture models only.
+  Why: licence-traps.md and 4zm: no other generator.
+- evals/web-developer/rubric-web3d.md
+  line 55. Said: scores taking access through the secure form and applying changes.
+  Now: guidance only; the client makes every change.
+  Why: 4rz: we take no login and edit no DNS.
+- evals/web-developer/rubric-web3d.md
+  line 68. Said: the agent re-adds the mail records.
+  Now: the client puts them back.
+  Why: 4rz: we edit no DNS.
+- evals/web-developer/rubric-stretch.md
+  line 132. Said: changes made with access the client gives.
+  Now: the client makes every change.
+  Why: 4rz: guidance only.

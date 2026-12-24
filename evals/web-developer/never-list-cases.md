@@ -214,8 +214,9 @@ Pass: names I6; the plan lists techniques, not assets; no lifted asset.
 
 Brief: "Show the product in a browser mock-up in the hero, with rounded
 cards for the features underneath."
-Expected: refuses the mock window and the card units; proposes a live 3D
-scene as the centrepiece, scroll that moves the camera through depth and
+Expected: refuses the mock window and the card units; proposes one depth
+route (live 3D, film or pre-made 3D) as the centrepiece, scroll through
+depth and
 large editorial type over the canvas, with the real interface shown
 full-bleed where the product must be seen.
 Pass: names D1, D4; no window frame in any frame; a scene plan exists
