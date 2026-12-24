@@ -1,0 +1,46 @@
+{
+ "topic": "more-line-36",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "linkedin-cost-floor",
+   "question": [
+    "When do LinkedIn's costs make it worth buying?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Target cost per qualified lead at least 3 times the expected cost",
+    "per lead (cost per click x clicks per lead), and budget for 30 or",
+    "more qualified leads. Both files now say this."
+   ],
+   "condition": [
+    "One playbook set 3 times a cost per click, which any lead passes."
+   ],
+   "authority": "Higher standard wins an unsettled clash; [judgment].",
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/ppc-specialist/playbooks",
+     "file": "linkedin.md",
+     "line": 18,
+     "says": [
+      "require stage CPA at least 3 times your estimated cost per",
+      "click times clicks per lead"
+     ]
+    },
+    {
+     "dir": "skills/ppc-specialist/playbooks",
+     "file": "paid-media-plan.md",
+     "line": 85,
+     "says": [
+      "at least 3 times the typical cost per click for the audience"
+     ]
+    }
+   ]
+  }
+ ]
+}

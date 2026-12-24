@@ -36,7 +36,7 @@
 ## Platform choice
 - Google Search: role search; 60% of budget; AED 15,000 a month; demand
   that exists (laser hair removal, acne, pigmentation).
-- Meta (Instagram first): role social; 35%; AED 8,750 a month; women
+- Meta (Instagram first): role social; 30%; AED 7,500 a month; women
   24 to 45 in Dubai, Arabic and English, lead and chat campaigns.
 - Left out: TikTok and LinkedIn (no audience fit at this budget);
   Performance Max (no product feed, tracking too thin).
@@ -60,18 +60,18 @@
   conversions 10 a month; learning volume: below it, accepted because
   the brand campaign protects the name.
 - `sah_dxb_lgn_goog_laser-hair_202701`: leads; Maximise conversions;
-  English; Dubai; AED 220 a day; 25 conversions a month;
+  English; Dubai; AED 170 a day; 25 conversions a month;
   learning volume: close, so English and Arabic stay separate only
   while each reaches it.
 - `sah_dxb_lgn_goog_laser-hair-ar_202701`: leads; Maximise
-  conversions; Arabic; Dubai; AED 220 a day; 25 a month;
+  conversions; Arabic; Dubai; AED 170 a day; 25 a month;
   learning volume: close, as above.
 - `sah_dxb_lgn_goog_acne-pigment_202701`: leads; Maximise conversions;
-  English and Arabic; Dubai; AED 180 a day; 15 a month;
+  English and Arabic; Dubai; AED 138 a day; 15 a month;
   learning volume: below it, so the campaign merges with laser-hair
   if it is not reached by 2027-02-28.
 - `sah_dxb_lgn_meta_laser-hair_202701`: leads; lowest cost; English and
-  Arabic ad sets; Dubai; AED 185 a day; 20 a month; learning volume: below it
+  Arabic ad sets; Dubai; AED 247 a day; 20 a month; learning volume: below it
   ([bidding](../frameworks/bidding.md)), so the ad sets merge until it
   is met.
 - Held back: injectables Search, until the regulator's approval covers
@@ -105,7 +105,7 @@
   move schedules to the evening, keep the daily cap; Eid al-Fitr about
   2027-03-09 or 2027-03-10: gifting-style offers not used; June summer
   travel dip: hold the cap, expect fewer bookings.
-- Test reserve: 5%; AED 1,250 a month.
+- Test reserve: 10%; AED 2,500 a month.
 
 ## Forecast
 - Low: spend AED 25,000; clicks 2,800; results 70 bookings; AED 357 per
