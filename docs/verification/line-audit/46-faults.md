@@ -31,3 +31,30 @@ Line numbers are those of the text as read.
   as the first control; now area, the UAE has no postcodes.
 - skills/web-developer/library/floor/home-services.md:76: said a ZIP field
   as the first control; now area, the UAE has no postcodes.
+
+## Web quality files (j10)
+
+- skills/web-developer/library/j10/web-quality-to-handoff.md:17-19: said
+  send the policy report-only; now a build of ours enforces it, as site QA
+  fails a report-only header.
+- skills/web-developer/library/j10/web-quality-to-handoff.md:23-27: said run
+  the screen-reader script, then enforce after triage; now tree and keyboard
+  pass with the reader listed as not run, and report-only only on a
+  retrofit.
+- skills/web-developer/library/j10/web-quality-to-handoff.md:29-31: said
+  gate on enforcing after a week and on a screen-reader record; now enforced
+  and tree and keyboard record.
+- skills/web-developer/library/j10/web-quality-to-handoff.md:52-53: said
+  report-only first, always; now only on a retrofit.
+- skills/web-developer/library/j10/screen-reader-tests.md:38-40: said test
+  with NVDA and VoiceOver as our rule, with no word that agents run no
+  reader (accessibility AA says none is run or claimed); now says so.
+- skills/web-developer/library/j10/screen-reader-tests.md:39: said JAWS is
+  settled by the managing-director; now a new licence needs the owner
+  (README line 149).
+- skills/web-developer/library/j10/screen-reader-tests.md:119-120: gate
+  asked a record per template with reader and browser, which no agent can
+  make; now tree and keyboard record.
+- skills/web-developer/library/j10/souq-launch-hardening.md:24-26: claimed a
+  screen-reader pass and a JAWS spend for the managing-director; now tree
+  and keyboard pass, no reader run.

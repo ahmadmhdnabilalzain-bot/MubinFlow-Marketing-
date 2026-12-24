@@ -48,3 +48,12 @@ skills/web-developer/library/floor/software-2.md	271	b61cf7d2403b	-	0	Studies Ha
 skills/web-developer/library/floor/software-3.md	251	58b55004176e	-	0	Studies Sierra, Lindy, Relevance, Dust and LangChain
 skills/web-developer/library/floor/software-4.md	205	6f89cf651b56	-	0	Studies Raycast, Gorgias, Attio and Cal.com pages
 skills/web-developer/library/floor/travel-tourism.md	180	c5250279f8d7	-	0	Requires persistent booking action, ratings and from prices
+skills/web-developer/library/j10/index.md	34	c72cfdae2de9	-	0	Routes hardening, caching, secrets and award work
+skills/web-developer/library/j10/award-jury-model.md	87	e86482785015	-	0	Self-reviews a site before entering gallery awards
+skills/web-developer/library/j10/csp-and-hardening.md	145	89d8f03ea3bf	-	0	Enforces a nonce or hash policy and audits dependencies
+skills/web-developer/library/j10/edge-caching.md	149	b3287749ebfb	-	0	Sets cache headers and Cloudflare rules per route
+skills/web-developer/library/j10/screen-reader-tests.md	123	cdb9a288586e	233135d8e3e4	3	Judges reader reports; agents do tree and keyboard checks
+skills/web-developer/library/j10/secrets-and-config.md	113	6133fcf3c276	-	0	Keeps keys out of code and rotates leaked ones
+skills/web-developer/library/j10/web-quality-to-handoff.md	57	eb13307e7415	287af62a8182	3	Runs hardening steps from inventory to engineering note
+skills/web-developer/library/j10/souq-launch-hardening.md	51	e3a4cf2c9656	4d9bfd0ab4b7	1	Shows a fictional shop hardening with fixes listed
+skills/web-developer/library/j10/nakheel-gallery-entry.md	46	f9e025dfc593	ee77f1832809	0	Shows a fictional gallery entry fixed after scoring
