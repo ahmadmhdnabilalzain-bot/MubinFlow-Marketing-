@@ -20,11 +20,8 @@ choice; a paid one needs the owner.
   Pitfall: template elements carry their own licence; log them
   ([rights](playbooks/rights-clearance.md)). Canva's image
   generator is not one of our picture models; do not use it.
-- **Figma or equivalent.** Use for the identity system, component
-  libraries, and layout of RTL variants. Settings that matter: styles
-  for colour and type, auto layout with RTL variants, comments for
-  review. Pitfall: Arabic text rendering differs by font; check in the
-  final export.
+- **A client's own Figma.** No seat of ours works in Figma; we read
+  exports the client shares, and check Arabic in the final export.
 - **Adobe Illustrator and InDesign.** Use for logo drawing, Arabic
   logotypes and print files. Pitfall: the Arabic text engine must be
   enabled for correct joining; verify before export.

@@ -73128,6 +73128,24 @@
   },
   {
    "id": [
+    "skills/generation-specialist/examples/daleel-technician-",
+    "plate.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "one small test of both, inside the reserve and never ",
+    "delivered, settles"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "skills/generation-specialist/examples/dar-al-hilwa-sweet",
     "s-film.md"
    ],
@@ -76417,8 +76435,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Rule: do not build the agency's only copy of a client ",
-    "kit in a ⏎ own project folder, never a public repository."
+    "- Rule: do not keep the only copy of a client kit in a ⏎ ",
+    "own project folder, never a public repository."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80137,11 +80155,11 @@
   },
   {
    "id": "skills/managing-director/frameworks/liability-and-insurance.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "When to depart (raise the cap, never remove it): ⏎ fine on ",
-    "the client: a cap of 2 x annual fees only if the agency's"
+    "the client: a higher cap only if the agency's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110560,11 +110578,13 @@
   },
   {
    "id": "skills/web-developer/playbooks/brief-to-build.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
-    "Never invent what is missing. Proof, prices, names and ",
-    "photographs ⏎ unknown, never guessed."
+    "[never ship, may ",
+    "bend](../frameworks/never-ship-may-bend.md) (4tp). ⏎ Never ",
+    "invent what is missing. Proof, prices, names and ",
+    "photographs"
    ],
    "check": "review",
    "reasonKey": "guidance",

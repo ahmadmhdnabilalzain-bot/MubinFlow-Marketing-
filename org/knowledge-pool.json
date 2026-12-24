@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674116
+   "bytes": 15674239
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198719
+   "bytes": 11198624
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12883896
+   "bytes": 12884019
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847349
+   "bytes": 13847472
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247099
+   "bytes": 11246995
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128964
+   "bytes": 6128816
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521586
+   "bytes": 10521438
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570121
+   "bytes": 6569973
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167626
+   "bytes": 11167478
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171682
+   "bytes": 10171534
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431023
+   "bytes": 431122
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5431894
+   "bytes": 5432017
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491988
+   "bytes": 4491893
   },
   "social-content/rules": {
    "files": 34,
@@ -21632,9 +21632,9 @@
     "tools.md": [
      "Tools the Creative Director operates",
      "Verified: 2026-12-06. Features and limits chang...",
-     "20e5925c6fb21a23",
+     "0e0a1ee642ffacc8",
      "craft",
-     5168
+     5013
     ],
     "uae.md": [
      "The UAE angle for the Creative Director",
@@ -26285,9 +26285,9 @@
      "daleel-technician-plate.md": [
       "Generation plan (`generation-plan`)",
       "The film's prepared list, story to test take, i...",
-      "502c3a26be65d5d9",
+      "19c6b42598979bfb",
       "studies",
-      5313
+      5531
      ],
      "dar-al-hilwa-sweets-film.md": [
       "Example: a 20 s film on a small reserve (invent...",
@@ -27018,9 +27018,9 @@
      "generation-plan.md": [
       "Template: generation-plan",
       "One per generated piece, written after the `pro...",
-      "5e1920b28a4ae053",
+      "bdc9022d2bc33988",
       "craft",
-      4578
+      4587
      ],
      "website-concept-pictures.md": [
       "Template: website-concept-pictures",
@@ -27884,9 +27884,9 @@
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
        "Verified: 2026-12-13",
-       "900c98b4a2c2c739",
+       "44de2ce8504b359c",
        "studies",
-       4419
+       4307
       ],
       "tools-fontforge.md": [
        "FontForge: custom lettering, font repair and br...",
@@ -29763,9 +29763,9 @@
      "msa-negotiation-case.md": [
       "Example: an enterprise paper answered (fictional)",
       "Context: Al Noor Medical Group (fictional, thre...",
-      "306afb1ddf53c66e",
+      "885c477721ae4ea7",
       "studies",
-      4029
+      4046
      ],
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
@@ -29898,9 +29898,9 @@
      "liability-and-insurance.md": [
       "Liability limits, indemnities and insurance",
       "Verified: 2026-12-13. Read when a client asks f...",
-      "a0908fefe9a1bc1c",
+      "7ebe6924715b854c",
       "craft",
-      6740
+      6747
      ],
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
@@ -29968,7 +29968,7 @@
      "proposal-and-sow-anatomy.md": [
       "Proposal and scope-of-work anatomy",
       "Verified: 2026-12-14. Stating counts, rounds an...",
-      "9a501778503b1827",
+      "2dafe3ac07d65417",
       "craft",
       9079
      ],
@@ -45658,9 +45658,9 @@
      "premium-brand-sites.md": [
       "Premium brand sites: pick the level yourself",
       "Use at the start of any brand, agency or sales...",
-      "c96756f04d8da570",
+      "3242118337a22ae6",
       "craft",
-      5492
+      5527
      ],
      "prerender-and-passkeys.md": [
       "Framework: instant navigation and passkey login",
@@ -47386,10 +47386,10 @@
      ],
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
-      "Map: read the brief and discovery sheet, 24; th...",
-      "a3e94a01512c565b",
+      "Map: read the brief and ask once, 26; read the...",
+      "9adf18cc4d0ac5b6",
       "order-steps",
-      12879
+      12978
      ],
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",

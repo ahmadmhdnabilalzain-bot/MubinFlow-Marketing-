@@ -341,3 +341,5 @@ Line numbers are those of the text as read.
   never a real product (4cq, 5ad)."; 4cq, 5ad.
 - `skills/web-developer/playbooks/ux-architecture.md`: said the graphic-designer
   draws in Figma; now text outlines; map fixed (4ti).
+- `skills/web-developer/playbooks/brief-to-build.md`: mended: guidelines are
+  read before making, the check after is a second net; map (4tp).

@@ -563,3 +563,4 @@ Line numbers are those of the text as read.
   export design..."; now "([rights](playbooks/rights-clearance.md)). Canva's
   image generator". Why: contradicts L14 "The agents hold none of these
   programs"; no design-program connection.
+- `skills/creative-director/tools.md`: mended: no seat of ours works in Figma.

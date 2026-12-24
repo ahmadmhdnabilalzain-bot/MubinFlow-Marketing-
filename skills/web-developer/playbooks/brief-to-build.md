@@ -1,9 +1,9 @@
 # Playbook: from a short brief to a finished site
 
-Map: read the brief and discovery sheet, 24; the field and rival
-matrix, 64; default and directions, 100 to 132; material sheet and
-moodboard, 133; hero, 149; spec format, 157; render and filter, 186
-to 201; show and hand over, 202; failure modes, 259.
+Map: read the brief and ask once, 26; read the field, 67; default and
+directions, 103 to 116; material sheet, 134; hero, 150; spec, 158;
+render and filter, 187 to 193; show and hand over, 203; failure
+modes, 261.
 
 **Trigger**: a client buys "Website Design & Build" on its own, on its order
 (we send no estimate). The client picks colours and
@@ -17,12 +17,16 @@ logo: offer the logo service, 4lu).
 
 The order below is the method: understand the field, make widely and
 cheaply, build little, look at what was built, and only then filter.
-Checks come after the making. Studied pieces are named by file in
-[websites index](../../taste/library/websites/index.md); the map of which to
-open is in
-[studied sites](../frameworks/studied-sites.md).
+The guidelines are read before making; the
+check after is a second net, not the first (4tp). Studied pieces are named by
+file in [websites index](../../taste/library/websites/index.md); the map of
+which to open is in [studied sites](../frameworks/studied-sites.md).
 
 ## 1. Read the brief and ask once
+
+Read the guidelines first:
+[never ship, may bend](../frameworks/never-ship-may-bend.md) (4tp).
+
 
 List what is known, missing and unclear: business, audience, the one
 action (call, WhatsApp, booking, order), languages, pages, words and
@@ -187,7 +191,7 @@ is not a look.
 
 ## 9. Filter
 
-Now, and only now, run
+As a second net, run
 [never ship, may bend](../frameworks/never-ship-may-bend.md) on the
 rendered pages, then [pre-launch QA](pre-launch-qa.md) and the
 [pre-handoff checklist](../checklists/pre-handoff.md). Record each
@@ -255,8 +259,8 @@ bookings by WhatsApp; like a calm film."
 
 ## Failure modes
 
-- Checking before making. The rule lists are read first and the page
-  is the template that passes them. Catch: step 9 is step 9.
+- Making before reading the guidelines. Catch: they are read at step 1;
+  step 9 is only the second net (4tp).
 - One direction. The first idea is the category's idea. Catch: the
   list of eight to twelve exists and the default is struck on it.
 - Building the page before the hero is reviewed. Catch: no second

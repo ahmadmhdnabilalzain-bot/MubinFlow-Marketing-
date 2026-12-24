@@ -123,8 +123,8 @@ agency's starting positions; you settle them and record the decision.
   Fall-back: a named competitive set (at most three names), one city
   or category, 12 months.
 - **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
-  paid in the last 12 months, or three months' fees for a short
-  contract; no indirect loss; counsel settles; insurance if held.
+  paid in the last 12 months (a short contract's figure goes to
+  counsel); no indirect loss; counsel settles; insurance if held.
 - **100% of fee at risk on a goal.** Position: refuse. Fall-back: the
   catalogue price, no bonus and no clawback, with a report on the
   client's own booking data.

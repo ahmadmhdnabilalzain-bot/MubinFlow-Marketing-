@@ -3658,3 +3658,25 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 - skills/web-developer/library/floor/food-drink.md
 
 The three taste studies are not floor study files; the tool refuses them.
+
+### Mended on the lead's rulings
+
+- skills/web-developer/playbooks/brief-to-build.md: guidelines are read before
+  making, the check after is a second net; map (4tp).
+- skills/generation-specialist/examples/daleel-technician-plate.md: the plan
+  weighs both film models (5av).
+- skills/managing-director/frameworks/liability-and-insurance.md: unsourced cap
+  and floor figures moved to counsel.
+- skills/managing-director/examples/msa-negotiation-case.md: unsourced data cap
+  figure moved to counsel.
+- skills/managing-director/frameworks/proposal-and-sow-anatomy.md: unsourced
+  three-month figure moved to counsel.
+- evals/managing-director/g3-questions.md: expected answer carries no unsourced
+  data cap figure.
+- skills/creative-director/tools.md: no seat of ours works in Figma.
+- skills/graphic-designer/library/f1/tools-figma-depth.md: no Figma plan of ours
+  is named.
+- skills/web-developer/frameworks/premium-brand-sites.md: we name the depth we
+  advise and why (5bb, 5bu).
+- skills/generation-specialist/templates/generation-plan.md: link to a section
+  that did not exist mended.

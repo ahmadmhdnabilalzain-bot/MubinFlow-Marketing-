@@ -365,3 +365,5 @@
 - `evals/measurement/questions-t2b.md` line 101: said "with at least 2
   instances advised"; now "with at least 3 instances advised"; page says at
   least 3 instances (read again 2026-12-14).
+- `evals/managing-director/g3-questions.md`: mended: expected answer carries no
+  unsourced data cap figure.

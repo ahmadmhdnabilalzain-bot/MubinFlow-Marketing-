@@ -146,20 +146,20 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-technician-plate.md",
-   "hash":"1e98803c5e",
+   "hash":"07d110a275",
    "tags":[
-   "plate","villa","light","signed","street","attempts","palms","person"
+   "plate","street","villa","light","signed","attempts","palms","person"
   ],"sections":[
    [1,1,"Generation plan (generation-plan)"],
    [12,2,"Assets"],
    [17,3,"Asset dl-plate-1"],
    [43,3,"Asset dl-still"],
    [63,3,"Asset dl-est"],
-   [89,2,"Risks"],
-   [104,2,"Alternatives rejected"],
-   [119,2,"Total"],
-   [123,2,"Open items"],
-   [128,2,"Hand-off"]
+   [92,2,"Risks"],
+   [107,2,"Alternatives rejected"],
+   [122,2,"Total"],
+   [126,2,"Open items"],
+   [131,2,"Hand-off"]
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
@@ -1804,7 +1804,7 @@
   ]},
   {"file":
    "generation-plan.md",
-   "hash":"2736b46db4",
+   "hash":"ee82c8fcee",
    "tags":[
    "asset","plan","model","accepted","line","consent","date","order"
   ],"sections":[

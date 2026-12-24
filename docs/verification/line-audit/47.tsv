@@ -14,7 +14,7 @@ skills/web-developer/owner-terms.md	38	70357ee11de3	-	1	Answers refund, revision
 skills/web-developer/playbooks/assess-client-site.md	181	646b5a526021	-	0	Judges a new client's site from outside with graded findings
 skills/web-developer/playbooks/automated-ux-checks.md	129	f7e8265e51a1	81e6909d720f	4	Runs five read-only checks and reports regressions
 skills/web-developer/playbooks/bilingual-rtl-pages.md	201	a4346fb5b04e	-	0	build bilingual right-to-left pages with correct Arabic type
-skills/web-developer/playbooks/brief-to-build.md	271	d560b48ab397	a3e94a01512c	14	turn a short brief into a finished, reviewed site
+skills/web-developer/playbooks/brief-to-build.md	271	d560b48ab397	01c505844c2e	15	turn a short brief into a finished, reviewed site
 skills/web-developer/playbooks/core-web-vitals.md	254	0dbad5c02ada	91bab4205b3d	1	Fixes the weakest vital by its largest share
 skills/web-developer/playbooks/design-to-dev-handoff.md	105	bb1ddb621e32	-	0	Writes a testable handoff pack and reviews the build
 skills/web-developer/playbooks/domains-dns-hosting.md	131	051577360a24	051577360a24	0	Guides DNS, mail records, certificates and hosting changes

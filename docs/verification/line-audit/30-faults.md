@@ -1082,3 +1082,9 @@ Line numbers are those of the text as read.
   4gk.
 - `skills/managing-director/frameworks/pricing-models.md`: mended: stale phrase
   goes to the owner (test wording).
+- `skills/managing-director/examples/msa-negotiation-case.md`: mended: unsourced
+  data cap figure moved to counsel.
+- `skills/managing-director/frameworks/liability-and-insurance.md`: mended:
+  unsourced cap and floor figures moved to counsel.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md`: mended:
+  unsourced three-month figure moved to counsel.

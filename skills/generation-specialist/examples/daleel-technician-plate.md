@@ -67,7 +67,10 @@ request (`LEDGER.md` 5at) and is not shown here.
 - model: Happy Wan, from a first picture made and checked first
 - why: no picture of the client holds this street, so one is made first; no
   person, one slow
-  move, so the risk is low [judgment]
+  move, so the risk is low [judgment]. Muse Video 2 weighed too: cheaper a
+  second (USD 0.08 against 0.20); no kept result covers a still street, so
+  one small test of both, inside the reserve and never delivered, settles
+  it before the paid make (5av)
 - promptData:
   - shot: locked camera, a wide shot of a quiet villa street
   - subject: cream villas, palms, parked cars out of focus, no people

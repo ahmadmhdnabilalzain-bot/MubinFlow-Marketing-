@@ -10,7 +10,8 @@ Verified: 2026-12-14
 ## The rule
 
 - **A brand or agency site that must sell a premium service has depth.**
-  The client picks one of three with the concept (5bb, 5bu): live 3D
+  The client picks one of three with the concept; we name the one we
+advise and why (5bb, 5bu): live 3D
   (three.js, or React Three Fiber), film, or 3D made in advance (stills
   or a sequence from real models). None of the three is a fail; so is a
   flat page. With the pick:

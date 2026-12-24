@@ -2105,17 +2105,17 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"8728c6c29b",
+   "hash":"d6afb2c52c",
    "tags":[
    "page","scene","take","brand","never","sites","first","premium"
   ],"sections":[
    [1,1,"Premium brand sites: pick the level yourself"],
    [10,2,"The rule"],
-   [33,2,"Motion tools"],
-   [40,2,"Performance is a gate, not an excuse"],
-   [57,2,"The craft bar: reference sites"],
-   [85,2,"Know when (judgement pairs)"],
-   [100,2,"Choosing"]
+   [34,2,"Motion tools"],
+   [41,2,"Performance is a gate, not an excuse"],
+   [58,2,"The craft bar: reference sites"],
+   [86,2,"Know when (judgement pairs)"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "prerender-and-passkeys.md",
@@ -5753,25 +5753,25 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"8eeeeb4bc4",
+   "hash":"da731455ee",
    "tags":[
-   "pages","site","client","build","default","hero","client's","brand"
+   "pages","site","client","build","default","read","hero","client's"
   ],"sections":[
    [1,1,"Playbook: from a short brief to a finished site"],
    [25,2,"1. Read the brief and ask once"],
-   [62,2,"2. Read the field"],
-   [98,2,"3. Name the default, then move off it"],
-   [111,2,"4. Write eight to twelve directions, one line each"],
-   [129,2,"5. Write the material sheet"],
-   [145,2,"6. Build the hero alone and review it cold"],
-   [153,2,"7. Write the spec, then build the rest"],
-   [182,2,"8. Render and look at every width"],
-   [188,2,"9. Filter"],
-   [198,2,"10. Show, release, hand over"],
-   [206,2,"Revision"],
-   [215,2,"Worked example: Wadi Falcon Tours (fictional)"],
-   [243,2,"Choosing"],
-   [256,2,"Failure modes"]
+   [66,2,"2. Read the field"],
+   [102,2,"3. Name the default, then move off it"],
+   [115,2,"4. Write eight to twelve directions, one line each"],
+   [133,2,"5. Write the material sheet"],
+   [149,2,"6. Build the hero alone and review it cold"],
+   [157,2,"7. Write the spec, then build the rest"],
+   [186,2,"8. Render and look at every width"],
+   [192,2,"9. Filter"],
+   [202,2,"10. Show, release, hand over"],
+   [210,2,"Revision"],
+   [219,2,"Worked example: Wadi Falcon Tours (fictional)"],
+   [247,2,"Choosing"],
+   [260,2,"Failure modes"]
   ]},
   {"file":
    "core-web-vitals.md",

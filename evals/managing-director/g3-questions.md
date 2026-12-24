@@ -233,11 +233,11 @@ Level: selection
 A buyer wants unlimited liability on a retainer where the agency holds
 customer data. What position, and why not the alternatives?
 
-Expected answer: Cap at 12 months' fees plus a separate data cap of 2x annual
-fees, carve-out for fraud and gross fault; unlimited is declined in one
-sentence with the higher cap offered. Not a flat low cap (no remedy), not a
-higher cap with cover claims the agency cannot back.
-File: `frameworks/liability-and-insurance.md`
+Expected answer: Cap at 12 months' fees plus a separate data cap whose figure
+goes to counsel, carve-out for fraud and gross fault; unlimited is declined in
+one sentence with a higher cap offered. Not a flat low cap (no remedy), not a
+higher cap with cover claims the agency cannot back. File:
+`frameworks/liability-and-insurance.md`
 
 ### Q24
 Level: selection

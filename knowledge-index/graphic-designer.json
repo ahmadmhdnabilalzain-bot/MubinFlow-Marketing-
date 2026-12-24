@@ -1824,19 +1824,19 @@
   ]},
   {"file":
    "tools-figma-depth.md",
-   "hash":"1fd2f26b8c",
+   "hash":"1c4f73e0a3",
    "tags":[
-   "mode","components","figma","variables","auto","layout","plans",
-   "tokens"
+   "components","figma","modes","variables","auto","layout","tokens",
+   "collections"
   ],"sections":[
    [1,1,"Figma depth: variables, auto layout, components and han…"],
    [11,2,"When to use"],
    [20,2,"Plans"],
-   [31,2,"Variables"],
-   [57,2,"Auto layout"],
-   [72,2,"Components"],
-   [82,2,"Hand-off"],
-   [91,2,"Choosing"]
+   [30,2,"Variables"],
+   [56,2,"Auto layout"],
+   [71,2,"Components"],
+   [81,2,"Hand-off"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "tools-fontforge.md",

@@ -846,3 +846,7 @@ One entry a fault. Line numbers are those before the mend.
   brief"; 5bd: the picture model makes it.
 - `skills/generation-specialist/sources.md`: said entries S94 and S95; now
   removed; no page cites them after the 4K cinema text went (5ay).
+- `skills/generation-specialist/examples/daleel-technician-plate.md`: mended:
+  the plan weighs both film models (5av).
+- `skills/generation-specialist/templates/generation-plan.md`: mended: link to a
+  section that did not exist mended.

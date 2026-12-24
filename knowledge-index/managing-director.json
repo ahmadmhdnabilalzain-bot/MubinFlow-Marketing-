@@ -395,7 +395,7 @@
   ]},
   {"file":
    "msa-negotiation-case.md",
-   "hash":"fdba7a6877",
+   "hash":"5b71def6f0",
    "tags":[
    "month","payment","days","step","clinic's","clinics","data","decline"
   ],"sections":[
@@ -696,18 +696,18 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"482a5034f8",
+   "hash":"3f99b1fe58",
    "tags":[
-   "cover","agency","claim","agency's","client","fees","liability",
-   "limits"
+   "cover","agency","claim","agency's","client","liability","limits",
+   "penalty"
   ],"sections":[
    [1,1,"Liability limits, indemnities and insurance"],
    [12,2,"What a court may do with the clause"],
    [33,2,"The limit"],
-   [60,2,"Indemnities"],
-   [79,2,"Penalties and service credits"],
-   [90,2,"Insurance"],
-   [113,2,"Choosing the position"]
+   [61,2,"Indemnities"],
+   [80,2,"Penalties and service credits"],
+   [91,2,"Insurance"],
+   [114,2,"Choosing the position"]
   ]},
   {"file":
    "margin-and-risk-budgets.md",
@@ -857,7 +857,7 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"827704fb81",
+   "hash":"0689b4e70a",
    "tags":[
    "work","paid","client","terms","price","agency","position",
    "fall-backs"

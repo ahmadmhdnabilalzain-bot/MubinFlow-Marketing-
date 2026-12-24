@@ -45,14 +45,15 @@ court would read it in anyway; saying it makes the rest believable.
 
 When to depart (raise the cap, never remove it):
 
-- A data breach clause with its own cap, 2 x annual fees `[judgment]`,
+- A data breach clause with its own cap (the figure goes on counsel's
+  question list),
   when the agency holds a client's customer data.
 - A regulated sector (health, finance) where a wrong claim could draw a
-  fine on the client: a cap of 2 x annual fees only if the agency's
+  fine on the client: a higher cap only if the agency's
   checks ran and are logged ([sign-off checks](
   ../checklists/sign-off-checks.md)) and cover exists (see below).
-- A cap below 1 x fees is never offered; a client who asks for lower
-  is a client who expects no remedy.
+- A client who asks for a very low cap expects no remedy: the lowest
+  cap goes on counsel's question list.
 
 Trap: a "greater of" cap tied to insurance limits the agency does not
 hold. Tie the cap to fees, and to cover only if cover is held.

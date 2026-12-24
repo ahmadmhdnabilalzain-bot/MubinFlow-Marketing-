@@ -224,22 +224,22 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3c155dd1cf",
+   "hash":"fd654ade51",
    "tags":[
-   "arabic","tools","check","fonts","text","pitfall","review","brand"
+   "arabic","tools","check","fonts","text","brand","exports","never"
   ],"sections":[
    [1,1,"Tools the Creative Director operates"],
    [6,2,"Scripts in this pack"],
    [12,2,"Design and whiteboard"],
-   [34,2,"Asset libraries"],
-   [45,2,"smart generators"],
-   [60,2,"Review and annotation"],
-   [69,2,"Checkers"],
-   [81,2,"What an API lets a program do"],
-   [88,2,"Machine Arabic check"],
-   [94,2,"Pitfalls across tools"],
-   [101,2,"Choosing a tool, by the job"],
-   [114,2,"More traps"]
+   [31,2,"Asset libraries"],
+   [42,2,"smart generators"],
+   [57,2,"Review and annotation"],
+   [66,2,"Checkers"],
+   [78,2,"What an API lets a program do"],
+   [85,2,"Machine Arabic check"],
+   [91,2,"Pitfalls across tools"],
+   [98,2,"Choosing a tool, by the job"],
+   [111,2,"More traps"]
   ]},
   {"file":
    "uae.md",

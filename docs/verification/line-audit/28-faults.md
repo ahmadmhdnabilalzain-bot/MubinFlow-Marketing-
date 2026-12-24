@@ -323,3 +323,5 @@ Line numbers are those of the text as read.
   Ramadan offers, 108; Government and public service, 131; Schools and
   education, 144; Choosing the depth of a read for a sector line, 155."; map
   line numbers.
+- `skills/graphic-designer/library/f1/tools-figma-depth.md`: mended: no Figma
+  plan of ours is named.
