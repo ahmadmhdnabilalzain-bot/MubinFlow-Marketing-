@@ -1,0 +1,87 @@
+{
+ "frames": {
+  "css": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 102
+  },
+  "scroll": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 170
+  },
+  "view": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 53
+  },
+  "waapi": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 159
+  },
+  "svg": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 183
+  },
+  "canvas": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 207
+  },
+  "motion": {
+   "median": 17,
+   "p95": 17,
+   "over33": 1,
+   "of": 248
+  },
+  "react": {
+   "median": 17,
+   "p95": 17,
+   "over33": 3,
+   "of": 234
+  },
+  "letters": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 132
+  },
+  "drag": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 135
+  },
+  "number": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 133
+  },
+  "three": {
+   "median": 17,
+   "p95": 17,
+   "over33": 1,
+   "of": 244
+  },
+  "film": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 288
+  }
+ },
+ "gzipBytes": {
+  "motion": 33874,
+  "react": 127936,
+  "three": 153268
+ }
+}

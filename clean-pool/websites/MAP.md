@@ -14,21 +14,25 @@ names has no page yet.
 - one site studied; which to open:
   `cases/` finder and `cases/*.md`, one a site
 - idea, story, first screen, pages:
-  `concept/` brief concepts grid-and-tools idea index live-or-prepared missing
-  no-case pictures story
+  `concept/` brief concepts frame grid-and-tools hurry idea index
+  live-or-prepared missing no-case pictures proof story type
 - layout, type, scroll, film, Arabic, phone, a form (`build/enquire.md`):
-  `build/` arabic base clip-mask enquire film index phone reduced-motion
-  scroll-scene states type walk-in
+  `build/` arabic base clip-mask enquire film frame index phone reduced-motion
+  review scroll-scene states type walk-in
 - what a movement feels like:
-  `motion/` by-hand camera index panels words
+  `motion/` at-rest by-hand camera canvas choose drag index letters
+  library lists numbers page-changes panels product-states react
+  scroll-driven springs svg three-and-film vector-and-timelines words
 - live 3D: light, materials, models, shaders:
   `3d/` model
 - films, stills, models made in advance:
   `blender/`
 - Nano Banana 3: prompts, edits, people:
-  `pictures/`
+  `pictures/` client-photos
 - copywriting, English and Arabic:
-  `words/`
+  `words/` index arabic beside-pictures buttons-forms case-words
+  first-screen length machine-marks machine-marks-arabic one-thing
+  product-pages sections small-print voice worked-1 worked-2
 - tools, libraries, ready materials:
   `kit/`
 - loading, caching, streaming:
@@ -38,11 +42,27 @@ names has no page yet.
 - the client's PDF and the hand-over:
   `hosting/`
 
+Ready materials (start at the first):
+
+- `kit/materials/index.md`
+- `kit/materials/library.md`
+- `kit/materials/scene.md`
+- `kit/materials/light.md`
+- `kit/materials/textures.md`
+- `kit/materials/models.md`
+- `kit/materials/devices.md`
+- `kit/materials/type.md`
+- `kit/materials/icons.md`
+- `kit/materials/cursors.md`
+- `kit/materials/sounds.md`
+- `kit/materials/missing.md`
+
 ## Filing what you tried (your own pages)
 
 Merge the branch `claude/w-clean-pool-entry` first. Write what you ran and
 what you saw in a file outside the pool, commit it (the commit carries your
-`Claude-Session` line), then run, and commit `clean-pool/entries.json`:
+`Claude-Session` line) on its own, never inside a merge commit (it is then
+refused: "names no commit"). Then run, and commit `clean-pool/entries.json`:
 
 ```
 node tools/clean-pool-entry.mjs add <page> --writer <session> --tried <file>
@@ -65,6 +85,6 @@ row only once it has a page: an empty one stops the step.
 | family | folders |
 |---|---|
 | concept | concept/, standard/, blacklist/, motion/ |
-| design | concept/, standard/, blacklist/, motion/ |
-| motion | motion/, standard/, blacklist/ |
-| build | build/, motion/, standard/, blacklist/, 3d/, speed/ |
+| design | concept/, standard/, blacklist/, motion/, pictures/, words/ |
+| motion | motion/, standard/, blacklist/, concept/ |
+| build | build/, motion/, standard/, blacklist/, concept/, 3d/, speed/ |

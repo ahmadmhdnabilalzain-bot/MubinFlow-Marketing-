@@ -1,5 +1,8 @@
 # Building: walking into a panel
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H4. Walking into a panel, landing on its own page
 When: a press on a product, room or service (R18).
 1. Both pages link this CSS; give the pressed panel and the next page's

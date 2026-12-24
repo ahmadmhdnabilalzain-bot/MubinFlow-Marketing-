@@ -95,6 +95,7 @@ Go further: open on the corridor with the film offered, not required, and
 label frames large enough to read before walking to them.
 Not ours:
 - A gate that must be passed before the page (B27).
-- A scroll that drives a camera and takes over the wheel (B26).
+- A scroll that takes over the wheel (B26). A camera that follows the
+  native scroll is wanted.
 - Sound on by default after ENTER, which does not name sound (B30).
 - Tiny, dim footer and frame labels (B11).

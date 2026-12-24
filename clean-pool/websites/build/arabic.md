@@ -1,12 +1,15 @@
 # Building: Arabic, mirrored
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H12. Arabic, mirrored
 None of the 54 cases is in Arabic: this comes from our own measured page.
 1. `<html lang="ar" dir="rtl">`, formal Modern Standard Arabic, checked by
    a reader of Arabic; typeset by code (B23, B41).
 2. Logical properties only: `margin-inline-start`, `padding-inline`,
    `inset-inline-end`, `text-align:start`. Grid and flex mirror themselves.
-3. Font: the brand's Arabic face, else IBM Plex Sans Arabic, loaded.
+3. Font: the brand's Arabic face, else the one picked for this client, loaded.
 4. Line height, measured with Plex Arabic at 40, 64 and 115 px: body 1.8;
    a headline without vowel marks 1.4 (least 1.35-1.39); with stacked
    marks 1.75 (least 1.67 at weight 400, 1.75 at 600). Never track (C102).

@@ -1,5 +1,8 @@
 # Building: a phone page of its own
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H11. A phone page of its own
 1. Recompose, do not shrink: upright crop, its own picture if the thing is
    cut off (C98), words below busy pictures (C97).

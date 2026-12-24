@@ -1,0 +1,46 @@
+{
+ "390": {
+  "basket": "Basket 1",
+  "sideways": 0,
+  "errors": [],
+  "frames": {
+   "median": 17,
+   "p95": 17,
+   "over33": 15,
+   "of": 546
+  }
+ },
+ "1440": {
+  "basket": "Basket 1",
+  "sideways": 0,
+  "errors": [],
+  "frames": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 569
+  }
+ },
+ "1440-calm": {
+  "basket": "Basket 1",
+  "sideways": 0,
+  "errors": [],
+  "frames": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 567
+  }
+ },
+ "390-calm": {
+  "basket": "Basket 1",
+  "sideways": 0,
+  "errors": [],
+  "frames": {
+   "median": 17,
+   "p95": 17,
+   "over33": 0,
+   "of": 571
+  }
+ }
+}

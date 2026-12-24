@@ -114,7 +114,8 @@ Take this:
 Go further: show price and size on each plinth, so the shop link is not the
 first place a shopper learns them.
 Not ours:
-- A scroll that drives a camera and takes over the page (B26).
+- A scroll taken from the visitor: locked and slowed while the camera
+  moves (B26). A camera that follows the native scroll is wanted.
 - A sound switch on every screen with nothing told about what it plays
   (B30, unclear on film).
 - Tiny light text on bright sky that would be hard to read (B11).

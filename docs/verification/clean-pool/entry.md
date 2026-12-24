@@ -107,3 +107,12 @@ pass. Of the first build's refusals, each was removed from the code in turn
   was skipped, so a page filed there would have been checked by nothing.
 - `status`: files 165, rows 165, tried 32, read 54, served 0, servedDraft
   86. Blacklist pages the shape worker reworded are untried.
+
+## The five branches joined
+
+- f66df096a, e48c99a48, 24a2c2077, fec337987 and 013d7354a (the words
+  branch's later tip, links mended). No flat page is left (5cx).
+- Raise's edits to `motion/arrival.md` are in `motion/panels.md`.
+- Register: a record is kept only where the file's hash still matches.
+  Files 216, tried 50, read 51, served in draft 101.
+- A backticked value with `;` is a CSS snippet, not a setting.

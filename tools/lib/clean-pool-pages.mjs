@@ -36,6 +36,7 @@ export function claimProblems(root, files) {
     const page = [...text.matchAll(ROOT_RULE)].join('\n');
     for (const found of [...text.matchAll(TICKED), ...page.matchAll(CSS)]) {
       const [, key, value] = found;
+      if (value.includes(';')) continue; // a snippet, not one setting
       const at = claims.get(key) ?? new Map();
       at.set(rel, (at.get(rel) ?? new Set()).add(value.trim()));
       claims.set(key, at);

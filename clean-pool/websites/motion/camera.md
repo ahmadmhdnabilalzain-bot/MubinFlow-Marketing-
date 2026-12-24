@@ -1,5 +1,12 @@
 # Movement: camera, cloud and film tied to scroll
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
+B26 bans taking the scroll away from the visitor: locking it, slowing
+it, forcing jumps, a smooth-scroll library. A camera, film or scene that
+follows the native scroll is wanted (C82); every recipe here reads it.
+
 ## M7. A camera that dives from room to room
 
 When: the place is the idea (T6).
