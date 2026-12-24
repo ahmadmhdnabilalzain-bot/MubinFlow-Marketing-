@@ -3,7 +3,7 @@
 // only on the client's own confirmation. With no page to be had (the
 // review is held, or a model is not there) the team is told and the
 // client is sent nothing they could mistake for made work.
-import { marketingChatKey, marketingClientLine }
+import { marketingChatRef, marketingClientLine }
   from "@payroll/contract";
 import { clearMatter, fileMatter, ORDER_READ_BACK, queueClientMessage,
   type OrderReadBack } from "@payroll/marketing-worker-service";
@@ -33,9 +33,10 @@ async function isWebsite(h: ProdHost, client: string, order: string) {
 async function factsOf(h: ProdHost, client: string, order: string) {
   const o = await h.ports.store.get(client, "signup-order", order);
   const record = o.ok ? o.record : undefined;
-  const chat = await h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, record?.service ?? "website"));
-  return { order: record, ...(chat.ok
+  // the chat is the order's own service's; with no record there is none
+  const chat = record && await h.ports.store.get(client, "intake-chat",
+    marketingChatRef(client, record.service));
+  return { order: record, ...(chat?.ok
     ? { answers: (chat.record as { floor?: unknown }).floor } : {}) };
 }
 
