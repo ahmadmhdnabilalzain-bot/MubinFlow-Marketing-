@@ -1820,7 +1820,7 @@
   ]},
   {"file":
    "cro-page-design.md",
-   "hash":"2b45f4256e",
+   "hash":"fd8ca4b01a",
    "tags":[
    "page","fails","judgment","client","holds","action","forms","lines"
   ],"sections":[
@@ -1834,9 +1834,9 @@
    [153,2,"Diagnose a page that is not converting"],
    [161,2,"Health claims on clinic pages"],
    [203,2,"The 20-hour trade-off table"],
-   [228,2,"How this agent gets the result"],
-   [237,2,"Failure modes"],
-   [244,2,"Worked example: Daleel Home Care"]
+   [229,2,"How this agent gets the result"],
+   [238,2,"Failure modes"],
+   [245,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
    "delivery-pipeline-policy.md",
@@ -2074,7 +2074,7 @@
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"4137b3bede",
+   "hash":"af11b6d6ed",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
@@ -2085,10 +2085,10 @@
    [99,2,"Spend the LCP budget by subpart"],
    [122,2,"Where a rich 3D or motion page spends its budget"],
    [135,2,"How to use"],
-   [146,2,"When the standard move is wrong"],
-   [159,2,"Worked mini-example"],
-   [172,2,"Choosing"],
-   [191,2,"Failure modes"]
+   [147,2,"When the standard move is wrong"],
+   [160,2,"Worked mini-example"],
+   [173,2,"Choosing"],
+   [192,2,"Failure modes"]
   ]},
   {"file":
    "platform-limits.md",
@@ -2152,16 +2152,16 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"f8431635ab",
+   "hash":"88b886aa38",
    "tags":[
    "pages","done","tool","scene","text","canvas","tier","reads"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
    [23,2,"The techniques, each with its open tool and test of done"],
-   [112,2,"The tier table"],
-   [120,2,"Choosing"],
-   [138,2,"Failure modes"]
+   [113,2,"The tier table"],
+   [121,2,"Choosing"],
+   [139,2,"Failure modes"]
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
@@ -4057,7 +4057,7 @@
   ]},
   {"file":
    "guidelines-hardware.md",
-   "hash":"ebf3ca72f3",
+   "hash":"4a275f2d6e",
    "tags":[
    "gate","sites","nothing","page","seasats","tech","daylightcomputer",
    "picture"
@@ -4116,7 +4116,7 @@
   ]},
   {"file":
    "guidelines-law.md",
-   "hash":"66a105e134",
+   "hash":"4c499d81c4",
    "tags":[
    "gate","sites","alhlaw","podhurst","page-capture","bicklawllp",
    "button","phone"
@@ -4126,7 +4126,7 @@
   ]},
   {"file":
    "guidelines-logistics.md",
-   "hash":"9438564a08",
+   "hash":"0f500ee70b",
    "tags":[
    "gate","sites","dpworld","flexport","project44","layout",
    "page-capture","picture"
@@ -4156,10 +4156,10 @@
   ]},
   {"file":
    "guidelines-travel-tourism.md",
-   "hash":"72f4b056b6",
+   "hash":"bdeb44f7e8",
    "tags":[
-   "gate","intrepidtravel","sites","study","cards","carries","files",
-   "floor"
+   "gate","intrepidtravel","sites","study","carries","files","floor",
+   "layout"
   ],"sections":[
    [1,1,"Floor guidelines: travel-tourism"],
    [10,2,"Sector: travel-tourism"]
@@ -5530,7 +5530,7 @@
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"3abf08dcba",
+   "hash":"0084993db3",
    "tags":[
    "dishes","booking","first","model","menu","gate","arabic","done"
   ],"sections":[
@@ -5559,9 +5559,9 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"0f2b3da48b",
+   "hash":"a84cf74a41",
    "tags":[
-   "page","case","studio","site","home","layer","worked","gate"
+   "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
    [1,1,"Playbook: a studio or portfolio showcase site"],
    [25,2,"Steps"],
@@ -5902,7 +5902,7 @@
   ]},
   {"file":
    "host-and-domain-setup.md",
-   "hash":"0589a74e0b",
+   "hash":"f988ded96c",
    "tags":[
    "client","host","record","registrar","name","never","change","domain"
   ],"sections":[
@@ -5965,17 +5965,17 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"a7f783404d",
+   "hash":"ade5761859",
    "tags":[
    "page","form","build","frameworks","design","done","spec","test"
   ],"sections":[
    [1,1,"Playbook: landing page build"],
    [15,2,"Steps"],
    [62,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [87,2,"Failure modes"],
-   [99,2,"Effort"],
-   [105,2,"Choosing"]
+   [81,2,"Quality gate"],
+   [88,2,"Failure modes"],
+   [100,2,"Effort"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "measure-in-sandbox.md",
@@ -6080,7 +6080,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"c8f5b09154",
+   "hash":"b287ab4765",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
@@ -6151,20 +6151,20 @@
   ]},
   {"file":
    "site-migration-cutover.md",
-   "hash":"75008a6621",
+   "hash":"0f84d921a7",
    "tags":[
-   "times","host","live","moves","redirect","site","crawl","days"
+   "times","site","host","live","moves","redirect","client's","crawl"
   ],"sections":[
    [1,1,"Playbook: site migration cut-over runbook"],
    [18,2,"Principles"],
    [30,2,"Baseline (T-14 days)"],
    [44,2,"Clock"],
-   [82,2,"Registrar and DNS access"],
-   [93,2,"Rollback"],
-   [106,2,"Passkeys and prerender"],
-   [113,2,"Monitoring for 14 days"],
-   [124,2,"Failure modes"],
-   [132,2,"Choosing"]
+   [85,2,"Registrar and DNS access"],
+   [96,2,"Rollback"],
+   [109,2,"Passkeys and prerender"],
+   [116,2,"Monitoring for 14 days"],
+   [127,2,"Failure modes"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "technical-seo-changes.md",
@@ -6215,7 +6215,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"5c16146e61",
+   "hash":"d8ac8d1d69",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[

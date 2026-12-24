@@ -43,6 +43,9 @@ protected pages. [S209]
 
 ## Clock
 
+"You" below is the client's own people on their site, or us on ours; we
+hold no access to a client's site (4qt, 4rz).
+
 - **T-14 d** (you): baseline, map, staging crawl; verify the old and
   new sites in Search Console.
 - **T-7 d** (you): capacity check, as crawling rises after a move

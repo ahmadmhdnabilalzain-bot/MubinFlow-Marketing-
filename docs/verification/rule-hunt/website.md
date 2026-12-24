@@ -65,6 +65,16 @@ Mended:
 | SEO playbooks, core web vitals | taking DNS or host access | theirs |
 | store and CMS playbooks | monthly care as our work | theirs |
 | web3d rubric | page weight cap | first view |
+| brand-page pages | no depth on a small budget | film or made 3D |
+| master guide, anti-patterns | a regraded stock photo | no stock |
+| seven onboarding, managing pages | "AI search" | SEO and GEO |
+| concept, first-screen pages | coming-soon on our site | live only |
+| floor guidelines | equal cards, six header items | no rows; 3 or 4 |
+| assorted | third face, held domain, client watch | refused |
+
+Planted breaks, one fresh reader each time: first 0 of 5, then 1 of 5.
+Both readers searched by word and missed stand-alone lines. The proof is
+not met: assume breaks of that kind remain.
 
 Checks: eight held answers in tools/lib/settled-lines.mjs. They find the
 plain wordings only; other wordings need a reader.

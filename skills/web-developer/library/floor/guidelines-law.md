@@ -34,7 +34,8 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   Gate: page-capture. Sites: podhurst.com, bicklawllp.com.
 
 - **law-practice-areas-set** (layout): Practice areas appear as a scannable set
-  of six cards or fewer, each with a one-line answer and a link to its page.
+  of six or fewer, each with a one-line answer and a link to its page, set as
+  type, not rows of equal cards.
   Gate: page-capture. Sites: podhurst.com, bicklawllp.com.
 
 - **law-call-in-header** (navigation): A phone number or call button sits in the

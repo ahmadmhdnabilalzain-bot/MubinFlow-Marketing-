@@ -108286,7 +108286,7 @@
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ only if it shows a large MENU ",
+    "files, never by hand. ⏎ bar only if it shows a large MENU ",
     "label."
    ],
    "check": "review",
@@ -108399,11 +108399,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-logistics.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand."
+    "files, never by hand. ⏎ with a one-line description and a ",
+    "link, sized by weight, never a row of equal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108448,7 +108449,7 @@
     "skills/web-developer/library/floor/guidelines-travel-tou",
     "rism.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",

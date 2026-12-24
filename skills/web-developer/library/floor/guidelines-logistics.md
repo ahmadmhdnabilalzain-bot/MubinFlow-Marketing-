@@ -40,8 +40,9 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   menu.
   Gate: page-capture. Sites: project44.com, dpworld.com.
 
-- **logi-service-cards** (layout): Services appear as six photo cards or fewer
-  in one grid, each with a one-line description and a link.
+- **logi-service-cards** (layout): Services appear as six or fewer, each a photo
+  with a one-line description and a link, sized by weight, never a row of equal
+  cards.
   Gate: picture. Sites: dpworld.com.
 
 - **logi-lcp-both-sizes** (speed): Largest paint is 2.5 s or less on desktop and

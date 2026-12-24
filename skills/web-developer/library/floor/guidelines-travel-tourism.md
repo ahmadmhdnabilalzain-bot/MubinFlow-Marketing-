@@ -13,9 +13,9 @@ fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
   carries every level, and the main heads are at least four times the body size.
   Gate: page-capture. Sites: intrepidtravel.com, visitdubai.com.
 
-- **layout-portrait-destination-cards** (layout): Destination or trip cards sit
-  in a rail or grid of equal cards, with arrows or a swipe to move along the
-  rail.
+- **layout-portrait-destination-cards** (layout): Destinations or trips sit in a
+  rail of pictures that differ in size, never a row of equal cards, with arrows
+  or a swipe.
   Gate: page-capture. Sites: abercrombiekent.com, intrepidtravel.com.
 
 - **layout-rounded-cards-pale-ground** (layout): The hero picture is set with

@@ -5,8 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-126 commits touched the pool's map, scope, cards or door in the last day:
+128 commits touched the pool's map, scope, cards or door in the last day:
 - Rule hunt, websites: mend depth, stock, naming and access wording
+- Film rules: grades and records after the second round
+- LEDGER 5cb: an entered opening ends on the product's own full page
 - Rule hunt, websites: mend pages that offer what was refused
 - Ledger 5ca: no selling price is set until the builds are done
 - Rule cards: no set first question in any service
@@ -17,10 +19,8 @@ token is counted as four characters unless a line says it was measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 - Regenerate after the merge
-- Ledger 5bv: the client's real material before the concepts [skip ci]
-- Reach every pool file: judge's pages, step guides, unsold pages
 
-Ingest journal: 4383 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 4383 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 31 | 279 KB |
-| craft | 1723 | 10979 KB |
+| craft | 1723 | 10980 KB |
 | taste | 91 | 276 KB |
 | studies | 2822 | 15272 KB |
 | review-bar | 283 | 1484 KB |
@@ -46,7 +46,7 @@ Ingest journal: 4383 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1792 sources (10640 KB) are common to every service and copied into this one;
-2412 (12639 KB) are shared with some services; 807 (5433 KB) are this
+2412 (12639 KB) are shared with some services; 807 (5434 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
