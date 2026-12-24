@@ -116,3 +116,15 @@
   or Happy Wan, review each take | film models
 - docs/benchmarks/costacoffeeuae.md:128 | English first; Arabic speech
   unreliable | order sets language; formal, Arabic gate | 5bf, Arabic rulings
+- docs/benchmarks/damasjewellery.md:90 | Seedance 2.5 and image models | named
+  film and picture models | allowed models
+- docs/benchmarks/damasjewellery.md:98 | Gulf Arabic copy | formal unless the
+  client asks; gate | Arabic rulings
+- docs/benchmarks/damasjewellery.md:108 | music bed, no condition | none before
+  the agency plan | music ruling
+- docs/benchmarks/damasjewellery.md:112 | film it or use licensed stock |
+  client's own footage | no shoot, no stock
+- docs/benchmarks/damasjewellery.md:127 | generation supplies music beds,
+  captions | music once plan in place; code lays words | music ruling
+- docs/benchmarks/damasjewellery.md:137 | modest abaya and hijab on an AI
+  character | never Emirati dress | dress ruling
