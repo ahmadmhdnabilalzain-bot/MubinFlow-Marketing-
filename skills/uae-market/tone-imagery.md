@@ -21,7 +21,8 @@ Read when writing or reviewing copy, visuals or video. The reasons are in
   gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) [judgment]. See
   [languages](languages.md).
-- Wrong: ruler portrait as a sales hook. Right: a generic skyline.
+- Wrong: ruler portrait as a sales hook. Right: the client's own
+  place or product, tied to what the offer is for.
   Reason: official portraits carry guidelines on use [S52]; the rule
   is in [compliance](../compliance/SKILL.md).
 - Wrong: alcohol or tobacco in any shot. Right: a mocktail. Reason:

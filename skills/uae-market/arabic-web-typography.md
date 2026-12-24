@@ -71,12 +71,12 @@ failed choice.
 
 - System fonts: Tahoma, Segoe UI, Arial and Apple's SF Arabic ship with
   an operating system. Their end-user licence covers display on that
-  system, not embedding on the web. List them only as fallbacks in a
-  font stack. [judgment]
+  system, not embedding on the web. Never fall back to Arial.
+  [judgment]
 - Commercial Arabic families used in many brands (geometric and
   Kufic-style faces from foundries): a web licence is separate from the
   print or desktop licence and is usually priced by monthly page views.
-  Ask the foundry in writing before use; keep the licence in the
+  Use only where the client holds that licence; keep it in the
   licence record (see the licence-record file in the compliance pack).
   [judgment]
 - A font in a Canva, Figma or Adobe plan is licensed for that tool and

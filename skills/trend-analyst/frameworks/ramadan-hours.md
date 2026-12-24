@@ -75,9 +75,9 @@ never wait for a duty start. For the steps people do (the client's
 making, check and release), count only hours that fall inside that
 team's Ramadan hours. The chain
 ([speed and timing](speed-and-timing.md)): row 2 hours, screen 1 hour,
-make (a film from a template 8 hours, a still 4 hours), check 4 hours
-of a person's time, then release. A release after the post-iftar peak
-or before the pre-dawn peak is a calendar slot, not a ride.
+make (a short film 8 hours, a still 4 hours), check 4 hours, then release. A
+release after the post-iftar peak or before the pre-dawn peak is a calendar
+slot, not a ride.
 
 Worked example. Hadiya Perfumes, whose own makers film it, hours Mon
 to Thu 09:00 to 16:00, Fri 09:00 to 12:00. A format is first seen Tue

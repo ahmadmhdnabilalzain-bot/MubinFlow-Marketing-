@@ -65,7 +65,7 @@ The row; the client's strategy and voice; the speed chain.
 
 - Sound ride: cleared sound or substitute named, by hour in 2 to 5
   days.
-- Format ride: make from a template; standing lane if released.
+- Format ride: make it new in that format; standing lane if released.
 - Subject ride: `calendar` unless the screen is clear and the window
   is real.
 - No release from the client yet: prepare it so release is one

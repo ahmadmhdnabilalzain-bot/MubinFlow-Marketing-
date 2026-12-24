@@ -14,9 +14,9 @@ chain before you recommend a ride.
 
 - Read and write the row: 2 hours, in the daily scan.
 - Fit and risk screen: 1 hour ([fit and risk](fit-and-risk.md)).
-- Make: a still or a text post, 4 to 8 hours; a film from a template,
-  1 to 2 days; a new film, 3 or more days.
-- Check (rights, language, the client's claims, a person's release):
+- Make: a still or a text post, 4 to 8 hours; a short film,
+  1 to 2 days; a long film, 3 or more days.
+- Check (rights, language, the client's claims, the client's release):
   4 hours for a person to act; longer at night or on a Friday.
 - Total for a sound: it must fit the sound's window of 2 to 5 days
   after you saw it. If the chain is longer than the window, say

@@ -60,7 +60,7 @@ claims record.
 
 Hours are the maker's time, from the make budget in
 [speed and timing](../frameworks/speed-and-timing.md); confirm with the
-client's maker. A 20-second reel:
+client's maker. A 30-second reel:
 
 | Part | Episode 1 | Each later one |
 |---|---|---|
@@ -96,7 +96,7 @@ hours a week than the later figure, the rhythm is fortnightly.
 Rimal Roastery. The leaders post pour-over and gear reviews; none
 posts the roast-to-door five-day story or Arabic brewing in plain
 Arabic speech (counts: 0 of 40 posts read for each). Owned format:
-"Day 5", a weekly 20-second reel following one batch from roast to
+"Day 5", a weekly 30-second reel following one batch from roast to
 door, in Arabic and English, shot by Omar's team (12 hours for
 episode 1, 5.5 after, one a week). Search interest in the Arabic
 for "قهوة مختصة" is read next to the English; replies ask

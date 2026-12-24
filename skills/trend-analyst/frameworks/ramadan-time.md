@@ -98,7 +98,7 @@ Treat each row as a window of seven days around the date shown.
 ## Two hours set from the window
 
 - Confirm-by for a press alert: the press hour minus the printer's
-  re-set time; ask the printer, and where none is given use 4 hours of
+  re-set time; as the client gives it, and where none is given use 4 hours of
   the team's own working time. Never later than the close of the day
   before the press hour. Press Thu 12:00, team Mon to Thu 09:00 to
   16:00: 3 hours on Thu and 1 hour back from Wed 16:00 is Wed 15:00.

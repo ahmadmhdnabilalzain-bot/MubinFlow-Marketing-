@@ -37,8 +37,8 @@ UAE, and treat Gulf and other dialects as different
 - The market pack holds the fixed, moving and sport-and-culture
   calendars. This role adds what they lack: sporting finals, sales
   windows, festivals, found by the daily scan, written with a source
-  and "to confirm" until the organiser says; a person accepts them
-  into the calendar file.
+  and "to confirm" until the organiser says; propose them as overrides
+  to the calendar file.
 - Moon dates: window plus three days of slack; never one day before the
   announcement.
 - Retail days of Western origin matter for the expatriate and retail

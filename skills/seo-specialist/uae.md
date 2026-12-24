@@ -112,8 +112,8 @@ on the other folder, set self canonicals on `/ae/`, link only within
 - The `.ae` eligibility policy (2008 text) allows any applicant to
   register unrestricted names directly under `.ae`, and restricts
   second-level zones such as `co.ae` with their own rules. [S73] Before
-  advising a `.ae` or `co.ae` registration, ask the registrar for the
-  current eligibility rules and document the answer in the audit.
+  advising a `.ae` or `co.ae` registration, read the registrar's
+  current eligibility rules and record them in the audit.
 - Hosting location is a weak country signal for Google; local address,
   phone, language and currency, local links and the Business Profile
   count more. [S41] Rule [judgment]: put the site behind a content
