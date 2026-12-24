@@ -84,8 +84,8 @@ Props outside what the component takes are refused.
 - gfx-callout: A mark drawn round or to the thing it points at (a circle,
   underline, box, bracket, highlight or cross), with a leader line to one
   short label on a solid pill. Needs: x, y, w, h.
-- gfx-badge: A circle, burst, ribbon or tag with a price or percentage that
-  pops into place beside the product and then holds still. Needs: figure.
+- gfx-badge: A circle with a price or percentage that pops into place beside
+  the product and then holds still. Needs: figure.
 - gfx-counter: A figure that rolls to its value, odometer style, on a solid
   panel with a label, then holds exactly on the final figure. Needs: to.
 
@@ -106,7 +106,7 @@ Props outside what the component takes are refused.
 - recipe-price-count: Recipe P3: a price that counts up to its true figure
   in 30 frames with the currency before it; static for the rest. Needs: to,
   currency.
-- recipe-offer-badge: Recipe O1: an offer in a burst that pops in 9 frames
+- recipe-offer-badge: Recipe O1: an offer in a circle that pops in 9 frames
   and then stays still, three per cent overshoot. Needs: figure.
 - recipe-list-reveal: Recipe L1: up to four facts, each 14 frames, 8 apart,
   from the reading start with a short rule as the marker. Needs: items.

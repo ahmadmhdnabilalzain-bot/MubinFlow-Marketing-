@@ -7,7 +7,8 @@ import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
 import { REFUSED_COMPONENTS } from '../../../tools/lib/own-pieces.mjs';
-import { DRAWN_SUBJECTS, OUTLINE_PROPS, OUTLINE_SHAPES } from './drawn';
+import { DRAWN_SHAPES, DRAWN_SUBJECTS, OUTLINE_PROPS, OUTLINE_SHAPES }
+  from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
@@ -97,6 +98,13 @@ export function checkExample(def: ComponentDef): void {
   }
 }
 
+/** An enum without the shapes this component may not draw. */
+function offered(id: string, s: PropSpec): PropSpec {
+  const shut = s.name === 'shape' ? DRAWN_SHAPES[id] : undefined;
+  return shut && s.options ? { ...s, options: s.options.filter((o) =>
+    !shut.includes(String(o))) } : s;
+}
+
 export function section(def: ComponentDef): string {
   checkExample(def);
   const m = def.meta;
@@ -106,7 +114,9 @@ export function section(def: ComponentDef): string {
     wrap(`Never for: ${m.notFor}`),
     `Languages: ${m.languages.join(' and ')}.`, '',
     'Properties:', '', ...def.props.filter((s) =>
-      !OUTLINE_PROPS[m.id]?.includes(s.name)).map(propLine), '',
+      !OUTLINE_PROPS[m.id]?.includes(s.name)
+      && !(DRAWN_SHAPES[m.id] && s.name === 'points'))
+      .map((s) => propLine(offered(m.id, s))), '',
     `Worked example (frames ${m.example.from} to ${m.example.to}):`, '',
     '```json', exampleClip(def), '```', '',
   ].join('\n');
