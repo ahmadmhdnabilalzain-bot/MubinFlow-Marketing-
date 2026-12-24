@@ -23,7 +23,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
-   definition (two rounds, on the agency, never quoted as a
+   definition (one free round on a social piece, never quoted as a
    line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
 5. **List apart** permits, third-party licences and printing, at cost
@@ -35,7 +35,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    when metric, source, window, baseline and cap are written.
 7. **Answer a discount request** using section 4 of the framework.
    Done when the reply trades output, not the price.
-8. **Check media and honesty.** Bonus not based on spend; fees and
+8. **Check media and honesty.** No results bonus; fees and
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
 9. **Check cost to serve: run it for every package** in the brief,
@@ -69,8 +69,8 @@ price.
 
 ## Decision points
 
-- Client wants results-only pay: refuse; offer the sheet price as
-  base plus a capped bonus.
+- Client wants results-only pay or a bonus: refuse; offer the
+  catalogue price.
 - Approval rate under 70% for two months: pause price promises, fix
   briefs or review before quoting new volume. [judgment]
 - Actual spend over the sheet by more than 20%: the Operations
@@ -80,7 +80,7 @@ price.
 ## Quality gate
 
 Sheet attached and dated; arithmetic re-run by the cost-sheet check, not
-the author; no bonus on spend; regulated-sector rule applied;
+the author; no results bonus; regulated-sector rule applied;
 "approved" defined.
 
 ## Output
@@ -90,8 +90,8 @@ Package and fee section of `proposal`; one line on `agency-scorecard`.
 ## Failure modes
 
 Setting a margin of your own; pricing from a margin test, a rival or a human
-hour rate; cutting the price to win; pricing per draft; a bonus
-without a locked data source.
+hour rate; cutting the price to win; pricing per draft; any results
+bonus.
 
 ## Effort
 
@@ -109,8 +109,7 @@ of "approved" [S15504].
   at the owner's fixed price, counts and revision rounds stated.
 - Work whose size is unknown (a site, a research job): sheet by
   phase, each priced at the owner's fixed price, approved before the next.
-- Client wants a result-linked fee: sheet price as the base, plus a
-  capped bonus on a locked data source, never on media spend.
+- Client wants a result-linked fee: refuse; the catalogue price only.
 - Client says "AI made it cheaper": the sheet already shows it; the
   price follows the sheet, not the old human-hour rate.
 - Approval under 70% for two months: fix briefs before quoting
@@ -122,5 +121,5 @@ of "approved" [S15504].
 - Pricing per draft: drafts cost the same as final pieces.
 - "Approved" undefined: define who approves, in what time, and that a third
   round is refused plainly.
-- A bonus on a number the client controls (their own price cut).
+- A results bonus of any kind.
 - An old sheet: re-run after any model or tool change.

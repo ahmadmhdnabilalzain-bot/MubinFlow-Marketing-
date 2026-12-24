@@ -28,22 +28,22 @@ client's approval.
 
 ## Items
 
-For each: purpose, standard parts, working spec, files out. "Both" means
-an English and an Arabic version, designed together.
+For each: purpose, standard parts, working spec, files out. The order
+asks the language (5bf); "both" means English and Arabic, designed
+together.
 
 ### Business card
 
 - Parts: name, title, company, phone, email, web; mark; optional QR to
   a vCard or the site. Back: the other language, or the services.
 - Size: 90 x 50 mm and 85 x 55 mm are common `[judgment]`; ask the
-  printer. Bleed 3 mm, safe 5 mm (`print.md`; one UAE printer states
-  both, source S18 there).
+  printer. Bleed 3 mm, safe 6 mm on a card.
 - Type minimum: 7 pt for contact lines, 6 pt for the legal line.
 - Files out: print PDF (CMYK, bleed, marks), web PNG for share, vCard
   (below), editable source.
-- QR: error correction level M or higher, 20 mm minimum on a card,
-  quiet zone four modules, black on light with contrast checked
-  `[judgment]`. Scan test on two phones is a gate.
+- QR: error correction level M or higher, at most 14 x 14 mm on a card
+  (short link only), quiet zone four modules, black on light with
+  contrast checked `[judgment]`. The code is decoded in code as a gate.
 
 ### vCard (digital card)
 
@@ -97,8 +97,8 @@ an English and an Arabic version, designed together.
 
 ### Stamps and seals (artwork only)
 
-- Output: vector artwork of the company stamp or seal (round or
-  rectangular), one colour, name in both languages, as the client's
+- Output: vector artwork of the company stamp or seal (round, oval
+  or rectangular), one colour, name in both languages, as the client's
   existing stamp states it.
 - Not made here: the physical stamp comes from a stamp maker; what a
   given authority accepts as a company stamp, if anything, is for the
@@ -156,8 +156,8 @@ an English and an Arabic version, designed together.
 - What we make: layout templates (DOCX, PDF background, Google Doc)
   with fields for the client's accountant or finance system. We do not
   issue invoices and do not hold tax logic.
-- Fields to leave, from `skills/managing-director/uae.md` (lines 39 to
-  51, Article 59, read there 2026-12-06): the words "Tax Invoice",
+- Fields to leave, from `skills/managing-director/uae.md` (Article
+  59, read there 2026-12-06): the words "Tax Invoice",
   supplier name, address and TRN; client name, address and TRN if
   registered; unique sequential number; date; description; rate and
   amounts in AED; VAT on its own line. Re-read the current rule before

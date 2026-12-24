@@ -1,5 +1,8 @@
 # Studio effects, family 2: transitions and scene joins
 
+Since ruled: Remotion and GSAP are not used; where named here they were
+only studied. Frame counts below are at 30 fps; a cinematic film is 24.
+
 Part of `s3-studio-effects.md`. 30 fps. Legend and short addresses in
 the index.
 

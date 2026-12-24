@@ -1,5 +1,7 @@
 # Authorisation, Arabic-first variants and screens
 
+Advice only: creator posts are not sold until talent signs up.
+
 Verified: 2026-12-10
 
 Read when promoting a creator's or customer's post as an ad, building
@@ -97,8 +99,8 @@ languages).
   end-card buttons mirror; keep numbers and Latin brand names in
   their direction and check them by eye (see
   [captions.md](captions.md)).
-- **Register**: Modern Standard Arabic suited to the UAE unless the concept
-  calls for Khaleeji dialect; each line passes the gulf-reader's attested-usage
+- **Register**: Modern Standard Arabic suited to the UAE unless the client
+  asks for a dialect; each line passes the gulf-reader's attested-usage
   check (`../gulf-reader/frameworks/attested-usage.md`). A creator's own dialect
   is a strength, not an error to fix.
 - **Faces and settings** the audience recognises (family, majlis,

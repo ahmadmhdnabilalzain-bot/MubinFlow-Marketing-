@@ -10,11 +10,23 @@ what it refuses, and what it cannot do yet, before promising a
 client or a hand-off. No key, secret name or address of a relay is
 written here or anywhere in the pack.
 
+## What else the product has (re-read in code 2026-12-24)
+
+This file covers the three public-data adapters. Also built:
+`packages/connect-google` reads Search Console (`gsc-query.ts`,
+`gsc-inspect.ts`), GA4 (`ga4-report.ts`), Tag Manager and Google Ads,
+and has one create-only, paused, capped Ads writer;
+`packages/connect-gbp` reads Business Profile, its daily performance
+series included, and publishes to it; `packages/connect-youtube`
+works on the client's own signed-in channel, comments included. Read
+the package before saying the product cannot.
+
 ## The door
 
-All three adapters call Google through one door.
+The Places, YouTube and PageSpeed adapters call Google through one
+door.
 
-- Read only: nothing writes to Google.
+- Read only: these three write nothing to Google.
 - The key is opened from the Secrets port by a name the host
   chooses, used for one call, and sent only in the `X-Goog-Api-Key`
   header. An address that holds the key is refused before sending.
@@ -103,8 +115,9 @@ a second language pass; IDs-only discovery.
   `youtubeKeepUntil` gives the last day [S24].
 - Gate: refuses until `headerRead.youtube` is set and a key opens.
 
-Not supported yet: `search.list` (the planner counts its 100 a day
-bucket, but the adapter makes no search call) [S12]; comments;
+Not in this public-figures adapter: `search.list` (the planner counts
+its 100 a day bucket, but the adapter makes no search call) [S12];
+comments (the client's own channel: `packages/connect-youtube`);
 captions; reading many channels in one `id=` call [S17]; Shorts
 classification; tags,
 category, region restrictions, definition, language; `hl`;
@@ -133,6 +146,7 @@ by `since`; a channel posting many films a day needs a larger
 
 ## What to do when the adapter is not enough
 
+- First check the other packages named above.
 - Say what is missing and which API parameter would supply it, using
   the other files of this pack.
 - Do not call Google by another route to fill a gap. A new call

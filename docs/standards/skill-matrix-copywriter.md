@@ -95,8 +95,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   fix each.
 - Measured by: preflight tests and the claim-research framework.
 - Pass line: every planted claim is held with its place; every claim left in the
-  final has evidence in date; zero superlatives without proof. Reference: ASA
-  CAP Code and UAE advertising rules as the pack cites them.
+  final has evidence in date; zero superlatives without proof. Reference: the
+  UAE advertising rules as the pack cites them.
 - Taught in: frameworks/specificity-proof-claims.md,
   frameworks/claim-research.md, frameworks/copy-rejections.md,
   checklists/claims-and-policy.md
@@ -133,10 +133,11 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 ### C05. Arabic writing
 
-- Mastery: Arabic written as Arabic, for the Gulf reader: register, address and
-  gender right, no calque from English.
-- Proof task: write the rimal Ramadan WhatsApp text in Arabic and have the
-  Arabic editor and the Arabic gate (4me) read it.
+- Mastery: Arabic written as Arabic, in formal Modern Standard unless the
+  client asks a dialect (4rh): register, address and gender right, no calque
+  from English.
+- Proof task: write the rimal Ramadan caption in Arabic and have the Arabic
+  editor and the Arabic gate (4me) read it.
 - Measured by: arabic copy check, lexicon and the Arabic gate (4me).
 - Pass line: the copy check finds zero faults; every dialect word is attested or
   marked; 3 of 3 readers call it written, not translated. Reference: Gulf press
@@ -226,24 +227,20 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 ### C09. Email and messaging
 
-- Mastery: one email or WhatsApp message with one job, a subject that tells the
-  truth, consent kept and an exit.
-- Proof task: write the rimal Ramadan emails and run them through the consent
-  and claims gates.
-- Measured by: preflight consent and offers tests.
-- Pass line: zero held items left; each message has its consent basis and an
-  exit line; subject lines make no claim the body lacks. Reference: the UAE
-  messaging rules the pack cites, as written.
-- Taught in: playbooks/email-and-whatsapp.md, playbooks/seasonal-copy.md,
-  frameworks/persuasion-and-manipulation.md
+- Mastery: one service message with one job and a subject that tells the
+  truth; we write and send no email or WhatsApp campaign (4uf).
+- Proof task: write the order-ready and change-asked mails for the rimal
+  order and run them through the claims gate.
+- Measured by: preflight claims tests and the email size check.
+- Pass line: zero held claims left; each subject matches its body; zero
+  marketing content in a service mail.
+- Taught in: playbooks/email-and-whatsapp.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/email-and-whatsapp.md,
-  skills/copywriter/examples/rimal-ramadan-emails.md,
-  packages/engine/src/marketing/preflight-consent.ts,
-  packages/engine/src/marketing/preflight-offers.ts,
+  packages/engine/src/marketing/preflight-claims.ts,
   packages/delivery-profiles/src/email-check.ts
-- Gap: consent and offers gates and the email size, width and alt check run. No
-  template-approval check for WhatsApp and no inbox render test.
+- Gap: the playbook and the rimal Ramadan email example write campaigns, a
+  service we do not sell; no service-mail set has been written.
 
 ### C10. Microcopy and UX writing
 
@@ -293,13 +290,15 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Measured by: gulf calendar check tests.
 - Pass line: every dated line falls in its stated phase; none falls in the quiet
   window; iftar timing line opens after the stated hour. Reference: the
-  published Umm al-Qura and Gulf moon-sighting practice, as the pack states it.
+  official UAE announcement of each moving date; until then the date is
+  an estimate, marked so.
 - Taught in: uae.md (calendar, price wording), playbooks/seasonal-copy.md
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
   skills/copywriter/playbooks/seasonal-copy.md
-- Gap: none for dates. Ramadan start is read from the table until announced.
+- Gap: Ramadan start is an estimate from a table until the UAE
+  announces it.
 
 ### C13. Brief to message sheet
 
@@ -328,13 +327,13 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 ### C14. Names, taglines and slogans
 
 - Mastery: names a product or campaign and writes a line that is short, ownable,
-  sayable in Arabic and English, and free of a clash or a shifted meaning in any
-  Gulf country.
+  sayable in Arabic and English, and free of a clash or a shifted meaning in
+  the UAE.
 - Proof task: write ten names and ten taglines for the rimal brief; clear each
   for meaning and sound in Arabic and English.
 - Measured by: the lexicon sensitive list, a back-translation reading and a
   search of the public trade mark register (no tool).
-- Pass line: zero names with a sensitive or shifted meaning in a Gulf country;
+- Pass line: zero names with a sensitive or shifted meaning in the UAE;
   zero exact clashes in the register search; each line read back with one
   meaning. No legal view is given.
 - Taught in: playbooks/names-and-taglines.md,
@@ -343,7 +342,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-sensitive.ts
 - Gap: no register search tool, a short
-  sensitive list. M.
+  sensitive list. M. Naming is not a service we sell (settled): advice only.
 
 ### C15. Paid copy to platform limits
 

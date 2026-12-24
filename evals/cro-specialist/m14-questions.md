@@ -64,8 +64,8 @@ File: `library/m14/prototype-tests.md`
 ### M14-Q9 (core)
 How many participants per round for finding task problems in a prototype test?
 
-Expected answer: About 5 to 8 buyers per round; report counts, not
-percentages.
+Expected answer: 5 blind task-visitor runs a round, each a lead; report counts,
+not percentages.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q10 (core)
@@ -132,8 +132,7 @@ File: `library/m14/test-platform-reference.md`
 ### M14-Q18 (expert)
 A prototype test with 8 people shows 5 completed. How do you report it?
 
-Expected answer: As 5 of 8, with the sample source and bias; not as 62.5 per
-cent.
+Expected answer: As 5 of 8 runs, labelled model runs; not as 62.5 per cent.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q19 (expert)
@@ -220,8 +219,8 @@ File: `library/m14/consent-and-test-branches.md`
 ### M14-Q30 (selection)
 A new booking flow has no traffic. Which test and why not a live A/B?
 
-Expected answer: A Figma prototype test with 6 buyers; there is no live
-traffic to test and a prototype finds task problems early.
+Expected answer: A Figma prototype test with 5 blind task-visitor runs; there
+is no live traffic to test and a prototype finds task problems early.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q31 (selection)

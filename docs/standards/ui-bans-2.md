@@ -8,8 +8,8 @@ made by a machine in two minutes; it reads as premium, crafted work.
 ## A. Where old guidance and 4sd disagreed: the ruling
 
 1. Dividers: 4sd wins. Hairlines are 0.5 px at about 6 per cent.
-   Focus rings are not dividers: they stay clearly visible (2 px,
-   accessible contrast) on every control.
+   Focus rings are not dividers: they stay clearly visible (a 3 px
+   outline offset 2 px, 3:1 against control and page) on every control.
 2. Shadows: 4sd wins. A floating layer (dialog, menu, sheet) gets its
    depth from a lighter surface, a top-edge specular catch and a very
    soft ambient occlusion: large blur, at most 8 per cent, tinted with
@@ -21,8 +21,9 @@ made by a machine in two minutes; it reads as premium, crafted work.
 5. Fonts: Inter Display for English headings of 20 px and above; Inter
    (text cut, or the variable font's optical size) for body and
    labels, because Display is drawn for large sizes and reads worse
-   small. Arabic: IBM Plex Sans Arabic. Roboto only when a government
-   client must follow the UAE government design system.
+   small. Arabic: IBM Plex Sans Arabic. A client brand's own font is
+   kept (4lu). Roboto only when a government client must follow the UAE
+   government design system.
 6. Icons: 4sd wins. 1 to 1.25 px strokes; 1.25 px at 16 px and below.
 7. Cards: 4sd wins. No border-plus-shadow boxes; alignment and space.
 8. Scrollbars: both hold. The page keeps its native scroll (never
@@ -34,8 +35,9 @@ made by a machine in two minutes; it reads as premium, crafted work.
 Type and hierarchy
 - At most two families. One display moment per view; everything else
   steps down by a fixed scale.
-- Display headings tracked tight (about -1 to -2 per cent); never
-  letter-spaced lowercase. Body lines 60 to 75 characters. No centred
+- Display headings tracked tight (-0.02 to -0.04 em from 40 px, -0.01
+  to -0.02 em from 20 to 40 px); never letter-spaced lowercase, never
+  tracked Arabic. Body lines 60 to 75 characters. No centred
   body text longer than three lines.
 - Every number, date and price uses tabular figures and one format.
 
@@ -48,7 +50,7 @@ Space and grid
 Colour
 - The accent covers at most about 10 per cent of any view.
 - Neutrals are tinted with the brand hue; never flat grey such as
-  #888, and no pure white. Black is allowed (5bb).
+  #888, never pure white. Pure black is free to use (5bb).
 
 Components
 - Never ship a component library's defaults unstyled (the stock
@@ -143,8 +145,9 @@ Words, Arabic
 
 Banned
 - Hand-coded inline SVG drawing scenes, objects, products, arches,
-  bottles, people or abstract shapes. Inline SVG is only for 16 to
-  24 px one-colour UI icons at a 1.25 px stroke.
+  bottles, people or abstract shapes. Code draws only lettering (5bd),
+  small one-colour UI icons (16 to 24 px, 1.25 px stroke) and bars or
+  lines of real figures.
 - Flat 2D geometric vector art: solid-colour CSS shapes, flat arches,
   unlit minimal silhouettes, Corporate Memphis figures.
 - Wireframe placeholders: a website, post or brand concept shown as
@@ -157,7 +160,8 @@ Required instead
 - Brand and content previews ("Choose your direction", "Content
   approval"): studio-lit editorial photographs or photoreal 3D
   renders (real glass with caustic refraction, architectural shadow,
-  tactile paper and stone), always made with Nano Banana 3 (4sg).
+  tactile paper and stone), always made with our picture models (Nano
+  Banana 3, Flux 3.1 or Muse Image 2, by kind of picture).
   No stock or free-library photographs. Never CSS or SVG drawings.
 - Website and app previews ("Your website"): live, styled viewport
   frames with real type, glass depth and real assets.
@@ -165,11 +169,12 @@ Required instead
   or soft radial light refraction under a film-grain overlay.
 
 Self-audit before any UI ships (code-checked)
-1. Any <svg> larger than 28 px fails: replace it with a photoreal
-   image or a 3D canvas.
+1. Any <svg> larger than 28 px that is not lettering (5bd) or bars and
+   lines of real figures fails: replace it with a photoreal image or a
+   3D canvas.
 2. Any solid-fill element used as decoration or illustration fails.
 3. Any flat light-mode card layout in our app or an in-app preview
-   fails: it becomes dark obsidian glass (#08080A void, heavy
-   backdrop blur, 0.5 px hairlines). A client's own site keeps the
-   palette of the concept the client chose, but never flat template
-   cards. #08080A is the deepest void; the brand inks sit above it.
+   fails: it becomes dark obsidian glass (heavy backdrop blur, 0.5 px
+   hairlines). A client's own site keeps the palette of the concept the
+   client chose, but never flat template cards. Pure black is free to
+   use (5bb).

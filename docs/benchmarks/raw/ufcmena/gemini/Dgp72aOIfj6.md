@@ -5,6 +5,10 @@ https://www.instagram.com/reel/Dgp72aOIfj6/
 Model gemini-3.6-flash; tokens in 212, out 498.
 Response id rgoba9WOENvQz7IPqLTDqAc.
 
+**Do not use this answer.** 212 tokens went in, about the size of the prompt
+alone: the model did not receive the 85 s reel, so what follows is invented,
+not seen.
+
 {"format_length":"85s vertical Instagram reel.","hook_first_2s":"A
 creator holds a smartphone showing a screen setup, speaking directly
 to camera while pointing to the screen.","shots":"Shot 1: Medium shot,

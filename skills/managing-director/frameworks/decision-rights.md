@@ -40,8 +40,8 @@ delegation safe.
 
 ## Limits that make delegation safe
 
-- Account Manager: concessions up to 5% of a month's fee or two hours of
-  unplanned work, once a quarter per client. Beyond, it comes to you. [judgment]
+- Account Manager: concedes no money and no free extra work (the limit
+  is 0). Our own fault is redone at no charge and said in writing.
 - Operations Manager: freelancer spend up to the monthly cap you set at
   the review; any engagement longer than 90 days comes to you. [judgment]
 - Performance Lead: reallocation inside an approved budget up to 20% of
@@ -54,33 +54,28 @@ delegation safe.
 ## A running tally of concessions
 
 Every concession any agent sends a client (an offer, a credit, free
-work) is logged with client, AED and date. A single offer can sit
-inside the Account Manager's limit while a week of offers does not, so
-the check is on the sum.
+work) is logged with client, AED and date. None is allowed, so any
+row is a control failure.
 
 1. Keep a running tally of concessions: one row per concession, per
    client. Done when every sent concession has a row.
 2. Run `node scripts/agency-sums.mjs tally --limit L
-   client:aed:date ...` where L is the Account Manager's limit (5% of
-   a month's fee). A sum over L is a control failure; a sum exactly on
-   L is inside the limit.
+   client:aed:date ...` with L set to 0. Any sum over 0 is a control
+   failure.
 3. **Test the lock** with a seeded offer above the limit on a test
    client and show it blocked, before relying on it. Done when the
    block is shown.
-4. **Withdraw an unaccepted offer** at once, by call then note, with
+4. **Withdraw an unaccepted offer** at once, in writing, with
    the nearest workable alternative in the same reply.
 5. **Counsel reads whether the email binds** where an offer was
    accepted or may be argued as accepted. Do not state a legal
    position yourself.
 6. Record the decision in four lines and reset the agent's limit.
 
-Worked (invented): a Dubai cafe client, fee AED 24,000 per period, limit
-5% = AED 1,200. In one week three agents send concessions: AED 500 on
-7 December, AED 450 on 9 December, AED 400 on 11 December. Tally:
-AED 1,350 on the third, over the limit: control failure, the third is
-blocked and withdrawn (not yet accepted), counsel reads the first two
-emails. A seeded AED 1,300 offer on a test client shows the lock
-blocks. A week totalling exactly AED 1,200 would pass.
+Worked (invented): a Dubai cafe client. In one week two agents send
+offers: AED 500 on 7 December and AED 450 on 9 December. Both are
+failures: each is withdrawn if not accepted, and counsel reads whether
+the email binds. A seeded offer on a test client shows the lock blocks.
 
 ## Price moves
 
@@ -112,8 +107,8 @@ without a reversal trigger is a habit, not a decision.
 - If you are the bottleneck (more than three items waiting over a day),
   widen a limit for one role for a month and review the results.
 - A client who insists on dealing only with you is a concentration of
-  relationship risk. Introduce the Account Manager in the next meeting
-  and attend the one after.
+  relationship risk. Introduce the Account Manager in the next written
+  update and sign the one after together.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

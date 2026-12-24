@@ -14,8 +14,8 @@ with its frames.
 5. One turn is named, at 60 to 75 per cent of the length (or the reason
    it is elsewhere is written). Evidence: the `structure` field.
 6. The end holds one call to action; an end card holds its reading time
-   plus 1 s, never under 2 s. Evidence: the last frames and the lock
-   list.
+   plus 1 s, never under 2 s (price or terms: the longer sum). Evidence:
+   the last frames and the lock list.
 7. The muted test is written, and every claim, number and offer has a
    visible carrier. Evidence: the list from the sound-off test.
 

@@ -25,9 +25,9 @@ decide and write down for the first four pieces?
 ## Scenario F4: a product set
 Zahra Jewels sells 30 pieces. The owner wants real photos of all of
 them and "a spinning video" of 8. She has a few supplier photos. What
-do you ask, and what does the brief say about the shoot?
+do you ask, and what does the brief say about the photos?
 
 ## Scenario F5: a service with no set price
 Mina Grill's plan has a 30-second Khaleeji-Arabic radio-style reel
-that needs a voice-over artist. No price for it exists anywhere in the
+that needs a voice-over. No price for it exists anywhere in the
 agency. What do you put in the brief for the costing desk?

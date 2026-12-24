@@ -1,5 +1,7 @@
 # Permits, consent and drones
 
+Advice only: shoots are not a service we sell.
+
 Read before any shoot in a public place, on private property, with
 people on camera, or with a drone. The law and the permit rules live
 in the compliance pack; this file keeps the production steps.

@@ -129,8 +129,8 @@ in `../frameworks/hdr-reference-levels.md`, tests in
 ## Choosing
 
 - A platform row verified and an HDR master (camera HDR sources): an
-  HDR deliverable with metadata and a person's check. Not an SDR file
-  tagged HDR.
+  HDR deliverable with metadata and a measured check. Not an SDR
+  file tagged HDR.
 - A film that mixes camera HDR and generated shots: SDR. Not an
   upgrade of generated shots: they sit at SDR diffuse white.
 - A platform row `[unverified]`: SDR, and tell the Film Editor. Not a

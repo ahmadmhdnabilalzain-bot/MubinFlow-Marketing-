@@ -1,0 +1,229 @@
+Pack lane: colour. Every file of both packs, read first line to last.
+Columns: file | read whole | what was mended (- = nothing).
+
+skills/colourist/SKILL.md | whole | no live review
+skills/colourist/checklists/pre-handoff.md | whole | -
+skills/colourist/checklists/review-check.md | whole | -
+skills/colourist/examples/grade-pass-rimal.md
+  | whole | allowed engine, resize not upscale
+skills/colourist/examples/grade-pass-sahaab.md
+  | whole | allowed engine, resize not upscale
+skills/colourist/frameworks/arabic-and-bilingual.md
+  | whole | client languages, formal MSA
+skills/colourist/frameworks/cdl-and-lut-discipline.md | whole | -
+skills/colourist/frameworks/cinema-and-hdr-finishing.md | whole | 1080p max
+skills/colourist/frameworks/colour-pipeline.md | whole | -
+skills/colourist/frameworks/generated-footage-faults.md | whole | -
+skills/colourist/frameworks/hdr-and-wide-gamut.md
+  | whole | measured check, no person check
+skills/colourist/frameworks/hdr-reference-levels.md | whole | -
+skills/colourist/frameworks/looks-by-sector.md | whole | -
+skills/colourist/frameworks/masters-and-spec.md
+  | whole | 1080p max; no 4K, 2K cinema, broadcast, upscaler
+skills/colourist/frameworks/measures-and-tolerances.md | whole | -
+skills/colourist/frameworks/photosensitivity-flash-tests.md | whole | -
+skills/colourist/frameworks/platform-re-encoding.md | whole | 1080p max
+skills/colourist/frameworks/reading-scopes.md | whole | -
+skills/colourist/frameworks/skin-tone-range.md | whole | -
+skills/colourist/frameworks/tool-fluency.md | whole | -
+skills/colourist/frameworks/two-engines.md | whole | -
+skills/colourist/library/h3/aces-2-output-ids-and-gamut.md | whole | -
+skills/colourist/library/h3/aces-transforms.md | whole | -
+skills/colourist/library/h3/camera-curves.md | whole | -
+skills/colourist/library/h3/chroma-and-illuminants.md | whole | -
+skills/colourist/library/h3/colour-scripts.md | whole | -
+skills/colourist/library/h3/container-tags.md | whole | -
+skills/colourist/library/h3/daleel-night-call-film.md | whole | client footage
+skills/colourist/library/h3/day-for-night.md | whole | client re-films
+skills/colourist/library/h3/delivery-limits.md | whole | -
+skills/colourist/library/h3/dolby-vision-and-hdr-trims.md | whole | -
+skills/colourist/library/h3/hdr-master-and-sdr-trim.md | whole | -
+skills/colourist/library/h3/index.md | whole | -
+skills/colourist/library/h3/look-and-time-of-day.md | whole | client re-films
+skills/colourist/library/h3/looks-catalogue.md | whole | -
+skills/colourist/library/h3/memory-colours.md | whole | -
+skills/colourist/library/h3/phone-screens-and-peaks.md | whole | no person check
+skills/colourist/library/h3/pipeline-for-a-source.md | whole | -
+skills/colourist/library/h3/relight-and-primaries.md | whole | -
+skills/colourist/library/h3/resolve-colour-management.md | whole | -
+skills/colourist/library/h3/rimal-phone-launch-pipeline.md
+  | whole | client footage
+skills/colourist/library/h3/sahaab-hdr-or-sdr-decision.md | whole | -
+skills/colourist/library/h3/tonemap-operators.md | whole | -
+skills/colourist/library/h3/video-metadata-messages.md | whole | -
+skills/colourist/library/m8/alternatives-rejected.md | whole | -
+skills/colourist/library/m8/example-rimal-recut-handoff.md | whole | -
+skills/colourist/library/m8/ffmpeg-colour-filters.md | whole | -
+skills/colourist/library/m8/fusion-and-fairlight-touchpoints.md | whole | -
+skills/colourist/library/m8/grade-round-trip.md | whole | -
+skills/colourist/library/m8/index.md | whole | -
+skills/colourist/library/m8/measure-in-code.md | whole | -
+skills/colourist/library/m8/ocio-tools-and-lut-baking.md | whole | -
+skills/colourist/library/m8/open-colour-tools-stills.md | whole | -
+skills/colourist/library/m8/playbook-grade-handoff-and-qc.md | whole | -
+skills/colourist/library/m8/probes-and-profiling.md | whole | -
+skills/colourist/library/m8/resolve-node-tree.md | whole | -
+skills/colourist/library/m8/resolve-studio-colour-tools.md | whole | -
+skills/colourist/playbooks/brand-across-media.md | whole | -
+skills/colourist/playbooks/brief-the-shooter.md | whole | no shoot booked
+skills/colourist/playbooks/build-a-look.md | whole | -
+skills/colourist/playbooks/calibration-and-viewing.md | whole | -
+skills/colourist/playbooks/client-review-session.md
+  | whole | free rounds; no meeting or call
+skills/colourist/playbooks/deliver-for-platforms.md | whole | no person check
+skills/colourist/playbooks/deliver-hdr-or-not.md
+  | whole | measured check, no person check
+skills/colourist/playbooks/grade-a-film.md | whole | -
+skills/colourist/playbooks/grade-generated-footage.md | whole | -
+skills/colourist/playbooks/grade-to-the-real-place.md | whole | -
+skills/colourist/playbooks/hook-and-cover-frame.md | whole | -
+skills/colourist/playbooks/keep-the-product-true.md | whole | -
+skills/colourist/playbooks/match-shots.md | whole | -
+skills/colourist/playbooks/prove-consistency.md | whole | -
+skills/colourist/playbooks/resolve-node-finishing.md | whole | 1080p max
+skills/colourist/playbooks/rework-after-refusal.md | whole | -
+skills/colourist/playbooks/secondary-grading.md | whole | -
+skills/colourist/playbooks/skin-and-dress.md
+  | whole | no generated Emirati dress
+skills/colourist/playbooks/variants-and-same-day.md | whole | -
+skills/colourist/playbooks/version-and-hand-off.md | whole | -
+skills/colourist/scripts/colour-check.mjs | whole | -
+skills/colourist/scripts/colour-check.test.mjs | whole | -
+skills/colourist/scripts/lut-check.mjs | whole | -
+skills/colourist/scripts/lut-check.test.mjs | whole | -
+skills/colourist/sources.md | whole | -
+skills/colourist/templates/grade-pass.md | whole | -
+skills/colourist/tools.md | whole | -
+skills/colourist/uae.md | whole | no generated Emirati dress
+skills/compositor/SKILL.md | whole | no person; advice-only routes
+skills/compositor/checklists/pre-handoff.md | whole | -
+skills/compositor/checklists/review-check.md | whole | -
+skills/compositor/examples/daleel-composite-pass.md
+  | whole | old routes replaced
+skills/compositor/examples/mawj-vendor-package.md | whole | advice only
+skills/compositor/examples/nawras-cream-hero.md | whole | old routes replaced
+skills/compositor/examples/rimal-composite-pass.md | whole | old routes replaced
+skills/compositor/examples/sahaab-declined-composite.md
+  | whole | old routes replaced
+skills/compositor/examples/wahat-trailer-effects.md
+  | whole | old routes replaced
+skills/compositor/examples/wasl-launch-clock.md | whole | old routes replaced
+skills/compositor/frameworks/aces-gamut-compression-in-comp.md | whole | -
+skills/compositor/frameworks/alpha-colour-and-bit-depth.md | whole | -
+skills/compositor/frameworks/cinema-delivery-exr-acescg.md
+  | whole | advice only; no 4K
+skills/compositor/frameworks/content-credentials-handback.md | whole | -
+skills/compositor/frameworks/crop-arithmetic-phone-footage.md | whole | -
+skills/compositor/frameworks/enlargement-and-added-frames.md
+  | whole | plain resize only; no repeated frames
+skills/compositor/frameworks/grain-sharpness-and-colour-match.md | whole | -
+skills/compositor/frameworks/landmarks-and-the-dead.md | whole | -
+skills/compositor/frameworks/licensed-element-log.md | whole | -
+skills/compositor/frameworks/light-shadow-reflection.md | whole | -
+skills/compositor/frameworks/matte-quality.md | whole | -
+skills/compositor/frameworks/merge-filters-and-app-limits.md | whole | -
+skills/compositor/frameworks/openexr-compression-and-metadata.md | whole | -
+skills/compositor/frameworks/owner-reply-in-arabic.md | whole | -
+skills/compositor/frameworks/perspective-scale-and-lens.md | whole | -
+skills/compositor/frameworks/phone-and-encode-test.md | whole | -
+skills/compositor/frameworks/product-truth-and-honest-edits.md | whole | -
+skills/compositor/frameworks/safe-areas-and-bands.md | whole | -
+skills/compositor/frameworks/vendor-package-form.md | whole | advice only
+skills/compositor/frameworks/who-does-the-work.md
+  | whole | no person route; no upscaler; no shoot
+skills/compositor/library/h5/ai-matting.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/library/h5/camera-match.md | whole | -
+skills/compositor/library/h5/camera-solve-and-screens.md | whole | -
+skills/compositor/library/h5/clean-and-screen-job.md | whole | -
+skills/compositor/library/h5/clean-plates-and-beauty.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/library/h5/element-library.md | whole | -
+skills/compositor/library/h5/index.md | whole | -
+skills/compositor/library/h5/integration-match-job.md | whole | -
+skills/compositor/library/h5/marsa-sky-and-extension.md | whole | -
+skills/compositor/library/h5/matte-craft-2.md | whole | -
+skills/compositor/library/h5/matte-job.md | whole | -
+skills/compositor/library/h5/nakhil-screen-and-solve.md | whole | -
+skills/compositor/library/h5/qamar-matte-and-clean.md | whole | -
+skills/compositor/library/h5/relight-with-depth.md | whole | -
+skills/compositor/library/h5/set-and-elements-job.md | whole | -
+skills/compositor/library/h5/set-extension.md | whole | -
+skills/compositor/library/h5/tools-fusion.md | whole | -
+skills/compositor/library/h5/tools-natron.md | whole | -
+skills/compositor/library/h5/tools-nuke.md | whole | advice only
+skills/compositor/library/h5/tools-open-code.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/library/m9/alternatives-rejected.md | whole | -
+skills/compositor/library/m9/capture-to-comp.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/library/m9/comfyui-repair.md | whole | advice only
+skills/compositor/library/m9/compositing-colour-viewing.md | whole | -
+skills/compositor/library/m9/exr-aovs-cryptomatte.md | whole | -
+skills/compositor/library/m9/film-defects-repair.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/library/m9/glow-bloom-flare.md | whole | -
+skills/compositor/library/m9/index.md | whole | -
+skills/compositor/library/m9/playbook-finish-pass.md | whole | -
+skills/compositor/library/m9/tools-fusion-and-natron-notes.md | whole | -
+skills/compositor/library/m9/tools-scripts-and-expressions.md
+  | whole | advice only
+skills/compositor/playbooks/accept-returned-work.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/action-effects-and-the-hit-frame.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/brief-enlarge-and-repair.md
+  | whole | plain resize only; no repeated frames
+skills/compositor/playbooks/brief-the-desk.md
+  | whole | advice only; one free round
+skills/compositor/playbooks/clean-up-and-remove.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/client-in-the-room.md | whole | advice only
+skills/compositor/playbooks/cut-out-a-subject.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/deadline-clock.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/enlarge-and-add-frames.md
+  | whole | plain resize only; no repeated frames
+skills/compositor/playbooks/glass-caustics-and-hero-finish.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/graphics-over-film.md | whole | -
+skills/compositor/playbooks/hand-off-to-nuke-and-after-effects.md
+  | whole | advice only
+skills/compositor/playbooks/open-the-job.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/put-a-product-in-a-scene.md | whole | -
+skills/compositor/playbooks/relight-a-shot.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/repair-generated-faults.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/run-many-vendors.md | whole | advice only; no 4K
+skills/compositor/playbooks/stills-pass.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/track-and-attach.md
+  | whole | person, shoot or upscaler route replaced
+skills/compositor/playbooks/turntable-and-3d-jobs.md | whole | no 4K film
+skills/compositor/playbooks/when-not-to-composite.md | whole | -
+skills/compositor/playbooks/where-a-cut-out-runs.md | whole | -
+skills/compositor/playbooks/write-the-composite-pass.md | whole | -
+skills/compositor/scripts/comp-check.mjs | whole | -
+skills/compositor/scripts/comp-check.test.mjs | whole | -
+skills/compositor/scripts/exr-id.mjs | whole | -
+skills/compositor/scripts/exr-id.test.mjs | whole | -
+skills/compositor/sources.md | whole | -
+skills/compositor/templates/composite-pass.md | whole | -
+skills/compositor/tools.md | whole | no upscaler or person
+skills/compositor/uae.md | whole | no generated Emirati dress
+skills/compositor/vendor-read-2026-12.md | whole | -
+
+Pack files: 178 of 178 read whole.
+Also mended, outside the packs (exams showing old answers):
+evals/colourist/rubric-bar.md
+evals/colourist/rubric-stretch.md
+evals/colourist/rubric.md
+evals/compositor/d12-questions-2.md
+evals/compositor/d12-questions-3.md
+evals/compositor/questions-bar.md
+evals/compositor/rubric-bar.md
+evals/compositor/rubric-stretch.md
+evals/compositor/rubric.md

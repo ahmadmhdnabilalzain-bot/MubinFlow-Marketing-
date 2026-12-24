@@ -294,7 +294,7 @@ and the lip-sync data it produces belongs to the user.
   shipped inside a client product.
 - Bodies: MPFB2 with its licence read per asset; not an unreviewed
   mix of bundled assets.
-- Rigs: Rigify (bundled), BlenRig or GameRig (GPL, used as tools);
+- Rigs: Rigify (bundled), or GameRig as a tool for a game export;
   not a rig built by hand for one shot.
-- Near alternative: Mixamo or a mocap library, when the client
-  accepts their terms; not assumed here.
+- Near alternative: hand keys or our own capture from a consenting
+  performer; Mixamo is rejected above (terms not read).

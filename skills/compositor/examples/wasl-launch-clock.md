@@ -1,15 +1,15 @@
 # Worked example: Wasl Coffee, 30 hours to a Friday launch (fictional)
 
 Piece: 20-second launch film for a new roastery, 16:9 for a satellite
-channel and 9:16 for the phone. Cut signed. One desk freelancer, 11
-hours. Air time in 30 hours. The owner's note asks for a price tag
+channel and 9:16 for the phone. Cut signed. 11 working hours
+planned. Air time in 30 hours. The owner's note asks for a price tag
 to read "AED 39" and the last room to be at night.
 
 ## The clock
 Write it backward from air, in hours from now.
 - 0 to 2: decisions and the reply. 2 to 7: new plates ordered and
-  back by 7. 7 to 18: desk work; every return in by 18 (the 11
-  freelancer hours). 18 to 26: checks, measures, both encodes.
+  back by 7. 7 to 18: composite jobs; every return in by 18 (the 11
+  hours). 18 to 26: checks, measures, both encodes.
   26 to 30: spare, never planned into.
 Method: fix the last steps first (checks and encodes 8 hours, spare
 4), then place the returns between them.
@@ -29,7 +29,7 @@ Method: fix the last steps first (checks and encodes 8 hours, spare
   first; if none, a tracked still of the good hand over the bad
   frames, 1.5 hours. A filter does not repair it.
 - Shot 5, a noon street wanted as night: the bench cannot relight.
-  A new lamp-lit plate first (due by 7); else a desk window and
+  A new lamp-lit plate first (due by 7); else a window and
   light change, 4 to 6 hours: planned at 5.0.
 - Pass and measures: 0.5 hour. Reserve: 1.5 hours.
 Method: count the faulty share before spending an hour; over a
@@ -39,7 +39,7 @@ quarter changes the shot, under it gets the ladder.
 1.0 + 1.5 + 1.5 + 5.0 + 0.5 = 9.5 planned, plus 1.5 reserve = 11.0.
 If the table had no reserve, a shot would drop a rung or more hours
 would be asked for; it would never run to the last minute.
-Method: planned hours plus reserve equal the desk hours; if not,
+Method: planned hours plus reserve equal the hours planned; if not,
 change a rung before the clock.
 
 ## The two cuts

@@ -193,9 +193,8 @@ rule above applies.
    seconds; sample not shown, so use as direction [S111]. A
    proverb as an opener must pass the Arabic gate (4me); Arabic
    lines in this file go through it.
-5. **Arabic hook patterns for the first seconds** [judgment], each
-   Write the hook for the Arabic ear
-   first; never translate the English line.
+5. **Arabic hook patterns for the first seconds** [judgment]. Write each
+   hook for the Arabic ear first; never translate the English line.
    - *A fact in a pair*: two verbs of equal weight and one fact,
      "نحمّص ونوصّل" (we roast and we deliver).
    - *A known form turned*: a greeting or saying the audience knows,
@@ -224,7 +223,8 @@ cut or a transcript.
 
 ## Failure modes
 
-- A greeting or the brand name as the first line.
+- A greeting the audience does not expect, or the brand name, as the
+  first line.
 - A hook that promises a result the video never shows.
 - On-screen text that repeats the spoken line.
 - An English hook read in Arabic words.
@@ -266,7 +266,8 @@ the points that change a hook.
   change, so the test tells you about the hook [G][Z]. This is the test
   set of the count rule above, not another count.
 - A recognisable moment beats a clever line: name the problem in the
-  viewer's own words [R][Z]. Never open on the logo or a greeting [X].
+  viewer's own words [R][Z]. Never open on the logo [X]; a greeting opens
+  only as point 4 above allows.
 - Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
 - Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
   https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`

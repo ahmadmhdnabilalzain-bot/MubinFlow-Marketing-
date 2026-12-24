@@ -110,8 +110,8 @@ column is what each channel can give you. Roles are in
   (minimum commitment) and no curve [judgment]. Evidence: network
   report, if any, plus the five questions in
   [quick commerce](../../ecommerce/SKILL.md).
-- **Out-of-home and screens:** near-linear in faces and plays, with
-  diminishing reach after the first weeks of a flight. No click, so
+- **Out-of-home and screens** (advice only, 4vi): near-linear in faces and
+  plays, with diminishing reach after the first weeks of a flight. No click, so
   evidence is a geo or time-based test and the play log
   ([measurement](../../uae-media-buying/SKILL.md)).
 - **Connected TV:** reach grows fast, then repeats to the same

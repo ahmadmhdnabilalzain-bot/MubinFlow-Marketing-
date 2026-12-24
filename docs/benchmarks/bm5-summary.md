@@ -52,8 +52,8 @@ week.
    Gap for photoreal.
 4. Podcast, factory and event clips cut, captioned and branded
    from supplied footage. Close.
-5. Arabic type, subtitles and colloquial captions at the same
-   restraint as the English houses. Close.
+5. Arabic type, subtitles and captions (colloquial only when the
+   client asks) at the same restraint as the English houses. Close.
 
 ## Top five capability gaps for the sector
 
@@ -75,12 +75,13 @@ week.
    scene (Blender on RunPod) or a locked reference per room, then
    cameras on top of it.
 4. Arabic motion type at luxury standard. Kinetic Arabic titles,
-   subtitles that follow right-to-left timing, and colloquial
-   Gulf copy that sounds native. Closes with: an arabic-editor
-   pass on every film and a shaping test in the compositor.
+   subtitles that follow right-to-left timing, and formal Modern
+   Standard copy (a dialect only when the client asks). Closes with: an
+   arabic-editor pass on every film and a shaping test in the compositor.
 5. Music and voice rights. Strings, house music, trending pop
    tracks, a presenter's voice and a lawyer's voice all need
-   written clearance. The app can generate, but the licence record
+   written clearance. No generated music enters client work before
+   the plan that covers agency use is in place; the licence record
    for each use is not yet produced. Closes with: a rights log
    written beside every export, naming source, licence and consent.
 

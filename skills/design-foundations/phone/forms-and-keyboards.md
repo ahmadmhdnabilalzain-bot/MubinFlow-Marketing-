@@ -77,9 +77,9 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 
 ## UAE
 
-- Phone: accept +971 and local formats; mobile numbers start 05x; show a
-  hint "050 123 4567"; store in one canonical form. Wrap displayed numbers
-  in `dir="ltr"`.
+- Phone: accept +971, any other country code and local formats; UAE
+  mobile numbers start 05x; show a hint "050 123 4567"; store in one canonical
+  form. Wrap displayed numbers in `dir="ltr"`.
 - Emirates ID and address fields: ask only when the law or the service
   needs it; the address needs area, building and a map pin more than a
   postcode (the UAE has none in common use). [judgment]
@@ -88,7 +88,7 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 - Two languages: the form switches direction with the page; keep the
   same fields and error codes in both.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - `inputmode` is baseline since December 2021. Values: `none`, `text`
   (default), `decimal`, `numeric` (digits 0 to 9 only), `tel`,

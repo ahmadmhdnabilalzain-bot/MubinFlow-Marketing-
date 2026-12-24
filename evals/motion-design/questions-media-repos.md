@@ -41,8 +41,9 @@ File: `repo-patterns.md`
 ### Q105
 What is the default delivery for a new launch film adapted from a look?
 
-Expected answer: 15 seconds, 16:9, 30 fps, instrumental music with
-matching effects, no narration unless asked [S72].
+Expected answer: 15 seconds, 16:9, 30 fps, licensed instrumental music (no
+generated music before the Scale plan) with matching effects, no narration
+unless asked [S72].
 File: `repo-patterns.md`
 
 ### Q106

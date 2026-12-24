@@ -25,7 +25,7 @@ are forecasts until announced. What changes for operations:
 - Midday outdoor work is banned between 12.30 pm and 3 pm from 15 June
   to 15 September every year, for work in the sun and open places
   [S32, re-read 2026-12-14]; it can affect Daleel Home Care's
-  technicians and any shoot schedule.
+  technicians.
 
 ## Freelancers and contractors
 
@@ -52,8 +52,9 @@ are forecasts until announced. What changes for operations:
 
 - No official source found for typical payment terms between
   companies; terms are by contract [unverified]. In practice agencies
-  see 30 to 60 days on client invoices and expect freelancers to be
-  paid within 14 to 30 days [judgment]. Write the term into every
+  take no client credit (our price is paid in full in advance, no
+  deposit) and expect freelancers to be paid within 14 to 30 days
+  [judgment]. Write the term into every
   contract and purchase order.
 - Where a certain sum is late, the Commercial Transactions Law gives
   delay interest unless agreed otherwise, with no need to prove loss

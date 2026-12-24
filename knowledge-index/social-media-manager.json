@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"356df0ba4f",
+   "hash":"3f2ef24d2c",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [38,2,"What to do instead of conceding"],
-   [48,2,"Worked case (fictional)"],
-   [63,2,"How to use the terms in a live exchange"],
-   [74,2,"Advanced method: the written restatement"],
-   [81,2,"Traps"],
-   [89,2,"Choosing"]
+   [39,2,"What to do instead of conceding"],
+   [49,2,"Worked case (fictional)"],
+   [64,2,"How to use the terms in a live exchange"],
+   [75,2,"Advanced method: the written restatement"],
+   [82,2,"Traps"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"e822372921",
+   "hash":"499d24aa1b",
    "tags":[
    "posts","read","tools","page","reports","limits","account","instagram"
   ],"sections":[
@@ -1273,9 +1273,9 @@
   ]},
   {"file":
    "vertical-cutdowns.md",
-   "hash":"9fbe9c07de",
+   "hash":"b75b90f6ae",
    "tags":[
-   "reels","story","caption","cover","frame","rate","instagram","safe"
+   "reels","story","caption","cover","rate","frame","instagram","safe"
   ],"sections":[
    [1,1,"Vertical cut: lengths, safe areas, Story caption, confo…"],
    [7,2,"Placement table (9:16 master 1080 x 1920)"],
@@ -2331,7 +2331,7 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"1832f461db",
+   "hash":"73af817def",
    "tags":[
    "shots","film","seconds","line","scene","words","speaker","person"
   ],"sections":[
@@ -2749,7 +2749,7 @@
   ]},
   {"file":
    "produce-video-and-graphic.md",
-   "hash":"75ba68dacd",
+   "hash":"aaeac7cb1a",
    "tags":[
    "video","file","graphic","template","asset","real","text","notes"
   ],"sections":[

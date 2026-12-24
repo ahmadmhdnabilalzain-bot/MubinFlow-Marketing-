@@ -15,8 +15,8 @@ or no way to hold the quality yet. Nothing was generated for this study.
   older ones from 2023 to 2025 at the top of the feed (likely pinned; the
   data cannot say) (Bugatti and Mercedes-Benz signings).
   Story highlights not pulled (call cap).
-- Rate: about 2 reels a week and a carousel about weekly. Of the 24 posts
-  pulled: 14 reels, 10 carousels, 0 single pictures.
+- Rate: about 2 reels a week and a carousel about weekly. Of the 34 posts
+  pulled: 24 reels, 10 carousels, 0 single pictures.
 - Language: English-led. 2 of 24 reels have an Arabic caption part; Arabic
   on screen appears in the logo ("بن غاطي") and on real building signage
   and the flag-day title. Speech is English.
@@ -85,15 +85,16 @@ or no way to hold the quality yet. Nothing was generated for this study.
 
 - Full 3D architectural CGI films (tower reveal, wireframe, particles,
   facade lights, liquid sim): blender with the client's model or
-  renders; or Seedance 2.5 for a concept. Close: Blender 5.3 headless is
-  the finishing engine; a facade of real design needs the developer's
-  model. Gap if no model is supplied.
+  renders; or Muse Video 2 or Happy Wan for a concept. Close: Blender 5.3
+  headless is the finishing engine; a facade of real design needs the
+  developer's model. Gap if no model is supplied.
 - Time-lapse construction with date stamps and a CGI crown reveal:
   needs the client's site footage; film-editor, motion-design date type,
   blender reveal. Can today for the edit and the type; the footage is the
   client's.
 - Orchestral-electronic score, 120 BPM, cuts on beat: sound-designer on
-  ElevenLabs music, film-editor beat grid. Close: not run on a real cut.
+  ElevenLabs music (no client piece until the plan that covers agency use
+  is in place), film-editor beat grid. Close: not run on a real cut.
 - Event coverage (stage, signing, lasers): real event footage. The edit
   and grade: Can today; the event: real filming.
 - Celebrity or football-star hook, signing scene: a real person's
@@ -102,13 +103,14 @@ or no way to hold the quality yet. Nothing was generated for this study.
 - Football highlights with commentator audio: third-party broadcast
   rights; not available to generate or use without a licence.
 - Car-to-tower and watch-to-tower morphs and macro on a luxury watch:
-  generation-specialist (Seedance 2.5 image-to-video from the product's
-  picture) plus compositor to keep the product true. Close; a real
+  generation-specialist (Muse Video 2 or Happy Wan image-to-video from
+  the product's picture) plus compositor to keep the product true. Close; a real
   named watch must be composited, not generated.
 - Arabic and Latin logo end card, date stamps, title cards: motion-
   design plus arabic-editor. Can today.
 - Voice naming the project, deep English male: ElevenLabs. Can today.
-- London showroom, taxis, retail street: real filming in London.
+- London showroom, taxis, retail street: the client's own footage; we
+  book no shoot.
 - Carousels: stage photos, signing, CGI renders with logos:
   graphic-designer; real photographs are needed for the people.
   CGI renders: Close.
@@ -122,9 +124,8 @@ or no way to hold the quality yet. Nothing was generated for this study.
   fame. The character must hold face, build, kit, hands and motion, and
   show the same person across a 44 s event. Close for 5 s shots; Gap for
   speech and a handshake with a second character.
-- Executive in kandura and ghutra: consistent folds, mustache, walking
-  and gesturing, a signing scene with a pen: Close for short shots; Gap
-  for a signing with two characters touching.
+- Executive in kandura and ghutra: never generated. Only the client's own
+  Emirati people, from their photograph or footage.
 - Distant workers and crowds: Close.
 - Event hosts and musicians (violinists, an MC): a real stage; Gap.
 

@@ -3,7 +3,7 @@ name: design-foundations
 description: >-
   Shared knowledge pack on the craft every designer and front-end
   builder needs, held once: type scales, measure, leading, Arabic and
-  Latin pairing, a catalogue of 100-plus free fonts for commercial use
+  Latin pairing, a catalogue of 97 free fonts for commercial use
   with licences read from source, spacing, grids, breakpoints and
   right-to-left mirroring, phone-first layout (thumb zones, targets,
   safe areas, forms), interface craft (buttons, forms, navigation,

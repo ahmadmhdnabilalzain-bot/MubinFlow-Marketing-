@@ -169,7 +169,7 @@ Shared rules for the family:
   true or not legal in the market (price claims need sign-off); the
   price animating while read.
 - AR: badge position mirrored; figure with currency in the correct
-  order for Arabic copy; confirm by a native reader (viewer question).
+  order for Arabic copy; the Arabic gate checks it (no human reader).
 - Test: figure text static after the entrance; contrast 4.5 to 1.
 - Seen: product-promo packs include price tags and badges [S MK];
   sticker pops in short-video editors [K].

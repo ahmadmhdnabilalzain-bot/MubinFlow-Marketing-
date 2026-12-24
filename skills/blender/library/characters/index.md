@@ -7,7 +7,7 @@ the Blender 5.3 manual and public studio write-ups. Blender itself is
 not installed in the build environment; the bpy 5.3.1 module from PyPI
 was, and the snippets marked [S755] were run with it. Steps marked
 [unverified] were not run and need a test on the render machine.
-Only invented characters; no real person's likeness (4fq).
+Only invented characters; no real person's likeness.
 
 ## Topic files
 

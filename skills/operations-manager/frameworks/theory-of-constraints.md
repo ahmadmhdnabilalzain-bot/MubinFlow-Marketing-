@@ -50,9 +50,10 @@ bunch at its door and thin out after it.
 - **Creative Director review** (one reviewer for all assets): batch by
   client twice daily; review at the brief stage so fewer assets
   return; delegate low-risk formats to a written checklist.
-- **Client approval:** set a service level (two working days) in the
-  onboarding pack; auto-reminder at day 1; account manager phones at
-  day 2; after day 3 the item leaves the plan, with consequence stated.
+- **Client approval:** state the rule in the onboarding pack (social 48
+  hours of silence with a reminder at 24; video script 2 UAE working
+  days; other approvals an email every 24 hours, no calls; about a month
+  of silence closes the case).
 - **Web developer:** protect from small requests; bundle them into
   a weekly release; give a template library for repeat page types.
 - **Medical or legal sign-off at the client:** ask for it earlier, on

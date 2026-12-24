@@ -32,7 +32,7 @@ Starting point: scan every `لم`, `لن`, `أن`, `كي`, `لا`, `ل` and read
 next verb. Depart when the text is spoken dialect: Gulf speech does not
 use these moods, and a social line in dialect is not corrected to them
 ([Gulf dialect](../../frameworks/gulf-dialect-by-placement.md)).
-Trap: a verb whose last letter is weak. After `لم` the weak letter
+Trap: a verb with a weak letter. After `لم` the weak letter
 drops: `لم يقل`, `لم يسعَ`, `لم يدعُ`, not `لم يقول`, `لم يسعى`,
 `لم يدعو`. The same drop shows in the prohibition `لا تقل` (do not
 say), `لا تنسَ` (do not forget). [judgment]
@@ -68,7 +68,7 @@ confuse [judgment]:
 | --- | --- | --- |
 | confirm (a booking) | `أكّد` (II) | `تأكّد` (V, make sure) |
 | make sure of | `تأكّد من` (V) | `أكّد من` |
-| receive, take delivery | `استلم` (X), `تسلّم` (V) | `سلّم` (II, hand over) |
+| receive | `استلم` (VIII), `تسلّم` (V) | `سلّم` (II, hand over) |
 | benefit from | `استفاد من` (X) | `أفاد من` |
 | inform | `أعلم` (IV), `أخبر` (IV) | `علّم` (II, teach) |
 | teach | `علّم` (II) | `أعلم` |
@@ -115,8 +115,8 @@ change the meaning or sound foreign. Table of the ones UAE copy meets
 | `يؤثّر` affect | `في` or `على` | both are attested; leave |
 
 Direct verbs take no preposition: `شكرَ`, `انتظرَ`, `دخلَ المبنى`,
-`سأل`, `زار`. `انتظر على` and `شكر على` (for) are the faults to watch;
-`شكره على` (thanked him for) is correct. Method: rule, look the verb
+`سأل`, `زار`. `انتظر على` is the fault to watch; `شكره على` (thanked
+him for) is correct. Method: rule, look the verb
 up by root; starting point, the table; depart when two prepositions are
 both attested and the client's sheet picks one; trap, correcting a
 valid alternative, which wastes the author's trust. Where a dictionary
@@ -126,8 +126,8 @@ lists both, leave it as a level 5 note at most.
 
 English drives three recurring faults [judgment]:
 
-1. `في` for "in" before a means: `تحقّق من خلال`. Check each `في` that
-   stands for "by" or "through".
+1. `في` for "by" or "through" before a means: write `من خلال` or
+   `بـ`. Check each `في` that stands for them.
 2. `على` for "on" before a topic: `ورشة على التسويق` becomes
    `ورشة عن التسويق` or `في التسويق`.
 3. `من أجل` for every "for": `خدمات من أجل الشركات` becomes

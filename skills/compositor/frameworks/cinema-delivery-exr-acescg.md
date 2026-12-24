@@ -1,5 +1,9 @@
 # Framework: cinema delivery, EXR and ACEScg
 
+> Advice only: not a service we sell.
+> We make no cinema package: films are 1080p at most, 1920 wide, no
+> 4K even if asked (5ay). Kept for EXR and ACEScg handling.
+
 Verified: 2026-12-11
 
 ## When to use
@@ -11,6 +15,10 @@ and never at these sizes; our films are made in 1080p or 720p only, so
 a 4K package is not made. A trailer that runs in cinema and
 online a week later has two deliveries: this one for the screen, the
 network's size for the online cut, each made from its own composition.
+
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay), so we make no 2K (1998 or 2048 wide) or 4K container. The sizes
+below are what a mastering house works to.
 
 ## Sizes (read 2026-12-11, DCI containers [S49])
 

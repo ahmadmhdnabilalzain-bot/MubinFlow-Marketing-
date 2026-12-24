@@ -93,7 +93,7 @@ Done when each ad has a matched first screen or a ticket.
 ## Choosing
 
 - Dedicated page per ad group: fits spend above AED 3,000 a month on
-  the theme; not a tiny budget.
+  the theme [judgment]; not a tiny budget.
 - One page with a dynamic headline from the keyword: fits many
   keywords with one offer and a developer.
 - Home page: fits brand terms only.

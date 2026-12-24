@@ -18,9 +18,9 @@ the claims and licence logs, and the creative director's note.
 1. **Hold the delivery line first.** Container, frame rate, loudness
    basis, true peak and sound format come from the line, not from the
    social figures. Cinema is mastered by a house to a DCP. Our films
-   top out at 1920 wide (no 4K); whether a 2048-wide cinema package is
-   allowed is open, so hold a cinema line that asks more. The index of
-   the standard is [S51]; sizes
+   top out at 1920 wide (5ay): we make no 2048-wide or 4K cinema
+   package, so hold a cinema line that asks more. The index of the
+   standard is [S51]; sizes
    and the room-level loudness are in
    [the cinema file](../../platform-specs/ads/broadcast-cinema-and-anghami.md).
    Cinema loudness is read in the room's own measure (an Leq(m)

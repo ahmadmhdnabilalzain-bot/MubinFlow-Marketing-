@@ -17,7 +17,7 @@ not build (engine-support.md).
 
 - **Key** when the backdrop is a lit, even green or blue: one
   colour, no hair against a similar colour, a subject at least one
-  metre from the screen to avoid spill.
+  metre from the screen to avoid spill. [judgment]
 - **Roto** (a drawn mask, animated) when the backdrop is not a key
   colour: cost scales with frames and edge length. Over about 5
   seconds of complex edge it is cheaper to reshoot. [judgment]

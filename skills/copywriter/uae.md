@@ -11,29 +11,26 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write each language of the order as a separate piece. Every order asks
-   the client which language or languages; the answer rules every piece
-   and page, and none is assumed, added or dropped (LEDGER 5bf). Arabic is
-   read by Emiratis, other Arabs and many expatriates, English by everyone
-   else. Pick the register per [Arabic craft](frameworks/arabic-craft.md).
+1. Write each language of the order as a separate piece. Every order
+   asks the client which language or languages; the answer rules every
+   piece and page, and none is assumed, added or dropped (LEDGER 5bf).
+   Arabic is read by Emiratis, other Arabs and many expatriates,
+   English by everyone else. Pick the register per
+   [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
-   `consumer-protection.md` of the compliance pack. For a client
-   selling to consumers, assume Arabic is needed and confirm with
-   counsel.
+   `consumer-protection.md` of the compliance pack. Where it applies,
+   tell the client in the language question; the client still decides.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
-   Chinese). Ask the strategist whether the plan includes them. This
-   pack checks English and Arabic only. Outside-language rule: write no
-   Urdu, Hindi or other language for publication in social or other
-   copy; say it is not offered and tell the account manager
-   ([micro budget](playbooks/micro-budget-business.md)). The one
-   exception: a website order that asks for another language gets it,
-   marked "not Arabic-checked".
+   Chinese). Any language the client chooses is written (LEDGER 5bf,
+   4rk); one other than English or Arabic is delivered marked "not
+   Arabic-checked" ([micro budget](playbooks/micro-budget-business.md)).
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. ## Work for another country
+## Work for another country
+
    Copy for another country is outside the agency's scope. Decline in
    one line and pass it to the account manager, who tells the client.
    Name no other country's dialect word, limit, spelling, law or

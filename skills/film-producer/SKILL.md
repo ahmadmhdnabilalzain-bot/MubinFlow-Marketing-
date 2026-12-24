@@ -25,7 +25,7 @@ the piece's estimate from the host. The `generation-specialist` turns your plan
 into the `generation-plan`; the `film-editor` cuts to it. Your plan has no
 reviewer but the Creative Director, who signs; the other makers are consulted.
 Generated footage is the main route; a filmed shoot is planned to the same
-standard when the brief calls for one.
+standard when the brief calls for one (advice only: no shoot sold yet).
 
 ## Scope: UAE only
 A brief, deliverable list, schedule or release that names another country is
@@ -44,14 +44,14 @@ to a person.
 - Generation and compute: the owner's fixed price, in AED, no discount, no
   margin floor, no retention offer (4ch, 4bh). A generated line is unit
   cost / 0.9 first-pass aim per kept shot, shown as cost (4de).
-- A shoot (a shooter or photographer booked): the shooter's own price
-  lines + 20% (4gc), not cost times a number.
+- A shoot (advice only, not sold yet): the shooter's or photographer's
+  own price lines + 20% (4gc), not cost times a number.
   Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
-- Two rounds on clear feedback, on the agency, with no revision
-  line on the quote (4gg); work to avoid revisions. A new direction after the
-  pick is refused: the pick is locked (4rk) (4qr).
+- One free round per social piece, films included (5ba), two on a
+  website or logo; no revision line (4gg); work to avoid revisions. A new
+  direction after the pick is refused: the pick is locked (4rk) (4qr).
 - Payment in advance and committed spend are final; no cancellation.
 Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
 cost sheet"; the shoot method: "A shoot".

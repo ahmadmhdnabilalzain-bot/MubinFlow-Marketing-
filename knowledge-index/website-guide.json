@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e2d05051a",
+   "hash":"aa2416628a",
    "tags":[
-   "part","concepts","list","every","items","website","copy","minimum"
+   "part","concepts","every","list","website","items","owner's","copy"
   ],"sections":[
    [14,1,"Website guide (shared pack)"],
    [24,2,"What is here"],
-   [38,2,"The owner's benchmark"],
-   [46,2,"How to use it"]
+   [41,2,"The owner's benchmark"],
+   [49,2,"How to use it"]
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"e850a2c6b8",
+   "hash":"03b3da32bc",
    "tags":[
-   "rules","checked","instead","motion","page","copy","scene","scroll"
+   "rules","checked","instead","motion","page","copy","scroll","arabic"
   ],"sections":[
    [1,1,"The web never list (part 2: Motion, Copy, Tech, 2D SaaS…"],
    [10,2,"Motion and interaction"],
@@ -45,10 +45,10 @@
    [162,3,"D4. Rounded rectangular cards as the content unit"],
    [170,3,"D5. HTML boxes on dark standing in for an experience"],
    [176,2,"Added from the master guide (LEDGER 4jg)"],
-   [183,3,"S7. Pure black or pure white"],
-   [193,3,"M7. transition: all and unnamed fades"],
-   [201,3,"C7. Generic fluff or labels"],
-   [211,3,"I7. Media off the site's grade"]
+   [183,3,"S7. Pure white"],
+   [192,3,"M7. transition: all and unnamed fades"],
+   [200,3,"C7. Generic fluff or labels"],
+   [210,3,"I7. Media off the site's grade"]
   ]},
   {"file":
    "anti-patterns.md",
@@ -95,7 +95,7 @@
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"fd2db6e2ad",
+   "hash":"f3c8fb4bc7",
    "tags":[
    "checked","never","scrolls","motion","read","shows","site",
    "transitions"
@@ -153,14 +153,14 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"09d9770a00",
+   "hash":"b3af6cdd1f",
    "tags":[
-   "check","token","text","colour","every","read","fail","accent"
+   "check","text","token","colour","every","read","fail","accent"
   ],"sections":[
    [1,1,"The master guide (part 1: colour, spacing, type)"],
    [25,2,"Colour"],
    [27,3,"G1. 60-30-10 balance"],
-   [35,3,"G2. No pure black or white"],
+   [35,3,"G2. No pure white"],
    [48,3,"G3. Tinted neutrals"],
    [54,3,"G4. Contrast ratio"],
    [63,3,"G5. Three text tones"],
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"c0105ee1fe",
+   "hash":"f993a27b25",
    "tags":[
    "sets","item","site","apple","screen","siri","fail","first"
   ],"sections":[
@@ -202,21 +202,49 @@
    [104,2,"Gates in code"]
   ]},
   {"file":
+   "owner-guide-2.md",
+   "hash":"fb1626c957",
+   "tags":[
+   "page","site","first","never","words","every","fine","headline"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 2"],
+   [7,2,"5. Words on the page"],
+   [21,2,"6. Look and layout"],
+   [42,2,"7. Depth, motion, speed"],
+   [65,2,"8. Delivery and hosting"],
+   [75,2,"9. Studies and checklists"],
+   [87,2,"10. Our own website (mubinflow.ae)"],
+   [103,2,"Sources"]
+  ]},
+  {"file":
+   "owner-guide.md",
+   "hash":"3e14cde903",
+   "tags":[
+   "site","concept","every","agent","client","design","look","shows"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 1"],
+   [9,2,"1. The standard"],
+   [46,2,"2. Rules the agents follow"],
+   [67,2,"3. Intake, money and the order"],
+   [100,2,"4. Concepts and pictures"],
+   [126,2,"Sources"]
+  ]},
+  {"file":
    "premium-brand-site.md",
-   "hash":"be915ffc6e",
+   "hash":"f55eadc0c9",
    "tags":[
    "scene","never","scroll","motion","section","skills","type",
    "web-developer"
   ],"sections":[
    [1,1,"Premium brand site checklist"],
    [10,2,"Concept"],
-   [17,2,"The 3D scene"],
-   [27,2,"Scroll choreography"],
-   [37,2,"The type system"],
-   [43,2,"Composition, section by section"],
-   [50,2,"Arabic hero, designed in RTL"],
-   [58,2,"Video capture for review"],
-   [64,2,"Performance gates"]
+   [17,2,"Depth"],
+   [29,2,"Scroll choreography"],
+   [39,2,"The type system"],
+   [45,2,"Composition, section by section"],
+   [52,2,"Arabic hero, designed in RTL"],
+   [60,2,"Video capture for review"],
+   [66,2,"Performance gates"]
   ]},
   {"file":
    "sources.md",

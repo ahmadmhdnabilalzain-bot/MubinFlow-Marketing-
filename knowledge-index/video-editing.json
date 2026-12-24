@@ -70,13 +70,13 @@
   ]},
   {"file":
    "broll-and-archive.md",
-   "hash":"76e373386a",
+   "hash":"4d306335e2",
    "tags":[
-   "shot","cutaway","stock","footage","archive","shows","words","place"
+   "shot","cutaway","footage","archive","words","place","shows","client"
   ],"sections":[
    [1,1,"B-roll and archive footage"],
    [11,2,"Choosing B-roll that illustrates the words accurately"],
-   [31,2,"Unrelated or repeated stock"],
+   [31,2,"Unrelated or repeated footage"],
    [44,2,"Matching action, light, colour and movement for cutaways"],
    [63,2,"A searchable library"],
    [78,2,"Archive footage in its right context"],
@@ -399,21 +399,21 @@
   ]},
   {"file":
    "loudness-standards.md",
-   "hash":"c441a610bc",
+   "hash":"5bb5b5e7af",
    "tags":[
-   "loudness","lufs","peak","target","judgment","dbtp","broadcast",
+   "lufs","loudness","peak","target","dbtp","judgment","broadcast",
    "destinations"
   ],"sections":[
    [1,1,"Loudness standards"],
    [12,2,"The measures"],
    [35,2,"Broadcast, Europe and EBU members"],
-   [53,2,"Broadcast in the UAE"],
-   [61,2,"Streaming and online"],
-   [78,2,"Social video"],
-   [92,2,"Choosing a target"],
-   [105,2,"One mix, several destinations"],
-   [130,2,"Measuring and correcting"],
-   [143,2,"Failure modes"]
+   [54,2,"Broadcast in the UAE"],
+   [62,2,"Streaming and online"],
+   [79,2,"Social video"],
+   [93,2,"Choosing a target"],
+   [106,2,"One mix, several destinations"],
+   [131,2,"Measuring and correcting"],
+   [144,2,"Failure modes"]
   ]},
   {"file":
    "media-management.md",
@@ -621,26 +621,26 @@
   ]},
   {"file":
    "problem-solving.md",
-   "hash":"779f04d525",
+   "hash":"d29b05c541",
    "tags":[
    "shot","line","beat","cost","cut-away","frame","inputs","sound"
   ],"sections":[
    [1,1,"Problem-solving"],
    [10,2,"Method"],
    [21,2,"Too little footage"],
-   [34,2,"Flawed audio"],
-   [43,2,"Pacing drags"],
-   [58,2,"A missing shot"],
-   [68,2,"A weak ending"],
-   [78,2,"A mismatched camera or look"],
-   [90,2,"Unfixable colour or exposure"],
-   [101,2,"Re-recording a line and wild tracks"],
-   [116,2,"Retiming, freeze and reverse as covers"],
-   [131,2,"Shake and soft focus"],
-   [144,2,"Restructuring sound to fix pace"],
-   [158,2,"When to say it must be re-shot"],
-   [174,2,"Retime covers, measured here (2026-12-14)"],
-   [183,2,"Choosing"]
+   [35,2,"Flawed audio"],
+   [44,2,"Pacing drags"],
+   [59,2,"A missing shot"],
+   [69,2,"A weak ending"],
+   [79,2,"A mismatched camera or look"],
+   [91,2,"Unfixable colour or exposure"],
+   [102,2,"Re-recording a line and wild tracks"],
+   [117,2,"Retiming, freeze and reverse as covers"],
+   [132,2,"Shake and soft focus"],
+   [145,2,"Restructuring sound to fix pace"],
+   [159,2,"When to say it must be re-shot"],
+   [175,2,"Retime covers, measured here (2026-12-14)"],
+   [184,2,"Choosing"]
   ]},
   {"file":
    "reframe-and-beat-cuts.md",

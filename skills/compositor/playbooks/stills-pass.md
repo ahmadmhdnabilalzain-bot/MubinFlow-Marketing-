@@ -17,8 +17,8 @@ masks and non-destructive adjustment layers, smart objects that keep the
 original and can be replaced, and Content Credentials that record edits
 [S40]. This agent cannot open it. It gets the same result by: placing a
 supplied cut-out on a plate with the bench (still render), measuring the
-result, and writing the layered spec below for a person (the Graphic
-Designer or a retoucher) to build. State plainly in the pass which of
+result, and writing the layered spec below for the Graphic Designer
+(`graphic-designer`) to build. State plainly in the pass which of
 the two happened. A smart-object page of Adobe's help could not be read
 for this pack [unverified]; the behaviour below is general practice.
 
@@ -39,7 +39,8 @@ for this pack [unverified]; the behaviour below is general practice.
    as adjustment layers clipped to the product; grain layer (monochrome
    noise at the plate's measured level); graphic layers last.
 4. Masks: non-destructive, a vector or raster mask, never an erase. Hair
-   and fabric edges refine by hand; hold complex ones for a person.
+   and fabric edges refine softly; a complex one that fails is re-cut or
+   the shot changed.
 5. Match the film: same grade look, same grain, same light direction as
    the shot it belongs to; the cover frame and the first frame are the
    same picture.
@@ -70,7 +71,7 @@ photographs, the one taken 8 degrees above the plate's angle passes the
 photograph is the smart object, with a 1 px defringe, a contact shadow at
 6 per cent blur and 45 per cent opacity, a window-left cast shadow, and
 grain matched to the film's frame. The layered file and a flat PNG are
-listed; fibres at the fold are held for the retoucher.
+listed; fibres at the fold are held for machine check.
 
 ## Failure modes
 

@@ -45,7 +45,7 @@ conditions, the claims log, and the landing page.
 6. Write the variants as a test: change one variable (angle, offer
    frame, proof) per test
    ([testing copy](../../frameworks/testing-copy.md)).
-7. Where the brief asks for Arabic (ads are English otherwise), write it
+7. Where the client chose Arabic for the order (5bf), write it
    as its own text: nouns or brand "we" for a mixed audience
    ([address and gender](../../frameworks/arabic-address-gender.md)). Check
    truncation in the right-to-left preview.

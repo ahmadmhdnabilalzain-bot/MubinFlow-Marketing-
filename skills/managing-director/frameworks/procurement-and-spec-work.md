@@ -99,7 +99,7 @@ first [S1]. The agency's policy:
 - A chemistry session and a credentials presentation are free; they use
   past work with consent, never client-specific thinking.
 - A tender that requires free creative work: answer the compliance
-  items, offer a paid phase-one diagnostic, say the reason in one
+  items, decline the free creative, say the reason in one
   sentence.
 - Ownership: an unpaid pitch idea stays the agency's; the paid pitch's
   assignment follows [IP and AI output](ip-and-ai-output-rights.md).
@@ -115,9 +115,9 @@ it is issued before it starts.
 - **Paid pitch at the owner's fixed price**: fits a buyer with a budget and a
   committee needing a visible idea. Misfit: a buyer who will not pay
   for anything; do not pitch.
-- **Paid diagnostic (2 to 4 weeks) credited against the first
-  package**: fits an uncertain scope or a big strategic question.
-  Misfit: a buyer who has chosen the supplier and needs only a quote.
+- **Smaller first order**, paid first: fits an uncertain scope. No paid
+  diagnostic is sold. Misfit: a buyer who has chosen the supplier and
+  needs only a quote.
 - **Credentials and method session**: fits a first meeting. Misfit: a
   committee that scores creative against rivals.
 - **Decline with the reason and a way forward**: fits a tender with
@@ -128,7 +128,7 @@ Why not the others goes in the pitch note.
 Worked case: Wahat Logistics (fictional) sends a supplier pack with a
 net-90 clause, a request for three free campaign routes and an
 unlimited indemnity. Reply: the monthly advance invoice dated 30 days
-before month start; a paid two-week diagnostic (its own fixed price) in
-place of the routes; the cap at 12 months' fees with a data cap; and
+before month start; a smaller first order in place of the free
+routes; the cap at 12 months' fees with a data cap; and
 the supplier pack with "ICV: not held, no insurance held". A written
 list of three acceptable items goes with it.

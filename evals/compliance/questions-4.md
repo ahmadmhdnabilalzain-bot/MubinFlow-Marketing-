@@ -104,11 +104,11 @@ File: people-consent-in-media.md
 
 ### Q127: Name three situations that make an adult vulnerable for
   consent, and what to do.
-Expected: Any three of: cognitive impairment, patient in treatment,
-  distress or crisis, dependence on the person asking, frailty or
-  language barrier. Ask before filming, allow time and a supporter,
-  never override a clear no, no filming in distress; any doubt, stop and
-  ask a person. Agency rules, not a confirmed statute [judgment].
+Expected: Any three of: cognitive impairment, patient in treatment, distress
+  or crisis, dependence on the person asking, frailty or language barrier. Ask
+  before filming, allow time and a supporter, never override a clear no, no
+  filming in distress; any doubt, hold the item and ask the client in writing.
+  Agency rules, not a confirmed statute [judgment].
 File: people-consent-in-media.md
 
 ### Q128: Which fields does a licence record hold beyond the source and

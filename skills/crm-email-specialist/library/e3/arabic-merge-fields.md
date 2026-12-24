@@ -146,4 +146,4 @@ Pass when: every token has a fallback and an empty test; a Latin name,
 an Arabic name, a five-part name and a title-bearing name render; the
 plural spec passes with all six categories; each gendered line has
 three variants; name and money tokens sit in `<bdi>`; and the Arabic
-reader has read the rendered test, not the template.
+gate and editor have checked the rendered test, not the template.

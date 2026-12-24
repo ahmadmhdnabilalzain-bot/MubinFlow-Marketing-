@@ -21,7 +21,7 @@ read, is declined, never judged or averaged in
 ## Map
 
 - The rule, line 26; a partial matrix, 56; generated speech, 86;
-  a small panel, 122; two readers, 153; what to write, 211.
+  a small panel, 123; two readers, 154; what to write, 212.
 
 ## The rule
 

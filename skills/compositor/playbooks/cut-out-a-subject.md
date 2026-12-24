@@ -19,7 +19,7 @@ destination plate, the framework
    - a supplied cut-out or a photograph on a plain sweep (best);
    - a key from a screen shot for the purpose [S2];
    - a model's segmentation, read by the blind viewers;
-   - hand rotoscoping, a matte made by hand per frame [S4].
+   - hand rotoscoping [S4]: knowledge only, no person does it here.
    Done when the source and the reason are written.
 2. Read the plate: edge contrast, hair, motion blur, glass, steam,
    transparent or shiny parts, similar colours behind the subject. Each
@@ -60,8 +60,9 @@ destination plate, the framework
   green clothes or hair against spill.
 - Model segmentation: fits a plate with edge contrast and no hair in
   motion; a draft for the blind viewers.
-- Hand roto: fits a few hard frames or a hero shot; the slow rung.
-Near alternative: reshoot on the final background; fits a shiny or
+- Hand roto: not a route here; change the shot.
+Near alternative: a new take or the client's own new footage on the
+final background; fits a shiny or
 transparent product whose old-room reflection no matte removes.
 
 ## Quality gate

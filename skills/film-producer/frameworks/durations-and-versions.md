@@ -37,7 +37,8 @@ plan and estimate).
 All lengths in seconds; the first column is what a plan asks for, the
 second is the platform's published limit, read from `platform-specs`.
 
-- Reel or Short, organic, hook-led: ask 7 to 15. Stories-style recap:
+- Reel or Short, organic, hook-led: ask 30 to 45 (up to 60); aim 45 if
+  the client names no length. Stories-style recap:
   15. Explainer or product story: 20 to 30. Past 45 the viewer needs a
   reason to stay: only a story with a turn earns it [judgment].
 - YouTube bumper: ask 6; the format is 6 seconds with 5 as the minimum
@@ -49,8 +50,7 @@ second is the platform's published limit, read from `platform-specs`.
   skipper sees [judgment].
 - YouTube non-skippable in-stream: 15 to 60 depending on the campaign
   subtype [S-p3-1]. Ask 15 unless the story needs more.
-- YouTube Shorts: under 60 recommended [S-p3-1]; ask 15 to 30 and
-  reuse the Reel cut.
+- YouTube Shorts: under 60 recommended [S-p3-1]; reuse the Reel cut.
 - Paid Reels and Stories: ask 15 (the common recommended length for
   action and reach campaigns; read the ad file in `platform-specs` for
   the placement).
@@ -95,11 +95,12 @@ shorter story using a subset of the same shots.
 A spoken line is budgeted before it is written (a script longer than the
 cut is the commonest failure in a first plan).
 
-- Commercial pace: 2 words a second for a read with breath, so a 15 s
+- Commercial pace: about 2.5 English words a second, never above it in a
+  generated shot; a slow read with breath is 2. So a 15 s
   cut holds about 26 words after 2 s for the brand sting; a 30 s cut
   about 56; a 6 s bumper 6 to 8 [judgment].
-- Arabic reads at about the same word count a second in an advertising
-  read; write it, time it, and keep the same limit [judgment]. A
+- Arabic reads a little slower, about 2 words a second; write it, time
+  it, and keep to the timed take [judgment]. A
   bilingual piece is two scripts timed separately, never one script
   translated word for word.
 - Words on screen: 3 to 7 words a title, held 1.5 s plus 0.3 s a word
@@ -160,7 +161,8 @@ fingerprint at delivery; the edit list names the cut it came from.
 
 ## Worked mini-example
 
-Rimal Roastery, one batch, green bean to cup: master 22 s vertical for
+Rimal Roastery, one batch, green bean to cup: the client names 22 s
+vertical for
 the Reel (D1). The 15 s cut keeps the bean pour, the roast, the cup and
 the offer; the 6 s bumper keeps pour, cup and brand. Three durations in
 two languages are 6 edits and 6 files; no new shot, so the estimate does

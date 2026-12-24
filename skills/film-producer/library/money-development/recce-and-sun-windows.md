@@ -1,5 +1,7 @@
 # Playbook: the recce and the sun window
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T37. A recce is a visit to a location, before
 the shoot, by the people who must work in it. Sun times by
 `scripts/sun-times.mjs` (NOAA solar method [S7303]); the NOAA page

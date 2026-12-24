@@ -100,8 +100,8 @@ counsel decides (the client's own approval).
   the app gives the agent none; the web-developer pack installs one. The
   agent supplies the visual specification and the Arabic copy; the
   copywriter and the Arabic editor review the words.
-- Figma or Canva for the drawing: a person builds from the spec; the
-  agent writes the table.
+- Figma or Canva for the drawing: the agent writes the table; the
+  client or its developer builds from it.
 
 ## Worked example (Sahaab Skin Clinic)
 

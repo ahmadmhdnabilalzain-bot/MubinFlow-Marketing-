@@ -12,9 +12,9 @@ carry it.
 ## Bodies
 
 1. **Hands and fingers.** Wrong counts, merged or extra fingers, a hand that
-   changes shape when it moves. Prevent: hands out of frame, at rest, small,
-   or holding one simple object; never a fine action (pouring, tying,
-   typing). Repair: change the shot. Model limit.
+   changes shape when it moves. Prevent: where the shot needs hands, at
+   rest or holding one simple object, then check them; never a fine action
+   (pouring, tying, typing). Repair: change the shot. Model limit.
 2. **Faces in motion.** Face changes between the first and last second;
    symmetrical, waxy faces that degrade once animated [judgment]. Prevent: an
    anchor still as the first frame, a short clip, the face small or in

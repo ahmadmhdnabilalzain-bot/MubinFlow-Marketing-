@@ -103,7 +103,7 @@ light, not neutral.
 ## Choosing
 
 - A real shot at dusk was missed and the client's film needs a night
-  street scene: generate or reshoot first if the budget allows;
+  street scene: generate it, or ask the client to re-film, first;
   day-for-night is the fallback.
 - A static or slow product shot against a plain background: day for
   night works cleanly with a lighter recipe.

@@ -4,6 +4,10 @@ Read when the piece needs a named look built from shapes and lines.
 [Which style](index.md) says which to pick. Each entry is a recipe to
 start from, never a copy of a studied piece.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Flat vector
 
 - Fits: an app, a service, a how-it-works for clinics, delivery,
@@ -11,8 +15,8 @@ start from, never a copy of a studied piece.
   the buyer must see the real thing. [judgment]
 - Recognised by: flat fills, five or six colours, no gradient, clean
   negative space, parts that enter with a bounce. [S50001]
-- Build: shapes drawn from the frame number (`gfx-badge`, `particles`
-  for small bursts, `puppet` for a simple figure); one continuous
+- Build: supplied or generated shapes and figures, moved by frame number
+  (`puppet` for a figure's parts); one continuous
   camera (`camera` family) and one shape that carries each join
   (`shape-wipe`). [S50001][judgment]
 - Timing: overshoot curve cubic-bezier(0.34, 1.56, 0.64, 1); stagger 2

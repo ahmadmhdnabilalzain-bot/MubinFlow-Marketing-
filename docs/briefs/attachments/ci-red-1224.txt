@@ -1,0 +1,1647 @@
+ROLE: WORKER attachment
+
+The tests red in the pull request's run of a41b01c8d (24 Dec, 02:00Z).
+
+not ok 4 - every guide of the pool is opened or listed with a reason
+  location: 'tools/actions-sites.test.mjs:44:1'
+  error: |-
+    unread: skills/ai-search/SKILL.md skills/ai-search/access-decision.md 
+skills/ai-search/ai-agent-readiness.md 
+skills/ai-search/arabic-and-bilingual.md 
+skills/ai-search/arabic-prompt-sets.md 
+skills/ai-search/content-that-gets-cited.md 
+skills/ai-search/crawlers-and-access.md 
+skills/ai-search/entity-and-brand-signals.md 
+skills/ai-search/evidence-table.md skills/ai-search/geo-decision-test.md 
+skills/ai-search/how-ai-search-works.md skills/ai-search/measurement.md 
+skills/ai-search/paid-in-answers.md skills/ai-search/playbooks/audit.md 
+skills/ai-search/playbooks/first-90-days.md 
+skills/ai-search/playbooks/snippet-format-test.md 
+skills/ai-search/playbooks/wrong-facts.md skills/ai-search/products.md 
+skills/ai-search/shopping-and-local.md skills/ai-search/signposts.md 
+skills/ai-search/sources.md skills/ai-search/third-party-citations.md 
+skills/arabic-editor/SKILL.md 
+skills/arabic-editor/checklists/place-names-gender-numbers.md 
+skills/arabic-editor/checklists/pre-handoff.md 
+skills/arabic-editor/checklists/review-bilingual.md 
+skills/arabic-editor/checklists/review-community.md 
+skills/arabic-editor/checklists/review-generated-speech.md 
+skills/arabic-editor/checklists/review-titles-and-graphics.md 
+skills/arabic-editor/checklists/review-transcreated-advert.md 
+skills/arabic-editor/checklists/review-voice-script.md 
+skills/arabic-editor/checklists/review-written-copy.md 
+skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md 
+skills/arabic-editor/frameworks/diacritics.md 
+skills/arabic-editor/frameworks/gender-and-address.md 
+skills/arabic-editor/frameworks/gulf-dialect-by-placement.md 
+skills/arabic-editor/frameworks/machine-made-phrasing.md 
+skills/arabic-editor/frameworks/mixed-direction-lines.md 
+skills/arabic-editor/frameworks/numerals-dates-currency.md 
+skills/arabic-editor/frameworks/punctuation-and-marks.md 
+skills/arabic-editor/frameworks/religious-and-cultural-phrases.md 
+skills/arabic-editor/frameworks/samples-and-panels.md 
+skills/arabic-editor/frameworks/sector-vocabulary.md 
+skills/arabic-editor/frameworks/spelling-agreement-grammar.md 
+skills/arabic-editor/frameworks/term-base.md 
+skills/arabic-editor/frameworks/transliteration-of-names.md 
+skills/arabic-editor/frameworks/uae-address-format.md 
+skills/arabic-editor/frameworks/verse-and-poetry.md 
+skills/arabic-editor/playbooks/assess-new-client.md 
+skills/arabic-editor/playbooks/coach-authors-on-recurring-faults.md 
+skills/arabic-editor/playbooks/handle-disagreement-with-author.md 
+skills/arabic-editor/playbooks/maintain-term-base.md 
+skills/arabic-editor/playbooks/review-at-volume.md 
+skills/arabic-editor/playbooks/review-bilingual-equivalence.md 
+skills/arabic-editor/playbooks/review-crisis-statement.md 
+skills/arabic-editor/playbooks/review-generated-speech.md 
+skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md 
+skills/arabic-editor/playbooks/review-replies-and-community.md 
+skills/arabic-editor/playbooks/review-timed-text.md 
+skills/arabic-editor/playbooks/review-titles-and-graphics.md 
+skills/arabic-editor/playbooks/review-transcreated-advert.md 
+skills/arabic-editor/playbooks/review-voice-script.md 
+skills/arabic-editor/playbooks/review-written-copy.md 
+skills/arabic-editor/playbooks/site-audit-fix-list.md 
+skills/arabic-editor/playbooks/voice-lexicon-and-normalisation.md 
+skills/arabic-editor/sources.md skills/arabic-editor/tools.md 
+skills/arabic-editor/uae.md skills/business-kit-designer/SKILL.md 
+skills/business-kit-designer/checklists/pre-handoff.md 
+skills/business-kit-designer/checklists/review-check.md 
+skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md 
+skills/business-kit-designer/frameworks/bilingual-options.md 
+skills/business-kit-designer/frameworks/brochure-library-built-environment.md 
+skills/business-kit-designer/frameworks/brochure-library-commerce.md 
+skills/business-kit-designer/frameworks/brochure-library-people.md 
+skills/business-kit-designer/frameworks/brochure-library-services.md 
+skills/business-kit-designer/frameworks/brochure-library.md 
+skills/business-kit-designer/frameworks/card-library-commerce.md 
+skills/business-kit-designer/frameworks/card-library-studios-and-services.md 
+skills/business-kit-designer/frameworks/card-library-uae-sectors.md 
+skills/business-kit-designer/frameworks/card-library.md 
+skills/business-kit-designer/frameworks/data-charts.md 
+skills/business-kit-designer/frameworks/formats-and-libraries.md 
+skills/business-kit-designer/frameworks/halal-and-municipality-claims.md 
+skills/business-kit-designer/frameworks/kit-spec-table.md 
+skills/business-kit-designer/frameworks/print-arithmetic.md 
+skills/business-kit-designer/frameworks/printed-arabic-bars-check.md 
+skills/business-kit-designer/frameworks/profile-core-order.md 
+skills/business-kit-designer/frameworks/sector-contracting.md 
+skills/business-kit-designer/frameworks/sector-health.md 
+skills/business-kit-designer/frameworks/sector-hospitality.md 
+skills/business-kit-designer/frameworks/sector-professional-services.md 
+skills/business-kit-designer/frameworks/sector-trade.md 
+skills/business-kit-designer/frameworks/sign-arithmetic.md 
+skills/business-kit-designer/frameworks/studied-cards.md 
+skills/business-kit-designer/frameworks/studied-profiles.md 
+skills/business-kit-designer/frameworks/what-we-never-state.md 
+skills/business-kit-designer/owner-terms.md 
+skills/business-kit-designer/playbooks/build-the-data-sheet.md 
+skills/business-kit-designer/playbooks/deliver-editable-sources.md 
+skills/business-kit-designer/playbooks/find-the-direction.md 
+skills/business-kit-designer/playbooks/hand-off-to-print.md 
+skills/business-kit-designer/playbooks/handle-a-printed-error.md 
+skills/business-kit-designer/playbooks/make-brochures-and-folders.md 
+skills/business-kit-designer/playbooks/make-invoice-and-quotation.md 
+skills/business-kit-designer/playbooks/make-signage-artwork.md 
+skills/business-kit-designer/playbooks/make-the-business-card.md 
+skills/business-kit-designer/playbooks/make-the-deck.md 
+skills/business-kit-designer/playbooks/make-the-email-signature.md 
+skills/business-kit-designer/playbooks/make-the-stamp-artwork.md 
+skills/business-kit-designer/playbooks/make-the-stationery.md 
+skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md 
+skills/business-kit-designer/playbooks/open-the-kit-job.md 
+skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md 
+skills/business-kit-designer/playbooks/plan-the-book-print.md 
+skills/business-kit-designer/playbooks/release-before-signature.md 
+skills/business-kit-designer/playbooks/run-the-confirm-gate.md 
+skills/business-kit-designer/playbooks/set-the-bilingual-editions.md 
+skills/business-kit-designer/playbooks/take-changes-after-signoff.md 
+skills/business-kit-designer/playbooks/triage-a-small-budget.md 
+skills/business-kit-designer/playbooks/write-the-company-profile.md 
+skills/business-kit-designer/sources.md skills/business-kit-designer/tools.md 
+skills/business-kit-designer/uae.md skills/community-manager/SKILL.md 
+skills/community-manager/checklists/moderation-action.md 
+skills/community-manager/checklists/reply-before-sending.md 
+skills/community-manager/frameworks/affected-families-script.md 
+skills/community-manager/frameworks/arabic-english-mixed.md 
+skills/community-manager/frameworks/building-a-brand-community.md 
+skills/community-manager/frameworks/clinic-review-replies.md 
+skills/community-manager/frameworks/collab-and-live-comments.md 
+skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md 
+skills/community-manager/frameworks/cover-budget-and-honest-figure.md 
+skills/community-manager/frameworks/escalation-speed.md 
+skills/community-manager/frameworks/holding-lines.md 
+skills/community-manager/frameworks/holding-statement.md 
+skills/community-manager/frameworks/idempotency-and-retries.md 
+skills/community-manager/frameworks/impersonators-and-fraud-accounts.md 
+skills/community-manager/frameworks/incident-conflicting-orders.md 
+skills/community-manager/frameworks/incident-run-sheet.md 
+skills/community-manager/frameworks/instagram-controls-and-spam-folder.md 
+skills/community-manager/frameworks/intent-classes.md 
+skills/community-manager/frameworks/matters-of-law.md 
+skills/community-manager/frameworks/measuring-answers.md 
+skills/community-manager/frameworks/messaging-outside-the-window.md 
+skills/community-manager/frameworks/moderation-ladder.md 
+skills/community-manager/frameworks/out-of-hours-and-night-cover.md 
+skills/community-manager/frameworks/patient-enquiries-and-privacy.md 
+skills/community-manager/frameworks/personal-data-in-a-crisis.md 
+skills/community-manager/frameworks/platform-reply-rules.md 
+skills/community-manager/frameworks/platform-report-steps.md 
+skills/community-manager/frameworks/religion-and-our-own-error.md 
+skills/community-manager/frameworks/reply-faults.md 
+skills/community-manager/frameworks/response-windows.md 
+skills/community-manager/frameworks/review-attacks-and-extortion.md 
+skills/community-manager/frameworks/voice-by-brand.md 
+skills/community-manager/frameworks/whatsapp-economics-and-policy.md 
+skills/community-manager/frameworks/whatsapp-message-count-design.md 
+skills/community-manager/owner-terms.md 
+skills/community-manager/playbooks/answer-questions.md 
+skills/community-manager/playbooks/handle-complaints.md 
+skills/community-manager/playbooks/handle-praise-and-mentions.md 
+skills/community-manager/playbooks/log-and-measure.md 
+skills/community-manager/playbooks/moderate-spam-and-abuse.md 
+skills/community-manager/playbooks/pass-a-matter-up.md 
+skills/community-manager/playbooks/reply-to-reviews.md 
+skills/community-manager/playbooks/run-a-comment-crisis.md 
+skills/community-manager/playbooks/run-an-advocate-programme.md 
+skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md 
+skills/community-manager/playbooks/source-and-brief-ugc-creators.md 
+skills/community-manager/playbooks/test-a-keyword-filter.md 
+skills/community-manager/playbooks/triage-the-shift.md 
+skills/community-manager/playbooks/turn-comments-into-ideas.md 
+skills/community-manager/playbooks/turn-messages-into-leads.md 
+skills/community-manager/playbooks/warm-up-and-follow-through.md 
+skills/community-manager/playbooks/write-reply-sets-and-holding-line.md 
+skills/community-manager/sources.md skills/community-manager/tools.md 
+skills/community-manager/uae.md skills/copywriter/SKILL.md 
+skills/copywriter/ambition-index.md 
+skills/copywriter/checklists/arabic-calques-and-surfaces.md 
+skills/copywriter/checklists/arabic-review.md 
+skills/copywriter/checklists/arabic-text-hygiene.md 
+skills/copywriter/checklists/claims-and-policy.md 
+skills/copywriter/checklists/close-and-escalate.md 
+skills/copywriter/checklists/pre-handoff.md 
+skills/copywriter/checklists/sms-send-test.md 
+skills/copywriter/frameworks/ad-script-fields.md 
+skills/copywriter/frameworks/arabic-address-gender.md 
+skills/copywriter/frameworks/awareness-stages.md 
+skills/copywriter/frameworks/british-house-style.md 
+skills/copywriter/frameworks/claim-research.md 
+skills/copywriter/frameworks/copy-patterns-at-scale.md 
+skills/copywriter/frameworks/copy-rejections.md 
+skills/copywriter/frameworks/copy-structures.md 
+skills/copywriter/frameworks/editing-passes.md 
+skills/copywriter/frameworks/localisation-transcreation.md 
+skills/copywriter/frameworks/opening-situation.md 
+skills/copywriter/frameworks/persuasion-and-manipulation.md 
+skills/copywriter/frameworks/proofreader-marks-and-error-count.md 
+skills/copywriter/frameworks/readability-scanning-microcopy.md 
+skills/copywriter/frameworks/regulated-wording-by-regulator.md 
+skills/copywriter/frameworks/sector-fmcg.md 
+skills/copywriter/frameworks/sector-government.md 
+skills/copywriter/frameworks/sector-hospitality.md 
+skills/copywriter/frameworks/sector-luxury.md 
+skills/copywriter/frameworks/sector-real-estate.md 
+skills/copywriter/frameworks/site-text-we-write.md 
+skills/copywriter/frameworks/social-search-words.md 
+skills/copywriter/frameworks/specificity-proof-claims.md 
+skills/copywriter/frameworks/testing-copy.md 
+skills/copywriter/frameworks/ux-writing-and-content-design.md 
+skills/copywriter/frameworks/voice-of-customer.md 
+skills/copywriter/g2-index.md skills/copywriter/l8-index.md 
+skills/copywriter/owner-terms.md 
+skills/copywriter/playbooks/assess-new-client.md 
+skills/copywriter/playbooks/brand-platform-and-launch-film.md 
+skills/copywriter/playbooks/brand-voice-and-messaging.md 
+skills/copywriter/playbooks/creator-scripts.md 
+skills/copywriter/playbooks/crisis-and-recall-copy.md 
+skills/copywriter/playbooks/edit-proof-self-check.md 
+skills/copywriter/playbooks/email-and-whatsapp.md 
+skills/copywriter/playbooks/fintech-instalment-copy.md 
+skills/copywriter/playbooks/first-screen-company-site.md 
+skills/copywriter/playbooks/founder-led-scripts.md 
+skills/copywriter/playbooks/long-form-and-podcast-scripts.md 
+skills/copywriter/playbooks/mentoring-and-editing-writers.md 
+skills/copywriter/playbooks/micro-budget-business.md 
+skills/copywriter/playbooks/names-and-taglines.md 
+skills/copywriter/playbooks/press-and-announcements.md 
+skills/copywriter/playbooks/product-descriptions.md 
+skills/copywriter/playbooks/radio-copy.md 
+skills/copywriter/playbooks/seasonal-copy.md skills/copywriter/sources.md 
+skills/copywriter/tools.md skills/copywriter/uae.md 
+skills/creative-director/SKILL.md skills/creative-director/ambition-index.md 
+skills/creative-director/checklists/cultural-review.md 
+skills/creative-director/checklists/pre-handoff.md 
+skills/creative-director/checklists/review-agency-recommendation.md 
+skills/creative-director/checklists/review-bar.md 
+skills/creative-director/checklists/script-review.md 
+skills/creative-director/checklists/sign-assessments.md 
+skills/creative-director/checklists/signoff-review.md 
+skills/creative-director/checklists/vendor-and-craft-checks.md 
+skills/creative-director/frameworks/accessibility-evaluation.md 
+skills/creative-director/frameworks/ad-format-library-2.md 
+skills/creative-director/frameworks/ad-format-library.md 
+skills/creative-director/frameworks/ad-rejections.md 
+skills/creative-director/frameworks/ai-asset-direction.md 
+skills/creative-director/frameworks/brand-architecture-naming.md 
+skills/creative-director/frameworks/campaign-systems.md 
+skills/creative-director/frameworks/cg-render-critique.md 
+skills/creative-director/frameworks/coaching-makers.md 
+skills/creative-director/frameworks/colour-accessibility.md 
+skills/creative-director/frameworks/craft-standards-awards.md 
+skills/creative-director/frameworks/creative-operations.md 
+skills/creative-director/frameworks/critique-method.md 
+skills/creative-director/frameworks/cultural-sensitivity.md 
+skills/creative-director/frameworks/distinctive-assets.md 
+skills/creative-director/frameworks/first-time-right.md 
+skills/creative-director/frameworks/freelancers-studios-talent.md 
+skills/creative-director/frameworks/hero-film-craft.md 
+skills/creative-director/frameworks/honest-picture.md 
+skills/creative-director/frameworks/imagery-motion.md 
+skills/creative-director/frameworks/logo-identity.md 
+skills/creative-director/frameworks/long-and-short.md 
+skills/creative-director/frameworks/minimum-line-widths.md 
+skills/creative-director/frameworks/pre-testing.md 
+skills/creative-director/frameworks/production-budgets.md 
+skills/creative-director/frameworks/production-quotes.md 
+skills/creative-director/frameworks/ramadan-copy.md 
+skills/creative-director/frameworks/ramadan-image.md 
+skills/creative-director/frameworks/ramadan-phases.md 
+skills/creative-director/frameworks/ramadan-sound.md 
+skills/creative-director/frameworks/reference-analysis.md 
+skills/creative-director/frameworks/render-plan-review.md 
+skills/creative-director/frameworks/scope-and-automated-review.md 
+skills/creative-director/frameworks/sector-fmcg.md 
+skills/creative-director/frameworks/sector-government.md 
+skills/creative-director/frameworks/sector-hospitality.md 
+skills/creative-director/frameworks/sector-luxury.md 
+skills/creative-director/frameworks/sector-technology.md 
+skills/creative-director/frameworks/short-form-loudness.md 
+skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md 
+skills/creative-director/frameworks/small-budget-ideas.md 
+skills/creative-director/frameworks/story-structures.md 
+skills/creative-director/frameworks/typography-arabic-latin.md 
+skills/creative-director/playbooks/brand-voice-messaging.md 
+skills/creative-director/playbooks/brief-a-creator.md 
+skills/creative-director/playbooks/client-presentation.md 
+skills/creative-director/playbooks/consistency-governance.md 
+skills/creative-director/playbooks/creative-crisis.md 
+skills/creative-director/playbooks/creative-testing.md 
+skills/creative-director/playbooks/meeting-creative-review.md 
+skills/creative-director/playbooks/meeting-ideas.md 
+skills/creative-director/playbooks/pitch-and-defend-an-idea.md 
+skills/creative-director/playbooks/production-direction.md 
+skills/creative-director/playbooks/ramadan-and-eid-creative.md 
+skills/creative-director/playbooks/rights-clearance.md 
+skills/creative-director/playbooks/strategy-brand-review.md 
+skills/creative-director/playbooks/the-ambition-bar.md 
+skills/creative-director/review-kits.md skills/creative-director/sources.md 
+skills/creative-director/tools.md skills/creative-director/uae.md 
+skills/crm-email-specialist/SKILL.md 
+skills/crm-email-specialist/checklists/flow-go-live.md 
+skills/crm-email-specialist/checklists/governance-review.md 
+skills/crm-email-specialist/checklists/incident-containment.md 
+skills/crm-email-specialist/checklists/pre-send.md 
+skills/crm-email-specialist/checklists/signoff-review.md 
+skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md 
+skills/crm-email-specialist/frameworks/bimi-records.md 
+skills/crm-email-specialist/frameworks/chatbots-ai-replies.md 
+skills/crm-email-specialist/frameworks/conversions-to-ad-platforms.md 
+skills/crm-email-specialist/frameworks/crm-bulk-and-flows.md 
+skills/crm-email-specialist/frameworks/crm-data-model.md 
+skills/crm-email-specialist/frameworks/crm-platforms-uae.md 
+skills/crm-email-specialist/frameworks/dm-platform-limits.md 
+skills/crm-email-specialist/frameworks/dmarc-reports.md 
+skills/crm-email-specialist/frameworks/dmarc-rollout-and-reports.md 
+skills/crm-email-specialist/frameworks/dynamic-content.md 
+skills/crm-email-specialist/frameworks/email-authentication.md 
+skills/crm-email-specialist/frameworks/email-design.md 
+skills/crm-email-specialist/frameworks/engagement-merges-and-rule-checks.md 
+skills/crm-email-specialist/frameworks/flow-timing.md 
+skills/crm-email-specialist/frameworks/frequency-sunset.md 
+skills/crm-email-specialist/frameworks/header-line-limits.md 
+skills/crm-email-specialist/frameworks/health-reminders-recycled-numbers.md 
+skills/crm-email-specialist/frameworks/inline-images-cid.md 
+skills/crm-email-specialist/frameworks/lead-source-taxonomy.md 
+skills/crm-email-specialist/frameworks/lifecycle-models.md 
+skills/crm-email-specialist/frameworks/list-growth-optin.md 
+skills/crm-email-specialist/frameworks/message-queue-and-stale-rules.md 
+skills/crm-email-specialist/frameworks/metrics-after-mpp.md 
+skills/crm-email-specialist/frameworks/platform-braze-moengage.md 
+skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md 
+skills/crm-email-specialist/frameworks/privacy-duties.md 
+skills/crm-email-specialist/frameworks/refused-practices.md 
+skills/crm-email-specialist/frameworks/rejection-codes.md 
+skills/crm-email-specialist/frameworks/sales-marketing-sla.md 
+skills/crm-email-specialist/frameworks/stop-rules.md 
+skills/crm-email-specialist/frameworks/subject-lines.md 
+skills/crm-email-specialist/frameworks/testing-small-lists.md 
+skills/crm-email-specialist/frameworks/volume-ramp.md 
+skills/crm-email-specialist/frameworks/whatsapp-cost-model.md 
+skills/crm-email-specialist/playbooks/assess-from-outside.md 
+skills/crm-email-specialist/playbooks/consent-and-preferences.md 
+skills/crm-email-specialist/playbooks/core-flows.md 
+skills/crm-email-specialist/playbooks/crm-setup-clean.md 
+skills/crm-email-specialist/playbooks/deliverability.md 
+skills/crm-email-specialist/playbooks/dm-funnels.md 
+skills/crm-email-specialist/playbooks/incident-misend-deliverability.md 
+skills/crm-email-specialist/playbooks/launch-send.md 
+skills/crm-email-specialist/playbooks/lead-nurture-renewal.md 
+skills/crm-email-specialist/playbooks/lead-scoring-routing.md 
+skills/crm-email-specialist/playbooks/mentoring-governance.md 
+skills/crm-email-specialist/playbooks/platform-build-handoff.md 
+skills/crm-email-specialist/playbooks/platform-migration.md 
+skills/crm-email-specialist/playbooks/reporting-optimisation.md 
+skills/crm-email-specialist/playbooks/retention-loyalty.md 
+skills/crm-email-specialist/playbooks/segmentation-personalisation.md 
+skills/crm-email-specialist/playbooks/send-log-reconciliation.md 
+skills/crm-email-specialist/playbooks/small-business-budget.md 
+skills/crm-email-specialist/playbooks/sms-marketing.md 
+skills/crm-email-specialist/playbooks/upgrade-flow.md 
+skills/crm-email-specialist/playbooks/whatsapp-marketing.md 
+skills/crm-email-specialist/sources.md skills/crm-email-specialist/tools.md 
+skills/crm-email-specialist/uae.md skills/cro-specialist/SKILL.md 
+skills/cro-specialist/checklists/pre-handoff.md 
+skills/cro-specialist/checklists/test-readout-review.md 
+skills/cro-specialist/frameworks/accessibility-for-conversion.md 
+skills/cro-specialist/frameworks/analytics-for-cro.md 
+skills/cro-specialist/frameworks/arabic-rtl-evidence.md 
+skills/cro-specialist/frameworks/behaviour-models-and-evidence.md 
+skills/cro-specialist/frameworks/benchmarks-and-lead-quality.md 
+skills/cro-specialist/frameworks/business-models-compared.md 
+skills/cro-specialist/frameworks/calls-to-action.md 
+skills/cro-specialist/frameworks/chat-attribution-and-answered-rate.md 
+skills/cro-specialist/frameworks/claims-cross-check.md 
+skills/cro-specialist/frameworks/conversion-counting.md 
+skills/cro-specialist/frameworks/form-design-evidence.md 
+skills/cro-specialist/frameworks/friction-and-anxiety.md 
+skills/cro-specialist/frameworks/gated-content-decisions.md 
+skills/cro-specialist/frameworks/marketplace-and-interference-tests.md 
+skills/cro-specialist/frameworks/message-match-and-first-screen.md 
+skills/cro-specialist/frameworks/microcopy-and-ux-writing.md 
+skills/cro-specialist/frameworks/motion-and-3d-hero-testing.md 
+skills/cro-specialist/frameworks/offers-and-dark-patterns.md 
+skills/cro-specialist/frameworks/page-speed-and-mobile.md 
+skills/cro-specialist/frameworks/prompts-and-overlays.md 
+skills/cro-specialist/frameworks/ratio-metrics-delta-method.md 
+skills/cro-specialist/frameworks/seo-split-tests.md 
+skills/cro-specialist/frameworks/session-replay-and-privacy.md 
+skills/cro-specialist/frameworks/survey-design.md 
+skills/cro-specialist/frameworks/test-statistics.md 
+skills/cro-specialist/frameworks/trust-and-social-proof.md 
+skills/cro-specialist/frameworks/wallet-and-bnpl-tests.md 
+skills/cro-specialist/playbooks/ai-referred-visitors.md 
+skills/cro-specialist/playbooks/arabic-reader-review.md 
+skills/cro-specialist/playbooks/assess-from-outside.md 
+skills/cro-specialist/playbooks/b2b-software-demo-funnel.md 
+skills/cro-specialist/playbooks/clarity-settings.md 
+skills/cro-specialist/playbooks/cro-tool-build.md 
+skills/cro-specialist/playbooks/forms-and-lead-flows.md 
+skills/cro-specialist/playbooks/funnel-analysis.md 
+skills/cro-specialist/playbooks/heuristic-evaluation.md 
+skills/cro-specialist/playbooks/hypotheses-and-backlog.md 
+skills/cro-specialist/playbooks/low-traffic-pages.md 
+skills/cro-specialist/playbooks/rollout-and-learning.md 
+skills/cro-specialist/playbooks/site-audit-fix-list.md 
+skills/cro-specialist/playbooks/small-scale-personalisation.md 
+skills/cro-specialist/playbooks/test-platform-statistics.md 
+skills/cro-specialist/playbooks/usability-tests-and-interviews.md 
+skills/cro-specialist/playbooks/user-research.md 
+skills/cro-specialist/playbooks/wireframe-and-component-rules.md 
+skills/cro-specialist/sources.md skills/cro-specialist/tools.md 
+skills/cro-specialist/uae.md skills/design-foundations/SKILL.md 
+skills/design-foundations/experience/architecture-and-flows.md 
+skills/design-foundations/experience/feedback-and-trust.md 
+skills/design-foundations/experience/heuristics.md 
+skills/design-foundations/fonts/catalogue-arabic-display-serif.md 
+skills/design-foundations/fonts/catalogue-arabic-sans.md 
+skills/design-foundations/fonts/catalogue-latin-sans.md 
+skills/design-foundations/fonts/catalogue-latin-serif-display.md 
+skills/design-foundations/fonts/google-fonts-read.md 
+skills/design-foundations/fonts/licences-in-practice.md 
+skills/design-foundations/fonts/phone-sizes-arabic.md 
+skills/design-foundations/fonts/phone-sizes-latin.md 
+skills/design-foundations/interface/buttons-and-forms.md 
+skills/design-foundations/interface/navigation-cards-tables.md 
+skills/design-foundations/interface/uae-design-system.md 
+skills/design-foundations/phone/desktop-to-phone.md 
+skills/design-foundations/phone/forms-and-keyboards.md 
+skills/design-foundations/phone/safe-areas-and-viewport.md 
+skills/design-foundations/sources.md 
+skills/design-foundations/space/breakpoints-and-containers.md 
+skills/design-foundations/space/density-alignment-optical.md 
+skills/design-foundations/space/spacing-scale.md 
+skills/design-foundations/space/widths-and-dimensions.md 
+skills/design-foundations/type/measure-leading-tracking.md 
+skills/design-foundations/type/type-scales.md 
+skills/design-foundations/type/variable-fonts-and-loading.md 
+skills/document-shapes/SKILL.md skills/graphic-designer/SKILL.md 
+skills/graphic-designer/checklists/pre-handoff.md 
+skills/graphic-designer/checklists/review-check.md 
+skills/graphic-designer/f1-index.md 
+skills/graphic-designer/frameworks/accessibility.md 
+skills/graphic-designer/frameworks/arabic-in-motion.md 
+skills/graphic-designer/frameworks/arabic-lettering-systems.md 
+skills/graphic-designer/frameworks/arabic-type.md 
+skills/graphic-designer/frameworks/brand-presence.md 
+skills/graphic-designer/frameworks/consent-and-disclosure-design.md 
+skills/graphic-designer/frameworks/covers-thumbnails.md 
+skills/graphic-designer/frameworks/cro-aware-layout.md 
+skills/graphic-designer/frameworks/design-system-governance.md 
+skills/graphic-designer/frameworks/dev-handoff.md 
+skills/graphic-designer/frameworks/font-governance.md 
+skills/graphic-designer/frameworks/formats.md 
+skills/graphic-designer/frameworks/front-end-literacy.md 
+skills/graphic-designer/frameworks/hierarchy.md 
+skills/graphic-designer/frameworks/large-format-and-objects.md 
+skills/graphic-designer/frameworks/licensing.md 
+skills/graphic-designer/frameworks/make-then-filter.md 
+skills/graphic-designer/frameworks/micro-interaction.md 
+skills/graphic-designer/frameworks/naming.md 
+skills/graphic-designer/frameworks/packaging-and-finishing.md 
+skills/graphic-designer/frameworks/photo-release.md 
+skills/graphic-designer/frameworks/photo.md 
+skills/graphic-designer/frameworks/print-review.md 
+skills/graphic-designer/frameworks/print.md 
+skills/graphic-designer/frameworks/register.md 
+skills/graphic-designer/frameworks/responsive-layout.md 
+skills/graphic-designer/frameworks/screens-at-distance.md 
+skills/graphic-designer/frameworks/sector-fmcg.md 
+skills/graphic-designer/frameworks/sector-government.md 
+skills/graphic-designer/frameworks/sector-hospitality.md 
+skills/graphic-designer/frameworks/sector-luxury.md 
+skills/graphic-designer/frameworks/small-screen.md 
+skills/graphic-designer/frameworks/stock-look.md 
+skills/graphic-designer/frameworks/studied-cards.md 
+skills/graphic-designer/frameworks/studied-profiles.md 
+skills/graphic-designer/frameworks/studied-social.md 
+skills/graphic-designer/frameworks/text-in-images.md 
+skills/graphic-designer/frameworks/tokens.md 
+skills/graphic-designer/frameworks/type.md 
+skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md 
+skills/graphic-designer/frameworks/variations.md 
+skills/graphic-designer/frameworks/visual-language.md 
+skills/graphic-designer/frameworks/wcag-22-design.md 
+skills/graphic-designer/playbooks/art-direction-and-junior-review.md 
+skills/graphic-designer/playbooks/assess-new-client.md 
+skills/graphic-designer/playbooks/banners.md 
+skills/graphic-designer/playbooks/bilingual.md 
+skills/graphic-designer/playbooks/build-a-modular-kit.md 
+skills/graphic-designer/playbooks/deliver-and-check-a-video.md 
+skills/graphic-designer/playbooks/export-handoff.md 
+skills/graphic-designer/playbooks/flows-and-wireframes.md 
+skills/graphic-designer/playbooks/image-prompts-before-the-quote.md 
+skills/graphic-designer/playbooks/incident-response.md 
+skills/graphic-designer/playbooks/logo-identity.md 
+skills/graphic-designer/playbooks/paid-ads.md 
+skills/graphic-designer/playbooks/piece-with-pages.md 
+skills/graphic-designer/playbooks/plan-a-media-piece.md 
+skills/graphic-designer/playbooks/prepare-print-files.md 
+skills/graphic-designer/playbooks/press-and-screen-on-site.md 
+skills/graphic-designer/playbooks/release-unsigned-work.md 
+skills/graphic-designer/playbooks/scope-and-estimate-design.md 
+skills/graphic-designer/playbooks/self-check.md 
+skills/graphic-designer/playbooks/shot-list-per-frame.md 
+skills/graphic-designer/playbooks/small-printed-piece.md 
+skills/graphic-designer/playbooks/template-system.md 
+skills/graphic-designer/playbooks/usability-check.md 
+skills/graphic-designer/playbooks/web-brand-assets-and-icons.md 
+skills/graphic-designer/playbooks/web-visuals.md 
+skills/graphic-designer/sources.md skills/graphic-designer/tools.md 
+skills/graphic-designer/uae.md skills/gulf-reader/SKILL.md 
+skills/gulf-reader/checklists/gulf-read-before-release.md 
+skills/gulf-reader/checklists/read-checklist.md 
+skills/gulf-reader/frameworks/address-and-honorifics.md 
+skills/gulf-reader/frameworks/attested-usage.md 
+skills/gulf-reader/frameworks/dialect-markers-by-country.md 
+skills/gulf-reader/frameworks/emirati-markers.md 
+skills/gulf-reader/frameworks/humour-and-wordplay.md 
+skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md 
+skills/gulf-reader/frameworks/names-and-transliteration.md 
+skills/gulf-reader/frameworks/numerals-and-dates.md 
+skills/gulf-reader/frameworks/ramadan-and-eid-tone.md 
+skills/gulf-reader/frameworks/register-by-audience-and-channel.md 
+skills/gulf-reader/frameworks/sector-readings.md 
+skills/gulf-reader/frameworks/sensitivities.md 
+skills/gulf-reader/frameworks/website-culture-and-trust-cues.md 
+skills/gulf-reader/frameworks/words-that-shift-meaning.md 
+skills/gulf-reader/playbooks/mark-findings-and-unsure.md 
+skills/gulf-reader/playbooks/read-a-business-website.md 
+skills/gulf-reader/playbooks/read-a-crisis-reply-set.md 
+skills/gulf-reader/playbooks/read-a-piece.md 
+skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md 
+skills/gulf-reader/playbooks/work-with-the-editor.md 
+skills/gulf-reader/sources.md skills/gulf-reader/tools.md 
+skills/gulf-reader/uae.md skills/logo-designer/SKILL.md 
+skills/logo-designer/checklists/pre-handoff.md 
+skills/logo-designer/checklists/review-check.md 
+skills/logo-designer/frameworks/app-icon-spec.md 
+skills/logo-designer/frameworks/arabic-calligraphic-styles.md 
+skills/logo-designer/frameworks/arabic-latin-matching.md 
+skills/logo-designer/frameworks/arabic-lettering.md 
+skills/logo-designer/frameworks/bilingual-lockup-small.md 
+skills/logo-designer/frameworks/brand-architecture.md 
+skills/logo-designer/frameworks/brief-and-routes-fields.md 
+skills/logo-designer/frameworks/check-plan.md 
+skills/logo-designer/frameworks/colour-and-print.md 
+skills/logo-designer/frameworks/construction-and-grids.md 
+skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md 
+skills/logo-designer/frameworks/file-matrix.md 
+skills/logo-designer/frameworks/lettering-and-letterforms.md 
+skills/logo-designer/frameworks/logo-system.md 
+skills/logo-designer/frameworks/marks-for-making.md 
+skills/logo-designer/frameworks/monograms.md 
+skills/logo-designer/frameworks/motion-hand-off.md 
+skills/logo-designer/frameworks/optical-correction.md 
+skills/logo-designer/frameworks/revision-rules.md 
+skills/logo-designer/frameworks/rights-and-fonts.md 
+skills/logo-designer/frameworks/stakeholders-and-sponsors.md 
+skills/logo-designer/frameworks/trade-mark-hand-over.md 
+skills/logo-designer/frameworks/what-the-library-teaches.md 
+skills/logo-designer/owner-terms.md 
+skills/logo-designer/playbooks/accept-and-build.md 
+skills/logo-designer/playbooks/build-the-routes.md 
+skills/logo-designer/playbooks/hand-over.md 
+skills/logo-designer/playbooks/open-the-job.md 
+skills/logo-designer/playbooks/read-the-field.md 
+skills/logo-designer/playbooks/release-before-signature.md 
+skills/logo-designer/playbooks/run-the-revision-rounds.md 
+skills/logo-designer/playbooks/short-guidelines.md 
+skills/logo-designer/playbooks/size-test-sheet.md 
+skills/logo-designer/playbooks/when-a-mark-is-challenged.md 
+skills/logo-designer/playbooks/when-a-step-fails.md 
+skills/logo-designer/playbooks/write-the-concepts.md 
+skills/logo-designer/sources.md skills/logo-designer/tools.md 
+skills/logo-designer/uae.md skills/marketing-analyst/SKILL.md 
+skills/marketing-analyst/checklists/pre-handoff.md 
+skills/marketing-analyst/checklists/review-and-coaching.md 
+skills/marketing-analyst/checklists/review-recommendation.md 
+skills/marketing-analyst/frameworks/analytics-data-model.md 
+skills/marketing-analyst/frameworks/baselines-seasonality.md 
+skills/marketing-analyst/frameworks/brand-measurement.md 
+skills/marketing-analyst/frameworks/brand-perception-tracking.md 
+skills/marketing-analyst/frameworks/chart-choice.md 
+skills/marketing-analyst/frameworks/cohort-ltv-funnel.md 
+skills/marketing-analyst/frameworks/consent-and-privacy.md 
+skills/marketing-analyst/frameworks/creative-test-reading.md 
+skills/marketing-analyst/frameworks/dashboard-tool.md 
+skills/marketing-analyst/frameworks/data-cleaning-decisions.md 
+skills/marketing-analyst/frameworks/data-quality-checks.md 
+skills/marketing-analyst/frameworks/escalation-record.md 
+skills/marketing-analyst/frameworks/incident-note-format.md 
+skills/marketing-analyst/frameworks/list-health-and-deliverability.md 
+skills/marketing-analyst/frameworks/llm-assisted-analysis.md 
+skills/marketing-analyst/frameworks/media-mix-incrementality.md 
+skills/marketing-analyst/frameworks/mix-model-spec.md 
+skills/marketing-analyst/frameworks/opportunity-sizing.md 
+skills/marketing-analyst/frameworks/personal-data-reports.md 
+skills/marketing-analyst/frameworks/platform-vs-analytics.md 
+skills/marketing-analyst/frameworks/report-completeness.md 
+skills/marketing-analyst/frameworks/reporting-apis.md 
+skills/marketing-analyst/frameworks/reporting-tool-limits.md 
+skills/marketing-analyst/frameworks/retired-metrics.md 
+skills/marketing-analyst/frameworks/signal-vs-noise.md 
+skills/marketing-analyst/frameworks/spreadsheet-methods.md 
+skills/marketing-analyst/frameworks/sql-and-bigquery.md 
+skills/marketing-analyst/frameworks/staged-budget-format.md 
+skills/marketing-analyst/frameworks/stakeholder-challenge.md 
+skills/marketing-analyst/playbooks/anomaly-alerts.md 
+skills/marketing-analyst/playbooks/attribution-incrementality.md 
+skills/marketing-analyst/playbooks/data-collection.md 
+skills/marketing-analyst/playbooks/deep-dive.md 
+skills/marketing-analyst/playbooks/experiment-analysis.md 
+skills/marketing-analyst/playbooks/forecast-and-pacing.md 
+skills/marketing-analyst/playbooks/tracking-audit.md 
+skills/marketing-analyst/playbooks/weekly-analysis.md 
+skills/marketing-analyst/sources.md skills/marketing-analyst/tools.md 
+skills/marketing-analyst/uae.md skills/marketing-strategist/SKILL.md 
+skills/marketing-strategist/ambition-index.md 
+skills/marketing-strategist/checklists/arabic-automated-checks.md 
+skills/marketing-strategist/checklists/figures-not-given.md 
+skills/marketing-strategist/checklists/pre-handoff.md 
+skills/marketing-strategist/checklists/review-recommendation.md 
+skills/marketing-strategist/frameworks/ai-in-strategy-work.md 
+skills/marketing-strategist/frameworks/angle-log.md 
+skills/marketing-strategist/frameworks/audience-knowledge.md 
+skills/marketing-strategist/frameworks/b2b-differences.md 
+skills/marketing-strategist/frameworks/behavioural-science.md 
+skills/marketing-strategist/frameworks/brand-and-activation.md 
+skills/marketing-strategist/frameworks/concept-generation-and-validation.md 
+skills/marketing-strategist/frameworks/content-inventory-and-authorship.md 
+skills/marketing-strategist/frameworks/content-planning.md 
+skills/marketing-strategist/frameworks/creative-testing.md 
+skills/marketing-strategist/frameworks/creator-programme.md 
+skills/marketing-strategist/frameworks/crisis-and-complaint-response.md 
+skills/marketing-strategist/frameworks/decide-under-uncertainty.md 
+skills/marketing-strategist/frameworks/derive-the-plan.md 
+skills/marketing-strategist/frameworks/emerging-channels.md 
+skills/marketing-strategist/frameworks/events-and-sponsorship.md 
+skills/marketing-strategist/frameworks/forecast-peak-budget.md 
+skills/marketing-strategist/frameworks/funnel-conversion-diagnosis.md 
+skills/marketing-strategist/frameworks/geo-test-power.md 
+skills/marketing-strategist/frameworks/growth-models.md 
+skills/marketing-strategist/frameworks/gulf-audience-research.md 
+skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md 
+skills/marketing-strategist/frameworks/jobs-to-be-done.md 
+skills/marketing-strategist/frameworks/kpi-targets.md 
+skills/marketing-strategist/frameworks/lifecycle-strategy.md 
+skills/marketing-strategist/frameworks/market-sizing.md 
+skills/marketing-strategist/frameworks/media-buying-brief.md 
+skills/marketing-strategist/frameworks/media-planning.md 
+skills/marketing-strategist/frameworks/meeting-craft.md 
+skills/marketing-strategist/frameworks/micro-business-plan.md 
+skills/marketing-strategist/frameworks/motivation-and-message.md 
+skills/marketing-strategist/frameworks/offer-pricing.md 
+skills/marketing-strategist/frameworks/offer-timing-and-live-pricing.md 
+skills/marketing-strategist/frameworks/offline-and-earned-media.md 
+skills/marketing-strategist/frameworks/one-forecast-and-reserve.md 
+skills/marketing-strategist/frameworks/organic-and-paid.md 
+skills/marketing-strategist/frameworks/placements-beyond-feeds.md 
+skills/marketing-strategist/frameworks/playbook-shapes.md 
+skills/marketing-strategist/frameworks/read-the-evidence-and-keep-promises.md 
+skills/marketing-strategist/frameworks/recruitment-and-employer.md 
+skills/marketing-strategist/frameworks/redesign-or-not.md 
+skills/marketing-strategist/frameworks/research-methods.md 
+skills/marketing-strategist/frameworks/seasonality-planning.md 
+skills/marketing-strategist/frameworks/sequencing-and-refresh.md 
+skills/marketing-strategist/frameworks/stp-and-entry-points.md 
+skills/marketing-strategist/frameworks/test-and-learn.md 
+skills/marketing-strategist/frameworks/thought-leadership-and-partners.md 
+skills/marketing-strategist/playbooks/annual-plan-360.md 
+skills/marketing-strategist/playbooks/audience-segmentation.md 
+skills/marketing-strategist/playbooks/budget-forecast.md 
+skills/marketing-strategist/playbooks/capture-the-client-vision.md 
+skills/marketing-strategist/playbooks/choose-for-a-non-marketer.md 
+skills/marketing-strategist/playbooks/coaching-note.md 
+skills/marketing-strategist/playbooks/competitor-analysis.md 
+skills/marketing-strategist/playbooks/effectiveness-case.md 
+skills/marketing-strategist/playbooks/family-statements.md 
+skills/marketing-strategist/playbooks/journey-channel-plan.md 
+skills/marketing-strategist/playbooks/launch-with-uncertain-date.md 
+skills/marketing-strategist/playbooks/market-read-traffic.md 
+skills/marketing-strategist/playbooks/naming.md 
+skills/marketing-strategist/playbooks/objectives-kpi-tree.md 
+skills/marketing-strategist/playbooks/product-concept.md 
+skills/marketing-strategist/playbooks/review-refresh.md 
+skills/marketing-strategist/playbooks/situation-analysis.md 
+skills/marketing-strategist/playbooks/team-briefing.md 
+skills/marketing-strategist/sources.md 
+skills/marketing-strategist/submitting.md 
+skills/marketing-strategist/tools.md skills/marketing-strategist/uae.md 
+skills/performance-lead/SKILL.md 
+skills/performance-lead/checklists/agency-vendor-contract.md 
+skills/performance-lead/checklists/challenge-platform-structure.md 
+skills/performance-lead/checklists/launch-readiness.md 
+skills/performance-lead/checklists/review-conversion.md 
+skills/performance-lead/checklists/review-lifecycle.md 
+skills/performance-lead/checklists/review-organic.md 
+skills/performance-lead/checklists/review-paid.md 
+skills/performance-lead/checklists/review-recommendation.md 
+skills/performance-lead/checklists/sign-assessments.md 
+skills/performance-lead/checklists/tie-out.md 
+skills/performance-lead/frameworks/allocation-and-pacing.md 
+skills/performance-lead/frameworks/automation-governance.md 
+skills/performance-lead/frameworks/blended-vs-platform.md 
+skills/performance-lead/frameworks/channel-roles.md 
+skills/performance-lead/frameworks/creative-lever.md 
+skills/performance-lead/frameworks/demand-creation-capture.md 
+skills/performance-lead/frameworks/forecasting-ranges.md 
+skills/performance-lead/frameworks/geo-test-power.md 
+skills/performance-lead/frameworks/guaranteed-buy-pacing.md 
+skills/performance-lead/frameworks/incrementality-and-holdouts.md 
+skills/performance-lead/frameworks/ltv-and-payback.md 
+skills/performance-lead/frameworks/marginal-returns.md 
+skills/performance-lead/frameworks/new-brand-split-and-tests.md 
+skills/performance-lead/frameworks/our-fee.md 
+skills/performance-lead/frameworks/platform-rep-advice.md 
+skills/performance-lead/frameworks/rejected-practices.md 
+skills/performance-lead/frameworks/risk-controls.md 
+skills/performance-lead/frameworks/seasonality-auction.md 
+skills/performance-lead/frameworks/testing-roadmap.md 
+skills/performance-lead/frameworks/unit-economics.md 
+skills/performance-lead/frameworks/when-to-call-a-lift-test.md 
+skills/performance-lead/owner-terms.md 
+skills/performance-lead/playbooks/accept-or-constrain-automation.md 
+skills/performance-lead/playbooks/board-and-cmo-reporting.md 
+skills/performance-lead/playbooks/kpis-and-guardrails.md 
+skills/performance-lead/playbooks/launch-funnel-cost-per-sale.md 
+skills/performance-lead/playbooks/launch-readiness-gate.md 
+skills/performance-lead/playbooks/lead-quality-loop.md 
+skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md 
+skills/performance-lead/playbooks/measurement-governance.md 
+skills/performance-lead/playbooks/paid-organic-overlap-read.md 
+skills/performance-lead/playbooks/peak-day-command.md 
+skills/performance-lead/playbooks/peak-season-plan.md 
+skills/performance-lead/playbooks/performance-story.md 
+skills/performance-lead/playbooks/plan-signoff.md 
+skills/performance-lead/playbooks/planted-flaw-read.md 
+skills/performance-lead/playbooks/platform-negotiation-brief.md 
+skills/performance-lead/playbooks/qualified-lead-ranking.md 
+skills/performance-lead/playbooks/scale-decision.md 
+skills/performance-lead/playbooks/seo-paid-programme.md 
+skills/performance-lead/playbooks/small-account.md 
+skills/performance-lead/playbooks/specialist-review-notes.md 
+skills/performance-lead/playbooks/strategy-review.md 
+skills/performance-lead/playbooks/underperformance-diagnosis.md 
+skills/performance-lead/playbooks/weekly-review.md 
+skills/performance-lead/sources.md skills/performance-lead/tools.md 
+skills/performance-lead/uae.md skills/ppc-specialist/SKILL.md 
+skills/ppc-specialist/checklists/brief-edge-checks.md 
+skills/ppc-specialist/checklists/io-and-traffic-sheet.md 
+skills/ppc-specialist/checklists/pre-launch.md 
+skills/ppc-specialist/checklists/rep-meeting-brief.md 
+skills/ppc-specialist/checklists/sign-off.md 
+skills/ppc-specialist/frameworks/account-health-scorecard.md 
+skills/ppc-specialist/frameworks/ad-ops-glossary.md 
+skills/ppc-specialist/frameworks/api-automation.md 
+skills/ppc-specialist/frameworks/arabic-ad-copy.md 
+skills/ppc-specialist/frameworks/attribution.md 
+skills/ppc-specialist/frameworks/auction.md 
+skills/ppc-specialist/frameworks/audiences.md 
+skills/ppc-specialist/frameworks/automation-controls.md 
+skills/ppc-specialist/frameworks/bidding.md 
+skills/ppc-specialist/frameworks/bilingual-tests-and-khda.md 
+skills/ppc-specialist/frameworks/billing.md 
+skills/ppc-specialist/frameworks/brand-bidding.md 
+skills/ppc-specialist/frameworks/break-even-incremental-share.md 
+skills/ppc-specialist/frameworks/break-even.md 
+skills/ppc-specialist/frameworks/channel-rejections.md 
+skills/ppc-specialist/frameworks/claim-words.md 
+skills/ppc-specialist/frameworks/conversion-signals.md 
+skills/ppc-specialist/frameworks/delivery-pacing.md 
+skills/ppc-specialist/frameworks/discrepancies.md 
+skills/ppc-specialist/frameworks/fraud-response-ladder.md 
+skills/ppc-specialist/frameworks/frequency-placements.md 
+skills/ppc-specialist/frameworks/geo-test-design.md 
+skills/ppc-specialist/frameworks/google-lead-signals.md 
+skills/ppc-specialist/frameworks/google-scaling-rules.md 
+skills/ppc-specialist/frameworks/guardrails.md 
+skills/ppc-specialist/frameworks/incrementality.md 
+skills/ppc-specialist/frameworks/insertion-order.md 
+skills/ppc-specialist/frameworks/invalid-traffic.md 
+skills/ppc-specialist/frameworks/make-goods.md 
+skills/ppc-specialist/frameworks/match-negatives.md 
+skills/ppc-specialist/frameworks/media-maths.md 
+skills/ppc-specialist/frameworks/message-match.md 
+skills/ppc-specialist/frameworks/meta-automated-rules.md 
+skills/ppc-specialist/frameworks/meta-automation-controls.md 
+skills/ppc-specialist/frameworks/meta-bid-and-budget.md 
+skills/ppc-specialist/frameworks/meta-lead-routes.md 
+skills/ppc-specialist/frameworks/meta-retargeting-ladder.md 
+skills/ppc-specialist/frameworks/meta-settings-that-conflict.md 
+skills/ppc-specialist/frameworks/pause-and-start.md 
+skills/ppc-specialist/frameworks/regulated-ads-routing.md 
+skills/ppc-specialist/frameworks/seasonal-shape.md 
+skills/ppc-specialist/frameworks/structure.md 
+skills/ppc-specialist/frameworks/test-sample-arithmetic.md 
+skills/ppc-specialist/frameworks/trademark-policy.md 
+skills/ppc-specialist/frameworks/whatsapp-message-costs.md 
+skills/ppc-specialist/owner-terms.md 
+skills/ppc-specialist/playbooks/ai-max-and-search-automation.md 
+skills/ppc-specialist/playbooks/assess-from-outside.md 
+skills/ppc-specialist/playbooks/audit.md 
+skills/ppc-specialist/playbooks/build-from-plan.md 
+skills/ppc-specialist/playbooks/craft-comparison.md 
+skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md 
+skills/ppc-specialist/playbooks/demand-gen-youtube.md 
+skills/ppc-specialist/playbooks/direct-publisher-buys.md 
+skills/ppc-specialist/playbooks/disapproval.md 
+skills/ppc-specialist/playbooks/google-ads-build.md 
+skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md 
+skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md 
+skills/ppc-specialist/playbooks/google-search.md 
+skills/ppc-specialist/playbooks/high-ticket-launch.md 
+skills/ppc-specialist/playbooks/launch-72h.md 
+skills/ppc-specialist/playbooks/linkedin.md 
+skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md 
+skills/ppc-specialist/playbooks/media-flowchart.md 
+skills/ppc-specialist/playbooks/meta-account-setup.md 
+skills/ppc-specialist/playbooks/meta-andromeda.md 
+skills/ppc-specialist/playbooks/meta-creative-formats.md 
+skills/ppc-specialist/playbooks/meta.md 
+skills/ppc-specialist/playbooks/optimisation.md 
+skills/ppc-specialist/playbooks/pmax-shopping.md 
+skills/ppc-specialist/playbooks/post-campaign-review.md 
+skills/ppc-specialist/playbooks/programmatic.md 
+skills/ppc-specialist/playbooks/search-term-waste-review.md 
+skills/ppc-specialist/playbooks/small-budget.md 
+skills/ppc-specialist/playbooks/spam-leads-fake-forms.md 
+skills/ppc-specialist/playbooks/testing.md 
+skills/ppc-specialist/playbooks/tiktok-campaign-build.md 
+skills/ppc-specialist/playbooks/tiktok-snapchat.md 
+skills/ppc-specialist/playbooks/tracking-check.md 
+skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md 
+skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md 
+skills/ppc-specialist/playbooks/whatsapp-lead-forms.md 
+skills/ppc-specialist/sources.md skills/ppc-specialist/tools.md 
+skills/ppc-specialist/uae.md skills/seo-specialist/SKILL.md 
+skills/seo-specialist/frameworks/ai-overviews-ai-mode.md 
+skills/seo-specialist/frameworks/arabic-english-search-craft.md 
+skills/seo-specialist/frameworks/architecture-linking.md 
+skills/seo-specialist/frameworks/b2b-software-site-seo.md 
+skills/seo-specialist/frameworks/clusters-eeat.md 
+skills/seo-specialist/frameworks/core-web-vitals.md 
+skills/seo-specialist/frameworks/crawl-render-index.md 
+skills/seo-specialist/frameworks/duplicates-facets.md 
+skills/seo-specialist/frameworks/executive-seo-communication.md 
+skills/seo-specialist/frameworks/forecasting-testing.md 
+skills/seo-specialist/frameworks/geo-aeo-strategy.md 
+skills/seo-specialist/frameworks/google-updates-december-2026.md 
+skills/seo-specialist/frameworks/html-css-basics.md 
+skills/seo-specialist/frameworks/indexing-triage.md 
+skills/seo-specialist/frameworks/kpis-share-of-search.md 
+skills/seo-specialist/frameworks/link-quality-spam.md 
+skills/seo-specialist/frameworks/locale-redirect-testing.md 
+skills/seo-specialist/frameworks/multi-channel-search-alignment.md 
+skills/seo-specialist/frameworks/other-engines.md 
+skills/seo-specialist/frameworks/programmatic-seo-guardrails.md 
+skills/seo-specialist/frameworks/pruning-consolidation.md 
+skills/seo-specialist/frameworks/scope-under-a-cut.md 
+skills/seo-specialist/frameworks/search-console-reports.md 
+skills/seo-specialist/frameworks/search-experience-sxo.md 
+skills/seo-specialist/frameworks/seo-for-3d-and-scroll-sites.md 
+skills/seo-specialist/frameworks/seo-test-designs.md 
+skills/seo-specialist/frameworks/structured-data-entity-graph.md 
+skills/seo-specialist/frameworks/structured-data.md 
+skills/seo-specialist/frameworks/the-bar-to-beat.md 
+skills/seo-specialist/frameworks/youtube-and-video-seo.md 
+skills/seo-specialist/frameworks/zero-click-ai.md 
+skills/seo-specialist/owner-terms.md 
+skills/seo-specialist/playbooks/assess-from-outside.md 
+skills/seo-specialist/playbooks/competitive-gap-analysis.md 
+skills/seo-specialist/playbooks/content-refresh-decay.md 
+skills/seo-specialist/playbooks/crawl-audit-settings.md 
+skills/seo-specialist/playbooks/cross-functional-alignment.md 
+skills/seo-specialist/playbooks/digital-pr-data-studies.md 
+skills/seo-specialist/playbooks/first-90-days.md 
+skills/seo-specialist/playbooks/governance-and-training.md 
+skills/seo-specialist/playbooks/hreflang-pairs.md 
+skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md 
+skills/seo-specialist/playbooks/link-building.md 
+skills/seo-specialist/playbooks/local-seo-multi-location.md 
+skills/seo-specialist/playbooks/local-seo.md 
+skills/seo-specialist/playbooks/log-file-analysis.md 
+skills/seo-specialist/playbooks/marketplace-and-feed-seo.md 
+skills/seo-specialist/playbooks/migration-protection.md 
+skills/seo-specialist/playbooks/multilingual-seo.md 
+skills/seo-specialist/playbooks/penalty-security-recovery.md 
+skills/seo-specialist/playbooks/read-site-audit.md 
+skills/seo-specialist/playbooks/revenue-attribution-forecast.md 
+skills/seo-specialist/playbooks/seo-tool-build.md 
+skills/seo-specialist/playbooks/site-move-redirects.md 
+skills/seo-specialist/playbooks/site-order-seo-brief.md 
+skills/seo-specialist/playbooks/speed-schema-bing-tools.md 
+skills/seo-specialist/playbooks/store-seo.md 
+skills/seo-specialist/playbooks/traffic-drop-diagnosis.md 
+skills/seo-specialist/playbooks/update-and-spam-watch.md 
+skills/seo-specialist/sources.md skills/seo-specialist/tools.md 
+skills/seo-specialist/uae.md skills/social-design/SKILL.md 
+skills/social-media-manager/SKILL.md 
+skills/social-media-manager/checklists/creator-and-shoot-permits.md 
+skills/social-media-manager/checklists/pre-publish.md 
+skills/social-media-manager/checklists/report-review.md 
+skills/social-media-manager/checklists/review-win-plan.md 
+skills/social-media-manager/frameworks/ai-production.md 
+skills/social-media-manager/frameworks/ai-prompt-cards-social.md 
+skills/social-media-manager/frameworks/angle-log.md 
+skills/social-media-manager/frameworks/api-limits.md 
+skills/social-media-manager/frameworks/arabic-register.md 
+skills/social-media-manager/frameworks/award-craft.md 
+skills/social-media-manager/frameworks/best-time-to-post.md 
+skills/social-media-manager/frameworks/bilingual-posting.md 
+skills/social-media-manager/frameworks/brand-safety.md 
+skills/social-media-manager/frameworks/content-matrix.md 
+skills/social-media-manager/frameworks/creator-media-kit.md 
+skills/social-media-manager/frameworks/creator-scoring.md 
+skills/social-media-manager/frameworks/crisis-severity.md 
+skills/social-media-manager/frameworks/engagement-tactics.md 
+skills/social-media-manager/frameworks/format-by-kpi.md 
+skills/social-media-manager/frameworks/funnel-content.md 
+skills/social-media-manager/frameworks/launch-sequence.md 
+skills/social-media-manager/frameworks/localisation.md 
+skills/social-media-manager/frameworks/proof-and-holdout.md 
+skills/social-media-manager/frameworks/ranking-signals.md 
+skills/social-media-manager/frameworks/reels-scorecard.md 
+skills/social-media-manager/frameworks/rejected-tactics.md 
+skills/social-media-manager/frameworks/repurposing.md 
+skills/social-media-manager/frameworks/response-matrix.md 
+skills/social-media-manager/frameworks/retention-analytics.md 
+skills/social-media-manager/frameworks/retention-engineering.md 
+skills/social-media-manager/frameworks/series.md 
+skills/social-media-manager/frameworks/setting-labels.md 
+skills/social-media-manager/frameworks/site-coverage.md 
+skills/social-media-manager/frameworks/social-metrics.md 
+skills/social-media-manager/frameworks/social-seo.md 
+skills/social-media-manager/frameworks/sonic-branding.md 
+skills/social-media-manager/frameworks/staff-authored-content.md 
+skills/social-media-manager/frameworks/studied-social.md 
+skills/social-media-manager/frameworks/trend-forecasting.md 
+skills/social-media-manager/frameworks/vertical-cutdowns.md 
+skills/social-media-manager/owner-terms.md 
+skills/social-media-manager/playbooks/assess-new-client.md 
+skills/social-media-manager/playbooks/boost-handoff.md 
+skills/social-media-manager/playbooks/brand-collaborations.md 
+skills/social-media-manager/playbooks/briefing-conduct.md 
+skills/social-media-manager/playbooks/briefing-first-meeting.md 
+skills/social-media-manager/playbooks/briefing-hard-cases.md 
+skills/social-media-manager/playbooks/community-management.md 
+skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md 
+skills/social-media-manager/playbooks/content-package-handoff.md 
+skills/social-media-manager/playbooks/content-system-and-batching.md 
+skills/social-media-manager/playbooks/creator-and-ugc-programme.md 
+skills/social-media-manager/playbooks/creator-collaboration.md 
+skills/social-media-manager/playbooks/crisis.md 
+skills/social-media-manager/playbooks/direct-the-video.md 
+skills/social-media-manager/playbooks/generated-film-for-reels.md 
+skills/social-media-manager/playbooks/inbox-and-dms.md 
+skills/social-media-manager/playbooks/instagram-account-stages.md 
+skills/social-media-manager/playbooks/listening-to-ideas.md 
+skills/social-media-manager/playbooks/live-and-event-coverage.md 
+skills/social-media-manager/playbooks/live-selling-show.md 
+skills/social-media-manager/playbooks/monthly-calendar.md 
+skills/social-media-manager/playbooks/on-camera-direction.md 
+skills/social-media-manager/playbooks/paid-social-creative.md 
+skills/social-media-manager/playbooks/platform-facebook.md 
+skills/social-media-manager/playbooks/platform-gbp.md 
+skills/social-media-manager/playbooks/platform-instagram.md 
+skills/social-media-manager/playbooks/platform-linkedin.md 
+skills/social-media-manager/playbooks/platform-pinterest.md 
+skills/social-media-manager/playbooks/platform-snapchat.md 
+skills/social-media-manager/playbooks/platform-strategy.md 
+skills/social-media-manager/playbooks/platform-threads.md 
+skills/social-media-manager/playbooks/platform-tiktok.md 
+skills/social-media-manager/playbooks/platform-whatsapp.md 
+skills/social-media-manager/playbooks/platform-x.md 
+skills/social-media-manager/playbooks/platform-youtube.md 
+skills/social-media-manager/playbooks/produce-video-and-graphic.md 
+skills/social-media-manager/playbooks/production-vendors-and-budget.md 
+skills/social-media-manager/playbooks/profile-and-search.md 
+skills/social-media-manager/playbooks/repurposing-flywheel.md 
+skills/social-media-manager/playbooks/schedule-and-publish.md 
+skills/social-media-manager/playbooks/scheduling-service.md 
+skills/social-media-manager/playbooks/signoff-workflow.md 
+skills/social-media-manager/playbooks/social-study.md 
+skills/social-media-manager/playbooks/stories.md 
+skills/social-media-manager/playbooks/trend-monitoring.md 
+skills/social-media-manager/playbooks/ugc-and-advocacy.md 
+skills/social-media-manager/playbooks/weekly-report.md 
+skills/social-media-manager/sources.md skills/social-media-manager/tools.md 
+skills/social-media-manager/uae.md skills/taste/SKILL.md 
+skills/taste/award-principles.md skills/taste/benchmark.md 
+skills/taste/defaults.md skills/taste/great-visual.md 
+skills/taste/gulf-cliches.md skills/taste/reference-first.md 
+skills/taste/routine.md skills/taste/score-sheet.md 
+skills/taste/slop-design-sound.md skills/taste/sources.md 
+skills/trend-analyst/SKILL.md skills/trend-analyst/checklists/pre-handoff.md 
+skills/trend-analyst/frameworks/answer-a-senior.md 
+skills/trend-analyst/frameworks/consumption-and-talk.md 
+skills/trend-analyst/frameworks/dialect-checklist.md 
+skills/trend-analyst/frameworks/fit-and-risk.md 
+skills/trend-analyst/frameworks/google-trends-surfaces.md 
+skills/trend-analyst/frameworks/language-and-search.md 
+skills/trend-analyst/frameworks/luxury-and-hospitality-fit.md 
+skills/trend-analyst/frameworks/noise-and-tiny-base.md 
+skills/trend-analyst/frameworks/ramadan-hours.md 
+skills/trend-analyst/frameworks/ramadan-time.md 
+skills/trend-analyst/frameworks/reading-public-figures.md 
+skills/trend-analyst/frameworks/rights-in-trends.md 
+skills/trend-analyst/frameworks/sensitivity-screen.md 
+skills/trend-analyst/frameworks/series-join-and-post-mortem.md 
+skills/trend-analyst/frameworks/social-search.md 
+skills/trend-analyst/frameworks/sources-and-limits.md 
+skills/trend-analyst/frameworks/speed-and-timing.md 
+skills/trend-analyst/frameworks/trend-life.md 
+skills/trend-analyst/frameworks/what-rising-means.md 
+skills/trend-analyst/playbooks/brand-pile-on.md 
+skills/trend-analyst/playbooks/brief-sites-72-hours.md 
+skills/trend-analyst/playbooks/budget-and-measure-a-trend.md 
+skills/trend-analyst/playbooks/calendar-slots.md 
+skills/trend-analyst/playbooks/call-at-the-edge.md 
+skills/trend-analyst/playbooks/daily-scan.md 
+skills/trend-analyst/playbooks/listen-to-replies.md 
+skills/trend-analyst/playbooks/moments-next-30-days.md 
+skills/trend-analyst/playbooks/new-client-baseline.md 
+skills/trend-analyst/playbooks/ramadan-quarter.md 
+skills/trend-analyst/playbooks/read-ad-library.md 
+skills/trend-analyst/playbooks/read-named-accounts.md 
+skills/trend-analyst/playbooks/read-search-interest.md 
+skills/trend-analyst/playbooks/refresh-category-rivals.md 
+skills/trend-analyst/playbooks/replay-a-query.md 
+skills/trend-analyst/playbooks/review-ride-retention.md 
+skills/trend-analyst/playbooks/review-rides.md 
+skills/trend-analyst/playbooks/ride-a-trend.md 
+skills/trend-analyst/playbooks/set-a-trend.md 
+skills/trend-analyst/playbooks/vet-a-sound.md 
+skills/trend-analyst/playbooks/when-not-to-follow.md 
+skills/trend-analyst/sources.md skills/trend-analyst/tools.md 
+skills/trend-analyst/uae.md skills/web-developer/SKILL.md 
+skills/web-developer/checklists/anti-patterns-2.md 
+skills/web-developer/checklists/anti-patterns.md 
+skills/web-developer/checklists/design-review.md 
+skills/web-developer/checklists/master-guide-2.md 
+skills/web-developer/checklists/master-guide-3.md 
+skills/web-developer/checklists/master-guide.md 
+skills/web-developer/checklists/minimum-bar.md 
+skills/web-developer/checklists/pre-handoff.md 
+skills/web-developer/checklists/premium-brand-site.md 
+skills/web-developer/checklists/review.md 
+skills/web-developer/frameworks/3d-asset-rules.md 
+skills/web-developer/frameworks/ab-test-hooks.md 
+skills/web-developer/frameworks/accessibility-aa.md 
+skills/web-developer/frameworks/accessible-design.md 
+skills/web-developer/frameworks/ai-assisted-design.md 
+skills/web-developer/frameworks/auto-fix-limits.md 
+skills/web-developer/frameworks/award-teardown-a.md 
+skills/web-developer/frameworks/award-teardown-b.md 
+skills/web-developer/frameworks/award-teardown-c.md 
+skills/web-developer/frameworks/award-techniques.md 
+skills/web-developer/frameworks/brand-and-art-direction.md 
+skills/web-developer/frameworks/brand-design-references.md 
+skills/web-developer/frameworks/build-choice.md 
+skills/web-developer/frameworks/colour-modes-and-status.md 
+skills/web-developer/frameworks/consent-and-data-layer.md 
+skills/web-developer/frameworks/consent-and-trust-design.md 
+skills/web-developer/frameworks/cro-page-design.md 
+skills/web-developer/frameworks/delivery-pipeline-policy.md 
+skills/web-developer/frameworks/form-spam-controls.md 
+skills/web-developer/frameworks/frontend-feasibility.md 
+skills/web-developer/frameworks/gsap-to-open-map.md 
+skills/web-developer/frameworks/gulf-commerce.md 
+skills/web-developer/frameworks/headless-and-spa.md 
+skills/web-developer/frameworks/html-css-foundations.md 
+skills/web-developer/frameworks/locale-routing-and-i18n.md 
+skills/web-developer/frameworks/media-and-fonts.md 
+skills/web-developer/frameworks/motion-design.md 
+skills/web-developer/frameworks/navigation-speed-and-field-data.md 
+skills/web-developer/frameworks/never-ship-may-bend.md 
+skills/web-developer/frameworks/performance-budget.md 
+skills/web-developer/frameworks/platform-limits.md 
+skills/web-developer/frameworks/prerender-and-passkeys.md 
+skills/web-developer/frameworks/responsive-layout.md 
+skills/web-developer/frameworks/scene-craft-techniques.md 
+skills/web-developer/frameworks/scene-fallbacks-and-rtl.md 
+skills/web-developer/frameworks/scroll-and-frame-budgets.md 
+skills/web-developer/frameworks/security-basics.md 
+skills/web-developer/frameworks/server-side-and-dedup.md 
+skills/web-developer/frameworks/staging-and-rollback.md 
+skills/web-developer/frameworks/structured-data-redirects.md 
+skills/web-developer/frameworks/studied-sites.md 
+skills/web-developer/frameworks/style-materials.md 
+skills/web-developer/frameworks/token-governance.md 
+skills/web-developer/frameworks/ux-writing-and-content.md 
+skills/web-developer/frameworks/video-led-pages.md 
+skills/web-developer/owner-terms.md 
+skills/web-developer/playbooks/assess-client-site.md 
+skills/web-developer/playbooks/automated-ux-checks.md 
+skills/web-developer/playbooks/bilingual-rtl-pages.md 
+skills/web-developer/playbooks/brief-to-build.md 
+skills/web-developer/playbooks/core-web-vitals.md 
+skills/web-developer/playbooks/design-to-dev-handoff.md 
+skills/web-developer/playbooks/domains-dns-hosting.md 
+skills/web-developer/playbooks/eight-widths.md 
+skills/web-developer/playbooks/first-screen-category-leader.md 
+skills/web-developer/playbooks/forms-crm-whatsapp.md 
+skills/web-developer/playbooks/handover-notes.md 
+skills/web-developer/playbooks/hero-first.md 
+skills/web-developer/playbooks/host-and-domain-setup.md 
+skills/web-developer/playbooks/integrations-more.md 
+skills/web-developer/playbooks/integrations.md 
+skills/web-developer/playbooks/iterate-from-data.md 
+skills/web-developer/playbooks/measure-in-sandbox.md 
+skills/web-developer/playbooks/monitor-and-maintain.md 
+skills/web-developer/playbooks/no-code-and-cms-builds.md 
+skills/web-developer/playbooks/no-dead-ends.md 
+skills/web-developer/playbooks/present-design-decisions.md 
+skills/web-developer/playbooks/redesign-diagnostic.md 
+skills/web-developer/playbooks/scope-and-estimate.md 
+skills/web-developer/playbooks/shopify-store-setup.md 
+skills/web-developer/playbooks/site-audit-fix-list.md 
+skills/web-developer/playbooks/site-builders.md 
+skills/web-developer/playbooks/site-migration-cutover.md 
+skills/web-developer/playbooks/technical-seo-changes.md 
+skills/web-developer/playbooks/user-research-and-usability.md 
+skills/web-developer/playbooks/ux-architecture.md 
+skills/web-developer/playbooks/vendor-control-slow-interaction.md 
+skills/web-developer/playbooks/vet-app-or-plugin.md 
+skills/web-developer/playbooks/whatsapp-lead-handoff.md 
+skills/web-developer/playbooks/woocommerce-setup.md 
+skills/web-developer/repos-w4.md skills/web-developer/sources.md 
+skills/web-developer/tools.md skills/web-developer/uae.md 
+skills/web-developer/w2-index.md skills/web-developer/w4-index.md 
+skills/website-guide/SKILL.md skills/website-guide/anti-patterns-2.md 
+skills/website-guide/anti-patterns.md skills/website-guide/master-guide-2.md 
+skills/website-guide/master-guide-3.md skills/website-guide/master-guide.md 
+skills/website-guide/owner-guide-2.md skills/website-guide/owner-guide.md 
+skills/website-guide/premium-brand-site.md skills/website-guide/sources.md
+    + actual - expected
+    
+    + [
+    +   'skills/ai-search/SKILL.md',
+    +   'skills/ai-search/access-decision.md',
+    +   'skills/ai-search/ai-agent-readiness.md',
+    +   'skills/ai-search/arabic-and-bilingual.md',
+    +   'skills/ai-search/arabic-prompt-sets.md',
+    +   'skills/ai-search/content-that-gets-cited.md',
+    +   'skills/ai-search/crawlers-and-access.md',
+    +   'skills/ai-search/entity-and-brand-signals.md',
+    +   'skills/ai-search/evidence-table.md',
+    +   'skills/ai-search/geo-decision-test.md',
+    +   'skills/ai-search/how-ai-search-works.md',
+not ok 49 - 4wa: the working lines carry Arabic in the Arabic slot # TODO 
+needs the Arabic gate run (paid): see the report
+  location: 'tools/build-rehearsal.test.mjs:266:1'
+  error: 'order.working-time is English in the Arabic slot'
+  expected: 'We are now working on w. We expect it in t.'
+  actual: 'We are now working on w. We expect it in t.'
+    TestContext.<anonymous> (tools/build-rehearsal.test.mjs:274:14)
+not ok 523 - every agent file carries the new lines, each citing its entry
+  location: 'tools/pool-fix-role.test.mjs:97:1'
+  error: |-
+    account-manager
+    + actual - expected
+    
+    + [
+    +   '4qq'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: '4qq'
+not ok 527 - owner terms say what each service gets, and no price
+  location: 'tools/pool-fix-role.test.mjs:130:1'
+  error: '4rn'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/pool-fix-role.test.mjs:133:12)
+not ok 285 - every catalogue kind names a near alternative
+  location: 'tools/landed-depth-d6.test.mjs:62:1'
+  error: |-
+    Expected values to be strictly equal:
+    
+    84 !== 87
+    
+  expected: 87
+  actual: 84
+    TestContext.<anonymous> (file://tools/landed-depth-d6.test.mjs:73:10)
+not ok 288 - F2 safe names, frame-rate loop choice, weak shot line
+  location: 'tools/landed-film-editor.test.mjs:51:1'
+  error: 'playbooks/versions-and-cover.md is missing loop choice (a): "frame 
+blending or optical flow"'
+  expected: true
+  actual: false
+    has (tools/landed-film-editor.test.mjs:24:10)
+    TestContext.<anonymous> (tools/landed-film-editor.test.mjs:55:3)
+not ok 309 - corrected lines say the new rule
+  location: 'tools/landed-film-editor.test.mjs:131:1'
+  error: 'playbooks/review-and-brief-another-editor.md is missing the 
+revision rule: "two revision rounds per piece"'
+  expected: true
+  actual: false
+    has (tools/landed-film-editor.test.mjs:24:10)
+    TestContext.<anonymous> (tools/landed-film-editor.test.mjs:140:3)
+  location: 'tools/landed-org-6.test.mjs:53:1'
+  error: 'project-manager is 250 lines'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/landed-org-6.test.mjs:60:12)
+not ok 480 - the card pack states the ban-compliant numbers
+  location: 'tools/pool-fix-logo.test.mjs:115:1'
+  error: |-
+    The input did not match the regular expression /two by default, English 
+on one and Arabic/. Input:
+    
+    '# Playbook: make the business card\n' +
+      '\n' +
+      'Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and\n' +
+      'envelopes read today; not the ISO text).\n' +
+      '\n' +
+      '## Trigger\n' +
+      '\n' +
+      'The kit list has a business card for one or more people and the\n' +
+      'direction is signed ([find the direction](find-the-direction.md)).\n' +
+      'Facts come from the signed data sheet, one row per person.\n' +
+      '\n' +
+      '## Inputs\n' +
+      '\n' +
+not ok 883 - a made layer renders through the order seam; a person does not
+  location: 'tools/social-layers.test.mjs:99:1'
+  error: |-
+    liquid-flow: browserType.launch: Failed to launch chromium because 
+executable doesn't exist at /opt/pw-browsers/chromium
+    
+    false !== true
+    
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/social-layers.test.mjs:102:10)
+not ok 411 - campaigns are the fixed ads service, not x 20 (4gr, 4hq)
+  location: 'tools/landed-scheduling-bundles.test.mjs:106:1'
+  error: |-
+    The input did not match the regular expression /not set, quoted/. Input:
+    
+    
+  expected:
+    TestContext.<anonymous> 
+(file://tools/landed-scheduling-bundles.test.mjs:109:10)
+not ok 577 - the real pool: no service carries two different counts
+  location: 'tools/pool-audit-rounds.test.mjs:58:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   
+'skills/account-manager/examples/field-work-and-reshoot-mina-grill.md:13: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+    +   'skills/account-manager/frameworks/senior-method.md:42: 1 revision 
+round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two revision 
+rounds and no more)',
+    +   'skills/account-manager/playbooks/feedback-rounds.md:48: 1 revision 
+round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two revision 
+rounds and no more)',
+    +   'skills/account-manager/playbooks/feedback-rounds.md:69: 1 revision 
+round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two revision 
+rounds and no more)',
+    +   'skills/account-manager/playbooks/feedback-rounds.md:81: 1 revision 
+round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two revision 
+rounds and no more)',
+    +   
+'skills/account-manager/playbooks/present-the-plan-and-field-work.md:30: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+    +   'skills/client-onboarding/playbooks/kickoff-meeting.md:74: 1 revision 
+round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two revision 
+rounds and no more)',
+    +   'skills/operations-manager/examples/change-price-sharjah.md:9: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+    +   'skills/operations-manager/examples/change-price-sharjah.md:15: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+    +   'skills/operations-manager/examples/ops-review-rimal.md:135: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+    +   
+'skills/account-manager/examples/field-work-and-reshoot-mina-grill.md:13: 1 
+revision round, but docs/ledger/rules-in-force.md:1294 gives 2 (4qr: two 
+revision rounds and no more)',
+not ok 579 - no stale phrase in the generation specialist, gemini or the 
+matrix
+  location: 'tools/pool-fix-gen.test.mjs:61:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   [
+    +     'skills/generation-specialist/SKILL.md',
+    +     [
+    +       'another generator is taught'
+    +     ]
+    +   ],
+    +   [
+    +     'skills/generation-specialist/frameworks/makers-picture.md',
+    +     [
+    +       'another generator is taught'
+    +     ]
+not ok 866 - the playbooks keep the house words and the package facts
+  location: 'tools/social-briefing.test.mjs:199:1'
+  error: 'playbooks lack "two revision rounds"'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (tools/social-briefing.test.mjs:207:12)
+not ok 60 - the body is router, habits, role, then the digest
+  location: 'tools/build-agents.test.mjs:135:1'
+  error: |-
+    The input did not match the regular expression /Pricing is parked: never 
+quote/. Input:
+    
+    '\n' +
+      '## Pack router\n' +
+      '\n' +
+      "Read `skills/aide/SKILL.md` to its last line, match the task's words 
+to its\n" +
+      'Router lines, open the file that fits. Shared packs 
+(`skills/<name>/SKILL.md`),\n' +
+      'open when the task touches them: `compliance`, `dates`, 
+`document-shapes`,\n' +
+      '`ecommerce`, `law`, `measurement`, `platform-specs`, `uae-market`.\n' +
+      '\n' +
+      'Then open the playbook for this task type (the Router line that names 
+it) before\n' +
+      'any framework or checklist; frameworks support a playbook, they do not 
+replace\n' +
+      'it.\n' +
+      '\n' +
+      'For every task:\n' +
+not ok 61 - the role comes first: who, reports to, makes, must never
+  location: 'tools/build-agents.test.mjs:175:1'
+  error: |-
+    The input did not match the regular expression /You must 
+never[\s\S]*`no-lies`, `no-promise`, `no-price`/. Input:
+    
+    '\n' +
+      '## Pack router\n' +
+      '\n' +
+      "Read `skills/aide/SKILL.md` to its last line, match the task's words 
+to its\n" +
+      'Router lines, open the file that fits. Shared packs 
+(`skills/<name>/SKILL.md`),\n' +
+      'open when the task touches them: `compliance`, `dates`, 
+`document-shapes`,\n' +
+      '`ecommerce`, `law`, `measurement`, `platform-specs`, `uae-market`.\n' +
+      '\n' +
+      'Then open the playbook for this task type (the Router line that names 
+it) before\n' +
+      'any framework or checklist; frameworks support a playbook, they do not 
+replace\n' +
+      'it.\n' +
+      '\n' +
+      'For every task:\n' +
+not ok 104 - every owner rule id, and the per-task block, are in each agent
+  location: 'tools/build-agents.test.mjs:693:1'
+  error: 'rule id 4qy missing from an agent.md'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/build-agents.test.mjs:700:14)
+not ok 421 - 3 a playbook per area with steps and gate; fixtures invented
+  location: 'tools/landed-m1.test.mjs:72:1'
+  error: 'false == true'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/landed-m1.test.mjs:79:10)
+not ok 534 - 4qt: no client-facing path offers hosting by us
+  location: 'tools/no-hosting.test.mjs:12:1'
+  error: |-
+    we never host a client site: 
+[{"file":"skills/operations-manager/checklists/signoff-website-launch.md","lin
+e":34,"rule":"we-host","text":"certificate and tags (we host nothing), each 
+with a second 
+admin."},{"file":"skills/operations-manager/frameworks/business-continuity.md"
+,"line":56,"rule":"we-host","text":"- Domain registrar, DNS, payment profile: 
+the client's own. We host"}]
+    + actual - expected
+    
+    + [
+    +   {
+    +     file: 
+'skills/operations-manager/checklists/signoff-website-launch.md',
+    +     line: 34,
+    +     rule: 'we-host',
+    +     text: 'certificate and tags (we host nothing), each with a second 
+admin.'
+    +   },
+    +   {
+    +     file: 'skills/operations-manager/frameworks/business-continuity.md',
+    +     line: 56,
+    +     rule: 'we-host',
+    +     text: "- Domain registrar, DNS, payment profile: the client's own. 
+We host"
+not ok 577 - 4nr: the sales and costing packs say period, not month
+  location: 'tools/period-model.test.mjs:221:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/costing-analyst/frameworks/price-rule.md:13: Paid ads: AED 
+3,000 a month is the agreed figure (4hq), shown only',
+    +   'skills/costing-analyst/examples/package-twice-a-week.md:4: > 16 or 
+30 pieces a month, and reels run 30 to 45 s (up to 60).',
+    +   'skills/costing-analyst/examples/package-four-times-a-week.md:4: > 16 
+or 30 pieces a month, and reels run 30 to 45 s (up to 60).',
+    +   'skills/costing-analyst/examples/package-daily.md:4: > 16 or 30 
+pieces a month, and reels run 30 to 45 s (up to 60).',
+    +   'skills/costing-analyst/examples/three-months-gym.md:4: > 16 or 30 
+pieces a month, and reels run 30 to 45 s (up to 60).'
+    + ]
+    - []
+    
+  expected:
+not ok 611 - no stale phrase in the unit files
+  location: 'tools/pool-fix-soc.test.mjs:67:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/film-editor/frameworks/picture-side-of-a-dub.md: reader panel 
+on film',
+    +   'skills/film-editor/playbooks/same-day-event-edit.md: reader panel on 
+film'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'skills/film-editor/frameworks/picture-side-of-a-dub.md: reader panel 
+on film'
+    1: 'skills/film-editor/playbooks/same-day-event-edit.md: reader panel on 
+film'
+not ok 647 - the tree as it stands is current
+  location: 'tools/regen-text.test.mjs:35:1'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'stale: pool record. Run: npm run gen:text'
+    - 'generated text is current'
+    
+  expected: 'generated text is current'
+  actual: 'stale: pool record. Run: npm run gen:text'
+    TestContext.<anonymous> (file://tools/regen-text.test.mjs:36:10)
+not ok 734 - 4hv: the card asks face, QR, language, size; stamp in two
+  location: 'tools/rules-u10.test.mjs:27:1'
+  error: |-
+    The input did not match the regular expression /Language: English and 
+Arabic by default/. Input:
+    
+    '# Playbook: make the business card\n' +
+      '\n' +
+      'Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and\n' +
+      'envelopes read today; not the ISO text).\n' +
+      '\n' +
+      '## Trigger\n' +
+      '\n' +
+      'The kit list has a business card for one or more people and the\n' +
+      'direction is signed ([find the direction](find-the-direction.md)).\n' +
+      'Facts come from the signed data sheet, one row per person.\n' +
+      '\n' +
+      '## Inputs\n' +
+      '\n' +
+not ok 1020 - project-manager matrix: every row names a proof and a pass line
+  location: 'tools/skill-matrix.test.mjs:59:3'
+  error: 'PM05 pass line has no measurable test'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/skill-matrix.test.mjs:62:14)
+not ok 1091 - a client's Lottie, Rive file and 3D model render for real
+  location: 'tools/social-motion-files.test.mjs:82:1'
+  error: |-
+    rive: text refused before render:
+      clip "motion" text "Dubai" (box 41,580 998x130) at frame 75: the ground 
+behind the text reaches only 1.12 to 1 against its colour rgb(255, 255, 255) 
+at its rest frame; it needs 4.5 to 1
+    
+    false !== true
+    
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/social-motion-files.test.mjs:84:12)
+not ok 146 - 4ru: VAT fact lines are only in files kept with a reason
+  location: 'tools/contra-pool.test.mjs:124:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/copywriter/playbooks/first-screen-company-site.md'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'skills/copywriter/playbooks/first-screen-company-site.md'
+not ok 147 - 4ru: no kept file is stale, and the named files are clean
+  location: 'tools/contra-pool.test.mjs:130:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/copywriter/checklists/claims-and-policy.md',
+    +   'skills/project-manager/frameworks/estimate-at-completion.md'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'skills/copywriter/checklists/claims-and-policy.md'
+    1: 'skills/project-manager/frameworks/estimate-at-completion.md'
+not ok 151 - 4qr: no pack, text or code line says one free revision
+  location: 'tools/contra-pool.test.mjs:186:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/business-kit-designer/owner-terms.md: gets one free round of 
+changes (5ba), the preview mailed at once; 48 hours of',
+    +   'skills/community-manager/owner-terms.md: gets one free round of 
+changes (5ba), the preview mailed at once; 48 hours of',
+    +   'skills/copywriter/owner-terms.md: gets one free round of changes 
+(5ba), the preview mailed at once; 48 hours of',
+    +   'skills/copywriter/playbooks/creator-scripts.md: approver and the 
+lead time. A social piece carries one free round of',
+    +   'skills/film-editor/owner-terms.md: gets one free round of changes 
+(5ba), the preview mailed at once; 48 hours of',
+    +   'skills/film-editor/playbooks/change-after-lock.md: has one free 
+round of changes (5ba): the preview link is emailed at once',
+    +   'skills/film-editor/playbooks/review-and-brief-another-editor.md: 6. 
+Deadline and change: tell the editor what the client gets: one free round',
+    +   "skills/film-editor/playbooks/review-and-brief-another-editor.md: 
+client's one free round applies; more is a new order.",
+    +   'skills/film-producer/SKILL.md: - One free round per social piece, 
+films included (5ba), two on a',
+    +   'skills/generation-specialist/owner-terms.md: gets one free round of 
+changes (5ba), the preview mailed at once; 48 hours of',
+    +   'skills/logo-designer/owner-terms.md: gets one free round of changes 
+(5ba), the preview mailed at once; 48 hours of',
+not ok 337 - 6 index links every file; the Router has one item
+  location: 'tools/landed-g10.test.mjs:111:1'
+  error: 'SKILL.md over 250 lines'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/landed-g10.test.mjs:118:10)
+not ok 446 - 4uh: the real ledger holds only entries in force
+  location: 'tools/ledger-current.test.mjs:150:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '4du: quoted words lost: "Btw the app will be \\"mubinflow - 
+marketing\\" And "',
+    +   '4du: quoted words changed: "Btw the app will be "mubinflow - 
+marketing" And it"'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: '4du: quoted words lost: "Btw the app will be \\"mubinflow - 
+marketing\\" And "'
+    1: '4du: quoted words changed: "Btw the app will be "mubinflow - 
+marketing" And it"'
+not ok 545 - six services, 10 to 15 cases each, every one sittable
+  location: 'tools/pool-exam.test.mjs:30:1'
+  error: |-
+    website
+    + actual - expected
+    
+    + [
+    +   'web-07: quote not in docs/standards/seo-geo-answer-blocks.md: 
+"headline of at most 7"'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'web-07: quote not in docs/standards/seo-geo-answer-blocks.md: 
+"headline of at most 7"'
+not ok 433 - each file cites a D48 source that exists in sources.md
+  location: 'tools/landed-d48.test.mjs:13:1'
+  error: 'frameworks/code-rendered-video.md'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/landed-d48.test.mjs:17:12)
+not ok 434 - the Remotion terms and the index link are in place
+  location: 'tools/landed-d48.test.mjs:22:1'
+  error: |-
+    The input did not match the regular expression /up to 3 people/. Input:
+    
+    '# Framework: code-rendered video (HyperFrames)\n' +
+      '\n' +
+      'Verified: 2026-12-14\n' +
+      '\n' +
+      '## When to use\n' +
+      '\n' +
+      'Use when a film is a layout that repeats with new data: a price card 
+in\n' +
+      'twenty versions, a captioned clip per speaker, a data chart, a 
+branded\n' +
+      'lower third on fifty clips, a daily offer. Here a page of code is 
+the\n' +
+      'timeline and a renderer turns it into frames. It does not replace 
+an\n' +
+      'edit of shot footage. The routes it competes with are in\n' +
+      '[NLE seats and routes](nle-seats-and-routes.md) and\n' +
+      '[batch from a template](../playbooks/batch-from-a-template.md).\n' +
+not ok 435 - questions file holds at least 25 keyed questions
+  location: 'tools/landed-d48.test.mjs:30:1'
+  error: 'false == true'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/landed-d48.test.mjs:32:10)
+not ok 674 - ar: no removed stale phrase in the two packs
+  location: 'tools/pool-fix-ar.test.mjs:48:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/arabic-editor/library/m1/sentence-order-and-readability.md: 
+reader panel',
+    +   'skills/arabic-editor/templates/arabic-brand-sheet.md: white dialect 
+default'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'skills/arabic-editor/library/m1/sentence-order-and-readability.md: 
+reader panel'
+    1: 'skills/arabic-editor/templates/arabic-brand-sheet.md: white dialect 
+default'

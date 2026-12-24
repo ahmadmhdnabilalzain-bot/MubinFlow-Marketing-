@@ -60,7 +60,7 @@ swapped. That saves the whole render bill.
   before placing them, else drift appears over long files.
 - A speed change on picture needs the same change on linked sound or
   a separate sound plan (engine-support.md).
-- Frame rate: a 29.97 source in a 25 fps film drifts if retimed
+- Frame rate: a 29.97 source in a 30 fps film drifts if retimed
   wrongly; set the project rate first (vse-proxies-sync-framerates.md).
 - Waveform sync between cameras: line up the clap or a loud
   transient; confirm on a second transient 30 seconds later [S15].
@@ -79,8 +79,8 @@ and `release` as gain keys.
 - Silence check: no unintended gaps over 200 ms.
 - Sync check: transient in audio against its picture frame at the
   start, middle and end.
-- Whether it sounds right is `viewer-or-check`: the agent never
-  claims it listened.
+- Whether it sounds right: the listening tool hears the file; cite
+  its report. The agent never claims it listened itself.
 
 ## Failure modes
 

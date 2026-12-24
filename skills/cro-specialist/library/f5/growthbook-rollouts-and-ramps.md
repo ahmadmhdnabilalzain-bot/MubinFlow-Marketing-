@@ -59,7 +59,7 @@ A ramp step advances by "Hold for" a time, "Hold for approval" by a
 teammate (always the last gate, after any time or sample conditions),
 or "Hold for min. sample" (monitored steps only) [S33001]. Use approval
 on the step that exposes the payment or price change; the client's
-authorised user is the approver (CLAUDE.md release rules).
+authorised user is the approver.
 
 ## Ramp retry and catch-up
 

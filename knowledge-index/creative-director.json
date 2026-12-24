@@ -1970,7 +1970,7 @@
   ]},
   {"file":
    "representation.md",
-   "hash":"f01f68ff0c",
+   "hash":"ad148db351",
    "tags":[
    "casting","roles","emiratis","method","people","speaks","audience",
    "brief"
@@ -1982,8 +1982,8 @@
    [32,2,"Method 3: Emirati and local portrayal"],
    [41,2,"Method 4: ability and age"],
    [48,2,"Method 5: process"],
-   [55,2,"Choosing"],
-   [64,2,"Worked example"]
+   [56,2,"Choosing"],
+   [65,2,"Worked example"]
   ]},
   {"file":
    "sector-codes-health-finance.md",
@@ -2119,9 +2119,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a355a6e5ed",
+   "hash":"ac4c3478f0",
    "tags":[
-   "lines","tools","read","review","script","sources","assets","check"
+   "lines","tools","review","script","sources","assets","check",
+   "excalidraw"
   ],"sections":[
    [1,1,"Index: unit M15, lines, tools, assets and the route for…"],
    [11,2,"Frameworks"],
@@ -2212,9 +2213,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"7982da9ba5",
+   "hash":"6f6e21100a",
    "tags":[
-   "arabic","assets","logo","guidelines","rule","page","brand",
+   "logo","arabic","assets","guidelines","rule","page","brand",
    "frameworks"
   ],"sections":[
    [1,1,"Playbook: build a brand identity system and guidelines"],
@@ -2222,15 +2223,15 @@
    [12,2,"Inputs"],
    [17,2,"Steps"],
    [55,2,"A worked identity: Hibr Museum of Script (fictional)"],
-   [92,2,"What a small business needs, and what is theatre"],
-   [104,2,"Decision points"],
-   [112,2,"Quality gate"],
-   [117,2,"Output"],
-   [121,2,"Failure modes"],
-   [128,2,"Effort"],
-   [132,2,"Choosing"],
-   [146,2,"What the sources add, read 14 Dec 2026"],
-   [156,2,"More traps"]
+   [93,2,"What a small business needs, and what is theatre"],
+   [105,2,"Decision points"],
+   [113,2,"Quality gate"],
+   [118,2,"Output"],
+   [122,2,"Failure modes"],
+   [129,2,"Effort"],
+   [133,2,"Choosing"],
+   [147,2,"What the sources add, read 14 Dec 2026"],
+   [157,2,"More traps"]
   ]},
   {"file":
    "brand-voice-messaging.md",
@@ -2515,9 +2516,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"748277e66b",
+   "hash":"1c71dd4004",
    "tags":[
-   "notes","sign","changes","fail","brief","checking","decline","files"
+   "notes","sign","changes","fail","brief","decline","files","order"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
    [5,2,"Trigger"],
@@ -2528,9 +2529,9 @@
    [116,2,"Choosing"],
    [128,2,"Quality gate"],
    [134,2,"Pictures and films: the Opus seat judges"],
-   [156,2,"Output"],
-   [160,2,"Failure modes"],
-   [173,2,"Effort"]
+   [157,2,"Output"],
+   [161,2,"Failure modes"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",

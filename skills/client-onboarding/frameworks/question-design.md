@@ -17,8 +17,8 @@ first, then ask only what looking cannot tell you.
 4. No leading questions. "Don't you think Instagram is the right
    place?" fails; "Where do customers say they heard of you?" works.
 5. Ask for a story with a number in it, then ask for the number.
-6. Silence is a tool. After a number is given, wait three seconds;
-   the correction or the caveat arrives.
+6. After a number is given, leave room for the correction: repeat it
+   back and ask "is that right, or about that?".
 
 ## Getting numbers the client does not volunteer
 
@@ -72,8 +72,8 @@ the rate used.
 
 - Interrogation tone. Alternate questions with a short reflection of
   what you heard.
-- Doing all the talking to avoid silence. Count: you should speak a
-  quarter of the call [judgment].
+- Explaining more than asking. Keep each message to one question and
+  one line of why.
 - Taking the first number as final. Re-ask the same number a
   different way near the end; large gaps mean the number is soft.
 

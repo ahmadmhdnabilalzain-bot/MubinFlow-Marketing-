@@ -10,9 +10,8 @@ a cut, a new channel). The weekly brief is in
 [performance story](performance-story.md); this is the heavier pack.
 **How it goes out.** In writing, in the client's app and email: there is
 no meeting or call. You write the pack and the written answers; the
-Account Manager sends them. Rehearsal and speaker notes below are read
-as the written one-line summary and answers.
-**Output.** A pack of six pages, speaker notes, a one-page answer
+Account Manager sends them. The answers below are written ones.
+**Output.** A pack of six pages, written summaries, a one-page answer
 sheet for questions, and a follow-up note.
 
 ## The shape: six pages, in this order
@@ -47,8 +46,8 @@ every caveat that changes a decision on a main page, not here.
    the analysis is not done.
 3. Convert every metric to the reader's language: orders, booked
    jobs, qualified leads, dirhams. Spell out ROAS and CPA once.
-4. Add speaker notes: the 60-second version and the one sentence for
-   each page.
+4. Add the written summary: a short version and one sentence for each
+   page.
 5. Build the answer sheet: the 12 questions below with a
    number-backed reply each. Done when each reply has a figure from
    the client's own data.
@@ -114,8 +113,8 @@ orders.
   invoice and credit reconciliation.
 - **Arabic and English:** the client may want the pack in Arabic;
   the Arabic editor reviews it; numbers stay identical; right-to-left
-  tables are rendered and read back by `packages/arabic-check`, and the
-  Arabic gate (4me) passes the Arabic (checked by automated readers).
+  tables are kept right to left; the Arabic check runs on your text and
+  the Arabic gate (4me) passes it (checked by automated readers).
 
 ## Failure modes
 
@@ -127,4 +126,4 @@ orders.
 
 ## Effort
 
-Three hours to build the pack; one hour with the presenter.
+Three hours to build the pack; one hour for the written answers.

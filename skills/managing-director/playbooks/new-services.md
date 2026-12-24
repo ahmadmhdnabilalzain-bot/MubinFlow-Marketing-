@@ -38,8 +38,8 @@ permits: [UAE market](../../uae-market/SKILL.md).
    agents' introductions must match.
 
 Example signal: AI search visibility. Read the `ai-search` shared pack
-only if the agent is routed to it; until then, sell it as a diagnostic
-(a fixed-fee audit), not as ranking in AI answers, which nobody can
+only if the agent is routed to it; it is part of the search service,
+sold as that, not as ranking in AI answers, which nobody can
 promise.
 
 ## Work outside the UAE

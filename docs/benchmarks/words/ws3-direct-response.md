@@ -182,6 +182,9 @@ Blog figures for these exist; none showed a method.
 
 ## 5. Where persuasion becomes manipulation
 
+The US and UK items are background research only; a pack or agent
+carries UAE law alone.
+
 - **FTC staff report, Bringing Dark Patterns to Light**, 14 September
   2022: design that tricks or traps users; includes false urgency,
   fake testimonials, hidden costs, hard-to-cancel flows [P, press
@@ -225,6 +228,8 @@ retrieved**; WS1 and WS2 cover the last two. Message mining is already
 in `voice-of-customer.md`.
 
 ## What our packs lack
+
+These gaps are as found on the date above; read the pack before acting.
 
 - `skills/copywriter/frameworks/awareness-stages.md`: market
   sophistication (claim, enlarge, mechanism, improve, identify) beside
