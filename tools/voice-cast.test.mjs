@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { heldVoices } from './check-order-voices.mjs';
+import { voiceWatch } from './lib/voice-watch.mjs';
 import { castVoice, voiceFault, wantOf, goingVoices }
   from './lib/voice-cast.mjs';
 
@@ -98,5 +99,24 @@ test('the check finds the casts filed in the job folders', () => {
     '{ "voiceId": "made-up-1", "name": "Test Voice" }');
   assert.deepEqual(heldVoices(root), [{ order: 'C-0001-J001-social',
     voiceId: 'made-up-1', name: 'Test Voice' }]);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('the scheduled check is off without the key, else names', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'voices-'));
+  const job = path.join(root, 'clients', 'C-0001', 'jobs',
+    'C-0001-J001-social');
+  fs.mkdirSync(job, { recursive: true });
+  fs.writeFileSync(path.join(job, 'reel-voice-cast.json'),
+    '{ "voiceId": "made-up-1", "name": "Test Voice" }');
+  const off = await voiceWatch({ root, env: {} })('C-0001');
+  assert.equal(off.code, 'not-connected');
+  const env = { ELEVENLABS_API_KEY: 'stand-in' };
+  const bad = await voiceWatch({ root, env, look: async () => null })(
+    'C-0001');
+  assert.match(bad.message, /C-0001-J001-social Test Voice .*gone/);
+  const fine = await voiceWatch({ root, env, look: async () => v() })(
+    'C-0001');
+  assert.equal(fine.ok, true);
   fs.rmSync(root, { recursive: true, force: true });
 });

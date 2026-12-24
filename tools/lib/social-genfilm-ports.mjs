@@ -217,15 +217,18 @@ export async function genFilmPorts(o) {
     /** The voice seat casts one voice from the live list (free reads),
      * for the character in the prepared list, and says why. */
     async castVoice({ film, list }) {
-      const { castVoice, wantOf } = await import('./voice-cast.mjs');
+      const { castVoice, voicePlan, wantOf } = await import(
+        './voice-cast.mjs');
+      await voicePlan({ read: o.account });
       const { pickVoice } = await import('./voice-cast-seat.mjs');
       return castVoice({ want: wantOf(film, list), list: o.voiceList,
         pick: (rows, want) => pickVoice({ o, rows, want }) });
     },
-    async speech({ text, voice, language }) {
-      const op = planned(m.planFalSpeech({ text, voice, language }));
-      const got = await send('social-film-voice', op, m.runFalSpeech);
-      return { bytes: Buffer.from(got.bytes), costUsd: got.cost / 1e6 };
+    async speech(line) {
+      const { voicePlan } = await import('./voice-cast.mjs');
+      await voicePlan({ read: o.account });
+      const { speakFilm } = await import('./social-genfilm-speech.mjs');
+      return speakFilm(line, { o, ctx, metered, loop });
     },
     /** take-check of the made voice: its length against the words and
      * the words read back by Scribe on fal. A measure, not a verdict

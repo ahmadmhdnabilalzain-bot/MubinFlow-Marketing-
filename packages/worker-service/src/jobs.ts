@@ -65,6 +65,11 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     if (row.id === "trend-watch") {
       return await e.ports.startTrendWatch(client, slot);
     }
+    if (row.id === "voice-watch") {
+      return e.ports.watchVoices ? await e.ports.watchVoices(client, slot)
+        : { ok: false, code: "not-connected", message: "the voice check "
+          + "is off: this host has no ElevenLabs key" };
+    }
     if (row.id === "rival-study") {
       return await e.ports.refreshRivals(client, slot);
     }

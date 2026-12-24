@@ -20,7 +20,8 @@ test('the voice seat casts from the allowed rows with a reason', async () => {
     [...String(c.carried ?? '').matchAll(/## segment (\S+)/g)]
       .map((m) => ({ segment: m[1], reason: 'read' })) }) }, calls);
   const d = await genFilmPorts({ job: 'voice-cast', brief: {},
-    config: config(false), ask: seat, voiceList: async () => ({ voices:
+    config: config(false), ask: seat,
+    account: async () => ({ tier: 'creator' }), voiceList: async () => ({ voices:
       [row({ voice_id: 'old', category: 'premade' }), row()] }) });
   const got = await d.castVoice({ film, list });
   assert.equal(got.voiceId, 'made-up-1');
