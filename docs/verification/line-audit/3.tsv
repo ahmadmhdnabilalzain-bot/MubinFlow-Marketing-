@@ -25,3 +25,31 @@ docs/benchmarks/etihadarena.ae-pieces-6.md	272	5d2b7f21bb11	-	0	Records talent a
 docs/benchmarks/etihadarena.ae-pieces-7.md	258	0ad5b04224a2	-	0	Records single-take arena crowd, wrestling recaps and Filipino comedy promos.
 docs/benchmarks/etihadarena.ae-pieces-8.md	67	3c99306c715b	-	0	Records one lounge promo with voice-over and subtitles, shot by shot.
 docs/benchmarks/etihadarena.ae.md	106	c5da1c2c11b6	817bebe9f362	3	Sets what a concert venue account needs, with tools and gaps.
+docs/benchmarks/fitnglamgym-pieces-1.md	282	9bf61159e1ee	-	0	Records women's gym reels: trainer stories, machines, classes, launch teaser.
+docs/benchmarks/fitnglamgym-pieces-2.md	253	adb0de922e0b	-	0	Records pink launch carousels and a five second founding member reel.
+docs/benchmarks/fitnglamgym-pieces-3.md	236	14c2b4f1ad48	-	0	Records coach self-statement montages, amenity carousels and a race recap.
+docs/benchmarks/fitnglamgym-pieces-4.md	282	f791670aa676	-	0	Records sponsored class events, locker prep, form tips and Arabic subtitles.
+docs/benchmarks/fitnglamgym-pieces-5.md	193	897ccf7929e8	-	0	Records collaboration, survivor story and skincare event posts; one unseen.
+docs/benchmarks/fitnglamgym-pieces-6.md	261	bc51291d65f7	-	0	Records beauty workshop reels, playground launch and a medical carousel.
+docs/benchmarks/fitnglamgym-pieces-7.md	153	1d7038ce5208	-	0	Records competition build-up, boxing class and macro skincare collaboration reels.
+docs/benchmarks/fitnglamgym.md	94	912fba757f4e	3ef40824e8ec	3	Sets which tools and client footage a women's gym account needs.
+docs/benchmarks/higgsfield-samples-animation.md	313	0f5e5f1f0863	-	0	Records eighteen animation clips, their prompts, faults and viewer scores.
+docs/benchmarks/higgsfield-samples-film-2.md	175	ebcd354ef336	-	0	Records film samples F09 to F18 with faults and scores.
+docs/benchmarks/higgsfield-samples-film.md	161	2d7aafd48e11	-	0	Records film samples F01 to F08 beside the owner's reference anchor.
+docs/benchmarks/higgsfield-samples-motion-graphics.md	280	63875f1a45ab	-	0	Records motion graphics samples, collage and studio ads, with scores.
+docs/benchmarks/higgsfield-samples-pictures.md	321	0c92441698cd	-	0	Records eighteen still picture samples with prompts, faults and scores.
+docs/benchmarks/higgsfield-samples.md	191	8e099ddec579	166f395fefe0	2	Sums up what public samples show and how to prompt and ship.
+docs/benchmarks/higgsfield-tools.md	204	6e34357b318e	8212c8778198	1	Lists site tools, prices and what to try first from them.
+docs/benchmarks/higgsfield/apps-genjutsu-isekai-soul-studios.md	124	290d92f885c8	-	0	Records Genjutsu, template and studio tool inputs read from schemas.
+docs/benchmarks/higgsfield/apps-marketing-studio-presets.md	72	47fe43d1d15d	7094bd62bc3e	1	Lists preset types, inputs and names to study as ad looks.
+docs/benchmarks/higgsfield/apps-match-cut-tracelab.md	174	f61583975e2b	1033a33fe3fb	1	Gives schemas for typographic template clips and when to use them.
+docs/benchmarks/higgsfield/apps-viral-presets.md	82	015ae9abf346	a46fd0152782	1	Lists stunt and look presets with inputs and off-tone exclusions.
+docs/benchmarks/higgsfield/arena.md	51	2e44ab1730fb	a0f11bb7278f	1	Records the host's blind ranking and past model decisions taken.
+docs/benchmarks/higgsfield/audio-models.md	49	e60c845867ad	73af3c166ce3	1	Lists speech, dubbing and music engines and which job suits which.
+docs/benchmarks/higgsfield/coverage.md	42	3dd334053634	-	0	Says what catalogue was read and which models lack samples.
+docs/benchmarks/higgsfield/credits-at-defaults.md	59	67507ab4eac9	-	0	Gives credit cost per default clip or picture for sizing.
+docs/benchmarks/higgsfield/happy-wan-api.md	36	2262982dc458	c395fbbd933f	1	Records Happy Wan request fields and which remain unconfirmed.
+docs/benchmarks/higgsfield/image-main-models.md	81	f3af86523233	31fe9ef831f4	1	Describes picture model purposes, inputs and prices from the catalogue.
+docs/benchmarks/higgsfield/image-other-models.md	44	248291ba9e26	b72b34061b68	1	Describes other picture models' limits and marketing studio options.
+docs/benchmarks/higgsfield/image-tools-and-studios.md	72	02f0441fe301	2a05485077ef	1	Lists cut-out, outpaint, enlargement and studio picture tools.
+docs/benchmarks/higgsfield/index.md	30	0fa01022e1ed	-	0	Indexes the files in the Higgsfield benchmark folder.
