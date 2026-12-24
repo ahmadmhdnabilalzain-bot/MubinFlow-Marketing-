@@ -2,6 +2,7 @@
 // for it before a word is written; a campaign that lands no filed
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
+import { rankHits } from './lib/social-claims.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,7 +54,9 @@ test('a boast or an app store claim goes back', () => {
     + 'App Store.' } };
   const got = claimFaults(w, { ...P, notYet: [l('Never say the customer '
     + 'app is on an app store')] });
-  assert.equal(got.length, 2);
+  // the app store is a thing on the record; "the only" is noted (5br)
+  assert.equal(got.length, 1);
+  assert.match(rankHits(w.caption.en).join(), /the only/i);
   assert.deepEqual(claimFaults({ caption: { en: 'One book.' } }, P), []);
 });
 
