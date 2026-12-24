@@ -5,7 +5,7 @@
 // stand-in, made slow; the invented client is the pilot's bakery.
 // Usage: tsx scripts/live-chat-walk.ts <out-folder>
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, openSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "playwright";
 import { chromium, signInAs } from "../tests/e2e/kit";
@@ -28,14 +28,17 @@ const log = (s: string) => {
   console.log(line);
 };
 
+// how long the stand-in agent takes: over two minutes unless asked
+const SECONDS = process.env["WALK_SECONDS"] ?? "135";
+const serverLog = openSync(path.join(out, "server.log"), "a");
 let server: ChildProcess | undefined;
 async function start(extra: Record<string, string> = {}) {
   server = spawn("npx", ["next", "dev", "-p", String(port)], { cwd: WEB,
-    detached: true, stdio: "ignore", env: { ...process.env,
+    detached: true, stdio: ["ignore", serverLog, serverLog], env: { ...process.env,
       NODE_OPTIONS: `--import tsx ${extra["PRELOAD"] ?? ""}`,
       MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1",
       MARKETING_BASE_PATH: "", MARKETING_CHAT_STANDIN: "1",
-      MARKETING_CHAT_STANDIN_SECONDS: "135" } });
+      MARKETING_CHAT_STANDIN_SECONDS: SECONDS } });
   for (let i = 0; i < 480; i += 1) {
     const ok = await fetch(`${url}/sign-in`).then((r) => r.ok,
       () => false);
@@ -44,10 +47,14 @@ async function start(extra: Record<string, string> = {}) {
   }
   throw new Error("the application did not start");
 }
-const kill = () => {
-  process.kill(-server!.pid!, "SIGKILL");
-  log("server KILLED");
+const stop = () => {
+  if (server?.pid === undefined) return;
+  process.kill(-server.pid, "SIGKILL");
+  server = undefined;
 };
+const kill = () => { stop(); log("server KILLED"); };
+// a walk that fails leaves no server running
+process.on("exit", stop);
 const sleep = (s: number) => new Promise((r) => setTimeout(r, s * 1000));
 const shot = async (p: Page, name: string) => {
   await p.screenshot({ path: path.join(out, `${name}.png`),
@@ -79,7 +86,7 @@ await L.getByRole("button", { name: /start/i }).click();
 await L.waitForSelector('[data-testid="reply"]', { timeout: 90_000 });
 await shot(L, "1-laptop-agent-opens");
 
-await say(L, "We are a family bakery in Dubai. No website yet.");
+await say(L, "We are a family bakery in Dubai, like https://example.com/");
 await sleep(1.5);
 await shot(L, "2-laptop-seen-and-writing");
 await L.locator('[data-testid="live-talk"] textarea')
