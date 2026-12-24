@@ -10,6 +10,7 @@ export const BLOCK_SHOWS = {
     + 'ar-viewer audio-bed card-rail cloth-layer compare-slider '
     + 'cursor-image depth-relight embed-target explode-product gallery-fx '
     + 'hls-film image-look ktx2-model layer-stack mark-3d portal-scene '
+    + 'scroll-film site-film '
     + 'screen-device shatter-shards stylise-picture video-fx-clip '
     + 'webcam-grid blur-lens-effects distort-effects distort-feedback '
     + 'clip-reveal clip-scrub path-scrub scroll-hscroll scroll-pin '
@@ -70,7 +71,7 @@ export const SHEET_FOLDERS = [
   'tools/lib/site-build/blocks/precision', 'tools/lib/site-build/pages',
   'tools/lib/site-build/story'];
 export const SHEETS = ('base.css stage-flow.css stage.css scenes.css '
-  + 'not-found.css bento.css common.css compare.css figures.css '
+  + 'not-found.css media.css bento.css common.css compare.css figures.css '
   + 'footer.css object.css pricing.css proof.css story.css switch.css '
   + 'tablet.css timeline.css type.css legal-page.css plain.css '
   + 'contact.css window.css frame.css about.css product.css '
