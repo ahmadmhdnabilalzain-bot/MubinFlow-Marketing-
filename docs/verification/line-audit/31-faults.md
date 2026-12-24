@@ -118,3 +118,19 @@
   line 167: cut from brand search and retargeting now, though both must wait
 - `skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md`
   line 245: sent the agent to a platform representative; written questions only
+- `skills/marketing-strategist/frameworks/playbook-shapes.md` line 31: budget
+  share for "email to CRM" did not say whose send it is
+- `skills/marketing-strategist/frameworks/playbook-shapes.md` line 53: budget
+  share for email did not say whose send it is
+- `skills/marketing-strategist/frameworks/recruitment-and-employer.md` line 35:
+  did not say who interviews staff; we hold no interview
+- `skills/marketing-strategist/frameworks/recruitment-and-employer.md` line 101:
+  direct outreach unattributed; the agency contacts no candidate
+- `skills/marketing-strategist/frameworks/research-methods.md` line 39: did not
+  say who places a mystery call or message
+- `skills/marketing-strategist/frameworks/research-methods.md` line 76: told the
+  agent to interview customers; we hold no calls
+- `skills/marketing-strategist/frameworks/sequencing-and-refresh.md` line 28:
+  planned a message to buyers without saying the client sends it
+- `skills/marketing-strategist/frameworks/sequencing-and-refresh.md` line 101:
+  worked case sent buyer prompts without saying by whom
