@@ -76,10 +76,12 @@ is common. Steps:
 
 ## Choosing the depth
 
-- Quick knockout (name, one class, ten minutes): fits routes round;
+- Quick knockout (name, one class, ten minutes [judgment]): fits routes
+  round;
   fails the final mark.
 - Class sweep (all variants, neighbour classes, image search): fits the
-  final mark and a brand that sells through retail; costs half a day.
+  final mark and a brand that sells through retail; costs half a day
+  [judgment].
 - Agent's register search and opinion: fits a mark the client will
   invest in or file; fails nothing, but is the client's step and their
   money, so we ask for it and never run or book it.

@@ -91,3 +91,25 @@ Each entry: file, line, what it said, what it says now, why.
 - skills/logo-designer/library/j6/sketching-method.md, lines 63-70: "No image
   model touches a logo" and symbol thumbnails drawn as vectors by code. Now
   letters by code, symbol ideas to a picture model (5bd, 5be).
+- skills/logo-designer/library/j7/ai-marks.md, lines 8, 26-35, 40-45, 60-66:
+  "no image model touches a logo", "drawn by us as vector shapes". Now the
+  5be route for our symbol; a client's generated picture is not copied.
+- skills/logo-designer/library/j7/cultural-review.md, line 52: "Read the
+  Arabic out loud", which an agent cannot do. Now write how it reads.
+- skills/logo-designer/library/j7/custom-typeface.md, line 24: "before
+  quoting time"; we send no quote. Now "estimating".
+- skills/logo-designer/library/j7/index.md, line 18: sonic logo listed as
+  work we do. Now marked advice only, not sold.
+- skills/logo-designer/library/j7/naming-and-tagline-lockups.md, line 40:
+  "each in both scripts" adds a language (5bf). Now the client's choice.
+- skills/logo-designer/library/j7/playbook-apply-the-mark.md, lines 9-21:
+  handed sound to a sound designer, against step 6 (not sold). Removed.
+- skills/logo-designer/library/j7/playbook-screen-the-mark.md, lines 30, 57:
+  "No generative tool was used" for a mark with a device. Now the symbol's
+  model and idea are recorded (5be).
+- skills/logo-designer/library/j7/playbook-set-type-and-colour.md, line 51:
+  "three Arabic" letters in Marsa (مرسى has four).
+- skills/logo-designer/library/j7/sonic-logo.md, lines 50-51: "The sound
+  designer agent builds the final audio", against "not a service we sell".
+- skills/logo-designer/library/j7/trade-mark-search.md, lines 81-83: "ten
+  minutes", "half a day" with no source. Now marked [judgment].
