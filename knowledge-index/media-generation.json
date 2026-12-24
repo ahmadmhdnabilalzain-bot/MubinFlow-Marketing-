@@ -184,26 +184,25 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"357b250aa2",
+   "hash":"a7275bd90e",
    "tags":[
-   "frames","sampled","report","show","check","clipping","failed",
-   "viewer"
+   "report","check","clipping","failed","note","attempt","show","watch"
   ],"sections":[
    [1,1,"Judging a result"],
    [9,2,"What the analysis supplies, and what it cannot show"],
    [35,2,"What needs the viewer or the reader panel"],
    [57,2,"Step 1: hard gates (any failure: not accepted)"],
-   [81,2,"Layers and craft"],
-   [90,2,"Step 2: checks the samples can show"],
-   [101,2,"Defect list: input or marker"],
-   [131,2,"People and movement: the performance signs"],
-   [142,2,"Step 3: the verdict"],
-   [156,2,"Evidence format"],
-   [160,2,"Worked judgments"],
-   [178,2,"Nano Banana 3 pictures: the review checks"],
-   [219,2,"Failure modes"],
-   [227,2,"Measures a script can run on a generated clip (run here…"],
-   [248,2,"Choosing"]
+   [78,2,"Layers and craft"],
+   [87,2,"Step 2: further checks"],
+   [98,2,"Defect list: input or marker"],
+   [123,2,"People and movement: the performance signs"],
+   [134,2,"Step 3: the verdict"],
+   [148,2,"Evidence format"],
+   [152,2,"Worked judgments"],
+   [170,2,"Nano Banana 3 pictures: the review checks"],
+   [211,2,"Failure modes"],
+   [219,2,"Measures a script can run on a generated clip (run here…"],
+   [240,2,"Choosing"]
   ]},
   {"file":
    "model-parameters.md",
@@ -237,9 +236,9 @@
   ]},
   {"file":
    "never-in-a-request.md",
-   "hash":"e3e0edc051",
+   "hash":"f8f95b6088",
    "tags":[
-   "never","rule","words","real","consent","model","request","voice"
+   "never","words","rule","real","consent","model","request","voice"
   ],"sections":[
    [1,1,"What never goes in a request"],
    [6,2,"1. Text, logos and lettering"],
@@ -284,19 +283,19 @@
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"2f5a7d7667",
+   "hash":"41556138f7",
    "tags":[
-   "label","photograph","product","video","frame","pack","reference",
-   "colour"
+   "label","photograph","product","video","pack","reference","colour",
+   "judged"
   ],"sections":[
    [1,1,"Product fidelity with generated video and pictures"],
-   [14,2,"The order of preference"],
-   [28,2,"The label, the logo, the print"],
-   [43,2,"What each listed model does with a reference image"],
-   [63,2,"Pre-flight for a product shot"],
-   [75,2,"Judging a product shot from frames"],
-   [89,2,"Failure modes"],
-   [97,2,"Choosing"]
+   [16,2,"The order of preference"],
+   [30,2,"The label, the logo, the print"],
+   [45,2,"What each listed model does with a reference image"],
+   [65,2,"Pre-flight for a product shot"],
+   [77,2,"Judging a product shot in a film"],
+   [90,2,"Failure modes"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "reference-method.md",
@@ -314,7 +313,7 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"05f51f4716",
+   "hash":"5b63fdc53d",
    "tags":[
    "reference","product","shot","frame","character","keeping","model",
    "real"
@@ -323,13 +322,13 @@
    [11,2,"What a reference can do, by model"],
    [24,3,"Nano Banana 3 reference roles"],
    [39,3,"A set that keeps one product and one person"],
-   [59,2,"Counting"],
-   [68,2,"Rules"],
-   [97,2,"Quality of a reference (check before attaching)"],
-   [110,2,"Consistency across pieces"],
-   [129,2,"Continuity between shots: clothing, proportions, places…"],
-   [165,2,"Failure modes"],
-   [172,2,"Choosing"]
+   [60,2,"Counting"],
+   [69,2,"Rules"],
+   [98,2,"Quality of a reference (check before attaching)"],
+   [111,2,"Consistency across pieces"],
+   [130,2,"Continuity between shots: clothing, proportions, places…"],
+   [166,2,"Failure modes"],
+   [173,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",
@@ -387,7 +386,7 @@
   ]},
   {"file":
    "second-attempt.md",
-   "hash":"ba09f0a02c",
+   "hash":"b6d6484ed7",
    "tags":[
    "change","cause","model","wording","wrong","attempt","second","length"
   ],"sections":[
@@ -396,9 +395,9 @@
    [28,2,"Prevention: read the first sheet before choosing"],
    [40,2,"Causes the analysis can detect, and the one change"],
    [97,2,"Causes reported by the viewer or the reader panel"],
-   [124,2,"When the cause is the model"],
-   [133,2,"Never"],
-   [141,2,"Choosing"]
+   [123,2,"When the cause is the model"],
+   [132,2,"Never"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "shot-library-places.md",
@@ -447,17 +446,17 @@
   ]},
   {"file":
    "sound-finish.md",
-   "hash":"71a2c77251",
+   "hash":"bd740d6ee7",
    "tags":[
-   "music","piece","effects","sound","voice","room","layer","tone"
+   "music","piece","effects","sound","voice","room","generating","layer"
   ],"sections":[
    [1,1,"Sound is half the piece"],
    [13,2,"What a finished piece carries"],
    [41,2,"By category"],
    [59,2,"Requests and counting"],
-   [75,2,"Judging sound from the inputs"],
-   [85,2,"Failure modes"],
-   [93,2,"Choosing"]
+   [76,2,"Judging sound from the inputs"],
+   [86,2,"Failure modes"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -581,9 +580,9 @@
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"d4126daaff",
+   "hash":"1e4598577e",
    "tags":[
-   "shots","action","models","video","camera","audio","subject","wording"
+   "shots","action","first","models","camera","video","audio","subject"
   ],"sections":[
    [1,1,"Requests for video from text"],
    [12,2,"The anatomy"],
@@ -591,9 +590,9 @@
    [53,2,"Parameters that matter"],
    [59,2,"Shot lengths"],
    [70,2,"Worked piece: a background clip (fictional client Dalee…"],
-   [92,2,"People and movement"],
-   [102,2,"Failure modes"],
-   [108,2,"Choosing"]
+   [93,2,"People and movement"],
+   [103,2,"Failure modes"],
+   [109,2,"Choosing"]
   ]},
   {"file":
    "voice-arabic.md",

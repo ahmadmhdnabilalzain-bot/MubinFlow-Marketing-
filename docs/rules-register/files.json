@@ -86130,9 +86130,8 @@
    "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "figures instead. Gemini never reads Arabic (a cropped ",
-    "caption excepted). ⏎ 2. Image to video from the client's ",
-    "own photograph, never text to"
+    "Gemini never reads Arabic. ⏎ 2. Image to video from the ",
+    "client's own photograph, never text to"
    ],
    "check": "review",
    "reasonKey": "guidance",

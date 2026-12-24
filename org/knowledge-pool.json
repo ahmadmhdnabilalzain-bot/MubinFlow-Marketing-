@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676288
+   "bytes": 15676366
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200076
+   "bytes": 11199953
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885750
+   "bytes": 12885559
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848132
+   "bytes": 13848020
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249243
+   "bytes": 11248063
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130354
+   "bytes": 6129668
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523627
+   "bytes": 10522462
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571619
+   "bytes": 6566764
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167402
+   "bytes": 11166430
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173693
+   "bytes": 10172382
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433699
+   "bytes": 5433432
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492055
+   "bytes": 4492005
   },
   "social-content/rules": {
    "files": 34,
@@ -13286,9 +13286,9 @@
     "google-app-campaigns.md": [
      "Google app campaigns",
      "Verified: 2026-12-14.",
-     "59f77f95ca5c7dd3",
+     "423ce80c2c1c4751",
      "craft",
-     6093
+     6111
     ],
     "in-app-events.md": [
      "In-app events (Apple) and promotional content (...",
@@ -13307,9 +13307,9 @@
     "meta-app-promotion.md": [
      "Meta app promotion",
      "Verified: 2026-12-14.",
-     "30e3c60da4a36b9d",
+     "47faec7b60f4a53c",
      "craft",
-     4979
+     5137
     ],
     "paywalls-and-upgrade-screens.md": [
      "Paywalls and upgrade screens",
@@ -13356,9 +13356,9 @@
     "store-listing.md": [
      "Store listing: fields, limits and assets",
      "Advice only: app store work is not a service we...",
-     "68cc398e8b3b871b",
+     "b4e4b92cc4c32cf2",
      "craft",
-     8332
+     8396
     ],
     "store-review-privacy.md": [
      "Store review, privacy labels and tracking consent",
@@ -18017,9 +18017,9 @@
     "people-consent-in-media.md": [
      "People in media: releases, children, vulnerable...",
      "Verified: 2026-12-06",
-     "9808568136cfd8bc",
+     "8ae6d0d97bebc4c9",
      "craft",
-     11518
+     10831
     ],
     "permit-chain-check.md": [
      "Permit chain check",
@@ -22467,9 +22467,9 @@
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "c9ac479b67b3ddac",
+      "28bff35d16dc43b6",
       "studies",
-      11139
+      11286
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
@@ -22747,9 +22747,9 @@
       "experiment-qa.md": [
        "Experiment QA: the test script before launch",
        "Use before every test goes live, after any chan...",
-       "9a698c8682ddcf32",
+       "d457f04caa48cf44",
        "studies",
-       3700
+       3789
       ],
       "feature-flags.md": [
        "Feature flags as the test engine",
@@ -23643,9 +23643,9 @@
     "payments.md": [
      "Payments for UAE merchants",
      "Verified: 2026-12-14. Fees and availability are...",
-     "40a0c18bcff43e81",
+     "8a9a1457904b1a81",
      "craft",
-     6326
+     6369
     ],
     "pricing-promotions.md": [
      "Pricing and promotions",
@@ -23741,9 +23741,9 @@
     "unit-economics.md": [
      "Store KPIs and unit economics",
      "Verified: 2026-12-14.",
-     "5af5dde6a1c42fe9",
+     "14a1f611aa869576",
      "craft",
-     4331
+     4463
     ]
    },
    "elevenlabs": {
@@ -24922,9 +24922,9 @@
      "rimal-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "off), `copy-deliverable` v1, `arabic-brand-shee...",
-      "69a7521852c0279c",
+      "2fc3a2aa771d30c3",
       "studies",
-      7191
+      7162
      ],
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
@@ -27469,9 +27469,9 @@
      "licensing.md": [
       "Licensing: stock, fonts, icons, AI output",
       "Verified: 2026-12-06",
-      "0b6c8b3152733798",
+      "95f613701d91e820",
       "craft",
-      4610
+      4600
      ],
      "make-then-filter.md": [
       "Make first, then filter",
@@ -27532,9 +27532,9 @@
      "product-interface.md": [
       "Product interface in design: screens, labels, f...",
       "Verified: 2026-12-06",
-      "471f576382c97f8f",
+      "ee69da4979568870",
       "craft",
-      6236
+      6150
      ],
      "register.md": [
       "Polished or creator style",
@@ -28073,9 +28073,9 @@
      "ai-images.md": [
       "Playbook: AI image generation and retouching",
       "Verified: 2026-12-14 (platform label pages re-r...",
-      "ff277adfae69a78e",
+      "7fcc244054e0735d",
       "craft",
-      6859
+      6844
      ],
      "art-direction-and-junior-review.md": [
       "Playbook: art direction and review of junior work",
@@ -28094,9 +28094,9 @@
      "banners.md": [
       "Playbook: display banner set, static and animated",
       "Verified: 2026-12-14 (IAB caps read from the PD...",
-      "c17177f5b1ae8488",
+      "047c6f2e7281d03f",
       "craft",
-      4493
+      4546
      ],
      "bilingual.md": [
       "Playbook: bilingual Arabic and English layouts",
@@ -28108,9 +28108,9 @@
      "build-a-modular-kit.md": [
       "Playbook: build a modular kit",
       "Verified: 2026-12-14",
-      "d9774878f2eae688",
+      "995e14720ba63fdb",
       "craft",
-      6269
+      6277
      ],
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
@@ -28164,9 +28164,9 @@
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
       "Verified: 2026-12-14",
-      "7caf38f2f3a26ff8",
+      "a323495646476b25",
       "craft",
-      5942
+      5974
      ],
      "plan-a-media-piece.md": [
       "Playbook: review a media plan for a still piece",
@@ -29043,9 +29043,9 @@
      "tharwa-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "Fictional client, made-up marks: Tharwa Advisor...",
-      "e83c8c7d8772d80a",
+      "21736a2ab75827b5",
       "studies",
-      5097
+      5136
      ]
     },
     "frameworks": {
@@ -32929,9 +32929,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "ae5f1e42a2a67500",
+     "1dda12cc64f7e5e8",
      "craft",
-     13071
+     12398
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32950,9 +32950,9 @@
     "never-in-a-request.md": [
      "What never goes in a request",
      "Read before writing any request. Each rule has...",
-     "822d29a655902c84",
+     "973d6bd6b5608725",
      "craft",
-     4418
+     4455
     ],
     "photographed-people.md": [
      "People who read as photographed",
@@ -32971,9 +32971,9 @@
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
      "Verified: 2026-12-14",
-     "1ba3f82142c0290c",
+     "5f41657380b52e0d",
      "craft",
-     5122
+     5137
     ],
     "reference-method.md": [
      "Studying the top five: the reference sheet and...",
@@ -32985,9 +32985,9 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "59055a36b7b66f49",
+     "403d4c0ae82aa975",
      "craft",
-     8956
+     9007
     ],
     "request-sheet.md": [
      "The request sheet",
@@ -33013,9 +33013,9 @@
     "second-attempt.md": [
      "The second attempt",
      "The second attempt of a step changes exactly on...",
-     "a98422ab227ae584",
+     "237fbc56758dfde8",
      "craft",
-     6822
+     6717
     ],
     "shot-library-places.md": [
      "The shots a top-five film is built from: proper...",
@@ -33041,9 +33041,9 @@
     "sound-finish.md": [
      "Sound is half the piece",
      "Verified: 2026-12-14",
-     "9755ea85cbc69de5",
+     "d0a28cd074e09c93",
      "craft",
-     4881
+     4906
     ],
     "sources.md": [
      "Sources",
@@ -33076,9 +33076,9 @@
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "4c4fb837e1ed7e50",
+     "e7fd2de975f5fab7",
      "studies",
-     5602
+     5678
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
@@ -33873,9 +33873,9 @@
      "service-levels-manar.md": [
       "Example: service-level sheet for Manar Utilitie...",
       "Invented client. Fee F per period (no price is...",
-      "e7bb1954447b7865",
+      "294da2d29d65b966",
       "studies",
-      2625
+      2380
      ],
      "signoff-draw-video.md": [
       "Worked example: the sign-off draw (a video line...",
@@ -35694,9 +35694,9 @@
      "sahaab-plan.md": [
       "Paid media plan (`paid-media-plan`)",
       "a booked consultation.",
-      "0b5176d8cfab2d6b",
+      "9cc7b0fcfa86e09b",
       "studies",
-      8821
+      8858
      ],
      "tharwa-linkedin.md": [
       "Paid media plan (`paid-media-plan`)",
@@ -36666,9 +36666,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "527a80b83d1860f2",
+     "8ad3a68c1e28ccde",
      "studies",
-     120692
+     120734
     ],
     "templates": {
      "assessment-paid.md": [
@@ -37035,9 +37035,9 @@
       "lessons-register.md": [
        "Lessons register, decision log and issue log",
        "Verified: 2026-12-13",
-       "34b7d4a076292b11",
+       "27258e85f8d5fcc9",
        "studies",
-       4523
+       4530
       ],
       "procurement.md": [
        "Procurement: quotes, orders, milestones and neg...",
@@ -38444,9 +38444,9 @@
      "tharwa-assessment-search.md": [
       "Search assessment (`assessment-search`)",
       "2026-12-06 09:00",
-      "0715b7bb2860541d",
+      "8e8501122b0d1264",
       "studies",
-      5791
+      5824
      ],
      "tharwa-ranking-report.md": [
       "Organic search ranking and traffic report (`ran...",
@@ -38614,9 +38614,9 @@
      "scope-under-a-cut.md": [
       "Framework: scope under a cut",
       "Verified: 2026-12-14.",
-      "1418dd15ffe93b32",
+      "b47beacbf24f03a8",
       "craft",
-      5900
+      1538
      ],
      "search-console-reports.md": [
       "Framework: Search Console and analytics reports...",
@@ -39060,9 +39060,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "746b7445a2234e3e",
+      "9a7ec03e1a526386",
       "craft",
-      9122
+      9063
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -39137,9 +39137,9 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "833ffd9848b48a7e",
+      "099d6ccd94f1d378",
       "craft",
-      13333
+      13363
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
