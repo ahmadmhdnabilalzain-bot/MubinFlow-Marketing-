@@ -225,3 +225,12 @@ not edited. Faults to mend at source:
   step ... never run by the agent". Packs:
   `playbooks/usability-tests-and-interviews.md` and `user-research.md` in
   `skills/cro-specialist/` to check.
+- docs/standards/skill-matrix-generation-specialist.md G01: compared with a
+  senior producer. Now a model reader. Why: 4er.
+- Same file G09: generate Emirati dress "correctly" and a likeness with
+  consent. Now: no generated Emirati dress or person; a real person only by
+  their photograph. Why: settled "Emirati national dress" and "A named or
+  real person". Packs: `frameworks/emirates-dress-settings.md`,
+  `playbooks/people-and-consent.md` to check.
+- Same file G15: "one picture model". Now three picture models. Why:
+  settled models.
