@@ -22,7 +22,7 @@ export const cardFile = (page, lang) => `assets/share-${lang}-${
 /** The page's title line: its first heading, else its title. */
 export const titleLine = (page, lang) => page.doc[lang].lead
   .find((n) => n.k === 'h1')?.t
-  ?? page.copy.seo[lang === 'ar' ? 'titleAr' : 'titleEn'];
+  ?? page.copy.text[lang].seoTitle;
 
 /** The product screen a page itself shows: its own product's; on the
  * home page and About, a product's first. Any other page (a legal text,

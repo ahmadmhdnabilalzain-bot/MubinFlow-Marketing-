@@ -24,7 +24,9 @@ const DATA = [
   ['card details', /\b(credit |payment )?card details\b/i, /بيانات البطاقة/],
 ];
 const PRODUCT = /\b[A-Z][\w]+ - [A-Z][a-z]+(?: [A-Z][a-z]+)*/g;
-const LANGS = [['english', 'en'], ['arabic', 'ar']];
+const LANGS = ['en', 'ar'];
+// the step names keep the words they were cached under
+const LONG = { en: 'english', ar: 'arabic' };
 
 /** The names of DATA the filed sources mention. */
 export const mentionedIn = (text) => DATA.filter(([, en]) => en.test(text))
@@ -42,7 +44,7 @@ const notOffered = (f, sentence) => (sentence.match(PRODUCT) ?? [])
 /** Every filed sentence that names a product not live. */
 export function legalQuestions(f) {
   return Object.entries(f.legal ?? {}).flatMap(([page, text]) => LANGS
-    .flatMap(([language, key]) => sentences(text[key]).map((from) => ({
+    .flatMap((language) => sentences(text[language]).map((from) => ({
       page, language, from, names: notOffered(f, from) }))
       .filter((q) => q.names.length > 0)));
 }
@@ -92,8 +94,9 @@ const faultsOf = (f, q) => (a) => {
 
 async function proposal(ctx, f, q, n) {
   const said = await seatRepaired(ctx, {
-    role: q.language === 'arabic' ? 'arabic-editor' : 'copywriter',
-    step: `legal-fix-${q.page}-${q.language}-${n}`, system: RULES, facts: f,
+    role: q.language === 'ar' ? 'arabic-editor' : 'copywriter',
+    step: `legal-fix-${q.page}-${LONG[q.language]}-${n}`, system: RULES,
+    facts: f,
     task: JSON.stringify({ sentence: q.from, takeOut: q.names }) },
   faultsOf(f, q));
   return { ...q, to: String(said.to).trim(), why: 'not-live' };
@@ -140,8 +143,8 @@ export function changesPage(changes) {
     .map((c) => `${named(c.page)}\nNow: ${c.from}\nProposed: ${c.to}`)
     .join('\n\n');
   return { path: 'legal-changes', heading:
-    'Proposed changes to your legal texts', english: text('english'),
-  arabic: text('arabic') };
+    'Proposed changes to your legal texts', english: text('en'),
+  arabic: text('ar') };
 }
 
 /** A cut, code's own words, or a plural address of either. */
