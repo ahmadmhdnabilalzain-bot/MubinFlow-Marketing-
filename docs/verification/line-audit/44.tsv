@@ -103,3 +103,19 @@ skills/web-developer/examples/home-care-tracking-repair.md	82	dbb486630749	6a048
 skills/web-developer/examples/najma-website-motion.md	56	3a5e3430e87c	-	0	Shows three motion concepts judged and one chosen.
 skills/web-developer/examples/site-migration-cutover-marsa.md	66	64f64a1af7ab	da07105edc01	1	Shows a platform move with redirects and timed rollback.
 skills/web-developer/examples/zahra-website-build.md	78	460d61e0cee5	-	0	Shows a second build round closing reviewers' findings.
+skills/web-developer/frameworks/3d-asset-rules.md	151	a49df59d342f	88c746056188	1	Caps and compresses every model before a page loads it.
+skills/web-developer/frameworks/ab-test-hooks.md	88	918cde0a079a	-	0	Builds selectors, flags and events for clean page tests.
+skills/web-developer/frameworks/accessibility-aa.md	193	26694bc2de3a	-	0	Lists AA build checks, media alternatives and testing mix.
+skills/web-developer/frameworks/accessible-design.md	127	861693db2272	-	0	Fixes contrast, focus, states and reading order before markup.
+skills/web-developer/frameworks/ai-assisted-design.md	108	fb1a7214a5a2	99f57fb277c8	1	Says where AI drafts help and who checks each.
+skills/web-developer/frameworks/auto-fix-limits.md	118	0f920c3b1481	-	0	Bounds which live fixes go alone under signed mandate.
+skills/web-developer/frameworks/award-teardown-a.md	152	d77b32baf7dc	d2b1a3e1cbe6	1	Records nine studio sites' ideas with open rebuild routes.
+skills/web-developer/frameworks/award-teardown-b.md	122	8d7672c19cce	f60ac3594a10	1	Records nine more studio stories for product and tool pages.
+skills/web-developer/frameworks/award-teardown-c.md	121	fbc3e6e6d5f9	-	0	Records weights and phone faults of sites loaded once.
+skills/web-developer/frameworks/award-techniques.md	291	8d74c8342766	9d45b034970f	2	Turns studied sites into techniques with tests of done.
+skills/web-developer/frameworks/brand-and-art-direction.md	176	139718595e2b	b4a58c9622ba	1	Turns brand guidelines into screen rules and icon briefs.
+skills/web-developer/frameworks/brand-design-references.md	205	3385bd582793	777201be2789	1	Uses public brand analyses to test direction, never copy.
+skills/web-developer/frameworks/build-choice.md	161	3ca620af319f	-	0	Picks store, static or CMS platform and records why.
+skills/web-developer/frameworks/colour-modes-and-status.md	105	1f7d9cfebeb7	-	0	Keeps status colours readable across themes and forced modes.
+skills/web-developer/frameworks/colour-tokens-oklch.md	110	ebb422639193	-	0	Derives light and dark token ramps from client colours.
+skills/web-developer/frameworks/consent-and-data-layer.md	125	d406107df627	-	0	Holds tags until consent and shapes data layer events.

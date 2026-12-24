@@ -151,3 +151,21 @@ wrong in each goes to the lead in the report.
 - skills/web-developer/examples/site-migration-cutover-marsa.md: 24-25 said
   the visits at risk were "a third of a month's orders"; a third of orders
   come from search, which is not the same figure.
+- skills/web-developer/frameworks/3d-asset-rules.md: 47-48 told the agent to
+  run a script it has no shell for (line 83 says so). Now says what it is.
+- skills/web-developer/frameworks/ai-assisted-design.md: 104 barred generated
+  Arabic for legal, clinical and price lines at any review, though all our
+  Arabic is generated; now the client's approved wording is used there.
+- skills/web-developer/frameworks/award-teardown-a.md: 145 listed Lenis as
+  the open build; no smooth-scroll library is used (4sh item 103).
+- skills/web-developer/frameworks/award-teardown-b.md: 119-120 kept a
+  smooth-scroll hijack for story pages; the same rule bars it.
+- skills/web-developer/frameworks/award-techniques.md: 102-104 allowed a
+  preloader that waits for shaders, against G36 and 4sh item 117.
+- skills/web-developer/frameworks/award-techniques.md: 237-238 sent a failed
+  clip to "a motion designer", who does not exist; now the
+  generation-specialist.
+- skills/web-developer/frameworks/brand-and-art-direction.md: 9-12 section
+  map was one line out from "to behaviour" on. Corrected.
+- skills/web-developer/frameworks/brand-design-references.md: 130 told "the
+  lead", no client-work role; now the account-manager.
