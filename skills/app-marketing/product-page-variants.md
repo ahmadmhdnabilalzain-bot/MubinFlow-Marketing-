@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14.
 
+Advice only: app store work is not a service we sell (4vi).
+
 Use when tailoring a store page to an audience or channel, or when
 testing icons, screenshots and text. Events are in
 [in-app-events](in-app-events.md).

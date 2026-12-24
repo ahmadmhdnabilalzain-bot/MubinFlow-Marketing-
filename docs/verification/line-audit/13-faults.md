@@ -1657,3 +1657,76 @@ joined across line breaks and cut short where long.
   and language list; no opt-out;" Now: "country and language list; no opt-out"
 - skills/ai-search/sources.md line 756: same paper rated S as S26. Said: "-
   tier: X - supports: GEO-bench;" Now: "- tier: S - supports: GEO-bench;"
+
+## skills/app-marketing/SKILL.md
+
+- skills/app-marketing/SKILL.md line 19: later read dates in the files were not
+  named. Said: "web on 2026-12-10;" Now: "web on 2026-12-10 and 2026-12-14;"
+- skills/app-marketing/SKILL.md line 38: offered app store listing work we do
+  not sell. Said: "This pack gives practice, not permission. An agent reads
+  consoles and reports, drafts listings, keyword sheets, creative briefs and
+  event plans, an..." Now: "This pack gives practice, not permission. An agent
+  reads consoles and reports and drafts ad creative briefs. App store work
+  (listings, keywords, pa..."
+
+## skills/app-marketing/aso-keywords.md
+
+- skills/app-marketing/aso-keywords.md line 3: store work not marked advice
+  only. Said: "Verified: 2026-12-14." Now: "Verified: 2026-12-14. Advice only:
+  app store work is not a service we sell (4vi)."
+- skills/app-marketing/aso-keywords.md line 92: sentence was garbled. Said:
+  "words with clear intent, reorder, not "food". Not the category head term,"
+  Now: "words with clear intent ("reorder coffee"), not "food" or another
+  category head term,"
+
+## skills/app-marketing/attribution-partners.md
+
+- skills/app-marketing/attribution-partners.md line 55: stated an 8 event cap
+  the Meta page does not give (see meta-app-promotion). Said:
+  "[measurement](../measurement/SKILL.md) event taxonomy uses. Limit paid
+  optimisation events to those that fit the platform's cap (Meta allows 8 per
+  ..." Now: "[measurement](../measurement/SKILL.md) event taxonomy uses. Keep
+  paid optimisation events few; read the platform's current limit before
+  setting the..."
+- skills/app-marketing/attribution-partners.md line 92: same unsupported 8
+  event cap. Said: "List events the ad platforms can optimise (Meta allows 8 on
+  iOS per [S36]) and map each to a funnel step;" Now: "List events the ad
+  platforms can optimise and map each to a funnel step;"
+
+## skills/app-marketing/in-app-events.md
+
+- skills/app-marketing/in-app-events.md line 3: store work not marked advice
+  only. Said: "Verified: 2026-12-14." Now: "Verified: 2026-12-14. Advice only:
+  app store work is not a service we sell (4vi)."
+
+## skills/app-marketing/launch-and-audit-playbook.md
+
+- skills/app-marketing/launch-and-audit-playbook.md line 19: playbook had us
+  doing store listings. Said: "2. **Listing ready.** English and Arabic
+  listings," Now: "2. **Listing ready.** Advise the client, who owns the store
+  work (4vi): English and Arabic listings,"
+
+## skills/app-marketing/paywalls-and-upgrade-screens.md
+
+- skills/app-marketing/paywalls-and-upgrade-screens.md line 87: linked file
+  says nothing about VAT. Said: "with VAT stated as the stores show it ([store
+  listing](store-listing.md)), in" Now: "with VAT stated as the stores show it,
+  in"
+
+## skills/app-marketing/product-page-variants.md
+
+- skills/app-marketing/product-page-variants.md line 3: store work not marked
+  advice only. Said: "Verified: 2026-12-14." Now: "Verified: 2026-12-14. Advice
+  only: app store work is not a service we sell (4vi)."
+
+## skills/app-marketing/sources.md
+
+- skills/app-marketing/sources.md line 325: the page read gives no AEM event
+  count. Said: "campaign limits on iOS, eight AEM events" Now: "campaign limits
+  on iOS"
+
+## skills/app-marketing/store-listing.md
+
+- skills/app-marketing/store-listing.md line 3: store work not marked advice
+  only. Said: "Verified: 2026-12-14. Limits" Now: "Advice only: app store work
+  is not a service we sell (4vi). Verified: 2026-12-14. Limits"

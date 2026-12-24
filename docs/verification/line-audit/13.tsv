@@ -137,3 +137,21 @@ skills/ai-search/shopping-and-local.md	112	b53383cabb23	-	0	Keeps feeds and busi
 skills/ai-search/signposts.md	117	3e3a4aadc860	-	0	Ranks sitemaps, markup, feeds and llms files by real effect.
 skills/ai-search/sources.md	973	d8b956cc0ed4	a275a80f4d01	4	Records AI search sources with what each one supports.
 skills/ai-search/third-party-citations.md	148	a1b36f2c0cbb	-	0	Plans honest, disclosed third-party mentions the client sends.
+skills/app-marketing/SKILL.md	87	53d0160574f1	b9daccfa1004	2	Routes app marketing questions; store, push and paywall work is advice.
+skills/app-marketing/apple-ads.md	129	e2699b99ba12	-	0	Plans and audits Apple Ads placements, structure and search terms.
+skills/app-marketing/aso-keywords.md	116	4ed88463c07b	45517344758a	2	Advises on store search inputs, keyword sheets and Arabic search.
+skills/app-marketing/attribution-partners.md	125	e492f2875277	7b4f21700d31	2	Chooses and audits attribution partners, reconciles installs, checks fraud.
+skills/app-marketing/deep-links.md	110	001a83dfca31	-	0	Builds and tests links that open the right app screen.
+skills/app-marketing/google-app-campaigns.md	134	ecb8f806fe8b	-	0	Structures Google app campaigns, assets, bids and learning rules.
+skills/app-marketing/in-app-events.md	115	62ae21413171	e98b76255656	1	Advises on timed store events, limits, UAE calendar and copy.
+skills/app-marketing/launch-and-audit-playbook.md	102	7996b4814d16	d4a7d318093f	1	Steps to launch or audit an app before spending.
+skills/app-marketing/meta-app-promotion.md	104	2a8a883bef2d	-	0	Sets Meta app campaigns within iOS limits and event choices.
+skills/app-marketing/paywalls-and-upgrade-screens.md	193	e14d361ee209	e87b30b1cd1b	1	Advises on paywall timing, contents, trials and cancellation only.
+skills/app-marketing/product-page-variants.md	137	3a62c3986bb5	12740ff726d2	1	Advises on custom store pages and honest listing tests.
+skills/app-marketing/push-and-in-app-messages.md	120	aeda4b5577ae	-	0	Advises on push permission, message types, cadence and testing.
+skills/app-marketing/retention-uninstalls.md	119	a614da8212e9	-	0	Diagnoses why installed users leave, source by source.
+skills/app-marketing/skan-adattributionkit.md	126	0698ff9a6486	-	0	Explains iOS postback windows, tiers, delays and value maps.
+skills/app-marketing/sources.md	701	33f4061d675c	72df986ed9ba	1	Records app marketing sources with what each one supports.
+skills/app-marketing/store-listing.md	167	4a429aa5ae63	4c2d09f680eb	1	Advises on store text and image limits for both stores.
+skills/app-marketing/store-review-privacy.md	122	b0e29481dfa5	-	0	Checks store privacy forms, tracking consent and review risks.
+skills/app-marketing/uae-app-sectors.md	96	9410b6f67a48	-	0	Gives UAE mobile facts and app plans per sector.
