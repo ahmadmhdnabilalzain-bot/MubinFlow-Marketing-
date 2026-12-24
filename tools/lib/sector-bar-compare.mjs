@@ -35,14 +35,17 @@ const filesOf = (sheets, label, counts) => Object.entries(counts).flatMap(
 export function blindSet(ours, refs, seed) {
   const sites = [{ sheets: ours, mine: true },
     ...refs.map((r) => ({ sheets: r.sheets }))]
-    .map((s, i) => ({ ...s, key: rank(seed, i) }))
+    .map((s, i) => ({ ...s, index: i, key: rank(seed, i) }))
     .sort((a, b) => a.key.localeCompare(b.key));
   const counts = sameCounts(sites.map((s) => s.sheets));
   const labels = sites.map((_, i) => String.fromCharCode(65 + i));
   const files = sites.flatMap((s, i) => filesOf(s.sheets, labels[i],
     counts));
   const mine = sites.findIndex((s) => s.mine);
-  return { files, labels, counts, ourLabel: labels[mine] };
+  // the letter each reference was given, in the order they were passed
+  const labelOf = refs.map((_, k) => labels[sites.findIndex((s) =>
+    s.index === k + 1)]);
+  return { files, labels, counts, ourLabel: labels[mine], labelOf };
 }
 
 /** Our sheets alone, for the call that answers the points. */

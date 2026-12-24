@@ -9,10 +9,33 @@ import { launchPrint } from './launch-print.mjs';
 import {
   buildMatchProblems, deliveredCopy, releaseProblems,
 } from './build-match.mjs';
-import { buildOf } from './build-folder.mjs';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { ownerJudges } from './judge-by.mjs';
+import { readOrderFile, writeOrderFile } from './hand-edit.mjs';
+import { barCompareProblems } from './sector-bar-compare.mjs';
+import { docOf } from './make-host.mjs';
 import { pageRateProblems } from './page-rate.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
+
+/** The version the owner passed on our own site, while it still stands. */
+export function ownerPassed(order, file) {
+  const version = buildRecordOf(order)?.rec.version
+    ?? buildRecordOf(order)?.n;
+  return ownerJudges(order) && version
+    && barCompareProblems(order, version, file).length === 0
+    ? version : undefined;
+}
+
+/** The newest build record takes the number its document was filed
+ * under, so build-match, approval and launch name one version. */
+function numberBuild(file, version) {
+  const order = readOrderFile(file);
+  const rec = buildRecordOf(order)?.rec;
+  if (!rec) return;
+  rec.version = version;
+  writeOrderFile(file, order);
+}
 
 async function open(file, order) {
   const m = await import(pkg('marketing/src/marketing/index.ts'));
@@ -26,7 +49,8 @@ async function open(file, order) {
   const printed = () => launchPrint(
     JSON.parse(fs.readFileSync(file, 'utf8')), file);
   const env = { store, now: () => new Date().toISOString(),
-    evidence: evidenceNow(), stands: async () => printed()?.fingerprint };
+    evidence: evidenceNow(), stands: async () => printed()?.fingerprint,
+    ownerPassed: ownerPassed(order, file) };
   const client = order.client;
   const at = env.now();
   await store.create('operator-own', 'client-number',
@@ -82,11 +106,16 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await hosting(w, JSON.parse(fs.readFileSync(arg, 'utf8')), opts);
     } else if (cmd === 'file-build') {
       const d = JSON.parse(fs.readFileSync(arg, 'utf8'));
+      // a later build of the order is the next version, never version 1
+      // again: the store refuses a version it already holds
+      const had = (await docOf(w, 'website-build'))?.record.envelope.version;
+      const version = Math.max(d.envelope.version, (had ?? 0) + 1);
       const r = await w.m.marketingSaveVersion(w.env,
         { kind: 'agent', id: 'web-developer' }, { client: w.client,
-          jobNumber: w.job, envelope: { ...d.envelope, client: w.client },
-          body: d.body });
+          jobNumber: w.job, envelope: { ...d.envelope, version,
+            client: w.client }, body: d.body });
       say(r, `FILED the build as ${r.key}`);
+      if (r.ok) numberBuild(file, version);
     } else if (cmd === 'floor') {
       const v = JSON.parse(fs.readFileSync(arg, 'utf8'));
       const r = await w.m.marketingFileFloorVerdict(w.env,
@@ -95,8 +124,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       say(r, `FILED floor ${v.subject} round ${v.round} on the job`);
     } else if (cmd === 'file-visual-floor') {
       const v = JSON.parse(fs.readFileSync(arg, 'utf8'));
-      const r = await w.m.marketingFileVisualVerdict(w.env,
-        { ...v, client: w.client });
+      // a page is the job's own, whatever number the reviewer was given
+      const r = await w.m.marketingFileVisualVerdict(w.env, { ...v,
+        client: w.client, ...(v.kind === 'page' ? { subject: w.job } : {}) });
       say(r, `FILED visual floor ${v.kind} ${v.subject} ${v.version} on `
         + 'the job');
     } else if (cmd === 'adjust') {
