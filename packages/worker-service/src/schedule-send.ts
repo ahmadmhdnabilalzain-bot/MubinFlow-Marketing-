@@ -2,7 +2,9 @@
 // with a post unit, and how the order takes its result in. The send
 // writes only the post's own record, never the order's, so a tick and a
 // send cannot overwrite each other.
-import { zernioPlatform } from "@payroll/marketing-connect-zernio";
+import {
+  postTimeFault, zernioPlatform,
+} from "@payroll/marketing-connect-zernio";
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import type { PostPayload } from "@payroll/marketing-queue";
 import {
@@ -123,7 +125,13 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
       zernioPlatform(body.platform), accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
   alsoStory: true,
+  // the calendar's slot while it is ahead; a missed one was given anew
+  ...(x.publishAt && Date.parse(x.publishAt) > Date.parse(at)
+    ? { calendarAt: x.publishAt } : {}),
   mediaItems: m.items, approval: { at: s.approvals[body.piece]!.at } };
+  // said here so the client is told why; the post door refuses it too
+  const late = postTimeFault(base, at);
+  if (late) return refuse([late]);
   let settings: Record<string, unknown> | undefined;
   if (body.platform === "tiktok") {
     const dry = async (ts: Record<string, unknown>) => {

@@ -14,8 +14,7 @@ const sd = (a) => {
 
 export function analyseSeries(values, opt = {}) {
   const { lambda = 0.3, k = 3, recent = 7, baseline = 28,
-    floor = 5, minPoints = 21, sdFloor = 1, minRatio = 1.25,
-    signRatio = 2 } = opt;
+    floor = 5, minPoints = 21, sdFloor = 1, secondSource = false } = opt;
   const v = values.map(Number).filter((x) => Number.isFinite(x));
   if (v.length < minPoints) {
     return { verdict: "insufficient", reason:
@@ -37,10 +36,10 @@ export function analyseSeries(values, opt = {}) {
   for (const y of last) cusum = Math.max(0, cusum + (y - m - 0.5 * s));
   const ratio = mean(last) / m;
   let verdict = "noise";
-  // One series is never "rising": that needs a second kind of source.
-  if (e > limit && z >= 3 && ratio >= minRatio) {
-    verdict = ratio >= signRatio ? "sign" : "early-sign";
-  }
+  // org/settled: rising is 2.0 with a second kind of source agreeing;
+  // from 1.25 with z of 3 it is an early sign, never sold as rising
+  if (e > limit && z >= 3 && ratio >= 2 && secondSource) verdict = "rising";
+  else if (z >= 3 && ratio >= 1.25) verdict = "early-sign";
   else if (e > limit || cusum > 4 * s) verdict = "watch";
   return { verdict, baselineMean: +m.toFixed(2), z: +z.toFixed(2),
     ewma: +e.toFixed(2), limit: +limit.toFixed(2),
@@ -56,5 +55,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const j = JSON.parse(readFileSync(file, "utf8"));
   const r = analyseSeries(Array.isArray(j) ? j : j.series, j.options);
   console.log(JSON.stringify(r));
-  process.exit(["sign", "early-sign", "watch"].includes(r.verdict) ? 0 : 1);
+  process.exit(["rising", "early-sign", "watch"].includes(r.verdict)
+    ? 0 : 1);
 }

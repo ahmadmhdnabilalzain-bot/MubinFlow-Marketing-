@@ -29,6 +29,7 @@ import {
   postRequest, findPostRequest, type ConnectIn, type PostIn,
   type Req,
 } from "./rules";
+import { postTimeFault } from "./time";
 
 export type Http = (r: Req) =>
   Promise<{ status: number; body: unknown }>;
@@ -47,8 +48,11 @@ export const fetchHttp: Http = async (r) => {
 /** The agency's Zernio client; `apiKey` comes from Secrets. */
 export function createZernio(o: { apiKey: string; http?: Http;
   /** Waits between two reads of a job (tests pass none). */
-  wait?: () => Promise<void>; tries?: number }) {
+  wait?: () => Promise<void>; tries?: number;
+  /** The clock a post's time is read against. */
+  now?: () => string }) {
   const http = o.http ?? fetchHttp;
+  const now = o.now ?? (() => new Date().toISOString());
   const sleep = o.wait ?? (() => new Promise<void>((ok) =>
     setTimeout(ok, 1000)));
   /** Follows a job the service accepted (`202`) until it ends. */
@@ -203,7 +207,8 @@ export function createZernio(o: { apiKey: string; http?: Http;
         && p.status !== "failed" && p.status !== "cancelled") ?? null;
     },
     async post(i: PostIn) {
-      const need = postApprovalFault(i) ?? postMediaFault(i);
+      const need = postApprovalFault(i) ?? postTimeFault(i, now())
+        ?? postMediaFault(i);
       if (need) throw new Error(`post refused: ${need}`);
       const r = await http(postRequest(o.apiKey, i));
       return { outcome: postOutcome(r.status, r.body), body: r.body };

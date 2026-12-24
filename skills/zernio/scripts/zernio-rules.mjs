@@ -21,16 +21,39 @@ export const flag = (setting, severity, reason, fix, id) =>
 
 export const hasZone = (s) => /(Z|[+-]\d\d:?\d\d)$/.test(s || '');
 
-export function timeFlags(plan) {
+// the instant of a time: as written when it has an offset, else Gulf
+const instant = (at) => Date.parse(hasZone(at) ? at : `${at}+04:00`);
+
+function clockFlag(at, e, p, now) {
+  if (instant(at) <= now) {
+    return flag('time', 'error',
+      `Time ${at} has gone by: it would publish at once.`,
+      'Set a time ahead.', p.id);
+  }
+  const slot = e.calendarAt || p.calendarAt;
+  if (slot && !(Math.abs(instant(at) - instant(slot)) <= 15 * 60000)) {
+    return flag('time', 'error', `Time ${at} is more than 15 minutes `
+      + `from the calendar's time ${slot}.`,
+      'Use the calendar time, or change the calendar first.', p.id);
+  }
+  return null;
+}
+
+export function timeFlags(plan, now = Date.now()) {
   const out = [];
   for (const p of plan.posts || []) {
     for (const e of p.platforms) {
       const at = e.scheduledFor || p.scheduledFor;
       const zone = e.timezone || p.timezone;
-      if (!at || hasZone(at) || zone === 'Asia/Dubai') continue;
-      out.push(flag('timezone', 'error',
-        `Time ${at} has no offset and zone ${zone || 'UTC (default)'}.`,
-        'Send timezone "Asia/Dubai" or an offset of +04:00.', p.id));
+      if (!at) continue;
+      if (!hasZone(at) && zone !== 'Asia/Dubai') {
+        out.push(flag('timezone', 'error',
+          `Time ${at} has no offset and zone ${zone || 'UTC (default)'}.`,
+          'Send timezone "Asia/Dubai" or an offset of +04:00.', p.id));
+        continue;
+      }
+      const late = clockFlag(at, e, p, now);
+      if (late) out.push(late);
     }
   }
   return out;
