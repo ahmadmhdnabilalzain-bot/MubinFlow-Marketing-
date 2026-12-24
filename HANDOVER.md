@@ -18,7 +18,7 @@ A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
 WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
 properly, "no way the agent will not use it", a blacklist with every
 cheap look that really stops work, and the merge. He was told: likely by
-his morning. He then picks the next subject. No new old-pool reading.
+his morning. He then picks the next subject.
 - JOINED: 54 cases read against their pictures by a second reader (160
   faults mended), rules, finder, blacklist, three how-to pages, the store of
   sheets (the lead fills staging: docs/verification/clean-pool/store.md).
@@ -31,8 +31,8 @@ his morning. He then picks the next subject. No new old-pool reading.
   2g8WhSPJhMmAXdtwuQ; motion 2g7Vgvwjf1rd1QdhGq; materials
   2fX2m6hhRoXxjGSoP8; secure 2exNjLwqZJhxYgDZXN; hosting PDF
   2hKLrfyvKazbrxJKRR.
-- 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh, branch
-  claude/w-pool-raise: findings first; it mends pages only when the lead says the folders stand.
+- 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh (w-pool-raise):
+  findings first; mends pages when the lead says the folders stand.
 - DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
   green (f2ca9d829), door-tests.md read and accepted; the live proof on two
   invented businesses, 10 Claude calls, waits for the folders and my word.
@@ -40,9 +40,8 @@ his morning. He then picks the next subject. No new old-pool reading.
   2fXQKsK8mej718dWpP: caught the rejected screen but wrongly stopped a
   master: now a stop needs a named place and a second look. EXAM
   2h8mbnDrnYyNx9sKv6 (47 pieces): 3 + 3 first, then the rest.
-- REVIEWS (4vd), each found and mended real faults: meaning-check 885816187
-  (2fvepiTLo27m64jyK7), page-code 140c81425 (2dS25kaZgzUkARcjmB), rule-order
-  77f916b5b, no-operator b257413a4 (2cuHdLbLvM5ngWkNJD): last points open.
+- REVIEWS (4vd), last points open: meaning-check 885816187, page-code
+  140c81425, rule-order 77f916b5b, no-operator b257413a4.
 - TRIAL JOIN 2hFUgCaqgBywcKBgrd: the waiting branches on a side branch.
 - THEN the lead reads what the seats made, joins all (pictures.json: keys
   of both sides), settles a private place for the pictures, merges, tells him.
