@@ -16965,12 +16965,12 @@
   },
   {
    "id": "org/owner-noes/words.json",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"how many agents and the cost should ",
-    "never reach the client\""
+    "yet and must\", ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17396,12 +17396,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
-    "advertisements and contracts must\","
+    "asks English?\" ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",

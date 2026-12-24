@@ -313,9 +313,9 @@
   ]},
   {"file":
    "signoff-recommendation.md",
-   "hash":"e93a9b3b17",
+   "hash":"63c5443328",
    "tags":[
-   "client","sign","fails","reads","says","chosen","client's","every"
+   "client","sign","fails","hold","none","reads","says","chosen"
   ],"sections":[
    [1,1,"Checklist: sign off an agency-recommendation"],
    [10,2,"Every discipline took part"],
@@ -408,7 +408,7 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"dc44ba9a2e",
+   "hash":"3b4ccec2b8",
    "tags":[
    "clients","brand","line","content","four","social","wins","below"
   ],"sections":[
@@ -494,20 +494,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"4d3ce9fbe6",
+   "hash":"72efeaf3da",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
    [34,2,"2. The price rule and the output packages"],
-   [81,2,"2b. When a brief gives other costs"],
-   [120,2,"3. Actual spend against the sheet"],
-   [139,2,"3b. Cost to serve against the rule price"],
-   [170,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [185,2,"5. Results-linked fees: not offered"],
-   [193,2,"6. Context: the holding companies and outcome pricing"],
-   [212,2,"Failure modes"]
+   [80,2,"2b. When a brief gives other costs"],
+   [119,2,"3. Actual spend against the sheet"],
+   [138,2,"3b. Cost to serve against the rule price"],
+   [169,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [184,2,"5. Results-linked fees: not offered"],
+   [192,2,"6. Context: the holding companies and outcome pricing"],
+   [211,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -696,7 +696,7 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"a7134d8dda",
+   "hash":"5f10a879c9",
    "tags":[
    "cover","agency","claim","agency's","client","fees","working",
    "liability"
@@ -724,7 +724,7 @@
   ]},
   {"file":
    "media-money-and-transparency.md",
-   "hash":"d14cd5fe25",
+   "hash":"424e4ec0f7",
    "tags":[
    "agency","client","media","platform","account","client's","floating",
    "credit"
@@ -812,9 +812,9 @@
   ]},
   {"file":
    "pricing-models.md",
-   "hash":"fc69086b6b",
+   "hash":"e497845826",
    "tags":[
-   "price","fixed","scope","package","models","offered","worked",
+   "price","fixed","package","models","offered","scope","worked",
    "owner's"
   ],"sections":[
    [1,1,"Pricing models"],
@@ -961,9 +961,9 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"64bca6a65a",
+   "hash":"8b6f030b84",
    "tags":[
-   "price","package","rises","client","scope","fixed","smaller","value"
+   "price","package","rises","client","fixed","scope","value","changes"
   ],"sections":[
    [1,1,"Value-based pricing, willingness to pay and price rises"],
    [12,2,"The value test"],
@@ -1521,10 +1521,10 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"5f132ac3c3",
+   "hash":"7e561136f2",
    "tags":[
-   "price","sheet","costing","client","owner's","package","periods",
-   "pricing"
+   "price","sheet","costing","client","owner's","pricing","package",
+   "periods"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],

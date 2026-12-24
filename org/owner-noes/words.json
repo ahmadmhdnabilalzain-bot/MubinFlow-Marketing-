@@ -31,6 +31,7 @@
     "dont focus on Arabic, unless the brief asks"
    ],
    "instead": [
+    "Arabic is written when the client chose it, never by default (5bf).",
     "ask the client which language (5bf)"
    ],
    "block": {

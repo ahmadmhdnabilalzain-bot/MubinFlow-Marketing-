@@ -97,7 +97,7 @@ until real cost is measured (4vf).
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 against a fictional price of AED 8,000; concentration 6%.
+total of AED 3,700 and no price is set yet (5ca); concentration 6%.
 
 ## Sign off a request-routing
 
@@ -119,9 +119,9 @@ the agency cannot stand behind.
 1. **List the wish list** and get each part's sheet. Price the whole
    list: the owner's fixed price. If it is three times the budget, say so and
    show it as "later", not "no".
-2. **Offer three options** from separate sheets, each with cash by
-   period: a core (one steady package), a starter (a heavier
-   first period to set up), and the whole list as a later stage.
+2. **Offer the two packages**, 16 or 30 pieces a month (4wn), each from
+   its own sheet with cash by period, and the rest of the list as a later
+   stage.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
    for extras at cost.

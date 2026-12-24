@@ -36,17 +36,15 @@ proposal, Scope of work.
 
 1. Offer: the video series is a new social content order, paid in full in
    advance there; this plan carries on unchanged.
-2. Offer: three short LinkedIn explainers inside this order if we swap
-   four posts in November and December. Date: 2026-11-21.
+2. Offer: carry this plan on as it stands, and start the series when the
+   new order is placed.
 
 ## Recommendation
 
-Offer both. Message to Hessa on 2026-10-12 at 08:45: "Good morning Hessa.
-Yes, a corporate tax series is a good idea. Five videos go beyond
-this plan, so they are a new content order; here is where to place it. Inside
-this
-plan we can also do three LinkedIn explainers by 21 November if we swap
-four posts. Which would you like?"
+Offer the new order. Message to Hessa on 2026-10-12 at 08:45: "Good
+morning Hessa. Yes, a corporate tax series is a good idea. Five videos go
+beyond this plan, so they are a new content order; here is where to place
+it. This plan carries on unchanged meanwhile."
 
 ## Open items
 
