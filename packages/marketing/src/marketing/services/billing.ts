@@ -8,6 +8,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingChargeCounts, marketingFilsToMoney, marketingFixedPriceFils,
+  marketingPriceHeld,
   marketingMoneyToFils, marketingPlanInForce,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingBillingCapability } from "../ports";
@@ -44,12 +45,12 @@ type TopIn = ReturnType<typeof MarketingTopUpIn.parse>;
 export function marketingBilling(
   ports: MarketingBillingPorts, cap: MarketingBillingCapability,
   settings: () => Promise<MarketingOperatorSettings>,
-  options: { claimMinutes?: number;
+  options: { claimMinutes?: number; dryOrders?: boolean;
     serviceTerms?: Env["serviceTerms"] } = {},
 ) {
   const env: Env = { ports, cap, settings,
     claimMinutes: options.claimMinutes,
-    serviceTerms: options.serviceTerms };
+    serviceTerms: options.serviceTerms, dryOrders: options.dryOrders };
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {
@@ -236,6 +237,9 @@ async function topUp(e: Env, input: unknown) {
 async function ask(e: Env, i: TopIn, w: Who) {
   let fils = 0;
   for (const p of i.pieces) {
+    if (!e.dryOrders && marketingPriceHeld(p.item)) {
+      return marketingBillingRefuse("no-price", "price not set yet");
+    }
     const one = marketingFixedPriceFils(p.item);
     if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
       ? "no-price" : "bad-amount", one.message);

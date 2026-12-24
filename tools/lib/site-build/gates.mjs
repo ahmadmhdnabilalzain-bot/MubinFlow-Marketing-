@@ -27,8 +27,8 @@ e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
 
 /** How far the page scrolls sideways, and the innermost elements that
  * reach past its edge: a fault that names its cause can be mended. */
-async function overflowOf(page, width) {
-  await page.setViewportSize({ width, height: 900 });
+async function overflowOf(page, width, height = 900) {
+  await page.setViewportSize({ width, height });
   await page.waitForTimeout(80);
   const { by: over } = await page.evaluate(sideways, width);
   return page.evaluate(({ over, width }) => {
@@ -74,6 +74,9 @@ async function readPage(browser, url, known) {
         faults.push(...small.map((s) => `${w} px: ${s}`));
       }
     }
+    const side = await overflowOf(page, SIDEWAYS.width, SIDEWAYS.height);
+    if (side.over > 1) faults.push(`sideways phone: scrolls sideways by ${
+      side.over} px (${side.by.join(', ')})`);
     const screens = await pageScreens(page, known);
     return { lab, faults: [...faults, ...screens.faults], ids: screens.ids };
   } finally { await ctx.close(); }
