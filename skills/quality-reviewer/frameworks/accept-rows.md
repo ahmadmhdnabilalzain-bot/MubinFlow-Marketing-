@@ -98,8 +98,8 @@ platform page. They can disagree. The method [judgment]:
 2. Measure the file (integrated loudness and true peak, BS.1770 [S3]).
 3. A file inside every window passes. A file outside one is
    re-mastered to the centre of the overlap of the windows: a small
-   job, our own fix and never one of the client's rounds (two on a
-   website or a logo, 4qr; one free on a social piece, 5ba).
+   job, our own fix and never one of the client's rounds. Rounds are
+   two for a website or a logo (4qr), one free on a social piece (5ba).
 4. A contract figure is the client's own target. Record it; never
    defend it as a platform rule.
 5. Any exception is written with the spec owner, by role.

@@ -67,8 +67,8 @@ never score a line you wrote.
    twisters, numbers speakable. 0 when it cannot be said in one breath
    where it must be.
 
-Pass: 15 or more of 16 (90 of 100, 4uc), and no criterion at 0 on 1, 2, 4 or
-6. A 0 on criterion 6 (cultural fit) is a stop whatever the total.
+Pass: 13 or more of 16, and no criterion at 0 on 1, 2, 4 or 6. A 0 on
+criterion 6 (cultural fit) is a stop whatever the total.
 
 Depart when: the brand sheet's voice is deliberately broken or playful. The
 sheet's own rules override criteria 1 and 5; every other criterion still

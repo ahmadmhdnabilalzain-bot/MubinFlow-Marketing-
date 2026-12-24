@@ -92,8 +92,8 @@ List: skills/quality-reviewer, docs/standards, evals folders a to l.
   said "offers a free trial"; says "an offer only if the client gave one".
   Rule: no invented facts.
 - skills/quality-reviewer/library/review-method/gulf-register-rubric.md: said
-  "Emirati for Emirati readers; pass 13 of 16"; says "only if asked, no
-  generated voice; 15 of 16". Rule: 4rh, 4uc.
+  "Emirati for Emirati readers"; says "only if asked, no generated
+  voice". Rule: 4rh. Pass mark left at 13 of 16: clash for the lead.
 - skills/quality-reviewer/playbooks/accept-voice-effects-music.md: said "a
   public test post to try music"; says "no test post". Rule: public needs a
   yes.

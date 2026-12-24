@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526386
+   "bytes": 1526382
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410018
+   "bytes": 1410014
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513622
+   "bytes": 1513618
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456801
+   "bytes": 1456797
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1560558
+   "bytes": 1560554
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486423
+   "bytes": 1486419
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -37619,9 +37619,9 @@
      "accept-rows.md": [
       "Accept rows",
       "Read to judge a row, and to return a plan whose...",
-      "4493775acfba9ccc",
+      "2d16a442d63b9ee3",
       "review-bar",
-      7438
+      7451
      ],
      "accessibility-rows.md": [
       "Accessibility rows for the reviewer",
@@ -37962,9 +37962,9 @@
       "gulf-register-rubric.md": [
        "Gulf register and tone: a scored rubric for UAE...",
        "Read when Arabic copy must sound right for a UA...",
-       "17230a58cfd44e9d",
+       "db552eb4ebccc35e",
        "review-bar",
-       6099
+       6082
       ],
       "index.md": [
        "Review method: index",
