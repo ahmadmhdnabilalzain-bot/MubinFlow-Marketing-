@@ -72,6 +72,13 @@ Line numbers are those of the text as read.
   level and "override inclusions" [S27], which that page does not say;
   now a brand list on each Performance Max campaign [S803].
 
+- skills/ppc-specialist/frameworks/delivery-pacing.md:49 called the US
+  bonus cap "standard terms"; now names IAB and 4A's, not UAE law.
+- skills/ppc-specialist/frameworks/make-goods.md:20-72 said "standard
+  terms" for the same US model with no warning; added one.
+- skills/ppc-specialist/frameworks/fraud-response-ladder.md:39 linked the
+  measurement index for a figure held in its data-quality checklist.
+
 ## Changed outside the unit
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
