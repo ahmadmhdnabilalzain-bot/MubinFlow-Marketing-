@@ -39,7 +39,7 @@ two-product run (US dollars, retries included). A new run may differ.
 | Footer links touched on a narrow phone | `site-footer-gap` |
 | A linked heading was too short to tap | `site-footer-gap` |
 | A lone app screen covered the button | `site-footer-gap` |
-| About dropped all pictures if one product had none | `site-build-pages-about` |
+| About lost all pictures if one product had none | `site-build-pages-about` |
 | Home dropped a product with no filed story | `site-story-home` |
 
 ## Needed before the real run
