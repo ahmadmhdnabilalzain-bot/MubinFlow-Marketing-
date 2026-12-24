@@ -147,11 +147,6 @@
     ]
   },
   "piece": {
-    "preview": [
-      "A new piece is ready. Sign in to see it, then approve it or ",
-      "send your comments. You have two revision rounds on each piece. If ",
-      "we hear nothing in {hours} hours, we approve it."
-    ],
     "reminder": [
       "A reminder: a piece is waiting for you. Sign in to approve ",
       "it or send your comments. After {hours} hours of silence we ",
