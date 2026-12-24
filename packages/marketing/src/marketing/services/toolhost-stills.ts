@@ -17,10 +17,10 @@ import {
 
 const PICTURE = /\.(png|jpe?g|webp)$/i;
 /** Narrower than this reads badly on a page. */
-export const MIN_WIDTH = 700;
+const MIN_WIDTH = 700;
 /** Pictures longer than this are shrunk before a model sees them
  * (`@payroll/marketing-vision`, limits). */
-export const SHOWN_LONG_EDGE = 1568;
+const SHOWN_LONG_EDGE = 1568;
 
 const tools = () => import("@payroll/video-tools");
 const refused = (why: string) =>
