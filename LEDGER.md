@@ -5177,3 +5177,13 @@ The owner's words are in
   (card-b-1), opening first and shown to him before the rest. Each round
   of concepts is read against every rule in force by a reader who did not
   make it, and he is told plainly which rules were kept and which broke.
+- **5bq** (2026-12-24) Owner, told that code and no agent wrote the prompts
+  of the concept pictures: "I will not consider the current pictures as
+  files that I saw. I want that fixed and then regenerate the 5 concepts
+  again. Visually, I'm not talking about what they are. I mean, I want to
+  see the new prompts, like the old prompts against the new prompts, and
+  the old pictures versus the new pictures." Rule: an agent writes every
+  picture prompt from the maker's guide, and it is reviewed, before the
+  picture is paid. The same five concepts are pictured again; he sees old
+  and new prompts and pictures side by side. The pick of 5bp waits until
+  he has seen them; nothing is built from it before.

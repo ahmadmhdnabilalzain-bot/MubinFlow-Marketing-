@@ -34,8 +34,8 @@
     "order mail only"
    ],
    "block": {
-    "file": "packages/marketing/src/marketing/services/toolhost-message.ts",
-    "fn": "marketingToolMessage"
+    "file": "tools/lib/no-email-marketing.mjs",
+    "fn": "wiringProblems"
    },
    "attempt": {
     "file": "tools/owner-noes-product.test.mjs",

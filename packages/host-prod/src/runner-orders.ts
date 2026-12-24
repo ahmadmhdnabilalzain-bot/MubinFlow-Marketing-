@@ -7,7 +7,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
+import {
+  tryOrderLock, withOrderLock, type WebsiteOrderPorts,
+} from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
@@ -18,6 +20,7 @@ import { fileCardDocs } from "./card-filing";
 import { orderProfile } from "./client-profile";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
+import { pgRecords } from "./kv";
 import { toolsHold } from "./outside-tools";
 
 type Files = (client: string) => Record<string, string>;
@@ -71,6 +74,12 @@ export type OrderDeps = { files: Files; tools: Tools; makers?: object;
 type Ran = { ok: boolean; message?: string; told?: boolean;
   waits?: string; doc?: Doc };
 
+/** One holder of a client's order file at a time: the order's steps and
+ * the payment written on it. A step may block the process and stop the
+ * lock's heartbeat, so it outlives the longest step. */
+const fileKey = (client: string) => `order-file:${client}`;
+const HELD = { ttlMs: 15 * 60_000 };
+
 /** The jobs table's website-order port, over every client's order file,
  * with the client's own pick joined at its lock. */
 export function websiteOrders(h: ProdHost, d: OrderDeps):
@@ -108,24 +117,27 @@ WebsiteOrderPorts {
         job: d.tools.jobNumberOf(file, id) });
     }
   };
+  const records = pgRecords(h.db, h.time.iso);
+  const alone = <T>(c: string, fn: () => Promise<T>) =>
+    withOrderLock(records, fileKey(c), fn, HELD);
   return { orders: (c) => of(c).orders(c),
-    state: async (c, id) => {
+    state: (c, id) => alone(c, async () => {
       const s = await of(c).state(c, id);
       await fileCards(c, id);
       await built(c, id);
       return s;
-    },
+    }),
     maySpend: async (c, id, step) => {
       // an order waits for a tool this host lacks, never fails on it
       const why = await toolsHold(h, "website");
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },
-    judge: async (c, id, step) => {
+    judge: (c, id, step) => alone(c, async () => {
       await jobFolder(c, id);
       return of(c).judge!(c, id, step);
-    },
-    run: async (c, id, step, at) => {
+    }),
+    run: (c, id, step, at) => alone(c, async () => {
       await jobFolder(c, id);
       const r = await of(c).run(c, id, step, at) as Ran;
       await built(c, id, r.doc);
@@ -136,7 +148,7 @@ WebsiteOrderPorts {
         await tellWaits(h, c, job, r.waits, r.message ?? "");
       }
       return r as never;
-    } };
+    }) };
 }
 
 const area = "paid-events";
@@ -190,33 +202,48 @@ Promise<boolean> {
   return r.rows.length > 0;
 }
 
+/** Writes one payment on its order file. True once the file on disk
+ * shows it; false while no file holds the order, or cannot be read. */
+function putOnFile(files: Files, e: { client: string; order: string;
+  event: VerifiedEvent; at: string }): boolean {
+  const file = fileOfOrder(files(e.client), e.order);
+  if (!file) return false;
+  type Paid = { orderId?: string; payments?: { event?: { id?: string } }[] };
+  const shows = (o: Paid) =>
+    o.payments?.some((p) => p.event?.id === e.event.id) ?? false;
+  let o: Paid;
+  // an unreadable file keeps its payment and holds back no other's
+  try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
+  catch { return false; }
+  if (!shows(o)) {
+    const id = o.orderId ?? e.order;
+    writeAtomic(file, JSON.stringify({ ...o, orderId: id,
+      payments: [...o.payments ?? [], paymentRecord(id, e.event, e.at)] },
+    null, 2) + "\n");
+  }
+  return shows(JSON.parse(fs.readFileSync(file, "utf8")) as Paid);
+}
+
 /** Puts every recorded payment on its order file, as the record the
- * call-back's builder makes; the clients whose order it moved. */
+ * call-back's builder makes; the clients whose order it moved. An order
+ * a step is working on is left, with its row, for the next pass. */
 export async function applyPayments(db: SqlRunner, files: Files):
 Promise<string[]> {
   const rows = (await db.query("select key, value from host_kv where area "
     + "= $1 order by updated_at", [area])).rows;
+  const records = pgRecords(db, () => new Date().toISOString());
   const touched = new Set<string>();
   for (const r of rows) {
     const e = JSON.parse(String(r.value)) as { client: string;
       order: string; event: VerifiedEvent; at: string };
-    const file = fileOfOrder(files(e.client), e.order);
-    if (file) {
-      let o: { orderId?: string; payments?: { event?: { id?: string } }[] };
-      // an unreadable file keeps its payment and holds back no other's
-      try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
-      catch { continue; }
-      const id = o.orderId ?? e.order;
-      const list = o.payments ?? [];
-      if (!list.some((p) => p.event?.id === e.event.id)) {
-        writeAtomic(file, JSON.stringify({ ...o, orderId: id,
-          payments: [...list, paymentRecord(id, e.event, e.at)] },
-        null, 2) + "\n");
-      }
+    // no wait: the payment call-back comes through here too
+    const put = await tryOrderLock(records, fileKey(e.client), async () => {
+      if (!putOnFile(files, e)) return;
       touched.add(e.client);
-    } else continue; // no file holds the order yet: keep the payment
-    await db.query("delete from host_kv where area = $1 and key = $2",
-      [area, String(r.key)]);
+      await db.query("delete from host_kv where area = $1 and key = $2",
+        [area, String(r.key)]);
+    }, HELD);
+    if (!put) console.warn(`payment of ${e.client}: the order is busy`);
   }
   return [...touched];
 }

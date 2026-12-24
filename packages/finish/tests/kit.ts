@@ -28,21 +28,25 @@ const asset = (more: Record<string, unknown>) => ({
   promptData: "A cup of coffee on a marble counter, warm light",
   settings: [{ key: "size", value: "1080x1920" },
     { key: "seconds", value: "2" }], ...more });
+/** What a signed plan confirms before anything paid is made. */
+const confirmed = (a: ReturnType<typeof asset>) => ({ ...a, settings:
+  [...a.settings as object[], { key: "confirmed",
+    value: "brief,colours,words,sizes,rights" }] });
 
 /** The plan: a still, three shots, a music bed and a voice that
  * costs more than its estimate. */
 export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "still-one", kind: "picture", attempts: 2,
-    model: "gpt-image-2.6-sunburst", estimate: 80_000, settings: [
+    model: "nano_banana_3", estimate: 80_000, settings: [
       { key: "size", value: "1080x1920" }, { key: "seed", value: "7" }] }),
   asset({ id: "shot-one", kind: "film-from-still", after: ["still-one"],
-    model: "bytedance/seedance-2.5/image-to-video", estimate: 600_000 }),
+    model: "happy_wan", estimate: 600_000 }),
   asset({ id: "shot-two", kind: "film-from-words",
-    model: "bytedance/seedance-2.5/text-to-video", estimate: 600_000,
+    model: "muse_video_2_0", estimate: 600_000,
     settings: [{ key: "size", value: "1080x1920" },
       { key: "seconds", value: "2" }, { key: "seed", value: "140" }] }),
   asset({ id: "shot-three", kind: "film-from-words",
-    model: "bytedance/seedance-2.5/text-to-video", estimate: 600_000,
+    model: "muse_video_2_0", estimate: 600_000,
     settings: [{ key: "size", value: "1080x1920" },
       { key: "seconds", value: "2" }, { key: "seed", value: "250" }] }),
   asset({ id: "music-one", kind: "music", model: "music_v2_5",
@@ -50,7 +54,10 @@ export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "voice-one", kind: "voice", model: "eleven_v4",
     estimate: 10_000, promptData: "A short line to be spoken.",
     settings: [{ key: "language", value: "en" }] }),
-], total: { total: 2_010_000 } });
+].map(confirmed), rejected: [{ covers: ["still-one", "shot-one", "shot-two",
+  "shot-three", "music-one", "voice-one"],
+  notApplicable: "The client's file names the one route." }],
+  total: { total: 2_010_000 } });
 
 const signed = { signOff: { by: "creative-director", date: "2026-12-06" } };
 

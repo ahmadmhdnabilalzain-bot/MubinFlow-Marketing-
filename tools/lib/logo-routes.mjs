@@ -20,7 +20,7 @@ import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
 import { lowerSpec, onlyPantone, pantoneProblems } from
   './logo-pantone.mjs';
 
-const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
+const { marketingLogo } = LIB;
 const BKK = { ...await import(new URL('../../packages/brand-kit/src/'
   + 'index.ts', import.meta.url).href), ...await import(new URL(
   '../../packages/brand-kit/src/geometry.ts', import.meta.url).href) };
@@ -195,18 +195,6 @@ export function routeProblems(routes, earlierMarks = [], sector,
   return out;
 }
 
-/** The route drawn: a lockup in its own colours and face. */
-export function drawRoute(r, name) {
-  if (r.symbol) return symbolLockup(r, name);
-  const logo = marketingLogo(r.mark);
-  const roles = marketingLogoRoles(logo);
-  const set = [r.palette.primary, r.palette.secondary, r.palette.accent];
-  const colours = roles.map((_, i) => i === roles.length - 1
-    ? r.palette.ink : set[i % set.length]);
-  return marketingLogoSvg(r.mark, { name, font: r.font, layout: r.layout,
-    animate: false, part: 'lockup', colours, finish: 'flat' });
-}
-
 /** A face that code cannot change for this name is asked for again
  * before any picture is paid (5bd). */
 async function faceFaults(font, names) {
@@ -256,9 +244,9 @@ async function symbolsFor(drafts, { symbols, sector, names }) {
   return { ok: true, routes };
 }
 
-/** A generated symbol set with the lettering of the code road: the
- * brand kit's own lockup of the route's identity. */
-function symbolLockup(r, name) {
+/** The route drawn: the brand kit's own lockup of its identity, the
+ * name in its drawn lettering (5bd). */
+export function drawRoute(r, name) {
   const ar = r.lettering?.ar?.label;
   const id = BKK.parseIdentity(identityOf(r,
     { tradeName: { en: name, ...ar ? { ar } : {} } }));

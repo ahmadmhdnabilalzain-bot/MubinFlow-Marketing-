@@ -92,7 +92,7 @@ Promise<{ ok: true; j: any } | (MatteFail & { http?: number })> {
       : {}) });
   } catch (e) {
     if (method === "POST" && !mayHaveBeenTaken(e)) {
-      return fail(`runpod: ${(e as Error).message}`);
+      return fail(`runpod: nothing was sent (${(e as Error).message})`);
     }
     return fail("runpod: the call went out and no answer came; whether "
       + "money was taken is not known", { chargeUnknown: true });

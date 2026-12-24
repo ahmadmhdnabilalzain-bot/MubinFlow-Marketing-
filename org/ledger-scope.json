@@ -1265,7 +1265,8 @@
   "5bn": "lead",
   "5bo": "lead",
   "5bf": "all",
-  "5bp": "lead"
+  "5bp": "lead",
+  "5bq": "all"
  },
  "card": {
   "3g": [
@@ -2390,6 +2391,10 @@
    "Every order of every service asks the client which language or",
    "languages, and which dialect if he wants one, before work",
    "starts."
+  ],
+  "5bq": [
+   "An agent writes every picture prompt from the maker's guide, and",
+   "it is reviewed, before the picture is paid. Code never writes it."
   ]
  },
  "more": {

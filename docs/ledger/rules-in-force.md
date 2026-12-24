@@ -2700,3 +2700,7 @@ replaced is left out. The full entry is in LEDGER.md
   opening first and shown to him before the rest. Each round of concepts is read
   against every rule in force by a reader who did not make it, and he is told
   plainly which rules were kept and which broke.
+- 5bq: an agent writes every picture prompt from the maker's guide, and it is
+  reviewed, before the picture is paid. The same five concepts are pictured
+  again; he sees old and new prompts and pictures side by side. The pick of 5bp
+  waits until he has seen them; nothing is built from it before.

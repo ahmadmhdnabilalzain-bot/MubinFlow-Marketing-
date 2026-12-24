@@ -16,6 +16,7 @@ export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
 export { JOB_NEEDS, missingPorts } from "./job-needs";
+export { tryOrderLock, withOrderLock } from "./order-lock";
 export { figuresJobs } from "./figures-jobs";
 export {
   decideLesson, exportMonthly, lessonsNote, resultLessonsStep,
