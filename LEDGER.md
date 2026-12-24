@@ -5134,3 +5134,14 @@ The owner's words are in
   Banana 3 without asking again, each call logged. It covers pictures for
   this site only: no film, no other picture model, no other order. The site
   still goes live only after his yes, its opening shown to him first (5ad).
+- **5bk** (2026-12-24) Owner, asked to approve brief version 10 of
+  mubinflow.ae with the reviews switched on: "the brief is fine. just i
+  think there is no point of mentioning "live" on an app since we are
+  mentioning only ready productions. earlier we mentioned that word cause
+  we had some apps as "coming soon" which is not applicable anymore".
+  Rule: the brief is approved with one change, kept word for word on the
+  order: no product carries a readiness mark on the site or in its brief
+  (no "live", no "coming soon"); a product that is named is ready. The
+  word stays free where it means something else, such as a record that
+  updates as people work. The reviews of this order already have his word
+  in 4yq ("allow all"), one recorded entry a review.

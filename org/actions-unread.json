@@ -83,6 +83,11 @@
    "count": 336
   },
   {
+   "why": "campaign advice: we send none (4uf), no action opens it",
+   "match": "^skills/crm-email-specialist/playbooks/email-campaign\\.md$",
+   "count": 1
+  },
+  {
    "why": "not yet tied to an action: retrieval only today",
    "match": "^skills/",
    "count": 1183

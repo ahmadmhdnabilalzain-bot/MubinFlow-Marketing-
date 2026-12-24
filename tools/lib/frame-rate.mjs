@@ -6,9 +6,9 @@
 //   film       any other film (reel, ad, talking piece): 30 by default,
 //              inside Instagram's range
 // "New" frames are frames that really differ where something moves, so
-// a 24 clip padded to 30 by repeats fails. A clip that never moves is
-// no fault; in one that moves, half a second without a new frame is a
-// freeze unless the shot list names a hold there.
+// a 24 clip padded to 30 by repeats fails. Half a second without a new
+// frame is a freeze unless the shot list names a hold there, and so is
+// a clip that never moves at all: a planned still is a hold over it.
 
 /** Instagram's limits, as Meta publishes them for the interface we
  * post through (page "IG User Media"). A delivery warns when the date
@@ -206,7 +206,10 @@ export function judge(cls, times, changed, holds = []) {
       + `second from ${r2(s.from)} s to ${r2(s.to)} s (${cls} needs `
       + `${r2(floor / SLACK)}; repeated or dropped frames)`);
   }
-  if (spans.length) faults.push(...freezes(times, changed, holds, w.fps));
+  const moved = changed.some((n, i) => i > 0 && n >= PIXELS.new);
+  if (times.length && (spans.length || !moved)) {
+    faults.push(...freezes(times, changed, holds, w.fps));
+  }
   faults.push(...unmeasured(times, changed, spans));
   return { ok: faults.length === 0, cls, faults, frames: times.length,
     writtenFps: r2(w.fps), peakFps: w.peak, constant: w.constant,
@@ -238,11 +241,12 @@ export function judgePage(times, changed) {
   return { ok: faults.length === 0, faults, slowestNewFps, peakFps: peak };
 }
 
-/** The publish context whose file check carries the post's class; a
- * film posted without one is refused by the checker. */
-export function classed(ctx, rateClass) {
+/** The publish context whose file check carries the post's class and
+ * each file's recorded holds; a film posted without a class is refused
+ * by the checker, and so is a still that no hold names. */
+export function classed(ctx, rateClass, holds) {
   const check = ctx.o.check;
   if (!check) return ctx;
   return { ...ctx, o: { ...ctx.o,
-    check: (i) => check({ ...i, rateClass }) } };
+    check: (i) => check({ ...i, rateClass, holds: holds?.[i.file] }) } };
 }

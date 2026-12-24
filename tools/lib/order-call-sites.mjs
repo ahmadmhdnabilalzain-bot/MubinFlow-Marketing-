@@ -59,6 +59,9 @@ const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
+  { file: 'tools/lib/bed-cast-seat.mjs',
+    why: 'it picks one licensed track for the approved script; it writes '
+      + 'nothing of the order' },
   { file: 'tools/lib/voice-cast-seat.mjs',
     why: 'it picks one voice row for the character the prepared list, '
       + 'written from the order, names; it writes nothing of the order' },

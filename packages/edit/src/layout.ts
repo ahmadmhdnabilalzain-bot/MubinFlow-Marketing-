@@ -42,3 +42,11 @@ export function layout(t: Timeline): Placed[] {
 /** Frames in the whole film: the end of the last clip. */
 export const totalFrames = (t: Timeline): number =>
   Math.max(1, ...layout(t).map((p) => p.start + p.frames));
+
+/** Each held clip's stretch of the film, in seconds, with its name: a
+ * freeze the frame-rate check takes as planned (rule 5ai). */
+export const timelineHolds = (t: Timeline):
+  { from: number; to: number; name: string }[] => layout(t)
+  .filter((p) => p.clip.hold !== undefined)
+  .map((p) => ({ from: p.start / t.canvas.fps,
+    to: (p.start + p.frames) / t.canvas.fps, name: p.clip.effect! }));

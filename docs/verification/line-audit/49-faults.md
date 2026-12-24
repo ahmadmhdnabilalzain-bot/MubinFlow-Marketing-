@@ -474,3 +474,9 @@ One entry a fault. Line numbers are those before the mend.
 - skills/media-generation/choosing-models.md line 45: said: "use one take when
   one cast and world must hold"; now: "one call a shot; several only for
   planned quick cuts with a kept result"; why: settled answers.
+
+## Sweep 7
+
+- skills/media-generation/choosing-models.md line 99: said: sources cited after
+  the upscaling rule; earlier rule wording; now: sources cited after their own
+  claim, then the one rule; why: Our rule must not look like a source claim.

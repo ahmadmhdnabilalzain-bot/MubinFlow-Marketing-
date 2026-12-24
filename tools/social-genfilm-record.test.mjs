@@ -92,12 +92,13 @@ test('a host with no record door writes no record', async () => {
   assert.equal(r.records, undefined);
   assert.ok(!fs.readdirSync(dir).some((f) => f.endsWith('.record.json')));
 });
-test('a real order with the record door carries the records in its '
-  + 'files and its zip', () => {
+// ruled 24 December: the made records stay with us, not in the zip
+test('a real order with the record door keeps its records and hands the '
+  + 'client the film without them', () => {
   const x = b.got.record;
   assert.equal(x.ok, true, x.message);
-  assert.deepEqual(x.files, ['p1.mp4', 'p1-s1.record.json',
-    'p1-s2.record.json', 'p1.record.json', 'p1.png']);
+  assert.equal(x.records.count, 3);
+  assert.deepEqual(x.files, ['p1.mp4', 'p1.png']);
   assert.equal(x.delivered, true);
-  assert.equal(x.inZip, true);
+  assert.deepEqual(x.inZip, { film: true, records: false });
 });

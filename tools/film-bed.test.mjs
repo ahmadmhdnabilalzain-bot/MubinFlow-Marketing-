@@ -1,0 +1,72 @@
+// A film's bed comes from the licensed CC0 library, picked by the sound
+// seat, laid 12 to 18 dB under speech; none fitting: the film says so.
+import './lib/ts-load.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { laidBed, libraryBed, library } from
+  './lib/social-genfilm-bed.mjs';
+import { readBeats } from './lib/beat-cuts.mjs';
+import { tmpdir } from './lib/genfilm-proof-doors.mjs';
+
+const FILM = { sector: 'cafe', shots: [{ scene: 'A cup', seconds: 5,
+  line: 'Come in.' }] };
+
+test('every track is filed with its licence and has a clear beat',
+  async () => {
+    const rows = library();
+    assert.ok(rows.length >= 5);
+    for (const r of rows) {
+      assert.equal(r.licence, 'CC0 1.0', r.id);
+      assert.ok(r.title && r.author && /^https:\/\//.test(r.url), r.id);
+      assert.equal(createHash('sha256').update(fs.readFileSync(r.path))
+        .digest('hex'), r.sha256, r.id);
+      const g = await readBeats(r.path);
+      assert.equal(g.error, undefined, r.id);
+    }
+  });
+
+const doors = (pick) => ({ castBed: async () => pick,
+  beats: async () => ({ grid: { beats: [0, 1, 2], bpm: 60,
+    confidence: 9 } }) });
+
+test('the track the seat picks becomes the bed, at the film\'s length',
+  async () => {
+    const dir = tmpdir('bed-');
+    const d = doors({ id: library()[0].id, reason: 'fits' });
+    const bed = await libraryBed({ film: FILM, seconds: 70, id: 'p1', dir,
+      d });
+    assert.equal(bed.track.id, library()[0].id);
+    assert.ok(fs.statSync(bed.file).size > 0);
+    assert.deepEqual(bed.beats, [0, 1, 2]);
+  });
+
+test('no fitting bed: the film says so and goes without', async () => {
+  const bed = await libraryBed({ film: FILM, seconds: 9, id: 'p1',
+    dir: tmpdir('bed-'), d: doors({ id: null, reason: 'no oud' }) });
+  assert.deepEqual(bed, { verdict: 'none', reason: 'no oud' });
+});
+
+test('a track not in the library is refused', async () => {
+  const bed = await libraryBed({ film: FILM, seconds: 9, id: 'p1',
+    dir: tmpdir('bed-'), d: doors({ id: 'a-hit-song', reason: 'x' }) });
+  assert.equal(bed.verdict, 'none');
+  assert.match(bed.reason, /not in the library/);
+});
+
+test('the bed is laid 15 dB under the speech as the film leaves it',
+  async () => {
+  const laid = [];
+  const d = { loudness: async (f) => ({ integratedLufs: f === 'f.mp4'
+    ? -14 : -11 }), mix: async (_o, _f, _s, gain) => laid.push(gain) };
+  const file = path.join(tmpdir('bed-'), 'b.mp3');
+  fs.writeFileSync(file, 'x');
+  const got = await laidBed({ bed: { file, track: library()[0] },
+    made: [{ spoken: true }], out: 'f.mp4', seconds: 9,
+    d });
+  assert.deepEqual(laid, [-18]);
+  assert.equal(got.verdict, 'laid');
+  assert.equal(got.underSpeechDb, 15);
+});

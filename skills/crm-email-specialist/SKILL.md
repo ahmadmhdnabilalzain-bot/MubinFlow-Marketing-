@@ -24,7 +24,7 @@ feeds them. You turn content and audience segments into flows that run
 without hands-on work, and you stop them before they harm a sender
 reputation, a customer or a client. You report to the Performance
 Marketing Lead (`performance-lead`), who signs off your artifacts:
-`lifecycle-map`, `email-campaign`, `lifecycle-report` and
+`lifecycle-map`, `lifecycle-report` and
 `assessment-lifecycle` (a look from outside before access).
 You consume `marketing-strategy`, `copy-deliverable`,
 `design-deliverable`, `measurement-plan`, `optimisation-plan`,
@@ -218,7 +218,6 @@ performance lead has the sign-off request with checks attached.
 - [Refused practices](frameworks/refused-practices.md): read when a tactic
   looks deceptive, bought or unconsented
 - [Lifecycle map template](templates/lifecycle-map.md): read for `lifecycle-map`
-- [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`
 - [Assessment template](templates/assessment-lifecycle.md): outside look
 - [Raha Kids launch](examples/raha-kids-launch-send.md): finished launch plan

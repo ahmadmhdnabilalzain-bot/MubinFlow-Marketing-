@@ -19,6 +19,8 @@ import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
 import { finishOf, matchLook } from './social-genfilm-finish.mjs';
 import { bedOf, beatCut, beatRecord, trimmed }
   from './social-genfilm-assemble.mjs';
+import { libraryBed } from './social-genfilm-bed.mjs';
+import { handed } from './social-genfilm-deliver.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { emiratiFault } from './national-dress.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
@@ -60,7 +62,9 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models, list: gate.list });
   } catch (e) {
-    return { error: String(e?.message ?? e) };
+    // a spent door holds the film: no writer is asked to mend it
+    return { ...(e?.unprepared ? { unprepared: true } : {}),
+      error: String(e?.message ?? e) };
   }
 }
 
@@ -185,8 +189,9 @@ async function measures({ made, speaker, d }) {
  * beat (`film.beat`), and the shots fitted: files to join and record. */
 async function assembled({ film, made, id, dir, d }) {
   const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const bed = await bedOf({ film, seconds: Math.ceil(secs) + 1, id, dir,
-    d });
+  const want = { film, seconds: Math.ceil(secs) + 1, id, dir, d };
+  // generated music where a film asks for it, else the licensed library
+  const bed = film.score ? await bedOf(want) : await libraryBed(want);
   const cut = await beatCut({ made, bed, id, dir, d });
   // with no beat to cut on, the handles still come off
   const files = cut ? cut.files : await trimmed({ made, id, dir, d });
@@ -207,7 +212,7 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: r.animatic.file,
-    soundPlan: r.sound,
+    soundPlan: r.sound, deliver: handed({ fin, id, dir }),
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, ...(m.model ? { model: m.model,
@@ -265,7 +270,8 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
     d });
   await d.join(files, out);
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
-    : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
+    : bed && film.score
+      ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d });
   const rate = await rated({ film, made, files, out, d });

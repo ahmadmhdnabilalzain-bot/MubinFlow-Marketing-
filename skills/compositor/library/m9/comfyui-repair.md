@@ -8,7 +8,7 @@ Verified: 2026-12-14
 
 When you need X, read from the line of Y:
 - A hole to fill in a still or one frame: "Inpaint".
-- A soft frame to enlarge: "Upscale".
+- A finished still to enlarge for print: "Upscale".
 - Can the model be used on a client job: "Licences".
 - Which tool for which brief: "## Choosing".
 
@@ -45,8 +45,11 @@ edges, and as `tools.md` ("Measures from frames") for colour distance.
 
 Rule: an ESRGAN-type upscaler is a model file in `models/upscale_models`,
 loaded by the UpscaleModelLoader node and applied by the
-ImageUpscaleWithModel node [S10813]. Use it on stills only: a film
-takes no generation upscaler (4pa, 5ay). See
+ImageUpscaleWithModel node [S10813].
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
+This kind paints new texture: keep a result only where a 100 per cent check
+shows no detail added. See
 `playbooks/enlarge-and-add-frames.md` and
 `frameworks/enlargement-and-added-frames.md` for the limits and the
 cost of each route. Real-ESRGAN's code is BSD-3; its weights' terms
@@ -68,7 +71,8 @@ Trap: an enlarged face with new teeth; a logo with new letters.
 
 - Fits: a still frame with a small hole on a soft background (a
   stray cable, a wall mark) when the clean-plate route has nothing.
-- Fits: a one-off enlargement of a hero still with no better source.
+- Fits: a one-off enlargement of a hero still for print, under the rule
+  above, with no better source.
 - Does not fit: a moving face, a product label, a legal notice, a
   document, a landmark; a person's likeness without consent.
 - Does not fit: a job with no GPU time or no one to read the licence.

@@ -339,7 +339,7 @@ test('the real files carry the tools and no shell', () => {
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
       'media_make', 'media_render', 'meeting_call', 'meeting_close',
-      'meeting_contribute', 'meeting_read', 'message_send', 'platform_read',
+      'meeting_contribute', 'meeting_read', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_check', 'site_look', 'site_speed', 'site_survey',
       'site_workspace',
@@ -658,13 +658,13 @@ test('a standing release starts at the level of the role\'s own cells', () => {
 test('a role lists the tools of its own', () => {
   const callers = [{ tool: 'brand_kit', roles: ['aide'] },
     { tool: 'media_make', act: 'judge', roles: ['aide'] },
-    { tool: 'message_send', roles: ['boss'] }];
+    { tool: 'reply_send', roles: ['boss'] }];
   const files = generate(fixture(), { ...CTX, callers });
   const body = files['agents/aide/agent.md'];
   assert.match(body, /### Tools of your own/);
   assert.match(body, /- `brand_kit`: build the brand kit/);
   assert.match(body, /- `media_make`, act `judge`: accept or refuse/);
-  assert.ok(!body.includes('`message_send`'));
+  assert.ok(!body.includes('`reply_send`'));
 });
 
 test('a tool of its own with no note stops the build', () => {

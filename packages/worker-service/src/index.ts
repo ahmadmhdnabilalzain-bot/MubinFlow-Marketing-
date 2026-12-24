@@ -15,6 +15,7 @@ export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
+export { JOB_NEEDS, missingPorts } from "./job-needs";
 export { figuresJobs } from "./figures-jobs";
 export {
   decideLesson, exportMonthly, lessonsNote, resultLessonsStep,

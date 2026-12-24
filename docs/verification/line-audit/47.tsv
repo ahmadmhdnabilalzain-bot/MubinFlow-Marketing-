@@ -68,13 +68,13 @@ skills/web-developer/templates/cap-camera-starter/README.md	19	7d0b7b3aa336	e7d2
 skills/web-developer/templates/cap-depth-starter/LICENCE.md	8	466b765a3b89	-	0	States licences of the depth starter's plates
 skills/web-developer/templates/cap-depth-starter/README.md	20	9ae2d9490dd4	-	0	seed the depth starter with plates and client words
 skills/web-developer/templates/cap-gpgpu-starter/LICENCE.txt	4	69a04072f65b	-	0	States posters and noise code licence for particles
-skills/web-developer/templates/cap-gpgpu-starter/README.md	13	90c849ca983b	-	0	Seeds tens of thousands of morphing points
+skills/web-developer/templates/cap-gpgpu-starter/README.md	14	b4c5c682413f	-	0	Seeds tens of thousands of morphing points
 skills/web-developer/templates/cap-perf-starter/LICENCE.txt	6	30aebbec1b08	-	0	Lists poster renders and library licences for perf
 skills/web-developer/templates/cap-perf-starter/README.md	75	73c7f52fb324	-	0	Seeds a poster-first 3D hero within blocking budget
 skills/web-developer/templates/cap-physics-starter/LICENCE.txt	9	08686353659c	-	0	States grain asset and physics library licences
 skills/web-developer/templates/cap-physics-starter/README.md	14	107c811a61f9	-	0	Seeds magnetic buttons and a Rapier drag pile
 skills/web-developer/templates/cap-scrollseq-starter/LICENCE.md	6	072d34c5326a	-	0	States that frames come from project renders
-skills/web-developer/templates/cap-scrollseq-starter/README.md	21	00a9fbabbff4	-	0	Seeds a pinned frame sequence driven by scroll
+skills/web-developer/templates/cap-scrollseq-starter/README.md	30	bf6ef3b4c97c	-	0	Seeds a pinned frame sequence driven by scroll
 skills/web-developer/templates/cap-shaders-starter/README.md	49	90aa2076dd6f	-	0	seed and edit the shader hero starter
 skills/web-developer/templates/cap-shaders-starter/licence.md	10	01699e12d319	-	1	States noise and poster licences of the shader starter
 skills/web-developer/templates/cap-transitions-starter/LICENCE.md	8	14987231e9ed	-	0	States licences for the persistent world starter

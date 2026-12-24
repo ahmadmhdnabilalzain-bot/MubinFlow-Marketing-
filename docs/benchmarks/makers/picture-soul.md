@@ -6,7 +6,9 @@ Higgsfield's own model, so there is no separate maker. A fact the pages
 do not state is marked "not found". Nothing was generated.
 
 Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
-lay lettering by code and use no generation upscaler.
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 Soul is not one of ours.
 
 ## Models

@@ -42,6 +42,16 @@ it true at every handover (LEDGER 4zr).
 - Study answers can be invented: compare them with data.json and the
   caption, and look at the tokens in.
 
+## Joining
+
+- One join a command, or stop the chain at the first clash: a chain that
+  ran on committed the conflict marks once (nothing was pushed).
+  `git grep -nE "^(<<<<<<<|>>>>>>>) "` before every commit of a join.
+- Tests that read the pool fail with "port run failed" when the generated
+  index is stale: run regen.sh first, then judge.
+- GitHub's "types" check is the judge of types: a full local typecheck
+  takes over ten minutes here.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,

@@ -227,6 +227,11 @@ export async function genFilmPorts(o) {
       return castVoice({ want: wantOf(film, list), list: o.voiceList,
         pick: (rows, want) => pickVoice({ o, rows, want }) });
     },
+    /** The sound seat picks the bed from the licensed library. */
+    async castBed({ film, rows }) {
+      const { pickBed } = await import('./bed-cast-seat.mjs');
+      return pickBed({ o, film, rows });
+    },
     async speech(line) {
       const { voicePlan } = await import('./voice-cast.mjs');
       await voicePlan({ read: o.account });
@@ -279,6 +284,7 @@ export async function genFilmPorts(o) {
     secrets: () => [process.env.FAL_KEY, process.env.FAL_API_KEY,
       process.env.ELEVENLABS_API_KEY, o.brief?.business].filter(Boolean),
     ...(await finishPorts({ musicPlanInPlace: o.musicPlanInPlace,
+      brief: o.brief,
       async music({ prompt, seconds: secs }) {
       const { elevenMusic } = await mod(
         'packages/media-gen/src/eleven-music.ts');

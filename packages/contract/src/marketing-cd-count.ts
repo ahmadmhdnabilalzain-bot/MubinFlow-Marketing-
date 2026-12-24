@@ -84,9 +84,9 @@ export type MarketingCdView = { viewport: { w: number; h: number };
 export type MarketingCdFocal = { count: number; headline: number;
   pictures: number; action: number };
 
-/** The focal points above the fold of a capture's view: the headline
- * (one), each picture filling a tenth of the screen or more, and the
- * action (one, however many buttons). */
+/** The focal points above the fold of a capture's view: the headline,
+ * the action and the first picture filling a tenth of the screen or more
+ * are one composition; each further such picture is one more. */
 export function marketingCdFocal(view: MarketingCdView): MarketingCdFocal {
   const { w, h } = view.viewport;
   const above = view.sections.filter((s) => s.box.y < h);
@@ -97,6 +97,7 @@ export function marketingCdFocal(view: MarketingCdView): MarketingCdFocal {
     shown(i.box) >= MARKETING_CD_FOCAL_SHARE * w * h).length;
   const headline = above.some((s) => s.heading.trim() !== "") ? 1 : 0;
   const action = above.some((s) => s.buttons.length > 0) ? 1 : 0;
-  return { count: headline + pictures + action, headline, pictures,
-    action };
+  const composition = headline + pictures + action > 0 ? 1 : 0;
+  const count = composition + Math.max(0, pictures - 1);
+  return { count, headline, pictures, action };
 }
