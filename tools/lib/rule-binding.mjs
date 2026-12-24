@@ -3,6 +3,7 @@
 // other action are sent everything; the code checks do not change.
 import fs from "node:fs";
 import path from "node:path";
+import { withActions } from './actions.mjs';
 
 const json = (root, f) => {
   const p = path.join(root, "org", f);
@@ -67,6 +68,16 @@ export function stepBlocks(blocks, step, root) {
   return ids ? blocks.filter(([name]) => binds(map, name, ids)) : blocks;
 }
 
+/** Whether an action's guides are sent at a step with a row: its own
+ * actions, a motion style and the document's own guides. */
+export function stepKeeps(step, root) {
+  const ids = step && json(root, "rule-actions.json")?.steps?.[step];
+  return (id) => {
+    const bare = id.replace(/^judge:/, "");
+    return !ids || ids.includes(bare) || /^(motion-style|doc-)/.test(bare);
+  };
+}
+
 /** A paragraph this long is worth sending only once. */
 const REPEAT_MIN = 200;
 
@@ -81,3 +92,12 @@ export function unrepeated(message, system) {
     return !again;
   }).join("\n\n");
 }
+
+/** The row each flow's calls are bounded by. */
+const STEP_OF = { 'website-concept': 'web-concept',
+  'website-design': 'website-design', 'social-design': 'social-design' };
+
+/** Runs `fn` with every call in it inside the flow's step, so the maker
+ * and its reviewers read one prefix (4vc). Other flows run as they are. */
+export const inRuleStep = (flow, fn) => (STEP_OF[flow]
+  ? withActions({ ruleStep: STEP_OF[flow] }, fn) : fn());

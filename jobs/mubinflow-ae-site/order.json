@@ -1565,6 +1565,19 @@
           "to": "The site shows three live products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price, no roadmap and nothing marked as coming (LEDGER 4ya, 5bi)."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "the brief is fine. just i think there is no point of mentioning \"live\" on an app since we are mentioning only ready productions. earlier we mentioned that word cause we had some apps as \"coming soon\" which is not applicable anymore",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "No product carries a readiness mark: no \"live\" and no \"coming soon\", in the brief, copy, cards or page; a product that is named is ready. \"Live\" may stay where it means something else, such as a record that updates as people work or the go-live step of a set-up; where a reader could take it for a status, reword it (\"one shared record\"). The site shows three products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price and no roadmap (LEDGER 4ya, 5bi, 5bk)."
+        }
+      ]
     }
   ],
   "spend": {

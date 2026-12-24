@@ -1260,6 +1260,9 @@
   "5bi": "lead",
   "5bj": "lead",
   "5bk": "lead",
+  "5bl": "lead",
+  "5bm": "lead",
+  "5bn": "lead",
   "5bf": "all"
  },
  "card": {
@@ -3810,6 +3813,9 @@
   "5bh": "order of the lead's work; the tie rule stands in org/settled",
   "5bi": "the offer of our own site only",
   "5bj": "a spending approval for one order",
+  "5bm": "tooling, providers or models chosen by the lead",
+  "5bn": "tooling, providers or models chosen by the lead",
+  "5bl": "a review lift for one order",
   "5bk": "one order's brief approval and a word off its products",
   "5az": "the audit of the pool",
   "4rn": "replaced by 4yc: websites have no change lock",

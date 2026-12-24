@@ -27,9 +27,8 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
   and [run counts](service-run-counts.md), tokens counted 2026-12-10,
   no cache credit. A task with no counted run takes the nearest counted
   run of the same kind, tagged [estimate].
-- Pictures at Nano Banana 3 4K USD 0.113 [S35494] in these figures;
-  the only route is fal at USD 0.133 (4pc), so re-price them at the
-  next refresh ([rate card](rate-card.md)). GPU at L40S USD 1.09
+- Pictures at Nano Banana 3 4K on fal, USD 0.133 (`org/packages.json`),
+  the only route (4pc; [rate card](rate-card.md)). GPU at L40S USD 1.09
   an hour with 20% [S6] ([rate card](rate-card.md)). Ad spend is the
   client's, never here (4hn).
 
@@ -90,8 +89,8 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly base: Fable 83.69; mix 22.10.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 32.28; mix 8.66.
 - AI-answer and rank queries (below): USD 31.22
-- 8 hero pictures x 4 tries, Nano Banana 3 4K: USD 3.62
-- Monthly Claude with rework: Fable 115.97; mix 30.76; fees 34.84.
+- 8 hero pictures x 4 tries, Nano Banana 3 4K: USD 4.26
+- Monthly Claude with rework: Fable 115.97; mix 30.76; fees 35.48.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Baseline audit, six reads: SEO spec. S, 6 x 0.618 = 3.71
 - Prompt set, 50 prompts AR+EN: strategist S, 2 x 0.704 = 1.41
@@ -104,7 +103,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 4.41; mix 1.10.
 - Baseline query run, once: USD 31.22
 - One-off Claude with rework: Fable 22.40; mix 5.60; fees 31.22.
-- **Monthly total**: Fable worst case USD 150.80; 4hg mix USD 65.60.
+- **Monthly total**: Fable worst case USD 151.45; 4hg mix USD 66.24.
 - **One-off**: Fable USD 53.62; mix USD 36.82.
 - Queries: 50 prompts x 4 engines x 4 weeks = 800 a month. ChatGPT 13.20 (web
   search USD 10 per 1,000 [S35495] plus 3,000 in and 800 out at USD 8/40);
@@ -178,18 +177,18 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Hand over: logo des. S, 1 x 0.389 = 0.39
 - One-off base: Fable 59.90; mix 19.94.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 27.05; mix 9.24.
-- Exploration images 5 x 20 = 100: USD 11.30
-- Mock-ups 5 routes x 6 x 4 tries = 120: USD 13.56
-- Refinement 2 rounds x 8 x 4 tries = 64: USD 7.23
-- Icon set 24 x 3 tries = 72: USD 8.14
-- Imagery 20 x 4 tries = 80: USD 9.04
-- Template pictures 10 x 4 tries = 40: USD 4.52
+- Exploration images 5 x 20 = 100: USD 13.30
+- Mock-ups 5 routes x 6 x 4 tries = 120: USD 15.96
+- Refinement 2 rounds x 8 x 4 tries = 64: USD 8.51
+- Icon set 24 x 3 tries = 72: USD 9.58
+- Imagery 20 x 4 tries = 80: USD 10.64
+- Template pictures 10 x 4 tries = 40: USD 5.32
 - Motion logo render, 150 frames x 5 s x 2 passes, L40S +20%: USD 0.55
 - Clash search, 200 web searches, Perplexity: USD 0.50
-- One-off Claude with rework: Fable 86.94; mix 29.18; fees 54.83.
-- Logo alone: Fable USD 141.78; mix USD 84.01.
+- One-off Claude with rework: Fable 86.94; mix 29.18; fees 64.36.
+- Logo alone: Fable USD 151.30; mix USD 93.54.
 - **One-off, whole package** (logo, 3 card drafts, stamp): Fable USD
-  157.97; mix USD 88.40.
+  167.57; mix USD 98.01.
 - Cards and stamp, inside the logo package (4ht, 4hu, 4hv; * is
   quality-gated; unit runs from [run counts](service-run-counts.md)):
 - Open the kit job, cards and stamp: kit des. S, 1 x 0.567 = 0.57
@@ -209,12 +208,12 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Cards and stamp base: Fable 11.45; mix 2.86.
 - Cards and stamp rework, x1.5 on the * tasks [estimate]: Fable 4.29;
   mix 1.07.
-- Pictures, worst case 4 stills (3 drafts, 1 finished) at 0.113: USD
-  0.45. The files are vectors; the print itself is the client's.
-- Cards and stamp: Fable USD 16.19; mix USD 4.39.
+- Pictures, worst case 4 stills (3 drafts, 1 finished) at 0.133: USD
+  0.53. The files are vectors; the print itself is the client's.
+- Cards and stamp: Fable USD 16.27; mix USD 4.47.
 - All one-off: a project, no monthly part. The 5 route builds use the counted
   `build three` run (0.946) each. Templates use the mean of the counted kit
-  runs, 0.566 [estimate]. Images are Nano Banana 3 4K at 0.113 [S35494], the
+  runs, 0.566 [estimate]. Images are Nano Banana 3 4K at 0.133, the
   tries counted as images.
 - Files: logo-designer `logo-method`, `build-the-routes`,
   `present-the-routes`, `run-the-revision-rounds`, `short-guidelines`;
@@ -223,12 +222,12 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 ## Totals, USD; old (report 6) in brackets
 | Service | Month, Fable | Month, mix | Once, Fable | Once, mix |
 |---|---|---|---|---|
-| 1 Search | 150.80 (94.42) | 65.60 (46.12) | 53.62 (42.82) | 36.82 (29.33) |
+| 1 Search | 151.45 (94.42) | 66.24 (46.12) | 53.62 (42.82) | 36.82 (29.33) |
 | 2 Scheduling | 49.86 (46.24) | 34.97 (34.06) | 8.63 (6.03) | 2.16 (1.51) |
-| 3 Logo package | - (-) | - (-) | 157.97 (34.25) | 88.40 (14.60) |
-| 4 Paid ads | 178.88 (74.56) | 72.49 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
+| 3 Logo package | - (-) | - (-) | 167.57 (34.25) | 98.01 (14.60) |
+| 4 Paid ads | 182.08 (74.56) | 75.69 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
 | 5 Community | 64.05 (32.75) | 16.09 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
-| 6a Website | - (-) | - (-) | 126.80 (39.23) | 33.39 (11.50) |
+| 6a Website | - (-) | - (-) | 115.75 (39.23) | 30.94 (11.50) |
 | 6b Email, ref. | 43.76 (284.73) | 25.95 (264.87) | 10.87 | 4.05 |
 
 6b is reference only: email is not offered (4hq), WhatsApp left out (4ho).
@@ -240,7 +239,7 @@ margin or flag is worked here (pricing is parked, 4qq, 4qy).
 - Logo package (4ho, 4ht, 4hu): covers the logo, three business card
   drafts with one finished card (both faces) and the company stamp in
   blue and black; cost only, as in the totals above.
-- Ads with replies (4hq) is sections 4 + 5 as one service: USD 242.93 a
+- Ads with replies (4hq) is sections 4 + 5 as one service: USD 246.13 a
   month at worst case, the Zernio inbox meter included: 10,000 outbound
   messages a month free per team, then USD 1 per 10,000 [S14624]. At a
   worst case of 1,000 replies a month it is USD 0.10 a client; the

@@ -169,26 +169,26 @@ docs/benchmarks/raw/ufcmena/gemini/Dgw3LuNIOuU.md	49	0a2aa371c24b	-	0	evidence: 
 docs/benchmarks/raw/ufcmena/gemini/Dgx-Z1jiMA1.md	52	0b5c924356a0	-	0	evidence: four-slide fighter resume poster carousel
 docs/benchmarks/raw/ufcmena/gemini/DgxA-U3iInv.md	54	318d87b732b9	70a0cf92e261	1	evidence: eight-slide studio portrait carousel
 docs/benchmarks/raw/ufcmena/gemini/Dgxyka_o0Tk.md	62	8afffc4931b3	-	0	evidence: 37s tense staredown to knockout highlight
-docs/benchmarks/raw/zouhair_benghano/cost.md	27	8320946aea27	-	0	evidence: cost log for 18 reel analyses, sums check
-docs/benchmarks/raw/zouhair_benghano/gemini/CSxoGw3Ijej.md	59	4b541fd0c9f3	-	0	evidence: rap promo split screen, street crowds and wheelies
-docs/benchmarks/raw/zouhair_benghano/gemini/CXMXimllC6l.md	69	1a2b247e4562	-	0	evidence: rap video portrait collage, night and beach
-docs/benchmarks/raw/zouhair_benghano/gemini/Cet8OvjIlay.md	59	07fd968ea4bc	-	0	evidence: rap teaser with fisheye and static banners
-docs/benchmarks/raw/zouhair_benghano/gemini/Cgo92isjbd8.md	62	a3e566debae7	-	0	evidence: rural rap promo with cows and cliff drone
-docs/benchmarks/raw/zouhair_benghano/gemini/Chkg80HFKU4.md	67	bf9e66b353ec	-	0	evidence: youth street-bike music teaser with release banner
-docs/benchmarks/raw/zouhair_benghano/gemini/Ci3IilJoppZ.md	64	86266956f2cd	-	0	evidence: square car-and-flags music promo
-docs/benchmarks/raw/zouhair_benghano/gemini/Cnp-BYYIpbf.md	77	5b1ddb6ef788	-	0	evidence: French rap teaser, chandelier and night scenes
-docs/benchmarks/raw/zouhair_benghano/gemini/DDzSkpzoIoX.md	61	38fa1d24e853	-	0	evidence: Doha souq night montage with whip-pans
-docs/benchmarks/raw/zouhair_benghano/gemini/DO6hnySDc_3.md	56	f4d2ec3ac8de	-	0	evidence: Doha waterfront and dhow travel montage
-docs/benchmarks/raw/zouhair_benghano/gemini/DQ1_ahPDXfn.md	56	33a871d87caa	-	0	evidence: Doha flow montage ending in drift smoke
-docs/benchmarks/raw/zouhair_benghano/gemini/DQUyVjhjg8E.md	86	b4aeafb4bc7c	-	0	evidence: Morocco travel short with restarted narration
-docs/benchmarks/raw/zouhair_benghano/gemini/DS9zionDVe8.md	58	7282652e6f90	-	0	evidence: New Year fireworks short, CGI-looking towers
-docs/benchmarks/raw/zouhair_benghano/gemini/DWrKYmIjQBH.md	80	a678c405eca9	-	0	evidence: Doha poetic travel montage with captions
-docs/benchmarks/raw/zouhair_benghano/gemini/DXQBn7oDAw4.md	63	96e62c57951a	-	0	evidence: Hot Wheels event highlight with VFX filters
-docs/benchmarks/raw/zouhair_benghano/gemini/DZxWZp5tzs4.md	67	7b959a6402e9	-	0	evidence: Doha travel montage from camera and souq
-docs/benchmarks/raw/zouhair_benghano/gemini/DdMD1h8OKuP.md	69	a08366b36a60	-	0	evidence: Istanbul poetic travel film with voice-over
-docs/benchmarks/raw/zouhair_benghano/gemini/Ddb5fOgyJa_.md	59	abc84f360b2e	-	0	evidence: vertical versus widescreen Istanbul hook clip
-docs/benchmarks/raw/zouhair_benghano/gemini/DeHUHOwOJFf.md	61	eabe85b32b4c	-	0	evidence: 11s airport and beach montage with caption
-docs/benchmarks/raw/zouhair_benghano/pending.md	3	6bbc6f0a1a6d	-	0	evidence: pending list states every piece was viewed
+docs/benchmarks/raw/reference-filmmaker/cost.md	27	f3ab148bab1a	-	1	evidence: cost log for 18 reel analyses, sums check
+docs/benchmarks/raw/reference-filmmaker/gemini/CSxoGw3Ijej.md	59	4b541fd0c9f3	-	0	evidence: rap promo split screen, street crowds and wheelies
+docs/benchmarks/raw/reference-filmmaker/gemini/CXMXimllC6l.md	69	1a2b247e4562	-	0	evidence: rap video portrait collage, night and beach
+docs/benchmarks/raw/reference-filmmaker/gemini/Cet8OvjIlay.md	59	07fd968ea4bc	-	0	evidence: rap teaser with fisheye and static banners
+docs/benchmarks/raw/reference-filmmaker/gemini/Cgo92isjbd8.md	62	a3e566debae7	-	0	evidence: rural rap promo with cows and cliff drone
+docs/benchmarks/raw/reference-filmmaker/gemini/Chkg80HFKU4.md	67	bf9e66b353ec	-	0	evidence: youth street-bike music teaser with release banner
+docs/benchmarks/raw/reference-filmmaker/gemini/Ci3IilJoppZ.md	64	86266956f2cd	-	0	evidence: square car-and-flags music promo
+docs/benchmarks/raw/reference-filmmaker/gemini/Cnp-BYYIpbf.md	77	5b1ddb6ef788	-	0	evidence: French rap teaser, chandelier and night scenes
+docs/benchmarks/raw/reference-filmmaker/gemini/DDzSkpzoIoX.md	61	38fa1d24e853	-	0	evidence: Doha souq night montage with whip-pans
+docs/benchmarks/raw/reference-filmmaker/gemini/DO6hnySDc_3.md	56	f4d2ec3ac8de	-	0	evidence: Doha waterfront and dhow travel montage
+docs/benchmarks/raw/reference-filmmaker/gemini/DQ1_ahPDXfn.md	56	33a871d87caa	-	0	evidence: Doha flow montage ending in drift smoke
+docs/benchmarks/raw/reference-filmmaker/gemini/DQUyVjhjg8E.md	86	b4aeafb4bc7c	-	0	evidence: Morocco travel short with restarted narration
+docs/benchmarks/raw/reference-filmmaker/gemini/DS9zionDVe8.md	58	7282652e6f90	-	0	evidence: New Year fireworks short, CGI-looking towers
+docs/benchmarks/raw/reference-filmmaker/gemini/DWrKYmIjQBH.md	80	a678c405eca9	-	0	evidence: Doha poetic travel montage with captions
+docs/benchmarks/raw/reference-filmmaker/gemini/DXQBn7oDAw4.md	63	96e62c57951a	-	0	evidence: Hot Wheels event highlight with VFX filters
+docs/benchmarks/raw/reference-filmmaker/gemini/DZxWZp5tzs4.md	67	7b959a6402e9	-	0	evidence: Doha travel montage from camera and souq
+docs/benchmarks/raw/reference-filmmaker/gemini/DdMD1h8OKuP.md	69	a08366b36a60	-	0	evidence: Istanbul poetic travel film with voice-over
+docs/benchmarks/raw/reference-filmmaker/gemini/Ddb5fOgyJa_.md	59	abc84f360b2e	-	0	evidence: vertical versus widescreen Istanbul hook clip
+docs/benchmarks/raw/reference-filmmaker/gemini/DeHUHOwOJFf.md	61	eabe85b32b4c	-	0	evidence: 11s airport and beach montage with caption
+docs/benchmarks/raw/reference-filmmaker/pending.md	3	671940e3ad7d	-	1	evidence: pending list states every piece was viewed
 docs/benchmarks/repos/AtlasCloudAI-awesome-seedance-2.5-prompts-skills.md	140	09c9988048c9	ef5d1f9bb62d	1	prompt list study: verifiability and scope-sort ideas, adapt proposed
 docs/benchmarks/repos/ChrisChen667788-wind-comic.md	132	c7193c76397b	-	0	short drama studio study: look frame and scoring gate ideas
 docs/benchmarks/repos/Evolink-AI-GPT-Image-2-Seedance-2.5-Workflow.md	109	6d30a3edb4e1	f3b21c647ed5	1	picture-then-film workflow study: approval and receipt rules

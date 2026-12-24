@@ -38,8 +38,8 @@ SMS or web chat. Do not use to decide legal wording; escalate that.
 2. Ground replies in an approved knowledge list; no free invention of
    facts. Done when 30 test questions, 10 of them traps, give no
    invented price or promise.
-3. Always offer "talk to a person"; any hand-over trigger from the
-   [WhatsApp playbook](../playbooks/whatsapp-marketing.md) fires it.
+3. Always offer "talk to a person"; any hand-over trigger on the
+   account fires it.
 4. Log every exchange with the CRM contact; automated readers (the reader panel)
    read a sample of 20 a week at launch, then 10. [judgment]
 5. Handle Arabic and English; reply in the language of the message.

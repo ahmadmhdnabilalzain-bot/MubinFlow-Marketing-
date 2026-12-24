@@ -194,8 +194,8 @@ warning and the end of advance notice [S76].
 
 - A WhatsApp send that fails or goes unread is not a reason to send
   an SMS. SMS is a separate channel with its own consent, sender
-  registration and hours: apply the
-  [SMS playbook](../playbooks/sms-marketing.md) and compliance first.
+  registration and hours: apply the SMS
+  rules in [uae](../uae.md) and compliance first.
 - Allow SMS fallback only for utility content the person needs (a
   booking time, a delivery slot), where SMS consent or a transactional
   basis is on record. Marketing fallback needs its own SMS opt-in.

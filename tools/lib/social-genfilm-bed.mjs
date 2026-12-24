@@ -16,15 +16,27 @@ const BETWEEN_DB = 6;
 /** The bed's loudness when nothing is spoken: the film's own target. */
 const ALONE_LUFS = -14;
 
-/** No music bed in a Ramadan film (ruled 24 December). */
+/** A Ramadan film takes only a calm, soft bed (ruled 24 December): a
+ * calm mood, and no tenth of the track louder than CALM_PEAK_DB. */
+const CALM = ['health', 'property', 'cafe', 'heritage'];
+const CALM_PEAK_DB = -16;
+const calm = (t) => CALM.includes(t.mood)
+  && t.energy.every((e) => e === null || e <= CALM_PEAK_DB);
 const RAMADAN = /ramadan|iftar|suhoor|رمضان|إفطار|سحور/i;
 
 /** The tracks filed, each with its licence, checksum and measures. */
 export function library(dir = DIR) {
   const x = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'),
     'utf8'));
-  return x.tracks.map((t) => ({ ...t, url: `${x.sites[t.site]}${t.page}`,
-    path: path.join(dir, t.file) }));
+  return x.tracks.map((t) => {
+    // the site's robots file and terms are read and quoted before the
+    // first fetch: a track without them does not exist for a film
+    for (const k of ['robots', 'terms']) {
+      if (!t[k]) throw new Error(`${t.id}: no ${k} quoted in its record`);
+    }
+    return { ...t, url: `${x.sites[t.site]}${t.page}`,
+      path: path.join(dir, t.file) };
+  });
 }
 
 /** The seat's pick, held for the film so it is asked once. */
@@ -49,15 +61,18 @@ function fitted(from, to, seconds) {
 export async function libraryBed({ film, seconds, id, dir, d }) {
   if (!d.castBed) return undefined;
   const none = (reason) => ({ verdict: 'none', reason });
-  if (RAMADAN.test(JSON.stringify(film))) {
-    return none('a Ramadan film carries no music bed');
-  }
+  if (film.music === 'none') return none('the client asks for no music');
   try {
-    const rows = library();
+    const all = library();
+    const soft = RAMADAN.test(JSON.stringify(film));
+    const rows = soft ? all.filter(calm) : all;
+    if (!rows.length) return none('no track is calm enough for Ramadan');
     const pick = await cast({ film, id, dir, d, rows });
     if (!pick?.id) return none(pick?.reason || 'no track fits the script');
     const track = rows.find((t) => t.id === pick.id);
-    if (!track) return none(`the pick "${pick.id}" is not in the library`);
+    if (!track) return none(all.some((t) => t.id === pick.id)
+      ? `"${pick.id}" is not calm enough for Ramadan`
+      : `the pick "${pick.id}" is not in the library`);
     const file = path.join(dir, `${id}-bed.mp3`);
     fitted(track.path, file, seconds);
     const base = { file, track, reason: pick.reason, costUsd: 0 };

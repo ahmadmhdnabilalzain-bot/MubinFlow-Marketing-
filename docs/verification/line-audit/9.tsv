@@ -10,7 +10,7 @@ docs/benchmarks/sony-pieces-3.md	245	8d429c66b46c	-	0	compare work with 5 Sony p
 docs/benchmarks/sony-pieces-4.md	259	60defe8644c6	-	0	compare work with 6 Sony posts, 2026-11-23 to 2026-12-01
 docs/benchmarks/sony-pieces-5.md	164	8648a85b8fa2	-	0	compare work with 3 Sony posts, 2026-11-19 to 2026-11-20
 docs/benchmarks/sony.md	104	7e836b6211f9	8a379373e4f5	3	Sony bar: which agent can make what, and the gaps
-docs/benchmarks/standard.md	222	33ea8c96efdf	-	6	Minimum quality bar per media type from 25 accounts
+docs/benchmarks/standard.md	222	33ea8c96efdf	68fd26c25428	7	Minimum quality bar per media type from 25 accounts
 docs/benchmarks/starbucksuae.md	149	968a1a62dacf	76421625286e	10	Starbucks bar: what agents must make and with which tool
 docs/benchmarks/starbucksuae-pieces.md	245	82a561bb59bc	-	0	Raw viewing records of Starbucks posts, part 1
 docs/benchmarks/starbucksuae-pieces-2.md	273	ae20fc7a16e2	-	0	compare work with 5 Starbucks UAE posts, 2026-12-02 to 2026-12-06
@@ -48,18 +48,18 @@ docs/benchmarks/web-hosting/platforms.md	118	9aa231f99085	-	0	Least-access steps
 docs/benchmarks/web-hosting/uae-domains.md	52	c0171b916876	191910a363f8	1	Which .ae names a client may hold and handling
 docs/benchmarks/web-integrations/ig1-b.md	434	9515371d26ca	87b925c3bea3	6	Booking, CRM, lists, tags, chat, CMS, search integration facts
 docs/benchmarks/web-integrations/ig1.md	455	6b38f763f80c	b62387093bec	4	Shopify, UAE gateways, wallets, pay later, WhatsApp set-up
-docs/benchmarks/words/ws1-hooks-first-seconds.md	238	9df734d6cba8	56524661b468	1	How platforms frame hooks and first seconds, with evidence
-docs/benchmarks/words/ws2-story-for-ads.md	291	9ce8bc624b95	638441c9ad7b	1	Story shapes by ad length and award examples
-docs/benchmarks/words/ws3-direct-response.md	271	696407c7c58c	3ca2fc9a19fd	2	Offer, proof, length and manipulation rules for copy
-docs/benchmarks/words/ws4-arabic-gulf-copy.md	285	5d613bbb667a	4a16ab93bcd5	6	Arabic copy register, wordplay and transcreation guidance
-docs/benchmarks/words/ws5-creator-founder-scripts.md	360	0f3e34702201	bcad3a46c388	5	Creator, founder and podcast script craft and labels
+docs/benchmarks/words/ws1-hooks-first-seconds.md	238	9df734d6cba8	99848a2ad2b9	2	How platforms frame hooks and first seconds, with evidence
+docs/benchmarks/words/ws2-story-for-ads.md	291	9ce8bc624b95	c27ee30b5ab1	2	Story shapes by ad length and award examples
+docs/benchmarks/words/ws3-direct-response.md	271	696407c7c58c	fff31c8810a2	3	Offer, proof, length and manipulation rules for copy
+docs/benchmarks/words/ws4-arabic-gulf-copy.md	285	5d613bbb667a	c958837459fa	7	Arabic copy register, wordplay and transcreation guidance
+docs/benchmarks/words/ws5-creator-founder-scripts.md	360	0f3e34702201	b6f646935610	6	Creator, founder and podcast script craft and labels
 docs/benchmarks/zouhair_benghano.md	110	918a3e64a229	6033ab2244ed	4	Filmmaker reel craft bar and which agents can match it
 docs/benchmarks/zouhair_benghano-pieces-1.md	260	f95e889ec9ae	-	0	compare work with 4 creator posts, 2026-06-19 to 2026-10-05
 docs/benchmarks/zouhair_benghano-pieces-2.md	259	719366c04800	-	0	compare work with 4 creator posts, 2025-11-09 to 2026-04-17
 docs/benchmarks/zouhair_benghano-pieces-3.md	209	8bb6de1b1ec8	-	0	compare work with 3 creator posts, 2024-12-20 to 2025-10-27
 docs/benchmarks/zouhair_benghano-pieces-4.md	274	bd6507b45f48	-	0	compare work with 4 creator posts, 2022-07-30 to 2023-01-20
 docs/benchmarks/zouhair_benghano-pieces-5.md	190	014b7aea9073	-	0	compare work with 3 creator posts, 2021-08-20 to 2022-06-12
-docs/ledger/rules-in-force.md	2680	cd69b8181e29	-	26	obey owner rules from one-line ledger summaries, some replaced
+docs/ledger/rules-in-force.md	2686	0ba05c2909e7	-	27	obey owner rules from one-line ledger summaries, some replaced
 docs/references/ad-captions/captions-craft.md	128	408b30333a0c	df31152c0376	2	judge and word timed captions, safe zones, loudness
 docs/references/common/rv-k-roi-wording.md	105	edb3b8f8853e	c84578ae439e	2	pick an honest sentence for any client result
 docs/references/owner-concepts/gemini-five.md	30	93fbf729a1dc	95cf09c1d5b0	1	beat these five benchmark concepts
@@ -76,3 +76,9 @@ docs/references/website/rv-s2-first-screen-craft.md	192	4f50f3cfd8d8	e48bcf8c9e2
 docs/references/website/rv-s2-works-with-marks.md	102	fb9a68920107	-	0	place third-party logos officially, truthfully, with records
 docs/research/ai-film-1.md	353	2f7c1e9ebb43	3b355f389b47	4	plan references, stills first, check drift every cut
 docs/research/ai-film-2.md	139	48d0a86b5813	3d12a396ad02	1	plan usable seconds, scene briefs, review three scales
+docs/benchmarks/reference-filmmaker.md	113	80d4d306b141	-	5	Filmmaker reel craft bar and which agents can match it
+docs/benchmarks/reference-filmmaker-pieces-1.md	260	49d390ddec6a	-	1	compare work with 4 creator posts, 2026-06-19 to 2026-10-05
+docs/benchmarks/reference-filmmaker-pieces-2.md	259	fa4a487f1b90	-	1	compare work with 4 creator posts, 2025-11-09 to 2026-04-17
+docs/benchmarks/reference-filmmaker-pieces-3.md	209	bc59292c0743	-	1	compare work with 3 creator posts, 2024-12-20 to 2025-10-27
+docs/benchmarks/reference-filmmaker-pieces-4.md	274	6898b1d8b514	-	1	compare work with 4 creator posts, 2022-07-30 to 2023-01-20
+docs/benchmarks/reference-filmmaker-pieces-5.md	190	0463e3c953f0	-	1	compare work with 3 creator posts, 2021-08-20 to 2022-06-12

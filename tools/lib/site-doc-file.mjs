@@ -9,11 +9,11 @@ import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { taskOf } from './make-host.mjs';
 
 export async function submitBuilt(w, artifact, document, base,
-  returned = null) {
+  returned = null, after = 0) {
   const agent = PRODUCER[artifact];
   // a returned version is answered: the store's `submit` step
   const at = { kind: returned ? 'submit' : 'start',
-    version: returned ?? 1 };
+    version: returned ?? after + 1 };
   const step = { ...at, artifact, by: agent };
   const task = await taskOf(w, specOf(w, base, { agent, artifact, ...at,
     builtFrom: document.envelope.builtFrom }), step);

@@ -21,10 +21,10 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly base: Fable 110.10; mix 33.73.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 44.16; mix 14.14.
 - Variant pictures: 40 variants x 4 tries = 160, Nano Banana 3 4K at
-  0.113 (see service costs, Method): USD 18.08
+  0.133 (see service costs, Method): USD 21.28
 - Reel cut-downs on GPU: 20 x 15 s x 30 fps x 2 s, L40S +20%: USD 6.54
 - Ad-platform reporting APIs: USD 0.00
-- Monthly Claude with rework: Fable 154.26; mix 47.87; fees 24.62.
+- Monthly Claude with rework: Fable 154.26; mix 47.87; fees 27.82.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Account set-up, pixels, conversions: paid media S, 4 x 0.618 = 2.47
 - Tracking tags built*: web dev. S, 2 x 2.060 = 4.12
@@ -34,7 +34,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 9.20; mix 2.30.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 2.35; mix 0.59.
 - One-off Claude with rework: Fable 11.55; mix 2.89; fees 0.00.
-- **Monthly total**: Fable worst case USD 178.88; 4hg mix USD 72.49.
+- **Monthly total**: Fable worst case USD 182.08; 4hg mix USD 75.69.
 - **One-off**: Fable USD 11.55; mix USD 2.89.
 - Ad spend is the client's own budget, paid by the client to the platform
   (LEDGER 4hn): never in the cost or the price. The reporting APIs of Meta,
@@ -44,7 +44,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   platform: Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X) with
   the comment and DM replies of section 5 is one service with no
   price set here. Ad spend is apart. Cost = sections 4 + 5: Fable USD
-  242.93 a month at worst case, mix USD 88.58. Set-up once (4 + 5):
+  246.13 a month at worst case, mix USD 91.78. Set-up once (4 + 5):
   Fable USD 17.26, mix USD 4.32, the agency's [judgment]. It
   makes no organic posts: those are the content service's (4un).
 - Files: ppc-specialist playbooks `optimisation`, `testing`, `tracking-check`,
@@ -90,16 +90,16 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
 ## 6a. Website, per site, full scope (LEDGER 4ho)
 
 We never put a client's site on a host and keep no access after delivery
-(4qt, 4rz): the host configuration, its check and the live smoke test below
-are the 4ho worst-case record and overstate the cost.
+(4qt, 4rz): no host configuration, configuration check or live smoke test
+is costed.
 
 Scope: 5 content pages plus terms and privacy pages, each written well in
 the client's languages (costed as English and Arabic); two client rounds
-(4qr, no third); configuration; security;
+(4qr, no third); security;
 protected logins if any; phone testing; launch checks; hand-over. Tasks
 from the web-developer playbooks `scope-and-estimate`, `ux-architecture`,
-`hero-first`, `bilingual-rtl-pages`, `host-and-domain-setup`,
-`domains-dns-hosting`, `eight-widths`, `pre-launch-qa`, `handover-notes`.
+`hero-first`, `bilingual-rtl-pages`, `eight-widths`, `pre-launch-qa`,
+`handover-notes`.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Scope and estimate: web dev. S, 1 x 0.473 = 0.47
 - UX architecture: web dev. S, 1 x 0.654 = 0.65
@@ -121,9 +121,6 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Client rounds, 2: re-check at half a QA run*: quality rev. S,
   2 x 0.547 = 1.09
 - Client rounds, 2: feedback handling: account mgr S, 2 x 0.424 = 0.85
-- Configuration: DNS, redirects, caching and proxy on Cloudflare*: web dev.
-  S, 3 x 2.060 = 6.18
-- Configuration check*: quality rev. S, 1 x 1.093 = 1.09
 - Security: headers, forms, bot protection*: web dev. S, 3 x 2.060 = 6.18
 - Security check*: quality rev. S, 1 x 1.093 = 1.09
 - Protected logins, if any (counted, worst case)*: web dev. S,
@@ -132,18 +129,17 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Phone testing, every width of the list (320, 390, 768, 1024, 1440, 1920 px and
   a phone held sideways) and devices*: quality rev. S, 2 x 1.093 = 2.19
 - Launch checks, pre-launch QA*: quality rev. S, 1 x 1.093 = 1.09
-- Live smoke test after release: quality rev. S, 1 x 0.547 = 0.55
 - Hand-over to the client: account mgr S, 1 x 0.424 = 0.42
-- One-off base: Fable 84.76; mix 21.19.
-- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 39.78; mix 9.94.
-- 5 hero stills x 4 tries, Nano Banana 3 4K: USD 2.26
-- One-off Claude with rework: Fable 124.54; mix 31.13; fees 2.26.
-- **One-off**: Fable USD 126.80; mix USD 33.39. Before
+- One-off base: Fable 76.94; mix 19.24.
+- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 36.15; mix 9.04.
+- 5 hero stills x 4 tries, Nano Banana 3 4K on fal at 0.133: USD 2.66
+- One-off Claude with rework: Fable 113.09; mix 28.28; fees 2.66.
+- **One-off**: Fable USD 115.75; mix USD 30.94. Before
   4ho: Fable 39.23, mix 11.50, five pages.
 - **Price**: none here (pricing is parked, 4qq).
 - Run units from [run counts](service-run-counts.md) (Fable, counted
   2026-12-11); the legal pages use the article-draft unit 1.067; the extra
-  tasks (rounds, configuration, security, logins, phones, launch) take the
+  tasks (rounds, security, logins, phones, launch) take the
   nearest counted run, all **[estimate]**. The domain is the client's
   (never a line).
 

@@ -93,8 +93,7 @@ Re-test after 90 days with a new set of seeded faults.
 - Key-person cover: two people can pause every channel; a one-page
   runbook says how.
 - Incidents: the near-miss and incident log is reviewed monthly; a
-  repeated fault becomes a control
-  ([incidents](incident-misend-deliverability.md)).
+  repeated fault becomes a control.
 
 ## 4. Review standards
 

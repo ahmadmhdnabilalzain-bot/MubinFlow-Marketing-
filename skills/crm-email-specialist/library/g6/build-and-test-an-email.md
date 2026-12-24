@@ -5,9 +5,8 @@
 Verified: 2026-12-13
 
 From a signed-off copy and design to a tested file the performance
-lead can release. It sits under the pack's
-[email campaign playbook](../../playbooks/email-campaign.md): that one
-plans and sends; this one builds and proves the file.
+lead can release. It builds and proves the file; the client sends it
+with their own tool.
 
 ## When to use, and when not
 

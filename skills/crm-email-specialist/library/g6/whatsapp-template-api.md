@@ -6,7 +6,6 @@ to [S17930]
 
 The WhatsApp Business Platform sends business-started messages only as
 approved templates. This is the field reference behind the pack's
-[WhatsApp playbook](../../playbooks/whatsapp-marketing.md) and
 [cost model](../../frameworks/whatsapp-cost-model.md); the API is free
 to call, each message has a cost, and a provider (BSP) contract is
 settled by the managing-director agent under the standing rules.
