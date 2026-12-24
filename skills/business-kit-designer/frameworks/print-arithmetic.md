@@ -65,8 +65,8 @@ Top and bottom margins, if given, come off H before step 3.
    here.
 4. Module size = printed width of the dark pattern / modules. The
    quiet zone (four modules each side) is extra [S83]. Write both.
-5. Floor on the module for a card: 0.4 mm [judgment]; test the proof
-   on two phones. Under the floor, shorten the payload before you
+5. Floor on the module for a card: 0.4 mm [judgment]; decode the
+   rendered proof in code. Under the floor, shorten the payload before you
    enlarge the code.
 
 Worked (fictional): a card QR is at most 14 mm (card-bans 92). At the

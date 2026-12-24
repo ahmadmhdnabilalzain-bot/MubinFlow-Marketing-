@@ -28,14 +28,15 @@ goes to the Account Manager as a new order.
 The print numbers (margins, type sizes, QR size) are in
 card bans (`docs/standards/card-bans.md`); this playbook does
 not restate them.
-1. Faces: two by default, English on one and Arabic on the other
-   (4tb, ruling 4). One face only when the client asks. Done when the
-   answer is on the data sheet.
-2. QR code or not. If yes, ask for the link and who owns it; test the
-   code on two phones before hand-over. Done when the link is on the
+1. Faces: two by default (4tb); where the client chose English and
+   Arabic, one on each. One face only when the client asks. Done when
+   the answer is on the data sheet.
+2. QR code or not. If yes, ask for the link and who owns it; decode
+   the written code in code before hand-over. Done when the link is on the
    sheet with status `confirmed by client`.
-3. Language: English and Arabic by default; one only when the client
-   asks. Done when each face has its language.
+3. Language: the order's answer, asked of every client before work
+   starts (5bf); none is added or dropped. Done when each face has its
+   language.
 4. Size: state the UAE standard, 90 x 50 mm [S40609], and ask the
    client to approve it or give their own. Their printer's sheet wins.
    Done when the size is on the sheet.
@@ -57,9 +58,9 @@ not restate them.
    on the job note, or the note says plainly that this card is a
    quiet standard card and why.
 2. Give each face one job, within the faces the client chose above.
-   The default for a UAE card is two faces, English on one and Arabic
-   on the other, facts on both, with feeling carried by stock and one
-   finish; only the bilingual wordmark may appear on both. Decide
+   Where the client chose English and Arabic, the card takes two faces,
+   one language each, facts on both, with feeling carried by stock and
+   one finish; only the bilingual wordmark may appear on both. Decide
    which face is the front by the first reader. Done when each face
    has its job and the front is named.
 3. Cut the facts. Name, role, company, and two ways to reach the
@@ -95,8 +96,8 @@ not restate them.
    follows.
 9. QR, if chosen: follow [vCard and QR](make-the-vcard-and-qr.md); at most 14 mm
    on a card (card-bans 92), quiet zone four modules [judgment]. It sits on a
-   facts face, never across the feeling. Done when a scan test on two phones
-   passes.
+   facts face, never across the feeling. Done when the code decodes to the
+   payload from the rendered file.
 10. Run the Arabic read-back on every Arabic face at actual size.
     Done when the report passes, or the type has been enlarged or
     re-weighted until it does.
@@ -184,7 +185,8 @@ person: minutes after the sheet.
 
 ## Choosing
 
-- Two faces, English and Arabic, facts on both: the default (4tb).
+- Two faces, facts on both (4tb): English and Arabic where the client
+  chose both.
   One face: only when the client asks, and the facts are then few.
 - Quiet standard card on a good board: a professional practice.
   Misfit: a brand whose card is a sample or a pass, which takes a
