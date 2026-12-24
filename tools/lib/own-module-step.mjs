@@ -14,8 +14,8 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '').slice(0, 40) || 'module';
 
 export const WRITE_TASK = 'Write one TypeScript module for the built page. '
-  + 'It exports "export default function mount()", finds its place with '
-  + 'document.querySelector, keeps the words as HTML, works by mouse, '
+  + 'It exports "export default function mount()", mounts into the '
+  + '[data-mf-opening] element, keeps the words as HTML, works by mouse, '
   + 'touch and keyboard, stands still under prefers-reduced-motion, stops '
   + 'drawing when idle or hidden, and calls no address. It forms no model '
   + 'by code: models are files the Blender road made. '

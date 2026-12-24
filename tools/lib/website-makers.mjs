@@ -32,6 +32,7 @@ import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
+import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
@@ -173,7 +174,7 @@ function pictureMaker(step, deps) {
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>
       meter(() => ask(q), `${step}-rich-media`),
-    ctx.order.motion?.motion) : {};
+    ctx.order.motion?.motion, await makeableKinds(deps)) : {};
     if (chosen.refusal) return { ok: false, code: 'failed',
       message: chosen.refusal };
     const cost = loops + pics + (chosen.costUsd ?? 0) + opening.costUsd;

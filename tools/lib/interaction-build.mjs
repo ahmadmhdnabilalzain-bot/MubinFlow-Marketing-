@@ -3,6 +3,8 @@
 // the guides of a live scene and the browser check of the built page. A
 // site with no live 3D gets nothing and builds as before.
 import { interactionFaults } from './interaction-check.mjs';
+import { conceptOf } from './concept-of.mjs';
+import { hookFaults, hookNote, liveModel } from './interaction-media.mjs';
 import { checkWithModules } from './own-module-step.mjs';
 import { planNote } from './interaction-plan.mjs';
 import { trialOf } from './interaction-trial.mjs';
@@ -10,7 +12,8 @@ import { interactionStep, needsInteraction }
   from './website-interaction.mjs';
 
 const LIVE = ['live-3d-scene', 'opening-interaction'];
-const nothing = (actions) => ({ actions, note: '', check: async () => [] });
+const nothing = (actions) => ({ actions, note: '', files: [],
+  check: async () => [] });
 
 /** { actions, note, check, costUsd } or { refusal }. `deps.interaction`
  * and `deps.interact` are a test's stand-ins for the step and the
@@ -20,6 +23,9 @@ export async function openingFor(ctx, deps, actions) {
   const got = await (deps.interaction ?? interactionStep)(ctx, deps);
   if (!got.ok) return { refusal: got };
   const { plan, record } = got;
+  const model = await liveModel(ctx, deps, plan,
+    conceptOf(ctx.order, deps.read) ?? { id: 'none', centralIdea: '' });
+  if (model.refusal) return { refusal: model.refusal };
   const check = deps.interact ?? interactionFaults;
   // a part no one has yet is written by the web developer, then tried
   const tryPage = plan.needsModule?.length
@@ -30,11 +36,14 @@ export async function openingFor(ctx, deps, actions) {
   // passed the check is worth a look)
   const trial = deps.trial ?? trialOf(ctx, deps, plan);
   const judged = async (file, root) => {
+    const hook = hookFaults(file, plan);
+    if (hook.length) return hook;
     const faults = await tryPage(file, root);
     return faults.length ? faults : trial(file);
   };
-  return { actions: [...actions, ...LIVE], note: planNote(plan),
-    costUsd: costOf(record),
+  return { actions: [...actions, ...LIVE], files: model.files,
+    note: planNote(plan) + hookNote(plan) + model.note,
+    costUsd: costOf(record) + model.costUsd,
     check: judged };
 }
 

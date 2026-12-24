@@ -309,7 +309,7 @@ export function buildMaker(deps = {}) {
     const final = path.join(dirOf(ctx.file), 'build');
     return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');
-    const files = takeAssets(out, has.files);
+    const files = takeAssets(out, [...has.files ?? [], ...opening.files]);
     const full = task + fileNotes(files) + has.note;
     let said = await gen(full);
     if (said.held) return held(said, file);
