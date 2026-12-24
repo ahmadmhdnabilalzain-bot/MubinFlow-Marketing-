@@ -1,6 +1,7 @@
 // Our own social order, opened by its intake and run to delivery on
 // stand-ins (nothing spent): three named pieces one at a time, one
 // comment, one changed script, no payment or publisher needed.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

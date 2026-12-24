@@ -34,6 +34,7 @@ export const FAL_COSTS = [];
 
 export const falAsk = (bytes, mime, prompt, usage) => withUsage(usage,
   () => falRun(bytes, mime, prompt));
+falAsk.paidStudy = true;
 
 async function falRun(bytes, mime, prompt) {
   assertStudyWatch();

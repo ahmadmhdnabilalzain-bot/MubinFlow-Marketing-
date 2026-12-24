@@ -1,0 +1,283 @@
+{
+  "routes": [
+    {
+      "point": "ar-legal-singular",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "The Arabic Privacy and Terms move to the plural address with the substance unchanged."
+    },
+    {
+      "point": "ar-menu-contact",
+      "parts": [
+        "firstScreen"
+      ],
+      "why": "The menu item becomes «تواصلوا معنا»."
+    },
+    {
+      "point": "ar-two-leads",
+      "parts": [
+        "firstScreen",
+        "/"
+      ],
+      "why": "Both places must carry the same Arabic lead and the same Marketing sentence."
+    },
+    {
+      "point": "legal-arabic-payroll",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "English and Arabic change 3 must match; under s1-6 the payroll removal is withdrawn in both."
+    },
+    {
+      "point": "legal-payroll-offered",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "The payroll and salary file words and the 'not payroll advice' disclaimer stay in both languages."
+    },
+    {
+      "point": "terms-subject-missing",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "Terms must name the form's 'Enquiry' / «استفسار» subject, listed as a proposed legal change."
+    },
+    {
+      "point": "privacy-subject-label",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "Privacy must quote the form's own label, «طلب يتعلق بالخصوصية», in both places."
+    },
+    {
+      "point": "ar-latin-first",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "/about",
+        "/contact"
+      ],
+      "why": "Arabic paragraphs and SEO titles on these pages must open in Arabic wherever they now open on a Latin product name."
+    },
+    {
+      "point": "ar-footer",
+      "parts": [
+        "/"
+      ],
+      "why": "The footer is code-added and routed through Home; its Arabic company line follows the client's own footer, as s1-7 rules."
+    },
+    {
+      "point": "ar-repeat-marketing",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "The last Arabic paragraph drops the repeated claim and stays at 40 to 60 words."
+    },
+    {
+      "point": "ar-home-stiff",
+      "parts": [
+        "/"
+      ],
+      "why": "The padded approval sentence on Home is tightened."
+    },
+    {
+      "point": "ar-calendar-waiting",
+      "parts": [
+        "turns"
+      ],
+      "why": "The calendar line must say what awaits the client's approval."
+    },
+    {
+      "point": "ar-tanwin-hr",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/contact",
+        "firstScreen",
+        "turns",
+        "contactForm"
+      ],
+      "why": "One spelling, «عرضًا توضيحيًا», goes on every demo line and button, and «(HR)» comes off the turns and the Insurance Brokers page."
+    },
+    {
+      "point": "claims-rows",
+      "parts": [
+        "/",
+        "claimsList"
+      ],
+      "why": "The unsourced 'results' is cut from Home in both languages and the claims get their rows."
+    },
+    {
+      "point": "gr-quote-term",
+      "parts": [
+        "/insurance-brokers"
+      ],
+      "why": "The broker page and its H2 take «عرض سعر التأمين» and «عروض الأسعار», matching Home."
+    },
+    {
+      "point": "gr-service-timers",
+      "parts": [
+        "/",
+        "/insurance-brokers"
+      ],
+      "why": "The service timer phrase is reworded on both pages."
+    },
+    {
+      "point": "gr-producers",
+      "parts": [
+        "/insurance-brokers"
+      ],
+      "why": "The producer commission phrase is made clear to a resident reader."
+    },
+    {
+      "point": "gr-marketing-h1",
+      "parts": [
+        "/marketing"
+      ],
+      "why": "The Arabic H1 is rewritten so it does not sound translated."
+    },
+    {
+      "point": "gr-demo-label",
+      "parts": [
+        "firstScreen",
+        "turns",
+        "/insurance-brokers",
+        "/marketing"
+      ],
+      "why": "The sample data label changes wherever it sits beside a screen."
+    },
+    {
+      "point": "gr-footer-det",
+      "parts": [
+        "/"
+      ],
+      "why": "The Arabic licence line in the code-added footer spells out the authority, using the client's own wording or the Privacy page's, as s1-7 rules."
+    },
+    {
+      "point": "gr-lang-switch",
+      "parts": [
+        "firstScreen"
+      ],
+      "why": "The header carries the 'العربية' and 'English' switch strings on every page."
+    },
+    {
+      "point": "gr-contact-cues",
+      "parts": [
+        "none"
+      ],
+      "why": "The client has supplied no phone, address or hours, so no words can change until the account manager obtains them."
+    },
+    {
+      "point": "gr-legal-not-cleared",
+      "parts": [
+        "none"
+      ],
+      "why": "This records that the culture read clears no legal wording and asks for no word change; substance stays with the managing director."
+    },
+    {
+      "point": "s1-1",
+      "parts": [
+        "contactForm",
+        "legalChanges"
+      ],
+      "why": "The form gains the product label and options, and Privacy lists the product as collected data in a proposed legal change."
+    },
+    {
+      "point": "s1-2",
+      "parts": [
+        "/marketing",
+        "claimsList"
+      ],
+      "why": "The page names what Marketing covers from the filed line, says the approval and cost line once, and each new claim gets a sourced row."
+    },
+    {
+      "point": "s1-3",
+      "parts": [
+        "/"
+      ],
+      "why": "Home gains the What MubinFlow is, Products and closing sections in English and Arabic."
+    },
+    {
+      "point": "s1-4",
+      "parts": [
+        "/"
+      ],
+      "why": "Home's buttons and body text use the product-named labels from the first screen."
+    },
+    {
+      "point": "s1-5",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "/about",
+        "/contact",
+        "claimsList"
+      ],
+      "why": "'Results' is cut from Home, empty page evidence is filled, and every feature claim gets a sourced row."
+    },
+    {
+      "point": "s1-6",
+      "parts": [
+        "legalChanges"
+      ],
+      "why": "The payslip, salary file and payroll removals are withdrawn in both languages, with no statement that these are not offered."
+    },
+    {
+      "point": "s1-7",
+      "parts": [
+        "/"
+      ],
+      "why": "Both Arabic footer lines come from the client's own footer, or failing that from the Arabic editor's line and the Privacy licence wording."
+    },
+    {
+      "point": "s1-8",
+      "parts": [
+        "/insurance-brokers",
+        "/marketing"
+      ],
+      "why": "Each product page gets a sourced FAQ in English and Arabic with answers of 40 to 60 words and no prices."
+    },
+    {
+      "point": "s1-9",
+      "parts": [
+        "/contact"
+      ],
+      "why": "The English H1 becomes 'Book a demo or ask a question'."
+    },
+    {
+      "point": "s1-10",
+      "parts": [
+        "legalChanges",
+        "contactForm"
+      ],
+      "why": "The legal pages get real titles and descriptions and one Arabic name each, and the form's consent line must use that name."
+    },
+    {
+      "point": "s1-11",
+      "parts": [
+        "/",
+        "/insurance-brokers"
+      ],
+      "why": "The glosses are redone from the final Arabic."
+    },
+    {
+      "point": "s1-12",
+      "parts": [
+        "/",
+        "/insurance-brokers",
+        "/marketing",
+        "/about",
+        "/contact",
+        "firstScreen",
+        "turns",
+        "contactForm",
+        "legalChanges",
+        "claimsList"
+      ],
+      "why": "The two readers' remaining notes and the switch strings touch these parts, and no contact detail is invented."
+    }
+  ]
+}

@@ -42,5 +42,10 @@ export function richBlocks(page, lang) {
   });
 }
 
+/** `n` varied sentences for one slot, the same for the same `key`: no
+ * two slots of a page say the same thing. */
+export const varied = (lang, key, n = 1) => lines(lang === 'ar' ? AR : EN,
+  seedOf(`${lang}:${key}`), n);
+
 /** True when a rehearsal asked for copy the whole-site gates can read. */
 export const richCopy = (env = process.env) => env.MF_STANDIN_COPY === 'rich';

@@ -8,6 +8,7 @@ import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
 import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
@@ -219,10 +220,14 @@ export function websiteOrderPort(client, files, flow, dry = false,
 }
 
 /** Every model call of an order's state, judge and run carries its
- * sector bar (5af). */
+ * sector bar (5af). Judging and running also name the job, so the flow's
+ * own `step` finds the order and the owner's lift of it (4oj). */
 function barred(port, files) {
   const wrap = (fn) => (c, id, step) => withOrderFile(files[id],
     () => fn(c, id, step));
-  return { ...port, state: wrap(port.state), judge: wrap(port.judge),
-    run: wrap(port.run) };
+  const jobbed = (fn) => (c, id, step) => withUsage({
+    job: jobNumberOf(files[id], id), root: process.env.MF_JOBS_ROOT },
+  () => wrap(fn)(c, id, step));
+  return { ...port, state: wrap(port.state), judge: jobbed(port.judge),
+    run: jobbed(port.run) };
 }

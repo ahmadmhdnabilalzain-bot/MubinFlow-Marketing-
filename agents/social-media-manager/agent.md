@@ -892,7 +892,8 @@ For every task:
   - signed off by: none
   - client approval: none
   - needs first: `publishing-log` (draft); `measurement-plan` (signed-off)
-  - needs first when the agency handles the replies: `engagement-log` (draft)
+  - needs first when the order has the ads service, which replies:
+    `engagement-log` (draft)
   - hands off to: `marketing-analyst`, `account-manager` (one Hand-off row for
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)

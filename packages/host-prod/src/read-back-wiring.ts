@@ -53,6 +53,6 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
     const verdict = await check({ role: "account-manager", system: CHECK,
       task: `${task}\n\n${page.en}\n\n${page.ar}` });
     return verdict.trim() === "OK" ? { en: page.en, ar: page.ar }
-      : { refused: verdict.trim().slice(0, 200) };
+      : { refused: verdict.trim() };
   } };
 }

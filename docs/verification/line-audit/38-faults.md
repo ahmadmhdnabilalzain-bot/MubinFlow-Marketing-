@@ -552,3 +552,6 @@ Line numbers are those of the text as read.
 - skills/quality-reviewer/playbooks/review-a-website.md line 38: said: "Arabic
   edition step unconditional"; now: "only where the client asked for Arabic";
   why: language is asked of every client (5bf).
+
+- `skills/quality-reviewer/owner-terms.md` line 19: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

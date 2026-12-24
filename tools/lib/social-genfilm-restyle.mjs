@@ -10,6 +10,7 @@
 // of what comes back is measured, not assumed; the clip's rights line
 // stays with the film's record. Every call is a port of `d`; tests
 // replace them; ./social-genfilm-ports.mjs holds the real ones.
+import { REEL } from './social-genfilm-shape.mjs';
 import { overLong } from './client-bounds.mjs';
 import { keptFrames } from './film-cut-rate.mjs';
 import fs from 'node:fs';
@@ -70,7 +71,8 @@ export function promptOf({ mode, scene }) {
 
 /** `{ error }` when the clip cannot be made again; the film record
  * else. `files` are the order's (filesOfOrder). */
-export async function restyleFilm({ film, files, plate, id, dir, d }) {
+export async function restyleFilm({ film, files, plate, id, dir, d,
+  shape = REEL }) {
   const why = restyleFaults(film, files);
   if (why.length) return { error: why.join('; ') };
   const clip = files[film.from];
@@ -79,7 +81,8 @@ export async function restyleFilm({ film, files, plate, id, dir, d }) {
     fs.mkdirSync(dir, { recursive: true });
     const got = await d.restyle({ mode: film.mode,
       prompt: promptOf(film), source: fs.readFileSync(clip.path),
-      seconds, ...(film.mode === 'motion' ? { plate } : {}) });
+      seconds, ratio: shape.made,
+      ...(film.mode === 'motion' ? { plate } : {}) });
     const out = path.join(dir, `${id}.mp4`);
     fs.writeFileSync(out, got.bytes);
     const kept = await keptFrames({ source: clip.path, out, seconds, d })
@@ -112,7 +115,7 @@ function recordOf({ film, clip, got, probe, seconds, out, d }) {
 /** The fal operation of a clip ask, planned and priced, nothing sent
  * (`m` is the media-gen module, `check` the reference-note check). */
 export function planRestyleOp(m, check, { mode, prompt, source, seconds,
-  plate }) {
+  plate, ratio = '9:16' }) {
   const up = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
     if (u.ok === false) throw new Error(u.message);
@@ -121,11 +124,11 @@ export function planRestyleOp(m, check, { mode, prompt, source, seconds,
   const { model, fn } = MODEL_OF[mode];
   const duration = Math.ceil(seconds - 1e-9);
   if (mode === 'restyle') return m.planFalOp(model, fn, { prompt,
-    duration, resolution: '720p', aspect_ratio: '9:16' }, { check,
+    duration, resolution: '720p', aspect_ratio: ratio }, { check,
     facts: { inputSeconds: seconds },
     uploads: [up('video_urls', 'source', source)] });
   return m.planFalOp(model, fn, { prompt, duration, resolution: '720p',
-    aspect_ratio: '9:16', audio: false }, { check, uploads: [
+    aspect_ratio: ratio, audio: false }, { check, uploads: [
     up('reference_video_urls', 'motion', source),
     up('reference_image_urls', 'subject', plate)] });
 }

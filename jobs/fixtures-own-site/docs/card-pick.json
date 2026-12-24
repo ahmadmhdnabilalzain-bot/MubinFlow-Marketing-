@@ -1,0 +1,5 @@
+{ "ids": ["card-s-3"], "words": "1 approved",
+  "fixes": {
+    "menu": ["Home", "Products", "Marketing", "About", "Contact"],
+    "banned": ["Pricing", "Sign in", "Contact sales"],
+    "noFigures": ["MubinFlow - Marketing"] } }

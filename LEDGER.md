@@ -5296,3 +5296,10 @@ The owner's words are in
   stays). While a price is 0 no client is charged or served for nothing, and
   no page, message or agent states a figure, a zero or "free": the client is
   told the price is shown before paying.
+- **5cb** (2026-12-24) Owner, of the opening of his site: "yea but the walk in
+  leads where now? i am afraid it doesnt take to the product page where it
+  explains about what is the app about." Rule: an opening that is entered ends
+  on that product's own full page, at its own address, where a stranger learns
+  what the product is, who it is for, what it does and what to do next; it
+  never ends on a bare screen or a short summary. This holds for every
+  client's website, with every page or product an opening leads to.
