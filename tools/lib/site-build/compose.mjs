@@ -67,12 +67,14 @@ export const rootUrls = (html) => html.replace(
 /** The root address sends a visitor to the English home: the host does
  * it before any page loads; the page is for a host without that rule. */
 export function frontDoor(ctx) {
-  const to = urlOf(ctx.pages[0].files.en);
+  // the home page's first language is the site's first
+  const [[first, home]] = Object.entries(ctx.pages[0].files);
+  const to = urlOf(home);
   fs.writeFileSync(path.join(ctx.out, '_redirects'), `/ ${to} 301\n`);
   const canon = ctx.origin
     ? `<link rel="canonical" href="${ctx.origin}${to}">\n` : '';
   fs.writeFileSync(path.join(ctx.out, 'index.html'), '<!doctype html>\n'
-    + '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + `<html lang="${first}">\n<head>\n<meta charset="utf-8">\n`
     + `<meta http-equiv="refresh" content="0; url=${to}">\n${canon}`
     + `<title>${esc(ctx.brand)}</title>\n</head>\n<body>\n`
     + `<a href="${to}">${esc(ctx.brand)}</a>\n</body>\n</html>\n`);
@@ -138,7 +140,8 @@ export function siteSpec(ctx, list) {
       ...shareOf(page, lang, ctx),
       ...(ctx.languages.length > 1 && !page.englishOnly
         ? { alternates: [...ctx.languages.map((l) => [l,
-          urlOf(page.files[l])]), ['x-default', urlOf(page.files.en)]] }
+          urlOf(page.files[l])]), ['x-default',
+          urlOf(page.files[ctx.languages[0]])]] }
         : {}) };
   });
   const home = pages[0];

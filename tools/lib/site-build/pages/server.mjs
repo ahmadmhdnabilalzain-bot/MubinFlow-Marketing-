@@ -12,11 +12,11 @@ export function serverConfig(order, ctx) {
     .map((e) => [e.event, e.parameters]));
   const products = ctx.first.groups.map((g) => slug(g.product.en));
   return { form: { id: ctx.formKey, client: order.client,
-    business: { en: ctx.brand, ar: ctx.brand }, languages: ['en', 'ar'],
+    business: { en: ctx.brand, ar: ctx.brand }, languages: ctx.languages,
     action: `/api/forms/${ctx.formKey}`, phone: 'off',
     message: 'required', destination: 'inbox',
     consentText: ctx.contactForm.consent },
-  events, values: { language: ['en', 'ar'],
+  events, values: { language: ctx.languages,
     product: [...products, PRIVACY_SUBJECT] } };
 }
 

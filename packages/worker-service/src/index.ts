@@ -80,6 +80,7 @@ export {
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
+export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
 export type { WeekFacts, WeeklyPorts, WeeklyState } from "./search-weekly";

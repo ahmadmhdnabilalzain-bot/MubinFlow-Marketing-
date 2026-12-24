@@ -59,15 +59,13 @@ read at set-up. All figures are invented. Follows the
    first second with a price in the caption.
    - Kind: format.
    - Where seen: Instagram, retail and food accounts, English.
-   - Figures it rests on: share of the 7 accounts' posts using it, 6
-     per cent in the 28 days before and 17 per cent in the last 14
-     (14 of 82 posts, 3 accounts); strength not computed, only 4
-     posts per account.
-     The TikTok food and drink feed on 2026-12-12: the
-     gifting hashtag is up 12 places. The same weeks of 2025 rose
-     alike: a season.
+   - Figures it rests on: 14 posts by 3 accounts in the last 14 days
+     against 1 post in the 28 before; strength not computed, only 4
+     posts per account. The TikTok food and drink feed on 2026-12-12:
+     the gifting hashtag is up 12 places.
+   - Rules met: posts, list.
    - First seen: 2026-12-04.
-   - Stage: rise, with the gifting season as the cause.
+   - Stage: rise. Likely helped by the gifting weeks.
    - Fit: partly. Pillar pass (gifting), product pass, make pass;
      voice fails if the caption pushes a discount: no offer has been
      entered by the client.
@@ -75,19 +73,13 @@ read at set-up. All figures are invented. Follows the
    - Rights: cleared (no sound).
    - Call: adapt. Use the box, drop the price; add the roast date. By
      Fri 2026-12-18 12:00 Gulf time.
-     A season: no standing lane; ends 2027-01-03.
-3. What: a search for the Arabic for "cold brew" (a term with two
-   common spellings).
-   - Kind: search.
-   - Where seen: Google, region UAE, Arabic.
-   - Figures it rests on: 7-day mean 9 against 5 over 28 days, ratio
-     1.8; below the 2.0 rule.
-   - First seen: 2026-12-08.
-   - Stage: seed.
-   - Fit: yes. Risk: none.
-   - Rights: cleared (no sound).
-   - Call: watch. By and re-read: Wed 2026-12-16
-     09:00 Gulf time, by the analyst; moves to ride if the ratio holds.
+     No standing lane; drop it after 2027-01-03.
+
+Watched, not rising: a search for the Arabic for "cold brew" (a term
+with two common spellings), Google, region UAE. 7-day mean 9 against 5
+over 28 days, ratio 1.8: below the 2.0 rule, one kind of source. First
+seen 2026-12-08. Re-read by the analyst Wed 2026-12-16 09:00 Gulf time;
+it enters Rising only if two kinds of source are met.
 
 ## Passed
 - What: a dance-to-camera format with a trending beat. Why: sound

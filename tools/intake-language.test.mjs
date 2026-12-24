@@ -15,3 +15,18 @@ test('5bf: every order form requires the language question', () => {
     assert.equal(q?.required, true, `${f} does not require it`);
   }
 });
+
+test('5bf: the chat never picks a language for a silent client', async () => {
+  const { stagedChatRules } =
+    await import('../packages/runner/src/intake-stages.ts');
+  const rules = stagedChatRules('website');
+  assert.match(rules, /never[^.]*recommend[^.]*language/i);
+  assert.match(rules, /order waits/i);
+});
+
+test('5bf: the chat says which languages we build', async () => {
+  const { stagedChatRules } =
+    await import('../packages/runner/src/intake-stages.ts');
+  assert.match(stagedChatRules('website'),
+    /English or Arabic[^.]*another language/i);
+});

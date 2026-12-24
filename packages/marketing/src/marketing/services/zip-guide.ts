@@ -20,7 +20,10 @@ import type { ZipEntry } from "./zip-write";
 export type GuideOptions = {
   /** Write the Arabic pages in Arabic whatever the gate says (for the
    * live run and the tests of the right-to-left pages). */
-  arabic?: boolean };
+  arabic?: boolean;
+  /** The client's languages (5bf): only these pages, and no switch to
+   * a language not chosen. Absent: both. */
+  languages?: readonly ("en" | "ar")[] };
 
 type Say = (key: string) => string;
 type Ctx = { lang: Lang; shown: boolean; dir: Dir; start: Say;
@@ -65,9 +68,10 @@ const linkTo = (c: Ctx, p: GuidePage): Link => ({ href: hrefOf(p.id),
 
 function chrome(c: Ctx, id: string, o: GuideOptions) {
   const en = c.lang === "en";
-  const sw: Link[] = [{ href: en ? `ar/${id}.html` : `../${id}.html`,
-    text: c.start("other") }];
-  if (en && (o.arabic ?? marketingClientArabicShown(GUIDE_START))) {
+  const two = (o.languages ?? LANGS).length > 1;
+  const sw: Link[] = two ? [{ href: en ? `ar/${id}.html` : `../${id}.html`,
+    text: c.start("other") }] : [];
+  if (two && en && (o.arabic ?? marketingClientArabicShown(GUIDE_START))) {
     sw.push({ href: `ar/${id}.html`, lang: "ar", text:
       speaker(GUIDE_START, "ar", true)("lang") });
   }
@@ -132,9 +136,10 @@ function indexOf(lang: Lang, o: GuideOptions): string {
 }
 
 /** The guide files of a zip: start page and one page per provider and
- * step, in English and in Arabic. */
+ * step, in the client's languages (both when none is said). */
 export function marketingGuideFiles(o: GuideOptions = {}): ZipEntry[] {
-  return LANGS.flatMap((lang) => [{ path: marketingGuidePath(lang,
+  const langs = o.languages ?? LANGS;
+  return langs.flatMap((lang) => [{ path: marketingGuidePath(lang,
     "index"), bytes: Buffer.from(indexOf(lang, o), "utf8") },
   ...GUIDE_PAGES.map((p) => ({ path: marketingGuidePath(lang, p.id),
     bytes: Buffer.from(pageOf(p, lang, o), "utf8") }))]);
