@@ -21,12 +21,15 @@ const FLOOR = ["contact", "site", "offer", "action", "whyUs", "feel",
             + "its sourdough across the whole city"
             : field === "feel" ? "Warm, confident and generous"
               : `answer for ${field}` })).concat(ASKED);
+const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
+  why: "the page says it", without: "it is guessed", must: true,
+  way: "known" as const, status: "met" as const }];
 const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 
 export const people = { reviewer: (async () => ({ enough: true,
   gaps: [] })) as MarketingIntakeReviewer,
 agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
-  floor: FLOOR, positioning: POSITIONING, brief: [{ heading: "Vision", text:
+  floor: FLOOR, needs: NEEDS, positioning: POSITIONING, brief: [{ heading: "Vision", text:
   "The most loved "
     + "bakery in the Emirates, online and in every home." }],
   brandSource: { kind: "none" },
