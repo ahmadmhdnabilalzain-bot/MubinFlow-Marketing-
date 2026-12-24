@@ -1275,7 +1275,8 @@
   "5bw": "all",
   "5bx": "all",
   "5by": "all",
-  "5bz": "all"
+  "5bz": "all",
+  "5ca": "all"
  },
  "card": {
   "3g": [
@@ -1751,8 +1752,7 @@
    "client and ask what the issue is."
   ],
   "4ro": [
-   "Quote no price except the two social packages; every other price",
-   "stays held until real cost is measured."
+   "Quote no price; every price stays held until real cost is measured."
   ],
   "4rp": [
    "Make and show the concepts straight after payment, within minutes."
@@ -1859,8 +1859,8 @@
    "content service; both bill monthly, paid in full in advance."
   ],
   "4vf": [
-   "Show the social packages' prices last on the order page: package 1",
-   "AED 5,000 a month, package 2 AED 8,000 a month."
+   "Show the social packages' prices last on the order page, once the",
+   "owner has set them."
   ],
   "4vk": [
    "Ask for and show no tax registration number (TRN): we have no VAT."
@@ -1967,8 +1967,8 @@
    "client's profile with caption, hashtags, date and time."
   ],
   "4wn": [
-   "Package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package",
-   "2 (AED 8,000) is 30: 6 static, 8 carousels, 16 videos."
+   "Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6",
+   "static, 8 carousels, 16 videos."
   ],
   "4wy": [
    "The logo service makes no names, brand strategy, packaging or",
@@ -2436,6 +2436,10 @@
   "5bz": [
    "A client's chat is never silent: a sign shows what is truly being",
    "done, and the agent speaks again within 3 minutes."
+  ],
+  "5ca": [
+   "Every selling price is 0, meaning not set yet, until the builds are",
+   "finished and the owner names it from real costs."
   ]
  },
  "more": {
@@ -2527,8 +2531,7 @@
     "screen, briefing, prices last, payment, account connection."
    ],
    [
-    "Show prices last: AED 5,000 and 8,000 a month, the same for any",
-    "number of platforms."
+    "Show prices last, once set, the same for any number of platforms."
    ]
   ],
   "4ry": [
@@ -2920,9 +2923,8 @@
   ],
   "4vf": [
    [
-    "This is the only lift of the price hold (4ro): every other price",
-    "stays held until each service's real cost per order is measured",
-    "and reported."
+    "Every price waits until each service's real cost per order is",
+    "measured and reported."
    ]
   ],
   "4wb": [
@@ -3819,6 +3821,15 @@
    ],
    [
     "Every chat is kept in the client's profile and the agent knows it."
+   ]
+  ],
+  "5ca": [
+   [
+    "No page, message or agent states a figure, a zero or \"free\": the",
+    "client is told the price is shown before paying."
+   ],
+   [
+    "While a price is 0 no client is charged or served for nothing."
    ]
   ]
  },

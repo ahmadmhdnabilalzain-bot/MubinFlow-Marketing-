@@ -30422,6 +30422,29 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ca",
+   "source": {
+    "ledger": "5ca",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i cant finalize prices because i dont have the actual ",
+    "costing.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every price 0 in the one price file; a live order stops ",
+    "before payment, a practice order runs through; no figure ",
+    "is shown."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

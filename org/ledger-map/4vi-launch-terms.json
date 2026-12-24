@@ -1658,5 +1658,14 @@
    "packages/marketing/src/marketing/services/intake-chat.ts"
   ],
   "why": "the chat is kept; the live signs are being built"
+ },
+ {
+  "id": "5ca",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/prices.json"
+  ],
+  "why": "one price file; setting it to 0 and its blocks are being built"
  }
 ]
