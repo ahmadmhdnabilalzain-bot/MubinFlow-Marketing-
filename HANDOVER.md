@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T10:22Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T10:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -39,9 +39,23 @@ Nobody signs or types words he did not say: his own are recorded.
 10:15Z: "brief confirmed" (version 11), then "the projects product also
 lead to contact form" (5bo): the brief already says so.
 
-WAITING ON HIM NOW: may we take screens of MubinFlow - Projects, with
-demo data, from his repository project.management? Not opened. Needed for
-the build, not for the concepts.
+10:40Z: "Use that repository": screens of MubinFlow - Projects come from
+project.management (public, read only; demo data; never touch its online
+demo). `claude/w-projects-screens`, brief docs/briefs/w-projects-screens.md.
+Only its working parts are shown. That product's own state page lists
+parts still as example pages; he has said it will be complete by the time
+he sells it. He was told at 10:39Z; to settle before the site goes live.
+
+10:42Z: "yea concept 1 is good and we can proceed", and check that the
+agents broke no rule (5bp). Concept 1 = card-b-1, the three panels that
+open. A separate reader checked the round the same hour: rules WERE
+broken (redrawn screens, one headline twice, four alike, no picture guide
+in the picture calls, no study named on a card, 90 mark not applied,
+seats swapped at the brief's sign-off, no Arabic beside the cards) and
+the lead broke two: showed held drafts, and had code paste screens (4yh).
+Told to him with this handover. Mends: `claude/w-concept-gates`.
+
+Nothing waits on him now. Next from him: his look at the opening.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -65,10 +79,12 @@ the build, not for the concepts.
 5. OWN SITE. Order `mubinflow-ae-site`, 2cdbKbznsfPMquDmZo on
    `claude/w-own-site-go`. Version 11 is made (1.46 dollars) and passed
    by the account manager (2.28); the lead read it against version 10:
-   only the mark and our own follow-up list changed. He confirmed it. Next:
-   the signature, a coded new round (the old concept is kept), several NEW
-   concepts for the three products by the creative
-   director, pictures by Nano Banana 3 only. The lead looks at them, on
+   only the mark and our own follow-up list changed. He confirmed it. Signed;
+   the new round gave five cards (12 written, 5.38 counted; previews 3.04,
+   of it 0.67 real money). He picked card-b-1. Now: the full concept, its
+   review at 90, then the opening on real 3D panels with the real screen
+   files as their surfaces; rules to keep sent to the worker 10:47Z.
+   The lead looks at them, on
    laptop and phone, before he does. He picks, then sees the opening
    before anything more is built. Then `docs/briefs/w-site-3d.md`. Free
    rehearsal: docs/verification/own-rehearsal.md on that branch (it
@@ -96,12 +112,13 @@ the build, not for the concepts.
     in gen-loop-make and gen-loop-shelf; it merges and reports.
   - 2ebnEMMv5Am42eDeuc: the noes still open; told to close and report.
   - 2hMbY9hBqMzr5tA7gg `claude/w-settled-code`: see above.
-  - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: typecheck of LogoMakers.
-    NO spend before the lead says so.
   - 2dRPNkMGN2ZGjRrjYe: step 4.
+  - 2fgbyCxnHJjDYV1T3n `claude/w-concept-gates`: twelve gates the concept
+    round lacked, every client's road.
+  - 2hLdV7oiWWCufBD8nE `claude/w-projects-screens`: real screens.
 - Archived today, all pushed: 2dUAK, 2epE5, 2dexS, 2fWXk, 2dX9e, 2gXYH,
   2f5rw, 2gJfe, 2gWMr, 2gieH, 2eiYn,
-  2fYek.
+  2fYek, 2g5Vs (logo, joined; NO paid run before the lead says so), 2d1o4.
 - Open from the reports, not started: a held price typed in a free chat
   message is refused by the prompt only; adsListen and adsCommerce are
   joined nowhere, so every paid ads order files a team matter; nothing
@@ -184,7 +201,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bp. A push of notes alone carries [skip ci].
+- Next ledger number: 5bq. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
