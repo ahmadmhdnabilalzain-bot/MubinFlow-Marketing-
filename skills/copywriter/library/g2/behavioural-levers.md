@@ -58,8 +58,8 @@ Seven principles from the researcher's own page [S5703].
   before the quote. Trap: a trick commitment.
 - Liking: similarity, an honest compliment, a shared goal. Line: copy
   in the reader's own words. Trap: flattery.
-- Social proof: similar others, counts, dated. Line: "540 Abu Dhabi
-  households rated us 4.6". Trap: fake or old counts.
+- Social proof: similar others, counts, dated. Line: "4.6 from 540
+  Google reviews in Abu Dhabi". Trap: fake or old counts.
 - Unity: shared identity, "we". Line: "For Al Ain families". Trap: forced
   belonging.
 
