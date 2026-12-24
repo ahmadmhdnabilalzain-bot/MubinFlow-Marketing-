@@ -1523,6 +1523,21 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cp",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "Full guides for live 3D, Blender and Nano Banana 3 in the clean pool,",
+   "served by the door to the seats that make 3D, films and pictures."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5co",
   "grade": "partial",
   "unit": "w-clean-pool-cheap",

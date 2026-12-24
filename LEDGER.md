@@ -5418,3 +5418,13 @@ The owner's words are in
   cheap; work that does one of them is stopped, not only advised against;
   a website step without the clean pool opened does not go on; what is
   missing may be brought in from the old pool, held against the cases.
+- **5cp** (2026-12-24) Owner, on the clean website pool: "Did the pool
+  include all the 3D languages that we need, like 3.js and stuff like that?
+  Because these tools are a must ... And I don't know if Blender is part of
+  the website or it's just for the social media content. But these tools you
+  definitely need to include with the guide how to use them properly." And:
+  "the prompt guide, the full guide from Nano Banana need to be included. Of
+  course, Nano Banana 3".
+  Rule: the clean website pool holds a full working guide for live 3D
+  (three.js, shaders), for Blender and for Nano Banana 3, and the seats that
+  make 3D, films and pictures are given theirs before they start.
