@@ -39,6 +39,10 @@ check pass on that join.
    generated pictures. A headline check never refuses on a count alone.
 6. `crm-email-specialist`: the client-message sending tool is limited to
    order service mail, since we sell no campaigns (4uf); its tests follow.
+7. `skills/logo-designer/scripts/mark-checks.mjs`: letter height by viewing
+   distance takes 25 mm per 3 m for a shop, site or vehicle and 3 mm per
+   metre for a billboard, Arabic a fifth larger; its test follows. The kit's
+   Arabic face is IBM Plex Sans Arabic.
 
 Branch `claude/w-join-mends` from `claude/adoring-rubin-ijyjx6`, push
 early and often, only there, no pull request. Line length 80. Pull the

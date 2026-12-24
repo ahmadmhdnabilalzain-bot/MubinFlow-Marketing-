@@ -104,6 +104,13 @@ the topic files.
   stored list of his sector fills the gaps.
 - **Client sends in an exam**: an agent is not scored on planning an email or
   WhatsApp campaign for a client (4uf).
+- **App-store listings and outdoor adverts**: not on our list of services
+  (4vi), so advice only; an outdoor size may be shown inside an identity order.
+- **Mascots, pictures in a pattern, illustrated icon sets**: made by the
+  picture models; only small one-colour menu icons and plain geometric
+  repeats of the logo's own lettering may be code (5bd).
+- **Arabic face in a logo kit**: IBM Plex Sans Arabic unless the brand has
+  its own.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
