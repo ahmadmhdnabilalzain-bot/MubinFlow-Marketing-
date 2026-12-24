@@ -24,10 +24,9 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-submittal-review",
+  "id": "projects-review",
   "product": "MubinFlow - Projects",
-  "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-submittal-review.png",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-review.png",
   "demo": true,
   "shows": "Review: the sheet beside the A to D decision.",
   "language": "English",
@@ -36,10 +35,9 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-submittal-review-ar",
+  "id": "projects-review-ar",
   "product": "MubinFlow - Projects",
-  "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-submittal-review-ar.png",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-review-ar.png",
   "demo": true,
   "shows": "Review: the sheet beside the A to D decision.",
   "language": "Arabic",
@@ -117,10 +115,9 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-submittal-register",
+  "id": "projects-submittals",
   "product": "MubinFlow - Projects",
-  "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-submittal-register.png",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-submittals.png",
   "demo": true,
   "shows": "Submittals, who holds each and since when.",
   "language": "English",
@@ -129,10 +126,10 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-submittal-register-ar",
+  "id": "projects-submittals-ar",
   "product": "MubinFlow - Projects",
   "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-submittal-register-ar.png",
+  "docs/briefs/site-v3-client/screens/projects/projects-submittals-ar.png",
   "demo": true,
   "shows": "Submittals, who holds each and since when.",
   "language": "Arabic",
@@ -141,10 +138,9 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-drawing-register",
+  "id": "projects-drawings",
   "product": "MubinFlow - Projects",
-  "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-drawing-register.png",
+  "file": "docs/briefs/site-v3-client/screens/projects/projects-drawings.png",
   "demo": true,
   "shows": "Drawing register with revision and status.",
   "language": "English",
@@ -153,10 +149,10 @@
   "source": "project.management 3720eb49"
  },
  {
-  "id": "projects-drawing-register-ar",
+  "id": "projects-drawings-ar",
   "product": "MubinFlow - Projects",
   "file":
-  "docs/briefs/site-v3-client/screens/projects/projects-drawing-register-ar.png",
+  "docs/briefs/site-v3-client/screens/projects/projects-drawings-ar.png",
   "demo": true,
   "shows": "Drawing register with revision and status.",
   "language": "Arabic",
