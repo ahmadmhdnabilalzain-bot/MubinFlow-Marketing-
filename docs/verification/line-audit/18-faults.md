@@ -84,6 +84,10 @@ joined across line breaks and cut short where long.
   to the client contact)." Now: "emergency: 15 minutes, any hour (app alert and
   e-mail to the client's named person at once, again every 15 minutes until
   answered)."
+- skills/community-manager/frameworks/response-windows.md line 32: our agents
+  work any hour; longer windows are the client's people's. Said: "hand-up 4
+  hours; the person's answer is theirs to time." Now: "hand-up inside the same
+  15 minutes; the client's own person answers, aim 4 hours."
 - skills/community-manager/frameworks/response-windows.md line 43: read as if
   our replies depend on staff rotas. Said: "## Staffing arithmetic" Now: "##
   Staffing arithmetic For the client's own people, where the client handles
@@ -91,11 +95,26 @@ joined across line breaks and cut short where long.
 - skills/community-manager/frameworks/response-windows.md line 84: nobody is
   rung. Said: "it rings a number or it is not offered." Now: "it raises the
   alert at any hour or it is not offered."
+- skills/community-manager/frameworks/response-windows.md line 85: our agents
+  work any hour; longer windows are the client's people's. Said: "It states
+  when a person replies, never an answer." Now: "It states when the client's
+  own person replies, never an answer."
+- skills/community-manager/frameworks/response-windows.md line 90: our agents
+  work any hour; longer windows are the client's people's. Said: "Ramadan moves
+  demand to the evening and shortens office hours; set the Ramadan hours" Now:
+  "Ramadan moves demand to the evening and shortens the client's office hours;
+  our 15 minutes do not change. Set the client's Ramadan hours"
 - skills/community-manager/frameworks/response-windows.md line 102: no calls; a
   person in danger is told the emergency number. Said: "Mariam gets the alert
   and a call at 22:44; the public line asks for a private message." Now:
   "Mariam gets an app alert and an e-mail at 22:44; the public line asks them
   to call the emergency number, as a person may be in danger, and for a pr..."
+- skills/community-manager/frameworks/response-windows.md line 112: our agents
+  work any hour; longer windows are the client's people's. Said: "- A client
+  with one named person and under 6 items an hour at peak: one person plus"
+  Now: "- Cover choices below are for the client's own people alone; our agents
+  answer in 15 minutes at any hour. - A client with one named person and
+  unde..."
 
 ## skills/community-manager/frameworks/review-attacks-and-extortion.md
 
@@ -122,6 +141,11 @@ joined across line breaks and cut short where long.
 - skills/community-manager/frameworks/whatsapp-economics-and-policy.md line 6:
   said both not a service we sell and part of the ads service. Said: "> Part of
   the ads management service (LEDGER 4uo), not content creation." Now: removed.
+- skills/community-manager/frameworks/whatsapp-economics-and-policy.md line
+  178: our agents work any hour; longer windows are the client's people's.
+  Said: "clock. Set the person hours first:" Now: "clock. We do not answer
+  WhatsApp: this map is for the client's own agent and people, and its windows
+  and after-hours lines are theirs. Set the pers..."
 - skills/community-manager/frameworks/whatsapp-economics-and-policy.md line
   199: urgent matters are never phoned. Said: "Hands up by phone: Account
   Manager and the client's named person." Now: "Hands up: urgent alert to the
@@ -268,6 +292,10 @@ joined across line breaks and cut short where long.
   who starts at 09:00 is a template, written in advance." Now: "So a hand-off
   at 23:00 to a person who starts at 09:00 is still inside the window; one that
   waits past 24 hours needs a template, written in advance."
+- skills/community-manager/library/j5/chatbot-handoff.md line 72: our agents
+  work any hour; longer windows are the client's people's. Said: "a hand-off at
+  23:00 to a person who starts at 09:00 is" Now: "a hand-off at 23:00 to the
+  client's person who starts at 09:00 is"
 
 ## skills/community-manager/library/j5/forums-discourse.md
 
@@ -343,6 +371,11 @@ joined across line breaks and cut short where long.
 
 ## skills/community-manager/library/j5/seasonal-moderation.md
 
+- skills/community-manager/library/j5/seasonal-moderation.md line 13: our
+  agents work any hour; longer windows are the client's people's. Said: "client
+  what changes [judgment]." Now: "client what changes [judgment]. Cover hours
+  are for the client's own people alone; our agents answer in 15 minutes at any
+  hour."
 - skills/community-manager/library/j5/seasonal-moderation.md line 26: the
   client decides, no person of ours. Said: "anything about the state to a
   person." Now: "anything about the state to the client."
@@ -436,6 +469,10 @@ joined across line breaks and cut short where long.
   cannot offer a call of ours. Said: "[holding
   lines](../frameworks/holding-lines.md) and a phone offer;" Now: "[holding
   lines](../frameworks/holding-lines.md) and the client's phone number;"
+- skills/community-manager/playbooks/handle-complaints.md line 51: our agents
+  work any hour; longer windows are the client's people's. Said: "the full
+  reply waits for the Arabic Editor" Now: "the full reply goes once the Arabic
+  Editor has passed it and the client has released it, at any hour"
 - skills/community-manager/playbooks/handle-complaints.md line 60: nobody of
   ours calls. Said: "- The same person complains twice in a week: level 2 and a
   call." Now: "- The same person complains twice in a week: level 2, handed to
@@ -453,9 +490,19 @@ joined across line breaks and cut short where long.
   If none, go to the next named person and..." Now: "6. Wait for an
   acknowledgement inside the clock: 2 hours at level 2, 30 minutes at level 3,
   15 at level 4. At levels 3 and 4 the client's named per..."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 40: urgent
+  ruling: one released holding line may stand. Said: "our replies in the thread
+  and the next planned posts wait." Now: "our replies in the thread and the
+  next planned posts wait; one holding line may stand, in the client's released
+  wording."
 - skills/community-manager/playbooks/pass-a-matter-up.md line 50: urgent
   matters are never phoned. Said: "at level 3 and 4, the phone." Now: "at level
   3 and 4, the app alert and e-mail, never a phone call."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 52: our agents
+  work any hour; longer windows are the client's people's. Said: "- Out of
+  hours at level 2: wait for the next duty period unless the rules say
+  otherwise;" Now: "- Level 2 at any hour: hand up at once; the client's own
+  person takes it at their duty start unless the rules say otherwise;"
 - skills/community-manager/playbooks/pass-a-matter-up.md line 55: urgent
   matters are never phoned. Said: "the official UAE source; the number is never
   typed from memory), and call the Account Manager while you send it." Now:
@@ -474,6 +521,11 @@ joined across line breaks and cut short where long.
 - skills/community-manager/playbooks/pass-a-matter-up.md line 111: nobody
   phones. Said: "next duty period. Not a phone call." Now: "next duty period.
   Not an urgent alert."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 115: our agents
+  work any hour; longer windows are the client's people's. Said: "- A level 2
+  at night: next duty period. Not an urgent alert." Now: "- A level 2 at night:
+  hand up now; the client's person answers at their duty start. Not an urgent
+  alert."
 
 ## skills/community-manager/playbooks/reply-to-reviews.md
 
@@ -490,6 +542,10 @@ joined across line breaks and cut short where long.
   contact (levels 3 and 4 by phone). Done when one has said "mine"." Now: "3.
   Tell the Account Manager and the client contact (levels 3 and 4: app alert
   and e-mail at once, again every 15 minutes until answered; the next p..."
+- skills/community-manager/playbooks/run-a-comment-crisis.md line 28: urgent
+  ruling: one released holding line may stand. Said: "next planned posts
+  wait)." Now: "next planned posts and our replies in that thread wait; one
+  holding line may stand, in the client's released wording)."
 
 ## skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md
 
@@ -513,6 +569,18 @@ joined across line breaks and cut short where long.
   the signature is theirs, and you never promise money or rights." Now: "The
   client signs; the signature is theirs, and you never promise money or
   rights."
+- skills/community-manager/playbooks/source-and-brief-ugc-creators.md line 60:
+  our agents work any hour; longer windows are the client's people's. Said:
+  "Manage: acknowledge in 4 hours in duty hours," Now: "Manage: acknowledge at
+  any hour (a client's own person: 4 duty hours),"
+
+## skills/community-manager/playbooks/triage-the-shift.md
+
+- skills/community-manager/playbooks/triage-the-shift.md line 7: our agents
+  work any hour; longer windows are the client's people's. Said: "The start of
+  every duty period, and again at the evening peak." Now: "Any hour; at the
+  least at the start of each of the client's duty periods and at the evening
+  peak."
 
 ## skills/community-manager/playbooks/turn-messages-into-leads.md
 
@@ -520,6 +588,12 @@ joined across line breaks and cut short where long.
   funnel playbook and the reply window say 15 minutes, any hour. Said: "5. Hand
   to the booking route inside 60 minutes in duty hours: phone," Now: "5. Hand
   to the booking route inside 15 minutes, any hour: phone,"
+- skills/community-manager/playbooks/turn-messages-into-leads.md line 46: our
+  agents work any hour; longer windows are the client's people's. Said: "- Out
+  of hours: a holding line inside the platform's window; the lead goes to the
+  client contact first thing; do not quote." Now: "- Outside the client's
+  hours: we reply in 15 minutes from the sheet; the lead goes to the client
+  contact, who follows at their duty start; do not q..."
 - skills/community-manager/playbooks/turn-messages-into-leads.md line 48: the
   shop's discounts are the client's, not our owner's. Said: "- Price haggling:
   give the public price and the next step; discounts are the owner's." Now: "-
@@ -544,11 +618,28 @@ joined across line breaks and cut short where long.
   scripted test message was answ..." Now: "6. Write escalation levels with a
   named person, an alert route (app and e-mail) and a deadline each; send one
   test alert. Done when it was answered."
+- skills/community-manager/playbooks/write-community-rules.md line 39: our
+  agents work any hour; longer windows are the client's people's. Said:
+  "Windows from [response windows](../frameworks/response-windows.md), within
+  what the client can staff." Now: "Our first reply is 15 minutes at any hour;
+  longer windows, from [response windows](../frameworks/response-windows.md),
+  are for the client's own peo..."
 - skills/community-manager/playbooks/write-community-rules.md line 47: urgent
   matters are never phoned. Said: "or fraud event never waits for a duty start:
   phone alert to the named person inside 15 minutes," Now: "or fraud event
   never waits for a duty start: app alert and e-mail to the named person inside
   15 minutes,"
+- skills/community-manager/playbooks/write-community-rules.md line 48: our
+  agents work any hour; longer windows are the client's people's. Said: "a
+  holding line in the window, the case to the next duty start. For a part-time
+  budget design the staffed band," Now: "a holding line in the window; the
+  client's own person takes the case at their duty start. For a part-time
+  budget of the client's own people design ..."
+- skills/community-manager/playbooks/write-community-rules.md line 87: our
+  agents work any hour; longer windows are the client's people's. Said: "- A
+  client with no duty cover at night: shorter hours stated; do not promise 24
+  hours." Now: "- A client whose own people have no night cover: state their
+  shorter hours for fixes; our 15-minute replies run at any hour."
 - skills/community-manager/playbooks/write-community-rules.md line 96: urgent
   matters are never phoned. Said: "event have a phone route inside 15 minutes
   at any hour?" Now: "event have an alert route inside 15 minutes at any hour?"
@@ -564,12 +655,20 @@ joined across line breaks and cut short where long.
 - skills/community-manager/templates/community-rules.md line 26: the client
   releases, no person of ours. Said: "- Release: <person's name and role>,"
   Now: "- Release: <client approver's name and role>,"
+- skills/community-manager/templates/community-rules.md line 34: our agents
+  work any hour; longer windows are the client's people's. Said: "- Duty hours
+  in Gulf Standard Time," Now: "- The client's own duty hours in Gulf Standard
+  Time,"
 - skills/community-manager/templates/community-rules.md line 40: urgent matters
   are never phoned. Said: "the night phone cover, from" Now: "the night alert
   cover, from"
 - skills/community-manager/templates/community-rules.md line 49: no person of
   ours sends. Said: "machine drafts and a person sends," Now: "machine drafts
   and the client sends,"
+- skills/community-manager/templates/community-rules.md line 51: our agents
+  work any hour; longer windows are the client's people's. Said: "unit and
+  "duty hours" or "any hour"." Now: "unit; "any hour" for ours, "duty hours"
+  only for the client's own people."
 - skills/community-manager/templates/community-rules.md line 70: urgent matters
   are never phoned. Said: "role, a phone route and a deadline each" Now: "role,
   an alert route (app and e-mail) and a deadline each"
