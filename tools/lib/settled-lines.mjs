@@ -25,6 +25,14 @@ export const HELD = [
     bad: /\b(use|render (it )?with|build (it )?(in|with)) Remotion\b/i },
   { id: 'stock-video', says: 'no stock video',
     bad: /\b(use|add|buy|licen[cs]e)\b[^.;]{0,20}\bstock (video|footage)\b/i },
+  // forbids: a "not at cost" later in the sentence must not excuse it
+  { id: 'no-shoot', says: 'we arrange no shoot or creator (4so)',
+    forbids: true, bad: new RegExp('\\b(the agency|we) (can |will )?'
+      + '(arrange|book|hire)s?\\b(?![^.;]{0,15}\\b(no|none)\\b)'
+      + '[^.;]{0,15}\\b(shoot|creator|photographer|videographer)', 'i') },
+  { id: 'own-account', says: 'screenshots, never an account (5by)',
+    bad: new RegExp('\\buse the product yourself\\b|\\b(ask for|send us|'
+      + 'give us)\\b[^.;]{0,20}\\b(demo|test) account\\b', 'i') },
   // the answer here is that there is no such ban, so "never" is the fault
   { id: 'pure-black', says: 'pure black is not banned (5bb)', forbids: true,
     bad: /\b(never|avoid|banned?|no)\b[^.;]{0,20}\bpure black\b/i },

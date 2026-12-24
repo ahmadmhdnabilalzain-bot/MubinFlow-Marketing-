@@ -112,7 +112,8 @@ the ten lines.
 
 ## The pass line
 
-- Mean of the scored lines at least 3.0, no line below 2. [judgment]
+- Mean of the scored lines at least 3.6 (90 of 100, 4uc), no line
+  below 2.
 - Lines 1, 2 and 3 each at least 3.
 - Lines 7, 8, 9 and 10 each at least 3: they are the floor, and the
   gallery work does not set them.

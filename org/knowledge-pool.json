@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248023
+   "bytes": 11248432
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121904
+   "bytes": 6122313
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502097
+   "bytes": 10502506
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562229
+   "bytes": 6562778
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147919
+   "bytes": 11148328
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145737
+   "bytes": 10146279
   },
   "website/order-steps": {
    "files": 61,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1519960
+   "bytes": 1519980
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1403972
+   "bytes": 1403978
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507335
+   "bytes": 1507355
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450532
+   "bytes": 1450546
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554282
+   "bytes": 1554296
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480174
+   "bytes": 1480188
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -15754,9 +15754,9 @@
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "fde8e1ae8e2d6ad7",
+      "19d4db0411f3ea65",
       "craft",
-      8741
+      8945
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15817,9 +15817,9 @@
      "setup-google.md": [
       "Set-up: Google properties, links and roles",
       "Verified: 2026-12-13; GA4, Tag Manager, Search...",
-      "70b39009818052e5",
+      "28e4ca09421a7f6c",
       "craft",
-      9768
+      9820
      ],
      "setup-meta.md": [
       "Set-up: Meta business portfolio, assets, verifi...",
@@ -15838,9 +15838,9 @@
      "setup-search-console.md": [
       "Set-up: Search Console properties, verification...",
       "Verified: 2026-12-14 on the Search Console help...",
-      "e792f85bab66af07",
+      "e7fc7f693e477cc6",
       "craft",
-      5510
+      5650
      ],
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
@@ -20017,9 +20017,9 @@
      "pass-through-lines.md": [
       "Lines kept apart",
       "Ad spend is not here: it is the client's own mo...",
-      "0f0c634512e0bd95",
+      "2ccd6ca3fa53c668",
       "craft",
-      4080
+      4156
      ],
      "price-ladder-and-cuts.md": [
       "Tier ladders and requests to cut the price",
@@ -27483,9 +27483,9 @@
      "product-interface.md": [
       "Product interface in design: screens, labels, f...",
       "Verified: 2026-12-06",
-      "babb36164b12152a",
+      "471f576382c97f8f",
       "craft",
-      6159
+      6236
      ],
      "register.md": [
       "Polished or creator style",
@@ -37412,9 +37412,9 @@
      "logo-sheet.md": [
       "Logo sheet: 20 points, pass 16, with floors",
       "Use to score a logo or mark, ours or a referenc...",
-      "0c6c43bfe327adff",
+      "8132c617db35bd0a",
       "review-bar",
-      4339
+      4345
      ],
      "plan-review.md": [
       "Checklist: plan review",
@@ -37447,9 +37447,9 @@
      "social-post-sheet.md": [
       "Social post sheet: score before a verdict",
       "Use for one organic or paid post (a still, a ca...",
-      "b7f7b7530a0446c6",
+      "a8a0911331a913bd",
       "review-bar",
-      3223
+      3229
      ],
      "website-sheet.md": [
       "Website sheet: score before a verdict",
@@ -37745,9 +37745,9 @@
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
       "Read before reviewing any website, landing page...",
-      "dc2d4b674f703235",
+      "dcdbe9140f1b317b",
       "review-bar",
-      9519
+      9527
      ],
      "words-on-screen-and-captions.md": [
       "Words on screen, lettering and captions",
@@ -45012,9 +45012,9 @@
     "software-demos.md": [
      "Filming software and product demonstrations",
      "Read when a video shows a website, an app, a da...",
-     "9b41e5f6c74537ea",
+     "be2584bbd9c471a3",
      "craft",
-     10201
+     10334
     ],
     "sources.md": [
      "Sources",
@@ -45248,9 +45248,9 @@
      "design-review.md": [
       "Design review checklist",
       "Run on rendered work only: a hero, a staging pa...",
-      "28feb551807f820d",
+      "2ea61d8d1d0c1b4e",
       "review-bar",
-      5812
+      5818
      ],
      "master-guide-2.md": [
       "Moved",

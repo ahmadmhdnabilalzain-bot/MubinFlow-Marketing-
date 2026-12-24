@@ -19,17 +19,17 @@ token is counted as four characters unless a line says it was measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 303 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2102 sources, 12690 KB.
+2102 sources, 12691 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 205 KB |
-| craft | 944 | 6408 KB |
+| craft | 944 | 6409 KB |
 | taste | 41 | 131 KB |
 | studies | 814 | 4382 KB |
 | review-bar | 256 | 1417 KB |

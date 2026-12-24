@@ -1035,21 +1035,21 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"ccefa6bbac",
+   "hash":"f47d77e723",
    "tags":[
-   "screens","product","frame","labels","shows","design","live","real"
+   "screens","product","frame","labels","shows","capture","design","live"
   ],"sections":[
    [1,1,"Product interface in design: screens, labels, figures, …"],
    [5,2,"When to use"],
    [15,2,"The rule"],
    [22,2,"Method"],
-   [57,2,"Device frames"],
-   [80,2,"Dark mode, language, region"],
-   [89,2,"Worked mini-example"],
-   [101,2,"Failure modes"],
-   [109,2,"If results are bad, check first"],
-   [115,2,"Choosing"],
-   [126,2,"Traps"]
+   [58,2,"Device frames"],
+   [81,2,"Dark mode, language, region"],
+   [90,2,"Worked mini-example"],
+   [102,2,"Failure modes"],
+   [110,2,"If results are bad, check first"],
+   [116,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "register.md",

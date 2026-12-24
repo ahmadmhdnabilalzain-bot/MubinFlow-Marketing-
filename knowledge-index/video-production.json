@@ -539,7 +539,7 @@
   ]},
   {"file":
    "software-demos.md",
-   "hash":"fe2f8167b2",
+   "hash":"5776b18f68",
    "tags":[
    "screen","real","frame","product","steps","capture","customer",
    "feature"
@@ -549,18 +549,18 @@
    [32,2,"The ten disciplines"],
    [34,3,"1. Clean, current screens at a suitable size"],
    [46,3,"2. Learn the real workflow before scripting"],
-   [57,3,"3. Realistic demo data, and no real customer data"],
-   [71,3,"4. Labels, figures and actions exact"],
-   [83,3,"5. Hide secrets, personal data, tokens, e-mail addresse…"],
-   [105,3,"6. Cursor movement and readable zoom"],
-   [118,3,"7. Never rebuild a screen in code"],
-   [126,3,"8. Callouts, highlights and device frames without misre…"],
-   [138,3,"9. Check the version and that the feature exists on the…"],
-   [150,3,"10. Coordinate screen changes with the narration"],
-   [165,2,"The capture plan the agent writes"],
-   [177,2,"Worked mini-example (Rimal Roastery, subscription walkt…"],
-   [192,2,"Failure modes"],
-   [201,2,"Choosing"]
+   [58,3,"3. Realistic demo data, and no real customer data"],
+   [73,3,"4. Labels, figures and actions exact"],
+   [85,3,"5. Hide secrets, personal data, tokens, e-mail addresse…"],
+   [107,3,"6. Cursor movement and readable zoom"],
+   [120,3,"7. Never rebuild a screen in code"],
+   [128,3,"8. Callouts, highlights and device frames without misre…"],
+   [140,3,"9. Check the version and that the feature exists on the…"],
+   [152,3,"10. Coordinate screen changes with the narration"],
+   [167,2,"The capture plan the agent writes"],
+   [179,2,"Worked mini-example (Rimal Roastery, subscription walkt…"],
+   [194,2,"Failure modes"],
+   [203,2,"Choosing"]
   ]},
   {"file":
    "sources.md",

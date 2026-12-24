@@ -75302,7 +75302,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/product-interface.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "A design must never show a function, workflow, integration ",
@@ -105395,7 +105395,7 @@
   },
   {
    "id": "skills/video-production/software-demos.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "demonstration must not depict a function, workflow, ",

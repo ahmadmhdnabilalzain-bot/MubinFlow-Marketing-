@@ -1,6 +1,7 @@
 // LEDGER 5az: every question has one answer, and a pack line that says
 // otherwise again fails here.
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,8 @@ const WRONG = {
   'film-makers': 'Generate the hero shot with Kling.',
   remotion: 'Render it with Remotion.',
   'stock-video': 'Buy stock footage for the street.',
+  'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
+  'own-account': 'Ask for a demo account to film in.',
   'pure-black': 'Never use pure black as a ground.',
 };
 
@@ -34,4 +37,18 @@ test('5az: a line that agrees with the answer passes, wrapped too', () => {
     + 'generate it with Kling. Pure black is allowed.'), []);
   assert.match(pageFaults('p.md', 'Export the\nmaster in 4K.').join(),
     /p\.md:1: film-4k/);
+});
+
+// 4uc: a judged piece passes at 90 of 100, on whatever scale a sheet uses.
+const SHEETS = { 'checklists/logo-sheet.md': [/(\d+) or more, \*\*and\*\*/, 20],
+  'checklists/social-post-sheet.md': [/mean ([\d.]+),/, 4],
+  'frameworks/website-standard.md': [/at least ([\d.]+) \(90/, 4] };
+
+test('4uc: no reviewer sheet passes a piece under 90 of 100', () => {
+  for (const [page, [line, top]] of Object.entries(SHEETS)) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'skills/quality-reviewer', page), 'utf8');
+    const mark = text.match(line);
+    assert.ok(mark && Number(mark[1]) >= 0.9 * top, page);
+  }
 });

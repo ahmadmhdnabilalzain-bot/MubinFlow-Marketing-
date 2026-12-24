@@ -627,16 +627,16 @@
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"adae755624",
+   "hash":"01277a823c",
    "tags":[
-   "account","client","admin","manager","agency","owner","page","request"
+   "client","account","admin","manager","agency","owner","page","connect"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [142,2,"When the portfolio belongs to someone else"],
-   [150,2,"When a client offers a password"],
-   [168,2,"Failure modes"]
+   [146,2,"When the portfolio belongs to someone else"],
+   [154,2,"When a client offers a password"],
+   [172,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -767,7 +767,7 @@
   ]},
   {"file":
    "setup-google.md",
-   "hash":"94a7b2f22c",
+   "hash":"f3378a2a54",
    "tags":[
    "account","links","client","manager","agency","google","properties",
    "client's"
@@ -778,12 +778,12 @@
    [53,2,"3. GA4: account, property, stream"],
    [77,2,"4. Tag Manager"],
    [98,2,"5. Search Console"],
-   [121,2,"6. Business Profile (UAE local businesses)"],
-   [138,2,"7. Merchant Center and YouTube"],
-   [147,2,"8. Links and what each unlocks"],
-   [162,2,"9. Roles to ask for"],
-   [171,2,"10. What fails in practice"],
-   [181,2,"11. Choosing, in one place"]
+   [122,2,"6. Business Profile (UAE local businesses)"],
+   [139,2,"7. Merchant Center and YouTube"],
+   [148,2,"8. Links and what each unlocks"],
+   [163,2,"9. Roles to ask for"],
+   [172,2,"10. What fails in practice"],
+   [182,2,"11. Choosing, in one place"]
   ]},
   {"file":
    "setup-meta.md",
@@ -821,7 +821,7 @@
   ]},
   {"file":
    "setup-search-console.md",
-   "hash":"f6dc91fec3",
+   "hash":"edf935a14a",
    "tags":[
    "properties","client","owners","user","prefix","s37800","siteurl",
    "verified"
