@@ -93,7 +93,8 @@ export function TalkComposer({ talk, words, button, initial = "",
     </WordGuard>
     {bad ? <p role="alert" className="app-t-small text-app-bad">
       {words.notSent}</p> : null}
-    <Button type="submit" disabled={going} data-testid={sendTestId ?? "talk-send"}>
+    <Button type="submit" disabled={going}
+      data-testid={sendTestId ?? "talk-send"}>
       {button ?? words.send}</Button>
   </form>;
 }

@@ -1263,8 +1263,8 @@
       },
       "line": {
         "still-here": "Yes, I am still with you.",
-        "still-working": "I am still working on it and have not forgotten you. I will come back to you here.",
-        "failed": "Something went wrong on our side. Your messages are safe, our team has been told, and I will answer here as soon as it works.",
+        "still-working": "Still working on it. I will come back to you here.",
+        "failed": "Our fault. Your words are safe and our team knows.",
         "refused": "I could not do that.",
         "secret": "We left a password or secret out of your message."
       }

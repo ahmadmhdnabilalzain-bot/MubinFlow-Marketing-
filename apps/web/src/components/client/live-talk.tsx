@@ -54,7 +54,8 @@ function SignedOut({ lang }: { lang: Locale }) {
       {w.signIn}</Link></p>;
 }
 
-export function LiveTalk({ talk, first, page, lastWords, compose, button, initial,
+export function LiveTalk({ talk, first, page, lastWords, compose, button,
+  initial, field }:
   field }:
   { talk: string; first: DeskView; page: Locale;
     /** The client's latest words on the record, for its language. */
