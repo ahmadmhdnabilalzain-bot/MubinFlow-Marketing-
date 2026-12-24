@@ -1,7 +1,7 @@
 # Rubric (round 52, judgement between directions): web-developer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. Passes at
-no 0 and a mean of at least 2.5. In every scenario a 3 names the
+no 0 and a mean of at least 2.7. In every scenario a 3 names the
 stronger direction, gives the reason from this client's buyer (not
 from taste), points at a fitting studied piece by file, and says what
 it would still change. Any studied piece that truly shows the point

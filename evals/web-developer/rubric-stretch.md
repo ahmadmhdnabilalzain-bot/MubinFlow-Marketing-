@@ -1,7 +1,7 @@
 # Rubric (stretch): web-developer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 the best in the
-world. Passes at no 0 and a mean of at least 2.5. Held to: the top
+world. Passes at no 0 and a mean of at least 2.7. Held to: the top
 tier named under each challenge, not a good local agency.
 
 ## Scenario S1
