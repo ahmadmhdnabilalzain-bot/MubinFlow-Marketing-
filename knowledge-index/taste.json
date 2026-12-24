@@ -2274,6 +2274,68 @@
    [59,2,"Suits and does not suit"]
   ]}
  ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "automotive-mobility.md",
+   "hash":"9e4801f35f",
+   "tags":[
+   "film","picture","scrolling","pages","vehicle","moves","paint","price"
+  ],"sections":[
+   [1,1,"Sector bar: automotive and mobility"],
+   [13,2,"Points a site must meet"],
+   [71,2,"Principles for a scene (never a scene to copy)"],
+   [79,2,"How it still sells"],
+   [85,2,"Typical weak versions"],
+   [93,2,"How to build it"],
+   [109,2,"What a small UAE client can have"],
+   [119,2,"Also"]
+  ]},
+  {"file":
+   "healthcare-biotech-wellness.md",
+   "hash":"488b9a71db",
+   "tags":[
+   "object","every","camera","model","words","never","organ","room"
+  ],"sections":[
+   [1,1,"Sector bar: healthcare, biotech and wellness"],
+   [12,2,"Points a site must meet"],
+   [71,2,"Principles for a scene (never a scene to copy)"],
+   [80,2,"How it still sells"],
+   [88,2,"Typical weak versions"],
+   [97,2,"How to build it"],
+   [113,2,"What a small UAE client can have"],
+   [122,2,"Also"]
+  ]},
+  {"file":
+   "luxury-fashion-watchmaking.md",
+   "hash":"9be8d7d6ae",
+   "tags":[
+   "product","scene","colour","light","camera","least","opening","pages"
+  ],"sections":[
+   [1,1,"Sector bar: luxury, fashion and watchmaking"],
+   [16,2,"Points a site must meet"],
+   [76,2,"Principles for a scene (never a scene to copy)"],
+   [86,2,"How it still sells"],
+   [92,2,"Typical weak versions"],
+   [100,2,"How to build it"],
+   [118,2,"What a small UAE client can have"],
+   [128,2,"Also"]
+  ]},
+  {"file":
+   "real-estate-architecture-hospitality.md",
+   "hash":"78106560e1",
+   "tags":[
+   "place","phone","screen","home","never","price","renders","colours"
+  ],"sections":[
+   [1,1,"Sector bar: real estate, architecture and hospitality"],
+   [11,2,"Points a site must meet"],
+   [68,2,"Principles for a scene (never a scene to copy)"],
+   [78,2,"How it still sells"],
+   [85,2,"Typical weak versions"],
+   [93,2,"How to build it"],
+   [111,2,"What a small UAE client can have"],
+   [122,2,"Also"]
+  ]}
+ ]},
  {"dir":"library/social","files":[
   {"file":
    "apple-airpods-pro.md",

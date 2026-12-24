@@ -6,32 +6,31 @@ measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
-- Regenerate the pool reports and rule register; wrap long lines
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
-- Rebuild after the commerce join
-- Announcements come from the record, only the listed name is redacted
+17 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5ba: one free round of changes on each social piece
+- Ledger 5az: audit the pool, conflicts first; brief
+- Ledger 5ay: films in 1080p and 720p only; brief
+- Ledger 5ax: the owner's film and motion-graphics guide; brief
+- Ledger 5aw: each model's whole maker guide in the pool; brief
+- Ledger 5av: a face close-up goes to Happy Wan
+- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
+- Ledger 5at and brief: a film is prepared before any request
+- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
+- Ledger 5ar: his 21 films are the bar for our films
+- Ledger 5aq: the chat record keeps the competitor he named
+- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 
 Ingest journal: 223 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3583 sources, 19085 KB.
+3587 sources, 19114 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 234 KB |
 | craft | 911 | 6049 KB |
-| taste | 141 | 392 KB |
+| taste | 145 | 421 KB |
 | studies | 2260 | 11016 KB |
 | review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
@@ -45,7 +44,7 @@ Ingest journal: 223 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
+1791 sources (10656 KB) are common to every service and copied into this one;
 1466 (6898 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -66,8 +65,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 331 KB | 84706 |
-| review | 245 KB | 62731 |
+| make | 331 KB | 84864 |
+| review | 246 KB | 62889 |
 | plan | 204 KB | 52325 |
 | study | 495 KB | 126653 |
 | all | 200 KB | 51199 |

@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 315128
+   "files": 99,
+   "bytes": 345380
   },
   "logo-and-identity/taste": {
-   "files": 141,
-   "bytes": 401193
+   "files": 145,
+   "bytes": 431445
   },
   "social-content/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 81,
+   "bytes": 264700
   },
   "seo-geo/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 45,
+   "bytes": 163055
   },
   "social-campaigns/taste": {
-   "files": 77,
-   "bytes": 234448
+   "files": 81,
+   "bytes": 264700
   },
   "ugc-photo-video/taste": {
-   "files": 41,
-   "bytes": 132803
+   "files": 45,
+   "bytes": 163055
   }
  },
  "tree": {
@@ -42120,6 +42120,36 @@
        "0569d657a7e948e6",
        "taste",
        2558
+      ]
+     },
+     "sector-bars": {
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website of ours may be in this sect...",
+       "6d5f40a5b308ce5c",
+       "taste",
+       7294
+      ],
+      "healthcare-biotech-wellness.md": [
+       "Sector bar: healthcare, biotech and wellness",
+       "The least a website of ours may be in this sect...",
+       "bf7a139f664433cb",
+       "taste",
+       7368
+      ],
+      "luxury-fashion-watchmaking.md": [
+       "Sector bar: luxury, fashion and watchmaking",
+       "The level of the references, not of a tidy shop...",
+       "2eff8a21b90241a6",
+       "taste",
+       7996
+      ],
+      "real-estate-architecture-hospitality.md": [
+       "Sector bar: real estate, architecture and hospi...",
+       "The least a website of ours may be in this sect...",
+       "fcf7b43f8ac08cff",
+       "taste",
+       7594
       ]
      },
      "social": {
