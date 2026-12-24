@@ -59,5 +59,6 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **real_product_or_venue_needed**: Real product (the gold and diamond necklace)
   or high-end 3D render; studio/CGI set.
+  (their answer; we hold the client's own photograph)
 
 **confidence**: 0.95
