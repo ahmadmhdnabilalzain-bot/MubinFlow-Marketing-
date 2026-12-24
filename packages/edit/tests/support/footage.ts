@@ -31,9 +31,9 @@ async function addSound(video: string, out: string, dur: number,
 
 /** Renders (or finds) one shot; returns the file. */
 export async function shot(name: string, look: Partial<Look>,
-  sound: Sound = null): Promise<string> {
+  sound: Sound = null, fps = 30): Promise<string> {
   const key = crypto.createHash("sha1").update(JSON.stringify(
-    [look, sound, name, 2])).digest("hex").slice(0, 10);
+    [look, sound, name, fps, 2])).digest("hex").slice(0, 10);
   const out = path.join(CACHE, `${name}-${key}.mp4`);
   if (fs.existsSync(out)) return out;
   const work = path.join(CACHE, `work-${name}-${key}`);
@@ -41,7 +41,7 @@ export async function shot(name: string, look: Partial<Look>,
   const l = { ...LOOK, ...look };
   writeScene(path.join(work, "scene"), l);
   const r = await renderScene({ folder: path.join(work, "scene"),
-    mode: "final", out: path.join(work, "out"), fps: 30, samples: 1,
+    mode: "final", out: path.join(work, "out"), fps, samples: 1,
     workers: 3 });
   if (!r.ok) throw new Error(`scene refused: ${JSON.stringify(r.refusals)}`);
   const film = path.join(work, "out", "final.mp4");

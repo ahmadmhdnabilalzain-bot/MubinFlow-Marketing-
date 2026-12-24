@@ -33,6 +33,9 @@ export async function proofFiles() {
     { clapAt: 0.8, seed: 2 });
   s.a3 = await shot("hd-a3", { ...hd, cam: cam(0.65, 1.3) },
     { clapAt: 0.5, seed: 3 });
+  // half speed on a 30 film needs 60 frames a second of its own
+  s.slow = await shot("hd-slow", { ...hd, cam: cam(0.35, 1.5) },
+    { clapAt: 0.8, seed: 2 }, 60);
   s.warm = await shot("hd-warm", { ...hd, cast: [1, 0.84, 0.62] },
     { clapAt: 0.5, seed: 5 });
   s.cool = await shot("hd-cool", { ...hd, cast: [0.68, 0.84, 1] },
@@ -58,14 +61,15 @@ const j = (kind: string, seconds: number, props = {}) => ({ join: {
 export function proofTimeline(f: Awaited<ReturnType<typeof proofFiles>>):
 TimelineIn {
   const { files: s, cube } = f;
-  const ids = ["a1", "a2", "a3", "warm", "cool", "music", "voice", "hit"];
+  const ids = ["a1", "a2", "a3", "slow", "warm", "cool", "music",
+    "voice", "hit"];
   return { title: "finishing proof", canvas: { width: 960, height: 540,
     fps: 30 }, sources: ids.map((id) => ({ id, path: s[id] as string })),
   tracks: [{ id: "v1", kind: "video", items: [
     c("c1", "a1", 0, 3.4),
     c("c2", "a1", 1, 3.4, { reframe: { x: 0.7, y: 0.45, zoom: 2 },
       ...j("dissolve", 0.5) }),
-    c("c3", "a2", 0.5, 2, { speed: 50, ...j("push", 0.5,
+    c("c3", "slow", 0.5, 2, { speed: 50, ...j("push", 0.5,
       { direction: "left" }) }),
     c("c4", "warm", 0, 3, { ramp: { at: 0.5, seconds: 0.9, to: 300,
       ease: "sineInOut", back: false, holdSeconds: 0 },
