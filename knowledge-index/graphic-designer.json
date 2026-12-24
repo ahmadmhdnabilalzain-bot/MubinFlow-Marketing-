@@ -1526,21 +1526,21 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"9bb217f7b0",
+   "hash":"2aeaacb014",
    "tags":[
-   "tool","version","files","font","scribus","check","done","free"
+   "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
    [1,1,"Playbook: the free-tool route for a design deliverable"],
    [8,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [60,2,"Decision points"],
-   [69,2,"Quality gate"],
-   [77,2,"Output"],
-   [82,2,"Failure modes"],
-   [91,2,"Effort"],
-   [96,2,"Choosing"],
-   [110,2,"Traps"]
+   [59,2,"Decision points"],
+   [68,2,"Quality gate"],
+   [76,2,"Output"],
+   [81,2,"Failure modes"],
+   [90,2,"Effort"],
+   [95,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "geometric-pattern.md",

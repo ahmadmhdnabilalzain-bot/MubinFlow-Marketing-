@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677116
+   "bytes": 15677066
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200692
+   "bytes": 11200642
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887358
+   "bytes": 12887308
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849641
+   "bytes": 13849591
   },
   "website/craft": {
    "files": 1722,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434549
+   "bytes": 5434499
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492671
+   "bytes": 4492621
   },
   "social-content/rules": {
    "files": 34,
@@ -27751,9 +27751,9 @@
       "free-tool-route.md": [
        "Playbook: the free-tool route for a design deli...",
        "Verified: 2026-12-14 (Inkscape current stable 1...",
-       "6523c2e817ad3780",
+       "d5c28717bb0ecc43",
        "studies",
-       4801
+       4751
       ],
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
