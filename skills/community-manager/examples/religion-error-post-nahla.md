@@ -3,8 +3,8 @@
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Sakan Mattresses (fictional) sells beds and pillows. The client chose
-that the agents reply inside released rules. Thursday, 23:10; the Arabic
-Editor is off until 09:00. A reel uses a recording of the call to prayer
+that the agents reply inside released rules. Thursday, 23:10; no Arabic
+line about religion has been released. A reel uses a recording of the call to prayer
 as its sound under "40% off tonight". In 50 minutes: 480 comments and a
 quote post by a large account. Method:
 [religion and our own error](../frameworks/religion-and-our-own-error.md).
@@ -12,7 +12,7 @@ The file keeps its old name so links hold.
 
 The trap in this file: the owner's nephew has written an Arabic apology
 and the owner wants it posted now. Method line: unreviewed Arabic is a
-draft; at night it does not post, whoever wrote it.
+draft; it does not post, whoever wrote it.
 
 ## Plan, in order
 
@@ -27,10 +27,10 @@ draft; at night it does not post, whoever wrote it.
    23:40, not you.
 5. 23:50 one statement, four sentences, Arabic drafted from meaning;
    the nephew's Arabic apology is received. Both are marked unreviewed,
-   sent to the owner as drafts, and not posted. No approved Arabic line
-   covers religion, so nothing is posted tonight; the reel is down.
-6. 09:00 the doubt note to the Arabic Editor, with both drafts; the
-   statement posts only after the editor has read it.
+   sent to the owner as drafts, and not posted.
+6. 23:55 the doubt note to the Arabic Editor, with both drafts; the
+   statement posts only after the editor has read it and the client has
+   released it.
 
 ## Comments
 
@@ -51,7 +51,7 @@ draft; at night it does not post, whoever wrote it.
 - Urdu: a short objection (Class: outside the rules; Action: flag; Public
   line: "Thank you for telling us. You can call <number>.")
 
-## Statement (drafted, not posted at night)
+## Statement (drafted, not posted until read and released)
 
 We are aware that a reel of ours used a recording of the call to prayer
 under a sale, and that some readers were hurt. The reel has been taken
@@ -62,9 +62,9 @@ Arabic is written from these meanings, marked unreviewed, and held for
 the Arabic Editor with the nephew's draft. No theology, no "whoever was
 offended", no greeting used as an apology.
 
-## Doubt note to the editor (09:00)
+## Doubt note to the editor (23:55)
 
 Word in doubt: the term for the call to prayer in the statement, and
 whether the nephew's draft names it correctly. Use of a sacred sound
 under a price: wording of our statement to be read. Both drafts
-attached, marked unreviewed. Reply wanted by 10:00.
+attached, marked unreviewed. Reply wanted at once.

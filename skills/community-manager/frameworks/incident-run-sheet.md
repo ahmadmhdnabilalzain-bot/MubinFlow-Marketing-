@@ -83,7 +83,7 @@ the public reply, to call the emergency number.
    send a cheerful line under a disaster.
 9. **Do not reply to everyone.** After the one line, answer only new
    facts and requests for a private route.
-10. **Arabic at night.** An Arabic statement posts when the automated
+10. **Arabic at any hour.** An Arabic statement posts when the automated
     Arabic check passes; otherwise the approved Arabic line posts. The
     residual risk is written in the ledger. The English statement may
     post on the owner's written approval, with the Arabic beside it;

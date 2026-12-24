@@ -77,7 +77,7 @@
   hours.
 - Moderation: 2 actions (2 hidden).
 - Reading: booking requests answered inside the window 2 of 3; the miss was
-  Saturday 18:40, outside the evening cover; the allergy report reached Dr
+  Saturday 18:40, at 22 minutes; the allergy report reached Dr
   Reem in six minutes.
 
 A sample under 30 items is indicative: counts matter, not percentages.
@@ -87,7 +87,7 @@ A sample under 30 items is indicative: counts matter, not percentages.
 | Item | Owner | Due |
 |---|---|---|
 | FAQ line: before and after | `community-manager` | 2027-05-12 |
-| Saturday 19:00 check | `community-manager` | 2027-05-12 |
+| Why Saturday 18:40 ran late | `community-manager` | 2027-05-12 |
 | Allergy public line approved | Faisal | 2027-05-14 |
 
 ## Hand-off

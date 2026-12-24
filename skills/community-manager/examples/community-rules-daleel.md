@@ -21,7 +21,7 @@
 - Channels and languages: Instagram, Facebook, Google Business Profile
   (Abu Dhabi and Al Ain), WhatsApp Business. Arabic and English. Urdu
   and Hindi get an English line, a call offer and an automated-check mark.
-- Duty hours (Gulf Standard Time): every day 07:00 to 21:00. Emergencies
+- Duty hours, Daleel's own people (Gulf Standard Time): every day 07:00 to 21:00. Emergencies
   at any hour alert Mariam (app and email). Cover: Khalid. Holidays: the same.
 - Voice: plain, quick, accountable. Use "we will", "today", a name and a
   time. Avoid "best", "guaranteed", "cheapest", "no problem". Arabic:
