@@ -10,7 +10,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { config as loopOf, stepAsk } from '../../../tools/lib/gen-loop-testkit.mjs';
+import { config as loopOf, stepAsk }
+  from '../../../tools/lib/gen-loop-testkit.mjs';
 import { standInSeat, reviewingSession }
   from '../../../tools/lib/site-standins-testkit.mjs';
 import { signs } from '../../../tools/lib/make-testkit.mjs';

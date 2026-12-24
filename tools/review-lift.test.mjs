@@ -1,6 +1,5 @@
-// LEDGER 4ym, 4yq, 5bl: the owner lifts the review hold (4ua) for the
-// reviews of his own site's order only. Every other order, version
-// before them, seat and step stays held.
+// LEDGER 4ym: the owner lifts the review hold (4ua) for one step only.
+// Every other order, document, version, seat and step stays held.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,7 +19,7 @@ const LIFT = real.reviewHold.lifts[0];
 
 test('the one named step opens, on the owner\'s quoted words', () => {
   assert.equal(real.reviewHold.held, true, 'the hold itself stands');
-  // 4yq, 5bl: every review of this one order, an entry each
+  // 4yq, 5bl: the owner allows every review of this order, an entry each
   const site = real.reviewHold.lifts.filter((e) => !e.pieces
     && !e.artifacts);
   for (const e of site) {

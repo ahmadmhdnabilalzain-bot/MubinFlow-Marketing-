@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { paidOnce, PAID } from './lib/social-genfilm-paid.mjs';
 import { paidCalls } from './lib/social-genfilm-calls.mjs';
+import { UsageRefusal } from './lib/usage.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'asks-'));
 const ARGS = { shot: { shot: 's1', model: 'happy_wan', seconds: 4,
@@ -55,4 +56,16 @@ test('a lost answer still being looked up is not a failed ask', async () => {
   for (let i = 0; i < 4; i++) await assert.rejects(
     paidOnce(d, dir, 'p1').shot(ARGS.shot), /still open/);
   assert.equal(sent, 4);
+});
+
+test('a send the spend gate refused is not counted', async () => {
+  const dir = tmp();
+  let refuse = true;
+  const d = { shot: async () => {
+    if (refuse) throw new UsageRefusal('the order\'s cap is reached');
+    return { bytes: Buffer.from('f') }; } };
+  const ask = () => paidOnce(d, dir, 'p1').shot(ARGS.shot);
+  for (let i = 0; i < 2; i++) await assert.rejects(ask(), UsageRefusal);
+  refuse = false;
+  assert.ok((await ask()).bytes);
 });
