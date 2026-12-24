@@ -31,17 +31,6 @@ function slideOf(d, lang, brand, family, file, business, proof) {
 
 async function drawMain(t, b, d, lang, ctx, out) {
   const { brand, family, art, business, proof } = ctx;
-  if (d.trend) {
-    const base = { shape: d.shape ?? '4:5', lang, brand, business,
-      caption: d.copy[lang].headline, ...(d.trend.reply?.[lang]
-        ? { reply: d.trend.reply[lang] } : {}),
-    allowNames: d.trend.allowNames };
-    const cells = d.trend.format === 'grid' ? d.trend.labels[lang].map(
-      (label) => ({ label, photo: art })) : undefined;
-    const r = await t.marketingRenderTrend({ ...base, format:
-      d.trend.format, photo: art, ...(cells ? { cells } : {}) }, out, b);
-    return r;
-  }
   const inp = slideOf(d, lang, brand, family, art, business, proof);
   return t.marketingRenderSlide(inp, out, b);
 }
@@ -113,13 +102,13 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
   business, io = {}, languages = languagesOf() }) {
   const faults = await designFaults(d, { proof, languages });
   if (faults.length) return { ok: false, reasons: faults };
+  if (d.trend) return { ok: false, reasons: ['a trend post has no stock '
+    + 'layout (4tj): the designer lays it out, like every post'] };
   const { t } = await libs();
   const b = await t.marketingLaunch();
   try {
-    const family = d.family ?? d.variants?.families?.[0]
-      ?? (d.trend ? 'trend' : null);
-    if (!family) return { ok: false, reasons: ['a design needs a family '
-      + '(or a trend layout)'] };
+    const family = d.family ?? d.variants?.families?.[0];
+    if (!family) return { ok: false, reasons: ['a design needs a family'] };
     const artFile = path.join(dir, `${id}-art.png`);
     const looked = d.look && !standIn ? await (io.look ?? lookOn)(art,
       d.look) : null;
@@ -152,7 +141,6 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     rec.loop = await loopOf(d, path.join(dir, `${id}.png`), dir, id,
       ctx.brand);
     if (rec.loop) files.push(rec.loop.mp4);
-    if (d.trend) rec.trend = d.trend.format;
     return { ok: true, files, design: rec };
   } catch (e) {
     return { ok: false, reasons: [String(e?.message ?? e)] };

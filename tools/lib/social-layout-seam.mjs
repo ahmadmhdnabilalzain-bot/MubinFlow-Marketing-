@@ -33,6 +33,10 @@ function slideOf({ picture, screen, monitors, people, ...words }) {
     ...(people ? { people } : {}) } : {}) };
 }
 
+/** A trend post's reply is kept as the post's second line. */
+const withReply = (copy, reply) => Object.fromEntries(Object.entries(copy)
+  .map(([l, c]) => [l, reply[l] && !c.body ? { ...c, body: reply[l] } : c]));
+
 /** With a designer at work, the writer names no family: it gives the
  * words, and the piece is laid out for this order. */
 export function leftToDesigner(w, had) {
@@ -42,8 +46,10 @@ export function leftToDesigner(w, had) {
   // any old layout option would send the piece past the designer
   // `base` and `lock` are the direction's alone: a writer's are dropped,
   // and the kept piece's are carried over
-  const { family: _f, trend: _t, variants: _v, base: _b, lock: _l,
+  const { family: _f, trend, variants: _v, base: _b, lock: _l,
     ...design } = w.design;
+  if (trend?.reply && design.copy) design.copy = withReply(design.copy,
+    trend.reply);
   const kept = Object.fromEntries(['base', 'lock']
     .filter((k) => had?.[k]).map((k) => [k, had[k]]));
   return { ...w, design: { ...design, ...kept,

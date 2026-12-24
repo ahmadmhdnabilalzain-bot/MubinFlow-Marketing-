@@ -98303,9 +98303,9 @@
    "rules": 6,
    "kinds": "all",
    "words": [
-    "over the picture (caption format: the headline is the ",
-    "caption, at most 70, ⏎ variants or loop. It never names a ",
-    "real person: a capitalised"
+    "headline is the caption and the reply, at most 60 and ",
+    "given as ⏎ It never names a real person: a capitalised ",
+    "place or product in a line"
    ],
    "check": "review",
    "reasonKey": "guidance",

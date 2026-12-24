@@ -102,3 +102,20 @@ test('starter grain is faint and still', () => {
   assert.doesNotMatch(read('templates/imagery-starter/src/looks.js'),
     /grain: 0\.(0[4-9]|[1-9])/);
 });
+
+test('a trend post goes to the designer and may name no family', async () => {
+  const { usesLayout } = await import('./lib/social-layout.mjs');
+  const { leftToDesigner } = await import('./lib/social-layout-seam.mjs');
+  const { designFaults } = await import('./lib/social-design-spec.mjs');
+  const copy = { en: { headline: 'Me after one karak' } };
+  const trend = { format: 'caption', reply: { en: 'Just one more' } };
+  const w = { kind: 'post', design: { copy, trend } };
+  assert.equal(usesLayout(w), true);
+  const left = leftToDesigner(w).design;
+  assert.equal(left.trend, undefined);
+  assert.equal(left.copy.en.body, 'Just one more');
+  const said = await designFaults({ copy, trend, family: 'poster' },
+    { languages: ['en'] });
+  assert.match(said.join(), /trend post names no family/);
+  assert.match(said.join(), /family "poster"/);
+});

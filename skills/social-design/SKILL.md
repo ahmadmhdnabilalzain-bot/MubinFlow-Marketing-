@@ -52,13 +52,12 @@ not as a photograph with a caption.
   lettering and lays out the pictures; it draws no object, figure or
   ornament. A design that needs such a mark asks for it in the made
   picture.
-- trend: { format: caption | grid, reply, labels, allowNames }. A caption
-  over the picture (caption format: the headline is the caption, at most 70,
-  and an optional reply line of 60 given as { en, ar }) or a two by two
-  reaction grid (exactly four labels of 24 in each language, given as
-  { en: [..], ar: [..] }). It is its own layout: give it no family,
-  variants or loop. It never names a real person: a capitalised
-  place or product in a line (Al Karama) is listed in allowNames.
+- trend: { format: caption | grid, reply, allowNames }. A trend post has
+  no layout of its own: the designer lays it out like every post. The
+  headline is the caption and the reply, at most 60 and given as
+  { en, ar }, is the second line. It names no family, variants or loop.
+  It never names a real person: a capitalised place or product in a line
+  (Al Karama) is listed in allowNames.
 - sizes: the post again in other network sizes from the same copy: 1:1, 4:5,
   1.91:1 (LinkedIn), 2:3 (Pinterest), 16:9 (X), 4:3 (Google Business Profile).
 - variants: { hooks, ctas }, hooks and ctas being English lines.

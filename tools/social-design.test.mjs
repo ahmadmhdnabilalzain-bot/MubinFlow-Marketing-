@@ -61,11 +61,10 @@ test('planted: a headline that spills goes back to the writer before '
   assert.equal(got.spill.design, 'poster');
 });
 
-test('the trend layouts are laid: a caption and a reaction grid, in '
-  + 'English and Arabic', () => {
-  assert.deepEqual(got.trend.designs, ['caption', 'grid']);
-  got.trend.files.forEach((f, i) => assert.deepEqual(f.slice(0, 2),
-    [`p${i + 1}.png`, `p${i + 1}-ar.png`]));
+test('a trend post gets no stock layout: a caption and a grid are both '
+  + 'left to the designer', () => {
+  assert.equal(got.trend.why.length, 2);
+  for (const why of got.trend.why) assert.match(why, /no stock layout/);
 });
 
 test('people: one character across the set, one make and one edit '
@@ -87,7 +86,7 @@ test('the spec: a good design passes, each fault is named', () => {
   assert.equal(u.bad.length, 4);
   assert.ok(u.bad.some((x) => /overlay: the x is drawn by code/.test(x)));
   assert.match(u.held[0], /held/);
-  assert.match(u.trend.join(), /trend post is its own layout/);
+  assert.match(u.trend.join(), /trend post names no family/);
   assert.doesNotMatch(u.many.join(), /variants; at most/);
   assert.match(u.dress.join(), /dress is one of/);
 });

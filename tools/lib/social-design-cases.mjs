@@ -83,9 +83,15 @@ const cap = post({ copy: tc, trend: { format: 'caption', reply: { en:
   'Just one more', ar: 'كوب آخر فقط' } } });
 const grid = post({ copy: tc, trend: { format: 'grid', labels: { en: ['a',
   'b', 'c', 'd'], ar: ['أ', 'ب', 'ج', 'د'] } } }, { day: '2026-12-30' });
-const tr = await run('trend', { ws: [cap, grid] });
-out.trend = { designs: tr.set.pieces.map((q) => q.design.trend),
-  files: tr.set.pieces.map((q) => q.files) };
+const { makeDesign } = await import('./social-design.mjs');
+const why = [];
+for (const [i, w] of [cap, grid].entries()) {
+  const r = await makeDesign({ id: `p${i}`, d: w.design, art: null,
+    standIn: true, dir: os.tmpdir(), business: 'Marsa', proof: true,
+    languages: ['en', 'ar'] });
+  why.push(r.reasons.join('; '));
+}
+out.trend = { why };
 // winners seed the writer
 const rows = [1, 2, 3, 4].map((i) => ({ network: 'meta', adId: `a${i}`,
   variantId: null, currency: 'AED', impressions: 5000, clicks: i * 50,

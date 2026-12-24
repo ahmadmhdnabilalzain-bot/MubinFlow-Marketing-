@@ -105,8 +105,8 @@ export async function designFaults(d, { proof = false,
   if (d.people) peopleFaults(d, out);
   if (d.slides) slideFaults(t, d, languages, out);
   if (d.trend && (d.family || d.variants || d.loop)) {
-    out.push('a trend post is its own layout: leave out family, '
-      + 'variants and loop');
+    out.push('a trend post names no family: the designer lays it out; '
+      + 'leave out family, variants and loop');
   }
   return out;
 }

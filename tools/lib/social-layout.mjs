@@ -25,7 +25,7 @@ const DESIGNED = new Set(['post', 'carousel']);
 /** A post or carousel the writer left to the designer: it names no
  * family and no other old-style layout. */
 export const usesLayout = (w) => DESIGNED.has(w.kind) && !!w.design
-  && !w.design.family && !w.design.trend && !w.design.variants;
+  && !w.design.family && !w.design.variants;
 
 const sha = (x) => createHash('sha256').update(x).digest('hex');
 const framesOf = (d) => [d.copy, ...(d.slides ?? [])];
