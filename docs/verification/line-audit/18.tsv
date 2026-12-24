@@ -15,7 +15,7 @@ skills/community-manager/library/j4/health-metrics.md	66	c5c0cc6e6a37	-	0	Picks 
 skills/community-manager/library/j4/index.md	58	6520cc06926b	-	0	Maps the owned community and moderator files.
 skills/community-manager/library/j4/moderator-wellbeing.md	90	140a5f46bcd8	85b2a3a1c6c9	2	Caps abuse exposure and gives human moderators a stop rule.
 skills/community-manager/library/j4/onboarding-path.md	91	2f911906d4ee	2e21c6311e1c	1	Gets a new member doing one thing within a day.
-skills/community-manager/library/j4/platform-choice.md	89	ccbfeeeacf46	c0c18a7c3f64	1	Picks a community platform from where members already are.
+skills/community-manager/library/j4/platform-choice.md	89	ccbfeeeacf46	d11946b58ead	2	Picks a community platform from where members already are.
 skills/community-manager/library/j4/playbook-launch-an-owned-community.md	118	f16aa4973d5f	3e51c333665a	4	Takes a community wish to a one-page plan for release.
 skills/community-manager/library/j4/playbook-run-a-moderator-team.md	100	a525bf9e2a5c	aa76a0211945	1	Builds a team sheet of rota, rights and wellbeing rules.
 skills/community-manager/library/j4/polls-and-prompts.md	86	701a4860125d	9e092e31079b	1	Writes weekly prompts, polls and spotlights with consent.
@@ -37,7 +37,7 @@ skills/community-manager/library/j5/moderation-settings-by-platform.md	78	dc4929
 skills/community-manager/library/j5/month-of-comments-hayat-clinic.md	39	4de3a29e266b	-	0	Shows an invented coded month with kappa and counts.
 skills/community-manager/library/j5/open-a-channel.md	77	f52b5ae3c413	5c42a2b381bb	2	Takes a chosen platform to a released, safe members' space.
 skills/community-manager/library/j5/opening-the-majlis-server.md	44	a5c4686b9e13	-	0	Shows an invented Discord opening tested on real comments.
-skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md	41	7f71747cfa50	ca9d6681f5bb	2	Shows an invented health rumour corrected once with proof.
+skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md	41	7f71747cfa50	87cc80cfb2cf	3	Shows an invented health rumour corrected once with proof.
 skills/community-manager/library/j5/rumour-correction.md	77	01a02605a7f8	e57ec7e8bfa2	1	Corrects a false claim once, with one checkable fact.
 skills/community-manager/library/j5/rumour-response.md	58	10884f18a387	58b8b833f34c	2	Checks, drafts and posts one correction for the client's release.
 skills/community-manager/library/j5/seasonal-moderation.md	78	32e871b1cc5d	-	3	Sets hours, tone and strictness a week before each season.
@@ -65,7 +65,7 @@ skills/community-manager/playbooks/pass-a-matter-up.md	118	ede0604fbc24	0caf1dcc
 skills/community-manager/playbooks/reply-to-reviews.md	156	0d17af23caef	390cb2897c9e	1	Replies to reviews briefly, releases by client, flags policy breaks.
 skills/community-manager/playbooks/run-a-comment-crisis.md	126	7e3b0704cf56	1ba2fffa23c9	2	Safe-stops replies, holds one line and logs every half hour.
 skills/community-manager/playbooks/run-an-advocate-programme.md	124	3acc6cec2b6c	-	0	run a brand advocate programme without paid or staged praise
-skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md	115	ca2e51fdf465	0013c6d99cf4	1	Specs a keyword comment-to-DM flow with one private reply.
+skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md	115	ca2e51fdf465	11ca90236d3a	2	Specs a keyword comment-to-DM flow with one private reply.
 skills/community-manager/playbooks/source-and-brief-ugc-creators.md	106	40e8b88e9c40	f532ad3e0446	2	Reference only: sources, briefs and permits for creators.
 skills/community-manager/playbooks/test-a-keyword-filter.md	97	0f1bd2c18443	-	0	Tests a word filter for misses and wrong hits before use.
 skills/community-manager/playbooks/triage-the-shift.md	155	ef752b0e0ec2	a6dcf6e4426e	1	Sorts inboxes by cost of waiting and answers from the sheet.
@@ -73,7 +73,7 @@ skills/community-manager/playbooks/turn-comments-into-ideas.md	98	22cf52925a77	-
 skills/community-manager/playbooks/turn-messages-into-leads.md	73	05bb672d27d9	adb0e423c6ac	3	Moves buying interest to a booking route and records outcomes.
 skills/community-manager/playbooks/warm-up-and-follow-through.md	77	f5420eed0949	f8f0ce3299fe	2	Drafts honest peer comments for the client to send, no bulk.
 skills/community-manager/playbooks/write-community-rules.md	140	9095b5174432	44a3bdab709e	6	Writes classes, windows, moderation and alert routes for release.
-skills/community-manager/playbooks/write-reply-sets-and-holding-line.md	79	bdf17b7c04b3	feb91c6b78ba	3	Writes every reply set and Arabic holding line before launch.
+skills/community-manager/playbooks/write-reply-sets-and-holding-line.md	79	bdf17b7c04b3	1dc6d3600557	4	Writes every reply set and Arabic holding line before launch.
 skills/community-manager/sources.md	1364	792ea5b8b31b	-	0	Records every source, tier and what each one supports.
 skills/community-manager/templates/community-rules.md	106	b98fd97d6dda	-	6	Gives the fill-in shape of a client's community rules.
 skills/community-manager/templates/engagement-log.md	87	c3166f4790eb	aaf6f8beb68a	1	Gives the fill-in shape of the weekly engagement log.

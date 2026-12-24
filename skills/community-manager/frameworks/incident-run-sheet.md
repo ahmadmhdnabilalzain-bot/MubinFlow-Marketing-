@@ -108,8 +108,8 @@ For each: class, level, action, and the exact public line if any.
 
 - Anguished request about a person ("where is he"): private route line
   from the ledger; no promise before the route is staffed.
-- Honest anger ("why does nobody answer"): leave visible; one line that
-  names the route and the time; never argue.
+- Honest anger ("why does nobody answer"): leave visible; no further line
+  after the one released holding line; never argue.
 - Accusation or regulator named: no reply; hand up the exact words.
 - Press query: no reply; Account Manager at once.
 - Impersonator: report, hide, evidence, level 4.

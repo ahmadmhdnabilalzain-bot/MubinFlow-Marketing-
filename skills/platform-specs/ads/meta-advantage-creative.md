@@ -92,12 +92,12 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
 3. **Crop audit.** Preview every placement in Ads Manager for each
    creative and note text clipped by auto-crop.
 4. **Approved-file rule.** The approved file is the client's release; a
-   generated variant is not approved until the client sees it.
+   generated picture or film variant stays off (4pa, 4zm).
 
 ## Choosing
 - Large catalogue retail: enable catalogue features (media type
   automation, product extensions) and text swaps.
-- Luxury or halal-sensitive goods: nearly all generated features off;
+- Luxury or halal-sensitive goods: all generated features off;
   native files per placement.
 - Any audience: translation features stay off (5bf).
 

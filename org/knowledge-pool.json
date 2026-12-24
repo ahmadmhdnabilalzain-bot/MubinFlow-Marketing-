@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848384
+   "bytes": 13848369
   },
   "website/craft": {
    "files": 1722,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525134
+   "bytes": 10525136
   },
   "seo-geo/craft": {
    "files": 945,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168593
+   "bytes": 11168584
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174882
+   "bytes": 10174884
   },
   "website/order-steps": {
    "files": 61,
@@ -16994,9 +16994,9 @@
      "affected-families-script.md": [
       "Writing to families and the affected: the script",
       "Use when people who may have a loved one in an...",
-      "ec4ab48da193f9d6",
+      "237f72c21f59b690",
       "studies",
-      4754
+      4585
      ],
      "arabic-english-mixed.md": [
       "Arabic, English and mixed writing in replies",
@@ -17085,9 +17085,9 @@
      "incident-run-sheet.md": [
       "Incident run sheet: the first 90 minutes, minut...",
       "Use the moment a level 3 or 4 incident opens: a...",
-      "da26adb8e34437bd",
+      "a729432a72b61e3a",
       "studies",
-      8666
+      8675
      ],
      "instagram-controls-and-spam-folder.md": [
       "Instagram controls: comments, Hidden Words and...",
@@ -17270,9 +17270,9 @@
       "platform-choice.md": [
        "Framework: choosing the platform for an owned c...",
        "Verified: 2026-12-14",
-       "c0c18a7c3f64c2cd",
+       "d11946b58ead18f5",
        "studies",
-       4351
+       4446
       ],
       "playbook-launch-an-owned-community.md": [
        "Playbook: plan and launch an owned community",
@@ -17426,9 +17426,9 @@
       "ramadan-rumour-tamar-bakery.md": [
        "Example: Tamar Bakery and a Ramadan rumour",
        "This is an invented example. Tamar Bakery is an...",
-       "ca9d6681f5bb0688",
+       "87cc80cfb2cfbbcc",
        "studies",
-       1937
+       1938
       ],
       "rumour-correction.md": [
        "Rumour correction",
@@ -17627,9 +17627,9 @@
      "run-dm-funnels-and-shop-questions.md": [
       "Playbook: DM funnels, keyword triggers and shop...",
       "A post or ad says \"comment WORD and we send th...",
-      "0013c6d99cf48b93",
+      "11ca90236d3a5a52",
       "studies",
-      5568
+      5610
      ],
      "source-and-brief-ugc-creators.md": [
       "Playbook: source, brief and manage UGC and crea...",
@@ -17683,9 +17683,9 @@
      "write-reply-sets-and-holding-line.md": [
       "Write every reply set, greeting and holding line",
       "Read before a launch. A promise of replies is n...",
-      "feb91c6b78badba7",
+      "1dc6d3600557558a",
       "studies",
-      3307
+      3314
      ]
     },
     "sources.md": [
@@ -35406,9 +35406,9 @@
      "meta-advantage-creative.md": [
       "Meta Advantage+ creative: what the system changes",
       "Verified: 2026-12-14",
-      "cfe9c50ac301dbb0",
+      "68519f842b3d7ecb",
       "craft",
-      5305
+      5294
      ],
      "meta-delivery-limits.md": [
       "Meta ads: budget rules, spending limits and Mar...",
@@ -35470,9 +35470,9 @@
     "delivery-ceilings.md": [
      "Delivery ceilings: the rule for choosing an output",
      "Verified: 2026-12-14",
-     "024e145fe8a8bc9e",
+     "cf8d3b55e42fba00",
      "craft",
-     8481
+     8483
     ],
     "email.md": [
      "Email: widths, weights, client quirks, dark mode",

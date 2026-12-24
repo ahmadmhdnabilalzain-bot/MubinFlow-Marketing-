@@ -260,3 +260,11 @@
 - skills/community-manager/frameworks/out-of-hours-and-night-cover.md (page
   reading, reading-4): said WhatsApp holding line; now client's own channel.
   Rule 4gj.
+
+- skills/community-manager/frameworks/affected-families-script.md
+  (page reading, reading-4): said further public lines at an incident; now one
+  released line, then replies wait. Lead's ruling.
+
+- skills/community-manager/frameworks/incident-run-sheet.md
+  (page reading, reading-4): said a further line to honest anger; now no further
+  line. Lead's ruling.

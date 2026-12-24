@@ -429,22 +429,22 @@
  {"dir":"frameworks","files":[
   {"file":
    "affected-families-script.md",
-   "hash":"a2c374370b",
+   "hash":"e45dcb4e4d",
    "tags":[
-   "line","number","route","time","names","person","answers","family"
+   "line","number","route","time","names","opens","answers","arabic"
   ],"sections":[
    [1,1,"Writing to families and the affected: the script"],
    [5,2,"When to use"],
    [13,2,"Principles"],
    [32,2,"Lines"],
-   [58,2,"Privately"],
-   [65,2,"What not to say"],
-   [72,2,"Check before posting"],
-   [80,2,"Failure modes"],
-   [86,2,"Platform limits that shape the script (read 2026-12-14)"],
-   [97,2,"Advanced method: the route test"],
-   [104,2,"Traps"],
-   [111,2,"Choosing"]
+   [53,2,"Privately"],
+   [60,2,"What not to say"],
+   [67,2,"Check before posting"],
+   [75,2,"Failure modes"],
+   [81,2,"Platform limits that shape the script (read 2026-12-14)"],
+   [92,2,"Advanced method: the route test"],
+   [99,2,"Traps"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "arabic-english-mixed.md",
@@ -657,7 +657,7 @@
   ]},
   {"file":
    "incident-run-sheet.md",
-   "hash":"6d4e30b43c",
+   "hash":"0ee8182eb7",
    "tags":[
    "line","post","time","owner","reply","every","fact","action"
   ],"sections":[
@@ -1119,17 +1119,17 @@
   ]},
   {"file":
    "platform-choice.md",
-   "hash":"65f36b5e82",
+   "hash":"762f8fc199",
    "tags":[
-   "members","forums","group","channel","read","fits","discord",
+   "members","group","channel","forums","read","fits","discord",
    "whatsapp"
   ],"sections":[
    [1,1,"Framework: choosing the platform for an owned community"],
    [5,2,"When to use"],
    [14,2,"The rule"],
-   [38,2,"What each tool is for (read on 14 Dec 2026)"],
-   [70,2,"Run here"],
-   [76,2,"Choosing"]
+   [40,2,"What each tool is for (read on 14 Dec 2026)"],
+   [72,2,"Run here"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "playbook-launch-an-owned-community.md",
@@ -1441,10 +1441,9 @@
   ]},
   {"file":
    "ramadan-rumour-tamar-bakery.md",
-   "hash":"ff35c66772",
+   "hash":"e4d1881d4b",
    "tags":[
-   "claim","hour","ramadan","check","client","health","comments",
-   "correction"
+   "claim","hour","ramadan","check","client","health","alert","comments"
   ],"sections":[
    [1,1,"Example: Tamar Bakery and a Ramadan rumour"],
    [29,2,"Notes on the example"],
@@ -1880,7 +1879,7 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"5597690931",
+   "hash":"40ffb8ac5f",
    "tags":[
    "price","answered","funnels","keyword","message","person","comment",
    "list"
@@ -2023,7 +2022,7 @@
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"5a7a1d9d16",
+   "hash":"102c39cdeb",
    "tags":[
    "reply","arabic","write","line","sets","client","holding","first"
   ],"sections":[

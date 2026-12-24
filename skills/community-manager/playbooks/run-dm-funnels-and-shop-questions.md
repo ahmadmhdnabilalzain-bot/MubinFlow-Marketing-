@@ -37,10 +37,10 @@ the compliance pack on electronic marketing and data protection.
 1. Choose the trigger: a comment keyword, an ad click to a chat, an
    ice-breaker question, a QR code. Done when one trigger is named per
    post and it is printed in the post. [S26]
-2. Spec the keyword list: the word in Arabic, English and the
-   transliterated form (for example "سعر", "price", "se3r"), spelling
-   variants, and what is not a trigger (a question, a complaint). A
-   complaint never enters the funnel; it goes to
+2. Spec the keyword list: the word in each chosen language (5bf), with the
+   transliterated form where Arabic is chosen (for example "سعر", "price",
+   "se3r"), spelling variants, and what is not a trigger (a question, a
+   complaint). A complaint never enters the funnel; it goes to
    [complaints](handle-complaints.md). Done when the list is dated.
 3. First step in public: one line under the comment, "sent to your
    messages", so the thread shows an answer. Never put a price or link
@@ -68,7 +68,7 @@ the compliance pack on electronic marketing and data protection.
 9. Message cap: two business messages for a first answer is the
    target. Done when the count per chat is logged. [judgment]
 10. Test before live: an automated run tests every keyword, spelling and the
-    opt-out, in both languages, on a test account, and signs the
+    opt-out, in each chosen language, on a test account, and signs the
     spec. Safe stop is written in the spec.
 
 ## Decision points

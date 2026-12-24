@@ -106,7 +106,7 @@ skills/platform-specs/ads/google-bidding-edges.md	116	fcdb4980f84c	-	0	Pin legal
 skills/platform-specs/ads/linkedin-ads.md	124	22a135c44d21	-	0	Build LinkedIn ads to format and copy limits.
 skills/platform-specs/ads/linkedin-tiktok-forms-audiences.md	152	e13986d855f1	-	0	Size lead forms and audiences; raise TikTok budgets safely.
 skills/platform-specs/ads/meta-ads.md	193	3b431cc4236a	f6550eab01ec	2	Build Meta placements to size, length and safe zones.
-skills/platform-specs/ads/meta-advantage-creative.md	118	5cb2ad9d56f0	cfe9c50ac301	3	Set Meta creative enhancements; turn risky ones off.
+skills/platform-specs/ads/meta-advantage-creative.md	118	5cb2ad9d56f0	68519f842b3d	4	Set Meta creative enhancements; turn risky ones off.
 skills/platform-specs/ads/meta-delivery-limits.md	161	b64cfc65609a	-	0	Apply Meta budget, spend-limit and API rate rules.
 skills/platform-specs/ads/meta-insights-breakdowns.md	161	e4a739ee9d4b	-	0	Pull Meta report breakdowns and async jobs correctly.
 skills/platform-specs/ads/meta-placement-sizes.md	114	5762f42eb2a6	-	0	Choose size, safe zone and copy length per placement.
@@ -115,7 +115,7 @@ skills/platform-specs/ads/noon-talabat-careem.md	119	eedc51e3f498	26f1fabd56d0	1
 skills/platform-specs/ads/tiktok-snap-ads.md	112	4fc3d40e1256	7405a4bfd62e	2	Build TikTok and Snapchat paid creative and safe zones.
 skills/platform-specs/ads/youtube-ctv.md	121	f4e768c9b6db	-	0	Export YouTube and connected TV video to spec.
 skills/platform-specs/api-limits.md	123	471536a9144d	ccd81659bf56	1	Stay inside publishing, account and API caps.
-skills/platform-specs/delivery-ceilings.md	168	7bf0077c6746	024e145fe8a8	2	Pick the smallest master that meets every ceiling.
+skills/platform-specs/delivery-ceilings.md	168	7bf0077c6746	cf8d3b55e42f	3	Pick the smallest master that meets every ceiling.
 skills/platform-specs/email.md	124	73f06f270c16	97366405b9e3	4	Advise on email build, clipping and dark mode.
 skills/platform-specs/encoding-settings.md	241	07ae29c8ebfa	2509023a5620	2	Set bit rate, GOP and frame rate per destination.
 skills/platform-specs/organic/ai-content-labels.md	129	76083e8357cb	-	0	Turn on each platform's AI label where required.

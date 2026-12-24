@@ -45,15 +45,10 @@ After it opens:
 - AR: شكراً لتواصلكم. يرجى الاتصال بالرقم <number> حيث يساعدكم أحد
   فريقنا الآن.
 
-To "why does nobody answer" (honest anger):
-
-- EN: We are sorry that you have not been able to reach us. The family
-  line is <number>; a person will answer.
-- AR: نأسف لأنكم لم تتمكنوا من الوصول إلينا. خط العائلات هو <number>
-  وسيرد عليكم أحد فريقنا.
-
-To a person who says a relative was on board, in public: the same
-line. Never "we are checking on him" and never his name.
+One of these lines stands in the thread, once, in the client's released
+wording; after it our replies wait. Anger ("why does nobody answer") or a
+relative said to be on board gets no further public line: leave it
+visible, never argue or repeat his name, and pass it up.
 
 ## Privately
 

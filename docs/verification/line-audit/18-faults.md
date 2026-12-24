@@ -893,3 +893,19 @@ joined across line breaks and cut short where long.
 - skills/community-manager/playbooks/write-reply-sets-and-holding-line.md (page
   reading, reading-4): said Arabic holding line always; now chosen languages;
   Arabic first if chosen. Rule 5bf.
+
+- skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md
+  (page reading, reading-4, second read): said copy a sequence with a call; now
+  an alert.
+
+- skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md
+  (page reading, reading-4, second read): said Arabic and English keywords; now
+  chosen languages.
+
+- skills/community-manager/playbooks/write-reply-sets-and-holding-line.md
+  (page reading, reading-4, second read): said a person tries the sets; now a
+  reader agent.
+
+- skills/community-manager/library/j4/platform-choice.md
+  (page reading, reading-4, second read): said WhatsApp channel as the default,
+  owner unsaid; now the client's own; advice only.

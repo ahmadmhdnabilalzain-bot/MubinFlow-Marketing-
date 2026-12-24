@@ -55716,8 +55716,9 @@
    "rules": 7,
    "kinds": "social-content social-campaigns",
    "words": [
-    "complaint never enters the funnel; it goes to ⏎ messages\", ",
-    "so the thread shows an answer. Never put a price or link"
+    "complaint). A complaint never enters the funnel; it goes ",
+    "to ⏎ messages\", so the thread shows an answer. Never put a ",
+    "price or link"
    ],
    "check": "review",
    "reasonKey": "guidance",

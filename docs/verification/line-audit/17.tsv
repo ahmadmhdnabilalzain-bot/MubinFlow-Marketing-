@@ -117,7 +117,7 @@ skills/community-manager/examples/religion-error-post-nahla.md	70	11a9053db06d	a
 skills/community-manager/examples/replies-worked-tharwa.md	104	69b72f9e7ff0	378bfbd0a782	2	Shows replies for an advisory firm.
 skills/community-manager/examples/review-strike-dental.md	39	9102284268d1	129275e72782	2	Shows striking the reviewer's account from a reply.
 skills/community-manager/examples/sample-hidden-comments-farha.md	33	3d3c9e926431	-	0	Shows reading a sample of hidden comments.
-skills/community-manager/frameworks/affected-families-script.md	116	f64b4e853f10	ec4ab48da193	2	Routes families to a staffed line, no news.
+skills/community-manager/frameworks/affected-families-script.md	116	f64b4e853f10	237f72c21f59	3	Routes families to a staffed line, no news.
 skills/community-manager/frameworks/arabic-english-mixed.md	141	8280eadd075e	fe9cd99477bb	2	Chooses reply language and form of address.
 skills/community-manager/frameworks/building-a-brand-community.md	148	0413dfc8c852	-	0	Advises on groups; not sold.
 skills/community-manager/frameworks/clinic-review-replies.md	144	6ea6b4425562	8f6b8b1d54d2	1	Gives private review replies for clinics.
@@ -130,7 +130,7 @@ skills/community-manager/frameworks/holding-statement.md	98	8bd7a89fb3bd	e0e4931
 skills/community-manager/frameworks/idempotency-and-retries.md	66	6dfe53d8eee1	-	0	Prevents a reply being sent twice.
 skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	81	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
 skills/community-manager/frameworks/incident-conflicting-orders.md	113	37b68bff9182	b77d2789ceb5	0	Settles conflicting orders during an incident.
-skills/community-manager/frameworks/incident-run-sheet.md	180	b41bfb19cf58	da26adb8e344	3	Runs the first 90 minutes of an incident.
+skills/community-manager/frameworks/incident-run-sheet.md	180	b41bfb19cf58	a729432a72b6	4	Runs the first 90 minutes of an incident.
 skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	-	0	States Instagram filter and spam controls.
 skills/community-manager/frameworks/intent-classes.md	235	06105c4dcdcb	01219bee26d9	1	Classes each inbound item before answering.
 skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7d9d	1	Refers legal matters, never judges them.

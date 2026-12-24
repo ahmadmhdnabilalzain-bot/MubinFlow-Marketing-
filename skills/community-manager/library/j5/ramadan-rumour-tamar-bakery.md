@@ -31,7 +31,7 @@ Failure modes avoided: repeating the claim, replying to each repost.
 Level 3 at hour 0 because the claim touches health; the check used the
 client's own records, and the correction names one checkable fact. The
 comment "my cousin was sick" gets an invitation to message, not an
-argument. Copy the sequence (log, call, check, one correction, recount),
+argument. Copy the sequence (log, alert, check, one correction, recount),
 not the wording; the dates and hours of Ramadan are confirmed on the
 day.
 

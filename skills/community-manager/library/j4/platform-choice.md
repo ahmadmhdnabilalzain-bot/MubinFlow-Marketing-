@@ -34,6 +34,8 @@ that must be found later points to a forum; a gaming, creator or
 younger audience points to Discord. Trap: choosing the platform the
 team likes, then recruiting members into it; the join rate is the
 first number to fall.
+A WhatsApp Channel or group is the client's own to run and post in; we
+advise only (4gj, 4uf).
 
 ## What each tool is for (read on 14 Dec 2026)
 

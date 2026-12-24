@@ -445,3 +445,11 @@
 - `skills/performance-lead/tools.md` line 153: said "say who is looking and
   when the answer comes."; now "say that we are looking and when the answer
   comes."; 4er/4gi no person of ours in the loop.
+
+- skills/platform-specs/delivery-ceilings.md
+  (page reading, reading-4, second read): said 30 fps floor; now cinematic film
+  stays at 24.
+
+- skills/platform-specs/ads/meta-advantage-creative.md
+  (page reading, reading-4, second read): said some generated variants allowed;
+  now all off.
