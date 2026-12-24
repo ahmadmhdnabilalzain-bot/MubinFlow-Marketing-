@@ -76,9 +76,8 @@ People: client, operator.
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: maintenance-mandate (client), test-programme (client),
-research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
-(operator).
+Grants: test-programme (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.

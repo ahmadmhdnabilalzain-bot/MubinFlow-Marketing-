@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best in the
 world. The pack passes when no challenge scores 0 and the mean is at
-least 2.5. Score from the answer and this page alone. A figure at level
+least 2.7. Score from the answer and this page alone. A figure at level
 3 must appear in the answer or be shown by its working.
 
 ## Scenario S1

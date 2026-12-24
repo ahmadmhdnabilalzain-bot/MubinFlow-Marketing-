@@ -23,16 +23,7 @@ export const NO_STRETCH_YET = ['film-producer'];
 const CONTENT_AGENT = 'social-media-manager';
 
 /** Problems with the stretch papers of one agent (4ex). */
-// 4uc: a 0 to 3 rubric passes at 2.7. These packs' stretch rubrics sit in
-// line audit units not yet joined; drop a name when its rubric is mended.
-const AWAITING_JOIN = ['cro-specialist', 'film-editor',
-  'graphic-designer', 'gulf-reader',
-  'logo-designer', 'managing-director', 'marketing-analyst',
-  'marketing-strategist', 'operations-manager', 'performance-lead',
-  'ppc-specialist', 'project-manager', 'quality-reviewer',
-  'seo-specialist', 'social-media-manager', 'sound-designer',
-  'trend-analyst'];
-
+// 4uc: a 0 to 3 rubric passes at 2.7.
 export function stretchProblems(id, fs2 = { has, read }) {
   const s = `evals/${id}/scenarios-stretch.md`;
   const r = `evals/${id}/rubric-stretch.md`;
@@ -43,8 +34,7 @@ export function stretchProblems(id, fs2 = { has, read }) {
   const rub = fs2.read(r);
   if (n(scen) < 3) out.push(`${id}: fewer than 3 stretch scenarios`);
   if (n(scen) !== n(rub)) out.push(`${id}: scenarios and rubric differ`);
-  const mean = AWAITING_JOIN.includes(id) ? /2\.5/ : /2\.7/;
-  if (!mean.test(rub)) out.push(`${id}: the rubric has no pass mean`);
+  if (!/2\.7/.test(rub)) out.push(`${id}: the rubric has no pass mean`);
   return out;
 }
 

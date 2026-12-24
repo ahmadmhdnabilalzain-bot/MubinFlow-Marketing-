@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
 competent; `3` senior. A pack passes with no `0` and a mean of at
-least 2.5. Senior tells are the specifics an expert would include.
+least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 1
 

@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best studios
 and agencies in the world would sign this review. The pack passes when
-no scenario scores 0 and the mean is at least 2.5. Ids match
+no scenario scores 0 and the mean is at least 2.7. Ids match
 `scenarios-stretch.md`. Figures marked [judgment] are ours; a figure
 the pack cannot know is held, never invented.
 

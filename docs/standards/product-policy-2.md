@@ -243,7 +243,7 @@ Person: client.
 ### seo-specialist
 
 #### `edit-live-site-for-seo`
-Edit a live site for SEO
+Edit our own site for SEO
 Agent: seo-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.

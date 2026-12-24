@@ -60,12 +60,6 @@ Agent: ppc-specialist. In product: yes.
 Based on: paid-media-plan. From level 2.
 Must state: platforms, campaigns, limits, owner, end date.
 
-#### `maintenance-mandate`
-Maintenance mandate for a site.
-Agent: web-developer. In product: yes.
-Based on: seo-change-set. From level 2.
-Must state: sites, listed fixes, limits, owner, end date.
-
 #### `routine-client-updates`
 Routine client updates.
 Agent: account-manager. In product: no.
