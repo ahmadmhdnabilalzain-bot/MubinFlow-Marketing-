@@ -119,11 +119,13 @@ const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
 ["launch", "Monday 21 December"], ["licence", "Trade licence shown as "
   + "given"]].map(([field, value]) => ({ field, value }));
-const DELIVER = ["3 platforms", "ads shown first"];
+const DELIVER = ["3 platforms, your ad budget of AED 18000 a month, paid "
+  + "to the platforms", "ads shown first"];
 
 /** The brief chat, for real, over the production store; the agent's
  * turns are recorded. Returns the chat's answers. */
-export async function briefChat(w: World, client: string, order: string) {
+export async function briefChat(w: World, client: string, order: string,
+  kept: () => Promise<{ adBudget: { monthlyAed: number } } | undefined>) {
   const sector = { words: "A home bakery selling custom cakes.",
     id: "food-drink" };
   const turns = [{ say: "What do you do?" }, { say: "Which platforms?",
@@ -135,6 +137,7 @@ export async function briefChat(w: World, client: string, order: string) {
       logo: true }, ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
+    form: async () => [`AED ${(await kept())!.adBudget.monthlyAed} a month`],
     agent: async () => wholeTurn(
       turns[Math.min(n++, 2)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }) });

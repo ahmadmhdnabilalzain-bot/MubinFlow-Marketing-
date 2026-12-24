@@ -221,7 +221,7 @@
   ]},
   {"file":
    "qahwa-pictures.md",
-   "hash":"a183aa3891",
+   "hash":"e3c0c91b92",
    "tags":[
    "concept","words","picture","drum-glow","file","bean-path","preview",
    "cup-layers"
@@ -297,9 +297,9 @@
   ]},
   {"file":
    "sidra-court-programme.md",
-   "hash":"476ed1c0aa",
+   "hash":"7cdd4b4b1d",
    "tags":[
-   "stills","aerial","cost","count","every","films","list","reserve"
+   "stills","aerial","cost","count","every","films","list","reads"
   ],"sections":[
    [1,1,"Example: a bulk programme (invented client)"],
    [12,2,"Count (method: count the list, not the number said)"],
@@ -374,7 +374,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"b4703b297a",
+   "hash":"2868d609d6",
    "tags":[
    "shot","frame","rows","equals","sound","label","tests","client's"
   ],"sections":[
@@ -477,7 +477,7 @@
   ]},
   {"file":
    "craft-colour-and-looks.md",
-   "hash":"2cf97c56fe",
+   "hash":"96d838a271",
    "tags":[
    "looks","grade","colour","shots","skin","makers","matching","true"
   ],"sections":[
@@ -886,7 +886,7 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"184fcaabe3",
+   "hash":"d28171de87",
    "tags":[
    "shot","clip","first","reference","frame","judgment","ratio","last"
   ],"sections":[
@@ -902,10 +902,10 @@
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"c7226d9f58",
+   "hash":"d80369a0ba",
    "tags":[
    "garment","photograph","layer","real","model","colour","judgment",
-   "shot"
+   "never"
   ],"sections":[
    [1,1,"Recipes: cars and fashion"],
    [18,2,"The method for these subjects"],
@@ -1092,9 +1092,9 @@
  {"dir":"library/open-generation","files":[
   {"file":
    "generation-metrics.md",
-   "hash":"c85ea1ebdd",
+   "hash":"215001f81a",
    "tags":[
-   "seeds","model","clip","frame","reads","here","judgment","mean"
+   "seeds","model","reads","clip","frame","here","judgment","mean"
   ],"sections":[
    [1,1,"Generation metrics: flicker, identity, drift, seeds, re…"],
    [14,2,"What was run, and what was not"],
@@ -1124,7 +1124,7 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"71fbc1a135",
+   "hash":"4653c281cd",
    "tags":[
    "shot","attempt","change","failing","fault","model","refusal","cause"
   ],"sections":[
@@ -1143,9 +1143,9 @@
   ]},
   {"file":
    "ai-characters-across-shots.md",
-   "hash":"775e1e69d4",
+   "hash":"1cd161d8a3",
    "tags":[
-   "shots","characters","face","anchor","sheet","every","film","never"
+   "shots","characters","face","anchor","sheet","every","never","film"
   ],"sections":[
    [1,1,"Playbook: generated characters held across shots"],
    [9,2,"Trigger"],
@@ -1348,7 +1348,7 @@
   ]},
   {"file":
    "film-from-a-still.md",
-   "hash":"64c3cc1867",
+   "hash":"b87691b5e0",
    "tags":[
    "still","frame","judgment","move","prompt","accepted","first","last"
   ],"sections":[
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"423baec994",
+   "hash":"577a0737d8",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[
@@ -1608,7 +1608,7 @@
   ]},
   {"file":
    "references-and-consistency.md",
-   "hash":"e76295397b",
+   "hash":"7b1c6981b6",
    "tags":[
    "shots","reference","anchor","assets","accepted","judgment","light",
    "still"

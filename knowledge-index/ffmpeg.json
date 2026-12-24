@@ -51,37 +51,37 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"6655f7729c",
+   "hash":"b3cfdfd8b7",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
    [1,1,"Detectors: black, silence, freezes, scenes and levels"],
-   [13,2,"blackdetect"],
-   [37,2,"freezedetect"],
-   [52,2,"silencedetect"],
-   [64,2,"Scene changes"],
-   [81,2,"Levels: signalstats and astats"],
-   [99,2,"cropdetect and idet"],
-   [112,2,"A detector pass over every delivery"],
-   [128,2,"Decision rules"],
-   [136,2,"Advanced: thresholds that hold up"],
-   [160,2,"Choosing"]
+   [17,2,"blackdetect"],
+   [41,2,"freezedetect"],
+   [56,2,"silencedetect"],
+   [68,2,"Scene changes"],
+   [85,2,"Levels: signalstats and astats"],
+   [103,2,"cropdetect and idet"],
+   [116,2,"A detector pass over every delivery"],
+   [132,2,"Decision rules"],
+   [140,2,"Advanced: thresholds that hold up"],
+   [164,2,"Choosing"]
   ]},
   {"file":
    "analysis-quality-metrics.md",
-   "hash":"b719f7297b",
+   "hash":"76ad293c62",
    "tags":[
-   "ssim","psnr","vmaf","encode","ffmpeg","frame","libvmaf","mean"
+   "ssim","psnr","frame","vmaf","encode","ffmpeg","libvmaf","mean"
   ],"sections":[
    [1,1,"Quality metrics: PSNR, SSIM and VMAF"],
-   [13,2,"Preconditions"],
-   [21,2,"PSNR and SSIM"],
-   [48,2,"VMAF [not in this build]"],
-   [75,2,"Choosing a CRF by evidence"],
-   [89,2,"Motion and complexity"],
-   [102,2,"Decision rules"],
-   [111,2,"Advanced: find the worst frame, not the mean (2026-12-1…"],
-   [133,2,"Choosing"]
+   [17,2,"Preconditions"],
+   [25,2,"PSNR and SSIM"],
+   [52,2,"VMAF [not in this build]"],
+   [79,2,"Choosing a CRF by evidence"],
+   [93,2,"Motion and complexity"],
+   [106,2,"Decision rules"],
+   [115,2,"Advanced: find the worst frame, not the mean (2026-12-1…"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "arabic-captions-libass.md",
@@ -199,21 +199,21 @@
   ]},
   {"file":
    "cutting-and-stream-copy.md",
-   "hash":"2c253db663",
+   "hash":"165bca2a72",
    "tags":[
-   "copy","starts","file","frames","lists","time","re-encode","stream"
+   "copy","starts","file","frames","lists","reads","time","re-encode"
   ],"sections":[
    [1,1,"Cutting and stream copy"],
-   [16,2,"The decision"],
-   [42,2,"Copy cut problems"],
-   [66,2,"Edit lists, start offset and -bf 0"],
-   [101,2,"Frame-accurate cut"],
-   [122,2,"Cutting from the end"],
-   [133,2,"Several cuts from one file"],
-   [157,2,"Silence-safe cuts"],
-   [172,2,"Decision rules"],
-   [182,2,"Advanced: what a copy cut really gives (2026-12-14)"],
-   [206,2,"Choosing"]
+   [20,2,"The decision"],
+   [46,2,"Copy cut problems"],
+   [70,2,"Edit lists, start offset and -bf 0"],
+   [105,2,"Frame-accurate cut"],
+   [126,2,"Cutting from the end"],
+   [137,2,"Several cuts from one file"],
+   [161,2,"Silence-safe cuts"],
+   [176,2,"Decision rules"],
+   [186,2,"Advanced: what a copy cut really gives (2026-12-14)"],
+   [210,2,"Choosing"]
   ]},
   {"file":
    "encoding-h264.md",
@@ -384,32 +384,32 @@
   ]},
   {"file":
    "judging-an-ffmpeg-output.md",
-   "hash":"1750266b15",
+   "hash":"0cd2165402",
    "tags":[
-   "check","file","measures","rate","judging","agent","size","arabic"
+   "check","file","frame","judging","measures","rate","agent","arabic"
   ],"sections":[
    [1,1,"Judging an FFmpeg output"],
-   [12,2,"Measured by the agent, and judged by a reviewing agent"],
-   [31,2,"The hand-off check"],
-   [74,2,"Which fault is which"],
-   [92,2,"Reporting"],
-   [107,2,"Decision rules"],
-   [115,2,"Choosing"]
+   [16,2,"Measured by the agent, and judged by a reviewing agent"],
+   [35,2,"The hand-off check"],
+   [79,2,"Which fault is which"],
+   [97,2,"Reporting"],
+   [112,2,"Decision rules"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "overlays-and-logos.md",
-   "hash":"94daa4e794",
+   "hash":"774ff52615",
    "tags":[
-   "logos","overlays","alpha","fade","areas","copy","ffmpeg","first"
+   "logos","overlays","frame","alpha","fade","areas","copy","ffmpeg"
   ],"sections":[
    [1,1,"Overlays, logos and safe areas"],
-   [8,2,"The overlay filter"],
-   [35,2,"Timed overlays"],
-   [54,2,"Lower thirds and end cards"],
-   [77,2,"Safe areas"],
-   [108,2,"Watermarks and review copies"],
-   [123,2,"Decision rules"],
-   [135,2,"Choosing"]
+   [12,2,"The overlay filter"],
+   [40,2,"Timed overlays"],
+   [59,2,"Lower thirds and end cards"],
+   [82,2,"Safe areas"],
+   [113,2,"Watermarks and review copies"],
+   [128,2,"Decision rules"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "pixel-formats-profiles-faststart.md",
@@ -430,35 +430,35 @@
   ]},
   {"file":
    "platform-handoff.md",
-   "hash":"74d0149119",
+   "hash":"829722b0a4",
    "tags":[
-   "file","master","platform","platform-specs","rates","faststart",
-   "probe","yuv420p"
+   "file","master","platform","platform-specs","reads","rates",
+   "faststart","probe"
   ],"sections":[
    [1,1,"Platform hand-off"],
-   [17,2,"What every platform does"],
-   [54,2,"Per-platform notes (how, not how much)"],
-   [80,2,"One master, many files"],
-   [99,2,"Checking before hand-off"],
-   [111,2,"Decision rules"],
-   [120,2,"Choosing"]
+   [21,2,"What every platform does"],
+   [58,2,"Per-platform notes (how, not how much)"],
+   [84,2,"One master, many files"],
+   [103,2,"Checking before hand-off"],
+   [115,2,"Decision rules"],
+   [124,2,"Choosing"]
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"32ddecd0ba",
+   "hash":"7890ca7540",
    "tags":[
-   "files","spec","platform","matrix","ad5s","every","json","master"
+   "files","spec","platform","matrix","ad5s","every","json","caption"
   ],"sections":[
    [1,1,"Playbook: ad versions per platform"],
-   [8,2,"Trigger"],
-   [15,2,"Inputs"],
-   [21,2,"Steps"],
-   [75,2,"Decision points"],
-   [85,2,"Quality gate"],
-   [91,2,"Output"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [107,2,"Choosing"]
+   [12,2,"Trigger"],
+   [19,2,"Inputs"],
+   [25,2,"Steps"],
+   [79,2,"Decision points"],
+   [89,2,"Quality gate"],
+   [95,2,"Output"],
+   [99,2,"Failure modes"],
+   [106,2,"Effort"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "playbook-archive-master.md",
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"99aa254dc7",
+   "hash":"8a44b9089a",
    "tags":[
    "arabic","files","captions","language","burned","tracks","both","soft"
   ],"sections":[
@@ -491,10 +491,10 @@
    [21,2,"Steps"],
    [87,2,"Decision points"],
    [97,2,"Quality gate"],
-   [104,2,"Output"],
-   [109,2,"Failure modes"],
-   [117,2,"Effort"],
-   [122,2,"Choosing"]
+   [103,2,"Output"],
+   [108,2,"Failure modes"],
+   [116,2,"Effort"],
+   [121,2,"Choosing"]
   ]},
   {"file":
    "playbook-generated-assembly.md",
@@ -552,17 +552,17 @@
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"88784b2ce7",
+   "hash":"146b003a89",
    "tags":[
-   "rates","flavour","frame","table","file","proxy","target","bitrate"
+   "rates","frame","flavour","table","reads","file","proxy","target"
   ],"sections":[
    [1,1,"ProRes data rates and storage budgets"],
-   [9,2,"Flavours and tags"],
-   [24,2,"Apple's target data rates, Mb/s (no alpha)"],
-   [50,2,"FFmpeg is not Apple's encoder"],
-   [69,2,"Check a file's bitrate against its flavour"],
-   [96,2,"Worked storage budget"],
-   [121,2,"Done when"]
+   [14,2,"Flavours and tags"],
+   [29,2,"Apple's target data rates, Mb/s (no alpha)"],
+   [55,2,"FFmpeg is not Apple's encoder"],
+   [74,2,"Check a file's bitrate against its flavour"],
+   [101,2,"Worked storage budget"],
+   [126,2,"Done when"]
   ]},
   {"file":
    "rate-control-and-gop.md",
@@ -582,37 +582,37 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"63a4537245",
+   "hash":"2a72d77765",
    "tags":[
-   "crop","frame","subject","blurred","scale","shot","ffmpeg","rule"
+   "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[
    [1,1,"Reframing for 9:16, 1:1, 4:5 and 16:9"],
-   [9,2,"The rule"],
-   [29,2,"Sizes"],
-   [51,2,"Blurred fit (the social look)"],
-   [73,2,"Moving crops"],
-   [92,2,"Safe areas"],
-   [106,2,"Square and 4:5"],
-   [121,2,"Decision rules"],
-   [130,2,"Advanced: both reframes proven (2026-12-14)"],
-   [152,2,"Choosing"]
+   [13,2,"The rule"],
+   [33,2,"Sizes"],
+   [55,2,"Blurred fit (the social look)"],
+   [77,2,"Moving crops"],
+   [96,2,"Safe areas"],
+   [110,2,"Square and 4:5"],
+   [125,2,"Decision rules"],
+   [134,2,"Advanced: both reframes proven (2026-12-14)"],
+   [155,2,"Choosing"]
   ]},
   {"file":
    "scaling-and-aspect.md",
-   "hash":"e804471168",
+   "hash":"10dcb08d70",
    "tags":[
-   "cropping","aspect","scale","flags","lanczos","ratio","file","size"
+   "cropped","aspect","scale","flags","lanczos","ratio","file","size"
   ],"sections":[
    [1,1,"Scaling and aspect"],
-   [9,2,"The scale filter"],
-   [31,2,"Which algorithm"],
-   [51,2,"Aspect ratio: SAR and DAR"],
-   [67,2,"Fitting a picture into a frame"],
-   [98,2,"Cropping and detecting borders"],
-   [114,2,"Safe sizes"],
-   [121,2,"Decision rules"],
-   [130,2,"Advanced: scaler flags measured (2026-12-14)"],
-   [154,2,"Choosing"]
+   [13,2,"The scale filter"],
+   [35,2,"Which algorithm"],
+   [55,2,"Aspect ratio: SAR and DAR"],
+   [71,2,"Fitting a picture into a frame"],
+   [102,2,"Cropping and detecting borders"],
+   [118,2,"Safe sizes"],
+   [125,2,"Decision rules"],
+   [134,2,"Advanced: scaler flags measured (2026-12-14)"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "seeking-and-keyframes.md",
@@ -694,20 +694,20 @@
   ]},
   {"file":
    "stills-and-contact-sheets.md",
-   "hash":"15200c0c40",
+   "hash":"4d2cbe0b3f",
    "tags":[
-   "frame","sheets","frames","time","ffmpeg","grabs","thumbnails","jpeg"
+   "frame","sheets","frames","ffmpeg","grabs","time","thumbnails","jpeg"
   ],"sections":[
    [1,1,"Stills, thumbnails and contact sheets"],
-   [9,2,"One frame"],
-   [28,2,"A poster frame for the web"],
-   [46,2,"Every N seconds"],
-   [59,2,"Contact sheet"],
-   [82,2,"Scene thumbnails"],
-   [94,2,"Checking a render"],
-   [104,2,"Decision rules"],
-   [113,2,"Advanced: sheets that find faults (2026-12-14)"],
-   [134,2,"Choosing"]
+   [12,2,"One frame"],
+   [31,2,"A poster frame for the web"],
+   [49,2,"Every N seconds"],
+   [62,2,"Contact sheet"],
+   [85,2,"Scene thumbnails"],
+   [97,2,"Checking a render"],
+   [107,2,"Decision rules"],
+   [116,2,"Advanced: sheets that find faults (2026-12-14)"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "stream-selection-and-map.md",
@@ -728,19 +728,19 @@
   ]},
   {"file":
    "subtitles-soft-and-burned.md",
-   "hash":"337465303e",
+   "hash":"a2dbe65a81",
    "tags":[
-   "captions","file","burned","soft","text","size","tracks","platform"
+   "captions","file","burned","soft","text","tracks","platform","reads"
   ],"sections":[
    [1,1,"Subtitles: soft tracks and burned-in captions"],
-   [12,2,"Soft or burned"],
-   [35,2,"SRT and ASS"],
-   [72,2,"Timing and offsets"],
-   [96,2,"Soft tracks in a container"],
-   [117,2,"Making the caption readable"],
-   [127,2,"Decision rules"],
-   [136,2,"Advanced: what the tests showed (2026-12-14)"],
-   [161,2,"Choosing"]
+   [16,2,"Soft or burned"],
+   [39,2,"SRT and ASS"],
+   [77,2,"Timing and offsets"],
+   [101,2,"Soft tracks in a container"],
+   [122,2,"Making the caption readable"],
+   [132,2,"Decision rules"],
+   [141,2,"Advanced: what the tests showed (2026-12-14)"],
+   [166,2,"Choosing"]
   ]},
   {"file":
    "test-bench.md",

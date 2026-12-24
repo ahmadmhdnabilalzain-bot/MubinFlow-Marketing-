@@ -1658,8 +1658,7 @@
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
-            "tools/asset-3d.mjs",
-            "tools/prompt-door-make-scenario.mjs"
+            "tools/asset-3d.mjs"
           ]
         },
         {
@@ -3075,7 +3074,7 @@
           "id": "website-launch",
           "inCatalogue": true,
           "name": [
-            "Website launch: go-live sign-off and client",
+            "Website hand-over: release zip, guide and client",
             "approval"
           ],
           "stage": "execution",

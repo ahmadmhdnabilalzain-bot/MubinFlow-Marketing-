@@ -134,26 +134,26 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a26901747c",
+   "hash":"a5fdc99c63",
    "tags":[
-   "file","edit","finished","grade","draft","look","loudness","tools"
+   "file","edit","finished","grade","look","draft","loudness","tools"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
    [17,3,"editlook"],
-   [30,3,"edittry"],
-   [42,3,"editrender"],
-   [51,3,"Bounds"],
-   [56,2,"The timeline document"],
-   [65,2,"Interchange"],
-   [74,2,"Finishing engines"],
-   [91,2,"What is refused (not-connected)"],
-   [101,2,"Probing and loudness"],
-   [119,2,"Captions and titles"],
-   [125,2,"Limits you carry"],
-   [132,2,"filmfinish (the host's finishing tool)"],
-   [149,2,"Choosing"],
-   [167,2,"Traps"]
+   [29,3,"edittry"],
+   [41,3,"editrender"],
+   [50,3,"Bounds"],
+   [55,2,"The timeline document"],
+   [64,2,"Interchange"],
+   [73,2,"Finishing engines"],
+   [90,2,"What is refused (not-connected)"],
+   [100,2,"Probing and loudness"],
+   [118,2,"Captions and titles"],
+   [124,2,"Limits you carry"],
+   [131,2,"filmfinish (the host's finishing tool)"],
+   [148,2,"Choosing"],
+   [166,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -175,39 +175,39 @@
  {"dir":"checklists","files":[
   {"file":
    "caption-check.md",
-   "hash":"2dc8132e12",
+   "hash":"ac3e0b0de5",
    "tags":[
-   "caption","arabic","line","files","words","digit","every","item"
+   "caption","arabic","line","reads","files","words","digit","every"
   ],"sections":[
    [1,1,"Checklist: caption and title files, Arabic and English"],
-   [9,2,"Do these first (Arabic)"],
-   [31,2,"Timing"],
-   [47,2,"Text"],
-   [60,2,"Right to left and shaping"],
-   [73,2,"Sidecar files"],
-   [83,2,"Safety and sign-off"],
-   [95,2,"Choosing"]
+   [13,2,"Do these first (Arabic)"],
+   [35,2,"Timing"],
+   [51,2,"Text"],
+   [64,2,"Right to left and shaping"],
+   [77,2,"Sidecar files"],
+   [87,2,"Safety and sign-off"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "final-film-audit.md",
-   "hash":"5b0ec5e099",
+   "hash":"5d1ab84d24",
    "tags":[
-   "evidence","check","note","pass","read","watching","word","automated"
+   "evidence","check","reads","pass","note","word","automated","faults"
   ],"sections":[
    [1,1,"Checklist: final film audit"],
-   [50,2,"Choosing"]
+   [53,2,"Choosing"]
   ]},
   {"file":
    "passes-and-lock-check.md",
-   "hash":"00bdb0e512",
+   "hash":"d28ae977a8",
    "tags":[
-   "evidence","lock","pass","change","frames","list","passes","note"
+   "evidence","lock","pass","frames","change","frame","list","passes"
   ],"sections":[
    [1,1,"Checklist: passes and lock"],
-   [6,2,"Lock"],
-   [13,2,"Each pass"],
-   [33,2,"After taking in"],
-   [42,2,"Choosing"]
+   [10,2,"Lock"],
+   [17,2,"Each pass"],
+   [37,2,"After taking in"],
+   [46,2,"Choosing"]
   ]},
   {"file":
    "rights-scope-check.md",
@@ -220,17 +220,17 @@
   ]},
   {"file":
    "rough-cut-check.md",
-   "hash":"11f377dc9e",
+   "hash":"c473276494",
    "tags":[
-   "evidence","every","item","length","frames","open","shots","words"
+   "evidence","every","frames","reads","item","length","open","shots"
   ],"sections":[
    [1,1,"Checklist: rough cut"],
-   [7,2,"Opening and structure"],
-   [23,2,"Shots and cuts"],
-   [38,2,"Rhythm and length"],
-   [45,2,"Words"],
-   [54,2,"Record"],
-   [60,2,"Choosing"]
+   [11,2,"Opening and structure"],
+   [26,2,"Shots and cuts"],
+   [41,2,"Rhythm and length"],
+   [48,2,"Words"],
+   [57,2,"Record"],
+   [63,2,"Choosing"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -270,18 +270,18 @@
   ]},
   {"file":
    "rahaal-live-fix.md",
-   "hash":"39565cd648",
+   "hash":"9d89fb2027",
    "tags":[
-   "frames","files","shot","asked","class","script","swap","arabic"
+   "frames","files","frame","shot","reads","arabic","class","script"
   ],"sections":[
    [1,1,"Worked example: a live film with script on a cushion"],
-   [11,2,"1. Class, and what the Director hears first"],
-   [19,2,"2. Files and frames, listed before work"],
-   [35,2,"3. The choice"],
-   [56,2,"4. Change record"],
-   [63,2,"5. The clock"],
-   [70,2,"6. Not mine, and what the client decides"],
-   [78,2,"Choosing: why this route"]
+   [15,2,"1. Class, and what the Director hears first"],
+   [23,2,"2. Files and frames, listed before work"],
+   [39,2,"3. The choice"],
+   [58,2,"4. Change record"],
+   [65,2,"5. The clock"],
+   [72,2,"6. Not mine, and what the client decides"],
+   [80,2,"Choosing: why this route"]
   ]},
   {"file":
    "reference-the-fall-cut.md",
@@ -335,23 +335,23 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"a0891e6c02",
+   "hash":"9f6dce4cde",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
   ],"sections":[
    [1,1,"Video deliverable (video-deliverable)"],
    [19,2,"Summary"],
-   [26,2,"Attention case"],
-   [36,2,"Files"],
-   [53,2,"Check report"],
-   [72,2,"Maker's scores"],
-   [88,2,"Rights and assets"],
-   [115,2,"Cost"],
-   [121,2,"Still to confirm"],
-   [128,2,"Changelog"],
-   [135,2,"Open items"],
-   [142,2,"Hand-off"]
+   [25,2,"Attention case"],
+   [35,2,"Files"],
+   [52,2,"Check report"],
+   [71,2,"Maker's scores"],
+   [87,2,"Rights and assets"],
+   [114,2,"Cost"],
+   [120,2,"Still to confirm"],
+   [127,2,"Changelog"],
+   [134,2,"Open items"],
+   [141,2,"Hand-off"]
   ]},
   {"file":
    "sidr-recitation-cut.md",
@@ -402,21 +402,21 @@
  {"dir":"frameworks","files":[
   {"file":
    "action-cut-rules.md",
-   "hash":"51f1290acc",
+   "hash":"155820e1b8",
    "tags":[
-   "shot","frame","reference","action","rules","film","dust","fits"
+   "shot","frame","reference","action","rules","film","frames","dust"
   ],"sections":[
    [1,1,"Action cut rules: six decisions"],
-   [22,2,"1. Cut on action"],
-   [40,2,"2. Cut in an obscuring element"],
-   [56,2,"3. Carry a particle or debris across"],
-   [71,2,"4. Alternate far and near to sell scale"],
-   [86,2,"5. A hit that outruns the frame"],
-   [101,2,"6. The held empty frame at the end"],
-   [114,2,"Methods from other rows that the reference lacks"],
-   [135,2,"The sound at each cut"],
-   [143,2,"Traps across the six rules"],
-   [150,2,"Choosing"]
+   [26,2,"1. Cut on action"],
+   [44,2,"2. Cut in an obscuring element"],
+   [60,2,"3. Carry a particle or debris across"],
+   [75,2,"4. Alternate far and near to sell scale"],
+   [90,2,"5. A hit that outruns the frame"],
+   [105,2,"6. The held empty frame at the end"],
+   [118,2,"Methods from other rows that the reference lacks"],
+   [139,2,"The sound at each cut"],
+   [147,2,"Traps across the six rules"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "after-effects-and-capcut-routes.md",
@@ -433,17 +433,17 @@
   ]},
   {"file":
    "attention-in-the-emirates.md",
-   "hash":"2eeca940f9",
+   "hash":"b378d232f6",
    "tags":[
-   "filmed","read","first","fits","opening","faces","five","leaders"
+   "filmed","reads","first","fits","opening","faces","five","leaders"
   ],"sections":[
    [1,1,"What holds attention here"],
-   [11,2,"What the pieces share"],
-   [31,2,"What it does not tell you"],
-   [40,2,"Rules for the cut"],
-   [53,2,"Using the five leaders"],
-   [62,2,"Choosing"],
-   [76,2,"Traps"]
+   [15,2,"What the pieces share"],
+   [35,2,"What it does not tell you"],
+   [44,2,"Rules for the cut"],
+   [57,2,"Using the five leaders"],
+   [65,2,"Choosing"],
+   [79,2,"Traps"]
   ]},
   {"file":
    "cinema-master-route.md",
@@ -478,19 +478,19 @@
   ]},
   {"file":
    "cover-frame.md",
-   "hash":"95b78648e5",
+   "hash":"84e4e9db3e",
    "tags":[
-   "cover","frame","film","words","grid","still","crops","first"
+   "cover","frame","film","words","grid","still","cropped","reads"
   ],"sections":[
    [1,1,"Cover frame"],
-   [10,2,"What a cover is for"],
-   [16,2,"Choose"],
-   [34,2,"Words on a cover"],
-   [44,2,"When the standard move is wrong"],
-   [51,2,"Failure modes"],
-   [58,2,"What to check first when a cover is not pressed"],
-   [65,2,"Traps"],
-   [74,2,"Choosing"]
+   [14,2,"What a cover is for"],
+   [20,2,"Choose"],
+   [38,2,"Words on a cover"],
+   [48,2,"When the standard move is wrong"],
+   [55,2,"Failure modes"],
+   [62,2,"What to check first when a cover is not pressed"],
+   [69,2,"Traps"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "cut-point-rule.md",
@@ -512,34 +512,34 @@
   ]},
   {"file":
    "cuts-and-joins.md",
-   "hash":"d3531d7543",
+   "hash":"48988290ea",
    "tags":[
-   "shot","frames","match","dissolve","generated","joins","wrong","fits"
+   "frames","shot","match","dissolve","generated","joins","frame","wrong"
   ],"sections":[
    [1,1,"Cuts and joins"],
-   [12,2,"Hard cut"],
-   [23,2,"Cut on action and match cut"],
-   [33,2,"J-cut and L-cut"],
-   [43,2,"Dissolve and dip"],
-   [59,2,"Whip, smash and push"],
-   [67,2,"Jump cut"],
-   [72,2,"Freeze and hold"],
-   [78,2,"Transitions from the suite"],
-   [84,2,"The check at every join"],
-   [95,2,"Settings by seat (what to set, not how to click)"],
-   [109,2,"Traps"],
-   [116,2,"Choosing"]
+   [16,2,"Hard cut"],
+   [27,2,"Cut on action and match cut"],
+   [37,2,"J-cut and L-cut"],
+   [47,2,"Dissolve and dip"],
+   [62,2,"Whip, smash and push"],
+   [70,2,"Jump cut"],
+   [75,2,"Freeze and hold"],
+   [81,2,"Transitions from the suite"],
+   [87,2,"The check at every join"],
+   [99,2,"Settings by seat (what to set, not how to click)"],
+   [113,2,"Traps"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "cycles-render-checks.md",
-   "hash":"8af2e1119d",
+   "hash":"fc66169ed5",
    "tags":[
-   "blur","motion","merge","offset","subsets","cameras","renders","shows"
+   "blur","motion","merge","offset","subsets","cameras","frame","reads"
   ],"sections":[
    [1,1,"Cycles renders for the cut: sample subsets and motion b…"],
-   [16,2,"Sample subset merge"],
-   [39,2,"Motion blur failures"],
-   [65,2,"Questions to ask"]
+   [20,2,"Sample subset merge"],
+   [43,2,"Motion blur failures"],
+   [69,2,"Questions to ask"]
   ]},
   {"file":
    "effects-request.md",
@@ -566,21 +566,21 @@
   ]},
   {"file":
    "generated-faults.md",
-   "hash":"8267e3bf71",
+   "hash":"7d6e3815c1",
    "tags":[
-   "shot","faults","edit","shows","clips","banding","clean","generated"
+   "shot","faults","edit","shows","clips","banding","clean","frame"
   ],"sections":[
    [1,1,"Faults of generated footage and what an edit does with …"],
-   [12,2,"The catalogue"],
-   [60,2,"What an edit exposes"],
-   [66,2,"What an edit hides"],
-   [73,2,"Nested rates"],
-   [123,2,"Texture across a merge"],
-   [133,2,"Evidence for a disputed fault"],
-   [148,2,"Real or synthetic"],
-   [164,2,"Return it or cut it"],
-   [175,2,"Traps"],
-   [183,2,"Choosing"]
+   [16,2,"The catalogue"],
+   [64,2,"What an edit exposes"],
+   [70,2,"What an edit hides"],
+   [77,2,"Nested rates"],
+   [127,2,"Texture across a merge"],
+   [137,2,"Evidence for a disputed fault"],
+   [152,2,"Real or synthetic"],
+   [168,2,"Return it or cut it"],
+   [179,2,"Traps"],
+   [187,2,"Choosing"]
   ]},
   {"file":
    "nle-seats-and-routes.md",
@@ -712,19 +712,19 @@
   ]},
   {"file":
    "sound-off.md",
-   "hash":"afc6e77752",
+   "hash":"abd8cf2a11",
    "tags":[
-   "film","sound","captions","muted","test","read","time","beat"
+   "film","sound","caption","reads","muted","test","time","beat"
   ],"sections":[
    [1,1,"Sound off"],
-   [10,2,"Why"],
-   [17,2,"The test (do it for every rough cut)"],
-   [33,2,"Mandatory elements in a short bumper"],
-   [49,2,"Limits of what you can say"],
-   [56,2,"Captions"],
-   [65,2,"Failure modes"],
-   [72,2,"Traps"],
-   [80,2,"Choosing"]
+   [14,2,"Why"],
+   [21,2,"The test (do it for every rough cut)"],
+   [37,2,"Mandatory elements in a short bumper"],
+   [53,2,"Limits of what you can say"],
+   [60,2,"Captions"],
+   [69,2,"Failure modes"],
+   [76,2,"Traps"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "speed-and-time.md",
@@ -793,9 +793,9 @@
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
-   "hash":"79bed8d93b",
+   "hash":"b8788d3663",
    "tags":[
-   "voice","line","file","recording","text","fits","never","read"
+   "voice","line","file","recording","text","read","fits","never"
   ],"sections":[
    [1,1,"Framework: voice hand-over to and from ElevenLabs"],
    [5,2,"When to use"],
@@ -1051,16 +1051,16 @@
   ]},
   {"file":
    "playbook-auto-assembly.md",
-   "hash":"62dbddd584",
+   "hash":"4bb9e146f3",
    "tags":[
-   "shots","note","first","list","watching","detector","minimum","brief"
+   "shots","first","sheet","detector","list","minimum","brief","detected"
   ],"sections":[
    [1,1,"Playbook: a first assembly from detected shots"],
-   [9,2,"Brief"],
-   [14,2,"Steps"],
-   [28,2,"Quality gate"],
-   [35,2,"Choosing"],
-   [43,2,"Worked example (invented)"]
+   [13,2,"Brief"],
+   [18,2,"Steps"],
+   [32,2,"Quality gate"],
+   [39,2,"Choosing"],
+   [47,2,"Worked example (invented)"]
   ]},
   {"file":
    "playbook-conform-by-otio.md",
@@ -1077,30 +1077,30 @@
   ]},
   {"file":
    "playbook-scripted-cutdown.md",
-   "hash":"7346411343",
+   "hash":"344baab0d7",
    "tags":[
-   "output","script","list","cut-downs","audio","cards","codec","ffmpeg"
+   "output","script","list","cut-downs","frame","arabic","audio","cards"
   ],"sections":[
    [1,1,"Playbook: cut-downs from one master by script"],
-   [8,2,"Brief"],
-   [14,2,"Steps"],
-   [27,2,"Quality gate"],
-   [35,2,"Choosing"],
-   [43,2,"Worked example (invented)"]
+   [12,2,"Brief"],
+   [18,2,"Steps"],
+   [30,2,"Quality gate"],
+   [38,2,"Choosing"],
+   [46,2,"Worked example (invented)"]
   ]},
   {"file":
    "scene-and-shot-detection.md",
-   "hash":"8694751ea3",
+   "hash":"dca4397933",
    "tags":[
-   "shots","dissolve","list","clip","frame","adaptivedetector",
-   "contentdetector","default"
+   "shots","dissolve","frame","list","clip","ffmpeg","frames",
+   "adaptivedetector"
   ],"sections":[
    [1,1,"Framework: finding shots by program, and when to trust …"],
-   [5,2,"When to use"],
-   [12,2,"The detectors"],
-   [33,2,"Measured on a built clip"],
-   [57,2,"Turning a list into work"],
-   [68,2,"Choosing"]
+   [9,2,"When to use"],
+   [16,2,"The detectors"],
+   [37,2,"Measured on a built clip"],
+   [61,2,"Turning a list into work"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "scripted-editing.md",
@@ -1201,16 +1201,16 @@
   ]},
   {"file":
    "photosensitivity-check.md",
-   "hash":"ecf457f9ac",
+   "hash":"c610c0b307",
    "tags":[
-   "flash","test","area","script","fits","flash-measure","frame","luma"
+   "flash","test","area","reads","script","frame","fits","flash-measure"
   ],"sections":[
    [1,1,"Photosensitivity: the flash measure in the edit"],
-   [9,2,"The definition used"],
-   [24,2,"Method"],
-   [43,2,"What was run here (14 Dec 2026)"],
-   [52,2,"Trap"],
-   [58,2,"Choosing"]
+   [14,2,"The definition used"],
+   [29,2,"Method"],
+   [47,2,"What was run here (14 Dec 2026)"],
+   [56,2,"Trap"],
+   [62,2,"Choosing"]
   ]},
   {"file":
    "playbook-premix-dialogue-and-music.md",
@@ -1266,37 +1266,38 @@
   ]},
   {"file":
    "upscale-and-interpolate.md",
-   "hash":"9d7e40d498",
+   "hash":"de51bba80d",
    "tags":[
-   "frames","film","footage","pattern","psnr","clips","comparison","file"
+   "frames","film","footage","frame","pattern","psnr","clips",
+   "comparison"
   ],"sections":[
    [1,1,"Resizing and frame interpolation"],
-   [10,2,"Rules"],
-   [19,2,"Scaler comparison (run 14 Dec 2026, FFmpeg 6.1.1)"],
-   [40,2,"Interpolation comparison (same date)"],
-   [55,2,"When to depart"],
-   [64,2,"Trap"],
-   [69,2,"Choosing"]
+   [14,2,"Rules"],
+   [23,2,"Scaler comparison (run 14 Dec 2026, FFmpeg 6.1.1)"],
+   [43,2,"Interpolation comparison (same date)"],
+   [58,2,"When to depart"],
+   [66,2,"Trap"],
+   [71,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "ai-assisted-post.md",
-   "hash":"c367978101",
+   "hash":"6440b8f86e",
    "tags":[
    "generated","fault","clips","tool","meaning","check","word","frames"
   ],"sections":[
    [1,1,"Playbook: smart-assisted post, with judgment"],
-   [5,2,"Trigger"],
-   [16,2,"The rule"],
-   [21,2,"Uses and the check each needs"],
-   [40,2,"Steps"],
-   [69,2,"Numbers to hold"],
-   [80,2,"UAE specifics"],
-   [88,2,"Fixture example"],
-   [97,2,"Failure modes"],
-   [104,2,"Effort"],
-   [107,2,"Choosing"]
+   [9,2,"Trigger"],
+   [20,2,"The rule"],
+   [25,2,"Uses and the check each needs"],
+   [44,2,"Steps"],
+   [73,2,"Numbers to hold"],
+   [84,2,"UAE specifics"],
+   [92,2,"Fixture example"],
+   [101,2,"Failure modes"],
+   [108,2,"Effort"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "auto-captions.md",
@@ -1334,39 +1335,39 @@
   ]},
   {"file":
    "build-the-rough-cut.md",
-   "hash":"6f164bec6f",
+   "hash":"5f9de02dab",
    "tags":[
-   "shot","done","frames","joins","note","every","film","fits"
+   "shot","frames","joins","done","every","film","fits","frame"
   ],"sections":[
    [1,1,"Playbook: build the rough cut"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [51,2,"Decision points"],
-   [60,2,"Quality gate"],
-   [65,2,"Output"],
-   [70,2,"Failure modes"],
-   [77,2,"Effort"],
-   [81,2,"Choosing"]
+   [9,2,"Trigger"],
+   [15,2,"Inputs"],
+   [22,2,"Steps"],
+   [54,2,"Decision points"],
+   [63,2,"Quality gate"],
+   [68,2,"Output"],
+   [73,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "captions-by-shape.md",
-   "hash":"fdcd725892",
+   "hash":"904f96d332",
    "tags":[
-   "line","arabic","shape","captions","render","letters","needed","check"
+   "line","arabic","shape","captions","render","letters","needed","event"
   ],"sections":[
    [1,1,"Playbook: captions across aspect ratios and languages, …"],
-   [5,2,"Trigger"],
-   [15,2,"What belongs to the file, and what to the shape"],
-   [24,2,"Steps"],
-   [66,2,"Worked case: window against need (fictional spot)"],
-   [77,2,"Arabic that breaks, joined letters that fall apart"],
-   [99,2,"Per-language line length in a locked cut"],
-   [108,2,"Burn-in settings and a test that was run (2026-12-14)"],
-   [134,2,"Choosing"],
-   [148,2,"Quality gate"],
-   [153,2,"Failure modes"],
-   [160,2,"Effort"]
+   [9,2,"Trigger"],
+   [19,2,"What belongs to the file, and what to the shape"],
+   [28,2,"Steps"],
+   [70,2,"Worked case: window against need (fictional spot)"],
+   [81,2,"Arabic that breaks, joined letters that fall apart"],
+   [103,2,"Per-language line length in a locked cut"],
+   [112,2,"Burn-in settings and a test that was run (2026-12-14)"],
+   [137,2,"Choosing"],
+   [151,2,"Quality gate"],
+   [156,2,"Failure modes"],
+   [163,2,"Effort"]
   ]},
   {"file":
    "change-after-lock.md",
@@ -1387,20 +1388,20 @@
   ]},
   {"file":
    "choose-takes.md",
-   "hash":"d16c39bdd3",
+   "hash":"01797fbaeb",
    "tags":[
    "takes","shot","attempt","faults","beat","match","reject","rules"
   ],"sections":[
    [1,1,"Playbook: choose takes"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [41,2,"Decision points"],
-   [51,2,"Quality gate"],
-   [55,2,"Output"],
-   [60,2,"Failure modes"],
-   [68,2,"Effort"],
-   [72,2,"Choosing"]
+   [9,2,"Trigger"],
+   [16,2,"Inputs"],
+   [22,2,"Steps"],
+   [45,2,"Decision points"],
+   [55,2,"Quality gate"],
+   [59,2,"Output"],
+   [64,2,"Failure modes"],
+   [72,2,"Effort"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "clean-frames-and-shot-request.md",
@@ -1419,20 +1420,20 @@
   ]},
   {"file":
    "close-out-and-archive.md",
-   "hash":"04d2037c61",
+   "hash":"24745464e7",
    "tags":[
-   "file","version","film","checks","archive","dates","hashes","done"
+   "file","version","film","checks","archive","dates","frames","done"
   ],"sections":[
    [1,1,"Playbook: close out a film and archive it"],
-   [5,2,"Trigger"],
-   [14,2,"What a senior archives, and why"],
-   [23,2,"Steps"],
-   [73,2,"Version matrix and hand-over table"],
-   [89,2,"The hand-over note (one page, at the root)"],
-   [102,2,"Fixture example"],
-   [113,2,"Failure modes"],
-   [121,2,"Effort"],
-   [124,2,"Choosing"]
+   [9,2,"Trigger"],
+   [18,2,"What a senior archives, and why"],
+   [27,2,"Steps"],
+   [76,2,"Version matrix and hand-over table"],
+   [92,2,"The hand-over note (one page, at the root)"],
+   [105,2,"Fixture example"],
+   [116,2,"Failure modes"],
+   [124,2,"Effort"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "cut-a-recitation.md",
@@ -1468,7 +1469,7 @@
   ]},
   {"file":
    "cut-an-action-sequence.md",
-   "hash":"8001de9afb",
+   "hash":"42cca8814f",
    "tags":[
    "shots","join","frames","sound","action","element","first","last"
   ],"sections":[
@@ -1484,7 +1485,7 @@
   ]},
   {"file":
    "cut-creator-style.md",
-   "hash":"6130bf6180",
+   "hash":"02ffe7dfe6",
    "tags":[
    "first","word","frames","caption","film","reads","files","checked"
   ],"sections":[
@@ -1505,7 +1506,7 @@
   ]},
   {"file":
    "cut-for-continuity.md",
-   "hash":"d73c60b073",
+   "hash":"d2ff3a231b",
    "tags":[
    "shots","returns","frame","product","entity","film","first","faults"
   ],"sections":[
@@ -1558,7 +1559,7 @@
   ]},
   {"file":
    "drive-the-edit-suite.md",
-   "hash":"f81bfbed53",
+   "hash":"1aa600b45b",
    "tags":[
    "look","draft","final","change","edit","frames","joins","need"
   ],"sections":[
@@ -1573,7 +1574,7 @@
   ]},
   {"file":
    "fine-cut-and-lock.md",
-   "hash":"ecd43be454",
+   "hash":"a607e9a9fc",
    "tags":[
    "lock","done","frame","frames","shot","change","fits","roll"
   ],"sections":[
@@ -1589,9 +1590,9 @@
   ]},
   {"file":
    "fix-a-live-film.md",
-   "hash":"9b5d433cbf",
+   "hash":"32d8affc80",
    "tags":[
-   "fault","file","shot","time","class","every","frames","record"
+   "fault","file","shot","time","class","every","frames","never"
   ],"sections":[
    [1,1,"Playbook: fix a film that is already live"],
    [9,2,"Trigger"],
@@ -1620,7 +1621,7 @@
   ]},
   {"file":
    "hide-generated-faults.md",
-   "hash":"79f6041777",
+   "hash":"62b354f980",
    "tags":[
    "fault","frames","return","shot","title","cover","attempt","director"
   ],"sections":[
@@ -1654,7 +1655,7 @@
   ]},
   {"file":
    "one-source-many-angles.md",
-   "hash":"9fb1b02f4c",
+   "hash":"039ea1ce0e",
    "tags":[
    "shots","angles","clip","cropped","cuts","film","generated","angle"
   ],"sections":[
@@ -1670,9 +1671,9 @@
   ]},
   {"file":
    "read-a-films-style.md",
-   "hash":"98cb156216",
+   "hash":"7f3e88424c",
    "tags":[
-   "notes","judgment","s50003","film","read","cuts","editing","ffmpeg"
+   "notes","judgment","s50003","film","cuts","editing","ffmpeg","null"
   ],"sections":[
    [1,1,"Read a film's editing style"],
    [8,2,"Rules"],
@@ -1700,7 +1701,7 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"8e86a5c9c0",
+   "hash":"123f65e5ec",
    "tags":[
    "generated","real","clips","faults","film","shot","limits","every"
   ],"sections":[
@@ -1715,9 +1716,9 @@
   ]},
   {"file":
    "sacred-script-in-frame.md",
-   "hash":"2c693cb954",
+   "hash":"1757cb994c",
    "tags":[
-   "shot","script","reads","lettering","approves","blur","look","never"
+   "shot","reads","script","lettering","never","approves","blur","look"
   ],"sections":[
    [1,1,"Playbook: sacred script in frame"],
    [9,2,"Trigger"],
@@ -1759,7 +1760,7 @@
   ]},
   {"file":
    "take-in-from-generation.md",
-   "hash":"109753e4ac",
+   "hash":"a0e2b458ab",
    "tags":[
    "clip","frame","generation","attempt","return","director","fault",
    "accept"
@@ -1774,7 +1775,7 @@
   ]},
   {"file":
    "take-in-the-assets.md",
-   "hash":"03e16b48a1",
+   "hash":"a407678bf4",
    "tags":[
    "assets","shot","plan","rate","frame","window","seconds","accepted"
   ],"sections":[
@@ -1791,7 +1792,7 @@
   ]},
   {"file":
    "take-in-the-passes.md",
-   "hash":"e0eb1c4dc2",
+   "hash":"6e6081a257",
    "tags":[
    "pass","shot","lock","frame","done","frames","look","picture"
   ],"sections":[

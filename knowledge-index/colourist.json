@@ -523,7 +523,7 @@
   ]},
   {"file":
    "chroma-and-illuminants.md",
-   "hash":"d3d9ff71a0",
+   "hash":"f99e8d0eb4",
    "tags":[
    "colour","mired","edges","grade","light","temperature","tlci","chroma"
   ],"sections":[
@@ -580,17 +580,17 @@
   ]},
   {"file":
    "day-for-night.md",
-   "hash":"7c0033e8ef",
+   "hash":"e8a04f434a",
    "tags":[
-   "night","lights","hour","shot","sand","stops","blue","darkens"
+   "night","lights","shot","hour","sand","stops","blue","darkens"
   ],"sections":[
    [1,1,"Day for night and time-of-day shifts"],
-   [11,2,"When to use"],
-   [19,2,"What the craft is"],
-   [28,2,"The recipe"],
-   [75,2,"Traps"],
-   [88,2,"Time of day"],
-   [103,2,"Choosing"]
+   [14,2,"When to use"],
+   [22,2,"What the craft is"],
+   [31,2,"The recipe"],
+   [78,2,"Traps"],
+   [91,2,"Time of day"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "delivery-limits.md",
@@ -1240,7 +1240,7 @@
   ]},
   {"file":
    "prove-consistency.md",
-   "hash":"e3cfe3141c",
+   "hash":"984e649d3d",
    "tags":[
    "sheet","readings","shots","table","cent","tests","clipped","panel"
   ],"sections":[
@@ -1250,12 +1250,12 @@
    [13,2,"Steps"],
    [33,2,"Decision points"],
    [42,2,"Preference tests"],
-   [72,2,"When a reading is challenged"],
-   [94,2,"Quality gate"],
-   [99,2,"Output"],
-   [104,2,"Failure modes"],
-   [111,2,"Effort"],
-   [115,2,"Choosing"]
+   [71,2,"When a reading is challenged"],
+   [93,2,"Quality gate"],
+   [98,2,"Output"],
+   [103,2,"Failure modes"],
+   [110,2,"Effort"],
+   [114,2,"Choosing"]
   ]},
   {"file":
    "resolve-node-finishing.md",
@@ -1360,20 +1360,20 @@
   ]},
   {"file":
    "version-and-hand-off.md",
-   "hash":"b7791add2a",
+   "hash":"251cc8b78a",
    "tags":[
    "shot","changed","files","version","pass","edit","film","grade"
   ],"sections":[
    [1,1,"Playbook: version and hand off"],
-   [3,2,"Trigger"],
-   [8,2,"Inputs"],
-   [12,2,"Steps"],
-   [29,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [58,2,"Output"],
-   [62,2,"Failure modes"],
-   [68,2,"Effort"],
-   [72,2,"Choosing"]
+   [7,2,"Trigger"],
+   [12,2,"Inputs"],
+   [16,2,"Steps"],
+   [33,2,"Decision points"],
+   [57,2,"Quality gate"],
+   [62,2,"Output"],
+   [66,2,"Failure modes"],
+   [72,2,"Effort"],
+   [76,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

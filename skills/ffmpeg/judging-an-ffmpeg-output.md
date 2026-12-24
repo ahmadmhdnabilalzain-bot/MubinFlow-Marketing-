@@ -12,9 +12,9 @@ yields, and the boundary between measured and judged.
 ## Measured by the agent, and judged by a reviewing agent
 
 A viewer or listener in this pack is a reviewing agent (the Gemini watching
-note,
-the listening tool, the Arabic gate with an Opus second check), not a
-person. No agency step waits for a person [judgment].
+note and the listening tool; Gemini never reads Arabic, which the Arabic
+gate judges with an Opus second check), not a person. No agency step waits
+for a person [judgment].
 
 - Measured (name the input for each): container, codecs, profile, pixel
   format, size, SAR, frame rate and count, duration, colour tags, GOP
