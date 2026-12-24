@@ -99,14 +99,14 @@ Person: none.
 
 #### `send-in-approved-flow`
 Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
+Agent: crm-email-specialist. Kind: sent-to-people. In product: no.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: approved-message-flow.
 Person: client.
 
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
+Agent: crm-email-specialist. Kind: sent-to-people. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.

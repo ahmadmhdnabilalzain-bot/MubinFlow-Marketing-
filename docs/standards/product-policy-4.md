@@ -10,7 +10,7 @@ Must state: platforms, slots, limits, owner, end date.
 
 #### `approved-message-flow`
 Approved message flow.
-Agent: crm-email-specialist. In product: yes.
+Agent: crm-email-specialist. In product: no.
 Based on: lifecycle-map. From level 1.
 Must state: audience, trigger, hours, frequency cap, stop rules, owner, end
 date.

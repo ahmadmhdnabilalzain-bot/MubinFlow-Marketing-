@@ -26,8 +26,8 @@ Once a period. Approve and release each document; create each release.
 Documents: budget-allocation, creative-direction (new-campaign),
 content-calendar (in-scope), community-rules (in-scope), lifecycle-map
 (in-scope), paid-media-plan (in-scope).
-Standing releases: released-content-calendar, approved-message-flow,
-reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan.
+Standing releases: released-content-calendar, reply-rules,
+budget-and-bid-limits, budget-move-limits, released-paid-plan.
 Charges: content-creating-budget.
 Renews: A released, unchanged document continues; its release renews.
 A release is created only when its base document is on the screen for that
@@ -159,8 +159,7 @@ Documents: keyword-map.
 
 #### `email-and-messaging`
 Email and messaging: not available yet.
-Documents: assessment-lifecycle, lifecycle-map, email-campaign,
-lifecycle-report.
+Documents: assessment-lifecycle, lifecycle-map, lifecycle-report.
 
 #### `conversion`
 Conversion: not available yet.
@@ -177,7 +176,7 @@ website-design, website-motion, website-build, website-launch.
 The agency's own work: not available yet.
 Documents: proposal, proposal-draft, cost-model, security-questionnaire-answers,
 resource-confirmation, ops-review, agency-scorecard, account-plan,
-effectiveness-case.
+effectiveness-case, email-campaign.
 
 #### `logo-identity`
 Logo and identity: available.
