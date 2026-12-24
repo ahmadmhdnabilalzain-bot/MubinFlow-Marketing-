@@ -2749,9 +2749,9 @@
   ]},
   {"file":
    "cap-aiux.md",
-   "hash":"14ebcacaff",
+   "hash":"1e9f705ebd",
    "tags":[
-   "streaming","text","parts","lines","lives","real","arabic","events"
+   "streaming","text","parts","lines","real","type","words","arabic"
   ],"sections":[
    [1,1,"AI UX: streaming assistant, generative UI, voice"],
    [14,2,"Using the starter"],
@@ -2761,12 +2761,12 @@
    [79,3,"Mock timing that reads as real"],
    [93,3,"Honest labelling (rule, not style)"],
    [103,2,"2. Guided flow and generative UI"],
-   [156,2,"3. Voice on a live canvas"],
-   [197,2,"Accessibility"],
-   [218,2,"Right to left"],
-   [230,2,"Phone and reduced motion"],
-   [240,2,"Pitfalls hit while building it"],
-   [266,2,"Not covered"]
+   [156,2,"3. Voice as words"],
+   [192,2,"Accessibility"],
+   [213,2,"Right to left"],
+   [225,2,"Phone and reduced motion"],
+   [235,2,"Pitfalls hit while building it"],
+   [261,2,"Not covered"]
   ]},
   {"file":
    "cap-blender-export.md",
@@ -2852,41 +2852,41 @@
   ]},
   {"file":
    "cap-gpgpu-assemble.md",
-   "hash":"9636681174",
+   "hash":"23a5656d92",
    "tags":[
-   "picture","points","canvas","particles","real","recipe","capture",
-   "look"
+   "picture","points","canvas","client's","particle","particles","real",
+   "recipe"
   ],"sections":[
    [1,1,"Particles leaving a real picture"],
-   [10,2,"Technique"],
-   [20,2,"Settings that matter"],
-   [25,2,"Phone version, reduced motion, poster"],
-   [30,2,"Test"],
-   [35,2,"Failure it prevents"]
+   [14,2,"Technique"],
+   [24,2,"Settings that matter"],
+   [29,2,"Phone version, reduced motion, poster"],
+   [34,2,"Test"],
+   [39,2,"Failure it prevents"]
   ]},
   {"file":
    "cap-gpgpu-field.md",
-   "hash":"20a58e7984",
+   "hash":"197b3428dd",
    "tags":[
    "vec3","field","lighting","pointer","displacement","instance",
    "objects","texture"
   ],"sections":[
    [1,1,"Instanced field: 10k+ lit objects with a spring in a te…"],
-   [11,2,"Technique"],
-   [24,2,"Who uses it"],
-   [34,2,"Minimal code"],
-   [85,2,"Settings that matter"],
-   [107,2,"Phone version, reduced motion, poster"],
-   [117,2,"Pitfalls hit"],
-   [130,2,"Test"],
-   [136,2,"Failure it prevents"],
-   [141,2,"Sources"]
+   [15,2,"Technique"],
+   [28,2,"Who uses it"],
+   [38,2,"Minimal code"],
+   [89,2,"Settings that matter"],
+   [111,2,"Phone version, reduced motion, poster"],
+   [121,2,"Pitfalls hit"],
+   [134,2,"Test"],
+   [140,2,"Failure it prevents"],
+   [145,2,"Sources"]
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"7f81e95336",
+   "hash":"01a230dfc9",
    "tags":[
-   "targets","points","noise","tier","float","poster","seed","high"
+   "points","targets","noise","tier","float","poster","seed","high"
   ],"sections":[
    [1,1,"GPU particles: FBO state, curl noise, morph targets"],
    [16,2,"Technique"],
@@ -2961,9 +2961,9 @@
   ]},
   {"file":
    "cap-micro.md",
-   "hash":"870fb80cbe",
+   "hash":"5577bd10bc",
    "tags":[
-   "hover","press","every","change","colour","light","name","rules"
+   "press","hover","every","change","colour","light","name","rules"
   ],"sections":[
    [1,1,"Purposeful microinteractions"],
    [5,2,"Technique"],
@@ -2977,14 +2977,14 @@
    [135,3,"Underline links and filters"],
    [141,3,"Rows that wipe and shift (indexes, lists)"],
    [147,3,"Cursor companion"],
-   [154,3,"Live canvas field"],
-   [164,3,"View Transitions"],
-   [191,2,"Look, and the owner bans it must respect"],
-   [203,2,"Reduced motion keeps feedback"],
-   [218,2,"Phone"],
-   [227,2,"Responsiveness proof"],
-   [239,2,"Side-by-side judgement"],
-   [247,2,"Checks before shipping"]
+   [154,3,"No canvas field"],
+   [160,3,"View Transitions"],
+   [187,2,"Look, and the owner bans it must respect"],
+   [199,2,"Reduced motion keeps feedback"],
+   [214,2,"Phone"],
+   [223,2,"Responsiveness proof"],
+   [235,2,"Side-by-side judgement"],
+   [243,2,"Checks before shipping"]
   ]},
   {"file":
    "cap-perf.md",
@@ -6382,7 +6382,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"e1ac79d686",
+   "hash":"00a1f6d772",
    "tags":[
    "adapter","kinetic","mock","model","page","real","script","server"
   ],"sections":[
@@ -6576,9 +6576,9 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6b712bfa82",
+   "hash":"8ebc3e851b",
    "tags":[
-   "form","site","brief","checks","live","brand","client's","copy"
+   "form","site","brief","checks","brand","client's","copy","every"
   ],"sections":[
    [1,1,"Micro-starter"],
    [11,2,"What is in it"],

@@ -108,7 +108,7 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"1d6e5667a9",
+   "hash":"6de1229464",
    "tags":[
    "change","shot","cause","effects","checks","plate","single","typical"
   ],"sections":[
@@ -119,7 +119,7 @@
    [82,2,"Routes when a model is the cause"],
    [92,2,"The line plan: what a plan names"],
    [107,2,"Gaps: tools and models we lack"],
-   [137,2,"Sources"]
+   [136,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",

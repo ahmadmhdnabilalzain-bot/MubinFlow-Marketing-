@@ -44,29 +44,10 @@ const C: Row[] = [
     + "a body."],
 ];
 const S: Row[] = [
-  ["sf-grid", "Grid surface", "precise,editorial", "A fine square "
-    + "grid."],
-  ["sf-dots", "Dot surface", "calm,playful", "A field of small dots."],
-  ["sf-lines", "Diagonal lines", "editorial,quiet", "Thin diagonal "
-    + "lines."],
-  ["sf-rows", "Ruled rows", "editorial,quiet", "Horizontal rules, "
-    + "like lined paper."],
-  ["sf-cols", "Ruled columns", "precise,quiet", "Vertical rules."],
-  ["sf-check", "Checker surface", "playful,bold", "A soft checker."],
-  ["sf-hatch", "Cross-hatch", "editorial,precise", "Two sets of "
-    + "diagonal lines."],
   ["sf-rings", "Ring surface", "calm,editorial", "Concentric rings "
     + "from the centre."],
-  ["sf-paper", "Graph paper", "precise,editorial", "A fine grid with "
-    + "a larger one over it."],
-  ["sf-plus", "Plus grid", "precise,quiet", "A field of small "
-    + "crosses."],
   ["sf-bands", "Tonal bands", "calm,editorial", "Wide bands of "
     + "tint."],
-  ["sf-tiles", "Tile surface", "playful,calm", "Square tiles with "
-    + "a gap."],
-  ["sf-fade", "Fading dots", "calm,quiet", "Dots that fade toward "
-    + "the end."],
   ["sf-vignette", "Vignette", "calm,quiet", "Edges darkened a "
     + "little."],
   ["sf-spot", "Spot surface", "calm,editorial", "A soft pool of "
@@ -74,10 +55,6 @@ const S: Row[] = [
   ["sf-corner", "Corner surface", "editorial,bold", "A pool of "
     + "accent in one corner."],
   ["sf-zig", "Zigzag surface", "playful,bold", "A zigzag band."],
-  ["sf-drift", "Drifting lines", "calm,quiet", "Diagonal lines that "
-    + "drift slowly."],
-  ["sf-ink", "Ink surface", "bold,editorial", "A dot grid on the "
-    + "strongest ink."],
   ["sf-plain", "Plain surface", "quiet,calm", "Only a tint."],
 ];
 const B: Row[] = [

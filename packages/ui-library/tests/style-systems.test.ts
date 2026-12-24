@@ -5,9 +5,7 @@ import { MarketingIcon, MARKETING_STYLE_CATALOGUE, MARKETING_STYLE_SYSTEMS,
   MARKETING_WEB_BLOCKS, marketingPickStyles, marketingStyleFamilies,
   marketingContrast, marketingStyleById, marketingStyleFor,
   marketingStyleVars } from "../src";
-import { MARKETING_SHADER_LOOKS } from "../../shader-library/src";
 // @ts-expect-error a plain module of the repository tools
-import { RECIPES } from "../../../tools/lib/texture/recipes.mjs";
 
 const S = MARKETING_STYLE_SYSTEMS;
 const lum = (h: string) => marketingContrast(h, "#000001");
@@ -64,13 +62,11 @@ describe("the style systems", () => {
     expect(new Set(S.map((s) => s.rhythm.section)).size).toBeGreaterThan(4);
     expect(new Set(S.map((s) => s.theme.space)).size).toBeGreaterThan(3);
   });
-  it("point at a texture and a backdrop look that exist", () => {
-    const tex = new Set((RECIPES as { id: string }[]).map((r) => r.id));
-    const looks = new Set(MARKETING_SHADER_LOOKS.map((l) => l.id));
+  // no texture or backdrop is drawn in code for a client page (5bc)
+  it("name no texture and no backdrop", () => {
     for (const s of S) {
-      expect(tex.has(s.texture), s.id).toBe(true);
-      expect(looks.has(s.backdrop.look), s.id).toBe(true);
-      expect(s.backdrop.look.startsWith(s.backdrop.shader), s.id).toBe(true);
+      expect(Object.keys(s), s.id).not.toContain("texture");
+      expect(Object.keys(s), s.id).not.toContain("backdrop");
     }
   });
 });

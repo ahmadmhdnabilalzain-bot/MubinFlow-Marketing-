@@ -44,11 +44,12 @@ export const KEPT_CURSORS = ('aero-arrow custom-pointer bit-arrow ghost '
   .split(' ');
 
 export const STARTER_SHOWS = {
+  ...all('refused: a cloud of particles drawn in code', 'cap-gpgpu-starter'),
   ...all('the order\'s own or generated files, named by the build',
     'blender-products-starter cap-depth-starter cap-perf-starter '
     + 'spatial-starter cap-camera-starter imagery-starter'),
   ...all('type, layout, light and particles; a thing only from a file',
-    'cap-aiux-starter cap-gpgpu-starter cap-physics-starter '
+    'cap-aiux-starter cap-physics-starter '
     + 'cap-scrollseq-starter cap-transitions-starter '
     + 'domgl-starter kinetic-starter micro-starter'),
 };

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-24
 
+Refused for client work (5bc): particle clouds are pictures drawn in
+code. Use a generated film or picture from the client's own idea, the
+client's own material, or a plain ground.
+
 When a picture should shed or gather a little movement, read from
 "Technique". Parent recipe: [GPU particles](cap-gpgpu.md). The picture is
 a real one (the client's, generated or rendered) and is always on screen.

@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Build a conversational touchpoint that is a page, not a widget: no
 chat box, no cards, no pills (owner rule, LEDGER 4jb). The streamed
 answer is set as large editorial type, choices are ruled lines of text,
-and voice state lives on a live canvas and in kinetic type. It works
+and voice state shows as words and kinetic type. It works
 offline, never pretends to be a model, and swaps to a real model by
 changing one server route. Starter: `skills/web-developer/templates/cap-aiux-
 starter/` (Vite, no
@@ -55,7 +55,7 @@ sse-plugin.js  POST /api/chat -> text/event-stream
 adapter.js     stream({messages, locale, signal}) -> AsyncIterable
 chat.js        store, one stream at a time, abort (no DOM)
 view.js        DOM, live regions;  cards.js  data-* -> typography
-field.js       live canvas; kinetic.js  transcript words
+kinetic.js     transcript words
 ```
 
 Keep `chat.js` free of DOM and `view.js` free of transport. The
@@ -153,21 +153,16 @@ the `tool-showPlan` part to the same renderer. See
 against a live provider; it shows the shape only. Keys are
 read from server env, never from `src/`, never committed.
 
-## 3. Voice on a live canvas
+## 3. Voice as words
 
-`field.js` is one fixed full-viewport canvas behind the page: nine
-hairline sine lines, one in the accent. Its amplitude follows state:
-idle 0.22, streaming 0.55, listening 0.85, speaking 0.75, eased at 5%
-per frame, plus a kick on every event (a token, a recognised result, a
-spoken-word boundary) that decays by 8% per frame. Cost is one 2D path
-per frame at 8 px steps; capped at device pixel ratio 2. Under reduced
-motion it draws one still frame per state change, amplitude still tied
-to state.
+No line field is drawn behind the page: it would be a picture drawn in
+code (5bc). Voice state shows in the status words and in kinetic type.
+
 Listening also shows the transcript as kinetic type: `kinetic.js` keeps
 existing word spans and animates only new words (translateY .5em and
 opacity, 380 ms), so a growing interim result does not replay itself.
 The textarea still holds the real text; the kinetic line is
-`aria-hidden`. Speaking pulses the canvas on each `boundary` event. No
+`aria-hidden`. No
 `getUserMedia`: a second permission prompt is not worth a real level
 meter.
 
@@ -206,7 +201,7 @@ cannot be focused, so a keyboard user would never learn why.
   `role="status"`: "The planner is replying", then "The planner
   replied: <full text>". Groups of options and the plan carry
   `aria-label`; the booking is `role="status"`.
-- The canvas and kinetic transcript are `aria-hidden`; all information
+- The kinetic transcript is `aria-hidden`; all information
   they show is also in text.
 - Targets 32 px or more high, full-row for options; the composer font
   is at least 20 px so iOS does not zoom on focus.
@@ -233,7 +228,7 @@ Phone: the same page, one column. Slot columns stack with times inline,
 the headline drops to 2.75rem, the badge hides, the composer is a
 ruled line with `Speak` and `Send` as text, and it respects
 `env(safe-area-inset-bottom)`. Reduced motion: no entrance, blink, bob,
-fill or hover nudge; the canvas becomes a still frame per state; the
+fill or hover nudge; the kinetic type settles at once; the
 caret is a static bar. Tokens still arrive over time because that is
 information.
 

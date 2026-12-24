@@ -2,16 +2,16 @@
 
 Verified: 2026-12-14
 
+Refused for client work (5bc): particle clouds are pictures drawn in
+code. Use a generated film or picture from the client's own idea, the
+client's own material, or a plain ground.
+
 When you need tens of thousands of moving points that morph between
 shapes, read from "Technique". Sibling recipes:
 [instanced field](cap-gpgpu-field.md) and
 [particles leaving a picture](cap-gpgpu-assemble.md). Starter:
-`templates/cap-gpgpu-starter/`: `site_workspace` act `seed`, then
-`install`, `build`, `preview`. It already holds the system below; edit
-the shapes and the colour ramp (`colors` option) to the client's
-palette, the default teal and coral is a placeholder, not a brand. Do
-not change `src/lib/targets.js`: a changed copy is refused for its 2D
-canvas.
+`templates/cap-gpgpu-starter/`, which `site_workspace` refuses to
+seed. The technique below is kept for reference only.
 
 ## Technique
 

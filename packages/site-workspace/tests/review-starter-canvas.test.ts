@@ -10,13 +10,11 @@ const ROOT = path.resolve(import.meta.dirname,
   "../../../skills/web-developer/templates");
 
 const PAINTS: Record<string, string> = {
-  "cap-aiux-starter/src/field.js": "flowing lines",
   "cap-camera-starter/src/rig/chrome.js": "film grain",
   "cap-depth-starter/src/plates.js": "the client's own pictures",
-  "cap-gpgpu-starter/src/lib/targets.js": "text, sampled for particles",
+  "cap-gpgpu-starter/src/lib/targets.js": "refused at the seed (5bc)",
   "cap-scrollseq-starter/src/draw.js": "the client's own frames",
   "cap-scrollseq-starter/src/ink.js": "nothing shown: reads frame pixels",
-  "micro-starter/src/field.ts": "a field of short lines",
   "spatial-starter/src/materials/metal.tsx": "a brushed-metal streak map",
 };
 

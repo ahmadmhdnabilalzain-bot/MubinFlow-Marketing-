@@ -5,7 +5,6 @@ import { createAdapter } from './adapter.js';
 import { createChat } from './chat.js';
 import { createView } from './view.js';
 import { createComposer } from './composer.js';
-import { createField } from './field.js';
 import { kinetic } from './kinetic.js';
 import { stopSpeaking } from './voice.js';
 
@@ -15,7 +14,8 @@ let locale = params.get('lang') === 'ar' ? 'ar' : 'en';
 const getLocale = () => locale;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const fx = createField($('field'), { reduced });
+// no line field is drawn behind the page (5bc): voice state is words
+const fx = { setState() {}, pulse() {} };
 const hint = (msg) => { $('hint').textContent = msg; };
 const view = createView({ log: $('log'), status: $('status'), hint,
   getLocale, fx, onPick: (label, value) => chat.send(label, value) });

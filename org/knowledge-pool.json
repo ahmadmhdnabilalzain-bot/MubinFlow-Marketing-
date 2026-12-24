@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666849
+   "bytes": 15666347
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1720,
-   "bytes": 11225481
+   "bytes": 11225441
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -912,7 +912,7 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1525747
+   "bytes": 1525701
   },
   "logo-and-identity/review-bar": {
    "files": 250,
@@ -920,7 +920,7 @@
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513031
+   "bytes": 1512985
   },
   "seo-geo/review-bar": {
    "files": 257,
@@ -928,11 +928,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1559940
+   "bytes": 1559894
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1485832
+   "bytes": 1485786
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -32894,9 +32894,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "db67baeef00addd6",
+     "b1500b5cb3de22c6",
      "review-bar",
-     6598
+     6552
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
@@ -45915,9 +45915,9 @@
       "cap-aiux.md": [
        "AI UX: streaming assistant, generative UI, voice",
        "Verified: 2026-12-14",
-       "16fd58aa180981df",
+       "3ec166c1742049c5",
        "studies",
-       13190
+       12714
       ],
       "cap-blender-export.md": [
        "Load a supplied product model on the web",
@@ -45957,23 +45957,23 @@
       "cap-gpgpu-assemble.md": [
        "Particles leaving a real picture",
        "Verified: 2026-12-24",
-       "e12417138ddb82be",
+       "2c0cf686d07ea627",
        "studies",
-       1326
+       1508
       ],
       "cap-gpgpu-field.md": [
        "Instanced field: 10k+ lit objects with a spring...",
        "Verified: 2026-12-14",
-       "daa05ce582cd49f8",
+       "1f209950cf984c22",
        "studies",
-       6092
+       6274
       ],
       "cap-gpgpu.md": [
        "GPU particles: FBO state, curl noise, morph tar...",
        "Verified: 2026-12-14",
-       "2e6298ecf9c0c4bd",
+       "63013ff6fc362d20",
        "studies",
-       7985
+       7937
       ],
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
@@ -45999,9 +45999,9 @@
       "cap-micro.md": [
        "Purposeful microinteractions",
        "Verified: 2026-12-14",
-       "efdaea8dc42c78a7",
+       "e2753eea9625bed2",
        "studies",
-       11917
+       11575
       ],
       "cap-perf.md": [
        "Performance and loading choreography for a heav...",
@@ -47665,9 +47665,9 @@
       "README.md": [
        "Conversational page starter",
        "An editorial conversation page: the newest answ...",
-       "af7d2e87aa1af262",
+       "656513efb1d86599",
        "craft",
-       1391
+       1351
       ]
      },
      "cap-camera-starter": {
@@ -47859,7 +47859,7 @@
       "README.md": [
        "Micro-starter",
        "A one-page brand site with purposeful microinte...",
-       "53e67cec595c66dd",
+       "dba9d2b8bc2f8ae1",
        "craft",
        2176
       ]

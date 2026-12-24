@@ -1,12 +1,9 @@
 /* Page composition. Each section has its own structure. */
-.hero { display: grid; grid-template-columns: 7fr 5fr; gap: 40px;
+.hero { display: grid; grid-template-columns: 1fr; gap: 40px;
   align-items: center; padding-block: 64px 80px; min-height: 640px; }
 .hero h1 { max-width: 12ch; }
 .hero .lede { margin-top: 26px; }
 .hero .stack { margin-top: 32px; }
-.field-canvas { width: 100%; height: 540px; display: block;
-  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
-  mask-image: radial-gradient(closest-side, #000 78%, transparent); }
 
 .team { padding-block: 56px 96px; border-top: 1.5px solid var(--ink); }
 .team__head h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
@@ -135,8 +132,7 @@
   .hero, .team__head, .process, .band__grid { grid-template-columns: 1fr;
     gap: 28px; }
   .hero { padding-block: 28px 40px; min-height: 0; }
-  .field-canvas { height: 300px; }
-  .team__head p { justify-self: start; }
+    .team__head p { justify-self: start; }
   .tile { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .tile .kd { grid-column: 1 / -1; grid-row: 2; }
   .process { margin-left: 0; padding-block: 44px 64px; }

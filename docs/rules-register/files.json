@@ -107392,12 +107392,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-gpgpu.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
-    "model and never form one (5bc): the only shape they may ",
-    "make is ⏎ Swap target textures, never copy data into them ",
-    "(see Pitfalls):"
+    "`templates/cap-gpgpu-starter/`, which `site_workspace` ",
+    "refuses to ⏎ model and never form one (5bc): the only ",
+    "shape they may make is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107456,7 +107456,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-micro.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "`[data-light]` element (`src/light.ts`); they are never ",
