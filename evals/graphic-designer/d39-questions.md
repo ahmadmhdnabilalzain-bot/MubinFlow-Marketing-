@@ -112,7 +112,8 @@ File: library/d39/adobe-express-depth.md
 ### Q13
 Level: basic. Which picture maker does the pack use, and through what?
 
-Expected: Nano Banana 3 through fal, and no other (4pc, 4ud, 4qi).
+Expected: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal, by kind
+  of picture, and no other (4zm, 4qi).
 
 File: playbooks/ai-images.md
 
@@ -129,7 +130,7 @@ Level: senior. Selection: a client with no photography asks for a stock
 photograph. What is offered instead?
 
 Expected: No stock or free-library photograph is used (4sg); a consented
-  client photo, a Nano Banana 3 picture, an illustration or type. A shoot is
+  client photo, a generated picture, an illustration or type. A shoot is
   held (4so).
 
 File: playbooks/ai-images.md
@@ -145,7 +146,7 @@ File: tools.md
 ### Q17
 Level: senior. What does the rights table record for a generated picture?
 
-Expected: Source (Nano Banana 3 through fal), the vendor's terms, holder,
+Expected: Source (the model used, through fal), the vendor's terms, holder,
   limits, date and the generation log.
 
 File: frameworks/licensing.md

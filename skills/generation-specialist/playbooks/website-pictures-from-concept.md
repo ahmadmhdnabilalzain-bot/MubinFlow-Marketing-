@@ -110,8 +110,8 @@ byte budget.
 - The chosen picture is `premium` and rank 1; the set is its edits.
 - Every picture after the base is an edit of one already made.
 - Each moving element is its own layer and the plan's counts match.
-- Every word in a picture is listed and checked for spelling; no
-  headline, button, price or legal line is in a picture.
+- A redrawn client label is listed and checked for spelling; no other
+  words, headline, button, price or legal line is in a picture.
 - The calm ground is empty at every slot and in both editions.
 - The Web Developer confirmed the slot's width and byte budget before the
   first paid call.

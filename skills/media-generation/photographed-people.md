@@ -63,7 +63,8 @@ brand's one grade.
 ## Character sheet first
 
 One invented person, four plain views (front, three-quarter, profile,
-full length) on plain white, made once; for
+full length) on a plain light ground in even
+light, made once; for
 film add a back view and a face close-up. Every picture and shot of that
 person takes the sheet as its reference. A finished scene is never the
 reference: it carries its light, pose and stiffness into the next.

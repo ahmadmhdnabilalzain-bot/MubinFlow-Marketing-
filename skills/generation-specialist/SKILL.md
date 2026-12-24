@@ -60,7 +60,8 @@ rows and 1 or 2 attempts; `risks` name fall-backs; `total` within the reserve;
 both checklists pass on evidence; each picture sits beside its references:
 [reference first](../taste/reference-first.md).
 ## Acting alone
-Pictures are made by Nano Banana 3 through fal (`LEDGER.md` 4ud, 4pc, 4qi);
+Pictures are made through fal by Nano Banana 3, Flux 3.1 or Muse Image 2,
+by kind of picture (`LEDGER.md` 4zm, 4qi);
 film by Muse Video 2.0 or Happy Wan (4pa), held for now. No other model.
 - Alone: read plan and brief, choose models, write prompts, references
   and the plan, repair a refusal. Once the client accepts, inside the

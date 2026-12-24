@@ -140,8 +140,8 @@ fewest that cover the shot.
 
 ### Canonical references and accepted continuity
 
-Two kinds, never mixed up: canonical references (the sheet, the identity
-id, the client's picture) hold what never changes; the accepted last
+Two kinds, never mixed up: canonical references (the sheet, the reference
+views, the client's picture) hold what never changes; the accepted last
 frame of the previous shot holds only where the next shot opens (pose,
 light, position). A chained shot is written from what the accepted shot
 really ended on, not from what the plan expected; record the observed

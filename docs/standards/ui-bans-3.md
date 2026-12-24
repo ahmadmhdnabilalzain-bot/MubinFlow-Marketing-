@@ -411,7 +411,7 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   when off screen or the tab is hidden, device pixel ratio capped at
   2, a still fallback on low-power devices and under reduced motion,
   60 fps on a mid-range phone or it is cut back.
-- 80 against 4sg: Nano Banana 3 pictures never show close-up faces
+- 80 against 4sg: generated pictures never show close-up faces
   standing for a real person or business; people appear at a distance,
   in part or from behind, and the machine-made judge (4se) rejects any
   uncanny face.

@@ -173,9 +173,9 @@ File: `transformations.md`
 ### Q20
 Which edit tools have a mask field, and what follows?
 
-Expected answer: Neither Marketing Studio Image nor Grok Image 2.0 shows a
-mask field in its schema: the region is described in words, so the model may
-change more than asked, and the unchanged list is judged first. [S22][S47]
+Expected answer: Nano Banana 3 through fal takes an optional black-and-white
+`mask_url`; without a mask the whole frame is re-rendered and the model may
+change more than asked, so the unchanged list is judged first. [S17633]
 File: `transformations.md`
 
 ### Q21

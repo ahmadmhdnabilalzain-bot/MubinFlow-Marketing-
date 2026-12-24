@@ -119,8 +119,9 @@ All of these are craft thresholds [judgment]:
   only where the host's list gives one. A seed narrows variation;
   never promise an identical
   result.
-- Keep the same model between pieces of one series: a different
-  model changes the face. [judgment]
+- Keep the same model between pieces of one series where you can: a
+  different model changes the face. Two models in one film are allowed
+  with an identity check on the frames. [judgment]
 - Series look: one style sentence, reused word for word. [judgment]
 - A reference set made from a real person's images is that person's
   likeness: consent first; never make one without it.

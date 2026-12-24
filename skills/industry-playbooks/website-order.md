@@ -41,7 +41,7 @@ Each step needs the one before it signed off. Nothing starts early.
    or three liked sites become the order's benchmarks, or three style
    directions when none are named); scope and tools; launch logistics;
    local details. Missing assets are flagged and filled with
-   placeholder copy and Nano Banana 3 pictures; the deliverable list is
+   placeholder copy and generated pictures; the deliverable list is
    confirmed by the client's word "Confirmed" before building (4pj). An
    upgrade records a change list against the current site, each page,
    product and service marked keep, change, remove or add (4py).

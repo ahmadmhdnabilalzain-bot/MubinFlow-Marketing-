@@ -59,7 +59,8 @@ or Happy Wan. No other model is named in any plan.
   delivery size, e.g. 1080x1920 for Reels. Take the smallest tier that
   reaches the delivery size [judgment].
 - Film where live action, UGC or a cinematic feel at 720p serves, with
-  reference pictures, videos or audio: Muse Video 2.0.
+  reference pictures, videos or audio: start with Muse Video 2.0; keep
+  results side by side and move the shot to Happy Wan when they say so.
 - Film that needs a start or end frame, 1080p, or more than 30 s: Happy
   Wan.
 - A clip from an accepted still: Happy Wan image to video, with the end

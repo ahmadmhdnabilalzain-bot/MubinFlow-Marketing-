@@ -354,8 +354,8 @@ references turned into ideas and a script turned into a plan.
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/tests/video-routing.test.ts
 - Gap: the blind bench left with the models it compared (4pa, 4pc);
-  with two video models and one picture model the routing rule is the
-  choice, and no judge ranks a sheet.
+  with two video models and three picture models (4zm) the routing rule
+  is the choice, and no judge ranks a sheet.
 
 ### G16. Arabic words in pictures and films
 
