@@ -75,7 +75,8 @@ export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
     './social-genfilm-ports.mjs')).genFilmPorts;
   const d = await ports({ job: jobNumber, jobsRoot: deps.jobsRoot, dir,
     via: 'loop', brief: { order } });
-  const made = await road({ w: { film }, plate, id, dir, d, files: {},
+  const made = await road({ w: { film, platform: 'website' }, plate, id,
+    dir, d, files: {},
     approved: true });
   if (made.error) return { refusal: made.error };
   return { file: `${dir}/${id}.mp4`, holds: made.holds,

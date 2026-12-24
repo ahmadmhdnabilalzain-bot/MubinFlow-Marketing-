@@ -4,6 +4,7 @@
 // the cast sheets, places and props, and Blender is asked for the grey
 // blocking a shot needs. Each part is filed as it is made, so nothing is
 // made twice. Every door is a port of `d.parts`; nothing is sent here.
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
@@ -60,7 +61,8 @@ function photos(files) {
 const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + 'as film-method.md sets it. The client has approved the script: change '
   + 'no scene and no line. Answer with one JSON object only, with these '
-  + 'keys: aspect ("9:16"), beatSheet {kind, pace}, story [{line, place}], '
+  + `keys: aspect ("${shapeOfFilm(film).aspect}"), `
+  + 'beatSheet {kind, pace}, story [{line, place}], '
   + 'look {light, colour, lens, texture}, storyboard [{beat, who, size, '
   + 'camera}], cast [{role, look, lead, age (young, middle_aged or old), '
   + 'gender, accent (one word as the voice library labels it, such as '

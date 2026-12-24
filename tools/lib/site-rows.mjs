@@ -39,12 +39,13 @@ function sentencesOf(name, f) {
       .filter(Boolean).join(' and ');
     return { must: [brandLine(f)
       || 'Say what the business offers and lead to the main action.',
-    ...(names ? [`Shows ${all.length > 2 ? 'every' : 'both'} live product${
+    ...(names ? [`Shows ${all.length > 2 ? 'every' : 'both'} product${
       all.length > 2 ? '' : 's'}: ${names}.`] : [])],
     may: list(f.products).filter((p) => p.kind)
       .map((p) => stop(oneAction(p))) };
   }
-  if (own) return { must: [stop(`${own.name} ${own.about || 'is live'}`)],
+  if (own) return { must: [stop([own.name, own.about].filter(Boolean)
+    .join(' '))],
     may: [...(own.kind === 'app' && f.approvalPromise
       ? [f.approvalPromise] : []),
     'Shown with its own screens and its own action.'] };

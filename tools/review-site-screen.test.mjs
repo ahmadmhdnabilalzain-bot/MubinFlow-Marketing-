@@ -8,7 +8,7 @@ import { contentOf } from './lib/site-client.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = 'jobs/fixtures-own-site/order.json';
 const refused = (cut) => {
   const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(

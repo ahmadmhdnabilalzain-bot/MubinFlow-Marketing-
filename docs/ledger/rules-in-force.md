@@ -84,9 +84,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4ai: Text over a picture: the floating plate is withdrawn (lead, 2026-12-06) |
   Do not put a floating plate behind text over a picture.
 - 4ao: Speed, and content that earns attention (owner, 2026-12-06) | Make
-  content fast, and make it earn attention. Make content people would watch and
-  share: every piece needs its reason to be watched, not just a picture of the
-  business.
+  content fast and make it earn attention: every piece needs its reason to be
+  watched and shared, not just a picture of the business.
 - 4as: The bar for film is a studio's trailer (owner, 2026-12-06) | Set the bar
   for film at a studio's trailer.
 - 4at: The whole agency recommends, before any content (owner, 2026-12-06) |
@@ -94,8 +93,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4au: Film is edited, not only generated (owner, 2026-12-06) | Edit film; never
   ship raw generated footage alone.
 - 4aw: A client's papers; a study of rivals (owner and lead, 2026-12-06) |
-  Before planning, read the client's company profile, trade licence and website,
-  and study competitors' content to lead the way.
+  Before planning, read the client's profile, trade licence, website; study
+  competitors' content to lead.
 - 4ax: For websites, and for the visual bar of every service, the rivals are the
   biggest companies worldwide in the client's kind of service; for social and
   ads study the five leaders of the client's field in its city. (Replaced in
@@ -107,11 +106,11 @@ replaced is left out. The full entry is in LEDGER.md
   rival study is for our own work: aim to be better than rivals, never copy
   them.
 - 4bc: A field is a speciality and a grade, never a sector (owner, 2026-12-06) |
-  Compare like with like: rivals share the client's speciality and grade (pizza
-  with pizza, new cars not used), never just the sector.
+  Compare like with like: rivals share speciality and grade (pizza with pizza,
+  new cars not used), not just the sector.
 - 4bh: The price, what a client sees, direct interfaces (owner, 2026-12-07) |
-  Show the client what they get as totals by type (say 3 UGC videos of 30 s),
-  never model or tool names.
+  Show the client totals by type (say 3 UGC videos of 30 s), never model or tool
+  names.
 - 4bk: Build to the end without stopping (owner, 2026-12-07) | - The owner's
   words: "You keep going and dont stop for any reason such as requesting the
   api. You need to finish the build fully. Api is basically for testing only."
@@ -125,11 +124,10 @@ replaced is left out. The full entry is in LEDGER.md
   tell no price. (Replaced in part by 4ro, 4vf.)
 - 4bp: Never ask the client what can be found: read their website and linked
   social pages first. (Replaced in part by 4bq.)
-- 4bq: Brief as an open talk, not a fixed list: ask who buys, what they use
-  today and what differs; never ask figures they hold. Still ask: prices or
-  offers? Leads to WhatsApp or platform messages? Which emirate or all UAE? And
-  ask who replies to messages and comments: the agency or the client. (Replaced
-  in part by 4um, 4ze.)
+- 4bq: Brief as an open talk, not a fixed list: who buys, what they use today,
+  what differs; never ask figures they hold. Still ask: prices or offers? Leads
+  to WhatsApp or platform messages? Which emirate or all UAE? Who answers
+  messages and comments, us or the client? (Replaced in part by 4um, 4ze.)
 - 4br: Offer set questions as tick boxes, not chat questions. (Replaced in part
   by 4um, 4ze.)
 - 4bs: Monthly terms, sign-up, the app's place and look (owner, 2026-12-07) | -
@@ -263,10 +261,9 @@ replaced is left out. The full entry is in LEDGER.md
   has his product on his website then thats the real product"
 - 4db: Use the best model or tool for each kind of media, never a cheap one.
   (Replaced in part by 5at, 5av.)
-- 4dc: Make media at the best size each platform shows without compression; make
-  no 4K (4vz). Reach the best of each social network's requirement so media
-  avoids compression: 4K uploaded to most networks is compressed back down, so
-  wasted money. (Replaced in part by 4vz, 4wf, 5ay.)
+- 4dc: Make media at the best size each platform shows without compression
+  (4vz). Meet each network's requirement: 4K uploaded is compressed back down,
+  so wasted money. (Replaced in part by 4vz, 4wf, 5ay.)
 - 4dd: A massive upgrade from the courses (owner, 2026-12-10) | - **Owner's
   words**: "i have collected as much as i can online to help you. honestly i am
   expecting a massive upgrade and you need to add as well on the top of what i
@@ -631,9 +628,8 @@ replaced is left out. The full entry is in LEDGER.md
   those chats. In the ads service, reply to comments when the client says yes,
   within confirmed details; a general comment needs no reply. (Replaced in part
   by 4un, 4uo.)
-- 4gk: Clinics, finance, food and education are served: ask for the one sector
-  permit or ad approval that settles it, then carry on. (Replaced in part by
-  4un, 4rw.)
+- 4gk: Serve clinics, finance, food, education: ask for the one sector permit or
+  ad approval that settles it, carry on. (Replaced in part by 4un, 4rw.)
 - 4gl: Check and set up the client's profile and settings, then run campaigns:
   ask if they have something in mind, else choose what to boost. Set the
   campaign's aim and where people are sent; show the client's insights before we
@@ -731,9 +727,9 @@ replaced is left out. The full entry is in LEDGER.md
   test, on the agency's own website; then the owner shares material and tests
   the product as a normal customer with his own apps, which is the real test.
 - 4he: Before any proposal, study the client's site and accounts (last 30 posts,
-  what it sells, past strategy). Every agent the service needs takes part before
-  the proposal. Any business comes in through the chat and picks a service.
-  (Replaced in part by 4re, 4qs.)
+  what it sells, past strategy). All agents the service needs join before the
+  proposal; any business enters by the chat and picks a service. (Replaced in
+  part by 4re, 4qs.)
 - 4hf: The agents reason; no fixed script, no timers (owner, 14 Dec) | -
   **Owner**: nothing in the agents' work is fixed in code; that is why the
   agency uses AI: reasoning, logic and the knowledge packs. No time limit
@@ -932,10 +928,10 @@ replaced is left out. The full entry is in LEDGER.md
   approve", in answer to 60 GB of permanent Runpod storage in EU-RO-1 at about
   5.40 USD a month, with the RTX PRO 4000 there at 0.57 USD an hour.
 - 4jg: Follow the master web guide: 3D and motion, 60-30-10 colour, spacing
-  grid, editorial type, cursor and scroll craft. Keep two fonts, no captured
-  scroll, three or four header links, no rows of equal cards. A page opening is
-  allowed if it can be skipped and holds nothing back; no loading screen that
-  makes the visitor wait. (Replaced in part by 5bb.)
+  grid, editorial type, cursor and scroll craft. Two fonts, no captured scroll,
+  3 or 4 header links, no rows of equal cards. A skippable opening that holds
+  nothing back is allowed; no loading screen that makes visitors wait. (Replaced
+  in part by 5bb.)
 - 4jh: Write copy like an editorial director: short headlines (2-4 words is an
   aim, never a limit), never "Learn more". Apply the guide's light, glass,
   wayfinding and media parts. (Replaced in part by 4qm, 4za.)
@@ -1404,11 +1400,9 @@ replaced is left out. The full entry is in LEDGER.md
   live action videos / multi shot narratives"; "for vector ui motion design
   tools, and customised work with walk throughs and such stuff i believe the
   code have enough tools yea?"
-- 4pc: Plan pictures only on Nano Banana 3, Flux 3.1 or Muse Image 2, chosen by
-  the kind of picture. Every other picture or video model is removed from code
-  (adapters, routing, prices, prompts), not just blocked. A test fails if a
-  model off the two lists is named in a generation path. (Replaced in part by
-  4zm.)
+- 4pc: Every other picture or video model is removed from code (adapters,
+  routing, prices, prompts), not just blocked; a test fails if one is named.
+  (Replaced in part by 4zm.)
 - 4pd: each generation model is reached through the API that gives the most
   control and functions over it. Per model the richest provider is chosen by
   reading the real input schemas (fal.ai, Higgsfield, the maker's own API),
@@ -1764,16 +1758,14 @@ replaced is left out. The full entry is in LEDGER.md
   Common knowledge is copied into every service that needs it. (Replaced in part
   by 4un, 4tx, 4ut.)
 - 4tx: no shared section.
-- 4ty: Every generation, of any kind: open the service's pool, make, have it
-  reviewed, apply the changes, then make the final version. One loop in code:
-  (1) the seat opens its service's pool segments (4tt-4tx) and the call carries
-  them. (2) Sonnet writes the draft, or for media the full plan and prompt the
-  media model renders from, then the render. (3) Opus reviews the draft or
-  render against the same segments and returns a list of adjustments; (4) Sonnet
-  applies every one. (5) The final version is made from the adjusted draft or
-  plan. No step can be skipped. A generation that did not pass all five is
-  refused and not delivered; the pre-make gate (4tp) runs before any spend.
-  (Replaced in part by 4va, 4vx, 4zm.)
+- 4ty: Every generation, any kind, runs one loop in code: open the pool, make,
+  review, apply changes, make the final version. (1) The seat opens its
+  service's pool segments (4tt-4tx); the call carries them. (2) Sonnet writes
+  the draft, or for media the full plan and prompt the model renders from, then
+  the render. (3) Opus reviews against the same segments and lists adjustments;
+  (4) Sonnet applies every one. (5) The final is made from the adjusted draft or
+  plan. No step is skipped, else it is refused; the pre-make gate (4tp) runs
+  before spend. (Replaced in part by 4va, 4vx, 4zm.)
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.
@@ -2212,9 +2204,9 @@ replaced is left out. The full entry is in LEDGER.md
   Sans Arabic, SF only through the system stack; touch targets 44 px with an 8
   px gap; no preloader. The checklist audits are kept private until their gaps
   are fixed.
-- 4xr: A home or company page concept carries the whole offer in the brief; a
-  feature of one product is never claimed for all. A statement is a concept's
-  angle, never its scope. (Replaced in part by 4ya.)
+- 4xr: A home or company page concept carries the brief's whole offer; a feature
+  of one product is never claimed for all. A statement is a concept's angle,
+  never its scope. (Replaced in part by 4ya.)
 - 4xs: Every concept carries every item of the signed brief; a priority sets
   emphasis (size, order, space), never scope. Concepts differ by angle, look and
   structure, never by dropping brief items. (Replaced in part by 4ya.)
@@ -2417,8 +2409,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4zk: a person is made by steps in code: cast, plain reference views accepted,
   kept on file, then scenes and films made from them by the written guides. A
   scene of a person with no accepted person on file is refused.
-- 4zl: No seat works from its own guess where the pool holds a guide: the guide
-  is handed over and the work says which it followed. (Replaced in part by 4zo.)
+- 4zl: No seat guesses where the pool has a guide: hand it over; the work says
+  which it followed. (Replaced in part by 4zo.)
 - 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
   why I said Nano Banana first, because especially with images related to
   websites, Nano Banana 3 generates the images in layers where you can isolate
@@ -2496,16 +2488,15 @@ replaced is left out. The full entry is in LEDGER.md
   says the app is what he wants; quality decides when a unit is done. Open rules
   that had a date up to 31 December carry a later one for the check alone. It
   does not lower 4yk or any other rule.
-- 5af: Each site at least matches its sector's reference sites: depth by one of
-  the three ways of 5bb, directed camera, light, movement and sound. Objects in
-  3D are real models with real materials and light, never simple shapes. Compare
-  the finished site with the references side by side before anyone sees it; they
-  are studied, never copied. Each concept says how it reaches the references; an
-  unlisted sector takes the nearest one. (Replaced in part by 5ao.)
+- 5af: Each site at least matches its sector's reference sites: one of 5bb's
+  three depths, directed camera, light, movement, sound. 3D objects are real
+  models with real materials and light, never simple shapes. Compare the
+  finished site side by side with the references before anyone sees it; they are
+  studied, never copied. Each concept says how it reaches the references; an
+  unlisted sector takes the nearest. (Replaced in part by 5ao.)
 - 5ag: Every website call that plans, makes or judges opens the reference study
-  and says how it met it; below it is refused. Order: the study, then the
-  client's brief, then media generated for that brief, then the build. (Replaced
-  in part by 5bh.)
+  and says how it met it, or is refused. Order: study, client's brief, media
+  generated for that brief, then build. (Replaced in part by 5bh.)
 - 5ah: when the study is finished it is compared with every pack, card,
   template, checker and limit that reaches a website call. Each conflict is
   listed for him in plain words, and the pool side is corrected or taken out,
@@ -2746,3 +2737,8 @@ replaced is left out. The full entry is in LEDGER.md
   is 0 no client is charged or served for nothing, and no page, message or agent
   states a figure, a zero or "free": the client is told the price is shown
   before paying.
+- 5cb: an opening that is entered ends on that product's own full page, at its
+  own address, where a stranger learns what the product is, who it is for, what
+  it does and what to do next; it never ends on a bare screen or a short
+  summary. This holds for every client's website, with every page or product an
+  opening leads to.

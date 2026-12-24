@@ -81,7 +81,7 @@ Promise<"confirmed" | "corrected" | "asked" | null> {
   await e.records.put(ASKED, client,
     { orders: waiting.map((r) => r.order) });
   const pages = (l: "en" | "ar") => waiting.map((r, i) =>
-    `${i + 1}: ${quoted(`${(r.page?.[l] ?? "").slice(0, 60)}…`)}`)
+    `${i + 1}: ${quoted(r.page?.[l] ?? "")}`)
     .join(" ");
   await queueClientMessage(e, { client, kind: "question", at: said.at,
     key: `order/which-page/${said.at}`,

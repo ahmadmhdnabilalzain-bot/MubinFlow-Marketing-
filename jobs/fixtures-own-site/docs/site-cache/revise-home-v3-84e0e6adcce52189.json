@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {
+      "id": "about-text",
+      "en": "We are a Dubai software company building all-in-one business systems for UAE companies of every size. Where most business software is sold as separate modules, each of our products is one complete system: MubinFlow - Insurance Brokers for insurance brokerages, and MubinFlow - Marketing for a company's marketing needs.",
+      "ar": "نحن شركة برمجيات في دبي، نبني أنظمة أعمال شاملة للشركات في دولة الإمارات العربية المتحدة بمختلف أحجامها. وبينما تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة، فإن كل منتج من منتجاتنا نظام واحد متكامل: لشركات وساطة التأمين نظام MubinFlow - Insurance Brokers، ولاحتياجات التسويق في الشركة نظام MubinFlow - Marketing."
+    },
+    {
+      "id": "closing",
+      "en": "Use our systems to run your business",
+      "ar": "استعينوا بأنظمتنا في إدارة أعمالكم"
+    },
+    {
+      "id": "line-2",
+      "en": "Our smart system prepares your social posts, ads, logos, websites and SEO and GEO content (being found on Google and named in smart assistants' answers). You approve every piece before it is used.",
+      "ar": "يتولى نظامنا الذكي إعداد منشوراتكم وإعلاناتكم وشعاراتكم ومواقعكم ومحتوى SEO وGEO (الظهور في Google وورود اسمكم في إجابات المساعدات الذكية). وتعتمدون كل عمل قبل استخدامه."
+    }
+  ]
+}
