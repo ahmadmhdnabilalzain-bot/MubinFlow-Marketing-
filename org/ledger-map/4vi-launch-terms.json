@@ -1735,9 +1735,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-picture-direction.md"
+   "tools/audit-hold.test.mjs",
+   "docs/verification/w-audit-hold/door-scenario.md"
   ],
-  "why": "no code holds generation yet and no reason is asked for"
+  "why": "the hold is in the gateway; no filed reason is asked for yet"
  },
  {
   "id": "5ck",
