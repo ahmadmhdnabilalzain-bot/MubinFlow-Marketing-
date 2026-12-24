@@ -795,3 +795,18 @@ He asked. The causes, so the next lead does not repeat them:
 - The rejected example pictures were made on a road the lead allowed by
   brief: briefs by hand, no director, no study, one take, no judge. That
   broke 4lc and 4nt. An example picture is an order like any other.
+
+## 24 December, 17:48Z
+
+- The spending stop ordered at 17:20Z for our own tests was wrong: 4ui and
+  4ys let no money limit stand before launch. Withdrawn. In its place the
+  true counted cost is printed before each paid call, then expected
+  beside actual. Whoever finds a stop turns it into a flag.
+- "659 pages" was a wrong reading by the lead: they are 659 flagged
+  lines, each judged (docs/verification/rule-hunt/pictures-659.md on
+  claude/w-hunt-visuals).
+- Audit stamps were measured over every open branch: 602 pages stay
+  without one after all of them join. 407 are given out now, 193 come
+  after the join. Stamps are measured again after every join.
+- The plate picture of the walk-in: its writer must see the picked
+  picture and the judge's reasons; the task no longer asks for hairlines.
