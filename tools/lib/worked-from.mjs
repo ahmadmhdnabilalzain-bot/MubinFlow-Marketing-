@@ -9,6 +9,10 @@ import { wordsOf } from "./pool-proof-used.mjs";
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
 
+/** The tools a loop seat writes its work through. */
+export const WRITES = new Set(["artifact_submit", "artifact_check",
+  "signoff_decide", "review_record", "consult", "escalate"]);
+
 export const ASK_WORKED = " In that line also name each pool file you "
   + "worked from and the rule you took, as written, one a line: "
   + "worked: <file> :: <rule>.";

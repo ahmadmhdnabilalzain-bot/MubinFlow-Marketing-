@@ -4,12 +4,10 @@ No money has been spent on this plan. Goal: every one of the 31 agents
 does one recorded piece of work and names what it worked from
 (`worked: <file> :: <rule>`), checked at the door.
 
-## Mend first, before paying for a run
+## Before paying for a run
 
-- A loop seat (most document work) writes through tools. Its claim is
-  recorded, but checked against its last answer only, so it shows as
-  "unshown". The check must also read what the run wrote. Without this
-  the runs below cannot prove those seats.
+- Done: a loop seat's claim is now checked against what it wrote
+  through its tools (`tools/loop-claim.test.mjs` replays a stored run).
 - The door asks for the claims only on a call with guides: a call on an
   order, or a known step. Checked without spend: all 31 seats get the
   ask when on an order. A seat in a step with no listed actions gets
