@@ -66,5 +66,39 @@
     "stored": "20261224-201443-f-bennos-light-3-phone.webp"
    }
   ]
+ },
+ "landonorris": {
+  "sheets": [
+   {
+    "file": "landonorris-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "98339e1d626fb091d13c975b8ef434bc3ed48f4dc302b6ad9007f280cca88922",
+    "bytes": 433160,
+    "stored": "20261224-201921-f-landonorris-1-visit.webp"
+   },
+   {
+    "file": "landonorris-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "238e4f3ca126be458c124e8056a53d8c3570d0f3d688978ad8f45475b3ec8449",
+    "bytes": 280058,
+    "stored": "20261224-201928-f-landonorris-2-motion.webp"
+   },
+   {
+    "file": "landonorris-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "887b3c4a9137b0b5634b83a7cb5ef81bde9cf4b575b80d8b5db52740126d9bc7",
+    "bytes": 307866,
+    "stored": "20261224-201930-f-landonorris-3-phone.webp"
+   }
+  ]
  }
 }
