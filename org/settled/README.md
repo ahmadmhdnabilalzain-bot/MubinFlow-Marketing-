@@ -130,6 +130,8 @@ the topic files.
 - **Words in a generated film**: none, as in a picture; code lays them.
 - **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
   the code's own figure is an estimate and is marked so.
+- **A new paid tool, plan or service** needs the owner, whoever asks. The
+  managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

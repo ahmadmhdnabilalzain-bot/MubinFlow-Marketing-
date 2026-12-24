@@ -530,21 +530,21 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"ea9f5c98f5",
+   "hash":"ea8f225b3c",
    "tags":[
-   "licence","asset","paid","record","date","term","client","logos"
+   "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
    [1,1,"The licence record: what to log for every asset"],
    [16,2,"1. Why the record matters"],
    [30,2,"2. The fields"],
    [78,2,"3. Reading a licence: rules"],
    [95,2,"4. By asset type: what usually goes wrong"],
-   [133,2,"5. AI-generated assets: the tool's terms are the licence"],
-   [159,2,"6. Expiry and the live-content rule"],
-   [173,2,"7. The record as a template"],
-   [196,2,"8. Failure modes"],
-   [210,2,"9. Worked example (fictional)"],
-   [225,2,"Choosing the record depth"]
+   [134,2,"5. AI-generated assets: the tool's terms are the licence"],
+   [160,2,"6. Expiry and the live-content rule"],
+   [174,2,"7. The record as a template"],
+   [197,2,"8. Failure modes"],
+   [211,2,"9. Worked example (fictional)"],
+   [226,2,"Choosing the record depth"]
   ]},
   {"file":
    "map-of-regulators.md",

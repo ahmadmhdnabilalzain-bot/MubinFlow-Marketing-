@@ -617,55 +617,55 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14722102
+   "bytes": 14726334
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11298140
+   "bytes": 11300628
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12959072
+   "bytes": 12962384
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13898816
+   "bytes": 13902180
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11362777
+   "bytes": 11368661
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6253792
+   "bytes": 6253671
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10605995
+   "bytes": 10610069
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6690972
+   "bytes": 6690241
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11203122
+   "bytes": 11207511
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10243327
+   "bytes": 10247780
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427212
+   "bytes": 427164
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231350
+   "bytes": 231339
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 375108
+   "bytes": 375127
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -673,11 +673,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307420
+   "bytes": 307418
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258256
+   "bytes": 258249
   },
   "website/rules": {
    "files": 32,
@@ -685,15 +685,15 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5550841
+   "bytes": 5552771
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4617426
+   "bytes": 4618608
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263737
+   "bytes": 263824
   },
   "seo-geo/rules": {
    "files": 26,
@@ -705,31 +705,31 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1321592
+   "bytes": 1323949
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1206405
+   "bytes": 1208762
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1309176
+   "bytes": 1311533
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1252740
+   "bytes": 1255097
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1356177
+   "bytes": 1358534
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1282057
+   "bytes": 1284414
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241548
+   "bytes": 241763
   },
   "ugc-photo-video/rules": {
    "files": 27,
@@ -741,7 +741,7 @@
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 402415
+   "bytes": 402414
   },
   "social-content/taste": {
    "files": 77,
@@ -1111,9 +1111,9 @@
     "binghatti.md": [
      "binghatti: benchmark (BM4, real estate)",
      "Read 2026-12-10 from public Instagram data (Scr...",
-     "f8f32848e06d02c0",
+     "994d370a74d4419d",
      "studies",
-     7554
+     7609
     ],
     "bm1-gemini-cost.md": [
      "BM1 Gemini use and cost",
@@ -1125,30 +1125,30 @@
     "bm1-summary.md": [
      "BM1 summary: sport and fitness",
      "Accounts: nike, adidasuae, pumame, ufcmena, fit...",
-     "8eb7cca03e0a1703",
+     "6fb5490d1bfc3d02",
      "studies",
-     2755
+     2762
     ],
     "bm3-summary.md": [
      "BM3 summary: food, coffee and an agency",
      "Accounts: starbucksuae, costacoffeeuae, pizzahu...",
-     "19ada3db6ad81429",
+     "79afacd6ff5f57a0",
      "studies",
-     4066
+     4131
     ],
     "bm4-summary.md": [
      "BM4 summary: real estate, the standard and the...",
      "Accounts: drivenproperties, emaardubai, binghat...",
-     "e1ae0a75abce0c49",
+     "33241515b8ffca0b",
      "studies",
-     5849
+     5986
     ],
     "bm5-summary.md": [
      "BM5 summary: law, jewellery and design",
      "Study date 2026-12-10. Five reference accounts,...",
-     "7e83eec2d092ee0f",
+     "f3e52dbde25e256f",
      "studies",
-     5105
+     5226
     ],
     "bmwmiddleeast-pieces-1.md": [
      "bmwmiddleeast: piece records, part 1 of 9",
@@ -1216,45 +1216,45 @@
     "bmwmiddleeast.md": [
      "Benchmark: bmwmiddleeast",
      "Unit BM2, read 2026-12-10. Data: ScrapeCreators...",
-     "c64874c323c8eca0",
+     "f83c800f8d7d91c5",
      "studies",
-     4357
+     4449
     ],
     "business-kit": {
      "README.md": [
       "Business kit study (round 29, unit CK1)",
       "Read 2026-12-11. Study only: no code or pack ch...",
-      "dfb53ff9d1bc8dc7",
+      "5f223dfc425bc68c",
       "studies",
-      2813
+      3086
      ],
      "confirm-items.md": [
       "Items a licence or authority governs: to confir...",
       "Unit CK1, round 29. Read 2026-12-11. This page...",
-      "94620856a9de4c0e",
+      "8739889d12def0e1",
       "studies",
-      6224
+      6199
      ],
      "kit-items.md": [
       "The business kit: every item and what its file...",
       "Unit CK1, round 29. Read 2026-12-11. Sizes and...",
-      "3f8605b7ade36fef",
+      "f444b7773bbe85d4",
       "studies",
-      9852
+      9838
      ],
      "print-and-formats.md": [
       "Print specification, finishing and editable sou...",
       "Unit CK1, round 29. Read 2026-12-11. `[judgment...",
-      "eeac7313de8f3735",
+      "77134c3d021c337e",
       "studies",
-      9945
+      9565
      ],
      "profile-structure.md": [
       "Company profile: what it holds, in what order",
       "Unit CK1, round 29. Read 2026-12-11. Nothing he...",
-      "55c6c886745aec50",
+      "59f72625cd258962",
       "studies",
-      9460
+      9386
      ],
      "sources.md": [
       "Sources for the business kit study",
@@ -1267,16 +1267,16 @@
     "capability-gaps-2.md": [
      "Capability gaps (2 of 2): gaps 11 to 20, and wh...",
      "Note: five of the 827 records were invented (th...",
-     "66c7fc3fe8ecdf8b",
+     "6bf85468dc6e4d4c",
      "studies",
-     11966
+     12083
     ],
     "capability-gaps.md": [
      "Capability gaps (1 of 2): what the 25 accounts...",
      "Note: five of the 827 records were invented (th...",
-     "431aafdad05b9e09",
+     "c07366eeae12b9e5",
      "studies",
-     11212
+     11533
     ],
     "costacoffeeuae-pieces-2.md": [
      "Pieces: costacoffeeuae (part 2 of 8)",
@@ -1337,9 +1337,9 @@
     "costacoffeeuae.md": [
      "Benchmark: costacoffeeuae",
      "Public reference account (LEDGER 4cp), not a cl...",
-     "350dce43b457464f",
+     "9bf92329a414ae5b",
      "studies",
-     7379
+     7540
     ],
     "damasjewellery-pieces-1.md": [
      "damasjewellery: piece records 1 of 6",
@@ -1386,9 +1386,9 @@
     "damasjewellery.md": [
      "damasjewellery: Damas Jewellery",
      "Study date 2026-12-10. Public data only (Scrape...",
-     "cd402379ae0ae560",
+     "5fc526ac3643bd88",
      "studies",
-     6490
+     6676
     ],
     "damianiofficial-pieces-1.md": [
      "damianiofficial: piece records 1 of 7",
@@ -1442,9 +1442,9 @@
     "damianiofficial.md": [
      "damianiofficial: Damiani",
      "Study date 2026-12-10. Public data only (Scrape...",
-     "250371c04db927a8",
+     "5306490232cac0f2",
      "studies",
-     6351
+     6486
     ],
     "digitaldunes.ae-pieces-2.md": [
      "Pieces: digitaldunes.ae (part 2 of 8)",
@@ -1505,9 +1505,9 @@
     "digitaldunes.ae.md": [
      "Benchmark: digitaldunes.ae",
      "Public reference account (LEDGER 4cp), not a cl...",
-     "9b0d0a726f3b9f3f",
+     "4bbefce84835abe0",
      "studies",
-     6820
+     6867
     ],
     "dopaminetravels-pieces-1.md": [
      "dopaminetravels: piece records, part 1 of 9",
@@ -11497,9 +11497,9 @@
     "card-bans.md": [
      "Card bans: 100 things top brands never do in bu...",
      "The owner's flagship blacklist for business car...",
-     "771b5e9787ba7451",
+     "e131b4e6177c1a57",
      "rules",
-     15405
+     15457
     ],
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
@@ -11532,9 +11532,9 @@
     "judge-standards.md": [
      "Judge standards",
      "Generated by tools/gen-judge-standards.mjs from...",
-     "d696adc2f9d94247",
+     "be52b00b45cfb329",
      "review-bar",
-     163973
+     165081
     ],
     "knowledge-pack.md": [
      "Knowledge pack standard",
@@ -11546,9 +11546,9 @@
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",
      "The owner's flagship blacklist for logos (LEDGE...",
-     "937fabce90bd7ec0",
+     "094e2eeb95b59425",
      "rules",
-     19841
+     20004
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",
@@ -11693,16 +11693,16 @@
     "skill-matrix-compositor.md": [
      "Skill matrix: the compositor",
      "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
-     "e9158ec7eaaac5cb",
+     "f325bb2d5c8c46ee",
      "craft",
-     20880
+     20934
     ],
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "a6a6822dd5e36ed6",
+     "d60adc6547dc9281",
      "craft",
-     21731
+     21726
     ],
     "skill-matrix-costing-analyst.md": [
      "Skill matrix: the costing analyst",
@@ -11951,9 +11951,9 @@
     "SKILL.md": [
      "Account Manager",
      "You are the client's voice inside the agency an...",
-     "d9773f9e903a3256",
+     "7662a974bfcf6cd5",
      "craft",
-     14267
+     14263
     ],
     "checklists": {
      "asset-verdicts.md": [
@@ -12772,9 +12772,9 @@
     "tools.md": [
      "Tools the Account Manager operates",
      "Verified: 2026-12-06. Features and limits chang...",
-     "046d244b29adaf55",
+     "ee0e9b76db86071b",
      "craft",
-     4451
+     4447
     ],
     "uae.md": [
      "The UAE and the Account Manager's craft",
@@ -13147,9 +13147,9 @@
      "assessment-arabic-rimal.md": [
       "Arabic assessment (`assessment-arabic`)",
       "Fictional client, made-up pages: Rimal Roastery...",
-      "17a9eec5a5ce5152",
+      "33a226ee5be52ce0",
       "studies",
-      5982
+      5919
      ],
      "crisis-recall-review.md": [
       "Review note: Matbakh Home, a pressure-cooker li...",
@@ -13168,9 +13168,9 @@
      "rimal-arabic-brand-sheet.md": [
       "Arabic brand sheet (`arabic-brand-sheet`)",
       "sheet v1: entries\"",
-      "378c5e5353394ad3",
+      "ff464a2719e50f4a",
       "studies",
-      8675
+      8694
      ],
      "sahaab-arabic-brand-sheet.md": [
       "Arabic brand sheet (`arabic-brand-sheet`)",
@@ -13198,7 +13198,7 @@
      "arabic-web-typography.md": [
       "Arabic web typography: what the editor asks of...",
       "Verified: 2026-12-16",
-      "0295246620a23d6a",
+      "1c7b78ebea5e2831",
       "craft",
       7319
      ],
@@ -13212,9 +13212,9 @@
      "diacritics.md": [
       "Diacritics: when a few are needed, and where",
       "Verified: 2026-12-14",
-      "cf30b3ebab7e0ab9",
+      "306449cdbbcec296",
       "craft",
-      8854
+      8855
      ],
      "gender-and-address.md": [
       "Gender and address",
@@ -13226,9 +13226,9 @@
      "gulf-dialect-by-placement.md": [
       "Dialect by placement",
       "Verified: 2026-12-20",
-      "96b2c0fe6502863b",
+      "7a9aea477e8fd3a5",
       "craft",
-      7298
+      7520
      ],
      "machine-and-translated-arabic.md": [
       "Errors that mark machine or translated Arabic",
@@ -13247,9 +13247,9 @@
      "mixed-direction-lines.md": [
       "Lines that mix directions",
       "Read when an Arabic line holds a brand name, a...",
-      "9a8c3bc1af4db2c8",
+      "f7d0a322a397ff1f",
       "craft",
-      13358
+      13342
      ],
      "numerals-dates-currency.md": [
       "Numerals, dates, currency, phone numbers, units",
@@ -13282,14 +13282,14 @@
      "samples-and-panels.md": [
       "Samples and panels: turning a partial check int...",
       "Verified: 2026-12-14",
-      "6031aea0908f8bd8",
+      "9b34b484e0e93c3a",
       "craft",
       12962
      ],
      "sector-vocabulary.md": [
       "Sector vocabulary where a wrong word is costly",
       "Read when a piece belongs to health, finance an...",
-      "44f38982d3134f70",
+      "4b6892e134e2bb12",
       "craft",
       9496
      ],
@@ -13310,14 +13310,14 @@
      "term-base.md": [
       "Cross-client term base",
       "Verified: 2026-12-14",
-      "db23d94525d473bd",
+      "0f4477e476eee0a1",
       "craft",
-      6316
+      6321
      ],
      "transliteration-of-names.md": [
       "Transliteration of names, both ways",
       "Verified: 2026-12-14",
-      "708ad0667a739ddc",
+      "f6dd3f2212860f68",
       "craft",
       8876
      ],
@@ -13338,16 +13338,16 @@
      "web-ui-and-insurance-terms.md": [
       "Web interface and insurance terms for a UAE bus...",
       "Verified: 2026-12-16",
-      "b563c413c6eb93e9",
+      "977010ebadb94769",
       "craft",
       8061
      ],
      "writing-for-the-ear.md": [
       "Writing for the ear",
       "Verified: 2026-12-14",
-      "57746c142c1efb8c",
+      "c4671105e71f76d2",
       "craft",
-      7262
+      7297
      ]
     },
     "library": {
@@ -13369,30 +13369,30 @@
       "review-sector-copy.md": [
        "Review sector copy",
        "Verified: 2026-12-13",
-       "1a15f06860d0556f",
+       "142cb21bbb2e19af",
        "studies",
-       5489
+       5547
       ],
       "sector-copy-reviews.md": [
        "Sector copy reviews: four invented clients",
        "Verified: 2026-12-13",
-       "f24380bd437bf4e4",
+       "d73619c5393ccd1d",
        "studies",
-       6104
+       6105
       ],
       "terms-finance.md": [
        "Finance, Islamic finance, takaful and tax terms",
        "Verified: 2026-12-13",
-       "b640ff4b03239c8d",
+       "5efe3dba195f7860",
        "studies",
-       9587
+       9612
       ],
       "terms-health.md": [
        "Health, clinic and pharmacy terms",
        "Verified: 2026-12-13",
-       "0d60b72d7554d7fd",
+       "48012d8322712d90",
        "studies",
-       7153
+       7340
       ],
       "terms-property-retail.md": [
        "Property, retail, hospitality, food, education...",
@@ -13404,37 +13404,37 @@
       "terms-technology.md": [
        "Technology, product, data and telecom terms",
        "Verified: 2026-12-13",
-       "8539acca00245cf9",
+       "013f011aadcf6a9b",
        "studies",
-       7157
+       7177
       ]
      },
      "m1": {
       "arabic-search-rules.md": [
        "Arabic search rules: normalisation and spelling...",
        "Verified: 2026-12-14",
-       "001f8bdd2a324dc5",
+       "a7f7b2a5b2789059",
        "studies",
-       4831
+       4887
       ],
       "back-translation.md": [
        "Back-translation: when to run it and how",
        "Verified: 2026-12-14",
-       "a4a979a04d9f2df4",
+       "656a4875bf5087ab",
        "studies",
-       4214
+       4226
       ],
       "formal-case-endings.md": [
        "Case endings in formal text, and ال with names",
        "Verified: 2026-12-14",
-       "45329ca62ccc73e9",
+       "6b57b673c1ad9256",
        "studies",
-       6502
+       6500
       ],
       "greetings-table.md": [
        "Greetings and replies: the table an editor checks",
        "Verified: 2026-12-14",
-       "7428d3e2ad3888b5",
+       "5fee895b05884c66",
        "studies",
        4418
       ],
@@ -13448,23 +13448,23 @@
       "m1-examples.md": [
        "Worked examples: three invented UAE businesses",
        "Verified: 2026-12-14",
-       "263ab2e4818f270f",
+       "7f1061e7f3600168",
        "studies",
-       4318
+       4300
       ],
       "mqm-and-iso-17100.md": [
        "Scoring review quality: MQM, the ISO 17100 step...",
        "Verified: 2026-12-14",
-       "9e7b47aa5bb1410c",
+       "4ffe45d0c2d5cdd0",
        "studies",
-       5242
+       5272
       ],
       "name-form-choice.md": [
        "Transliterate or translate a name, and record why",
        "Verified: 2026-12-14",
-       "d0ca02b58d748994",
+       "3eccb455a59975d5",
        "studies",
-       5021
+       5115
       ],
       "nlp-tools-and-corpora.md": [
        "Arabic NLP tools and corpora for an editor",
@@ -13483,9 +13483,9 @@
       "play-culture-and-name-check.md": [
        "Playbook: check greetings, titles, terms, slang...",
        "Verified: 2026-12-14",
-       "2470e8ab60b5acff",
+       "acdcbc04ebec9ad5",
        "studies",
-       1998
+       2011
       ],
       "play-formal-copy-review.md": [
        "Playbook: review and score a formal piece",
@@ -13504,23 +13504,23 @@
       "sentence-order-and-readability.md": [
        "Sentence length, word order and readability",
        "Verified: 2026-12-14",
-       "8030e2423246757d",
+       "9db615f471c10832",
        "studies",
-       6164
+       6153
       ],
       "slang-and-youth-arabic.md": [
        "Slang, youth Arabic and Arabizi: the editor's t...",
        "Verified: 2026-12-14",
-       "1ded9d5b63edb97d",
+       "c1c31a1bba3f748e",
        "studies",
-       4344
+       4401
       ],
       "speech-phoneme-hints.md": [
        "Pronunciation hints for speech engines",
        "Verified: 2026-12-14",
-       "8a1fe2eaf37fa6f6",
+       "1dcfb66cec85c70d",
        "studies",
-       5347
+       5464
       ],
       "terms-to-avoid.md": [
        "Terms to avoid, and the humour check",
@@ -13532,9 +13532,9 @@
       "translation-memory-and-cat.md": [
        "Translation memory and CAT tools for Arabic",
        "Verified: 2026-12-14",
-       "a7d185cf59f8aaa1",
+       "c0c47b273175117d",
        "studies",
-       4507
+       4501
       ],
       "ui-strings-and-print-proof.md": [
        "UI strings, right-to-left screens and print proofs",
@@ -13546,9 +13546,9 @@
       "verbs-and-prepositions.md": [
        "Verb moods, verb forms and prepositions with verbs",
        "Verified: 2026-12-14",
-       "205eed5d296b4925",
+       "689fb43e0750bdf5",
        "studies",
-       7638
+       7596
       ]
      }
     },
@@ -13556,16 +13556,16 @@
      "assess-new-client.md": [
       "Playbook: assess a new client's Arabic from out...",
       "The `client-brief` is signed off and the host s...",
-      "b9d119ee39e198c9",
+      "6de45b19e8fafefc",
       "craft",
-      9723
+      9688
      ],
      "build-arabic-brand-sheet.md": [
       "Build the Arabic brand sheet",
       "The `client-brief` is signed off and its langua...",
-      "b85424f671cad14d",
+      "f1da74b399e2f889",
       "craft",
-      7868
+      7871
      ],
      "coach-authors-on-recurring-faults.md": [
       "Coach authors on recurring faults",
@@ -13577,9 +13577,9 @@
      "handle-disagreement-with-author.md": [
       "Handle a disagreement with the author",
       "The author (the copywriter, the designer, the s...",
-      "ff545db89e92f0c6",
+      "b7982a6ddba5e059",
       "craft",
-      4264
+      4268
      ],
      "maintain-term-base.md": [
       "Maintain the cross-client term base",
@@ -13612,9 +13612,9 @@
      "review-generated-speech.md": [
       "Review generated speech from its transcript and...",
       "Verified: 2026-12-14",
-      "e1386b93054b695c",
+      "87c50572b1352c85",
       "craft",
-      4193
+      4359
      ],
      "review-lettering-and-subtitles-in-motion.md": [
       "Review lettering, on-screen type and subtitles...",
@@ -13633,9 +13633,9 @@
      "review-timed-text.md": [
       "Review Arabic timed text (subtitle files)",
       "A subtitle or caption file with Arabic (SRT, We...",
-      "2fbaf3c980a7174f",
+      "0f84c3aef1d2f896",
       "craft",
-      4819
+      4989
      ],
      "review-titles-and-graphics.md": [
       "Review on-screen titles and graphics",
@@ -13654,30 +13654,30 @@
      "review-voice-script.md": [
       "Review a voice script before it is spoken",
       "A script for Arabic speech (voice-over, spoken...",
-      "0023cbc07b65026a",
+      "14f23a3cfac8d1d2",
       "craft",
-      3871
+      3893
      ],
      "review-website-arabic.md": [
       "Playbook: review the Arabic of a website order",
       "Verified: 2026-12-16",
-      "2a95a37d112c6d28",
+      "5cd982be8bf5537c",
       "craft",
-      7899
+      7887
      ],
      "review-written-copy.md": [
       "Review written copy",
       "Verified: 2026-12-14",
-      "8fdae853e7602dbb",
+      "6bd62c0bd8efbdff",
       "craft",
-      9244
+      9309
      ],
      "run-the-arabic-gate.md": [
       "Run the Arabic gate (no native reviewer)",
       "Verified: 2026-12-14",
-      "7863e56d22065837",
+      "af982c4cab6e072b",
       "craft",
-      7084
+      7140
      ],
      "site-audit-fix-list.md": [
       "Playbook: turn the site audit into a fix list",
@@ -13689,9 +13689,9 @@
      "voice-lexicon-and-normalisation.md": [
       "Pronunciation lexicon and normalisation before...",
       "An Arabic voice script passes the",
-      "f98208791b80888d",
+      "8bca6597bc030f06",
       "craft",
-      3467
+      3452
      ]
     },
     "sources.md": [
@@ -13705,9 +13705,9 @@
      "arabic-brand-sheet.md": [
       "Arabic brand sheet (`arabic-brand-sheet`)",
       "Producer: arabic-editor. Checked by: the Arabic...",
-      "3de7c52d2925f204",
+      "605ddfbf7f5dca8e",
       "craft",
-      5244
+      5320
      ],
      "assessment-arabic.md": [
       "Template: assessment-arabic",
@@ -13720,16 +13720,16 @@
     "tools.md": [
      "Tools of the Arabic editor",
      "Verified: 2026-12-06",
-     "cccd4dae773b5755",
+     "74be2b520156c609",
      "craft",
-     6673
+     6744
     ],
     "uae.md": [
      "The UAE and the Arabic editor's craft",
      "Verified: 2026-12-06",
-     "337c4fc7df04b0ea",
+     "37863f7ff155e1f2",
      "craft",
-     4535
+     4585
     ]
    },
    "blender": {
@@ -13743,30 +13743,30 @@
     "arabic-and-uae.md": [
      "Arabic and the UAE in Blender work",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "ec1dc0bfe58f7868",
+     "304ec7affa30d25d",
      "craft",
-     5222
+     5293
     ],
     "b4-abstract-loops.md": [
      "Abstract and satisfying loops, geometry-nodes m...",
      "Verified: 2026-12-13 (Blender 5.3 manual and re...",
-     "df0337d67e36c797",
+     "c8662bd8727f5c9a",
      "craft",
-     9066
+     9067
     ],
     "b4-daily-production-line.md": [
      "The daily production line: a new Blender film e...",
      "Verified: 2026-12-14 (read in full; Blender 5.3...",
-     "bddd6b960e92558e",
+     "8820cc0fba764cd7",
      "craft",
-     9124
+     9187
     ],
     "b4-generated-hybrid.md": [
      "Combining Blender with generated footage, textu...",
      "Verified: 2026-12-14 (read in full; bpy 5.3.1 i...",
-     "7ed43585aab06586",
+     "918a0c808d0ee03a",
      "craft",
-     8143
+     8201
     ],
     "b4-index.md": [
      "B4 index: product, motion design and the daily-...",
@@ -13778,65 +13778,65 @@
     "b4-liquids-and-sims.md": [
      "Liquids, smoke, soft bodies and particles for p...",
      "Verified: 2026-12-14 (read in full; the fluid d...",
-     "743fea46450a40f9",
+     "d91a9e050c804ac2",
      "craft",
-     12992
+     13068
     ],
     "b4-logo-and-type-3d.md": [
      "Logo and typography animation in 3D",
      "Verified: 2026-12-13 (Blender 5.3 manual and re...",
-     "c7923d391b48c511",
+     "01b8b55f77a37b03",
      "studies",
      8291
     ],
     "b4-playbook-liquid.md": [
      "Playbook: liquid, steam and splash shot",
      "Verified: 2026-12-14 (read in full; fluid domai...",
-     "6599bc44824c4ab2",
+     "e27f74a86d2e4a11",
      "craft",
-     4869
+     4977
     ],
     "b4-playbook-logo.md": [
      "Playbook: logo sting and 3D type",
      "Verified: 2026-12-14 (read in full; the worked...",
-     "4fa9c70139bb6c3c",
+     "4fbaf0c89fdaeba9",
      "studies",
-     3788
+     3796
     ],
     "b4-playbook-loop.md": [
      "Playbook: abstract and satisfying loop",
      "Verified: 2026-12-14 (read in full; the worked...",
-     "e943997d2efe3c76",
+     "b829ff785a96abbe",
      "craft",
-     4100
+     4101
     ],
     "b4-playbook-product.md": [
      "Playbook: product film (turntable, exploded vie...",
      "Verified: 2026-12-13 (a design from the manual...",
-     "17e1a7eee6ff5013",
+     "92d012c096840cc7",
      "craft",
-     5085
+     5121
     ],
     "b4-product-films.md": [
      "Product films: turntables, exploded views, stud...",
      "Verified: 2026-12-14 (read in full; manual page...",
-     "ab84b22417df7a92",
+     "60498a61583f7294",
      "craft",
-     10904
+     10935
     ],
     "city-buildings-procedural.md": [
      "Procedural buildings and towers",
      "Verified: 2026-12-14 (read in full; bpy 5.3.1 r...",
-     "a94738fb8498a9d2",
+     "403cd13d4443406a",
      "craft",
-     9397
+     9422
     ],
     "city-flythrough-camera.md": [
      "The flythrough and the hero shot",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "4dbca0de965e9f20",
+     "41914ab62acd6667",
      "craft",
-     8167
+     8149
     ],
     "city-materials-at-scale.md": [
      "Materials at city scale",
@@ -13848,9 +13848,9 @@
     "city-render-cost.md": [
      "Rendering a city: settings, memory and the pric...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless o...",
-     "a57c0ce8cc914744",
+     "b4b94f84158efb37",
      "craft",
-     9012
+     8891
     ],
     "city-scatter-and-instancing.md": [
      "Scattering at city scale: instances, collection...",
@@ -13876,9 +13876,9 @@
     "city-traffic-and-crowds.md": [
      "Traffic, crowds and what not to simulate",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless).",
-     "9c3af7991a3ca548",
+     "5c1dbe951cfa8767",
      "craft",
-     7329
+     7420
     ],
     "colour-ocio-aces.md": [
      "Colour in OpenColorIO and ACES",
@@ -13890,9 +13890,9 @@
     "compositor-keying-masks.md": [
      "Keying, masks and rotoscoping",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "3c6abd2a243db79b",
+     "5936c1d4d92118f9",
      "craft",
-     4731
+     4742
     ],
     "compositor-nodes-alpha-math-filters.md": [
      "Compositor nodes: alpha, maths, filters and blurs",
@@ -13925,9 +13925,9 @@
     "cycles-settings-measured.md": [
      "Cycles settings: measured trade-offs and choosing",
      "Verified: 2026-12-14 (bpy 5.3.1, run headless o...",
-     "70e05afef182cfd6",
+     "bb045f36831552a5",
      "craft",
-     4055
+     4071
     ],
     "cycles-settings.md": [
      "Cycles settings: every parameter",
@@ -13946,16 +13946,16 @@
     "eevee-and-layer-settings.md": [
      "EEVEE and Cycles view-layer settings",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "5e55e1790d37f94a",
+     "f7177c3819ae060d",
      "craft",
-     10583
+     10642
     ],
     "effect-and-modifier-reference.md": [
      "Effect strips and strip modifiers: reference",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "7271a337f6b68ee5",
+     "51e93cdeb7dc56eb",
      "craft",
-     10965
+     10964
     ],
     "encoding-and-colour-settings.md": [
      "Encoding and colour settings",
@@ -13967,9 +13967,9 @@
     "engine-support.md": [
      "What the finishing engine builds today",
      "Source: `packages/edit/docs/finishing-blender.m...",
-     "ef31889d13be1b4d",
+     "cf43dcefd595c17f",
      "craft",
-     4350
+     4348
     ],
     "headless-troubleshooting.md": [
      "Headless errors and how to recover",
@@ -13981,9 +13981,9 @@
     "judging-a-finish.md": [
      "Judging a Blender finish",
      "Verified: 2026-12-10.",
-     "809736eb63accb26",
+     "63051ff7e399e156",
      "craft",
-     6193
+     6270
     ],
     "lens-and-finish-effects.md": [
      "Lens and finish effects",
@@ -14004,44 +14004,44 @@
       "character-hair-cloth-crowds.md": [
        "Characters: hair, fur, cloth and crowds",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "3cf9934db9702e5c",
+       "7b93d5a4fbab6b35",
        "studies",
-       13387
+       13314
       ],
       "character-lipsync.md": [
        "Characters: lip sync to an ElevenLabs voice",
        "Read: 2026-12-13 from the Rhubarb Lip Sync READ...",
-       "bf9215a1cb452862",
+       "d92dcd31e6122704",
        "studies",
-       9834
+       9924
       ],
       "character-looks-photoreal.md": [
        "Characters: photoreal skin, eyes and light",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "676b298c35a99342",
+       "6d34d5fe2d11a4ef",
        "studies",
-       7858
+       7902
       ],
       "character-looks-toon-npr.md": [
        "Characters: toon, anime and other non-photoreal...",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "47593cbf5e2296ea",
+       "ba47d4b0df66c955",
        "studies",
-       10086
+       10095
       ],
       "character-mocap-retarget.md": [
        "Characters: motion capture, retargeting and cycles",
        "Read: 2026-12-13 from the Blender 5.3 manual, M...",
-       "603cefc4cdd23265",
+       "8af7ed9ff9d2459b",
        "studies",
        10435
       ],
       "character-modelling-retopo.md": [
        "Characters: getting a body that can deform",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "d3d95c10c7a52568",
+       "fd0aad31e6dd272c",
        "studies",
-       10284
+       10474
       ],
       "character-rigging-skinning.md": [
        "Characters: rigs, skinning, faces and shape keys",
@@ -14053,9 +14053,9 @@
       "index.md": [
        "Characters and animation: index (unit B3)",
        "Read: 2026-12-13. Read this first for any film...",
-       "7c17670ae089c46f",
+       "43ac1a8652aa0c8f",
        "studies",
-       2911
+       2905
       ],
       "playbook-char-2d-mixed.md": [
        "Playbook: 2D and mixed 2D-in-3D character film",
@@ -14088,16 +14088,16 @@
       "playbook-char-toon-anime.md": [
        "Playbook: a toon or anime-style character film",
        "Read: 2026-12-13; method from the character fil...",
-       "2f51b7e59d5e8966",
+       "116eca1629fb6b4b",
        "studies",
-       3135
+       3194
       ],
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "1c7955da7c374d94",
+       "b2fda9b4a7225edb",
        "studies",
-       11453
+       11471
       ]
      },
      "vehicles-action": {
@@ -14111,9 +14111,9 @@
       "fire-smoke-explosions.md": [
        "Fire, smoke and explosions: Mantaflow, VDB and...",
        "Verified: 2026-12-14 (read in full; Blender 5.3...",
-       "b59c2311bc77b50f",
+       "f8e19fc9aaa7d0f5",
        "studies",
-       9669
+       9632
       ],
       "index.md": [
        "Vehicles and action: index",
@@ -14132,44 +14132,44 @@
       "playbook-destruction-explosion.md": [
        "Playbook: destruction and explosion film, brief...",
        "Verified: 2026-12-14 (read in full; arithmetic...",
-       "587b15272b7ea6e4",
+       "2740b1ded424412b",
        "studies",
-       6228
+       6268
       ],
       "playbook-shooter-style.md": [
        "Playbook: shooter-style action film, brief to F...",
        "Verified: 2026-12-14 (read in full; FFmpeg 6.1....",
-       "e7dff6e9549338b0",
+       "7770e2c2a36ea5ab",
        "studies",
-       5503
+       5596
       ],
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
        "Verified: 2026-12-14 (read in full). Extension...",
-       "8aa784d23d65d5f7",
+       "1a3e17d64b9fab76",
        "studies",
-       8658
+       8682
       ],
       "shooter-style-action.md": [
        "Shooter-style action: flashes, tracers, sparks,...",
        "Verified: 2026-12-14 (read in full; node types...",
-       "2dee7499edfae0d8",
+       "90338fcffe1f1381",
        "studies",
        6438
       ],
       "sim-caches-and-cost.md": [
        "Simulation caches, headless baking and cost",
        "Verified: 2026-12-14 (read in full; bpy 5.3.1 p...",
-       "02bca9310d4f207a",
+       "9a5e7373daa10c98",
        "studies",
-       6395
+       6400
       ],
       "speed-cues-and-camera.md": [
        "Speed cues, motion blur, shake and speed ramps",
        "Verified: 2026-12-14 (read in full; Blender 5.3...",
-       "8e4f85a0dea53f60",
+       "045b430a21786620",
        "studies",
-       7592
+       7569
       ],
       "vehicle-materials-lighting.md": [
        "Vehicles: paint, chrome, glass, tyres, night an...",
@@ -14181,14 +14181,14 @@
       "vehicle-modelling-rigs.md": [
        "Vehicles: modelling, kitbash and rigs",
        "Verified: 2026-12-14 (read in full; the Extensi...",
-       "229fab5ec03ffbbc",
+       "0723260701d0f27f",
        "studies",
        6678
       ],
       "vehicle-motion-paths.md": [
        "Vehicles: driving, chases, camera cars and drones",
        "Verified: 2026-12-14 (read in full; manual page...",
-       "ad4c412b8f674d2c",
+       "cccc54f124f9262e",
        "studies",
        6423
       ]
@@ -14197,14 +14197,14 @@
     "playbook-3d-routes.md": [
      "Playbook: 3D routes (turntable, jewellery macro...",
      "Verified: 2026-12-10 (Blender 5.3.1, bpy; stand...",
-     "f4e5475bb11e2f86",
+     "af27909378423ac6",
      "craft",
-     6558
+     6481
     ],
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "f4bf328389b80bb9",
+     "0d70edb0a3bdd6f4",
      "craft",
      8582
     ],
@@ -14218,16 +14218,16 @@
     "playbook-generated.md": [
      "Playbook: generated film",
      "Verified: 2026-12-10.",
-     "d22498e9010b72f6",
+     "d38afa331a3f7273",
      "craft",
-     4663
+     4646
     ],
     "playbook-live-action.md": [
      "Playbook: live-action film",
      "Verified: 2026-12-10 (engine note read the same...",
-     "274e29178e35d47d",
+     "42b370390032d4c3",
      "craft",
-     5008
+     5007
     ],
     "playbook-motion-led.md": [
      "Playbook: motion-led film",
@@ -14239,9 +14239,9 @@
     "playbook-product.md": [
      "Playbook: product film",
      "Verified: 2026-12-10.",
-     "08434e207a49e7f7",
+     "5d77c56654c6b30c",
      "craft",
-     4585
+     4704
     ],
     "python-headless.md": [
      "Python and headless Blender",
@@ -14253,9 +14253,9 @@
     "python-recipes.md": [
      "Tested recipes: bpy 5.3.1, headless",
      "Verified: 2026-12-10 (bpy 5.3.1 on Python 3.13,...",
-     "f770c16740a5cb2f",
+     "dee1f592a9c82f12",
      "craft",
-     7252
+     7347
     ],
     "render-engines-and-cost.md": [
      "Render engines and cost",
@@ -14274,23 +14274,23 @@
     "repos-and-add-ons.md": [
      "Open repositories, add-ons and free libraries",
      "Verified: 2026-12-13. Licence files were read f...",
-     "f1e106dfbb943cef",
+     "292ce70e38ce09ba",
      "craft",
-     10744
+     10911
     ],
     "repos-b4.md": [
      "Repositories and libraries for product, loops a...",
      "Verified: 2026-12-13 (GitHub search API and sha...",
-     "ad1d550c2e377927",
+     "0e2ee4edef474fb1",
      "craft",
-     7644
+     7642
     ],
     "sound-in-blender.md": [
      "Sound inside Blender, and where it leaves",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "8b516a8d81eab163",
+     "9f78ec0c83e5fdcf",
      "craft",
-     4349
+     4387
     ],
     "sources.md": [
      "Sources",
@@ -14309,7 +14309,7 @@
     "three-d-animation-rigging.md": [
      "Animation and rigging: keyframes, curves, const...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "c6c94dea139ed684",
+     "4e52b111933369df",
      "craft",
      11587
     ],
@@ -14330,23 +14330,23 @@
     "three-d-geometry-nodes.md": [
      "Geometry nodes: scatter, arrays, procedural mot...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "acd9cdce6f5600ad",
+     "44d67df138490602",
      "craft",
-     12334
+     12348
     ],
     "three-d-grease-pencil.md": [
      "Grease pencil: drawn strokes in a 3D scene",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless;...",
-     "532a6b0920a97653",
+     "d0d1f19ef9683166",
      "craft",
      7789
     ],
     "three-d-lighting-camera-choosing.md": [
      "Lighting and camera: choosing",
      "Verified: 2026-12-14.",
-     "b58f8566da7c6a39",
+     "0d14ec90e629068e",
      "craft",
-     1460
+     1471
     ],
     "three-d-lighting-camera.md": [
      "Lighting and camera: product, interior, studio",
@@ -14358,9 +14358,9 @@
     "three-d-marketing.md": [
      "3D for marketing",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "f93bd724578701ea",
+     "5a4661311923c640",
      "craft",
-     5462
+     5528
     ],
     "three-d-materials.md": [
      "Materials and shader nodes: PBR, glass, metal,...",
@@ -14372,16 +14372,16 @@
     "three-d-modelling.md": [
      "3D modelling: product shapes, bevels, modifiers",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless o...",
-     "26f3962b3bb272ae",
+     "7902244246fabffd",
      "craft",
-     9831
+     9955
     ],
     "three-d-simulations.md": [
      "Simulations: cloth, fluid, particles, and what...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless o...",
-     "ab860b2c8b46c442",
+     "4a94072f49a53062",
      "craft",
-     10880
+     10953
     ],
     "tracking-and-stabilisation.md": [
      "Tracking and stabilising",
@@ -14393,9 +14393,9 @@
     "vse-cutting.md": [
      "Cutting in the sequencer",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "b5fd090f88742f5e",
+     "9951f6014914c26a",
      "craft",
-     4835
+     4833
     ],
     "vse-proxies-sync-framerates.md": [
      "Proxies, frame rates and sync",
@@ -14407,9 +14407,9 @@
     "vse-versus-resolve-premiere.md": [
      "Blender against Resolve and Premiere",
      "Verified: 2026-12-10 (Blender 5.3; Resolve 21 p...",
-     "26e0eb747f39cbdf",
+     "13b38ca98b24806d",
      "craft",
-     4276
+     4271
     ],
     "website-product-hero-scene.md": [
      "Playbook: a product packshot scene for a websit...",
@@ -14423,9 +14423,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "7a3be24bda59ad19",
+     "b2788554d350b618",
      "order-steps",
-     15364
+     15353
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -14475,9 +14475,9 @@
      "sahaab-profile-and-sheet.md": [
       "Example: health profile and data sheet, Sahaab...",
       "Fictional client from `docs/standards/fixture-c...",
-      "3d7919e91dd8e20c",
+      "0bf3748ab6361234",
       "studies",
-      5491
+      5546
      ],
      "tharwa-business-kit.md": [
       "Business kit (`business-kit`)",
@@ -14496,7 +14496,7 @@
      "wahat-fleet-and-facade-sizing.md": [
       "Example: sizing a fleet and a facade, Wahat Ice...",
       "Fictional client. 18 vans on two models (A: 12,...",
-      "dd05c69a5b1d0e8d",
+      "8717b6cc897a1ee6",
       "studies",
       2458
      ],
@@ -14512,23 +14512,23 @@
      "arabic-setting-and-kashida.md": [
       "Framework: Arabic setting, shaping and kashida",
       "Verified: 2026-12-11",
-      "c70533e7234e6587",
+      "14b3469f049017ec",
       "craft",
-      10293
+      10286
      ],
      "bilingual-options.md": [
       "Framework: bilingual edition options",
       "Verified: 2026-12-11",
-      "567e415063b86633",
+      "cb5d23ffa1104b30",
       "craft",
-      3709
+      3754
      ],
      "brochure-library-built-environment.md": [
       "Framework: brochure library, built environment",
       "Verified: 2026-12-11",
-      "0a3e6c398445d4eb",
+      "13f0e16c69576702",
       "craft",
-      8279
+      8302
      ],
      "brochure-library-commerce.md": [
       "Framework: brochure library, commerce",
@@ -14540,23 +14540,23 @@
      "brochure-library-people.md": [
       "Framework: brochure library, people and place",
       "Verified: 2026-12-11",
-      "7a473af88e2f2fa1",
+      "e03d4f604ddd4b2f",
       "craft",
-      10724
+      10747
      ],
      "brochure-library-services.md": [
       "Framework: brochure library, services and techn...",
       "Verified: 2026-12-11",
-      "3d3d20867cb1f9e8",
+      "5e0cdd5fd9de1dfc",
       "craft",
-      10256
+      10300
      ],
      "brochure-library.md": [
       "Framework: brochure and profile production notes",
       "Verified: 2026-12-11",
-      "e04dfbb3529a6f70",
+      "17a9b0f709b2cd6c",
       "craft",
-      7168
+      7192
      ],
      "card-library-commerce.md": [
       "Framework: card library, shops, food and person...",
@@ -14568,16 +14568,16 @@
      "card-library-studios-and-services.md": [
       "Framework: card library, studios, advisory, fie...",
       "Verified: 2026-12-11",
-      "81bad2a4813af493",
+      "4fa38b202c83853e",
       "craft",
-      8011
+      8121
      ],
      "card-library-uae-sectors.md": [
       "Framework: card library, UAE sectors",
       "Verified: 2026-12-11",
-      "7d5c48d266d666b1",
+      "e68460848a3bc80c",
       "craft",
-      11222
+      11275
      ],
      "card-library.md": [
       "Framework: card production notes by category, i...",
@@ -14589,16 +14589,16 @@
      "data-charts.md": [
       "Charts on a card, sheet or report page",
       "A kit item carries a small chart: a \"where you...",
-      "6d43d8da9fd8c45b",
+      "2848cf19dcb4c923",
       "craft",
-      2578
+      2572
      ],
      "formats-and-libraries.md": [
       "Framework: file formats and what code may use",
       "Verified: 2026-12-11",
-      "8aa3fc57a7412b87",
+      "0e4259c44af59ac9",
       "craft",
-      3561
+      3552
      ],
      "halal-and-municipality-claims.md": [
       "Framework: halal and municipality claims",
@@ -14610,9 +14610,9 @@
      "kit-spec-table.md": [
       "Framework: kit spec by item",
       "Verified: 2026-12-11",
-      "260585132105181c",
+      "9d7c1c9d6339c901",
       "craft",
-      4450
+      4457
      ],
      "print-arithmetic.md": [
       "Framework: print arithmetic",
@@ -14666,9 +14666,9 @@
      "sector-trade.md": [
       "Framework: sector page, trade",
       "Verified: 2026-12-11",
-      "1edfed3a7fac602a",
+      "d70bd16ac3c45320",
       "craft",
-      2825
+      2843
      ],
      "sign-arithmetic.md": [
       "Framework: sign arithmetic",
@@ -14680,9 +14680,9 @@
      "studied-cards.md": [
       "Framework: reading the studied cards",
       "Verified: 2026-12-14",
-      "f7ec0888b8d1077a",
+      "0342ed6feca10d8a",
       "craft",
-      7652
+      7769
      ],
      "studied-profiles.md": [
       "Framework: reading the studied profiles",
@@ -14718,9 +14718,9 @@
       "imposition.md": [
        "Framework: imposition, gang runs and file prepa...",
        "Verified: 2026-12-13",
-       "b220d5481843f338",
+       "ce21bd9db3634e42",
        "studies",
-       6193
+       6207
       ],
       "index.md": [
        "Index: unit F2, print production and the missin...",
@@ -14846,9 +14846,9 @@
       "document-typography.md": [
        "Framework: document type scale, spacing and tables",
        "Verified: 2026-12-14",
-       "d309cbf6f0f91419",
+       "5ac77e84b8d198dd",
        "studies",
-       3632
+       3645
       ],
       "image-rules.md": [
        "Framework: photography and image rules for docu...",
@@ -15060,9 +15060,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -16006,9 +16006,9 @@
      "cinema-and-hdr-finishing.md": [
       "Cinema and HDR finishing",
       "Read only when a film goes to a cinema screen,...",
-      "c6f48af1858dc0c3",
+      "11e492d859743a16",
       "craft",
-      4846
+      4983
      ],
      "colour-pipeline.md": [
       "Colour pipeline",
@@ -17244,9 +17244,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "studies",
-     1857
+     1912
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -17642,9 +17642,9 @@
     "licence-record.md": [
      "The licence record: what to log for every asset",
      "Verified: 2026-12-14",
-     "5e1f6d23a07f6f06",
+     "8766d49b191ac508",
      "craft",
-     11546
+     11607
     ],
     "map-of-regulators.md": [
      "Map of regulators: who regulates a marketer, an...",
@@ -17936,9 +17936,9 @@
      "cinema-delivery-exr-acescg.md": [
       "Framework: cinema delivery, EXR and ACEScg",
       "Verified: 2026-12-11",
-      "64e5f0f33a293f4c",
+      "1e2d32c4810aa7e1",
       "craft",
-      4371
+      4558
      ],
      "content-credentials-handback.md": [
       "Framework: Content Credentials on the hand-back",
@@ -18221,9 +18221,9 @@
       "comfyui-repair.md": [
        "ComfyUI for repair: inpaint, upscale and fill o...",
        "Verified: 2026-12-14",
-       "d2f5a211a1835579",
+       "741a372e6db31c6a",
        "studies",
-       3771
+       3730
       ],
       "compositing-colour-viewing.md": [
        "Colour in the compositor: view, working space a...",
@@ -18301,9 +18301,9 @@
      "brief-enlarge-and-repair.md": [
       "Playbook: brief enlargement and generated-foota...",
       "Verified: 2026-12-10",
-      "8d54248f90605094",
+      "dafa389eacc699fa",
       "craft",
-      3034
+      3200
      ],
      "brief-the-desk.md": [
       "Playbook: brief the desk (roto, clean-up, relight)",
@@ -19330,9 +19330,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -19499,9 +19499,9 @@
      "video-and-reel-scripts.md": [
       "Playbook: video and reel scripts",
       "A `video-brief`, `content-calendar` row or ad p...",
-      "0decb0f495dc6fa1",
+      "db3a4537a8f79b0b",
       "craft",
-      12855
+      12916
      ],
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
@@ -19544,9 +19544,9 @@
     "tools.md": [
      "Tools the copywriter operates",
      "Verified: 2026-12-14",
-     "529cd55010173def",
+     "e3f61835b5307882",
      "craft",
-     9554
+     9550
     ],
     "uae.md": [
      "The UAE: what changes for the copywriter",
@@ -19747,9 +19747,9 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Pricing is parked (LEDGER...",
-      "3e07313b1e0fdeec",
+      "81ea3c5b76942fe8",
       "craft",
-      4976
+      5129
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
@@ -19988,9 +19988,9 @@
       "stock-and-font-licence-costing.md": [
        "Stock and font licence costing",
        "Verified: 2026-12-13",
-       "42e4670a6846fd23",
+       "40aa65bd34f6e242",
        "studies",
-       2790
+       2846
       ],
       "talent-usage-and-buyouts.md": [
        "Talent, usage and buy-outs",
@@ -21011,9 +21011,9 @@
       "representation.md": [
        "Representation and inclusion",
        "Verified: 2026-12-14",
-       "84c6c9ccd4146121",
+       "384c36997c55cd56",
        "studies",
-       2717
+       2759
       ],
       "sector-codes-health-finance.md": [
        "Sector creative codes: healthcare and finance",
@@ -21219,9 +21219,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "0dd2ce5e4a6da2e3",
+      "dcf994e3280e20b7",
       "craft",
-      8276
+      8332
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -21687,9 +21687,9 @@
       "arabic-merge-fields.md": [
        "Arabic merge fields: names, gender, counts, dates",
        "Verified: 2026-12-14",
-       "530c5fd543fa5f44",
+       "c2e34733285325cb",
        "studies",
-       7352
+       7365
       ],
       "chatbot-voice-callback.md": [
        "Chatbot design, voice and callback",
@@ -21708,9 +21708,9 @@
       "crm-calendar-uae.md": [
        "CRM send calendar for the UAE: windows, holiday...",
        "Verified: 2026-12-14",
-       "0d1de72d1c3b3233",
+       "a6c50b91058e41aa",
        "studies",
-       6429
+       6436
       ],
       "index.md": [
        "E3 index: UAE content rules for the CRM and ema...",
@@ -21729,9 +21729,9 @@
       "uae-benchmarks.md": [
        "UAE email, WhatsApp and SMS benchmarks: what to...",
        "Verified: 2026-12-14",
-       "1cd69ab3204ebf1b",
+       "00f3973961af31c1",
        "studies",
-       4904
+       4838
       ],
       "uae-content-rules-playbook.md": [
        "Playbook: UAE content rules for a send programme",
@@ -21780,9 +21780,9 @@
       "email-client-rendering.md": [
        "Email client rendering: what each client will draw",
        "Verified: 2026-12-14",
-       "3c744a2ab9fa82d8",
+       "bc30b76d9f51611c",
        "studies",
-       4647
+       4660
       ],
       "esp-and-ip-choice.md": [
        "Choosing a sending service and an IP",
@@ -21822,9 +21822,9 @@
       "inbox-placement-tests.md": [
        "Inbox placement tests and seed lists",
        "Verified: 2026-12-13",
-       "5d7430de3a32ef34",
+       "ef57b30a2ac2d53c",
        "studies",
-       2546
+       2581
       ],
       "index.md": [
        "G6 index: email build, deliverability and CRM p...",
@@ -21864,9 +21864,9 @@
       "rtl-email-build.md": [
        "Right-to-left email: Arabic layout that holds i...",
        "Verified: 2026-12-13",
-       "b636e6ad0581116d",
+       "d433018a9f2bdeaf",
        "studies",
-       3382
+       3372
       ],
       "salesforce-reference.md": [
        "Salesforce reference: objects, limits, flows, w...",
@@ -21885,9 +21885,9 @@
       "spam-filter-model.md": [
        "The spam-filter model: how a message gets its fate",
        "Verified: 2026-12-13",
-       "17de2e14c76253f9",
+       "f4dd207597537f1d",
        "studies",
-       3740
+       3787
       ],
       "transactional-and-newsletter.md": [
        "Transactional mail and newsletters: two streams...",
@@ -21899,9 +21899,9 @@
       "whatsapp-template-api.md": [
        "WhatsApp template API: fields, limits, categori...",
        "Verified: 2026-12-13; fundamentals, limits, pac...",
-       "338f2c4c6f5798cf",
+       "8d6a493853c345a7",
        "studies",
-       7297
+       7293
       ],
       "wire-a-crm-flow.md": [
        "Playbook: wire a lead from form to CRM to first...",
@@ -21944,23 +21944,23 @@
      "core-flows.md": [
       "Playbook: core e-commerce flows",
       "Verified: 2026-12-06",
-      "7cc428fdac30be98",
+      "1d372bad748942f9",
       "craft",
-      4145
+      4268
      ],
      "crm-setup-clean.md": [
       "Playbook: set up and clean a CRM",
       "Verified: 2026-12-13",
-      "ec187c406c7d22bc",
+      "ef4ffeb710156108",
       "craft",
-      3263
+      3293
      ],
      "deliverability.md": [
       "Playbook: deliverability",
       "Verified: 2026-12-06",
-      "ad3cdd137ad992d0",
+      "bdb5422c49c5f9b8",
       "craft",
-      6291
+      6320
      ],
      "dm-funnels.md": [
       "Playbook: social commerce and DM funnels",
@@ -21972,9 +21972,9 @@
      "email-campaign.md": [
       "Playbook: plan, build, check and send an email...",
       "is planned, quoted or sent for anyone.",
-      "6bd0a3170ade0e96",
+      "16980cf212b95757",
       "craft",
-      4492
+      4448
      ],
      "incident-misend-deliverability.md": [
       "Playbook: mis-send and deliverability incidents",
@@ -21993,16 +21993,16 @@
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
       "Verified: 2026-12-06",
-      "4367eb257d112d11",
+      "cd33e6c856a27763",
       "craft",
-      4742
+      4761
      ],
      "lead-scoring-routing.md": [
       "Playbook: lead scoring and routing",
       "Verified: 2026-12-06",
-      "1700cfa694ec17ad",
+      "ca0d629421a046cb",
       "craft",
-      6210
+      6166
      ],
      "lifecycle-map.md": [
       "Playbook: map the lifecycle",
@@ -22014,30 +22014,30 @@
      "lifecycle-report.md": [
       "Playbook: the monthly lifecycle report",
       "Trigger: the first five working days of each mo...",
-      "0311d61e1aabf86b",
+      "622904a442fdf87e",
       "craft",
-      5832
+      5853
      ],
      "mentoring-governance.md": [
       "Playbook: mentoring, training and governance",
       "Verified: 2026-12-10",
-      "71019a52ef1ed7d5",
+      "ec616c62330d297c",
       "craft",
-      6759
+      6749
      ],
      "platform-build-handoff.md": [
       "Playbook: from the build sheet to the client's...",
       "Verified: 2026-12-10",
-      "86fec25dbff8f130",
+      "66aafbd8f3326427",
       "order-steps",
-      5019
+      5024
      ],
      "platform-migration.md": [
       "Playbook: move to a new sending platform",
       "Verified: 2026-12-13",
-      "8f18c3cc6deeffd7",
+      "05a1c95ec91a7e24",
       "craft",
-      4382
+      4401
      ],
      "reporting-optimisation.md": [
       "Playbook: report and optimise",
@@ -22049,23 +22049,23 @@
      "retention-loyalty.md": [
       "Playbook: retention and loyalty mechanics",
       "Verified: 2026-12-06",
-      "a6bd6ab2016f95ae",
+      "146f629b14f9185b",
       "craft",
-      4877
+      4888
      ],
      "segmentation-personalisation.md": [
       "Playbook: segmentation and personalisation",
       "Trigger: before a flow or campaign needs a diff...",
-      "b2229dfbf425f177",
+      "3b28825ecef3f462",
       "craft",
-      6367
+      6460
      ],
      "send-log-reconciliation.md": [
       "Playbook: reconcile the send log",
       "Verified: 2026-12-13",
-      "c556b82d2200df82",
+      "46c4e608bcdeed4c",
       "craft",
-      3770
+      3776
      ],
      "small-business-budget.md": [
       "Playbook: the micro-budget owner-run business",
@@ -22077,16 +22077,16 @@
      "sms-marketing.md": [
       "Playbook: SMS marketing",
       "Verified: 2026-12-06",
-      "3794219caf839758",
+      "acc884b58a6f507a",
       "craft",
-      4399
+      4416
      ],
      "upgrade-flow.md": [
       "Playbook: upgrade and free-to-paid flow",
       "Verified: 2026-12-10",
-      "1df56c2a2a88efb7",
+      "e462ac69f9997978",
       "craft",
-      4257
+      4289
      ],
      "whatsapp-marketing.md": [
       "Playbook: WhatsApp marketing",
@@ -22121,9 +22121,9 @@
      "lifecycle-map.md": [
       "Template: lifecycle-map",
       "Artifact `lifecycle-map`, produced by this role...",
-      "187d8a172c614fac",
+      "692c159f85753dcb",
       "studies",
-      5350
+      5374
      ],
      "lifecycle-report.md": [
       "Template: lifecycle-report",
@@ -22136,16 +22136,16 @@
     "tools.md": [
      "Tools the role operates",
      "Verified: 2026-12-06. Vendor limits change; re-...",
-     "b841ebcc6e395a5d",
+     "f75eb83aba1df7d1",
      "craft",
-     6516
+     6564
     ],
     "uae.md": [
      "UAE: what changes for the email, CRM and automa...",
      "Verified: 2026-12-13. Shared facts on people, c...",
-     "b33acf6987647791",
+     "332479b45578c165",
      "craft",
-     6696
+     6817
     ]
    },
    "cro-specialist": {
@@ -22183,37 +22183,37 @@
      "experiment-plan-rimal-roastery.md": [
       "Test plan (`experiment-plan`)",
       "the delivery wording filed in the client folder",
-      "63e8f0a64c373df6",
+      "4d91bb35ee56a001",
       "studies",
-      6336
+      6407
      ],
      "landing-page-spec-rawda-open-day.md": [
       "Landing page requirements (`landing-page-spec`)...",
       "the scholarship line, the prize offer or the ap...",
-      "4792f3d0f4f24d8c",
+      "8cb06b54475f079b",
       "studies",
-      9904
+      10062
      ],
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "b32a15e7cbd084ff",
+      "7c6e60a12ac41979",
       "studies",
-      11046
+      11066
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
       "Fictional client and data. Uses the",
-      "3824a9f2bb9b5414",
+      "a9d4c44085642647",
       "studies",
-      6674
+      6685
      ],
      "low-traffic-plan-tharwa-advisory.md": [
       "Example: improving a page that cannot be tested...",
       "Fictional client and data. Uses the",
-      "1067ef9fb8e2fa5a",
+      "1c15b778931b0ca9",
       "studies",
-      4404
+      4382
      ],
      "sahaab-assessment-conversion.md": [
       "Conversion assessment (`assessment-conversion`)",
@@ -22225,18 +22225,18 @@
      "switchback-plan-bayt-fix.md": [
       "Example: a ranking test on a shared-supply mark...",
       "Fictional client and data. Uses",
-      "c6a7c0b60500e455",
+      "0b6b6c835e9ff857",
       "studies",
-      3373
+      3371
      ]
     },
     "frameworks": {
      "accessibility-for-conversion.md": [
       "Accessibility for conversion",
       "Verified: 2026-12-10.",
-      "322a1c1c39c88740",
+      "7632a94554397307",
       "craft",
-      8962
+      8989
      ],
      "analytics-for-cro.md": [
       "Analytics for conversion work",
@@ -22255,9 +22255,9 @@
      "behaviour-models-and-evidence.md": [
       "Behaviour models and the evidence behind them",
       "Verified: 2026-12-14 (Fogg page re-read 2026-12...",
-      "d9f631442679fc27",
+      "6d4b19e017890c50",
       "craft",
-      5210
+      5205
      ],
      "benchmarks-and-lead-quality.md": [
       "Benchmarks, micro and macro conversions, lead q...",
@@ -22311,9 +22311,9 @@
      "form-design-evidence.md": [
       "Form design evidence",
       "Use when setting field count, steps, validation...",
-      "2c0b17fe4f56c054",
+      "40745b0479f75569",
       "craft",
-      6699
+      6756
      ],
      "friction-and-anxiety.md": [
       "Friction and anxiety",
@@ -22339,56 +22339,56 @@
      "message-match-and-first-screen.md": [
       "Message match and the first screen",
       "Verified: 2026-12-14. NN/g's four pages and Goo...",
-      "fcfa0615fdd9164e",
+      "3931b4c89111a87f",
       "craft",
-      4906
+      4940
      ],
      "microcopy-and-ux-writing.md": [
       "Microcopy and UX writing for conversion",
       "Verified: 2026-12-10.",
-      "b552bfee28788bf7",
+      "a898ed2b5c30317f",
       "craft",
-      8126
+      8131
      ],
      "motion-and-3d-hero-testing.md": [
       "Testing a 3D or scroll-driven hero",
       "Verified: 2026-12-16. Read when a site order ha...",
-      "daa75b11a07410a3",
+      "9df6519fca5dc84b",
       "craft",
-      4843
+      4866
      ],
      "offers-and-dark-patterns.md": [
       "Offers, urgency and the line into dark patterns",
       "Verified: 2026-12-14. Re-read that day: the cra...",
-      "bb204657a6cefca1",
+      "200db4889e9bf543",
       "craft",
-      8476
+      8509
      ],
      "page-speed-and-mobile.md": [
       "Page speed and mobile ergonomics",
       "Verified: 2026-12-06.",
-      "888737b49b83a069",
+      "eb3419b5284b9502",
       "craft",
       6769
      ],
      "prompts-and-overlays.md": [
       "Prompts and overlays",
       "Verified: 2026-12-11.",
-      "5e22179f4cea4ebf",
+      "9cb3a3e7fda1d987",
       "craft",
-      8871
+      8960
      ],
      "ratio-metrics-delta-method.md": [
       "Ratio metrics and the delta method",
       "Verified: 2026-12-14 against GrowthBook's stati...",
-      "b18af58107b009f6",
+      "d82480d15462338c",
       "craft",
-      3580
+      3581
      ],
      "seo-split-tests.md": [
       "SEO split tests: titles, descriptions, links, s...",
       "Verified: 2026-12-10.",
-      "fbada767a23350d5",
+      "6648a2c395baff84",
       "craft",
       7825
      ],
@@ -22402,9 +22402,9 @@
      "survey-design.md": [
       "Survey design for conversion work",
       "Verified: 2026-12-14. Sample-size lines re-read...",
-      "e6cdcaf4d9cfb9f3",
+      "6284c286572a684d",
       "craft",
-      6326
+      6389
      ],
      "test-statistics.md": [
       "Test statistics: the working rules of a CRO",
@@ -22440,16 +22440,16 @@
       "cro-tooling-gym.md": [
        "CRO tooling plan: Zahra Fitness Studio (fictional)",
        "Verified: 2026-12-13",
-       "19b02ffa61f2f113",
+       "e281239387e1d460",
        "studies",
-       1098
+       1234
       ],
       "cro-tooling-shop.md": [
        "CRO tooling plan: Dalal Dates Shop (fictional)",
        "Verified: 2026-12-13",
-       "58103310077268f4",
+       "46f89e8cf3de25bf",
        "studies",
-       1546
+       1637
       ],
       "index.md": [
        "Tooling worked cases",
@@ -22463,16 +22463,16 @@
       "card-sorting-and-tree-tests.md": [
        "Card sorting and tree testing: fix the menu bef...",
        "Our runs: the people below are blind `task-visi...",
-       "e67bd0b25da2b0cd",
+       "d8c40d6a81e14750",
        "studies",
-       5046
+       5052
       ],
       "channel-scent.md": [
        "Ad-to-page scent by channel",
        "Verified: 2026-12-14. Google's Quality Score pa...",
-       "21c1a52e5bb4db49",
+       "d1a6024a45a24fb0",
        "studies",
-       4817
+       4828
       ],
       "experiment-qa.md": [
        "Experiment QA: the test script before launch",
@@ -22505,35 +22505,35 @@
       "growthbook-rollouts-and-ramps.md": [
        "GrowthBook safe rollouts and ramp schedules",
        "Verified: 2026-12-14 against GrowthBook's Safe...",
-       "244b7febfb7ab509",
+       "82e09ff835dac84e",
        "studies",
-       4773
+       4747
       ],
       "growthbook-setup.md": [
        "GrowthBook set-up: attributes, assignment and e...",
        "Verified: 2026-12-14 against GrowthBook's flag-...",
-       "fd3ae53894f33eaf",
+       "f9c908b3ce442cc6",
        "studies",
-       3851
+       3868
       ],
       "headline-and-value-prop.md": [
        "Headlines and value propositions",
        "Verified: 2026-12-14. NN/g pages re-read that d...",
-       "07a9617f2da616ba",
+       "3a97da4da49343d0",
        "studies",
-       4632
+       4656
       ],
       "index.md": [
        "Research, test engineering and page craft: inde...",
        "Read this file to find the right method. Each e...",
-       "7652c781c2dece59",
+       "99dff3b1ec7bb8a8",
        "studies",
-       3298
+       3210
       ],
       "jtbd-and-language-mining.md": [
        "Jobs to be done and customer-language mining",
        "We contact and interview no one (no recruiting)...",
-       "51a8c82e6d098ef9",
+       "b0bbf40455c640e1",
        "studies",
        5678
       ],
@@ -22561,7 +22561,7 @@
       "page-craft-lamsa-fitness.md": [
        "Page craft brief: Lamsa Fitness (invented studi...",
        "An invented business; figures are made up. Play...",
-       "962d5d75c153817b",
+       "19138e142698ca98",
        "studies",
        3044
       ],
@@ -22610,30 +22610,30 @@
       "site-search-analysis.md": [
        "Site search and navigation analysis",
        "Verified: 2026-12-14. Re-read NN/g's search-log...",
-       "e4c3f76311f46a69",
+       "e2c4f86a25c1f338",
        "studies",
-       4627
+       4636
       ],
       "subscription-flows.md": [
        "Subscription and repeat-purchase flows",
        "Verified: 2026-12-14. The cancel-flow checks we...",
-       "7af2ab290648f22c",
+       "9928f5a0faaec29f",
        "studies",
-       4840
+       4820
       ],
       "test-build-and-launch.md": [
        "Building and launching a test: route, QA, soft...",
        "Trigger: a hypothesis from the backlog is ready...",
-       "ba9a0ea80b18eeff",
+       "7bf00ca0c580122c",
        "studies",
-       3295
+       3351
       ],
       "test-build-marsa-furniture.md": [
        "Test build: Marsa Furniture (invented online st...",
        "An invented business; figures are made up to sh...",
-       "028ad13962c7a3e5",
+       "966f65553a185a9b",
        "studies",
-       2703
+       2704
       ],
       "test-engineering.md": [
        "Test engineering: flicker, delivery, caching an...",
@@ -22645,9 +22645,9 @@
       "video-on-page.md": [
        "Video on a landing or product page",
        "Verified: 2026-12-14 on web.dev [S18114]: `load...",
-       "bc758dcfc582753d",
+       "e1ea8de17ac79b41",
        "studies",
-       4372
+       4383
       ]
      },
      "j8": {
@@ -22689,9 +22689,9 @@
       "listing-tests.md": [
        "App store listing tests",
        "Advice only: not a service we sell.",
-       "1556ec0550ccba7b",
+       "1ac15c5b3852665c",
        "studies",
-       3204
+       3190
       ],
       "prioritisation-models.md": [
        "Prioritisation models: PIE, ICE, PXL and RICE c...",
@@ -22724,9 +22724,9 @@
       "saas-activation.md": [
        "SaaS trial, onboarding and activation",
        "Verified: 2026-12-14. Read for a client selling...",
-       "0ebfa09b01f6f9d1",
+       "b8c99883b75f3d19",
        "studies",
-       2831
+       2939
       ],
       "sample-ratio-diagnosis.md": [
        "Sample-ratio diagnosis: from alarm to cause",
@@ -22745,16 +22745,16 @@
       "statistics-readout.md": [
        "Playbook: the statistics read-out, from raw cou...",
        "Trigger: a test has reached its planned end, a...",
-       "0f4347482537158f",
+       "40824e4938659166",
        "studies",
-       2538
+       2551
       ],
       "stats-readout-souq-fresh.md": [
        "Statistics read-out: Souq Fresh (invented groce...",
        "An invented business for this example; every fi...",
-       "20917d595f14a984",
+       "4070595c8ead4f3d",
        "studies",
-       1781
+       1835
       ]
      },
      "m14": {
@@ -22768,9 +22768,9 @@
       "consent-and-test-branches.md": [
        "Consent, cookies and tests: the branches a test...",
        "Verified: 2026-12-14; Google's consent guide [S...",
-       "fe722a11fb517553",
+       "3544cb45adc24571",
        "studies",
-       4515
+       4676
       ],
       "example-hadaf-training-prototype.md": [
        "Example: Hadaf Training, a prototype round (fic...",
@@ -22796,30 +22796,30 @@
       "playbook-prototype-round.md": [
        "Playbook: a prototype test round, brief to hand-in",
        "Verified: 2026-12-14. Read when a client wants...",
-       "987ac533122276b2",
+       "5fc371208bf2ef7b",
        "studies",
-       2752
+       2779
       ],
       "prototype-tests.md": [
        "Testing in Figma and with unmoderated tools bef...",
        "Verified: 2026-12-14; Figma's and Lyssna's help...",
-       "64073f7287a23be1",
+       "c16331334788369b",
        "studies",
-       3162
+       3164
       ],
       "test-platform-reference.md": [
        "Test platforms: what to set and what to ask, to...",
        "Verified: 2026-12-14 (vendor pages read that da...",
-       "2a3215362da8d6fa",
+       "b46c55d75342a23a",
        "studies",
-       13524
+       13550
       ],
       "uae-benchmarks-refresh.md": [
        "UAE benchmarks by sector: how to build and refr...",
        "Verified: 2026-12-14. Read when a client asks...",
-       "c5060cc18cafc0e7",
+       "ae61588f2e90c6b9",
        "studies",
-       3010
+       3013
       ]
      }
     },
@@ -22834,65 +22834,65 @@
      "arabic-reader-review.md": [
       "Playbook: Arabic review by automated readers an...",
       "Trigger: any Arabic page, flow, ad landing or t...",
-      "504024ab20fe4f67",
+      "e5eaeaf4cc01ae4e",
       "craft",
-      6045
+      6081
      ],
      "assess-from-outside.md": [
       "Playbook: assess a new client from outside",
       "Trigger: the client brief is signed and a site...",
-      "602457c85ddbbc80",
+      "e4f0ded91a15046e",
       "craft",
-      6550
+      6574
      ],
      "b2b-software-demo-funnel.md": [
       "Playbook: a B2B software site, from first visit...",
       "Verified: 2026-12-16. Read when the order is a...",
-      "247dc10081963b52",
+      "175d3bf5c7e7af0a",
       "craft",
-      6265
+      6359
      ],
      "clarity-settings.md": [
       "Playbook: Microsoft Clarity, set up, mask, read",
       "Verified: 2026-12-14. Masking modes, default Ba...",
-      "c820619cb7f8fae3",
+      "c7d9e9754f47ff3c",
       "craft",
-      6275
+      6462
      ],
      "cro-audit.md": [
       "Playbook: audit a page or funnel for conversion",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "46fca08bc544b84d",
+      "462570a152f04db4",
       "craft",
-      5903
+      5935
      ],
      "cro-tool-build.md": [
       "Playbook: CRO tooling, brief to hand-in",
       "Verified: 2026-12-14. The settings it routes to...",
-      "41294bbffabb5227",
+      "a01ce8218794f2c7",
       "craft",
-      2861
+      2851
      ],
      "experiment-plan.md": [
       "Playbook: design and analyse an A/B test",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "b0d90caae27fc6ad",
+      "e8700aa1d75f6460",
       "craft",
-      13958
+      13975
      ],
      "forms-and-lead-flows.md": [
       "Playbook: optimise forms and lead flows",
       "Verified: 2026-12-14 (GOV.UK question-page patt...",
-      "85909c83269bc8fd",
+      "1c9c5a6d1dc716b3",
       "craft",
-      8049
+      8175
      ],
      "funnel-analysis.md": [
       "Playbook: analyse a funnel",
       "Verified: 2026-12-14 against Google's GA4 funne...",
-      "96739f989dd1d9e0",
+      "891014d7d6c7e902",
       "craft",
-      7917
+      7928
      ],
      "heuristic-evaluation.md": [
       "Playbook: expert heuristic review of a page or...",
@@ -22904,30 +22904,30 @@
      "hypotheses-and-backlog.md": [
       "Playbook: hypotheses and the prioritised backlog",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "caca00840c15dc95",
+      "682801ecd206a3bd",
       "craft",
-      8395
+      8469
      ],
      "landing-page-spec.md": [
       "Playbook: specify a landing page",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "dc521ec299ee7c5b",
+      "d0f8d100cdfec896",
       "craft",
-      4909
+      5070
      ],
      "low-traffic-pages.md": [
       "Playbook: improve a page with too little traffi...",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "cc09ebebb1ed98f7",
+      "91845f875b2c2ddb",
       "craft",
-      7341
+      7344
      ],
      "rollout-and-learning.md": [
       "Playbook: roll out a winner and record the lear...",
       "Trigger: a test has ended, a fix is ready, or a...",
-      "af687a542f3de339",
+      "0f54d858a7381978",
       "craft",
-      3106
+      3176
      ],
      "site-audit-fix-list.md": [
       "Playbook: turn the site audit into a fix list",
@@ -22946,37 +22946,37 @@
      "store-conversion.md": [
       "Playbook: optimise store conversion",
       "Verified: 2026-12-14. Baymard pages re-read tha...",
-      "67907644f16d3e6c",
+      "3621b00ff26af86b",
       "craft",
-      5437
+      5487
      ],
      "test-platform-statistics.md": [
       "Playbook: test platforms and the statistics the...",
       "Verified: 2026-12-13",
-      "f30449c3887b85b1",
+      "5d956752d0ca7805",
       "craft",
-      7316
+      7409
      ],
      "usability-tests-and-interviews.md": [
       "Playbook: usability tests, interviews and exit...",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "06b8a79a7309c740",
+      "00b04bb8a2edb5ab",
       "craft",
-      9342
+      9297
      ],
      "user-research.md": [
       "Playbook: research users for conversion",
       "Verified: 2026-12-14 (method file; no vendor pa...",
-      "05c2eca1677d69e3",
+      "28241240bbf44946",
       "craft",
-      5791
+      5856
      ],
      "wireframe-and-component-rules.md": [
       "Playbook: wireframes and component rules",
       "Trigger: a `landing-page-spec` needs a structur...",
-      "d91f99fafb1074b7",
+      "c9d4405c327a5821",
       "craft",
-      7778
+      7802
      ]
     },
     "sources.md": [
@@ -22997,69 +22997,69 @@
      "cro-audit.md": [
       "Template: cro-audit",
       "Artifact id `cro-audit`. Producer: `cro-special...",
-      "2bdeca3d5738baad",
+      "69f4a5f94bc433ff",
       "craft",
-      3518
+      3587
      ],
      "experiment-plan.md": [
       "Template: experiment-plan",
       "Artifact id `experiment-plan`. Producer: `cro-s...",
-      "0b0a26cbf7d74ea8",
+      "c4286937e26b6def",
       "craft",
-      5134
+      5149
      ],
      "landing-page-spec.md": [
       "Template: landing-page-spec",
       "Artifact id `landing-page-spec`. Producer: `cro...",
-      "40cbaead5bb1f21c",
+      "c6aa4fd4805b74f1",
       "craft",
-      5313
+      5379
      ]
     },
     "tools.md": [
      "Tools the CRO Specialist operates",
      "Verified: 2026-12-06. Prices change and are not...",
-     "75dfbf369dbe719c",
+     "31fa86835a47f1ca",
      "craft",
-     10316
+     10379
     ],
     "uae.md": [
      "How the UAE changes conversion work",
      "Scope: the agency serves the UAE only. A task a...",
-     "b1113ef67b12858f",
+     "2b91e77b9ca91250",
      "craft",
-     11846
+     12007
     ]
    },
    "design-foundations": {
     "SKILL.md": [
      "Design foundations",
      "Used by the web developer, graphic designer, cr...",
-     "0b74003c982f2a27",
+     "5672fad0fb98b7e6",
      "craft",
-     9109
+     9103
     ],
     "experience": {
      "architecture-and-flows.md": [
       "Information architecture, flows and friction",
       "Use when planning a sitemap, a navigation, a bo...",
-      "ab70a2e5fea06ae1",
+      "4c9d53912057d3d6",
       "craft",
-      5270
+      5331
      ],
      "feedback-and-trust.md": [
       "Feedback and trust signals",
       "Use when a page must earn trust before a bookin...",
-      "0ed7461a1e617ce3",
+      "d38967468a887bd5",
       "craft",
-      4088
+      4122
      ],
      "heuristics.md": [
       "Heuristics of the best practitioners",
       "Use when reviewing a page or flow, explaining a...",
-      "3e7d4664bb16bb77",
+      "460adc567a38c1ce",
       "craft",
-      4889
+      4914
      ],
      "senior-page-review.md": [
       "The checks a senior reviewer runs on a page",
@@ -23073,30 +23073,30 @@
      "catalogue-arabic-display-serif.md": [
       "Free Arabic fonts: Naskh, display and calligraphic",
       "Use when choosing Arabic for headlines, luxury,...",
-      "813d2b37b946f657",
+      "e1d74e9e7f6707c5",
       "craft",
-      7107
+      7299
      ],
      "catalogue-arabic-sans.md": [
       "Free Arabic fonts: sans and UI",
       "Use when choosing Arabic type for UI, body, for...",
-      "3ca6b0cae9513f5c",
+      "85755df0d13ef6ee",
       "craft",
-      7496
+      7684
      ],
      "catalogue-latin-sans.md": [
       "Free Latin fonts: sans",
       "Use when choosing the Latin sans for a site, de...",
-      "f396c5e04c39f70a",
+      "febf2d28332ff187",
       "craft",
-      9778
+      9988
      ],
      "catalogue-latin-serif-display.md": [
       "Free Latin fonts: serif, display, script and mono",
       "Use when choosing a Latin serif, display, scrip...",
-      "89ca14ee50b30533",
+      "0caa9640d4f1b2a1",
       "craft",
-      11085
+      11277
      ],
      "choose-by-register.md": [
       "Choosing fonts by register",
@@ -23108,23 +23108,23 @@
      "google-fonts-read.md": [
       "Google Fonts read, 2026-12-14",
       "Use when you must say how recently a family's l...",
-      "c2c6ba2cf5ab9d56",
+      "1475b1dfee9f1b70",
       "craft",
-      3173
+      3140
      ],
      "licences-in-practice.md": [
       "Font licences in practice",
       "Use when a client asks \"can we use this font\"...",
-      "d2f09d54541a5f96",
+      "0ec0d2bd6a80c9df",
       "craft",
-      6871
+      6879
      ],
      "pairings-tested.md": [
       "Tested Arabic and Latin pairings",
       "Use when a brief asks for a font pair, when Ara...",
-      "a4dd417fd0dde621",
+      "26c42e086d79eda4",
       "craft",
-      8434
+      8492
      ],
      "phone-sizes-arabic.md": [
       "Arabic fonts on a 360 px phone",
@@ -23136,46 +23136,46 @@
      "phone-sizes-latin.md": [
       "Latin fonts on a 360 px phone",
       "Use with the Latin catalogue files; sizes for b...",
-      "012e85b32b076c0a",
+      "b05045e49a7e5a6d",
       "craft",
-      4729
+      4716
      ]
     },
     "interface": {
      "buttons-and-forms.md": [
       "Buttons and form controls",
       "Use when designing or reviewing buttons, inputs...",
-      "56f7f001e945a91d",
+      "2cb5a785fa4a06a9",
       "craft",
-      7187
+      7248
      ],
      "colour-roles-dark-focus.md": [
       "Colour roles, dark mode and focus states",
       "Use when naming colours for an interface, addin...",
-      "efb2d52d0f71b824",
+      "c8628349f14b858c",
       "craft",
-      4847
+      4850
      ],
      "icons-shadows-radii-borders.md": [
       "Icons, shadows, radii and borders",
       "Use when choosing icon sizes and stroke, elevat...",
-      "38f236d8a680f182",
+      "6e1c7fbc4a76564f",
       "craft",
-      4962
+      4965
      ],
      "modals-and-states.md": [
       "Modals, sheets and empty, loading and error states",
       "Use when a flow interrupts the user, a screen h...",
-      "97441eb21da64397",
+      "81e54b061445ef74",
       "craft",
-      4630
+      4633
      ],
      "navigation-cards-tables.md": [
       "Navigation, cards and tables",
       "Use when designing menus, headers, tabs, breadc...",
-      "dc7b3a42b36c5fba",
+      "2440732074945036",
       "craft",
-      7391
+      7446
      ],
      "uae-design-system.md": [
       "UAE Design System: fonts, tokens, grid, rules",
@@ -23189,30 +23189,30 @@
      "desktop-to-phone.md": [
       "From a desktop composition to a phone composition",
       "Use when a design exists at 1440 px and must wo...",
-      "ce41b2e1628a3c5c",
+      "92d1ff4568332683",
       "craft",
-      3981
+      4004
      ],
      "forms-and-keyboards.md": [
       "Forms, keyboards and one-hand flows on a phone",
       "Use when building or fixing a form, a booking o...",
-      "57226d2071e66e88",
+      "fae1899d55ca97d5",
       "craft",
-      5828
+      5856
      ],
      "safe-areas-and-viewport.md": [
       "Safe areas, notches and viewport units",
       "Use when a fixed bar sits under the home indica...",
-      "1df375421b1ca583",
+      "7ea0a359f37bc164",
       "craft",
       4755
      ],
      "thumb-zones-and-targets.md": [
       "Thumb zones and tap targets",
       "Use when placing buttons, navigation and forms...",
-      "cb732323df849300",
+      "7d891f704e46d126",
       "craft",
-      5262
+      5265
      ]
     },
     "sources.md": [
@@ -23226,9 +23226,9 @@
      "breakpoints-and-containers.md": [
       "Breakpoints and container queries",
       "Use when choosing breakpoints, when a component...",
-      "2d8dfca4a559e09c",
+      "c4e18935f8b33286",
       "craft",
-      4743
+      4746
      ],
      "density-alignment-optical.md": [
       "Density, alignment and optical adjustments",
@@ -23240,23 +23240,23 @@
      "grids-and-widths.md": [
       "Grids, columns and content widths",
       "Use when laying out a page, sizing a content co...",
-      "6a74103df5662a79",
+      "1ffd4ab755fbf9d5",
       "craft",
-      4709
+      4712
      ],
      "rtl-mirroring.md": [
       "Right-to-left mirroring",
       "Use when building or reviewing any Arabic page,...",
-      "bcb4bf1ad6685e10",
+      "210e432b45a5f769",
       "craft",
       4301
      ],
      "spacing-scale.md": [
       "Spacing scale",
       "Use when setting padding, margins and gaps, or...",
-      "c564669d77baf112",
+      "6bd3bf6fdf9ce56a",
       "craft",
-      5776
+      5780
      ],
      "widths-and-dimensions.md": [
       "Widths and dimensions: one reference table",
@@ -23270,37 +23270,37 @@
      "arabic-latin-pairing.md": [
       "Pairing Arabic with Latin",
       "Use when a page, deck or mark carries Arabic an...",
-      "fa9118c5f31f03b4",
+      "17967881adfbb552",
       "craft",
-      4942
+      4987
      ],
      "hierarchy-and-numerals.md": [
       "Hierarchy and numerals",
       "Use when a page feels flat or noisy, when price...",
-      "a84a99a4615e8a26",
+      "964bef35933b44f9",
       "craft",
-      6884
+      6956
      ],
      "measure-leading-tracking.md": [
       "Measure, leading and tracking",
       "Use when text blocks look hard to read, when a...",
-      "c61344f86512d967",
+      "3515d57a931fea81",
       "craft",
       4938
      ],
      "type-scales.md": [
       "Type scales and ratios",
       "Use when setting the sizes of a site, deck, app...",
-      "c8b6a53e09be3643",
+      "b3581b517553ebe4",
       "craft",
-      6091
+      6094
      ],
      "variable-fonts-and-loading.md": [
       "Variable fonts, loading and fallback metrics",
       "Use when choosing file formats, setting `font-d...",
-      "6e25bd2096dd3feb",
+      "b56d7c2817fccebd",
       "craft",
-      5480
+      5517
      ]
     }
    },
@@ -23324,23 +23324,23 @@
     "amazon-ads.md": [
      "Amazon Ads for Amazon.ae sellers",
      "Verified: 2026-12-14 on Amazon Ads' own pages....",
-     "6d7ba10f5aff051d",
+     "35017ff9a383a786",
      "studies",
-     6441
+     6458
     ],
     "checkout.md": [
      "Checkout",
      "Verified: 2026-12-14. Read when designing, audi...",
-     "73e7428989b0a9f8",
+     "61164d70feb4a48d",
      "craft",
-     6108
+     6147
     ],
     "customer-service.md": [
      "Customer service norms",
      "Verified: 2026-12-14. Read when setting service...",
-     "b177a53b69294515",
+     "3c0d36d3ec4ee7df",
      "craft",
-     6476
+     6491
     ],
     "delivery-returns.md": [
      "Delivery and returns",
@@ -23359,9 +23359,9 @@
     "marketplace-listings.md": [
      "Product listings on marketplaces",
      "Verified: 2026-12-14. Covers Amazon.ae and noon...",
-     "a31105da8daf8d94",
+     "c5c5c1ec4210695c",
      "craft",
-     6233
+     6253
     ],
     "noon-ads.md": [
      "noon ads",
@@ -23373,16 +23373,16 @@
     "payments.md": [
      "Payments for UAE merchants",
      "Verified: 2026-12-14. Fees and availability are...",
-     "f1f109462457b168",
+     "40a0c18bcff43e81",
      "craft",
-     6323
+     6326
     ],
     "pricing-promotions.md": [
      "Pricing and promotions",
      "Verified: 2026-12-14.",
-     "3df1f6fb54194f27",
+     "6ccb22429d6c3b0a",
      "craft",
-     5226
+     5229
     ],
     "product-feeds.md": [
      "Product feeds for shopping ads and catalogues",
@@ -23394,23 +23394,23 @@
     "product-page.md": [
      "The product page standard",
      "Verified: 2026-12-14.",
-     "2f532c1efa6d849a",
+     "2600f98e51ddf1e0",
      "craft",
-     6031
+     6048
     ],
     "quick-commerce-retail-media.md": [
      "Quick commerce and retailer media in the UAE",
      "Verified: 2026-12-14. Most of these networks pu...",
-     "a401f43ef919d8e9",
+     "a076507fa9846d2b",
      "craft",
-     5693
+     5737
     ],
     "referral-and-affiliate.md": [
      "Referral and affiliate programmes",
      "Verified: 2026-12-14.",
-     "76bd7255b013af6f",
+     "a4cff0fe32181d6a",
      "craft",
-     8569
+     8595
     ],
     "retail-media-measurement.md": [
      "Measuring marketplace and retail media",
@@ -23422,23 +23422,23 @@
     "retention.md": [
      "Retention for stores",
      "Verified: 2026-12-14.",
-     "dc722044d2ab190f",
+     "6e6ecf8f1738c4c9",
      "craft",
-     4871
+     4903
     ],
     "reviews-ugc.md": [
      "Reviews and user content",
      "Verified: 2026-12-14. Read when collecting, sho...",
-     "629c7580bf8b8a04",
+     "55830bda34a93bd8",
      "studies",
-     4792
+     4857
     ],
     "seasonal-playbooks.md": [
      "Seasonal playbooks",
      "Verified: 2026-12-14. Dates move: Ramadan follo...",
-     "1caa05864fd4b679",
+     "d053a8b9aef49f0e",
      "craft",
-     6316
+     6312
     ],
     "sources.md": [
      "Sources",
@@ -23457,9 +23457,9 @@
     "store-structure.md": [
      "Store structure and merchandising",
      "Verified: 2026-12-14.",
-     "717c7bf500e8e648",
+     "08de426b602ca165",
      "craft",
-     6176
+     6207
     ],
     "uae-landscape.md": [
      "The UAE e-commerce landscape",
@@ -23487,23 +23487,23 @@
     "adapter-and-gaps.md": [
      "The product's adapter",
      "Verified: 2026-12-14 (against `packages/media-g...",
-     "35e4163655d22a7d",
+     "d8cec6bdccbfd0d9",
      "craft",
-     7287
+     7290
     ],
     "arabic-and-gulf.md": [
      "Arabic and Gulf delivery",
      "Verified: 2026-12-10",
-     "85c1b2c84eac266e",
+     "b5011577437429b8",
      "craft",
-     6669
+     6678
     ],
     "audio-isolation-and-effects.md": [
      "Isolation, voice changer and effects",
      "Verified: 2026-12-14",
-     "fe2c363a03c74e36",
+     "fd0fb9ac7b76dc48",
      "craft",
-     5795
+     5821
     ],
     "dialogue.md": [
      "Dialogue",
@@ -23515,23 +23515,23 @@
     "dubbing.md": [
      "Dubbing",
      "Verified: 2026-12-14 (overview page re-read)",
-     "b4668a740b9545a7",
+     "581c991bec348383",
      "craft",
-     5949
+     5985
     ],
     "errors-and-recovery.md": [
      "Errors and recovery",
      "Verified: 2026-12-10",
-     "58a6e2449ddbcdb4",
+     "1f26439e1b7fff01",
      "craft",
-     4503
+     4506
     ],
     "judging-output.md": [
      "Judging the output",
      "Verified: 2026-12-10",
-     "65772f8420ee5cba",
+     "261565540f55936c",
      "craft",
-     5164
+     5160
     ],
     "models-and-limits.md": [
      "Models and limits",
@@ -24652,16 +24652,16 @@
      "rimal-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "off), `copy-deliverable` v1, `arabic-brand-shee...",
-      "095e66d7ee4bc201",
+      "523411817902ba1d",
       "studies",
-      7175
+      7225
      ],
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "8375cbee150b108d",
+      "bd5d769b7d6a17ce",
       "studies",
-      5516
+      5566
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -24923,9 +24923,9 @@
       "multicam-method.md": [
        "Framework: multicam and sync, per editing seat",
        "Verified: 2026-12-14",
-       "a888927c34c46265",
+       "a07e15d8ebb1ecf9",
        "studies",
-       4845
+       4853
       ],
       "premiere-and-ae-reference.md": [
        "Reference: Premiere Pro and After Effects, for...",
@@ -25111,9 +25111,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -25294,9 +25294,9 @@
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
       "Verified: 2026-12-14",
-      "7c833c8e117ce591",
+      "99f1846497fe3923",
       "craft",
-      6747
+      6742
      ],
      "sacred-script-in-frame.md": [
       "Playbook: sacred script in frame",
@@ -25329,9 +25329,9 @@
      "take-in-the-assets.md": [
       "Playbook: take in the assets",
       "Verified: 2026-12-14",
-      "e28b17422b7ccf2c",
+      "dfa733e5b7f15408",
       "craft",
-      4375
+      4421
      ],
      "take-in-the-passes.md": [
       "Playbook: take in the passes",
@@ -25343,9 +25343,9 @@
      "versions-and-cover.md": [
       "Playbook: versions and cover",
       "Verified: 2026-12-14",
-      "2114c7083e9f9da2",
+      "e64445ed19eb2d9e",
       "craft",
-      6607
+      6680
      ],
      "words-and-captions.md": [
       "Playbook: words and captions",
@@ -25357,7 +25357,7 @@
      "write-a-film-brief.md": [
       "Playbook: write or return a film brief",
       "Verified: 2026-12-14",
-      "288e9879279eea38",
+      "fbb1b1472e82266e",
       "order-steps",
       4332
      ]
@@ -25428,9 +25428,9 @@
      "rimal-production-plan.md": [
       "Production plan (`production-plan`)",
       "seconds, so a new visitor sees the roast before...",
-      "7bdac504e97b3108",
+      "27f59f83189c09c8",
       "studies",
-      4679
+      4739
      ],
      "tharwa-production-plan.md": [
       "Production plan (`production-plan`)",
@@ -25465,9 +25465,9 @@
      "durations-and-versions.md": [
       "Durations and versions",
       "Verified: 2026-12-14",
-      "c9042e3911f8c366",
+      "2b95452ecb7cfd80",
       "craft",
-      10270
+      10251
      ],
      "flicker-and-tlci.md": [
       "Flicker and light quality (TLCI)",
@@ -25479,16 +25479,16 @@
      "format-and-look.md": [
       "Format and look",
       "Read to set the sensor and delivery shape, aspe...",
-      "05781f1bf003ecd5",
+      "c06743c484b50081",
       "craft",
-      10761
+      10876
      ],
      "frame-rate-arithmetic.md": [
       "Frame rate and timebase arithmetic",
       "Read to convert a shot rate to a playback rate,...",
-      "70b68b91653aa221",
+      "06a97719725907b1",
       "craft",
-      4195
+      4251
      ],
      "light-design.md": [
       "Light design",
@@ -25500,9 +25500,9 @@
      "short-film-concepts.md": [
       "Short-film concepts that work in 15 to 60 seconds",
       "Verified: 2026-12-21",
-      "4838b82470ed024b",
+      "6cf07c94ec6444a8",
       "craft",
-      3851
+      3854
      ],
      "studio-standards.md": [
       "Studio standards",
@@ -25545,9 +25545,9 @@
       "dcp-delivery.md": [
        "DCP delivery for cinema",
        "Advice only: not a service we sell. No DCP is m...",
-       "a6be12f8068bb7af",
+       "7983dcbe7c705d9e",
        "studies",
-       3881
+       4060
       ],
       "event-and-documentary-plan.md": [
        "Event, documentary and live: the multi-camera plan",
@@ -25830,9 +25830,9 @@
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
       "Verified: 2026-12-14",
-      "d8fbd4ec52522077",
+      "31a01cc33ef0947c",
       "order-steps",
-      8240
+      8233
      ]
     },
     "sources.md": [
@@ -25984,9 +25984,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "6bf1bb1c3fa20235",
+     "474db1ee8904df30",
      "craft",
-     13565
+     13744
     ],
     "checklists": {
      "before-submit.md": [
@@ -26043,9 +26043,9 @@
      "najma-website-visuals.md": [
       "Website visuals (`website-visuals`)",
       "taken as it is: a glass tooth sculpture floatin...",
-      "2818a085d592a73b",
+      "1565204ececda579",
       "studies",
-      7292
+      7322
      ],
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
@@ -26057,9 +26057,9 @@
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
       "Fictional client and invented figures; the esti...",
-      "aaaca43132120183",
+      "c52c8550baf89b74",
       "studies",
-      12264
+      12266
      ],
      "sahaab-picture-set.md": [
       "Generation plan (`generation-plan`)",
@@ -26178,9 +26178,9 @@
      "craft-continuity.md": [
       "Craft: continuity across generated shots",
       "Verified: 2026-12-21",
-      "b08178ac9372506b",
+      "2365288886c27a38",
       "craft",
-      5248
+      5316
      ],
      "craft-cutting-rhythm.md": [
       "Craft: cutting rhythm for generated shots",
@@ -26213,16 +26213,16 @@
      "emirates-dress-settings.md": [
       "Dress, settings and gestures right for the Emir...",
       "Verified: 2026-12-06",
-      "49537d14f4b1ec4b",
+      "e8bba17f42199dfb",
       "craft",
-      6747
+      6682
      ],
      "fault-catalogue.md": [
       "Fault catalogue: what goes wrong, how to preven...",
       "Verified: 2026-12-06",
-      "b15c6d92646eafa5",
+      "1adf57337f4adc41",
       "craft",
-      6339
+      6356
      ],
      "fault-causes-film.md": [
       "Fault causes: film faults, code by code",
@@ -26283,16 +26283,16 @@
      "makers-picture-nano-banana.md": [
       "Nano Banana 3: facts for the plan",
       "Verified: 2026-12-20",
-      "7a7ee0d65ba70a16",
+      "579e295f70fd05cc",
       "craft",
-      6609
+      6620
      ],
      "makers-picture.md": [
       "Picture maker: Nano Banana 3",
       "Verified: 2026-12-20",
-      "5bea000f72bf4a2d",
+      "30c44380524e8047",
       "craft",
-      1641
+      1715
      ],
      "makers-video.md": [
       "Video makers: Muse Video 2.0 and Happy Wan",
@@ -26304,9 +26304,9 @@
      "model-facts.md": [
       "Model facts: the dated table",
       "Verified: 2026-12-20",
-      "30c7a4c6ba26a0d6",
+      "3c89bd50dede38e8",
       "craft",
-      2689
+      2920
      ],
      "picture-lessons.md": [
       "Picture lessons from the repository studies",
@@ -26353,16 +26353,16 @@
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
       "Verified: 2026-12-10",
-      "b928b899ef23ef5d",
+      "c2a896b76c32c3e6",
       "craft",
-      6441
+      6503
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
       "Verified: 2026-12-06",
-      "6763a0ced01f11a3",
+      "06d501950fd108df",
       "craft",
-      5123
+      5215
      ],
      "recipes-food-and-interiors.md": [
       "Recipes: food and interiors",
@@ -26451,9 +26451,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -26473,9 +26473,9 @@
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
       "Verified: 2026-12-10 (film study added)",
-      "ae50bf446ef03371",
+      "cdfa8a3a40247fab",
       "craft",
-      6900
+      7141
      ],
      "audit-first-attempt.md": [
       "Playbook: audit the first-attempt rate",
@@ -26508,9 +26508,9 @@
      "choose-the-model.md": [
       "Playbook: choose the model for a job",
       "Verified: 2026-12-20",
-      "5b069035dc6fe02c",
+      "f2c8cc412abf9474",
       "craft",
-      6655
+      6873
      ],
      "client-in-the-room.md": [
       "Playbook: the client in the room (a person's sc...",
@@ -26529,16 +26529,16 @@
      "confirm-before-paid.md": [
       "Playbook: confirm each asset before any paid call",
       "Verified: 2026-12-11",
-      "6d0f77297b17d779",
+      "7881e08c176e8fa5",
       "craft",
-      3195
+      3204
      ],
      "crowd-people-and-contact.md": [
       "Playbook: two to five people, contact and crowds",
       "Verified: 2026-12-10",
-      "79dface747949987",
+      "3556c95d0e76c4e8",
       "craft",
-      5852
+      5854
      ],
      "design-a-shot.md": [
       "Playbook: design a shot that succeeds the first...",
@@ -26557,9 +26557,9 @@
      "film-from-words.md": [
       "Playbook: film from words",
       "Verified: 2026-12-06",
-      "20ad1f7d95b035ae",
+      "dfd68c8dbbb6635e",
       "craft",
-      4238
+      4324
      ],
      "layered-poster.md": [
       "Playbook: split a flat poster into layers and p...",
@@ -26571,16 +26571,16 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "8143aca0cec5b7fc",
+      "c929628e17c72374",
       "craft",
-      14752
+      14777
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
       "Verified: 2026-12-10",
-      "2825b2535a9d7b88",
+      "d19b2fd910c4acb5",
       "craft",
-      4918
+      4902
      ],
      "match-generated-to-live.md": [
       "Playbook: match generated footage to live footage",
@@ -26655,16 +26655,16 @@
      "references-and-consistency.md": [
       "Playbook: references and consistency",
       "Verified: 2026-12-10 (film study added)",
-      "b3675e64602cc57e",
+      "cbb837f8276d6e3a",
       "craft",
-      8750
+      8814
      ],
      "series-identity-drift.md": [
       "Playbook: a character that drifts across a series",
       "Verified: 2026-12-13",
-      "9dcdb2ba88314ee0",
+      "105bdfc48f12638c",
       "studies",
-      5511
+      5576
      ],
      "settings-and-cost.md": [
       "Playbook: settings and the estimate",
@@ -26690,9 +26690,9 @@
      "speech-to-camera.md": [
       "Playbook: speech to camera",
       "Verified: 2026-12-06",
-      "46b9444bf9e1c6d5",
+      "b67e8d42e2a55af6",
       "craft",
-      7090
+      7096
      ],
      "stall-plan-no-photographs.md": [
       "Playbook: stall plan when no client photographs...",
@@ -26711,9 +26711,9 @@
      "website-pictures-from-concept.md": [
       "Playbook: website pictures from the chosen concept",
       "Verified: 2026-12-16",
-      "52bf048865ead898",
+      "25a5a2b05b4dd26b",
       "craft",
-      7730
+      7763
      ],
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
@@ -26770,9 +26770,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-20",
-     "eee59fa9e186fc5d",
+     "9f75b12bacfa6783",
      "craft",
-     3121
+     3201
     ],
     "uae.md": [
      "The UAE angle for generation",
@@ -27488,9 +27488,9 @@
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
        "Verified: 2026-12-13",
-       "236d4563c6c1bb72",
+       "2f6f2fcbed4b2c94",
        "studies",
-       4027
+       4262
       ],
       "grids.md": [
        "Grids: baseline, column and modular layout systems",
@@ -27502,9 +27502,9 @@
       "iconography.md": [
        "Iconography: icon systems, app icons and favicons",
        "Verified: 2026-12-13",
-       "dfe5cb0547281fa5",
+       "1905efff3ece66f6",
        "studies",
-       3797
+       3960
       ],
       "illustration.md": [
        "Illustration: styles, commissioning and buildin...",
@@ -27600,16 +27600,16 @@
       "stickers.md": [
        "Stickers, emoji and messaging assets",
        "Verified: 2026-12-13",
-       "b574401d07bd5171",
+       "ba8366f0eb8b99a4",
        "studies",
-       3802
+       3810
       ],
       "tools-canva-depth.md": [
        "Canva depth: brand kits, templates, resizing an...",
        "Verified: 2026-12-13",
-       "74090d5b9097dd37",
+       "ca1d08d839758428",
        "studies",
-       3717
+       3751
       ],
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
@@ -27880,9 +27880,9 @@
      "logo-identity.md": [
       "Playbook: logo and identity execution",
       "Verified: 2026-12-14",
-      "768fbfd3729cce94",
+      "d7affa9f5cc5eb52",
       "craft",
-      6730
+      6867
      ],
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
@@ -28030,16 +28030,16 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "ee43543528be3f72",
+     "e645f8221d889e14",
      "craft",
-     14524
+     14520
     ],
     "uae.md": [
      "The UAE angle for design",
      "Verified: 2026-12-06",
-     "9916fd1a0a2bc6e9",
+     "4886f6ff6ec1ec2c",
      "craft",
-     6584
+     6638
     ]
    },
    "gulf-reader": {
@@ -28238,7 +28238,7 @@
       "islamic-calendar-tone.md": [
        "Islamic calendar tone: Hajj, Arafah, Hijri New...",
        "Verified: 2026-12-13",
-       "cf522381bcd77432",
+       "c35a1627cfde45be",
        "studies",
        9021
       ],
@@ -28273,7 +28273,7 @@
       "values-and-imagery.md": [
        "Values and imagery: family, children, dress, dr...",
        "Verified: 2026-12-13",
-       "7263e781c515eb59",
+       "0f2805f11977aa0b",
        "studies",
        9648
       ]
@@ -28296,9 +28296,9 @@
       "read-a-voice-over.md": [
        "Read a voice-over, a video script and its subti...",
        "Verified: 2026-12-14",
-       "88ae4b9929b382c7",
+       "481516a6a1a563a4",
        "studies",
-       4780
+       4880
       ],
       "read-hashtags-and-handles.md": [
        "Read hashtags and handles",
@@ -28614,9 +28614,9 @@
     "guidelines.md": [
      "Floor guidelines",
      "Each guideline is met or not met, and the judge...",
-     "93c832d2f3df8c28",
+     "907a41ddfd811cb0",
      "review-bar",
-     32208
+     32315
     ],
     "reference-notes.md": [
      "Reference notes",
@@ -28628,93 +28628,93 @@
     "standards-ad.md": [
      "Standards for a ad",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "bad99d8e2b8199f7",
+     "a40c546e968ed4e5",
      "review-bar",
-     8341
+     8418
     ],
     "standards-card-page.md": [
      "Standards for a card-page",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "525a6e13da5cbc9a",
+     "97415c9ef5ee7246",
      "review-bar",
-     8160
+     8237
     ],
     "standards-concept.md": [
      "Standards for a concept",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "b9765d91b45baa5a",
+     "28dc8c037f2b43c1",
      "review-bar",
-     7181
+     7258
     ],
     "standards-deck.md": [
      "Standards for a deck",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "b87a499b54667ecc",
+     "13dbd43d9dad731c",
      "review-bar",
-     6387
+     6464
     ],
     "standards-email.md": [
      "Standards for a email",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "396d20bde597b82f",
+     "0c43b9f5b21bf15a",
      "review-bar",
-     7134
+     7211
     ],
     "standards-guide.md": [
      "Standards for a guide",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "b336080f0bcf1460",
+     "dbba917bd894e088",
      "review-bar",
-     6375
+     6452
     ],
     "standards-kit.md": [
      "Standards for a kit",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "8f385b6d5b4dde14",
+     "1883c8b4f928cd50",
      "review-bar",
-     6363
+     6440
     ],
     "standards-logo.md": [
      "Standards for a logo",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "643aff8cf1857b0b",
+     "ec8b4c4229936931",
      "review-bar",
-     6147
+     6224
     ],
     "standards-page.md": [
      "Standards for a page",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "d03e35f50aa4beff",
+     "4b823ffb576939e7",
      "review-bar",
-     9141
+     9218
     ],
     "standards-post.md": [
      "Standards for a post",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "883234094b0216b1",
+     "3e7e64f75da6e84f",
      "review-bar",
-     8250
+     8327
     ],
     "standards-report.md": [
      "Standards for a report",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "ad65fb711bc911f2",
+     "35618513d28bd25b",
      "review-bar",
-     6378
+     6455
     ],
     "standards-story.md": [
      "Standards for a story",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "7fa62411be3934f7",
+     "9305fc2389dd7f66",
      "review-bar",
-     8353
+     8430
     ],
     "standards-ui-component.md": [
      "Standards for a ui-component",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "1248fb3887e797ac",
+     "159b96ef6e484c07",
      "review-bar",
-     6180
+     6257
     ]
    },
    "logo-designer": {
@@ -29246,9 +29246,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -29414,9 +29414,9 @@
      "msa-review.md": [
       "MSA and SOW review checks",
       "Verified: 2026-12-13. Read before the managing...",
-      "8922ba7a72325f80",
+      "0b2470a602643463",
       "review-bar",
-      3417
+      3348
      ],
      "plan-and-field-work-checks.md": [
       "Checks: the plan fits the business, and the fie...",
@@ -29479,9 +29479,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "40abdd941f35d745",
+      "b83b29fc0c8e175e",
       "order-steps",
-      3215
+      3187
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29507,9 +29507,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "0707f9c0398992e1",
+      "880ad5c6794e1a65",
       "studies",
-      5892
+      5864
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29537,9 +29537,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "bbf17ab06b767b87",
+      "316d05fe9f3c7559",
       "craft",
-      12359
+      11396
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -29607,9 +29607,9 @@
      "decision-rights.md": [
       "Decision rights",
       "Verified: 2026-12-14. Naming one owner per deci...",
-      "3e4f96f344867874",
+      "8ce9bf033ce18ed6",
       "craft",
-      7186
+      6823
      ],
      "holding-statement.md": [
       "Holding statement and press line",
@@ -29628,9 +29628,9 @@
      "liability-and-insurance.md": [
       "Liability limits, indemnities and insurance",
       "Verified: 2026-12-13. Read when a client asks f...",
-      "aadd80a931b36d18",
+      "18f5256cbd5e0d84",
       "craft",
-      6915
+      6817
      ],
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
@@ -29677,16 +29677,16 @@
      "pricing-models.md": [
       "Pricing models",
       "Verified: 2026-12-06",
-      "c76bc3c8f12e9c2f",
+      "52d02bb191215d33",
       "craft",
-      5420
+      4450
      ],
      "pricing-under-pressure.md": [
       "Pricing under pressure",
       "Verified: 2026-12-13",
-      "2d86d9637c1b7de4",
+      "36e8487e173aa463",
       "craft",
-      9003
+      7964
      ],
      "procurement-and-spec-work.md": [
       "Procurement forms, vendor onboarding and the sp...",
@@ -29698,9 +29698,9 @@
      "proposal-and-sow-anatomy.md": [
       "Proposal and scope-of-work anatomy",
       "Verified: 2026-12-14. Stating counts, rounds an...",
-      "ff961cd925d0650a",
+      "0b781e5fb7f81843",
       "craft",
-      9927
+      9729
      ],
      "quality-governance.md": [
       "Quality governance",
@@ -29740,9 +29740,9 @@
      "value-pricing-and-rises.md": [
       "Value-based pricing, willingness to pay and pri...",
       "Verified: 2026-12-13. Read when a client asks...",
-      "3cf50d4df8a8b92e",
+      "e58be506533a2b50",
       "craft",
-      5671
+      4952
      ]
     },
     "g12-index.md": [
@@ -29764,30 +29764,30 @@
       "banking-and-credit.md": [
        "Banking, card acceptance and media credit",
        "Verified: 2026-12-14",
-       "053b0197b3e56415",
+       "6699bed4421a5ff6",
        "studies",
-       3470
+       3542
       ],
       "cash-model.md": [
        "13-week cash model",
        "Verified: 2026-12-14",
-       "83b03cb97bbfde57",
+       "23f9ce03a9b6e330",
        "studies",
-       4396
+       4366
       ],
       "client-due-diligence.md": [
        "Client due diligence and conflicts",
        "Verified: 2026-12-14",
-       "1de54791c50ff8a6",
+       "c86bcdcfc9e7019a",
        "studies",
-       3116
+       3008
       ],
       "client-profitability.md": [
        "Client profitability and concentration",
        "Verified: 2026-12-14",
-       "232e8b05bde419ba",
+       "8c94adea3c27f593",
        "studies",
-       2545
+       2569
       ],
       "continuity-and-security.md": [
        "Continuity, security posture and insurance (man...",
@@ -29799,9 +29799,9 @@
       "g12-example-cash.md": [
        "Example: a 13-week cash view for Bayt Studio",
        "Verified: 2026-12-14",
-       "50105ed2a47dd248",
+       "76d666df41632298",
        "studies",
-       1572
+       1571
       ],
       "index.md": [
        "Agency finance, security and continuity: files...",
@@ -29946,9 +29946,9 @@
      "ai-package-pricing.md": [
       "Playbook: price an output package or hybrid fee",
       "Trigger: a service delivered mainly by agents n...",
-      "accb68bc06066061",
+      "91169209f4342216",
       "craft",
-      5671
+      5536
      ],
      "client-report-review.md": [
       "Playbook: review the monthly client reports of...",
@@ -29974,9 +29974,9 @@
      "escalation-handling.md": [
       "Playbook: handle an escalation",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "2626748f0072cd56",
+      "17a9cf12430ce12a",
       "craft",
-      13812
+      13652
      ],
      "inherited-account-and-billing.md": [
       "Playbook: take over an account, and move its ad...",
@@ -29988,9 +29988,9 @@
      "lead-senior-team.md": [
       "Playbook: lead the senior team",
       "Trigger: the monthly cycle, a new manager, a pe...",
-      "e04f9fd6e0f8dd3a",
+      "52deabe3fddfc320",
       "craft",
-      4938
+      4960
      ],
      "monthly-agency-review.md": [
       "Playbook: run the monthly agency review",
@@ -30009,9 +30009,9 @@
      "org-design-and-succession.md": [
       "Playbook: design the organisation, bands and su...",
       "Verified: 2026-12-10",
-      "c6a0189fc1a25b54",
+      "9da52b68446bddde",
       "craft",
-      6124
+      5982
      ],
      "partnerships-and-representation.md": [
       "Playbook: build partnerships and represent the...",
@@ -30037,7 +30037,7 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "71f76e3d7907b5b5",
+      "f16798cc7f00aae8",
       "craft",
       10029
      ],
@@ -30109,9 +30109,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "c052347eb83f126d",
+      "20d07730a24f6ce0",
       "order-steps",
-      5212
+      5199
      ]
     },
     "tools.md": [
@@ -30133,9 +30133,9 @@
     "SKILL.md": [
      "Marketing Analyst",
      "You turn campaign data into decisions. You own...",
-     "8524a949463ae49b",
+     "89ce2dfd32658752",
      "craft",
-     14026
+     14024
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -30874,9 +30874,9 @@
      "monthly-client-report.md": [
       "Playbook: write the monthly client report",
       "Content package: once per period, 48 hours afte...",
-      "8fd1275166baddc1",
+      "625c3ebf1871a290",
       "craft",
-      8340
+      8369
      ],
      "monthly-learning-log.md": [
       "Playbook: the monthly learning log",
@@ -32638,9 +32638,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-14",
-     "e29aa03917488e1e",
+     "9d3953a7c6424978",
      "craft",
-     6001
+     6320
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32652,16 +32652,16 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "90121cd07c579b7e",
+     "0093082570db557f",
      "craft",
-     12949
+     12991
     ],
     "model-parameters.md": [
      "Model parameters, dated",
      "Verified: 2026-12-20 (film rows from `generatio...",
-     "9a9f66992dca30cd",
+     "d5d7d43f356396b9",
      "craft",
-     6064
+     6331
     ],
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
@@ -32680,9 +32680,9 @@
     "photographed-people.md": [
      "People who read as photographed",
      "Verified: 2026-12-22",
-     "5d100c4c66e57433",
+     "12bbe8a7869ed5b1",
      "craft",
-     3993
+     4092
     ],
     "preflight.md": [
      "Pre-flight checklist",
@@ -32694,9 +32694,9 @@
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
      "Verified: 2026-12-14",
-     "7d68bf6cbde60b79",
+     "30467f27dc026127",
      "craft",
-     4790
+     4879
     ],
     "reference-method.md": [
      "Studying the top five: the reference sheet and...",
@@ -32708,23 +32708,23 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "b5af1ddb2bc7e503",
+     "587f1bd5b70e04ea",
      "craft",
-     8812
+     8929
     ],
     "request-sheet.md": [
      "The request sheet",
      "Verified: 2026-12-14",
-     "c2cbf10bcec567ea",
+     "e856ed7b93e7b960",
      "craft",
-     6810
+     6803
     ],
     "route-decision.md": [
      "The route decision, before anything is generated",
      "Read before the first request of any piece. The...",
-     "3ac23647720503d6",
+     "abd10ba49326617e",
      "craft",
-     8799
+     8645
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a generated result",
@@ -32736,37 +32736,37 @@
     "second-attempt.md": [
      "The second attempt",
      "The second attempt of a step changes exactly on...",
-     "22f30e582579ca77",
+     "2a556ef862d5e8ba",
      "craft",
-     6773
+     6843
     ],
     "shot-library-places.md": [
      "The shots a top-five film is built from: proper...",
      "All wording and thresholds here are craft pract...",
-     "44564f4cafe0206c",
+     "7e6815309143ea5d",
      "craft",
-     4828
+     4848
     ],
     "shot-library-products.md": [
      "The shots a top-five film is built from: food,...",
      "All wording and thresholds here are craft pract...",
-     "3ff67d7a2bd40bda",
+     "1a7966ed0f9b1f84",
      "craft",
-     5672
+     5682
     ],
     "sound-and-music.md": [
      "Sound effects and music by request",
      "Verified: 2026-12-14",
-     "f45d488f94de1cda",
+     "edc1238312f6b918",
      "craft",
-     7862
+     8049
     ],
     "sound-finish.md": [
      "Sound is half the piece",
      "Verified: 2026-12-14",
-     "f59aa21e8b587226",
+     "7d8bd1c1eb6f6c4a",
      "craft",
-     4787
+     4929
     ],
     "sources.md": [
      "Sources",
@@ -32778,16 +32778,16 @@
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "6e22f4dbb7f20869",
+     "f59ecddfb9b00ee6",
      "craft",
-     13720
+     13997
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
      "Verified: 2026-12-14",
-     "31f8f79597ecfb63",
+     "8376723199fb1a65",
      "craft",
-     8010
+     8191
     ],
     "video-from-image.md": [
      "Video from a still, or between frames",
@@ -32799,9 +32799,9 @@
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "576d9acbc67d3aae",
+     "c4f957c4efa0d056",
      "studies",
-     5335
+     5431
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
@@ -32813,9 +32813,9 @@
     "voice.md": [
      "Voice",
      "Verified: 2026-12-06",
-     "464e24814bfcc51d",
+     "1a420fb7d950b51a",
      "craft",
-     8714
+     8796
     ],
     "worked-decisions.md": [
      "Worked decisions",
@@ -32978,9 +32978,9 @@
     "code-or-generation.md": [
      "Code or generation: how a shot is made",
      "Verified: 2026-12-14",
-     "cb989539970c3dbe",
+     "6ce1222b3ce45f29",
      "craft",
-     8151
+     8264
     ],
     "compositing-basics.md": [
      "Compositing basics: alpha, mattes, blends, masks",
@@ -33083,9 +33083,9 @@
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Read when animating a walkthrough of an app, a...",
-     "49560e95eb13fe2e",
+     "f48fc192d6e38699",
      "craft",
-     8388
+     8541
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
@@ -33106,23 +33106,23 @@
       "depth-and-material.md": [
        "Styles: depth, material and light",
        "Read when the piece needs volume, liquid, glass...",
-       "b3019cd306391a1f",
+       "748003deb582122b",
        "craft",
-       3953
+       4169
       ],
       "drawn-and-paper.md": [
        "Styles: hand-drawn, paper and print",
        "Read when the piece should look made by hand or...",
-       "d53261829b9635f3",
+       "58fabac640d6a8ab",
        "craft",
-       4194
+       4477
       ],
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
        "Read when the piece needs a named look built fr...",
-       "79afbd2c0acf2273",
+       "9703b293a8afeca3",
        "craft",
-       4531
+       4734
       ],
       "index.md": [
        "Which style",
@@ -33134,16 +33134,16 @@
       "information.md": [
        "Styles: information",
        "Read when the piece teaches: a part, a figure,...",
-       "a8cb74f9c919d529",
+       "6c1871803f6d2713",
        "craft",
-       2299
+       2513
       ],
       "type-and-screen.md": [
        "Styles: type, screens and eras",
        "Read when words, an interface or a period look...",
-       "edfc13dc7e0bdaeb",
+       "b5499dd97a353e3b",
        "craft",
-       5485
+       5761
       ]
      }
     },
@@ -33430,9 +33430,9 @@
     "worked-decisions.md": [
      "Worked decisions, one to six",
      "Read when a situation is unclear, to see a seni...",
-     "feb2b67a6120dfc4",
+     "cf493b78211cefd0",
      "craft",
-     6451
+     6292
     ]
    },
    "operations-manager": {
@@ -34805,9 +34805,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -35214,9 +35214,9 @@
     "encoding-settings.md": [
      "Encoding settings: bit rate, keyframes, frame rate",
      "Verified: 2026-12-14",
-     "ccd3c6ae8a29a1dc",
+     "07ae29c8ebfabc8a",
      "craft",
-     11930
+     11940
     ],
     "organic": {
      "ai-content-labels.md": [
@@ -36114,9 +36114,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -36433,9 +36433,9 @@
     "tools.md": [
      "Tools the PPC specialist operates",
      "Verified: 2026-12-06",
-     "8db3cf6356ab5ec4",
+     "758bb834cc87176f",
      "craft",
-     11262
+     11258
     ],
     "uae.md": [
      "The UAE angle for paid media",
@@ -37736,9 +37736,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "a8566147fee980cc",
+     "9f5c08e1e2af96a6",
      "review-bar",
-     2756
+     2811
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -37835,9 +37835,9 @@
      "review-cinema-frames.md": [
       "Playbook: review a film for the big screen, fra...",
       "A finished film will be shown on cinema screens...",
-      "82dddae3dfac7b55",
+      "dd1226d0204b8ec3",
       "review-bar",
-      5781
+      5767
      ],
      "review-design-deliverable.md": [
       "Playbook: review a design deliverable",
@@ -37943,9 +37943,9 @@
     "uae.md": [
      "The UAE angle for the Quality Reviewer",
      "Verified: 2026-12-14",
-     "acf286ccc73d521d",
+     "aa8579ac0fb4568d",
      "review-bar",
-     8493
+     8662
     ]
    },
    "scrapecreators": {
@@ -38726,9 +38726,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39017,9 +39017,9 @@
     "tools.md": [
      "Tools the SEO specialist operates",
      "Verified: 2026-12-14. Quotas and plans change;...",
-     "d904cbb99a925518",
+     "8638ddff55cc6b97",
      "craft",
-     12697
+     12693
     ],
     "uae.md": [
      "SEO in the UAE",
@@ -39033,9 +39033,9 @@
     "SKILL.md": [
      "Social design options",
      "How a social post is designed (the `design` of...",
-     "9c0f4c149107fbc6",
+     "373f42373deaf7c3",
      "rules",
-     7054
+     7141
     ]
    },
    "social-listening": {
@@ -39560,9 +39560,9 @@
      "vertical-cutdowns.md": [
       "Vertical cut: lengths, safe areas, Story captio...",
       "Verified: 2026-12-14. Read when a shot plan, a...",
-      "7b79ed8dc6ab65cf",
+      "682b62482b1aafe9",
       "craft",
-      5758
+      5793
      ]
     },
     "library": {
@@ -39912,9 +39912,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "478a51a9924661d7",
+     "480b3a9aea7fafea",
      "craft",
-     4578
+     4633
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40025,9 +40025,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "dc2fa26c0ef6c532",
+      "eda2e0ccbc5a4b88",
       "order-steps",
-      6264
+      6290
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -40315,9 +40315,9 @@
     "tools.md": [
      "Tools the role operates",
      "Verified: 2026-12-06",
-     "6592374df062d728",
+     "d99a186871736cc0",
      "craft",
-     12589
+     12585
     ],
     "uae.md": [
      "The UAE: what changes in this craft",
@@ -40763,9 +40763,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "569d0344d4ff58da",
+     "321c66463a39ee2d",
      "craft",
-     3295
+     3350
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -41916,9 +41916,9 @@
       "teamtailor.md": [
        "Teamtailor: a wordmark whose letters lean on ea...",
        "Peci, as the page says. Published by The Brand...",
-       "8fa292d8cecb5978",
+       "12ad008f9457c8ec",
        "taste",
-       2639
+       2638
       ],
       "the-public-theater.md": [
        "The Public Theater: a wordmark that shouts like...",
@@ -42939,9 +42939,9 @@
      "dialect-checklist.md": [
       "Dialect checklist",
       "Read before a trend that arrived in one Arabic...",
-      "132c291a983f8bdc",
+      "3c92a329227884d2",
       "craft",
-      6503
+      6620
      ],
      "fit-and-risk.md": [
       "Fit and risk for a brand",
@@ -43002,9 +43002,9 @@
      "rights-in-trends.md": [
       "Rights in what is trending",
       "Read before recommending a sound, a clip, a mem...",
-      "f138d9965faa61ed",
+      "08dca93831ebdbe3",
       "craft",
-      6876
+      6829
      ],
      "sensitivity-screen.md": [
       "The sensitivity screen",
@@ -43082,9 +43082,9 @@
       "example-culture-map-nakhla-bakehouse.md": [
        "Example: culture map for Nakhla Bakehouse (inve...",
        "Verified: 2026-12-13",
-       "23eb8b8be30f5e79",
+       "c63d19eac8341016",
        "studies",
-       2065
+       2127
       ],
       "generations.md": [
        "Generations in the UAE",
@@ -43740,9 +43740,9 @@
     "broll-and-archive.md": [
      "B-roll and archive footage",
      "Read when covering narration or an interview wi...",
-     "f6cdbfc8ecd92462",
+     "7b34cb6ebc5b4d72",
      "craft",
-     4967
+     4834
     ],
     "choosing-takes.md": [
      "Choosing takes",
@@ -43919,9 +43919,9 @@
     "loudness-standards.md": [
      "Loudness standards",
      "Verified: 2026-12-06",
-     "8504e8ab4026399a",
+     "01b728da85e5a1c6",
      "craft",
-     7300
+     7374
     ],
     "media-management.md": [
      "Media management",
@@ -44010,9 +44010,9 @@
     "problem-solving.md": [
      "Problem-solving",
      "Read when footage is limited, audio is flawed,...",
-     "0e49664b0ce9f94b",
+     "e39ba930e72abf7a",
      "craft",
-     8733
+     8772
     ],
     "reframe-and-beat-cuts.md": [
      "Reframing a master edit and cutting on the beat",
@@ -44138,9 +44138,9 @@
     "camera-movement-and-lenses.md": [
      "Cinematography: camera movement and lenses",
      "Read when choosing how the camera moves, which...",
-     "54a533fa1f3c0bea",
+     "3ca3b90fceeaf95e",
      "craft",
-     13607
+     13634
     ],
     "captions.md": [
      "Captions and subtitles in Arabic and English",
@@ -44152,7 +44152,7 @@
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
      "Read when briefing a person who films, choosing...",
-     "3eca1e47d78bfedf",
+     "32fc0958d002d342",
      "craft",
      9800
     ],
@@ -44173,7 +44173,7 @@
     "decision-frameworks.md": [
      "Decision frameworks: hook, narrative, retention",
      "Read when judging an idea, a script or a cut: i...",
-     "0b7d265f45fddf72",
+     "0cb9b2af04f19719",
      "craft",
      13125
     ],
@@ -44271,9 +44271,9 @@
     "phone-shooting.md": [
      "Shooting on a phone",
      "Advice only: shoots are not a service we sell.",
-     "31f8db6a6d41a56f",
+     "cb6b13964d445190",
      "craft",
-     4277
+     4276
     ],
     "photography.md": [
      "Photography direction by subject",
@@ -44383,9 +44383,9 @@
     "worked-decisions.md": [
      "Ten worked decisions",
      "Read when a plan hits a fork and the agent must...",
-     "47bf9e291898af0f",
+     "f789fac2c43d8793",
      "craft",
-     10554
+     10547
     ]
    },
    "web-blocks": {
@@ -45962,9 +45962,9 @@
       "software.md": [
        "Floor sites: software and AI (part 1)",
        "Verified: 2026-12-17",
-       "8b8d6b588c3f8ade",
+       "c14da98d8f065cfe",
        "studies",
-       14835
+       14863
       ],
       "travel-tourism.md": [
        "Floor additions: Travel and tourism",
@@ -46624,9 +46624,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "assess-client-site.md": [

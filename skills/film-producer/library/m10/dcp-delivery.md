@@ -8,6 +8,10 @@ making and checking a DCP (digital cinema package) with open software,
 and what to ask a cinema or an advertising seller before delivery. A
 cinema's own technical sheet overrides this file.
 
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay): we make no 2K (1998 or 2048 wide) or 4K container; a mastering
+house does that on its own package.
+
 ## What a DCP is, and the tool
 
 DCP-o-matic makes DCPs from video, audio and text, and verifies and

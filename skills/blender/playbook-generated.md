@@ -34,9 +34,9 @@ with the prompt, model, date and licence record.
    rate, size and flaws. Reject clips with distorted hands, faces,
    text or physics; do not hide them. Done when each clip is `use`,
    `fix`, or `reject`.
-2. **Conform**: frame rate to the project; size with a measured
-   a plain resize only, never a generation upscaler (5ay), since resampling
-   inside the sequencer softens.
+2. **Conform**: frame rate to the project; size with a plain
+   resize only, never a generation upscaler (5ay); resampling inside
+   the sequencer softens.
 3. **Match**: grade every clip to one reference frame; clips from
    one model can differ in contrast and colour from shot to shot.
    Done when three skin or sky samples agree within a tolerance you

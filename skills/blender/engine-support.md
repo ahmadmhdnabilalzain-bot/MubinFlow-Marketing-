@@ -75,7 +75,7 @@ Check `deviceUsed` before paying for a second render (render-engines
 
 ## What this means for planning
 
-- Plan joins from the eight kinds, not from a taste for effects.
+- Plan joins from the nine kinds, not from a taste for effects.
 - Plan every titled or lettered element as a layer, not a Blender
   text object (arabic-and-uae.md).
 - An effect the pack describes (glow, grain, depth of field) is
@@ -86,7 +86,7 @@ Check `deviceUsed` before paying for a second render (render-engines
 
 Deepened 2026-12-14.
 
-- A join: pick from the eight kinds listed; not an effect from
+- A join: pick from the nine kinds listed; not an effect from
   the refused list.
 - A local grade, stabilise or denoise need: a separate pass outside
   the engine, imported as a layer or a clean source; not a

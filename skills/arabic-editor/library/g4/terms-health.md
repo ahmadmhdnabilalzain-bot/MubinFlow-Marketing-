@@ -141,6 +141,8 @@ director through the account manager.
 - Letting an educational frame carry a claim.
 - Upgrading a facility type or a doctor's grade.
 - Copying urgency lines from a retail template into a health ad.
+- Calling a patient `معاق`: the official phrase is `أصحاب الهمم`, with
+  `ذوي الإعاقة` in brackets [S5928].
 
 Guidance for marketers, not legal advice; check the primary source and
 note the date read before acting.

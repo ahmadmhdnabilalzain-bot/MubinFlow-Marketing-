@@ -40,7 +40,7 @@ word error rates must be within 2 points. Then check:
 2. Pace: words per minute within the brief's band; no pause over the
    brief's limit.
 3. Breaths and mouth noise: breath and click counts and levels from
-   the file, under the limits in Layer 1.
+   the file, noted in the report.
 4. Accent and register: the transcript matches the script; for
    Arabic the reader panel judges dialect and register (see
    [arabic-and-gulf.md](arabic-and-gulf.md)).
@@ -91,7 +91,7 @@ reader panel on the transcript) names its result beside it.
 
 ## What to check first when results are bad
 
-1. The script: read it aloud; if you stumble, so will the voice.
+1. The script: read it through; a line hard to parse is hard to say.
 2. The voice: try another voice before touching settings.
 3. The model: the adapter offers only `eleven_v4`; split a long read.
 4. Settings, one at a time, seed fixed.

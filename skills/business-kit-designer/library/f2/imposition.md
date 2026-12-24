@@ -116,7 +116,7 @@ Each choice names why the nearest alternative fails here (4gx).
 
 A Ras Al Khaimah solar installer wants 3,000 A5 leaflets and 1,000
 cards. The A5 (148 x 210) on a 320 x 450 sheet with 3 mm bleed gives
-2 x 2 = 4-up; on a 450 x 640 sheet, 3 x 3 with a small margin; the
+2 x 2 = 4-up; on a 450 x 640 sheet, turned, 2 x 4 = 8-up (print-checks fit); the
 printer's press sheet decides. The cards fit 21-up on SRA3; if the
 client allows 85 x 55 the yield changes. Both are quoted; the one with
 the better yield is offered, with the 5 mm design change named.

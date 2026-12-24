@@ -34,7 +34,8 @@ asked for the product.
   performs better than a forced tour [S8413]. Test a tour against pull help
   before building either.
 - Ask for as little as possible before first value; collect company
-  details later. Arabic and English set-up paths must both work:
+  details later. Every language the product offers needs a working
+  set-up path (Arabic and English where both are offered):
   [Arabic and RTL evidence](../../frameworks/arabic-rtl-evidence.md).
 - An empty state with a sample record shows value before data entry.
 - Trial length is a test with a revenue guardrail (paid conversion and
@@ -52,12 +53,13 @@ asked for the product.
 
 Primary: activation rate within the window (activated / sign-ups).
 Guardrails: paid conversion at day 30, refunds, support contacts per 100
-sign-ups. With under 400 sign-ups a month, an A/B test on activation
-cannot detect less than a large change; use before-and-after with cohort
-reads and [low-traffic methods](../../playbooks/low-traffic-pages.md).
+sign-ups. With under 400 sign-ups a month [judgment], an A/B test on
+activation cannot detect less than a large change; use before-and-after with
+cohort reads and [low-traffic methods](../../playbooks/low-traffic-pages.md).
 
 ## Trap
 
 Counting sign-ups as success; copying another firm's activation event;
 reading a retention gap as a cause. Failure modes: activation not
-defined, onboarding tested on desktop only, English-only set-up.
+defined, onboarding tested on desktop only, a set-up path in one
+language of a two-language product.

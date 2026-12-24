@@ -4,6 +4,7 @@
 // software WebGL; skipped where no Chromium is installed.
 import { describe, expect, it } from "vitest";
 import { chromiumPath, renderFrame } from "../src/render";
+import { GALLERY } from "../src/fx-gallery";
 
 const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
 let SIZE = { w: 192, h: 108 };
@@ -63,7 +64,7 @@ describe.skipIf(!chromiumPath())("the chroma frame", () => {
 });
 
 describe.skipIf(!chromiumPath())("the gallery tile frame", () => {
-  it("is an S-curve ribbon of pictures and flat type plates", async () => {
+  it("is an S-curve ribbon of pictures and plain colour cards", async () => {
     const at = await frame("gallery", { w: 192, h: 128 });
     if (!at) return;
     const plate = (p: Px): boolean => p[0] > 200 && p[1] < 110
@@ -79,4 +80,12 @@ describe.skipIf(!chromiumPath())("the gallery tile frame", () => {
     const ys = [rows(0, 64), rows(64, 128), rows(128, 192)];
     expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(8);
   }, 60000);
+});
+
+describe("the gallery's plain card", () => {
+  it("is a flat colour with no shape drawn on it (5bd)", () => {
+    const plate = /vec3 plate\([^)]*\)\{[^}]*\}/.exec(GALLERY)?.[0] ?? "";
+    expect(plate).toContain("return c*");
+    expect(plate).not.toMatch(/smoothstep|length|abs\(|step\(/);
+  });
 });

@@ -129,9 +129,9 @@ agency's starting positions; you settle them and record the decision.
 - **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
   paid in the last 12 months, or three months' fees for a short
   contract; no indirect loss; counsel settles; insurance if held.
-- **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
-  fee (the owner's fixed price) plus a capped bonus on bookings or sales
-  from the client's own system.
+- **100% of fee at risk on a goal.** Position: refuse. Fall-back: the
+  catalogue price, no bonus and no clawback, with a report on the
+  client's own booking data.
 - **Net 30 or longer.** Position: refuse. Fall-back: a smaller order,
   still paid in full before work.
 - **Work becomes the buyer's whoever wins.** Position: refuse for unpaid
@@ -144,12 +144,9 @@ agency's starting positions; you settle them and record the decision.
 Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
 100% at risk on a fee of AED 2,400,000 a year means the agency may do
 the work and receive nothing, on a result the buyer's rates, rooms and
-website control. Fall-back: base AED 2,400,000 (the owner's fixed price),
-bonus of up to 10% of base (AED 240,000) paid on room nights booked
-through the client's own booking system above a locked baseline, with
-the definition, the window and the data owner written down before
-signing. The bonus is capped; there is no clawback on the base. No
-commission on spend, ever.
+website control. Fall-back: AED 2,400,000 (the catalogue price), no
+bonus on top and no clawback; report room nights from the client's own
+booking system. No commission on spend, ever.
 
 ### Key-person rule
 

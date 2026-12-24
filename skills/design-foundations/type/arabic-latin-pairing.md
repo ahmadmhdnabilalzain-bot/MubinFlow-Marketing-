@@ -75,7 +75,7 @@ Chromium and Inter computed 0.5356. Use it for fallbacks, and
 - A single font with both scripts (Rubik, Cairo, Noto): fine for UI, but
   the Latin half is often the weaker one. Compare before accepting.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 `font-size-adjust` is baseline since 2024 and accepts `from-font`
 or a named metric such as `ex-height` or `cap-height` with a number or
@@ -85,9 +85,10 @@ the first face's size across fallbacks. Do not use both on one face.
 
 ## Choosing
 
-- System fonts or webfonts: the device's own Arabic face for a utility
-  page where speed is the brief; a webfont pair when the brand carries
-  the page. A pair adds weight; budget it. [judgment]
+- Which webfonts: own work and sites with no brand font use Inter and
+  IBM Plex Sans Arabic, never a system face as the design face (it is
+  only the fallback); a client brand keeps its own pair. A pair adds weight;
+  budget it. [judgment]
 - One family with both scripts or two: one family (Cairo, Noto, Rubik)
   for UI and tools; two matched families for brand work, where the
   Latin half should be the brand's own.
