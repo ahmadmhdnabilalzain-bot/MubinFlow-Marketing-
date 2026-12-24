@@ -104,16 +104,16 @@ skills/community-manager/checklists/moderation-action.md	44	19d119fcc188	-	0	Sto
 skills/community-manager/checklists/reply-before-sending.md	42	73906b8ed48e	31e17e09ca7d	1	Gates every reply before it is sent.
 skills/community-manager/examples/arabizi-refund-complaint.md	36	94fc10049817	-	0	Shows a refund complaint in Arabizi.
 skills/community-manager/examples/clinic-replies-sahra.md	38	a396d9f95a66	-	0	Shows private, class-first clinic replies.
-skills/community-manager/examples/community-rules-daleel.md	107	b42388d95e40	7e9e5709dc95	1	Shows released reply rules for home care.
-skills/community-manager/examples/community-rules-rimal.md	111	0e3996c277a1	0226ef231662	1	Shows released reply rules for a roastery.
+skills/community-manager/examples/community-rules-daleel.md	107	b42388d95e40	58ced8753b87	1	Shows released reply rules for home care.
+skills/community-manager/examples/community-rules-rimal.md	111	0e3996c277a1	96830be15784	1	Shows released reply rules for a roastery.
 skills/community-manager/examples/conflicting-orders-night-delivery.md	41	d2ca372164a6	-	0	Shows handling two orders in a night delay.
 skills/community-manager/examples/copied-post-surge-zahra.md	46	ff3c8b776ae4	-	0	Shows counting a surge by class.
-skills/community-manager/examples/cover-budget-hibr.md	46	499d8d7d7097	d208b097633a	1	Shows splitting a few cover hours.
+skills/community-manager/examples/cover-budget-hibr.md	46	499d8d7d7097	5eac64bd22d9	1	Shows splitting a few cover hours.
 skills/community-manager/examples/cover-hours-nadra-optics.md	60	01f683fe2a99	229a4b5b3c47	1	Shows counting contact hours and the gap.
 skills/community-manager/examples/engagement-log-rimal.md	94	1491376667a1	f926b7c15800	2	Shows a shop's weekly engagement log.
-skills/community-manager/examples/engagement-log-sahaab.md	99	ba49a29b5a97	58d17242d8ac	2	Shows a clinic's weekly engagement log.
+skills/community-manager/examples/engagement-log-sahaab.md	99	ba49a29b5a97	87ac9c869af0	2	Shows a clinic's weekly engagement log.
 skills/community-manager/examples/incident-run-sheet-rihla.md	77	b5ef31580911	7590ae3a8e6a	1	Shows a minute-by-minute coach incident.
-skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	271dfa40e82b	1	Shows handling our own religious error.
+skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	11a9053db06d	1	Shows handling our own religious error.
 skills/community-manager/examples/replies-worked-tharwa.md	104	a5ea3702f8c3	69b72f9e7ff0	1	Shows replies for an advisory firm.
 skills/community-manager/examples/review-strike-dental.md	39	a612e2fbf6bd	-	0	Shows striking the reviewer's account from a reply.
 skills/community-manager/examples/sample-hidden-comments-farha.md	33	9f5962e7461a	-	0	Shows reading a sample of hidden comments.
@@ -122,17 +122,17 @@ skills/community-manager/frameworks/arabic-english-mixed.md	141	0b7b018f1748	-	0
 skills/community-manager/frameworks/building-a-brand-community.md	148	0413dfc8c852	-	0	Advises on groups; not sold.
 skills/community-manager/frameworks/clinic-review-replies.md	144	2de82623cb3e	6ea6b4425562	1	Gives private review replies for clinics.
 skills/community-manager/frameworks/collab-and-live-comments.md	93	38d916465204	-	0	Says who can moderate collab and Live comments.
-skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md	148	748c0d3980e2	4ca894426f3e	2	Counts client contact hours and the gap.
-skills/community-manager/frameworks/cover-budget-and-honest-figure.md	160	7c6261cae343	a74844782d75	1	Computes the honest share and splits cover.
-skills/community-manager/frameworks/escalation-speed.md	126	565442f8acd1	d908a01acbd0	1	Rates incidents and routes them by level.
+skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md	148	748c0d3980e2	a1be8f152481	2	Counts client contact hours and the gap.
+skills/community-manager/frameworks/cover-budget-and-honest-figure.md	160	7c6261cae343	b181ba4660ef	1	Computes the honest share and splits cover.
+skills/community-manager/frameworks/escalation-speed.md	126	565442f8acd1	405ba4ca2dd2	1	Rates incidents and routes them by level.
 skills/community-manager/frameworks/holding-lines.md	165	60c9647c6628	-	0	Gives approved holding lines per platform.
 skills/community-manager/frameworks/holding-statement.md	96	d20e7f53100e	-	0	Drafts a four-sentence crisis statement.
 skills/community-manager/frameworks/idempotency-and-retries.md	66	6dfe53d8eee1	-	0	Prevents a reply being sent twice.
 skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	81	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
 skills/community-manager/frameworks/incident-conflicting-orders.md	113	37b68bff9182	-	0	Settles conflicting orders during an incident.
-skills/community-manager/frameworks/incident-run-sheet.md	179	ad27e7a5e8be	2feec5edcb40	2	Runs the first 90 minutes of an incident.
+skills/community-manager/frameworks/incident-run-sheet.md	179	ad27e7a5e8be	b41bfb19cf58	2	Runs the first 90 minutes of an incident.
 skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	-	0	States Instagram filter and spam controls.
-skills/community-manager/frameworks/intent-classes.md	234	09e875879fc8	9a0f99f83a31	1	Classes each inbound item before answering.
+skills/community-manager/frameworks/intent-classes.md	234	09e875879fc8	f0a7657da2f7	1	Classes each inbound item before answering.
 skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7d9d	1	Refers legal matters, never judges them.
 skills/community-manager/frameworks/measuring-answers.md	105	f25ce8e718a2	-	0	Defines measures of answering and their reading.
 skills/community-manager/frameworks/messaging-outside-the-window.md	71	96263bf10dfa	8b2beac5e8cc	1	Lists what exists past the 24-hour window.
