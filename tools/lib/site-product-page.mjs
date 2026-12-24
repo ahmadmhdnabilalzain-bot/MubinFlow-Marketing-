@@ -27,7 +27,7 @@ export function productFaults(f, name, english) {
 }
 
 /** What the writer of a product page is told beside the page rules. */
-export function productTask(f, name) {
+function filedTask(f, name) {
   const product = productOf(f, name);
   const filed = product && lineOf(f, product.name)?.en;
   if (!filed) return '';
@@ -35,4 +35,15 @@ export function productTask(f, name) {
     + `"${filed}" Never write "everything". ${/\bapprov/i.test(filed)
       ? 'That sentence already gives the approval line: write no other '
         + 'sentence with "approve".' : 'Say the approval line once only.'}`;
+}
+
+/** What a stranger must learn from a product's own page. */
+const WHOLE_PAGE = ' The page tells a stranger what it is, who it is for, '
+  + 'the work it replaces, what it does part by part as its real screens '
+  + 'show it, how one starts, and one action. No price, no status mark, no '
+  + 'invented figure.';
+
+export function productTask(f, name) {
+  const own = (f.live ?? []).includes(name) ? WHOLE_PAGE : '';
+  return `${filedTask(f, name)}${own}`;
 }
