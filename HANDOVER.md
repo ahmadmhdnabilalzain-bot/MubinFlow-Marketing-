@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T18:16Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T18:22Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,23 +12,21 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Until PR 69 is green and merged only mends of the main check are joined;
 then the waiting branches a few at a time, each run whole first.
 
-## THE ORDER IN FORCE (5bh)
+## THE ORDER IN FORCE (5cl, 5cm, 18:14Z; replaces the order of 5bh)
 
-1. Finish the full audit of the pool, line by line (5bg).
-2. Remove conflicts; where no word of his settles one, the higher
-   standard holds, visuals above all.
-3. Put the 53 website studies into the pool; check conflicts again.
-4. Confirm, with proof from real calls, that every agent reaches the
-   pool and uses it.
-5. Upgrade mubinflow.ae through the coded flow, with a third product,
-   MubinFlow - Projects (5bi).
+1. THE AUDIT of the pool and of how agents use it, till the proof sample
+   passes (5bg).
+2. ITS FIXES, green and on `main`.
+3. THE LOOK OF THE APPS, by his two lists (5cg, 5ch).
+4. THE WEBSITE with the new screens; its brief then feeds the agents.
+Nothing else. NO PICTURE, FILM OR 3D IS MADE before the audit is done, 5bj
+included; after it none without its reason on file: whom it is for, what
+it must change, the scenario and script it comes from, why this one.
+PAUSED for this: walk-in, own-site-go, site-rehearsal-2, practice-clients,
+marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
+(5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
-Pictures for that site may be made with Nano Banana 3 (5bj): this site
-only, no film, no other model. All its reviews are open (5bl). Nothing
-goes live before his yes; he sees the opening first (5ad). Claude is
-Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
-
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ck)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cm)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -55,7 +53,7 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-NEXT FOR HIM: he tries the opening on laptop and phone. To ask with the
+NEXT FOR HIM: the audit's result, then the new look of the app. To ask with the
 prices: a social piece after its free round; working days promised for a
 website, a logo, search work and films (social decided: 4xa, 4xb).
 
@@ -111,11 +109,11 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
   kill proved with stand-ins; web suite running. NOT joined.
 - WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website` joined, every road
   closed; now 48 hours' silence for social only (4ry), ads, paid by order.
-- EVERY PICTURE DIRECTED (5ck): 2gsfX1rT8jXLYNxqnp `w-picture-direction`:
-  none of ten picture roads gave the writer a studied example; idea,
-  studies and judge go in front of all. His 21 films are NOT studied in
-  the pool: ASKED 17:22Z whether Flash may study ATELIER, 2 dollars at
-  most. No answer yet: nothing is watched.
+- REASON BEFORE PICTURE (5ck, 5cm): 2gsfX1rT8jXLYNxqnp
+  `w-picture-direction` 8affdd310: direction, studies and gateway block in;
+  now a hold on all generation, the filed reason and its judge.
+- STRATEGY FIRST (5cm): `w-strategy-first` (brief filed): today no order
+  files a strategy, pillars or plan; the picture step gets one scene line.
 - NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`
   b450873b0: backgrounds and social drawings out; now the 16 stock social
   layouts out of the pool, web blocks, starters.
