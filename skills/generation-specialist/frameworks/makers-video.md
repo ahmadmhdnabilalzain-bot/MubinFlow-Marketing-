@@ -2,8 +2,8 @@
 
 Verified: 2026-12-20
 
-The two film models of this pack (`LEDGER.md` 4pa). Both are held now
-(4so); a plan still names the model so it is ready when the hold lifts.
+The two film models of this pack (`LEDGER.md` 4pa). A plan names the
+model for each shot.
 Fields are in [model facts](model-facts.md) [S31]. A fact nobody states is
 "not found"; never fill the gap from memory.
 

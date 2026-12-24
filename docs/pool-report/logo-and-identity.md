@@ -30,7 +30,7 @@ Ingest journal: 396 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6111 KB |
+| craft | 919 | 6110 KB |
 | taste | 141 | 393 KB |
 | studies | 2261 | 11050 KB |
 | review-bar | 208 | 1102 KB |
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 333 KB | 85361 |
+| make | 333 KB | 85360 |
 | review | 247 KB | 63126 |
 | plan | 206 KB | 52719 |
 | study | 497 KB | 127235 |

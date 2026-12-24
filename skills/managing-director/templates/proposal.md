@@ -48,7 +48,7 @@ Deliverables: a table, one row per deliverable: deliverable | count |
 frequency | format.
 Phase 0: scope, or Not applicable (no paid diagnostic is sold).
 Service levels: reply time in business days; report date each month.
-Languages: English, Arabic, others; who checks the Arabic.
+Languages: those the client chose (5bf); Arabic passes the gate (4me).
 
 ## Assumptions
 Access and assets: what the client provides, by <YYYY-MM-DD> or days.

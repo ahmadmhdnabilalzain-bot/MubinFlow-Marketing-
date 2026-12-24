@@ -29,17 +29,17 @@ buy-out are in
    competitor), and whether the recording may train or clone a voice.
    No clone without written consent naming that use.
 5. **Direct** with one line per note, in terms of effect ("slower, a
-   smile, lean on the price"), not mechanics. Record three takes per
+   smile, lean on the price"), not mechanics. Generate three takes per
    direction and keep the director's pick and a safe one.
-6. **Pick-ups**: book a short pick-up window after the cut; the script
-   will change.
+6. **Pick-ups**: the script will change after the cut; keep the voice id
+   and settings so a line can be made again.
 
 ## Human or generated
 
-Our default voice is generated (Eleven v4). A human voice fits a hero
-film, a character with feeling and a name the brief wants known; it is
-paid talent, so the owner approves it first. A cloned real voice needs
-the person's written consent and a read of the tool's terms. [judgment]
+Our voice is generated (ElevenLabs, Eleven v4). We hire no human voice
+actor: a human voice is the client's own recording file. A cloned real
+voice needs the person's written consent and a read of the tool's terms.
+[judgment]
 
 ## Trap
 
@@ -48,8 +48,8 @@ list. Cast each language on its own.
 
 ## Choosing
 
-- **Studio actor, audition** fits a hero film with a character; costs a
-  casting round and the buy-out.
+- **Client's own recording** fits a named person or a founder's voice;
+  we hire no actor.
 - **Library voice** fits a quick, low-risk piece; does not fit a brand
   that wants a signature voice.
 - **Licensed synthetic voice** fits many versions and quick changes;
@@ -57,4 +57,4 @@ list. Cast each language on its own.
   `ai-generated-content.md`); does not fit a film that depends on
   acting.
 - **Cloning a person** fits only with written consent; never as a
-  shortcut for a missing buy-out.
+  shortcut for missing consent.

@@ -16,7 +16,7 @@ skills/account-manager/examples/agency-recommendation-rimal.md	165	e4333eb66fda	
 skills/account-manager/examples/client-update-sahaab.md	69	a967439c2175	-	0	Shows a written weekly update with decisions, progress, results and owners.
 skills/account-manager/examples/escalation-rimal.md	85	67d3a94cfe9f	d9606c78b40b	7	Shows a red escalation: impact, words sent, options, redo at no charge.
 skills/account-manager/examples/field-work-and-reshoot-mina-grill.md	31	2c16234b6668	7939cd719072	2	Shows how a shoot line and reshoot would read once shoots are sold.
-skills/account-manager/examples/motion-choice.md	29	5b4edccb8d7d	-	0	Records the motion style the client chose and who builds it.
+skills/account-manager/examples/motion-choice.md	29	abcda89f0dfd	-	0	Records the motion style the client chose and who builds it.
 skills/account-manager/examples/najma-website-brief.md	81	e1b9beb819e6	6c6b875ca15c	1	Models a website brief: goals, pages, audience, proof and limits.
 skills/account-manager/examples/regulated-launch-rawda.md	86	4cbe379479b9	5d853c910a5a	2	Models claim verdicts, critical path and phased media for a regulated launch.
 skills/account-manager/examples/request-routing-tharwa.md	62	1e454c5c6cde	383f313ae3cb	2	Routes extra videos to a new order and keeps subtitles inside scope.
@@ -111,7 +111,7 @@ skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	
 skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
 skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.
 skills/account-manager/templates/website-brief.md	72	37781f51b64c	-	0	Shapes the single brief for a whole website with goals and pages.
-skills/account-manager/templates/website-motion-choice.md	43	a9b6898a558a	170039e929ab	1	Records whether the client chose static, 3D or animated motion.
+skills/account-manager/templates/website-motion-choice.md	44	38e3074882c1	-	1	Records whether the client chose static, 3D or animated motion.
 skills/account-manager/templates/work-request.md	58	f59c2f3abfcf	-	0	Shapes an internal brief from a client request with scope check.
 skills/account-manager/tools.md	91	ee0e9b76db86	-	0	Says which tools hold records and that messages go by app and email.
 skills/account-manager/uae.md	133	665b237c7e1b	c9d028b71940	2	Gives UAE calendar, hierarchy, language and data rules for accounts.

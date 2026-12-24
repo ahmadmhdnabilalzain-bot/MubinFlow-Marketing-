@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (807,234 lines) at 03:15Z, 85 in ",
-    "100. Never say the"
+    "(4zr). ⏎ after reading. Never say the pool is audited ",
+    "before it exits 0. Brief"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -59536,8 +59536,8 @@
    "kinds": "all",
    "words": [
     "mix; a cheaper shape lowers the cost and never the amount. ",
-    "⏎ fee is a quote, not an estimate, and never sits in a ",
-    "service line."
+    "⏎ client. Method: say so plainly; never cost a person we ",
+    "do not hire."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72299,8 +72299,8 @@
    "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "it and accepts or refuses each attempt. You consume ",
-    "`production-plan`, ⏎ 0. Build, never copy: every prompt is ",
+    "(`quality-reviewer`) reviews it and accepts or refuses ",
+    "each attempt. You ⏎ 0. Build, never copy: every prompt is ",
     "derived from the brief through the"
    ],
    "check": "review",
@@ -75205,7 +75205,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/visual-language.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "3. Shapes frame the message; they never compete with it. ",
@@ -75237,12 +75237,12 @@
   },
   {
    "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "- Ink limit: a rule of thumb is no more than 240 per cent ",
-    "coverage on ⏎ Ask the printer whether it traps in the RIP; ",
-    "if it does, do not"
+    "Ask the printer whether it traps in the RIP; if it does, ",
+    "do not ⏎ - Trap: a white text object set to overprint ",
+    "disappears. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76084,8 +76084,8 @@
   },
   {
    "id": [
-    "skills/graphic-designer/playbooks/image-prompts-before-t",
-    "he-quote.md"
+    "skills/graphic-designer/playbooks/image-prompts-after-in",
+    "take.md"
    ],
    "rules": 3,
    "kinds": "all",
@@ -80123,7 +80123,7 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "trade of output or speed, never a lower price). ⏎ 5. Never ",
+    "package as a new order, never a lower price). ⏎ 5. Never ",
     "share one client's information with another."
    ],
    "check": "review",
@@ -111557,11 +111557,12 @@
   },
   {
    "id": "skills/zernio/playbook-schedule-a-month.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "do not retry; look by hand after 48 hours. ⏎ never post an ",
-    "unchecked file."
+    "client refuses the numbers), `welcome=true`, the agency ",
+    "brand and, on a ⏎ do not retry; look by hand after 48 ",
+    "hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111635,11 +111636,12 @@
   },
   {
    "id": "skills/zernio/scopes-and-access.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "WhatsApp refuse `scopes`; their consent screen cannot be ",
-    "reduced ⏎ refuses to reconnect without them [S25]."
+    "posting alone only if the client refuses; analytics is ",
+    "read-only ⏎ WhatsApp refuse `scopes`; their consent screen ",
+    "cannot be reduced"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111682,7 +111684,7 @@
   },
   {
    "id": "skills/zernio/webhooks.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "When the product must learn the outcome of a post or the ",
