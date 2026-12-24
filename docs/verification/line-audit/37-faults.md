@@ -161,3 +161,51 @@ One line a fault: file, line after mending, said, now, why.
 - skills/project-manager/library/worked-examples/
   rak-launch-date-cannot-hold.md line 7: said: the creative lead on leave;
   now: the client's approver away; why: agents take no leave.
+- skills/project-manager/playbooks/consolidate-feedback.md line 4: said:
+  comments by WhatsApp and voice; now: in the app, others copied in.
+- skills/project-manager/playbooks/consolidate-feedback.md line 20: said: two
+  rounds for all; now: one on a social piece; why: 4qr.
+- skills/project-manager/playbooks/consolidate-feedback.md line 101: said: an
+  approval outside the app is recorded; now: does not count; why: 4ry.
+- skills/project-manager/playbooks/consolidate-feedback.md line 124: said: two
+  rounds on a LinkedIn draft; now: one; why: social.
+- skills/project-manager/playbooks/incident-response.md line 32: said: phone on
+  no reply; now: app and email; why: no calls.
+- skills/project-manager/playbooks/launch-runbook.md line 66: said: test email
+  and message times; now: push, paid, opening; why: 4uf.
+- skills/project-manager/playbooks/launch-runbook.md line 79: said: both
+  languages; now: every chosen language; why: 5bf.
+- skills/project-manager/playbooks/launch-runbook.md line 111: said: replies to
+  email and message; now: push and ads; why: 4uf.
+- skills/project-manager/playbooks/meeting-kickoff.md line 29: said: email
+  work; now: removed; why: not sold.
+- skills/project-manager/playbooks/multi-market-adaptation.md line 134: said:
+  two languages in scope; now: the client's choice; why: 5bf.
+- skills/project-manager/playbooks/multi-market-adaptation.md line 75: said:
+  ask in English and Arabic, incl. creator fee; now: the client's languages,
+  creator marked not sold.
+- skills/project-manager/playbooks/project-plan.md line 74: said: agency
+  designer in two days a week; now: a client's designer; why: agents work.
+- skills/project-manager/playbooks/run-cadence.md line 48: said: any preview
+  counts by silence; now: social or content only; why: website and logo wait.
+- skills/project-manager/playbooks/scope-and-acceptance.md line 24: said: who
+  signs the invoice; now: who pays; why: paid up front.
+- skills/project-manager/playbooks/scope-and-acceptance.md line 65: said: email
+  criteria; now: removed; why: not sold.
+- skills/project-manager/playbooks/scope-and-acceptance.md line 101: said:
+  exclusion told on a call; now: noted internally; why: no calls.
+- skills/project-manager/playbooks/stakeholder-map-and-contact-report.md line
+  21: said: decides email, channel WhatsApp; now: posts, the app.
+- skills/project-manager/playbooks/stakeholder-map-and-contact-report.md line
+  79: said: unanswered minutes stand; now: scope, date, money need a written
+  yes; why: silence approves only social posts.
+- skills/project-manager/playbooks/stakeholder-map-and-contact-report.md line
+  90: said: after a client call; now: after a message; why: no calls.
+- skills/project-manager/playbooks/stakeholder-map-and-contact-report.md line
+  93: said: the Account Manager's call note; now: the client's message.
+- skills/project-manager/playbooks/supplier-booking.md line 82: said: call-back
+  check of bank details; now: the managing director on a known number.
+- skills/project-manager/playbooks/supplier-booking.md line 114: said: agency
+  books photography; now: a print run; why: no shoots.
+- skills/project-manager/playbooks/tender-costing.md line 149: said: price
+  weekly client reports; now: monthly and live dashboard; why: 4wz.

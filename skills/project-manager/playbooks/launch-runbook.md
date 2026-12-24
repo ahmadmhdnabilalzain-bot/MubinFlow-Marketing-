@@ -63,10 +63,9 @@ Tracks the status of (does not read): `campaign-build`,
 ../library/worked-examples/dubai-grocery-push-hour.md)):
    1. Pull four weeks of the client's own sends, orders or sessions
       by hour; in Ramadan use the Ramadan weeks only.
-   2. For every channel (push, email, message, paid start, public
-      opening) pick two possible windows and test them on the
-      client's list or history before the full send. Done when a test
-      is planned with its read time.
+   2. For every channel (push, paid start, public opening) pick two possible
+      windows and test them on the client's list or history before the full
+      send. Done when a test is planned with its read time.
    3. Write the chosen time as an assumption until the test is read.
    4. A vendor's "best time" figure is a starting hypothesis only: it
       can pick a window to test, and is never promised.
@@ -75,8 +74,8 @@ Tracks the status of (does not read): `campaign-build`,
 7. **Launch hour: production check on the live address.** Staging
    passing is not the live site passing. The web developer's `qa-report`
    and `landing-page-build` are staging evidence; they are not this
-   check. On the live URL, in this order: the page loads in both
-   languages on a phone; a real form submission lands in the inbox of
+   check. On the live URL, in this order: the page loads in every
+   chosen language on a phone; a real form submission lands in the inbox of
    the person who answers, with its source; the tags fire once; no
    "keep out of search" setting or staging address survives; redirects,
    consent banner and thank-you page work. Done when the web developer
@@ -108,7 +107,7 @@ window and what it can and cannot tell. Next check at 72 hours and at
 - Is no start inside the audience's quietest hours?
 - Is no vendor figure promised to the client?
 - Does the client's own team, never the agency, answer replies to
-  the push, email and message?
+  the push and the ads?
 
 ## Decision points
 

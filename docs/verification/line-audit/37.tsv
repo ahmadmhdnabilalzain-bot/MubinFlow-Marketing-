@@ -75,3 +75,25 @@ skills/project-manager/library/worked-examples/index.md	16	c572e9fb5d76	-	0	List
 skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md	44	9b4acea15dfa	551f6e568ef2	1	Shows a date that cannot hold with options.
 skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	-	0	Commits a turnaround at the 85th percentile.
 skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	41	e41931e7ca8f	-	0	Shows the full earned-value set with silence rule.
+skills/project-manager/playbooks/assign-and-brief.md	146	4ef733eff063	-	0	Picks owner and signer and writes a nine-field brief.
+skills/project-manager/playbooks/change-control.md	175	ec746cc58326	-	0	Costs change options and records who decides.
+skills/project-manager/playbooks/client-input-chasing.md	98	a90c002f8983	-	0	Chases client inputs in writing and moves dates.
+skills/project-manager/playbooks/consolidate-feedback.md	124	b76da20a8a60	5d3ae8ebe7fb	4	Merges feedback into one sheet per counted round.
+skills/project-manager/playbooks/creator-waves.md	96	64c98eee98e4	-	0	Advice-only wave plan for creator posts.
+skills/project-manager/playbooks/estimate-and-schedule.md	157	75606ba7dd28	-	0	Estimates tasks and gives a date verdict first.
+skills/project-manager/playbooks/incident-response.md	83	3ce85ba1bfdc	e01dae70b663	1	Contains a wrong live item and keeps evidence.
+skills/project-manager/playbooks/launch-runbook.md	162	3a0c17cec4dc	1615a3a3afc7	3	Runs launch tasks, tracking checks and watch hours.
+skills/project-manager/playbooks/meeting-kickoff.md	154	054ff1da1f02	09638217d223	1	Chairs the internal kickoff and records decisions.
+skills/project-manager/playbooks/meeting-wip.md	145	64c6832212a7	-	0	Chairs the weekly internal work meeting.
+skills/project-manager/playbooks/monitor-and-unblock.md	99	61740211bce6	-	0	Classifies blocked work and escalates on a clock.
+skills/project-manager/playbooks/multi-market-adaptation.md	156	4ac5216ffe70	d37692f9614e	2	Plans master and language versions for UAE.
+skills/project-manager/playbooks/pre-delivery-gate.md	125	2b6c8ebbb698	-	0	Gates deliverables on facts, permits and tracking.
+skills/project-manager/playbooks/project-dashboard.md	103	07798427d7cc	-	0	Builds a one-page status view from the tracker.
+skills/project-manager/playbooks/project-plan.md	185	4324277784e6	3375fad2bdf0	2	Turns a signed roadmap into a scheduled plan.
+skills/project-manager/playbooks/recovery-plan.md	82	8e9e5146cd92	-	0	Splits overrun by cause and offers dated options.
+skills/project-manager/playbooks/retrospective.md	94	cb1dbdd5e503	-	0	Reviews facts and agrees at most three changes.
+skills/project-manager/playbooks/run-cadence.md	115	8a4307921754	69fd1ead275f	1	Runs daily and weekly checks and the status report.
+skills/project-manager/playbooks/scope-and-acceptance.md	142	3840917dfb2b	420e1eb291d5	3	Writes scope baseline and testable acceptance.
+skills/project-manager/playbooks/stakeholder-map-and-contact-report.md	127	fe6ad9dd1b9a	0c22ba35f4a9	4	Maps approvers and keeps written records.
+skills/project-manager/playbooks/supplier-booking.md	122	ca23b99c7381	1aa42b572313	2	Briefs, compares and reconciles supplier bookings.
+skills/project-manager/playbooks/tender-costing.md	156	b8a3749d03ab	9fe910d847b7	1	Costs a tender from the bottom with traps named.
