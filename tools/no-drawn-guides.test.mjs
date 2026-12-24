@@ -83,3 +83,22 @@ test('no order brief asks for a layout family by name', async () => {
     assert.doesNotMatch(o.brief.goals, /keepsake photo-card|\bfamily\b/);
   }
 });
+
+// the owner's ruling (5cg): grain is 2 to 3 per cent and still
+const GRAIN = ['cap-camera-starter/src/chrome.css',
+  'cap-gpgpu-starter/src/style.css', 'cap-physics-starter/src/style.css',
+  'cap-scrollseq-starter/src/style.css', 'domgl-starter/src/style.css',
+  'cap-transitions-starter/src/style.css', 'micro-starter/src/base.css',
+  'kinetic-starter/src/css/base.css'];
+
+test('starter grain is faint and still', () => {
+  const bad = GRAIN.filter((f) => {
+    const css = read(`templates/${f}`);
+    return !/opacity: 0?\.03;/.test(css) || /animation: grain/.test(css);
+  });
+  assert.deepEqual(bad, []);
+  assert.doesNotMatch(read('templates/spatial-starter/src/post/Post.tsx'),
+    /<Noise/);
+  assert.doesNotMatch(read('templates/imagery-starter/src/looks.js'),
+    /grain: 0\.(0[4-9]|[1-9])/);
+});

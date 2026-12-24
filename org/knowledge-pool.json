@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675464
+   "bytes": 15675467
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1720,
-   "bytes": 11241454
+   "bytes": 11241446
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -46048,9 +46048,9 @@
       "cap-transitions.md": [
        "Page transitions: one world, the camera travels",
        "Verified: 2026-12-14",
-       "3007fadf237ec8fe",
+       "2405face5657c877",
        "studies",
-       7709
+       7712
       ],
       "css-anchor-positioning.md": [
        "Anchor positioning: tooltips, menus and mega-na...",
@@ -47875,9 +47875,9 @@
       "README.md": [
        "Spatial starter",
        "A Vite + React + TypeScript project for spatial...",
-       "59dfa499a3807ed5",
+       "431ca22f6e19e2af",
        "craft",
-       5658
+       5650
       ],
       "public": {
        "LICENCE.txt": [

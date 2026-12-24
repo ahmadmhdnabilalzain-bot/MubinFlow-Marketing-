@@ -3100,7 +3100,7 @@
   ]},
   {"file":
    "cap-transitions.md",
-   "hash":"2d79ab7f19",
+   "hash":"8040f744c2",
    "tags":[
    "page","canvas","router","site","camera","model","scene","world"
   ],"sections":[
@@ -6589,7 +6589,7 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"648e0f0543",
+   "hash":"48e0db4c8b",
    "tags":[
    "model","motion","scroll","copy","public","scene","build","lighting"
   ],"sections":[

@@ -109,7 +109,7 @@ logical properties only. Arabic: `html[dir="rtl"]` switches
 ## 7. Post
 
 One switch: `qualityStore` level. `low` has no composer, `medium` has
-grain and vignette, `high` adds bloom. Do not add effects without
+a vignette, `high` adds bloom. Do not add effects without
 dropping another.
 
 ## 8. Subject model

@@ -38,8 +38,8 @@ cannot quote its timings; ours are our own.
 - No cards, pills, thumbnails or boxed panels. The nav is a hairline
   rule with text links that lean toward the pointer. The sound control
   is a text link too.
-- Grain over everything (a grain picture whose transform steps; SVG
-  grain is refused at the build),
+- Grain over everything (a still grain picture at 2 to 3 per cent;
+  SVG grain is refused at the build),
   fog that dissolves distant stations, a ground colour per page.
 - Entrance choreography: words rise out of a clip, one by one; rules
   draw in; small print follows. The exit reverses it, faster.

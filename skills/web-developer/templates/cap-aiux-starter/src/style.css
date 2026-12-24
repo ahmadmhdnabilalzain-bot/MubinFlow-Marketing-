@@ -14,7 +14,7 @@ html { scroll-padding-block: 96px; }
 body { margin: 0; background: var(--ground); color: var(--ink);
   line-height: 1.4; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -2;
-  pointer-events: none; opacity: .55;
+  pointer-events: none; opacity: .4;
   background: radial-gradient(60% 50% at 15% 5%, #fffaf0, transparent 70%),
     url(/grain.svg); }
 button, textarea { font: inherit; color: inherit; }
