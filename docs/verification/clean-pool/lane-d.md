@@ -10,20 +10,20 @@ and are given as page pixels at 1920 wide unless a case says otherwise.
 Sound, code and load lines, and speeds no picture shows, rest on the study
 only.
 
-Mends re-read at ef9def6a8.
+Mends re-read at ef9def6a8 and b8cef60fb: all 14 as asked.
 
 | Case | Held | Faults | Mended |
 |-------------------|------|--------|--------|
 | bbf | 72 | 3 | 3 |
 | springs | 74 | 1 | 1 |
-| umami-land | 65 | 2 | 1 |
+| umami-land | 65 | 2 | 2 |
 | explore-primland | 65 | 1 | 1 |
 | casa-momo | 57 | 2 | 2 |
 | siena-film | 59 | 2 | 2 |
 | pendereckis-garden | 58 | 2 | 2 |
 | monet-100 | 63 | 0 | 0 |
 | floema | 58 | 1 | 1 |
-| All nine | 571 | 14 | 13 |
+| All nine | 571 | 14 | 14 |
 
 ## Type sizes measured (two per case)
 
@@ -71,7 +71,7 @@ Explore's smallest map labels were not measured, so its 9 to 10 stands.
 
 Mend re-read: the new part 9 line, "Faint grey body text on the small
 cards", does not hold. The body text is near black on white. Right: "Tiny
-button labels on the cards (B11)".
+button labels on the cards (B11)". Mended at b8cef60fb.
 
 ## explore-primland
 
