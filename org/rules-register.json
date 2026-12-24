@@ -30691,6 +30691,59 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5cl",
+   "source": {
+    "ledger": "5cl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"What I need from you now is not to focus on anything else ",
+    "apart from the audit, the fixes, and then the app visuals, ",
+    "so that the website will look good, because you're using ",
+    "the app visuals in the website, so it doesn't make sense ",
+    "that you finish the website and then you update the ",
+    "visuals of the app and then you replace the images.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The audit's proof sample passes, its fixes are on main, ",
+    "then the app's look, then the website with the new ",
+    "screens."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cm",
+   "source": {
+    "ledger": "5cm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in terms of the pictures generation and everything, I ",
+    "don't want anything to be done unless the audit is done ",
+    "first, because clearly all what is being generated is ",
+    "useless content.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The gateway refuses every paid picture and film while the ",
+    "audit is open, and after it any piece without its filed ",
+    "reason; planted cases."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

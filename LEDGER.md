@@ -5363,3 +5363,27 @@ The owner's words are in
   measured by and what would make it ordinary, the prompt's writer is handed
   that and those studies, and the takes are judged beside them. Technically
   clean but ordinary is a refusal.
+- **5cl** (2026-12-24) Owner: "What I need from you now is not to focus on
+  anything else apart from the audit, the fixes, and then the app visuals,
+  so that the website will look good, because you're using the app visuals
+  in the website, so it doesn't make sense that you finish the website and
+  then you update the visuals of the app and then you replace the images."
+  And: "once the website is there, it's gonna be much easier for the agents
+  to have the brief directly from the new website." Rule: one order of work:
+  the audit, its fixes, the look of the apps, the website with the new
+  screens; work outside it is paused (this replaces the "later" of 5cf and
+  the order of 5bh).
+- **5cm** (2026-12-24) Owner: "in terms of the pictures generation and
+  everything, I don't want anything to be done unless the audit is done
+  first, because clearly all what is being generated is useless content."
+  And: "we don't just generate content for the sake of generating. Every
+  piece of content or any picture generated anytime should have a reason why
+  it was selected, how it was selected, based on what the scenario was
+  written, based on what the script was written. So it cannot be just, all
+  right, furniture decoration company, just generate a random picture of a
+  table and labor trying to fix it up. That's definitely not how marketing
+  is." Rule: nothing is generated until the audit is finished (5bj waits
+  with it). After that no piece is made without its reason on file: whom it
+  is for, what it must change in them, the strategy line, scenario and
+  script it comes from, why this picture and not the others weighed. A piece
+  whose reason would fit any business of the trade is refused.
