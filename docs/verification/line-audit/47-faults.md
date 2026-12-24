@@ -121,3 +121,14 @@ Line numbers are those of the text as read.
   listed screens, a tools folder and a matcap this starter does not have.
 - skills/web-developer/templates/imagery-starter/README.md:15:
   said no licence file is needed while LICENCE.md sits beside it.
+
+## Web library
+
+- skills/web-library/SKILL.md:47:
+  offered OGL as a build tool; it is not on the install allowlist.
+- skills/web-library/open-3d-drei.md:6:
+  offered drei-vanilla for sites without React; it cannot be installed.
+- skills/web-library/open-3d-drei-2.md:6:
+  offered drei-vanilla for sites without React; it cannot be installed.
+- skills/web-library/open-3d-drei-3.md:6:
+  offered drei-vanilla for sites without React; it cannot be installed.
