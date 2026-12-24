@@ -1135,10 +1135,9 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - url: https://support.google.com/analytics/answer/11004084
 - published: n.d.
 - retrieved: 2026-12-13
-- checked: 2026-12-24, the Retention overview report page
 - tier: X
-- supports: retention and cohort reports (URL listed, not read)  (listed, not
-  read this session `[unverified]`)
+- supports: retention and cohort reports (report text not read
+  `[unverified]`; link checked 2026-12-24)
 
 ## S6223
 - title: Controlling the false discovery rate
