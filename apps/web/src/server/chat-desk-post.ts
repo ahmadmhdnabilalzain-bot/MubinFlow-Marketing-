@@ -1,0 +1,105 @@
+// What a client may send to which talk, checked before a word is kept:
+// the seat, the chat's own door, a card number (nothing kept) and a
+// password (kept blanked). Then it is stored and the turn started.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+import {
+  marketingCardRefusal, marketingScrubbed,
+} from "@payroll/marketing/marketing";
+import { viewChat } from "./chat";
+import { talkName, type TalkName } from "./chat-desk-engine";
+import { desk } from "./chat-desk-host";
+import { seatFor } from "./data/common";
+import type { Seat } from "./seat";
+
+type Client = Seat & { client: string };
+export type Posted = { ok: boolean; code?: string };
+const OWN = ["client-owner", "client-member"] as const;
+const no = (code: string): Posted => ({ ok: false, code });
+
+/** Whether this person may read, and write to, this talk. */
+export async function talkDoor(seat: Client, n: TalkName,
+  write: boolean): Promise<Posted> {
+  const roles = write && n.kind === "concept"
+    ? (["client-owner"] as const) : OWN;
+  const k = await seatFor(seat, seat.client, roles);
+  if (!k.ok) return no(k.code);
+  const s = k.value.ports.store;
+  if (n.kind === "intake") {
+    if (!write) return { ok: true };
+    const held = await viewChat(seat.client, n.service);
+    return !held || held.status === "open" ? { ok: true }
+      : no("closed");
+  }
+  const job = await s.get(seat.client, "job", n.job);
+  if (!job.ok) return no("not-found");
+  if (n.kind !== "concept" || !write) return { ok: true };
+  const paid = await s.get(seat.client, "signup-order", n.order);
+  return job.record.order === n.order && paid.ok
+    && paid.record.state === "paid" ? { ok: true } : no("unpaid");
+}
+
+/** Starts the turn without waiting: the ticker takes up what stops. */
+function kick(client: string, talk: string) {
+  void desk().then((d) => d.run(client, talk)).catch((e) =>
+    console.error(`chat turn ${client}/${talk}: ${String(e)}`));
+}
+
+export async function postTalk(seat: Client, talk: string,
+  msg: { id: string; text: string }): Promise<Posted> {
+  const text = msg.text.trim();
+  if (!text) return no("empty");
+  if (tooLong(text, "chat")) return no("too-long");
+  const card = marketingCardRefusal(text);
+  if (card && !card.ok) return no(card.code);
+  const n = talkName(talk);
+  const door = await talkDoor(seat, n, true);
+  if (!door.ok) return door;
+  if (n.kind === "intake" && !await viewChat(seat.client, n.service)) {
+    return no("no-chat");
+  }
+  const safe = marketingScrubbed(text);
+  await (await desk()).post(seat.client, talk, { id: msg.id,
+    text: safe.words, secret: safe.seen, by: seat.signer.userId });
+  kick(seat.client, talk);
+  return { ok: true };
+}
+
+/** The first turn of an order's intake chat. */
+export async function postStart(seat: Client, talk: string,
+  order: string): Promise<Posted> {
+  const door = await talkDoor(seat, talkName(talk), true);
+  if (!door.ok) return door;
+  await (await desk()).post(seat.client, talk, { id: `start-${order}`,
+    text: "", kind: "start", order, by: seat.signer.userId });
+  kick(seat.client, talk);
+  return { ok: true };
+}
+
+/** The files are kept at once; the chat reads them in its turn. */
+export async function postFiles(seat: Client, talk: string,
+  msg: { id: string; text: string },
+  files: { name: string; bytes: Uint8Array }[]): Promise<Posted> {
+  if (files.length === 0) return no("empty");
+  if (tooLong(msg.text, "chat")) return no("too-long");
+  const card = marketingCardRefusal(msg.text);
+  if (card && !card.ok) return no(card.code);
+  const door = await talkDoor(seat, talkName(talk), true);
+  if (!door.ok) return door;
+  const k = await seatFor(seat, seat.client, OWN);
+  if (!k.ok) return no(k.code);
+  const kept = [];
+  for (const f of files) {
+    const ext = /\.([a-z0-9]{1,8})$/i.exec(f.name)?.[1]?.toLowerCase();
+    const r = await k.value.ports.files.put(seat.client, {
+      purpose: "other", bytes: f.bytes,
+      ...(ext ? { extension: ext } : {}) });
+    if (!r.ok) return no("upload-refused");
+    kept.push({ name: f.name, ref: r.ref });
+  }
+  const safe = marketingScrubbed(msg.text);
+  await (await desk()).post(seat.client, talk, { id: msg.id,
+    kind: "upload", text: safe.words, files: kept, secret: safe.seen,
+    by: seat.signer.userId });
+  kick(seat.client, talk);
+  return { ok: true };
+}

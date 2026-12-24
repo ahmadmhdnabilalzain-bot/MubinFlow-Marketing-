@@ -12,6 +12,7 @@ import { approveScriptAction, changeScriptAction } from "./actions";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
 import { typedOf } from "../../../../server/job-typed";
+import { desk } from "../../../../server/chat-desk-host";
 import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
@@ -49,6 +50,7 @@ export default async function JobPage({ params, searchParams }: {
     ? a("kind.website") : v.job.title;
   // words of a refused act, given back to the forms
   const typed = q.e || q.la ? await typedOf(seat.signer.userId, job) : {};
+  const sceneLive = await (await desk()).view(seat.client, `scene:${job}`);
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const script = await scriptCard(seat, seat.client, job);
@@ -79,6 +81,7 @@ export default async function JobPage({ params, searchParams }: {
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} typed={typed} />
     {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
+      live={sceneLive}
       typed={typed} /> : null}
     <JobApproval {...p} />
     {shut ? null : <JobHosting v={v} job={job} typed={typed} />}

@@ -5,15 +5,17 @@
 import type { Locale } from "../../i18n/config";
 import { sceneWords } from "../../lib/scene-words";
 import type { SceneCard } from "../../server/data/mine-scene";
-import { Card, CardHeader, Field, Textarea } from "../app";
-import { Submit } from "./submit";
-import { WordGuard } from "./word-guard";
-import { sceneSay } from "../../app/client/job/[job]/actions";
+import { Card, CardHeader } from "../app";
+import { LiveTalk } from "./live-talk";
+import type { DeskView } from "../../server/chat-desk";
 import type { Typed } from "../../server/job-typed";
 
-export function JobScene({ job, card, lang, typed }: { job: string;
-  typed?: Typed | undefined;
-  card: SceneCard; lang: Locale }) {
+const QUIET: DeskView = { version: 0, busy: false, step: null,
+  extras: [] };
+
+export function JobScene({ job, card, lang, live = QUIET, typed }: {
+  job: string; card: SceneCard; lang: Locale;
+  live?: DeskView | undefined; typed?: Typed | undefined }) {
   if (!card.open) return null;
   const w = sceneWords(lang);
   return <Card data-testid="scene-chat">
@@ -31,16 +33,8 @@ export function JobScene({ job, card, lang, typed }: { job: string;
     {card.pending ? <p className="app-t-label mt-3"
       data-testid="scene-waiting">{w.waiting}</p> : null}
     <p className="app-t-small mt-3">{w.round}</p>
-    {card.canSay && card.left > 0 ? <form action={sceneSay}
-      key={typed?.words ?? ""} className="mt-3 grid gap-3">
-      <input type="hidden" name="job" value={job} />
-      <WordGuard kind="chat">
-        <Field id="scene-words" label={w.label}>
-          <Textarea name="words" required
-            defaultValue={typed?.words ?? ""} /></Field>
-      </WordGuard>
-      <Submit className="w-full sm:w-auto sm:justify-self-start">
-        {w.send}</Submit>
-    </form> : null}
+    <LiveTalk talk={`scene:${job}`} first={live} page={lang}
+      compose={card.canSay && card.left > 0} button={w.send}
+      initial={typed?.words} />
   </Card>;
 }

@@ -27,8 +27,13 @@ import { filedForm, SOCIAL_SERVICE } from
   "../../../server/data/social-form-write";
 import {
   approveChat, approvePiece, commentPiece, confirmChat, handOverChat,
-  sendChat, sendThread, startChat, uploadChat,
+  sendThread,
 } from "./actions";
+import { LiveTalk } from "../../../components/client/live-talk";
+import { TalkFiles, TalkStart }
+  from "../../../components/client/talk-extras";
+import { TALK_WORDS } from "../../../lib/talk-words";
+import { desk } from "../../../server/chat-desk-host";
 import { WordGuard }
   from "../../../components/client/word-guard";
 
@@ -71,9 +76,20 @@ export default async function Messages({ searchParams }: {
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
   // the delivered scene's own chat, beside the adjustment chat
+  // the talk a reply goes to now, and what the desk holds of it
+  const talk = th?.reply?.chat === "intake" ? sid
+    : th?.reply?.chat === "adjust" ? `adjust:${th.reply.job}` : null;
+  const chats = await desk();
+  const live = await chats.view(seat.client, sid);
+  const shownLive = talk && talk !== sid
+    ? await chats.view(seat.client, talk) : live;
+  const said = th?.entries.filter((e) => e.from === "you").at(-1)
+    ?.text[lang];
   const sceneJob = th?.reply?.chat === "adjust" ? th.reply.job : null;
   const scene = sceneJob
     ? await sceneCard(seat, seat.client, sceneJob) : null;
+  const sceneLive = sceneJob
+    ? await chats.view(seat.client, `scene:${sceneJob}`) : undefined;
   return <div className="rise">
     <h1 className="app-t-h1 flex flex-wrap items-center gap-3">
       {t("title")}
@@ -108,13 +124,14 @@ export default async function Messages({ searchParams }: {
           href={`/start/social?order=${encodeURIComponent(website.id)}`}>
           {appLine("app-start-social", "set-up-your-content", lang)}
         </Link></Button></Card> : null}
-      {!intake && website && !needsForm ? <Card data-testid="chat-none">
-        <form action={startChat} className="grid gap-3">{svcField}
-          <input type="hidden" name="order" value={website.id} />
-          <p>{c("begin", { name: shortName(asked?.name[lang]
-            ?? "") })}</p>
-          <Button type="submit">{c("start")}</Button>
-        </form></Card> : null}
+      {!intake && website && !needsForm ? <Card data-testid="chat-none"
+        className="grid gap-3">
+        <p>{c("begin", { name: shortName(asked?.name[lang]
+          ?? "") })}</p>
+        {live.busy ? null : <TalkStart talk={sid} order={website.id}
+          button={c("start")} words={TALK_WORDS[lang]} />}
+        <LiveTalk talk={sid} first={live} page={lang} compose={false} />
+      </Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
         <p lang="en" dir="auto" className="font-medium">
           {teamQ.brief ? appLine("app-logo", "brief-title", lang)
@@ -138,19 +155,22 @@ export default async function Messages({ searchParams }: {
           </WordGuard>
           <Button type="submit">{t("sendIntake")}</Button>
         </form></Card> : null}
+      {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
+        page={lang} compose={false} /> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
-        <form action={th.reply.chat === "intake" ? sendChat : sendThread}
-          className="grid gap-2">{svcField}
-          <input type="hidden" name="chat" value={th.reply.chat} />
-          <input type="hidden" name="job" value={th.reply.job ?? ""} />
-          <WordGuard kind="chat">
-            <Textarea name="text" dir="auto" required
-              aria-label={t("say")} placeholder={t("say")} />
-          </WordGuard>
-          <Button type="submit">{th.reply.chat !== "adjust"
-            ? t("sendIntake") : t("sendAdjust", { job: th.reply.job })}
-          </Button>
-        </form>
+        {talk ? <LiveTalk key={talk} talk={talk} first={shownLive}
+          page={lang} lastWords={said} compose
+          button={th.reply.chat !== "adjust" ? t("sendIntake")
+            : t("sendAdjust", { job: th.reply.job })} />
+          : <form action={sendThread} className="grid gap-2">{svcField}
+            <input type="hidden" name="chat" value={th.reply.chat} />
+            <input type="hidden" name="job" value={th.reply.job ?? ""} />
+            <WordGuard kind="chat">
+              <Textarea name="text" dir="auto" required
+                aria-label={t("say")} placeholder={t("say")} />
+            </WordGuard>
+            <Button type="submit">{t("sendIntake")}</Button>
+          </form>}
         {th.reply.chat === "readback" ? <form action={sendThread}>
           {svcField}
           <input type="hidden" name="chat" value="readback" />
@@ -163,21 +183,13 @@ export default async function Messages({ searchParams }: {
           <summary className={"flex min-h-11 cursor-pointer items-center "
             + "gap-2 text-sm font-medium"}>
             <Paperclip size={16} aria-hidden />{c("attach")}</summary>
-          <form action={uploadChat} className="mt-2 grid gap-2">{svcField}
-            <input type="file" name="files" multiple
-              aria-label={c("files")}
-              className="min-h-11 w-full min-w-0 text-sm" />
-            <WordGuard kind="chat">
-              <Textarea name="text" dir="auto"
-                aria-label={c("say")} />
-            </WordGuard>
-            <Button type="submit" variant="secondary">{c("upload")}
-            </Button>
-          </form></details> : null}</Card>
+          <TalkFiles talk={sid} words={TALK_WORDS[lang]} labels={{
+            files: c("files"), say: c("say"), upload: c("upload") }} />
+        </details> : null}</Card>
         : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
-        card={scene.value} lang={lang} /> : null}
+        card={scene.value} lang={lang} live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>

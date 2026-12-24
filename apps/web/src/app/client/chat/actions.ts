@@ -32,29 +32,6 @@ function back(said: { ok: boolean; code?: string; message?: string },
   redirect(withoutBase(u.pathname) + u.search);
 }
 
-export async function startChat(f: FormData) {
-  const seat = await requireClientPerson();
-  back(await runChat({ kind: "start", client: seat.client,
-    order: text(f, "order"), ...svc(f) }), f);
-}
-
-export async function sendChat(f: FormData) {
-  const seat = await requireClientPerson();
-  back(await runChat({ kind: "reply", client: seat.client,
-    text: text(f, "text"), ...svc(f) }), f);
-}
-
-/** The client sends files, with words if it likes. */
-export async function uploadChat(f: FormData) {
-  const seat = await requireClientPerson();
-  const files = await Promise.all(f.getAll("files")
-    .filter((x): x is File => typeof x !== "string" && x.size > 0)
-    .map(async (x) => ({ name: x.name,
-      bytes: new Uint8Array(await x.arrayBuffer()) })));
-  back(await runChat({ kind: "upload", client: seat.client,
-    text: text(f, "text"), files, ...svc(f) }), f);
-}
-
 /** The client types the confirming word on the deliverable list. */
 export async function confirmChat(f: FormData) {
   const seat = await requireClientPerson();
