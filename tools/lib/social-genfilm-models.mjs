@@ -64,9 +64,10 @@ export function unbacked(shotList, plan, record, takes = []) {
 const ofOrder = (dir) => dir === undefined ? undefined : createHash(
   'sha256').update(path.resolve(dir)).digest('hex').slice(0, 12);
 
-/** A judged pair goes into the record, once. */
+/** A pair judged to pass goes into the record, once: a failed one says
+ * nothing for either model. */
 export function keepResult({ id, take, index, file = RECORD, dir }) {
-  if (!take.moreReal || take.pass === undefined) return false;
+  if (!take.moreReal || take.pass !== true) return false;
   const rec = readRecord(file);
   const key = `${id}-test${index + 1}`;
   const of = ofOrder(dir);

@@ -20,6 +20,7 @@ import { finishOf, matchLook } from './social-genfilm-finish.mjs';
 import { bedOf, beatCut, beatRecord, trimmed }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
+import { emiratiFault } from './national-dress.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
@@ -33,9 +34,7 @@ import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
 
-/** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm(a) {
-  // every paid call asked for so far is shown with the answer
   const r = await genFilm(a), calls = paidCalls(a.dir, a.id);
   return calls.length ? { ...r, paidCalls: calls } : r;
 }
@@ -43,9 +42,10 @@ export async function makeGenFilm(a) {
 async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
   if (w.film?.dub !== undefined) return { error: DUB_REFUSED };
-  // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
   if (isRestyle(w.film)) {
+    const ruled = emiratiFault(String(w.film.scene ?? ''));
+    if (ruled) return { unprepared: true, error: ruled };
     const r = await restyleFilm({ film: w.film, files, plate, id, dir, d });
     return r.error ? r : { ...r, prepared: 'not asked: a restyle of the '
       + 'client\'s own clip' };
