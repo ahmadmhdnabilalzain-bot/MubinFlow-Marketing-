@@ -63,7 +63,9 @@ const showBy = (c: Ctx): string => {
     : m.deadline;
 };
 
-const passed = (c: Ctx) => c.rec.pieces.filter((p) => p.check === "passed");
+/** A stand-in never counts as made: it is neither shown nor told. */
+const passed = (c: Ctx) => c.rec.pieces.filter((p) => p.check === "passed"
+  && !p.standIn);
 
 /** Counts the made pieces, alerts the owner at 18 hours when any is
  * late, and tells the client honestly once the 24 hours are over. */

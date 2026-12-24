@@ -31,6 +31,10 @@ export function theirCounts(root) {
   return out;
 }
 
+/** Blocks that only hold the client's own made files (a frame set, a
+ * film): they carry no design of ours, so none is counted (5ad). */
+export const HOLDERS = ['scroll-film', 'site-film'];
+
 const len = (x) => (Array.isArray(x) ? x
   : Object.values(x).find(Array.isArray) ?? Object.keys(x)).length;
 
@@ -42,7 +46,7 @@ export function ourCounts(root) {
     // no ready page template by trade is held yet
     template: 0,
     section: CORE.length + Object.keys(BLOCKS).length,
-    component: blocks.length,
+    component: blocks.filter((b) => !HOLDERS.includes(b.id)).length,
     shader: len(read('packages/shader-library/src/looks/looks.json')),
   };
 }

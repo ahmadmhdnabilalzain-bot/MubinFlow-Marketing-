@@ -356,9 +356,9 @@
   ]},
   {"file":
    "incident-containment.md",
-   "hash":"03574ea5bd",
+   "hash":"e8811c0fba",
    "tags":[
-   "send","counts","told","audience","contact","data","personal","record"
+   "counts","send","told","audience","contact","data","personal","record"
   ],"sections":[
    [1,1,"Checklist: incident containment"],
    [9,2,"Contain"],
@@ -382,7 +382,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"93334aa101",
+   "hash":"b867afb830",
    "tags":[
    "date","item","named","reading","review","sign-off","channel",
    "checklist"
@@ -395,11 +395,11 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-renewal-email.md",
-   "hash":"012420f3bb",
+   "hash":"3c45ecb460",
    "tags":[
    "renewal","contract","date","email","cent","price","customer","renew"
   ],"sections":[
-   [1,1,"Email or WhatsApp campaign build sheet (email-campaign)"],
+   [1,1,"Email or WhatsApp campaign build sheet"],
    [15,2,"Campaign"],
    [27,2,"Inputs"],
    [35,2,"Audience"],
@@ -497,12 +497,12 @@
   ]},
   {"file":
    "sahaab-whatsapp-campaign.md",
-   "hash":"7be3edcd4c",
+   "hash":"5420048626",
    "tags":[
    "booking","laser","whatsapp","offer","contacts","approval","arabic",
    "batches"
   ],"sections":[
-   [1,1,"Email or WhatsApp campaign build sheet (email-campaign)"],
+   [1,1,"Email or WhatsApp campaign build sheet"],
    [16,2,"Campaign"],
    [30,2,"Inputs"],
    [39,2,"Audience"],
@@ -1600,7 +1600,7 @@
   ]},
   {"file":
    "consent-and-preferences.md",
-   "hash":"9105ade4ec",
+   "hash":"716ddbc80c",
    "tags":[
    "consent","contacts","list","wording","done","form","sends",
    "compliance"
@@ -1610,8 +1610,8 @@
    [55,2,"Decision points"],
    [68,2,"Quality gate"],
    [73,2,"Output"],
-   [78,2,"Failure modes"],
-   [85,2,"Effort"]
+   [77,2,"Failure modes"],
+   [84,2,"Effort"]
   ]},
   {"file":
    "core-flows.md",
@@ -1645,7 +1645,7 @@
   ]},
   {"file":
    "deliverability.md",
-   "hash":"085a154263",
+   "hash":"933492c476",
    "tags":[
    "domain","sending","cent","authentication","dmarc","list","frameworks",
    "judgment"
@@ -1660,7 +1660,7 @@
   ]},
   {"file":
    "dm-funnels.md",
-   "hash":"c987810818",
+   "hash":"bef7032986",
    "tags":[
    "replies","comment","keyword","post","funnels","hour","done","link"
   ],"sections":[
@@ -1727,7 +1727,7 @@
   ]},
   {"file":
    "lifecycle-report.md",
-   "hash":"e00a372c66",
+   "hash":"6bc5ce4216",
    "tags":[
    "revenue","monthly","attributed","decisions","holdout","incremental",
    "lines","rates"
@@ -1745,7 +1745,7 @@
   ]},
   {"file":
    "mentoring-governance.md",
-   "hash":"9e19f9d5a4",
+   "hash":"09e1d0352e",
    "tags":[
    "review","client's","rule","sends","checklists","flows","person",
    "weeks"
@@ -1762,7 +1762,7 @@
   ]},
   {"file":
    "platform-build-handoff.md",
-   "hash":"75459e6ec3",
+   "hash":"51835962ea",
    "tags":[
    "client's","operator","platform","build","spec","line","read",
    "evidence"

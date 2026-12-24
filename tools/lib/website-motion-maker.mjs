@@ -99,6 +99,8 @@ async function upload(files, client, file, extension) {
   return got.ref;
 }
 
+const STILL_NAME = 'product-turning-still.webp';
+
 /** The set as a site holds it, for the build to copy: the same files the
  * workspace door makes of the tar. */
 async function unpacked(tar, dir, shape) {
@@ -112,8 +114,11 @@ async function unpacked(tar, dir, shape) {
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.writeFileSync(to, f.data);
   }
+  // a page's picture needs a name that says what it shows
+  const still = path.join(dir, '..', STILL_NAME);
+  fs.copyFileSync(path.join(dir, 'still/desk-0.webp'), still);
   return { dir: path.relative(process.cwd(), dir),
-    digest: folderDigest(dir) };
+    digest: folderDigest(dir), still: path.relative(process.cwd(), still) };
 }
 
 /** The quick look, then the desk set and the phone set, and the films

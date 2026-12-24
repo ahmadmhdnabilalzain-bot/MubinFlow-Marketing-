@@ -1,4 +1,4 @@
-# Email or WhatsApp campaign build sheet (`email-campaign`)
+# Email or WhatsApp campaign build sheet
 
 **Advice only: not a service we sell.**
 

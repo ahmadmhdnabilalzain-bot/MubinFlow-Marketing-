@@ -2691,3 +2691,9 @@ replaced is left out. The full entry is in LEDGER.md
   records keep the name of the model that made them.
 - 5bn: the account manager runs on Sonnet 5.6. This replaces 4lf for the account
   manager; client onboarding stays on Opus.
+- 5bo: Owner, asked "Do you confirm version 11 of the mubinflow.ae brief, so the
+  concepts can start?": "brief confirmed". Then: "the projects product also lead
+  to contact form". So the brief is his from now on and a new round of concepts
+  opens (5bk). Insurance Brokers and Projects lead to the contact form;
+  Marketing's Start opens the client app. Version 11 says the same: no new
+  version is needed.

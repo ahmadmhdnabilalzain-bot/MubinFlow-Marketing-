@@ -19,6 +19,7 @@ import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
 import { homeCount } from './pages/clicks.mjs';
 import { socialRow } from './social.mjs';
+import { mediaCss, withMedia } from './media.mjs';
 import { APP_PENDING, withPendingMark } from './pages/needs.mjs';
 import { isClientApp } from '../site-cta.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
@@ -212,6 +213,7 @@ export function renderPage(page, lang, plan, ctx) {
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
       ctx.direction),
+    ctx.media?.pages.includes(page.key) ? mediaCss() : '',
     fit(ctx.systemCss), plan.css ? `.p-${page.key}{\n${fit(plan.css)}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
@@ -221,7 +223,8 @@ export function renderPage(page, lang, plan, ctx) {
       esc(desc)}">\n${alternates(page, ctx)}\n<style>\n${css}\n</style>\n`
     + `</head>\n<body class="p-${page.key}">\n<a class="skip" href="#main">${
       esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
-    + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
+    + `<main id="main">\n${withMedia(body(page, lang, plan, ctx), page, ctx)}\n`
+    + '</main>\n'
     + `${footer(page, lang, ctx)}\n</body>\n</html>\n`;
   const out = withPendingMark(doc);
   return lang === 'ar' ? isolateLatin(out) : out;

@@ -38,8 +38,9 @@ const watched = (p: JobPorts, seen: Set<string>): JobPorts => {
     return new Proxy(v, { get: (t, k) => {
       seen.add(name); return Reflect.get(t, k); } });
   };
+  // the same ports under the same names, so the type is the given one
   return Object.fromEntries(Object.entries(p)
-    .map(([k, v]) => [k, spy(k, v)])) as JobPorts;
+    .map(([k, v]) => [k, spy(k, v)])) as unknown as JobPorts;
 };
 
 describe("the worker process runs the jobs", () => {

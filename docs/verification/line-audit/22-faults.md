@@ -386,3 +386,16 @@ Line numbers are those of the text as read.
 - skills/crm-email-specialist/SKILL.md line 27:
   said: the lead signs off `email-campaign`; now: not listed; why: that
   artefact was deleted.
+
+## Sweep 11
+
+- skills/crm-email-specialist/checklists/signoff-review.md line 5: said:
+  or `email-campaign`; now: `lifecycle-map` only; why: artefact removed.
+- skills/crm-email-specialist/checklists/incident-containment.md line 41:
+  said: the filled message in the playbook; now: what happened, the
+  counts and what is stopped; why: that playbook was removed.
+- skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md line 1
+  and
+- skills/crm-email-specialist/examples/daleel-renewal-email.md line 1:
+  said: (`email-campaign`); now: no
+  id; why: artefact removed.

@@ -172,15 +172,15 @@ evals/creative-director/scenarios.md	96	581b10c5b8c8	-	0	give ten briefs, review
 evals/copywriter/scenarios-r2.md	33	1c479d78487c	-	0	Route short copy cases to the right playbook without naming people
 evals/crm-email-specialist/b3-questions.md	111	9c91c3838648	-	0	Answer bounce codes, header limits, DMARC reports and BIMI records
 evals/crm-email-specialist/d2-questions.md	201	3c5e1b1ea47e	-	0	Explain sunset windows, opt-in routes, dynamic blocks and small tests
-evals/crm-email-specialist/d32-questions.md	231	041e24c5a2f0	193272cd2406	1	Recall lead rotation, ramp, stop rules and record merge behaviour
+evals/crm-email-specialist/d32-questions.md	208	800d89c4bb7f	-	1	Recall lead rotation, ramp, stop rules and record merge behaviour
 evals/crm-email-specialist/d43-questions.md	183	f10009e43cf1	-	0	Quote vendor limits for assignment, capping, templates and sender thresholds
-evals/crm-email-specialist/d60-questions.md	278	063b2c09da02	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
+evals/crm-email-specialist/d60-questions.md	252	795962f2ed5d	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
 evals/crm-email-specialist/d82-questions.md	83	a9dc9352ef3a	-	0	Predict delayed action timing and pick the right Salesforce object
 evals/crm-email-specialist/e3-questions.md	288	05c8bc3c2a71	-	0	Apply Arabic merge rules, language preference and UAE send calendar
 evals/crm-email-specialist/f7-questions.md	119	f7e7da08e515	-	0	Stage DMARC, bulk upserts and import pauses without breaking senders
 evals/crm-email-specialist/g6-questions-2.md	177	e88d1d273b46	-	0	Choose attribution, holdouts, integrations and sending IP for small firms
 evals/crm-email-specialist/g6-questions.md	160	5c0643493f4b	-	0	Know bulk thresholds, RTL email build and inbox placement limits
-evals/crm-email-specialist/questions-bar.md	167	2a32ed35d5a0	80bbcc8d61de	1	Cite DM reply limits, platform settings and mis-send first steps
+evals/crm-email-specialist/questions-bar.md	132	cbcb70bba75b	-	1	Cite DM reply limits, platform settings and mis-send first steps
 evals/crm-email-specialist/rubric-bar.md	126	6da15b2f814d	-	4	Mark launch scenarios on consent, throttling and honest platform handover
 evals/crm-email-specialist/rubric-cu.md	75	4a0743101815	-	2	Mark segment, occasion, profiling and service versus marketing judgments
 evals/crm-email-specialist/rubric-dl.md	60	68d4968330db	-	2	Mark which deliverability answer protects the sending domain best

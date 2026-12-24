@@ -35,6 +35,8 @@ export const KEY = /\bmonth\s*:|\.month\b/;
 
 // Reviewed lines that are about a calendar month, not our plan.
 export const CALENDAR = {
+  'packages/host-prod/src/job-temp-files.ts':
+    'the month a left-over work file was last touched, for the clean-up',
   'packages/road/src/scripts.ts':
     'the sample calendar\'s slot ids and dates move to the month the '
     + 'period starts in (a test package; no plan or price is keyed)',
