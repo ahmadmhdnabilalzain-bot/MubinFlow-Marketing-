@@ -9,4 +9,4 @@ if (!Number.isInteger(port) || port < 0 || port > 65535)
 const s = await marketingEditorServe(port);
 const a = s.address() as AddressInfo;
 console.log(`MubinFlow live editor: http://127.0.0.1:${a.port}/`
-  + "?preset=beams&lang=en");
+  + "?preset=tilt&lang=en");

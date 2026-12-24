@@ -4,13 +4,17 @@
 // stay in the package.
 import { MARKETING_EFFECT_NAMES, type MarketingEffectName }
   from "./effects";
-import type { PresetName } from "./presets";
+import { PRESET_NAMES, type PresetName } from "./presets";
 
 const WHY = "objects are never drawn in code: ask the picture seat for a "
   + "generated picture or film, or use the client's own picture or a "
   + "supplied 3D model";
 
 const DRAWN: Partial<Record<PresetName, string>> = {
+  grain: "it draws a grain field as the picture",
+  mesh: "it draws a colour mesh as the picture",
+  noise: "it draws a noise field as the picture",
+  beams: "it draws beams of light as the picture",
   orb: "it draws a globe with orbit rings",
   blob: "it draws an orrery of solid bodies",
   glass: "it draws a glass star",
@@ -27,6 +31,10 @@ export const MARKETING_CARD_EFFECTS: readonly PresetName[] = ["gallery",
 
 export const MARKETING_OFFERED_EFFECTS: readonly MarketingEffectName[] =
   MARKETING_EFFECT_NAMES.filter((n) => !DRAWN[n]);
+
+/** Everything a library or an editor may list, by name. */
+export const MARKETING_OFFERED_PRESETS: readonly PresetName[] =
+  [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES].filter((n) => !DRAWN[n]);
 
 /** Why a preset draws an object, or null when it does not. */
 export const marketingDrawnReason = (name: string): string | null =>

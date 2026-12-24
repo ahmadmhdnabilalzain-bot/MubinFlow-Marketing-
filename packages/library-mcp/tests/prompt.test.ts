@@ -6,14 +6,14 @@ const COL = ["#101820", "#2d6bff", "#ffee2d"];
 
 describe("copy prompt", () => {
   it("writes an effect's setup in words with its code", () => {
-    const r = marketingCopyPrompt(cat, { id: "effect/beams", colours: COL,
-      elementId: "hero-fx" });
+    const r = marketingCopyPrompt(cat, { id: "effect/tilt", colours: COL,
+      elementId: "hero-fx", atlas: "atlas.jpg" });
     if (!r.ok) throw new Error(r.error.message);
-    expect(r.prompt).toContain('Add the "Beams effect" to my page.');
+    expect(r.prompt).toContain('Add the "Tilt effect" to my page.');
     expect(r.prompt).toContain("#101820, #2d6bff, #ffee2d");
     expect(r.prompt).toContain("Element id: hero-fx");
     expect(r.prompt).toMatch(/```html\n[\s\S]*hero-fx[\s\S]*```/);
-    expect(r.prompt).toContain("needs no pictures");
+    expect(r.prompt).toContain("it shows pictures");
   });
   it("says a picture effect needs an atlas", () => {
     const r = marketingCopyPrompt(cat, { id: "effect/gallery",
@@ -23,8 +23,9 @@ describe("copy prompt", () => {
     expect(r.prompt).toContain("Picture atlas: cards.webp");
   });
   it("takes the user's own task in place of the default", () => {
-    const r = marketingCopyPrompt(cat, { id: "effect/mesh",
-      colours: COL, task: "Put it behind the pricing table." });
+    const r = marketingCopyPrompt(cat, { id: "effect/wobble",
+      colours: COL, task: "Put it behind the pricing table.",
+      atlas: "atlas.jpg" });
     if (!r.ok) throw new Error(r.error.message);
     expect(r.prompt).toContain("Put it behind the pricing table.");
     expect(r.prompt).not.toContain("Put it where it fits");
@@ -40,8 +41,8 @@ describe("copy prompt", () => {
       const r = marketingCopyPrompt(cat, a);
       return r.ok ? "ok" : r.error.code;
     };
-    expect(code({ id: "effect/beams" })).toBe("colours_needed");
-    expect(code({ id: "effect/beams", colours: ["red", "#000000"] }))
+    expect(code({ id: "effect/tilt" })).toBe("colours_needed");
+    expect(code({ id: "effect/tilt", colours: ["red", "#000000"] }))
       .toBe("bad_colour");
     expect(code({ id: "effect/nope" })).toBe("unknown_id");
   });

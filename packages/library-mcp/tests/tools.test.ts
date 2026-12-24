@@ -45,10 +45,10 @@ describe("tools", () => {
       min?: number; max?: number }[]).map((c) => [c.name, c]));
     expect(by.colours).toMatchObject({ min: 2, max: 6 });
     expect(by.atlas).toBeDefined();
-    const plain = marketingInspect(cat, "effect/beams");
+    const plain = marketingInspect(cat, "effect/tilt");
     if (!plain.ok) throw new Error(plain.error.message);
     expect((plain.controls as { name: string }[]).map((c) => c.name))
-      .not.toContain("atlas");
+      .toContain("atlas");
   });
   it("browse lists the kinds, then a page of one kind", () => {
     const g = marketingBrowse(cat, {});
@@ -67,14 +67,14 @@ describe("tools", () => {
     expect(r.hits[0]!.reasons.length).toBeGreaterThan(0);
   });
   it("inspect shows an effect with its formats", () => {
-    const r = marketingInspect(cat, "effect/beams");
+    const r = marketingInspect(cat, "effect/tilt");
     expect(r).toMatchObject({ ok: true,
-      item: { id: "effect/beams", kind: "effect" } });
+      item: { id: "effect/tilt", kind: "effect" } });
     expect(r.ok && r.exportFormats).toEqual(marketingOfferedFormats());
   });
   it("exports html in brand colours, self-contained", () => {
-    const r = marketingExport(cat, { id: "effect/beams",
-      colours: BRAND, elementId: "hero-fx" });
+    const r = marketingExport(cat, { id: "effect/tilt",
+      colours: BRAND, elementId: "hero-fx", atlas: "atlas.jpg" });
     if (!r.ok) throw new Error(r.error.message);
     expect(r.text).toContain("hero-fx");
     expect(r.text).toContain("<script");
@@ -82,8 +82,8 @@ describe("tools", () => {
   });
   it("offers react or svelte only when the package does", () => {
     for (const f of ["react", "svelte"] as const) {
-      const r = marketingExport(cat, { id: "effect/mesh",
-        colours: BRAND, format: f });
+      const r = marketingExport(cat, { id: "effect/wobble",
+        colours: BRAND, format: f, atlas: "atlas.jpg" });
       if (marketingOfferedFormats().includes(f)) {
         expect(r.ok).toBe(true);
       } else {
@@ -119,17 +119,18 @@ describe("refusals", () => {
         error: { code: "unknown_id" } });
     }
     const near = marketingInspect(cat, "effect/beamz");
-    expect(!near.ok && near.error.hint).toContain("effect/beams");
+    expect(!near.ok && near.error.hint).toContain("effect/helix");
+    expect(!near.ok && near.error.hint).not.toContain("effect/beams");
   });
   it("refuses export of a non-effect and text of an effect", () => {
     expect(marketingExport(cat, { id: "sound/dialogue-premix",
       colours: BRAND })).toMatchObject({ error:
       { code: "not_exportable" } });
-    expect(marketingReadEntry(cat, "effect/beams")).toMatchObject({
+    expect(marketingReadEntry(cat, "effect/tilt")).toMatchObject({
       error: { code: "not_text" } });
   });
   it("refuses a colour that is not a hex", () => {
-    expect(marketingExport(cat, { id: "effect/beams",
+    expect(marketingExport(cat, { id: "effect/tilt",
       colours: ["red", "#000000"] })).toMatchObject({ error:
       { code: "bad_colour" } });
   });

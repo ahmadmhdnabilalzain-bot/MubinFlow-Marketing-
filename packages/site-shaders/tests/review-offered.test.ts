@@ -3,7 +3,8 @@
 // card with no picture yet shows flat colour, never a drawn scene.
 import { describe, expect, it } from "vitest";
 import { marketingEffectRefusal, MARKETING_CARD_EFFECTS,
-  MARKETING_OFFERED_EFFECTS } from "../src/offered";
+  MARKETING_OFFERED_EFFECTS, MARKETING_OFFERED_PRESETS }
+  from "../src/offered";
 import { chromiumPath, renderFrame } from "../src/render";
 
 const DRAWN = ["orb", "blob", "glass", "sculpt", "star", "glow"] as const;
@@ -25,10 +26,12 @@ describe("what is offered", () => {
     expect(marketingEffectRefusal(n)).toMatch(/picture atlas/);
     expect(marketingEffectRefusal(n, "a.jpg")).toBeNull();
   });
-  it("offers the light and colour pieces without pictures", () => {
+  it("refuses every background drawn by code, pictures or not", () => {
     for (const n of ["grain", "mesh", "noise", "beams"] as const) {
-      expect(marketingEffectRefusal(n)).toBeNull();
+      expect(marketingEffectRefusal(n, "a.jpg")).toMatch(/drawn in code/);
+      expect(MARKETING_OFFERED_PRESETS).not.toContain(n);
     }
+    expect(MARKETING_OFFERED_PRESETS).toEqual(MARKETING_OFFERED_EFFECTS);
   });
 });
 
