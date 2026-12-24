@@ -60,7 +60,7 @@ which hides what fails small.
 
 ## Choosing
 
-- Paper thumbnails: not offered; no person sketches for us.
+- Paper thumbnails: why not: no person sketches for us.
 - Vector thumbnails: fits geometric marks, monograms and wordmarks;
   poor for figurative or character work, where the line has life.
 - Scanned sketches into vector: fits when a person drew them; trace
