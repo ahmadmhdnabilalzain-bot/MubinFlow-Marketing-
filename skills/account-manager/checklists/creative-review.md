@@ -18,8 +18,9 @@ craft first; this checklist covers what the Account Manager must verify. Use in
 - [ ] Copy is accurate, grammatically clean in each language; Arabic put through
       the attested-usage check, right-to-left layout correct.
 - [ ] Prices, dates, addresses, links, phone numbers verified.
-- [ ] Images and music are licensed or original; people shown have consent where
-  required.
+- [ ] Pictures are generated or the client's own, never stock; no generated
+      music
+  until the plan covering it is in place; people shown have consent.
 - [ ] Accessible: legible text size, contrast, captions on video.
 
 ## Claims and compliance

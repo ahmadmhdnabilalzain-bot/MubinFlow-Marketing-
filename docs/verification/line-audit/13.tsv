@@ -1,0 +1,42 @@
+skills/account-manager/SKILL.md	246	7662a974bfcf	d346c96a6a6d	6	Routes the account manager to the right file and sets what it may do.
+skills/account-manager/checklists/asset-verdicts.md	68	0977f6ec45c1	-	0	Gives each launch asset a live, held or returned verdict with evidence.
+skills/account-manager/checklists/brief-coverage.md	25	3689bc4fcb90	-	0	Refuses a deliverable set that misses anything the client briefed.
+skills/account-manager/checklists/brief-standard.md	46	3edb6c0e90f0	-	0	Holds an internal brief until purpose, ask and constraints are complete.
+skills/account-manager/checklists/client-facing-pages.md	21	24075d7a32f0	1bbe7d9df512	1	Keeps costs, tool names and rival prices off pages the client reads.
+skills/account-manager/checklists/client-report-review.md	41	bba48268cb7e	b432337644fe	1	Fails a client report whose numbers or claims do not hold.
+skills/account-manager/checklists/creative-review.md	53	c5d36ea94497	9bf1bbf6f3ba	1	Checks brand, claims and calendar before creative work reaches the client.
+skills/account-manager/checklists/dashboard-review.md	23	755a3e2d5179	-	0	Holds a dashboard until goal, definitions, access and snapshot are right.
+skills/account-manager/checklists/measurement-review.md	18	0bab59d1efcb	-	0	Signs a measurement plan only when tracking and definitions are proved.
+skills/account-manager/checklists/onboarding-review.md	61	13995a742b94	e43d543f0562	2	Returns onboarding papers that lack sources, access rows or agreed rules.
+skills/account-manager/checklists/recommendation-checks.md	45	293d12e233bf	-	0	Stops a recommendation that prices, promises or offers what we do not.
+skills/account-manager/checklists/signoff-assessment-social.md	43	7ea1a321155d	-	0	Signs a social assessment only on observed, sourced findings.
+skills/account-manager/checklists/strategy-review.md	55	193297968a90	-	0	Signs research, strategy and roadmap when evidence, fit and risk pass.
+skills/account-manager/examples/account-plan-daleel.md	112	019726aeb66b	d3f423e07936	5	Shows an account plan with health, stakeholders, growth and renewal dates.
+skills/account-manager/examples/agency-recommendation-rimal.md	165	e4333eb66fda	c3b5fced0c9e	6	Models a recommendation offering two packages, with honest limits and access.
+skills/account-manager/examples/client-update-sahaab.md	69	a967439c2175	-	0	Shows a written weekly update with decisions, progress, results and owners.
+skills/account-manager/examples/escalation-rimal.md	85	67d3a94cfe9f	d9606c78b40b	7	Shows a red escalation: impact, words sent, options, redo at no charge.
+skills/account-manager/examples/field-work-and-reshoot-mina-grill.md	31	2c16234b6668	7939cd719072	2	Shows how a shoot line and reshoot would read once shoots are sold.
+skills/account-manager/examples/motion-choice.md	29	5b4edccb8d7d	-	0	Records the motion style the client chose and who builds it.
+skills/account-manager/examples/najma-website-brief.md	81	e1b9beb819e6	6c6b875ca15c	1	Models a website brief: goals, pages, audience, proof and limits.
+skills/account-manager/examples/regulated-launch-rawda.md	86	4cbe379479b9	5d853c910a5a	2	Models claim verdicts, critical path and phased media for a regulated launch.
+skills/account-manager/examples/request-routing-tharwa.md	62	1e454c5c6cde	d6169f1809ff	2	Routes extra videos to a new order and keeps subtitles inside scope.
+skills/account-manager/examples/roster-review-basma.md	65	a5c8686d5ee6	2f78748093da	6	Answers a new chief's fee demands in writing, without discounts or bonuses.
+skills/account-manager/examples/work-request-rimal.md	74	dc5dafdb7ed5	209e8b054e4b	2	Turns a founder's loose launch request into a scoped internal brief.
+skills/account-manager/frameworks/account-financials.md	160	a4366d417714	13e948edaf3c	10	Has the account manager check margin, extras, pacing and paid orders monthly.
+skills/account-manager/frameworks/account-health-metrics.md	155	e5da08e2eff8	bc24d0a3d1be	13	Scores account health from evidence and says when growth may be offered.
+skills/account-manager/frameworks/approvals-trail.md	90	2310647eebf7	36d687361b27	3	Sets what silence approves and how every client decision is recorded.
+skills/account-manager/frameworks/bad-news-recovery.md	139	a6430cfba56b	255ab4d222aa	3	Tells bad news same day with impact, free redo and prevention.
+skills/account-manager/frameworks/bilingual-memo.md	270	ee56766f98e4	cbd68213b34e	12	Shapes a one-decision memo in English and Arabic with matching figures.
+skills/account-manager/frameworks/client-context.md	138	3ba5d8efa900	5eefb16131e4	3	Keeps one dated, sourced fact file per client for every agent.
+skills/account-manager/frameworks/commercial-basics.md	136	b38e85993eb2	2720677135b9	7	Explains fixed pay-first pricing, invoices, IP and an unpaid order.
+skills/account-manager/frameworks/communication-cadence.md	90	fd3ea5f11c59	ff7540c6c438	6	Fixes written channels, reply windows and how voice notes are recorded.
+skills/account-manager/frameworks/estimate-and-phase.md	103	668d09412726	602799ad65a5	6	Sizes work in hours and phases without ever making a price from them.
+skills/account-manager/frameworks/expectation-management.md	79	f079939d4460	-	0	Makes the agent promise activity dates and result ranges, never certainties.
+skills/account-manager/frameworks/feedback-translation.md	102	410647dba12d	076b64ed3b71	1	Turns vague client comments into need and direction for specialists.
+skills/account-manager/frameworks/inside-an-order.md	65	e582ededae9d	c45dceec809a	1	Rules what an order includes, when the pick locks and no third set.
+skills/account-manager/frameworks/negotiation-scope.md	160	3752562623fe	4fe6110e7d98	10	Trades scope or timing, refuses discounts, bonuses and rush fees.
+skills/account-manager/frameworks/platform-change-history.md	130	2ec39323fca1	2cc1d7bb86ac	1	Explains trend breaks from dated platform changes and when months are final.
+skills/account-manager/frameworks/senior-method.md	107	a14120fef5db	9a78e4da456a	2	Ends every reply on a next step and owns our failures without credit.
+skills/account-manager/frameworks/shown-document.md	38	af4172bcd6bc	-	0	Shows documents alone, sending any extra word as a separate message.
+skills/account-manager/frameworks/stakeholder-mapping.md	131	b29d77256271	31b2b76950ad	7	Maps who decides at the client and what each person needs written.
+skills/account-manager/frameworks/working-with-pm.md	160	e83f8165505b	3750169ec8a2	8	Splits client words from timeline ownership and buffers every promised date.
