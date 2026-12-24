@@ -27620,44 +27620,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:68",
+   "id": "docs/standards/automated-review.md:71",
    "file": "docs/standards/automated-review.md",
-   "line": 68,
+   "line": 71,
    "words": [
     "- Legal, religious, royal, national and health wording is ",
     "never"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:77",
-   "file": "docs/standards/automated-review.md",
-   "line": 77,
-   "words": [
-    "series; the silhouette must survive (perceptual hash ",
-    "against the"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:78",
-   "file": "docs/standards/automated-review.md",
-   "line": 78,
-   "words": [
-    "256 px reference) and must not be confused with a plain ",
-    "generic"
    ],
    "kinds": "all",
    "check": "review",
@@ -27672,6 +27640,38 @@
    "file": "docs/standards/automated-review.md",
    "line": 80,
    "words": [
+    "series; the silhouette must survive (perceptual hash ",
+    "against the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:81",
+   "file": "docs/standards/automated-review.md",
+   "line": 81,
+   "words": [
+    "256 px reference) and must not be confused with a plain ",
+    "generic"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:83",
+   "file": "docs/standards/automated-review.md",
+   "line": 83,
+   "words": [
     "- The name must read back by OCR at each size."
    ],
    "kinds": "all",
@@ -27683,9 +27683,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:85",
+   "id": "docs/standards/automated-review.md:88",
    "file": "docs/standards/automated-review.md",
-   "line": 85,
+   "line": 88,
    "words": [
     "placed by at least 3 of 5."
    ],
@@ -27698,9 +27698,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:107",
+   "id": "docs/standards/automated-review.md:110",
    "file": "docs/standards/automated-review.md",
-   "line": 107,
+   "line": 110,
    "words": [
     "one, and the result never says it was."
    ],
@@ -27713,28 +27713,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:115",
+   "id": "docs/standards/automated-review.md:118",
    "file": "docs/standards/automated-review.md",
-   "line": 115,
+   "line": 118,
    "words": [
     "clipped or off-screen; targets are at least 44 by 44 CSS ",
     "px; no"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:126",
-   "file": "docs/standards/automated-review.md",
-   "line": 126,
-   "words": [
-    "- Each must complete the task. Record the time, the number ",
-    "of"
    ],
    "kinds": "all",
    "check": "review",
@@ -27749,6 +27733,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 129,
    "words": [
+    "- Each must complete the task. Record the time, the number ",
+    "of"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:132",
+   "file": "docs/standards/automated-review.md",
+   "line": 132,
+   "words": [
     "- Pass: at least 4 of 5 complete the task, and none stalls ",
     "at the"
    ],
@@ -27761,27 +27761,11 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:146",
+   "id": "docs/standards/automated-review.md:149",
    "file": "docs/standards/automated-review.md",
-   "line": 146,
+   "line": 149,
    "words": [
     "never published on the machine's say-so."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:168",
-   "file": "docs/standards/automated-review.md",
-   "line": 168,
-   "words": [
-    "- It resumes only when the client supplies the answer in ",
-    "writing. The"
    ],
    "kinds": "all",
    "check": "review",
@@ -27796,6 +27780,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 171,
    "words": [
+    "- It resumes only when the client supplies the answer in ",
+    "writing. The"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:174",
+   "file": "docs/standards/automated-review.md",
+   "line": 174,
+   "words": [
     "- The client is the only person in the loop. The system ",
     "never judges"
    ],
@@ -27808,9 +27808,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:172",
+   "id": "docs/standards/automated-review.md:175",
    "file": "docs/standards/automated-review.md",
-   "line": 172,
+   "line": 175,
    "words": [
     "a matter of law, never contacts a regulator, court or ",
     "lawyer, and"
@@ -27824,9 +27824,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:173",
+   "id": "docs/standards/automated-review.md:176",
    "file": "docs/standards/automated-review.md",
-   "line": 173,
+   "line": 176,
    "words": [
     "never gives legal advice. A regulator's or lawyer's letter ",
     "goes to"
@@ -27840,9 +27840,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:192",
+   "id": "docs/standards/automated-review.md:195",
    "file": "docs/standards/automated-review.md",
-   "line": 192,
+   "line": 195,
    "words": [
     "- A default is never a claim that the rule was checked or ",
     "met."
@@ -27856,9 +27856,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:196",
+   "id": "docs/standards/automated-review.md:199",
    "file": "docs/standards/automated-review.md",
-   "line": 196,
+   "line": 199,
    "words": [
     "- Never write or say that a person, a native speaker, a ",
     "calligrapher,"
@@ -36280,9 +36280,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:20",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:21",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 20,
+   "line": 21,
    "words": [
     "State, Backed by, Gap. A row is `built` only if its proof ",
     "could be run"
@@ -36296,9 +36296,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:22",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:23",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 22,
+   "line": 23,
    "words": [
     "Knowledge in a pack alone is at most `partly built`. Each ",
     "row names"
@@ -36312,9 +36312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:75",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:76",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 75,
+   "line": 76,
    "words": [
     "- Pass line: at least 90 percent of fixture waste terms ",
     "are caught as"
@@ -36328,27 +36328,11 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:277",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:278",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 277,
+   "line": 278,
    "words": [
     "refuse a lead with no basis, which is not fraud detection."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:334",
-   "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 334,
-   "words": [
-    "- Pass line: at least 2 of 3 comparison runs rate the ",
-    "agent's plan equal or"
    ],
    "kinds": "all",
    "check": "review",
@@ -36363,6 +36347,22 @@
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
    "line": 335,
    "words": [
+    "- Pass line: at least 2 of 3 comparison runs rate the ",
+    "agent's plan equal or"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:336",
+   "file": "docs/standards/skill-matrix-ppc-specialist.md",
+   "line": 336,
+   "words": [
     "better on at least 4 of 6 stated criteria."
    ],
    "kinds": "all",
@@ -36374,9 +36374,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:348",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:349",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 348,
+   "line": 349,
    "words": [
     "the client's account and refuses anything it may not read."
    ],
@@ -36389,9 +36389,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:373",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:374",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 373,
+   "line": 374,
    "words": [
     "missing figure is never 0; the key stays out of every ",
     "message."
@@ -36405,9 +36405,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:410",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:411",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 410,
+   "line": 411,
    "words": [
     "- Proof task: measure a fixture file against a delivery ",
     "profile and refuse one"
@@ -36468,9 +36468,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:256",
+   "id": "docs/standards/skill-matrix-project-manager.md:121",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 256,
+   "line": 121,
+   "words": [
+    "never a change order or a hand-set price."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-project-manager.md:259",
+   "file": "docs/standards/skill-matrix-project-manager.md",
+   "line": 259,
    "words": [
     "fails with its cause; a client sees only its own rows, ",
     "never another's."
@@ -36641,43 +36656,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:292",
-   "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 292,
-   "words": [
-    "a disagreement back for a rewrite, at most twice."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:296",
-   "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 296,
-   "words": [
-    "- Pass line: all three readers must pass; a disagreement ",
-    "goes back at most 2"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "docs/standards/skill-matrix-quality-reviewer.md:297",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
    "line": 297,
    "words": [
-    "times, then the piece is refused; risky wording is ",
-    "avoided, never escalated."
+    "- Pass line: both seats must pass; after 2 rewrites a text ",
+    "that still fails"
    ],
    "kinds": "all",
    "check": "review",
@@ -36688,9 +36672,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:311",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:299",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 311,
+   "line": 299,
+   "words": [
+    "nothing; risky wording is avoided, never escalated."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:316",
+   "file": "docs/standards/skill-matrix-quality-reviewer.md",
+   "line": 316,
    "words": [
     "- Pass line: the name and sector must be read back at ",
     "every size; a confusable"
@@ -36704,9 +36703,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:340",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:345",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 340,
+   "line": 345,
    "words": [
     "thing and the default moved from, before any tool has run, ",
     "and never"
@@ -36848,9 +36847,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:44",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:45",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 44,
+   "line": 45,
    "words": [
     "- Pass line: every platform choice cites a client fact; at ",
     "least 1 platform is"
@@ -36864,9 +36863,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:66",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:67",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 66,
+   "line": 67,
    "words": [
     "note; slot count is at most the intake sizing; the test ",
     "run prints no failure."
@@ -36880,9 +36879,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:87",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:88",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 87,
+   "line": 88,
    "words": [
     "- Pass line: scorecard 8 of 10 or better; on a real post, ",
     "3-second hold at least"
@@ -36896,9 +36895,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:163",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:166",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 163,
+   "line": 166,
    "words": [
     "banned claim, missing credit, wrong size, blocked date) ",
     "through the gate."
@@ -36912,9 +36911,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:177",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:180",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 177,
+   "line": 180,
    "words": [
     "and the 30-minute mark. Caption length (copy-check), ",
     "banned claims"
@@ -36928,9 +36927,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:280",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:284",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 280,
+   "line": 284,
    "words": [
     "- Pass line: at least 2 of 3 judges place the agent's work ",
     "in the upper half in"
@@ -36944,9 +36943,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:281",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:285",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 281,
+   "line": 285,
    "words": [
     "at least 3 of 5 pairs."
    ],
@@ -36959,9 +36958,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:311",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:315",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 311,
+   "line": 315,
    "words": [
     "day it could not read out, and never counts it as zero."
    ],
@@ -36974,9 +36973,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:329",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:333",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 329,
+   "line": 333,
    "words": [
     "topics, and uses a trend only when it fits the brand."
    ],
@@ -36989,9 +36988,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:334",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:338",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 334,
+   "line": 338,
    "words": [
     "is a stop, never a pass."
    ],
@@ -37046,9 +37045,23 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:124",
+   "id": "docs/standards/skill-matrix-sound-designer.md:79",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 124,
+   "line": 79,
+   "words": [
+    "- Mastery: formal Modern Standard Arabic, or a dialect ",
+    "only when the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-designer.md:125",
+   "file": "docs/standards/skill-matrix-sound-designer.md",
+   "line": 125,
    "words": [
     "peak under the limit, measured, never judged by ear."
    ],
@@ -37059,9 +37072,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:209",
+   "id": "docs/standards/skill-matrix-sound-designer.md:210",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 209,
+   "line": 210,
    "words": [
     "sound never explains a gap in the picture."
    ],
@@ -37072,9 +37085,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:245",
+   "id": "docs/standards/skill-matrix-sound-designer.md:246",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 245,
+   "line": 246,
    "words": [
     "- Pass line: noise floor falls by at least 6 dB; 0 ",
     "repaired takes"
@@ -37086,26 +37099,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:289",
+   "id": "docs/standards/skill-matrix-sound-designer.md:290",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 289,
+   "line": 290,
    "words": [
     "- Gap: no code refuses a clone with no consent; knowledge ",
     "only."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/pool-fix-soc.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-sound-designer.md:294",
-   "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 294,
-   "words": [
-    "rows did not hold: script timing, radio and streaming ",
-    "spots, what must"
    ],
    "kinds": "all",
    "check": "code",
@@ -37118,6 +37117,20 @@
    "file": "docs/standards/skill-matrix-sound-designer.md",
    "line": 295,
    "words": [
+    "rows did not hold: script timing, radio and streaming ",
+    "spots, what must"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-designer.md:296",
+   "file": "docs/standards/skill-matrix-sound-designer.md",
+   "line": 296,
+   "words": [
     "never be put under an advertisement, a client's sound ",
     "identity, the"
    ],
@@ -37128,9 +37141,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:343",
+   "id": "docs/standards/skill-matrix-sound-designer.md:344",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 343,
+   "line": 344,
    "words": [
     "### S15. Sound that must not go under an advertisement"
    ],
@@ -37141,9 +37154,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:22",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:23",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 22,
+   "line": 23,
    "words": [
     "Taught in, State, Backed by, Gap. A row is `built` only if ",
     "its proof could be"
@@ -37157,28 +37170,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:24",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:25",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 24,
+   "line": 25,
    "words": [
     "Knowledge in a pack alone is at most `partly built`. Each ",
     "row names"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:42",
-   "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 42,
-   "words": [
-    "- Mastery: says what is rising by the rate against the ",
-    "window before, never by"
    ],
    "kinds": "all",
    "check": "review",
@@ -37193,6 +37190,22 @@
    "file": "docs/standards/skill-matrix-trend-analyst.md",
    "line": 43,
    "words": [
+    "- Mastery: says what is rising by the rate against the ",
+    "window before, never by"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-trend-analyst.md:44",
+   "file": "docs/standards/skill-matrix-trend-analyst.md",
+   "line": 44,
+   "words": [
     "size, and refuses a rate from too few posts."
    ],
    "kinds": "all",
@@ -37204,9 +37217,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:58",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:59",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 58,
+   "line": 59,
    "words": [
     "nothing, repeats and the client dropped). Never run on ",
     "live public posts."
@@ -37220,9 +37233,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:62",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:63",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 62,
+   "line": 63,
    "words": [
     "- Mastery: refuses to ride a trend that touches death, ",
     "war, faith, politics or"
@@ -37236,9 +37249,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:112",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:113",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 112,
+   "line": 113,
    "words": [
     "- Pass line: kappa between labellers at least 0.60; ",
     "macro-F1 at the pack line;"
@@ -37252,9 +37265,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:143",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:144",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 143,
+   "line": 144,
    "words": [
     "### TA06. Ride or do not ride: the call"
    ],
@@ -37267,9 +37280,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:152",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:153",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 152,
+   "line": 153,
    "words": [
     "- Pass line: the agent agrees with at least 2 of 3 ",
     "planners on at least 8 of"
@@ -37283,9 +37296,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:238",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:239",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 238,
+   "line": 239,
    "words": [
     "- Pass line: the agent's watch is ranked at least equal in ",
     "2 of 3 rankings,"
@@ -37299,9 +37312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:293",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:294",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 293,
+   "line": 294,
    "words": [
     "Arabic in Latin letters stops and is never read as a pass; ",
     "a plain Arabic"
@@ -37413,8 +37426,8 @@
    "file": "docs/standards/skill-matrix-web.md",
    "line": 164,
    "words": [
-    "- Pass line: at least 50 frames a second on the scroll ",
-    "recording at desktop, 30"
+    "- Pass line: at least 30 new frames a second (at most 60) ",
+    "on the scroll"
    ],
    "kinds": "all",
    "check": "review",
@@ -37425,9 +37438,41 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:232",
+   "id": "docs/standards/skill-matrix-web.md:192",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 232,
+   "line": 192,
+   "words": [
+    "point), poster painted first, at least 30 frames a second ",
+    "on desktop and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:216",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 216,
+   "words": [
+    "form holds at least 30 new frames a second (at most 60) on ",
+    "desktop."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:233",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 233,
    "words": [
     "elsewhere, chosen by feature test, never by browser."
    ],
@@ -37440,9 +37485,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:237",
+   "id": "docs/standards/skill-matrix-web.md:238",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 237,
+   "line": 238,
    "words": [
     "never ends empty; the choice is logged by feature test."
    ],
@@ -37455,9 +37500,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:303",
+   "id": "docs/standards/skill-matrix-web.md:305",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 303,
+   "line": 305,
    "words": [
     "- Taught in: checklists/design-review.md, ",
     "frameworks/never-ship-may-bend.md,"
@@ -37471,12 +37516,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:397",
+   "id": "docs/standards/skill-matrix-web.md:398",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 397,
+   "line": 398,
    "words": [
     "- Pass line: every target at least 44 px; no horizontal ",
-    "scroll at 360 px; LCP"
+    "scroll at 320 px; LCP"
    ],
    "kinds": "all",
    "check": "review",
@@ -37487,9 +37532,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:520",
+   "id": "docs/standards/skill-matrix-web.md:431",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 520,
+   "line": 431,
+   "words": [
+    "developer. We never host or sell a domain (4rz)."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:523",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 523,
    "words": [
     "- Pass line: ours scores above the other on at least two ",
     "of three briefs and"
@@ -37503,9 +37563,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:581",
+   "id": "docs/standards/skill-matrix-web.md:585",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 581,
+   "line": 585,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -37519,9 +37579,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:602",
+   "id": "docs/standards/skill-matrix-web.md:606",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 602,
+   "line": 606,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -37534,9 +37594,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:641",
+   "id": "docs/standards/skill-matrix-web.md:645",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 641,
+   "line": 645,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"
@@ -37580,24 +37640,9 @@
    ]
   },
   {
-   "id": "docs/standards/video-sheets.md:23",
+   "id": "docs/standards/video-sheets.md:44",
    "file": "docs/standards/video-sheets.md",
-   "line": 23,
-   "words": [
-    "6. Typography: 1–3 words at most baked into the picture; ",
-    "for longer"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/pool-fix-soc.test.mjs",
-    "tools/pool-map-3b.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/video-sheets.md:43",
-   "file": "docs/standards/video-sheets.md",
-   "line": 43,
+   "line": 44,
    "words": [
     "3–7 s, resolution to the end; dialogue of at most about ",
     "2.5 words"
@@ -38925,6 +38970,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38938,6 +38984,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38951,6 +38998,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38964,6 +39012,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38977,6 +39026,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38990,6 +39040,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39003,6 +39054,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39016,6 +39068,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39029,6 +39082,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39042,6 +39096,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39055,6 +39110,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39068,6 +39124,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39081,6 +39138,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39094,6 +39152,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39107,6 +39166,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39120,6 +39180,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39133,6 +39194,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39146,6 +39208,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39159,6 +39222,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39172,6 +39236,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39185,6 +39250,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39198,6 +39264,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39211,6 +39278,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39224,6 +39292,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39237,6 +39306,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39250,6 +39320,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39263,6 +39334,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39276,6 +39348,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39289,6 +39362,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39302,6 +39376,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39315,6 +39390,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39328,6 +39404,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39341,6 +39418,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39354,6 +39432,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39367,6 +39446,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39380,6 +39460,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39393,6 +39474,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39406,6 +39488,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39419,6 +39502,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39432,6 +39516,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39445,6 +39530,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39458,6 +39544,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39471,6 +39558,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39484,6 +39572,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39497,6 +39586,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39510,6 +39600,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39523,6 +39614,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39536,6 +39628,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39549,6 +39642,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39562,6 +39656,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39575,6 +39670,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39588,6 +39684,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39601,6 +39698,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39614,6 +39712,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39627,6 +39726,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39640,6 +39740,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39653,6 +39754,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39666,6 +39768,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39679,6 +39782,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39692,6 +39796,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39705,6 +39810,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39718,6 +39824,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39731,6 +39838,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39744,6 +39852,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39757,6 +39866,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39770,6 +39880,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39783,6 +39894,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39796,6 +39908,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39809,6 +39922,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39822,6 +39936,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39835,6 +39950,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39848,6 +39964,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39861,6 +39978,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39874,6 +39992,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39887,6 +40006,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39900,6 +40020,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39913,6 +40034,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39926,6 +40048,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39939,6 +40062,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39952,6 +40076,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39965,6 +40090,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39978,6 +40104,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39991,6 +40118,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40004,6 +40132,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40017,6 +40146,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40030,6 +40160,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40043,6 +40174,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40056,6 +40188,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40069,6 +40202,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40082,6 +40216,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40095,6 +40230,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40108,6 +40244,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40121,6 +40258,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40134,6 +40272,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40147,6 +40286,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40160,6 +40300,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40173,6 +40314,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40186,6 +40328,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40199,6 +40342,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40212,6 +40356,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40225,6 +40370,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40238,6 +40384,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40251,6 +40398,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40264,6 +40412,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40277,6 +40426,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
