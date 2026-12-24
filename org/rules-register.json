@@ -30071,6 +30071,50 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bm",
+   "source": {
+    "ledger": "5bm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure its sonnet 5.6 and opus 5.6. no one should be ",
+    "used any old versions\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Move the app default and the guide check to the pair; a ",
+    "call to any other name is refused before it is paid, with ",
+    "a test."
+   ],
+   "also": [
+    "tools/model-ids.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bn",
+   "source": {
+    "ledger": "5bn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"account manager should be sonnet 5.6\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/runtime-models.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

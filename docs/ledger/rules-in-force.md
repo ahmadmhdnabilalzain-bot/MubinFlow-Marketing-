@@ -741,8 +741,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
   effects. Agents run Sonnet; the managing director, the writers of final
-  generation prompts and the client-facing agents run Opus. (Replaced in part by
-  4ml, 4lf.)
+  generation prompts and client onboarding run Opus; the account manager runs
+  Sonnet (5bn). (Replaced in part by 4ml, 4lf.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)
@@ -1105,10 +1105,8 @@ replaced is left out. The full entry is in LEDGER.md
   **Owner**: "Yes, because it's case to case. I cannot put an exact script ...
   the agent who is communicating with the client need to adapt. That's why it
   cannot be a fixed rule."
-- 4lf: The client-facing agents run the top model (owner, 16 Dec) | - **Owner**:
-  "Yea", to the lead's question of whether the account manager and the
-  client-onboarding agent, which talk to clients, should run the same top model
-  as the lead.
+- 4lf: Client onboarding, which talks to clients, runs Opus. (Replaced in part
+  by 5bn.)
 - 4lg: The search line names all five parts (owner, 16 Dec) | - **Owner**: "No
   they all has to be mentioned. "Search" is not enough", to the lead's proposal
   of "Search" as the public name.
@@ -2688,3 +2686,8 @@ replaced is left out. The full entry is in LEDGER.md
   mubinflow-ae-site, at every version from today, one recorded use a review.
   Every other order stays held. He still picks the concept, sees the opening
   first, and nothing goes live before his yes.
+- 5bm: every new call to a model of Anthropic, by an agent, the app or a tool,
+  is Sonnet 5.6 or Opus 5.6; any other is refused before it is paid. Past
+  records keep the name of the model that made them.
+- 5bn: the account manager runs on Sonnet 5.6. This replaces 4lf for the account
+  manager; client onboarding stays on Opus.
