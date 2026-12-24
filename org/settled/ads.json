@@ -559,13 +559,11 @@
    "id": "ads-price",
    "question": "May the ads management price be shown?",
    "answer": [
-    "For the owner. 4hq (14 Dec): \"paid ads management is one",
-    "service at AED 3,000 a month\". 4vf (20 Dec): \"every other",
-    "price stays held until each service's real cost per order is",
-    "measured and reported.\" Recommendation: keep 3,000 as the",
-    "agreed figure and show it only once cost is measured, unless",
-    "the owner lifts it now."],
-   "condition": "Until decided, the price is quoted.",
+    "No. Only the two content packages are told (4ro, 4vf). The",
+    "agreed ads management figure (4hq) stays held until its cost",
+    "per order is measured."
+   ],
+   "condition": "The price is kept on file; no client text states it.",
    "authority": [
     "owner decision, LEDGER.md 4hq",
     "owner decision, LEDGER.md 4vf (newer)"],
@@ -595,10 +593,9 @@
    "id": "one-or-two-budgets",
    "question": "One total budget, or two?",
    "answer": [
-    "Two: 4hn (14 Dec) \"a separate budget, never part of our",
-    "prices\" is newer than the 6 Dec note \"a total budget which",
-    "includes boosting / content creation\". Recommendation: hold",
-    "4hn; owner to confirm."],
+    "Two: ad spend is the client's own budget, never part of our",
+    "price (4hn)."
+   ],
    "condition": "No pack uses one total budget.",
    "authority": [
     "docs/direction/2026-12-06-owner-direction-2.md",

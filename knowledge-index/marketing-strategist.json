@@ -2045,9 +2045,9 @@
   ]},
   {"file":
    "choosing-channel-mix.md",
-   "hash":"6bf3a92e35",
+   "hash":"86f8d98ab2",
    "tags":[
-   "floor","misfit","channel","lists","reach","searching","budget","fits"
+   "floor","channel","misfit","lists","reach","searching","budget","fits"
   ],"sections":[
    [1,1,"Choosing the channel mix: fit, misfit and the why-not"],
    [9,2,"Rule"],

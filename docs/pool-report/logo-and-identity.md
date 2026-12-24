@@ -20,20 +20,20 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 394 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 397 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3592 sources, 19190 KB.
+3592 sources, 19117 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
 | craft | 919 | 6111 KB |
 | taste | 141 | 393 KB |
-| studies | 2261 | 11043 KB |
-| review-bar | 208 | 1182 KB |
+| studies | 2261 | 11050 KB |
+| review-bar | 208 | 1102 KB |
 | order-steps | 34 | 226 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,11 +45,11 @@ Ingest journal: 394 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10722 KB) are common to every service and copied into this one;
-1467 (6907 KB) are shared with some services; 330 (1585 KB) are this service's
+1795 sources (10641 KB) are common to every service and copied into this one;
+1467 (6915 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
-- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
+- docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 333 KB | 85361 |
+| make | 333 KB | 85360 |
 | review | 247 KB | 63126 |
 | plan | 206 KB | 52719 |
 | study | 497 KB | 127235 |
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 374900 | 93725 |
+| stable door prefix (cached) | 374999 | 93750 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads

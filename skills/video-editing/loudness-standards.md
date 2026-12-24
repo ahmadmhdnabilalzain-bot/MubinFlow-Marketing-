@@ -24,8 +24,7 @@ acting.
   adverts. [S5][S2]
 - R 128 measures the whole mix, with no emphasis on speech, music or
   effects. [S1] Some destinations name an anchor element (dialogue)
-  instead; read the destination's text before measuring (see North
-  America below). [S10]
+  instead; read the destination's text before measuring. [S10]
 - Meter requirements are set in a separate Recommendation (ITU-R
   BS.1771). [S9] Production guidance, including the loudness-to-dialogue
   ratio for speech-led cinematic content, is in EBU Tech 3343. [S6]
@@ -40,7 +39,7 @@ acting.
   +-1.0 LU where the target is not practically achievable. The 0.5 LU
   in the ITU report's table [S10] is the 2014 revision's figure: use
   it only if the broadcaster's sheet states it (sound-designer
-  S40203).
+  S6900).
 - True peak at most -1 dBTP in production, measurement tolerance +-0.3
   dB; distribution systems may need lower. [S1]
 - Short-form (adverts, promos): -23.0 LUFS, maximum short-term

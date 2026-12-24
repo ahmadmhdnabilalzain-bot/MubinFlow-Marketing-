@@ -594,7 +594,7 @@
   ]},
   {"file":
    "vendor-package-form.md",
-   "hash":"8f7fcd71ca",
+   "hash":"ec34198d7e",
    "tags":[
    "vendor","return","master","shot","delivery","films","check",
    "composition"
@@ -605,8 +605,8 @@
    [42,2,"The return note (one per shot, per version)"],
    [54,2,"The integrity check (first on every return, before any …"],
    [69,2,"The delivery matrix (one row per delivery)"],
-   [95,2,"Choosing"],
-   [107,2,"Failure modes"]
+   [97,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "who-does-the-work.md",

@@ -230,7 +230,7 @@ For a spot meant to stand with the best audio work:
 4. **Talent brief**: age, accent (a dialect only if the client asked),
    pace in words a
    second, the emotion to hold back, what not to do (no shouting, no
-   pleading). Use a trained actor and say so in the credits sheet.
+   pleading). Voice: generated, or the client's file; credits say which.
 5. **Timing sheet**: each line's seconds, the pauses, the sound, the
    legal line fitted in the last four seconds without cutting the idea
    (cut a scene line, not the idea). Done when :30 sums with one
@@ -244,7 +244,7 @@ before broadcast; no payment pressure and no deadline pressure; her
 wish for how her words and her child's name are used; a script she can
 read and change. Written consent is a separate document, outside this
 pack ([people consent](../../compliance/people-consent-in-media.md)).
-The replacement that needs no real person: a trained actor and an
+The replacement that needs no real person: a generated voice and an
 invented family, labelled in the credits as a dramatisation. Never
 present an invented voice as real. Say it kindly: "Her offer is a
 gift, and we do not want to spend it as a hook."

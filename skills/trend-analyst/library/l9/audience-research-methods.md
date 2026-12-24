@@ -52,6 +52,8 @@ calling it a sample.
 
 ## Interviews
 
+The client runs the interviews and any watching of a place (we hold no
+calls or meetings); you write the script and read the notes.
 Script of 6 open questions: a recent time they did the thing; what
 happened before; what they felt; what they would say to a friend; what
 would stop them; one thing they would change. Tape only with consent;
@@ -61,7 +63,8 @@ Trap: leading by showing the brand first.
 
 ## Ethnography, light
 
-Watch a public place or a public community for a set number of hours;
+Watch a public online community, or have the client's staff watch a
+public place, for a set number of hours;
 record what happens in thick description, what it seems to mean and
 what you assume; note your own view and effect [S9821]. Keep emic
 (the group's own terms) and etic (your terms) apart [S9821]. Public

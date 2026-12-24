@@ -222,6 +222,11 @@ One line a fault: file, line after mending, said, now, why.
 - skills/project-manager/templates/service-plan.md line 24. Said: languages
   limited to ar, en or both. Now: the languages the client chose. Why: 5bf,
   4rk.
+
+## Final sweep, part two
+
+- skills/project-manager/playbooks/supplier-booking.md line 7. Said: books a
+  voice artist. Now: removed. Why: no voice actor is hired.
 - skills/project-manager/library/g10/website-delivery.md
   line 46. Said: daily checks on the live site for a week.
   Now: the client checks; we hold no access.
@@ -259,3 +264,8 @@ One line a fault: file, line after mending, said, now, why.
   Now: the client's people.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+
+## Final sweep, part two
+
+- skills/project-manager/playbooks/supplier-booking.md line 7. Said: books a
+  voice artist. Now: removed. Why: no voice actor is hired.

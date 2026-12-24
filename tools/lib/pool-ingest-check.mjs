@@ -7,6 +7,7 @@ import { render } from "../build-pool.mjs";
 import { digestOf } from "./ledger-digest.mjs";
 import { loadScope, mapServices, scopeFaults } from "./ledger-scope.mjs";
 import { MAP_FILE, loadMap, sha16, walkKnowledge } from "./pool-map.mjs";
+import { splitFile, wholeFile } from "./pool-ingest-paths.mjs";
 
 export const INGESTS = "org/pool-ingests.json";
 export const BASELINE = "org/pool-baseline.json";
@@ -40,13 +41,6 @@ export const jsonOf = (o) => JSON.stringify(o, null, 1).split("\n")
   .join("\n");
 const write = (root, rel, o) => fs.writeFileSync(path.join(root, rel),
   `${jsonOf(o)}\n`);
-
-// A path too long for one line is kept split, as {"join": [...]}.
-const LONG = 68;
-const splitFile = (r) => typeof r.file !== "string" || r.file.length <= LONG
-  ? r : { ...r, file: { join: r.file.match(/.{1,60}/g) } };
-const wholeFile = (r) => r.file?.join
-  ? { ...r, file: r.file.join.join("") } : r;
 
 export const loadIngests = (root) => (read(root, INGESTS)?.ingests ?? [])
   .map(wholeFile);

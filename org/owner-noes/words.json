@@ -214,7 +214,7 @@
     "say it outright"
    ],
    "block": {
-    "file": "tools/lib/website-build-maker.mjs",
+    "file": "tools/lib/removed-words.mjs",
     "fn": "removedWords"
    },
    "attempt": {

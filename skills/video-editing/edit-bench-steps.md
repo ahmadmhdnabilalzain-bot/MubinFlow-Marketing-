@@ -69,5 +69,5 @@ is removed and the subject sits over a flat colour (`behind`).
 - Limits: one flat colour behind, not a picture; a second picture track
   is not built. A subject cut from a real background is still refused
   (`refuse` with need `cutout`): that needs a model.
-- Pitfall: a subject wearing the screen's colour goes see-through; shoot
-  with the client's clothes in mind. Edge quality is `viewer-or-check`.
+- Pitfall: a subject wearing the screen's colour goes see-through; tell
+  the client before they film. Edge quality is `viewer-or-check`.

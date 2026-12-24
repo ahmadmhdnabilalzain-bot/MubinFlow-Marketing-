@@ -26,8 +26,8 @@ The row; the client's strategy and voice; the speed chain.
    the sound (cleared, named in the business library) or the
    substitute, the caption brief, the hashtags tried, the by hour in
    Gulf time.
-5. Name who makes, who checks language, who releases. Done when each
-   has a named agent or person.
+5. Name who makes, who checks language (agents) and who releases (the
+   client's person). Done when each is named.
 6. Send it. Done when the account manager has it and it states the
    remaining window in hours.
 7. After posting, hand the result window to the learning step
@@ -68,5 +68,5 @@ The row; the client's strategy and voice; the speed chain.
 - Format ride: make from a template; standing lane if released.
 - Subject ride: `calendar` unless the screen is clear and the window
   is real.
-- No person to release: prepare it so release is one action; never
-  post.
+- No release from the client yet: prepare it so release is one
+  action; never post.

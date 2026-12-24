@@ -31,7 +31,7 @@
   ]},
   {"file":
    "advanced-methods.md",
-   "hash":"e6b68676fc",
+   "hash":"271ada4802",
    "tags":[
    "posting","prevents","platforms","slot","client","month","read",
    "accounts"
@@ -49,12 +49,12 @@
    [61,2,"8. Reconnect before it breaks"],
    [67,2,"9. Respect the hold, don't fight it"],
    [73,2,"10. Own-hours method from best-time"],
-   [80,2,"Build order"],
-   [90,2,"What the best operators do not do"]
+   [81,2,"Build order"],
+   [91,2,"What the best operators do not do"]
   ]},
   {"file":
    "analytics.md",
-   "hash":"5348c2b9ac",
+   "hash":"5a546332ab",
    "tags":[
    "posts","analytics","read","platform","accounts","hours","likes",
    "client"
@@ -89,10 +89,10 @@
   ]},
   {"file":
    "comments-api.md",
-   "hash":"e231457b45",
+   "hash":"497d849184",
    "tags":[
-   "comments","replying","message","reading","post","s14600","client",
-   "event"
+   "comments","replying","message","reading","s14600","event","post",
+   "client"
   ],"sections":[
    [1,1,"Comments: reading, replying, and the comment-received e…"],
    [5,2,"When to read"],
@@ -101,10 +101,10 @@
    [33,2,"Read"],
    [55,2,"Reply"],
    [91,2,"The event"],
-   [117,2,"Direct messages"],
-   [160,2,"Rate limits"],
-   [179,2,"Traps"],
-   [193,2,"Choosing"]
+   [120,2,"Direct messages"],
+   [163,2,"Rate limits"],
+   [182,2,"Traps"],
+   [196,2,"Choosing"]
   ]},
   {"file":
    "connect-flow.md",
@@ -146,7 +146,7 @@
   ]},
   {"file":
    "errors-and-retries.md",
-   "hash":"7b72760572",
+   "hash":"bc6ada7773",
    "tags":[
    "post","retries","errors","platform","fails","account","read","codes"
   ],"sections":[
@@ -156,13 +156,13 @@
    [17,2,"Read the error"],
    [36,2,"Idempotency"],
    [66,2,"Retry a failed post"],
-   [94,2,"Codes worth knowing"],
-   [111,2,"Pre-flight"],
-   [117,2,"Failure modes"]
+   [95,2,"Codes worth knowing"],
+   [112,2,"Pre-flight"],
+   [118,2,"Failure modes"]
   ]},
   {"file":
    "examples-b2b-gym.md",
-   "hash":"b4c3743a32",
+   "hash":"d9d82de4e1",
    "tags":[
    "posting","page","linkedin","clients","times","account","analytics",
    "document"
@@ -170,13 +170,13 @@
    [1,1,"Worked examples: a B2B firm and a gym (invented clients)"],
    [9,2,"Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B f…"],
    [67,2,"Example 4: Ramz Fitness Studio, Ajman (gym)"],
-   [107,2,"Choosing, as the examples show"]
+   [108,2,"Choosing, as the examples show"]
   ]},
   {"file":
    "examples-cafe-clinic.md",
-   "hash":"6afb0b6e44",
+   "hash":"8b0dd8052f",
    "tags":[
-   "comments","replies","posts","instagram","clients","platforms",
+   "comments","posts","replies","clients","instagram","platforms",
    "service","confirmed"
   ],"sections":[
    [1,1,"Worked examples: a café and a clinic (invented clients)"],
@@ -272,25 +272,26 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"1eded046a6",
+   "hash":"fc4f558dcf",
    "tags":[
-   "posts","client","platforms","done","accounts","time","hours","month"
+   "posts","client","platforms","done","accounts","time","caption",
+   "first"
   ],"sections":[
    [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [21,2,"Steps"],
-   [70,2,"Decision points"],
-   [86,2,"Choosing"],
-   [103,2,"Safe-stop"],
-   [109,2,"Quality gate"],
-   [118,2,"Output"],
-   [124,2,"Failure modes"],
-   [132,2,"Effort"]
+   [72,2,"Decision points"],
+   [89,2,"Choosing"],
+   [106,2,"Safe-stop"],
+   [112,2,"Quality gate"],
+   [122,2,"Output"],
+   [128,2,"Failure modes"],
+   [136,2,"Effort"]
   ]},
   {"file":
    "posting-request.md",
-   "hash":"b859fd624b",
+   "hash":"a1c84b99dc",
    "tags":[
    "post","publish","failed","platform","field","read","scheduledfor",
    "scheduling"
@@ -302,8 +303,8 @@
    [41,2,"The status you get"],
    [58,2,"Settings that win"],
    [66,2,"What you may do in each state"],
-   [84,2,"Bulk"],
-   [91,2,"Failure modes"]
+   [85,2,"Bulk"],
+   [92,2,"Failure modes"]
   ]},
   {"file":
    "pricing-and-cost.md",
@@ -357,9 +358,9 @@
   ]},
   {"file":
    "scopes-and-access.md",
-   "hash":"a190894c01",
+   "hash":"12932ec2ff",
    "tags":[
-   "account","read","posting","scopes","analytics","comments","connect",
+   "account","posting","read","connect","scopes","analytics","comments",
    "areas"
   ],"sections":[
    [1,1,"Scopes and access levels"],
@@ -367,10 +368,10 @@
    [12,2,"Map"],
    [18,2,"The five areas"],
    [35,2,"Posting only (the content creation and scheduling servi…"],
-   [65,2,"Read-only"],
-   [83,2,"Presets on the client's side"],
-   [91,2,"Parking"],
-   [100,2,"Failure modes"]
+   [66,2,"Read-only"],
+   [84,2,"Presets on the client's side"],
+   [92,2,"Parking"],
+   [101,2,"Failure modes"]
   ]},
   {"file":
    "sources.md",
@@ -449,9 +450,9 @@
   ]},
   {"file":
    "time-zones-gulf.md",
-   "hash":"54df2b89a9",
+   "hash":"bcab143464",
    "tags":[
-   "time","timezone","read","grid","zones","queue","post","scheduledfor"
+   "time","read","timezone","grid","zones","queue","post","asia"
   ],"sections":[
    [1,1,"Time zones and the UAE week"],
    [5,2,"When to read"],
@@ -461,15 +462,15 @@
    [47,2,"The UAE week"],
    [56,2,"Per-platform times for one piece"],
    [64,2,"Verify"],
-   [73,2,"Behaviours that bite"],
-   [98,2,"Choosing"],
-   [112,2,"Failure modes"]
+   [74,2,"Behaviours that bite"],
+   [100,2,"Choosing"],
+   [114,2,"Failure modes"]
   ]},
   {"file":
    "webhooks.md",
-   "hash":"64b8f8c003",
+   "hash":"8b1e562fd0",
    "tags":[
-   "events","post","account","s14604","platform","webhooks","endpoints",
+   "events","post","account","s14604","webhooks","endpoints","platform",
    "every"
   ],"sections":[
    [1,1,"Webhooks: knowing a post went out"],

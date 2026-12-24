@@ -4,7 +4,7 @@ We book no shoots, UGC or influencers until talent signs up; the parts of
 this file about them are advice only.
 
 **Trigger:** a plan task needs a person or firm outside the agency:
-photographer, videographer, production house, voice artist, printer,
+photographer, videographer, production house, printer,
 fabricator, freelancer, creator, translator. **Output:** a booking
 sheet (brief, quotes, decision, order, delivery date, invoice match) and
 a request to the Operations Manager, who owns the vendor list, approval
