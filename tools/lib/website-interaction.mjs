@@ -42,7 +42,7 @@ export const ownIdeaOf = (order) => (order?.ownIdea?.text
   ? { text: order.ownIdea.text, asked: order.ownIdea.asked === true } : null);
 
 /** A rule the door found broken goes back to the same agent, once. */
-async function adjusted(call, task) {
+export async function adjusted(call, task) {
   try { return await call(task); } catch (e) {
     if (!(e instanceof RuleBreach)) throw e;
     return call(`${task}\n\nYour answer broke these rules. Answer again, `
