@@ -336,20 +336,6 @@
    "outSha": ""
   },
   {
-   "path": "clean-pool/websites/blender/.gitkeep",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
-   ],
-   "tried": null,
-   "used": null,
-   "read": null,
-   "spent": [],
-   "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
-  },
-  {
    "path": "clean-pool/websites/blender/camera.md",
    "sha256": "6e5984640181840ac8b6e42406fcf1a436a0302c33ffcbff1b23fe24a4921c2e",
    "writer": [
