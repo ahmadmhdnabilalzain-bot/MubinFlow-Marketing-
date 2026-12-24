@@ -1,6 +1,7 @@
 # Playbook: run an advocate programme
 
-> Advice only: not a service we sell. Do not offer it.
+> Advice only, within the ads management service (4uo): not a service
+> we sell on its own. Do not offer it.
 
 ## Trigger
 

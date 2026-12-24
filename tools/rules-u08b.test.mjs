@@ -97,10 +97,11 @@ test('4fz: the client brief template has a media-source line', () => {
   const t = flat(read('skills/client-onboarding/templates/'
     + 'client-brief.md'));
   assert.match(t, /Media source per piece: one line for each piece/);
+  // 4so: no shoot is sold now; 5ba: one round on each social piece
   assert.match(t,
-    /the client's own, made by smart tools from the client's material,/);
-  assert.match(t, /or a shoot\)/);
-  assert.match(t, /A reshoot is never in the two revision rounds/);
+    /the client's own, or made by smart tools from the client's material/);
+  assert.match(t, /We sell no shoots: never choose one/);
+  assert.match(t, /A reshoot is never in a free round/);
   const cut = t.replace('Media source per piece', 'Pieces');
   assert.doesNotMatch(cut, /Media source per piece/);
 });

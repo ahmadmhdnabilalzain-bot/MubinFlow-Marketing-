@@ -118,13 +118,16 @@ export function marketingFloorGuidelineProblems(d: MarketingFloorDraft,
   return out;
 }
 
+// bound: standard: a line of a repo file is at most 80
 const Lines = z.array(z.string().max(80)).min(1);
 /** One coded mend (tools/lib/floor-mend.mjs): the settled answer it
  * follows and each line it changed. */
 export const MarketingFloorMend = z.strictObject({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   settled: Lines,
+  // bound: standard: a line of a repo file is at most 80
   changes: z.array(z.strictObject({ at: z.string().max(80),
+    // bound: standard: a line of a repo file is at most 80
     old: Lines, new: z.array(z.string().max(80)) })).min(1),
 });
 

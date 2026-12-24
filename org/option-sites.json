@@ -108,6 +108,12 @@
  ],
  "exempt": [
   {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-shown.ts",
+   "export": "marketingSectorListShown",
+   "why": "finds a sector list in our reply to refuse it (4pi); shows none"
+  },
+  {
    "dir": "tools/lib",
    "file": "owner-noes-services.mjs",
    "export": "DROPPED",

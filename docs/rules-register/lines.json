@@ -41300,9 +41300,23 @@
    ]
   },
   {
-   "id": "org/option-sites.json:147",
+   "id": "org/option-sites.json:114",
    "file": "org/option-sites.json",
-   "line": 147,
+   "line": 114,
+   "words": [
+    "\"why\": \"finds a sector list in our reply to refuse it ",
+    "(4pi); shows none\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:153",
+   "file": "org/option-sites.json",
+   "line": 153,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41314,9 +41328,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:189",
+   "id": "org/option-sites.json:195",
    "file": "org/option-sites.json",
-   "line": 189,
+   "line": 195,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -41327,9 +41341,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:228",
+   "id": "org/option-sites.json:234",
    "file": "org/option-sites.json",
-   "line": 228,
+   "line": 234,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -41341,9 +41355,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:240",
+   "id": "org/option-sites.json:246",
    "file": "org/option-sites.json",
-   "line": 240,
+   "line": 246,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
