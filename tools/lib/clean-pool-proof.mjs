@@ -4,16 +4,21 @@ import { execFileSync } from 'node:child_process';
 
 const TRAILER = '%(trailers:key=Claude-Session,valueonly)';
 
-const git = (root, ...args) => execFileSync('git', ['-C', root, ...args],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const git = (root, args, raw) => {
+  const out = execFileSync('git', ['-C', root, ...args], {
+    encoding: raw ? 'buffer' : 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 16 * 1024 * 1024 });
+  return raw ? out : out.trim();
+};
 
 /** git's answer, or null when it says no. That there is no repository at
- * all is an error, never a "no". */
-function ask(root, ...args) {
+ * all is an error, never a "no". `{ raw: true }` gives the bytes. */
+export function ask(root, ...args) {
+  const { raw = false } = typeof args.at(-1) === 'object' ? args.pop() : {};
   try {
-    return git(root, ...args);
+    return git(root, args, raw);
   } catch (error) {
-    git(root, 'rev-parse', '--git-dir');
+    git(root, ['rev-parse', '--git-dir']);
     if (error.status === undefined) throw error;
     return null;
   }
@@ -41,7 +46,7 @@ export function originFault(root, rel, { commit, session }) {
   if (ask(root, 'rev-parse', `${commit}:${rel}`) !== now) {
     return 'does not stand in the commit it names';
   }
-  const trailers = git(root, 'log', '-1', `--format=${TRAILER}`, commit);
+  const trailers = git(root, ['log', '-1', `--format=${TRAILER}`, commit]);
   if (!sessions(trailers).includes(session)) {
     return 'was not made by the session it names';
   }

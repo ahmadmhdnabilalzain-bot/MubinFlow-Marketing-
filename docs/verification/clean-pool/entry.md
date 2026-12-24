@@ -88,3 +88,14 @@ pass. Of the first build's refusals, each was removed from the code in turn
 - `status`: files 170, rows 170, tried 1, read 54, served 0, servedDraft
   55: the 54 cases and pictures.json. No rule or how-to page is served
   until a run of it is filed.
+
+## A split page keeps its tried record (lead's ruling, same day)
+
+- `add <page> --from <commit>:<path>` carries the record. `check` asks git:
+  that page had that run filed at that commit, and every line of the new
+  page stands in it. Excepted: the title, lines that only point to pages,
+  page names inside a line, and a line wrapped with its words untouched.
+- Live, from 867732e09: tried rose from 1 to 33 files, servedDraft from 55
+  to 87. Refused: the blacklist pages holding newer entries, and pages with
+  an edited line (scroll-scene, concept index, story, finder).
+- `list` writes `docs/verification/clean-pool/pages.md`, one line a file.
