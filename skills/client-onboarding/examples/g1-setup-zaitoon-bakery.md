@@ -2,8 +2,8 @@
 
 Verified: 2026-12-13. An online bakery in Ajman, run by two sisters, with a
 hosted store, a newsletter and a TikTok account of 9,000 followers. The
-plan buys Meta and TikTok ads for gift boxes and sends a weekly
-newsletter. Files used: [Meta](../frameworks/setup-meta.md),
+plan buys Meta and TikTok ads for gift boxes; the sisters send their
+own weekly newsletter. Files used: [Meta](../frameworks/setup-meta.md),
 [other platforms](../frameworks/setup-other-platforms.md),
 [domain and email](../frameworks/setup-domain-email.md),
 [tracking audit](../checklists/tracking-audit.md).

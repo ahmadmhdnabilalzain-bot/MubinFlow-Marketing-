@@ -211,12 +211,12 @@ Examples:
 - [Access list: Daleel Home Care](examples/daleel-access-checklist.md):
   access checklist, password offered.
 - [Plain intake](examples/noor-bakery-plain-intake.md): three
-  non-marketers: vague, wrong format, no footage.
+  non-marketers (vague, wrong format, no footage) and a product set.
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
   finished welcome and set-up.
 - [Triage: Tharwa Advisory](examples/tharwa-triage.md): qualify.
 - [Baseline: Sahaab](examples/visibility-baseline-worked.md): search.
-- [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
+- [Launch path: Sidra Dental](examples/regulated-launch-worked.md):
   permit-gated launch, worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
   first 24 hours of a recovery.

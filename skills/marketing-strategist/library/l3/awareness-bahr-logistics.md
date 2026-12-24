@@ -8,7 +8,7 @@ Brief: "we need a road-safety campaign for our drivers."
 ## Read
 
 1. Behaviour: "keep two seconds back on highways, every trip."
-2. Diagnosis: 10 drivers asked. Capability is fine; they know the
+2. Diagnosis: the client asks 10 drivers. Capability is fine; they know the
    rule. Opportunity: schedules push them to rush. Motivation: the
    bonus counts deliveries.
 3. Levers: environmental restructuring (a new schedule slack of 10

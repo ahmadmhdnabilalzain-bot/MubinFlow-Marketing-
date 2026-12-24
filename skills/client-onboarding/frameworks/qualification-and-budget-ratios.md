@@ -62,8 +62,8 @@ and use the sector range only as an assumption, labelled.
 - Tharwa Advisory: goal 25 qualified leads at no more than AED 900.
   Media AED 12,000 buys 13.3 at the ceiling; baseline is 8, mostly
   referral. 8 plus 13 is 21: short by about 4. Verdict: tight to
-  unrealistic; propose the lead target as 20 or add CRM re-engagement
-  to cover the gap.
+  unrealistic; propose the lead target as 20, or ask the client to work
+  their own referrals to cover the gap (we send no email campaigns).
 
 ## Return on ad spend: strip it to the same basis first
 

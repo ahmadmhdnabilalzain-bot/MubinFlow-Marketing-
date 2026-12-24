@@ -189,7 +189,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"4ba806c846",
+   "hash":"31a1765d4b",
    "tags":[
    "arabic","fonts","client","limits","profile","marks","open","file"
   ],"sections":[
@@ -204,9 +204,9 @@
    [107,2,"Image and font sources"],
    [117,2,"Client apps"],
    [125,2,"What the role does not use"],
-   [131,2,"IDML templates (packages/business-kit/src/idml)"],
-   [145,2,"Choosing"],
-   [154,2,"Traps"]
+   [132,2,"IDML templates (packages/business-kit/src/idml)"],
+   [146,2,"Choosing"],
+   [155,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -1679,7 +1679,7 @@
   ]},
   {"file":
    "vcard-property-registry.md",
-   "hash":"fc38349323",
+   "hash":"b8ee901f5e",
    "tags":[
    "component","s34401","value","language","street","names","reader",
    "type"
@@ -1695,7 +1695,7 @@
   ]},
   {"file":
    "word-direction-elements.md",
-   "hash":"2270031755",
+   "hash":"dec5991b38",
    "tags":[
    "paragraph","bidi","right","arabic","file","left","word","text"
   ],"sections":[
@@ -1703,8 +1703,8 @@
    [19,2,"Which element, which level"],
    [56,2,"How they combine"],
    [83,2,"Check a file"],
-   [104,2,"Traps"],
-   [121,2,"Worked case (invented)"]
+   [107,2,"Traps"],
+   [124,2,"Worked case (invented)"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -1728,7 +1728,7 @@
   ]},
   {"file":
    "deliver-editable-sources.md",
-   "hash":"969540c52a",
+   "hash":"aa95b209a1",
    "tags":[
    "arabic","fonts","client","file","docx","done","pptx","opens"
   ],"sections":[
@@ -1736,16 +1736,16 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [14,2,"Steps"],
-   [58,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Output"],
-   [76,2,"Failure modes"],
-   [82,2,"Effort"],
-   [86,2,"Choosing"]
+   [59,2,"Decision points"],
+   [68,2,"Quality gate"],
+   [73,2,"Output"],
+   [77,2,"Failure modes"],
+   [83,2,"Effort"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "find-the-direction.md",
-   "hash":"2c2d86b865",
+   "hash":"dd5f34bca9",
    "tags":[
    "direction","done","idea","card","real","build","first","lines"
   ],"sections":[
@@ -1892,7 +1892,7 @@
   ]},
   {"file":
    "make-the-deck.md",
-   "hash":"530f80a83c",
+   "hash":"79e7621393",
    "tags":[
    "deck","slide","slides","client","done","arabic","layouts","files"
   ],"sections":[
@@ -1900,13 +1900,13 @@
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [48,2,"Decision points"],
-   [57,2,"Quality gate"],
-   [62,2,"Output"],
-   [66,2,"Failure modes"],
-   [72,2,"Effort"],
-   [77,2,"Choosing"],
-   [88,2,"Sourced figures and traps"]
+   [49,2,"Decision points"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [67,2,"Failure modes"],
+   [73,2,"Effort"],
+   [78,2,"Choosing"],
+   [89,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-email-signature.md",
@@ -1947,28 +1947,28 @@
   ]},
   {"file":
    "make-the-stationery.md",
-   "hash":"b3b133b14e",
+   "hash":"805f9ae9a2",
    "tags":[
-   "envelope","letterhead","print","printer","client","done","window",
+   "envelope","client","letterhead","print","printer","done","window",
    "letter"
   ],"sections":[
    [1,1,"Playbook: make the stationery"],
    [8,2,"Trigger"],
    [13,2,"Inputs"],
    [18,2,"Steps"],
-   [57,2,"Decision points"],
-   [71,2,"Quality gate"],
-   [77,2,"Output"],
-   [82,2,"Failure modes"],
-   [89,2,"Effort"],
-   [93,2,"Choosing"],
-   [105,2,"Sourced figures and traps"]
+   [58,2,"Decision points"],
+   [72,2,"Quality gate"],
+   [78,2,"Output"],
+   [83,2,"Failure modes"],
+   [90,2,"Effort"],
+   [94,2,"Choosing"],
+   [106,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-the-vcard-and-qr.md",
-   "hash":"e766031877",
+   "hash":"640809f5d2",
    "tags":[
-   "altid","lines","code","name","arabic","card","language","form"
+   "altid","lines","code","name","arabic","language","card","form"
   ],"sections":[
    [1,1,"Playbook: make the vCard and the QR code"],
    [5,2,"Trigger"],
@@ -2112,7 +2112,7 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"da428782ce",
+   "hash":"ca41fa394d",
    "tags":[
    "item","budget","idea","number","never","price","carries","finishes"
   ],"sections":[

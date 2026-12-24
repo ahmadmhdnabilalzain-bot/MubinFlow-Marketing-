@@ -38,7 +38,7 @@ by nobody. Trap: reporting a wave-to-wave change smaller than the margin.
    samples [judgment, arithmetic]).
 6. Cost for a small client: a 150-person wave bought from an online
    panel is a paid service and needs the owner; a free alternative is
-   a short survey posted to the client's own customer list and a
+   a short survey the client sends to its own customer list and a
    second list of category buyers reached by a free link, stated as
    convenience samples with no margin of error claimed.
 

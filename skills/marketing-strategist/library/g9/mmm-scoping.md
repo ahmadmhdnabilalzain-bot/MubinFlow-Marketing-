@@ -100,7 +100,7 @@ unreliable; say what the model cannot separate.
 ## Choosing
 
 - Full MMM: fits large multi-channel clients; paid analyst time beyond the
-  team goes to the managing-director agent.
+  team needs the owner.
 - Geo or lift tests: fit mid-size clients; do not give a full mix view.
 - Pre-post with a control: fits small ones; weak on cause.
 Why not the others: a model on thin data returns confident noise.
