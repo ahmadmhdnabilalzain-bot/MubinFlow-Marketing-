@@ -147,10 +147,14 @@
    "instead": [
     "the realism steps"
    ],
-   "gap": [
-    "people-judge refuses; attempt not wired here"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/people-shoot.mjs",
+    "fn": "shootJudged"
+   },
+   "attempt": {
+    "file": "tools/people-bar.test.mjs",
+    "test": "4zj: what looks made at every turn"
+   }
   },
   {
    "id": "4zk",
@@ -179,10 +183,14 @@
    "instead": [
     "our own seats"
    ],
-   "gap": [
-    "library approval list only"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/library-door.mjs",
+    "fn": "doorFaults"
+   },
+   "attempt": {
+    "file": "tools/library-door.test.mjs",
+    "test": "5ad: planted: a design with no record"
+   }
   },
   {
    "id": "4zs",
@@ -207,10 +215,14 @@
    "instead": [
     "study only"
    ],
-   "gap": [
-    "only the wording and input checks"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/floor-layout-gate.mjs",
+    "fn": "layoutGate"
+   },
+   "attempt": {
+    "file": "tools/rules-u12.test.mjs",
+    "test": "4mt: the free layout check sends"
+   }
   },
   {
    "id": "5bb",

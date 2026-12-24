@@ -97,10 +97,14 @@
    "instead": [
     "two live products"
    ],
-   "gap": [
-    "held in the order brief, no code refusal"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/gate-rules-concept.mjs",
+    "fn": "CONCEPT_GATES"
+   },
+   "attempt": {
+    "file": "tools/concept-gate-wiring.test.mjs",
+    "test": "4ya: the registry refuses a coming-soon"
+   }
   },
   {
    "id": "4zg",
@@ -111,10 +115,14 @@
    "instead": [
     "the need for a team"
    ],
-   "gap": [
-    "no claim check"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
   },
   {
    "id": "4zf",
@@ -125,10 +133,14 @@
    "instead": [
     "our own claim"
    ],
-   "gap": [
-    "no name refusal tried"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
   },
   {
    "id": "4zd",
@@ -139,10 +151,14 @@
    "instead": [
     "leave it out"
    ],
-   "gap": [
-    "no claim check"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
   },
   {
    "id": "4yb",
@@ -153,10 +169,14 @@
    "instead": [
     "none"
    ],
-   "gap": [
-    "no name refusal tried"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-positioning.test.mjs",
+    "test": "words that break the positioning"
+   }
   },
   {
    "id": "4kl",
@@ -195,11 +215,14 @@
    "instead": [
     "Modern Standard Arabic"
    ],
-   "gap": [
-    "no dialect refusal"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-settled-code"
+   "block": {
+    "file": "tools/lib/dialect-markers.mjs",
+    "fn": "dialectIn"
+   },
+   "attempt": {
+    "file": "tools/arabic-dialect.test.mjs",
+    "test": "4rh: a planted dialect word"
+   }
   },
   {
    "id": "4um-music",

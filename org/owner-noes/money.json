@@ -184,10 +184,14 @@
    "instead": [
     "fixed package prices"
    ],
-   "gap": [
-    "no check that prices are not cost x 5"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/price-truth.test.mjs",
+    "fn": "codeProblems"
+   },
+   "attempt": {
+    "file": "tools/price-truth.test.mjs",
+    "test": "planted: a price computed from cost"
+   }
   }
  ]
 }

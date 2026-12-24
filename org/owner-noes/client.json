@@ -151,10 +151,14 @@
    "instead": [
     "agency work"
    ],
-   "gap": [
-    "rival rows checked; no product door refuses one"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/rival-gaps.mjs",
+    "fn": "rowProblems"
+   },
+   "attempt": {
+    "file": "tools/rival-gaps.test.mjs",
+    "test": "4wb: a self-serve exception passes"
+   }
   },
   {
    "id": "4wd",
@@ -165,10 +169,14 @@
    "instead": [
     "chat"
    ],
-   "gap": [
-    "rival rows checked only"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/rival-gaps.mjs",
+    "fn": "rowProblems"
+   },
+   "attempt": {
+    "file": "tools/rival-gaps.test.mjs",
+    "test": "4wd: app-edits and studio-meetings"
+   }
   },
   {
    "id": "4wy",
@@ -193,10 +201,14 @@
    "instead": [
     "talent sign-up"
    ],
-   "gap": [
-    "no order refusal tried"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/rival-gaps.mjs",
+    "fn": "rowProblems"
+   },
+   "attempt": {
+    "file": "tools/rules-debt2-gaps.test.mjs",
+    "test": "4so: planted: a row with another"
+   }
   },
   {
    "id": "4tj",
@@ -207,10 +219,14 @@
    "instead": [
     "tailored designs"
    ],
-   "gap": [
-    "scan exists, no planted attempt"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/website-no-templates.test.mjs",
+    "fn": "STORED"
+   },
+   "attempt": {
+    "file": "tools/website-no-templates.test.mjs",
+    "test": "planted: the scan would catch"
+   }
   },
   {
    "id": "4er",
