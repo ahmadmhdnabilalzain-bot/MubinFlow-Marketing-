@@ -256,5 +256,73 @@
     "stored": "20261224-203401-c-moncler-mondogenius-3-phone.webp"
    }
   ]
+ },
+ "chartogne-taillet": {
+  "sheets": [
+   {
+    "file": "chartogne-taillet-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "12fbbf6ba80a656cd095f315160a26288c2e552ccc4b5b4080591354414f4ade",
+    "bytes": 298814,
+    "stored": "20261224-203951-c-chartogne-taillet-1-visit.webp"
+   },
+   {
+    "file": "chartogne-taillet-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "bfc32f3bb1928a19b1a4f2efc345a0c5e09de00c85825f2d8fccd687bf69dfc2",
+    "bytes": 260222,
+    "stored": "20261224-203959-c-chartogne-taillet-2-motion.webp"
+   },
+   {
+    "file": "chartogne-taillet-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "e9d424c748e18d4c34756746f063bf5ac9803b99ab0f4dff4d585c8e2355e880",
+    "bytes": 117088,
+    "stored": "20261224-204001-c-chartogne-taillet-3-phone.webp"
+   }
+  ]
+ },
+ "santioni-spirits": {
+  "sheets": [
+   {
+    "file": "santioni-spirits-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "fc11c753279f84d1752034d5e7a6a831470dfc39444cef682ddad709cf1d48a4",
+    "bytes": 436726,
+    "stored": "20261224-204212-c-santioni-spirits-1-visit.webp"
+   },
+   {
+    "file": "santioni-spirits-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "229af88858e3dea4a2f7ff0843ad1ce43e07d989a803cca20e5d6e2d355a9267",
+    "bytes": 369246,
+    "stored": "20261224-204221-c-santioni-spirits-2-motion.webp"
+   },
+   {
+    "file": "santioni-spirits-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "1482e728dbebd0232730d25f5a00e2d279078447b4006baa28d5bedbc580c256",
+    "bytes": 132298,
+    "stored": "20261224-204223-c-santioni-spirits-3-phone.webp"
+   }
+  ]
  }
 }
