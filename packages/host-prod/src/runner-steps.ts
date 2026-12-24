@@ -58,6 +58,8 @@ export type RunnerWiring = {
   watches?: OrderWatch[];
   /** The senior seats that decide the team's waiting matters. */
   teamSeat?: TeamSeat;
+  /** Joins the makers and ports again, in place. */
+  rejoin?: () => Promise<void>;
   /** Writes each paid order's read-back page. */
   readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
@@ -275,7 +277,10 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
     ...(w.readBack ? [readBackStep(h, w.readBack)] : []),
     ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
-      w.teamSeat)] : []),
+      w.teamSeat, async (client) => {
+        await w.rejoin?.();
+        await ranOrThrow(jobsEnv(h, w, owner), client, h.time.iso());
+      })] : []),
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),

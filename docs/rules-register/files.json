@@ -28836,7 +28836,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// neither seat settled it: it is held and said so, never ",
+    "// neither seat settling it: it is held and said so, never ",
     "dropped"
    ],
    "check": "code",

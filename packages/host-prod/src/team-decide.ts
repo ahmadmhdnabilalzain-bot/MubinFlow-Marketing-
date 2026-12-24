@@ -7,28 +7,34 @@ import {
   plainProblems, queueClientMessage, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import type { Seat } from "./read-back-website";
+import type { Fix } from "./team-fixes";
 import { TEAM_QUEUE, TEAM_WORK, type QueueSource, type Work }
   from "./team-queue";
 
 export type DecideDeps = { records: ServiceRecords; at: string;
   /** null: no seat may be asked now, so nothing is decided. */
   seat: (client: string) => Promise<Seat | null>;
-  retry: (client: string, job: string) => boolean;
+  fixes: Record<string, Fix>;
   host: Parameters<typeof queueClientMessage>[0]["host"];
   owner: (client: string, about: string[]) => Promise<void> };
 
 const SEATS = ["account-manager", "managing-director"] as const;
 const NAMES = { "account-manager": "Account manager",
   "managing-director": "Managing director" } as const;
-type Act = "retry" | "tell-client" | "hold" | "owner";
+/** An act that does not mend the matter is weighed again after an
+ * hour; after three of them it is no longer offered. */
+export const MOST_TRIES = 3;
+const AGAIN_MS = 3_600_000;
+type Act = string;
 type Choice = { act: Act; why: string; en?: string; ar?: string;
   about?: "money" | "legal" };
-type Done = Work & { retried?: boolean };
+type Done = Work & { tries?: number; again?: string };
 
-const system = (acts: string[]) => "A matter is waiting on the agency's "
+const system = (acts: string[], fix?: Fix) => "A matter is waiting on the agency's "
   + "queue and no person will look at it: you decide and it is done. "
-  + `Choose one act of: ${acts.join(", ")}, unsettled. "retry" tries the `
-  + 'launch again. "tell-client" sends the client the plain message you '
+  + `Choose one act of: ${acts.join(", ")}, unsettled. `
+  + (fix ? `"${fix.act}" ${fix.says}. ` : "")
+  + '"tell-client" sends the client the plain message you '
   + 'write in "en" and "ar": the truth, what happens next, never a '
   + 'promise of money, no ids. "hold" leaves it, when the cause clears by '
   + 'itself. "owner" only for money or a legal matter, with "about": '
@@ -55,11 +61,12 @@ function choiceOf(text: string, acts: string[]): Choice | null {
   return plain ? c as Choice : null;
 }
 
-async function decide(ask: Seat, m: QueueSource, acts: string[]) {
+async function decide(ask: Seat, m: QueueSource, acts: string[],
+  fix?: Fix) {
   const task = JSON.stringify({ client: m.client, order: m.order,
     kind: m.kind, since: m.at, recorded: m.reasons ?? [] });
   for (const seat of SEATS) {
-    const { text } = await ask({ seat, system: system(acts), task,
+    const { text } = await ask({ seat, system: system(acts, fix), task,
       actions: ["client-comms"] });
     const choice = choiceOf(text, acts);
     if (choice) return { seat, choice };
@@ -68,10 +75,14 @@ async function decide(ask: Seat, m: QueueSource, acts: string[]) {
 }
 
 async function carryOut(d: DecideDeps, key: string, m: QueueSource,
-  c: Choice): Promise<string> {
-  if (c.act === "retry") {
-    return d.retry(m.client, m.order!) ? "the launch is tried again"
-      : "no launch is held: nothing to try again";
+  c: Choice, fix?: Fix): Promise<string> {
+  if (fix && c.act === fix.act) {
+    try {
+      return await fix.run(m, key);
+    } catch (x) {
+      console.error(`act failed: ${fix.act} on ${key}: ${String(x)}`);
+      return `${fix.act} failed: ${String(x).slice(0, 200)}`;
+    }
   }
   if (c.act === "tell-client") {
     await queueClientMessage({ host: d.host, records: d.records }, {
@@ -86,24 +97,40 @@ async function carryOut(d: DecideDeps, key: string, m: QueueSource,
   return "left to clear by itself";
 }
 
-async function one(d: DecideDeps, key: string, m: QueueSource) {
-  const had = await d.records.get<Done>(TEAM_WORK, key);
-  if (had?.of === m.at) return null;
+async function settle(d: DecideDeps, m: QueueSource, fix?: Fix) {
+  // a price is the owner's: no seat is asked
+  if (m.kind === "price-not-set") {
+    return { seat: "managing-director" as const, choice: { act: "owner",
+      about: "money", why: "a price is the owner's" } as Choice };
+  }
   const ask = await d.seat(m.client);
   if (!ask) return null;
-  const canRetry = m.kind === "launch-stuck" && !had?.retried
-    && m.order !== undefined;
-  const acts = [...canRetry ? ["retry"] : [], "tell-client", "hold",
-    "owner"];
-  const got = await decide(ask, m, acts);
-  // neither seat settled it: it is held and said so, never dropped
-  const seat = got?.seat ?? "managing-director";
-  const choice: Choice = got?.choice
-    ?? { act: "hold", why: "neither seat settled it" };
-  const did = await carryOut(d, key, m, choice);
+  const acts = [...fix ? [fix.act] : [], "tell-client", "hold", "owner"];
+  // neither seat settling it: it is held and said so, never dropped
+  return await decide(ask, m, acts, fix) ?? {
+    seat: "managing-director" as const,
+    choice: { act: "hold", why: "neither seat settled it" } as Choice };
+}
+
+async function one(d: DecideDeps, key: string, m: QueueSource) {
+  const had = await d.records.get<Done>(TEAM_WORK, key);
+  const due = had?.again !== undefined && had.again <= d.at;
+  if (had?.of === m.at && !due) return null;
+  // a matter a person holds stays theirs
+  if (had?.of === m.at && had.takenBy
+    && !(had.takenBy.id in NAMES)) return null;
+  const tries = had?.tries ?? 0;
+  const fix = tries < MOST_TRIES ? d.fixes[m.kind] : undefined;
+  const got = await settle(d, m, fix);
+  if (!got) return null;
+  const { seat, choice } = got;
+  const tried = fix !== undefined && choice.act === fix.act;
+  const did = await carryOut(d, key, m, choice, fix);
   const by = { id: seat, name: NAMES[seat], at: d.at };
   const kept: Done = { of: m.at, takenBy: by,
-    retried: had?.retried === true || choice.act === "retry",
+    tries: tries + (tried ? 1 : 0),
+    ...(tried ? { again: new Date(Date.parse(d.at) + AGAIN_MS)
+      .toISOString() } : {}),
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
       act: "taken", note: `${did}: ${choice.why}`.slice(0, 500) }] };
   await d.records.put(TEAM_WORK, key, kept);

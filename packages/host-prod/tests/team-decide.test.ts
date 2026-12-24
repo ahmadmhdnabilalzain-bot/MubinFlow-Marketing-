@@ -5,6 +5,7 @@ import { memoryRecords, queuedMessages }
   from "@payroll/marketing-worker-service";
 import { describe, expect, it } from "vitest";
 import { decideMatters, type DecideDeps } from "../src/team-decide";
+import { hostTeamSeat } from "../src/team-decide-step";
 import { listQueue } from "../src/team-queue";
 
 const AT = "2026-12-24T10:00:00.000Z";
@@ -24,7 +25,11 @@ async function rig(answers: Record<string, string>,
       asked.push(a.seat);
       return { text: answers[a.seat] ?? "I cannot say" };
     },
-    retry: (c, j) => retried.push(`${c}/${j}`) > 0,
+    fixes: { "launch-stuck": { act: "retry", says: "tries again",
+      run: async (m) => {
+        retried.push(`${m.client}/${m.order}`);
+        return "the launch is tried again";
+      } } },
     host: { ports: { notify: { put: async () => ({ ok: true }) },
       store: { get: async () => ({ ok: false }) } } } as never,
     owner: async (_c, about) => void owner.push(about) };
@@ -68,6 +73,31 @@ describe("a waiting matter is decided by a seat", () => {
     const r = await rig({ "account-manager": say("retry") }, "ads-held");
     await decideMatters(r.d);
     expect(r.retried).toEqual([]);
+  });
+  it("tries an act three times at most, an hour apart", async () => {
+    const r = await rig({ "account-manager": say("retry") });
+    for (const h of [10, 10, 11, 12, 13, 14]) {
+      await decideMatters({ ...r.d, at: `2026-12-24T${h}:00:00.000Z` });
+    }
+    expect(r.retried).toHaveLength(3);
+  });
+  it("sends a price to the owner and asks no seat", async () => {
+    const r = await rig({}, "price-not-set");
+    await decideMatters(r.d);
+    expect(r.asked).toEqual([]);
+    expect(r.owner).toHaveLength(1);
+  });
+  it("has the seats act once the review hold is lifted", async () => {
+    const reader = async () => async () => say("retry");
+    const config = (held: boolean) => async () =>
+      ({ loopConfig: () => ({ reviewHold: { held } }) });
+    const r = await rig({});
+    await decideMatters({ ...r.d,
+      seat: await hostTeamSeat({}, config(true), reader) });
+    expect(r.retried).toEqual([]);
+    await decideMatters({ ...r.d,
+      seat: await hostTeamSeat({}, config(false), reader) });
+    expect(r.retried).toEqual(["cafe/J1"]);
   });
   it("leaves alone a matter when no seat may be asked", async () => {
     const r = await rig({});

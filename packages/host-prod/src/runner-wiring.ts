@@ -222,6 +222,10 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
   self.w = wired;
+  wired.rejoin = async () => {
+    const fresh = await wiringOf(h, env, seams);
+    Object.assign(wired, fresh, { rejoin: wired.rejoin });
+  };
   reportJobs(h, jobPorts(h, wired));
   return wired;
 }
