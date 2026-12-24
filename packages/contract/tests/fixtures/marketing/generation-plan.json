@@ -446,7 +446,7 @@
         "promptData": {
           "$lines": [
             "Warm acoustic instrumental, light oud and",
-            "soft percussion, unhurried, 22 seconds,",
+            "soft percussion, unhurried, 33 seconds,",
             "clean ending."
           ]
         },
@@ -464,7 +464,7 @@
         "after": [],
         "estimate": 200000,
         "accept": [
-          "Length is 22 seconds with a clean end",
+          "Length is 33 seconds with a clean end",
           "No vocals and no sample of a known tune",
           "Quiet enough under a voice at the same level"
         ],

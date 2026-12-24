@@ -13,6 +13,7 @@ the CRO specialist. Playbook:
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | superseded
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Period: <ISO week, YYYY-Www>
 - Built from: `paid-report` v<n>, `social-report` v<n>, `ranking-report`
   v<n>, `lifecycle-report` v<n>, `publishing-log` v<n>

@@ -4,6 +4,7 @@
 - Version: v1, 2027-04-19
 - Author: `social-media-manager`
 - Status: in review
+- Sign-off: `account-manager`, not yet given
 - Built from: `publishing-log` v3, `engagement-log` v3,
   `content-calendar` v2
 

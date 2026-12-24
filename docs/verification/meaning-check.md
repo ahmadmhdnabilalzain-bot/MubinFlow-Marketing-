@@ -83,6 +83,8 @@ refuse. The counts above do not include these.
 
 ## word check still refusing
 
+- [W] drawn-lines: code-drawn background names in plan text
+- [W] site-product-page: approval words in page copy
 - [W] readiness-mark: a live or coming-soon mark by a product (5bk)
 - [all] make-meta: tool and session words
 - [W L SC U] pre-make: prompt words (neon, stock, emoji, Arabic letters)

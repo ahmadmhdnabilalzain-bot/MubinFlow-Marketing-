@@ -51,7 +51,7 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"b2761ab455",
+   "hash":"b3cfdfd8b7",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
@@ -69,7 +69,7 @@
   ]},
   {"file":
    "analysis-quality-metrics.md",
-   "hash":"c91ab46410",
+   "hash":"76ad293c62",
    "tags":[
    "ssim","psnr","frame","vmaf","encode","ffmpeg","libvmaf","mean"
   ],"sections":[
@@ -199,9 +199,9 @@
   ]},
   {"file":
    "cutting-and-stream-copy.md",
-   "hash":"908e2bcbc7",
+   "hash":"165bca2a72",
    "tags":[
-   "copy","starts","file","frames","lists","time","re-encode","reads"
+   "copy","starts","file","frames","lists","reads","time","re-encode"
   ],"sections":[
    [1,1,"Cutting and stream copy"],
    [20,2,"The decision"],
@@ -384,9 +384,9 @@
   ]},
   {"file":
    "judging-an-ffmpeg-output.md",
-   "hash":"5a962e269c",
+   "hash":"0cd2165402",
    "tags":[
-   "check","file","frame","measures","rate","agent","judging","arabic"
+   "check","file","frame","judging","measures","rate","agent","arabic"
   ],"sections":[
    [1,1,"Judging an FFmpeg output"],
    [16,2,"Measured by the agent, and judged by a reviewing agent"],
@@ -398,7 +398,7 @@
   ]},
   {"file":
    "overlays-and-logos.md",
-   "hash":"143c93cc61",
+   "hash":"774ff52615",
    "tags":[
    "logos","overlays","frame","alpha","fade","areas","copy","ffmpeg"
   ],"sections":[
@@ -430,9 +430,9 @@
   ]},
   {"file":
    "platform-handoff.md",
-   "hash":"2c97ecd7e9",
+   "hash":"829722b0a4",
    "tags":[
-   "file","master","platform","platform-specs","rates","reads",
+   "file","master","platform","platform-specs","reads","rates",
    "faststart","probe"
   ],"sections":[
    [1,1,"Platform hand-off"],
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"7f75ad31e5",
+   "hash":"7890ca7540",
    "tags":[
    "files","spec","platform","matrix","ad5s","every","json","caption"
   ],"sections":[
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"8b454ea397",
+   "hash":"146b003a89",
    "tags":[
    "rates","frame","flavour","table","reads","file","proxy","target"
   ],"sections":[
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"6ade6fc2ea",
+   "hash":"2a72d77765",
    "tags":[
    "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[
@@ -599,7 +599,7 @@
   ]},
   {"file":
    "scaling-and-aspect.md",
-   "hash":"7bff478091",
+   "hash":"10dcb08d70",
    "tags":[
    "cropped","aspect","scale","flags","lanczos","ratio","file","size"
   ],"sections":[
@@ -694,7 +694,7 @@
   ]},
   {"file":
    "stills-and-contact-sheets.md",
-   "hash":"dccf2c4583",
+   "hash":"4d2cbe0b3f",
    "tags":[
    "frame","sheets","frames","ffmpeg","grabs","time","thumbnails","jpeg"
   ],"sections":[
@@ -728,9 +728,9 @@
   ]},
   {"file":
    "subtitles-soft-and-burned.md",
-   "hash":"eba08f2454",
+   "hash":"a2dbe65a81",
    "tags":[
-   "captions","file","burned","soft","text","tracks","platform","size"
+   "captions","file","burned","soft","text","tracks","platform","reads"
   ],"sections":[
    [1,1,"Subtitles: soft tracks and burned-in captions"],
    [16,2,"Soft or burned"],

@@ -11,6 +11,9 @@
   "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
+  "packages/marketing/src/marketing/services/intake-chat-history.ts":
+    [1, "s"],
+  "apps/web/src/server/earlier-lines.ts": [1, "s"],
   "packages/worker-service/src/order-read-back.ts": [1, "s"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],

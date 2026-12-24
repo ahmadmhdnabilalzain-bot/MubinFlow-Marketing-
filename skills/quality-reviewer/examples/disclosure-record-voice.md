@@ -1,6 +1,6 @@
 # Disclosure record: Sahaab, your first visit (`disclosure-record`)
 
-Sahaab Skin Clinic (fictional), a 20-second Reels ad with a synthetic
+Sahaab Skin Clinic (fictional), a 30-second reel with a synthetic
 Arabic voice-over that explains how a consultation works. No claims
 about results. Footage is the clinic's real reception and a generated
 sign-in animation. TikTok and Instagram, paid.
@@ -49,7 +49,7 @@ sign-in animation. TikTok and Instagram, paid.
 
 ## 5. Visible label
 Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "AI-generated
-voice". Two lines, lower third, 9:16 safe area, 0.0 to 20.0 s (the
+voice". Two lines, lower third, 9:16 safe area, 0.0 to 30.0 s (the
 voice runs the whole piece), 3.2 per cent of the short side, white on
 a teal bar, 4.5:1 or better [S1].
 

@@ -4,7 +4,7 @@ Verified: 2026-12-24
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Meta's present prompting page holds where it and the older cookbook
 disagree. Writers are handed one text, the whole guide

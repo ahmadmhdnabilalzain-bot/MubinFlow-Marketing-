@@ -6,7 +6,10 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIMITS } from './site-optimise.mjs';
+
+// Over this the late load is worth a second request: it is when the step
+// is taken, never a ceiling on any file.
+const SPLIT_OVER = 200 * 1024;
 
 export const sri = (buf) => `sha256-${crypto.createHash('sha256')
   .update(buf).digest('base64')}`;
@@ -26,7 +29,7 @@ export function splitRuntime(dir, file, code, split) {
   fs.mkdirSync(dir, { recursive: true });
   const late = path.join(dir, lateName(file));
   fs.rmSync(late, { force: true });
-  if (!split || Buffer.byteLength(code) <= LIMITS.firstScripts) {
+  if (!split || Buffer.byteLength(code) <= SPLIT_OVER) {
     fs.writeFileSync(path.join(dir, file), code);
     return { hashes: [sri(code)] };
   }

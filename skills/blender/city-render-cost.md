@@ -4,7 +4,7 @@ Verified: 2026-12-13 (bpy 5.3.1, run headless on 4 CPU cores, no GPU;
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 manual 5.3; rented-GPU prices read 2026-12-10 [S23][S24]).
 Defaults (samples, bounces, clamp, camera, clip, motion blur) re-run on

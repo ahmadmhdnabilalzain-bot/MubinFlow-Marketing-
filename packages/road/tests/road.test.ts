@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, it } from "vitest";
+import { afterAll, beforeAll, describe, it, vi } from "vitest";
 import { openRoad, type Road } from "../src";
 import { pieceChain } from "../src/steps-piece-gap";
 import {
@@ -24,6 +24,13 @@ import {
 import { silenceRefused } from "../src/steps-silence";
 import { filmFinishRefused, finishPicture } from "../src/steps-finish";
 import { linkBySignIn, setUp, signUp } from "../src/steps-start";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../org/prices.json", () =>
+  import("../../engine/tests/marketing/frozen-prices.json"));
+// sign-up reads its table from a file: the same frozen one
+vi.stubEnv("MARKETING_PRICES_FILE", path.resolve(import.meta.dirname,
+  "../../engine/tests/marketing/frozen-prices.json"));
 
 let r: Road;
 beforeAll(async () => { r = await openRoad(); });
