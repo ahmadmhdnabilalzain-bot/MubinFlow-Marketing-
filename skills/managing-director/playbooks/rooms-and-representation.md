@@ -98,7 +98,7 @@ their written consent.
 ## Worked example
 
 Tharwa Advisory asks for a written proposal for Hessa, Arjun and a finance
-director. Fee AED 14,000 per period (invented), on record. Room map: Hessa
+director. No price is set yet (5ca), so no fee is on record. Room map: Hessa
 signs, Arjun runs the process, the finance director worries about the 60-day
 cycle. Script leads with their goal of 25 qualified leads a month at AED 900
 or less each; price as in the framework; the finance director's question on

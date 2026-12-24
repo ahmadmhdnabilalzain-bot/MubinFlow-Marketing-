@@ -11,9 +11,10 @@
 Return. The film is strong in the opening and the shots are inside
 their clean ranges. Three findings: the Arabic price caption lacks
 its period, the true peak is over the limit on the export, and the
-last frame holds the offer for under a second. Length 24 s; the
-piece's first-attempt share is 7 of 9 (0.78; interval about 0.45 to
-0.94, so watch, not act).
+last frame holds the offer for under a second. Length 24 s: a paid
+ad, so it keeps an ad's length, not a reel's 30 to 45 s; the piece's
+first-attempt share is 7 of 9 (0.78; interval about 0.45 to 0.94, so
+watch, not act).
 
 ## The file
 Checksum equals the delivery sheet's; the file decodes whole; version

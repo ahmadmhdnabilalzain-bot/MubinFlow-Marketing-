@@ -45,7 +45,7 @@ it says not set, write `price not set yet`):
 
 Package 1 is a list of piece ids taken from the same calendar rows,
 so nothing is re-planned. The price is not worked out per client:
-show the fixed price and what each package holds. The signed
+show what each package holds, with no figure. The signed
 `cost-model` is made first because it checks the margin; if the
 costing analyst flags a plan whose cost passes half the price, the
 managing-director sees it before the recommendation goes out. Done when each

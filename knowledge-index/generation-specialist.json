@@ -17,7 +17,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e0002344d5",
+   "hash":"1dd379a525",
    "tags":[
    "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
@@ -73,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"20cba08f1d",
+   "hash":"2851e08833",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -163,15 +163,15 @@
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
-   "hash":"7a47d2d642",
+   "hash":"c65ce9ed1e",
    "tags":[
    "generations","shots","free","pass","card","estimate","first","limit"
   ],"sections":[
    [1,1,"Example: a 20 s film on a small reserve (invented clien…"],
-   [8,2,"Money (method: made seconds x estimate, then the hold)"],
-   [23,2,"Order of work"],
-   [31,2,"To the Creative Director"],
-   [41,2,"Accept rows per shot"]
+   [9,2,"Money (method: made seconds x estimate, then the hold)"],
+   [24,2,"Order of work"],
+   [32,2,"To the Creative Director"],
+   [42,2,"Accept rows per shot"]
   ]},
   {"file":
    "glass-ferry-trailer-plates.md",
@@ -392,7 +392,7 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"6bd082ffd8",
+   "hash":"4b8852b212",
    "tags":[
    "step","check","editor","generated","arabic","film","chain","model"
   ],"sections":[
@@ -400,10 +400,10 @@
    [11,2,"The chain, step by step"],
    [63,2,"The rule for every row"],
    [71,2,"What the agent cannot do in the chain"],
-   [77,2,"Worked example: Rimal Roastery, 15-second Reel"],
-   [87,2,"Failure modes"],
-   [95,2,"Choosing"],
-   [110,2,"Decision rule"]
+   [78,2,"Worked example: Rimal Roastery, 15-second Reel"],
+   [88,2,"Failure modes"],
+   [96,2,"Choosing"],
+   [111,2,"Decision rule"]
   ]},
   {"file":
    "arabic-in-images.md",
@@ -1702,20 +1702,20 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"7f4d458a4a",
+   "hash":"2428c328da",
    "tags":[
-   "judgment","line","clip","voice","route","mouth","words","face"
+   "voice","clip","judgment","line","mouth","words","face","person"
   ],"sections":[
    [1,1,"Playbook: speech to camera"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [81,2,"Choosing"],
-   [95,2,"Decision points"],
-   [106,2,"Quality gate"],
-   [111,2,"Output"],
-   [117,2,"Failure modes"],
-   [135,2,"Effort"]
+   [72,2,"Choosing"],
+   [86,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [102,2,"Output"],
+   [107,2,"Failure modes"],
+   [125,2,"Effort"]
   ]},
   {"file":
    "stall-plan-no-photographs.md",

@@ -87,7 +87,7 @@ const RUNS: Record<string, Rec[]> = {
 
 const entry = (id: string, kind: string, words: string, state: string,
   at: string, page: string): Rec => ({ id, kind, words, state, at, page,
-  lang: "en", heldForPerson: kind === "complaint" });
+  lang: "en" });
 
 const SUPPORT: Record<string, Rec[]> = {
   "harbour-loaf": [entry("tk-1", "complaint", "A post went out with the "

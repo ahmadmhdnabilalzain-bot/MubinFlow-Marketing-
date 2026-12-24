@@ -212,8 +212,18 @@
  ],
  "notGeneration": [
     {
-      "why": "a no-paid proof: media_make with the writer and fal stood in",
-      "files": ["tools/prompt-door-make-scenario.mjs"]
+      "why": "a judge: the director reviews named pages of an order",
+      "files": ["tools/lib/copy-review-command.mjs"]
+    },
+    {
+      "why": "practice talks: played clients and judges, metered; no order",
+      "files": ["packages/e2e-agency/src/practice/sessions.ts"]
+    },
+    {
+      "why": "no-paid proofs of the prompt door, writer and vendor stood in",
+      "files": ["tools/prompt-door-make-scenario.mjs",
+        "tools/lib/prompt-pair-testkit.mjs",
+        "tools/prompt-pair-scenario.mjs"]
     },
   {
    "why": "a stand-in proof of the gateway's refusal; no model, no vendor",

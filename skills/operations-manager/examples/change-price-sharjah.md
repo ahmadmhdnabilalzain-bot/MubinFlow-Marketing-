@@ -25,32 +25,30 @@ Each of the 96 hours has one label and one scope line. About a third
 
 Out-of-scope cost = 30 x AED 140 + AED 450 of Arabic proofing runs
 = AED 4,650. The price of a new order is the owner's (4qr,
-4ml): the owner sets AED 14,000 for the out-of-scope hours. The cost is
+4ml): no price is set yet (5ca), so none is written here. The cost is
 shown with the margin and is never the base of the price.
 
 ## Step 3. Over-volume hours, costed the same way
 
-16 x AED 140 = AED 2,240 of cost; the owner sets AED 5,000. Over volume
+16 x AED 140 = AED 2,240 of cost. Over volume
 is named apart from out of scope so the client sees the cap, not a
-surcharge. The owner's total for the order is AED 19,000.
+surcharge. The order's total is the owner's to set.
 
 ## The script's output
 
 ```
 scripts/change-price.mjs --rate 140 --in 50 --over 16 --out 30 \
-  --extras 450 --price 19000
+  --extras 450 --price <owner's price>
 in scope: 50 h, not priced
 out of scope: cost AED 4650
 over volume: cost AED 2240
-total: cost AED 6890, owner's price AED 19000, margin AED 12110
-flag: none; cost is within half the price
+total: cost AED 6890, owner's price: not set yet
 contrast only: AED 6890 of cost was worked unpaid
 ```
 
 ## What goes to the account manager
 
 While pricing is parked the account manager gets the hours and the
-AED 6,890 of cost only; no price goes to the client, and the AED 19,000
-above only shows how the script runs. The cost is what the agency
+AED 6,890 of cost only; no price goes to the client. The cost is what the agency
 carried with no order. Hold any new out-of-scope request until a new
 order is paid.

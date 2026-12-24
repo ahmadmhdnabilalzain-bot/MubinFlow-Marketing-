@@ -120,7 +120,8 @@ out in 6. Never on top of the element being demonstrated.
 
 ## Checks
 
-From sampled frames (one at every state, plus first and last), and
+From code measures and the watching note (one at every state, plus first and
+last), and
 the spec:
 
 1. Every label equals the parity list.

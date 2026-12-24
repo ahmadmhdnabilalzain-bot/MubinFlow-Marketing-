@@ -76,7 +76,7 @@ Budget in bytes and frames on a phone:
   shader over a picture; no shader draws a ground of its own (5bc).
 - Particles only over a real picture, never forming one; no blur filter on
   blocks over 2 lines.
-- Lottie: icons 30 KB or less, hero 100 KB or less; above 250 KB use video
+- Lottie aims: icons 30 KB, hero 100 KB; far above 250 KB try video
   ([reduced motion and Lottie weight](../reduced-motion-and-lottie-weight.md)).
 - Touch has no hover: the hover-only techniques (1, 3, 15, 55, 63, 66, 68, 72,
   75) are skipped on touch; give touch the press and focus states instead.

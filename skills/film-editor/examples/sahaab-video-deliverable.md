@@ -18,7 +18,8 @@
 
 ## Summary
 - Piece id: c0310
-- Job: a 22-second film on the first consultation, for Instagram Reels
+- Job: a 22-second teaser (a teaser keeps its own length) on the first
+  consultation, for Instagram Reels
   in Arabic and English; no treatment is shown and no result is claimed.
 - Leading piece: no
 

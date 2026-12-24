@@ -1,0 +1,27 @@
+# A complaint, 2026-12-24
+# node --import tsx lab/w-no-operator/complaint-live.mjs <dir> <answer>
+SEAT account-manager, round 1
+support pass 
+{"answered":1,"escalated":0,"held":0,"owner":0,"failed":0,"deferred":0}
+help-ticket {"id":"tk-demo-bakery-0001","state":"open"}
+support-entry 
+{"id":"sp-demo-bakery-0001","seat":"account-manager","state":"open"}
+support-reply 
+{"id":"sp-demo-bakery-0001/r1","seat":"account-manager","outcome":"answered"}
+client-message {"reason":"support-received","en":"We have your message and 
+will reply by e-mail.","ar":"وصلتنا رسالتك وسنردّ عليك 
+بالبريد الإلكتروني."}
+client-message {"reason":"support-reply","en":"I am very sorry that two 
+customers were told you were shut. We will correct your closing time to 9 in 
+the evening, in both English and Arabic, free of charge. Please tell me: does 
+9 apply every day you are open? If any day differs, send me that day's hours. 
+As we do not host your site, the corrected files will need to be put online 
+using the set-up guides.","ar":"نعتذر بشدة لأن اثنين من 
+عملائكم ظهر لهما أن المحل مغلق. سنصحح وقت 
+الإغلاق إلى التاسعة مساءً في النسختين 
+العربية والإنجليزية دون أي رسوم. يُرجى 
+إفادتنا: هل ينطبق وقت التاسعة على جميع 
+أيام العمل؟ وإن كان هناك يوم مختلف، 
+فأرسلوا إلينا ساعاته. ونظرًا إلى أننا لا 
+نستضيف موقعكم، فسيلزم رفع الملفات المصححة 
+باتباع أدلة الإعداد."}

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 22,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -123,8 +123,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "one calendar planned for 30, never planned again; the ",
-    "price is fixed, not worked"
+    "piece ids from the one calendar planned for 30, never ",
+    "planned again; the price"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17410,6 +17410,21 @@
    ]
   },
   {
+   "id": "org/settled/more-rulings-1224.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"file goes back with the reason; its size alone never ",
+    "does. An aim in MB\", ⏎ \"says\": \"5 MB at most\" },"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/more-social.json",
    "rules": 1,
    "kinds": "all",
@@ -17811,10 +17826,9 @@
    "rules": 38,
    "kinds": "website",
    "words": [
-    "\"No fixed whole-page ceiling. Budget what must arrive ",
-    "before the first\", ⏎ \"at\": ",
-    "\"skills/web-developer/frameworks/never-ship-may-bend.md:12",
-    "1\","
+    "\"the reason; its size alone never does. An aim in MB may ",
+    "be told as an\", ⏎ \"aim. What refuses is what a visitor ",
+    "feels on the finished page.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22827,21 +22841,6 @@
     "// a reference which we can never go below\". The 4dw set ",
     "is the ceiling ⏎ // can capture them. Sites are studied in ",
     "our own words and never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-help-ticket.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** A complaint is never answered by an agent (LEDGER ",
-    "4gj). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30914,21 +30913,6 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/help-ticket.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// complaint is held for a person, never answered by an ",
-    "agent"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -52254,8 +52238,8 @@
    "rules": 13,
    "kinds": "all",
    "words": [
-    "when. Legal wording and terms are never yours; only the ",
-    "two content package ⏎ ## What a senior does, and refuses"
+    "when. Legal wording and terms are never yours; no price ",
+    "figure is stated (see ⏎ ## What a senior does, and refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52266,7 +52250,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-domain-email.md",
-   "rules": 21,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "client's domain, site login or email must be set up or ",
@@ -52313,7 +52297,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-meta.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "repaired, or a screen must be described step by step. The ",
@@ -56230,7 +56214,7 @@
   },
   {
    "id": "skills/compliance/digital-accessibility.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "email, video or ad that real people must be able to use, ",
@@ -57698,8 +57682,8 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "and luminance series; you do not watch, so what only a ",
-    "viewer can judge ⏎ 5. Mark what the blind viewers ",
+    "luminance series) and the watching note, never frames of a ",
+    "video (4ox); you do ⏎ 5. Mark what the blind viewers ",
     "(`viewer-frames`) must read: faces,"
    ],
    "check": "review",
@@ -58110,12 +58094,12 @@
   },
   {
    "id": "skills/compositor/tools.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Limits**: it refuses cut-out, relight, removal, ",
-    "enlargement and ⏎ - Gate: a pass needs its earlier pass ",
-    "signed. The host refuses a `composite`"
+    "enlargement and ⏎ series) and the watching note, never ",
+    "from frames of a video (4ox)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60655,8 +60639,8 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "are 1080p or 720p only, never 4K. A still may be larger ",
-    "when print or ⏎ - Coverage ratios do not apply: an ",
+    "are 1080p or 720p only, never 4K. A still is 2K at most ",
+    "for screens and ⏎ - Coverage ratios do not apply: an ",
     "outpaint is a pass on a made"
    ],
    "check": "review",
@@ -62828,7 +62812,7 @@
   },
   {
    "id": "skills/creative-director/library/j9/email-web-app-direction.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "what the director must see. ⏎ - Rule: above the fold must ",
@@ -64489,7 +64473,7 @@
   },
   {
    "id": "skills/crm-email-specialist/library/g6/accessible-email.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "not a legal claim: never write that an email \"complies\" ",
@@ -65401,7 +65385,7 @@
     "skills/cro-specialist/frameworks/accessibility-for-conve",
     "rsion.md"
    ],
-   "rules": 13,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Never write that a page \"is compliant\" or \"meets the law\": ",
@@ -65506,7 +65490,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/calls-to-action.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "3. Match the promise of the preceding copy; a \"free quote\" ",
@@ -65704,7 +65688,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/page-speed-and-mobile.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "A page passes only if all three meet the target. Field ",
@@ -67342,7 +67326,7 @@
   },
   {
    "id": "skills/design-foundations/phone/forms-and-keyboards.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "- Do not use `type=\"number\"` for phone numbers, card ",
@@ -67374,7 +67358,7 @@
   },
   {
    "id": "skills/design-foundations/phone/thumb-zones-and-targets.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "when asked how big a tap target must be. ⏎ thumb, and ",
@@ -73168,7 +73152,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/ai-production-chain.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A generated piece is never one tool. It is a chain of ",
@@ -74519,7 +74503,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/speech-to-camera.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "often at first attempt, because the model must make a ",
@@ -75629,7 +75613,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/product-interface.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "A design must never show a function, workflow, integration ",
@@ -75927,12 +75911,12 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/wcag-22-design.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "chat bubbles). Design sticky parts so they never cover the ",
-    "focus. ⏎ - 2.5.8 Target Size (Minimum), AA: pointer ",
-    "targets at least 24 x 24 CSS"
+    "focus. ⏎ - 3.3.7 Redundant Entry, A: do not make people ",
+    "retype what they gave"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76841,7 +76825,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/paid-ads.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "(conversions never above clicks, clicks never above ",
@@ -77014,7 +76998,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
@@ -77172,12 +77156,12 @@
   },
   {
    "id": "skills/graphic-designer/tools.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (above 2K only when print needs it, ",
-    "upscaled from an"
+    "that could not be measured says so, and is never filled ",
+    "in."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79730,8 +79714,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "per period (invented: the owner sets it, never cost times ",
-    "a number);"
+    "yet (5ca): call it P a period (the owner sets it, never ",
+    "cost times a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80659,7 +80643,7 @@
   },
   {
    "id": "skills/managing-director/playbooks/escalation-handling.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "activity under its stop rule and tells you at once; you do ",
@@ -85687,7 +85671,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -85767,7 +85751,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
@@ -87657,8 +87641,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "above Sadaf's AED 30,000 limit. We do not split it into ",
-    "two orders to"
+    "above Sadaf's AED 30,000 limit we do not split it into two ",
+    "orders to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94921,6 +94905,21 @@
    ]
   },
   {
+   "id": "skills/quality-reviewer/frameworks/rubric-by-deliverable.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "thing under review, never another kind's: a brand deck is ",
+    "not judged as a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/quality-reviewer/frameworks/sampling-power.md",
    "rules": 8,
    "kinds": "all",
@@ -95004,7 +95003,7 @@
   },
   {
    "id": "skills/quality-reviewer/frameworks/website-standard.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "means the page fails and is returned: do not score it. The ",
@@ -95074,7 +95073,7 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "for large text [S1]. Compute it, never judge it: the grey ",
@@ -95206,7 +95205,7 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/web-qa.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "on the same page. Never carry one category's score as the ",
@@ -105741,7 +105740,7 @@
   },
   {
    "id": "skills/video-production/software-demos.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "demonstration must not depict a function, workflow, ",
@@ -106258,7 +106257,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/accessibility-aa.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "\"Failure modes\" last. Target is WCAG 2.2 AA, never a claim ",
@@ -106545,7 +106544,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/frontend-feasibility.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "- Refuse to guess: a fact not measured is written \"not ",
@@ -109763,7 +109762,7 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-post-and-budgets.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "[judgment, measured here] Add hysteresis in production ",
@@ -109968,7 +109967,7 @@
   },
   {
    "id": "skills/web-developer/library/w2/playbook-story-scroll.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "The scene is never the only carrier of a fact. See ⏎ ",
@@ -110251,8 +110250,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "only if the product is spatial. ⏎ size, a short video loop ",
-    "under 1.5 MB only if it explains a flow"
+    "only if the product is spatial. ⏎ size, a short compressed ",
+    "video loop (aim 1.5 MB) only if it explains a flow"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110430,7 +110429,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/core-web-vitals.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "first screen does not need, but never the LCP image. ",
@@ -112026,7 +112025,7 @@
   },
   {
    "id": "skills/website-guide/owner-guide-2.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "count alone refuses one (4jh, 4qm, 4za, 4zc). Ads and post ",
