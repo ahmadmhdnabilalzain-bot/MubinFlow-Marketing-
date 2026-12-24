@@ -166,7 +166,7 @@ function bonusOf(f, own, kind) {
     + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
-function ownedPacks(root, role) {
+export function ownedPacks(root, role) {
   const owners = loadPool(root).owners ?? {};
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }
@@ -186,12 +186,14 @@ const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
 /** A list of links teaches a maker or a judge nothing; with `opened`
  * (the call's actions and the packs of the guides they opened) another
  * craft's page is out. The seat's own pack (skills/<seat>/) is never
- * another craft: a question its own page answers must reach it. */
-export function wanted(file, kind, opened, seat) {
+ * another craft: a question its own page answers must reach it. `mine`
+ * is every pack the seat owns, or the seat's name. */
+export function wanted(file, kind, opened, mine) {
   if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
   if (!opened) return true;
   const pack = packOf(file);
-  return (!pack || pack === seat || opened.packs.has(pack)
+  const own = typeof mine === "string" ? pack === mine : mine?.has(pack);
+  return (!pack || own || opened.packs.has(pack)
     || SHARED.includes(pack)) && !otherCraft(file, opened.actions);
 }
 
@@ -212,7 +214,8 @@ export function retrieve(o) {
   const own = ownedPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
     open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.opened, o.role));
+    .filter((f) => wanted(f.path, kind, o.opened,
+      new Set([...own, o.role])));
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))

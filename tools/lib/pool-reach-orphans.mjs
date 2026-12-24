@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { open } from "./knowledge-pool.mjs";
 import { loadMap, plan } from "./pool-map.mjs";
-import { wanted } from "./pool-retrieve.mjs";
+import { ownedPacks, wanted } from "./pool-retrieve.mjs";
 import { walk } from "./door-scan.mjs";
 
 const PACK = /^skills\/([^/]+)\//;
@@ -19,12 +19,13 @@ export function searchable(root, rows) {
     const kind = r.judge ? "review" : "make";
     const opened = { actions: r.ids, packs: new Set(r.must
       .map((f) => PACK.exec(f)?.[1]).filter(Boolean)) };
+    const mine = new Set([...ownedPacks(root, r.agent), r.agent]);
     for (const s of r.services) {
       for (const g of kinds[kind]) {
         const key = `${s}/${g}`;
         if (!files.has(key)) files.set(key, open(s, g, { root }).files);
         for (const f of files.get(key)) {
-          if (wanted(f.path, kind, opened, r.agent)) out.add(f.path);
+          if (wanted(f.path, kind, opened, mine)) out.add(f.path);
         }
       }
     }
