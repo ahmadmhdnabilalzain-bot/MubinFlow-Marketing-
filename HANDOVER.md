@@ -104,7 +104,8 @@ subsessions?" Six more started 11:22Z, none pays anything:
 what each system does, and an opening that is entered: press a panel and
 walk in through its screen. Concept 2 is "also fine". p-4 is not paid
 again. 2cdbK makes the full concept with his words; a new session builds
-the walk-in (2fSHW2wf5vguEizvWB, `claude/w-walk-in`). ASKED: live 3D for his site (the lead
+the walk-in:
+2fSHW2wf5vguEizvWB, `claude/w-walk-in`. ASKED: live 3D for his site (the lead
 recommends it; his walk-in needs it).
 
 ## Where each step stands (sessions: prefix session_013JoX)
