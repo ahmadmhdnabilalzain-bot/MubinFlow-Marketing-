@@ -13,9 +13,9 @@ no compliance and no regulator acceptance.
 
 ## Map
 
-- What the law text says, line 20; Words about products, 46; The claim ladder,
-  68; Clinic, specialty and service names, 94; Choosing the wording for a
-  brief, 110.
+- What the law text says, line 20; Words about products, 47; The claim ladder,
+  69; Clinic, specialty and service names, 95; Choosing the wording for a
+  brief, 111.
 
 ## What the law text says
 
@@ -141,6 +141,8 @@ director through the account manager.
 - Letting an educational frame carry a claim.
 - Upgrading a facility type or a doctor's grade.
 - Copying urgency lines from a retail template into a health ad.
+- Calling a patient `معاق`: the official phrase is `أصحاب الهمم`, with
+  `ذوي الإعاقة` in brackets [S5928].
 
 Guidance for marketers, not legal advice; check the primary source and
 note the date read before acting.
