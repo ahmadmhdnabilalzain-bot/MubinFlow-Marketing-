@@ -1179,7 +1179,7 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"34a394cf7d",
+   "hash":"8d0100c9fb",
    "tags":[
    "variants","arabic","anchor","accepted","ratio","assets","crop",
    "first"
@@ -1189,11 +1189,11 @@
    [13,2,"Inputs"],
    [19,2,"Choosing"],
    [29,2,"Steps"],
-   [72,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [85,2,"Worked example: Rimal Roastery, Ramadan box"],
-   [93,2,"Failure modes"],
-   [101,2,"Effort"]
+   [73,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [86,2,"Worked example: Rimal Roastery, Ramadan box"],
+   [94,2,"Failure modes"],
+   [102,2,"Effort"]
   ]},
   {"file":
    "blender-scene-then-render.md",
@@ -1701,7 +1701,7 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"92a34507b7",
+   "hash":"f21c6131a2",
    "tags":[
    "judgment","line","voice","clip","route","arabic","words","face"
   ],"sections":[

@@ -222,7 +222,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9b65111a82",
+   "hash":"123099fc57",
    "tags":[
    "judgment","dress","read","brand","pages","sheet","person",
    "compliance"
@@ -235,8 +235,8 @@
    [112,2,"Calendar and timing"],
    [125,2,"Language and voice"],
    [136,2,"Choosing"],
-   [149,2,"Traps"],
-   [160,2,"Worked mini-example"]
+   [150,2,"Traps"],
+   [161,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -1272,7 +1272,7 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"28d01b2c56",
+   "hash":"5b9be8ca76",
    "tags":[
    "page","here","judgment","site","test","blocking","field","pass"
   ],"sections":[

@@ -2331,7 +2331,7 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"73af817def",
+   "hash":"1a9ff703da",
    "tags":[
    "shots","film","seconds","line","scene","words","speaker","person"
   ],"sections":[
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"f05a72aa98",
+   "hash":"82ca9a4873",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2855,9 +2855,9 @@
    [81,2,"The peak-time method"],
    [99,2,"Monthly check: posted against planned"],
    [105,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [125,2,"Failure modes"],
-   [134,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [120,2,"Quality gate"],
+   [126,2,"Failure modes"],
+   [135,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",

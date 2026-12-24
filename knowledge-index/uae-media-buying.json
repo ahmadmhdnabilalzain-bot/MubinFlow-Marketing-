@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"47493ca0c9",
+   "hash":"ac33783f42",
    "tags":[
-   "read","buying","media","planning","measurement","client","screens",
-   "outdoor"
+   "read","buying","media","planning","measurement","client","outdoor",
+   "screens"
   ],"sections":[
    [16,1,"UAE media buying"],
-   [24,2,"How to use this pack"],
-   [42,2,"Principles"],
-   [57,2,"Router"],
-   [90,2,"Definition of done"],
-   [100,2,"Acting alone"]
+   [26,2,"How to use this pack"],
+   [44,2,"Principles"],
+   [59,2,"Router"],
+   [92,2,"Definition of done"],
+   [102,2,"Acting alone"]
   ]},
   {"file":
    "audio-radio.md",
@@ -110,10 +110,10 @@
   ]},
   {"file":
    "ooh-abu-dhabi-and-north.md",
-   "hash":"7b9c033b5b",
+   "hash":"722a9bb48b",
    "tags":[
-   "dhabi","permit","dubai","face","roads","mall","judgment",
-   "municipalities"
+   "dhabi","permit","dubai","face","roads","mall","municipalities",
+   "judgment"
   ],"sections":[
    [1,1,"Abu Dhabi and the northern emirates"],
    [9,2,"Abu Dhabi"],
@@ -124,7 +124,7 @@
   ]},
   {"file":
    "ooh-dubai.md",
-   "hash":"710f3a1591",
+   "hash":"f8cc0d3967",
    "tags":[
    "digital","rules","dubai","content","static","face","assets",
    "guidelines"
@@ -204,24 +204,24 @@
   ]},
   {"file":
    "route-map.md",
-   "hash":"43700070ff",
+   "hash":"f9e6527a8f",
    "tags":[
    "screens","media","outdoor","sells","judgment","radio","retail",
    "route"
   ],"sections":[
    [1,1,"Route map"],
    [9,2,"Choose by job"],
-   [23,2,"Who sells what"],
-   [45,2,"Budget bands (judgment)"],
-   [56,2,"Who does what"],
-   [64,2,"When the standard move is wrong"],
-   [73,2,"Choosing"]
+   [24,2,"Who sells what"],
+   [46,2,"Budget bands (judgment)"],
+   [57,2,"Who does what"],
+   [65,2,"When the standard move is wrong"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
-   "hash":"41f42b0a8e",
+   "hash":"f26a55ac44",
    "tags":[
-   "supports","publisher","published","retrieved","https","tier","title",
+   "supports","publisher","published","https","retrieved","tier","title",
    "advertising"
   ],"sections":[
    [1,1,"Sources"],

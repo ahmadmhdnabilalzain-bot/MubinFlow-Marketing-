@@ -38724,34 +38724,6 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43570",
-   "file": "org/knowledge-pool.json",
-   "line": 43570,
-   "words": [
-    "\"Retrieved 2026-12-06. Quotes are at most 25 words.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:43691",
-   "file": "org/knowledge-pool.json",
-   "line": 43691,
-   "words": [
-    "\"Retrieved 2026-12-10. Quotes are at most 25 words.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-pool.json:44019",
    "file": "org/knowledge-pool.json",
    "line": 44019,
