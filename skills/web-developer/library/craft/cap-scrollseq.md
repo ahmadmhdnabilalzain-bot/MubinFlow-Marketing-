@@ -39,16 +39,19 @@ own loop.
    background equal to the page ground so frame edges vanish. A
    headless three.js render with an HDRI works as a fast fallback but
    looks synthetic.
-3. Encode (`media_make` makes, it does not re-encode: ask the video
-   editor): AVIF (aom, crf 28, still picture), WebP
-   (quality 84), and video as VP9 and H.264, each with every frame a
-   keyframe (and, only for comparison, a normal GOP of 60).
-4. Three art sets, not one resized: `desk-l` 1440x900, `desk-s`
-   720x450 (same 150 frames), `phone` 450x900 with 60 frames and a
-   tighter, taller composition (product high, copy below).
-5. In the site: `site_workspace` seed the starter, write frames to
-   `public/seq/`, set `BEATS`, build, preview, then `site_check` at
-   eight widths and `site_look` at progress 0, 0.4 and 1.
+3. Encode the frames as AVIF (aom, crf 28, still picture) and pack
+   one frame set, as the starter's README shows. The import makes the
+   WebP copies, the 720 wide set and the stills; nothing else is
+   encoded by hand. A video source instead is VP9 and H.264, each with
+   every frame a keyframe (and, only for comparison, a GOP of 60).
+4. Two framings, not one cropped: the desk frames at 1440x900 (the
+   import resizes them to 720x450 for small desks) and 60 phone frames
+   at 450x900 with a tighter, taller composition (product high, copy
+   below).
+5. In the site: `site_workspace` seed the starter, `import` the frame
+   set into `public/seq`, set `BEATS`, build, preview, then
+   `site_check` at eight widths and `site_look` at progress 0, 0.4
+   and 1.
 
 ## Runtime (code pattern)
 

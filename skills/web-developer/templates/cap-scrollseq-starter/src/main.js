@@ -39,8 +39,8 @@ export async function run({ beats = true } = {}) {
   // Poster under a hidden canvas: no black flash, no wrong frame while
   // the keyframes arrive. The canvas shows on its first honest paint.
   const kind = set === 'phone' ? 'phone' : 'desk';
-  pin.style.background = `var(--bg) url(/seq/still/${kind}-0.webp) ` +
-    'center / cover no-repeat';
+  const poster = `${import.meta.env.BASE_URL}seq/still/${kind}-0.webp`;
+  pin.style.background = `var(--bg) url(${poster}) center / cover no-repeat`;
   canvas.style.visibility = 'hidden';
   const painter = makePainter(canvas);
   let frame = 0;
@@ -59,6 +59,10 @@ export async function run({ beats = true } = {}) {
       decodeMs: seq.decodeMs };
   });
   addEventListener('resize', () => painter.reset());
+  // The first screen never waits for the sequence: its still comes first.
+  const still = new Image();
+  still.src = poster;
+  await still.decode().catch((e) => console.error('poster', poster, e));
   await seq.fetchAll();
   window.__ready = true;
 }

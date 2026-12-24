@@ -1,0 +1,27 @@
+W-FRAME-SET: a scroll sequence is one import, 2026-12-24
+
+Live run through the real site_workspace tool and workspace (in-memory
+client files, builds run locally without docker): 210 invented AVIF
+frames (150 at 1440x900, 60 at 450x900) in one tar of 1,588,224 bytes.
+
+seed ok; install ok (lockfile); build before the import refused,
+naming the missing files; import ok in 14.4 s: 726 files (360 frames
+in AVIF and WebP, 6 stills), one import counted; build ok; preview ok.
+
+Weights in bytes (invented flat frames, lighter than real renders):
+desk-l  AVIF 1,159,676   WebP 1,482,702
+desk-s  AVIF   650,685   WebP   617,416
+phone   AVIF   263,604   WebP   299,846
+stills  WebP    46,234   workspace in all 4,561,170
+
+Preview server at /<id>/, Chromium:
+390x844: still first, then 60 phone frames; scroll 0, 0.5, 1 painted
+frames 0, 30, 59; 0 errors.
+1440x900: still first, then 150 desk-l frames; painted 0, 75, 149;
+0 errors. Screenshots looked at: the picture follows the scroll.
+
+The door's limits (AVIF): desk 8 MB, phone 2.5 MB, so that the set and
+its copies fit the workspace's 40 MB [judgment].
+
+Not done: no real render has been through it; media_render does not
+yet make a frame set; the set's shape is proposed, not yet agreed.

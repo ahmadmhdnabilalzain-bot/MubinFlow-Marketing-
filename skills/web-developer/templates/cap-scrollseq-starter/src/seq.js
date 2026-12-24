@@ -49,7 +49,8 @@ export function loadOrder(n) {
 }
 
 export class Sequence {
-  constructor({ set, ext, base = '/seq', maxPixels = 40e6 }) {
+  constructor({ set, ext, base = `${import.meta.env.BASE_URL}seq`,
+    maxPixels = 40e6 }) {
     Object.assign(this, SETS[set], { set, ext, base, maxPixels });
     this.blobs = new Map();
     this.bitmaps = new Map();
