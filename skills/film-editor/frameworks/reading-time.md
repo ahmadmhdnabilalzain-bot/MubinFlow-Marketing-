@@ -62,8 +62,9 @@ vertical film is read on a phone, so keep to:
 ## Timing against the voice
 
 Speech comes as a generated voice asset before the picture is cut. The
-suite cannot time words (a recogniser is not connected [S19]); you have
-loudness and silence. So:
+edit suite cannot time words [S19]; the voice adapter's Scribe call gives
+word times (`packages/media-gen`, `stt-scribe.ts`). Use them where you have
+them, else loudness and silence:
 
 1. Find each phrase's start and end from silence gaps of 0.2 s or more
    in the voice file; the gap is the phrase boundary.

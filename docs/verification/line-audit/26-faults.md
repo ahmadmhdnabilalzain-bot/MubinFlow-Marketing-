@@ -1,0 +1,57 @@
+# Unit 26: faults
+
+- skills/film-editor/examples/rimal-rough-cut.md line 70: said 9 words are
+  read; the hook (3), proof line (5) and call (2) make 10.
+- skills/film-editor/examples/sidr-recitation-cut.md line 60: said 2.1 s is 50
+  frames; it is 50.4, rounded up to 51 as the hold is a floor.
+- skills/film-editor/examples/sidr-recitation-cut.md line 64: said 49 frames;
+  2.05 s is 49.2, rounded up to 50.
+- skills/film-editor/examples/sidr-recitation-cut.md line 52: called it a J-cut
+  under the end of line 4; line 4 ends at 792 and a picture ahead of its sound
+  is an L-cut.
+- skills/film-editor/examples/zayna-split-brief.md line 24: rounded holds down
+  (55, 49, 61); a hold is a floor, so 56, 50, 62.
+- skills/film-editor/examples/zayna-split-brief.md line 29: said round; the
+  pack rounds a floor up.
+- skills/film-editor/examples/zayna-split-brief.md line 31: 6 Arabic words are
+  50.4 frames, so 51.
+- skills/film-editor/examples/zayna-split-brief.md line 31: refused stacking
+  because 19 clear frames were under the 20-frame floor; the floor is for a
+  line on screen, and the stacked holds fit in 96.
+- skills/film-editor/frameworks/after-effects-and-capcut-routes.md line 84:
+  offered a hand check; we do no human review.
+- skills/film-editor/frameworks/generated-faults.md line 41: did not say how
+  speech to camera is made; now the lead's lip-sync ruling.
+- skills/film-editor/frameworks/picture-side-of-a-dub.md line 34: asked for a
+  lip-sync pass on a finished clip; the lead ruled no tool does that.
+- skills/film-editor/frameworks/picture-side-of-a-dub.md line 93: 92 frames is
+  8.7 per cent faster, over the 8 per cent it set.
+- skills/film-editor/frameworks/picture-side-of-a-dub.md line 168: named a
+  lip-sync shot, which we do not make.
+- skills/film-editor/frameworks/picture-side-of-a-dub.md line 187: offered a
+  lip-sync pass; same ruling.
+- skills/film-editor/frameworks/voice-handover-elevenlabs.md line 33: told the
+  agent to set text normalisation; our adapter does not send it.
+- skills/film-editor/frameworks/voice-handover-elevenlabs.md line 70: told the
+  agent to set zero retention; it is Enterprise only (elevenlabs/dialogue.md)
+  and the adapter does not send it.
+- skills/film-editor/frameworks/voice-handover-elevenlabs.md line 101: offered
+  a voice changer to fit a mouth; now the lip-sync ruling.
+- skills/film-editor/frameworks/film-brief-structure.md line 22: said every
+  person is an AI character; a named or real person is shown from their own
+  photo or footage, never a generated face.
+- skills/film-editor/frameworks/effects-request.md line 23: said to hold one
+  frame for a third of a second, which cannot be done.
+- skills/film-editor/frameworks/reframing.md line 20: called enlargement a
+  service not yet connected; a generation upscaler is ruled out, and a plain
+  resize is used.
+- skills/film-editor/frameworks/reframing.md line 128: same fault.
+- skills/film-editor/frameworks/reframing.md line 106: told the agent to use
+  editor auto-reframe tools it cannot open.
+- skills/film-editor/frameworks/trailer-structure.md line 43: offered 18
+  frames, which is 0.75 s and off the 15-frame beat.
+- skills/film-editor/frameworks/reading-time.md line 65: said nothing can time
+  words; the repository holds a Scribe transcription call with word times.
+- skills/film-editor/frameworks/cinema-master-route.md line 36: said our
+  sound-designer measures with a Leq(m) meter; none is in the repository (the
+  sound pack measures on the stage's meter).

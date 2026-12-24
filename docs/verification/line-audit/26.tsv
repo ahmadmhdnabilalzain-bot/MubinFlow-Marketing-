@@ -1,0 +1,32 @@
+skills/film-editor/examples/rimal-rough-cut.md	113	ccc29fb48795	eecaf155c13e	1	Shows an 18 second rough cut with holds and beats
+skills/film-editor/examples/rimal-video-deliverable.md	174	523411817902	-	0	Shows delivery of four cuts with checks, scores and rights
+skills/film-editor/examples/sahaab-video-deliverable.md	148	bd5d769b7d6a	-	0	Shows a clinic film delivery with no claim and regulator approval
+skills/film-editor/examples/sidr-recitation-cut.md	82	1368de430cbb	631f62470a86	3	Cuts a five line verse film without touching the voice
+skills/film-editor/examples/wahat-batch-plan.md	79	10fc65c2fac6	-	0	Plans a 180 file sale batch and holds bad rows
+skills/film-editor/examples/zayna-split-brief.md	72	500a9b17f726	9bc241e44ee2	4	Turns two disagreeing launch briefs into two timed versions
+skills/film-editor/frameworks/action-cut-rules.md	164	f0b55802d9ad	-	0	Six ways to cut action, taken from one reference film
+skills/film-editor/frameworks/after-effects-and-capcut-routes.md	86	c21e96bae455	ef0966ce32ab	1	Routes After Effects and CapCut needs to our own tools
+skills/film-editor/frameworks/attention-in-the-emirates.md	78	ec59f80ced9a	-	0	Judges openings and turns against twenty Emirates pieces
+skills/film-editor/frameworks/cinema-master-route.md	72	85f8bdfc29e8	ba01c1ce2041	1	Advises on cinema files; we sell no cinema master
+skills/film-editor/frameworks/code-rendered-video.md	77	e19f01447893	-	0	Chooses code rendering or a timeline, using HyperFrames
+skills/film-editor/frameworks/cover-frame.md	86	b50f8bbc358e	-	0	Chooses a cover still and tests it small
+skills/film-editor/frameworks/cut-point-rule.md	146	35df5cc4d866	-	0	Names one cut driver per sequence and caps exceptions
+skills/film-editor/frameworks/cuts-and-joins.md	128	d0e1985616f7	-	0	Chooses the join between shots and checks each one
+skills/film-editor/frameworks/cycles-render-checks.md	71	423df583a0d3	-	0	Checks merged Cycles renders and motion blur faults
+skills/film-editor/frameworks/effects-request.md	50	e799497ef5f7	2038c0a4db7d	1	Lists what the compositor makes after the cut is locked
+skills/film-editor/frameworks/film-brief-structure.md	77	0555d0aefb17	0f2ca68ed16e	1	One page film brief with timecode table and tests
+skills/film-editor/frameworks/generated-faults.md	193	cd6af4c9523a	69e04602f403	1	Names generated footage faults and whether to cut or return
+skills/film-editor/frameworks/nle-seats-and-routes.md	132	a5ec2bdfda00	-	0	Says what to do without Premiere, Resolve or Final Cut
+skills/film-editor/frameworks/pace-by-platform.md	116	49e228c99920	-	0	Sets shot lengths and change rate by length and subject
+skills/film-editor/frameworks/picture-lock.md	86	4f0b1a82b33f	-	0	States what the lock holds and what a change costs
+skills/film-editor/frameworks/picture-side-of-a-dub.md	195	23e03e859208	a3460dea2f3e	4	Conforms picture and subtitles to a new language voice
+skills/film-editor/frameworks/reading-time.md	145	c9d387972f44	e6f03849095d	1	Times words on screen and places them against voice
+skills/film-editor/frameworks/reframing.md	128	4bfa210bceb2	905afc58e5da	3	Limits punch-ins and crops by source pixels
+skills/film-editor/frameworks/short-film-structure.md	132	2614ebbebbb9	-	0	Orders hook, proposition, turn and end in short films
+skills/film-editor/frameworks/shot-request.md	44	cc4da1002edc	-	0	Asks for a new generated shot only after editing fails
+skills/film-editor/frameworks/sound-off.md	90	fe7f0b874699	-	0	Tests every cut muted and carries claims visibly
+skills/film-editor/frameworks/speed-and-time.md	165	6cba706ef7dc	-	0	Sets speed changes and retime filters for generated clips
+skills/film-editor/frameworks/subtitle-timing.md	110	5fc6bb84c247	-	0	Places subtitle in and out times around audio and cuts
+skills/film-editor/frameworks/trailer-sound-request.md	61	89f4a0211a6f	-	0	Sends the sound designer layers and stems by frame
+skills/film-editor/frameworks/trailer-structure.md	119	8ecdcba3b2e9	3edd6f397e22	1	Shapes a trailer in acts with beat grid pace
+skills/film-editor/frameworks/voice-handover-elevenlabs.md	112	0706edafa6cc	ea7e3b81af53	3	Sends voice lines out and takes files into the cut
