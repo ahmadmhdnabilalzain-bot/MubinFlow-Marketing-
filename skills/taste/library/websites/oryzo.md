@@ -313,8 +313,8 @@ sent.
 
 - Principle: carry one hero thing through the story. Fits any single
   product or flagship service.
-- Principle: if there is an opening, keep it short and skippable and draw it as
-  the object's own shape.
+- Principle: if there is an opening, keep it short and skippable and shape it
+  from the object's own model or picture.
 - Principle: keep words beside the scene and turn a chapter by changing
   the ground, not the subject.
 - Principle: give one chapter a surprise that needs no click.

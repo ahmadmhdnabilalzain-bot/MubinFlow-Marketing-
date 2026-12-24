@@ -59,7 +59,8 @@ a contact form.
 - Put real work inside the hero.
 - Add one plain result line to every case; state only results the client can
   evidence.
-- This is close to our own trade: note the two-path call to action.
+- Two paths may be offered; ours are the chat and the tour, never a booked
+  talk.
 
 ## Suits and does not suit
 

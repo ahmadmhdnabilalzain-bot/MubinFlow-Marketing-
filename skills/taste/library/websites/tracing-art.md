@@ -245,7 +245,7 @@ captions and a raw error page at a wrong address.
   line that matters lit.
 - Show the whole collection once, as a cloud that sorts itself into groups.
 - Recipe: high-resolution pictures on flat planes at three or four depths,
-  scroll mapped to depth with easing; a pinned hero; an image pyramid for
+  native scroll mapped to depth with easing; a pinned hero; an image pyramid for
   the dive; instanced thumbnails moved between ring, disc and grid layouts;
   tap cards. The client supplies the pictures, rights and captions, the
   dates and the sentences.

@@ -1749,3 +1749,55 @@ and the reason-before-any-piece kind.
     held shot that you have checked frame by frame. [S9]
   - says: - Tell: very short cuts hiding errors. Fix: vary length; one long
     held shot, checked from its watching note and code-measured figu
+
+## Walk-throughs read whole (32 website studies)
+
+Four readers, five planted faults (all found).
+
+- skills/taste/library/websites/oryzo.md
+  - said: draw it as the object's own shape
+  - says: shape it from the object's own model or picture
+  - rule: code draws no object
+- skills/taste/library/websites/pebble.md
+- skills/taste/library/websites/pendereckis-garden.md
+- skills/taste/library/websites/polestar.md
+- skills/taste/library/websites/rivian.md
+- skills/taste/library/websites/rspca-animal-futures.md
+- skills/taste/library/websites/sail-racing.md
+- skills/taste/library/websites/sea-shepherd-no-fishing-net.md
+- skills/taste/library/websites/seed.md
+- skills/taste/library/websites/shaky.md
+- skills/taste/library/websites/siena-film.md
+- skills/taste/library/websites/simetra-bio.md
+- skills/taste/library/websites/slx-management.md
+- skills/taste/library/websites/springs.md
+- skills/taste/library/websites/stanza27.md
+- skills/taste/library/websites/star-atlas.md
+- skills/taste/library/websites/terminal-industries.md
+- skills/taste/library/websites/the-great-harvest.md
+- skills/taste/library/websites/tracing-art.md
+  - said: scroll mapped to depth
+  - says: native scroll mapped to depth
+  - rule: native scroll
+- skills/taste/library/websites/umami-land.md
+- skills/taste/library/websites/varazdin-novogradnja.md
+- skills/taste/library/websites/ventra-marketing.md
+- skills/taste/library/websites/vibrant-wellness.md
+  - said: animated gradient sky
+  - says: generated or rendered sky picture, or a plain ground
+  - rule: code draws no sky
+- skills/taste/library/websites/weflash-studio.md
+  - said: note the two-path call to action
+  - says: ours are the chat and the tour, never a booked talk
+  - rule: kind 3
+- skills/taste/library/websites/wf-flipcards.md
+- skills/taste/library/websites/wf-glassmorphism.md
+- skills/taste/library/websites/wf-web-elements.md
+- skills/taste/library/websites/wix-studio-agency.md
+  - said: pass a glass or lens shape over a statistic
+  - says: a supplied or rendered model, never drawn by code
+  - rule: code draws no object
+- skills/taste/library/websites/woodbase.md
+- skills/taste/library/websites/xql-group.md
+- skills/taste/library/websites/zentry.md
+- skills/taste/library/websites/zettajoule.md
