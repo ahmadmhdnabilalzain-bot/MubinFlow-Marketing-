@@ -3,6 +3,7 @@
 // refusal is shown with a planted fault. Nothing is sent.
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,8 +85,7 @@ test('5bi: a Projects page shows no price and picks Projects', () => {
   assert.match(faults, /does not choose Projects/);
 });
 
-test('5bi: the live step refuses a build without Projects', () => {
-  const dir = tmp();
+const twoProductSite = (dir) => {
   const two = site({ pages: SLUGS.slice(0, 2), inMenu: SLUGS.slice(0, 2),
     inList: SLUGS.slice(0, 2) });
   for (const p of two) {
@@ -93,6 +93,11 @@ test('5bi: the live step refuses a build without Projects', () => {
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.writeFileSync(to, p.html);
   }
+};
+
+test('5bi: the live step refuses a build without Projects', () => {
+  const dir = tmp();
+  twoProductSite(dir);
   const order = { ...ORDER, records: [...ORDER.records, {
     artifact: 'website-build', buildDir: 'build' }] };
   assert.match(ownSiteProductFaults(order, path.join(dir, 'o.json'))
@@ -166,4 +171,33 @@ test('5bj: spend refuses a picture model that is not on the list', () => {
     []);
   assert.match(spendProblems({ ...opts, pictures: 'made_up' }).join(),
     /--pictures must name a picture model/);
+});
+
+const flow = (...args) => spawnSync(process.execPath,
+  ['tools/visual-flow.mjs', ...args], { encoding: 'utf8' });
+const orderCopy = () => {
+  const dir = tmp();
+  fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
+  return path.join(dir, 'order.json');
+};
+
+test('5bj: a later spend rule keeps the picture go', () => {
+  const file = orderCopy();
+  const run = flow('spend', file, '--no-cap', '--by', 'owner',
+    '--said', 'no limit');
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)).spend.pictures, GO);
+});
+
+test('5bi: the build refuses a site without Projects', () => {
+  const file = orderCopy();
+  const dir = path.dirname(file);
+  fs.rmSync(path.join(dir, 'build'), { recursive: true, force: true });
+  twoProductSite(dir);
+  const rec = path.join(dir, 'rec.json');
+  fs.writeFileSync(rec, JSON.stringify({ kind: 'make',
+    role: 'web-developer', buildDir: 'build',
+    origin: 'https://mubinflow.ae' }));
+  const run = flow('build', file, rec);
+  assert.match(run.stdout, /no page was built for MubinFlow - Projects/);
 });

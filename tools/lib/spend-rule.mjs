@@ -57,9 +57,11 @@ export async function spendCommand(file, opts, deps) {
   const cap = opts['no-cap'] === true ? 'none' : Number(opts.cap);
   const entry = { cap, until: UNTIL, by: opts.by.trim(),
     said: opts.said, date: uae(Date.now()).slice(0, 10),
-    // 5bj: the go names its model and the one order it covers
+    // 5bj: the go names its model and the one order it covers; a later
+    // rule that names no model keeps it
     ...(opts.pictures ? { pictures: { model: opts.pictures,
-      order: order.orderId } } : {}) };
+      order: order.orderId } }
+      : order.spend?.pictures ? { pictures: order.spend.pictures } : {}) };
   const w = await openMakeHost(file, order);
   try {
     await logEvent(w, { kind: 'client', id: entry.by }, 'order-file',
