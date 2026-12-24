@@ -49,7 +49,9 @@ describe('rendered titles', () => {
 
   run('delivers ProRes 4444 with alpha, 24 fps, under #EDEDED', async () => {
     const dir = tmp();
-    const made = await makeTitle(order({ shape: '1:1' }), dir);
+    // two words: the door refuses a length too short to read them
+    const made = await makeTitle(order({ shape: '1:1', words: 'SEVEN DAYS',
+      sub: undefined, seconds: 2.5, hits: [0.25] }), dir);
     expect(await probeAlpha(made.file)).toMatchObject({ hasAlpha: true });
     const { execFileSync } = await import('node:child_process');
     const info = execFileSync('ffprobe', ['-v', 'error', '-select_streams',
