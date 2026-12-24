@@ -62,3 +62,6 @@ robots refuses. The page's advice on controls (B30) was not run.
 ## missing.md
 The dropped list comes from looking at the sheets and scenes above. The
 wants list comes from reading the cases; nothing on it was built.
+
+After the run, one over-long line of prose in `type.md` was wrapped; no word
+of it and nothing in the recipe changed.
