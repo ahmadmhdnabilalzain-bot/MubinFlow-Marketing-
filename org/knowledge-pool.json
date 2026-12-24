@@ -860,7 +860,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152596
+   "bytes": 10152599
   },
   "website/order-steps": {
    "files": 61,
@@ -44807,9 +44807,9 @@
     "variants-and-sound-off.md": [
      "Sound-off editing and test variants",
      "Read when editing a piece that must work with t...",
-     "fe8feafede7b0e70",
+     "ba00d9f543fdcb16",
      "craft",
-     6641
+     6644
     ],
     "worked-decisions-2.md": [
      "Worked decisions (6 to 10)",
