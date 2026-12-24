@@ -128,6 +128,11 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
   finish, merge when green (4bb). 9,975 passed, 31 failed at 18:19Z.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
+- UNIT TO START after main: packages/site-deploy still publishes a
+  client's site (golive, launch, release); we never host (4qt), guidance
+  only. Keep what our own site needs (own-site.ts).
+- POOL CUT PROPOSED TO HIM 18:46Z, UNANSWERED: a working set per step, the
+  rest stored, nothing deleted; no new hunt starts before he answers.
 - OPEN: adsListen, adsCommerce joined nowhere; a film's music.
 - Never join `claude/w-measured-costs`. 62 source entries stay unverified.
 
