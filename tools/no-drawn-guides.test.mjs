@@ -1,0 +1,48 @@
+// The web developer's recipes and starters teach no drawn picture, no
+// rows of equal cards and no assumed language (5bc, 4sd). A planted
+// old line must be caught.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const W = new URL('../skills/web-developer/', import.meta.url);
+const read = (f) => fs.readFileSync(new URL(f, W), 'utf8');
+
+/** What no recipe may say, by page. */
+const BANNED = {
+  'library/craft/cap-micro.md': /canvas of ticks|tick field on a canvas/i,
+  'library/craft/cap-aiux.md': /sine wave/i,
+  'library/craft/3d-showcase-patterns.md':
+    /wire ?frame.*new \w*Geometry|meridians|Light field on the canvas/i,
+  'library/craft/3d-product-screens.md': /new Mesh\(roundedPlane/,
+  'library/craft/cap-a11y.md': /`lang="en-GB"`/,
+  'library/craft/index.md': /wire sphere/i,
+};
+const faults = (name, text) => BANNED[name].test(text) ? [name] : [];
+
+test('no recipe teaches a drawn picture or assumes English', () => {
+  assert.deepEqual(Object.keys(BANNED).flatMap((f) => faults(f, read(f))),
+    []);
+});
+
+test('planted: the old lines are caught', () => {
+  const planted = {
+    'library/craft/3d-showcase-patterns.md': '// 40 meridians + 26',
+    'library/craft/3d-product-screens.md': 'new Mesh(roundedPlane(W, H))',
+    'library/craft/cap-a11y.md': '- `lang="en-GB"`, one `h1`',
+    'library/craft/index.md': 'a wire sphere, frosted panels',
+  };
+  for (const [f, text] of Object.entries(planted)) {
+    assert.deepEqual(faults(f, text), [f]);
+  }
+});
+
+test('the physics starter is an uneven grid, not equal cards', () => {
+  const css = read('templates/cap-physics-starter/src/cards.css');
+  assert.match(css, /li:first-child[^{]*\{ grid-column: 1 \/ -1; \}/);
+});
+
+test('the gpgpu recipe says it is refused for client work', () => {
+  assert.match(read('library/craft/cap-gpgpu.md'),
+    /Refused for client work/);
+});

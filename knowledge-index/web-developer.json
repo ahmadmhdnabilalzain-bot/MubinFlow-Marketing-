@@ -2644,19 +2644,19 @@
   ]},
   {"file":
    "3d-product-screens.md",
-   "hash":"d78d820cf3",
+   "hash":"717db95e9c",
    "tags":[
-   "screens","phone","device","screenshot","width","anisotropy","camera",
-   "const"
+   "screens","device","phone","screenshot","real","width","anisotropy",
+   "camera"
   ],"sections":[
    [1,1,"Product screens in 3D: readable at 1440 and 375"],
    [5,2,"Technique"],
-   [11,2,"Who uses it"],
-   [17,2,"Minimal code"],
-   [40,2,"Settings that matter"],
-   [55,2,"Failure it prevents"],
-   [61,2,"Phone version"],
-   [68,2,"Sources"]
+   [13,2,"Who uses it"],
+   [19,2,"Minimal code"],
+   [43,2,"Settings that matter"],
+   [58,2,"Failure it prevents"],
+   [64,2,"Phone version"],
+   [71,2,"Sources"]
   ]},
   {"file":
    "3d-scroll-scene.md",
@@ -2677,19 +2677,19 @@
   ]},
   {"file":
    "3d-showcase-patterns.md",
-   "hash":"0722edacf2",
+   "hash":"d7b02a2804",
    "tags":[
-   "demo","cards","open","phone","blur","book","glass","rgba"
+   "demo","cards","open","picture","blur","book","glass","phone"
   ],"sections":[
-   [1,1,"Showcase patterns: fan, spring book, wire sphere, frost…"],
+   [1,1,"Showcase patterns: fan, spring book, frost, clay"],
    [8,2,"Evidence and honesty"],
    [15,2,"1. Fanned cards on a pinned device (Siri), demo 11"],
    [30,2,"2. Spring-rotated bevelled books (Stripe Press), demo 12"],
-   [44,2,"3. Generative wireframe sphere (Fabric), demo 13"],
-   [62,2,"4. Frosted panel stacks (Umbrel), demo 14"],
-   [79,2,"5. Clay stills (Teenage Engineering), demo 15"],
-   [90,2,"Failure it prevents"],
-   [95,2,"Sources"]
+   [44,2,"3. Wireframe sphere (Fabric), demo 13"],
+   [49,2,"4. Frosted panel stacks (Umbrel), demo 14"],
+   [66,2,"5. Clay stills (Teenage Engineering), demo 15"],
+   [77,2,"Failure it prevents"],
+   [82,2,"Sources"]
   ]},
   {"file":
    "3d-studio-look.md",
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "cap-a11y.md",
-   "hash":"3488a5bf9d",
+   "hash":"e58ce8e095",
    "tags":[
    "reduced","motion","full","media","avif","link","none","rules"
   ],"sections":[
@@ -2735,16 +2735,16 @@
    [18,2,"Evidence from the references [S39583][S39584][S39585]"],
    [40,2,"The foundation, five parts"],
    [42,3,"1. Semantics and keyboard"],
-   [67,3,"2. Contrast tokens, four modes plus forced colours"],
-   [97,3,"3. Reduced motion and reduced data, designed"],
-   [133,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
-   [166,3,"5. Weight budget and carbon per view"],
-   [192,2,"Tuned values"],
-   [203,2,"Phone and reduced-motion versions"],
-   [211,2,"Audit result (reports/REPORT.md)"],
-   [222,2,"Pitfalls hit"],
-   [240,2,"Not covered"],
-   [246,2,"Sources"]
+   [68,3,"2. Contrast tokens, four modes plus forced colours"],
+   [98,3,"3. Reduced motion and reduced data, designed"],
+   [134,3,"4. Media: AVIF, WebP, JPEG, sizes and weight"],
+   [167,3,"5. Weight budget and carbon per view"],
+   [193,2,"Tuned values"],
+   [204,2,"Phone and reduced-motion versions"],
+   [212,2,"Audit result (reports/REPORT.md)"],
+   [223,2,"Pitfalls hit"],
+   [241,2,"Not covered"],
+   [247,2,"Sources"]
   ]},
   {"file":
    "cap-aiux.md",
@@ -3008,7 +3008,7 @@
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"d3e7d94628",
+   "hash":"9fc9224e90",
    "tags":[
    "bodies","step","cards","pile","pages","motion","every","pointer"
   ],"sections":[
@@ -3021,13 +3021,13 @@
    [114,2,"Pointer-repelled cluster"],
    [135,2,"Magnetic buttons and custom cursor"],
    [152,2,"Cards that fall into place"],
-   [173,2,"Weight without an engine (no physics library)"],
-   [207,2,"Settings that matter"],
-   [231,2,"Phone and low-tier versions"],
-   [249,2,"Pitfalls hit"],
-   [262,2,"Never-list check"],
-   [272,2,"Verify"],
-   [280,2,"Sources"]
+   [175,2,"Weight without an engine (no physics library)"],
+   [209,2,"Settings that matter"],
+   [233,2,"Phone and low-tier versions"],
+   [251,2,"Pitfalls hit"],
+   [264,2,"Never-list check"],
+   [274,2,"Verify"],
+   [282,2,"Sources"]
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
@@ -3165,7 +3165,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"56eb32e5dc",
+   "hash":"eb757e872b",
    "tags":[
    "read","starter","page","scroll","type","hero","model","motion"
   ],"sections":[
@@ -6449,10 +6449,10 @@
  {"dir":"templates/cap-physics-starter","files":[
   {"file":
    "README.md",
-   "hash":"c1f335d3e6",
+   "hash":"0ec41ccbba",
    "tags":[
-   "pile-example","stand-in","build","buttons","copy","models","page",
-   "pile"
+   "pile-example","stand-in","build","buttons","cards","copy","grid",
+   "models"
   ],"sections":[
    [1,1,"Physics and touch starter"]
   ]}
@@ -6589,7 +6589,7 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"27ed089fa7",
+   "hash":"648e0f0543",
    "tags":[
    "model","motion","scroll","copy","public","scene","build","lighting"
   ],"sections":[
@@ -6604,8 +6604,8 @@
    [99,2,"6. Type overlay"],
    [109,2,"7. Post"],
    [115,2,"8. Subject model"],
-   [122,2,"9. Reduced motion"],
-   [129,2,"Debugging"]
+   [123,2,"9. Reduced motion"],
+   [130,2,"Debugging"]
   ]}
  ]}
 ]}

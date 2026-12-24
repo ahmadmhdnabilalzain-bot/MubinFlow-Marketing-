@@ -151,6 +151,8 @@ sized from the same bounds as the mesh.
 
 ## Cards that fall into place
 
+- The grid is uneven, never rows of equal cards (the first and last
+  run the full width).
 - The cards are real list items in the real grid and never leave
   flow. The physics only adds a `transform` offset from the slot
   (`src/lib/dropper.js`, `cards.js`). 1 unit = 100 px.

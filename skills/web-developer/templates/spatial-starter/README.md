@@ -117,7 +117,8 @@ dropping another.
 `src/scene/ModelSubject.tsx` loads `public/models/stand-in.glb`. Put the
 supplied model (with its record) in `public/models`, point `MODEL` at
 it and delete the stand-in: the build refuses a page that holds it.
-Lettering is real type in the overlay, never an extruded glyph.
+Lettering is real type in the overlay, never a glyph extruded in code
+(a supplied or generated letter model is a model: see cap-layoutsys).
 
 ## 9. Reduced motion
 

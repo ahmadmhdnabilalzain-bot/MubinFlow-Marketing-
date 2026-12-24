@@ -41,7 +41,8 @@ Measured with Playwright and axe-core, 1440x900, decoded bytes:
 
 ### 1. Semantics and keyboard
 
-- `lang="en-GB"`, one `h1`, `header`, `nav aria-label`, `main`,
+- `lang` and `dir` of the language asked of the client (never assume
+  English), one `h1`, `header`, `nav aria-label`, `main`,
   `footer`; each `section` labelled by its heading with
   `aria-labelledby` (not `aria-label` text copies).
 - Skip link first in the DOM; `main` has `tabindex="-1"` so the jump

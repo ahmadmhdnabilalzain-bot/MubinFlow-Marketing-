@@ -107315,11 +107315,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-product-screens.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Readability gate: the screen must show at least 640 px ",
-    "wide at 1440"
+    "real model, never one built from shapes (5ad, 5bc). Use ",
+    "one ⏎ - Readability gate: the screen must show at least ",
+    "640 px wide at 1440"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107345,12 +107346,10 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-showcase-patterns.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "These recipes recreate the technique, never the assets. ⏎ ",
-    "Not buildable today: the build refuses lines built from ",
-    "data in code"
+    "These recipes recreate the technique, never the assets."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107393,7 +107392,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-a11y.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Read this when a page has a 3D hero, motion or heavy ",
@@ -107615,7 +107614,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-physics.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "website",
    "words": [
     "supplied models you load yourself; the build refuses our ",
@@ -111193,9 +111192,10 @@
   },
   {
    "id": "skills/web-developer/templates/cap-physics-starter/README.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
+    "(an uneven grid: keep it so, never rows of equal cards). ⏎ ",
     "supplied model in its place: the build refuses a page ",
     "holding the"
    ],

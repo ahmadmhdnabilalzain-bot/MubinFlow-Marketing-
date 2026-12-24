@@ -21,7 +21,7 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5450 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5457 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 472 KB | 120797 |
 | review | 298 KB | 76396 |
 | plan | 258 KB | 66144 |
-| study | 619 KB | 158389 |
+| study | 619 KB | 158388 |
 | all | 251 KB | 64227 |
 
 - make opens: rules, craft, taste

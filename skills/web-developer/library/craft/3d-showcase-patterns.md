@@ -1,4 +1,4 @@
-# Showcase patterns: fan, spring book, wire sphere, frost, clay
+# Showcase patterns: fan, spring book, frost, clay
 
 Verified: 2026-12-14
 
@@ -41,27 +41,14 @@ Stiffness 70, damping 11 settles in about 0.6 s without overshoot
 [judgment]. Books come from [object craft](3d-object-craft.md). Phone:
 no pointer, so tilt on `deviceorientation` with consent or on tap.
 
-## 3. Generative wireframe sphere (Fabric), demo 13
+## 3. Wireframe sphere (Fabric), demo 13
 
-Not buildable today: the build refuses lines built from data in code
-(5ad). The notes below are the record of the lab.
-
-```js
-// 40 meridians + 26 parallels as short segments on a unit sphere,
-// swelled in the vertex shader (about 5%), faded with view depth:
-float k = 1.0 + 0.05 * sin(p.x * 2.0 + t) * cos(p.y * 1.7 - t * 0.8);
-vFade = mix(0.16, 1.0, smoothstep(far, near, -mv.z));
-```
-
-A latitude-longitude wire stays even and crisp at 1 px; the old
-icosphere with 12% noise read as a blob [judgment]. Lines are unlit,
-so a `ShaderMaterial` is allowed; the no-Basic rule is for lit props.
-Segments 64 on phones, 128 on desktop. Park the sphere right of the
-copy on desktop and below it on a phone.
+Refused (5bc): a sphere of lines is an object drawn in code. Use a
+supplied or generated model or picture.
 
 ## 4. Frosted panel stacks (Umbrel), demo 14
 
-Light field on the canvas, glass in CSS:
+A real picture behind, glass in CSS:
 
 ```css
 .glass { background: rgba(255,255,255,.10);
