@@ -48,12 +48,14 @@ is made, access needs, devices, language. [judgment]
 - **Blind task run** (qualitative): 5 blind model visitors per
   distinct audience, given only the task, give most of the benefit; 3 to 4 per
   group when groups overlap; 2 for tiny projects; repeat after fixes. [S183]
-- **Quantitative study** (statistics): at least 20 users. [S183]
+- **Quantitative study** (statistics): needs at least 20 users [S183];
+  we recruit no one, so we do not run it.
 - **Card sort:** open sort with at least 15 users per group; use a
   tree test instead of a closed sort to check a structure. [S183][S186]
 - **Interviews:** replaced by blind model visitors asked what they
   expected at each stall; findings are not quoted as people.
-- **Survey:** only for scale; closed questions; small samples mislead.
+- **Survey:** we run none; a client's own survey is read with care for
+  small samples.
 
 ## Run a usability test, step by step
 
@@ -75,10 +77,11 @@ is made, access needs, devices, language. [judgment]
 8. **Measure satisfaction** with the System Usability Scale after the
    tasks: 10 questions, score 0 to 100; the average across 500 studies
    was 68, so a score under 68 is below average. [S189]
-9. **Analyse:** list each problem once, with the number of people who
+9. **Analyse:** list each problem once, with the number of visitors who
    met it, then rate severity (blocks task, slows, annoys). [judgment]
 10. **Report:** the fix for each problem, ordered by severity times
-    frequency, with a clip or a quote. Done when each finding has an
+    frequency, with the model's own words labelled as such. Done when each
+    finding has an
     owner.
 
 ## Heuristic evaluation by the agent

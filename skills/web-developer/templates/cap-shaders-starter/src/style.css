@@ -31,7 +31,7 @@ body.bare .copy, body.bare .hud { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 button.cta:focus-visible { outline: 3px solid var(--electric);
-  outline-offset: 3px; }
+  outline-offset: 2px; }
 .copy h1, .copy p, .tag { text-shadow: 0 1px 22px rgba(10, 12, 13, 0.6); }
 body.scrim::before { content: ""; position: fixed; inset: 0; z-index: 1;
   pointer-events: none; background: linear-gradient(180deg,

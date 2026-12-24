@@ -40,7 +40,8 @@ Verified: 2026-12-16
    action. Each section heading works alone if read in a list.
    Scanners read headings, bullets and bold; most people scan.
    [S190][judgment]
-3. **Set the content limits** per component (headline 2 to 4 words;
+3. **Set the content limits** per component (headline aim 2 to 4 words,
+   approved words stand;
    button 2 to 4 words; card text 25 words; error message one
    sentence), with an Arabic allowance of about 20 to 30% more room.
    [judgment]

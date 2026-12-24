@@ -23,7 +23,7 @@
 .cursor-ring.down::before { transform: scale(.7); }
 .mag { display: inline-block; will-change: transform; }
 .mag .lab { display: inline-block; }
-.mag:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.mag:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 /* Keyboard users get the same "pulled" state without motion. */
 .btn.mag:focus-visible { transform: scale(1.04);
   box-shadow: 0 10px 26px rgb(36 56 255 / .35); }
@@ -52,7 +52,7 @@
   clip-path: inset(0 round 22px); }
 .plate:hover, .plate:focus-visible { transform: translateY(-6px) scale(1.015);
   clip-path: inset(-4px round 6px); }
-.plate:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.plate:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .cap { position: absolute; left: 16px; bottom: 14px; color: #f1ebdd;
   font: 600 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em;
   text-transform: uppercase; }

@@ -95,8 +95,8 @@ and the client's fees. Telr is the worked example below.
   [S18916] Client gives the account and phone
   number IDs, a system-user token and the app secret. Client only:
   business verification, number, display name approval, paying Meta.
-  Consented contacts only, approved templates only, marketing only
-  09:00 to 18:00 UAE time (our rule).
+  Consented contacts only, approved templates only. We sell no
+  WhatsApp campaigns: confirmations, reminders and replies only.
 
 ## Booking
 
@@ -142,7 +142,8 @@ event once in preview and debug (see
 Each: what the client owns, where the key lives, the test, the trap.
 All [judgment]; keys follow rule 2 of [integrations](integrations.md).
 
-- **Marketing automation**: client owns the account and the lists. A
+- **Marketing automation**: we sell no email or WhatsApp campaigns; we
+  only wire the client's own account. It owns the lists. A
   flow starts only from a consented event; every email has an
   unsubscribe path. Test: a send to a staff address. Trap: a flow
   firing for contacts who never opted in.
