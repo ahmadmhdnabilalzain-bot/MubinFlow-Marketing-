@@ -226,7 +226,7 @@ One line a fault: file, line after mending, said, now, why.
   no watch on a client website.
 - skills/project-manager/templates/website-launch.md
   line 58. Said: hand-off rows for a 48-hour watch by agents.
-  Now: rows removed.
+  Now: rows kept, as hand-over tasks with no watch.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
 - skills/project-manager/examples/maktab-website-launch.md

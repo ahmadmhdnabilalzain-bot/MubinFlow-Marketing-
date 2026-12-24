@@ -55,4 +55,8 @@ site goes live on no one else's say. Needs `website-build` and
 | To | What they do next | By |
 |----|-------------------|----|
 | `account-manager` | tell the client the site is live | YYYY-MM-DD |
+| `web-developer` | give the client the rollback steps | YYYY-MM-DD |
+| `seo-specialist` | put indexing checks in the guide | YYYY-MM-DD |
+| `marketing-analyst` | list tracking checks for them | YYYY-MM-DD |
+| `performance-lead` | note the launch for any ads order | YYYY-MM-DD |
 ```
