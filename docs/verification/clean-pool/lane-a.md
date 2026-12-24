@@ -7,6 +7,10 @@ m2-clinic, navigate). "Held" counts the sentences, list items and table rows
 of parts 2 to 9 with no fault found. Pointer, sound, code and load lines rest
 on the study only.
 Mends re-read at 9ba7816da: all 16 as asked.
+Type sizes re-measured by lane a at 38e020150, checked here on one still or
+more per case: anima, seed, good-meat, esa and artis hold. Google and
+navigate give no px figure. Artis's opening text (48 px lines) is larger than
+the captions the case calls story text (42 px).
 
 | Case | Held | Faults | Mended |
 |------|------|--------|--------|
