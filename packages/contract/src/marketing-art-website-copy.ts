@@ -92,6 +92,8 @@ const ContactForm = z.strictObject({
   enquiry: Line,
   privacy: Line, message: Line, consent: Line, send: Line,
   success: Line, invalid: Line, failed: Line,
+  /** Offered where a product's button books a walkthrough (5bi). */
+  walkthrough: Line.optional(),
   /** The product choice's label; its options are the live products. */
   product: Line.optional(),
 });
