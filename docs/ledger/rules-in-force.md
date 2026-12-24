@@ -81,8 +81,6 @@ replaced is left out. The full entry is in LEDGER.md
   rule in `CLAUDE.md` stands for the whole build: no client names, figures or
   secrets in any pushed file or branch. Work made for a named client (its site,
   its brand, the pieces made for it) is kept outside the repository.
-- 4ag: A new lead, and the standing rules restated (owner, 2026-12-06) | A lead
-  on another account takes over on the integration branch.
 - 4ai: Text over a picture: the floating plate is withdrawn (lead, 2026-12-06) |
   Do not put a floating plate behind text over a picture.
 - 4ao: Speed, and content that earns attention (owner, 2026-12-06) | Make
@@ -1359,9 +1357,6 @@ replaced is left out. The full entry is in LEDGER.md
 - 4ob: Owner approved USD 15 more model spend for judging round 5 of the
   app-screen redesign (w-app-design): phone home screen first, plan and figures
   only if it clearly rises. A one-off spend approval, not a standing rule.
-- 4oc: "Approve both".
-- 4od: "Approve both", then "skip them".
-- 4oe: "10 usd recharged".
 - 4of: "no cap for judging since you are using claude models here".
 - 4og: every judged piece must make sense: each picture shows the business and
   subject named in its copy, and a judge fails any piece where it does not,
@@ -1391,9 +1386,6 @@ replaced is left out. The full entry is in LEDGER.md
   what service it is".
 - 4ou: every note carries the full section list (unit w-motion-notes); the word
   none only where code confirms it; Arabic words are read by Claude, not Gemini.
-- 4ov: it joins the reference floor for every video kind (story, ad,
-  video-deliverable), with its motion note (4or) as its evidence, so every video
-  we make is judged beside it.
 - 4ow: Owner, on a third film (a 28 s product film, kept in the private repo as
   lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also good for test
   with google and as a reference".
@@ -1642,7 +1634,6 @@ replaced is left out. The full entry is in LEDGER.md
 - 4sa: the pass mark for every app screen is that a big-tech design team would
   ship it unchanged. Owner, also: "the app visuals and pictures you shared with
   me earlier are 100% rejected and no where near my vision"
-- 4sc: "at least something like this".
 - 4sd: the full text is kept word for word in docs/standards/ui-bans.md.
 - 4se: the lead's ruling on each clash, the anti-cheap list and the machine-made
   list are kept in docs/standards/ui-bans-2.md (text in
