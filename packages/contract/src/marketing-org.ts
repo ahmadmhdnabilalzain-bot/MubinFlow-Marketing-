@@ -1522,7 +1522,7 @@ export const MARKETING_ARTIFACTS = [
     name: "Email or WhatsApp campaign build sheet",
     stage: "execution",
     producer: "crm-email-specialist",
-    inProduct: false,
+    inProduct: true,
     consumers: ["marketing-analyst"],
     reviewers: ["arabic-editor", "gulf-reader"],
     signOff: "performance-lead",

@@ -54,7 +54,7 @@
       "level2": "standing",
       "standing": "approved-message-flow",
       "person": "client",
-      "inProduct": false,
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -67,7 +67,7 @@
       "level2": "person",
       "standing": null,
       "person": "client",
-      "inProduct": false,
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {

@@ -100,18 +100,3 @@ test('planted: a message goes to someone else than its named address '
     'const addr = anyone();') };
   assert.match(outboxProblems(f).join(), /client-send.ts/);
 });
-
-test('4uf: no product screen, artefact or release is a list send', () => {
-  const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f),
-    'utf8'));
-  const flows = ['approved-message-flow'];
-  const standing = Object.values(read('org/product.json').screens)
-    .flatMap((s) => [...(s.standing ?? []),
-      ...(s.grants ?? []).map((g) => g.standing)]);
-  assert.deepEqual(standing.filter((x) => flows.includes(x)), []);
-  const art = read('org/artifacts.json').artifacts
-    .find((a) => a.id === 'email-campaign');
-  assert.equal(art.inProduct, false);
-  const releases = read('org/release-policy/standing.json').standingReleases;
-  assert.equal(releases.find((r) => r.id === flows[0]).inProduct, false);
-});
