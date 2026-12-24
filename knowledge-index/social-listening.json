@@ -92,16 +92,16 @@
   ]},
   {"file":
    "platform-access.md",
-   "hash":"4a9041d0d8",
+   "hash":"1e563ee183",
    "tags":[
    "read","search","vendor","page","arabic","list","sentiment","tool"
   ],"sections":[
    [1,1,"Platform data access"],
    [9,2,"What was read"],
-   [53,2,"What no tool sees"],
-   [65,2,"Questions to put to a vendor (the client sends them)"],
-   [77,2,"Owned data is the best source"],
-   [83,2,"Choosing"]
+   [54,2,"What no tool sees"],
+   [66,2,"Questions to put to a vendor (the client sends them)"],
+   [78,2,"Owned data is the best source"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "privacy-and-terms.md",
@@ -179,18 +179,18 @@
   ]},
   {"file":
    "sentiment-pass-line.md",
-   "hash":"85fd5c0cf7",
+   "hash":"866d7bac83",
    "tags":[
-   "posts","accuracy","tool","negative","class","read","model","recall"
+   "posts","accuracy","negative","tool","class","read","recall","fail"
   ],"sections":[
    [1,1,"Pass line and cadence"],
    [6,2,"Step 1: the confusion table"],
    [24,2,"Step 2: the pass line [judgment]"],
-   [45,2,"Worked example (illustrative numbers, invented, not mea…"],
-   [60,2,"Step 3: the cadence [judgment]"],
-   [75,2,"Using a model instead of a tool"],
-   [83,2,"Failure modes"],
-   [91,2,"Choosing"]
+   [47,2,"Worked example (illustrative numbers, invented, not mea…"],
+   [62,2,"Step 3: the cadence [judgment]"],
+   [77,2,"Using a model instead of a tool"],
+   [85,2,"Failure modes"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "sentiment-test-design.md",
@@ -276,19 +276,19 @@
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
-   "hash":"9754c5226f",
+   "hash":"878cbef3fa",
    "tags":[
    "reviews","read","items","arabic","counting","client","line","report"
   ],"sections":[
    [1,1,"Voice of customer from reviews and posts"],
    [14,2,"When to use it, and when not"],
    [23,2,"Step 1: set the sample"],
-   [43,2,"Step 2: extract from each item"],
-   [62,2,"Step 3: cluster and rate"],
-   [82,2,"Bias to name in every report"],
-   [94,2,"Use the words, not the phrasing"],
-   [108,2,"Report format"],
-   [116,2,"Failure modes"]
+   [44,2,"Step 2: extract from each item"],
+   [63,2,"Step 3: cluster and rate"],
+   [83,2,"Bias to name in every report"],
+   [95,2,"Use the words, not the phrasing"],
+   [109,2,"Report format"],
+   [117,2,"Failure modes"]
   ]},
   {"file":
    "worked-example.md",

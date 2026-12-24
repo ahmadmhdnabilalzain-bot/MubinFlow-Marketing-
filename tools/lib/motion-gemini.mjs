@@ -198,8 +198,14 @@ export async function answered(res) {
       + `${j.usageMetadata?.thoughtsTokenCount ?? 0} of them thinking)`);
   }
   return { answer: parseAnswer(text), model: j.modelVersion
-    ?? MOTION_MODEL, tokensIn: j.usageMetadata?.promptTokenCount };
+    ?? MOTION_MODEL, tokensIn: j.usageMetadata?.promptTokenCount,
+  mediaTokens: mediaTokensOf(j.usageMetadata?.promptTokensDetails) };
 }
+
+/** The piece's tokens in the reply's count by modality, when given. */
+const mediaTokensOf = (details) => details?.length
+  ? details.filter((d) => d.modality !== 'TEXT')
+    .reduce((n, d) => n + (d.tokenCount ?? 0), 0) : undefined;
 
 /** The note of a video: the figures from `measured` (code), the rest
  * from the answer. Anything the model says about figures is dropped. */
@@ -246,7 +252,8 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
       refused.push(problems);
       continue;
     }
-    assertSeen({ tokensIn: r.tokensIn, promptChars: prompt.length,
+    assertSeen({ tokensIn: r.tokensIn, mediaTokens: r.mediaTokens,
+      promptChars: prompt.length,
       piece: { kind: 'video', durationS: facts.durationS } });
     problems = noteProblems(assemble({ answer: r.answer, measured: facts,
       sha256: '', model: r.model, date: '' }));

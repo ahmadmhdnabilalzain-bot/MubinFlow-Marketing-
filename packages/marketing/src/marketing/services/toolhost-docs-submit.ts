@@ -19,6 +19,7 @@ import {
   marketingCheckFaults, marketingFaultOf, marketingFaultsRefusal,
   type SubmitFault,
 } from "./toolhost-submit-checks";
+import { marketingPackGateNotes } from "./toolhost-pack-gates";
 import { marketingRevision } from "./toolhost-revision";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMajorOf,
@@ -172,7 +173,8 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
       const a = await marketingAuditMove(ports, run.client, run.agent,
         [envelope.artifact, String(envelope.version), "submit"]);
       return a.ok ? marketingOk({ artifact: envelope.artifact,
-        version: envelope.version, status: envelope.status }) : a;
+        version: envelope.version, status: envelope.status,
+        ...await marketingPackGateNotes(envelope.artifact, doc.body) }) : a;
     });
   return r.ok ? marketingOk({ output: r }) : refusal(r.code, r.message);
 }
@@ -206,7 +208,11 @@ export async function marketingToolDocCheck(env: MarketingToolEnv,
   if (clean && p.success) {
     env.reads?.checked.set(artifact, marketingDocHash(p.data.document));
   }
+  const notes = body !== null && typeof body === "object"
+    ? await marketingPackGateNotes(artifact, body as Record<string, unknown>)
+    : {};
   return marketingOk({ output: { clean, faults: r.faults, stored: false,
+    ...notes,
     next: clean ? "submit this same document with artifact_submit"
       : "fix every fault listed, keep every other part as it is, and "
         + "check again" } });

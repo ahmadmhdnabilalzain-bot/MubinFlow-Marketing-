@@ -9,8 +9,7 @@ A video needs a human face: the founder, a doctor, a technician, a
 roaster or a creator. The agent cannot appear on camera or direct in
 the room. This playbook gives it what it needs to choose who is on
 camera, brief them and judge the footage; the in-person direction is
-done by a person (the account's producer, the creative director, the
-client's own lead or the creator).
+done by the client's own lead or the creator.
 
 ## Who is the face
 
@@ -43,8 +42,8 @@ client's own lead or the creator).
   from a personal account is outside the advertiser permit; a brand
   account, an employee or another brand's post is not (compliance
   pack, permits file). The platform label still applies where the
-  company pays or tags. A founder's off-the-cuff line is a claim: a
-  person reads the take.
+  company pays or tags. A founder's off-the-cuff line is a claim: the
+  client's approver reads the take.
 - LinkedIn: a company can sponsor an eligible public founder post only
   with the founder's approval, and they can stop it (vendor summaries
   of LinkedIn's Thought Leader Ads; the official page was not read, so

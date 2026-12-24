@@ -25480,7 +25480,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/announcement-guard.test.ts"
+    "packages/engine/tests/marketing/announcement-guard.test.ts",
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -25734,11 +25735,9 @@
     "days surely in ⏎ // it); a report never names one that ",
     "does not apply. Summer is taken as"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -31345,6 +31344,38 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// and its shape is another check's to refuse. ⏎ /** The ",
+    "client's filed legal text is carried whole, never ",
+    "rewritten. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pack-gate-words.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// says what must be mended, what is advice, and what it ",
+    "could not check. ⏎ /** On the client's own legal text a ",
+    "finding is told, never refused. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/paid-request.ts",
    "rules": 1,
    "kinds": "all",
@@ -32458,6 +32489,26 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-pack-",
+    "gates.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// one runner. A fault refuses the document with the ",
+    "finding in plain ⏎ // words; a check without its input ",
+    "says so and never passes silently."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-pack-",
+     "gates.test.ts"
+    ]
    ]
   },
   {
@@ -97431,7 +97482,7 @@
   },
   {
    "id": "skills/social-listening/voice-of-customer-synthesis.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content social-campaigns",
    "words": [
     "- Do not use it to prove a rate (\"40 per cent are ",
@@ -97582,12 +97633,12 @@
     "skills/social-media-manager/frameworks/ai-prompt-cards-s",
     "ocial.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
     "- Arabic output goes to the Arabic editor; never publish ",
-    "raw. ⏎ (formal Arabic too only if the brief asks), with ",
-    "the keyword in the"
+    "raw. ⏎ - A client who forbids AI: do the work by hand and ",
+    "do not use cards on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97931,7 +97982,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/repurposing.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "never make separate content per platform. Each post is ",
@@ -98228,7 +98279,7 @@
   },
   {
    "id": "skills/social-media-manager/library/f3/humour-and-memes.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content",
    "words": [
     "itself. Do not use for a bank, a clinic, a government ",
@@ -98844,7 +98895,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/briefing-hard-cases.md",
-   "rules": 29,
+   "rules": 28,
    "kinds": "social-content",
    "words": [
     "5. What must be written in the brief? Anything he said ",
@@ -99002,12 +99053,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/direct-the-video.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
-    "dialect (4rh, 4um). Plan English at 2.5 words a second, ",
-    "never above 3 ⏎ one free round of changes on each social ",
-    "piece (5ba); feedback must be"
+    "agents do not run; the film-editor agent cuts with the ",
+    "app's own ⏎ dialect (4rh, 4um). Plan English at 2.5 words ",
+    "a second, never above 3"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99123,12 +99174,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/monthly-calendar.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "the calendar and ask through the Account Manager, never ",
-    "guess a count. Set ⏎ fills it exactly. Never plan more ",
-    "than the account's sizing gives. Plan"
+    "guess a count. Set ⏎ publication [judgment]. The first ",
+    "publishing day is at least 5 UAE"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99155,7 +99206,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/paid-social-creative.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "edited in Ads Manager; a sparked video must be ",
@@ -99465,8 +99516,7 @@
    "kinds": "social-content",
    "words": [
     "[S56] Never message strangers or people who did not ask. ",
-    "[S55] ⏎ and route what arrives. The agent never messages ",
-    "strangers."
+    "[S55] ⏎ service (4uo). The agent never messages strangers."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109346,12 +109396,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/brief-to-build.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "message of at most ten questions through the account ",
-    "manager, each ⏎ Never invent what is missing. Proof, ",
-    "prices, names and photographs"
+    "manager, each ⏎ The language is asked and never defaulted ",
+    "(5bf). [judgment] A second"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109426,12 +109476,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/first-screen-category-leader.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "website",
    "words": [
-    "3. **Headline**: 4 to 7 words, the largest type on the ",
-    "page, at most ⏎ or just below the fold on a 1280 by 800 ",
-    "view. Done when at least"
+    "stand (4zc), the largest type on the page, at most three ",
+    "lines at ⏎ never in a fake browser or app window frame ",
+    "(4jb), one hero screen"
    ],
    "check": "review",
    "reasonKey": "guidance",
