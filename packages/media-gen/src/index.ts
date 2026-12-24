@@ -167,7 +167,7 @@ MarketingMedia {
     const w = await written(o.ask, p.request.model, p.request.kind,
       p.sheet);
     if (!w.ok) return marketingRefuse("invalid-input" as const, w.message);
-    const bad = await refusedWords(o, client, p.request.kind, w.sheet);
+    const bad = await refusedWords(o, client, p.request.kind, w);
     return bad ?? make(o, client, { ...p, sheet: w.sheet });
   };
   return { ...o.inner, estimate, generate };
