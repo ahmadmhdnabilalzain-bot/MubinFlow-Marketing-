@@ -130,7 +130,8 @@ you report each G id. Every item binds.
 ### G35. Audio: Web Audio, muted by default
 - Do: optional low-volume clicks or an ambient hum through the Web
   Audio API (not Howler). Muted at load; the audio context starts only
-  on the visitor's tap; a visible sound toggle in the header (button,
+  after the visitor presses a control that names sound (a plain first
+  press or scroll is not consent); a visible sound toggle in the header (button,
   `aria-pressed`, a label) that remembers its state; low master gain in
   one named constant; audio persists across page transitions (G32).
 - Check: read the code (no `site_check` id): first-load still shows the
@@ -140,13 +141,15 @@ you report each G id. Every item binds.
 
 ### G36. No preloader curtain
 - Do: shaders, fonts and textures never pop in unstyled, and no
-  preloader, counter or curtain holds the page (4sh item 117). The
-  headline text and the poster are in the first paint (T5); the scene
+  preloader, counter or curtain holds the page (4sh item 117); a short
+  opening that can be skipped and delays neither the headline nor the
+  main action is allowed. The headline text and the poster are in the first paint (T5); the scene
   compiles (`renderer.compileAsync`) and `document.fonts.ready` resolves
   behind the poster, and the scene fades in over it when ready, within
-  the page budget (LCP within 1 s unthrottled).
-- Check: code: no full-screen loading layer; `site_check` timing: the
-  poster and headline paint first; a curtain or counter fails.
+  the page budget (LCP 2.5 s or less on a throttled phone; 1 s
+  unthrottled is the target for text and poster).
+- Check: code: no loading layer that makes the visitor wait; `site_check`
+  timing: the poster and headline paint first; a counter fails.
 
 ### G37. Visual pacing
 - Do: alternate dense, high-energy interactive 3D moments with quiet,
@@ -155,6 +158,8 @@ you report each G id. Every item binds.
   alternates; pictures agree.
 
 ### G38. The 60 fps GPU budget
+- Aim at 60 frames a second and never below 30; a scene under 30 on a
+  phone is made lighter until it holds.
 - Do: `renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))`
   (lower on a low-end phone); dispose geometries, materials, textures
   and render targets when the scene unmounts; pause the loop off screen.

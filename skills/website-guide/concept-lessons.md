@@ -29,8 +29,9 @@ as scenery.
 ## What is checked at the idea stage
 
 Fixed facts only: true product names and status, UAE only, no claim
-of compliance, certification or results, and no "AI" in copy (smart
-software instead). Five different headlines, five different messages,
+of compliance, certification or results, and "smart" rather than "AI"
+(AI only where a product page states an AI integration or a line names a
+search engine's AI answers, never as the headline or selling point). Five different headlines, five different messages,
 no product screen in more than two of the five, at least three strategy
 statements between them. A software business shows its real product
 or real output in at least three of the five.
