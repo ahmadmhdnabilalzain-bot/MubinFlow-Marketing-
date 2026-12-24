@@ -52802,22 +52802,6 @@
    "file": "skills/taste/library/sector-bars/any-site.md",
    "line": 63,
    "words": [
-    "11. Where it leads: if something is offered, is the next ",
-    "step at most two"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/sector-bars/any-site.md:73",
-   "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 73,
-   "words": [
     "- Tie movement to the visitor's hand or to the subject, ",
     "never to ornament."
    ],
@@ -52830,9 +52814,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:84",
+   "id": "skills/taste/library/sector-bars/any-site.md:74",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 84,
+   "line": 74,
    "words": [
     "- A price or how to ask for one is never hidden behind the ",
     "show."
@@ -52846,9 +52830,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:85",
+   "id": "skills/taste/library/sector-bars/any-site.md:75",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 85,
+   "line": 75,
    "words": [
     "- The finished studies show faults we do not repeat: a ",
     "dead cart or"
@@ -52862,9 +52846,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:109",
+   "id": "skills/taste/library/sector-bars/any-site.md:99",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 109,
+   "line": 99,
    "words": [
     "- Shader: at most one signature effect for the change ",
     "between chapters."
@@ -52878,9 +52862,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:126",
+   "id": "skills/taste/library/sector-bars/any-site.md:116",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 126,
+   "line": 116,
    "words": [
     "Never dropped to: one video at the top with rows of cards ",
     "below."
@@ -52894,9 +52878,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/any-site.md:141",
+   "id": "skills/taste/library/sector-bars/any-site.md:129",
    "file": "skills/taste/library/sector-bars/any-site.md",
-   "line": 141,
+   "line": 129,
+   "words": [
+    "- If something is offered, the next step at most two ",
+    "presses from any"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:138",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 138,
    "words": [
     "- Accepting or refusing cookies never covers the whole ",
     "phone screen."

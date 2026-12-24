@@ -49,22 +49,12 @@ back.
    ([Pebble][pebble]: a sand pill in 0.2 s; [Siena][siena]: fill and
    rolling label in 0.3 s; [Cartier watches][watches]: black fill in
    0.25 s.)
-9. Arrival: is there a picture or the brand's mark within about 3 s, and
-    can the visitor act within about 10 s on a fresh load? ([Good
-    Meat][goodmeat]: about 1 s; [Forge][forge]: about 5 s;
-    [Tracing Art][tracing]: about 10 s. A slow exception, not to copy:
-    [Hubtown][hubtown], about 64 s cold.)
-10. Phone: is it recomposed for an upright screen, the subject still large
+9. Phone: is it recomposed for an upright screen, the subject still large
     and workable, the same story, with no sideways overflow or words over
     words? ([Monet][monet]: a portrait corridor; [Santioni][santioni]:
     tall panels, holds still work; [Lightship][lightship]: the same
     choices with swipe cards. Faults seen: [Casa Momo][momo] and
     [Chartogne-Taillet][chartogne] print labels over text.)
-11. Where it leads: if something is offered, is the next step at most two
-    presses from any screen; if nothing is sold, does the end say what to
-    do next? ([Rivian][rivian]: one press; [Kombu][kombu]: price and add
-    to cart on the first screen; [Tracing Art][tracing]: the index linked
-    at the end.)
 
 ## Principles for a scene
 
@@ -132,6 +122,13 @@ mark and colours, real figures and permissions. We invent none.
 
 Floors that most sites pass, so they are not the bar:
 
+- A picture or the brand's mark within about 3 s, and the visitor able to
+  act within about 10 s on a fresh load ([Good Meat][goodmeat]: about 1 s;
+  [Forge][forge]: about 5 s. Not to copy: [Hubtown][hubtown], about 64 s
+  cold).
+- If something is offered, the next step at most two presses from any
+  screen ([Rivian][rivian]: one press); if nothing is sold, the end says
+  what to do next ([Tracing Art][tracing]: the index linked at the end).
 - Sound, if any, has a switch on every screen size, and can be refused; no
   sound is needed ([Vibrant Wellness][vibrant] has none on the phone: do
   not copy that).
