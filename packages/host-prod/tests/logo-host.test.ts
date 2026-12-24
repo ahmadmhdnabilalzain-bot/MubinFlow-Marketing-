@@ -5,7 +5,9 @@ import { marketingChatKey } from "@payroll/contract";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { queuedMessages } from "@payroll/marketing-worker-service";
+import { logoAct, logoEvents, logoState, queuedMessages }
+  from "@payroll/marketing-worker-service";
+import { serviceHost } from "../src/service-host";
 import { hostLogoMakers, sheetOfIntake } from "../src/logo-host";
 import { pgRecords } from "../src/kv";
 import { CLIENT, freshDb, host } from "./kit";
@@ -65,8 +67,70 @@ describe("facts the intake does not hold", () => {
     await m.routes(CLIENT, "l1", 1);
     const said = await queuedMessages(records, CLIENT);
     expect(said).toHaveLength(1);
-    expect(said[0]!.en).toContain("your public email");
+    expect(said[0]!.en).toContain("Please reply");
     expect(said[0]!.en).not.toContain("sector");
+    await h.close();
+  }, 60_000);
+});
+
+describe("a fact the client gives on the thread", () => {
+  it("fills the field the intake left empty", async () => {
+    const { publicPhone: _p, ...rest } = floor;
+    const h = hostWith({ floor: rest, sector: "hospitality" });
+    expect(await sheetOfIntake(h, "cafe")).toMatchObject({ ok: false,
+      missing: ["public phone"] });
+    const got = await sheetOfIntake(h, "cafe", [
+      { fact: "public phone", text: "+971 4 555 0182" }]);
+    expect(got.ok && got.sheet["phones"]).toEqual(["+971 4 555 0182"]);
+  });
+
+  it("is asked one at a time, and the order waits for it", async () => {
+    const h = await host(await freshDb());
+    const records = pgRecords(h.db, h.time.iso);
+    const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "logo-host-"));
+    const m = await hostLogoMakers(h, records, jobs);
+    await m.routes(CLIENT, "l1", 1);
+    await m.routes(CLIENT, "l1", 1);
+    const events = await logoEvents(records).list(CLIENT, "l1");
+    expect(events.filter((e) => e.kind === "facts-asked")).toHaveLength(1);
+    await h.close();
+  }, 60_000);
+});
+
+describe("the road from a missing fact to the sheet", () => {
+  it("asks, takes the reply, and goes on by itself", async () => {
+    const h = await host(await freshDb());
+    const { publicPhone: _p, ...rest } = floor;
+    const at = h.time.iso();
+    const put = await h.ports.store.create(CLIENT, "intake-chat", {
+      client: CLIENT, service: "logo-identity", order: "l1",
+      status: "handed-over", sector: "hospitality", scenario: null,
+      turns: [], brief: {}, briefVersion: 1, uploads: [], study: null,
+      ready: true, startedAt: at, floor: Object.fromEntries(Object.entries(
+        rest).map(([k, v]) => [k, { ...v, at }])) } as never);
+    expect(put.ok, JSON.stringify(put)).toBe(true);
+    const records = pgRecords(h.db, h.time.iso);
+    const events = logoEvents(records);
+    for (const kind of ["intake", "brief-confirmed", "paid"] as const) {
+      await events.add(CLIENT, "l1", { kind, at });
+    }
+    const m = await hostLogoMakers(h, records,
+      fs.mkdtempSync(path.join(os.tmpdir(), "logo-road-")));
+    const step = async () =>
+      logoState(await events.list(CLIENT, "l1"), h.time.iso()).step;
+    expect(await m.routes(CLIENT, "l1", 1)).toMatchObject({ ok: false,
+      message: "ask the client for: public phone" });
+    expect(await step()).toBe("facts");
+    expect(await logoAct({ records, host: serviceHost(h) } as never,
+      events, CLIENT, "l1", { kind: "facts", text: "+971 4 555 0182" },
+      at)).toEqual({ ok: true });
+    expect(await step()).toBe("routes");
+    // the sheet is whole now; the next step is not run here: it calls
+    // the models
+    const given = (await events.list(CLIENT, "l1"))
+      .flatMap((e) => (e.kind === "facts-given" ? [e] : []));
+    const made = await sheetOfIntake(h, CLIENT, given);
+    expect(made.ok && made.sheet["phones"]).toEqual(["+971 4 555 0182"]);
     await h.close();
   }, 60_000);
 });
