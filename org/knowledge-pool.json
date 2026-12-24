@@ -823,84 +823,84 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14750679
+   "files": 2769,
+   "bytes": 14771765
   },
   "logo-and-identity/studies": {
-   "files": 2261,
-   "bytes": 11314903
+   "files": 2264,
+   "bytes": 11336000
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12981626
+   "files": 2531,
+   "bytes": 13002662
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13926030
+   "files": 2700,
+   "bytes": 13947126
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11374954
+   "bytes": 11375505
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254926
+   "bytes": 6254933
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10620309
+   "bytes": 10621008
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6695216
+   "bytes": 6695223
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216128
+   "bytes": 11216668
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10272355
+   "bytes": 10273017
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 429133
+   "bytes": 428889
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233147
+   "bytes": 232903
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378939
+   "bytes": 378774
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 147521
+   "bytes": 147277
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309116
+   "bytes": 308872
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259834
+   "bytes": 259590
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288527
+   "bytes": 288643
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559610
+   "bytes": 5559608
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624043
+   "bytes": 4624163
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262746
+   "bytes": 262862
   },
   "seo-geo/rules": {
    "files": 26,
@@ -908,7 +908,7 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227570
+   "bytes": 227686
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240439
+   "bytes": 240555
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204316
+   "bytes": 204432
   },
   "website/taste": {
    "files": 95,
@@ -2632,6 +2632,27 @@
       "979ef6df0b59f358",
       "studies",
       3248
+     ],
+     "video-happy-wan-owner.md": [
+      "Happy Wan: the owner's points beside the maker'...",
+      "From the owner's film guide (5ax, 23 December),...",
+      "ebf95c759c4e0d93",
+      "studies",
+      2513
+     ],
+     "video-happy-wan-road.md": [
+      "Happy Wan: fields, defaults and limits on the r...",
+      "Read 2026-12-23 from fal's five endpoint pages...",
+      "4dd3d59d1a702da3",
+      "studies",
+      3091
+     ],
+     "video-happy-wan.md": [
+      "Happy Wan: how to write for it",
+      "Read 2026-12-23 from the maker's own pages (Ali...",
+      "1dee097d93bb8e82",
+      "studies",
+      15373
      ],
      "video-index.md": [
       "Maker facts for the thin video models (KT1)",
@@ -11012,9 +11033,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "ca99d6e7177a7cec",
+     "6b98fa35323180b5",
      "order-steps",
-     30711
+     30456
     ]
    },
    "references": {
@@ -11732,9 +11753,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "cc2700dd88dcbb5b",
+     "2151d23a319dcbad",
      "order-steps",
-     20117
+     20128
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -12120,9 +12141,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "50c8fba9fff4703b",
+    "2bcc648cb35ead2d",
     "rules",
-    6747
+    6863
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -16873,9 +16894,9 @@
      "review-strike-dental.md": [
       "Worked case: Lulu Smile Dental, a wait and a ru...",
       "Invented client, a dental clinic in Ajman. Method:",
-      "9102284268d15f0a",
+      "129275e72782772f",
       "studies",
-      1848
+      1847
      ],
      "sample-hidden-comments-farha.md": [
       "Worked case: Farha Bakery, a sample of hidden c...",
@@ -26559,10 +26580,10 @@
      ],
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
-      "Verified: 2026-12-10",
-      "f7a31cc000b7c7bd",
+      "Verified: 2026-12-23",
+      "831ae7764d8d5091",
       "craft",
-      6551
+      6671
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
@@ -32844,10 +32865,10 @@
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
-     "Verified: 2026-12-14",
-     "f41f83c6144e4db6",
+     "Verified: 2026-12-23",
+     "0f384beeeb71feee",
      "craft",
-     6793
+     7157
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -33006,9 +33027,9 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "adb29a149be9438b",
+     "9c03d632884ad54f",
      "studies",
-     8169
+     8291
     ],
     "video-from-text.md": [
      "Requests for video from text",
@@ -33227,9 +33248,9 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Read when writing the picture request or film c...",
-     "e89a2e932ccb9804",
+     "5ddebfecc4ed7fe5",
      "craft",
-     7626
+     7680
     ],
     "depth-and-richness.md": [
      "Depth and richness in a drawn piece",
@@ -33427,7 +33448,7 @@
     "principles-as-numbers.md": [
      "Principles of motion as numbers",
      "Read first, before any motion is specified. It...",
-     "03b7dcffbdbea573",
+     "1fb36805e882ae55",
      "craft",
      7838
     ],
@@ -33746,10 +33767,10 @@
      ],
      "change-price-sharjah.md": [
       "Worked example: the price of the out-of-scope h...",
-      "Parked under 4qq and 4qy (pricing is parked; no...",
-      "be6aa80c1d61fed3",
+      "Parked under 4qq and 4qy (no price is set here;...",
+      "870ef1ddc84d9889",
       "studies",
-      2310
+      2308
      ],
      "incident-wrong-post-sahaab.md": [
       "Example: a wrong broadcast at 17:40 on a Thursday",
@@ -33938,9 +33959,9 @@
      "utilisation-queues.md": [
       "Utilisation and queues",
       "Verified: 2026-12-06",
-      "a5100103215e9556",
+      "d68f92a3d685d291",
       "craft",
-      5579
+      5583
      ]
     },
     "g12-index.md": [
@@ -34321,9 +34342,9 @@
      "resource-confirmation.md": [
       "Template: resource-confirmation",
       "Producer: `operations-manager`. No sign-off and...",
-      "0e1a9ea2a50f120c",
+      "764708f571d27d70",
       "craft",
-      2782
+      2793
      ],
      "security-questionnaire-answers.md": [
       "Template: security-questionnaire-answers",
@@ -37266,9 +37287,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "d671eb3684f715ff",
+      "9078d4ec8e3aadd4",
       "craft",
-      6555
+      6558
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
@@ -40711,9 +40732,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "f6a67846aeabab1c",
+      "a9a4cdc7b8a4d55e",
       "craft",
-      6801
+      6796
      ],
      "pace-and-breath.md": [
       "Pace and breath",
@@ -43354,9 +43375,9 @@
       "example-deep-read-hayat-padel.md": [
        "Example: deep read for Hayat Padel Club (invented)",
        "Verified: 2026-12-14",
-       "7cb42a442f21c12a",
+       "ac83a8bd622977cb",
        "studies",
-       2620
+       2501
       ],
       "horizon-scanning.md": [
        "Horizon scanning, PESTLE and scenarios",
@@ -43368,9 +43389,9 @@
       "index.md": [
        "Trend detection, activation and analysis: index...",
        "Read this file to find the right method. Older...",
-       "b27c25efdbcd34b2",
+       "e67f1004d1001442",
        "studies",
-       1878
+       1880
       ],
       "meme-anatomy.md": [
        "Meme anatomy: template, remix, decay and the br...",
@@ -43410,9 +43431,9 @@
       "trend-effect-and-category-map.md": [
        "Trend effect and the category trend map",
        "Verified: 2026-12-14",
-       "be6353e3a4e7fa5a",
+       "0759f0d4c5a316c9",
        "studies",
-       3481
+       3489
       ],
       "trend-forecasting.md": [
        "Trend forecasting: decay curves, peak timing an...",
@@ -43431,9 +43452,9 @@
       "trend-statistics.md": [
        "Trend statistics: baselines, change points, tri...",
        "Verified: 2026-12-14",
-       "e091a2d1cb9ab6fe",
+       "ed92157460b75ec8",
        "studies",
-       5743
+       5795
       ],
       "trend-to-insight.md": [
        "Playbook: from a trend to an insight",
@@ -45486,9 +45507,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "a02d29bd79cfe3fb",
+       "a523aa255b3dc848",
        "studies",
-       7978
+       7960
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
@@ -45528,9 +45549,9 @@
       "cap-shaders.md": [
        "Custom GLSL shaders: gradient, liquid, fluid, g...",
        "Verified: 2026-12-14",
-       "2f94d117c589353b",
+       "6849a699b5fc2b33",
        "studies",
-       10474
+       10481
       ],
       "cap-transitions-routers.md": [
        "Page transitions: code patterns for the four ro...",
@@ -47768,9 +47789,9 @@
     "SKILL.md": [
      "Zernio",
      "The social media manager, the community manager...",
-     "ad75192bfe62572e",
+     "8a4a37ed70f387bb",
      "order-steps",
-     6370
+     6449
     ],
     "account-model.md": [
      "Zernio account model",
@@ -47880,16 +47901,16 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "5366a0e1233041d9",
+     "7a825f4be3e00afc",
      "studies",
-     6414
+     6410
     ],
     "posting-request.md": [
      "The post request, field by field",
      "Verified: 2026-12-13",
-     "54036937f9286b27",
+     "294ee431dee2de84",
      "craft",
-     4139
+     4199
     ],
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
@@ -47936,9 +47957,9 @@
     "time-zones-gulf.md": [
      "Time zones and the UAE week",
      "Verified: 2026-12-14",
-     "f3f0b965dd0a8590",
+     "ac2a882f06b16f07",
      "craft",
-     5126
+     5225
     ],
     "webhooks.md": [
      "Webhooks: knowing a post went out",

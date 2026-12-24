@@ -60,7 +60,7 @@ own.
 The door: every call of the service carries 29 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 160 cards of 112 owner rules (16931 characters) bind this service;
+Rule cards: 172 cards of 112 owner rules (16580 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 272943 | 68236 |
+| stable door prefix (cached) | 272699 | 68175 |
 | pack list after it | 462 | 116 |
 
 By size, 90.9 per cent of a call is the stable prefix, which a warm call reads

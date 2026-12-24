@@ -16568,6 +16568,69 @@
    ]
   },
   {
+   "id": "org/guide-coverage/happy-wan/model-studio.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"4K, HDR and mov only on fields we do not send\", ⏎ ",
+    "\"say\": \"continuation must match the real ending\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/owner-points.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"point\": 2, \"say\": \"do not say what not to show\", ",
+    "\"verdict\": \"differs\", ⏎ \"point\": 31, \"say\": \"do not trust ",
+    "a fixed seed\", \"verdict\": \"silent\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/prompt-guide-1.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not restate what the asset shows\", ⏎ \"say\": ",
+    "\"face large in character pictures; views must not ",
+    "conflict\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/guide-coverage/happy-wan/prompt-guide-2.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not overdo skin; soften with slight or faint\", ",
+    "⏎ \"say\": \"camera reference by seconds, do not also ",
+    "describe\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/conversion.json",
    "rules": 3,
    "kinds": "all",
@@ -17168,6 +17231,20 @@
    ]
   },
   {
+   "id": "org/settled/more-line-34.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Never: spend or pay.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/more-line-36.json",
    "rules": 3,
    "kinds": "all",
@@ -17175,6 +17252,20 @@
     "\"Target cost per qualified lead at least 3 times the ",
     "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
     "estimated cost per\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-45.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"lettering is real type, never an\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -21664,17 +21755,28 @@
   },
   {
    "id": "packages/connect-zernio/src/rules.ts",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "* never sent to an ads connection. The older `GET ",
     "/connect/{platform}` ⏎ * is never sent to Zernio. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/review-post-time.test.ts"
+   ]
+  },
+  {
+   "id": "packages/connect-zernio/src/time.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// out by mistake. The door refuses them, and a row off ",
+    "the calendar."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/review-post-time.test.ts"
    ]
   },
   {
@@ -34304,6 +34406,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/happy-wan-limit.test.ts",
     "packages/media-gen/tests/prompt-limits.test.ts"
    ]
   },
@@ -37655,6 +37758,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-check/src/bar/rich-media.mjs",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// need none and are never failed for it. ⏎ // one of ",
+    "three: the page carries at least one of the planned routes"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-check/tests/review-rich-root.test.ts",
+    "packages/site-check/tests/rich-media-pages.test.ts"
    ]
   },
   {
@@ -43804,7 +43921,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/schedule-kit.ts"
+    "packages/worker-service/tests/review-post-dates.test.ts"
    ]
   },
   {
@@ -43867,7 +43984,7 @@
   },
   {
    "id": "packages/worker-service/src/schedule-send.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// writes only the post's own record, never the order's, ",
@@ -85211,12 +85328,12 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
-    "models are in ⏎ - Clip that must follow reference images, ",
-    "video or audio: Muse Video"
+    "models are in ⏎ take when one cast and world must hold ",
+    "through it; make separate"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85546,7 +85663,7 @@
   },
   {
    "id": "skills/media-generation/video-from-image.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "start image; never recut a still to another ratio. ⏎ - One ",
@@ -102633,12 +102750,11 @@
     "skills/trend-analyst/library/l9/example-deep-read-hayat-",
     "padel.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "open slots. It takes an open slot, labelled \"test, not ",
-    "rising\", only if ⏎ Watch: an early sign, never sold to the ",
-    "club as rising. Not a ride: the"
+    "court's open slots. It goes only if the series reaches 2.0 ",
+    "with the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102776,12 +102892,12 @@
   },
   {
    "id": "skills/trend-analyst/library/l9/trend-statistics.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "line over its control limit, it is an \"early sign\": ",
-    "watched, never ⏎ never rising. Own run on 2026-12-14, an ",
-    "invented series (28 days near"
+    "Decision rule: call a signal rising only when the last ",
+    "week is 2.0 or ⏎ more times a baseline that clears the ",
+    "floor, sits at least 3 standard"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103141,8 +103257,8 @@
    "kinds": "all",
    "words": [
     "// and a CUSUM. It refuses a verdict on a tiny or short ",
-    "series. ⏎ // One series is never \"rising\": that needs a ",
-    "second kind of source."
+    "series. ⏎ // from 1.25 with z of 3 it is an early sign, ",
+    "never sold as rising"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111735,7 +111851,7 @@
   },
   {
    "id": "skills/zernio/posting-request.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "target published, `207` when at least one failed. A `207` ",
@@ -111830,12 +111946,12 @@
   },
   {
    "id": "skills/zernio/time-zones-gulf.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-campaigns",
    "words": [
-    "must equal the grid time minus four hours, in UTC. ⏎ ",
-    "convert for the client's note, never store the converted ",
-    "text back."
+    "must equal the grid time minus four hours, in UTC. ⏎ The ",
+    "product's post door refuses the same row and sends ",
+    "nothing."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -339,9 +339,9 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"37a9d86032",
+   "hash":"d39577812e",
    "tags":[
-   "cost","hours","scope","price","orders","client","out-of-scope",
+   "cost","hours","price","scope","orders","client","out-of-scope",
    "owner's"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
@@ -761,7 +761,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"706653026d",
+   "hash":"c07db6e1b2",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -1497,9 +1497,9 @@
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"6a9a54edd2",
+   "hash":"80cc137127",
    "tags":[
-   "date","client","agents","hours","month","person","role","tools"
+   "date","agents","client","hours","month","person","role","tools"
   ],"sections":[
    [1,1,"Template: resource-confirmation"]
   ]},

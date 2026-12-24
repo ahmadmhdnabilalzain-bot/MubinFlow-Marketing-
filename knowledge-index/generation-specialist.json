@@ -886,20 +886,19 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"b0b01517ce",
+   "hash":"fe72b9a69f",
    "tags":[
-   "shots","clip","first","video","references","judgment","ratio",
-   "extend"
+   "shots","clip","first","reference","judgment","ratio","frame","last"
   ],"sections":[
    [1,1,"Recipe: Happy Wan"],
-   [11,2,"Settings"],
-   [27,2,"Prompt structure (the anchor's, and the 45 s mockumenta…"],
-   [50,2,"The method at work: a 30 s roastery film, six shots (fi…"],
-   [86,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
-   [96,2,"Faults seen and fixes"],
-   [110,2,"Joining clips: videoextend"],
-   [123,2,"Choosing"],
-   [137,2,"Decision rule"]
+   [14,2,"Settings"],
+   [31,2,"Prompt structure (the anchor's, and the 45 s mockumenta…"],
+   [54,2,"The method at work: a 30 s roastery film, six shots (fi…"],
+   [90,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
+   [100,2,"Faults seen and fixes"],
+   [114,2,"Joining clips: extend-video"],
+   [127,2,"Choosing"],
+   [141,2,"Decision rule"]
   ]},
   {"file":
    "recipes-cars-fashion.md",

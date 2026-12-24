@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T04:06Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T04:36Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -36,8 +36,9 @@ is lifted for it without his word.
 1. AUDIT. `node tools/line-audit.mjs status` tells the true share. Every
    file has been read whole but the 54 study rows of unit 42, which come
    with step 3. What is left: files edited after their reading, refreshed
-   by 2dYfRz27DB7733ZPuF on `claude/w-line-sweep-3`, with the three files
-   in no unit (film-method.md, both website owner guides: new unit 58).
+   by 2dYfRz27DB7733ZPuF on `claude/w-line-sweep-4` (three sweeps joined,
+   the owner guides are unit 58). Every worker now refreshes the row of a
+   guide it edits (lean-rules point 9), so the list stops growing.
    Never say the pool is audited before the tool exits 0.
 2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
    rulings, above all; RULINGS.md generated. New clashes come in
@@ -45,8 +46,8 @@ is lifted for it without his word.
    shot; two paid takes at most after a cheap test; every website carries
    one of the three depths on its opening page and where the design names
    it, never asked of policy, form or buying pages. Rules in force: 201
-   faults of the list are 0; 47 replaced entries still lack a row
-   (2efm6Yq3XnGLsAmDNj, `claude/w-ledger-replaced`).
+   faults of the list are 0; every replaced entry has its row, and a
+   test holds it.
 3. STUDIES. 53 studies, 13 sector guides, the depth gate: the reviewer
    2dXzVMwjFd1xrATybP on `claude/w-review-studies` (live run going). Join
    that one branch, then the second look for conflicts on websites:
@@ -74,33 +75,38 @@ is lifted for it without his word.
   own build (toolhost-pack-gates.ts) 2eiYn5duMU53whJxVg. Merge to `main`
   when green (4bb). A push stops the running check: use [skip ci] while
   waiting for one to finish.
-- Joined tonight with their reviews: film method, own-site order, web
-  starters, frame rate, language of social and ads, widths (one list).
-  Joined, review to come: code films (2h9zmnfdz25z4Zvc5n), dates of
-  posts, no freelancer, pool proof.
+- Joined tonight with their reviews: film method, prepared film parts
+  (one face from the test take to the last shot), own-site order, web
+  starters, frame rate, language of social and ads, widths, posting
+  dates, every no a block (96 of 107), the Happy Wan guide with the
+  refusal: no complete guide on record, no paid make.
+  Joined, review to come: film and 3D maker for websites
+  (2ebnEMMv5Am42eDeuc), code films (2h9zmnfdz25z4Zvc5n), pool proof
+  (2e41HMfbWCR4FV6PbE), no freelancer.
+- TRUE COST of a prepared 30-second film: about 13 US dollars, about 8
+  with no movement guide (list prices in the code; no retakes counted).
+  The owner was told 1.64: that was the parts only, one render each.
 - Being mended or reviewed, not joined:
-  - film parts: author 2gJfeJ8t6QF4UBnqWV; join only
-    `claude/w-review-film-parts-2` (2fYekHvJ85akpxwXHs), which also works
-    out the true cost of a prepared 30-second film (the owner was told
-    1.64 dollars; too low, to be corrected with him).
   - title lettering: 2gXYHnn3mc7C8qMwsb (`claude/w-title-kit`).
-  - model guides and the refusal without one: 2eeSiWDbAdJWYGCcE6
-    (`claude/w-review-maker-guides`), 2ehE9P5gUqYncitHeH
-    (`claude/w-maker-pictures`).
+  - model guides: Muse Video 2 next, 2gXYHnn3mc7C8qMwsb
+    (`claude/w-maker-guides`); pictures 2ehE9P5gUqYncitHeH
+    (`claude/w-maker-pictures`). Until a guide is complete, that model
+    makes nothing paid.
   - client launch, DNS, prices: 2hMbY9hBqMzr5tA7gg
-    (`claude/w-settled-code`), review 2dexSmEwVwXGW8Ee7D.
+    (`claude/w-settled-code`), review and join 2dexSmEwVwXGW8Ee7D
+    (`claude/w-review-settled-3`), who then takes out the last road that
+    asks a client's password.
   - gates reach every hand-over: 2eiYn5duMU53whJxVg
     (`claude/w-review-gates-reach`).
-  - every no a block: 2ebnEMMv5Am42eDeuc (`claude/w-every-no`).
   - logo symbol and lettering: 2g5VszfLxJ3EUazuuA; NO spend before the
     lead says so (0.33 dollars expected, 0.83 at most).
 - Running: websites in the client's language 2fWXkXg29aMe7hKANq; logo
   kit, search and dialect in it 2d7RdHmedqySuNf9SZ; frame sequences as
-  one import 2gieHL5TbYQrbf4KoQ (`claude/w-frame-set`); film and 3D made
-  in advance for sites 2gWMrZ4U9uKVL2jKeq; pass marks 2dX9eqQcKC34qcnBsw;
+  one import 2gieHL5TbYQrbf4KoQ (`claude/w-frame-set`); pass marks 2dX9eqQcKC34qcnBsw;
   caption gates and QR 2fESNBNYMWT69qiY9d (`claude/w-pack-leftovers`);
   film handles and frames 2dUAKMA4RAjPpv5SgB.
-- Pending start: w-code-service (2epE5YNCzt3FJdsaDp).
+- Pending start: w-code-service (2epE5YNCzt3FJdsaDp), small code
+  (2f5rwAjX4aSJX9bUFR, `claude/w-small-code`).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
 
 ## Rules that are easy to break

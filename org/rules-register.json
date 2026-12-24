@@ -29706,7 +29706,9 @@
     "hand-over is missing."
    ],
    "also": [
-    "tools/guide-coverage.test.mjs"
+    "tools/guide-coverage.test.mjs",
+    "tools/review-guide-gate.test.mjs",
+    "packages/media-gen/tests/review-guide-door.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
