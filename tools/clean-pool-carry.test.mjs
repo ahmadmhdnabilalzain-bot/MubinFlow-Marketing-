@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { add, servedFiles } from './lib/clean-pool-entry.mjs';
+import { listText } from './lib/clean-pool-list.mjs';
 import { check, git, PAGE, pool, put, rows, save, W }
   from './lib/clean-pool-testkit.mjs';
 
@@ -102,4 +103,15 @@ test('a page never tried gives nothing to carry', () => {
   const at = `${git(root, 'rev-parse', 'HEAD')}:${OLD}`;
   put(root, NEW, '# Part\nOne matter.\n');
   assert.throws(() => carried(root, at), /was not tried/);
+});
+
+test('the list says one line a file: who did what, what is missing', () => {
+  const root = pool();
+  add(root, [PAGE], { writer: W, tried: 'docs/run.md' });
+  put(root, NEW, '# Part\n');
+  add(root, [NEW], { writer: W });
+  const text = listText(root);
+  assert.match(text, /^light\.md +tried runner +read - +used - /m);
+  assert.match(text, /^part\.md .*missing: tried read used$/m);
+  assert.ok(text.split('\n').every((l) => l.length <= 80));
 });

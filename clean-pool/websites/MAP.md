@@ -29,6 +29,24 @@ A row names a folder and its pages: `blacklist/` colour is
 | headers, forms, data, payments | `security/` |
 | the client's PDF and the hand-over | `hosting/` |
 
+## Filing what you tried (your own pages)
+
+Merge the branch `claude/w-clean-pool-entry` first. Write what you ran and
+what you saw in a file outside the pool, commit it (the commit carries your
+`Claude-Session` line), then run, and commit `clean-pool/entries.json`:
+
+```
+node tools/clean-pool-entry.mjs add <page> --writer <session> --tried <file>
+```
+
+Filled, for one page:
+
+```
+node tools/clean-pool-entry.mjs add clean-pool/websites/3d/model.md \
+  --writer session_013JoX2cvSqbjkouBDFxWoxZ \
+  --tried docs/verification/clean-pool/how-to-sources.md
+```
+
 ## Who opens what (the door reads this table)
 
 Before it starts, a seat is given every `.md` file of its folders, whole, and
