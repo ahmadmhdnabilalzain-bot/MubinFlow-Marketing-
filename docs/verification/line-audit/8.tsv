@@ -242,7 +242,13 @@ docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md	118	467f58658985	638
 docs/benchmarks/service-routes/build-changes.md	206	69f55c0ea823	f01da34b5898	2	study: files the standalone service routes would change
 docs/benchmarks/service-routes/host-access-flow.md	208	934dfcc6bd2b	53e886023450	1	study: website host access flow and approvals
 docs/benchmarks/service-routes/inquiry-and-payment.md	131	11c2890f464b	7aaf3b9cd14e	2	study: inquiry, pay first, billing changes, keys
-docs/benchmarks/service-routes/logo-route.md	115	e9b979ceb2d8	dd4086a72cb1	4	study: logo route sold alone, artifacts and price
+docs/benchmarks/service-routes/logo-route.md	115	e9b979ceb2d8	091323989e39	4	study: logo route sold alone, artifacts and price
 docs/benchmarks/service-routes/overview.md	206	bdc8c1b6de2f	7ac169c9a662	2	study: route mechanism, always artifacts, pricing
 docs/benchmarks/service-routes/profile-kit-route.md	101	044252739e83	50cc6057cc33	2	study: company profile and business kit route
 docs/benchmarks/service-routes/website-route.md	145	5c7f1a33a2ca	c23024dfa22c	1	study: website route sold alone, order and price
+docs/benchmarks/site-teardown/inventory-b.md	120	e78128f6d79d	555ab5f03bec	2	technique inventory: have or missing, and build effort
+docs/benchmarks/site-teardown/inventory.md	225	2c14bd4bd083	-	0	inventory of repository packages usable for creative web
+docs/benchmarks/site-teardown/ts1-b.md	301	6fa205c9e79f	-	0	teardown of three studio sites: stacks, weights, access
+docs/benchmarks/site-teardown/ts1-c.md	199	f29b1fa1acd7	-	0	teardown of Abeto and Apple pages: techniques seen
+docs/benchmarks/site-teardown/ts1-d.md	178	d8e858efe052	aa3cfbc83fdc	1	library licences and a forty-technique catalogue
+docs/benchmarks/site-teardown/ts1.md	272	9bc864ae5e57	-	0	teardown method, plus Lando Norris and Igloo

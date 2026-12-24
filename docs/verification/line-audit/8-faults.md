@@ -157,3 +157,9 @@
   are shown to a client. Gemini no longer checks Arabic (4mn). We never sell
   or host a site: the client gets a zip and set-up guides, and adds DNS
   records; the host access and go-live flow is not built as written.
+- docs/benchmarks/site-teardown/inventory-b.md:80 | asked a person to confirm
+  Arabic | Arabic gate and editor | settled: agents own Arabic quality
+- docs/benchmarks/site-teardown/inventory-b.md:109 | asked a person to sign
+  off Arabic | Arabic gate and editor | settled: agents own Arabic quality
+- docs/benchmarks/site-teardown/ts1-d.md:37 | GSAP left as an open owner
+  decision | says GSAP is ruled out | settled: no GSAP on any site
