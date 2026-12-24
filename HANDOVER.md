@@ -94,9 +94,9 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
      phone larger. Not equal to the pick yet: Projects plate (one Nano
      Banana picture, 3 tries, 1.50 dollars), hinges let in, notch, satin
      metal, edge light, floor. Trial folder exists, not sent to him.
-   - 2h5B4HsvWVQB35i87b `w-marketing-showcase` ab3c477f4: eight mends sent
-     17:06Z (sample website remade and without mark, right column, reach
-     named, phone). 2.65 dollars left. Then the pair to him.
+   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: HE REJECTED ALL ITS
+     PICTURES (5ck). Page kept, pictures out, no new one until
+     `w-picture-direction` (idea, studies, judge) stands.
    - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: the order runs free from
      concept to approval, one step skipped: placing the opening. Now that
      seam, no question after the pick, page weight (1.3 MB, 900 KB
@@ -225,7 +225,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ck. A push of notes alone: [skip ci].
+- Next ledger number: 5cl. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
