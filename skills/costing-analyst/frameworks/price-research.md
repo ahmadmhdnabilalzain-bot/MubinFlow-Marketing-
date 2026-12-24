@@ -91,7 +91,7 @@ tells acceptability, not demand: it does not say how many would buy
 [S5828].
 
 **Trap.** Respondents read "too cheap" as "cheapest" and answer low;
-test the wording on five people first. A second trap: treating the
+have a fresh reader agent read the wording first. A second trap: treating the
 optimal point as the price to charge. Here it is a check on the rule
 price, nothing more.
 

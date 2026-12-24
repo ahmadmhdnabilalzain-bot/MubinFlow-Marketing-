@@ -38,7 +38,7 @@ Sheets cost each kind on the dearer of the allowed models.
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
 - Nano Banana 3, 4K: USD 0.133 an image on fal (35.294 a million
   image tokens, 2026-12-18), the only route (4pc). Google's list is
-  0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
+  0.113 [S35494]; 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
 - Delivery is 1080p, the vertical size 1080 x 1920 (4dc). A 4K film is
@@ -146,6 +146,7 @@ Sheets cost each kind on the dearer of the allowed models.
   100 figure beside it, once. Re-read at each refresh.
 
 ## WhatsApp messages (Meta, UAE numbers)
+Reference only: we send no WhatsApp campaign for anyone (4uf).
 - Per delivered message in AED, UAE (+971) row, read 2026-12-14 from
   Meta's own pricing page and its dirham workbook, effective 1 October 2026
   [S16900][S16901]: marketing 0.2115; utility 0.0576; authentication
