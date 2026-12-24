@@ -10,6 +10,8 @@ import { REPO } from "./model-ask";
 export type Seat = (a: { seat: string; system: string; task: string;
   actions: string[] }) => Promise<{ text: string }>;
 type Page = { en: string; ar: string };
+type Added = { readBack?: { status?: string } | undefined;
+  clientQueue?: unknown };
 type Order = { intake?: { kind?: string }; client: string };
 type Lib = {
   readBack: (o: Order, d: { ask: Seat }) => Promise<{ problems?: string[];
@@ -40,7 +42,13 @@ export async function websitePage(dir: string, client: string,
   if (!seat) return null;
   const r = await (await lib()).readBack(f.order, { ask: seat });
   if (r.problems) return null;
-  write(f.file, r.order);
+  // the seat takes long: what was put on the file meanwhile (a payment)
+  // stays, and only what the read-back adds is laid over it
+  const now = fileOf(dir, client)!.order;
+  const { readBack, clientQueue } = r.order as Order & Added;
+  const next: Order & Added = { ...now, readBack,
+    ...(clientQueue ? { clientQueue } : {}) };
+  write(f.file, next);
   return r.readBack.status === "awaiting-client" ? r.readBack.summary
     : null;
 }
@@ -49,7 +57,9 @@ export async function websitePage(dir: string, client: string,
 export async function websiteConfirm(dir: string, client: string,
   typed: string, by: string): Promise<void> {
   const f = fileOf(dir, client);
-  if (!f) return;
+  // confirmed already: a step that failed after it comes through again
+  const had = (f?.order as Order & Added | undefined)?.readBack?.status;
+  if (!f || had === "confirmed") return;
   const r = (await lib()).confirmReadBack(f.order, typed, by, () => true);
   if (r.problems) throw new Error(`read-back: ${r.problems.join("; ")}`);
   write(f.file, r.order);
