@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15791171
+   "bytes": 15791136
   },
   "logo-and-identity/studies": {
    "files": 2269,
@@ -832,35 +832,35 @@
   },
   "social-content/studies": {
    "files": 2538,
-   "bytes": 13026815
+   "bytes": 13026780
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13967219
+   "bytes": 13967184
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11384363
+   "bytes": 11384049
   },
   "logo-and-identity/craft": {
    "files": 918,
-   "bytes": 6259408
+   "bytes": 6258982
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10638940
+   "bytes": 10638786
   },
   "seo-geo/craft": {
    "files": 963,
-   "bytes": 6699698
+   "bytes": 6699307
   },
   "social-campaigns/craft": {
    "files": 1698,
-   "bytes": 11218882
+   "bytes": 11218568
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10282924
+   "bytes": 10282610
   },
   "website/order-steps": {
    "files": 61,
@@ -887,28 +887,28 @@
    "bytes": 259573
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 287509
+   "files": 31,
+   "bytes": 287059
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5562415
+   "bytes": 5562380
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4625672
+   "bytes": 4625637
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 261837
+   "files": 32,
+   "bytes": 261818
   },
   "seo-geo/rules": {
-   "files": 27,
-   "bytes": 210399
+   "files": 26,
+   "bytes": 210380
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 225060
+   "files": 28,
+   "bytes": 225041
   },
   "website/review-bar": {
    "files": 242,
@@ -935,12 +935,12 @@
    "bytes": 1204922
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 239530
+   "files": 28,
+   "bytes": 239511
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 203407
+   "files": 26,
+   "bytes": 203388
   },
   "website/taste": {
    "files": 91,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "51f5967e5824be4f",
+   "c461eda75173e599",
    "rules",
-   287500
+   288371
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "cd69b8181e2962f8",
+     "256194ba656aa6f2",
      "order-steps",
      30416
     ]
@@ -11823,63 +11823,56 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "1d5eb95879fda1c2",
+     "26ed1282e904acb5",
      "rules",
      5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
      "Auto-created ads and auto-set targeting",
-     "dff7d15025454852",
+     "6ba4b0be8ced9c7f",
      "rules",
-     5055
+     4991
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Research pull rules.",
-     "24417b3b99b53e13",
+     "Reminder and invitation templates.",
+     "8eb203a75545095e",
      "rules",
-     8109
+     8103
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the client.",
-     "7b96756384884067",
+     "Performed by: the person the held item names.",
+     "617058f4cb1b5299",
      "rules",
-     9470
+     9703
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept needs brand-guidelines (si...",
-     "96769a7a21ab2092",
+     "Row: website-copy needs arabic-brand-sheet (sig...",
+     "207f561a57d47f7b",
      "rules",
-     9489
+     9211
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: once.",
-     "3abb204c1862d61c",
+     "Service: always. Cadence: quarterly.",
+     "70dc93d86d4660c1",
      "rules",
-     8336
+     8534
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: paid. Cadence: quarterly.",
-     "cc4ea13e518923b8",
+     "Service: paid. Cadence: weekly.",
+     "054b3bc97a7a5598",
      "rules",
-     8380
-    ],
-    "product-policy-9.md": [
-     "The product policy map, part 9",
-     "Service: standalone. Cadence: weekly.",
-     "4b3664a9b2f39e3b",
-     "rules",
-     218
+     8035
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "c9dc7cc33d5c7f39",
+     "9364595dbdafcf2e",
      "rules",
      9677
     ],
@@ -12204,9 +12197,9 @@
    "product-names.json": [
     "product-names.json",
     "\"ledger\": [\"4sv\", \"4sw\"],",
-    "babe755534735586",
+    "072f7eca86d6b024",
     "rules",
-    1463
+    1493
    ],
    "service-scope.json": [
     "service-scope.json",
@@ -17905,9 +17898,9 @@
     "labour-and-admin-dates.md": [
      "Labour law and corporate-administration dates:...",
      "Verified: 2026-12-14",
-     "75550d444a4b3ef6",
+     "23f1a9f409715a26",
      "craft",
-     4126
+     4152
     ],
     "licence-record.md": [
      "The licence record: what to log for every asset",
@@ -20059,9 +20052,9 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "ce2b336616e32a69",
+      "1289698588f4b855",
       "studies",
-      12695
+      12660
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
@@ -20087,16 +20080,16 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "03a5cac9497eae9a",
+      "c39cc593bbb6f77e",
       "craft",
-      8668
+      8340
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "4c5102dde2357b9d",
+      "55c00de5b8ec0718",
       "craft",
-      13752
+      13687
      ],
      "service-route-lines.md": [
       "Service route lines",
@@ -20136,9 +20129,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "72909a035b62240a",
+      "5277fa6615054c92",
       "craft",
-      7085
+      7061
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -39655,9 +39648,9 @@
      "engagement-tactics.md": [
       "Engagement tactics and their honest limits",
       "Use when the client asks for more comments, sha...",
-      "db1e764c7d210959",
+      "786c857c45b7e2e0",
       "craft",
-      4043
+      4202
      ],
      "format-by-kpi.md": [
       "Format by KPI, and the promotion ceiling",
@@ -40274,9 +40267,9 @@
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
       "A complaint is spreading, a post contains an er...",
-      "cecbfd909c4cad11",
+      "11f2e1f3e58a1437",
       "craft",
-      7872
+      7873
      ],
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",
@@ -41240,9 +41233,9 @@
     "uae.md": [
      "The UAE angle",
      "Read for what the UAE changes in a sound design...",
-     "90b26edd9c049692",
+     "0d7d1f159cf2b55b",
      "craft",
-     5901
+     5978
     ]
    },
    "studio-catalogue": {

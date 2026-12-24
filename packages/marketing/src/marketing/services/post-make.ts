@@ -67,7 +67,8 @@ function wordsOf(copy: Doc, language: string): string | undefined {
 }
 
 type Files = { media: string[];
-  classes: NonNullable<MarketingPost["rateClass"]>[] };
+  classes: NonNullable<MarketingPost["rateClass"]>[];
+  holds: NonNullable<MarketingPost["holds"]> };
 
 /** The files exported for a platform, and the frame-rate classes their
  * exports named. */
@@ -81,13 +82,18 @@ async function filesFor(s: MarketingStoreOps, client: string,
   const media = many ? files : files.slice(-1);
   const classes = media.flatMap((f) =>
     acts.filter((a) => a.file === f).at(-1)?.rateClass ?? []);
-  return { media, classes: [...new Set(classes)] };
+  const holds = Object.fromEntries(media.flatMap((f) => {
+    const h = acts.filter((a) => a.file === f).at(-1)?.holds;
+    return h ? [[f, h]] : [];
+  }));
+  return { media, classes: [...new Set(classes)], holds };
 }
 
 type Made = { post: MarketingPost; action: MarketingAction };
 
 type Parts = { words?: string | undefined; media: string[];
   rateClass?: MarketingPost["rateClass"];
+  holds?: MarketingPost["holds"];
   kind: MarketingPost["kind"]; refs: Doc[] };
 
 function build(client: string, slot: Slot, cal: Doc, parts: Parts,
@@ -98,6 +104,8 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
     builtFrom: refs, media: parts.media,
     ...(parts.words ? { words: parts.words } : {}), dueAt: gulf(slot.slot),
     ...(parts.rateClass ? { rateClass: parts.rateClass } : {}),
+    ...(parts.holds && Object.keys(parts.holds).length
+      ? { holds: parts.holds } : {}),
     state: "ready", platformFields: {} } as unknown as MarketingPost;
   const { state: _s, ...body } = post;
   const due = post.dueAt;
@@ -132,7 +140,8 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     === slot.id)?.["language"] ?? "en";
   const piece = marketingPieceIdOf(client, key, "slot");
   const kind = KINDS[String(content?.["contentType"])] ?? "image";
-  const { media, classes } = text ? { media: [], classes: [] }
+  const { media, classes, holds } = text
+    ? { media: [], classes: [], holds: {} }
     : await filesFor(s, client, piece, slot.platform,
       kind === "carousel" || kind === "story");
   if (!text && media.length === 0) return { ...out, why: "no file is "
@@ -142,7 +151,7 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
   const words = copy ? wordsOf(copy, String(lang)) : undefined;
   const refs = [made, copy].filter((d): d is Doc => d !== undefined);
   return place(s, client, cal, slot,
-    { words, media, kind, refs, rateClass: classes[0] });
+    { words, media, kind, refs, rateClass: classes[0], holds });
 }
 
 async function place(s: MarketingStoreOps, client: string, cal: Doc,

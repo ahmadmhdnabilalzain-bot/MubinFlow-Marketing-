@@ -7,6 +7,7 @@ import { conceptDocFaults } from './concept-set.mjs';
 import { signoffProblems } from './make-rules.mjs';
 import { returnSiteDoc } from './site-return.mjs';
 import { overName } from './client-bounds.mjs';
+import { approvedBefore, reopenForNewBrief } from './brief-reopen.mjs';
 import { SITE_APPROVAL, siteApproval, staleShown }
   from './site-approval.mjs';
 import { readText } from './read-text.mjs';
@@ -93,7 +94,10 @@ async function signOne(fileName, artifact, opts, deps) {
     const done = await approveDoc(w, artifact, at.version ?? 1, who);
     if (!done.ok) return refuse([`signoff-store: ${done.message}`]);
     const doc = (await docOf(w, artifact, at.version ?? 1)).record;
+    const amends = artifact === 'client-brief'
+      && await approvedBefore(w, at.version ?? 1);
     signOrder(fileName, order, artifact, who, String(opts.typed), doc);
+    if (amends) await reopenForNewBrief(w, fileName, order);
     await logEvent(w, { kind: 'client', id: who.name }, 'client-approval',
       artifact, `${artifact}-v${at.version ?? 1}`, `${who.name} typed `
       + `the confirming word and approved ${artifact}`);

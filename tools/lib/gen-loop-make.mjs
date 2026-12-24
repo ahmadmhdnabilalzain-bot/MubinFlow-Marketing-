@@ -4,9 +4,13 @@
 // named fault makes it again, two at most. The count is written before
 // each call, and what is on file is judged or taken, never bought again.
 import { LoopRefusal } from "./gen-loop-config.mjs";
+import { locked } from "./gen-loop-lock.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
+import { neverAccepted, watch } from "./usage-watch.mjs";
 
 export const MOST_MAKES = 2;
+/** Calls in a row the vendor never accepted before the run stops. */
+export const MOST_TRIES = 3;
 const ASK = "Judge the made thing below against the same segments and its "
   + "approved sheet. An adjustment is a fault that needs it made again; "
   + "none found needs a reason per segment.";
@@ -38,20 +42,40 @@ function refusal(ctx, message, made) {
   return Object.assign(err, { made, record: ctx.record });
 }
 
-/** Buys make `at.n` of the sheet: counted first, filed as it arrives. */
-async function buy(ctx, shelf, at, steps) {
-  if (at.n >= MOST_MAKES) {
-    throw refusal(ctx, `bought ${at.n} times and nothing is on file`);
-  }
-  at.n += 1;
-  const entry = { job: ctx.job.id, n: at.n, of: MOST_MAKES,
+/** Counts make `at.n + 1`, then renders it. Null: the vendor never
+ * accepted the call, so it is a try and the count is taken back. */
+async function attempt(ctx, shelf, at, steps) {
+  const entry = { job: ctx.job.id, n: at.n + 1, of: MOST_MAKES,
     at: new Date().toISOString() };
   shelf.count(entry);
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
-  at.made = await steps.render(at.plan);
-  at.faults = undefined;
-  at.filed = at.n;
+  const sent = [];
+  try {
+    const made = await watch(sent, () => steps.render(at.plan));
+    at.n = entry.n;
+    return { made };
+  } catch (e) {
+    if (!neverAccepted(e, sent)) throw e;
+    shelf.tried(entry);
+    ctx.record.makes.pop();
+    (ctx.record.tries ??= []).push({ ...entry, why: e.message });
+    return { error: e };
+  }
+}
+
+/** Buys the next make and files it; three tries in a row stop with the
+ * vendor's own message, and a later run may try again. */
+async function buy(ctx, shelf, at, steps) {
+  if (at.n >= MOST_MAKES) {
+    throw refusal(ctx, `bought ${at.n} times and nothing is on file`);
+  }
+  let got;
+  for (let tries = 1; !got?.made; tries += 1) {
+    got = await attempt(ctx, shelf, at, steps);
+    if (got.error && tries >= MOST_TRIES) throw got.error;
+  }
+  Object.assign(at, { made: got.made, faults: undefined, filed: at.n });
   shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
 }
 
@@ -70,6 +94,11 @@ export async function makeJudged(ctx, sheet, steps) {
   ctx.record.makes = [];
   ctx.record.judged = [];
   const shelf = shelfOf(ctx.job);
+  const run = () => madeAndJudged(ctx, shelf, sheet, steps);
+  return shelf.lock ? locked(shelf.lock, run) : run();
+}
+
+async function madeAndJudged(ctx, shelf, sheet, steps) {
   const at = await start(ctx, shelf, sheet, steps);
   for (;;) {
     if (!at.made) await buy(ctx, shelf, at, steps);

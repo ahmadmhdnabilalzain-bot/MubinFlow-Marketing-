@@ -47,6 +47,8 @@ export function mountBlock<O>(el: HTMLElement, env: Env, o: O,
     st.reason = why;
     el.dataset.form = "static";
     el.dataset.why = why;
+    // the page hides its poster while this is set
+    delete el.dataset.ready;
   };
   const ready = st.form === "static" ? Promise.resolve() :
     boot(el, env, o, build, st, q, meter, () => fallBack("slow")).then(
@@ -133,7 +135,8 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
   const vis = () => (doc.hidden ? stop() : st.visible && go());
   doc.addEventListener("visibilitychange", vis);
   const lost = (e: Event) => { e.preventDefault(); stop();
-    ctx.el.dataset.form = "static"; st.form = "static"; };
+    ctx.el.dataset.form = "static"; st.form = "static";
+    delete ctx.el.dataset.ready; };
   ctx.canvas.addEventListener("webglcontextlost", lost);
   ctx.el.dataset.ready = "true";
   return () => {

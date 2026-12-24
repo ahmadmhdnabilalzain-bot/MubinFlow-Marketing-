@@ -61,3 +61,20 @@ test('the live finish ports keep the door shut until the plan is on',
       assert.equal(calls, want);
     }
   });
+
+test('a client who wants no music gets none, plan in place or not',
+  async () => {
+    for (const said of ['No music please', 'We want the reels without '
+      + 'any music', 'بدون موسيقى من فضلكم']) {
+      const { got, calls } = await run({ musicPlanInPlace: true,
+        brief: { business: 'K', notes: [said] } });
+      assert.equal(calls, 0, said);
+      assert.match(JSON.stringify(got), /asked for no music/, said);
+    }
+  });
+
+test('a client who asked for music still reaches the door', async () => {
+  const { calls } = await run({ musicPlanInPlace: true,
+    brief: { business: 'K', notes: ['Calm music, no voice-over'] } });
+  assert.equal(calls, 1);
+});

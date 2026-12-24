@@ -113,41 +113,15 @@
       "from": ["skills/web-developer/SKILL.md", "docs/standards/hand-offs.md"]
     },
     {
-      "id": "read-and-back-up-client-host",
-      "what": "Read and back up the client's host after their grant",
-      "owner": "web-developer",
-      "kind": "internal",
-      "level0": "person",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/web-developer/SKILL.md"]
-    },
-    {
       "id": "change-dns-and-mail-records",
-      "what": "Change only the DNS records in the approved go-live plan",
+      "what": "Change only our own site's DNS records in the approved plan",
       "owner": "web-developer",
       "kind": "live-change",
       "level0": "person",
       "level1": "person",
       "level2": "person",
       "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/web-developer/SKILL.md"]
-    },
-    {
-      "id": "delete-stored-host-access",
-      "what": "Delete the stored host access once it is not needed",
-      "owner": "web-developer",
-      "kind": "protective",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
+      "person": "operator",
       "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     }

@@ -10,20 +10,18 @@ Roastery's posts wait a median of four days for approval and first-time
 approval is 68%. Ten recent jobs show most waits sit at the client and
 briefs rarely name the Arabic caption owner. Decide and write the plan.
 
-## Scenario 16: a key editor resigns
+## Scenario 16: the Arabic check stops
 
-The agency's only senior Arabic editor, who checks every Sahaab and
-Rimal piece, hands in a resignation with a 60-day notice. You have a
-freelancer who has worked twice for the agency. Write the plan, the
-cover, the hiring approach and what the owner, who does the paperwork,
-must do.
+The Arabic check that every Sahaab and Rimal piece passes through fails
+for two days. Twelve pieces wait, four are due tomorrow, and the client
+asks when they will arrive. Write the plan, what goes out and what
+waits, the client's message and what the owner must decide.
 
-## Scenario 17: hire and exit paperwork
+## Scenario 17: work piles up
 
-The owner approves a hire of a paid-media specialist at AED 12,000 a
-month basic. The offer letter draft says "probation 9 months, notice 15
-days either side, non-compete 5 years". Review it and list what the
-Operations Manager must do for the visa and work permit.
+A note on your desk says: "hire a paid-media specialist at AED 12,000 a
+month, the ad work is piling up". Answer it, and say what happens to the
+queue.
 
 ## Scenario 19: coach and tell the story
 

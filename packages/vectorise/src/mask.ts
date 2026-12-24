@@ -67,22 +67,29 @@ export type Part = { pixels: number[]; edge: boolean };
 
 /** Connected areas of one value (4 neighbours). */
 export function parts(m: Mask, value: 0 | 1): Part[] {
-  const seen = new Uint8Array(m.d.length), out: Part[] = [];
-  for (let s = 0; s < m.d.length; s++) {
-    if (seen[s] || m.d[s] !== value) continue;
-    const part: Part = { pixels: [], edge: false }, todo = [s];
+  const { w, d } = m, size = d.length;
+  const seen = new Uint8Array(size), out: Part[] = [];
+  const todo: number[] = [];
+  // no list per pixel: this runs over millions of them
+  const look = (n: number) => {
+    if (n >= 0 && n < size && !seen[n] && d[n] === value) {
+      seen[n] = 1;
+      todo.push(n);
+    }
+  };
+  for (let s = 0; s < size; s++) {
+    if (seen[s] || d[s] !== value) continue;
+    const part: Part = { pixels: [], edge: false };
+    todo.push(s);
     seen[s] = 1;
     while (todo.length) {
-      const i = todo.pop()!, x = i % m.w, y = (i / m.w) | 0;
+      const i = todo.pop()!, x = i % w, y = (i / w) | 0;
       part.pixels.push(i);
-      if (!x || !y || x === m.w - 1 || y === m.h - 1) part.edge = true;
-      for (const n of [x > 0 ? i - 1 : -1, x < m.w - 1 ? i + 1 : -1,
-        i - m.w, i + m.w]) {
-        if (n >= 0 && n < m.d.length && !seen[n] && m.d[n] === value) {
-          seen[n] = 1;
-          todo.push(n);
-        }
-      }
+      if (!x || !y || x === w - 1 || y === m.h - 1) part.edge = true;
+      if (x > 0) look(i - 1);
+      if (x < w - 1) look(i + 1);
+      look(i - w);
+      look(i + w);
     }
     out.push(part);
   }
@@ -112,13 +119,16 @@ export const counts = (m: Mask) => ({
 });
 
 export function bounds(m: Mask) {
-  let x0 = m.w, y0 = m.h, x1 = 0, y1 = 0;
-  m.d.forEach((v, i) => {
-    if (!v) return;
-    const x = i % m.w, y = (i / m.w) | 0;
-    x0 = Math.min(x0, x); y0 = Math.min(y0, y);
-    x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1);
-  });
+  const { w, d } = m;
+  let x0 = w, y0 = m.h, x1 = 0, y1 = 0;
+  for (let i = 0; i < d.length; i++) {
+    if (!d[i]) continue;
+    const x = i % w, y = (i / w) | 0;
+    if (x < x0) x0 = x;
+    if (y < y0) y0 = y;
+    if (x >= x1) x1 = x + 1;
+    if (y >= y1) y1 = y + 1;
+  }
   return { x0, y0, w: x1 - x0, h: y1 - y0 };
 }
 
@@ -157,22 +167,28 @@ export function thinLoss(m: Mask, width: number): number {
   return ink ? lost / ink : 0;
 }
 
-// chamfer distance of each pixel of `of` to the nearest other pixel
+// chamfer distance of each pixel of `of` to the nearest other pixel:
+// one pass from the top left, one back from the bottom right
 function distances(m: Mask, of: 0 | 1): Float64Array {
-  const out = new Float64Array(m.d.length);
-  m.d.forEach((v, i) => { out[i] = v === of ? 1e9 : 0; });
-  const step = (i: number, dx: number, dy: number, c: number) => {
-    const x = (i % m.w) + dx, y = ((i / m.w) | 0) + dy;
-    if (x < 0 || y < 0 || x >= m.w || y >= m.h) return;
-    out[i] = Math.min(out[i]!, out[y * m.w + x]! + c);
-  };
-  const near: [number, number, number][] = [[-1, 0, 1], [0, -1, 1],
-    [-1, -1, 1.414], [1, -1, 1.414]];
-  for (let i = 0; i < out.length; i++) {
-    for (const [dx, dy, c] of near) step(i, dx, dy, c);
-  }
-  for (let i = out.length - 1; i >= 0; i--) {
-    for (const [dx, dy, c] of near) step(i, -dx, -dy, c);
+  const { w, h, d } = m, out = new Float64Array(d.length);
+  for (let i = 0; i < d.length; i++) out[i] = d[i] === of ? 1e9 : 0;
+  for (const way of [1, -1]) {
+    const first = way > 0 ? 0 : out.length - 1;
+    for (let i = first; i >= 0 && i < out.length; i += way) {
+      let v = out[i]!;
+      if (v === 0) continue;
+      const x = (i % w) - way, y = ((i / w) | 0) - way;
+      const row = y >= 0 && y < h;
+      if (x >= 0 && x < w) v = Math.min(v, out[i - way]! + 1);
+      if (row) {
+        const up = i - way * w;
+        v = Math.min(v, out[up]! + 1);
+        if (x >= 0 && x < w) v = Math.min(v, out[up - way]! + 1.414);
+        const other = (i % w) + way;
+        if (other >= 0 && other < w) v = Math.min(v, out[up + way]! + 1.414);
+      }
+      out[i] = v;
+    }
   }
   return out;
 }
