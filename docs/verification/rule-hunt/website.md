@@ -72,9 +72,9 @@ Mended:
 | floor guidelines | equal cards, six header items | no rows; 3 or 4 |
 | assorted | third face, held domain, client watch | refused |
 
-Planted breaks, one fresh reader each time: first 0 of 5, then 1 of 5.
-Both readers searched by word and missed stand-alone lines. The proof is
-not met: assume breaks of that kind remain.
+Planted breaks, one fresh reader each time: 0 of 5, then 1 of 5, then a
+fair run (equal file times, no git, breaks mid-page) 0 of 5. The proof is
+not met: assume breaks remain. The page-by-page reading takes over.
 
 Checks: eight held answers in tools/lib/settled-lines.mjs. They find the
 plain wordings only; other wordings need a reader.

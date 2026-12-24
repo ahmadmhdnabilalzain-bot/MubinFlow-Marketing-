@@ -50,13 +50,30 @@ export function buildRecord({ prompt, model, seat = WRITER_SEAT,
     followed: list(followed), adjustments, promptSha: sha(prompt) };
 }
 
-/** The record of speech: the approved script and who approved it. */
+/** The voice lines of an approved script filed on the order
+ * (`<piece>.approved.json`, social-script-approval.mjs); '' when the file
+ * is not one. */
+function approvedLines(file) {
+  if (!String(file).endsWith('.approved.json') || !fs.existsSync(file)) {
+    return '';
+  }
+  const { script } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return spoken([...String(script).matchAll(/^Voice: (.*)$/gm)]
+    .map((m) => m[1]).filter((line) => line !== 'none').join(' '));
+}
+
+/** The filed approval in `dir` that holds these words, or ''. */
+export const approvalOf = (dir, words) => fs.readdirSync(dir)
+  .map((f) => path.join(dir, f))
+  .find((f) => approvedLines(f).includes(spoken(words))) ?? '';
+
+/** The record of speech: the script and its filed approval. */
 export const speechRecord = ({ script, approval }) => ({ kind: 'speech',
   approval, script, promptSha: sha(script) });
 
 function speechFaults(r, text) {
-  return [...(String(r.approval ?? '').trim() ? []
-    : ['the speech record names no approval']),
+  return [...(approvedLines(r.approval).includes(spoken(r.script)) ? []
+    : ['no filed approval of the client holds these words']),
   ...(spoken(text) === spoken(r.script) ? []
     : ['the words sent are not the approved script'])];
 }
@@ -96,9 +113,26 @@ export function recordFaults(record, prompt, model) {
       : ['the prompt sent is not the prompt on record'])];
 }
 
+/** The writer's and the second reading's calls must be answered calls in
+ * the job's usage lines: a made-up id buys nothing. */
+function callFaults(r, lines) {
+  if (r.kind === 'speech') return [];
+  const answered = (id) => lines.some((l) => l.callId === id
+    && l.outcome === 'ok');
+  return [r.writerCallId, r.reviewCallId].filter((id) => !answered(id))
+    .map((id) => `the record's call ${id} is not an answered call of `
+      + 'this job');
+}
+
 // ---- which calls are a maker's ----
 
-const VIDEO = /video|muse-video|happy-wan|veo|kling/i;
+// the video makers are org/gen-models.json's (an id, or the folder its
+// endpoints sit in); an endpoint may also say "video"
+const videoRoots = () => JSON.parse(read('org/gen-models.json')).video
+  .flatMap((m) => m.names).map((n) => (n.includes('/')
+    ? n.slice(0, n.lastIndexOf('/') + 1) : n));
+const isVideo = (model) => /video/i.test(model)
+  || videoRoots().some((root) => model.startsWith(root));
 const LISTEN = /speech-to-text|scribe|audio-isolation|forced-alignment/;
 const GOOGLE_MAKER = /image|banana|veo|imagen|lyria/i;
 
@@ -114,7 +148,7 @@ function falKind(model, j) {
     return ['speech', speechText(j)];
   }
   const text = j.prompt ?? j.text;
-  if (VIDEO.test(model)) return ['film', text];
+  if (isVideo(model)) return ['film', text];
   if (/music|sound/.test(model)) return ['sound', text];
   if (/to-3d|hunyuan-3d/.test(model)) return ['3d', text];
   return [/edit/.test(model) ? 'picture-edit' : 'picture', text];
@@ -150,7 +184,7 @@ function kindAndText(r, model) {
   if (r.provider === 'elevenlabs') return elevenKind(r.path, j);
   if (r.provider === 'google') return googleKind(model, j);
   if (r.provider === 'higgsfield') {
-    return [VIDEO.test(model) ? 'film' : 'picture', j.prompt];
+    return [isVideo(model) ? 'film' : 'picture', j.prompt];
   }
   if (r.provider === 'runpod') return ['film', j.input?.prompt];
   return null;
@@ -182,14 +216,19 @@ const keyOfRecord = (r) => (r.kind === 'speech' ? sha(spoken(r.script))
 
 /** The door: {} for a call that makes nothing from words; { why } to
  * refuse it; { promptSha } once a sound record is spent on it and
- * written to the job folder `dir`. */
-export function takeRecord(r, dir) {
+ * written to the job folder `dir`, whose usage `lines` show its calls. */
+export function takeRecord(r, dir, lines) {
   const call = makerCall(r);
   if (!call) return {};
   const key = sha(keyOf(call));
   const at = filed.findLastIndex((f) => keyOfRecord(f.record) === key);
   const hit = filed[at];
   const faults = recordFaults(hit?.record, call.prompt, call.model);
+  if (!faults.length) {
+    faults.push(...callFaults(hit.record, lines));
+    // a record naming a call that never happened is thrown away
+    if (faults.length) filed.splice(at, 1);
+  }
   if (faults.length) {
     return { why: `a ${call.kind} of ${call.model} is refused: ${
       faults.join('; ')}` };
