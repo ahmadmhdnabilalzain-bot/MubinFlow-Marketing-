@@ -72,11 +72,12 @@ Nobody signs or types words he did not say: his own are recorded.
 
 ## Code units
 
-- Pull request 69 is red, by little. Run 51557887178 on ec9bcfa947 is
-  under way, watched by 2fESNBNYMWT69qiY9d; the one before had six tool
-  tests, one marketing and one road test red. Holders: the CRM row
-  (2epE5), three library lists (composer branch, mended there), marketing no-silent-cut and road step 12 (2hMbY). Merge
-  to `main` when green (4bb). [skip ci] while waiting for a run.
+- Pull request 69 is red, by little. Run 51557887178 on ec9bcfa947 is under
+  way, watched by 2fESNBNYMWT69qiY9d; the one before had six tool tests, one
+  marketing and one road test red. Holders: the CRM row (2epE5), three
+  library lists (composer branch, mended there), marketing no-silent-cut and
+  road step 12 (2hMbY). Merge to `main` when green (4bb). [skip ci] while
+  waiting for a run.
 - Joined since 06:00Z: studies and bar; six model guides on their calls;
   title and name lettering; logo symbol, its most cost down from about
   104 to 39.51 dollars counted worth; frame sets placed on a site; motion
