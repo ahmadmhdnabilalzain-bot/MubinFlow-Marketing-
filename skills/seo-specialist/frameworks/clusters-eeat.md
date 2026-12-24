@@ -105,7 +105,8 @@ must show the date the rule was checked.
 4. Entity link. Author pages carry the same name in Arabic and Latin
    script and link to the profiles that prove it.
 5. Consolidation test. A spoke with under 10 clicks after 6 months is
-   folded into the hub with a 301 ([pruning](pruning-consolidation.md)).
+   reviewed, and folded into the hub with a 301 only when more than the
+   click count says so ([pruning](pruning-consolidation.md)).
 6. Update trigger. A spoke is re-reviewed when its rule, price or
    regulation changes, with the date and the reviewer.
 

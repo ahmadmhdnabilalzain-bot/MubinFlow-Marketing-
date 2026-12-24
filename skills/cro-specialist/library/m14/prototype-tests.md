@@ -19,8 +19,10 @@ Lyssna lists test types from preference tests to prototype tasks and
 gives test logic and device targeting [S11309]; Maze's guide
 advises a clear task per scenario, task-based or exploratory
 tests, recruiting the real audience and an unmoderated link
-[S11307]. A paid plan needs the owner. We use no panel, recruit no one and hold
-no calls: the free route is blind `task-visitor` runs on the prototype link.
+[S11307]. We connect to no design tool (4ti): the client's designer
+builds any prototype and our runs open the link given. A paid plan needs
+the owner. We use no panel, recruit no one and hold no calls: the free
+route is blind `task-visitor` runs on the prototype link.
 
 ## Method (rule)
 
