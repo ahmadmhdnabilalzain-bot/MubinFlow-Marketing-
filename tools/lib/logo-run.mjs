@@ -94,7 +94,8 @@ function currentRoute(st) {
 
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
-export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
+export function makers({ st, ask, seatAsk, readBack, profile, symbols,
+  chain }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -120,6 +121,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       const r = await makeRoutes({ brief: await briefed(),
         name: st.get('sheet.json').tradeName.en,
         nameAr: st.get('sheet.json').tradeName.ar, set, earlier, ask, sector,
+        chain,
         symbols: { ...await withRivals(symbols, st.dir), taken: sets
           .flatMap((s) => s.routes)
           .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });

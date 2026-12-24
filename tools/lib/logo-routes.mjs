@@ -262,14 +262,16 @@ export function drawRoute(r, name) {
 /** Asks for a set until it passes the gate (three tries), then draws
  * it. `ask(task, system)` answers text; nothing here is paid itself. */
 export async function makeRoutes({ brief, name, nameAr, set = 1,
-  earlier = [], ask, sector, symbols }) {
+  earlier = [], ask, sector, symbols, chain }) {
   if (!symbols) {
     return { ok: false, set, problems: ['a symbol is made only from a '
       + 'picture request (5be)'] };
   }
   let notes = [];
+  // the strategy is filed before a route is written (5cm)
+  const above = chain ? `${await chain.above(brief)}\n\n` : '';
   for (let n = 0; n < ROUNDS.words; n++) {
-    const task = routesTask(brief, set, earlier, sector)
+    const task = above + routesTask(brief, set, earlier, sector)
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const drafts = parseRoutes(await ask(task, SYSTEM));
     // the words are checked before any picture is paid for
@@ -278,6 +280,9 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
     if (notes.length) continue;
     notes = routeProblems(drafts.map((r) => ({ ...r, symbol: undefined,
       mark: 'symbol' })), earlier, sector, { unmade: true });
+    if (notes.length) continue;
+    // and the routes are judged against it before a picture is paid for
+    notes = chain ? await chain.faults(set, drafts) : [];
     if (notes.length) continue;
     const made = await symbolsFor(drafts, { symbols, sector,
       names: { en: name, ar: nameAr } });

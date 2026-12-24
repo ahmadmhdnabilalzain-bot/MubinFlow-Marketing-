@@ -4,6 +4,7 @@
 // in the order's job folder; while a hold stands they refuse.
 import './logo-tsx.mjs';
 import fs from 'node:fs';
+import { logoChain } from './logo-chain.mjs';
 import path from 'node:path';
 import { claudeAsk as raw } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
@@ -115,6 +116,22 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
     } });
 }
 
+/** The strategy and its judge, each call under the order's meter (5cm);
+ * loaded on use, after the .ts hook is in place. */
+function chainPorts({ job, dir, orderDir }) {
+  let made;
+  const real = async () => {
+    if (made) return made;
+    const { chainSeats } = await import('./social-chain-seats.mjs');
+    made = logoChain({ dir: orderDir, seats: chainSeats(raw),
+      metered: (step, role, fn) => withUsage({ job, dir, root: dir, step,
+        role, service: 'logo-and-identity', actions: ACTIONS }, fn) });
+    return made;
+  };
+  return { above: async (brief) => (await real()).above(brief),
+    faults: async (set, drafts) => (await real()).faults(set, drafts) };
+}
+
 /** The job number the gateway takes (4la): an agency job number as it
  * is, else an internal one; the order id in the folder keeps it order
  * work (4ys). */
@@ -135,5 +152,6 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
-    symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }) };
+    symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }),
+    chain: chainPorts({ job: id, dir: jobDir, orderDir: dir }) };
 }
