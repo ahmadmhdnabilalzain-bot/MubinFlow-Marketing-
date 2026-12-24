@@ -95,10 +95,10 @@ a 1920 screen).
   division name. Right: "cut to the division name, News and Menu".
 
 ## pebble
-- B1, part 4, "A two-sentence statement and two buttons." Picture 2: five
+- PB1, part 4, "A two-sentence statement and two buttons." Picture 2: five
   sentences in two blocks. Right: "A two-block statement and two buttons."
-- B2, part 6, "Frame and battery drawn as clear shells. Rendered stills."
+- PB2, part 6, "Frame and battery drawn as clear shells. Rendered stills."
   The study has films and stills. Right: "Rendered films and stills."
-- B3, part 9, "A stack of equal feature cards as the answer to every claim
+- PB3, part 9, "A stack of equal feature cards as the answer to every claim
   (B3)." Product pages use a numbered line with alternating pictures. Right:
   "Rows of equal cards and alternating picture-text rows (B3)."
