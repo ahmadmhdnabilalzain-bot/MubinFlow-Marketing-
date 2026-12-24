@@ -66,5 +66,39 @@
     "stored": "20261224-201947-e-anduril-3-phone.webp"
    }
   ]
+ },
+ "autopilot": {
+  "sheets": [
+   {
+    "file": "autopilot-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "4f5eea6ea1fb4719aee73f637385b83ba33ef66b485a7821f89558a4c1dbfdf0",
+    "bytes": 363724,
+    "stored": "20261224-202340-e-autopilot-1-visit.webp"
+   },
+   {
+    "file": "autopilot-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "ebc3b55e4c636aaef03704d15b99797aa4e5d7f173d53e0b77ed93d7461a6b52",
+    "bytes": 354566,
+    "stored": "20261224-202350-e-autopilot-2-motion.webp"
+   },
+   {
+    "file": "autopilot-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "cebaa51712505b363898431e3bbac950d8c015efc4fbad84b16124d7e7a2b6fa",
+    "bytes": 286676,
+    "stored": "20261224-202352-e-autopilot-3-phone.webp"
+   }
+  ]
  }
 }
