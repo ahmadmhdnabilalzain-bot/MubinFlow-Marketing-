@@ -60,3 +60,22 @@ evals/seo-specialist/scenarios-b17.md	10	d84ea0d3aced	-	0	Pose translation, anon
 evals/seo-specialist/scenarios-bar.md	119	01cd3e9caf74	b684cbe3d6e1	1	Pose senior SEO scenarios 23 to 40.
 evals/seo-specialist/scenarios-cu.md	22	9b0f01fb1297	-	0	Pose redesign, baseline, asset and link recovery cases.
 evals/seo-specialist/scenarios-pairwise.md	91	0cce25606653	-	0	Pose eight pairs of answers to judge.
+evals/seo-specialist/scenarios-stretch.md	115	3ce394bd5420	-	0	Pose three world-class migration, local and crawl briefs.
+evals/seo-specialist/scenarios-u04.md	15	1a9bec6414e9	-	0	Pose two rich result schema questions.
+evals/seo-specialist/scenarios-u06.md	57	59cf164e2d62	-	0	Pose triage, redirect, keyword, link and fact cases.
+evals/seo-specialist/scenarios.md	195	2ce8e278cc98	-	0	Pose SEO scenarios 1 to 22.
+evals/seo-specialist/senior-website-questions.md	78	75e54fd2a92d	-	0	Ask 14 website-order SEO questions.
+evals/social-briefing/README.md	61	346ecf06717d	-	0	Describe the briefing persona bank, rubric and runner.
+evals/social-briefing/scenarios.json	2657	6c752f8e142b	-	0	Hold 50 fictional client personas for the briefing runner.
+evals/social-listening/d28-questions.md	118	bc19666fa771	-	0	Ask 19 technical listening questions.
+evals/social-listening/questions-voc.md	19	43503b025d14	-	0	Ask three voice-of-customer synthesis questions.
+evals/social-listening/questions.md	296	3b071215c1a1	-	0	Ask 54 pack listening questions.
+evals/social-listening/rubric-w3.md	7	87580e1c339e	-	0	Score the X repost query answer.
+evals/social-listening/scenarios-w3.md	9	43d03af3a334	-	0	Pose the X repost and long post case.
+evals/social-media-manager/d1-questions-2.md	158	969c9caadc2a	510ecacda98a	1	Ask 19 platform questions.
+evals/social-media-manager/d1-questions.md	245	e60f91ad94df	-	0	Ask 27 platform, timing, metric and hook questions.
+evals/social-media-manager/d31-questions-2.md	240	9f95a153e85c	-	0	Ask 31 report, ledger and framework questions.
+evals/social-media-manager/d31-questions-3.md	34	e0f375e65fc1	-	0	Ask four launch and comment row questions.
+evals/social-media-manager/d31-questions.md	241	2a477b51d9e1	-	0	Ask 28 language, creator, funnel and live questions.
+evals/social-media-manager/d31b-questions-2.md	240	b59371925c1e	-	0	Ask 31 paid, stage, award and series questions.
+evals/social-media-manager/d31b-questions.md	238	67dcbdea16c3	78c4a35d5d61	2	Ask 29 platform, publishing and budget questions.

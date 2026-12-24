@@ -10,3 +10,6 @@
 - `evals/seo-specialist/rubric-bar.md` line 164: said a person's release; only the client releases
 - `evals/seo-specialist/rubric-bar.md` line 185: had an unnamed person of the agency run tools; it is the client's team
 - `evals/seo-specialist/scenarios-bar.md` line 100: asked what a person does; the pack names the client's team
+- `evals/social-media-manager/d1-questions-2.md` line 70: said 40 show otherwise; the playbook says 20 to 25
+- `evals/social-media-manager/d31b-questions.md` line 28: queued replies for a person; the pack gives replies to ads management
+- `evals/social-media-manager/d31b-questions.md` line 106: had the agent run a test on people; the playbook uses a second agent
