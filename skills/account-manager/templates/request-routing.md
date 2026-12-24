@@ -37,9 +37,9 @@ appears.
 ## Effect
 Four labelled lines: schedule (dates moved); resources (what the client must
 supply, never hours or people of ours); results or budget; account margin
-(on this record always "Not known: held internally"). Every other line is
-a value, or "Not known:" and who will find out by when. Hours and margin go in an internal
-note, never on the client's record.
+(on this record always "Not known: held internally"). Every other line is a
+value, or "Not known:" and who will find out by when. Hours and margin go in
+an internal note, never on the client's record.
 
 ## Options
 Two or three for the client. Each: offer worded "we can do X if you do Y";
