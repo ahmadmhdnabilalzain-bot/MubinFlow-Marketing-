@@ -163,6 +163,11 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
     gates: async () => gates(st, readBack),
     approve: async () => approveKit(st, seatAsk),
     async deliver() {
+      // the zip is made only on the client's own pick and payment (4kv)
+      const kinds = st.get('events.json', []).map((e) => e.kind);
+      if (!kinds.includes('paid') || !kinds.includes('picked')) {
+        return fail('the client has not picked a logo and paid (4kv)');
+      }
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
       const faults = await openFaults(st.get('sheet.json'), files,

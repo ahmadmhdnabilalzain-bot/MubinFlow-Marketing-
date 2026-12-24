@@ -6,22 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-143 commits touched the pool's map, scope, cards or door in the last day:
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
 - maker-refusals in every service's rules; the lead pushes only after the
   quick checks
-- Regenerate after film-debts, own-site-go and hunt-content
-- Regenerate after own-site-go and review-today [skip ci]
-- The second list for the app's look (5ch); the cards record takes what a card
-  suits
-- The owner's list for the app's look, filed as its standard (5cf, 5cg)
-- Study choice: live run filed; refused answers go back to the agent
-- Lead rulings 24 December: no size ceiling, concept watermark words, 44 px
-  phone targets, pick is final; settled lines and checks
-- Ledger 5cc to 5ce, brief for the Marketing screens, joins regenerated
-- Live 3D: new model calls listed; register rows keep their line numbers
-- Rule hunt, websites: mend header, card, depth and drop wording
-- Rule hunt, websites: mend depth, stock, naming and access wording
-- Film rules: grades and records after the second round
+- Keep the talk cards free of a script after the merge; regenerate
 
 Ingest journal: 561 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
