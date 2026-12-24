@@ -1171,22 +1171,30 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4oq: every reference carries its sector, and agents and judges look references
   up by kind, sector and aspect instead of reading them all.
 - 4or: motion is judged by Opus from Gemini Flash's written description plus
-  figures measured by code (frame rate, duration, dropped frames);
+  figures measured by code (frame rate, duration, dropped frames); Gemini judges
+  nothing. A narrow exception to 4na. Unit w-motion-notes.
 - 4os: a description has at least 300 words, plus 150 for every 10 seconds after
   the first 20; its timeline leaves no gap over 2 seconds; every fixed section
   is filled.
 - 4ot: the 4or and 4os rule "applies to anything we have in videos no matter
   what service it is".
-- 4ou: every note carries the full section list (unit w-motion-notes);
+- 4ou: every note carries the full section list (unit w-motion-notes); "none"
+  only where code confirms it; Arabic words are read by Claude, not Gemini.
 - 4ov: it joins the reference floor for every video kind (story, ad,
   video-deliverable), with its motion note (4or) as its evidence, so every video
   we make is judged beside it.
 - 4ow: Owner, on a third film (a 28 s product film, kept in the private repo as
   lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also good for test
   with google and as a reference".
-- 4ox: no Claude call receives frames cut from a video;
+- 4ox: no Claude call receives frames cut from a video; Claude reads the Gemini
+  note and the code-measured figures only. One narrow exception, from 4na: a
+  cropped still of each on-screen Arabic caption, so Claude, not Gemini, reads
+  the Arabic words.
 - 4oy: every motion note is written as this sheet, on top of the 4ou sections;
-  figures (aspect, duration, cuts, loudness) stay measured by code;
+  figures (aspect, duration, cuts, loudness) stay measured by code; Arabic words
+  stay with Claude (4na). The same sheet is the brief our video makers hand to a
+  video model, so judge and makers share it (4ol). Unit w-motion-notes (notes);
+  maker brief: w-video-brief.
 - 4oz: a note names the archetype and writes the matching sheet (both for a
   mixed film, by time range); makers brief video models with the same sheet.
 - 4pa: video is made only by Muse Video 2.0 and Happy Wan (not Prime), enforced
@@ -1251,6 +1259,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   also shared with everybody involved.
 - 4py: (a) everything a client says about an order is registered in that order
   (intake, transcript, reintake), never only in the ledger or the lead's chat;
+  (b) an upgrade order records a change list against the current site, each
+  product, page and service marked keep, change, remove or add, with names;
+  concepts and builds are checked against it; (c) the...
 - 4pz: "there's no need to run another client now because we want to finish this
   one ... all the way up to I see the new website ...
 - 4qa: the live products keep the names in the signed brief ("MubinFlow for
@@ -1363,7 +1374,10 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
 - 4rw: five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation;
+  email signatures and stamps; social media content creation; SEO, GEO and
+  related services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later, after a
+  talent and influencer recruiting campaign.
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -1489,9 +1503,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4tv: the pool (4tt, 4tu) is the one home for knowledge.
 - 4tw: the pool's top level is the services of 4rw: website; logo and identity
   (business cards, email signatures, stamps); social media content creation;
+  SEO, GEO and related; social media scheduling and campaign management; and
+  UGC, photography and videography (later launch, held).
 - 4tx: no shared section.
 - 4ty: every generation, of any kind, runs one loop in code: (1) the seat opens
-  its service's pool segments (4tt-4tx) and the call carries them;
+  its service's pool segments (4tt-4tx) and the call carries them; (2) Sonnet
+  writes the draft, or for media the full plan and prompt the media model
+  renders from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4)...
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.

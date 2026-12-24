@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14726334
+   "bytes": 14724206
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11300628
+   "bytes": 11298500
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12962384
+   "bytes": 12960256
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13902180
+   "bytes": 13900052
   },
   "website/craft": {
    "files": 1745,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "d24abe5ab4666417",
+   "e618605ab067505b",
    "rules",
-   283406
+   287485
   ],
   "docs": {
    "benchmarks": {
@@ -815,9 +815,9 @@
     "2pdesigners.md": [
      "2pdesigners: 2p Designers (reels study)",
      "Study date 2026-12-10. Public data only (Scrape...",
-     "c3863c9db7f36ea7",
+     "9f1cdd3e68cc2654",
      "studies",
-     6022
+     6097
     ],
     "adidasuae-pieces-1.md": [
      "@adidasuae: piece records (1 of 8)",
@@ -878,9 +878,9 @@
     "adidasuae.md": [
      "adidas UAE (@adidasuae)",
      "Unit BM1. Public reference account, not a clien...",
-     "a0e04de654267937",
+     "c08f394499bf52d3",
      "studies",
-     4338
+     4404
     ],
     "advocatesabdullaalawadi-pieces-1.md": [
      "advocatesabdullaalawadi: piece records 1 of 6",
@@ -913,9 +913,9 @@
     "advocatesabdullaalawadi-pieces-5.md": [
      "advocatesabdullaalawadi: piece records 5 of 6",
      "Every piece pulled, opened one by one through t...",
-     "adfadeaa9bc6e936",
+     "406547f3af3e8c04",
      "studies",
-     14842
+     14845
     ],
     "advocatesabdullaalawadi-pieces-6.md": [
      "advocatesabdullaalawadi: piece records 6 of 6",
@@ -927,17 +927,17 @@
     "advocatesabdullaalawadi.md": [
      "advocatesabdullaalawadi: [Lawyer A] and Associates",
      "Study date 2026-12-10. Public data only (Scrape...",
-     "a513c51f4cd9cec2",
+     "7a02f395e7887006",
      "studies",
-     7093
+     7054
     ],
     "agency-ops": {
      "operating-model-b.md": [
       "Agency practice against our design, and the gap...",
       "Verified: 2026-12-11. Part 1 is",
-      "4a718a033e8a105a",
+      "8ce68818e816efcf",
       "studies",
-      14476
+      14696
      ],
      "operating-model.md": [
       "How a real agency runs a retainer, week by week...",
@@ -950,9 +950,9 @@
     "albanna_advocates-pieces-1.md": [
      "albanna_advocates: piece records 1 of 4",
      "Every piece pulled, opened one by one through t...",
-     "3de4a75e7cbe030b",
+     "a18408e5e26e9c7a",
      "studies",
-     9850
+     9852
     ],
     "albanna_advocates-pieces-2.md": [
      "albanna_advocates: piece records 2 of 4",
@@ -978,9 +978,9 @@
     "albanna_advocates.md": [
      "albanna_advocates: [Lawyer B] Advocates",
      "Study date 2026-12-10. Public data only (Scrape...",
-     "da08bb7f6f8e88bb",
+     "4fab1e34d5bd2653",
      "studies",
-     5615
+     5696
     ],
     "apple-pieces-1.md": [
      "apple: piece records, part 1 of 7",
@@ -1034,51 +1034,51 @@
     "apple.md": [
      "Benchmark: apple",
      "Unit BM2, read 2026-12-10. Data: ScrapeCreators...",
-     "d8c7bb6c6d02f55f",
+     "fe853d5fa901aa9d",
      "studies",
-     5359
+     5509
     ],
     "best-tools-2.md": [
      "The best model or tool for each kind of media (...",
      "Dated 2026-12-10. Part 1 is `best-tools.md` (me...",
-     "b015d946e0b99371",
+     "bb036686435adfeb",
      "studies",
-     13315
+     12590
     ],
     "best-tools.md": [
      "The best model or tool for each kind of media (...",
      "Dated 2026-12-10. Owner rule (`LEDGER.md` 4db):...",
-     "ffab6438c1f41555",
+     "4953103f2f902f93",
      "studies",
-     11212
+     8759
     ],
     "binghatti-pieces-1.md": [
      "binghatti: piece records, part 1 of 8",
-     "Each record is one pulled piece, watched or loo...",
-     "c60393ccd57760df",
+     "Each record is one pulled piece, by Gemini 4 Hy...",
+     "168a3047b59b7891",
      "studies",
-     15010
+     15133
     ],
     "binghatti-pieces-2.md": [
      "binghatti: piece records, part 2 of 8",
-     "Each record is one pulled piece, watched or loo...",
-     "48fb791cf59fa844",
+     "Each record is one pulled piece, by Gemini 4 Hy...",
+     "e916963015c2dde8",
      "studies",
-     14709
+     14832
     ],
     "binghatti-pieces-3.md": [
      "binghatti: piece records, part 3 of 8",
-     "Each record is one pulled piece, watched or loo...",
-     "dcc801689e0b19d2",
+     "Each record is one pulled piece, by Gemini 4 Hy...",
+     "39a92c7d49bc4b96",
      "studies",
-     16034
+     16157
     ],
     "binghatti-pieces-4.md": [
      "binghatti: piece records, part 4 of 8",
-     "Each record is one pulled piece, watched or loo...",
-     "46bf367f9ba0e29f",
+     "Each record is one pulled piece, by Gemini 4 Hy...",
+     "e480085f92c8a692",
      "studies",
-     13840
+     13963
     ],
     "binghatti-pieces-5.md": [
      "binghatti: piece records, part 5 of 8",
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "24ce9e79166d43a1",
+     "a31f3e7044215ee1",
      "order-steps",
      29092
     ]
