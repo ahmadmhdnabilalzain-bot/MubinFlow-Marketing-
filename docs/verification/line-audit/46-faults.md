@@ -113,3 +113,34 @@ Line numbers are those of the text as read.
   skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md:105-106:
   said a screen reader completes the task; none is run here, so keyboard and
   accessibility tree.
+
+## Unit W1 (real-time 3D)
+
+- skills/web-developer/library/w1/3d-camera-and-picking.md:43:
+  the snippet used GLTFLoader without importing it.
+- skills/web-developer/library/w1/3d-configurator-site.md:93:
+  frame rate named a low-tier phone; now the emulated one.
+- skills/web-developer/library/w1/3d-configurator-site.md:98-99:
+  claimed a screen-reader check; none is run.
+- skills/web-developer/library/w1/3d-menu-site.md:88-89:
+  frame rate named a low-tier phone; now the emulated one.
+- skills/web-developer/library/w1/3d-post-and-budgets.md:119:
+  the instancing snippet used GLTFLoader without importing it.
+- skills/web-developer/library/w1/3d-r3f-patterns.md:95-96, 116:
+  reduced motion still eased the ring and dishes; easing time is now 0.
+- skills/web-developer/library/w1/3d-shaders-glsl-tsl.md:143:
+  the TSL snippet used GLTFLoader without importing it.
+- skills/web-developer/library/w1/3d-shaders-glsl-tsl.md:195-196:
+  asked for a real GPU browser; the site_check GPU film gives that.
+- skills/web-developer/library/w1/3d-three-core.md:112:
+  the snippet used GLTFLoader without importing it.
+- skills/web-developer/library/w1/index.md:71-72, 129-132:
+  asked for a real GPU browser and a real device run; now the GPU film, and
+  a phone run is called emulated.
+- skills/web-developer/library/w1/our-effects-library.md:29:
+  frame budget on a phone; now an emulated phone.
+- skills/web-developer/library/w1/repos-w1.md:19:
+  a use verdict read as installable; the workspace installs only its
+  allowlist.
+- skills/web-developer/library/w1/shadcn-base-layer.md:20:
+  told the agent to add packages that are not on the install allowlist.

@@ -96,3 +96,17 @@ skills/web-developer/library/tools/web-read.md	53	ec649bc35a13	-	0	Reads public 
 skills/web-developer/library/w3/first-frame-and-gates.md	254	55125c3ee0fb	-	0	Makes the first screen a usable poster before scenes
 skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md	159	aa6aec702339	0e94449feee2	2	Keeps words in HTML for both languages above canvas
 skills/web-developer/library/w3/food-and-hospitality-3d.md	172	e0899648e510	-	0	Decides whether a dish needs depth, turntable or 3D
+skills/web-developer/library/w1/3d-camera-and-picking.md	172	01ac8c73e559	8050cab5aa40	1	Picks camera owner, scroll rail and fast part picking
+skills/web-developer/library/w1/3d-compression-2026.md	188	86957d9457af	-	0	Chooses meshopt, Draco and texture modes for viewers
+skills/web-developer/library/w1/3d-configurator-site.md	154	c21913556d17	f7b5a74daa67	2	Takes a vehicle configurator from option data to launch
+skills/web-developer/library/w1/3d-engine-choice.md	194	406aa1b7d0e2	-	0	Picks the 3D engine by who maintains the scene
+skills/web-developer/library/w1/3d-gltf-pipeline.md	229	e5c9323b6389	-	0	Turns Blender models into compressed measured web files
+skills/web-developer/library/w1/3d-menu-site.md	146	80fd80b8d151	5f09dc67ad9f	1	Builds a turning dish menu over an HTML list
+skills/web-developer/library/w1/3d-post-and-budgets.md	211	a565aebdf848	31d8fcb824c9	1	Adds effects one at a time under measured budgets
+skills/web-developer/library/w1/3d-r3f-patterns.md	293	38541ad54f4f	b9c69e93875f	1	Writes scroll menus and URL-state configurators in React
+skills/web-developer/library/w1/3d-shaders-glsl-tsl.md	243	3ffa3da53cf9	75a57f5e3b37	2	Patches materials or writes shaders for reveals and glows
+skills/web-developer/library/w1/3d-three-core.md	299	734c801285e5	185e2f79e954	1	Writes plain three.js loaders, light, shadows and cleanup
+skills/web-developer/library/w1/index.md	134	a8afd19606be	8f9280b55c19	2	Routes 3D work to the matching method or playbook
+skills/web-developer/library/w1/our-effects-library.md	39	4e6cd510d93b	b792daa5c2a8	1	Takes galleries and beams from our own effects package
+skills/web-developer/library/w1/repos-w1.md	143	ba4f92a1e9d0	7cf1b884c815	1	Gives licence verdicts on 3D libraries before install
+skills/web-developer/library/w1/shadcn-base-layer.md	30	a1bc408c4a12	105bf96e4389	1	Starts React pages from copied shadcn components
