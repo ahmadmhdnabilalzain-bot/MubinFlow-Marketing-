@@ -2,9 +2,8 @@ import { NextResponse } from "next/server";
 import { seatOfRequest } from "../../../../../../server/api-v1";
 import { fileOf } from "../../../../../../server/social-view";
 import { kit } from "../../../../../../server/host";
-import { piecesFacts } from "../../../../../../server/release-facts";
-import { release }
-  from "../../../../../../../../../tools/lib/release.mjs";
+import { releaseFacts, releaseTool }
+  from "../../../../../../server/release-load";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 
@@ -27,8 +26,10 @@ export async function GET(req: Request, ctx: { params: Promise<
   if (!r.ok) return new NextResponse("not found", { status: 404 });
   // marked until this post is approved and the order paid (4kv)
   const store = (await kit()).ports.store;
-  const out = await release({ bytes: r.value.bytes, type: r.value.type,
-    id: order }, await piecesFacts(store, seat.client, order, piece));
+  const { piecesFacts } = await releaseFacts();
+  const out = await (await releaseTool()).release({ bytes: r.value.bytes,
+    type: r.value.type, id: order },
+  await piecesFacts(store, seat.client, order, piece));
   if (!out) return new NextResponse("not found", { status: 404 });
   return new NextResponse(new Uint8Array(out.bytes), { headers: {
     "Content-Type": out.type, "Cache-Control": "private, no-store",
