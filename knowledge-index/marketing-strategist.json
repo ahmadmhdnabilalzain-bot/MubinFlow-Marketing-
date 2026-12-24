@@ -445,9 +445,10 @@
   ]},
   {"file":
    "launch-uncertain-date-marjan-dunes.md",
-   "hash":"116e7129b9",
+   "hash":"86b3be31c2",
    "tags":[
-   "date","gates","licence","tournament","pack","booked","days","method"
+   "date","licence","gates","tournament","pack","booked","days",
+   "february"
   ],"sections":[
    [1,1,"Launch plan with gates: Sidra Padel Club (fictional)"],
    [8,2,"Given"],
@@ -455,10 +456,10 @@
    [30,2,"2. Year-one size"],
    [35,2,"3. Unit economics of a direct pack"],
    [47,2,"4. Three dates, then gates as calendar dates"],
-   [79,2,"5. Budget (AED 500,000, one reserve)"],
-   [95,2,"6. Sign-ups"],
-   [100,2,"7. Answers"],
-   [110,2,"8. Asks"]
+   [80,2,"5. Budget (AED 500,000, one reserve)"],
+   [96,2,"6. Sign-ups"],
+   [101,2,"7. Answers"],
+   [111,2,"8. Asks"]
   ]},
   {"file":
    "odds-and-reach-badiya-tours.md",
@@ -1339,7 +1340,7 @@
   ]},
   {"file":
    "seasonality-planning.md",
-   "hash":"e1c95ca27f",
+   "hash":"68cb75f2e8",
    "tags":[
    "month","weeks","peaks","demand","index","planning","capacity",
    "calendar"

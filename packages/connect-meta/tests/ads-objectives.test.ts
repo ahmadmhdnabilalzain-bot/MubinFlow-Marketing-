@@ -70,7 +70,7 @@ describe("leads from an instant form", () => {
       key: "party_size", label: "Party size" });
     const cr = json(edge(f, "/adcreatives")[0]!.form
       .get("object_story_spec"));
-    expect(cr.link_data.call_to_action).toEqual({ type: "LEARN_MORE",
+    expect(cr.link_data.call_to_action).toEqual({ type: "SIGN_UP",
       value: { lead_gen_form_id: expect.stringMatching(/^\d+$/) } });
     expect(cr.link_data.image_hash).toBe(HASH);
     for (const p of f) if (p.form.has("status")) expect(

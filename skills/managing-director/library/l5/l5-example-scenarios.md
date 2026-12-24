@@ -29,16 +29,16 @@ BELOW FLOOR
 ```
 
 Reading it. Losing client A (37 percent of billings) never empties the
-cash in 12 months but takes it under the floor in month 11:
+cash in 12 months but takes it under the floor in month 10:
 the agency would be in a thin position, not out of money. Late payment
 is the sharper case: cash falls to AED 53,600 in month 4 and recovers
 only when collections catch up. A 40 percent rise in model cost does
 not move the floor: model cost is small here.
 
-Actions agreed: cap any client at 30 percent of billings (A is 37, so
+Actions agreed: cap any client at 25 percent of billings (A is 37, so
 two new packages are the priority); invoice the full amount in advance for new
-work (no deposit); open an overdraft line of one month's fixed cost before
-it is needed; scorecard line "receivables over 45 days". The model
+work (no deposit); ask the owner for an overdraft line of one month's fixed
+cost before it is needed; scorecard line "receivables over 45 days". The model
 price case needs a vendor-switch rule only if model cost passes 10
 percent of fixed cost.
 

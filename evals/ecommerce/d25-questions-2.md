@@ -57,7 +57,8 @@ File: reviews-ugc.md
 ### Q44 (selection)
 New product with no reviews on Amazon.ae?
 
-Expected: Honest sampling with disclosure; no incentives.
+Expected: No free product or other compensation for a review; use the
+  marketplace's own request tool.
 
 File: reviews-ugc.md
 

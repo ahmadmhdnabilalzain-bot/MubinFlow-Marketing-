@@ -26,8 +26,8 @@ follow this block heading for heading.
 One block per shot with work, in the order of the cut. Each block is a
 list item named with the shot id of the rough cut, then four lines:
 - Work: the kind (cut-out, placement, relight, removal, track, graphic,
-  repair, enlarge, frames); the method in one line; the route (bench,
-  person or service) and, for a service, its generation-plan asset id
+  repair, enlarge, frames); the method in one line; the route (bench
+  or service) and, for a service, its generation-plan asset id
   and estimate; the measures with their numbers against their targets,
   at the first, middle, last and worst frames.
 - Held for machine check: frame ranges and what the blind viewers

@@ -95,8 +95,9 @@ test('1a: every brief but the listed old ones carries the three', () => {
 });
 
 // 1b: a floor under the judged quality: every agent has at least 15
-// question items in evals/, and any recorded graded run averages 3.5 of
-// 5 or more. Fresh graded runs are paid; the floor reads what is filed.
+// question items in evals/, and any recorded graded run averages 4.5 of
+// 5 or more (90 of 100, the one pass mark, 4uc). Fresh graded runs are
+// paid; the floor reads what is filed.
 export function evalProblems(dir, ids, floor = 15) {
   const out = [];
   for (const id of ids) {
@@ -109,7 +110,7 @@ export function evalProblems(dir, ids, floor = 15) {
     for (const f of files.filter((x) => /graded.*\.json$/.test(x))) {
       const g = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
       const mean = g.reduce((s, x) => s + x.score, 0) / g.length;
-      if (!(mean >= 3.5)) out.push(`evals/${id}/${f}: mean ${mean} < 3.5`);
+      if (!(mean >= 4.5)) out.push(`evals/${id}/${f}: mean ${mean} < 4.5`);
     }
   }
   return out;

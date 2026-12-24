@@ -15,7 +15,7 @@ skills/creative-director/frameworks/sector-technology.md	134	382632734ad6	bac7b0
 skills/creative-director/frameworks/short-form-loudness.md	113	043de5b5487a	f50c7f502a3a	1	Set loudness targets for short adverts, promos and stingers
 skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md	149	4f9b77ed70b8	f02a036ca651	0	Plan sign-off dates around closures and swap rights on slots
 skills/creative-director/frameworks/single-minded-proposition.md	106	7414979f6742	aba08d2b1fac	1	Turn an insight into one proposition before any concept
-skills/creative-director/frameworks/small-budget-ideas.md	168	0e08b674cf31	45613e3d2041	2	Spend a small budget on one idea and compute break-even
+skills/creative-director/frameworks/small-budget-ideas.md	168	3767ce9b205b	4826867e7cf8	3	Spend a small budget on one idea and compute break-even
 skills/creative-director/frameworks/story-structures.md	224	1945ce347077	111304cf555d	1	Choose a story shape from six seconds to long form
 skills/creative-director/frameworks/typography-arabic-latin.md	175	5fd7d3d30e0b	da1008160f25	1	Pick Arabic and Latin type and build bilingual lockups
 skills/creative-director/frameworks/web-hero-direction.md	116	2e73fb45e121	c39b902b5b50	1	Judge a website hero and its picture or 3D scene
@@ -75,7 +75,7 @@ skills/creative-director/playbooks/creative-direction.md	134	89e7377e57aa	-	0	De
 skills/creative-director/playbooks/creative-testing.md	210	cf6982611657	431941ce9c7c	1	Plan creative tests and read results without overclaiming
 skills/creative-director/playbooks/meeting-creative-review.md	158	bfab9cca13ee	-	0	Chair a creative review meeting and record the verdict
 skills/creative-director/playbooks/meeting-ideas.md	164	351b216b382f	-	0	Chair an ideas session and keep every idea recorded
-skills/creative-director/playbooks/pitch-and-defend-an-idea.md	220	284265cdc5db	f66d87ccb6a8	3	Pitch an idea and defend it under client pressure
+skills/creative-director/playbooks/pitch-and-defend-an-idea.md	221	5910d3e0d6b4	8344d40c43a8	7	Pitch an idea and defend it under client pressure
 skills/creative-director/playbooks/production-direction.md	140	17afc702b328	1e8840149b35	1	Direct generated production and client footage; shoots are advice
 skills/creative-director/playbooks/ramadan-and-eid-creative.md	142	768a2d0de9ae	26498b1bb715	1	Produce Ramadan and Eid creative from lead-in to the holiday
 skills/creative-director/playbooks/review-decision.md	176	dcf994e3280e	-	0	Review deliverables and sign them off or decline with reasons
@@ -91,7 +91,7 @@ skills/creative-director/templates/council-record.md	63	bf762bd18e4f	-	0	Record 
 skills/creative-director/templates/creative-brief.md	186	5c41042c2543	66c674ace294	2	Fill a one-page brief with proof, languages and approvals
 skills/creative-director/templates/creative-direction.md	98	1c0d628d9e77	4e3f2a7a3256	2	Fill the campaign concept document for account manager sign-off
 skills/creative-director/templates/review-decision.md	102	230788401675	-	0	Record a dated sign-off or decline for one asset version
-skills/creative-director/templates/website-concept.md	151	3565693eb92d	8028529ab817	3	Write five landing designs, then the chosen site's map and look
+skills/creative-director/templates/website-concept.md	151	b31371a4f2a7	6ddbbdcee705	5	Write five landing designs, then the chosen site's map and look
 skills/creative-director/tools.md	120	8fc5ab6cc791	2f9e3c188054	2	State the tools the role operates and those it lacks
 skills/creative-director/uae.md	169	052878f63774	d56f08f505b7	3	Apply UAE people, calendar and language facts to creative calls
 skills/crm-email-specialist/SKILL.md	250	3f458af169fc	fb97c7f99c51	1	Define the advice-only email role, its limits and columns
@@ -105,9 +105,9 @@ skills/crm-email-specialist/examples/fanar-micro-budget.md	93	085cfcb6635b	8dad1
 skills/crm-email-specialist/examples/raha-kids-launch-send.md	162	cac2e1c0282a	-	0	Model refusing an unconsented launch send and offering alternatives
 skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md	93	da0cd128fba7	-	0	Model assessing a coffee client's lifecycle from evidence
 skills/crm-email-specialist/examples/rimal-lifecycle-report.md	91	72ae4752904e	-	0	Model reporting flow results with honest caveats
-skills/crm-email-specialist/examples/rimal-roastery-flows.md	137	fef2d45d54ac	-	0	Model welcome, basket and replenishment flows for a roaster
+skills/crm-email-specialist/examples/rimal-roastery-flows.md	137	fef2d45d54ac	42ccaa1b025c	1	Model welcome, basket and replenishment flows for a roaster
 skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md	116	b42f721a7f5c	-	0	Model a clinic WhatsApp offer plan with approvals and costs
-skills/crm-email-specialist/examples/tharwa-nurture-scoring.md	139	0d1ff9cfb625	-	0	Model lead scoring, routing and nurture for an advisory firm
+skills/crm-email-specialist/examples/tharwa-nurture-scoring.md	139	0d1ff9cfb625	863919947465	1	Model lead scoring, routing and nurture for an advisory firm
 skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md	81	7e74d2610de7	-	0	Nurture slow business-to-business leads alongside the salesperson
 skills/crm-email-specialist/frameworks/bimi-records.md	88	dd42d98a4828	2ab23a56fdec	1	Publish the logo-in-inbox record safely around change freezes
 skills/crm-email-specialist/frameworks/chatbots-ai-replies.md	72	72e140e5b743	-	0	Decide what a bot may answer and what goes to people
@@ -133,7 +133,7 @@ skills/crm-email-specialist/frameworks/list-growth-optin.md	129	cd7cb8d4ad4f	-	0
 skills/crm-email-specialist/frameworks/message-queue-and-stale-rules.md	107	5b7aaa563d13	-	0	Cap one person across tools and drop late messages
 skills/crm-email-specialist/frameworks/metrics-after-mpp.md	101	0ebe5422ed46	-	0	Judge results on clicks and revenue, not inflated opens
 skills/crm-email-specialist/frameworks/platform-braze-moengage.md	186	70bfe6d338c9	-	0	Spec enterprise engagement platforms only when the client qualifies
-skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md	232	a1d42f06fd49	-	0	Spec shop and newsletter platform settings for a client operator
+skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md	232	a1d42f06fd49	3cd9ffbed3c2	1	Spec shop and newsletter platform settings for a client operator
 skills/crm-email-specialist/frameworks/privacy-duties.md	77	2964e4fa9f02	-	0	Set retention, erasure and data-minimisation duties for a CRM
 skills/crm-email-specialist/frameworks/refused-practices.md	74	29339d776d79	-	0	Refuse bought lists, fake urgency and other deceptive tactics
 skills/crm-email-specialist/frameworks/rejection-codes.md	107	bcbf4dd28bdf	-	0	Read mail provider rejection codes and fix the cause

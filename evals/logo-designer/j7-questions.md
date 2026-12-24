@@ -137,9 +137,10 @@ Knockout, class sweep or the agent's register search?
 Class sweep from us plus the agent's register search, which is the
 client's step. A knockout is for routes only. `trade-mark-search.md`.
 
-### J31 (expert) Why never ship a generated image or its trace as the logo?
-No construction, unclear author (UAE position not found [unverified]),
-unknown look-alike risk, malformed Arabic; the traced file keeps all.
+### J31 (expert) Why never ship a raw generated image or trace as the logo?
+No clean construction, unclear author (UAE position not found
+[unverified]) and unchecked look-alike risk; a symbol is made a clean
+vector master, checked and set with lettering code makes (5be).
 `ai-marks.md`.
 
 ### J32 What must the AI record hold?
@@ -147,8 +148,9 @@ Tool and version, date, prompt, outputs viewed, ideas taken, steps drawn by
 hand, the terms page and date. `ai-marks.md`.
 
 ### J33 (selection) A heritage client says "no AI". Which route?
-Hand-drawn throughout, with the record line "no generative tool used". Not
-"AI for colour only": the client's rule decides. `ai-marks.md`.
+Letters only (wordmark or monogram) drawn by code, with the record line
+"no generative tool used". Not "AI for colour only": the client's rule
+decides. `ai-marks.md`.
 
 ### J34 Name the seven lenses of the cultural review.
 Language, barred symbols, shapes read as something else, calligraphy,

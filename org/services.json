@@ -311,7 +311,7 @@
           "brand-guidelines": "creative-director"
         }
       },
-      "rounds": 1
+      "rounds": 2
     },
     {
       "id": "website",
@@ -371,7 +371,7 @@
         },
         "signers": {}
       },
-      "rounds": 1
+      "rounds": 2
     },
     {
       "id": "profile",
@@ -430,7 +430,7 @@
         "producers": {},
         "signers": {}
       },
-      "rounds": 1,
+      "rounds": 2,
       "pendingLead": "business-kit-designer"
     },
     {

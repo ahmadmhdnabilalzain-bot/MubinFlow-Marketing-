@@ -84,7 +84,7 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
     client: i.client, route: i.route, state: "estimated",
     inquiry: i.inquiry, openedAt: w.now, estimate: {
       sheetDate: i.sheet.sheetDate, rateDate: day.date, price: price.price,
-      roundsSold: 1, lines: i.sheet.lines } });
+      roundsSold: MARKETING_REVISION_ROUNDS, lines: i.sheet.lines } });
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the estimate is not whole");
   }

@@ -35,8 +35,8 @@ your own. Models and failure modes:
    has no price: ask the owner. Done when the figure is written beside
    the draft with the sheet date and the margin.
 4. **List apart** permits, third-party licences and printing, at cost,
-   not marked up. Ad spend is the client's own and is not listed on
-   the quotation; the planned budget may be stated as information,
+   not marked up. Ad spend is the client's own and is not listed in
+   the price; the planned budget may be stated as information,
    outside every total. Done when each is a line or "none".
 5. **Estimate client value.** What a booked job, patient or qualified
    lead is worth (from the brief) times the expected volume. Done when
@@ -67,8 +67,8 @@ your own. Models and failure modes:
 ## Decision points
 
 - A discount request: no discount (4ml). Remove scope (a new sheet),
-  lengthen the term or take payment in advance only as terms the sheet
-  already prices; never a lower price. [judgment]
+  lengthen the term only as the sheet already prices it; never a lower
+  price. [judgment]
 - A brief with human-hour costs, a rival price, an exclusivity request
   or a repricing request: [AI agency pricing](
   ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under

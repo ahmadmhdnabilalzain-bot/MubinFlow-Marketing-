@@ -93,10 +93,9 @@ Worked case:
 
 Sahaab, week of 94 items: 91% inside window; median 14 minutes, 90th
 percentile 52; three escalations; 31 praise, 22 hours or location, 14
-booking requests. Booking requests answered inside 60 minutes: 12 of
-14; the two misses were Saturday evening. Action: Saturday evening
-holding line and a 30-minute check at 19:00. Next week's number to beat:
-12 of 14.
+booking requests. Booking requests answered inside 15 minutes: 12 of
+14; the two misses were Saturday evening. Action: find why those two ran
+late. Next week's number to beat: 12 of 14.
 
 ## Failure modes
 

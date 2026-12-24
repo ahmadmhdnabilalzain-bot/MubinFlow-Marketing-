@@ -4,6 +4,10 @@ Dated 2026-12-10. Same sources as `video-seedance.md`. The owner's
 reference film was made with Happy Wan:
 https://higgsfield.ai/s/d1NjFzX9VVY
 
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
+
 ## Happy Wan (`happy_wan`) and Happy Wan Prime (`happy_wan_prime`)
 
 - Is for: the long, multi-shot, performance-led film in one pass; the
@@ -24,8 +28,8 @@ https://higgsfield.ai/s/d1NjFzX9VVY
 - Samples: 15 community clips and 12 from the model page: mean 5.9 and
   5.6; 2.6 and 3.3 faults a clip, the most faults of any set: long clips
   give more places to fault. Prime: 4 viewed, mean 6.0, 3.5 faults.
-- Difference between Happy Wan and Prime: the pages give none; treat
-  Prime as the higher tier and prove on one shot.
+- Difference between Happy Wan and Prime: the pages give none. Prime is not
+  used for client work (`../best-tools.md`).
 
 ## Wan 3.0 (`wan3_0`) and Prime (`wan3_0_prime`)
 

@@ -100,7 +100,8 @@ File: library/m6/live-settings-and-encoders.md
 ### M6-Q13 (basic)
 What must be done to Arabic auto-captions from a mobile editor?
 
-Expected: A human proof pass outside the app.
+Expected: A proof pass through the Arabic gate (arabic-editor pack),
+not the app's own text.
 
 File: library/m6/mobile-editing-and-link-tools.md
 

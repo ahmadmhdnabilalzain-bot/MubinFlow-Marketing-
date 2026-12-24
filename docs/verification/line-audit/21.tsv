@@ -4,7 +4,7 @@ skills/copywriter/templates/copy-deliverable.md	152	ba5bad596edf	9e1308acbab4	3	
 skills/copywriter/templates/website-copy.md	95	aa1805a9a7a6	9be4da7974b6	3	Fill every website page, claim and hand-off per language.
 skills/copywriter/tools.md	193	e3f61835b530	4568462e4ced	4	Choose and limit the writing, search, ad and look tools.
 skills/copywriter/uae.md	165	7b349f4f3b71	254bd644f5be	2	Set UAE language, season, symbol, price and consent rules.
-skills/costing-analyst/SKILL.md	250	e23d4d401ead	-	0	Cost a clients exact package in USD, set no price.
+skills/costing-analyst/SKILL.md	250	c0bd27e73e56	4c58599d492a	2	Cost a clients exact package in USD, set no price.
 skills/costing-analyst/checklists/cost-sheet-checks.md	88	0f24f22c3160	3a6883f2799d	2	Pass or fail a cost sheet line by line.
 skills/costing-analyst/examples/field-work-restaurant-jewellery.md	34	6f311523fd10	2bf51291c3cb	1	Cost a venue shoot, voice-over and product set, advice.
 skills/costing-analyst/examples/fit-to-budget-bakehouse.md	71	bf7e4e7dd1b1	6d4319fd2aba	2	Fit a named budget by shaping the package.
@@ -88,7 +88,7 @@ skills/costing-analyst/library/m5/margin-bridge-and-dashboards.md	70	185365682a5
 skills/costing-analyst/library/m5/model-craft-and-documents.md	64	acc79f76cfb9	98167d1d9873	1	Build a checkable cost model and documents.
 skills/costing-analyst/library/m5/month-forecast-and-margin-report.md	51	887c0c1bd4fd	5ab5875e1c68	1	Forecast twice, flag runs, report month cost.
 skills/costing-analyst/library/m5/pricing-strategy-methods.md	81	0ec6d3a6c0ed	e8e828e10319	1	Explain why price is never built on cost.
-skills/costing-analyst/library/m5/quote-validity-and-new-orders.md	70	80cc14c082c1	c38db71cf8de	1	Date sheets and supplier quotes; count new orders.
+skills/costing-analyst/library/m5/quote-validity-and-new-orders.md	70	80cc14c082c1	3f202e369e06	2	Date sheets and supplier quotes; count new orders.
 skills/costing-analyst/library/m5/saas-seats-and-quotas.md	58	f2ffd15ecf06	-	0	Cost subscriptions as the used share.
 skills/costing-analyst/library/m5/savings-ranking.md	57	d1498cdc2c9d	bde59bebd9ac	1	Rank savings; refuse those that break rules.
 skills/costing-analyst/library/m5/standard-costing-and-mix.md	60	c07847479a50	5f1206f75c5c	1	Split variance into rate, usage and mix.
@@ -96,7 +96,7 @@ skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md	65	511d57095c89	6c0748b2
 skills/costing-analyst/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	bc00028a3008	1	Cost each period on its own sheet, then sum.
 skills/costing-analyst/playbooks/cost-field-work.md	65	54b003491977	48092a7b9804	1	Cost field work lines; outside talent plus 20%.
 skills/costing-analyst/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c202	1	Cost each post type and show the mix bounds.
-skills/costing-analyst/playbooks/estimate-a-package.md	104	a77a6ff156ca	36c1ecc6b0f7	1	Cost a package line by line; show told price.
+skills/costing-analyst/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing-analyst/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.
 skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md	66	094a90d60a2c	-	0	Fit scope under a ceiling, never cut price.
 skills/costing-analyst/playbooks/monthly-variance-check.md	80	f51c22c6426d	babcf6e5568e	1	Split each month against its sheet and flag.
@@ -135,7 +135,7 @@ skills/creative-director/frameworks/ai-asset-direction.md	250	553f713dae7c	c9893
 skills/creative-director/frameworks/brand-architecture-naming.md	119	9969dbf808ba	f4bd30ddd9bf	1	Advise on brand architecture and name screening.
 skills/creative-director/frameworks/campaign-systems.md	297	f0feeef90d19	0e926c44a446	1	Build a kit before many variants are made.
 skills/creative-director/frameworks/cg-render-critique.md	139	d0731f8b9965	-	0	Judge a 3D plate and fix faults in scene.
-skills/creative-director/frameworks/coaching-makers.md	209	f8f7ab242859	8c017ac42a48	1	Coach makers up a ladder and log faults.
+skills/creative-director/frameworks/coaching-makers.md	209	f8f7ab242859	154f02a01dfa	2	Coach makers up a ladder and log faults.
 skills/creative-director/frameworks/colour-accessibility.md	137	1250c4552373	d14638c48f91	0	Pick palettes and check contrast ratios by script.
 skills/creative-director/frameworks/concept-routes.md	171	28bcc392a6ae	-	0	Write distinct routes, cut clichés, fit budget.
 skills/creative-director/frameworks/craft-standards-awards.md	209	dc12e036e5d9	-	0	Judge work by award bodies, claim no award.
@@ -145,7 +145,7 @@ skills/creative-director/frameworks/cultural-sensitivity.md	162	dee4643d84ef	b18
 skills/creative-director/frameworks/distinctive-assets.md	124	6bdea832c079	05b93cebf4f6	2	Choose and protect the few assets that identify.
 skills/creative-director/frameworks/first-time-right.md	100	57e38abb799f	-	0	Six cheap checks that stop a revision early.
 skills/creative-director/frameworks/freelancers-studios-talent.md	215	dde233497406	74ee1666a4b8	1	Advise on choosing and managing outside vendors.
-skills/creative-director/frameworks/handling-client-notes.md	247	5ad455cbf432	7d1b83463057	2	Sort client notes by type and cap rounds.
+skills/creative-director/frameworks/handling-client-notes.md	246	2d10638c7456	-	2	Sort client notes by type and cap rounds.
 skills/creative-director/frameworks/hero-film-craft.md	205	df9a29e79669	2dba4b8f8305	1	Build and sum a hero film shot table.
 skills/creative-director/frameworks/honest-picture.md	147	d266fa07efdf	bd51554b04a8	1	Label each scene by its honest kind.
 skills/creative-director/frameworks/idea-evaluation.md	145	baa47b8a24a4	-	0	Score ideas on four gates and three tests.

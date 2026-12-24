@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ff6e171063",
+   "hash":"ebf5c96b10",
    "tags":[
    "read","post","client","accounts","platform","comments","connect",
    "media"
@@ -73,7 +73,7 @@
   ]},
   {"file":
    "captions-and-first-comment.md",
-   "hash":"c845d903a5",
+   "hash":"5d195e9f8f",
    "tags":[
    "captions","links","comment","limits","first","platforms","post",
    "counts"
@@ -83,16 +83,16 @@
    [10,2,"Map"],
    [15,2,"Limits"],
    [35,2,"Fitting one piece"],
-   [51,2,"Where a link goes"],
-   [65,2,"The first comment"],
-   [78,2,"Failure modes"]
+   [52,2,"Where a link goes"],
+   [66,2,"The first comment"],
+   [79,2,"Failure modes"]
   ]},
   {"file":
    "comments-api.md",
-   "hash":"fb53e1478b",
+   "hash":"e231457b45",
    "tags":[
-   "replying","comments","message","post","s14600","client","event",
-   "messages"
+   "comments","replying","message","reading","post","s14600","client",
+   "event"
   ],"sections":[
    [1,1,"Comments: reading, replying, and the comment-received e…"],
    [5,2,"When to read"],
@@ -103,8 +103,8 @@
    [91,2,"The event"],
    [117,2,"Direct messages"],
    [160,2,"Rate limits"],
-   [177,2,"Traps"],
-   [191,2,"Choosing"]
+   [179,2,"Traps"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "connect-flow.md",
@@ -125,7 +125,7 @@
   ]},
   {"file":
    "connect-per-platform.md",
-   "hash":"cae5efe7c1",
+   "hash":"517ffe1a68",
    "tags":[
    "account","instagram","page","connect","logins","business","facebook",
    "need"
@@ -174,7 +174,7 @@
   ]},
   {"file":
    "examples-cafe-clinic.md",
-   "hash":"cc804355fd",
+   "hash":"6afb0b6e44",
    "tags":[
    "comments","replies","posts","instagram","clients","platforms",
    "service","confirmed"
@@ -182,8 +182,8 @@
    [1,1,"Worked examples: a café and a clinic (invented clients)"],
    [9,2,"Example 1: Sidra Roastery, Dubai (café)"],
    [60,2,"Example 2: Al Noor Dental Clinic, Sharjah (clinic)"],
-   [103,2,"Example 3: Sidra Roastery orders ads management with re…"],
-   [133,2,"Choosing, as the examples show"]
+   [104,2,"Example 3: Sidra Roastery orders ads management with re…"],
+   [134,2,"Choosing, as the examples show"]
   ]},
   {"file":
    "facebook-posting.md",
@@ -219,9 +219,9 @@
   ]},
   {"file":
    "limits-against-native.md",
-   "hash":"1e823583ef",
+   "hash":"3d67774be7",
    "tags":[
-   "post","page","through","edit","link","sticker","client","stories"
+   "post","page","through","edit","link","sticker","stories","client"
   ],"sections":[
    [1,1,"What Zernio cannot do against each platform's own app"],
    [5,2,"When to read"],
@@ -322,9 +322,9 @@
   ]},
   {"file":
    "rate-limits-and-caps.md",
-   "hash":"0905ee0c72",
+   "hash":"17d902a41f",
    "tags":[
-   "posting","limits","account","shared","request","read","budget","caps"
+   "posting","limits","account","read","shared","request","caps","budget"
   ],"sections":[
    [1,1,"Rate limits and posting caps"],
    [5,2,"When to read"],
@@ -335,7 +335,7 @@
    [77,2,"What to do on a 429"],
    [87,2,"Failure modes"],
    [96,2,"Where the comment limits sit"],
-   [103,2,"Choosing"]
+   [104,2,"Choosing"]
   ]},
   {"file":
    "scheduling-and-queues.md",
@@ -374,7 +374,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9ddc7a7a7b",
+   "hash":"e16501a241",
    "tags":[
    "zernio","documentation","retrieved","docs","https","published",
    "publisher","supports"

@@ -2,6 +2,10 @@
 
 Dated 2026-12-10. Same sources as `video-seedance.md`.
 
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
+
 ## MAGI-2 (`magi_2`)
 
 - Is for: lower-cost 1080p video with native audio from text, first and

@@ -45,7 +45,8 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Server and browser events de-duplicate (test result attached).
 - [ ] Phone, WhatsApp and form results all reach a counted action.
 - [ ] Attribution settings recorded and equal to the plan.
-- [ ] Landing page loads in under 3 seconds on mobile data [judgment].
+- [ ] Landing page main content paints in 2.5 s or less on mobile data
+      ([message match](../frameworks/message-match.md)).
 - [ ] Message match: each ad's offer, price and wording repeats on its
       page.
 - [ ] Meta ads uploaded a working day early for review.

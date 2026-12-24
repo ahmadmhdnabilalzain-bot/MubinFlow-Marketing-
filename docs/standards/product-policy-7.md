@@ -2,21 +2,6 @@
 
 Part 7 of 9.
 
-#### `piece-carries-arabic`
-Row: video-brief needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `agency-handles-replies`
-Row: social-report needs engagement-log (draft).
-When: the agency handles the replies.
-Holds when in scope: the released plan says so.
-
-#### `piece-carries-arabic`
-Row: client-report needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
 #### `channel-runs-paid`
 Row: client-report needs paid-report (signed-off).
 When: the client runs that channel.
@@ -281,3 +266,24 @@ Screen: batch.
 Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
 (piece-needs-compositing), copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
+
+#### `optimisation-plan`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, budget-allocation, performance-dashboard,
+lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
+ranking-report (channel-runs-organic-search).
+
+#### `learning-log`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, paid-report (channel-runs-paid), lifecycle-report
+(channel-runs-lifecycle).
+
+#### `performance-dashboard`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: measurement-plan.

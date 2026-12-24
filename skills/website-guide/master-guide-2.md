@@ -117,8 +117,9 @@ you report each G id. Every item binds.
   condition, set by script when the custom cursor is live. Never on
   touch or under reduced motion; the native cursor stays on form
   fields and links.
-- Check: read the CSS (no `site_check` id): every `cursor: none` sits
-  inside the media condition; phone picture shows no custom cursor.
+- Check: `site_check` `cursor` (native pointer on touch and reduced
+  motion); read the CSS: every `cursor: none` sits inside the media
+  condition; phone picture shows no custom cursor.
 
 ### G34. Magnetic controls
 - Do: primary buttons and nav links pull toward the pointer inside a

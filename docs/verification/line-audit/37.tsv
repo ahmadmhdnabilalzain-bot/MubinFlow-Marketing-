@@ -22,11 +22,11 @@ skills/project-manager/examples/bahar-recovery.md	22	565c56c531d2	-	0	Shows a re
 skills/project-manager/examples/daleel-project-plan.md	195	88df2269fad8	86dfbfcd0ebd	2	Shows a scheduled five-week plan with critical path.
 skills/project-manager/examples/daleel-task-log.md	55	de92db307c2a	-	0	Shows a week of task state moves with reasons.
 skills/project-manager/examples/maisan-incident.md	39	bccf622c2b1a	e461821ce73d	2	Shows containing a wrong live price within minutes.
-skills/project-manager/examples/maktab-website-launch.md	55	2a13b2c6aee0	36cfb382fe54	1	Shows a go-live sign-off with checks and watch times.
+skills/project-manager/examples/maktab-website-launch.md	55	2ba1773e772c	-	2	Shows a go-live sign-off with checks and watch times.
 skills/project-manager/examples/meeting-notes-rimal.md	60	185deaa1fcf5	-	0	Records a two-round ideas meeting with actions and dissent.
 skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows an amber status report with red item decisions.
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
-skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	-	1	Shows a logo service plan with scope, rounds and price.
+skills/project-manager/examples/tamar-service-plan.md	64	3a12db63f469	-	1	Shows a logo service plan with scope, rounds and price.
 skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Shows a client-facing service update with next choices.
 skills/project-manager/frameworks/budget-and-commercials.md	200	339ded2033d9	f9a8ba58fa1f	4	Tracks budget, spend and forecast; hands facts to the accountant.
 skills/project-manager/frameworks/capacity-and-flow.md	144	9e055e6f4877	a347c3005e1b	1	Limits work in progress and shows overload per agent.
@@ -63,7 +63,7 @@ skills/project-manager/library/g10/project-closure.md	97	e0bb32fe0d5a	d3e76072a8
 skills/project-manager/library/g10/quality-plan.md	110	a512cccbc3c8	29bfc3a617c6	1	Sets quality targets and reads defect trends.
 skills/project-manager/library/g10/resource-levelling.md	107	04d4d89c34e0	9bc9df23ee98	2	Levels shared capacity and draws schedules.
 skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	a353251169a9	0	Sizes time and money reserves from simulations.
-skills/project-manager/library/g10/website-delivery.md	117	9c1a9b80079e	a5a5d798b24d	1	Runs site build phases through test and switch.
+skills/project-manager/library/g10/website-delivery.md	117	0aaf88644088	-	2	Runs site build phases through test and switch.
 skills/project-manager/library/m4/index.md	14	ea15987b840b	-	0	Lists the free task and time tool files.
 skills/project-manager/library/m4/m4-example-tool-choice.md	37	a2237b80aa61	-	0	Shows choosing a task tool against listed needs.
 skills/project-manager/library/m4/task-tools-open-source.md	106	6aea7cf5c139	-	0	Compares open task tools and how to set up.
@@ -76,7 +76,7 @@ skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md	44
 skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	-	0	Commits a turnaround at the 85th percentile.
 skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	41	e41931e7ca8f	6293e5882159	0	Shows the full earned-value set with silence rule.
 skills/project-manager/playbooks/assign-and-brief.md	146	4ef733eff063	-	0	Picks owner and signer and writes a nine-field brief.
-skills/project-manager/playbooks/change-control.md	175	ec746cc58326	-	0	Costs change options and records who decides.
+skills/project-manager/playbooks/change-control.md	175	3b9eb51430c0	0305770e0c18	1	Costs change options and records who decides.
 skills/project-manager/playbooks/client-input-chasing.md	98	a90c002f8983	-	0	Chases client inputs in writing and moves dates.
 skills/project-manager/playbooks/consolidate-feedback.md	124	b76da20a8a60	5d3ae8ebe7fb	4	Merges feedback into one sheet per counted round.
 skills/project-manager/playbooks/creator-waves.md	96	64c98eee98e4	-	0	Advice-only wave plan for creator posts.
@@ -100,14 +100,14 @@ skills/project-manager/playbooks/tender-costing.md	156	b8a3749d03ab	9fe910d847b7
 skills/project-manager/sources.md	730	cf8467dce450	-	0	Dated source register for every cited figure.
 skills/project-manager/templates/meeting-notes.md	51	a919631a1ca6	-	0	Fixed shape of the meeting-notes document.
 skills/project-manager/templates/project-plan.md	125	e37f7c9e020c	-	0	Fixed shape of the project-plan document.
-skills/project-manager/templates/service-plan.md	56	a30d0e503c41	-	0	Fixed shape of the service plan.
+skills/project-manager/templates/service-plan.md	58	a0f571c9341c	84d0a57d185e	1	Fixed shape of the service plan.
 skills/project-manager/templates/service-update.md	52	9531ac0d7ed3	-	0	Fixed shape of the service-update document.
 skills/project-manager/templates/status-report.md	79	0836ceab0346	-	0	Fixed shape of the status-report document.
 skills/project-manager/templates/task-log.md	46	834915a86d1c	-	0	Fixed shape of the task-log document.
-skills/project-manager/templates/website-launch.md	62	9e02111afe26	-	0	Fixed shape of the website-launch document.
+skills/project-manager/templates/website-launch.md	58	f444ca556b6a	8a0a8060fb4a	2	Fixed shape of the website-launch document.
 skills/project-manager/tools.md	85	8956f2208955	-	0	States what a tracker tool must do.
 skills/project-manager/uae.md	171	f74aa466bc99	23a08f253723	1	Puts the UAE week, holidays and permits on plans.
-skills/quality-reviewer/SKILL.md	250	12fd9e1f871a	-	0	Judges rendered work fresh and names one move.
+skills/quality-reviewer/SKILL.md	249	df0945d418a1	-	0	Judges rendered work fresh and names one move.
 skills/quality-reviewer/checklists/attempt-acceptance.md	55	f9902467df77	-	0	Answers every accept row before refusing or accepting.
 skills/quality-reviewer/checklists/blind-score-sheet.md	61	c1ed7554de4f	-	0	Records one judge's scores and ranks.
 skills/quality-reviewer/checklists/creator-piece.md	79	08f3bfe8f2b5	8c2b2335cfaa	0	Advice-only check of a creator-made piece.

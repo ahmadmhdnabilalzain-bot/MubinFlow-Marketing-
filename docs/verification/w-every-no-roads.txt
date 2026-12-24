@@ -1,0 +1,42 @@
+W-EVERY-NO: a code-drawn picture tried on every road, 2026-12-24.
+One line per road: what the real tool answered. No paid request.
+
+website: page.html: refused, it draws inline SVG that is not one of our icons
+or the logo file; no object is drawn in code: use a picture, film or model
+file with a record
+editor: edit.js: refused, it draws on a 2D canvas; no object is drawn in
+code: use a picture, film or model file with a record
+export: out.html: refused, it draws inline SVG that is not one of our icons
+or the logo file; no object is drawn in code: use a picture, film or model
+file with a record | out.html: refused, it holds a picture in a data:svg
+address; no object is drawn in code: use a picture, film or model file with a
+record
+style sheet: a.css: refused, it holds SVG or a data:svg address; no object is
+drawn in code: use a picture, film or model file with a record
+shader: a distance function of a solid (sd...)
+film plate: scene-3d: subject "bottle" refused, it is built from shapes;
+objects are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model
+logo mock-up: mockup-still: refused, its boxes, bags, phones and shirts are
+built from shapes, not photographed; objects are never drawn in code: ask the
+picture seat for a generated picture or film, or use the client's own picture
+or a supplied 3D model
+blender: {"ok":false,"refusals":[{"where":"model","message":"the stand-in
+tower is refused: objects are never drawn in code; ask the picture seat for a
+generated film, or give a supplied 3D model"}]}
+social piece: frames[0].picture.source is one of photo
+carousel: frames[0].picture.source is one of photo
+ad: frames[0].picture.source is one of photo
+card: the path "code-drawn-svg" is not offered: no code-drawn 3D, raw model
+call, stock or rival input | the plan lists no answer for the guideline
+files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md,
+docs/standards/ui-bans-3.md
+preview: the path "code-drawn-svg" is not offered: no code-drawn 3D, raw
+model call, stock or rival input | the plan lists no answer for the guideline
+files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md,
+docs/standards/ui-bans-3.md
+blog picture: the path "code-drawn-svg" is not offered: no code-drawn 3D, raw
+model call, stock or rival input | the plan lists no answer for the guideline
+files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md,
+docs/standards/ui-bans-3.md
+blog post: the markup is shown as words, nothing drawn

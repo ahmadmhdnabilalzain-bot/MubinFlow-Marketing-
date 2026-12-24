@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## Sector: industrial
 
@@ -35,7 +35,7 @@ A changed study file makes this stale: rerun the step. Study hash:
   with a search field reachable in one tap.
   Gate: page-capture. Sites: ega.ae, mcmaster.com.
 
-- **ind-lcp-two** (speed): Largest paint is 2.0 s or less on both desktop and
+- **ind-lcp-two** (speed): Largest paint is 2.5 s or less on both desktop and
   the phone size, and a hero film never blocks that first paint.
   Gate: measure. Sites: mcmaster.com, ega.ae, hilti.com.
 

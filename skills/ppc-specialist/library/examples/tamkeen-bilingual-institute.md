@@ -44,7 +44,7 @@ adviser and a reply rule; read at week 4.
 - **Approval lapse inside the flight.** A three-month approval from
   15 November lapses 15 February, before March; nothing runs without
   a new one.
-- **Concluding from p 0.4.** The Arabic and English cost per click
+- **Concluding from p 0.4.** The Arabic and English cost per lead
   look different, but z 0.8 proves nothing and cost per enrolment is
   equal.
 - **Blaming the language for a reply gap.** Reply in 6 hours against

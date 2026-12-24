@@ -12,6 +12,8 @@
 // none. The page names no Gulf form, so none is claimed, and it takes
 // no seed. A route plans (priced, nothing sent) then runs, as the
 // film and picture operations do (fal-run.ts).
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { charged, noPlan, refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
@@ -41,6 +43,8 @@ export function planFalSpeech(a: SpeechArgs): SpeechOp | Failure {
       FAL_SPEECH_LANGUAGES).join(" or ")} only; "${a.language}" is not `
     + "offered");
   if (!a.voice) return refuse("a spoken line names its voice");
+  const dialect = emiratiVoiceFault(a.text);
+  if (dialect) return refuse(`refused: ${dialect}`);
   if (a.text.length === 0 || a.text.length > FAL_SPEECH_LIMIT) return refuse(
     `speech takes 1 to ${FAL_SPEECH_LIMIT} characters a request`);
   const cost = priceOf(FAL_PRICES, FAL_SPEECH_ENDPOINT, a.text.length);

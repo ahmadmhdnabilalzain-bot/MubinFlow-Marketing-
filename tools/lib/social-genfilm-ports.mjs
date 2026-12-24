@@ -238,7 +238,8 @@ export async function genFilmPorts(o) {
     readAt: (await mod('packages/media-gen/src/fal-ops.ts')).FAL_READ_ON,
     secrets: () => [process.env.FAL_KEY, process.env.FAL_API_KEY,
       process.env.ELEVENLABS_API_KEY, o.brief?.business].filter(Boolean),
-    ...(await finishPorts({ async music({ prompt, seconds: secs }) {
+    ...(await finishPorts({ musicPlanInPlace: o.musicPlanInPlace,
+      async music({ prompt, seconds: secs }) {
       const { elevenMusic } = await mod(
         'packages/media-gen/src/eleven-music.ts');
       const { MUSIC_MODELS } = await mod(

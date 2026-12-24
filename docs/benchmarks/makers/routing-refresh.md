@@ -5,8 +5,7 @@ new page was read, nothing was generated, no key was used (`LEDGER.md`
 4cy, 4cn). Every figure names its file. A gap stays "not found". Rule
 of choice is `LEDGER.md` 4db: the best model for the job, then the
 cheapest route to that same model. No draft, Flash, Lite, Mini or 480p
-route is offered for client work. No 4K unless the client asks in
-writing (4dc). Topaz is out (4do).
+route is offered for client work. No 4K at all. Topaz is out (4do).
 
 Later rulings replace several picks below (`org/settled`): pictures by
 Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; video by Muse Video
@@ -157,7 +156,7 @@ board tests Arabic.
 - Recommended: ElevenLabs direct. Same model as every other route,
   price known, Arabic checks in our code.
 
-## 6. Upscale (only when the brief asks in writing)
+## 6. Upscale (record only: none is used)
 
 Topaz is dropped (4do), so the Topaz-first pick in `best-tools-2.md`
 8b no longer stands. Evidence left: fal's one-clip test viewed Topaz
@@ -172,7 +171,7 @@ sharpening). That is one clip; FLUX 3 was not in it.
 | Higgsfield ByteDance, FLUX.3 | credits not found | same |
 
 - SeedVR2 on 1080p, 5 s, 24 fps: 120 frames, about 249 MP, USD 0.25.
-  The 4K figures exist and are never used without the written ask.
+  The 4K figures are a record only.
 - FLUX 3 faithful is "most faithful named" by wording; no test ranks it
   (judgment). A vendor note says SeedVR2 can over-sharpen clean
   generated clips; the viewed clip did not.
@@ -257,7 +256,7 @@ Code (packages/media-gen):
    plan can show the cheapest route to the 4db model and warn when the
    host estimate exceeds the dated list price.
 8. A check that never routes to a Flash, Lite, Mini, draft or 480p row
-   for client work, and never sets a 4K size without the written ask.
+   for client work, and never sets a 4K size.
 
 ## Not found (kept open)
 

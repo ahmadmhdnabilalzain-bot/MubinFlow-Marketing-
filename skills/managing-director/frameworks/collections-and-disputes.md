@@ -135,5 +135,5 @@ Worked case: Hadiqa Organics (fictional) owes AED 33,000 for an unpaid
 new order, 40 days late. The agency sends the day-21 demand with five
 days to pay, pauses work on day 30, and on day 45 files for a payment
 order with the SOW, the request-routing approval email and the invoice.
-The managing director offers a two-part payment plan with dates in
-the same message; the sum is not reduced and no discount is given.
+No instalments are offered and the sum is not reduced; the message
+says work restarts the day it arrives (4qs).

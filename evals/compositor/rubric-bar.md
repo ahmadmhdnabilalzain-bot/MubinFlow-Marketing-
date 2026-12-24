@@ -1,7 +1,7 @@
 # Rubric (senior bar): compositor
 
 Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
-`2` competent, `3` senior. Pass: no `0`, mean at least 2.5.
+`2` competent, `3` senior. Pass: no `0`, mean at least 2.7.
 
 ## Scenario 15: brief the roto
 

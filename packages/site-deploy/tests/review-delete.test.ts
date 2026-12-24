@@ -8,6 +8,9 @@ import { applyPlan, planChanges, planPartHash, snapshot,
   type DnsProvider, type DnsRecord } from "../src/dns";
 import type { Http } from "../src/http";
 
+// our own site, with the owner's yes: the one DNS we write
+const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };
+
 const enc = (s: string) => new TextEncoder().encode(s);
 type Page = { id: number; slug: string; title: string; status: string;
   content: { raw: string } };
@@ -143,7 +146,8 @@ describe("review-dns: a record the client added meanwhile", () => {
       { op: "create", record: rec("www.d.ae", "3.3.3.3") },
       { op: "create", record: rec("x.d.ae", "boom") }]);
     if (!plan.ok) throw new Error(plan.message);
-    await applyPlan(p, { plan: plan.plan, snap, at: "now", webRelease: {
+    await applyPlan(p, { own: OWN, plan: plan.plan, snap, at: "now",
+      webRelease: {
       classId: "change-dns-and-mail-records", by: "client-owner",
       at: "now", planHash: planPartHash(plan.plan, "web") } });
     expect(rows.map((r) => `${r.name} ${r.content}`).sort())

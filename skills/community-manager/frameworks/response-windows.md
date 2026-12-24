@@ -28,8 +28,8 @@ Time. Thresholds below are starting points [judgment].
 - buying intent, price or fact question, praise: first reply 15
   minutes.
 - spam and abuse: hide by rule within 15 minutes.
-- law, medical, money: public line 15 minutes; hand-up 4 hours; the
-  person's answer is theirs to time.
+- law, medical, money: public line 15 minutes; hand-up inside the same 15
+  minutes; the client's own person answers, aim 4 hours.
 - WhatsApp is not answered by us: we send the person to the client's
   WhatsApp or booking link.
 
@@ -84,11 +84,12 @@ log. The formula is standard queueing theory, not a platform figure.
 
 - A holding line is allowed only inside the platform's window: 24 hours
   on Instagram and WhatsApp after the person's message. [S2][S5] It
-  states when a person replies, never an answer.
+  states when the client's own person replies, never an answer.
 - An emergency class has no out-of-hours: it raises the alert at any
   hour or it is not offered. Do not publish "we reply 24/7" unless it is true.
-- Ramadan moves demand to the evening and shortens office hours; set
-  the Ramadan hours before the month starts (see the [UAE note](../uae.md)).
+- Ramadan moves demand to the evening and shortens the client's office
+  hours; our 15 minutes do not change. Set the client's Ramadan hours before the
+  month starts (see the [UAE note](../uae.md)).
 
 ## When the standard move is wrong
 
@@ -109,6 +110,8 @@ Logged: first response 4 minutes, window 15.
 
 ## Choosing
 
+- Cover choices below are for the client's own people alone; our agents
+  answer in 15 minutes at any hour.
 - A client with one named person and under 6 items an hour at peak: one
   person plus a holding line out of hours. Not a second hire.
 - A client with 12 or more items an hour at peak: two named people or

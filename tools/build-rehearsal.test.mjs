@@ -100,7 +100,7 @@ async function run(file, steps, log) {
 
 test('4xe: owner-judged, the made steps run straight to the build, '
   + 'no judge called, and the order then stops at the owner', async () => {
-  const f = withConcept(HEAD, { motion: { motion: 'static' } });
+  const f = withConcept(HEAD, { motion: { motion: 'live-3d' } });
   const log = [];
   const seen = await run(f, ['website-visuals', 'website-design'], log);
   assert.deepEqual(seen, ['website-design', 'website-build']);
@@ -252,8 +252,8 @@ test('4xm: a static site\'s steps ahead carry no motion step',
   () => {
     const base = fixture({ picks: [{ pick: 'i3', order: FIVE,
       by: { role: 'owner' } }] });
-    const moving = stateOf({ ...base, motion: { motion: 'animated' } });
-    const still = stateOf({ ...base, motion: { motion: 'static' } });
+    const moving = stateOf({ ...base, motion: { motion: 'film' } });
+    const still = stateOf({ ...base, motion: { motion: 'live-3d' } });
     assert.ok(moving.ahead.includes('website-motion'));
     assert.ok(!still.ahead.includes('website-motion'));
     assert.deepEqual(still.ahead, moving.ahead.filter((s) =>

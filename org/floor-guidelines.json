@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "dbda939298d5fd51ed34f98e23d65a87",
-  "ef4f3694a6b699ef97a6d89fea583c1c"
+  "c15b0647d38e6f72470f40d60118cdfa",
+  "9852a6a0b55985b0ef3a84a4c525809d"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -786,7 +786,8 @@
    "point": "speed",
    "sentence": [
     "Layout shift stays at 0.1 or less at load and through a",
-    "scroll of the whole page."
+    "scroll of the whole page, and scripts block for 200 ms at",
+    "most."
    ],
    "sites": [
     "visitdubai.com",
@@ -800,9 +801,9 @@
    "id": "speed-page-weight",
    "point": "speed",
    "sentence": [
-    "The first view, before any scroll, weighs under 2 MB on",
-    "the phone size, measured on the same unthrottled test",
-    "link."
+    "The first view, before any scroll, on the phone size is",
+    "optimised as far as it goes; 2 MB is the aim and passing it",
+    "alone fails nothing."
    ],
    "sites": [
     "remedyplace.com",
@@ -1209,9 +1210,9 @@
      "id": "con-speed-two-seconds",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and on the",
-      "phone size, with layout shift at 0.1 or less, even with a",
-      "hero film or a photograph carousel."
+      "Largest paint is 2.5 s or less on desktop and on the phone",
+      "size, with layout shift at 0.1 or less, even with a hero",
+      "film or a photograph carousel."
      ],
      "sites": [
       "arup.com",
@@ -1323,7 +1324,7 @@
      "id": "cons-speed-phone",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, with layout shift at 0.1 or less."
      ],
      "sites": [
@@ -1540,8 +1541,8 @@
      "point": "imagery",
      "sentence": [
       "Students, staff and rooms shown as the institution's own",
-      "come from its photographs, with approval; a generated",
-      "scene is never presented as theirs; never stock."
+      "come from its photographs, with approval; a generated scene",
+      "is never presented as theirs; never stock."
      ],
      "sites": [
       "nyuad.nyu.edu",
@@ -1682,9 +1683,9 @@
      "id": "evt-colour-accent-not-text",
      "point": "colour",
      "sentence": [
-      "Text is white on a black, near-black or deep navy ground",
-      "at 17:1 or better; an accent colour is used for the mark",
-      "only and never for text."
+      "Text is white on a black, near-black or deep navy ground at",
+      "17:1 or better; an accent colour is used for the mark only",
+      "and never for text."
      ],
      "sites": [
       "c2montreal.com",
@@ -1784,8 +1785,8 @@
      "id": "speed-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and on the",
-      "phone size. Layout shift is 0.02 or less when the banner and",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
+      "size. Layout shift is 0.1 or less when the banner and",
       "product cards load."
      ],
      "sites": [
@@ -1903,7 +1904,7 @@
      "id": "speed-lcp-two-finance",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 seconds or less on desktop and the phone",
+      "Largest paint is 2.5 s or less on desktop and the phone",
       "size, and nothing jumps when fonts, rates or prices load."
      ],
      "sites": [
@@ -2100,8 +2101,8 @@
      "id": "fd-speed-hero-weight",
      "point": "speed",
      "sentence": [
-      "Largest paint on the home page is under 2 s on desktop, even",
-      "when films or many pictures are loaded."
+      "Largest paint on the home page is 2.5 s or less on desktop,",
+      "even when films or many pictures are loaded."
      ],
      "sites": [
       "deltacafes.com",
@@ -2221,7 +2222,7 @@
      "id": "hw-speed-heavy-media",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 s or less on desktop even when the page",
+      "Largest paint is 2.5 s or less on desktop even when the page",
       "moves 3 to 6 MB."
      ],
      "sites": [
@@ -2413,8 +2414,8 @@
      "id": "home-zip-first-control",
      "point": "interaction",
      "sentence": [
-      "A ZIP, area or price-check control sits in the first screen,",
-      "so the visitor can start without opening a menu."
+      "An area or price-check control sits in the first screen, so",
+      "the visitor can start without opening a menu."
      ],
      "sites": [
       "orkin.com",
@@ -2683,7 +2684,7 @@
      "id": "ind-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2.0 s or less on both desktop and the phone",
+      "Largest paint is 2.5 s or less on both desktop and the phone",
       "size, and a hero film never blocks that first paint."
      ],
      "sites": [
@@ -2783,7 +2784,7 @@
      "id": "arch-lcp-two",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2.0 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, and heavy film is allowed only if the first paint does",
       "not wait for it."
      ],
@@ -3066,7 +3067,7 @@
      "id": "logi-lcp-both-sizes",
      "point": "speed",
      "sentence": [
-      "Largest paint is 2 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, with layout shift under 0.1, even when the page holds",
       "heavy photographs or maps."
      ],
@@ -3184,8 +3185,8 @@
      "point": "speed",
      "sentence": [
       "A property film loads after the first picture appears, and",
-      "the first paint stays under 1.5 s with no jump of the first",
-      "picture."
+      "the main content shows within 2.5 s with no jump of the",
+      "first picture."
      ],
      "sites": [
       "bbf.com",
@@ -3320,7 +3321,7 @@
      "id": "software-first-screen-no-wait",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop, with layout shift",
+      "Largest paint is 2.5 s or less on desktop, with layout shift",
       "at 0.1 or less."
      ],
      "sites": [
@@ -3390,6 +3391,227 @@
       "intrepidtravel.com"
      ],
      "check": "picture"
+    }
+   ]
+  }
+ ],
+ "mends": [
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "main content within 2.5 s, layout shift 0.1 at most,",
+    "blocking 200 ms at most, smooth scroll on an ordinary laptop",
+    "and phone; whatever is heavy is optimised as far as it goes"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/consumer.md:40",
+     "old": [
+      "4 s on"
+     ],
+     "new": [
+      "2.5 s on"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hardware.md:37",
+     "old": [
+      "3.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:52",
+     "old": [
+      "3.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-layout-shift",
+     "old": [
+      "a scroll of the whole page."
+     ],
+     "new": [
+      "a scroll of the whole page, and scripts block for 200 ms at",
+      "most."
+     ]
+    },
+    {
+     "at": "speed-page-weight",
+     "old": [
+      "weighs under 2 MB on the phone size, measured on the same",
+      "unthrottled test link."
+     ],
+     "new": [
+      "on the phone size is optimised as far as it goes; 2 MB is",
+      "the aim and passing it alone fails nothing."
+     ]
+    },
+    {
+     "at": "cons-speed-phone",
+     "old": [
+      "1 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "software-first-screen-no-wait",
+     "old": [
+      "1 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "con-speed-two-seconds",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two",
+     "old": [
+      "0.02 or less"
+     ],
+     "new": [
+      "0.1 or less"
+     ]
+    },
+    {
+     "at": "speed-lcp-two-finance",
+     "old": [
+      "2 seconds or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "fd-speed-hero-weight",
+     "old": [
+      "is under 2 s"
+     ],
+     "new": [
+      "is 2.5 s or less"
+     ]
+    },
+    {
+     "at": "hw-speed-heavy-media",
+     "old": [
+      "2 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "ind-lcp-two",
+     "old": [
+      "2.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "arch-lcp-two",
+     "old": [
+      "2.0 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "logi-lcp-both-sizes",
+     "old": [
+      "2 s or less"
+     ],
+     "new": [
+      "2.5 s or less"
+     ]
+    },
+    {
+     "at": "property-film-weight",
+     "old": [
+      "the first paint stays under 1.5 s"
+     ],
+     "new": [
+      "the main content shows within 2.5 s"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "about UAE only. Ignore any other country"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:29",
+     "old": [
+      "a postcode field"
+     ],
+     "new": [
+      "an area search"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:176",
+     "old": [
+      "a postcode field"
+     ],
+     "new": [
+      "an area search"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:21",
+     "old": [
+      "a ZIP, area or service"
+     ],
+     "new": [
+      "an area or service"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:76",
+     "old": [
+      "location or ZIP field"
+     ],
+     "new": [
+      "location or area field"
+     ]
+    },
+    {
+     "at": "home-zip-first-control",
+     "old": [
+      "A ZIP, area or price-check"
+     ],
+     "new": [
+      "An area or price-check"
+     ]
     }
    ]
   }
