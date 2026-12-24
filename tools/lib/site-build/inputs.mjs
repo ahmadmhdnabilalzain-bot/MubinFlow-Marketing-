@@ -3,6 +3,7 @@
 // website-copy (the words). Free: files only, no model.
 import fs from 'node:fs';
 import { pairFaults, parseCopy, parseLegal } from './copy-parse.mjs';
+import { byLanguage } from '../site-page-text.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -16,7 +17,7 @@ export function docOf(order, artifact, read = readJson) {
   const file = rec?.files.find((f) => f.endsWith('.json'));
   if (!file) return null;
   const doc = read(file);
-  return doc.body ?? doc;
+  return byLanguage(artifact, doc.body ?? doc);
 }
 
 /** True when the order holds what a whole site is built from. */
@@ -59,13 +60,13 @@ function pageOf(b, c, langs) {
     && langs.includes('en');
   const parse = legal ? parseLegal : parseCopy;
   const doc = {};
-  if (langs.includes('en')) doc.en = parse(c.english, c.heading);
+  if (langs.includes('en')) doc.en = parse(c.text.en.body, c.heading);
   if (langs.includes('ar')) {
     // a legal page's browser title ends in the maker's name ("Terms |
     // Company"), its heading does not
-    const said = legal ? c.seo?.titleAr?.split(/\s+\|\s+/)[0]
-      : c.seo?.titleAr;
-    doc.ar = englishOnly ? doc.en : parse(c.arabic, said);
+    const title = c.text.ar?.seoTitle;
+    const said = legal ? title?.split(/\s+\|\s+/)[0] : title;
+    doc.ar = englishOnly ? doc.en : parse(c.text.ar.body, said);
   }
   // every page's layout is read from doc.en (stage, blocks, design): with
   // no English that is the Arabic text; no English page is ever made

@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15787851
+   "bytes": 15789693
   },
   "logo-and-identity/studies": {
    "files": 2269,
@@ -832,35 +832,35 @@
   },
   "social-content/studies": {
    "files": 2538,
-   "bytes": 13024866
+   "bytes": 13025704
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13965314
+   "bytes": 13966152
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11381923
+   "bytes": 11383072
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6266738
+   "bytes": 6266809
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10637493
+   "bytes": 10638201
   },
   "seo-geo/craft": {
    "files": 963,
-   "bytes": 6699582
+   "bytes": 6699653
   },
   "social-campaigns/craft": {
    "files": 1699,
-   "bytes": 11221339
+   "bytes": 11222048
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10281476
+   "bytes": 10282185
   },
   "website/order-steps": {
    "files": 61,
@@ -888,11 +888,11 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288165
+   "bytes": 288187
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5561344
+   "bytes": 5562182
   },
   "seo-geo/studies": {
    "files": 836,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262791
+   "bytes": 262813
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211353
+   "bytes": 211375
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226014
+   "bytes": 226036
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240484
+   "bytes": 240506
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204361
+   "bytes": 204383
   },
   "website/taste": {
    "files": 91,
@@ -2720,9 +2720,9 @@
      "video-muse.md": [
       "Muse Video 2: how to write",
       "Meta's guide and cookbook, read 2026-12-24, in...",
-      "0d2559ffeb706588",
+      "276f41bfcfd38d73",
       "craft",
-      7062
+      7133
      ]
     },
     "melissaortarealtor-pieces-1.md": [
@@ -11823,9 +11823,9 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "c3779524f7423c16",
+     "ea84ea7555b9f879",
      "rules",
-     5620
+     5621
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
@@ -11844,7 +11844,7 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the person who makes the grant.",
-     "83c906c386b85917",
+     "49f6d777ff26e973",
      "rules",
      9537
     ],
@@ -11865,9 +11865,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: organic-social. Cadence: weekly.",
-     "5e1fc5658ad4080f",
+     "fe77e6fc9bb17fa9",
      "rules",
-     8440
+     8461
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -23806,16 +23806,16 @@
     "models-and-limits.md": [
      "Models and limits",
      "Verified: 2026-12-10",
-     "63407e9fe1f092bf",
+     "02d7718b358ad43a",
      "craft",
-     4760
+     4733
     ],
     "music-api.md": [
      "Music: the API",
      "Verified: 2026-12-10",
-     "d7ee6b1ff50250a4",
+     "86740188848873e0",
      "craft",
-     8247
+     8266
     ],
     "music-craft.md": [
      "Music: craft",
@@ -23862,9 +23862,9 @@
     "sources.md": [
      "Sources",
      "Every source opened and read for this pack. Ret...",
-     "2eb80adfc908172f",
+     "d20c1bf5bb024463",
      "studies",
-     16371
+     17209
     ],
     "speech-request.md": [
      "The speech request",
@@ -23896,10 +23896,10 @@
     ],
     "voice-design.md": [
      "Voice design and remix",
-     "Verified: 2026-12-14",
-     "b3edd26c1e89a1eb",
+     "Verified: 2026-12-24",
+     "8bdd9251d081e306",
      "craft",
-     4496
+     4874
     ],
     "voice-job-router.md": [
      "Which tool for a voice job: isolation, changer...",
@@ -23917,10 +23917,10 @@
     ],
     "voices.md": [
      "Voices",
-     "Verified: 2026-12-10",
-     "93d40f6d399e5440",
+     "Verified: 2026-12-24",
+     "4eb535b06a7d767f",
      "craft",
-     4477
+     4745
     ],
     "worked-examples.md": [
      "Worked examples",
@@ -42456,9 +42456,9 @@
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
-       "e14b88549ac2a8ca",
+       "8fba21a4578395c5",
        "studies",
-       9867
+       9997
       ],
       "energy-industrial-engineering.md": [
        "Energy, industrial and engineering: the minimum...",
@@ -42491,9 +42491,9 @@
       "healthcare-biotech-wellness.md": [
        "Sector bar: healthcare, biotech and wellness",
        "The least a website of ours may be in this sect...",
-       "0d73c48d151c8f0d",
+       "d32c45bda8ebfa55",
        "studies",
-       7715
+       7829
       ],
       "index.md": [
        "Sector bars: what a website must reach",
@@ -42512,23 +42512,23 @@
       "museums-culture-education.md": [
        "Museums, culture and education: the minimum web...",
        "The owner's floor for this sector. No site of o...",
-       "a52f73acb2e81a31",
+       "7a32e3a55906ed72",
        "studies",
-       10929
+       10945
       ],
       "real-estate-architecture-hospitality.md": [
        "Sector bar: real estate, architecture and hospi...",
        "The least a website of ours may be in this sect...",
-       "b24c56eef591f7fa",
+       "688d195baf0f32ef",
        "studies",
-       7768
+       7882
       ],
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "33ffdb65bf9a7f38",
+       "0475972b65079b71",
        "studies",
-       10376
+       10490
       ]
      },
      "social": {
@@ -43591,9 +43591,9 @@
     "SKILL.md": [
      "Trend and Culture Analyst",
      "You tell the agency what is rising in the Emira...",
-     "1737c4585c947775",
+     "e4556c66911adaa7",
      "craft",
-     11866
+     11865
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -46034,9 +46034,9 @@
       "cap-scrollseq.md": [
        "Scroll sequence: pre-rendered frames or video u...",
        "Verified: 2026-12-14",
-       "5289ffdb495f3df6",
+       "eed450f5c270817a",
        "studies",
-       9338
+       9640
       ],
       "cap-shaders.md": [
        "Custom GLSL shaders: gradient, liquid, fluid, g...",
@@ -47007,9 +47007,9 @@
       "site-workspace.md": [
        "`site_workspace`: write, build and preview a site",
        "Verified: 2026-12-15 against the contract, the...",
-       "c12e17bc8bfd20f3",
+       "99f64680cb3b7b84",
        "studies",
-       5036
+       5250
       ],
       "web-capture.md": [
        "`web_capture`: pictures of an allowed page",
@@ -47768,9 +47768,9 @@
       "README.md": [
        "Scroll sequence starter",
        "A pinned canvas that shows a pre-rendered frame...",
-       "00a9fbabbff4820c",
+       "bf6ef3b4c97ce691",
        "craft",
-       999
+       1439
       ]
      },
      "cap-shaders-starter": {

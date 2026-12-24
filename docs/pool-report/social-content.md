@@ -20,17 +20,17 @@ measured.
 - Handover rewritten whole; join the night's reviews
 - Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 841 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 846 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4549 sources, 25167 KB.
+4549 sources, 25169 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
-| craft | 1614 | 10388 KB |
+| craft | 1614 | 10389 KB |
 | taste | 77 | 230 KB |
 | studies | 2538 | 12720 KB |
 | review-bar | 237 | 1203 KB |
@@ -46,7 +46,7 @@ Ingest journal: 841 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2436 (12843 KB) are shared with some services; 320 (1697 KB) are this
+2436 (12844 KB) are shared with some services; 320 (1697 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 434 KB | 111204 |
-| review | 271 KB | 69395 |
-| plan | 236 KB | 60354 |
-| study | 560 KB | 143385 |
-| all | 229 KB | 58740 |
+| make | 434 KB | 111210 |
+| review | 271 KB | 69400 |
+| plan | 236 KB | 60359 |
+| study | 560 KB | 143390 |
+| all | 229 KB | 58745 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 448014 | 112004 |
+| stable door prefix (cached) | 448036 | 112009 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

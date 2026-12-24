@@ -15,6 +15,7 @@ import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
+import { roundMeter } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 
 const ACTIONS = ['logo-mark'];
@@ -29,9 +30,11 @@ async function metered(job, step, role, fn) {
 }
 
 /** One metered seat call; `d.ask` stands in for the network. */
-async function seat({ job, d }, step, role, call) {
+async function seat({ job, d, dir }, step, role, call) {
+  if (!d.ask && !judgingOpenHere()) throw new Error(HELD);
+  // every port of an order carries its folder (symbolPorts)
+  if (dir) roundMeter(dir)('calls');
   if (d.ask) return d.ask(call);
-  if (!judgingOpenHere()) throw new Error(HELD);
   const { claudeAsk } = await import('./claude-ask.mjs');
   return metered(job, step, role, () => claudeAsk({ ...call,
     actions: ACTIONS }));
@@ -81,45 +84,68 @@ export const readPort = (ctx) => async (png) => {
 };
 
 const SIDE = 900;
-/** The drawn word on white, for the judge to see. */
-async function seen(svg) {
+/** The drawn word on white, the symbol at its left when there is one,
+ * for the seats to see them as one drawing. */
+async function seen(svg, symbol) {
   const req = createRequire(new URL('../../packages/vectorise/package.json',
     import.meta.url));
   const { createCanvas, Path2D } = req('@napi-rs/canvas');
   const { pathOf } = await import(src('vector-kit/src/paper.ts'));
-  const d = /\sd="([^"]*)"/.exec(svg)[1];
-  const b = pathOf(d).bounds;
-  const k = (SIDE - 80) / b.width;
-  const c = createCanvas(SIDE, Math.ceil(b.height * k) + 80);
+  const word = svg ? /\sd="([^"]*)"/.exec(svg)[1] : null;
+  const parts = [];
+  const w = word ? pathOf(word).bounds : null;
+  if (symbol) {
+    const mark = pathOf(symbol);
+    if (w) {
+      mark.scale(w.height * 1.4 / mark.bounds.height);
+      mark.position.x = w.left - mark.bounds.width / 2 - w.height * 0.4;
+      mark.position.y = w.center.y;
+    }
+    parts.push({ d: mark.pathData, b: mark.bounds });
+  }
+  if (word) parts.push({ d: word, b: w });
+  const x0 = Math.min(...parts.map((p) => p.b.left));
+  const y0 = Math.min(...parts.map((p) => p.b.top));
+  const wide = Math.max(...parts.map((p) => p.b.right)) - x0;
+  const high = Math.max(...parts.map((p) => p.b.bottom)) - y0;
+  const k = (SIDE - 80) / Math.max(wide, high);
+  const c = createCanvas(Math.ceil(wide * k) + 80, Math.ceil(high * k) + 80);
   const x = c.getContext('2d');
   x.fillStyle = '#ffffff';
   x.fillRect(0, 0, c.width, c.height);
-  x.setTransform(k, 0, 0, k, 40 - b.x * k, 40 - b.y * k);
+  x.setTransform(k, 0, 0, k, 40 - x0 * k, 40 - y0 * k);
   x.fillStyle = '#111111';
-  x.fill(new Path2D(d));
+  for (const p of parts) x.fill(new Path2D(p.d));
   return c.toBuffer('image/png');
 }
 
+const pictured = async (name, svg, symbol) => ({ name, type: 'image/png',
+  bytes: await seen(svg, symbol) });
+
 /** The names of one route drawn: the draft seat picks the change, code
  * makes it, the review seat judges the drawing (5bd). */
-export const letterPort = (ctx) => async ({ name, face, about }) => {
+export const letterPort = (ctx) => async (
+  { name, face, about, symbol }) => {
   const { review } = loopConfig().models;
   const system = 'You are a senior lettering designer. Reply with JSON '
     + 'only.';
   let n = 0;
-  return letterName({ name, face, about,
-    ask: async (task) => (await made(ctx, { kind: 'logo', task,
+  const files = symbol
+    ? [await pictured('symbol.png', null, symbol)] : [];
+  return letterName({ name, face, about, symbol,
+    ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,
-    judge: async ({ svg, change }) => {
+    judge: async ({ svg, change, symbol: beside }) => {
       const r = await seat(ctx, 'logo-lettering', 'creative-director', {
         model: review, step: 'review', system,
         task: `The name "${name}" drawn as lettering with one change: `
-          + `${change.what}. Does it read at once, look drawn with care and `
-          + 'belong to the name? Reply with JSON only: {"verdict":'
+          + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
+            + 'the two as one drawing. ' : ''}Does it read at once, look `
+          + 'drawn with care and belong to the name? Reply with JSON only: '
+          + '{"verdict":'
           + '"approve"|"reject","reasons":["..."]}',
-        files: [{ name: 'lettering.png', type: 'image/png',
-          bytes: await seen(svg) }] });
+        files: [await pictured('lettering.png', svg, beside)] });
       const got = jsonOf(r.text);
       return { ok: got?.verdict === 'approve',
         reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
@@ -147,6 +173,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
  * the review leaves as it was is not paid for twice. */
 export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
+  // the loop writes one prompt for an idea; each candidate is drawn of it
+  const passed = new Map();
   return async (request) => {
     n += 1;
     const seed = n;
@@ -172,6 +200,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     const render = async ({ plan }) => {
       if (!drawn.has(plan)) {
         gate(plan);
+        roundMeter(dir)('pictures');
         const op = m.planFalEndpoint(request.endpoint, { ...request.body,
           prompt: plan, seed, output_format: 'png' },
         { check, uploads: [] });
@@ -189,10 +218,15 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       return { content: bytes, files: [{ name: 'symbol.png', bytes }],
         note: 'the picture', model, route: 'fal' };
     };
-    const r = await made({ job, d }, { kind: 'picture', madeBy: 'gateway',
-      id: `${job}:logo-symbol:${seed}`, premakeConfig: d.premake, model,
-      task: request.body.prompt }, 'logo-symbol-prompt', 'media-generation',
-    { render });
+    if (passed.has(request.id)) {
+      const again = await render({ plan: passed.get(request.id) });
+      return { bytes: again.content, costUsd };
+    }
+    const r = await made({ job, d, dir }, { kind: 'picture',
+      madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
+      premakeConfig: d.premake, model, task: request.body.prompt },
+    'logo-symbol-prompt', 'media-generation', { render });
+    passed.set(request.id, [...drawn.keys()].at(-1));
     return { bytes: r.content, costUsd };
   };
 }
@@ -200,7 +234,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
   rivals = [], d = {} }) {
-  return { model, maxUsd, rivals, judge: judgePort({ job, d }),
-    read: readPort({ job, d }), letter: letterPort({ job, d }),
+  return { model, maxUsd, rivals, judge: judgePort({ job, d, dir }),
+    read: readPort({ job, d, dir }), letter: letterPort({ job, d, dir }),
     picture: picturePort({ job, dir, maxUsd, model, d }) };
 }

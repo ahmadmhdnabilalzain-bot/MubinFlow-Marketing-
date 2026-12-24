@@ -10,7 +10,8 @@ type Record_ = Record<string, unknown>;
 const CODE: Record<string, string> = { english: "en", arabic: "ar" };
 
 function pageByLanguage(page: Record_) {
-  if (page.text) {
+  // a page in neither shape is left for the schema to refuse
+  if (page.text || !page.seo) {
     return page as Record_ & { text: Record<string, MarketingPageText> };
   }
   const { english, arabic, seo, ...rest } = page;
@@ -23,6 +24,7 @@ function pageByLanguage(page: Record_) {
 }
 
 export function marketingCopyByLanguage(body: Record_) {
+  if (!Array.isArray(body.pages)) return body;
   const changes = body.legalChanges as Record_[] | undefined;
   return { ...body,
     pages: (body.pages as Record_[]).map(pageByLanguage),

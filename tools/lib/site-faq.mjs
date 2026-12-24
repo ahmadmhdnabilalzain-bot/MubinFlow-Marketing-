@@ -8,6 +8,7 @@ import { productOf } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
 import { BLOCK } from './aims.mjs';
 import { arabicGroup } from './site-lines-arabic.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const ANSWER = BLOCK;
@@ -46,11 +47,12 @@ export async function faqDraft(ctx, f, name) {
       product: product.name, covers: product.about,
       filedLine: lineOf(f, product.name)?.en }) }, englishFaults(f));
   const sent = sentOf(said.faq);
-  const group = await arabicGroup(ctx, f, { key: `faq-${id}`,
-    step: `faq-${id}-ar`, sent, size: sizeOf });
-  const build = (gated) => said.faq.map((_x, i) => {
-    const line = (key) => ({ en: sent.find((l) => l.id === key).en,
-      ar: gated.find((g) => g.id === key).ar.trim() });
+  const group = wants(f, 'ar') ? await arabicGroup(ctx, f, {
+    key: `faq-${id}`, step: `faq-${id}-ar`, sent, size: sizeOf })
+    : undefined;
+  const build = (gated = []) => said.faq.map((_x, i) => {
+    const line = (key) => byCode(f, sent.find((l) => l.id === key).en,
+      gated.find((g) => g.id === key)?.ar.trim());
     return { question: line(`q-${i + 1}`), answer: line(`a-${i + 1}`) };
   });
   return { path: slugOf(name), build, group };

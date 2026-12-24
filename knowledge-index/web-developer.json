@@ -3048,22 +3048,22 @@
   ]},
   {"file":
    "cap-scrollseq.md",
-   "hash":"c3f15ba9ea",
+   "hash":"77d6556c91",
    "tags":[
-   "frame","frames","video","phone","avif","render","scroll","seeked"
+   "frames","frame","video","phone","avif","render","scroll","seeked"
   ],"sections":[
    [1,1,"Scroll sequence: pre-rendered frames or video under scr…"],
    [10,2,"Technique"],
    [18,2,"What the reference does [S39360][S39361]"],
    [31,2,"Pipeline"],
-   [54,2,"Runtime (code pattern)"],
-   [85,2,"Video variant"],
-   [109,2,"Numbers (lab, software rendering, 1440x900) [S39362]"],
-   [143,2,"Choosing"],
-   [153,2,"Text beats"],
-   [164,2,"Phone and reduced motion"],
-   [176,2,"Pitfalls we hit"],
-   [190,2,"Honest comparison with the reference"]
+   [59,2,"Runtime (code pattern)"],
+   [90,2,"Video variant"],
+   [114,2,"Numbers (lab, software rendering, 1440x900) [S39362]"],
+   [148,2,"Choosing"],
+   [158,2,"Text beats"],
+   [169,2,"Phone and reduced motion"],
+   [181,2,"Pitfalls we hit"],
+   [195,2,"Honest comparison with the reference"]
   ]},
   {"file":
    "cap-shaders.md",
@@ -4933,17 +4933,17 @@
   ]},
   {"file":
    "site-workspace.md",
-   "hash":"dd44864c7c",
+   "hash":"0bd80db746",
    "tags":[
-   "files","build","next","install","preview","answer","names","write"
+   "files","build","next","install","preview","answer","names","path"
   ],"sections":[
    [1,1,"siteworkspace: write, build and preview a site"],
    [15,2,"One call, one act"],
    [40,2,"What a workspace holds"],
    [56,2,"Install and build"],
    [69,2,"import: only for the page's own art"],
-   [81,2,"Films: the 8 MB cap"],
-   [89,2,"Refusals"]
+   [85,2,"Films: the 8 MB cap"],
+   [93,2,"Refusals"]
   ]},
   {"file":
    "web-capture.md",
@@ -6468,9 +6468,9 @@
   ]},
   {"file":
    "README.md",
-   "hash":"5111366074",
+   "hash":"e535d29f49",
    "tags":[
-   "frame","stills","webp","beats","ranges","scroll","avif","canvas"
+   "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[
    [1,1,"Scroll sequence starter"]
   ]}

@@ -7,12 +7,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { guardFaults } from './lib/site-guard.mjs';
 import { makeSiteDoc } from './lib/make-site-docs.mjs';
+import { byLanguage } from './lib/site-page-text.mjs';
 
 const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const refused = (cut) => {
   const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
   const doc = JSON.parse(fs.readFileSync(
     'lab/w-site-docs/samples/website-copy.json', 'utf8'));
+  doc.body = byLanguage('website-copy', doc.body);
   cut(doc.body);
   return guardFaults(order, 'website-copy', doc).join('\n');
 };
@@ -24,8 +26,8 @@ const hole = (name, cut, what) => test(name, () => {
 hole('a page cut to one section in both languages', (b) => {
   const p = page(b, '/marketing');
   const cut = (t) => t.split(/\n(?=## )/).slice(0, 2).join('\n');
-  p.english = cut(p.english);
-  p.arabic = cut(p.arabic); }, /sections/);
+  p.text.en.body = cut(p.text.en.body);
+  p.text.ar.body = cut(p.text.ar.body); }, /sections/);
 hole('the contact page without its form action', (b) => {
   page(b, '/contact').callsToAction[0].destination = '/about'; },
 /contact form/);

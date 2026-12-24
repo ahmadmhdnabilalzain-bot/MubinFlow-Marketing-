@@ -5,6 +5,7 @@
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { engineFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -66,9 +67,10 @@ async function arabicOf(ctx, f, en) {
 export async function contactFormDraft(ctx, f) {
   if (!hasContact(f)) return undefined;
   const en = formEnglish(f);
-  return { group: await arabicOf(ctx, f, en), build: (gated) =>
+  const group = wants(f, 'ar') ? await arabicOf(ctx, f, en) : undefined;
+  return { group, build: (gated = []) =>
     Object.fromEntries(Object.entries(en).map(([id, text]) => [id,
-      { en: text, ar: gated.find((g) => g.id === id).ar.trim() }])) };
+      byCode(f, text, gated.find((g) => g.id === id)?.ar.trim())])) };
 }
 
 /** Why a copy leaves the form without its words; [] when it does not. */
@@ -76,7 +78,8 @@ export function formFaults(f, body) {
   if (!hasContact(f)) return [];
   const form = body.contactForm ?? {};
   const missing = Object.keys(formEnglish(f))
-    .filter((k) => !form[k]?.en?.trim() || !ARABIC.test(form[k]?.ar ?? ''));
+    .filter((k) => !form[k]?.en?.trim()
+      || (wants(f, 'ar') && !ARABIC.test(form[k]?.ar ?? '')));
   return missing.length ? [`site-guard: the contact form has no words for ${
     missing.join(', ')}`] : [];
 }

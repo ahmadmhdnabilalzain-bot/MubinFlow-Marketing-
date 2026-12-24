@@ -870,3 +870,5 @@ Line numbers are those of the text as read.
 
 - skills/cro-specialist/library/j8/sequential-testing.md
 - skills/design-foundations/experience/senior-page-review.md
+- skills/elevenlabs/models-and-limits.md: same music length claim, out of date.
+  Now says so, with its source. (maker pages re-read 2026-12-24).
