@@ -13,7 +13,7 @@ import { actionMap, guidesOfSafe, ROOT } from "./actions.mjs";
 import { promisify } from "node:util";
 import { checkGuide, gateGuide, renderGuide, SHAPE } from "./web-guide.mjs";
 
-export const CHEAP = "claude-haiku-5-5";
+export const CHEAP = "claude-sonnet-5-6";
 export const WRITER = "claude-sonnet-5-6";
 
 /** Where gaps and provisional guides live: a persistent disk. */

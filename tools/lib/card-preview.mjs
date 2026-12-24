@@ -9,7 +9,7 @@ import { rivalNames } from './concept-rivals.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { liveOnly } from './live-only.mjs';
 import { wordmarkFile } from './preview-image.mjs';
-import { screenFile } from './preview-screens.mjs';
+import { screenFile, screenNames } from './preview-screens.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -36,19 +36,61 @@ export function cardFacts(order) {
   const file = order.intake?.file;
   const intake = file ? readJson(file) : {};
   const t = slotTable(order);
+  // 5bk: a product with no mark sends none to the picture
   return { brand: t.brand || order?.client,
     products: t.products.map((p) => p.name),
-    marks: [...new Set(t.products.map((p) => p.mark))],
-    actions: [t.actions.primary, t.actions.secondary],
+    marks: [...new Set(t.products.map((p) => p.mark).filter(Boolean))],
+    actions: [t.actions.primary, t.actions.secondary,
+      t.actions.third].filter(Boolean),
     footer: footerOf(intake), rivals: rivalNames(order), brand: t.brand,
     liveOnly: liveOnly(suiteRecordOf(order)),
     domains: t.facts.filter((x) => x.includes('.')) };
 }
 
-/** The screen ids a card names in words ("company fleet"). */
-export function screenIdsOf(card) {
+/** Every screen the order has on file: the known ids, those registered
+ * on the order and the intake's pictures that are no brand mark. */
+export function knownScreenIds(order) {
+  return [...new Set([...SCREEN_IDS, ...screenNames(order)])];
+}
+
+/** The words that name a screen; the generic ones name none. */
+const PROMISE = new RegExp('\\breal\\s+((?:[a-z-]+\\s+){0,4}?(?:screens?|'
+  + 'dashboard|calendar|timeline|approvals|results|renewals|claims|quotes))'
+  + '\\b', 'g');
+const GENERIC = /^(real|app|product|screens?|and|the|its|own)$/;
+
+/** Every "real ... screen" the first screen promises: its words. */
+const promisesOf = (card) => [...String(card.firstScreen ?? '')
+  .toLowerCase().matchAll(PROMISE)].map((m) => m[1].split(/[\s-]+/)
+  .filter((w) => !GENERIC.test(w))).filter((w) => w.length > 0);
+
+/** The ids a promise can mean: all of an id's words but its first are
+ * in it, and the first too when two ids would else both answer. */
+function meant(words, ids) {
+  const said = new Set(words);
+  const tail = (id) => id.split('-').slice(1);
+  const hit = ids.filter((id) => tail(id).length > 0
+    && tail(id).every((w) => said.has(w)));
+  const own = hit.filter((id) => said.has(id.split('-')[0]));
+  return own.length ? own : hit.length === 1 ? hit : [];
+}
+
+/** The screen ids a card names in words ("company fleet", "the real
+ * content calendar"). */
+export function screenIdsOf(card, order) {
   const text = String(card.firstScreen ?? '').toLowerCase();
-  return SCREEN_IDS.filter((id) => text.includes(id.replace('-', ' ')));
+  const ids = knownScreenIds(order);
+  const full = ids.filter((id) => text.includes(id.replace(/-/g, ' ')));
+  const promised = promisesOf(card).flatMap((w) => meant(w, ids));
+  return ids.filter((id) => full.includes(id) || promised.includes(id));
+}
+
+/** The real screens a card promises and no file of the order answers. */
+export function unmetScreens(card, order) {
+  const ids = knownScreenIds(order);
+  return promisesOf(card).filter((w) => meant(w, ids).length === 0
+    && !ids.some((id) => w.join(' ').includes(id.replace(/-/g, ' '))))
+    .map((w) => w.join(' '));
 }
 
 const luma = (hex) => [0, 2, 4].reduce((a, i, n) => a + parseInt(
@@ -64,6 +106,17 @@ export function markNameOf(card) {
 const ownMarks = (order) => [order?.brand?.logo?.file].flat()
   .some((f) => String(f ?? '').includes('mubinflow-wordmark'));
 
+// Our own site is a family: each product shows a real screen of its own,
+// the card's where it names one, else this one.
+const FAMILY = [['broker-home', /^(broker|client|company)-/],
+  ['marketing-approvals', /^marketing-/],
+  ['projects-project-home', /^projects-/]];
+
+/** The card's ids and, for a product with none, its screen if on file. */
+const withFamily = (ids, order, opts) => [...ids, ...FAMILY.filter(([id,
+  of]) => !ids.some((x) => of.test(x)) && screenFile(id, order, opts))
+  .map(([id]) => id)];
+
 /** The references and why the card has none of them. */
 export function cardRefs(card, order, opts = {}) {
   const reasons = [];
@@ -72,53 +125,26 @@ export function cardRefs(card, order, opts = {}) {
     ?? (ownMarks(order) ? undefined : wordmarkFile(order, opts));
   if (!wmFile) reasons.push(`no wordmark file ${logo} (--brand-dir)`);
   // an order with no screens on file is never asked for one
-  const onFile = SCREEN_IDS.some((id) => screenFile(id, order, opts));
-  const ids = onFile || ownMarks(order) ? screenIdsOf(card) : [];
+  const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
+    opts));
+  const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  // the screens chosen on record come first (screen-choice)
+  // one view a product in a still picture: the first chosen
+  const chosen = opts.choice?.products.map((r) => r.files[0]);
+  const ids = chosen ? chosen.map((f) => f.id)
+    : ownMarks(order) && named.length > 0
+      ? withFamily(named, order, opts) : named;
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }
   const screens = ids.map((id) => ({ id,
-    file: screenFile(id, order, opts) }));
+    file: chosen?.find((f) => f.id === id)?.file
+      ?? screenFile(id, order, opts) }));
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
   if (lost.length > 0) reasons.push(`no file for the screen ${
     lost.join(', ')} (--screens-dir)`);
+  reasons.push(...(chosen ? [] : unmetScreens(card, order))
+    .map((w) => `the card promises `
+    + `the real ${w}, and no screen file answers it (4yh)`));
   return { reasons, wmFile, screens };
-}
-
-/** Drops the sentences that speak of Arabic type: no Arabic is drawn
- * in the picture (LEDGER 4qg). */
-const noArabic = (s) => String(s ?? '')
-  .replace(/,?\s*(?:with\s+)?IBM Plex Sans Arabic[^.,]*/gi, '')
-  .split(/(?<=\.)\s+/).filter((x) => !/arabic/i.test(x)).join(' ');
-
-/** The lettering the picture carries, one line each. No footer: a first
- * screen is header and hero (4qj); the reader still holds any licence or
- * year that is drawn to the records. */
-const lettering = (card, f) => [
-  `Headline: "${card.headline}"`, `Lead: "${card.lead}"`,
-  ...(f.products.length ? [`Product names: ${f.products.map((p) => `"${p}"`)
-    .join(' and ')}`] : []),
-  ...(f.marks.length ? [`Status marks: ${f.marks.map((m) => `"${m}"`)
-    .join(', ')}`] : []),
-  `Actions (buttons): ${f.actions.map((a) => `"${a}"`).join(' and ')}`];
-
-/** The image prompt of one card; `fix`: the last picture's faults. */
-export function cardPrompt(card, facts, screenIds, fix = []) {
-  return ['Design one finished first screen of a premium company '
-    + 'website: a single desktop shot, 16:9, scene, layout and text '
-    + 'designed together. No browser chrome, no footer.',
-  `The first screen: ${card.firstScreen}`,
-  `Look: ${noArabic(card.look)}`,
-  `Motion, shown as one still moment: ${noArabic(card.motion)}`,
-  'Draw only this lettering, in English, spelled exactly, each once:',
-  ...lettering(card, facts),
-  'Reference 1 is the official wordmark: place it exactly as supplied, '
-    + 'never redrawn.',
-  ...(screenIds.length ? [`References 2 to ${screenIds.length + 1} are the `
-    + `real app screens (${screenIds.join(', ')}): place each as supplied, `
-    + 'never redrawn or relabelled.'] : []),
-  'Colour codes and font names are instructions, never written. No other '
-    + 'words, logos or company names, no prices, no Arabic lettering.',
-  ...(fix.length ? ['The last picture was wrong. Correct exactly these '
-    + `faults: ${fix.join('; ')}.`] : [])].join('\n');
 }

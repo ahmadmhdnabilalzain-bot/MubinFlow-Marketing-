@@ -1,0 +1,102 @@
+{
+  "seat": "generation-specialist",
+  "model": "claude-opus-5-6",
+  "writerCallId": "49e06a45-4b6f-4fba-911f-543bb2d4da1b",
+  "reviewCallId": "ca197fb8-260c-4eca-a08a-d18ad9ad86a6",
+  "guides": [
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3.md",
+      "sha256": "8fd9a8972f087a23ba07b59dea1063186893677f20b4257f6d8653ff571b9a36"
+    },
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+      "sha256": "354c2f70442d7e63579a43531f630e8bd4a5158ce9fc9d7850dddefd84123ecc"
+    },
+    {
+      "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+      "sha256": "05d37d5f440d72ce7fdcfc722f0a66a816bc458ed74537fe44b139974b277431"
+    },
+    {
+      "file": "skills/media-generation/still-requests.md",
+      "sha256": "1017b4600d75db948d7d9839385d7669b3c58882258aa9235a9557ba955d71df"
+    },
+    {
+      "file": "skills/website-guide/minimum-bar.md",
+      "sha256": "3bc255b7e7e987c3d15f945f85310912b8303ed25a2b837ebdbd03cab4924a48"
+    },
+    {
+      "file": "skills/website-guide/owner-guide.md",
+      "sha256": "145c414cabdfada346cea28f83e8b5858de6f30bb54a5501c05b477479c4dae1"
+    },
+    {
+      "file": "skills/website-guide/owner-guide-2.md",
+      "sha256": "fc08e6a42e3ddcb02b9675f4dd49914939f5b152db9ee2e873468b3c373b420e"
+    }
+  ],
+  "followed": [
+    "name lens and depth of field.",
+    "say which part of the frame stays empty, and its colour.",
+    "no strings of praise words.",
+    "Name a light's direction and source"
+  ],
+  "adjustments": [
+    "G6, room for the words: the draft gave the wall the upper half but set no limit on the screens, so the upright centre tablet could rise into the lead and buttons. The page now has three zones, and all screen tops sit below the last line of lettering.",
+    "G5, legible screens: screens go from about a third to about 40 percent of the frame height, so the large words in each crop survive.",
+    "G5, reference fidelity: device shapes now match their crops (centre tablet 2:3, right tablet 5:4), so the model has less screen to invent. Only the laptop needs extra ground, and the prompt says where that blank area goes.",
+    "G5, default generator look: strong warm sun against a blue-grey wall invites a teal-and-orange grade. The sun is now pale amber, white balance is neutral, and yellow is kept for lettering and the main button.",
+    "G5, lens: f/5.6 changed to f/8, because three screens and their objects must all be sharp.",
+    "G5, texture: 'light film grain' and 'true material texture' were mood words. They are replaced by stone pores, paper fibre and brushed metal.",
+    "Ranking note, screens share the view with props: objects now stand clear of the screens, the model is lower than its tablet, and each place is held to two kinds of object.",
+    "G7, layout: the headline width, the lead's half of the page and one shared size for the three names are now stated, so the names read as equals and the buttons have a fixed place.",
+    "Crops checked against the three screens and kept: each cuts on clean edges, and the marketing crop ends above the Arabic line."
+  ],
+  "crops": [
+    {
+      "screen": "marketing-content-calendar",
+      "box": [
+        0.022,
+        0.017,
+        0.469,
+        0.555
+      ],
+      "words": [
+        "Facebook",
+        "Waiting for you",
+        "14 Jan 2027 at 17:30",
+        "Weekend gathering? Order a pot for the table."
+      ]
+    },
+    {
+      "screen": "broker-renewals",
+      "box": [
+        0.1756,
+        0.1984,
+        0.4797,
+        0.3452
+      ],
+      "words": [
+        "Renewals",
+        "45 days to go",
+        "30 days to go",
+        "15 days to go"
+      ]
+    },
+    {
+      "screen": "projects-project-home",
+      "box": [
+        0.661,
+        0.0913,
+        0.318,
+        0.4074
+      ],
+      "words": [
+        "Where the project is",
+        "Construction",
+        "Design",
+        "Tender",
+        "Handover"
+      ]
+    }
+  ],
+  "promptSha": "002a8895847e8cede2325e040b6e89ef45d112ae42eb61d77c61231d845c12e8"
+}

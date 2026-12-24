@@ -17,7 +17,7 @@ const rig = () => {
   const dir = path.join(root, 'internal', 'INT-watch');
   const as = (step, spec, units, cost) => withUsage({ job: 'INT-watch',
     step, role: 'managing-director', root }, () => gatedCommand(
-    { provider: 'anthropic', model: 'claude-sonnet-5-5', ...spec },
+    { provider: 'anthropic', model: 'claude-sonnet-5-6', ...spec },
     async () => ({ costUsd: cost, units, text: 'ok' })));
   return { root, dir, as };
 };
@@ -97,7 +97,7 @@ test('cost-watch judges an older line that carries no flag', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cost-watch-'));
   const f = path.join(root, 'usage.jsonl');
   const line = { at: 't', job: 'INT-old', step: 'x', provider: 'anthropic',
-    model: 'claude-sonnet-5-5', outcome: 'ok', estimateUsd: 0.01,
+    model: 'claude-sonnet-5-6', outcome: 'ok', estimateUsd: 0.01,
     costUsd: 0.5, units: { tokensIn: 10, tokensOut: 2_000 } };
   fs.writeFileSync(f, `${JSON.stringify(line)}\n`);
   assert.deepEqual(usageFiles(root), [f]);

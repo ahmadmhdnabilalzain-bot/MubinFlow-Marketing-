@@ -152,7 +152,7 @@ test("a command whose plan is refused is never run", async () => {
   const j = job();
   let ran = 0;
   await assert.rejects(withUsage({ ...j.ctx, role: "copywriter" }, () =>
-    gatedCommand({ provider: "anthropic", model: "claude-sonnet-5-5",
+    gatedCommand({ provider: "anthropic", model: "claude-sonnet-5-6",
       estimateUsd: 0.01, plan: { kind: "models-3d", madeBy:
         "procedural-shapes" } }, async () => { ran++; return {
       costUsd: 0 }; })), PremakeRefusal);

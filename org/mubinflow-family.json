@@ -4,9 +4,9 @@
     "The owner's eight MubinFlow products.",
     "An order's signed brief wins on live or not yet live;",
     "this file holds the names and the display rule.",
-    "Live products show a Live mark, coming ones Coming soon (4qa).",
+    "No product carries a readiness mark: a named one is ready (5bk).",
     "Names are MubinFlow - <Product> (4sv); Marketing is live (4sx)",
-    "and Projects is live (5bi)."
+    "and Projects is live (5bi): the site shows neither mark."
   ],
   "products": [
     { "name": "MubinFlow - Insurance Brokers", "sector": "insurance",

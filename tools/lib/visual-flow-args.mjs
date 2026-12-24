@@ -49,6 +49,9 @@
 //     --job-number <n>  (the agents make business-read, client-brief or
 //     assessment-website; run under tsx, LEDGER 4lc) and
 //     signoff <order.json> <artifact> --typed <word> [--by name]
+//     [--said "<the sentence the word was in>"]
+//   node --import tsx tools/visual-flow.mjs new-concepts <order.json>
+//     --said "<words>" --by owner  (sets the signed concept round aside)
 //   node tools/visual-flow.mjs make <order.json> website-concept
 //     --job-number <n> [--council-run run.json] [--model m]  (the
 //     creative director's team writes the document around the council's
@@ -112,13 +115,16 @@ export const CLIENT_TALK = ['ask', 'answer', 'remind', 'read-questions',
 export const NO_REFERENCES = ['init', 'paid', 'next', 'reintake', 'make',
   'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
   'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
+  'screen-choice',
   'owner-answer', 'owner-pick', 'build-match', 'bar-compare', 'pick',
-  'motion',
+  'motion', 'new-concepts',
   ...CLIENT_TALK];
 
 /** Commands whose first word after the order is a flag, not a file. */
-const FLAGS_FIRST = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
+const FLAGS_FIRST = ['new-concepts', 'init', 'paid', 'next', 'reintake',
+  'council', 'cards',
   'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
+  'screen-choice',
   'legal', 'spend', 'build-match', 'bar-compare', 'stand-in',
   ...CLIENT_TALK];
 

@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
+import { assertStudyWatch } from './lib/film-watch-hold.mjs';
 import { UnseenPiece } from './lib/seen-piece.mjs';
 import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
 import { parseAnswer } from './lib/motion-gemini.mjs';
@@ -35,6 +36,7 @@ export const falAsk = (bytes, mime, prompt, usage) => withUsage(usage,
   () => falRun(bytes, mime, prompt));
 
 async function falRun(bytes, mime, prompt) {
+  assertStudyWatch();
   const film = `data:${mime};base64,${Buffer.from(bytes)
     .toString('base64')}`;
   const body = JSON.stringify({ model: WATCH_MODEL, prompt,

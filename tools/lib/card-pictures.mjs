@@ -12,6 +12,7 @@ import { jobLines } from './card-preview-plan.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { parseRead } from './card-preview-read.mjs';
 import { inSlot } from './paid-job.mjs';
+import { onRecord } from './prompt-write.mjs';
 import { withUsage } from './usage.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 
@@ -29,7 +30,7 @@ const triesOf = (out) => json(path.join(out, 'tries.json'), {});
  * next run asks the reader again about the same journalled picture. */
 const readable = (ask) => async (q) => {
   const r = await ask(q);
-  return parseRead(r.text) ? r : { ...r, ok: false };
+  return q.prompting || parseRead(r.text) ? r : { ...r, ok: false };
 };
 
 /** One card until it passes or its tries are spent. */
@@ -80,7 +81,8 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
     lines);
   const i = inputs(order, file, deps);
   const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
-    image: deps.image, ask: deps.ask, model: deps.readerModel } };
+    image: onRecord(i.out, deps.image),
+    ask: deps.ask, model: deps.readerModel } };
   const ctx = { job: jobNumber, step: 'card-preview', service: 'website',
     role: WRITER, root: deps.jobsRoot, spend: order.spend };
   const rows = await withUsage(ctx, () => Promise.all(cards.map((card) =>

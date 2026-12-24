@@ -29,8 +29,8 @@ const own = () => suiteRecordOf({ job: 'agency-only', records: recs,
 const concept = (over = {}) => ({ id: 'c1', suite: {
   live: ['MubinFlow - Insurance Brokers'],
   next: ['MubinFlow - Marketing'], coming: COMING,
-  how: 'Each live product shows a Live mark. Five names in a row, each '
-    + 'with a Coming soon mark.', ...over } });
+  how: 'Each product is named with its action. Five names in a row.',
+  ...over } });
 const problems = (c) => suiteProblems(c, own()).join('\n');
 
 test('the family file holds eight products and the 4is rule', () => {

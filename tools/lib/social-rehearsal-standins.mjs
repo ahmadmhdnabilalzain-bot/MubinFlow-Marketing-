@@ -85,7 +85,8 @@ export function standIns() {
   };
   return { log, agents, film: gen, designer,
     motion: { refusal: REAL.refusal, render },
+    // these play the made work: a piece marked a stand-in is never shown
     pictures: async () => { log.push({ call: 'picture' });
-      return { bytes: standInPng(1080), standIn: true }; },
+      return { bytes: standInPng(1080), standIn: false }; },
     describe: async () => ({ text: 'A stand-in description.' }) };
 }

@@ -46,11 +46,11 @@ test('a product page is the one a first-screen product names', () => {
     null);
 });
 
-test('it names the product in full, with no mark, and labels demos', () => {
+test('it names the product in full, marks nothing and labels demos', () => {
   const html = bodyOf();
   assert.ok(html.includes('MubinFlow - Insurance Brokers'));
   assert.doesNotMatch(textOf(html), /MubinFlow(?! - )/);
-  assert.ok(!html.includes('pp-live') && !html.includes('></i>Live')); // 5bk
+  assert.ok(!html.includes('>Live<') && !html.includes('></i>Live'));
   assert.ok(html.includes('Example: demo with fictional data'));
 });
 
@@ -70,7 +70,7 @@ test('every screen and every section of the copy is shown', () => {
 
 test('the Arabic page holds the Arabic words', () => {
   const html = bodyOf('ar');
-  assert.ok(!html.includes('متاح')); // no mark in Arabic either (5bk)
+  assert.ok(!html.includes('متاح'));
   assert.ok(!html.includes('The book of business'));
 });
 

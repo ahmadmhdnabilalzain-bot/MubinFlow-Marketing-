@@ -33,6 +33,16 @@ function intakeUploads(order) {
   } catch { return []; }
 }
 
+/** The ids of the order's own screen pictures: registered ones and the
+ * intake's uploads that are not a brand mark. */
+export function screenNames(order) {
+  const mark = /wordmark|logo|favicon|app-icon/i;
+  return [...list(order?.screenAssets).map((a) => a?.id),
+    ...intakeUploads(order).map((u) => String(u.name ?? ''))
+      .filter((n) => IMAGE.test(n) && !mark.test(n)).map(stem)]
+    .filter(Boolean);
+}
+
 /** The screens registered on the order: `screenAssets`, each
  * { id, product, file } (file from the repository root). Throws on an
  * entry that is not whole or has no file: never silently none. */

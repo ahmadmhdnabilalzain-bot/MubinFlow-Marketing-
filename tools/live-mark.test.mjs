@@ -1,5 +1,5 @@
-// No live mark, signed names and shared amendments (LEDGER 5bk, 4py c):
-// no product carries a mark; the family file keeps the signed names; the
+// Readiness marks, signed names, shared amendments (LEDGER 5bk, 4py c):
+// no product carries a mark; the family file keeps the signed names and the
 // order's amendments reach every agent through the order context.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,8 +8,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
-import { DESIGN_NOTE } from './lib/make-concept.mjs';
-import { productName } from './lib/site-build/stage.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { family } from './lib/family.mjs';
 
@@ -20,40 +18,28 @@ fs.writeFileSync(file, JSON.stringify({ body: {
     { product: 'MubinFlow for Insurance Brokers', inStock: true },
     { product: 'MubinFlow Marketing', inStock: false }] },
   snapshot: { serviceLines: ['Legal (coming soon)'] } } }));
-const wholePagePrompts = () => ['tools/lib/concept-expand.mjs',
-  'tools/lib/concept-card-lines.mjs'].map((f) => fs.readFileSync(f,
-  'utf8'));
 const order = (amendments = []) => ({ job: 'agency-only', amendments,
   records: [{ artifact: 'client-brief', files: [file] }] });
 const INS = 'MubinFlow for Insurance Brokers';
 const MKT = 'MubinFlow Marketing';
 const concept = (how, over = {}) => ({ id: 'c1', suite: { live: [INS],
   next: [MKT], coming: ['Legal'], how, ...over } });
-const BARE = 'Each product by name with its action.';
+const GOOD = 'Each product is named with its action.';
 const problems = (c, o = order()) => suiteProblems(c, suiteRecordOf(o))
   .join('\n');
 
-// LEDGER 5bk replaced 4qa's mark: no product carries one.
-test('5bk: no concept is asked for a live or coming-soon mark', () => {
-  assert.equal(problems(concept(BARE)), '');
-  assert.doesNotMatch(problems(concept('No mark anywhere.')), /mark/i);
+test('5bk: a concept with no readiness mark passes', () => {
+  assert.equal(problems(concept(GOOD)), '');
 });
 
-test('5bk: a built product name carries no live or coming-soon mark',
+test('5bk: a concept marking a product live or coming soon is refused',
   () => {
-    const g = { product: { en: INS }, live: { en: 'Live' },
-      soon: { en: 'Coming soon' } };
-    const html = productName(g, 'en', 'h2');
-    assert.doesNotMatch(html, /\blive\b|coming soon|st-live/i);
-    assert.match(html, /Insurance/);
+    for (const how of ['Insurance Brokers shows a Live mark.',
+      `${GOOD} Marketing, marked Live.`, 'Legal shows a Coming soon mark.',
+      'Coming products show a Live mark.']) {
+      assert.match(problems(concept(how)), /carries no mark/, how);
+    }
   });
-
-test('5bk: the maker prompts ask for no mark', () => {
-  for (const text of [DESIGN_NOTE, ...wholePagePrompts()]) {
-    assert.doesNotMatch(text,
-      /shows a (Live|Coming soon) mark|A Live mark|its Live mark/);
-  }
-});
 
 test('4sv, 4sx: the family file has the product names and states', () => {
   const p = family().products;

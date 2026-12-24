@@ -10,6 +10,7 @@
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
@@ -34,11 +35,10 @@ const sameId = (m, want) => {
   return id === want || id.replace(/-\d{8}$/, '') === want;
 };
 
-/** The model that answered a call for `model`: the same id (maybe dated
- * or with a window suffix), or a newer release of the same family (a 5.6
- * asked, a 5.7 of that family served), which the provider may do without
- * notice. A namesake, an older release or another family is not
- * accepted. The usage line records the id. */
+/** For reading a FILED record only: does the model it names count for a
+ * seat asked as `model`: the same id (maybe dated or with a window
+ * suffix) or a newer release of the family. A live answer is held to the
+ * exact model (claude-pair takenFrom), never to this. */
 export function servedAs(model, served) {
   const want = String(model).replace(/\[.*$/, '');
   const exact = served.find((m) => sameId(m, want));
@@ -77,9 +77,9 @@ export function contentOf(task, files = [], notesRoot) {
   return [...blocks, { type: "text", text: task }];
 }
 
-function run(alias, system, content, started = () => {}) {
+function run(model, system, content, started = () => {}) {
   return new Promise((resolve, reject) => {
-    const args = ["-p", "--model", alias, "--input-format", "stream-json",
+    const args = ["-p", "--model", model, "--input-format", "stream-json",
       "--output-format", "stream-json", "--verbose", "--tools", "",
       "--no-session-persistence",
       // the judge reads what it is sent, not the machine's plugins
@@ -122,11 +122,12 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, notesRoot, guides = [] }) {
+  step, actions, actionText, notesRoot, guides = [] }) {
   const alias = aliasOf(model);
   const systemOf = (k) => withKnowledge(system, k, guidesText(guides, k));
   return gatedCommand({ provider: "anthropic", model, query: task,
-    actions, actionText: `${unstable(system)}\n${task}`,
+    actions, actionText: actionText ?? `${unstable(system)}
+${task}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step,
     estimateUsd: (k) => { const full = systemOf(k);
@@ -140,11 +141,10 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const content = contentOf(withPassages(task, k), files,
       notesRoot);
     const j = await leadCache([k.prefix, full], model, (started) =>
-      run(alias, full, content, started));
+      run(model, full, content, started));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = servedAs(model, served);
-    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
+    const at = takenFrom(model, served);
     return { text: j.result, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
         // the pictures the call carried, for the usage line (fix-seat-sees)

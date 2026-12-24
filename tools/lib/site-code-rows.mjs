@@ -18,7 +18,7 @@ const pick = (row) => Object.fromEntries(PAGE
   .filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
 
 const english = (s) => (s ? { headline: s.headline.en, lead: s.lead.en,
-  actions: s.actions.map((a) => a.label.en), 
+  actions: s.actions.map((a) => a.label.en),
   demo: s.demoLabel?.en, menu: s.menu.map((m) => m.en) } : null);
 
 const expectedScreen = (concept) => {

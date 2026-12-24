@@ -54,7 +54,7 @@ test('the words are stated only for what the order holds', () => {
   const bare = 'x'.repeat(400);
   const both = withCardWords(bare, { live: true, demo: true });
   assert.ok(both.length <= 400);
-  assert.doesNotMatch(both, /Live mark/); // no product carries one (5bk)
+  assert.doesNotMatch(both, /Live/);
   assert.match(both, /label Example: demo with fictional data beside/);
   const noDemo = withCardWords('Plates.', { live: true, demo: false });
   assert.doesNotMatch(noDemo, /demo/);

@@ -62,9 +62,7 @@
         "content-calendar",
         "video-brief",
         "trend-watch",
-        "community-rules",
         "publishing-log",
-        "engagement-log",
         "social-report"
       ]
     },
@@ -76,7 +74,9 @@
         "assessment-paid",
         "paid-media-plan",
         "campaign-build",
-        "paid-report"
+        "paid-report",
+        "community-rules",
+        "engagement-log"
       ]
     },
     {

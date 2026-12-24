@@ -1,0 +1,125 @@
+{
+  "seat": "generation-specialist",
+  "model": "claude-opus-5-6",
+  "writerCallId": "a9acacfd-2efd-40e7-82d5-cf971e17857e",
+  "reviewCallId": "09dba58b-72cf-4939-a2c7-df6e9f9bbd6d",
+  "guides": [
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3.md",
+      "sha256": "8fd9a8972f087a23ba07b59dea1063186893677f20b4257f6d8653ff571b9a36"
+    },
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+      "sha256": "354c2f70442d7e63579a43531f630e8bd4a5158ce9fc9d7850dddefd84123ecc"
+    },
+    {
+      "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+      "sha256": "05d37d5f440d72ce7fdcfc722f0a66a816bc458ed74537fe44b139974b277431"
+    },
+    {
+      "file": "skills/media-generation/still-requests.md",
+      "sha256": "1017b4600d75db948d7d9839385d7669b3c58882258aa9235a9557ba955d71df"
+    },
+    {
+      "file": "skills/website-guide/minimum-bar.md",
+      "sha256": "3bc255b7e7e987c3d15f945f85310912b8303ed25a2b837ebdbd03cab4924a48"
+    },
+    {
+      "file": "skills/website-guide/owner-guide.md",
+      "sha256": "145c414cabdfada346cea28f83e8b5858de6f30bb54a5501c05b477479c4dae1"
+    },
+    {
+      "file": "skills/website-guide/owner-guide-2.md",
+      "sha256": "fc08e6a42e3ddcb02b9675f4dd49914939f5b152db9ee2e873468b3c373b420e"
+    }
+  ],
+  "followed": [
+    "Official: name every light source and say how light bounces on skin,",
+    "Official: give each reference a numbered role and say what not to",
+    "Official: quote every string exactly and give its role, place, font",
+    "Official: say which part of the frame stays empty, and its colour.",
+    "Leave quality tags (\"8K\", \"award-winning\") out: size is a field"
+  ],
+  "adjustments": [
+    "G1: gave each leaf its proportions, matched to the crops, and asked for each screen in its own proportions, so the model does not stretch or trim a screen to fit its leaf.",
+    "G1: placed the top of the tall middle leaf below the headline and paragraph, and named the plain ink space between them, so the leaf and the lettering cannot collide.",
+    "G1: settled the light. The draft called the softbox the only light and then had the screens cast light; now there is one studio light and the screens' own faint glow, each named.",
+    "G1: said the top highlight separates the dark metal from the dark ground, since both are near the same ink tone.",
+    "G1: set each product name on one line with its button directly beneath, with shared size, baseline and button height, because the middle leaf is too narrow for a name and button side by side. Gave the outlined buttons a letter colour.",
+    "G1: named more fixed details of the broker and Projects screens (green Home row, project name, black button, pale grey part of the ring, three large figures), which are what tell a stranger what each system does.",
+    "G1: trimmed the marketing crop from 0.71 to 0.70 and told the prompt where it ends, so less of the two lower photographs shows as a cut strip.",
+    "G4: said the page fills the frame edge to edge, to keep a browser window or mock device frame from being added around it.",
+    "G1: replaced two 'followed' lines that do not appear in the guides supplied here with lines quoted from them.",
+    "Drawn props: the scene has none, so there were no callouts, dimensions or notes to strike."
+  ],
+  "crops": [
+    {
+      "screen": "broker-home",
+      "box": [
+        0,
+        0,
+        1,
+        0.74
+      ],
+      "words": [
+        "MubinFlow demo: fictional data",
+        "Hide amounts",
+        "8 renewals due in 15 days, 6 clients overdue on premium.",
+        "Your book at a glance. Demo: every figure is worked out from the sample book.",
+        "Book of business",
+        "Policies in force",
+        "Annual premium in force",
+        "Renewals due",
+        "In 15 days",
+        "In 30 days",
+        "In 45 days"
+      ]
+    },
+    {
+      "screen": "marketing-month",
+      "box": [
+        0,
+        0,
+        1,
+        0.7
+      ],
+      "words": [
+        "Calendar",
+        "Tap a day to jump to its post.",
+        "Posts",
+        "Instagram",
+        "Facebook",
+        "Approved",
+        "Loose-leaf green, steeped slowly. Come and sit with us.",
+        "The evening pot: black tea, cardamom, a plate of dates.",
+        "#MajlisTeaHouse #DubaiTea",
+        "Also shared as a story"
+      ]
+    },
+    {
+      "screen": "projects-project-home",
+      "box": [
+        0,
+        0,
+        1,
+        0.71
+      ],
+      "words": [
+        "MubinFlow – Projects",
+        "Menu",
+        "Marina Tower",
+        "2 submittals wait for you",
+        "1 is late",
+        "See what waits",
+        "Where the project is",
+        "Construction",
+        "Certified progress",
+        "46.5%",
+        "Late with others",
+        "Days to contract completion",
+        "555"
+      ]
+    }
+  ],
+  "promptSha": "15a9c6410505de6d19007d8751105aefe38bd642eaf16b3fad5302ed9af9aaf2"
+}

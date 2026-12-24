@@ -98,8 +98,8 @@ const NOT_LIVE = new RegExp('\\b(?:not (?:yet )?live|next|coming soon)\\b'
 const TO_CONTACT = new RegExp('\\bStart\\b[^.;\\n]*\\bContact\\b|'
   + 'ابدأ[^.;\\n]*التواصل|زر البدء[^.;\\n]*التواصل', 'i');
 
-/** LEDGER 4sx: MubinFlow - Marketing shows Live and its Start links to
- * the client app, never to Contact. A sentence naming it that calls it
+/** LEDGER 4sx, 5bk: MubinFlow - Marketing is ready and its Start links
+ * to the client app, never to Contact. A sentence naming it that calls it
  * not live, next or coming soon, or sends its Start to Contact. */
 export function marketingFaults(text, list) {
   const name = `${list.cfg.brand}${list.cfg.separator}${list.cfg.selfServe}`;

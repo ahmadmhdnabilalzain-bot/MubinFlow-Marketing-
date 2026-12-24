@@ -5,7 +5,9 @@
 import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { cardPrompt, cardRefs } from './card-preview.mjs';
+import { cardRefs } from './card-preview.mjs';
+import { briefOf, cropOf, recordFaults, recordPath, writePrompt,
+} from './card-prompt-write.mjs';
 import { parseRead, readFaults, readerTask, smallOf, SYSTEM }
   from './card-preview-read.mjs';
 import { wordmarkPng } from './preview-image.mjs';
@@ -23,9 +25,11 @@ export async function refBytes(refs, d) {
 /** The reading of one picture: an answer that cannot be read is kept in
  * unread.txt and asked once more of the same picture. */
 async function readPicture(card, k, d, small) {
+  // the real files beside the picture (4yh)
+  const files = [small, ...named(k.sent)];
   for (let n = 0; n < 2; n += 1) {
     const r = await d.ask({ model: d.model, system: SYSTEM,
-      task: readerTask(k.facts), files: [small], step: 'review',
+      task: readerTask(k.facts, k.ids), files, step: 'review',
       card: card.id });
     k.cost += r.costUsd ?? 0;
     const read = parseRead(r.text);
@@ -35,14 +39,37 @@ async function readPicture(card, k, d, small) {
   return null;
 }
 
-/** One picture and its reading; costs are added to `k`. */
+/** The written prompt and the references its crops give. The writer
+ * sees the whole real screens, to choose its crops. */
+async function written(card, k, d, fix) {
+  const screens = k.ids.map((id, n) => ({ name: `screen-${id}${
+    path.extname(k.screenFiles[n])}`,
+    bytes: fs.readFileSync(k.screenFiles[n]) }));
+  const got = await writePrompt(card, briefOf(card, k.facts, k.ids), {
+    ask: d.ask, cost: (c) => { k.cost += c; },
+    keep: (e) => fs.appendFileSync(path.join(k.dir, 'drafts.jsonl'),
+      `${JSON.stringify(e)}\n`) }, screens, fix);
+  if (got.faults) return got;
+  const refs = [k.refs[0], ...await Promise.all(k.ids.map(async (id, n) => ({
+    label: `screen ${id}`, bytes: await cropOf(k.screenFiles[n],
+      got.crops.find((c) => c.screen === id).box) })))];
+  return { ...got, refs };
+}
+
+/** One picture and its reading; costs are added to `k`. Without a sound
+ * record of its prompt no picture is bought. */
 async function attempt(card, k, d, fix) {
-  const prompt = cardPrompt(card, k.facts, k.ids, fix);
+  const w = await written(card, k, d, fix);
+  const faults = w.faults ?? recordFaults(w.record, w.prompt);
+  if (faults.length) return { unwritten: faults };
+  fs.writeFileSync(recordPath(k.dir), `${JSON.stringify(w.record,
+    null, 2)}\n`);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
-    `=== round ${k.rounds + 1} ===\n${prompt}\n`);
+    `=== round ${k.rounds + 1} ===\n${w.prompt}\n`);
+  k.sent = w.refs;
   k.sending = true;
-  const img = await d.image({ prompt, refs: k.refs,
-    planId: card.planId });
+  const img = await d.image({ prompt: w.prompt, refs: w.refs,
+    planId: w.record.writerCallId ?? card.planId });
   k.sending = false;
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
@@ -52,8 +79,12 @@ async function attempt(card, k, d, fix) {
     costUsd: img.costUsd });
   const read = await readPicture(card, k, d, smallOf(img.png));
   k.lines = read?.lines ?? [];
-  return read ? readFaults(read, card, k.facts) : null;
+  return read ? readFaults(read, card, k.facts, k.ids) : null;
 }
+
+/** The references as files a model is shown. */
+const named = (refs) => refs.map((r, n) => ({ bytes: r.bytes,
+  name: n === 0 ? 'logo.png' : `${r.label.replace(' ', '-')}.png` }));
 
 /** Writes check.json and returns the card's row. `unjudged`: nothing
  * was judged and nothing sent that could be bought again. */
@@ -76,6 +107,8 @@ export async function previewCard(card, i, d) {
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, facts: i.facts, rounds: 0, cost: 0,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
+  k.screenFiles = refs.screens.map((s) => s.file);
+  // the writer sees the whole real screens, to choose their crops
   const why = [...refs.reasons, ...(card.planWhy ? [card.planWhy] : [])];
   if (why.length) return fileRow(card, k, why, true);
   try {
@@ -83,6 +116,7 @@ export async function previewCard(card, i, d) {
     let faults = [];
     for (let n = 0; n < TRIES; n++) {
       const got = await attempt(card, k, d, faults);
+      if (got?.unwritten) return fileRow(card, k, got.unwritten, true);
       // held with no try spent: the picture stands, to be read again
       if (got === null) return fileRow(card, k,
         ['the reader gave no readable answer'], true);

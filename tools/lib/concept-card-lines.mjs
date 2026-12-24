@@ -117,9 +117,8 @@ export function demoScreens(order, brief) {
     && !DENIED.test(a.finding));
 }
 
-/** The two words of the first screen, as every whole page states them
- * (concept-expand's rules): the label only for screens with demo data,
- * added only when the card says nothing. No live mark (5bk). */
+/** The word of the first screen every whole page states: the label for
+ * screens with demo data, added only when the card says nothing. */
 const WORDS = [['demo', /label .+? beside/,
   'The label Example: demo with fictional data beside demo screens.']];
 const HERO_MAX = 400;

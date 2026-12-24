@@ -210,9 +210,11 @@ test('the brief waits for the client: the typed word signs, nothing '
   assert.match(by.out, /REFUSED signoff-self-signed: /);
   assert.ok(!read(w.file).signed.includes('client-brief'));
   const ok = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed' });
+    { typed: 'Confirmed', said: 'Asked "Sign?": "brief confirmed"' });
   assert.equal(ok.code, 0, ok.out);
   order = read(w.file);
+  assert.match(order.records.findLast((r) => r.artifact === 'client-brief')
+    .said, /brief confirmed/);
   assert.ok(order.signed.includes('client-brief'));
   assert.deepEqual(order.awaiting, []);
   const doc = read(path.join(w.dir, 'docs', 'client-brief.json'));
@@ -309,9 +311,9 @@ test('a trial may run the agents on one named Claude model, and no '
     { ...o, model: 'gemini-4-carbon' }, spy);
   assert.match(bad.out, /REFUSED make-model: "gemini-4-carbon"/);
   const ok = await run('make', file, 'business-read',
-    { ...o, model: 'claude-sonnet-5-5' }, spy);
+    { ...o, model: 'claude-sonnet-5-6' }, spy);
   assert.equal(ok.code, 0, ok.out);
-  assert.deepEqual(seen, ['claude-sonnet-5-5', 'claude-sonnet-5-5']);
+  assert.deepEqual(seen, ['claude-sonnet-5-6', 'claude-sonnet-5-6']);
 });
 
 const fixed = (point) => ({ point, done: 'Put the open item right.' });
@@ -321,7 +323,7 @@ test('a document the signer returns is revised by its maker and '
   const w = await withRead('returned');
   const order = read(w.file);
   const b = await run('make', w.file, 'client-brief', { ...w.o,
-    model: 'claude-sonnet-5-5' }, inOrder(
+    model: 'claude-sonnet-5-6' }, inOrder(
     submits(briefInput(order)),
     signs('demo-bakery', 'client-brief', 'return'),
     submits(briefInput(order, 'for-review', 2, [fixed('s1-1')])),
@@ -333,7 +335,7 @@ test('a document the signer returns is revised by its maker and '
     ['make:', 'sign-off:changes-asked', 'make:', 'sign-off:approved']);
   assert.deepEqual(recs.map((r) => r.round), [1, 1, 2, 2]);
   assert.deepEqual([...new Set(recs.map((r) => r.model))],
-    ['claude-sonnet-5-5'], 'the record names the model that answered');
+    ['claude-sonnet-5-6'], 'the record names the model that answered');
   assert.equal(read(path.join(w.dir, 'docs', 'client-brief.json'))
     .envelope.version, 2);
 });

@@ -13,6 +13,8 @@ import { cleanEnv, knowledgeMessage, knowledgeSystem }
   from "@payroll/marketing-runner";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, takenFrom }
+  from "../../../tools/lib/claude-pair.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import type { See, SeeReply, SeeRequest } from "./types";
 
@@ -71,7 +73,7 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
         abortController: abort,
         settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home,
-          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV }),
+          CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...PIN_ENV }),
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
       for await (const m of q) {
         const x = m as Record<string, any>;
@@ -79,6 +81,7 @@ export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
         cost = Math.round(Number(x["total_cost_usd"] ?? 0) * 1_000_000);
         used = mainModel(x["modelUsage"], model);
         if (x["subtype"] !== "success") throw new Error(x["subtype"]);
+        takenFrom(model, Object.keys(x["modelUsage"] ?? {}));
         text = String(x["result"] ?? "");
         units = claudeUnits(x["usage"]);
       }

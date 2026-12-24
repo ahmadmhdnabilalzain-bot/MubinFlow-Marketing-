@@ -307,7 +307,8 @@
   "make": [
    "craft",
    "taste",
-   "studies"
+   "studies",
+   "order-steps"
   ],
   "review": [
    "review-bar",
@@ -3831,7 +3832,8 @@
   {
    "match": "skills/ecommerce",
    "services": [
-    "website"
+    "website",
+    "social-campaigns"
    ]
   },
   {
@@ -3949,7 +3951,8 @@
   },
   {
    "match": "skills/gulf-reader",
-   "services": "all"
+   "services": "all",
+   "segment": "review-bar"
   },
   {
    "match": "skills/higgsfield",

@@ -61,7 +61,7 @@ const shot = (id, s, alt, front) => {
 const word = (v, lang, cls) => (v?.[lang]
   ? `<p class="${cls}">${esc(v[lang])}</p>` : '');
 
-/** A product's name. No mark stands beside it (LEDGER 5bk). */
+/** A product's name, alone: no readiness mark (LEDGER 5bk). */
 export function productName(g, lang, tag) {
   return `<${tag} class="st-name">${nameLines(g.product[lang])}</${tag}>`;
 }

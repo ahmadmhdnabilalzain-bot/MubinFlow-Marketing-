@@ -18,12 +18,14 @@ import {
 
 /** What the client's approval puts on the order: the record, the
  * document file with its approval, the order's lists. */
-function signOrder(fileName, order, artifact, who, typed, doc) {
+function signOrder(fileName, order, artifact, who, typed, doc, said) {
   const mark = order.awaiting.find((a) => a.artifact === artifact);
   fs.writeFileSync(waitFile(fileName, order, mark.doc), json({
     envelope: doc.envelope, body: doc.body }));
   order.records.push({ artifact, role: who.role, kind: 'sign-off',
     verdict: 'approved', version: mark.version ?? 1, typed: typed.trim(),
+    // the whole sentence the word was in, with the question and date
+    ...(said ? { said } : {}),
     round: 1, done: true,
     at: uae(Date.now()), files: [mark.doc], findings: 0, points: [],
     returns: 0, decidedBy: null, costUsd: 0,
@@ -96,7 +98,8 @@ async function signOne(fileName, artifact, opts, deps) {
     const doc = (await docOf(w, artifact, at.version ?? 1)).record;
     const amends = artifact === 'client-brief'
       && await approvedBefore(w, at.version ?? 1);
-    signOrder(fileName, order, artifact, who, String(opts.typed), doc);
+    signOrder(fileName, order, artifact, who, String(opts.typed), doc,
+      opts.said);
     if (amends) await reopenForNewBrief(w, fileName, order);
     await logEvent(w, { kind: 'client', id: who.name }, 'client-approval',
       artifact, `${artifact}-v${at.version ?? 1}`, `${who.name} typed `

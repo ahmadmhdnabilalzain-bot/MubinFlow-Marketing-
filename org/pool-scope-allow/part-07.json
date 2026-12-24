@@ -182,6 +182,33 @@
         "website"
       ],
       "reason": "says when to read the file"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "product-feeds.md",
+      "text": [
+        "Fix by syncing feed and store on a schedule at least daily"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "a product feed's own sync, not post scheduling"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "product-feeds.md",
+      "text": [
+        "Large catalogue with price changes: scheduled feed fetch at least"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "a product feed's own fetch, not post scheduling"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "seasonal-playbooks.md",
+      "text": [
+        "Buying shifts to the evening and late night; schedule ads and social"
+      ],
+      "services": ["social-campaigns"],
+      "reason": "when ads run in Ramadan, part of an ads plan"
     }
   ]
 }

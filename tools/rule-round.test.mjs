@@ -47,6 +47,7 @@ test('a round is one call a batch, the sections never in the task',
   async () => {
     const calls = [];
     await run(calls);
+    assert.ok(calls.length >= 2);
     const first = calls.slice(0, 2);
     assert.deepEqual(first.map((c) => c.batch), ['a', 'b']);
     for (const c of first) {

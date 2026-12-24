@@ -28951,7 +28951,9 @@
    "check": "code",
    "evidence": [
     "tools/client-profile.test.mjs",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "tools/client-profile-order.test.mjs",
+    "packages/host-prod/tests/client-profile.test.ts",
+    "packages/host-prod/tests/profile-kept.test.ts"
    ],
    "kinds": "all"
   },
@@ -29618,16 +29620,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One method guide in the film agents' calls, and a paid ",
-    "shot refused while any prepared part of the film is ",
-    "missing."
-   ],
-   "also": [
-    "tools/social-genfilm-prepared.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/social-genfilm-prepared.test.mjs",
+    "packages/marketing/tests/marketing/services/mk-make.test.ts"
    ],
    "kinds": "all"
   },
@@ -29667,15 +29663,8 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The model of each shot is chosen from kept side-by-side ",
-    "results or a small test of both; a test fails when a shot ",
-    "has neither on file."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/social-genfilm-prepared.test.mjs"
    ],
    "kinds": "all"
@@ -29694,15 +29683,8 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "A record of each maker page and line of advice for every ",
-    "allowed model; a check fails when a page, a line or its ",
-    "hand-over is missing."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/guide-coverage.test.mjs",
     "tools/review-guide-gate.test.mjs",
     "packages/media-gen/tests/review-guide-door.test.ts"
@@ -30186,6 +30168,9 @@
     "adjusts it; a picture call without that record is refused ",
     "by a test."
    ],
+   "also": [
+    "tools/prompt-door.test.mjs"
+   ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
@@ -30215,6 +30200,250 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "An agent reads the whole section and judges by meaning; a ",
     "test fails when a word alone drops a draft."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bs",
+   "source": {
+    "ledger": "5bs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I like concept one. Still, it's my favorite concept out ",
+    "of them all.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent picks each screen by what it tells a stranger; ",
+    "the opening's panels are pressed and entered; tests on ",
+    "each."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bt",
+   "source": {
+    "ledger": "5bt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked which of the three depths of 5bb mubinflow.ae ",
+    "uses, with the difference explained: \"live 3d\". Rule: the ",
+    "opening of mubinflow.ae is live 3D, its light made in ",
+    "advance, with a lighter version for weak phones; the owner ",
+    "tries it o"
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the choice on the order; the build refuses another ",
+    "depth for it; the owner tries the opening on laptop and ",
+    "phone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bu",
+   "source": {
+    "ledger": "5bu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I was the one who told you about the 3D. Customers will ",
+    "not be chatting with you that far because at that part ",
+    "already you would have taken the payments from them, and ",
+    "then the agents will continue the rest of the process till ",
+    "they deliver the website ... they have collected all the ",
+    "information they want, they showed the concept, the client ",
+    "selected. So after that, it's purely the agents working ",
+    "with each other. So definitely, this has to be thought of ",
+    "and programmed properly with the right ste"
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The depth is chosen with the pick; a test fails on a step ",
+    "after the pick that asks the client; blind runs prove the ",
+    "plan alone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bv",
+   "source": {
+    "ledger": "5bv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Are you sure the agent would have asked him for actual ",
+    "screenshots of the app itself? If he doesn't, would the ",
+    "agent be able to access his app and take screenshots? As I ",
+    "said, the agents need to know what to ask and how to act ",
+    "and everything because I'm not gonna be there. It's fully ",
+    "automated.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The interview asks by kind of business, files what comes ",
+    "and captures public pages; concepts wait for it; tests on ",
+    "each."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bw",
+   "source": {
+    "ledger": "5bw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It's not only about a tech company. You have to ",
+    "generalize. I cannot keep on giving you example by example ",
+    "... Every client will be different. Every business will be ",
+    "different. So how would the agent actually figure out what ",
+    "he needs to ask? And how will he react? How he will take ",
+    "actions? What tools he has to actually go and take ",
+    "screenshots and stuff like that? Is there any missing ",
+    "tool? These are stuff you really need to confirm. And if ",
+    "they're not there, you need to build them.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A needs list worked backwards and a stranger's check; a ",
+    "table of steps and tools that fails on a step with no ",
+    "reachable tool."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bx",
+   "source": {
+    "ledger": "5bx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It depends on the business ... imagine now we run the ",
+    "app, everything is fine. Next day, a customer comes in and ",
+    "he starts using the service, and the agent is messing up ",
+    "the whole conversation, and we use the order. So we need ",
+    "to make sure that he is acting like a real human in terms ",
+    "of the logic, reasoning, and what to ask, what is missing. ",
+    "Uh, it needs to plan properly because there's no coming ",
+    "back after the client pays.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Practice clients, blind judges, a release gate on the last ",
+    "round, and a second reader on each reply; the stranger ",
+    "before payment."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5by",
+   "source": {
+    "ledger": "5by",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if his app requires a sign in, then we'll ask him for ",
+    "screenshots ... It's not a rule, yes or no. It's a ",
+    "conversation, open ended questions.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the stages, fixed order and set wordings out of the ",
+    "interview in every service; the agent ends it, a second ",
+    "check agrees."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bz",
+   "source": {
+    "ledger": "5bz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"just make sure that there is a sign of a loader or ",
+    "something in the conversation, or the agent will tell the ",
+    "customer, can you hold up with me for some time? ... such ",
+    "things should happen in maximum 2-3 minutes ... never, ",
+    "never, ever a chat gets refreshed or gone or something. It ",
+    "stays even for 1 day ... The moment he texts, it carries ",
+    "on straight away ... The agent will tell him, yes, I'm ",
+    "still with you ... It has to be programmed ... all those ",
+    "need to be archived in his profile properly. So t"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Words kept at once, the turn runs behind, live signs, a ",
+    "word within 3 minutes, one history; a check that no code ",
+    "resets a chat."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ca",
+   "source": {
+    "ledger": "5ca",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i cant finalize prices because i dont have the actual ",
+    "costing.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every price 0 in the one price file; a live order stops ",
+    "before payment, a practice order runs through; no figure ",
+    "is shown."
    ],
    "kinds": "all"
   },
