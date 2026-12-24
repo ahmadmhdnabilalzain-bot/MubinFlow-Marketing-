@@ -3,7 +3,6 @@
 // confirmed or handed over without the reviewer's recorded yes,
 // whatever the agent says; a host with no agent or no reviewer refuses
 // loudly; a full chat ends in the signed intake.
-import { standinBasics } from "../src/server/chat-standin";
 import { describe, expect, it } from "vitest";
 import {
   marketingMemoryHost, type MarketingIntakeAgent,
@@ -37,10 +36,8 @@ const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
 
 const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
   let n = 0;
-  const agent: MarketingIntakeAgent = async (i) => {
-    const t = turns[Math.min(n++, turns.length - 1)]!;
-    return t.ready ? { ...t, basics: standinBasics(i.state.turns) } : t;
-  };
+  const agent: MarketingIntakeAgent = async () =>
+    turns[Math.min(n++, turns.length - 1)]!;
   return agent;
 };
 const says = (enough: boolean): MarketingIntakeReviewer => async () =>

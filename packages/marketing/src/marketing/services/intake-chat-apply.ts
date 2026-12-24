@@ -3,8 +3,6 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
-import { marketingBasicsProblems, marketingBasicsTaken }
-  from "./intake-basics";
 import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
@@ -88,7 +86,6 @@ export type MarketingIntakeAgentTurn = {
   secretSeen?: boolean | undefined;
   /** What the client's files say, each with the client's answer. */
   claims?: unknown;
-  basics?: unknown;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -240,10 +237,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const written = pos.value ?? st.positioning;
   const needs = marketingNeedsTaken(st, t, at);
   const claims = marketingClaimsTaken(st, t.claims);
-  const basics = marketingBasicsTaken(st, t.basics);
-  const problems = [...claims.problems, ...basics.problems,
-  ...(t.ready === true ? marketingBasicsProblems({ turns: st.turns,
-    basics: basics.basics }) : []),
+  const problems = [...claims.problems,
   ...(t.ready === true ? notShown(t.say, needs.needs) : []),
   ...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
@@ -282,9 +276,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(needs.needs ? { needs: needs.needs } : {}),
     ...(needs.materials.length > 0 ? { materials: needs.materials } : {}),
     ...(claims.claims ? { claims: claims.claims } : {}),
-    ...(basics.basics ? { basics: basics.basics } : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed
-      || needs.changed || claims.changed || basics.changed
+      || needs.changed || claims.changed
       || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);

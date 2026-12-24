@@ -21,14 +21,6 @@ const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   way: "known" as const, status: "met" as const,
   answer: "as agreed" }];
 
-/** The five things a plan needs, in the client's first typed words. */
-export const standinBasics = (turns: { from: string; text: string }[]) => {
-  const said = turns.find((t) => t.from === "client"
-    && !t.text.startsWith("[the client uploaded"))?.text.slice(0, 400);
-  return Object.fromEntries(["goal", "season", "buyer", "sells", "shows"]
-    .map((k) => [k, { said: said ?? "" }]));
-};
-
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   const all = new Set<string>([...f.required, ...f.optional,
@@ -71,7 +63,7 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
     }
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service),
-      basics: standinBasics(i.state.turns), needs: NEEDS, positioning: POSITIONING,
+      needs: NEEDS, positioning: POSITIONING,
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },

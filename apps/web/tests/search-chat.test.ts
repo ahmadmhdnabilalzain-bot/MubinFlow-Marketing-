@@ -1,4 +1,3 @@
-import { standinBasics } from "../src/server/chat-standin";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "@payroll/marketing/marketing";
 import { MARKETING_INTAKE_FIELDS } from "@payroll/contract";
@@ -111,11 +110,10 @@ describe("from the chat to a started search order", () => {
       const set = MARKETING_INTAKE_FIELDS["search-optimisation"];
       const fields = [...set.required, ...set.optional].map(field);
       let n = 0;
-      const turn = async (i: { state: { turns: never[] } }) => (n++ === 0 ? { say: "Tell me more." }
+      const turn = async () => (n++ === 0 ? { say: "Tell me more." }
         : { say: `Shall I send this? ${DIFFERENCE}. We deliver: `
           + `${list.join(", ")}.`, positioning: POSITIONING,
           floor: fields, ready: true,
-          basics: standinBasics(i.state.turns),
           brief: [{ heading: "The business", text: "A bakery." }],
           benchmarks: [{ url: "https://example.com/cakes",
             like: "calm" }],

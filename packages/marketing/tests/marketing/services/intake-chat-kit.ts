@@ -9,7 +9,7 @@ import {
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
 import {
-  basicsOf, NEEDS, withNeeds, withPositioning,
+  NEEDS, withNeeds, withPositioning,
 } from "./intake-positioning-fixture";
 export { NEEDS };
 import { ORIGIN, worldAnswers, worldPages } from "../site-world";
@@ -42,10 +42,8 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const t = withPositioning(s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
-    const n1 = t.ready && !i.state.needs && t.needs === undefined
+    const n2 = t.ready && !i.state.needs && t.needs === undefined
       ? withNeeds(t) : t;
-    const n2 = n1.ready && !i.state.basics && n1.basics === undefined
-      ? { ...n1, ...basicsOf(i.state.turns) } : n1;
     return first && spoke && i.state.sector === undefined
       && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
   };

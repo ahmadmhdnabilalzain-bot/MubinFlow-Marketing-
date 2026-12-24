@@ -1,7 +1,6 @@
 // A client's chat taken to "ready" by the real chat service with a
 // scripted agent and reviewer (as tests/chat.test.ts does), so the
 // brief page has a real brief to read back.
-import { standinBasics } from "../src/server/chat-standin";
 import type { MarketingIntakeAgent, MarketingIntakeReviewer }
   from "@payroll/marketing/marketing";
 import { chatAct } from "../src/server/chat-run";
@@ -30,8 +29,7 @@ const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 
 export const people = { reviewer: (async () => ({ enough: true,
   gaps: [] })) as MarketingIntakeReviewer,
-agent: (async (i) => ({ say: `Send this? ${READ}`, ready: true,
-  basics: standinBasics(i.state.turns),
+agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
   floor: FLOOR, needs: NEEDS,
   positioning: POSITIONING, brief: [{ heading: "Vision", text:
   "The most loved "
