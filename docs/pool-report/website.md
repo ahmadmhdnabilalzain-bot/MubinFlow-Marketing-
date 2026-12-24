@@ -44,7 +44,7 @@ Ingest journal: 4285 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1793 sources (10642 KB) are common to every service and copied into this one;
+1793 sources (10643 KB) are common to every service and copied into this one;
 2393 (12510 KB) are shared with some services; 826 (5568 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)

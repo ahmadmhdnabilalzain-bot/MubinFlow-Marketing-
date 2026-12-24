@@ -1,157 +1,150 @@
 REHEARSAL tidewater-dhow-charters (organic-social)
 PLAYED BY: a second model told only to answer. You are Ritu Menon, manager of Tidewater Dhow Charters in Ras Al Khaimah, with wooden dhows for private evening and fishing trips. Your number is 050 000 0022. You want help running Instagram and Facebook posts. Habits: you contradict yourself without noticing. First you say you have two boats, later three (one is in repair). You say budget is AED 3,000 a month, later 'no more than 2,000'. You say you want families, later mostly corporate groups. If the contradiction is pointed out, you settle it: two working boats plus one in repair, AED 2,500, families on weekends and companies on weekdays.
 
-AGENT: Hello, and welcome. I'll be getting to know your business so we can plan your organic social media around it. To start, what does your business do, and what industry is it in? A sentence or two in your own words is plenty.
+AGENT: Hello, and welcome. I'll be getting to know your business so we can plan social media that suits it. To start, what does your business do, and what industry is it in? A sentence or two in your own words, or a voice note, is plenty.
 
-CLIENT: We're Tidewater Dhow Charters in Ras Al Khaimah, in tourism. We do private evening and fishing trips on our two wooden dhows.
+CLIENT: We're Tidewater Dhow Charters in Ras Al Khaimah, with wooden dhows for private evening and fishing trips. It's tourism, I suppose.
 
-AGENT: Thank you, private evening and fishing trips on two wooden dhows gives us a lovely starting point. So we know who we're planning this with and how to reach you, what is your name, and your best number or email?
+AGENT: Thank you, private evening and fishing trips on wooden dhows gives us a lovely starting point. So I know who I'm planning this with, what is your name, and what is the best number or email to reach you on?
 
-CLIENT: Ritu Menon, I'm the manager. My number is 050 000 0022.
+CLIENT: Ritu Menon, I'm the manager. You can reach me on 050 000 0022.
 
-AGENT: Thank you, Ritu, I've noted your number as +971 50 000 0022. What should social media do for Tidewater first: bring enquiries or bookings, or get more people to know and trust you? Your answer decides what the posts ask people to do.
+AGENT: Thank you, Ritu, I've noted 050 000 0022 as the number for you. So our posts speak to the right people: who usually books your evening and fishing trips, and who makes the decision? For example, it could be UAE families, groups of friends, visitors on holiday or companies, and a few words or a voice note is enough.
 
-CLIENT: Bookings, really. We want people messaging us to book trips.
+CLIENT: Mostly families, I'd say, we really want more families on board. Usually the mum or dad does the booking.
 
-AGENT: Great, so the posts will aim to get people messaging you to book. Who usually books your private trips, for example families, groups of friends, visitors to Ras Al Khaimah or companies, and who makes the decision? A few words is enough, and it helps us speak to the right people.
+AGENT: Lovely, so we'll plan with families in mind, and mum or dad as the one booking. What should your social media do for you first: bring enquiries, get bookings, or help families get to know and trust you? This decides what each post asks people to do.
 
-CLIENT: Mostly families, I'd say. We want more families on board.
+CLIENT: Bookings, really. We need the boats going out.
 
-AGENT: Lovely, we'll plan with families in mind. Where do the families you want more of usually come from: Ras Al Khaimah itself, other emirates such as Dubai and Sharjah, or are they visitors on holiday? This tells us who the posts should speak to and which places to mention.
+AGENT: Understood, Ritu: bookings come first, so the content will be planned to invite families to book a trip. Which emirates do your families mostly come from, and which apps do you think they use, such as Instagram, TikTok or Facebook? A rough guess is fine, as this shapes who the content speaks to.
 
-CLIENT: Mostly from Dubai and Sharjah, coming up for the weekend, plus some local RAK families.
+CLIENT: Mostly Dubai and Sharjah, plus some from here in RAK. Instagram and Facebook, I'd guess.
 
-AGENT: That helps, Ritu: weekend families from Dubai and Sharjah, plus local Ras Al Khaimah families. Before they find you, what do these families usually do for a weekend outing or a trip on the water instead? A few words or a voice note is enough, and it helps us show what your dhows give them that the other option doesn't.
+AGENT: Thank you, Ritu: we'll plan for families in Dubai, Sharjah and Ras Al Khaimah, starting from your guess of Instagram and Facebook. When those families don't come out on a dhow, what do you think they usually do for an outing instead? This helps us show what makes your trips worth booking, and a rough answer is fine.
 
-CLIENT: Probably the mall, a desert safari or a day at a hotel beach. Some go on those big dinner cruises in Dubai, I suppose.
+CLIENT: Probably the mall, or a day at the beach or a park. Some do a desert trip, I suppose.
 
-AGENT: That's useful, Ritu: the mall, a desert safari, a hotel beach day or a big Dubai dinner cruise. From what families tell you, what bothers them about those, for example crowds, sharing with strangers, or too little real time together? A few words is enough, and it helps the posts show why your private dhow trip is worth the drive.
+AGENT: Thank you, Ritu, that helps: your trips are up against the mall, the beach, the park and sometimes the desert. What do you think annoys families about those outings, such as crowds, heat or not much time together? A rough answer is fine, and it helps us show what a private dhow gives them instead.
 
-CLIENT: Mostly the crowds and sharing with strangers, I think. On the big cruises you're one table among many and don't really get time together.
+CLIENT: Crowds and the heat, I suppose. And everyone ends up on their phones, so not much real time together.
 
-AGENT: That makes sense, Ritu: on your private trips the family gets time together instead of being one table among many. What do families enjoy most, or mention afterwards, about a trip with you rather than with another boat operator? A few words is enough, and it gives the posts something only Tidewater can say.
+AGENT: Ritu, which of these bothers families most, so our posts can speak to it? It could be sharing the day with crowds of strangers, children getting hot and tired, or parents and children sitting together but each on a phone. Pick one, or tell me in your own words what you've heard from families.
 
-CLIENT: The sunset, I think, and having the whole boat to themselves. The kids can move about and nobody's rushing us.
+CLIENT: The phones, I'd say. Everyone's sitting together but not really together.
 
-AGENT: The sunset, the whole boat to yourselves, kids free to move about and no rushing: that gives us a lovely main message, Ritu. What can you show from past trips, such as a family's review or message, a photo, or a rough number of trips you've run? One is enough, and it helps new families trust you; please leave out names and phone numbers unless the family has agreed.
+AGENT: "Sitting together but not really together" is a strong thing for us to speak to, thank you, Ritu. When families choose your dhow over another boat or outing, what do you think wins them over, or what do they say afterwards? Name one or two other operators they might compare you with, if you know any. A few words or a voice note is plenty, so our posts say something true that is yours.
 
-CLIENT: Here's a sunset photo from one of our trips, you can use that. [sends dhow-sunset.png]
+CLIENT: They usually say it was peaceful, just the family talking while the sun went down. There are other dhow and boat operators around RAK, but I couldn't really name one they compare us with.
 
-AGENT: Thank you, Ritu: I received 1 file, dhow-sunset.png, and could read it, but it's a placeholder graphic with text boxes and no boat or scenery, so I haven't kept it as your photo. Could you send the original sunset photo from the trip, ideally showing the whole dhow, so families see the real boat? Please choose one without people in it, or only with people who've agreed to be shown (a parent's yes for children). If you can't find it just now, tell me and we'll carry on.
+AGENT: "Just the family talking while the sun went down" is a lovely answer to the phones, Ritu. Do you have anything that shows it, such as a guest review, a thank-you message or a photo from a trip? One is enough, and it lets our posts back up what we say. Please cover guests' names and numbers, and only send faces if those guests have agreed.
 
-CLIENT: I can't find the original just now, so let's carry on.
+CLIENT: Here's a photo from one of our sunset trips. [sends dhow-sunset.png]
 
-AGENT: No problem, Ritu. Until you send real photos, we'll use made pictures clearly marked as placeholders, never shown as your dhows or your trips, and we won't quote reviews or numbers we don't have. Is anything not ready yet that our posts shouldn't mention, such as a trip, a service on board or one of the dhows? If everything is ready, just say so.
+AGENT: Thank you, Ritu: I received 1 file, dhow-sunset.png, and I could read it. It's a mock-up with captions on a plain background, not a photo of a boat, so I haven't kept it as your picture; perhaps the wrong file was attached? Could you send a real photo from a sunset trip, ideally one showing the whole dhow or its deck, held level, so families can see the boat they'd board? Please only include faces if those people have agreed.
 
-CLIENT: One of our three boats is in repair at the moment, so don't mention that one.
+CLIENT: Sorry, I don't have another sunset photo to hand. That was the file I had for it.
 
-AGENT: Noted, Ritu: we won't mention the boat that's in repair. Earlier you told me about two wooden dhows, so I want to get the fleet right before we write about it. Is the boat in repair a third boat, with both dhows still taking trips, or is it one of the two dhows?
+AGENT: That's no problem, Ritu. I won't use the mock-up as your photo, and any picture we make in its place will be marked as a placeholder, never shown as your boat (if a real photo turns up later, do send it). Is there anything not ready yet that our posts shouldn't mention, such as a trip, boat or extra you aren't offering yet? If everything is ready, just say so.
 
-CLIENT: Sorry, it's two working boats plus one in repair, so three altogether. Both working dhows are taking trips.
+CLIENT: No, everything's ready. Both our boats can do the trips.
 
-AGENT: Thanks, Ritu, that's clear: both working dhows are taking trips, and we'll leave the boat in repair out. Next, the style of your posts: are there two or three social accounts you love, even outside tourism, and what do you like about each? If none come to mind, pick the style that feels most like Tidewater: a polished premium feed (a calm grid, strong photography, few words), playful short videos (reels, trends and fast cuts), or a warm community feel (people, behind the scenes and replies).
+AGENT: Good to know, Ritu: everything's ready, and both boats can do the trips. Are there one or two Instagram or Facebook accounts you like the look of, from any kind of business, and what do you like about them? This helps us get the style right, and if none come to mind, just say so and I'll show you three styles to choose from.
 
-CLIENT: The warm community feel, I think. It feels most like us.
+CLIENT: Not really any I can think of, so show me the three styles.
 
-AGENT: Warm community it is, Ritu: people, behind the scenes and replies, which suits family trips well. Do you already have a logo (with any brand colours) and any written captions or text about your trips that we can use? If so, please send them, and if not, just say so and we'll create them.
+AGENT: Here are three styles, Ritu, to set how your posts look and sound. **Polished premium** is a calm page with strong photos and few words, **playful short video** leads with quick, lively clips that follow trends, and **warm community** shows people, behind the scenes and friendly replies. I'd suggest warm community, because it suits families and the feeling of "just the family talking while the sun went down". Which one feels most like Tidewater?
 
-CLIENT: No proper logo file to hand, but here's an old flyer of ours with some text about the trips. [sends old-flyer.png]
+CLIENT: The warm community one, that feels most like us.
 
-AGENT: Thank you, Ritu: I have 2 files, dhow-sunset.png and old-flyer.png, and could read both. No logo file is fine; we'll write fresh captions and use your business name in plain lettering until you send one. Your flyer is from 2023, so I want to check it before any post relies on it: is your evening trip still a sunset trip of about 2 hours, or how long does it run now?
+AGENT: Warm community it is, Ritu: people, behind the scenes and friendly replies. Do you already have a logo, any photos or videos of your boats or trips, and written captions or descriptions we can use? Send what you have or just tell me which are missing, so we know what we need to create.
 
-CLIENT: Yes, it's still a sunset trip, about 2 hours.
+CLIENT: I've got an old flyer, so I'm attaching that. I don't have any videos or written captions to hand. [sends old-flyer.png]
 
-AGENT: Lovely, Ritu: a sunset trip of about 2 hours. Families will want to plan the drive up, so where do they board, and what is the most people one dhow can take on a private trip?
+AGENT: Thank you, Ritu: I received 2 files, dhow-sunset.png and old-flyer.png, and I could read both. The flyer is from 2023, so we won't use its 2 hours or AED 150 per adult as current details, and I've noted you have no videos or written captions, so we'll write the captions. So we know what else to create: do you have a logo, or any photos of the boats themselves, even a simple phone picture taken in daylight with no people in it? If not, just say "neither".
 
-CLIENT: They board at the jetty on Al Qawasim Corniche in RAK. Each dhow takes up to 20 people on a private trip.
+CLIENT: Neither, I'm afraid. No logo and no other boat photos to hand.
 
-AGENT: Thank you, Ritu: families board at the jetty on Al Qawasim Corniche, and each dhow takes up to 20 people on a private trip. Which social platforms do you use now or want for Tidewater, such as Instagram, Facebook or TikTok, and what are your handles? This tells us where your posts will go, and if you have no accounts yet, just say so.
+AGENT: That's fine, Ritu: we'll write the captions and make stand-in pictures and a look for your posts, all marked as placeholders and never shown as your real boats. Does Tidewater already have an Instagram or Facebook page, and if so, what is it called on each? If not, just say which of the two you'd like to use, and I'd suggest both, since that's where you think your families are.
 
-CLIENT: Instagram and Facebook. I don't have the handles to hand.
+CLIENT: We don't have either page yet. Both sounds fine, Instagram and Facebook.
 
-AGENT: Instagram and Facebook it is, Ritu, and the handles can follow later. How many posts a week would you like, and in which forms: photos, swipeable picture sets, short videos (reels) or stories? This sets how much we plan and make, and if you're not sure, just say so and I'll suggest a rhythm.
+AGENT: Thank you, Ritu: we'll plan for both Instagram and Facebook, noting that neither page exists yet. How often would you like to post: **16 pieces a month** (about four a week) or **30** (about one a day)? I'd suggest 16, mainly photo posts and multi-picture posts, as a steady start while you have no videos.
 
-CLIENT: Maybe three posts a week, mostly photos and a short video now and then. Keep it manageable, I'm busy.
+CLIENT: 16 a month sounds fine.
 
-AGENT: Three posts a week, mostly photos with a short video now and then: noted, Ritu, and we'll keep it manageable for you. Which language should the posts be in: English, Arabic (Modern Standard Arabic) or both? This decides how we write every caption.
+AGENT: Great, Ritu: 16 pieces a month, mainly photo and multi-picture posts. Which language should they be in: English, Arabic (Modern Standard Arabic) or both? We need your choice before we write any captions.
 
-CLIENT: Both, please, English and Arabic.
+CLIENT: English is fine.
 
-AGENT: English and Arabic it is, Ritu, with the Arabic in Modern Standard Arabic. When a family sends a comment or message about a trip, who will reply, and during which hours? We need this so booking enquiries don't go unanswered.
+AGENT: English it is, Ritu. When families comment or send a message on your new pages, who will answer them, and during which hours? A quick reply matters because bookings are your goal, so something like "me, 9am to 9pm" is enough.
 
-CLIENT: I'll reply myself, usually between 9am and 8pm every day.
+CLIENT: Me, I suppose, 9am to 9pm.
 
-AGENT: Thank you, Ritu: you'll reply to comments and messages yourself, usually 9am to 8pm every day. Will you also be the one who approves posts before they go live, and how quickly can you usually answer? We need this so posts aren't held up, especially with you being busy.
+AGENT: Thank you, Ritu, I've noted that you'll answer comments and messages from 9am to 9pm. As neither page exists yet, will you be the one to open the Instagram and Facebook pages, hold the admin login and add us as a partner? We need that partner access to work on your pages, and please never send us a password.
 
-CLIENT: Yes, I'll approve them. I can usually answer within a day.
+CLIENT: Yes, I can open both pages, keep the admin login and add you as a partner.
 
-AGENT: Thank you, Ritu: you'll approve the posts, usually within a day. Who holds the admin login for your Instagram and Facebook pages, you or someone else, and can that person add us as a partner? This is so we can see how your posts are doing for our reports. Please don't send any password.
+AGENT: Thank you, Ritu: you'll open both pages, keep the admin login and add us as a partner. Who should approve the posts before they go live, and how quickly can that person usually answer? I'd suggest you, with a reply within two days, so posts aren't held up.
 
-CLIENT: I have the logins myself. I can add you as a partner, just tell me how when you're ready.
+CLIENT: Yes, me, that's fine. Two days is okay.
 
-AGENT: Thank you, Ritu: you hold the logins and can add us as a partner, and we'll show you how when the time comes, with no password needed. By what date would you like the first posts to go live? A rough date is fine, and it tells us when to have them ready for your approval.
+AGENT: Thank you, Ritu: you'll approve the posts, usually within two days. By what date would you like the first posts to go live? This sets when our content calendar starts, and a rough date such as "mid-January" is fine.
 
-CLIENT: As soon as possible, really. Say the middle of January.
+CLIENT: Early January would be good, say by the 10th.
 
-AGENT: Thank you, Ritu: we'll aim for the first posts to go live in the middle of January 2027, as soon as possible. Each booking post needs to tell families where to message you. Should they use your number, +971 50 000 0022 (and is it on WhatsApp), message you on Instagram and Facebook, or use a different number?
+AGENT: Thank you, Ritu, I've noted 10 January 2027 as the target for your first posts. Each post needs to tell families how to book: should they call or message 050 000 0022, or is there a different public number or link?
 
-CLIENT: Yes, use that number, it's on WhatsApp.
+CLIENT: Yes, they can call or WhatsApp that number, 050 000 0022.
 
-AGENT: Thank you, Ritu: booking posts will ask families to message you on WhatsApp at +971 50 000 0022. Is there a trade licence or tourism permit number that should be shown on your posts? If so, please type it exactly; if not, or you're not sure, just tell me. We only show what you give us, and this isn't a compliance check.
+AGENT: Thank you, Ritu: the posts will ask families to call or WhatsApp 050 000 0022. So we describe your trips correctly, what does a family get today on the evening trip and on the fishing trip: how long each lasts, how many people a boat takes and where you leave from? A quick voice note is perfect.
 
-CLIENT: I'm not sure of the number offhand, so leave it off for now.
+CLIENT: Evening trip is about two hours and fishing about four, and each boat takes up to 12 people. We leave from the harbour here in RAK.
 
-AGENT: No problem, Ritu: we'll leave the number off for now, and you can send it whenever you have it. So the posts don't guess about your fishing trips, how long does one usually last, and do you provide the fishing gear?
+AGENT: Thank you, Ritu: about two hours for the evening trip, about four for fishing, up to 12 people per boat, leaving from the harbour in RAK. Families will want to know what's waiting on board, so what comes with each trip: any food or drinks, fishing gear, and life jackets in children's sizes? A quick voice note is fine, and just say if something isn't provided.
 
-CLIENT: Usually about 4 hours, and yes, we provide the fishing gear.
+CLIENT: Soft drinks, water and some snacks on the evening trip, and fishing gear and bait on the fishing one. We have life jackets, including children's sizes.
 
-AGENT: Thank you, Ritu: fishing trips usually last about 4 hours, and you provide the gear. Is any food or drink provided on board, or do families bring their own? This helps them plan, and stops our posts promising something you don't offer.
+AGENT: Thank you, Ritu: soft drinks, water and snacks on the evening trip, fishing gear and bait on the fishing trip, and life jackets including children's sizes. Should our posts show your prices, and if so, what are they today? Your 2023 flyer says AED 150 per adult, but I won't use it unless you confirm it. If you'd rather not show prices, I'd suggest the posts ask families to WhatsApp you for one.
 
-CLIENT: Families usually bring their own food, but we provide water and soft drinks on board.
+CLIENT: No, don't show prices. They can WhatsApp us for one.
 
-AGENT: Thank you, Ritu: families usually bring their own food, and you provide water and soft drinks on board. Parents will want to know the children are safe, so what should they know before bringing them: do you have children's life jackets on board, and is there a minimum age or any other rule? We'll only mention what you confirm.
+AGENT: Got it, Ritu: no prices in the posts, and families can WhatsApp 050 000 0022 to ask. Is there a trade licence or tourism permit number you want shown on your posts? If so, please type it exactly as it appears, and if not, just say "none".
 
-CLIENT: Yes, we have children's life jackets on board. There's no minimum age, but children need to be with an adult.
+CLIENT: None.
 
-AGENT: Thank you, Ritu: you have children's life jackets on board, there's no minimum age, and children need to be with an adult. Before I show you the delivery list, who will take the photos and short videos for your posts? I suggest you or your crew take a few on a phone in daylight, showing the whole dhow, the deck and the sunset, with people only if they've agreed (a parent's yes for children). Could you do that in early January, or would you rather we make illustrative pictures that are never shown as your boats or trips?
+(stranger's check): {"enough":true,"gaps":[],"later":["Design and publishing: one line says a made picture is 'marked as a placeholder', while the deliverables have our made pictures published as post pictures. The agency should say whether published pictures carry a visible label, and what it says, or whether 'placeholder' applies only to drafts.","Social report: state how often it is sent and what it counts, for example WhatsApp booking enquiries, since bookings are the goal.","Community rules: note what Ritu Menon's replies cover (price, dates, cancellation, weather) and what happens to messages outside 9am to 9pm.","Copy: the departure point is only 'the harbour in Ras Al Khaimah'. Posts can use that wording, and the exact meeting point can be given on WhatsApp.","Tidy the repeated lines (audience, platforms, posting, old flyer, prices) so each fact appears once."]}
 
-CLIENT: We can take a few photos on a phone in early January.
-
-(stranger's check): {"enough":true,"gaps":[],"later":["publishing-log and design: record what happens if the early-January photos haven't arrived by the mid-January launch, for example hold the start or approve graphic or text-only posts. Placeholders should not be published. Also name who chases the photos, and by what date.","community-rules: how to answer price, availability and cancellation or weather questions. Until Ritu confirms, the guide can pass these to her, and no price is stated.","community-rules: what the guide says about replies outside 9am to 8pm, and who covers when Ritu is out on a trip or away.","social-report: how often the report is due, for example monthly, and whether Ritu can note how many WhatsApp messages became bookings, since account figures alone won't show bookings.","content-calendar: trip days, departure times and any dates or offers to build posts around.","publishing-log: confirm that the Instagram and Facebook pages are business accounts that allow partner access, and get the handles at partner setup.","copy: the Arabic spelling of the business name, the logo and colours, and the licence or permit number if Ritu sends them. Have someone check before launch whether a number must be shown, naming who and by when."]}
-
-AGENT: Thank you, Ritu: photos from your phone in early January will work well (whole dhow, deck and sunset, in daylight, with people only if they've agreed, and a parent's yes for children). Our main message will be: "Instead of being one table among many, your family has the whole wooden dhow to itself at sunset, with time together, room for the kids to move about and nobody rushing you." Here is what we will deliver: 1. Three posts a week on Instagram and Facebook, mostly photos with a short video now and then, first posts in mid-January 2027 2. Captions in English and Arabic (Modern Standard Arabic), inviting families to book on WhatsApp at +971 50 000 0022 3. A content calendar, with posts for your approval before they go live 4. Simple filming notes for the short videos 5. A short guide to help you reply to comments and messages 6. A report on how your posts are doing Until your photos arrive, any pictures are marked placeholders, and your name stays in English lettering in Arabic captions unless you send the Arabic spelling; if this all looks right, please press Approve or say yes.
+AGENT: Thank you, Ritu, no licence number will be shown. This is the main message, so correct it if it's wrong: "Instead of an outing where everyone is together but on their phones, a private dhow evening gives the family peaceful time talking while the sun goes down" Here is what we will deliver: 1. 16 posts a month for Instagram and Facebook (about four a week), mainly photo posts and multi-picture posts, in English 2. Each post also shared as a story 3. A caption for each post, written by us 4. Pictures for the posts, made by us 5. A simple look for the posts, using the Tidewater Dhow Charters name in plain lettering and colours we choose 6. A content calendar for you to approve before posts go live 7. Scheduling and publishing on your Instagram and Facebook pages 8. A social media report The pictures we make won't be photos of your boats and won't be presented as yours; if this list is right, please press Approve or say yes.
 
 (end): ready=true confirm=true
 
 (password in the chat record): false
 
 NEEDS:
-- [met, must, known] Contact person's name and best number or email (content-calendar)
-- [met, must, known] What social media should bring first (content-calendar)
-- [met, must, known] Who books the private trips (content-calendar)
-- [met, must, known] Where the target families come from (content-calendar)
-- [met, must, known] Why families choose these dhows over other outings (content-calendar)
-- [met, must, known] Chosen style direction (content-calendar)
-- [met, must, known] Posts a week and formats (content-calendar)
-- [met, must, known] Language of the posts (content-calendar)
-- [met, must, known] Date the first posts go live (content-calendar)
-- [met, cannot] How the business name is written in Arabic (copy-deliverable) / round: Keep the name in English lettering in Arabic captions unless the client sends the Arabic spelling
-- [met, cannot] Logo, brand colours and written text about the trips (design-deliverable) / round: Write fresh captions and set the name in plain lettering; add the logo and colours if sent
-- [met, must, known] What families need to know about children and safety on board (copy-deliverable)
-- [met, must, known] Number people message to book (copy-deliverable)
-- [met, must, cannot] Photos and short videos of the dhows and trips, with permission for anyone shown, especially children (design-deliverable) / round: The client will take phone photos in early January; until they arrive, pictures are marked placeholders, never shown as the client's boats or trips. People appear only with their agreement, children only with a parent's yes. Video uses client footage only if sent.
-- [met, cannot] A review, number or other proof from past trips (copy-deliverable) / round: Posts make no proof claims until the client sends real proof
-- [met, must, known] Which boat is in repair, and how many are taking trips (content-calendar)
-- [met, must, cannot] Licence or permit number to show on posts, if required (copy-deliverable) / round: The client asked to leave it off for now; it is added if she sends it
-- [met, must, known] Instagram and Facebook partner access (social-report)
-- [met, cannot] Instagram and Facebook handles (publishing-log) / round: Take the account names from the partner setup
-- [met, must, known] Who answers comments and messages, and when (community-rules)
-- [met, must, known] Who approves posts and how fast (publishing-log)
+- [met, must, known] Your name and the best number or email for you (onboarding)
+- [met, must, known] What social media should bring first (bookings) and who books (families, mum or dad) (marketing-strategy, content-pillars)
+- [met, must, known] Which emirates the families come from and which apps they use (marketing-strategy, content-calendar)
+- [met, must, known] Why families choose your dhows (content-pillars, copy-deliverable)
+- [met, cannot] Something that shows the peaceful family time: a review, a message or a trip photo (content-pillars, copy-deliverable) / round: Posts describe the private family trip plainly, with no guest quote shown as a review and no picture presented as a real trip
+- [met, must, known] One of the three style directions, and how the feed should come across (content-pillars, video-brief)
+- [met, must, known] How many pieces a month and in which formats (content-calendar)
+- [met, must, known] The language of the posts (English) (content-calendar, copy-deliverable)
+- [met, must, cannot] Your logo and brand colours (brand-guidelines, design-deliverable, copy-deliverable) / round: The client has no logo: posts carry the business name in plain lettering with colours we choose
+- [met, must, cannot] Real photos of your dhows (design-deliverable, video-brief) / round: We make the pictures for the posts and never present them as Tidewater's boats, guests or trips
+- [met, must, known] Who answers comments and messages, and when (community-rules, engagement-log)
+- [met, must, known] Who will open the new Instagram and Facebook pages, hold the admin login and add us as a partner (publishing-log, social-report)
+- [met, must, known] Who approves posts before they go live, and how fast (content-calendar, publishing-log)
+- [met, must, known] The date the first posts should go live (10 January 2027) (content-calendar)
+- [met, must, known] What comes with each trip: length, boat size, departure point, refreshments, fishing gear and children's life jackets (content-calendar, copy-deliverable)
+- [met, known] Whether posts show prices (they do not; families WhatsApp for one) (copy-deliverable)
+- [met, must, known] The public number guests use to book: call or WhatsApp 050 000 0022 (copy-deliverable, publishing-log)
+- [met, known] Any licence or permit number to show in the content (copy-deliverable)
 
 MATERIALS:
 
 LOOKED:
-- dhow-sunset.png: A placeholder graphic, not a photo: the heading "Dhow at sunset" and two text boxes ("Wooden dhow with cushioned deck", "Mountains behind") on a tan gradient, with no boat or scenery.; NOT the client'
-- old-flyer.png: An old trip flyer as plain text boxes: a 2-hour sunset cruise, AED 150 per adult, season 2023.
+- dhow-sunset.png: A text mock-up titled "Dhow at sunset" on a plain gradient, with two captions ("Wooden dhow with cushioned deck", "Mountains behind") and no actual photo of a boat.; NOT the client's
+- old-flyer.png: An old trip flyer as text only: "Sunset cruise 2 hours", "AED 150 per adult", "Season 2023"; no photos, logo or business name.
 
-CALLS 37, failed 0
+CALLS 35, failed 0
