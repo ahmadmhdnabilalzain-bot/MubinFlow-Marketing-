@@ -1,5 +1,5 @@
 // LEDGER 5bf: the languages of an order are the ones the client chose.
-// Nothing here assumes, adds or drops a language: no answer is an error.
+// Nothing here assumes, adds or drops a language.
 import fs from 'node:fs';
 
 const WORDS = [['en', /english/i], ['ar', /arabic/i]];
@@ -16,13 +16,11 @@ function intakeAnswer(order) {
   return String(l?.value ?? l ?? '');
 }
 
-/** The order's languages, else the client's answer at intake. */
-export function orderLanguages(order) {
+/** The order's languages, else the client's answer at intake; empty
+ * when the order records neither. */
+export function answeredLanguages(order) {
   const said = inScope(order?.languages);
   if (said.length) return said;
   const answer = intakeAnswer(order);
-  const heard = WORDS.filter(([, re]) => re.test(answer)).map(([c]) => c);
-  if (heard.length) return heard;
-  throw new Error('the client has not said which language the order '
-    + 'is in (5bf): ask before work starts');
+  return WORDS.filter(([, re]) => re.test(answer)).map(([c]) => c);
 }
