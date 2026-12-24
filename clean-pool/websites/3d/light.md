@@ -45,3 +45,14 @@ model.traverse(o => { if (o.isMesh)
   o.castShadow = o.receiveShadow = true; });
 ```
 Clear glass casts no shadow (`castShadow=false`); its liquid does.
+
+## D32. In a real place
+- One light means something: the lamp's own flame. `PointLight(0xff9b45,
+  .55, 4, 2)` at the flame, `castShadow`, map 1024 (phone 512), `bias
+  -.004`. The part that surrounds it must not cast (`castShadow=false`).
+- Low sun through a window: a `SpotLight(0xffc58a, 60, 9, .42, .35, 2)`
+  with `map` = a 512 canvas of blurred panes (it shapes light, it draws
+  nothing). Map 2048 (phone 1024).
+- Studio HDRI only as fill: `environmentIntensity=.22`.
+- Surfaces are textured, so use `receiveShadow` on them, not
+  `ShadowMaterial` (D5).

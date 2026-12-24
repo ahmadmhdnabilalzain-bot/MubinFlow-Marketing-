@@ -32,6 +32,9 @@ p{max-width:66ch}a{color:var(--accent)}
 
 Self-host the brand's fonts (else Inter and IBM Plex Sans Arabic,
 `font-display:swap`); add the `width=device-width` viewport tag.
+Headline face: the brand's own; else one OFL display face we hold,
+Fraunces (warm serif, `packages/social-templates/fonts/`), and Arabic
+headlines in Plex Arabic 600. Never leave a headline to the system.
 
 ## H1. Large type and one accent
 When: every page. Choose a size scale by the idea; three examples, not
@@ -236,13 +239,13 @@ Goes wrong: the second state exists only in the animation.
 ## H9. States: hover, press, focus, loading, empty, error
 ```css
 button,input{font:inherit;min-height:48px;padding:0 1.25rem}
-button{background:var(--accent);color:var(--paper);border:0;
+button{background:var(--accent);color:var(--ground);border:0;
   transition:transform .18s,filter .18s}
 @media (hover:hover){button:hover{filter:brightness(1.15);
   transform:translateY(-2px)}}
 button:active{transform:translateY(1px);filter:brightness(.9)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-button[aria-busy=true]{filter:saturate(.4);cursor:progress}.error{color:#8c1d18}
+button[aria-busy=true]{filter:saturate(.4);cursor:progress}.error{color:var(--alert)}
 @media (prefers-reduced-motion:reduce){button{transition:none}
   button:hover{transform:none}}
 ```

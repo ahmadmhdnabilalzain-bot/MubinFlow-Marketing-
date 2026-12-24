@@ -1,0 +1,171 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<style>@font-face{font-family:Fraunces;src:url(fraunces.woff2)}
+.track{height:340vh}.track .stage{position:sticky;top:0;overflow:hidden}
+.note{position:absolute;left:0;top:0;transform-origin:0 0;width:max-content;
+  max-width:22rem;color:#f4ead8;pointer-events:none;
+  text-shadow:0 1px 12px rgb(0 0 0/.55)}
+.note h1,.note h2{font:600 3.6rem/1.05 Fraunces,serif}
+.note h2{font-size:2.8rem}.note p{margin-top:.6rem;line-height:1.5;
+    font-size:1.2rem}
+.bad .words{display:block}.words{display:none}
+@media (max-width:700px){.note{max-width:12rem}
+  .note h1{font-size:2.4rem}.note h2{font-size:1.8rem}}
+@media (prefers-reduced-motion:reduce){.track{height:auto}}</style>
+<div class="track"><section class="stage">
+<canvas role="img" aria-label="A brass lantern on a worn wooden chest"></canvas>
+<div class="note" id="n0"><h1>Lit at dusk</h1>
+  <p>Brass, pierced and polished by hand.</p></div>
+<div class="note" id="n1"><h2>Keep it where you sit</h2>
+  <p>A shelf, a chest, the low table of the majlis.</p></div>
+<div class="note" id="n2"><h2>Room for wicks and oil</h2>
+  <p>The drawers slide out as you scroll.</p></div>
+<div class="words"><h1>Brass lantern</h1><p>Buy now</p></div>
+</section></div>
+<script type="module">
+import * as THREE from 'three';
+import {makeStage,loop,calm,phone} from './kit.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const bad=location.search.includes('bad');
+document.body.classList.toggle('bad',bad);
+const c=document.querySelector('canvas'),track=document.querySelector('.track');
+const stage=makeStage(c,{fov:phone?42:30}),{renderer,scene,camera}=stage;
+const gltf=new GLTFLoader(),tex=new THREE.TextureLoader();
+const model=async(n)=>(await gltf.loadAsync(`ph/${n}/${n}.gltf`)).scene;
+const shade=(o,cast=true)=>o.traverse(m=>{if(!m.isMesh)return;
+  m.castShadow=cast&&!/glass|flame/.test(m.material.name);
+  m.receiveShadow=true;});
+const lamp=await model('brass_diya_lantern');       // 0.38 m tall, to scale
+// it stands on the chest, so its hanging chain goes
+lamp.getObjectByName('brass_diya_lantern_chain').visible=false;
+lamp.position.set(-.12,1.09,.08);lamp.rotation.y=.5;scene.add(lamp);
+const views=[ // p, eye, look: close on the flame, the place, the drawers
+  [0,[.02,1.32,.7],[-.17,1.235,.08]],
+  [.45,[.35,1.52,2.35],[-.05,1.12,0]],
+  [1,[1.2,1.52,2.1],[.02,.95,.1]]];
+let composer,bokeh,mixer,flame;
+if(bad){ // BAD: the object alone, one flat light, no place, words on top
+  scene.add(new THREE.AmbientLight(0xffffff,1.6));
+  const flat=new THREE.DirectionalLight(0xffffff,1);
+  flat.position.set(0,1,3);scene.add(flat);
+}else await place();
+const hero=new THREE.Vector3(-.12,1.24,.08);
+async function place(){
+  // GOOD 1: a real surface at real scale, with its own wear
+  const chest=await gltf.loadAsync('drawer-open.glb'); // has its own clip
+  shade(chest.scene);scene.add(chest.scene);
+  mixer=new THREE.AnimationMixer(chest.scene);
+  const open=mixer.clipAction(chest.animations[0]);
+  open.setLoop(THREE.LoopOnce);open.clampWhenFinished=true;open.play();
+  // GOOD 2: something behind, and a floor, textured in metres
+  const skin=(name,wide,high,metres,tint)=>{
+    const map=(f,srgb)=>{const t=tex.load(`ph/${name}/textures/${f}`);
+      t.wrapS=t.wrapT=THREE.RepeatWrapping;
+      t.repeat.set(wide/metres,high/metres);
+      t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+      if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;};
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(wide,high),
+      new THREE.MeshStandardMaterial({color:tint,
+        map:map(`${name}_diff_1k.jpg`,true),
+        normalMap:map(`${name}_nor_gl_1k.jpg`),
+        roughnessMap:map(name+(name.startsWith('wood')?'_rough':'_arm')+
+          '_1k.jpg')}));
+    m.receiveShadow=true;scene.add(m);return m;};
+  skin('painted_plaster_wall',7,4,1.6,0xd9b99a).position.set(0,1.6,-.5);
+  const floor=skin('wood_cabinet_worn_long',7,4,1.2,0x8a7a6a);
+  floor.rotation.x=-Math.PI/2;floor.position.z=1.4;
+  // GOOD 3: neighbours give size and depth
+  for(const [n,x,z,r] of [['ceramic_vase_02',.47,-.08,0],
+    ['brass_vase_03',.28,.14,1],['brass_goblets',-.62,-.14,.3]]){
+    const o=await model(n);o.position.set(x,1.09,z);o.rotation.y=r;
+    shade(o);scene.add(o);}
+  shade(lamp);
+  // GOOD 4: one light that means something: the lantern's own flame
+  flame=new THREE.PointLight(0xff9b45,.55,4,2);
+  flame.position.set(-.12,1.22,.08);flame.castShadow=true;
+  flame.shadow.mapSize.setScalar(phone?512:1024);flame.shadow.bias=-.004;
+  flame.shadow.radius=4;scene.add(flame);
+  lamp.traverse(m=>{if(!m.isMesh)return;const mat=m.material;
+    if(/flame/.test(mat.name)){mat.emissive.set(0xffa040);
+      mat.emissiveMap=mat.map;mat.emissiveIntensity=9;}
+    if(/glass/.test(mat.name)){mat.transparent=true;mat.opacity=.18;
+      mat.roughness=.05;mat.depthWrite=false;}
+    if(mat.name==='brass_diya_lantern')m.castShadow=false;});
+  // GOOD 5: late sun through a window, the panes shaped on the light
+  const card=document.createElement('canvas');card.width=card.height=512;
+  const g=card.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,512,512);
+  g.filter='blur(9px)';g.fillStyle='#fff';
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++)
+    g.fillRect(70+i*128,40+j*112,108,92);
+  const sun=new THREE.SpotLight(0xffc58a,60,9,.42,.35,2);
+  sun.map=new THREE.CanvasTexture(card);
+  sun.position.set(-2.4,2.9,2.0);sun.target.position.set(.1,1.1,-.3);
+  sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?1024:2048);
+  sun.shadow.bias=-.0004;sun.shadow.radius=4;scene.add(sun,sun.target);
+  const hdr=await new HDRLoader().loadAsync('studio.hdr');
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromEquirectangular(hdr).texture;
+  scene.environmentIntensity=.22;hdr.dispose();pm.dispose();
+  // GOOD 6: air: dust that shows only as small points in the beam
+  const n=phone?220:420,at=new Float32Array(n*3);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++)at.set([-1.3+rnd()*1.9,.9+rnd()*1.2,-.4+rnd()*1.1],i*3);
+  const dust=new THREE.BufferGeometry();
+  dust.setAttribute('position',new THREE.BufferAttribute(at,3));
+  scene.add(new THREE.Points(dust,new THREE.PointsMaterial({color:0xffd9a8,
+    size:.0035,transparent:true,opacity:.28,depthWrite:false,
+    blending:THREE.AdditiveBlending})));
+  // GOOD 7: a lens: what is not looked at goes soft
+  composer=new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  bokeh=new BokehPass(scene,camera,{focus:1,aperture:.006,maxblur:.007});
+  composer.addPass(bokeh);composer.addPass(new OutputPass());
+  stage.draw=()=>composer.render();}
+// GOOD 8: words belong to the place: pinned to the wall, one at a time
+const notes=[['n0',[-.78,1.62,-.45],0,.2],['n1',[-1.05,1.95,-.45],.3,.68],
+  ['n2',[.78,1.9,-.45],.75,1.01]];
+const phoneAt={n0:[-.36,1.78,-.45],n1:[-.5,2.12,-.45],n2:[-.45,1.95,-.45]};
+const v=new THREE.Vector3();
+function words(p){for(const [id,pos,from,to] of notes){
+  const el=document.getElementById(id),on=!bad&&p>=from&&p<to;
+  el.style.visibility=on?'visible':'hidden';if(!on)continue;
+  v.set(...(phone?phoneAt[id]:pos));
+  const far=camera.position.distanceTo(v);v.project(camera);
+  const w=c.clientWidth,h=c.clientHeight,s=phone?1:
+    THREE.MathUtils.clamp(2.3/far,.9,1.15);
+  let x=(v.x+1)/2*w,y=(1-v.y)/2*h;
+  x=Math.max(16,Math.min(x,w-el.offsetWidth*s-16));
+  y=Math.max(20,Math.min(y,h-el.offsetHeight*s-20));
+  el.style.transform=`translate(${x}px,${y}px) scale(${s})`;}}
+const eye=new THREE.Vector3(),look=new THREE.Vector3(),a=new THREE.Vector3();
+function move(p){
+  let i=0;while(i<views.length-2&&p>views[i+1][0])i++;
+  const [p0,e0,l0]=views[i],[p1,e1,l1]=views[i+1];
+  const t=THREE.MathUtils.smoothstep(p,p0,p1);
+  eye.fromArray(e0).lerp(a.fromArray(e1),t);
+  look.fromArray(l0).lerp(a.fromArray(l1),t);
+  // a tall screen stands further back and looks a little higher
+  if(phone)eye.sub(look).multiplyScalar(1.08+.3*Math.min(1,p/.45)).add(look);
+  if(phone){const near=.05*(1-Math.min(1,p/.45));look.x+=near;eye.x+=near;}
+  camera.position.copy(eye);camera.lookAt(look);}
+const progress=()=>{const r=track.getBoundingClientRect();
+  return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));};
+const ask=loop(stage,c,()=>{const p=calm?.45:progress();move(p);
+  mixer?.setTime(THREE.MathUtils.clamp((p-.55)/.4,0,1)*1.999);
+  if(bokeh)bokeh.uniforms.focus.value=camera.position.distanceTo(hero);
+  camera.updateMatrixWorld();words(p);window.level=+p.toFixed(2);return false;},
+  (w,h)=>composer?.setSize(w,h));
+addEventListener('scroll',ask,{passive:true});
+THREE.DefaultLoadingManager.onLoad=ask;ask();
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({calls:renderer.info.render.calls,
+  tris:renderer.info.render.triangles});
+</script>

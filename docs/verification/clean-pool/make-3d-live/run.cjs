@@ -14,10 +14,12 @@ copy('lab/cap-perf/public/models/camera-opt/camera.glb', 'camera.glb');
 copy('lab/cap-perf/public/hdr/studio_small_09_1k.hdr', 'studio.hdr');
 copy(models + 'bottle.glb', 'bottle.glb');
 copy(models + 'lantern.glb', 'lantern.glb');
+copy('packages/social-templates/fonts/fraunces.woff2', 'fraunces.woff2');
 const fonts = 'jobs/mubinflow-ae-site/build/fonts/ibm-plex-sans-arabic-';
 copy(`${fonts}arabic-400.8974b3c6.woff2`, 'ar400.woff2');
 copy(`${fonts}arabic-600.1587ea03.woff2`, 'ar600.woff2');
-const types = { html: 'text/html; charset=utf-8', css: 'text/css',
+const types = { gltf: 'model/gltf+json', jpg: 'image/jpeg',
+  glb: 'model/gltf-binary', html: 'text/html; charset=utf-8', css: 'text/css',
   js: 'text/javascript', wasm: 'application/wasm' };
 const server = http.createServer((q, s) => {
   const f = path.join(work, decodeURIComponent(q.url.split('?')[0]));
@@ -32,11 +34,22 @@ const server = http.createServer((q, s) => {
 const SIZES = { desktop: { width: 1440, height: 900 },
   phone: { width: 390, height: 844 } };
 const only = process.env.ONLY?.split(',');
+// the room's pieces are fetched at build time, never committed
+async function prepare(browser, base) {
+  await require('./assets.cjs')(path.join(work, 'ph'));
+  const p = await browser.newPage();
+  await p.goto(`${base}clips.html`);
+  await p.waitForFunction(() => window.glb, null, { timeout: 150000 });
+  fs.writeFileSync(path.join(work, 'drawer-open.glb'),
+    Buffer.from(await p.evaluate(() => window.glb), 'base64'));
+  await p.close();
+}
 server.listen(0, async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=angle',
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   let failed = 0;
+  await prepare(browser, base);
   for (const [size, viewport] of Object.entries(SIZES)) {
     for (const name of Object.keys(probes).filter((n) =>
       !only || only.includes(n))) {

@@ -3,7 +3,11 @@
 ## D10. Animation clips tied to the scroll
 A GLB may carry clips in `gltf.animations` (doors, lids, parts). Play one
 with a mixer and set its TIME from the scroll, so it runs both ways. No
-model of ours had a usable clip, so what ran is a clip written in code:
+model of ours had a usable clip. One was authored once and exported INTO
+the file (`clips.html`: `GLTFExporter.parseAsync(scene, {binary:true,
+animations:[clip]})`), then loaded and played: three drawers of a CC0
+chest, tracks `drawerName.position[z]` in metres. `room.html` scrubs
+`chest.animations[0]`. A clip can also be written in code:
 ```js
 const clip = new THREE.AnimationClip('show', 2, [ // or gltf.animations[0]
   new THREE.NumberKeyframeTrack('.rotation[y]', [0,1,2], [-.6,.15,1.2])]);

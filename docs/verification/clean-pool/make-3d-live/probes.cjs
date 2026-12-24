@@ -102,6 +102,25 @@ module.exports = {
     }
     return { ...out, ...await p.evaluate(() => window.done()) };
   },
+  room: async (p, base, file) => {
+    const out = {};
+    for (const [k, q, s] of [['bad', '?bad', 0], ['open', '', 0],
+      ['place', '', 1.08], ['drawers', '', 2.4]]) {
+      await p.goto(`${base}room.html${q}`);
+      await ready(p, 'done');
+      await p.evaluate((n) => scrollTo(0, n * innerHeight), s);
+      await p.waitForTimeout(3500);
+      await shot(p, file, `-${k}`);
+      out[k] = await p.evaluate(() => window.done());
+    }
+    return out;
+  },
+  compare: async (p, base, file) => {
+    await p.goto(`${base}compare.html`);
+    await p.waitForTimeout(20000);
+    await shot(p, file);
+    return { frames: p.frames().length - 1 };
+  },
   scroll: async (p, base, file) => {
     await p.goto(`${base}scroll.html`);
     await ready(p, 'done');

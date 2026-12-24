@@ -56,7 +56,6 @@ lost in fog (the checks passed; only looking showed it).
   prints are software drawing and are not quoted.
 - WebGPU: the backend started but drew nothing headless; only its WebGL 2
   fallback was seen.
-- Clips stored inside a GLB: no model of ours has a usable one.
 - Draco and KTX2 lantern files were sized, not loaded; KTX2 loading ran
   on the camera. `BokehPass`, `GTAOPass`, `composer.dispose()` not run.
 - No real phone or iOS Safari.
@@ -71,3 +70,16 @@ no-WebGL fallback; 11 calls, 37,022 triangles. Its files were scratch and
 are not kept; `seen/reader.jpg` is its screenshots (phone x 4, wide x 4).
 It found the night lamp unconvincing from the pages alone. Added since,
 run and looked at: `3d/evening.md` (`dusk.html`, `seen/dusk.jpg`).
+
+## Round 2: a real place (lead's review)
+
+Poly Haven, CC0 1.0, fetched by `room.html`'s builder and checked against
+`make-3d-live/assets.sha256`: painted_plaster_wall,
+wood_cabinet_worn_long, vintage_wooden_drawer_01, brass_goblets,
+brass_diya_lantern, ceramic_vase_02, brass_vase_03. Nothing from them is
+committed. Run `ONLY=room,compare` (needs the network). The GLB with its
+own clip is made at run time (`drawer-open.glb`, 932,248 B). Compared by
+eye with `clean-pool/websites/pictures/` oryzo and dior-dioriviera (fetched
+with `tools/clean-pool-pictures.mjs fetch <site>`); losses: `3d/place.md`
+D31. The bottle and lantern scenes of round 1 are kept as recipes for one
+setting each; the lead judged them not at the level.

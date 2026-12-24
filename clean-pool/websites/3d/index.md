@@ -8,7 +8,7 @@ pages (first `how-to-build.md`), M numbers the movement pages (first
 `how-to-move.md`); H5 is the short live 3D recipe, and nothing here
 changes it.
 
-A new scene: read when, setup, camera, light, materials, models, loading,
+A new scene: read when, place, setup, camera, light, materials, models, loading,
 phones, then only what the idea needs, then done.
 
 - [when.md](when.md): When to use live 3D, and with what thing (D1)
@@ -16,6 +16,7 @@ phones, then only what the idea needs, then done.
 - [camera.md](camera.md): Scene, camera, lens, framing and redraw (D3)
 - [light.md](light.md): Light: environment, key and contact shadow (D4, D5)
 - [evening.md](evening.md): A lit lamp, dusk to night by scroll (D24-D26)
+- [place.md](place.md): A real place round the object (D27-D31)
 - [materials.md](materials.md): Real materials: metal, glass, liquid, cloth, lamps (D6)
 - [models.md](models.md): GLB models: loading and compression (D7)
 - [textures.md](textures.md): Textures you add to a model (D8)
