@@ -1,7 +1,9 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
-> Advice only: not a service we sell. We do not answer WhatsApp
-> chats; we direct people to the client's WhatsApp or booking link.
+> Advice only. We do not answer WhatsApp chats; we direct people to the
+> client's WhatsApp or booking link.
+
+> Part of the ads management service (LEDGER 4uo), not content creation.
 
 Verified: 2026-12-14. Read on Meta's own pages (sources S18 to S23,
 S16900 to S16903).
