@@ -53,7 +53,7 @@ read (Monotype quotes per use). A font licence is
 ## Choosing
 
 - **Client's standard stock licence**: covers social, web and print
-  under 500,000 copies or views.
+  under 500,000 copies or views; why not extended: cost without need.
 - **Client's extended licence**: needed for merchandise or a mass run.
 - **Our pictures**: generated, or the client's own photographs; we
   buy no stock photograph or video.
