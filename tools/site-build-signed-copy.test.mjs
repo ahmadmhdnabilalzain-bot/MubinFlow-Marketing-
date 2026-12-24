@@ -25,10 +25,12 @@ test('the app button works whether its address is given or not', () => {
 });
 
 test('a quote the product sends is not a price of ours', () => {
-  const page = { name: 'P', copy: { english: 'Compare quotes.',
-    arabic: 'يرسل الفريق رابطًا لعرض سعر التأمين، ويقارن عروض الأسعار.' } };
+  const page = { name: 'P', copy: { text: {
+    en: { body: 'Compare quotes.' }, ar: { body:
+    'يرسل الفريق رابطًا لعرض سعر التأمين، ويقارن عروض الأسعار.' } } } };
   assert.deepEqual(wordFaults(page, { quotes: true }), []);
   assert.ok(wordFaults(page, {}).length > 0, 'not listed: refused');
-  const ours = { name: 'P', copy: { english: '', arabic: 'أسعارنا أقل' } };
+  const ours = { name: 'P', copy: { text: {
+    ar: { body: 'أسعارنا أقل' } } } };
   assert.ok(wordFaults(ours, { quotes: true }).length > 0);
 });

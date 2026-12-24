@@ -44,3 +44,10 @@ describe("a website copy by language code", () => {
     expect(issues(b)).toContain("pages.1.text");
   });
 });
+
+it("takes an English-only legal page with its Arabic notice (5bf)", () => {
+  const b = two();
+  b.pages.push({ ...structuredClone(b.pages[1]), path: "/privacy",
+    englishOnly: true, evidence: [] });
+  expect(issues(b)).toEqual([]);
+});

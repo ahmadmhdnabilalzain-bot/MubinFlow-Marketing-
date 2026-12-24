@@ -178,15 +178,12 @@ function maps(node: unknown, at: (string | number)[],
   return out;
 }
 
-/** One set of languages through the whole document (5bf): a legal page
- * with no Arabic original is the only place that holds English alone. */
+/** One set of languages through the whole document (5bf). */
 function checkCodes(b: Body, ctx: z.RefinementCtx) {
   const wanted = [...new Set(b.pages.flatMap((p) => Object.keys(p.text)))]
     .sort().join("+");
   for (const m of maps(b, [])) {
-    const page = m.at[0] === "pages" && m.at[2] === "text"
-      ? b.pages[m.at[1] as number] : undefined;
-    if (m.codes !== (page?.englishOnly ? "en" : wanted)) {
+    if (m.codes !== wanted) {
       ctx.addIssue({ code: "custom", path: m.at,
         message: `holds ${m.codes}, the document is in ${wanted}` });
     }

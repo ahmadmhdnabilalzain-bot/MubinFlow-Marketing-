@@ -22,8 +22,8 @@ const sentences = (text) => String(text ?? '').split('\n')
 
 /** Each filed sentence with its page and language. */
 const filed = (f) => Object.entries(f.legal ?? {}).flatMap(([page, text]) =>
-  LANGS.flatMap(([language, key]) => sentences(text[key])
-    .map((from) => ({ page, language, key, from }))));
+  LANGS.flatMap((key) => sentences(text[key])
+    .map((from) => ({ page, language: key, key, from }))));
 
 /** The privacy subject's label in the words the legal text quotes. */
 export function quotedPrivacy(f) {

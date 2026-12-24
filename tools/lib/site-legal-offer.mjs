@@ -95,7 +95,8 @@ const faultsOf = (f, q) => (a) => {
 async function proposal(ctx, f, q, n) {
   const said = await seatRepaired(ctx, {
     role: q.language === 'ar' ? 'arabic-editor' : 'copywriter',
-    step: `legal-fix-${q.page}-${LONG[q.language]}-${n}`, system: RULES, facts: f,
+    step: `legal-fix-${q.page}-${LONG[q.language]}-${n}`, system: RULES,
+    facts: f,
     task: JSON.stringify({ sentence: q.from, takeOut: q.names }) },
   faultsOf(f, q));
   return { ...q, to: String(said.to).trim(), why: 'not-live' };
