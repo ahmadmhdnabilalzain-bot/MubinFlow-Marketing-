@@ -61,6 +61,21 @@ async function backIn() {
       { timeout: 180_000, waitUntil: "networkidle" });
   }, () => note("still signed in"));
 }
+/** Opens the chat afresh; a move the page was already making, to sign
+ * in, may cut the first try short. */
+async function again() {
+  for (let left = 3; ; left -= 1) {
+    try {
+      await p.goto(`${url}/client/chat?lang=en`,
+        { timeout: 180_000, waitUntil: "networkidle" });
+      return;
+    } catch (e) {
+      if (left === 1) throw e;
+      console.warn("opening again", e);
+      await new Promise((r) => setTimeout(r, 2_000));
+    }
+  }
+}
 const box = p.locator('[data-testid="live-talk"] textarea');
 const shot = (name: string) => p.screenshot({
   path: path.join(out, `${name}.png`), fullPage: true });
@@ -103,7 +118,7 @@ await shot("16-offline-question-and-file");
 // on the device and goes when the page is open again
 await start();
 note("server up");
-await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+await again();
 await backIn();
 await p.getByTestId("kept-unsent").first()
   .waitFor({ state: "detached", timeout: 180_000 });
@@ -119,7 +134,7 @@ stop();
 note("server KILLED mid-turn");
 await start();
 note("server up");
-await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+await again();
 await backIn();
 for (let i = 0; i < 240; i += 1) {
   const v = await (await p.request.get(
@@ -127,7 +142,7 @@ for (let i = 0; i < 240; i += 1) {
   if (!v.busy) break;
   await new Promise((r) => setTimeout(r, 2_000));
 }
-await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+await again();
 note(`turn taken up after the kill; the words are on the record: ${
   await p.getByText("We also make honey cake").count()}`);
 await shot("17-after-mid-turn-kill");
