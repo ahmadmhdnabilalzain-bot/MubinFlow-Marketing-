@@ -47,7 +47,7 @@ and on live listening, not a fact about "the UAE" [judgment].
    outings. Wide, and the quietest in public data [judgment].
 
 Starting point: pick the rows the client's own customers already sit
-in (CRM, delivery postcodes, comment sections), then confirm each
+in (CRM, delivery areas, comment sections), then confirm each
 with a week of listening
 ([listen to replies](../../playbooks/listen-to-replies.md)).
 When to depart: a client with no data, a launch: map by place first.
@@ -65,7 +65,7 @@ members never post [judgment].
   [uae-market geography](../../../uae-market/geography.md) before a
   campaign crosses emirates.
 - Communities cluster by area: an offer in one district may speak to
-  one language community and not another. Check postcode data before
+  one language community and not another. Check delivery-area data before
   choosing a lead language.
 - Commuters: people sleep in one emirate and work in another; a
   Sharjah or Ajman address does not mean a Sharjah routine.

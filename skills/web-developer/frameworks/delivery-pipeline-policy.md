@@ -55,14 +55,12 @@ Verified: 2026-12-13
    limit, what the client approved to spend, who is told at 80% of it
    [judgment]. The operations-manager takes any change in spend to the
    client; the agent invents no figure.
-3. Night cover: the hand-over notes name the client contact told of a
-   broken release, and a second
-   ([monitor](../playbooks/monitor-and-maintain.md)). The agency has no
-   human on call. Test the alert end to end before launch. Done when the
-   alert reached that contact.
+3. Night cover is the client's: the hand-over notes tell them to name a
+   contact and a second for a broken release. We keep no watch and have
+   nobody on call. Done when the notes say so.
 4. Deploy rights: two people at most can release; the client's
-   authorised user releases, the agent prepares. Rollback to the last
-   released version is protective and needs no release.
+   authorised user releases, the agent prepares. On our own site, rollback
+   to the last released version is protective and needs no release.
 
 ## Failure modes
 

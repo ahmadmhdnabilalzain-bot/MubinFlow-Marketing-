@@ -148,7 +148,7 @@ export function motionMaker(deps = {}) {
         : await rendered(ctx, deps, k);
       if (made.message) return stop(`website-motion: ${made.message}`);
       made.design = concept?.id;
-      return { records: [record(ctx, route, made, started,
+      return { records: [record(ctx, made, started,
         compressed(made.source, dir, `${k.id}-site`))], cost: made.costUsd };
     } catch (e) {
       return stop(`website-motion: ${e.message}`);
@@ -156,11 +156,10 @@ export function motionMaker(deps = {}) {
   };
 }
 
-function record(ctx, route, made, started, files) {
+function record(ctx, made, started, files) {
   return { artifact: 'website-motion', role: WRITER, kind: 'make',
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
-    page: route.page ?? 'index.html',
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,

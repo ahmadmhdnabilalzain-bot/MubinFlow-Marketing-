@@ -48,10 +48,10 @@ Contracts and deadlines are the operations-manager's and the owner's.
 2. **List deliverables, not wishes.** Pages and templates, components,
    languages, integrations, content, tracking, QA. Done when each
    item has an owner and a done-when.
-3. **Split by priority.** MVP: needed to meet the goal and the law
-   (consent, accessible, bilingual, tracked). Next: improves
-   conversion. Later: nice to have. Use must-have, should-have,
-   could-have and a "not now" list. [judgment]
+3. **Split by priority.** MVP: needed to meet the goal, the law
+   (consent) and our bar (accessible, tracked, every order
+   language). Next: improves conversion. Later: nice to have. Use
+   must-have, should-have, could-have and a "not now" list. [judgment]
 4. **Size each item** by the scale below, in hours, as a range.
 5. **Add the overheads:** reviews 15 to 20%, QA and
    fixes 20 to 25%, project management 10 to 15%, contingency 15 to

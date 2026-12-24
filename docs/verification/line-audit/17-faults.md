@@ -182,3 +182,9 @@
   5bf, the client's languages: none added, none dropped.
 - skills/community-manager/frameworks/arabic-english-mixed.md, line 123: was
   'Gulf nationals'; now 'UAE nationals'. Why: UAE only (4fq).
+
+## Final sweep
+
+- skills/community-manager/frameworks/affected-families-script.md line 98.
+  Said: one unnamed person calls the line. Now: the client's named person
+  calls. Why: no person of ours; agents cannot call.

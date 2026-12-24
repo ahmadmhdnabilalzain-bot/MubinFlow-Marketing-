@@ -25,7 +25,7 @@ skills/performance-lead/frameworks/testing-roadmap.md	145	4a135fe1c099	0c6bc0085
 skills/performance-lead/frameworks/unit-economics.md	156	33b7d97704e7	-	0	Turn contribution into allowable CPA and platform targets
 skills/performance-lead/frameworks/when-to-call-a-lift-test.md	136	cfc5b4ee287f	-	0	Call a lift test only when a big unclear decision can be read
 skills/performance-lead/library/g1/alert-rules.md	113	284cafb90035	5dad6c602780	2	Set five spend and tracking alerts per campaign with a dry run
-skills/performance-lead/library/g1/attribution-windows-consent.md	121	443a1f3bf4a8	-	0	Choose click windows from sales lag and read consent-mode gaps
+skills/performance-lead/library/g1/attribution-windows-consent.md	121	443a1f3bf4a8	72f7c1e2821b	0	Choose click windows from sales lag and read consent-mode gaps
 skills/performance-lead/library/g1/bigquery-ad-data.md	173	a2ce35491b3f	0050796ac6ba	2	Decide on a warehouse, specify queries and the client dashboard
 skills/performance-lead/library/g1/conversion-setup-by-platform.md	208	b6de4d6ca449	082ecae0c6e9	1	Choose tag, server or offline route and verify each platform event
 skills/performance-lead/library/g1/example-marsa-conversion-plan.md	59	7f00a5a814f0	-	0	Example: values, routes, windows and consent for a clinic
@@ -60,7 +60,7 @@ skills/performance-lead/library/m14/playbook-mmm-engagement.md	67	e0284597ac67	1
 skills/performance-lead/library/m14/regulated-advertisers.md	73	61cd38148234	-	0	Check licence, certification and claims before a regulated account
 skills/performance-lead/library/m14/team-and-commercial.md	82	08e697673d4f	a9ed9f32f741	8	Score a specialist agent and answer fee-model questions
 skills/performance-lead/library/m14/video-ctv-audio.md	74	ffe5355b5524	2ca8e37b29c8	1	Plan reach and frequency and read brand lift
-skills/performance-lead/owner-terms.md	36	43b586e7342c	-	2	Owner terms for refunds, rounds, budget cuts and threats to leave.
+skills/performance-lead/owner-terms.md	37	1cc82ceec72c	-	2	Owner terms for refunds, rounds, budget cuts and threats to leave.
 skills/performance-lead/playbooks/accept-or-constrain-automation.md	73	a3fdc7e4c23b	-	0	Audit counts and automation; accept, constrain or refuse.
 skills/performance-lead/playbooks/board-and-cmo-reporting.md	130	2189d39b8b95	38bba46c70ea	5	Write the board pack and written answers on reconciled numbers.
 skills/performance-lead/playbooks/budget-allocation.md	140	daa03f21fa5e	-	0	Fix envelope, split by marginal return, reserve, guardrails, sign-off.

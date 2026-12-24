@@ -60,7 +60,7 @@ read at set-up. All figures are invented. Follows the
    - Where seen: Instagram, retail and food accounts, English.
    - Figures it rests on: share of the 7 accounts' posts using it, 6
      per cent in the 28 days before and 17 per cent in the last 14
-     (31 of 182 posts, 3 accounts); strength not computed, only 4
+     (14 of 82 posts, 3 accounts); strength not computed, only 4
      posts per account.
      The TikTok food and drink feed on 2026-12-12: the
      gifting hashtag is up 12 places. The same weeks of 2025 rose

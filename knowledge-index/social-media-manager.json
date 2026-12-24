@@ -1219,7 +1219,7 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"67c65fc2a2",
+   "hash":"39dbd329dd",
    "tags":[
    "drafts","editor","expert","posts","client","staff","accounts","label"
   ],"sections":[
@@ -2118,7 +2118,7 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"eff93dd6ed",
+   "hash":"bd6752a8b9",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
@@ -2331,9 +2331,9 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"73af817def",
+   "hash":"3a12f4c313",
    "tags":[
-   "shots","film","seconds","line","scene","words","speaker","person"
+   "shots","film","second","line","words","scene","beat","camera"
   ],"sections":[
    [1,1,"Generated film for reels and stories (the film ask)"]
   ]},
@@ -2395,7 +2395,7 @@
   ]},
   {"file":
    "live-and-event-coverage.md",
-   "hash":"b3c35fbf3d",
+   "hash":"d5af782f98",
    "tags":[
    "live","banked","posts","event","hours","items","time","approver"
   ],"sections":[
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"f05a72aa98",
+   "hash":"82ca9a4873",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
@@ -2855,9 +2855,9 @@
    [81,2,"The peak-time method"],
    [99,2,"Monthly check: posted against planned"],
    [105,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [125,2,"Failure modes"],
-   [134,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [120,2,"Quality gate"],
+   [126,2,"Failure modes"],
+   [135,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",

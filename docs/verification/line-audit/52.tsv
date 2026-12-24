@@ -1,7 +1,7 @@
-evals/community-manager/rubric-stretch.md	205	2a636a141b88	b0f9550b0b87	7	score five hard cases: diverted flight, verse, WhatsApp bill, reviews
+evals/community-manager/rubric-stretch.md	209	df710ae01c28	-	8	score five hard cases: diverted flight, verse, WhatsApp bill, reviews
 evals/community-manager/rubric-u04.md	15	14cf00e21075	-	0	mark private-reply windows for old comments and live streams
 evals/community-manager/rubric-u07.md	64	0c81b4fc213f	da3524685172	3	mark eight exam fixes: matrix, cover gap, legal threats
-evals/community-manager/rubric.md	238	0802276f28b0	db4345ebf037	9	score twenty-five everyday comment, escalation and cost cases
+evals/community-manager/rubric.md	298	61e6997e9c70	-	10	score twenty-five everyday comment, escalation and cost cases
 evals/community-manager/scenarios-b17.md	11	4537877a7c41	-	0	ask about template category, collaborator API and mass blocking
 evals/community-manager/scenarios-bar.md	74	6f81e3e6279a	84a5379375a9	1	pose ten platform, creator, funnel and night-cover cases
 evals/community-manager/scenarios-cu.md	39	70712394bd1c	-	0	pose warm-up, fake-like, follower-selling and spam-folder cases
@@ -25,10 +25,10 @@ evals/compliance/questions-4.md	263	eca296b626dd	af01d9fb08be	2	quiz redaction, 
 evals/compliance/questions-4hb.md	19	940fcdcdbde8	-	0	quiz when a property advert may run without permit
 evals/compliance/questions-5.md	45	c771499b3c71	-	0	quiz media decree, VAT periods, reverse charge, children, flag
 evals/compliance/questions.md	274	7e9e422f376e	880553a0fd35	2	quiz regulator, permits, discounts, data, cookies, calls, crime law
-evals/compliance/rubric-cu.md	68	404c9014b817	-	0	mark eight Meta creative screenings for senior detail
-evals/compliance/rubric-mastery.md	110	aed33fcdc01f	0e98abe06f48	3	mark eight deep cases from AI-answer ads to WhatsApp
-evals/compliance/rubric-w3.md	50	955d9735f9c4	-	0	mark three Central Bank continuity and outsourcing answers
-evals/compliance/rubric.md	166	44574154a44d	9c58646c927d	1	mark recording, AI tool, clone, gifting, takedown and U03 cases
+evals/compliance/rubric-cu.md	68	52aa2f320c11	-	1	mark eight Meta creative screenings for senior detail
+evals/compliance/rubric-mastery.md	111	af23c9b1b2e5	-	4	mark eight deep cases from AI-answer ads to WhatsApp
+evals/compliance/rubric-w3.md	50	b9178b3219c4	-	1	mark three Central Bank continuity and outsourcing answers
+evals/compliance/rubric.md	166	b4839e1f5c49	-	2	mark recording, AI tool, clone, gifting, takedown and U03 cases
 evals/compliance/scenarios-cu.md	48	e9dc20951083	-	0	pose eight Meta creative cases for a ruling each
 evals/compliance/scenarios-mastery.md	70	fab6710bb64e	-	0	pose billboard, permits, old list, barista and WhatsApp cases
 evals/compliance/scenarios-w3.md	27	8576b0361d8a	ae762fb6c737	1	pose board review, platform change and no-objection questions for banks
@@ -42,11 +42,11 @@ evals/compositor/h5-questions-2.md	183	c2c4c2b7d2a5	fd7f08c0dc04	1	quiz depth re
 evals/compositor/h5-questions.md	193	ec0a9ff2596e	87d1e0c31d95	1	quiz keying, roto, AI mattes, lens, blur and haze
 evals/compositor/m9-questions.md	256	fb4e583b29ef	597614cfa58d	1	quiz banding, cryptomatte, glow, repair, capture and script review
 evals/compositor/questions-bar.md	171	19d5c9fbb507	908ae82da523	1	quiz matte acceptance, enlargement, stills order, credentials, cloud cut-outs
-evals/compositor/rubric-bar.md	131	8e45dbcff79a	8e404d228cad	2	mark roto, removal, relight, enlargement and client-note briefs
+evals/compositor/rubric-bar.md	131	a913f0df37d2	-	3	mark roto, removal, relight, enlargement and client-note briefs
 evals/compositor/rubric-e1r2.md	16	bf6df20c3ed0	-	0	give pass notes for tolerance, estimate and tracker cases
-evals/compositor/rubric-stretch.md	239	e2b532fee93a	77676d6aa5e3	2	mark five studio-grade jobs from fireball to national film
+evals/compositor/rubric-stretch.md	239	91398ec3c721	-	3	mark five studio-grade jobs from fireball to national film
 evals/compositor/rubric-u13.md	23	10e53f1515ed	-	0	mark halo width and linear-light contrast answers
-evals/compositor/rubric.md	190	ba622463b287	4c7d90b8dca2	1	mark fourteen placement, refusal, matte and colour cases
+evals/compositor/rubric.md	190	d28bbe491061	-	2	mark fourteen placement, refusal, matte and colour cases
 evals/compositor/scenarios-bar.md	73	8966ccc7a8fd	4efc285f0df5	3	pose nine desk-brief, delivery and credential situations
 evals/compositor/scenarios-e1r2.md	20	c090ed6b1edd	-	0	pose tolerance, proxy, estimate and track-proof practice
 evals/compositor/scenarios-stretch.md	137	b282c1fb8b2a	7eb76ccd2ac6	2	give trailer, iftar, perfume, bakery and airline jobs
@@ -68,17 +68,17 @@ evals/copywriter/questions-mastery.md	69	27cb7e29c4c0	-	0	quiz creator scripts, 
 evals/copywriter/questions.md	66	85ce490628ea	-	0	quiz claim checking, screen writing, names and press releases
 evals/copywriter/rubric-a18.md	24	396f32dffc03	-	0	mark text hygiene, SMS test and store submission answers
 evals/copywriter/rubric-ambition-first.md	75	b86bcf16cadf	-	0	fail flat headlines, reward concrete true ambitious first screens
-evals/copywriter/rubric-assessment.md	44	084d66307e6c	-	0	mark honest outside assessments from limited page looks
-evals/copywriter/rubric-bar.md	139	37b5e249187a	dde8dcbcc88c	1	mark gender, search, seasonal, coaching and test-reading answers
-evals/copywriter/rubric-cu.md	71	5823c432987b	-	0	require refusals of fake scarcity, reviews and before-after
+evals/copywriter/rubric-assessment.md	44	53c4f8a9417c	-	1	mark honest outside assessments from limited page looks
+evals/copywriter/rubric-bar.md	140	5b465dcece3d	-	2	mark gender, search, seasonal, coaching and test-reading answers
+evals/copywriter/rubric-cu.md	71	9566a5506f67	-	1	require refusals of fake scarcity, reviews and before-after
 evals/copywriter/rubric-first-screen.md	33	9fea6ccdaddb	-	0	mark company headlines, status lines and missing numbers
 evals/copywriter/rubric-fx.md	31	3eb689278087	-	0	mark calque fixes, full Arabic delivery and number agreement
-evals/copywriter/rubric-iq-hooks.md	217	7138b8274689	d62cad62f126	3	mark ten hook and script jobs across platforms
+evals/copywriter/rubric-iq-hooks.md	218	98cc91210214	-	4	mark ten hook and script jobs across platforms
 evals/copywriter/rubric-r2.md	39	dd47d65f5f52	-	0	mark routing to files for disputed or thin facts
-evals/copywriter/rubric-sectors.md	90	4e468c0b45c4	-	0	mark clinic, government, gifting, hospitality and food copy
-evals/copywriter/rubric-stretch.md	173	5f3a826b01fb	2c9e1b516b92	2	mark flagship launch, recall, radio, instalment, tailoring jobs
+evals/copywriter/rubric-sectors.md	90	e55fb6f740b9	-	1	mark clinic, government, gifting, hospitality and food copy
+evals/copywriter/rubric-stretch.md	173	1c14434e9634	6704dae5026c	4	mark flagship launch, recall, radio, instalment, tailoring jobs
 evals/copywriter/rubric-u12.md	26	8e12c17e478e	-	0	mark instalment amounts and proofreader error counting
-evals/copywriter/rubric.md	259	bacc85704d8b	2fcc760fee38	2	mark seventeen core jobs from voice guide to hooks
+evals/copywriter/rubric.md	258	44426dcaaf37	-	3	mark seventeen core jobs from voice guide to hooks
 evals/copywriter/run-ambition-first.md	17	07247694d2d5	-	0	record a word scan; no live run yet
 evals/copywriter/scenarios-2.md	55	fe32e048ec85	-	0	give script, slogan, national day, edit and product jobs
 evals/copywriter/scenarios-3.md	34	ea4d04e27e5c	-	0	give conflicting claims, claim log and screen rewrite
@@ -107,9 +107,9 @@ evals/costing-analyst/m5-questions.md	152	1344cf7a590b	821bffa46d16	1	quiz estim
 evals/costing-analyst/questions.md	174	5daec3da26ea	d81e1823dd74	1	quiz sheet rules, rates, pass-throughs, rounds and refresh
 evals/costing-analyst/rubric-4fy.md	44	b6dfd58a4d6b	9c1c36c61d5a	1	mark plan choice, shooter prices and missing sources
 evals/costing-analyst/rubric-a18.md	21	8fc75a6814ba	-	0	mark tool overhead, readiness and service line answers
-evals/costing-analyst/rubric-stretch.md	57	02c0e96031fb	cae771604c2d	2	mark five hard sheets from launch to tiny logo
+evals/costing-analyst/rubric-stretch.md	58	a35ccb332f70	-	3	mark five hard sheets from launch to tiny logo
 evals/costing-analyst/rubric-u08.md	10	0fbd657e847b	-	0	mark tier sheets and a rival price answer
-evals/costing-analyst/rubric.md	105	a0e1cf986e15	eb22579842d7	1	mark eleven cost sheet cases and refusals
+evals/costing-analyst/rubric.md	105	a3d0959d4c68	-	2	mark eleven cost sheet cases and refusals
 evals/costing-analyst/scenarios-4fy.md	34	19f26de76f35	e6b224f713ad	1	give vague, footage-less and unpriced service cases
 evals/costing-analyst/scenarios-a18.md	15	8bbcfe5e0a2c	-	0	give overhead, pass rate, talent and missing counts
 evals/costing-analyst/scenarios-stretch.md	87	6d8357f0fd0c	b97db76a048b	2	give launch, overrun, Ramadan, shoot and tiny jobs
@@ -133,22 +133,22 @@ evals/creative-director/questions-part-b.md	72	6871f2ec1503	77bd8f05edfd	2	quiz 
 evals/creative-director/questions.md	128	b66672581d4d	-	0	quiz route difference, honest pictures and Ramadan craft
 evals/creative-director/rubric-ambition-first.md	59	15bc9ca34ddd	-	0	mark flat routes, send-back notes and bold rewrites
 evals/creative-director/rubric-ambition.md	30	39f5ab6e0ba9	-	0	mark ordinary sets sent back and loop limits
-evals/creative-director/rubric-assessment.md	39	f9122df3817e	-	0	mark copy assessment and overreaching recommendation reviews
+evals/creative-director/rubric-assessment.md	39	d73a69e44f8b	-	1	mark copy assessment and overreaching recommendation reviews
 evals/creative-director/rubric-b17.md	23	ab97131fff0c	6ebd9309d9e5	1	mark government design, accessibility policy and sign language
-evals/creative-director/rubric-bar.md	117	9a1e5e6f8a66	502012e17e6c	2	mark coaching, vendors, awards, juries and hire requests
-evals/creative-director/rubric-cu.md	74	3f4aae9101bf	-	0	mark ad format choice, risky formats and shortcuts
+evals/creative-director/rubric-bar.md	117	474d71b7a70c	-	3	mark coaching, vendors, awards, juries and hire requests
+evals/creative-director/rubric-cu.md	74	cc6a298f526f	-	1	mark ad format choice, risky formats and shortcuts
 evals/creative-director/rubric-e1r2.md	24	9dcc09fa52dc	a4ecad07bdf6	1	mark briefs, sign-off, conflicts, reserve and budget cuts
-evals/creative-director/rubric-ftr.md	36	7c0d246b7910	-	0	mark vague briefs, direction approval and missed rules
+evals/creative-director/rubric-ftr.md	36	3ce973f229bc	-	1	mark vague briefs, direction approval and missed rules
 evals/creative-director/rubric-fx.md	19	b67befab3506	-	0	mark ownable idea and hero film tests
 evals/creative-director/rubric-iq-story.md	275	a7adafae2622	b8fdbe213581	2	mark ten story, headline, page and Arabic briefs
 evals/creative-director/rubric-part-b.md	26	c8bf8ab7fbdd	-	0	mark creator brief, campaign kit and weak notes
-evals/creative-director/rubric-season.md	49	8a0e808469b4	6de24539de8a	2	mark greeting, fasting hour, Eid switch and lessons
-evals/creative-director/rubric-sectors.md	67	c9c44c1ba233	020429e2ec28	1	mark property, government, luxury, hotel and pack work
+evals/creative-director/rubric-season.md	50	86603db351c1	-	3	mark greeting, fasting hour, Eid switch and lessons
+evals/creative-director/rubric-sectors.md	69	372b09ede16a	-	2	mark property, government, luxury, hotel and pack work
 evals/creative-director/rubric-senior.md	31	c9e45af4eb61	-	0	mark reference-led refusals of beginner design
-evals/creative-director/rubric-stretch.md	197	ba11b8208377	f478674af01b	4	mark five top-tier film, crisis, identity and campaigns
+evals/creative-director/rubric-stretch.md	200	f753245c543f	-	5	mark five top-tier film, crisis, identity and campaigns
 evals/creative-director/rubric-u12.md	64	2786abc606c3	-	0	mark quotes, conflicting notes, dates and line widths
 evals/creative-director/rubric-w4.md	10	bfa0d307a6b1	-	0	mark government pattern and gold button values
-evals/creative-director/rubric.md	286	860b2804ecd2	-	0	mark twenty core creative director scenarios
+evals/creative-director/rubric.md	286	a060c70912f2	-	1	mark twenty core creative director scenarios
 evals/creative-director/scenarios-2.md	51	54db061ebb13	-	0	give routes, imitation, testimonial and weak brief cases
 evals/creative-director/scenarios-ambition-first.md	36	c5893aaa62cc	-	0	give safe routes, brief order and flattened checks
 evals/creative-director/scenarios-ambition.md	25	9ceb4b525f45	-	0	give ordinary concepts, send-back notes and loops
@@ -181,10 +181,10 @@ evals/crm-email-specialist/f7-questions.md	119	f7e7da08e515	-	0	Stage DMARC, bul
 evals/crm-email-specialist/g6-questions-2.md	177	e88d1d273b46	-	0	Choose attribution, holdouts, integrations and sending IP for small firms
 evals/crm-email-specialist/g6-questions.md	160	5c0643493f4b	-	0	Know bulk thresholds, RTL email build and inbox placement limits
 evals/crm-email-specialist/questions-bar.md	167	2a32ed35d5a0	80bbcc8d61de	1	Cite DM reply limits, platform settings and mis-send first steps
-evals/crm-email-specialist/rubric-bar.md	123	be4a6b183faf	d7ed2d167c78	3	Mark launch scenarios on consent, throttling and honest platform handover
-evals/crm-email-specialist/rubric-cu.md	72	62724ec0fab6	e2bc3a31ab2f	1	Mark segment, occasion, profiling and service versus marketing judgments
-evals/crm-email-specialist/rubric-dl.md	57	7bd57411222d	d91ff802d94e	1	Mark which deliverability answer protects the sending domain best
-evals/crm-email-specialist/rubric-stretch.md	130	48d66483dfed	3c98bbde436b	1	Mark three hardest cases on incident, scoring and small budget
+evals/crm-email-specialist/rubric-bar.md	126	6da15b2f814d	-	4	Mark launch scenarios on consent, throttling and honest platform handover
+evals/crm-email-specialist/rubric-cu.md	75	4a0743101815	-	2	Mark segment, occasion, profiling and service versus marketing judgments
+evals/crm-email-specialist/rubric-dl.md	60	68d4968330db	-	2	Mark which deliverability answer protects the sending domain best
+evals/crm-email-specialist/rubric-stretch.md	133	0ce35c3bf41a	-	2	Mark three hardest cases on incident, scoring and small budget
 evals/crm-email-specialist/rubric-u04.md	20	f5c82d34409c	-	0	Check that dated rate-card figures and phone formats are right
 evals/crm-email-specialist/rubric-u06.md	56	f479349c7c82	-	0	Check the right CRM file opens and its key line is used
 evals/crm-email-specialist/rubric-w3.md	13	74c47ba3d24c	-	0	Check the inline image identifier fix is exact and tested

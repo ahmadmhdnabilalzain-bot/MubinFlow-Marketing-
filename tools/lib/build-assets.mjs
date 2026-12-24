@@ -32,11 +32,11 @@ export function buildInputs(order, concept, deps = {}) {
   const files = [...(mark ? [mark] : []), ...screens.found.map((s) =>
     s.file)];
   const films = motionFiles(order);
-  const page = designRich(order)?.routes?.find((r) => r.kind !== 'live-3d')
-    ?.page ?? 'index.html';
+  const pages = ['the opening page', ...(designRich(order)?.pages ?? [])]
+    .join(', ');
   files.push(...films);
-  const uses = [films.length && `the motion files stand once, on ${page} `
-    + 'alone: one <video> with the still as its poster, preload="none", '
+  const uses = [films.length && `the motion files stand on ${pages}, `
+    + 'and no other: one <video> with the still as its poster, preload="none", '
     + 'controls, never autoplay, and a data-src <source> each for the phone '
     + 'file (media="(max-width: 767px)") and the desktop file',
   mark && 'the header shows the wordmark file as an image',

@@ -24,8 +24,8 @@ skills/graphic-designer/library/m7/index.md	37	670cf6360f40	-	0	choose the compo
 skills/graphic-designer/library/m7/store-screenshots.md	103	1aece6867189	-	0	size and lay out app store screenshots
 skills/graphic-designer/library/m7/uae-print-and-sign-market.md	93	22626e3c24e1	e195aca0ca0b	1	brief vendors and plan sign permit artwork
 skills/graphic-designer/library/m7/variable-fonts.md	80	071bec0ca2e1	60136db84211	1	use or design variable fonts
-skills/graphic-designer/playbooks/ai-images.md	146	7ecdc3615b6f	5749ca993f11	2	generate, repair and label model pictures
-skills/graphic-designer/playbooks/art-direction-and-junior-review.md	146	dc7f7916df90	-	0	direct and review another maker's design work
+skills/graphic-designer/playbooks/ai-images.md	147	5749ca993f11	8dd440894f37	2	generate, repair and label model pictures
+skills/graphic-designer/playbooks/art-direction-and-junior-review.md	146	dc7f7916df90	bd0b5e6e4f77	1	direct and review another maker's design work
 skills/graphic-designer/playbooks/assess-new-client.md	174	43cac1be2592	-	0	assess a client's visual identity from outside
 skills/graphic-designer/playbooks/banners.md	113	eedc32e66b0e	03521a8efba2	1	build a display banner set within caps
 skills/graphic-designer/playbooks/bilingual.md	117	6793fb56df32	-	0	lay out Arabic and English as siblings
@@ -33,7 +33,6 @@ skills/graphic-designer/playbooks/build-a-modular-kit.md	136	64993d6a074e	-	0	tu
 skills/graphic-designer/playbooks/deliver-and-check-a-video.md	97	758d8baccf5b	-	0	probe, check and submit a finished video
 skills/graphic-designer/playbooks/export-handoff.md	80	75dd29584af2	-	0	export, name, manifest and hand off assets
 skills/graphic-designer/playbooks/flows-and-wireframes.md	143	f7ff83238895	4fb20eef779b	1	draw flows and grey wireframes before polish
-skills/graphic-designer/playbooks/image-prompts-before-the-quote.md	75	c6402a1db548	2fc15e33f836	1	write the month's image prompts after intake
 skills/graphic-designer/playbooks/incident-response.md	144	25e5ef77c1aa	-	0	audit and fix a fault on live assets
 skills/graphic-designer/playbooks/logo-identity.md	159	d7affa9f5cc5	324c487c6b4d	1	apply a signed identity into variants and data
 skills/graphic-designer/playbooks/paid-ads.md	168	3b7fb94a6a50	-	0	build ad variants and reconcile lead counts
@@ -46,8 +45,8 @@ skills/graphic-designer/playbooks/release-unsigned-work.md	156	f6ad2a0a0d92	eb4d
 skills/graphic-designer/playbooks/scope-and-estimate-design.md	237	a7dfbd94073a	f91f773b6357	1	estimate design hours and set phases
 skills/graphic-designer/playbooks/self-check.md	84	471d216798dd	-	0	check a finished piece before submitting it
 skills/graphic-designer/playbooks/shot-list-per-frame.md	82	3648686e6165	-	0	brief each picture frame before making it
-skills/graphic-designer/playbooks/small-printed-piece.md	138	6359de900ef9	a6c1026d327b	1	design a voucher, tag or small card
-skills/graphic-designer/playbooks/social-carousel.md	165	87907e7c2d18	83c5a73df769	1	build a social post or carousel
+skills/graphic-designer/playbooks/small-printed-piece.md	138	e26e61e4c15c	-	1	design a voucher, tag or small card
+skills/graphic-designer/playbooks/social-carousel.md	165	83c5a73df769	0ac651d467ab	1	build a social post or carousel
 skills/graphic-designer/playbooks/template-system.md	101	4bd81b10e63b	c4ce81e36076	1	make on-brand templates others can fill
 skills/graphic-designer/playbooks/usability-check.md	139	1535c041fe0f	-	0	run a heuristic review and blind visitor test
 skills/graphic-designer/playbooks/web-brand-assets-and-icons.md	105	486442ad5e43	-	0	build favicons, lockups, icons and share images
@@ -107,8 +106,8 @@ skills/gulf-reader/templates/review-attested-usage-sheet.md	50	82ee508ede5f	-	0	
 skills/gulf-reader/templates/review-read-report.md	49	d6f55aeb4b32	-	0	fill the read report fields
 skills/gulf-reader/tools.md	101	1e1d7b71a870	8d6777a325bc	1	know each tool's reach and blind spots
 skills/gulf-reader/uae.md	71	d7475fadad5a	-	0	apply UAE calendar and language facts
-skills/gulf-reader/playbooks/read-a-business-website.md	167	580f07822f8e	6ab4086f5c34	2	read a website's Arabic pages for trust
-skills/gulf-reader/sources.md	971	59e363bb3548	59e363bb3548	0	record sources behind gulf-reader tags
+skills/gulf-reader/playbooks/read-a-business-website.md	167	6ab4086f5c34	fde230dd088c	3	read a website's Arabic pages for trust
+skills/gulf-reader/sources.md	971	59e363bb3548	-	0	record sources behind gulf-reader tags
 skills/industry-playbooks/SKILL.md	103	1f6468ee493d	-	0	route a client to their sector playbook
 skills/industry-playbooks/automotive.md	228	f45108551ae6	-	0	price an enquiry for dealers, rentals, service centres
 skills/industry-playbooks/b2b-professional-services.md	260	6028e1a45a17	c02497e850ad	1	sell accounting and advisory with a deadline-led funnel
@@ -120,3 +119,4 @@ skills/industry-playbooks/financial-services.md	213	e39dd200df20	-	0	plan regula
 skills/industry-playbooks/fmcg.md	167	9cadfcd9f6d6	31b018d0a7ae	1	plan packaged goods for shelf, retail media and Ramadan
 skills/industry-playbooks/food-and-delivery.md	234	c134b28ac6f9	5b0ae74a83b5	1	move delivery customers to direct orders, time Ramadan
 skills/industry-playbooks/government.md	184	ef13d68fb052	61027c47f3dd	3	run a public-sector campaign through procurement and approvals
+skills/graphic-designer/playbooks/image-prompts-after-intake.md	75	2fc15e33f836	-	1	write the month's image prompts after intake

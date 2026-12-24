@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b69d08181e",
+   "hash":"441b9cce5a",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -288,7 +288,7 @@
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"013e407571",
+   "hash":"69d3000950",
    "tags":[
    "check","line","date","done","proposal","costing","price","client"
   ],"sections":[
@@ -623,16 +623,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"5a4b91717a",
+   "hash":"3f85ed6f27",
    "tags":[
-   "work","orders","terms","client","contract","never","s5801","article"
+   "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
    [17,2,"What the 2026 civil law changes for drafting"],
    [57,2,"Structure"],
    [93,2,"Choosing a contract structure for a brief"],
-   [120,2,"New orders"],
-   [152,2,"Termination and handover"]
+   [121,2,"New orders"],
+   [153,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -757,9 +757,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"e4599fcc1a",
+   "hash":"9aa0dd74c7",
    "tags":[
-   "cash","client","months","date","days","forecasting","weight","agency"
+   "client","cash","months","date","days","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -1121,9 +1121,9 @@
   ]},
   {"file":
    "culture.md",
-   "hash":"2bf97ad7fa",
+   "hash":"63c72b7bfb",
    "tags":[
-   "client","rules","team","works","behaviours","culture","written",
+   "client","rules","works","team","behaviours","culture","agent",
    "blameless"
   ],"sections":[
    [1,1,"Culture, rhythm and internal communication"],
@@ -1134,8 +1134,8 @@
    [55,2,"Internal communication"],
    [65,2,"Recognition"],
    [72,2,"Remote and multi-office work"],
-   [81,2,"Traps"],
-   [89,2,"Choosing"]
+   [82,2,"Traps"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1522,26 +1522,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"06958e32ae",
+   "hash":"fdd5f43d72",
    "tags":[
-   "price","costing","sheet","client","owner's","package","periods",
-   "fixed"
+   "price","sheet","costing","client","package","owner's","periods",
+   "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
-   [66,2,"Decision points"],
-   [82,2,"Services sold"],
-   [93,2,"Internal sheet"],
-   [100,2,"Sign off a request-routing"],
-   [111,2,"The small-client ladder"],
-   [142,3,"Equity for fees"],
-   [150,3,"Food and health claims at small scale"],
-   [161,3,"The reply"],
-   [167,2,"Quality gate"],
-   [174,2,"Output"],
-   [179,2,"Failure modes"],
-   [188,2,"Effort"],
-   [192,2,"Choosing"]
+   [67,2,"Decision points"],
+   [84,2,"Services sold"],
+   [95,2,"Internal sheet"],
+   [102,2,"Sign off a request-routing"],
+   [113,2,"The small-client ladder"],
+   [143,3,"Equity for fees"],
+   [151,3,"Food and health claims at small scale"],
+   [162,3,"The reply"],
+   [168,2,"Quality gate"],
+   [175,2,"Output"],
+   [180,2,"Failure modes"],
+   [189,2,"Effort"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1577,7 +1577,7 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"152ea00399",
+   "hash":"a894dd091d",
    "tags":[
    "written","agent","room","price","client's","award","decision",
    "pitches"
@@ -1662,7 +1662,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"5f5983f7d4",
+   "hash":"a8ba8f5867",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
    "costed"

@@ -1,7 +1,7 @@
 // The website motion step (LEDGER 5bb): film through the film road, 3D
 // made in advance through Blender, only where chosen, never else;
-// compressed for desktop and phone with a still; placed once, on the page
-// the design names. No paid call.
+// compressed for desktop and phone with a still; made once per site. No paid
+// call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
-import { madeMedia, planFromRecords } from './lib/rich-media-record.mjs';
+import { madeMedia } from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
 import { main } from './visual-flow.mjs';
@@ -20,9 +20,8 @@ import { stateOf } from './lib/website-state.mjs';
 register();
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
-const design = (kind, page) => ({ artifact: 'website-design', kind: 'make',
-  design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work',
-    ...(page ? { page } : {}) }],
+const design = (kind) => ({ artifact: 'website-design', kind: 'make',
+  design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work' }],
   references: ['https://example.com/'] } });
 const orderOf = (kind) => ({ job: 'INT-motion', motion: { motion: kind },
   records: [design(kind)] });
@@ -143,28 +142,6 @@ test('no render machine and no matching route are refused', async () => {
   const other = await motionMaker({ motionFilm: film })(ctxOf({
     ...orderOf('film'), records: [design('live-3d')] }));
   assert.match(other.message, /design names no film/);
-});
-
-test('the media stands once, on the page the design names', () => {
-  const src = path.join(temp(), 'INT-hero.mp4');
-  fs.writeFileSync(src, 'bytes');
-  const order = { records: [design('film', 'work.html'), {
-    artifact: 'website-motion', kind: 'make', files: [src] }] };
-  const site = temp();
-  fs.mkdirSync(path.join(site, 'assets'));
-  fs.copyFileSync(src, path.join(site, 'assets/INT-hero.mp4'));
-  const page = (f, has) => fs.writeFileSync(path.join(site, f), has
-    ? '<video data-src="assets/INT-hero.mp4"></video>' : '<p>x</p>');
-  page('index.html', false);
-  page('work.html', true);
-  assert.deepEqual(planFromRecords(order, site).problems, []);
-  page('index.html', true);
-  assert.match(planFromRecords(order, site).problems.join(),
-    /index\.html.*only work\.html/);
-  page('index.html', false);
-  page('work.html', false);
-  assert.match(planFromRecords(order, site).problems.join(),
-    /work\.html does not show/);
 });
 
 test('a choice made after the design sends the order to design', () => {

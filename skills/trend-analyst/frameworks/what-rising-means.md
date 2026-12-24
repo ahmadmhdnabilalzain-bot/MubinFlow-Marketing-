@@ -34,8 +34,11 @@ hoped for. These are agency rules of thumb [judgment].
   is at least 1.5 times the same accounts' median for other posts.
 
 A thing that meets one rule is a **sign**. Two rules from two
-different kinds of source make it **rising**. A sign goes under
-"watch" in the note, never under a call to ride.
+different kinds of source make it **rising**; for search that means
+the 2.0 ratio. A search ratio from 1.25 with z of 3 or more is an
+**early sign** ([trend-statistics](../library/l9/trend-statistics.md)):
+watched, never sold as rising. A sign or early sign goes under "watch"
+in the note, never under a call to ride.
 
 The kinds of source are three: search interest; the public posts of
 named accounts (`public_read`); a platform's own list or chart, read
@@ -86,9 +89,9 @@ the 2.0 ratio and three days above; a day count alone never meets it.
 
 Rimal, Wed 2026-12-16. A pour-over reel format. Posts rule: 4 of 9
 named accounts posted it in 14 days, none the client; earlier 28 days
-had 1 post. Counts 11 over 6 give 1.83: that is the ratio, but the
-rule is a count (3 accounts, at most 1 earlier post), so it is met,
-thin by one post. Search rule: 7-day mean over 28-day mean is 1.6,
+had 1 post. The rule is a count (3 accounts, at most 1 earlier post),
+not a ratio, so it is met, with the earlier count at its limit of
+one. Search rule: 7-day mean over 28-day mean is 1.6,
 under the 2.0 floor, and four days above the earlier mean (floor
 three). The ratio is not met, so only one rule is met: a sign.
 

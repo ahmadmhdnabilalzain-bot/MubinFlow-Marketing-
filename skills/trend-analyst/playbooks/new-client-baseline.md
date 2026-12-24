@@ -9,8 +9,8 @@ first `trend-watch`.
 ## Inputs
 
 `research-dossier` v1; the client's set-up choices (platforms,
-languages); the 24-piece `content-calendar` (planned before the
-quote) or the first month's.
+languages); the first month's
+`content-calendar` (16 or 30 pieces, by package).
 
 ## Steps
 

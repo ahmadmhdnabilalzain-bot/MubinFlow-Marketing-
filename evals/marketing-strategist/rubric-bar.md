@@ -2,6 +2,9 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
+
 ## Scenario B1
 - 0: ten moments all funded, boards bought without a permit check.
 - 1: lists the dates only.

@@ -3524,6 +3524,10 @@
    "why": "the map of craft guides by work, not guidance"
   },
   {
+   "match": "org/film-model-results.json",
+   "why": "a kept record of model comparisons: data the film gate reads"
+  },
+  {
    "match": "org/research-sources.json",
    "why": "addresses the research step may read"
   },
@@ -3882,6 +3886,10 @@
   {
    "match": "org/gen-loop-skip.json",
    "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
+   "match": "org/rejected-pieces.json",
+   "why": "a gate's own data; the rule is in the ledger"
   },
   {
    "match": "org/option-sites.json",

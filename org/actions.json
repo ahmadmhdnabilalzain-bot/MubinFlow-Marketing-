@@ -34,6 +34,8 @@
    "makes": ["text", "picture", "website", "social"],
    "why": "the owner's bar: a person reads as photographed (4zi)",
    "craft": {"work": "picture-write", "people": true},
+   "guides": [["skills/media-generation/film-method.md"]],
+   "judgeGuides": [["skills/media-generation/film-method.md"]],
    "signals": [
     {
      "join": [
@@ -169,6 +171,7 @@
    "makes": ["text", "film", "social"],
    "why": "the owner: a scenario must open storyline and hooks (4zn)",
    "guides": [
+     ["skills/media-generation/film-method.md"],
      ["@words/ws5-creator-founder-scripts.md"],
     ["@copy/frameworks/hook-starter-bank.md"],
     [
@@ -195,6 +198,7 @@
     "\\b(storyboard|spoken lines|beats? of the (film|reel))\\b"
    ],
    "judgeGuides": [
+    ["skills/media-generation/film-method.md"],
     ["@copy/frameworks/ad-script-craft.md", "Failure modes"],
     ["@taste/great-hook-script-story.md"],
     ["@judge/standards-story.md"]

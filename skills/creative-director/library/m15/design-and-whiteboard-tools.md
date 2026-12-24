@@ -82,10 +82,10 @@ used. Every fact is from the vendor's own page, read on the date above.
   self-host.
 - Penpot: fits ownership and open formats; does not fit a team that
   will not run a server or pay for hosting.
-- FigJam or Miro: fits a client workshop; Miro Free does not fit a
+- FigJam or Miro: fits a shared idea board; Miro Free does not fit a
   studio with many live boards.
 - Excalidraw: fits a quick sketch and an open file; does not fit a
   formal review.
 Why not the nearest alternative (4gx): one tool for everything is
 simpler, but a whiteboard cannot hold a layout system and a layout tool
-is slow for a workshop.
+is slow for exploring.

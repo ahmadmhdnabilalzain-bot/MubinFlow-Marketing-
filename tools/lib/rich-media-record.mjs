@@ -8,6 +8,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { needsNone }
+  from '../../packages/site-check/src/bar/rich-media.mjs';
 
 export const KINDS = ['live-3d', 'film', 'made-3d'];
 export const PLAN_FILE = 'rich-media.json';
@@ -15,6 +17,16 @@ const FILM = /\.(mp4|webm|mov)$/i;
 const STILL = /\.(webp|avif|jpe?g|png)$/i;
 const LIVE = /getContext\(\s*['"](webgl2?|experimental-webgl)|WebGLRenderer/;
 const list = (v) => (Array.isArray(v) ? v : []);
+
+/** The further pages a design may name; the opening page always counts. */
+function pageProblems(pages) {
+  if (pages === undefined) return [];
+  if (!Array.isArray(pages) || !pages.every((x) => /^[a-z0-9-]+$/.test(x))) {
+    return ['website-design: "pages" is a list of page names (5bb)'];
+  }
+  return pages.filter(needsNone).map((x) => `website-design: the ${x} page `
+    + 'needs none of the three: do not name it (5bb)');
+}
 
 /** Why a design's choice is refused; [] when it stands. */
 export function richProblems(rich) {
@@ -31,6 +43,7 @@ export function richProblems(rich) {
       out.push(`website-design: ${r.kind} says no why`);
     }
   }
+  out.push(...pageProblems(rich.pages));
   const refs = list(rich.references);
   if (!refs.length || !refs.every((u) => /^https:\/\/\S+\.\S+/.test(u))) {
     out.push('website-design: name the reference sites it follows '
@@ -70,27 +83,6 @@ export function madeMedia(order) {
 export const motionFiles = (order) => [...madeMedia(order).values()]
   .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
 
-/** The page each route's media stands on, once: the design's `page`. */
-function pageProblems(dir, all, routes, choice) {
-  const pages = all.filter((f) => /\.html?$/i.test(f)).map((f) => ({
-    name: path.relative(dir, f).split(path.sep).join('/'),
-    text: fs.readFileSync(f, 'utf8') }));
-  return routes.filter((r) => r.kind !== 'live-3d' && r.files?.length)
-    .flatMap((r) => {
-    const page = choice.routes.find((x) => x.kind === r.kind).page
-      ?? 'index.html';
-    const holds = pages.filter((p) => r.files.some((f) =>
-      p.text.includes(path.posix.basename(f)))).map((p) => p.name);
-    const others = holds.filter((n) => n !== page);
-    if (others.length) {
-      return [`website-build: ${r.kind} media stands on ${others.join(', ')}; `
-        + `it stands once, on only ${page}`];
-    }
-    return pages.some((p) => p.name === page) && !holds.length
-      ? [`website-build: ${page} does not show the ${r.kind} media`] : [];
-  });
-}
-
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
     : [path.join(dir, e.name)]));
@@ -105,7 +97,9 @@ function filesOf(kind, dir, built, made) {
   return built.flatMap((f) => {
     const m = made.get(f.sha);
     if (!m) return [];
-    const fits = kind === 'film' ? FILM.test(f.path)
+    // a render from a model counts as made 3D, never as a film
+    const fits = kind === 'film'
+      ? FILM.test(f.path) && !m.rec.renderedFrom
       : Boolean(m.rec.renderedFrom);
     return fits ? [{ file: path.relative(dir, f.path).split(path.sep)
       .join('/'), from: origin(m.rec) }] : [];
@@ -157,8 +151,15 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
-  problems.push(...pageProblems(dir, all, routes, choice));
-  return { plan: { routes, references: choice.references }, problems };
+  const pages = list(choice.pages);
+  for (const key of pages) {
+    if (!all.some((f) => path.basename(f) === `${key}.html`)) {
+      problems.push(`website-build: the design names the page ${key} and the `
+        + 'build holds none');
+    }
+  }
+  return { plan: { routes, ...(pages.length ? { pages } : {}),
+    references: choice.references }, problems };
 }
 
 const text = (plan) => `${JSON.stringify(plan, null, 1)}\n`;

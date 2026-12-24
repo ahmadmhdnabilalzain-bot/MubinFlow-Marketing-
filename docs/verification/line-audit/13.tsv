@@ -16,7 +16,7 @@ skills/account-manager/examples/agency-recommendation-rimal.md	165	e4333eb66fda	
 skills/account-manager/examples/client-update-sahaab.md	69	a967439c2175	-	0	Shows a written weekly update with decisions, progress, results and owners.
 skills/account-manager/examples/escalation-rimal.md	85	67d3a94cfe9f	d9606c78b40b	7	Shows a red escalation: impact, words sent, options, redo at no charge.
 skills/account-manager/examples/field-work-and-reshoot-mina-grill.md	31	2c16234b6668	7939cd719072	2	Shows how a shoot line and reshoot would read once shoots are sold.
-skills/account-manager/examples/motion-choice.md	29	5b4edccb8d7d	-	0	Records the motion style the client chose and who builds it.
+skills/account-manager/examples/motion-choice.md	29	abcda89f0dfd	-	0	Records the motion style the client chose and who builds it.
 skills/account-manager/examples/najma-website-brief.md	81	e1b9beb819e6	6c6b875ca15c	1	Models a website brief: goals, pages, audience, proof and limits.
 skills/account-manager/examples/regulated-launch-rawda.md	86	4cbe379479b9	5d853c910a5a	2	Models claim verdicts, critical path and phased media for a regulated launch.
 skills/account-manager/examples/request-routing-tharwa.md	62	1e454c5c6cde	383f313ae3cb	2	Routes extra videos to a new order and keeps subtitles inside scope.
@@ -111,11 +111,11 @@ skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	
 skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
 skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.
 skills/account-manager/templates/website-brief.md	72	37781f51b64c	-	0	Shapes the single brief for a whole website with goals and pages.
-skills/account-manager/templates/website-motion-choice.md	43	a9b6898a558a	170039e929ab	1	Records whether the client chose static, 3D or animated motion.
+skills/account-manager/templates/website-motion-choice.md	44	38e3074882c1	-	1	Records whether the client chose static, 3D or animated motion.
 skills/account-manager/templates/work-request.md	58	f59c2f3abfcf	-	0	Shapes an internal brief from a client request with scope check.
 skills/account-manager/tools.md	91	ee0e9b76db86	-	0	Says which tools hold records and that messages go by app and email.
 skills/account-manager/uae.md	133	665b237c7e1b	c9d028b71940	2	Gives UAE calendar, hierarchy, language and data rules for accounts.
-skills/ai-search/SKILL.md	101	3d7ce52a1b6f	-	0	Routes AI search work and sets no-promise, release and method rules.
+skills/ai-search/SKILL.md	101	82bb0e78c628	-	1	Routes AI search work and sets no-promise, release and method rules.
 skills/ai-search/access-decision.md	152	904c94b32eaa	-	0	Helps the client decide which AI crawlers to allow or block.
 skills/ai-search/ai-agent-readiness.md	93	f2e3218d5fc1	-	0	Checks a site so AI agents can read, fill and buy safely.
 skills/ai-search/arabic-and-bilingual.md	124	0458140935d9	74d41425e5c4	1	Makes Arabic pages real, matched and measured apart from English.
@@ -131,7 +131,7 @@ skills/ai-search/paid-in-answers.md	230	234517c00df5	-	0	Says which AI ad produc
 skills/ai-search/playbooks/audit.md	141	fc55f21d99eb	-	0	Audits access, eligibility, facts, prompts and sources in eleven steps.
 skills/ai-search/playbooks/first-90-days.md	128	a48f014531be	-	0	Orders the 90 days: blockers, foundations, off-site, then measure.
 skills/ai-search/playbooks/snippet-format-test.md	68	481946ac4103	-	0	Tests snippet formats per language against an untouched control page.
-skills/ai-search/playbooks/wrong-facts.md	130	4cbfe0883ed2	17ea3eb6291d	2	Traces a false AI fact to its source and fixes it.
+skills/ai-search/playbooks/wrong-facts.md	131	2c214388b632	-	3	Traces a false AI fact to its source and fixes it.
 skills/ai-search/products.md	74	0540366fe764	-	0	Says how each AI product picks sources and what owners control.
 skills/ai-search/shopping-and-local.md	112	b53383cabb23	-	0	Keeps feeds and business profiles matching the site for AI answers.
 skills/ai-search/signposts.md	117	3e3a4aadc860	-	0	Ranks sitemaps, markup, feeds and llms files by real effect.

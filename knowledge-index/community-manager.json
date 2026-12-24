@@ -429,7 +429,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "affected-families-script.md",
-   "hash":"5854738a77",
+   "hash":"a2c374370b",
    "tags":[
    "line","number","route","time","names","person","answers","family"
   ],"sections":[
@@ -875,9 +875,9 @@
   ]},
   {"file":
    "religion-and-our-own-error.md",
-   "hash":"a8832d6642",
+   "hash":"be1b631fb4",
    "tags":[
-   "post","arabic","reply","line","comment","move","approved","class"
+   "post","arabic","reply","line","approved","comment","move","class"
   ],"sections":[
    [1,1,"Religion in a post: our own error, scholars' names, the…"],
    [5,2,"When to use"],
@@ -1859,23 +1859,23 @@
   ]},
   {"file":
    "run-an-advocate-programme.md",
-   "hash":"aeede12499",
+   "hash":"0d9a16beda",
    "tags":[
    "gift","advocate","client","post","thank","done","paid","consent"
   ],"sections":[
    [1,1,"Playbook: run an advocate programme"],
-   [7,2,"Trigger"],
-   [14,2,"Inputs"],
-   [20,2,"Steps"],
-   [48,2,"Decision points"],
-   [61,2,"Quality gate"],
-   [66,2,"Failure modes"],
-   [72,2,"Worked example"],
-   [80,2,"Effort"],
-   [85,2,"Platform rules that touch advocates (read 2026-12-14)"],
-   [97,2,"Advanced method: the register review"],
-   [106,2,"Traps"],
-   [113,2,"Choosing"]
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [18,2,"Steps"],
+   [46,2,"Decision points"],
+   [59,2,"Quality gate"],
+   [64,2,"Failure modes"],
+   [70,2,"Worked example"],
+   [78,2,"Effort"],
+   [83,2,"Platform rules that touch advocates (read 2026-12-14)"],
+   [95,2,"Advanced method: the register review"],
+   [104,2,"Traps"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",

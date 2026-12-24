@@ -2,9 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4aeda8f4b5",
+   "hash":"1e24a00045",
    "tags":[
-   "costing","read","frameworks","price","package","sheet","line","rate"
+   "costing","read","frameworks","price","package","sheet","client",
+   "line"
   ],"sections":[
    [15,1,"Costing Analyst"],
    [17,2,"Role in brief"],
@@ -128,30 +129,29 @@
  {"dir":"examples","files":[
   {"file":
    "field-work-restaurant-jewellery.md",
-   "hash":"d08cd036ed",
+   "hash":"d3357b37c0",
    "tags":[
-   "shoot","extras","clients","figure","items","video","voice-over",
-   "costing"
+   "shoot","extras","clients","figure","items","video","costing","talent"
   ],"sections":[
    [1,1,"Example: field work for a restaurant and a jewellery se…"],
-   [11,2,"Mina Grill (venue shoot and a voice-over)"],
-   [23,2,"Zahra Jewels (a product set and extras)"],
-   [33,2,"What the client sees"]
+   [11,2,"Mina Grill (venue shoot)"],
+   [22,2,"Zahra Jewels (a product set and extras)"],
+   [32,2,"What the client sees"]
   ]},
   {"file":
    "fit-to-budget-bakehouse.md",
-   "hash":"0b00707ba3",
+   "hash":"f694595d93",
    "tags":[
-   "film","method","budget","voice","brief","costed","lines","carousels"
+   "film","method","costed","voice","brief","budget","carousels","client"
   ],"sections":[
    [1,1,"Fit to a budget: Sidr Bakehouse"],
    [11,2,"1. The brief as written"],
-   [21,2,"2. Ceiling"],
-   [29,2,"3. The brief costed"],
-   [38,2,"4. Options"],
-   [46,2,"5. Recommendation"],
-   [51,2,"6. The voice artist"],
-   [59,2,"7. The line for the Account Manager"]
+   [22,2,"2. Ceiling"],
+   [30,2,"3. The brief costed"],
+   [39,2,"4. Options"],
+   [47,2,"5. Recommendation"],
+   [52,2,"6. The voice asked for"],
+   [57,2,"7. The line for the Account Manager"]
   ]},
   {"file":
    "hybrid-shoot-surf.md",
@@ -303,7 +303,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-client-line.md",
-   "hash":"825b7bb5a7",
+   "hash":"9dafd6095f",
    "tags":[
    "digits","line","english","arabic","client's","costing","counts",
    "brief"
@@ -424,9 +424,9 @@
   ]},
   {"file":
    "field-work-card.md",
-   "hash":"898eba8af6",
+   "hash":"a5410eb28f",
    "tags":[
-   "cost","line","figure","shoots","sources","other","three","date"
+   "cost","line","figure","shoots","sources","other","date","read"
   ],"sections":[
    [1,1,"Field-work card: shoots and other real-world services"],
    [15,2,"Map"],
@@ -436,8 +436,8 @@
    [54,2,"Each line carries"],
    [60,2,"Timing and revisions"],
    [66,2,"Worked (invented figures)"],
-   [75,2,"When the standard move is wrong"],
-   [83,2,"Choosing"]
+   [74,2,"When the standard move is wrong"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "gpu-render-lines.md",
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"df8fc8d571",
+   "hash":"ca2b8b0046",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -1291,18 +1291,18 @@
   ]},
   {"file":
    "quote-validity-and-new-orders.md",
-   "hash":"887d3a5b6a",
+   "hash":"f6dcb43b66",
    "tags":[
-   "sheets","change","price","quote","date","validity","client",
+   "sheets","change","price","date","quote","validity","client",
    "frameworks"
   ],"sections":[
    [1,1,"Quote validity, terms and request-routing pricing"],
-   [13,2,"Validity of a sheet"],
-   [28,2,"New orders"],
-   [44,2,"Worked"],
-   [51,2,"Terms"],
-   [59,2,"Traps"],
-   [65,2,"Choosing"]
+   [12,2,"Validity of a sheet"],
+   [27,2,"New orders"],
+   [43,2,"Worked"],
+   [50,2,"Terms"],
+   [58,2,"Traps"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "saas-seats-and-quotas.md",
@@ -1381,7 +1381,7 @@
   ]},
   {"file":
    "cost-field-work.md",
-   "hash":"19091354cf",
+   "hash":"6932e22b9d",
    "tags":[
    "line","price","shoots","sources","field-work","done","piece",
    "service"

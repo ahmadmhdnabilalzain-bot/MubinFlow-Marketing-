@@ -207,7 +207,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Verdict: Close.
 - Closes with: A Blender scene from the developer's model or renders, rendered
   on an L40S; mascots need a character sheet and a rig (see the mascot gap).
-- Proof PT13: Render a 15 s, 25 fps, 1080p tower reveal with wireframe, glow
+- Proof PT13: Render a 15 s, 24 fps, 1080p tower reveal with wireframe, glow
   and particles on RunPod L40S, Cycles; one Eevee proof first. Pass: camera
-  path smooth; 375 frames, no flicker; the reveal matches the storyboard; cost
+  path smooth; 360 frames, no flicker; the reveal matches the storyboard; cost
   within 20 per cent of estimate. Estimate USD 12.20.

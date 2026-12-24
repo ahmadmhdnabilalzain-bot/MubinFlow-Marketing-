@@ -180,7 +180,8 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - **Monthly total**: Fable worst case USD 43.76; 4hg mix USD
   25.95.
 - **One-off**: Fable USD 10.87; mix USD 4.05.
-- Email: Resend Pro USD 20 a month for 50,000 emails [S35498, read
+- Email (reference only: email is not sold, 4uf; order mail goes through
+  Microsoft): Resend Pro USD 20 a month for 50,000 emails [S35498, read
   2026-12-14]; Brevo Business USD 18 is the cheaper read. Files:
   crm-email-specialist `email-campaign`, `lead-nurture-renewal`.
   [estimate]

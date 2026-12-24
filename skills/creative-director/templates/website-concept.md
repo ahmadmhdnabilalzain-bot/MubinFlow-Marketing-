@@ -1,17 +1,15 @@
 # Template: website-concept
 
-The concept of a whole website: five landing-page designs, then, from
-the chosen one, the page map, the look, the tone and the 3D direction.
-Each landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it
-is written from the signed strategy and brand, before any route is
-fixed. The marketing strategist reads it for the fit to the client's
-business; the creative director signs it off; the client approves the
-idea, page map and tone before copy starts; the picture look is the
-creative director's choice in `website-concept-pictures`, not the
-client's. Length: three to five
-pages. Each field line says what a senior fills in; write "Not known:"
-and how it will be found where a fact is missing, or "Not applicable:"
-and why.
+The concept of a whole website: five landing-page designs, then, from the
+chosen one, the page map, the look, the tone and the 3D direction. Each
+landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it is written
+from the signed strategy and brand, before any route is fixed. The marketing
+strategist reads it for the fit to the client's business; the creative
+director signs it off; the client never sees or approves it, and picks among
+the pictures made from it (4ld). The picture look is the creative director's
+choice in `website-concept-pictures`, not the client's. Length: three to five
+pages. Each field line says what a senior fills in; write "Not known:" and
+how it will be found where a fact is missing, or "Not applicable:" and why.
 
 ```
 # Website concept (`website-concept`)
@@ -24,7 +22,7 @@ and why.
 - Built from: `client-brief` v<n>, `assessment-website` v<n> (the
   strategy and brand sheet too, when they exist)
 - Sign-off: `creative-director`, YYYY-MM-DD
-- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Client approval: Not applicable: the client picks pictures (4ld)
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## The idea

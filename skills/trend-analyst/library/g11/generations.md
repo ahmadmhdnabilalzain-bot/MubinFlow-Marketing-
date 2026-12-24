@@ -61,8 +61,9 @@ the family role differ [judgment].
   supports it. Misfit: product design, where need beats age.
 - Life stage: for most consumer briefs (student, first job, new
   parent, retiree); it explains money and time.
-- Interviews with five members: when the stakes are a campaign, not
-  a post; a label from a deck is never enough.
+- Interviews with five members, run by the client (we hold no calls):
+  when the stakes are a campaign, not a post; a label from a deck is
+  never enough.
 - Why not a youth panel from abroad: its answers are about another
   family system.
 

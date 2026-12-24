@@ -19,7 +19,7 @@ INT-motion-live-hero-site-phone.mp4  23274 bytes
 INT-motion-live-hero-site-still.jpg  13632 bytes
 INT-motion-live-hero-site.mp4  120541 bytes
 
-model blender, design c1, page index.html
+model blender, design c1
 costUsd 0.024364100000000003
 ```
 

@@ -35,8 +35,9 @@ one line per query: `go`, `fix` or `drop`, with counts and the day.
    the original ([query testing, Step 0](
    ../../social-listening/query-testing.md)). A stream rule sees only
    the first 280 characters.
-7. Write `go` (precision 0.8 or more, usable), `fix` or `drop`, with
-   the hour in Gulf time of the next re-run.
+7. Write `go` (precision 0.8 or more, usable; a silent query only as
+   a weekly sweep), `fix` or `drop`, with the
+   hour in Gulf time of the next re-run.
 
 ## Worked case
 

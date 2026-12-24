@@ -135,6 +135,6 @@ One row per consumer: `social-media-manager`, `creative-director`,
 - **Full plan** fits a hero film, a trailer or any piece with a paid call;
   a **short plan** (piece, routes, steps, rights) fits a single bumper
   that reads existing lines, with the rest written "Not applicable:".
-- **Every paid step is in the plan before the first call**; a step added
-  after is a change of scope, priced first.
+- **Every paid step is in the plan before the first call**; none is added
+  after it, and extra work is a new order.
 - **The score is the `creative-director`'s**, never the producer's.
