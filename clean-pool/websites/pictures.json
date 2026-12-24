@@ -270,5 +270,39 @@
     "stored": "20261224-204740-e-montfort-3-phone.webp"
    }
   ]
+ },
+ "pebble": {
+  "sheets": [
+   {
+    "file": "pebble-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "660e65d3f3ad1a7dabc5137ea90ff08b1763dbff73dc1f9ad28d750134d79294",
+    "bytes": 400790,
+    "stored": "20261224-205317-e-pebble-1-visit.webp"
+   },
+   {
+    "file": "pebble-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "ad4ef3b06cc77dcdc098091120851d16d912ff901f049409cdb788f30f9a3524",
+    "bytes": 379066,
+    "stored": "20261224-205324-e-pebble-2-motion.webp"
+   },
+   {
+    "file": "pebble-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "6bc740431566319375fb227efcbc984968c26884dd59eecdf32924d038b12723",
+    "bytes": 352398,
+    "stored": "20261224-205326-e-pebble-3-phone.webp"
+   }
+  ]
  }
 }
