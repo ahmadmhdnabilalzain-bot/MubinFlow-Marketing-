@@ -18,11 +18,10 @@ export type Part = { name: string; went: boolean };
 /** A post at Zernio; `parts` only when some of it did not go out. */
 export type Went = { id?: string; parts?: Part[] };
 
-export type Row = { id?: string; status?: string;
-  platforms?: { platform: string; status?: string;
-    platformOptions?: { contentType?: string } }[] };
+type Row = { id?: string; status?: string; platforms?: { platform: string;
+  status?: string; platformOptions?: { contentType?: string } }[] };
 
-export function wentOf(row: Row | null | undefined, partial: boolean): Went {
+function wentOf(row: Row | null | undefined, partial: boolean): Went {
   const parts = (row?.platforms ?? []).map((d) => ({ name: d.platform
     + (d.platformOptions?.contentType === "story" ? " story" : " post"),
   went: d.status !== "failed" }));

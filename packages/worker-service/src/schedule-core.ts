@@ -65,8 +65,7 @@ export type Planned = { accountId: string; publishAt: string };
 export type ScheduleState = { step: Step; since: string;
   linked: LinkedAccount[]; baseline?: Totals; planned: Record<string,
     Planned>; approvals: Record<string, ScheduleApproval>;
-  /** `done`: read back at Zernio as published, or as failed. */
-  sent: Record<string, { postId?: string; at: string; done?: boolean }>;
+  sent: Record<string, { postId?: string; at: string }>;
   failures: Record<string, number>; held: Record<string, string[]>;
   /** Times a post was sent back to the queue after a refusal. */
   attempts: Record<string, number>; asked: string[];

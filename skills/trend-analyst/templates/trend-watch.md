@@ -27,9 +27,6 @@ structure sits in the block below.
 - The rules used to call a thing rising, with their numbers.
 
 ## Rising
-- A row in the artefact's `rising` names `met`: the rules met (search,
-  posts, strength, list), two from two kinds of source; posts and
-  strength are one kind. Anything less is a sign: watch, not rising.
 - One entry per thing, at most 7, ranked by fit then speed. Fields:
   What (the thing, in its own words and Arabic where it has them);
   Kind (sound, hashtag, format, subject, search, video); Where seen

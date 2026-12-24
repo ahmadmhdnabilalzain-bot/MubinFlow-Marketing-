@@ -5,19 +5,19 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-61 commits touched the pool's map, scope, cards or door in the last day:
+74 commits touched the pool's map, scope, cards or door in the last day:
 - Mend ten found faults, each with a test that fails if it returns
-- Mend two links of the packs; a worker refreshes the row of what it edits
+- Keep the tested social rule; refresh generated files
 - Refresh generated files
+- Regenerate after the merge
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
-- Remove freelancer capacity: we hire nobody
-- Name the stock-word list in the map; refresh generated files
-- Give external and reference packs their seats; record files have reasons
-- Settle which pages carry the depth; refresh generated files
-- Rules in force: print only what still stands
-- Brief for the second half of the red list; refresh generated files
+- Ledger cards: end the clauses that contradicted later entries
 
 Ingest journal: 188 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.

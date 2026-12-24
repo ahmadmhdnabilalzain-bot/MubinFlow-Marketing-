@@ -832,7 +832,7 @@
   },
   "social-content/studies": {
    "files": 2535,
-   "bytes": 13009178
+   "bytes": 13008972
   },
   "social-campaigns/studies": {
    "files": 2704,
@@ -43667,9 +43667,9 @@
      "trend-watch.md": [
       "Template: trend-watch",
       "Produced by the Trend and Culture Analyst, ever...",
-      "e28af92b5ee79914",
+      "aba2004a005c0e0a",
       "studies",
-      3611
+      3405
      ]
     },
     "tools.md": [

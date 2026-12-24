@@ -55,13 +55,6 @@
               "aim": 400
             },
             "firstSeen": {"$ref": "#/$defs/__schema2"},
-            "met": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": ["search", "posts", "strength", "list"]
-              }
-            },
             "fit": {
               "type": "string",
               "minLength": 1,
@@ -81,7 +74,6 @@
             "whereSeen",
             "figures",
             "firstSeen",
-            "met",
             "fit",
             "risk"
           ],

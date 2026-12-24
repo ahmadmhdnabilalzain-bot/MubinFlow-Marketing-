@@ -5,7 +5,6 @@
 // never rounded up. A rule with too little to read is a gap, not a
 // zero. The posts rule and the strength rule read the same posts, so
 // together they are one kind of source.
-import { TREND_KIND_OF } from "@payroll/contract";
 import { trendMedian } from "./trend-rate";
 import type { TrendPostIn } from "./trend-rate";
 
@@ -31,8 +30,7 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
  * days before, from one saved daily series (oldest first, 35 days or
  * more; the last 35 are read). Needs 2.0 and three days above. */
 export function trendSearchRule(daily: number[]): TrendRuleResult {
-  const base = { rule: "search" as const,
-    kind: TREND_KIND_OF.search };
+  const base = { rule: "search" as const, kind: "search" as const };
   if (daily.length < 35 || daily.some((n) => !Number.isFinite(n)
     || n < 0)) return { ...base, state: "gap", figures: {
     days: daily.length }, note: "a gap: the saved daily series needs "
@@ -59,8 +57,7 @@ export function trendSearchRule(daily: number[]): TrendRuleResult {
  * days before those 14. */
 export function trendPostsRule(posts: TrendPostIn[], now: string,
   clientCreators: string[] = []): TrendRuleResult {
-  const base = { rule: "posts" as const,
-    kind: TREND_KIND_OF.posts };
+  const base = { rule: "posts" as const, kind: "posts" as const };
   const t = Date.parse(now);
   if (!Number.isFinite(t)) return { ...base, state: "gap", figures: {},
     note: "a gap: the time is not valid" };
@@ -84,8 +81,7 @@ export function trendPostsRule(posts: TrendPostIn[], now: string,
  * 7 days, or new on the list. `then` null means not on the list. */
 export function trendListRule(now: number | null, then: number | null,
   length: number): TrendRuleResult {
-  const base = { rule: "list" as const,
-    kind: TREND_KIND_OF.list };
+  const base = { rule: "list" as const, kind: "list" as const };
   if (now === null || !(length > 0)) return { ...base, state: "missed",
     figures: { listLength: length }, note: "missed: not on the list now" };
   const up = then === null ? null : then - now;
@@ -102,8 +98,7 @@ export function trendListRule(now: number | null, then: number | null,
  * than 5 posts: no rate is claimed. */
 export function trendStrengthRule(thing: number[], others: number[]):
 TrendRuleResult {
-  const base = { rule: "strength" as const,
-    kind: TREND_KIND_OF.strength };
+  const base = { rule: "strength" as const, kind: "posts" as const };
   if (thing.length < TREND_RULES.strengthMinPosts || others.length < 1) {
     return { ...base, state: "gap", figures: { posts: thing.length },
       note: "a gap: fewer than 5 posts, no rate is claimed" };
