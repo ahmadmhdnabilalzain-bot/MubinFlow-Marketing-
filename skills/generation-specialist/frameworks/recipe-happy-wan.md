@@ -129,7 +129,7 @@ Pick the route by length and cast:
 - A stitched 45 s from separate clips: the reference route, with the
   first and last frame of each clip as the joint.
 - Joining clips already made: `video_extend`, one join at a time.
-- Under 15 s, one shot without a start or end frame: choose from kept
+- Under 15 s, one shot without an end frame: choose from kept
   results; Muse Video 2.0 only where a person's realism is not in question.
 - Near alternative: several short clips cut together. Right when the
   cast must be sharp in every shot; one long pass drifts more.

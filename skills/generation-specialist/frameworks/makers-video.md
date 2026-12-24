@@ -16,7 +16,7 @@ prompt craft (read [film prompt anatomy](prompt-method.md)).
 - Within both models' limits: choose per shot from kept side-by-side
   results (5av). Muse Video 2.0 is the cheaper per second and the default
   only where a person's realism is not in question [S31].
-- A start or end frame, 1080p, or a clip over 30 s: Happy Wan; recipe in
+- An end frame, 1080p, or a clip over 30 s: Happy Wan; recipe in
   [Happy Wan](recipe-happy-wan.md) [S31].
 - Neither takes Arabic from the prompt: the voice and the lettering are
   set elsewhere ([rule](arabic-in-images.md)).
@@ -25,7 +25,7 @@ prompt craft (read [film prompt anatomy](prompt-method.md)).
 
 ## Limits to check before a request
 
-- Muse Video 2.0: 4 to 30 s, 720p only, no start or end frame [S31].
+- Muse Video 2.0: 4 to 30 s, 720p only, no end frame [S31].
 - Happy Wan: 2 to 45 s, up to 1080p, first and last frame [S31].
 - Neither draws legible text or a logo; both can carry native sound.
 

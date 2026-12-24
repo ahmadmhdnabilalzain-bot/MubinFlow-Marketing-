@@ -43,6 +43,9 @@ then names it, and you fix the plan rather than guess.
 ## Also required before the call
 
 - A prompt: `promptData` is not empty.
+- A complete guide record for the model (5aw); for a film, the prepared
+  list, and a passed movement test before any other paid shot ([film
+  method](../../media-generation/film-method.md)).
 - A size: every kind but voice states `size` (a picture) or `seconds`
   (a film, music, effects) as its own settings pair. A ratio alone is
   not a size.
