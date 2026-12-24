@@ -168,5 +168,39 @@
     "stored": "20261224-202715-f-rspca-animal-futures-3-phone.webp"
    }
   ]
+ },
+ "sea-shepherd-no-fishing-net": {
+  "sheets": [
+   {
+    "file": "sea-shepherd-no-fishing-net-1-visit.webp",
+    "stills": [
+     1,
+     11
+    ],
+    "sha256": "d59eea13a7543f4776fb67e2e8e31beb3fcf2960cdaba29a80580f0fb8af3232",
+    "bytes": 646436,
+    "stored": "20261224-203608-f-sea-shepherd-no-fishing-net-1-visit.webp"
+   },
+   {
+    "file": "sea-shepherd-no-fishing-net-2-motion.webp",
+    "stills": [
+     12,
+     29
+    ],
+    "sha256": "266a1be210f24e4f4d6a5009f999b1bcaa63d8a73474d89cf403c86e480f8f83",
+    "bytes": 528044,
+    "stored": "20261224-203619-f-sea-shepherd-no-fishing-net-2-motion.webp"
+   },
+   {
+    "file": "sea-shepherd-no-fishing-net-3-phone.webp",
+    "stills": [
+     30,
+     35
+    ],
+    "sha256": "2b853fd4ca78491f1265c536bd9ddc02409ef8d1f6326f17852df0ed66fce415",
+    "bytes": 494506,
+    "stored": "20261224-203622-f-sea-shepherd-no-fishing-net-3-phone.webp"
+   }
+  ]
  }
 }
