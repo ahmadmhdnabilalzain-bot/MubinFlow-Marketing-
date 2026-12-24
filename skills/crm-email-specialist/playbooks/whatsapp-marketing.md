@@ -1,10 +1,7 @@
 # Playbook: WhatsApp marketing
 
-**Advice only: not a service we sell.**
-
-**Not offered for now (LEDGER 4ho).** The agency sells no WhatsApp
-marketing; Meta's fees are the client's own. Kept for reference only; do
-not plan or quote a WhatsApp send until the owner says otherwise.
+**Advice only: not a service we sell.** (4uf) No campaign or bulk send
+is planned, quoted or sent for anyone.
 
 Verified: 2026-12-10; limits, pacing, pausing, throughput,
 interactive limits and the API sunset re-read 2026-12-14 [S17900] to

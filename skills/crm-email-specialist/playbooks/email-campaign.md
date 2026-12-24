@@ -1,10 +1,7 @@
 # Playbook: plan, build, check and send an email campaign
 
-**Advice only: not a service we sell.**
-
-**Not offered for now (LEDGER 4hq).** Email marketing is not sold, like
-WhatsApp (4ho). Kept for reference only; do not quote it until the owner
-says otherwise.
+**Advice only: not a service we sell.** (4uf) No campaign or bulk send
+is planned, quoted or sent for anyone.
 
 Verified: 2026-12-06
 
