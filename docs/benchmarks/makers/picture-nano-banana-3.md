@@ -1,98 +1,109 @@
-# Nano Banana 3: how to write for it
+# Nano Banana 3 (Google): the maker's guide, pictures
 
-Read 2026-12-24 from Google's prompting guide (Cloud blog, 2026-12-09),
-Google's image generation and model pages, fal's guide and fal's eight
-endpoint pages. Our words, not theirs. `official` = the maker's or fal's
-page says it; `reported` = our own tests or practice. Fields, limits and
-price:
-[picture-nano-banana-3-road.md](picture-nano-banana-3-road.md).
+Read 2026-12-24 (5aw). Own words only. Sources: Google's prompting
+guide, Gemini image generation docs and model page, and fal's guide,
+listed in org/guide-coverage/nano-banana-3.
 
-## Order and form
+## The owner's word first
 
-- Official: write a scene in full sentences, not keywords: subject,
-  action, place, composition, then style.
-- Official: be specific: say the product's exact material, colour and
-  finish; in a text-only run the model has nothing else.
-- Official: say what the picture is for.
-- Official: for a complex scene, give the steps in order: ground,
-  foreground, then the last object.
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Nano Banana for words in a
+  piece we make: leave a clean zone and lay the words on, though the
+  maker renders text and editable SVG.
+- Owner: 5ay: no 4K or 8K for a screen piece, though the maker offers
+  them; larger only where print needs it.
+- Owner: upscaling: we use no generation upscaler.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
+## Writing
+
+- Official: describe a scene in sentences: subject, action, place,
+  composition, then style and specifications.
+- Official: be specific about what you want; say the picture's purpose.
+- Official: for dense scenes give the order: background, then
+  foreground, then the single detail.
+- Official: say what is there ("an empty street"), and keep plain
+  exclusions for logos, watermarks and removals.
+- Official: refine in small follow-up turns, one change each.
+- Reported: leave quality tags such as "8K" or "award-winning" out;
+  size has its own field.
+- Owner: 1: no strings of praise words.
 - Official: say which part of the frame stays empty, and its colour.
-- Official: leave quality words ("8K", "award-winning") out; size is a
-  field.
-- Official: say the positive thing ("an empty street"); keep "no" for a
-  clean exclusion (no logos) or a removal.
-- Official: the best languages include English and Egyptian Arabic; Gulf
-  Arabic is not listed.
 
-## Camera, light and people
+## Realistic photographs
 
-- Official: for realism, write a photographer's brief: camera, lens, film
-  stock, light and one imperfect texture, with a short avoid line.
-- Official: use camera words for composition: wide-angle, macro,
-  low-angle.
-- Official: name each light source and its direction; to change mood,
-  change only light, surface and film words.
-- Official: change lens and art style separately, holding likeness and
-  wardrobe.
-- Official: ask for skin texture (pores, fine lines, freckles), natural
-  fabric weave and creases; avoid airbrushed skin, HDR and CGI sheen.
-- Official: for people who look pasted on, vary pose and head angle and
-  say how the scene's light falls on skin, hair and eyes.
-- Official: for packaging, describe the surface physics: curve or crease,
-  ink finish, metal rims, condensation.
-- Official: give brand colours as HEX beside the name, and name a font or
-  give a specimen.
+- Official: brief it like a photographer: camera, lens, film stock,
+  light and imperfect texture (pores, fabric weave, creases), plus a
+  short list of what to avoid.
+- Official: name every light source and say how light bounces on skin,
+  hair and eyes; this stops phantom light and pasted-on people.
+- Official: change light, surface and film cues to change the mood.
+- Official: control the camera with words: wide, macro, low angle,
+  85mm with shallow depth, 24mm low and wide.
+- Owner: 7: say what the face does, not the name of a feeling.
+- Owner: 8: give a film era with its light and colours.
+- Official: for people who look pasted on, also vary pose and head angle;
+  avoid airbrushed skin, HDR and CGI sheen.
 
-## References
+## Text and Arabic
 
-- Official: up to 14 pictures: up to 10 objects kept faithfully and up to
-  4 characters.
-- Official: name each as "image 1", "image 2", and give each one role:
-  talent, palette, props or place, and say what not to copy.
-- Official: a real photograph of the real product is the anchor; a
-  drawn circle or arrow works if the prompt says what it means and asks
-  for the marks to be removed.
-- Reported: with 14 pictures small details slipped; at 4 and 8 they held.
+- Official: quote every string exactly and give its role, place, font
+  style and HEX colour; end with "no other text" when that is meant.
+- Official: write the wording first, then ask for the picture with it.
+- Official: best languages include Egyptian Arabic (ar-EG); Gulf
+  dialect and right-to-left layout quality are not stated.
+- Official: name standard or web fonts; another face is approximated.
+- Official: a flat label can be wrapped onto packaging; describe the
+  surface, ink finish and curve.
+- Official: for layered SVG say "layered" and "editable text"; for video
+  or PDF input, say what to take and in what visual form.
 
-## Edits
+## Edit and reference rules
 
-- Official: name the change first, then what stays, and close with
-  "change nothing else".
-- Official: point at one thing by position, image number or mark.
-- Official: one change a turn; branch from one approved master in one or
-  two hops; upscale last.
-- Official: use the lightest control that fits: a prompt, then a marked
-  picture, then a mask where pixels must stay locked.
-- Official: a mask covers the old object, its shadow and reflection, with
-  a small margin; keep such edits at 2K or under.
+- Official: end every edit with a keep clause naming what must stay
+  identical, then "change nothing else".
+- Official: point at one target by position, image number or a drawn
+  mark; say what each mark means and ask for the marks to be removed.
+- Official: change order: what changes, target, material or colour,
+  keep clause.
+- Official: up to 14 references: 10 object pictures at high fidelity
+  and up to 4 character pictures.
+- Official: give each reference a numbered role and say what not to
+  copy from it.
+- Official: for likeness across angles, feed earlier views back in; add
+  a pose picture for hard poses.
+- Official: a mask edit keeps black pixels: white covers the whole old
+  object, its shadow and reflection, at the base picture's size.
+- Official: to put two things together say which picture gives which.
+- Official: for small faces or logos, describe them in detail in the
+  edit request.
+- Owner: 14: references carry no marks or stray words; the maker says a
+  drawn mark is fine on an edit source and is removed by the model.
+- Owner: 15: never turn a character from one front portrait alone.
+- Owner: 17: use 2 to 4 references in matching light, not dozens; the
+  maker allows 14.
+- Owner: 18: crop every reference to the film's shape first.
+- Official: a real photograph of the real product is the anchor.
+- Official: give a mask a small margin and keep such edits at 2K or under.
 - Reported: even with a mask the whole frame is redrawn; composite the
   approved edit onto the original where pixels must not move.
+- Reported: with 14 pictures small details slipped; at 4 and 8 they held.
 
-## Transparent pictures, layers and vector
+## Film frames and series
 
-- Official: ask for "isolated on a transparent background" or omit the
-  background; avoid "white", "black", "solid" or "checkerboard" words.
-- Official: name floors and plinths only if wanted; say "no cast shadow"
-  or ask for a soft semi-transparent contact shadow.
-- Official: for layers, name each object or depth, ask to restore hidden
-  parts and keep positions; use high thinking.
-- Official: match the source ratio to stop layers drifting; layers are
-  pictures, so set editable words separately.
-- Official: for layered SVG say "layered" and "editable text", and quote
-  each copy block with its role.
-
-## Text, grounding and video
-
-- Official: quote every word with its role; unspecified small text
-  invites filler.
-- Official: the model renders text best if the wording is settled first.
-- Official: search grounding takes no web pictures of real people; check
-  dates and figures it brings.
-- Official: for video or PDF input, say what to take from it and in what
-  visual form.
-- Official: an image count written in the prompt may be ignored.
-
-## Judging
-
-- Reported: fail a picture with invented text, a moved kept detail or a
-  product unlike its photograph.
+- Official: draft at 1K or 2K, branch 1 or 2 steps from one approved
+  master, upscale last.
+- Official: lock each turn with a keep clause naming camera, walls and
+  placed objects.
+- Owner: stage 2: a character sheet from several angles comes first.
+- Owner: stage 2: the Blender depth picture becomes the key picture,
+  keeping its layout and depth; the maker is silent on depth pictures,
+  and shows only a CAD-wireframe-to-photo use.
+- Owner: 6: give every person a place in the frame.
+- Owner: 41: name lens and depth of field.

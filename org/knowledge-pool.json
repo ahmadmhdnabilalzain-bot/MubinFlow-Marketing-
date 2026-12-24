@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2775,
-   "bytes": 14780773
+   "bytes": 14786107
   },
   "logo-and-identity/studies": {
    "files": 2270,
-   "bytes": 11345884
+   "bytes": 11351218
   },
   "social-content/studies": {
    "files": 2537,
-   "bytes": 13009476
+   "bytes": 13014810
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13954381
+   "bytes": 13959715
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11385696
+   "bytes": 11391501
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6264612
+   "bytes": 6270417
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10627477
+   "bytes": 10633282
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6704766
+   "bytes": 6710571
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11224000
+   "bytes": 11229805
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10266003
+   "bytes": 10271808
   },
   "website/order-steps": {
    "files": 61,
@@ -2293,26 +2293,19 @@
       "studies",
       3520
      ],
-     "picture-flux-3-1-owner.md": [
-      "Flux 3.1: the owner's rules beside the maker's...",
-      "From the owner's decisions, checked against the...",
-      "8a72711d77f63c73",
-      "studies",
-      947
-     ],
      "picture-flux-3-1-road.md": [
-      "Flux 3.1 on fal: fields, sizes and price",
-      "Read 2026-12-24 from fal's two endpoint pages a...",
-      "99e632536c4fd0dc",
+      "Flux 3.1 Image on fal: fields and limits",
+      "Read 2026-12-24 (5aw). Sources: fal's two endpo...",
+      "18479d5c2c05d751",
       "studies",
-      2206
+      2179
      ],
      "picture-flux-3-1.md": [
-      "Flux 3.1: how to write for it",
-      "Read 2026-12-24 from Black Forest Labs' own pag...",
-      "452ca7c200ff4595",
+      "Flux 3.1 Image (Black Forest Labs): the maker's...",
+      "Read 2026-12-24 for pictures (5aw). Own words o...",
+      "fbec3a9ac041f6a1",
       "craft",
-      5450
+      5995
      ],
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
@@ -2328,47 +2321,33 @@
       "studies",
       2323
      ],
-     "picture-muse-image-2-owner.md": [
-      "Muse Image 2: the owner's rules beside the make...",
-      "From the owner's decisions, checked against the...",
-      "9c7bd55184a4a362",
-      "studies",
-      907
-     ],
      "picture-muse-image-2-road.md": [
-      "Muse Image 2 on fal: fields, sizes and price",
-      "Read 2026-12-24 from fal's two endpoint pages,...",
-      "d26d34f55ad28caf",
+      "Muse Image 2: fields and limits",
+      "fal's two endpoint pages and Meta's API pages,...",
+      "dc0efec8e794c5f5",
       "studies",
-      1777
+      1204
      ],
      "picture-muse-image-2.md": [
-      "Muse Image 2: how to write for it",
-      "Read 2026-12-24 from Meta's own pages (the Muse...",
-      "0c0052b1bfd1150c",
+      "Muse Image 2 (Meta): how to write",
+      "Meta's image skill, guide and recipes, read 202...",
+      "1522291c1fa8d4f1",
       "craft",
-      4241
-     ],
-     "picture-nano-banana-3-owner.md": [
-      "Nano Banana 3: the owner's rules beside the mak...",
-      "From the owner's decisions, checked against the...",
-      "b9988e333aac90fe",
-      "studies",
-      1022
+      5137
      ],
      "picture-nano-banana-3-road.md": [
-      "Nano Banana 3 on fal: endpoints, fields, sizes...",
-      "Read 2026-12-24 from fal's eight endpoint pages...",
-      "efc51df1a55b8fe4",
+      "Nano Banana 3 on fal: fields, outputs and prices",
+      "Read 2026-12-24 (5aw). Sources: fal's eight end...",
+      "829a746922d32023",
       "studies",
-      2875
+      3771
      ],
      "picture-nano-banana-3.md": [
-      "Nano Banana 3: how to write for it",
-      "Read 2026-12-24 from Google's prompting guide (...",
-      "fb26ad06e1379982",
+      "Nano Banana 3 (Google): the maker's guide, pict...",
+      "Read 2026-12-24 (5aw). Own words only. Sources:...",
+      "a0001be64ba069a5",
       "studies",
-      4438
+      5275
      ],
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
@@ -2440,6 +2419,13 @@
       "studies",
       5206
      ],
+     "sound-elevenlabs.md": [
+      "ElevenLabs: speech, sound effects and music, th...",
+      "Read 2026-12-24 (5aw). Own words only. Sources:...",
+      "1772524216df3110",
+      "studies",
+      2713
+     ],
      "video-alibaba.md": [
       "Maker facts: Alibaba video (Wan 3.0, Wan 3.0 Pr...",
       "Read 2026-12-11 from Alibaba Cloud Model Studio...",
@@ -2471,16 +2457,16 @@
      "video-happy-wan-owner.md": [
       "Happy Wan: the owner's points beside the maker'...",
       "From the owner's film guide (5ax, 23 December),...",
-      "0ce21ca2eaa3feb2",
+      "ebf95c759c4e0d93",
       "studies",
-      2445
+      2513
      ],
      "video-happy-wan-road.md": [
       "Happy Wan: fields, defaults and limits on the r...",
       "Read 2026-12-23 from fal's five endpoint pages...",
-      "fc7155aff301964e",
+      "4dd3d59d1a702da3",
       "studies",
-      3094
+      3091
      ],
      "video-happy-wan.md": [
       "Happy Wan: how to write for it",
@@ -2510,12 +2496,26 @@
       "studies",
       4485
      ],
+     "video-muse-owner.md": [
+      "Muse Video 2: the owner's points beside the mak...",
+      "From the owner's film guide (5ax, 23 December),...",
+      "bb82ff1553354513",
+      "studies",
+      1992
+     ],
+     "video-muse-road.md": [
+      "Muse Video 2: fields and limits",
+      "fal's five endpoint pages and Meta's API pages,...",
+      "1eb4a4d894731177",
+      "studies",
+      2307
+     ],
      "video-muse.md": [
-      "Muse Video 2: the maker's guide and fal's pages",
-      "Read 2026-12-22 for people in film (4zi). Own w...",
-      "a2740ccd1ef4a7e0",
+      "Muse Video 2: how to write",
+      "Meta's guide and cookbook, read 2026-12-24, in...",
+      "f7583209ca664eea",
       "craft",
-      2192
+      6556
      ]
     },
     "melissaortarealtor-pieces-1.md": [
@@ -33076,7 +33076,7 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Read when writing the picture request or film c...",
-     "5ddebfecc4ed7fe5",
+     "1e9476efe05ce407",
      "craft",
      7680
     ],

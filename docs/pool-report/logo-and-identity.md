@@ -6,33 +6,33 @@ measured.
 
 ## What was upgraded (from git)
 
-51 commits touched the pool's map, scope, cards or door in the last day:
-- Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
-- Record 5bh and 5bi: order of work, Projects as third product
-- Ledger 5bg: the pool is audited line by line; units and brief
-- Brief: batch record; four rulings
-- Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
-- Map the pack gate registry; refresh the rule lines sweep
-- Cards: said once
-- Card 4ry whole again
-- Refuse the badge shapes that draw a thing
+16 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5ax: the owner's film and motion-graphics guide; brief
+- Fix generated records and router lines for the video sources
+- Ledger 5aw: each model's whole maker guide in the pool; brief
+- Ledger 5av: a face close-up goes to Happy Wan
+- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
+- Ledger 5at and brief: a film is prepared before any request
+- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
+- Ledger 5ar: his 21 films are the bar for our films
+- Ledger 5aq: the chat record keeps the competitor he named
+- Take what we lacked from three video sources (LEDGER 5ap)
+- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
+- Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 404 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 226 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3601 sources, 19154 KB.
+3601 sources, 19165 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6118 KB |
+| craft | 919 | 6123 KB |
 | taste | 141 | 393 KB |
-| studies | 2270 | 11080 KB |
+| studies | 2270 | 11085 KB |
 | review-bar | 208 | 1102 KB |
 | order-steps | 34 | 226 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 404 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10648 KB) are common to every service and copied into this one;
-1476 (6945 KB) are shared with some services; 330 (1585 KB) are this service's
+1795 sources (10654 KB) are common to every service and copied into this one;
+1476 (6950 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 333 KB | 85353 |
 | review | 247 KB | 63126 |
 | plan | 206 KB | 52719 |
-| study | 498 KB | 127561 |
+| study | 498 KB | 127550 |
 | all | 202 KB | 51593 |
 
 - make opens: rules, craft, taste

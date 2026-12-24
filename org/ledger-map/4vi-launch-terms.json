@@ -1381,9 +1381,12 @@
   "grade": "partial",
   "evidence": [
    "tools/lib/guide-coverage.mjs",
-   "tools/guide-coverage.test.mjs"
+   "tools/guide-coverage.test.mjs",
+   "tools/lib/guide-gate.mjs",
+   "tools/review-guide-gate.test.mjs",
+   "packages/media-gen/tests/review-guide-door.test.ts"
   ],
-  "why": "Happy Wan is covered and checked; four models are still pending"
+  "why": "paid makes refused without a full record; some models not read"
  },
  {
   "id": "5ax",

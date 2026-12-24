@@ -19,8 +19,10 @@ test('the shipped records have no fault', () => {
 });
 
 test('an allowed model with no record and no reason fails', () => {
-  assert.match(mutate((a) => { delete a.pending.muse_video_2_0; }).join(),
-    /muse_video_2_0: no coverage record/);
+  assert.match(mutate((a) => {
+    delete a.pending.flux_3_1;
+    a.records = a.records.filter((r) => r.model !== 'flux_3_1');
+  }).join(), /flux_3_1: no coverage record/);
   assert.match(mutate((a) => { a.pending.happy_wan = 'x'; }).join(),
     /happy_wan: listed as pending but has a record/);
 });
@@ -63,4 +65,12 @@ test('each owner point has a verdict, a page and a line', () => {
     .join(), /owner point 1: page not in the record/);
   assert.match(mutate((a) => { wan(a).owner[0].verdict = 'silent'; })
     .join(), /owner point 1: no "Owner" line/);
+});
+
+test('a record for a maker outside the model list is checked too', () => {
+  assert.ok(records.some((r) => r.model === 'elevenlabs'));
+  assert.match(mutate((a) => {
+    a.records.find((r) => r.model === 'elevenlabs').pages[0].read =
+      '2026-01-01';
+  }).join(), /older than 30 days/);
 });

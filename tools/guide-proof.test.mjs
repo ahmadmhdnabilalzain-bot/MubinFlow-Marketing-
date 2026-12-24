@@ -1,9 +1,8 @@
 // Proof for LEDGER 5aw with the real call builders and no paid call:
 // the generation loop runs with a recording model, then the prompt
 // fields and the fal request body are built. To keep the printed calls:
-// GUIDE_PROOF_OUT=docs/proof/guide-calls-happy-wan.txt node --import tsx
-//   --test tools/guide-proof.test.mjs
-// GUIDE_PROOF_DIR=docs/proof keeps the picture models' calls.
+// GUIDE_PROOF_OUT=docs/proof node --import tsx --test
+//   tools/guide-proof.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,60 +14,21 @@ import { config, fakeModel, fakeRender, job } from
   './lib/gen-loop-testkit.mjs';
 import { openGate } from './lib/pre-make.mjs';
 
-const model = 'happy_wan';
-const guideOf = (id) => loadRecords().find((r) => r.model === id).guide
-  .map((g) => ({ g,
+const MODELS = [
+  { model: 'happy_wan', family: 'happy-wan', title: '# Happy Wan: how to write',
+    file: 'guide-calls-happy-wan.txt', sound: { audio: true } },
+  { model: 'muse_video_2_0', family: 'muse',
+    title: '# Muse Video 2: how to write',
+    file: 'guide-calls-muse-video-2.txt', sound: {} },
+];
+const records = loadRecords();
+
+async function calls({ model, title, kind = 'film', edit }, out) {
+  const guide = records.find((r) => r.model === model).guide.map((g) => ({ g,
     text: fs.readFileSync(`${ROOT}/${g}`, 'utf8').trim() }));
-const guide = guideOf(model);
-
-// each picture model: its guide, its own dialect's fields and fal plan
-const pictures = [{ model: 'flux_3_1', family: 'flux',
-  head: '# Flux 3.1: how to write',
-  fields: { aspect_ratio: '4:5', enable_prompt_expansion: false },
-  plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] },
-{ model: 'muse_image_2', family: 'muse-image',
-  head: '# Muse Image 2: how to write for it',
-  fields: { aspect_ratio: '4:5' },
-  plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] },
-{ model: 'nano_banana_3', family: 'nano-banana',
-  head: '# Nano Banana 3: how to write for it',
-  fields: { aspect_ratio: '4:5' },
-  plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] }];
-
-async function pictureCalls(model, out) {
   const log = [];
   await generate(job({ premakeConfig: openGate(), madeBy: 'gateway',
-    kind: 'picture', model }), { config: config(false),
-    model: fakeModel({}, log), render: fakeRender() });
-  for (const c of log) {
-    out.push(`== call: ${c.step}, ${c.task.length} characters`);
-    for (const { g, text } of guideOf(model)) {
-      out.push(`whole ${g}: ${c.task.includes(text) ? 'yes' : 'NO'}`);
-    }
-  }
-  return log;
-}
-
-function pictureRequest(p, out) {
-  const built = buildPrompt({ family: p.family, kind: 'product',
-    aspect: '4:5', use: 'a product photograph for a feed advertisement',
-    scene: 'it stands on a pale stone counter in a small bakery',
-    subject: 'a plain tin, centred in the lower half',
-    light: 'soft window light from the left' });
-  out.push(`== builder prompt: ${built.prompt}`,
-    `== builder fields ${JSON.stringify(built.fields)}`);
-  const op = planFalOp(p.model, p.plan[0], p.plan[1](built),
-    { check: { notes: [], sections: [] }, uploads: [] });
-  out.push(`== fal plan ${JSON.stringify(op, (k, v) =>
-    k === 'prompt' ? `${String(v).slice(0, 60)}...` : v)}`);
-  assert.equal(op.model, p.model, op.message);
-  return built;
-}
-
-async function calls(out) {
-  const log = [];
-  await generate(job({ premakeConfig: openGate(), madeBy: 'gateway',
-    kind: 'film', model }), { config: config(false),
+    kind, model, edit }), { config: config(false),
     model: fakeModel({}, log), render: fakeRender() });
   for (const c of log) {
     out.push(`== call: ${c.step}, ${c.task.length} characters`);
@@ -78,14 +38,14 @@ async function calls(out) {
       out.push(`whole ${g}: ${c.task.includes(text) ? 'yes' : 'NO'}`);
     }
   }
-  const at = log[0].task.indexOf('# Happy Wan: how to write');
+  const at = log[0].task.indexOf(title);
   out.push('== start of the guide as the writer receives it',
     log[0].task.slice(at, at + 900));
   return log;
 }
 
-function request(out) {
-  const built = buildPrompt({ version: 1, family: 'happy-wan',
+function request({ model, family, sound }, out) {
+  const built = buildPrompt({ version: 1, family,
     mode: 'text', aspect: '9:16', seconds: 8, ending: 'resolve',
     sound: { mode: 'set', ambience: ['oven fan'] },
     shots: [{ size: 'medium', move: 'push-in', speed: 'slow',
@@ -93,33 +53,73 @@ function request(out) {
       action: 'lifts a tray of bread from the oven', seconds: 8 }] });
   out.push(`== builder fields ${JSON.stringify(built.fields)}`);
   const op = planFalOp(model, 'text-to-video', { prompt: built.prompt,
-    duration: 8, resolution: '720p', aspect_ratio: '9:16', audio: true },
+    duration: 8, resolution: '720p', aspect_ratio: '9:16', ...sound },
   { check: { notes: [], sections: [] }, uploads: [] });
   out.push(`== fal plan ${JSON.stringify(op, (k, v) =>
     k === 'prompt' ? `${String(v).slice(0, 60)}...` : v)}`);
   return built;
 }
 
-test('5aw: the whole guide reaches every call of its model', async () => {
-  const out = [];
-  const log = await calls(out);
-  assert.equal(log.length, 3);
-  assert.doesNotMatch(out.join('\n'), /: NO$/m);
-  assert.equal(request(out).fields.audio, true);
-  const file = process.env.GUIDE_PROOF_OUT;
-  if (file) fs.writeFileSync(file, `${out.join('\n')}\n`);
-});
-
-for (const p of pictures) {
-  test(`5aw: ${p.model}'s whole guide reaches its calls`, async () => {
+for (const m of MODELS) {
+  test(`5aw: the whole guide reaches every call of ${m.model}`, async () => {
     const out = [];
-    const log = await pictureCalls(p.model, out);
-    assert.ok(log.length >= 2);
+    const log = await calls(m, out);
+    assert.equal(log.length, 3);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
-    assert.ok(log[0].task.includes(p.head));
-    assert.deepEqual(pictureRequest(p, out).fields, p.fields);
-    const dir = process.env.GUIDE_PROOF_DIR;
-    if (dir) fs.writeFileSync(`${dir}/guide-calls-${p.family}.txt`,
-      `${out.join('\n')}\n`);
+    assert.equal(request(m, out).fields.audio, m.sound.audio);
+    const dir = process.env.GUIDE_PROOF_OUT;
+    if (dir) fs.writeFileSync(`${dir}/${m.file}`, `${out.join('\n')}\n`);
+  });
+}
+
+const PICTURES = [
+  { model: 'muse_image_2', title: '# Muse Image 2 (Meta)',
+    file: 'guide-calls-muse-image-2.txt', family: 'muse-image',
+    fields: { aspect_ratio: '4:5' } },
+  { model: 'flux_3_1', title: '# Flux 3.1 Image (Black Forest Labs)',
+    file: 'guide-calls-flux-3-1.txt', family: 'flux',
+    fields: { aspect_ratio: '4:5', enable_prompt_expansion: false } },
+  { model: 'nano_banana_3', title: '# Nano Banana 3 (Google)',
+    file: 'guide-calls-nano-banana-3.txt', family: 'nano-banana',
+    fields: { aspect_ratio: '4:5' } },
+];
+
+/** The request builder writes each model's own dialect and fields. */
+function pictureRequest(m, out) {
+  const built = buildPrompt({ family: m.family, kind: 'product',
+    aspect: '4:5', use: 'a product photograph for a feed advertisement',
+    scene: 'it stands on a pale stone counter in a small bakery',
+    subject: 'a plain tin, centred in the lower half',
+    light: 'soft window light from the left' });
+  out.push(`== builder prompt: ${built.prompt}`,
+    `== builder fields ${JSON.stringify(built.fields)}`);
+  assert.deepEqual(built.fields, m.fields);
+  const op = planFalOp(m.model, 'generate',
+    { prompt: built.prompt, ...built.fields },
+    { check: { notes: [], sections: [] }, uploads: [] });
+  assert.equal(op.model, m.model, op.message);
+}
+
+for (const m of PICTURES) {
+  test(`5aw: the whole guide reaches every call of ${m.model}`, async () => {
+    const out = [];
+    const log = await calls({ ...m, kind: 'picture' }, out);
+    out.push('== the same job as an edit');
+    const edit = await calls({ ...m, kind: 'picture', edit: true }, out);
+    assert.equal(log.length, 3);
+    assert.equal(edit.length, 3);
+    assert.doesNotMatch(out.join('\n'), /: NO$/m);
+    assert.ok(edit[0].task.includes(m.title));
+    pictureRequest(m, out);
+    for (const [fn, extra] of [['generate', {}],
+      ['edit', { image_urls: ['https://example.com/a.png'] }]]) {
+      const op = planFalOp(m.model, fn, { prompt: 'A baker in a white apron',
+        aspect_ratio: '4:5', ...extra },
+      { check: { notes: [], sections: [] }, uploads: [] });
+      assert.notEqual(op.ok, false, JSON.stringify(op));
+      out.push(`== fal plan ${JSON.stringify(op)}`);
+    }
+    const dir = process.env.GUIDE_PROOF_OUT;
+    if (dir) fs.writeFileSync(`${dir}/${m.file}`, `${out.join('\n')}\n`);
   });
 }

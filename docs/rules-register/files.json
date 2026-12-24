@@ -16568,64 +16568,6 @@
    ]
   },
   {
-   "id": "org/guide-coverage/flux-3-1/editing.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"say\": \"Name details that must stay\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/guide-coverage/flux-3-1/fal.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"say\": \"image_urls 1 to 10, at least 256 px, shrunk to 4 ",
-    "MP\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/guide-coverage/flux-3-1/guides.json",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "\"say\": \"One realism cue at most; describe what a camera ",
-    "records\", ⏎ \"say\": \"Not every component must be filled\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/guide-coverage/flux-3-1/maker.json",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "\"say\": \"Boxes guide, they do not lock pixels\","
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/guide-coverage/happy-wan/model-studio.json",
    "rules": 9,
    "kinds": "all",
@@ -16689,11 +16631,11 @@
    ]
   },
   {
-   "id": "org/guide-coverage/nano-banana-3/maker.json",
+   "id": "org/guide-coverage/muse-video-2/owner-points.json",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"leftOut\": \"uses we do not make with this model\""
+    "\"say\": \"do not say what not to show\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34361,6 +34303,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/happy-wan-limit.test.ts",
     "packages/media-gen/tests/prompt-limits.test.ts"
    ]
   },

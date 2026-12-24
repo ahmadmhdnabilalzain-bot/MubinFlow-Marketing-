@@ -14,7 +14,7 @@ vocabulary and the ending.
 Verified: 2026-12-23 against the three prompt dialects in the product.
 Muse Video 2.0 and Happy Wan are written in the shared film form. Happy
 Wan's maker guide was read 2026-12-23 (`docs/benchmarks/makers/
-video-happy-wan.md`); Meta's was read 2026-12-22 (`video-muse.md`).
+video-happy-wan.md`); Meta's was read 2026-12-24 (`video-muse.md`).
 The patterns below are starting points to test, not promises.
 Nano Banana 3 follows its maker's page, read 2026-12-11.
 

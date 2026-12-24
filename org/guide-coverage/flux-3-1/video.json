@@ -1,0 +1,81 @@
+{
+ "pages": [
+  {
+   "url": "bfl:guides/prompting_video_overview.md",
+   "read": "2026-12-24",
+   "sha256": "8af7f2bf42d9d1323b10072583d9eb60d99c75032514f865b9c5a8943ec6b132",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_omni_reference.md",
+   "read": "2026-12-24",
+   "sha256": "322a9f06f426d8a45aad79aa48e8842ce0d6d40c6f9e021a805fd9e5611df06c",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_text_to_video.md",
+   "read": "2026-12-24",
+   "sha256": "fd4409e557659f4794e74bfd0a62bce0ce14f004633fc0cb9cb3a6a03daadcf5",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_audio.md",
+   "read": "2026-12-24",
+   "sha256": "43bc242e8bd2e0b2f7c086868949e93fe8293267768e255cc62ae06eccc62765",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_image_to_video.md",
+   "read": "2026-12-24",
+   "sha256": "aa1e4d7d20054208db751e0f4d36d82612cafff19f1a4a8bd6e4383e55b0a907",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_editing.md",
+   "read": "2026-12-24",
+   "sha256": "6f0594ff7cddead343e293aae9fed841899058b65fe4b8b50226594f9e753e36",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_video_camera_terms.md",
+   "read": "2026-12-24",
+   "sha256": "0fb7b6791906ff522f3df2d27915840f3afcb447c49da599bf6f96b242e881e8",
+   "advice": [
+    {
+     "say": "video prompting",
+     "leftOut": "FLUX video, not an allowed model"
+    }
+   ]
+  }
+ ]
+}

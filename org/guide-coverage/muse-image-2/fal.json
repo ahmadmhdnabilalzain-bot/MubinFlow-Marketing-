@@ -6,12 +6,16 @@
    "sha256": "217535197dd85b9a2b8ed8530b7f21836556267d5cc9c1e7404589103f3f53e7",
    "advice": [
     {
-     "say": "Prompt, image_size, aspect_ratio, num_images, format",
+     "say": "prompt, size, ratio, count, format",
      "in": "picture-muse-image-2-road.md#Fields on fal"
     },
     {
-     "say": "Price per picture",
-     "in": "picture-muse-image-2-road.md#Price and safety"
+     "say": "price",
+     "in": "picture-muse-image-2-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key, errors",
+     "leftOut": "queue and key steps are the adapter’s job"
     }
    ]
   },
@@ -21,12 +25,16 @@
    "sha256": "10b89c1adb1ea34973127ea628e2d3ff682d1d6be4d0c1830c832dee5dc8a221",
    "advice": [
     {
-     "say": "image_urls 1 to 10",
+     "say": "1 to 10 image_urls",
      "in": "picture-muse-image-2-road.md#Fields on fal"
     },
     {
-     "say": "Set image_size on edits to keep size",
-     "in": "picture-muse-image-2-road.md#Sizes"
+     "say": "price",
+     "in": "picture-muse-image-2-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key, errors",
+     "leftOut": "queue and key steps are the adapter’s job"
     }
    ]
   }

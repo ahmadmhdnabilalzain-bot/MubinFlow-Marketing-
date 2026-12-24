@@ -164,14 +164,24 @@ export function faults({ root = ROOT, today = new Date(), models,
   const out = [];
   for (const { id, kind, endpoints } of models) {
     const rec = records.find((r) => r.model === id);
-    if (!rec && !pending[id]) out.push(`${id}: no coverage record`);
-    if (!rec) continue;
+    if (!rec) {
+      out.push(pending[id] ? `${id}: pending (${pending[id]})`
+        : `${id}: no coverage record`);
+      continue;
+    }
     if (pending[id]) {
       out.push(`${id}: listed as pending but has a record`);
     }
     out.push(...wholeFaults(rec, endpoints),
       ...pageFaults(rec, today, root), ...markFaults(rec, root),
       ...ownerFaults(rec, root), ...reachFaults(rec, kind, root));
+  }
+  // A maker the model list does not name (speech and music) still has
+  // dated pages and placed advice. No craft call takes sound.
+  for (const rec of records) {
+    if (models.some((m) => m.id === rec.model)) continue;
+    out.push(...wholeFaults(rec, []), ...pageFaults(rec, today, root),
+      ...markFaults(rec, root));
   }
   return out;
 }
