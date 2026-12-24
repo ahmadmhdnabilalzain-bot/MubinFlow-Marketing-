@@ -459,23 +459,23 @@
   ]},
   {"file":
    "rimal-review-decision.md",
-   "hash":"0a4225b847",
+   "hash":"bd7dd82323",
    "tags":[
-   "arabic","checked","pass","viewer's","evidence","found","report",
+   "checked","arabic","pass","viewer's","evidence","found","report",
    "line"
   ],"sections":[
    [1,1,"Review decision (review-decision)"],
-   [14,2,"Decision"],
-   [19,2,"What works"],
-   [24,2,"Issues"],
-   [29,2,"Attention review"],
-   [55,2,"Rights line"],
-   [59,2,"Cultural line"],
-   [63,2,"Release scorecard"],
-   [81,2,"Critical failures checked"],
-   [101,2,"Final watch"],
-   [116,2,"Open items"],
-   [122,2,"Hand-off"]
+   [10,2,"Decision"],
+   [15,2,"What works"],
+   [20,2,"Issues"],
+   [25,2,"Attention review"],
+   [51,2,"Rights line"],
+   [55,2,"Cultural line"],
+   [59,2,"Release scorecard"],
+   [77,2,"Critical failures checked"],
+   [97,2,"Final watch"],
+   [112,2,"Open items"],
+   [118,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-creative-direction.md",
@@ -594,7 +594,7 @@
   ]},
   {"file":
    "ad-format-library.md",
-   "hash":"e14d846459",
+   "hash":"f75a32282b",
    "tags":[
    "format","make","because","fits","works","product","angle","real"
   ],"sections":[
@@ -603,8 +603,8 @@
    [23,2,"How to use it"],
    [36,2,"Meta's own advice"],
    [44,2,"The formats, 1 to 11"],
-   [92,2,"Choosing"],
-   [111,2,"More traps"]
+   [96,2,"Choosing"],
+   [115,2,"More traps"]
   ]},
   {"file":
    "ad-rejections.md",
@@ -921,24 +921,24 @@
   ]},
   {"file":
    "hero-film-craft.md",
-   "hash":"89ffe3e614",
+   "hash":"e318234aec",
    "tags":[
-   "shot","frames","film","frame","reads","hold","table","card"
+   "shot","film","frames","frame","hold","table","watch","card"
   ],"sections":[
    [1,1,"Framework: the hero film, frame by frame"],
-   [9,2,"When to use it"],
-   [17,2,"The grammar of a luxury film"],
-   [30,2,"Frame arithmetic at 24 fps"],
-   [46,2,"Building a shot table fresh (any length)"],
-   [72,2,"Holds, markers and the end card"],
-   [94,2,"Where generated imagery may and may not go"],
-   [104,2,"Worked table: Veyra Solstice, 60 s (fictional house)"],
-   [136,2,"Disagreeing stakeholders on a luxury hero"],
-   [156,2,"Three moments for a craft jury"],
-   [169,2,"Failure modes"],
-   [179,2,"Choosing"],
-   [195,2,"What the sources add, read 14 Dec 2026"],
-   [206,2,"More traps"]
+   [5,2,"When to use it"],
+   [13,2,"The grammar of a luxury film"],
+   [26,2,"Frame arithmetic at 24 fps"],
+   [42,2,"Building a shot table fresh (any length)"],
+   [68,2,"Holds, markers and the end card"],
+   [91,2,"Where generated imagery may and may not go"],
+   [101,2,"Worked table: Veyra Solstice, 60 s (fictional house)"],
+   [133,2,"Disagreeing stakeholders on a luxury hero"],
+   [153,2,"Three moments for a craft jury"],
+   [166,2,"Failure modes"],
+   [176,2,"Choosing"],
+   [192,2,"What the sources add, read 14 Dec 2026"],
+   [203,2,"More traps"]
   ]},
   {"file":
    "honest-picture.md",
@@ -1224,21 +1224,21 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"78fd8b0e6a",
+   "hash":"46e1ffdde2",
    "tags":[
-   "reference","principle","work","frame","brief","line","assets","board"
+   "reference","principle","work","brief","frame","line","assets","board"
   ],"sections":[
    [1,1,"References and moodboards: analyse, then borrow a princ…"],
-   [7,2,"When to use it"],
-   [15,2,"1. Analyse a reference in eight passes"],
-   [42,2,"2. Separate the principle from the work"],
-   [75,2,"3. Build the moodboard so it steers"],
-   [89,2,"Worked example (Sahaab Skin Clinic)"],
-   [103,2,"Using the Meta Ad Library as a reference source"],
-   [116,2,"Failure modes"],
-   [126,2,"What the sources add, read 14 Dec 2026"],
-   [136,2,"Choosing"],
-   [149,2,"More traps"]
+   [3,2,"When to use it"],
+   [11,2,"1. Analyse a reference in eight passes"],
+   [39,2,"2. Separate the principle from the work"],
+   [72,2,"3. Build the moodboard so it steers"],
+   [86,2,"Worked example (Sahaab Skin Clinic)"],
+   [100,2,"Using the Meta Ad Library as a reference source"],
+   [113,2,"Failure modes"],
+   [123,2,"What the sources add, read 14 Dec 2026"],
+   [133,2,"Choosing"],
+   [146,2,"More traps"]
   ]},
   {"file":
    "render-plan-review.md",
@@ -1624,9 +1624,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0791d91265",
+   "hash":"e4bc2be9e7",
    "tags":[
-   "five","brief","sources","tests","craft","direction","file","here"
+   "brief","five","sources","tests","craft","direction","file","here"
   ],"sections":[
    [1,1,"Index: unit J1, craft direction and strategy hand-over"],
    [10,2,"Craft direction (frameworks)"],
@@ -1737,25 +1737,23 @@
   ]},
   {"file":
    "set-and-suite-practice.md",
-   "hash":"d16665ab09",
+   "hash":"b110db39d8",
    "tags":[
-   "films","reviewing","agent","fits","monitor","never","note","producer"
+   "note","reviewing","films","list","lock","edit","grade","shot"
   ],"sections":[
-   [1,1,"Framework: directing a shoot and an edit suite"],
-   [12,2,"When to use"],
-   [21,2,"Method: the day in five beats"],
-   [37,2,"Starting points"],
-   [55,2,"Run here"],
-   [60,2,"Trap"],
-   [66,2,"When to depart"],
-   [72,2,"Choosing"]
+   [1,1,"Framework: directing an edit suite"],
+   [5,2,"When to use"],
+   [12,2,"Method: the suite in four beats"],
+   [22,2,"Starting points"],
+   [32,2,"Trap"],
+   [37,2,"When to depart"],
+   [43,2,"Choosing"]
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"b9a9085f10",
+   "hash":"017cb78adb",
    "tags":[
-   "sound","music","voice","loudness","carry","fits","generated",
-   "library"
+   "sound","music","voice","loudness","carry","fits","lufs","arabic"
   ],"sections":[
    [1,1,"Framework: sound, music and voice direction"],
    [5,2,"When to use"],
@@ -2518,22 +2516,22 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"6bf98c9d34",
+   "hash":"f72a66aea5",
    "tags":[
-   "note","sign","changes","fail","files","brief","decline","order"
+   "notes","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
-   [9,2,"Trigger"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [72,2,"Decision points"],
-   [108,2,"Who decides"],
-   [120,2,"Choosing"],
-   [132,2,"Quality gate"],
-   [138,2,"Pictures and films: the Opus seat judges"],
-   [161,2,"Output"],
-   [165,2,"Failure modes"],
-   [178,2,"Effort"]
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [17,2,"Steps"],
+   [68,2,"Decision points"],
+   [104,2,"Who decides"],
+   [116,2,"Choosing"],
+   [128,2,"Quality gate"],
+   [134,2,"Pictures and films: the Opus seat judges"],
+   [157,2,"Output"],
+   [161,2,"Failure modes"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",
