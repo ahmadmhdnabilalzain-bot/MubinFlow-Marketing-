@@ -2683,4 +2683,4 @@ replaced is left out. The full entry is in LEDGER.md
   "coming soon"); a product that is named is ready. The word stays free where it
   means something else, such as a record that updates as people work. The
   reviews of this order already have his word in 4yq ("allow all"), one recorded
-  entry a review.
+  entry a review. This replaces the "Live" mark of 4sx; its Start link stands.

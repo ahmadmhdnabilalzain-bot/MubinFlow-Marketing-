@@ -253,10 +253,10 @@ function declarationGaps(declared, kind, map) {
 /** Everything one call carries for its actions. `only` limits what the
  * call's words may add (a call given its actions by its step). */
 export function forCall({ declared = [], text = "", kind, model, review,
-  step, only, root = ROOT }) {
+  step, only, keep = () => true, root = ROOT }) {
   const map = actionMap(root);
   const ids = resolve({ declared, text, kind, only,
-    review: review || judging({ step }), map });
+    review: review || judging({ step }), map }).filter(keep);
   const got = guidesOfSafe(ids, { model, text, root });
   // the step table's rows are ours: they are no declaration to doubt
   const gaps = [...only ? [] : declarationGaps(declared, kind, map),

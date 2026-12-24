@@ -23,8 +23,15 @@ const RAMADAN = /ramadan|iftar|suhoor|رمضان|إفطار|سحور/i;
 export function library(dir = DIR) {
   const x = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'),
     'utf8'));
-  return x.tracks.map((t) => ({ ...t, url: `${x.sites[t.site]}${t.page}`,
-    path: path.join(dir, t.file) }));
+  return x.tracks.map((t) => {
+    // the site's robots file and terms are read and quoted before the
+    // first fetch: a track without them does not exist for a film
+    for (const k of ['robots', 'terms']) {
+      if (!t[k]) throw new Error(`${t.id}: no ${k} quoted in its record`);
+    }
+    return { ...t, url: `${x.sites[t.site]}${t.page}`,
+      path: path.join(dir, t.file) };
+  });
 }
 
 /** The seat's pick, held for the film so it is asked once. */
