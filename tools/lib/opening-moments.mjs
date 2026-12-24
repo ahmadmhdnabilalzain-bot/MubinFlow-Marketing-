@@ -13,7 +13,8 @@ export const NAMES = { arrival: 'on arrival',
 export const CARD_LABELS = ['Arrival:', 'Pointer:', 'Hover:', 'Press:'];
 export const CARD_ASK = ' `motion` gives the four moments of the '
   + `opening, each begun with its word: ${CARD_LABELS.join(' ')} one short `
-  + 'line each with its figure, as a study of your `studyLines` writes it, '
+  + 'line each with its figure, as a case quoted in your `studyLines` '
+  + 'writes it, '
   + 'and the phone\'s answer ("phone ..."); where nothing moves, write '
   + 'nothing, why, and the phone\'s answer. Use no other number.';
 

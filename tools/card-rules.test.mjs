@@ -83,7 +83,7 @@ test('the judge answers every pair; of a same pair one card goes',
   });
 
 test('a card says how it reaches its references, from the pool', () => {
-  const study = 'Business and audience: buyers of electric trucks and SUVs';
+  const study = 'White reading chapters rest the eye between full paintings.';
   assert.deepEqual(reachFaults({ reaches: 'x', studyLines: study }, 'c'),
     []);
   assert.match(reachFaults({ reaches: 'x', studyLines: 'A line of no study '

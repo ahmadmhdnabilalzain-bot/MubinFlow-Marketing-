@@ -175,8 +175,8 @@ const promised = (order, cards) => (knownScreenIds(order).length ? cards
 const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
-/** A line of the pool's own study notes, quoted word for word. */
-const STUDY = 'Business and audience: buyers of electric trucks and SUVs';
+/** A line of one of the pool's cases, quoted word for word. */
+const STUDY = 'White reading chapters rest the eye between full paintings.';
 
 /** What each card says beside its seven fields. */
 const beside = (order, cards) => cards.map((c) => ({ ...c,

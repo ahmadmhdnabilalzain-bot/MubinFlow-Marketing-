@@ -6,7 +6,7 @@
 // it cannot be corrected; a finding still open blocks it.
 import { CARD_ART } from './gate-rules-card.mjs';
 import { cardExactFaults } from './opening-moments.mjs';
-import { studyIndex } from './study-lines.mjs';
+import { caseStudies } from './clean-door.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { shortOf, slotTable } from './concept-slots.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
@@ -44,7 +44,7 @@ export function fillTyped(card, t) {
 export function cardFindings(order, card) {
   const all = gateFindings(CARD_ART, { order, body: { cards: [card] } })
     .filter((f) => f.gate !== 'card-distinct');
-  const { studies } = studyIndex(order);
+  const studies = caseStudies();
   return { exact: all.filter((f) => !NOTE_GATES.has(f.gate))
     .map((f) => f.fault).concat(cardExactFaults(card, studies)),
   notes: all.filter((f) => NOTE_GATES.has(f.gate))

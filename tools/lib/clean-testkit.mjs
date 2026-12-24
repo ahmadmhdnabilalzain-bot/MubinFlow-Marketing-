@@ -23,7 +23,8 @@ export function plantPool() {
   }
   const index = {};
   for (const site of SITES) {
-    put(root, `${base}/cases/${site}.md`, `# ${site}\n## 1. What it is\n`);
+    put(root, `${base}/cases/${site}.md`, `# ${site}\n## 1. What it is\n`
+      + "- White reading chapters rest the eye between full paintings.\n");
     index[site] = { sheets: ["1-visit", "2-motion", "3-phone"].map((n) => {
       const file = `${site}-${n}.webp`;
       const bytes = `sheet ${file}`;

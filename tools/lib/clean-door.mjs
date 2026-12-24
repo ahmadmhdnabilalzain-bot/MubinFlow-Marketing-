@@ -74,6 +74,10 @@ export function caseSites(root = rootOfPool()) {
     : [];
 }
 
+/** Every case, site -> whole text: what a card may quote. */
+export const caseStudies = (root = rootOfPool()) => new Map(caseSites(root)
+  .map((s) => [s, caseText(s, root)]));
+
 export const caseText = (site, root = rootOfPool()) =>
   whole(root, `${POOL}/cases/${site}.md`);
 

@@ -3,12 +3,8 @@
 // 5ag, 5bb). Code only; read by gate-rules-card.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { caseStudies, REPO } from './clean-door.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
-  '..', '..');
-/** The pool's study notes of the reference sites (5ag). */
-export const STUDIES = 'skills/taste/library/websites';
 export const CARRIES = ['live 3D', 'film', '3D made in advance'];
 export const EXTRA = ['reaches', 'studyLines', 'phone', 'carries'];
 export const ARABIC_FIELDS = ['headlineAr', 'leadAr'];
@@ -18,20 +14,12 @@ export const HEADLINE_SAME = 0.7;
 const said = (v) => typeof v === 'string' && v.trim() !== '';
 const flat = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
-let pool;
-function studyText() {
-  if (pool === undefined) {
-    const dir = path.join(ROOT, STUDIES);
-    pool = flat(fs.readdirSync(dir).filter((f) => f.endsWith('.md'))
-      .map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n'));
-  }
-  return pool;
-}
+const caseWords = () => flat([...caseStudies().values()].join('\n'));
 
 /** Whether the client's site has Arabic, as the signed intake says. */
 export function hasArabic(order) {
   try {
-    const i = JSON.parse(fs.readFileSync(path.resolve(ROOT,
+    const i = JSON.parse(fs.readFileSync(path.resolve(REPO,
       order.intake.file), 'utf8'));
     return /arabic/i.test(JSON.stringify([i.floor, i.deliverables,
       i.brief]));
@@ -47,7 +35,7 @@ export function reachFaults(card, id) {
   if (!lines.length) out.push(`card ${id}: studyLines is empty; quote the `
     + 'study lines it used (5ag)');
   for (const l of lines) {
-    if (l.length < 20 || !studyText().includes(flat(l))) {
+    if (l.length < 20 || !caseWords().includes(flat(l))) {
       out.push(`card ${id}: the study line "${l.slice(0, 80)}" is not in `
         + 'the pool (5ag)');
     }
