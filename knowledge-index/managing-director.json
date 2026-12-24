@@ -368,19 +368,19 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"93c4594a99",
+   "hash":"730844b1c9",
    "tags":[
    "month","client","leads","linkedin","cost","measure","page","call"
   ],"sections":[
    [1,1,"Proposal draft (proposal-draft)"],
-   [13,2,"Situation"],
-   [25,2,"Approach"],
-   [36,2,"Scope of work"],
-   [50,2,"Assumptions"],
-   [57,2,"Exclusions"],
-   [62,2,"Timeline"],
-   [70,2,"Open items"],
-   [76,2,"Hand-off"]
+   [12,2,"Situation"],
+   [24,2,"Approach"],
+   [35,2,"Scope of work"],
+   [49,2,"Assumptions"],
+   [56,2,"Exclusions"],
+   [61,2,"Timeline"],
+   [69,2,"Open items"],
+   [75,2,"Hand-off"]
   ]},
   {"file":
    "field-work-signoff-case.md",

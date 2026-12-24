@@ -828,15 +828,15 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199446
+   "bytes": 11199401
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885649
+   "bytes": 12885604
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848031
+   "bytes": 13847986
   },
   "website/craft": {
    "files": 1722,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431224
+   "bytes": 431179
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433598
+   "bytes": 5433553
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491663
+   "bytes": 4491618
   },
   "social-content/rules": {
    "files": 34,
@@ -29749,9 +29749,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8c1979973041a985",
+      "c533da5af50a6a33",
       "order-steps",
-      3414
+      3369
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
