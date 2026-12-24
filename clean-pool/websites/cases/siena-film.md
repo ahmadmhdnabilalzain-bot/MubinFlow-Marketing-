@@ -71,9 +71,9 @@ Reel, menu, poster mode and hover speeds: not timed.
   black; contact solid red #ff1000.
 - Type: tall flared display for the name; wide heavy grotesque titles (about
   6% of screen height, About headline 9%); spaced small capitals; credits
-  and laurels under 1%.
-- Layout: facts pinned to the four corners; margin about 1%; ruled lines
-  edge to edge behind headings.
+  and laurels under 1%, the film table about 1.5%.
+- Layout: facts pinned to the four corners; margin about 1.7% of the width;
+  ruled lines edge to edge behind headings.
 ## 8. Pointer, sound, phone, load
 - Pointer: system arrow; a ring with "scroll" on Work and the reel.
 - Sound: no music and no site switch; short sounds with some presses; the

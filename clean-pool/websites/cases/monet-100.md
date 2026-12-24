@@ -42,19 +42,17 @@ the recording.
 - "All works" is a timeline of 1,247 works with a fan of frames.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
-|------------------|------------|-------------|--------------------|--------|
-| Shutters open | load | about 1.4 s | swing, stop | study |
-| Push to film | ENTER | about 2.7 s | push, black, focus | study |
-| Year counter | film | 0.55 s a yr | steps | study |
-| Narration words | film | 0.2-0.3 s | light one by one | study |
-| Film to gallery | end/Skip | about 1.8 s | cross-dissolve | study |
-| Statement builds | scroll | about 2.4 s | pieces assemble | study |
-| Walk to painting | click | about 1.9 s | eases to rest | study |
-| Texts sharpen | arrival | 0.2-0.3 s | out of blur | study |
-| Close | Esc/Close | about 1.5 s | back to same spot | study |
-| Living painting | pointer | 2 s loop | keeps moving | study |
-| ENTER hover | pointer | 0.1 s | cream fill | study |
-Phone ran at 60 frames a second; desktop rate not measured.
+|------------------|------------|--------------|--------------------|--------|
+| Shutters open | load | about 1.6 s | swing, stop | timed |
+| Push to film | ENTER | about 3 s | push, black, focus | timed |
+| Year counter | film | about 0.5 s | steps, a year | timed |
+| Statement builds | scroll | about 2.4 s | pieces assemble | timed |
+| Statement breaks | scroll | about 2 s | gold, then strokes | timed |
+| Walk to painting | click | about 1.9 s | eases to rest | timed |
+| Texts sharpen | arrival | about 1 s | out of blur | timed |
+| Close | Close | about 1.8 s | back to corridor | timed |
+Narration words, cross-dissolve and hover speeds: not timed. Phone ran at 60
+frames a second (measured in the study); desktop rate not measured.
 ## 6. Effects, and how each is made
 - **Push through the door.** A modelled front; the camera moves at the door
   while the title grows past and fades. We would make it in three.js with
@@ -65,27 +63,26 @@ Phone ran at 60 frames a second; desktop rate not measured.
   with a cool halo, a dark mirror floor with ripples, floating lilies.
 - **Words that assemble.** A headline gathers from curled fragments, takes a
   gold tint and breaks into strokes, with its reflection in the water.
-- **Painting that lives.** Under the pointer the picture smears and then
-  loops sea, boats and smoke; a short film made from the picture.
 - **Year timeline fan.** Frames fan around the current work; scroll or a
   click on the ruler runs the years.
 ## 7. Light, material, colour, type, layout
 - Light: picture lamps with halo; black far ceiling; soft vignette; dust.
 - Material: dark still water, gilt frames, wood ledges.
-- Colour: ceiling #030205, lit wall #0f1624, ledges #291510, header cream
-  #f5f3df; painting view slate #404c62 to #0f101d.
-- Type: a looped swash display for titles and statements (gate "100" about
-  320 px of 1440), Manrope for text.
+- Colour: near-black ceiling, deep blue walls, brown wood ledges, cream
+  headlines; the painting view a slate blue.
+- Type: a looped swash display for titles and statements (the gate "100" about
+  a fifth of the width), a plain sans for text.
 - Layout: one centre line; painting view in three columns, work about 39%
   of width by 57% of height.
 ## 8. Pointer, sound, phone, load
-- Pointer: dot; a ring "Open" on a painting; "Esc" ring in the view.
-- Sound: "Sound on" is the default at the gate; narration-like voice in the
-  film, slow music after; a switch is offered.
+- Pointer: dot; an "Esc" ring beside it in the painting view. The view asks
+  for a hover to bring the work to life; that movement was not recorded.
+- Sound: the gate reads "Sound on"; the phone film keeps a sound mark at
+  bottom right. What plays was not heard in the pictures.
 - Phone: film full-bleed, text low left, "Skip" bottom left (37-42). The
   phone gallery is not in these pictures.
-- Load: first picture 0.2 to 0.4 s, load about 1 s; 3.9 MB desktop, 3.5 MB
-  phone.
+- Load (measured in the study, not seen in pictures): 3.9 MB desktop, 3.5
+  MB phone.
 ## 9. Take this, go further, not ours
 Take this:
 - Order the story life, works, idea, then where to see the real thing: the
@@ -93,7 +90,6 @@ Take this:
 - Turn a catalogue into a room with a few strong items: each gets a walk.
 - Put one large sentence between items and clear it before the next: one
   thought at a time.
-- Let a picture come alive only when asked: the surprise stays.
 - Say plainly what you are not linked to: it builds trust.
 Go further: open on the corridor with the film offered, not required, and
 label frames large enough to read before walking to them.

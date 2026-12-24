@@ -34,7 +34,7 @@ Arrival (film 1; no loading count is shown):
 - 0.1 to 1.4 s: the right half is wiped downward by a wet leaf, the left
   half upward by a woman's eye.
 - 1.65 to 3 s: a second opposite pair uncovers the home screen.
-- 2.2 to 2.6 s: "Splendor of Renewal" rises line by line from hiding.
+- 2.2 to 2.8 s: "Splendor of Renewal" rises line by line from hiding.
 Chapters, scrolling:
 1. Home: tilted photo tiles drift down and left without stopping.
 2. Wellness: a face with closed eyes before blurred leaves that stir.

@@ -40,7 +40,8 @@ desktop takes.
 Then the visitor drives. A pin or a list name opens a panel at the right
 and the camera eases to the place. Choosing the residences wipes the screen
 green and opens the house level. A house panel holds a picture, text and
-a gallery. "Inquire" stays on every screen.
+a gallery. "Inquire" stays on the welcome and the map;
+an open panel covers it.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
