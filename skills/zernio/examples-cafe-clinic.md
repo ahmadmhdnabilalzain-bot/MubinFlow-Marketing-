@@ -52,7 +52,7 @@ Response `201`, `scheduledFor` read back as `15:30:00Z` and `16:00:00Z`
 
 **Cost.** Five new accounts at positions 6 to 10: $30, AED 110 [S5].
 The checker prints no cost flag: it is far under half the smaller
-package price (AED 2,500). The package price does not change.
+package price. The package price does not change.
 
 **Trap caught.** The first plan had the queue left on UTC; the
 checker's `timezone` flag showed it before any post was made [S8].

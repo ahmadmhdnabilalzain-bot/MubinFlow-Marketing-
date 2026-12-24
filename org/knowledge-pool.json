@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15665233
+   "bytes": 15666821
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194695
+   "bytes": 11195446
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873554
+   "bytes": 12873858
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837337
+   "bytes": 13837650
   },
   "website/craft": {
-   "files": 1723,
-   "bytes": 11244627
+   "files": 1724,
+   "bytes": 11251346
   },
   "logo-and-identity/craft": {
-   "files": 899,
-   "bytes": 6122904
+   "files": 900,
+   "bytes": 6128642
   },
   "social-content/craft": {
-   "files": 1595,
-   "bytes": 10503633
+   "files": 1597,
+   "bytes": 10512620
   },
   "seo-geo/craft": {
-   "files": 944,
-   "bytes": 6563427
+   "files": 945,
+   "bytes": 6568981
   },
   "social-campaigns/craft": {
-   "files": 1692,
-   "bytes": 11149472
+   "files": 1693,
+   "bytes": 11154954
   },
   "ugc-photo-video/craft": {
-   "files": 1494,
-   "bytes": 10147113
+   "files": 1495,
+   "bytes": 10152667
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430644
+   "bytes": 430480
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233767
+   "bytes": 233691
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378646
+   "bytes": 378546
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148428
+   "bytes": 148352
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308435
+   "bytes": 308359
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259867
+   "bytes": 259791
   },
   "website/rules": {
    "files": 32,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424688
+   "bytes": 5425001
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487950
+   "bytes": 4488161
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520497
+   "bytes": 1520507
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404256
+   "bytes": 1404266
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507781
+   "bytes": 1507791
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450946
+   "bytes": 1450956
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554696
+   "bytes": 1554706
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480588
+   "bytes": 1480598
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "04a3e2dc3d668e9c",
+     "ceb7db07919d04a9",
      "order-steps",
-     32033
+     31957
     ]
    },
    "references": {
@@ -12350,9 +12350,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "11d7cf733cfed1f9",
+      "cb408b7d47e22542",
       "studies",
-      7927
+      7937
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12399,9 +12399,9 @@
      "request-routing-tharwa.md": [
       "Where a request goes: scope and dates (`request...",
       "Sender: Hessa, managing partner. Date: 2026-10-...",
-      "383f313ae3cbae48",
+      "1ccf2632c08276a6",
       "order-steps",
-      2243
+      2144
      ],
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
@@ -15581,9 +15581,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "4b7e30f85ebd64f3",
+     "daedaaa1acc2c207",
      "craft",
-     13532
+     13590
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15779,12 +15779,19 @@
       "craft",
       2125
      ],
+     "needs-method.md": [
+      "What this order needs: the method",
+      "Use this in every intake chat, for any business...",
+      "fe1aa6017620ca4a",
+      "craft",
+      5532
+     ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "5409921dd54d4495",
+      "a6f64e68c278d2dc",
       "craft",
-      5174
+      5212
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -20691,9 +20698,9 @@
      "qahwa-hadi-website-concept.md": [
       "Website concept (`website-concept`)",
       "his written reply in the account folder",
-      "aba4d617af89b1dd",
+      "89e0823ff56f0886",
       "studies",
-      6013
+      6210
      ],
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
@@ -21610,9 +21617,9 @@
      "website-concept.md": [
       "Template: website-concept",
       "The concept of a whole website: five landing-pa...",
-      "7df56f4a4ac451d9",
+      "d578b311cb7019a8",
       "craft",
-      7211
+      7392
      ]
     },
     "tools.md": [
@@ -22453,9 +22460,9 @@
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "7c6e60a12ac41979",
+      "8d651328725b742e",
       "studies",
-      11066
+      11107
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
@@ -26299,9 +26306,9 @@
      "najma-website-visuals.md": [
       "Website visuals (`website-visuals`)",
       "taken as it is: a glass tooth sculpture floatin...",
-      "1565204ececda579",
+      "8faab8106f768683",
       "studies",
-      7322
+      7427
      ],
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
@@ -26313,9 +26320,9 @@
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
       "Fictional client and invented figures; the esti...",
-      "c22562862398ceca",
+      "ff2a768396e3081f",
       "studies",
-      12545
+      12542
      ],
      "sahaab-picture-set.md": [
       "Generation plan (`generation-plan`)",
@@ -27278,9 +27285,9 @@
      "najma-website-design.md": [
       "Website design (`website-design`)",
       "word in live text.",
-      "a40d82d13f9c7f25",
+      "ef03de54133680db",
       "studies",
-      1548
+      1559
      ],
      "rimal-carousel.md": [
       "Design deliverable (`design-deliverable`)",
@@ -29008,9 +29015,9 @@
      "rimal-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "Fictional client, made-up marks: Rimal Roastery...",
-      "929f03d978e2d1d2",
+      "58b678f2f66b2ba7",
       "studies",
-      8111
+      8317
      ],
      "tamar-logo-brief.md": [
       "Logo brief (`logo-brief`)",
@@ -29022,16 +29029,16 @@
      "tamar-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "signs off after review",
-      "a31778dd81ada88e",
+      "6fbf32785180de9b",
       "studies",
-      3149
+      3302
      ],
      "tharwa-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "Fictional client, made-up marks: Tharwa Advisor...",
-      "c2e34198c0fdd355",
+      "e83c8c7d8772d80a",
       "studies",
-      4916
+      5097
      ]
     },
     "frameworks": {
@@ -29624,9 +29631,9 @@
      "logo-routes.md": [
       "Template: logo-routes",
       "Artifact id `logo-routes`. Producer: Logo Desig...",
-      "e0972e9e5895bde9",
+      "9e67a432cf92116f",
       "craft",
-      1782
+      1966
      ],
      "review-logo-test-sheet.md": [
       "Template: record of a mark's test sheet",
@@ -29705,9 +29712,9 @@
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
       "You are the signer, after one reviewer",
-      "77621e5295498d93",
+      "2d2b7f1db73c1397",
       "review-bar",
-      4461
+      4474
      ],
      "strategy-approval-checks.md": [
       "Strategy approval checks",
@@ -29735,9 +29742,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8d5fe645b318ee99",
+      "dade2aacb21bb938",
       "order-steps",
-      3227
+      3238
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29756,16 +29763,16 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "9e7a9377a3706156",
+      "f6f1b0ddf16c723e",
       "studies",
-      2738
+      2732
      ],
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "918a20a2c6fce8b8",
+      "45a781edcfd37e0e",
       "studies",
-      5849
+      5860
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29793,9 +29800,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "ec687d38ebe5f5c5",
+      "035b23e004892873",
       "craft",
-      11430
+      11479
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -29884,9 +29891,9 @@
      "liability-and-insurance.md": [
       "Liability limits, indemnities and insurance",
       "Verified: 2026-12-13. Read when a client asks f...",
-      "54b7416c78e41f41",
+      "370adfef846a45c6",
       "craft",
-      6792
+      6756
      ],
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
@@ -29898,9 +29905,9 @@
      "media-money-and-transparency.md": [
       "Media money and transparency",
       "Verified: 2026-12-06",
-      "f097ed9ced46a077",
+      "c9c8da204bc8e0f1",
       "craft",
-      6132
+      6140
      ],
      "negotiation.md": [
       "Negotiation craft for an agency with a fixed pr...",
@@ -29933,9 +29940,9 @@
      "pricing-models.md": [
       "Pricing models",
       "Verified: 2026-12-06",
-      "1820ac1d19eb278f",
+      "3375289ced466a1f",
       "craft",
-      4406
+      4386
      ],
      "pricing-under-pressure.md": [
       "Pricing under pressure",
@@ -29996,9 +30003,9 @@
      "value-pricing-and-rises.md": [
       "Value-based pricing, willingness to pay and pri...",
       "Verified: 2026-12-13. Read when a client asks...",
-      "faf52edfe3e8c2bb",
+      "4e3a411aab9f54ba",
       "craft",
-      4923
+      4889
      ]
     },
     "g12-index.md": [
@@ -30293,9 +30300,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "85e87cfd2754ec36",
+      "66efa22d294d0bca",
       "craft",
-      10045
+      10004
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -36785,9 +36792,9 @@
      "maktab-website-launch.md": [
       "Website launch: go-live sign-off and client app...",
       "and English pages.",
-      "2ba1773e772c5e9e",
+      "c31e8456b3ac0dff",
       "studies",
-      1688
+      1764
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -37373,9 +37380,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "8a0a8060fb4a1b83",
+      "970424631fd28a17",
       "craft",
-      2322
+      2462
      ]
     },
     "tools.md": [
@@ -37498,9 +37505,9 @@
      "daleel-film-audit.md": [
       "Film review",
       "checksum recorded; signed `rough-cut` v1 and th...",
-      "d003a309ae751eb0",
+      "258f58559a9aa08d",
       "review-bar",
-      3970
+      3967
      ],
      "daleel-picture-attempt.md": [
       "Attempt review",
@@ -37545,9 +37552,9 @@
       4379
      ],
      "nakhla-reel-beats-field.md": [
-      "Example: Nakhla Nursery, a 24-second reel again...",
+      "Example: Nakhla Nursery, a 36-second reel again...",
       "Invented baby-furniture shop in the UAE. Packag...",
-      "63bc7a06312a05c2",
+      "98019f61260be4b6",
       "review-bar",
       2764
      ],
@@ -39541,9 +39548,9 @@
      "video-brief-sahaab.md": [
       "Video brief (`video-brief`)",
       "Model for \"fill it, do not describe it\": see...",
-      "5611f74b0f06680b",
+      "0a112b6005638f37",
       "studies",
-      4750
+      4753
      ]
     },
     "frameworks": {
@@ -40323,9 +40330,9 @@
      "monthly-calendar.md": [
       "Playbook: build the content calendar for an order",
       "Once per order for a social-media client: the c...",
-      "6caa96ae6bad00b5",
+      "046197a60d6b056d",
       "order-steps",
-      9944
+      9920
      ],
      "on-camera-direction.md": [
       "Playbook: directing people on camera (founders,...",
@@ -43608,7 +43615,7 @@
      "budget-trend-bahar.md": [
       "Worked example: Bahar Tea House, a format set w...",
       "Invented client: Bahar Tea House, a tea shop in...",
-      "69fb6c25311cc1c4",
+      "e05d73f0ea119235",
       "studies",
       1712
      ],
@@ -45348,16 +45355,16 @@
      "clinic-landing-page-build.md": [
       "Built landing page with tracking (`landing-page...",
       "thread of the staging page (copy only; gallery...",
-      "6aee447800c752a5",
+      "229bacacf0363366",
       "studies",
-      5728
+      6355
      ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",
       "checkout, and the Arabic versions.",
-      "9cce9a16043164e3",
+      "bf9e78097dde39eb",
       "studies",
-      6089
+      6137
      ],
      "home-care-tracking-repair.md": [
       "Example: tracking repair, Daleel Home Care",
@@ -45368,10 +45375,10 @@
      ],
      "najma-website-motion.md": [
       "Website motion (`website-motion`)",
-      "the booking button.",
-      "3a5e3430e87cc721",
+      "on the Home page, from the model the clinic sup...",
+      "2b0072395f5d2a64",
       "studies",
-      2028
+      2267
      ],
      "site-migration-cutover-marsa.md": [
       "Example: cut-over for Marsa Furnishings (invent...",
@@ -45383,9 +45390,9 @@
      "zahra-website-build.md": [
       "Built website, one record for each build round...",
       "agree, 2026-12-13; `seo-specialist`: agree, 202...",
-      "460d61e0cee54a8b",
+      "ec0a962b800c0693",
       "studies",
-      3185
+      3417
      ]
     },
     "frameworks": {
@@ -47763,9 +47770,9 @@
       "README.md": [
        "Shader hero starter",
        "A full-screen animated colour field behind the...",
-       "90aa2076dd6febc1",
+       "2abb3d78d47e1cb2",
        "craft",
-       2317
+       2455
       ],
       "licence.md": [
        "Licences in this lab",
@@ -47845,17 +47852,17 @@
       "README.md": [
        "Kinetic starter",
        "A one-page studio site built on kinetic type: a...",
-       "5b9840cdc4249140",
+       "6b3bd00a429c5ead",
        "craft",
-       2014
+       2155
       ]
      },
      "landing-page-build.md": [
       "Template: landing-page-build",
       "Artifact id `landing-page-build`. Produced by t...",
-      "f61b24b1f0464220",
+      "208c6462361a5484",
       "craft",
-      5905
+      6187
      ],
      "micro-starter": {
       "LICENCE.md": [
@@ -47868,9 +47875,9 @@
       "README.md": [
        "Micro-starter",
        "A one-page brand site with purposeful microinte...",
-       "cc1175fb69a06159",
+       "53e67cec595c66dd",
        "craft",
-       2035
+       2176
       ]
      },
      "qa-report.md": [
@@ -47917,9 +47924,9 @@
      "website-build.md": [
       "Template: website-build",
       "Artifact id `website-build`. Produced by the we...",
-      "814966d59a0a8271",
+      "3291fda1ca0d8395",
       "craft",
-      3208
+      3350
      ],
      "website-motion.md": [
       "Template: website-motion",
@@ -48337,9 +48344,9 @@
     "examples-cafe-clinic.md": [
      "Worked examples: a café and a clinic (invented...",
      "Verified: 2026-12-14",
-     "3da41f638b47bd97",
+     "92443c94cb503d2d",
      "craft",
-     6639
+     6627
     ],
     "facebook-posting.md": [
      "Facebook Pages through Zernio",
@@ -48379,9 +48386,9 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "7a825f4be3e00afc",
+     "93a969a8cdb54411",
      "studies",
-     6410
+     6398
     ],
     "posting-request.md": [
      "The post request, field by field",
@@ -48393,9 +48400,9 @@
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
      "Verified: 2026-12-13",
-     "e33fe15daeec0aac",
+     "42be1edec31b8d6e",
      "craft",
-     3983
+     3911
     ],
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",

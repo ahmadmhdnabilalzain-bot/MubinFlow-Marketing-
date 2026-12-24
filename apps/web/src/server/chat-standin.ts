@@ -16,6 +16,10 @@ type Env = Record<string, string | undefined>;
 const ANSWERS: Record<string, string> = { site: "none",
   notReady: "nothing" };
 
+const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
+  why: "the page says it", without: "it is guessed", must: true,
+  way: "known" as const, status: "met" as const }];
+
 const floorOf = (service: MarketingIntakeService) => {
   const f = MARKETING_INTAKE_FIELDS[service];
   const all = new Set<string>([...f.required, ...f.optional,
@@ -43,7 +47,7 @@ function agent(): MarketingIntakeAgent {
     if (!spoke) return { say: "Tell me about your business." };
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service),
-      positioning: POSITIONING,
+      needs: NEEDS, positioning: POSITIONING,
       sector: { words: "A home bakery", id: "food-drink" },
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
       brandSource: { kind: "none" },

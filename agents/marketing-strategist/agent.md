@@ -1084,6 +1084,15 @@ requester insists; the manager passes it to `managing-director`.
 - `sign-off-own-work`: Sign off own work. Do not sign it. `escalate` to your
   manager with reason `conflict`; they name another signer.
 
+## Order of rules
+
+Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
+entry on the same matter); 2 `org/settled/README.md`, then the rest of
+`org/settled/`; 3 service rules and `docs/standards/`; 4 the role's pack; 5
+playbooks, templates; 6 examples, studies, history (they show, never permit). A
+replaced rule names its successor (`org/ledger-supersedes.json`). Same height,
+nothing above settles it: stop, send it to the lead; never pick.
+
 ## Owner rules on language and sending
 
 - Languages: asked of every client on every order, before work; none is assumed,

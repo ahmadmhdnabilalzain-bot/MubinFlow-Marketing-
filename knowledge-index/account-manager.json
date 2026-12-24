@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"f2d33a0857",
+   "hash":"8ae66871f3",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
@@ -336,13 +336,13 @@
    [65,2,"Diagnosis"],
    [71,2,"Programme, first 90 days"],
    [107,2,"Tiers"],
-   [126,2,"What is measured"],
-   [132,2,"What we advise against"],
-   [141,2,"What we assumed"],
-   [144,2,"Questions for you"],
-   [151,2,"The choice"],
-   [155,2,"Open items"],
-   [159,2,"Hand-off"]
+   [127,2,"What is measured"],
+   [133,2,"What we advise against"],
+   [142,2,"What we assumed"],
+   [145,2,"Questions for you"],
+   [152,2,"The choice"],
+   [156,2,"Open items"],
+   [160,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -433,9 +433,9 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"30ad66287c",
+   "hash":"e24bcf0b61",
    "tags":[
-   "order","hessa","scope","video","inside","linkedin","november","posts"
+   "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
    [1,1,"Where a request goes: scope and dates (request-routing)"],
    [12,2,"Request"],
@@ -443,8 +443,8 @@
    [29,2,"Effect"],
    [35,2,"Options"],
    [42,2,"Recommendation"],
-   [51,2,"Open items"],
-   [58,2,"Hand-off"]
+   [49,2,"Open items"],
+   [56,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",

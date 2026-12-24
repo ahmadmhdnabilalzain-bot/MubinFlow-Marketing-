@@ -44,6 +44,16 @@ test('the two gates agree on every text at every place', () => {
   }
 });
 
+test('the two gates agree on whose a sum is (5ca)', () => {
+  const theirs = ['My budget is three thousand dirhams.', 'كيكة ١٥٠ درهم'];
+  for (const t of ['It is AED 5,000.', 'Around 5k dirhams.', 'AED 3,000.',
+    'It comes to 3,000.', 'الكيكة بـ 150 درهم.', 'ثمانية آلاف درهم.',
+    'Your budget is AED 3,000 a month.', '12 pieces a month.']) {
+    assert.deepEqual(TS.marketingOwnerTermClientFaults(t, 'reply', theirs),
+      clientTextFaults(t, 'reply', theirs), t);
+  }
+});
+
 test('the TypeScript gate refuses a planted fault with its term', () => {
   assert.match(TS.marketingOwnerTermProblem('We can host your site and set up '
     + 'hosting.', 'mail'), /4qt/);

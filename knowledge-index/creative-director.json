@@ -414,9 +414,9 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"b5a8c25c89",
+   "hash":"a2b748eea9",
    "tags":[
-   "bean","order","page","concept","client","roasting","approved",
+   "bean","order","page","concept","roasting","client","approved",
    "arabic"
   ],"sections":[
    [1,1,"Website concept (website-concept)"],
@@ -431,9 +431,9 @@
    [93,2,"Look and motion"],
    [104,2,"Tone and Arabic"],
    [112,2,"Visual and 3D direction"],
-   [124,2,"Concept review"],
-   [130,2,"Open items"],
-   [139,2,"Hand-off"]
+   [125,2,"Concept review"],
+   [131,2,"Open items"],
+   [140,2,"Hand-off"]
   ]},
   {"file":
    "rimal-brand-guidelines.md",
@@ -2659,10 +2659,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"b65c13b1a3",
+   "hash":"11612613d3",
    "tags":[
-   "concept","five","client","page","approves","shown","yyyy-mm-dd",
-   "chosen"
+   "concept","client","five","page","approves","shown","never",
+   "yyyy-mm-dd"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

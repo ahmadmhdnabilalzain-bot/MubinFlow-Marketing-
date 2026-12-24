@@ -221249,15 +221249,15 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/business-kit-designer/owner-terms.md",
-   "sha": "486be29da63d26f4",
-   "service": "logo-and-identity",
-   "segment": "craft",
+   "file": "skills/account-manager/examples/agency-recommendation-rimal.md",
+   "sha": "cb408b7d47e22542",
+   "service": "website",
+   "segment": "studies",
    "date": "2026-12-24",
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221271,7 +221271,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221282,9 +221282,1598 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/examples/request-routing-tharwa.md",
+   "sha": "1ccf2632c08276a6",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/SKILL.md",
+   "sha": "daedaaa1acc2c207",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/needs-method.md",
+   "sha": "fe1aa6017620ca4a",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/plain-word-intake.md",
+   "sha": "a6f64e68c278d2dc",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/examples/qahwa-hadi-website-concept.md",
+   "sha": "89e0823ff56f0886",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/templates/website-concept.md",
+   "sha": "d578b311cb7019a8",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": {
+    "join": [
+     "skills/cro-specialist/examples/landing-page-spec-sahaab-skin",
+     "-clinic.md"
+    ]
+   },
+   "sha": "8d651328725b742e",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/generation-specialist/examples/najma-website-visuals.md",
+   "sha": "8faab8106f768683",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/generation-specialist/examples/rimal-film-three-shots.md",
+   "sha": "ff2a768396e3081f",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/examples/najma-website-design.md",
+   "sha": "ef03de54133680db",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/logo-designer/examples/rimal-logo-routes.md",
+   "sha": "58b678f2f66b2ba7",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/logo-designer/examples/tamar-logo-routes.md",
+   "sha": "6fbf32785180de9b",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/logo-designer/examples/tharwa-logo-routes.md",
+   "sha": "e83c8c7d8772d80a",
+   "service": "logo-and-identity",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/logo-designer/templates/logo-routes.md",
+   "sha": "9e67a432cf92116f",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/checklists/signoff-recommendation.md",
+   "sha": "2d2b7f1db73c1397",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/examples/draft-tharwa.md",
+   "sha": "dade2aacb21bb938",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file":
+    "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "sha": "f6f1b0ddf16c723e",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/examples/proposal-tharwa-advisory.md",
+   "sha": "45a781edcfd37e0e",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/frameworks/ai-agency-pricing.md",
+   "sha": "035b23e004892873",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/frameworks/liability-and-insurance.md",
+   "sha": "370adfef846a45c6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file":
+    "skills/managing-director/frameworks/media-money-and-transparency.md",
+   "sha": "c9c8da204bc8e0f1",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/frameworks/pricing-models.md",
+   "sha": "3375289ced466a1f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/frameworks/value-pricing-and-rises.md",
+   "sha": "4e3a411aab9f54ba",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/playbooks/pricing-and-packaging.md",
+   "sha": "66efa22d294d0bca",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/project-manager/examples/maktab-website-launch.md",
+   "sha": "c31e8456b3ac0dff",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/project-manager/templates/website-launch.md",
+   "sha": "970424631fd28a17",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/examples/daleel-film-audit.md",
+   "sha": "258f58559a9aa08d",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/examples/nakhla-reel-beats-field.md",
+   "sha": "98019f61260be4b6",
+   "service": "social-content",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/examples/video-brief-sahaab.md",
+   "sha": "0a112b6005638f37",
+   "service": "social-content",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/monthly-calendar.md",
+   "sha": "046197a60d6b056d",
+   "service": "social-content",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/trend-analyst/examples/budget-trend-bahar.md",
+   "sha": "e05d73f0ea119235",
+   "service": "social-content",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/examples/clinic-landing-page-build.md",
+   "sha": "229bacacf0363366",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/examples/coffee-store-qa-report.md",
+   "sha": "bf9e78097dde39eb",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/examples/najma-website-motion.md",
+   "sha": "2b0072395f5d2a64",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/examples/zahra-website-build.md",
+   "sha": "ec0a962b800c0693",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/templates/cap-shaders-starter/README.md",
+   "sha": "2abb3d78d47e1cb2",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/templates/kinetic-starter/README.md",
+   "sha": "6b3bd00a429c5ead",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/templates/landing-page-build.md",
+   "sha": "208c6462361a5484",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/templates/micro-starter/README.md",
+   "sha": "53e67cec595c66dd",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/templates/website-build.md",
+   "sha": "3291fda1ca0d8395",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/zernio/examples-cafe-clinic.md",
+   "sha": "92443c94cb503d2d",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/zernio/playbook-schedule-a-month.md",
+   "sha": "93a969a8cdb54411",
+   "service": "social-content",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/zernio/pricing-and-cost.md",
+   "sha": "42be1edec31b8d6e",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/business-kit-designer/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/community-manager/owner-terms.md",
@@ -221295,7 +222884,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221309,7 +222898,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221320,9 +222909,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/compliance/digital-accessibility.md",
@@ -221333,7 +222920,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221347,7 +222934,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221358,9 +222945,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/copywriter/owner-terms.md",
@@ -221371,7 +222956,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221385,7 +222970,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221396,9 +222981,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/creative-director/library/j9/email-web-app-direction.md",
@@ -221409,7 +222992,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221423,7 +223006,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221434,9 +223017,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/crm-email-specialist/library/g6/accessible-email.md",
@@ -221447,7 +223028,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221461,7 +223042,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221472,9 +223053,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/frameworks/accessibility-for-conversion.md",
@@ -221485,7 +223064,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221499,7 +223078,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221510,9 +223089,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/frameworks/calls-to-action.md",
@@ -221523,7 +223100,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221537,7 +223114,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221548,9 +223125,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/frameworks/page-speed-and-mobile.md",
@@ -221561,7 +223136,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221575,7 +223150,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221586,9 +223161,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/frameworks/prompts-and-overlays.md",
@@ -221599,7 +223172,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221613,7 +223186,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221624,9 +223197,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/library/f5/video-on-page.md",
@@ -221637,7 +223208,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221651,7 +223222,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221662,9 +223233,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/cro-specialist/playbooks/wireframe-and-component-rules.md",
@@ -221675,7 +223244,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221689,7 +223258,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221700,9 +223269,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/design-foundations/phone/forms-and-keyboards.md",
@@ -221713,7 +223280,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221727,7 +223294,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221738,9 +223305,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/design-foundations/phone/thumb-zones-and-targets.md",
@@ -221751,7 +223316,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221765,7 +223330,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221776,9 +223341,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/film-editor/owner-terms.md",
@@ -221789,7 +223352,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221803,7 +223366,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221814,9 +223377,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/generation-specialist/owner-terms.md",
@@ -221827,7 +223388,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221841,7 +223402,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221852,9 +223413,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/accessibility.md",
@@ -221865,7 +223424,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221879,7 +223438,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221890,9 +223449,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/dev-handoff.md",
@@ -221903,7 +223460,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221917,7 +223474,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221928,9 +223485,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/responsive-layout.md",
@@ -221941,7 +223496,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221955,7 +223510,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221966,9 +223521,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/small-screen.md",
@@ -221979,7 +223532,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -221993,7 +223546,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222004,9 +223557,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/frameworks/wcag-22-design.md",
@@ -222017,7 +223568,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222031,7 +223582,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222042,9 +223593,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/graphic-designer/playbooks/web-brand-assets-and-icons.md",
@@ -222055,7 +223604,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222069,7 +223618,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222080,9 +223629,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/industry-playbooks/website-order.md",
@@ -222093,7 +223640,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222107,7 +223654,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222118,9 +223665,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/logo-designer/owner-terms.md",
@@ -222131,7 +223676,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222145,7 +223690,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222156,9 +223701,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/motion-design/catalogue/choosing.md",
@@ -222169,7 +223712,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222183,7 +223726,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222194,9 +223737,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/motion-design/reduced-motion-and-lottie-weight.md",
@@ -222207,7 +223748,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222221,7 +223762,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222232,9 +223773,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/performance-lead/owner-terms.md",
@@ -222245,7 +223784,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222259,7 +223798,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222270,9 +223809,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/ppc-specialist/owner-terms.md",
@@ -222283,7 +223820,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222297,7 +223834,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222308,9 +223845,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/quality-reviewer/frameworks/accessibility-rows.md",
@@ -222321,7 +223856,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222335,7 +223870,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222346,9 +223881,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/quality-reviewer/frameworks/website-standard.md",
@@ -222359,7 +223892,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222373,7 +223906,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222384,9 +223917,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
@@ -222397,7 +223928,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222411,7 +223942,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222422,9 +223953,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/quality-reviewer/library/measured-qc/web-qa.md",
@@ -222435,7 +223964,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222449,7 +223978,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222460,9 +223989,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/quality-reviewer/owner-terms.md",
@@ -222473,7 +224000,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222487,7 +224014,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222498,9 +224025,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/seo-specialist/owner-terms.md",
@@ -222511,7 +224036,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222525,7 +224050,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222536,9 +224061,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/social-media-manager/owner-terms.md",
@@ -222549,7 +224072,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222563,7 +224086,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222574,9 +224097,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/sound-designer/owner-terms.md",
@@ -222587,7 +224108,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222601,7 +224122,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222612,9 +224133,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
@@ -222625,7 +224144,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222639,7 +224158,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222650,9 +224169,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/checklists/pre-handoff.md",
@@ -222663,7 +224180,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222677,7 +224194,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222688,9 +224205,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/accessibility-aa.md",
@@ -222701,7 +224216,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222715,7 +224230,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222726,9 +224241,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/award-teardown-a.md",
@@ -222739,7 +224252,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222753,7 +224266,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222764,9 +224277,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/award-techniques.md",
@@ -222777,7 +224288,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222791,7 +224302,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222802,9 +224313,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/brand-and-art-direction.md",
@@ -222815,7 +224324,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222829,7 +224338,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222840,9 +224349,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/design-system-and-tokens.md",
@@ -222853,7 +224360,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222867,7 +224374,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222878,9 +224385,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/frontend-feasibility.md",
@@ -222891,7 +224396,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222905,7 +224410,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222916,9 +224421,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/media-and-fonts.md",
@@ -222929,7 +224432,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222943,7 +224446,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222954,9 +224457,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/performance-budget.md",
@@ -222967,7 +224468,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222981,7 +224482,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -222992,9 +224493,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/scene-craft-techniques.md",
@@ -223005,7 +224504,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223019,7 +224518,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223030,9 +224529,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/scene-fallbacks-and-rtl.md",
@@ -223043,7 +224540,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223057,7 +224554,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223068,9 +224565,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/frameworks/video-led-pages.md",
@@ -223081,7 +224576,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223095,7 +224590,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223106,9 +224601,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/craft/cap-a11y.md",
@@ -223119,7 +224612,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223133,7 +224626,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223144,9 +224637,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/craft/spatial-starter.md",
@@ -223157,7 +224648,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223171,7 +224662,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223182,9 +224673,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/rich/accessibility-3d-motion.md",
@@ -223195,7 +224684,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223209,7 +224698,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223220,9 +224709,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/rich/playbook-scroll-story.md",
@@ -223233,7 +224720,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223247,7 +224734,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223258,9 +224745,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w1/3d-post-and-budgets.md",
@@ -223271,7 +224756,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223285,7 +224770,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223296,9 +224781,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w2/playbook-story-scroll.md",
@@ -223309,7 +224792,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223323,7 +224806,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223334,9 +224817,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w2/rive-lottie.md",
@@ -223347,7 +224828,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223361,7 +224842,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223372,9 +224853,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w3/idea-patterns-from-the-best.md",
@@ -223385,7 +224864,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223399,7 +224878,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223410,9 +224889,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file":
@@ -223424,7 +224901,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223438,7 +224915,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223449,9 +224926,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file":
@@ -223463,7 +224938,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223477,7 +224952,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223488,9 +224963,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": {
@@ -223506,7 +224979,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223520,7 +224993,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223531,9 +225004,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w3/playbook-studio-showcase-site.md",
@@ -223544,7 +225015,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223558,7 +225029,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223569,9 +225040,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w3/playbook-tech-product-page.md",
@@ -223582,7 +225051,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223596,7 +225065,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223607,9 +225076,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w3/recurring-stacks-by-site-kind.md",
@@ -223620,7 +225087,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223634,7 +225101,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223645,9 +225112,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/library/w3/weight-ledger-from-teardowns.md",
@@ -223658,7 +225123,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223672,7 +225137,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223683,9 +225148,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/owner-terms.md",
@@ -223696,7 +225159,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223710,7 +225173,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223721,9 +225184,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/playbooks/core-web-vitals.md",
@@ -223734,7 +225195,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223748,7 +225209,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223759,9 +225220,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/playbooks/wordpress-build-maintain.md",
@@ -223772,7 +225231,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223786,7 +225245,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223797,9 +225256,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/website-guide/minimum-bar.md",
@@ -223810,7 +225267,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223824,7 +225281,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223835,9 +225292,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/website-guide/owner-guide-2.md",
@@ -223848,7 +225303,7 @@
    "before": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223862,7 +225317,7 @@
    "after": {
     "1": 0,
     "2": 0,
-    "3": 0,
+    "3": 3,
     "4": 0,
     "5": 4,
     "6": 0,
@@ -223873,9 +225328,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "seo-geo"
-   ]
+   "prefixChanged": []
   }
  ]
 }
