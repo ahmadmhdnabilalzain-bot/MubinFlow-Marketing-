@@ -29,6 +29,7 @@ Voss's method of mirrors, labels and calibrated questions [S6305].
 - Concession pattern: smaller steps each time, never a free one; trade
   "if... then...": "if the launch moves a week, we keep the full
   scope". Never give a second concession before the first is traded.
+  Payment in advance and rounds are never traded (4qs, 4qr).
 - Calibrated question: ask "how" and "what" to hand the problem back:
   "How would we make this work for the budget you have?" [S6305].
 - Label and pause: name the emotion, then be silent [S6305].

@@ -30,7 +30,7 @@ rules only: it holds no copy of any piece.
 One block per channel the client uses (site, social, paid, comment
 and direct-message replies, voice-over, print), each with:
 - Channel.
-- Register: msa by default; white-dialect, gulf or emirati only if the client
+- Register: msa by default; gulf or emirati only if the client
   asked (4rh). No generated voice speaks Emirati dialect in an advert.
 - Where and why: who reads or hears it there, and why this register.
 - Sample line: one Arabic line in that register, with gloss.

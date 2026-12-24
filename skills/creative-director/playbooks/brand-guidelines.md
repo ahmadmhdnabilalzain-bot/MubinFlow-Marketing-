@@ -112,8 +112,8 @@ animates, ten logo variants.
 
 ## Quality gate
 
-Every rule is checkable; every colour pair has a ratio; both scripts
-are specified; the freelancer test passes.
+Every rule is checkable; every colour pair has a ratio; every script the
+client chose (5bf) is specified; the freelancer test passes.
 
 ## Output
 

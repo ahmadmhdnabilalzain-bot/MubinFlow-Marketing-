@@ -11,7 +11,7 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
   it and it passes the Arabic gate (4me). The gulf-reader reads
   `website-copy` for the cultural read only, never for grammar.
 - Every order asks the client which language or languages (and which
-  dialect, where he wants one) before work starts; the answer rules
+  dialect, where they want one) before work starts; the answer rules
   every page and no language is assumed, added or dropped (5bf, in
   place of 4rs). A language added later is inside the order (4rk), and
   so are new pages.

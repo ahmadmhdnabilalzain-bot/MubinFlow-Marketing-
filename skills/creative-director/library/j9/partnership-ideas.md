@@ -35,8 +35,8 @@ board is rented space. Work is the use made of the rights.
 ## Method 3: the idea sits between two brands
 
 - Rule: write "only X and Y together could say ...". If another brand
-  could swap in, it is not ownable ([ownable idea]
-  (../../frameworks/ownable-idea-and-hero-story.md)).
+  could swap in, it is not ownable
+  ([ownable idea](../../frameworks/ownable-idea-and-hero-story.md)).
 - Starting point: a shared ritual, place or object.
 
 ## Method 4: contract points to brief

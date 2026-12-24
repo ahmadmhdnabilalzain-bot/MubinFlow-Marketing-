@@ -21,10 +21,10 @@ price; the terms of the order; the delivered items.
 1. Take the inquiry: short brief, colours, reference links. Missing
    items are asked at once, by date, never guessed. Done when the
    costing analyst has a whole inquiry.
-2. Show the estimate and the terms together: payment in full in
-   advance, no cancellation, the free rounds (two on a website or logo), more
-   as
-   a new order. Done when the client owner has both on one screen.
+2. Show the terms (no price beyond the two social packages, 4vf):
+   payment in full in advance, no cancellation, the included rounds of
+   clear feedback, more as a new order. Done when the owner has them on
+   one screen.
 3. The client owner accepts the terms and pays through the
    `pay-for-service` release. Nothing is made before the charge has
    succeeded; you only read and draft until then.
@@ -37,8 +37,8 @@ price; the terms of the order; the delivered items.
    website pick follows 4yc. A new page or an extra language is inside the
    order. Another service gets the
    link to its own chat.
-6. Count a round only when it starts. Two rounds are included (4qr); a
-   third is a new order.
+6. Count a round only when it starts. A website or logo has two (4qr),
+   each social piece one (5ba); no further round is taken.
 
 ## Decision points
 - The client says the work is not what was meant: compare it with

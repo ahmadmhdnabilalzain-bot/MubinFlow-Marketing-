@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a00df08a5a",
+   "hash":"b4013421f5",
    "tags":[
    "frameworks","playbooks","read","pages","checklists","library","never",
    "build"
@@ -11,10 +11,10 @@
    [27,2,"Step one: the never list"],
    [33,2,"Start here: a client's words, then the entry (named as …"],
    [53,2,"Operating principles"],
-   [79,2,"Definition of done"],
-   [88,2,"Escalate"],
-   [99,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [114,2,"Router"]
+   [81,2,"Definition of done"],
+   [90,2,"Escalate"],
+   [101,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
+   [116,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",

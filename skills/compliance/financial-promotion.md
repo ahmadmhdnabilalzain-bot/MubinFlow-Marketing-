@@ -155,7 +155,7 @@ otherwise. [judgment]
 ## 8. Decision rules: when to hold the item and ask the client in writing
 
 Stop and send the question, with the draft and the licence documents,
-to the client's compliance officer and the agency lead when:
+to the client in writing, for its compliance officer, when:
 - The client cannot show a licence for the exact product and zone.
 - The product is described as "a platform", "a community", "signals"
   or "education" but sells access to trading or tokens.

@@ -11,6 +11,9 @@ say "the check runs on your text"; never say you ran it.
 
 ## Design and whiteboard
 
+The agents hold none of these programs. Name them as the client's own
+choice; a paid one needs the owner.
+
 - **Canva (and its API tools).** Use for client-editable templates
   and quick social sets. Set up a brand kit (colours, fonts, logos)
   and lock templates so staff cannot alter the logo or palette.
@@ -106,8 +109,8 @@ every line of Arabic you wrote before sending. Zero flags to pass.
 - Are.na: fits reference collection [S11430].
 - Stock and free-library pictures: never used (4sg); pictures are
   made with our picture models (above).
-- Paid tools are named and marked as needing the managing director
-  agent; nothing is bought.
+- Paid tools are named and marked as needing the owner; nothing is
+  bought.
 
 ## More traps
 
