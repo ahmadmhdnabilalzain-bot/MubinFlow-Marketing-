@@ -150,7 +150,6 @@ Playbooks, one per job:
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
 - [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
-- [Coaching note](playbooks/coaching-note.md): read to equip coaching.
 - [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): advice only; naming is not sold.
 - [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.

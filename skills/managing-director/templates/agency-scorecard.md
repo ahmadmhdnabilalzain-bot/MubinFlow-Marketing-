@@ -24,7 +24,7 @@ Month, data cut-off <YYYY-MM-DD>, source of each section.
 Table, one row per metric: metric | now | prior month | 12-month
 average | limit | status (G | A | R) | owner (agent id). Rows: revenue
 in AED thousand, delivery margin %, net margin %, cash in months of
-fixed cost, overdue above 45 days in AED thousand, utilisation %,
+fixed cost, overdue above 45 days in AED thousand, queue load %,
 largest client share %, first-time approval %, cost per approved
 piece in AED (by output type, with its prior month).
 
@@ -51,15 +51,15 @@ Cause of approval misses: the main cause, in one line.
 Result against target per account: client | measure | result | target.
 
 ## People and capacity
-Utilisation % by role, humans and AI agents apart; hours over plan by
-account; unplanned work %; freelancer spend in AED; vacancies and
+Load % by seat and maker queue; runs over plan by
+account; unplanned work %; supplier spend in AED; capped providers and
 key-person dependencies.
 
 ## Pipeline
 By stage: stage | count | value in AED a month | probability %.
 Coverage: a ratio of pipeline to next quarter's target (1.00 means
 equal; it can exceed 1); wins and losses with reasons.
-Pitch hours: hours, and as % of delivery hours.
+Pitch runs: runs, and as % of delivery runs.
 
 ## Incidents
 Platform bans, data incidents, complaints, policy rejections, legal

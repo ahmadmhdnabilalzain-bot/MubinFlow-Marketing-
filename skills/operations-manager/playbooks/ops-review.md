@@ -21,7 +21,7 @@ signed off by the Managing Director.
    yield, rework rate. Done when each has n, median and 85th
    percentile, last period's value and its guard metric.
 3. Compute load per person and agent against the 80 per cent line (see
-   [utilisation](../frameworks/utilisation-queues.md)). Done when every
+   [load and queues](../frameworks/utilisation-queues.md)). Done when every
    named resource has a percentage and a four-week forecast.
 4. Locate the constraint (see
    [theory of constraints](../frameworks/theory-of-constraints.md)).

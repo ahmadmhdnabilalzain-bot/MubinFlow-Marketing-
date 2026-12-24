@@ -26,11 +26,11 @@ vendor's page before relying on one.
 
 ## Time tracking
 
-- Used for: hours by account and role, utilisation, over-plan hours.
+- Used for: run time by account and seat, load, over-plan runs.
 - Settings: one project per account and per phase; planned hours
   entered at proposal sign; cost rate per role; AI agent time logged as
   a role with its tool cost.
-- Reports: planned against actual by account; utilisation by role.
+- Reports: planned against actual by account; load by queue.
 - Pitfalls: timesheets filled on Friday from memory; partners not
   tracking; favours logged to "general".
 

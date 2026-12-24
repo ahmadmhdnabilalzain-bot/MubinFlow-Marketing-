@@ -158,3 +158,12 @@ Consolidate and interpret 20 to 40 minutes per round; response same day.
   and return one reconciled list.
 - Client silent: one reminder every 24 hours; never a regulated client, 48
   hours of silence approves a social piece only.
+
+## Standards for client writing
+
+- First line: the decision or the news. Second: what happens next, with a
+  date. No blame, no jargon, one ask a message.
+- Figures from the report, not memory; units and period stated.
+- Arabic and English figures identical; Arabic reviewed.
+- Every account has a one-page record (stakeholders, open actions,
+  dates, risks, last decision) that any seat can act on.

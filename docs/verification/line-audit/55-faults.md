@@ -829,3 +829,9 @@ One line a fault: file, line after mending, said, now, why.
 - evals/operations-manager/rubric-stretch.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/operations-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

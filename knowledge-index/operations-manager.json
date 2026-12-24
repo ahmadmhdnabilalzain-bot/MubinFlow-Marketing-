@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"929693dea1",
+   "hash":"bfba46a81b",
    "tags":[
-   "read","playbooks","client","frameworks","tool","examples","reviewing",
-   "dates"
+   "read","playbooks","client","frameworks","tool","examples","load",
+   "reviewing"
   ],"sections":[
    [16,1,"Operations Manager"],
    [28,2,"Operating principles"],
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ec4d0a6226",
+   "hash":"a1d095ea76",
    "tags":[
-   "supports","tier","title","https","published","publisher","retrieved",
+   "supports","tier","https","publisher","title","published","retrieved",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -95,96 +95,93 @@
    [490,2,"S69"],
    [498,2,"S70"],
    [506,2,"S71"],
-   [514,2,"S73"],
-   [522,2,"S74"],
-   [530,2,"S75"],
-   [538,2,"S76"],
-   [546,2,"S78"],
-   [554,2,"S79"],
-   [562,2,"S80"],
-   [570,2,"S81"],
-   [578,2,"S82"],
-   [586,2,"S83"],
-   [594,2,"S84"],
-   [602,2,"S85"],
-   [610,2,"S86"],
-   [618,2,"S87"],
-   [626,2,"S88"],
-   [634,2,"S89"],
-   [642,2,"S90"],
-   [650,2,"S91"],
-   [658,2,"S6703"],
-   [667,2,"S6704"],
-   [676,2,"S6705"],
-   [684,2,"S6706"],
-   [693,2,"S6707"],
-   [702,2,"S6708"],
-   [710,2,"S6709"],
-   [718,2,"S6710"],
-   [726,2,"S6711"],
-   [734,2,"S6714"],
-   [744,2,"S9400"],
-   [753,2,"S9401"],
-   [761,2,"S9402"],
-   [770,2,"S9403"],
-   [779,2,"S9404"],
-   [788,2,"S9405"],
-   [797,2,"S9406"],
-   [807,2,"S9407"],
-   [816,2,"S9408"],
-   [825,2,"S9409"],
-   [833,2,"S9410"],
-   [842,2,"S9411"],
-   [852,2,"S9412"],
-   [861,2,"S9413"],
-   [869,2,"S10360"],
-   [877,2,"S10361"],
-   [885,2,"S10362"],
-   [893,2,"S10363"],
-   [901,2,"S10364"],
-   [909,2,"S10365"],
-   [918,2,"S10366"],
-   [926,2,"S10367"],
-   [934,2,"S10368"],
-   [943,2,"S10369"],
-   [951,2,"S10370"],
-   [959,2,"S10371"],
-   [967,2,"S10372"],
-   [975,2,"S10373"],
-   [984,2,"S10374"],
-   [992,2,"S10375"],
-   [1001,2,"S10376"],
-   [1009,2,"S10377"],
-   [1017,2,"S13620"],
-   [1025,2,"S13621"],
-   [1033,2,"S13640"],
-   [1042,2,"S15512"],
-   [1051,2,"S15513"],
-   [1060,2,"S15514"],
-   [1069,2,"S15515"],
-   [1078,2,"S15516"],
-   [1087,2,"S15517"],
-   [1096,2,"S16900"],
-   [1108,2,"S16901"],
-   [1120,2,"S16902"],
-   [1132,2,"S16903"],
-   [1142,2,"S33800"],
-   [1160,2,"S33801"],
-   [1174,2,"S33802"],
-   [1185,2,"S33803"],
-   [1198,2,"S33804"],
-   [1211,2,"S38600"],
-   [1227,2,"S38601"],
-   [1241,2,"S38602"],
-   [1253,2,"S38603"],
-   [1266,2,"S38604"],
-   [1277,2,"S38605"],
-   [1288,2,"S38606"],
-   [1300,2,"S38607"]
+   [514,2,"S76"],
+   [522,2,"S78"],
+   [530,2,"S79"],
+   [538,2,"S80"],
+   [546,2,"S81"],
+   [554,2,"S82"],
+   [562,2,"S83"],
+   [570,2,"S84"],
+   [578,2,"S85"],
+   [586,2,"S86"],
+   [594,2,"S87"],
+   [602,2,"S88"],
+   [610,2,"S89"],
+   [618,2,"S90"],
+   [626,2,"S91"],
+   [634,2,"S6703"],
+   [643,2,"S6704"],
+   [652,2,"S6705"],
+   [660,2,"S6706"],
+   [669,2,"S6707"],
+   [678,2,"S6708"],
+   [686,2,"S6709"],
+   [694,2,"S6710"],
+   [702,2,"S6711"],
+   [710,2,"S6714"],
+   [720,2,"S9400"],
+   [729,2,"S9401"],
+   [737,2,"S9402"],
+   [746,2,"S9403"],
+   [755,2,"S9404"],
+   [764,2,"S9405"],
+   [773,2,"S9406"],
+   [783,2,"S9407"],
+   [792,2,"S9408"],
+   [801,2,"S9409"],
+   [809,2,"S9410"],
+   [818,2,"S9411"],
+   [828,2,"S9412"],
+   [837,2,"S9413"],
+   [845,2,"S10360"],
+   [853,2,"S10361"],
+   [861,2,"S10362"],
+   [869,2,"S10363"],
+   [877,2,"S10364"],
+   [885,2,"S10365"],
+   [894,2,"S10366"],
+   [902,2,"S10367"],
+   [910,2,"S10368"],
+   [919,2,"S10369"],
+   [927,2,"S10370"],
+   [935,2,"S10371"],
+   [943,2,"S10372"],
+   [951,2,"S10373"],
+   [960,2,"S10374"],
+   [968,2,"S10375"],
+   [977,2,"S10376"],
+   [985,2,"S10377"],
+   [993,2,"S13620"],
+   [1001,2,"S13621"],
+   [1009,2,"S13640"],
+   [1018,2,"S15512"],
+   [1027,2,"S15513"],
+   [1036,2,"S15514"],
+   [1045,2,"S15515"],
+   [1054,2,"S15516"],
+   [1063,2,"S15517"],
+   [1072,2,"S16900"],
+   [1084,2,"S16901"],
+   [1096,2,"S16902"],
+   [1108,2,"S16903"],
+   [1118,2,"S33800"],
+   [1136,2,"S33801"],
+   [1150,2,"S33802"],
+   [1161,2,"S33803"],
+   [1174,2,"S33804"],
+   [1187,2,"S38600"],
+   [1203,2,"S38601"],
+   [1217,2,"S38602"],
+   [1229,2,"S38603"],
+   [1242,2,"S38604"],
+   [1253,2,"S38605"],
+   [1264,2,"S38606"],
+   [1276,2,"S38607"]
   ]},
   {"file":
    "tools.md",
-   "hash":"bc704a13c0",
+   "hash":"1d476dc454",
    "tags":[
    "limits","tokens","accounts","pitfalls","service","cost","task","time"
   ],"sections":[
@@ -197,7 +194,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"cc4c0ec9e4",
+   "hash":"f49f4437e1",
    "tags":[
    "client","data","tools","dates","work","compliance","name","calendar"
   ],"sections":[
@@ -456,10 +453,9 @@
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"86ff1702e0",
+   "hash":"cdeef75ba6",
    "tags":[
-   "hours","sign-off","draw","mixes","sound","step","agent-drafted",
-   "cent"
+   "edit","hours","sign-off","draw","load","mixes","seat","sound"
   ],"sections":[
    [1,1,"Worked example: the sign-off draw (a video line in Duba…"],
    [12,2,"Step 1. Count each approval step a week"],
@@ -681,7 +677,7 @@
   ]},
   {"file":
    "flow-metrics.md",
-   "hash":"feaa56e237",
+   "hash":"2d1085d6dc",
    "tags":[
    "time","items","lead","finished","guard","metrics","throughput","work"
   ],"sections":[
@@ -754,18 +750,18 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"c07db6e1b2",
+   "hash":"3accb646da",
    "tags":[
-   "hours","cent","work","loaded","planned","queue","capacity","person"
+   "queue","cent","load","runs","planned","capacity","work","bases"
   ],"sections":[
-   [1,1,"Utilisation and queues"],
-   [10,2,"The reason a loaded team slows"],
+   [1,1,"Load and queues"],
+   [10,2,"The reason a loaded queue slows"],
    [31,2,"Rules for the agency"],
-   [46,2,"Which hours is the percentage of?"],
-   [76,2,"Applying it"],
-   [88,2,"Worked mini-example"],
-   [96,2,"When the standard move is wrong"],
-   [105,2,"Choosing"]
+   [45,2,"Which cap is the percentage of?"],
+   [74,2,"Applying it"],
+   [86,2,"Worked mini-example"],
+   [94,2,"When the standard move is wrong"],
+   [103,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g12","files":[
@@ -806,7 +802,7 @@
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"27097ffcf3",
+   "hash":"da41e37d14",
    "tags":[
    "month","bank","balance","bill","close","working","client","days"
   ],"sections":[
@@ -1109,20 +1105,20 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"046a0bdeed",
+   "hash":"2982eaa56f",
    "tags":[
-   "hours","weeks","cent","work","dates","planning","capacity","demand"
+   "weeks","runs","cent","dates","queue","work","planning","client"
   ],"sections":[
-   [1,1,"Workload and capacity planning"],
+   [1,1,"Run capacity planning"],
    [17,2,"Steps"],
    [78,2,"New client test (before the proposal is signed)"],
    [85,2,"Decision points"],
    [96,2,"Demand above capacity"],
-   [144,2,"Smoothing, worked weekly (never a period average)"],
-   [182,2,"When the client's releaser or approver is away"],
-   [200,2,"Quality gate"],
-   [205,2,"Failure modes"],
-   [215,2,"Choosing"]
+   [142,2,"Smoothing, worked weekly (never a period average)"],
+   [177,2,"When the client's releaser or approver is away"],
+   [195,2,"Quality gate"],
+   [200,2,"Failure modes"],
+   [210,2,"Choosing"]
   ]},
   {"file":
    "client-offboarding.md",
@@ -1238,7 +1234,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"632bd59031",
+   "hash":"9607b4b0a7",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"
@@ -1299,20 +1295,20 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"b484dc6103",
+   "hash":"cdebbf1dd1",
    "tags":[
-   "hours","client","order","rounds","work","scope","change","free"
+   "hours","order","client","rounds","work","scope","change","free"
   ],"sections":[
    [1,1,"Scope control and scope changes (the operations side)"],
    [39,2,"What a senior does, in order"],
    [50,2,"Detect from hours and approvals"],
-   [76,2,"Measure the change (hours and calendar, no price)"],
-   [95,2,"Hold and release"],
-   [110,2,"Report to the Managing Director"],
-   [117,2,"Worked example (Daleel Home Care, one month)"],
-   [139,2,"The memo to the Managing Director"],
-   [192,2,"Failure modes"],
-   [204,2,"Choosing"]
+   [77,2,"Measure the change (hours and calendar, no price)"],
+   [96,2,"Hold and release"],
+   [111,2,"Report to the Managing Director"],
+   [118,2,"Worked example (Daleel Home Care, one month)"],
+   [140,2,"The memo to the Managing Director"],
+   [194,2,"Failure modes"],
+   [206,2,"Choosing"]
   ]},
   {"file":
    "service-levels-arabic.md",
@@ -1363,22 +1359,21 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"50e0d44d1c",
+   "hash":"4f03c2d94f",
    "tags":[
-   "plan","covers","cent","report","date","manager","managing",
-   "objectives"
+   "plans","covers","cent","objectives","coach","manager","ratio",
+   "report"
   ],"sections":[
-   [1,1,"Team leadership and performance management"],
-   [23,2,"What a senior does, in order"],
-   [35,2,"Set objectives"],
-   [62,2,"Cadence"],
-   [78,2,"Coach: how, not what"],
-   [94,2,"When performance slips"],
-   [113,3,"The UAE rules that bound the formal steps"],
-   [139,2,"Succession and cover"],
-   [154,2,"Load, hours and wellbeing"],
-   [162,2,"Worked example (the project manager, Q4)"],
-   [180,2,"Failure modes"]
+   [1,1,"Set objectives for the seats you lead and coach them"],
+   [22,2,"What a senior does, in order"],
+   [34,2,"Set objectives"],
+   [61,2,"Cadence"],
+   [77,2,"Coach: how, not what"],
+   [93,2,"When a seat's work slips"],
+   [109,2,"Succession and cover"],
+   [124,2,"Load"],
+   [130,2,"Worked example (the project manager, Q4)"],
+   [148,2,"Failure modes"]
   ]},
   {"file":
    "tool-governance.md",

@@ -726,3 +726,39 @@ Line numbers are those of the text as read.
 - skills/managing-director/sources.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/checklists/monthly-review-checks.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/checklists/sign-off-checks.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/examples/scorecard-example.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/ai-operated-agency.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/library/l5/annual-plan.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/library/l5/index.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/playbooks/monthly-agency-review.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/playbooks/resources-and-capacity.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/templates/agency-scorecard.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/tools.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

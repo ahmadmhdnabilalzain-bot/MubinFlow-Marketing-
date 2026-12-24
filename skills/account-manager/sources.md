@@ -281,14 +281,6 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-06
 - tier: P
 - supports: approval task outcomes and plan availability
-## S36
-- title: Global Professional Marketing Framework (GPMF)
-- publisher: Chartered Institute of Marketing
-- url: https://www.cim.co.uk/membership/cim-standards/global-professional-marketing-framework-gpmf/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: competency levels describe what good looks like at each stage
 ## S37
 - title: Federal Tax Authority home page, e-invoicing notice
 - publisher: Federal Tax Authority, UAE

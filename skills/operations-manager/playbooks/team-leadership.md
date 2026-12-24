@@ -1,17 +1,16 @@
-# Team leadership and performance management
+# Set objectives for the seats you lead and coach them
 
 Verified: 2026-12-10
 
-**Trigger:** a quarter starts; a direct report's numbers slip; a person
-or agent joins, moves or leaves; a review is due; the Managing Director
+**Trigger:** a quarter starts; a direct report's numbers slip; an agent seat is
+added, changed or retired; a review is due; the Managing Director
 asks "who covers this?".
 
 **Scope.** The Operations Manager leads the project manager and the web
-developer, both agents (see the router in `SKILL.md`). We have no staff
-and hire nobody: what concerns a person (a warning, pay, a dismissal, leave
-or probation) is advice for a client only. The agent never
-disciplines, dismisses, sets pay or tells a person their job is at
-risk. It can coach, measure, write expectations and plan cover.
+developer, both agents (see the router in `SKILL.md`). We have no staff and hire
+nobody: there is no warning, pay, leave or
+dismissal here. The agent coaches, measures, writes expectations and
+plans cover.
 
 **Inputs:** `ops-review` metrics for each report's work, `task-log`,
 `status-report`, QA and review outcomes, capacity table, SOP set, the
@@ -22,7 +21,7 @@ improvement plan when needed, a skills and cover map, a review note.
 
 ## What a senior does, in order
 
-1. Looks at the system before the person: load above 80 per cent,
+1. Looks at the system before the seat: load above 80 per cent,
    unclear priorities, a missing SOP, a broken tool, a constraint
    upstream. Most "performance" faults are system faults (see
    [theory of constraints](../frameworks/theory-of-constraints.md)).
@@ -91,50 +90,21 @@ Keep three or fewer objectives a quarter; more is a list, not a focus.
 5. Watch for the reverse: the report who is right and the manager wrong.
    Change the SOP, record it.
 
-## When performance slips
+## When a seat's work slips
 
 1. **Name the gap** with numbers over at least four weeks: "yield 55 per
    cent against 80; four of nine plans slipped".
 2. **Check the system**: load, priorities, SOP, tools, access, unclear
-   approver. Fix what is the manager's to fix and log it. Done when each
-   cause is closed or listed as not the report's.
-3. **Skill or will**: a skill gap gets teaching, a checklist and
-   supervised practice; a will gap gets a plain talk about
-   expectations. A missing skill the agency does not have is not a
-   coaching matter: name the gap to the Managing Director.
-4. **Written expectations**: what, by when, measured how, with the
-   support offered. A 30-day plan with weekly check-ins is the normal
-   starting length [judgment]. Done when the report has read and
-   questioned it.
-5. **Outcome**: met (record and release the plan), partly met (extend
-   once with new dates), not met (hand the file to the Managing
-   Director; formal steps are theirs).
-
-### The UAE rules that bound the formal steps
-
-Operations does not apply these; it knows them so it never promises or
-threatens what only the Managing Director and counsel can do.
-
-- Private-sector employers may impose a graded ladder: written notice,
-  written warning, wage deduction, suspension without pay up to 14
-  days, loss of bonus or promotion, and termination with end-of-service
-  benefits [S75].
-- No penalty without written notice of the breach, the worker's
-  statement heard, their defence reviewed and the case in their file;
-  the worker is told the penalty in writing [S75]. A worker may not be
-  accused of a breach more than 30 days after it is discovered, and a
-  penalty may not follow more than 60 days after the investigation is
-  confirmed [S75]. So dates in the file matter.
-- Dismissal without notice is allowed only in listed cases, such as
-  failing basic duties after two warnings of dismissal, and only after
-  a written investigation, with a written, reasoned notice [S73].
-  Otherwise the notice period is 30 to 90 days, paid in full [S73].
-- Dismissal after a valid complaint to the ministry, or a lawsuit, is
-  arbitrary; compensation can reach three months' wage [S73].
-- The probation period is up to six months and the employer's notice
-  during it is 14 days in writing [S74].
-- Employers with 50 or more staff must keep a grievance system and
-  written work regulations [S75]. Check the headcount.
+   approver. Fix what is yours to fix and log it. Done when each cause is
+   closed or listed as not the seat's.
+3. **Change one thing** in the seat's instructions, scenarios or limits
+   and test it on a fixed set. A skill no agreed maker or model has is
+   not a coaching matter: name the gap to the Managing Director.
+4. **Written expectations**: what, by when, measured how. A 30-day check
+   is the normal starting length [judgment].
+5. **Outcome**: met (record it), partly met (extend once with new dates),
+   not met (lower the release level and hand the file to the Managing
+   Director).
 
 ## Succession and cover
 
@@ -151,12 +121,10 @@ threatens what only the Managing Director and counsel can do.
    review and runs one section. Their promotion path is a decision for
    the Managing Director.
 
-## Load, hours and wellbeing
+## Load
 
-Plan below the 80 per cent knee; overtime is a cost in this country,
-not free float [S32]; Ramadan hours are shorter (see
-[uae](../uae.md)). Signals in the log: late-night timestamps, rework
-rising with load, skipped reviews. Treat them as capacity problems, and
+Plan below the 80 per cent knee of a run cap. Signals in the log: redos
+rising with load, skipped checks. Treat them as capacity problems and
 report them to the Managing Director.
 
 ## Worked example (the project manager, Q4)

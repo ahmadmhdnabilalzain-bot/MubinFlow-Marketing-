@@ -84,12 +84,6 @@ File: frameworks/media-buying-brief.md
 Expected: ai-search; never a citation or a ranking.
 File: frameworks/emerging-channels.md
 
-### QB17: What goes in a coaching note and who delivers it?
-Expected: One habit, praise with example, a question, a 30-minute
-  exercise, a pass line; the Account Manager delivers; the agent coaches
-  no one.
-File: playbooks/coaching-note.md
-
 ### QB18: What are number, claim and idea in a hard meeting?
 Expected: The number is what the data says, the claim what we
   conclude, the idea what we propose; keep them apart, hold the number,
@@ -100,3 +94,10 @@ File: frameworks/meeting-craft.md
 Expected: A private same-day note to the founder; Open items recorded;
   never softening a target silently.
 File: frameworks/meeting-craft.md
+
+### QB17: The strategy passes sign-off but the Creative Director asks which
+  sections to read. What must the hand-off give?
+Expected: Table rows with To, What they do next and By, the Creative
+  Director and Performance Lead first, each pointing at the sections to use;
+  no separate artifact.
+File: playbooks/team-briefing.md

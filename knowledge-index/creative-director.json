@@ -1771,15 +1771,15 @@
  {"dir":"library/j9","files":[
   {"file":
    "choosing.md",
-   "hash":"d95cb8a14c",
+   "hash":"fe5ba1be2c",
    "tags":[
-   "file","idea","claims","read","client","film","green","line"
+   "file","idea","claims","read","film","green","line","make"
   ],"sections":[
    [1,1,"Choosing: idea type, platform and route"],
-   [41,2,"Three tie-breakers"],
-   [50,2,"Misfits to catch"],
-   [57,2,"How to use it, and a decision rule"],
-   [66,2,"More traps"]
+   [39,2,"Three tie-breakers"],
+   [48,2,"Misfits to catch"],
+   [55,2,"How to use it, and a decision rule"],
+   [64,2,"More traps"]
   ]},
   {"file":
    "creative-ethics.md",
@@ -1877,24 +1877,8 @@
    [71,2,"Worked example"]
   ]},
   {"file":
-   "hiring-and-culture.md",
-   "hash":"e33da9cb6a",
-   "tags":[
-   "method","rule","craft","portfolio","brief","culture","needs","notes"
-  ],"sections":[
-   [1,1,"Hiring, portfolio review and creative culture"],
-   [13,2,"What a top practitioner holds"],
-   [18,2,"Method 1: the role scorecard"],
-   [26,2,"Method 2: portfolio review"],
-   [34,2,"Method 3: the craft task"],
-   [40,2,"Method 4: structured interview"],
-   [47,2,"Method 5: culture"],
-   [54,2,"Choosing"],
-   [63,2,"Worked example"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"69d78e57da",
+   "hash":"dde1d7697e",
    "tags":[
    "creative","sources","beyond","choosing","claims","ideas","leadership",
    "platforms"

@@ -27,7 +27,7 @@ test('at least 17 files within the limits', () => {
 test('topic files have a Choosing part and a worked example', () => {
   const topic = files.filter((f) => !['choosing.md',
     'playbook-platform-brief.md'].includes(f));
-  assert.equal(topic.length, 16);
+  assert.equal(topic.length, 15);
   for (const f of topic) {
     const t = read(path.join(DIR, f));
     assert.match(t, /^## Choosing/m, `${f}: Choosing`);

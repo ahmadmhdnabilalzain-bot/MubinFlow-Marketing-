@@ -15,7 +15,7 @@ skills/motion-design/type-led-pieces.md	138	74971ffeb489	782cd54c7344	1	type siz
 skills/motion-design/vertical-composition.md	186	2979f31b2485	fde620bd28ea	2	use the whole 9:16 frame with zones and tests
 skills/motion-design/worked-decisions-2.md	161	13b66e08947f	f7068ec4461c	2	senior calls seven to twelve with evidence
 skills/motion-design/worked-decisions.md	147	cf493b78211c	0769d42f119c	3	senior calls one to six with evidence
-skills/operations-manager/SKILL.md	245	93c5c78a5eee	6842b3705deb	3	route operations work, release levels and escalations
+skills/operations-manager/SKILL.md	245	93c5c78a5eee	db4d2d59989d	4	route operations work, release levels and escalations
 skills/operations-manager/checklists/access-review.md	28	0e334f520fc7	-	0	monthly account and admin review items
 skills/operations-manager/checklists/client-assurance-review.md	15	77e93adda1cd	-	0	checks before a security answer set is signed
 skills/operations-manager/checklists/pre-handoff.md	32	937ba9980a37	-	0	evidence checks before an ops review or SOP goes up
@@ -37,7 +37,7 @@ skills/operations-manager/examples/questionnaire-tharwa.md	73	9b3c687195b9	-	0	s
 skills/operations-manager/examples/replay-dubai-clinic.md	48	eb3f8177c55e	48afb978a80d	0	classifying queued reminders after an outage
 skills/operations-manager/examples/resource-confirmation-sahaab.md	106	a43269234104	-	0	people, hours, tools and start date for a clinic
 skills/operations-manager/examples/service-levels-manar.md	51	0703e5737902	-	0	tiered response targets priced from the log
-skills/operations-manager/examples/signoff-draw-video.md	44	8fcae9e798a2	-	0	sign-offs that overload a video editor
+skills/operations-manager/examples/signoff-draw-video.md	44	8fcae9e798a2	0d3d03dd52b4	1	sign-offs that overload a video editor
 skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure to slow paid search when technicians are full
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
 skills/operations-manager/frameworks/access-management.md	160	fb80c3d1fa03	-	0	joiners, leavers, client roles and urgent recovery
@@ -50,17 +50,17 @@ skills/operations-manager/frameworks/business-continuity.md	83	685e6743b0c7	-	0	
 skills/operations-manager/frameworks/client-assurance.md	170	bcc85561594c	-	0	answering buyer security forms and processing agreements
 skills/operations-manager/frameworks/continuous-improvement.md	85	f87c6582a413	-	0	plan-do-check-act cycle and change log
 skills/operations-manager/frameworks/corporate-admin-calendar.md	146	b5982e8cde40	-	0	keep the agency's tax, licence and bank dates on one calendar
-skills/operations-manager/frameworks/flow-metrics.md	151	4b6ccd4a1cbc	-	0	lead time, yield, dashboard guards from a task log
+skills/operations-manager/frameworks/flow-metrics.md	151	4b6ccd4a1cbc	7b0e8e1500ab	1	lead time, yield, dashboard guards from a task log
 skills/operations-manager/frameworks/questionnaire-answers-structure.md	87	ca9a187ec29c	-	0	layout reasons for security questionnaire answers
 skills/operations-manager/frameworks/resource-models.md	67	88126881e789	-	3	choosing staff, freelancer or agent for a task
 skills/operations-manager/frameworks/theory-of-constraints.md	92	ff34a3e205b0	-	0	five focusing steps for a creative line
 skills/operations-manager/frameworks/tool-selection.md	132	9ac07f2b59b7	-	0	scoring tools, renewals, notice dates and records
-skills/operations-manager/frameworks/utilisation-queues.md	117	a5100103215e	d68f92a3d685	1	why loaded teams slow and which hours count
+skills/operations-manager/frameworks/utilisation-queues.md	117	a5100103215e	d2f57e470928	2	why loaded teams slow and which hours count
 skills/operations-manager/g12-index.md	30	380995bf1813	-	0	find the security, AI operations and administration files
 skills/operations-manager/library/g12/ai-run-observability.md	59	d17aa1900c60	2bdeb0fdf88d	1	what to record per agent run and review
 skills/operations-manager/library/g12/g12-example-restore.md	33	cd77db067f6d	8aa6c05b1017	1	restore drill log read by the checker script
 skills/operations-manager/library/g12/index.md	15	24f69fa9154c	-	0	list the files of the security and administration unit
-skills/operations-manager/library/g12/month-end-close.md	58	a0024493d63e	-	0	ten close steps and quality gate
+skills/operations-manager/library/g12/month-end-close.md	58	a0024493d63e	1ff0978b8cc7	1	ten close steps and quality gate
 skills/operations-manager/library/g12/procure-to-pay.md	60	4ce7b7849ebf	bc61bfaf4301	1	purchase approval limits, payables and receivables
 skills/operations-manager/library/g12/prompt-and-eval-ops.md	72	8c1b535139a1	3bdf8d515042	0	versioning prompts and regression tests with gates
 skills/operations-manager/library/g12/restore-and-recovery-drill.md	89	cf303d71659e	318033875875	0	restic commands run and quarterly drill steps
@@ -82,7 +82,7 @@ skills/operations-manager/library/m4/status-uptime.md	99	c7240a64e60d	-	0	Uptime
 skills/operations-manager/library/m4/workflow-open-source.md	98	91cf8cbdb40a	6e7efaac81b3	1	licence reading for Activepieces and n8n
 skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0	How we build, shadow, run and retire an automation safely
 skills/operations-manager/playbooks/bottleneck.md	71	6957252deda9	-	0	Finding the constrained stage and acting on it first
-skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	-	1	Weekly load arithmetic, the eighty per cent line and fixes
+skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	474bd7de94f8	2	Weekly load arithmetic, the eighty per cent line and fixes
 skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	2de2fdef1338	1	Handing back client assets, access removal and the deletion list
 skills/operations-manager/playbooks/client-service-levels.md	199	c8768420599f	a7310041789b	1	Triage tiers, response targets, escalation and monthly breach report
 skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	19afd4346af5	2	Confirming hours, seats, access and start date for new clients
@@ -90,27 +90,27 @@ skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	c91c3c1a0feb
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	9ab61f994d66	-	1	Cost per approved piece and WhatsApp send pricing advice
 skills/operations-manager/playbooks/incident-response.md	275	89332e5a082a	f2716c6880c4	1	Containment, recovery order, replay, wrong posts and review record
 skills/operations-manager/playbooks/meeting-retro.md	171	6865cb4d06ef	-	0	Chairing a blameless retrospective with at most three changes
-skills/operations-manager/playbooks/ops-review.md	106	85d7233e67b7	84fd73f2e9d7	2	Four-weekly operations review steps, metrics and risks
+skills/operations-manager/playbooks/ops-review.md	106	85d7233e67b7	a3b4308767c5	3	Four-weekly operations review steps, metrics and risks
 skills/operations-manager/playbooks/quality-system.md	93	5ab77d26a8aa	aa62a226529d	1	Review gates, error log, agreement check and corrective action
 skills/operations-manager/playbooks/retention-schedule.md	118	c8c157a1382c	-	0	How long each class of client data is kept and removed
 skills/operations-manager/playbooks/reviews-in-the-room.md	160	f68fba2f76e7	9ef02391703b	5	Preparing review packs, hard questions and standards by influence
-skills/operations-manager/playbooks/scope-and-new-orders.md	223	c34049fab00c	-	2	Detecting creep from hours and approvals; new paid orders
+skills/operations-manager/playbooks/scope-and-new-orders.md	223	c34049fab00c	e7014109aba4	3	Detecting creep from hours and approvals; new paid orders
 skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	-	0	Arabic service level lines and the editor hand-off note
 skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	058f5506b0db	1	What operations checks before accepting plans, builds and reports
 skills/operations-manager/playbooks/sop-writing.md	95	8ed9c86dcaa4	-	0	When an SOP is right and how to write and test it
-skills/operations-manager/playbooks/team-leadership.md	190	7d5f0381b91c	f042b55d8981	1	set objectives, coach reports and plan cover
+skills/operations-manager/playbooks/team-leadership.md	190	7d5f0381b91c	e84f21fe0791	2	set objectives, coach reports and plan cover
 skills/operations-manager/playbooks/tool-governance.md	77	8c8d7be8bc09	-	0	Inventory, renewals, access reviews and retirement of tools
 skills/operations-manager/playbooks/usage-recording.md	78	36f09a87f502	449710b705e7	1	Writing the usage report from the metered gateway record
 skills/operations-manager/playbooks/watch-rules.md	114	1371ca779d60	4d36e4187168	2	Alert rules, budget lines, who is told and hard stops
 skills/operations-manager/playbooks/website-launch-signoff.md	96	a6b7f723c485	0c4d7c4386ec	7	Operations gate before a client releases a whole website
-skills/operations-manager/sources.md	1310	210a72c7f653	-	0	cite dated sources behind operations rules and figures
+skills/operations-manager/sources.md	1310	210a72c7f653	cbabf9b2f25d	1	cite dated sources behind operations rules and figures
 skills/operations-manager/templates/ops-review.md	101	e4a3ebef7849	-	0	Shape of the monthly operations review artifact and its tables
 skills/operations-manager/templates/resource-confirmation.md	66	e4ac41ec639e	-	0	confirm a new client's people, hours, tools and start date
 skills/operations-manager/templates/security-questionnaire-answers.md	91	bb9451a79cb9	-	0	Shape of answers to a buyer's security questionnaire
 skills/operations-manager/templates/sop.md	84	b56eabb9d50e	-	0	Shape of a standard operating procedure with test record
 skills/operations-manager/templates/usage-report.md	90	de6f1c146039	-	0	Shape of the usage report built from paid call records
-skills/operations-manager/tools.md	96	f38db5b5e9b8	-	0	Task, time, vault and automation tools and their limits
-skills/operations-manager/uae.md	94	f0dc05fa0c0d	-	0	apply UAE week, Ramadan hours, payment and data rules
+skills/operations-manager/tools.md	96	f38db5b5e9b8	555eca59b815	1	Task, time, vault and automation tools and their limits
+skills/operations-manager/uae.md	94	f0dc05fa0c0d	13faa9212e35	1	apply UAE week, Ramadan hours, payment and data rules
 skills/out-of-home/SKILL.md	96	8b541394b901	8444361b941c	3	Outdoor and screen craft: scope, core rules and file router
 skills/out-of-home/approvals-and-permits.md	113	b6bf8eb4581b	-	0	Three approval layers, lead times and Dubai manual permit notes
 skills/out-of-home/bilingual-lockups.md	126	7ab2862260be	-	0	Arabic and English order, size and bit counts on boards

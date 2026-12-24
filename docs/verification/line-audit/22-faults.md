@@ -563,3 +563,12 @@ Line numbers are those of the text as read.
   export design..."; now "([rights](playbooks/rights-clearance.md)). Canva's
   image generator". Why: contradicts L14 "The agents hold none of these
   programs"; no design-program connection.
+
+## Lead rulings, reading-9, second round
+
+- skills/creative-director/library/j9/choosing.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/creative-director/library/j9/index.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

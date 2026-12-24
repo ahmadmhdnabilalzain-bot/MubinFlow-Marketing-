@@ -81,8 +81,8 @@ a task list shows what is open, not how work moves. One line per metric:
   the wait).
 - **Cycle time:** median and 85th percentile. Guard: rework rate (a
   shorter cycle bought by sending half-finished work back).
-- **Utilisation:** hours planned over hours available, with its base
-  stated (see [utilisation](utilisation-queues.md)). Guard: queue age
+- **Load:** runs planned over runs the cap allows, with its base
+  stated (see [load and queues](utilisation-queues.md)). Guard: queue age
   at the same stage.
 
 Rule: every metric that people can improve by cheating gets a paired

@@ -17,8 +17,8 @@ const PACKS = {
       9410, 9411, 9412, 9413] },
   md: { dir: 'skills/managing-director', agent: 'managing-director',
     topics: ['rival-watch', 'strategy-test', 'scenarios', 'annual-plan',
-      'agency-brand', 'culture'],
-    ids: [9412, 9414, 9415, 9416] },
+      'agency-brand'],
+    ids: [9412, 9414, 9415] },
 };
 const rd = (p, f) => fs.readFileSync(path.join(REPO, p.dir, f), 'utf8');
 const L = 'library/l5/';

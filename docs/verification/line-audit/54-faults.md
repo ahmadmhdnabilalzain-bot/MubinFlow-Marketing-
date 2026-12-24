@@ -431,3 +431,15 @@
 - evals/managing-director/l5-questions.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/managing-director/l5-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/managing-director/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/marketing-strategist/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

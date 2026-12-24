@@ -104,15 +104,6 @@ three-reader panel run (4er); the client releases.
 
 File: frameworks/arabic-and-uae-leadership.md
 
-### Q12
-What shape does coaching follow, and what does the manager state at the
-end?
-
-Expected: Goal, reality in numbers, options (at least three), the one
-chosen, first step with date; the manager states the step.
-
-File: playbooks/coaching-and-storytelling.md
-
 ### Q13
 What is the entry test for a regulated or luxury sector?
 
@@ -131,3 +122,10 @@ brand identity is dropped (two clients, unproven) and referred to a
 partner.
 
 File: examples/positioning-and-catalogue-case.md
+
+### Q12
+A board story about late reports has three slides of background and no ask.
+What is missing?
+Expected: The audience's question, one fact and one number each for
+situation, tension and resolution, and the decision wanted with a date.
+File: playbooks/storytelling.md

@@ -1,4 +1,4 @@
-skills/account-manager/SKILL.md	246	7662a974bfcf	53c0c60d31ce	6	Routes the account manager to the right file and sets what it may do.
+skills/account-manager/SKILL.md	246	7662a974bfcf	9f24d0025c5b	7	Routes the account manager to the right file and sets what it may do.
 skills/account-manager/checklists/asset-verdicts.md	68	0977f6ec45c1	-	0	Gives each launch asset a live, held or returned verdict with evidence.
 skills/account-manager/checklists/brief-coverage.md	25	3689bc4fcb90	-	0	Refuses a deliverable set that misses anything the client briefed.
 skills/account-manager/checklists/brief-standard.md	46	3edb6c0e90f0	-	0	Holds an internal brief until purpose, ask and constraints are complete.
@@ -85,7 +85,7 @@ skills/account-manager/library/m11/worked-examples.md	55	a3db9acaac2c	d3741340f6
 skills/account-manager/playbooks/account-health.md	117	76aa030800ae	e0751512ef86	9	Scores accounts monthly and runs written reviews, renewal and upsell.
 skills/account-manager/playbooks/deliverable-signoff.md	115	0417946dff1c	04a8f68978f3	1	Signs off or returns each deliverable against a checklist with evidence.
 skills/account-manager/playbooks/escalation-talks.md	246	d1f2ff8c81bf	2f00a7224bf9	21	Escalates on set triggers and writes bad news, never paying anyone.
-skills/account-manager/playbooks/feedback-rounds.md	156	83cf241170d1	ebfea1b4a59b	4	Logs, merges and classes feedback and counts the free rounds.
+skills/account-manager/playbooks/feedback-rounds.md	156	83cf241170d1	04feab0436ce	5	Logs, merges and classes feedback and counts the free rounds.
 skills/account-manager/playbooks/inherited-account-and-billing.md	86	9c6bf207b6e4	-	0	Moves access and ad billing from an old agency without shared logins.
 skills/account-manager/playbooks/integrated-campaign.md	114	a7368d3dd221	7a3c08f0e4ee	3	Ties several workstreams to one message and critical path, advice only.
 skills/account-manager/playbooks/monthly-report.md	105	c5a9a6746a68	7dfc3d296582	1	Checks report numbers, writes the headline and delivers in the app.
@@ -104,7 +104,7 @@ skills/account-manager/playbooks/scope-change.md	131	c0814042a762	c08399240d0a	5
 skills/account-manager/playbooks/standalone-service-orders.md	72	4fea59aabfdc	a1da8c5d4825	1	Takes a single-service order, checks feedback and counts two rounds.
 skills/account-manager/playbooks/team-leadership.md	103	618a6dbb7414	6de2c6fcd30c	5	Sets written standards, workload limits, hand-overs and coaching for agents.
 skills/account-manager/playbooks/weekly-meeting.md	86	eda23dff7ddc	c52b9a640292	3	Sends a one-page weekly written update led by the decisions needed.
-skills/account-manager/sources.md	822	30ce41b97093	-	0	Records each source the pack cites, with what it supports.
+skills/account-manager/sources.md	822	30ce41b97093	face4a055763	1	Records each source the pack cites, with what it supports.
 skills/account-manager/templates/account-plan.md	77	ed2df9c95435	86f596237739	2	Shapes the internal health, commercial and growth plan per client.
 skills/account-manager/templates/agency-recommendation.md	140	76faafcc6865	aafaeb4d94b2	1	fill the recommendation document the client chooses a package from
 skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	0	Shapes the written weekly update, stream table and correction notice.

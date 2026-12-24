@@ -16,13 +16,13 @@ deposit (4qs), confirmed by the provider and never marked paid by anyone
 (4qx). Free rounds: one on each social piece, two on a website or logo;
 after them no round is taken (4qr, 5ba). A fact correction is not a
 round. No person from our side waits or confirms (4qp): the flow and the
-agents do. Hours are a delivery plan and a burn measure only; they never
+agents do. Makes are a delivery plan and a burn measure only; they never
 set or discount a price.
 
 **Who owns what.** The account manager owns the client conversation and
 the `request-routing` artifact, a scope and dates record with no price
 (method: the account-manager pack's scope-change playbook; the Managing
-Director agent signs). Operations owns the evidence: hours, approvals,
+Director agent signs). Operations owns the evidence: makes, approvals,
 load and the cost of the change to us. This playbook is that evidence
 and the rule that out-of-scope work does not start before the client's
 new order is paid.
@@ -52,12 +52,13 @@ hand to the account manager.
 Weekly, per client, from the log and the effort record (read with
 `artifact_read`, `ops-review`, part `effort`):
 
-- **Burn**: hours logged to date / hours sold to date (pro rata by
-  working days). Amber at 1.10, red at 1.20 [judgment]. Hours are a
-  burn measure only; they never set or discount a price (4ch).
+- **Burn**: pieces and makes used to date / pieces and makes in the
+  order to date (pro rata by days). Amber at 1.10, red at 1.20
+  [judgment]. A burn measure only; it never sets or discounts a price
+  (4ch).
 - **Rounds**: count review-to-rework returns per deliverable from the
   approvals trail. No round past the free ones is taken, whatever the
-  reason; under them with rising hours is a quality problem, not
+  reason; under them with rising makes is a quality problem, not
   scope (see [quality system](quality-system.md)).
 - **Request type**: tag each new task as in scope, in scope but over
   volume, or out of scope, quoting the scope line [S82]. Log every
@@ -178,12 +179,13 @@ complete.
 
 Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
-Worked case (invented agency, fixed fee F per period, 40 hours sold, 3
-clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
+Worked case (invented agency, fixed fee F per period, 40 makes in the order, 3
+clients
+over). Client X: 52 makes used, burn 1.30; 5 of 6 deliverables had 4
 rounds against 1 free; approvals trail from three reviewers. Memo:
 finding, margin down (n = 6 deliverables, one month);
 cause, extra rounds were taken on a verbal yes (no round past the free one
-is taken); effect, 12 hours, AED 1,560 cost; prevention,
+is taken); effect, 12 makes, AED 1,560 cost; prevention,
 from next month one consolidated round from one named approver, no second
 round ever starts, owner the project manager; check row, rounds per
 deliverable, baseline 4, target 1, read after four weeks; not doing, no discount
@@ -191,9 +193,9 @@ and no free round. One change, one check.
 
 ## Failure modes
 
-- Apology after the work: the hours are sunk and the client now expects
+- Apology after the work: the makes are spent and the client now expects
   them free. Catch with the weekly burn.
-- Counting hours without rounds: the cause is lost. Always split.
+- Counting makes without rounds: the cause is lost. Always split.
 - Extra work taken without a new paid order: the margin on it is zero. Hold it.
   No discount.
 - Starting work "to keep the client happy" on a verbal yes: a verbal yes is not

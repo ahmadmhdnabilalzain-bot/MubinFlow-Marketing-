@@ -123,10 +123,10 @@ utilisation-queues;
 "two people coded the causes", "agreement between coders", "kappa":
 quality-system (chance-corrected agreement in the error log), then
 continuous-improvement (root cause before fix);
-"dashboard", "what should we measure", "utilisation of a shared
+"dashboard", "what should we measure", "load of a shared
 designer", "load looks fine but work is late": flow-metrics (dashboard
 section), playbooks/bottleneck.md (sign-off draw, step 4a) and
-utilisation-queues (which hours is the percentage of);
+utilisation-queues (which cap is the percentage of);
 "429", "413", "spend cap reached", "ramp limit": api-limits-and-errors;
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
@@ -156,7 +156,7 @@ read client assurance.
   a whole site: [website launch](playbooks/website-launch-signoff.md), in the
   [website order](../industry-playbooks/website-order.md).
 - [Scope and new orders](playbooks/scope-and-new-orders.md): read
-  when hours pass hours sold or a request is outside scope.
+  when makes pass the order or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
   set response times, triage tiers, escalation and breach reports.
 - [Service levels in Arabic](playbooks/service-levels-arabic.md): read for
@@ -178,7 +178,8 @@ read client assurance.
 - [Admin calendar](frameworks/corporate-admin-calendar.md): read for
   VAT, corporate tax and licence dates.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
-- [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
+- [Load and queues](frameworks/utilisation-queues.md): read for spare
+  capacity.
 - [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
 - [Access](frameworks/access-management.md): read for joiners, leavers
   and a sole admin who left.

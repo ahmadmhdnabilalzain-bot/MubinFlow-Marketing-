@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d8a30f8c43",
+   "hash":"553c0d7b93",
    "tags":[
    "frameworks","playbook","agency","read","proposals","client","price",
    "pricing"
@@ -200,10 +200,10 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"5ea3b483c8",
+   "hash":"dbe273a587",
    "tags":[
-   "access","dates","pitfalls","proposal","settings","tools","used",
-   "account"
+   "access","dates","pitfalls","proposal","settings","time","tools",
+   "used"
   ],"sections":[
    [1,1,"Tools the Managing Director operates"],
    [8,2,"Finance and invoicing"],
@@ -233,7 +233,7 @@
  {"dir":"checklists","files":[
   {"file":
    "monthly-review-checks.md",
-   "hash":"954b4892d3",
+   "hash":"c0b3c16882",
    "tags":[
    "shown","monthly","account","action","every","issued","last","listed"
   ],"sections":[
@@ -298,7 +298,7 @@
   ]},
   {"file":
    "sign-off-checks.md",
-   "hash":"3113960088",
+   "hash":"49d5cfe236",
    "tags":[
    "date","checks","client","owner","release","terms","budget","channel"
   ],"sections":[
@@ -426,7 +426,7 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"2e56398016",
+   "hash":"cb1eac58e4",
    "tags":[
    "client","managing-director","daleel","days","delivery","margin",
    "months","sahaab"
@@ -495,7 +495,7 @@
   ]},
   {"file":
    "ai-operated-agency.md",
-   "hash":"1060772c54",
+   "hash":"d0d741783b",
    "tags":[
    "clients","levels","data","release","approval","checks",
    "accountability","agents"
@@ -509,7 +509,7 @@
    [74,2,"Labelling AI content"],
    [85,2,"Personal data"],
    [96,2,"Accountability for errors"],
-   [105,2,"Failure modes"]
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "anti-bribery-and-intermediaries.md",
@@ -1091,7 +1091,7 @@
   ]},
   {"file":
    "annual-plan.md",
-   "hash":"dad0bd9db8",
+   "hash":"5b00ed959c",
    "tags":[
    "plan","quarterly","gates","page","scenario","cash","client","cost"
   ],"sections":[
@@ -1104,29 +1104,11 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "culture.md",
-   "hash":"63c72b7bfb",
-   "tags":[
-   "client","rules","works","team","behaviours","culture","agent",
-   "blameless"
-  ],"sections":[
-   [1,1,"Culture, rhythm and internal communication"],
-   [13,2,"Rule"],
-   [19,2,"Values as behaviours (example)"],
-   [31,2,"Blameless learning"],
-   [40,2,"The rhythm"],
-   [55,2,"Internal communication"],
-   [65,2,"Recognition"],
-   [72,2,"Remote and multi-office work"],
-   [82,2,"Traps"],
-   [90,2,"Choosing"]
-  ]},
-  {"file":
    "index.md",
-   "hash":"7bb2370d78",
+   "hash":"a2cc084a5b",
    "tags":[
-   "culture","scenario","testing","agency","files","planning","script",
-   "strategy"
+   "scenario","testing","agency","files","planning","script","strategy",
+   "stress"
   ],"sections":[
    [1,1,"Agency strategy, people and culture: files (unit L5)"]
   ]},
@@ -1302,19 +1284,6 @@
    [80,2,"Traps"]
   ]},
   {"file":
-   "coaching-and-storytelling.md",
-   "hash":"e64090ce5c",
-   "tags":[
-   "managers","coach","decisions","work","client","review","three","asks"
-  ],"sections":[
-   [1,1,"Playbook: coach senior managers and use narrative"],
-   [12,2,"What a senior does and refuses"],
-   [21,2,"Steps: coaching a senior manager"],
-   [50,2,"Steps: storytelling for the room"],
-   [68,2,"Failure modes"],
-   [77,2,"Worked example"]
-  ]},
-  {"file":
    "contract-negotiation.md",
    "hash":"52c4810936",
    "tags":[
@@ -1392,7 +1361,7 @@
   ]},
   {"file":
    "monthly-agency-review.md",
-   "hash":"efa15b1683",
+   "hash":"c0987c6638",
    "tags":[
    "account","monthly","done","read","decisions","first","metric",
    "review"
@@ -1513,20 +1482,19 @@
   ]},
   {"file":
    "resources-and-capacity.md",
-   "hash":"965dfd4acd",
+   "hash":"1d199e8880",
    "tags":[
-   "capacity","hours","months","role","check","freelancer","plan",
-   "proposal"
+   "queue","load","check","months","plan","capacity","done","maker"
   ],"sections":[
    [1,1,"Playbook: decide resources and capacity with operations"],
    [11,2,"Steps"],
-   [35,2,"Decision points"],
-   [46,2,"When one seat is the only reader"],
-   [54,2,"Capacity facts to keep"],
-   [62,2,"Quality gate"],
-   [67,2,"Output"],
-   [73,2,"Failure modes"],
-   [81,2,"Effort"]
+   [33,2,"Decision points"],
+   [42,2,"When one seat is the only reader"],
+   [50,2,"Capacity facts to keep"],
+   [57,2,"Quality gate"],
+   [62,2,"Output"],
+   [68,2,"Failure modes"],
+   [76,2,"Effort"]
   ]},
   {"file":
    "rooms-and-representation.md",
@@ -1543,6 +1511,19 @@
    [77,2,"Partnerships, speaking and awards"],
    [90,2,"Failure modes"],
    [98,2,"Worked example"]
+  ]},
+  {"file":
+   "storytelling.md",
+   "hash":"ff084fbf05",
+   "tags":[
+   "client","asks","frameworks","room","story","arabic","argument",
+   "attested-usage"
+  ],"sections":[
+   [1,1,"Playbook: use narrative for the room"],
+   [8,2,"What a senior does"],
+   [13,2,"Steps: storytelling for the room"],
+   [31,2,"Failure modes"],
+   [37,2,"Worked example"]
   ]},
   {"file":
    "strategy-approval.md",
@@ -1598,9 +1579,9 @@
  {"dir":"templates","files":[
   {"file":
    "agency-scorecard.md",
-   "hash":"0221fe4f3c",
+   "hash":"158f46e192",
    "tags":[
-   "monthly","accounts","date","client","rows","agent","days","delivery"
+   "monthly","accounts","date","client","rows","days","delivery","margin"
   ],"sections":[
    [1,1,"Template: agency-scorecard"]
   ]},

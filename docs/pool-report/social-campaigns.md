@@ -22,19 +22,19 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 970 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 1003 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4820 sources, 26690 KB.
+4816 sources, 26670 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 222 KB |
-| craft | 1692 | 10897 KB |
+| craft | 1690 | 10885 KB |
 | taste | 77 | 230 KB |
-| studies | 2684 | 13518 KB |
+| studies | 2682 | 13510 KB |
 | review-bar | 292 | 1521 KB |
 | order-steps | 45 | 302 KB |
 
@@ -47,7 +47,7 @@ Ingest journal: 970 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10640 KB) are common to every service and copied into this one;
+1789 sources (10620 KB) are common to every service and copied into this one;
 2496 (13114 KB) are shared with some services; 531 (2943 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 409 KB | 104807 |
+| make | 409 KB | 104724 |
 | review | 243 KB | 62268 |
 | plan | 201 KB | 51369 |
-| study | 547 KB | 140142 |
+| study | 547 KB | 140084 |
 | all | 195 KB | 49918 |
 
 - make opens: rules, craft, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 302127 | 75532 |
+| stable door prefix (cached) | 302056 | 75514 |
 | pack list after it | 462 | 116 |
 
 By size, 91.7 per cent of a call is the stable prefix, which a warm call reads

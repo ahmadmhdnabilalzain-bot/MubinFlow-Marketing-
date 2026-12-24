@@ -59,8 +59,8 @@ File: agency-financials.md
 ### Q11
 Which burn ratio flags scope creep on a client?
 
-Expected: Hours logged to date / hours sold to date, pro rata: amber at 1.10,
-red at 1.20.
+Expected: Pieces and makes used to date / pieces and makes in the order to
+date, pro rata: amber at 1.10, red at 1.20. Never hours.
 
 File: scope-and-new-orders.md
 

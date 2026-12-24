@@ -86,9 +86,7 @@ are forecasts until announced. What changes for operations:
 ## Dates and filings
 
 The agency's own filing and renewal dates are in the
-[admin calendar](frameworks/corporate-admin-calendar.md);
-disciplinary limits in
-[team leadership](playbooks/team-leadership.md).
+[admin calendar](frameworks/corporate-admin-calendar.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -13,7 +13,7 @@ Run before the scorecard is issued.
 - [ ] Delivery margin shown per account; accounts under 45% listed.
 - [ ] Largest client share and top three share shown against caps.
 - [ ] Overdue invoices listed by age: 30, 45, 60 days.
-- [ ] Utilisation by role; any role above 85% or below 60% flagged.
+- [ ] Load by queue; any queue above 85% or below 60% flagged.
 - [ ] First-time approval rate and client-reported errors shown.
 - [ ] Pipeline coverage and win and loss reasons shown.
 - [ ] Top five risks, with change since last month.

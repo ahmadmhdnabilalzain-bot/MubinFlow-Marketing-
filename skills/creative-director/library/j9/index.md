@@ -31,7 +31,6 @@ Files of unit J9 for the creative director. Start with
 
 ## Leadership
 
-- [Hiring and culture](hiring-and-culture.md): scorecard, portfolio.
 - [Studio capacity](studio-capacity.md): sellable hours, Little's law;
   script `scripts/studio-capacity.mjs`.
 

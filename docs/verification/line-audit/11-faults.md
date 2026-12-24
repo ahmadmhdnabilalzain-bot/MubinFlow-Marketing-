@@ -369,3 +369,12 @@ not edited. Faults to mend at source:
 - docs/standards/product-policy-8.md line 192: said: "Needs: website-concept,
   arabic-brand-sheet"; now: "arabic-brand-sheet (piece-carries-arabic)"; why:
   Ruling 2; mended in org/lifecycle/production.json.
+
+## Lead rulings, reading-9, second round
+
+- docs/standards/skill-matrix-managing-director.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- docs/standards/skill-matrix-marketing-strategist.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

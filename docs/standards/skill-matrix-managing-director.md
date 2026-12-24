@@ -214,7 +214,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
 - Taught in: frameworks/arabic-and-uae-leadership.md,
-  playbooks/rooms-and-representation.md, playbooks/coaching-and-storytelling.md,
+  playbooks/rooms-and-representation.md, playbooks/storytelling.md,
   playbooks/new-services.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,

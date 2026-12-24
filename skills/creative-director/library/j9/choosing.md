@@ -33,8 +33,6 @@ route. Each line gives the file, then what the other option fails at.
   Not claims without approval.
 - Shop, online store: [retail](sector-codes-retail.md).
   Not a brand film as a price ad.
-- Client hiring a maker (advice only):
-  [hiring](hiring-and-culture.md). Not a CV alone.
 - Work does not fit: [capacity](studio-capacity.md).
   Not saying yes to everything.
 

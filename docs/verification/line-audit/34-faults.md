@@ -594,3 +594,42 @@ Line numbers are those of the text as read.
 - skills/operations-manager/examples/change-price-sharjah.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/operations-manager/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/examples/signoff-draw-video.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/frameworks/flow-metrics.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/frameworks/utilisation-queues.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/library/g12/month-end-close.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/capacity-planning.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/ops-review.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/scope-and-new-orders.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/team-leadership.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/sources.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/tools.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/uae.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -34,7 +34,7 @@ month; correct in the next, with a note.
    line off by more than 10% and AED 5,000 gets a one-line reason
    [judgment].
 10. Reports: profit and loss, balance sheet, cash and the 13-week
-    forecast, margin by client, utilisation; send to the managing
+    forecast, margin by client, queue load; send to the managing
     director with a one-page note.
 
 ## Quality gate

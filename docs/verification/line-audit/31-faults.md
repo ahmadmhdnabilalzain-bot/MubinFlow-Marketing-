@@ -165,3 +165,9 @@
 - `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
+
+## Lead rulings, reading-9, second round
+
+- skills/marketing-strategist/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

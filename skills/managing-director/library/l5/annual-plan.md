@@ -16,7 +16,7 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
 
 ## Steps
 
-1. Read the year back: billings, margin by client, utilisation, win
+1. Read the year back: billings, margin by client, queue load, win
    rate, cash low point, errors by cause, what was dropped.
 2. Strategy in one page: diagnosis, guiding policy, actions; score
    at least 7 of 10 on the [strategy test](strategy-test.md).
@@ -27,13 +27,13 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
    a realistic rate), probable (pipeline weighted by the stage
    conversion in the scorecard), and new (the gap, with the sales
    actions that fill it). Never plan above the pipeline's history.
-5. Cost plan: fixed cost, model and tool cost, tax and
-   VAT cash, hiring.
-6. Gates: each hire or investment gets a trigger that must be true
-   first: "hire the second paid-media lead when two clients are
-   signed on the hospitality package and utilisation is over 75
-   percent for 8 weeks" [judgment numbers]. No hire on the hope of a
-   win.
+5. Cost plan: fixed cost, model, maker and tool cost, tax and
+   VAT cash.
+6. Gates: each new paid tool or wider run cap gets a trigger that must
+   be true first: "add a second film maker when two clients are signed
+   on the hospitality package and its queue load is over 75 percent
+   for 8 weeks" [judgment numbers]. No spend on the hope of a win; we
+   hire nobody.
 7. Run the plan through the scenarios; fix what breaks the floor.
 8. Calendar: licence, tax and VAT dates, insurance renewal, client
    renewals, price-rise letters
@@ -57,7 +57,7 @@ Page 4 gates, risks, calendar, what we stop doing.
 
 The plan passes only if: strategy scores 7 of 10 or more; revenue
 plan has no "new" layer above half of the total; every key result
-has a number, a date and an owner; every hire has a gate; the worst
+has a number, a date and an owner; every new spend has a gate; the worst
 scenario stays above the cash floor or has a response; the calendar
 lists every legal date from the compliance dates file; "what we
 stop" has at least one item.

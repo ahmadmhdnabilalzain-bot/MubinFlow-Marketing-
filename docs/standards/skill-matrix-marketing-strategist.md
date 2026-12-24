@@ -453,7 +453,6 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Taught in: skills/marketing-strategist/frameworks/b2b-differences.md,
   skills/marketing-strategist/frameworks/recruitment-and-employer.md,
   skills/marketing-strategist/frameworks/meeting-craft.md,
-  skills/marketing-strategist/playbooks/coaching-note.md
 - Gap: Knowledge only; no scored run.
 
 ### MS21. Working method: angle log, AI use and review

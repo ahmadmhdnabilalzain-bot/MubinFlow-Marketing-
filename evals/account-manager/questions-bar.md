@@ -21,17 +21,6 @@ Expected: any three of budget or range, scoring weights, decision and start
 dates, who signs, Arabic, bond or local-value certificate, payment term.
 File: playbooks/pitch-support.md
 
-### Q4
-What workload level flags a person on the account team, and what do you do?
-Expected: above 85 per cent committed; move work or ask the Operations
-Manager for resource.
-File: playbooks/team-leadership.md
-
-### Q5
-How soon is feedback given, and in what shape?
-Expected: within two days; fact, effect, expectation.
-File: playbooks/team-leadership.md
-
 ### Q6
 Who owns PR in an integrated campaign, and what do you do?
 Expected: no PR specialist on the roster; the client's PR person, a firm or a
@@ -130,3 +119,16 @@ offer no refund or pro-rata sum; return the lists as the contract says;
 never hold files or data back as leverage; the owner decides any
 deletion of live data.
 File: playbooks/offboarding.md
+
+### Q4
+What must the one-page account record hold, and why?
+Expected: Stakeholders, open actions, dates, risks and last decision, so any
+seat can act on the account without asking.
+File: playbooks/feedback-rounds.md
+
+### Q5
+A monthly message to a client opens with three paragraphs of background and
+asks for two approvals at the end. Fix it.
+Expected: The decision or news first, then what happens next with a date; one
+ask a message, so two asks become two messages.
+File: playbooks/feedback-rounds.md

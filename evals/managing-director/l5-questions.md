@@ -55,18 +55,6 @@ Q: What must be in place before a client case study is drafted?
 Key: Written consent: scope of use, what may be named, figures shown, review
 step, end date, withdrawal. File: library/l5/agency-brand.md.
 
-### QL512 [core]
-Q: Name three norms the culture file sets for remote staff.
-Key: Core hours, how written updates are signed off, equal access to
-information; same access and device rules, no client data on personal devices.
-File:
-library/l5/culture.md.
-
-### QL513 [core]
-Q: What does a blameless review assume?
-Key: That people acted with good intent on the information they had; ask why the
-system failed. File: library/l5/culture.md.
-
 ### QL514 [expert]
 Q: The draft says 'be the leading AI-powered full-service agency, grow 40
 percent'. Score it and say why.
@@ -159,12 +147,6 @@ Q: Brief: a start-up month with two clients. Annual plan?
 Key: A 90-day plan: two objectives, no gates; the annual plan fits 3 to 30
 people with history. File: library/l5/annual-plan.md.
 
-### QL534 [selection]
-Q: Brief: a team in crisis after a lost client. Culture work or escalation
-first?
-Key: Escalation and the scenarios first, then repair culture; the rhythm and
-values come after stability. File: library/l5/culture.md.
-
 ### QL540 [selection]
 Q: Brief: a model the agency relies on may be withdrawn. Stress test or
 strategy test?
@@ -178,3 +160,22 @@ stress test finished?
 Key: No: responses that rely on the same cash fail together; give each breach a
 response that still works if the others happen, with a date. File:
 library/l5/scenarios.md.
+
+### QL542 [core]
+Q: When may the annual plan spend on a second film maker's queue?
+Key: Only when a condition set in advance is true, such as signed packages and
+queue load over the line for weeks; never on the hope of a win. File:
+library/l5/annual-plan.md.
+
+### QL543 [core]
+Q: An annual plan adds three new lines of work and removes nothing. What is
+wrong?
+Key: It has no "what we stop" item; the plan needs at least one, and the gates
+and cash floor checked. File: library/l5/annual-plan.md.
+
+### QL544 [selection]
+Q: Brief: a crisis after a lost client in month two. Annual plan or something
+else first?
+Key: Not the annual plan: escalation and the scenario cases first; the plan
+follows once cash and the response dates are set. File:
+library/l5/annual-plan.md.

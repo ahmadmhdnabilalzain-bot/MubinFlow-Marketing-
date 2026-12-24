@@ -138,8 +138,6 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   not a service we sell: read when a
   proposal, pitch or tender is invited; the managing-director pack owns the
   proposal, price and room.
-- [Lead and mentor the team](playbooks/team-leadership.md): read to set goals,
-  balance workload, coach writing or write a hand-over.
 - [Integrated campaign](playbooks/integrated-campaign.md), advice only, not
   a service we sell: read when PR,
   creators, outdoor, paid and production run in one plan.

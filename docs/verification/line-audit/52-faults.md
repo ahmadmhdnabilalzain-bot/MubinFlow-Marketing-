@@ -422,3 +422,9 @@
   invitation or opt-in campaign; now: the client asks at its form, till or
   page; the list is never mailed for consent; why: such a mail is itself
   marketing.
+
+## Lead rulings, reading-9, second round
+
+- evals/creative-director/j9-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

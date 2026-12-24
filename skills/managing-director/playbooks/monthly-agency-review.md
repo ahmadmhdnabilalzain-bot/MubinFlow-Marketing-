@@ -24,7 +24,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 5. **Read delivery quality.** First-time approval rate, client-reported
    errors, on-time delivery, escalations. Done when each miss has a
    cause named at the process level, not a person.
-6. **Read capacity.** Utilisation by role, hours over plan, freelancer
+6. **Read capacity.** Load by queue, runs over plan, supplier
    spend, vacancies. Done when hiring or load decisions are made (see
    [resources and capacity](resources-and-capacity.md)).
 7. **Read pipeline and risk.** Coverage, wins, losses and reasons;
@@ -39,7 +39,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 - Red on delivery margin for an account for two months: cut scope
   (a new sheet), record it and act, or end it ([portfolio
   management](portfolio-management.md)).
-- Utilisation above 85% for two months: stop new work or add capacity.
+- Queue load above 85% for two months: stop new work or add capacity.
 - Cash under two months of fixed costs: freeze hiring, chase
   receivables, review annual prepayments.
 - A metric turned red with no cause found: put the investigation as the

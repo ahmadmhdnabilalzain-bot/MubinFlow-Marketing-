@@ -208,3 +208,9 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+
+## Lead rulings, reading-9, second round
+
+- evals/account-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -823,80 +823,80 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2825,
-   "bytes": 15668179
+   "files": 2823,
+   "bytes": 15659944
   },
   "logo-and-identity/studies": {
-   "files": 2246,
-   "bytes": 11193385
+   "files": 2244,
+   "bytes": 11185150
   },
   "social-content/studies": {
-   "files": 2515,
-   "bytes": 12879645
+   "files": 2513,
+   "bytes": 12871410
   },
   "social-campaigns/studies": {
-   "files": 2684,
-   "bytes": 13842004
+   "files": 2682,
+   "bytes": 13833769
   },
   "website/craft": {
-   "files": 1721,
-   "bytes": 11239902
+   "files": 1719,
+   "bytes": 11227713
   },
   "logo-and-identity/craft": {
-   "files": 899,
-   "bytes": 6121278
+   "files": 897,
+   "bytes": 6109082
   },
   "social-content/craft": {
-   "files": 1596,
-   "bytes": 10514303
+   "files": 1594,
+   "bytes": 10502050
   },
   "seo-geo/craft": {
-   "files": 944,
-   "bytes": 6562654
+   "files": 942,
+   "bytes": 6550458
   },
   "social-campaigns/craft": {
-   "files": 1692,
-   "bytes": 11158174
+   "files": 1690,
+   "bytes": 11145921
   },
   "ugc-photo-video/craft": {
-   "files": 1494,
-   "bytes": 10164451
+   "files": 1492,
+   "bytes": 10152255
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430986
+   "bytes": 430908
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233613
+   "bytes": 233561
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379366
+   "bytes": 379314
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148358
+   "bytes": 148306
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309072
+   "bytes": 309020
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260504
+   "bytes": 260452
   },
   "website/rules": {
    "files": 33,
    "bytes": 285749
   },
   "ugc-photo-video/studies": {
-   "files": 965,
-   "bytes": 5427643
+   "files": 963,
+   "bytes": 5419408
   },
   "seo-geo/studies": {
-   "files": 813,
-   "bytes": 4485564
+   "files": 811,
+   "bytes": 4477329
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1523649
+   "bytes": 1523638
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1406483
+   "bytes": 1406472
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1510885
+   "bytes": 1510874
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1453265
+   "bytes": 1453254
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1557987
+   "bytes": 1557976
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1483686
+   "bytes": 1483675
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -12068,9 +12068,9 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "dbd270be57e846b6",
+     "9a1352d05e364c3b",
      "craft",
-     14294
+     14281
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
@@ -12082,9 +12082,9 @@
     "skill-matrix-marketing-strategist.md": [
      "Skill matrix: the marketing strategist",
      "Version 2, 2026-12-11 (round 58 finishing pass)...",
-     "26708916a2dd999c",
+     "e0995dce3932ceab",
      "craft",
-     24774
+     24717
     ],
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
@@ -12256,9 +12256,9 @@
     "SKILL.md": [
      "Account Manager",
      "You are the client's voice inside the agency an...",
-     "4f388c864c1bb471",
+     "9f24d0025c5b4bf4",
      "craft",
-     14492
+     14357
     ],
     "checklists": {
      "asset-verdicts.md": [
@@ -12878,9 +12878,9 @@
      "feedback-rounds.md": [
       "Playbook: handle feedback and revision rounds",
       "A client reacts to a deliverable in any form: c...",
-      "ebfea1b4a59b0adb",
+      "04feab0436ce33e9",
       "craft",
-      7712
+      8113
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -12994,13 +12994,6 @@
       "order-steps",
       3208
      ],
-     "team-leadership.md": [
-      "Playbook: lead and mentor the account team",
-      "We hold no meetings, calls or visits with clien...",
-      "6de2c6fcd30ca2f8",
-      "craft",
-      4790
-     ],
      "weekly-meeting.md": [
       "Playbook: write the weekly update",
       "The standing weekly slot (same day and time) or...",
@@ -13012,9 +13005,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack, retrieved on th...",
-     "233a32cca64e3b3d",
+     "face4a0557635006",
      "studies",
-     30350
+     30015
     ],
     "templates": {
      "account-plan.md": [
@@ -21232,9 +21225,9 @@
       "choosing.md": [
        "Choosing: idea type, platform and route",
        "Verified: 2026-12-14",
-       "ae9ef5ff8d20e403",
+       "84ee600664fb1dff",
        "studies",
-       2839
+       2749
       ],
       "creative-ethics.md": [
        "Creative ethics and the limits of persuasion",
@@ -21278,19 +21271,12 @@
        "studies",
        3214
       ],
-      "hiring-and-culture.md": [
-       "Hiring, portfolio review and creative culture",
-       "Verified: 2026-12-14",
-       "b66c0b55b503e647",
-       "studies",
-       2562
-      ],
       "index.md": [
        "Platforms, responsibility and leadership (unit J9)",
        "Verified: 2026-12-14",
-       "a8d488f7af65a0c4",
+       "fe0add2cdc0b290e",
        "studies",
-       1497
+       1428
       ],
       "media-neutral-ideation.md": [
        "Media-neutral and integrated ideation",
@@ -29669,17 +29655,17 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "25c25d0d3d0b5415",
+     "89f6f5ede08c4c1e",
      "order-steps",
-     14494
+     14468
     ],
     "checklists": {
      "monthly-review-checks.md": [
       "Monthly review checks",
       "Run before the scorecard is issued.",
-      "077295203d597ae2",
+      "2df3ccf53fd3dbb6",
       "review-bar",
-      951
+      946
      ],
      "msa-review.md": [
       "MSA and SOW review checks",
@@ -29712,9 +29698,9 @@
      "sign-off-checks.md": [
       "Sign-off checks",
       "Run before your Sign-off line goes on `budget-a...",
-      "8ca968266da3048c",
+      "c5e288d4683a5bd0",
       "review-bar",
-      3006
+      3000
      ],
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
@@ -29777,9 +29763,9 @@
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
       "agents, with the fixture clients as accounts)",
-      "7b9b638de6d049ac",
+      "25a43fca9579a8a9",
       "studies",
-      4493
+      4466
      ],
      "tender-response-bahar.md": [
       "Example: a tender answered (fictional)",
@@ -29807,9 +29793,9 @@
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
       "Verified: 2026-12-06",
-      "bdeae871169234ff",
+      "1f460fb5113a10c9",
       "craft",
-      5259
+      5381
      ],
      "anti-bribery-and-intermediaries.md": [
       "Anti-bribery and intermediaries",
@@ -30099,23 +30085,16 @@
       "annual-plan.md": [
        "Annual and quarterly agency plan",
        "Verified: 2026-12-14",
-       "0829e563eb7e9c88",
+       "9362363e4c76870a",
        "studies",
-       3775
-      ],
-      "culture.md": [
-       "Culture, rhythm and internal communication",
-       "Verified: 2026-12-14",
-       "1efd029aa16dee8f",
-       "studies",
-       3939
+       3802
       ],
       "index.md": [
        "Agency strategy, people and culture: files (uni...",
        "Files of unit L5 for the managing director. Eac...",
-       "6ff9e6a790ede230",
+       "0fbc5bc63c163408",
        "studies",
-       636
+       577
       ],
       "l5-example-scenarios.md": [
        "Example: scenario stress for Al Reem Creative",
@@ -30213,13 +30192,6 @@
       "craft",
       3507
      ],
-     "coaching-and-storytelling.md": [
-      "Playbook: coach senior managers and use narrative",
-      "Verified: 2026-12-10",
-      "8bed184f0d8fe258",
-      "craft",
-      4063
-     ],
      "contract-negotiation.md": [
       "Playbook: from a client's contract to a signed...",
       "Verified: 2026-12-13. Trigger: a client or buye...",
@@ -30251,9 +30223,9 @@
      "monthly-agency-review.md": [
       "Playbook: run the monthly agency review",
       "Trigger: the fifth working day of each month, a...",
-      "ed0a6b425bce9b63",
+      "9bdd82104d4f5291",
       "craft",
-      4005
+      3995
      ],
      "new-services.md": [
       "Playbook: test a new service line",
@@ -30299,10 +30271,10 @@
      ],
      "resources-and-capacity.md": [
       "Playbook: decide resources and capacity with op...",
-      "Trigger: a proposal that needs capacity, utilis...",
-      "9bb3e59179052eb4",
+      "Trigger: a proposal that needs capacity, queue...",
+      "6e4acb85f88de2e5",
       "craft",
-      3601
+      3318
      ],
      "rooms-and-representation.md": [
       "Playbook: prepare the person who attends the room",
@@ -30310,6 +30282,13 @@
       "63768e4d09ab91e6",
       "craft",
       5261
+     ],
+     "storytelling.md": [
+      "Playbook: use narrative for the room",
+      "Verified: 2026-12-10",
+      "50ceeacffd083f24",
+      "craft",
+      1616
      ],
      "strategy-approval.md": [
       "Playbook: approve a major strategy",
@@ -30344,9 +30323,9 @@
      "agency-scorecard.md": [
       "Template: agency-scorecard",
       "Artifact `agency-scorecard`. Producer: Managing...",
-      "0d2c2953a620c465",
+      "f1888b5523323a39",
       "craft",
-      3273
+      3254
      ],
      "proposal-draft.md": [
       "Template: proposal draft",
@@ -30366,9 +30345,9 @@
     "tools.md": [
      "Tools the Managing Director operates",
      "Use when choosing, configuring or auditing the...",
-     "ad0543cad382c743",
+     "4aeb895e4f748ecb",
      "craft",
-     3052
+     3041
     ],
     "uae.md": [
      "UAE angle for the Managing Director",
@@ -31226,9 +31205,9 @@
     "SKILL.md": [
      "Marketing Strategist",
      "You are the Strategy Agent and report to the Ac...",
-     "81c04597e25d2900",
+     "9982581451516be5",
      "order-steps",
-     15726
+     15655
     ],
     "ambition-index.md": [
      "Ambition first: strategy that thinks big",
@@ -32198,13 +32177,6 @@
       "0917ed4692bea90b",
       "craft",
       2015
-     ],
-     "coaching-note.md": [
-      "Playbook: a coaching note for the Account Manager",
-      "The agent coaches no one: it has no team, and t...",
-      "41cea18ed758b21c",
-      "craft",
-      2360
      ],
      "competitor-analysis.md": [
       "Playbook: competitor analysis",
@@ -33702,9 +33674,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "6842b3705debee6e",
+     "db4d2d59989d3b8a",
      "craft",
-     14270
+     14266
     ],
     "checklists": {
      "access-review.md": [
@@ -33859,9 +33831,9 @@
      "signoff-draw-video.md": [
       "Worked example: the sign-off draw (a video line...",
       "Invented agency, invented figures. Use it with...",
-      "8fcae9e798a20c22",
+      "0d3d03dd52b4b53f",
       "studies",
-      1544
+      1524
      ],
      "sop-daleel.md": [
       "Standard operating procedure (`sop`)",
@@ -33952,7 +33924,7 @@
      "flow-metrics.md": [
       "Flow metrics",
       "Verified: 2026-12-06",
-      "4b6ccd4a1cbc61ac",
+      "7b0e8e1500abb204",
       "craft",
       7124
      ],
@@ -33985,11 +33957,11 @@
       6138
      ],
      "utilisation-queues.md": [
-      "Utilisation and queues",
+      "Load and queues",
       "Verified: 2026-12-06",
-      "d68f92a3d685d291",
+      "d2f57e47092837d5",
       "craft",
-      5583
+      5189
      ]
     },
     "g12-index.md": [
@@ -34025,9 +33997,9 @@
       "month-end-close.md": [
        "Month-end close and reporting",
        "Verified: 2026-12-14",
-       "a0024493d63ef997",
+       "1ff0978b8cc71e4d",
        "studies",
-       2465
+       2464
       ],
       "procure-to-pay.md": [
        "Procure to pay: purchase approval, payables and...",
@@ -34184,11 +34156,11 @@
       3178
      ],
      "capacity-planning.md": [
-      "Workload and capacity planning",
-      "campaign peak (Ramadan, Eid, December gifting,...",
-      "88c20ba6d7484f35",
+      "Run capacity planning",
+      "capped; a campaign peak (Ramadan, Eid, December...",
+      "474bd7de94f8d2aa",
       "craft",
-      12030
+      11730
      ],
      "client-offboarding.md": [
       "Client offboarding and handback",
@@ -34242,9 +34214,9 @@
      "ops-review.md": [
       "Operations review",
       "renewal; when the Managing Director asks.",
-      "84fd73f2e9d7d9c1",
+      "a3b4308767c50f70",
       "craft",
-      4782
+      4786
      ],
      "quality-system.md": [
       "Quality system",
@@ -34270,9 +34242,9 @@
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "ddb87c7c4061b7f3",
+      "e7014109aba45e1f",
       "order-steps",
-      11220
+      11239
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",
@@ -34296,11 +34268,11 @@
       3970
      ],
      "team-leadership.md": [
-      "Team leadership and performance management",
+      "Set objectives for the seats you lead and coach...",
       "Verified: 2026-12-10",
-      "f042b55d898127cc",
+      "e84f21fe0791360a",
       "craft",
-      9400
+      7529
      ],
      "tool-governance.md": [
       "Tool stack governance",
@@ -34341,9 +34313,9 @@
     "sources.md": [
      "Sources",
      "Re-read 2026-12-14, verbatim: \"all work perfor...",
-     "210a72c7f6536911",
+     "cbabf9b2f25d8084",
      "studies",
-     45933
+     44773
     ],
     "templates": {
      "ops-review.md": [
@@ -34385,16 +34357,16 @@
     "tools.md": [
      "Tools the Operations Manager runs",
      "Verified: 2026-12-06",
-     "f38db5b5e9b8e62b",
+     "555eca59b8157ee4",
      "craft",
-     4307
+     4300
     ],
     "uae.md": [
      "The UAE and the operations role",
      "Verified: 2026-12-06; dates in S32, S36, S37, S...",
-     "f0dc05fa0c0d792c",
+     "13faa9212e359e9a",
      "craft",
-     4811
+     4739
     ]
    },
    "out-of-home": {

@@ -102,6 +102,9 @@ accountability [S25].
 5. Root-cause note within 14 days; change the prompt, rule or gate.
 The agency, not the tool, owns the error in front of the client.
 
+A review of an error looks for what the system allowed, not who to
+blame; actions change a prompt, rule or gate [S9416].
+
 ## Failure modes
 
 - Rubber-stamping: humans approve without reading. Detect: approval

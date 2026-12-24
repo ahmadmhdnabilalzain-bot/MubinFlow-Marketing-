@@ -33,7 +33,7 @@ flow metrics.
 
 ## Time tracking
 
-**Toggl Track.** Use: touch time for flow efficiency and utilisation.
+**Toggl Track.** Use: touch time for flow efficiency and load.
 - API v9: time entries filterable by modified-since [S8]. Quota per
   org per hour depends on plan (30 free, 240 starter, 600 premium)
   and a breach returns 402; a separate limiter returns 429 and asks

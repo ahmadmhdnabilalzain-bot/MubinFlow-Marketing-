@@ -36,7 +36,7 @@ under Open items with owner and due date, and the work is returned.
       dates; workload matches the time data on the scorecard.
 - [ ] Each bottleneck has an owner and an action with a due date.
 - [ ] Capacity covers signed work and weighted pipeline for 90 days.
-- [ ] Any role above 85% or below 60% utilisation has a decision.
+- [ ] Any queue above 85% or below 60% load has a decision.
 - [ ] `resource-confirmation` rows for new clients are present.
 
 

@@ -1757,3 +1757,15 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+
+## Lead rulings, reading-9, second round
+
+- skills/account-manager/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/account-manager/playbooks/feedback-rounds.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/account-manager/sources.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ebac42b2ad",
+   "hash":"89883bbbd7",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -2253,19 +2253,6 @@
    [42,2,"Output"],
    [45,2,"Failure modes"],
    [48,2,"Effort"]
-  ]},
-  {"file":
-   "coaching-note.md",
-   "hash":"7f7ebb7a5b",
-   "tags":[
-   "note","account","draft","example","junior's","manager","next","page"
-  ],"sections":[
-   [1,1,"Playbook: a coaching note for the Account Manager"],
-   [7,2,"Trigger"],
-   [12,2,"What the note holds (one page)"],
-   [37,2,"Steps for the agent"],
-   [48,2,"Limits"],
-   [54,2,"Worked example"]
   ]},
   {"file":
    "competitor-analysis.md",

@@ -135,7 +135,7 @@
   },
   {
    "id": "evals/account-manager/questions-bar.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "In a ministry programme, who approves public messages, and ",
@@ -7831,7 +7831,7 @@
   },
   {
    "id": "evals/managing-director/l5-questions.md",
-   "rules": 7,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "Q: What may a watch never do? ⏎ Q: What must a gate on a ",
@@ -7878,7 +7878,7 @@
   },
   {
    "id": "evals/managing-director/questions-bar.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Name what is never automatic at any release level. ⏎ ",
@@ -8544,7 +8544,7 @@
   },
   {
    "id": "evals/marketing-strategist/questions-bar.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ public ",
@@ -9658,12 +9658,12 @@
   },
   {
    "id": "evals/operations-manager/questions-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Within what time must a VAT return be filed, and how often ",
-    "for a business ⏎ nothing else, and never a medical, ",
-    "financial or legal claim."
+    "for a business ⏎ date, pro rata: amber at 1.10, red at ",
+    "1.20. Never hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46386,22 +46386,6 @@
    ]
   },
   {
-   "id": "skills/account-manager/playbooks/team-leadership.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Khalid sends a vague late-reply message to a client. You ",
-    "do not send a ⏎ step in only if the client would be harmed ",
-    "before he can act."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/account-manager/playbooks/weekly-meeting.md",
    "rules": 3,
    "kinds": "all",
@@ -62895,22 +62879,6 @@
    "words": [
     "do not hide the harm. ⏎ 5. Whole product: a claim about ",
     "the whole must hold across the whole."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/creative-director/library/j9/hiring-and-culture.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "A portfolio shows the best 5 per cent; a hiring method ",
-    "must find the ⏎ - Rule: before any search, write 5 ",
-    "outcomes the role must achieve in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80487,22 +80455,6 @@
    ]
   },
   {
-   "id": "skills/managing-director/library/l5/culture.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "- \"We say when we do not know\": uncertain facts are marked ",
-    "⏎ meeting; small and quick beats a yearly trophy. Do not ",
-    "reward"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/library/l5/l5-example-scenarios.md",
    "rules": 7,
    "kinds": "all",
@@ -80687,24 +80639,6 @@
    ]
   },
   {
-   "id": [
-    "skills/managing-director/playbooks/coaching-and-storytel",
-    "ling.md"
-   ],
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "conversation, a pitch or board story that must move ",
-    "people, a team ⏎ ## What a senior does and refuses"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/playbooks/contract-negotiation.md",
    "rules": 3,
    "kinds": "all",
@@ -80877,6 +80811,22 @@
    "words": [
     "package as a new order, never a lower price). ⏎ 5. Never ",
     "share one client's information with another."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/managing-director/playbooks/storytelling.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "Trigger: a pitch or board story that must move people, or ",
+    "a change in how ⏎ - Tells a story with one fact and one ",
+    "number, never invented."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84365,21 +84315,6 @@
     "It must be recorded, not filled in [judgment]. ⏎ 2. Never ",
     "fill a gap. An unrecorded point is an open question for ",
     "the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/marketing-strategist/playbooks/coaching-note.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "note; never leave a placeholder such as \"[to fill]\" and ",
-    "never invent a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88036,9 +87971,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "Do not use it for a stage with no variability in arrivals ",
-    "or work ⏎ period and the wait has no limit, so `rho / (1 - ",
-    "rho)` must not be"
+    "the runs wanted over the runs the cap allows. Do not use ",
+    "it for a stage ⏎ period and the wait has no limit, so `rho ",
+    "/ (1 - rho)` must not be"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88317,7 +88252,7 @@
   },
   {
    "id": "skills/operations-manager/playbooks/capacity-planning.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "measure only; they never set or discount a price. ⏎ ",
@@ -88572,12 +88507,12 @@
   },
   {
    "id": "skills/operations-manager/playbooks/team-leadership.md",
-   "rules": 7,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "or probation) is advice for a client only. The agent never ",
-    "⏎ report; do not hand them down. Score each 0 to 1.0 at ",
-    "quarter end; a"
+    "report; do not hand them down. Score each 0 to 1.0 at ",
+    "quarter end; a ⏎ (must reach 1.0, such as a safeguard or a ",
+    "launch date) apart from"
    ],
    "check": "review",
    "reasonKey": "guidance",

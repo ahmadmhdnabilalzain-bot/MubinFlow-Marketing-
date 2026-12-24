@@ -991,3 +991,6 @@ also carry a mend above.
 - Last mend: the pay, organisation and hiring pages are removed, the two
   agency finance guides rewritten on agent, maker and tool spend, and a
   settled-lines case guards against staff costing.
+- Staff pass: hiring, office-culture, junior-coaching and account team
+  pages removed; seat and queue load replaces people utilisation; the
+  scope burn counts makes; no hire gate is left in planning.

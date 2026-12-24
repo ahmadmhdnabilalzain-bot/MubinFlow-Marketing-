@@ -9,7 +9,6 @@ alternatives.
 - [Scenario planning and stress tests](scenarios.md)
 - [Annual and quarterly plan](annual-plan.md)
 - [Agency brand, proof and case studies](agency-brand.md)
-- [Culture, rhythm and internal communication](culture.md)
 - [Example: scenario stress](l5-example-scenarios.md)
 
 Script: `scripts/scenario-stress.mjs` (test beside it).

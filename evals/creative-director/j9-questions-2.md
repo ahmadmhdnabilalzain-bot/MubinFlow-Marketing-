@@ -92,12 +92,6 @@ Expected answer: Re-sequence or reduce scope first; a freelancer for a six-
 week peak; hire only for steady load.
 File: studio-capacity.md
 
-### Q36 [selection]: brief: a hire for a senior Arabic-first designer. CV,
-portfolio only or scored task?
-Expected answer: Scorecard, three pieces with process, a paid 2-3 hour task
-and structured interview; CV alone misses craft.
-File: hiring-and-culture.md
-
 ### Q37 [expert]: six jobs open, three finish a week. Lead time, and what
 lowers it?
 Expected answer: About 2 weeks (work in progress / throughput, Little's
