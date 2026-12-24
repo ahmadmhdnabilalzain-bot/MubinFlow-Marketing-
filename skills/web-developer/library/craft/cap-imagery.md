@@ -135,12 +135,12 @@ halftone cell 6 CSS px at 45 degrees, gamma 1.0; riso plate shift
 
 ## Checking the result
 
-Run `site_check` at eight widths and read every frame: 320, 375,
-430, 768, 1024, 1280, 1440, 1920. Look for: focal point cut by the
-crop, headline on a busy area (add the gradient), a slot hidden
-because its file is missing, images soft at the widest width (ask
-for the 1536 px size or larger for full-bleed slots), halftone moire
-at odd widths (cell must be a whole CSS pixel count).
+Run `site_check` and read every frame: 320, 375, 390, 430, 768, 1024,
+1280, 1440, 1920 and a phone held sideways. Look for: focal point cut by
+the crop, headline on a busy area (add the gradient), a slot hidden
+because its file is missing, images soft at the widest width (ask for
+the 1536 px size or larger for full-bleed slots), halftone moire at odd
+widths (cell must be a whole CSS pixel count).
 Then compare the hero against the closest atlas page: would it sit
 there? If the photograph looks generic, redo the prompt, not the
 grade.
