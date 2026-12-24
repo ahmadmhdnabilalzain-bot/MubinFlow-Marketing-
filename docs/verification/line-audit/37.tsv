@@ -121,3 +121,18 @@ skills/quality-reviewer/checklists/regulator-rows.md	70	495866ab685b	-	0	Matches
 skills/quality-reviewer/checklists/set-consistency.md	19	07a7e5da72ea	-	0	Checks numbers and dates across a file set.
 skills/quality-reviewer/checklists/social-post-sheet.md	76	b7f7b7530a04	-	0	Scores one post on a phone.
 skills/quality-reviewer/checklists/website-sheet.md	82	6574e661e0f4	-	0	Gates then scores a website.
+skills/quality-reviewer/examples/daleel-film-audit.md	91	d003a309ae75	-	0	Returns a film for caption, peak and end card.
+skills/quality-reviewer/examples/daleel-picture-attempt.md	70	4fdb0982ab39	-	0	Refuses a picture with drawn badge text.
+skills/quality-reviewer/examples/disclosure-record-film.md	95	bc001a47db6c	-	0	Holds organic release until the toggle is set.
+skills/quality-reviewer/examples/disclosure-record-picture.md	85	3e6d70af25f4	-	0	Clears a generated still with a label.
+skills/quality-reviewer/examples/disclosure-record-voice.md	84	688b89a292ce	-	0	Holds a voice reel for a thin Arabic line.
+skills/quality-reviewer/examples/hayat-routes-review.md	76	c8c0f8ed3f75	-	0	Stops a wrong Arabic letter and a copy risk.
+skills/quality-reviewer/examples/jazeel-plan-review.md	99	b0fb87c6bbc5	-	0	Returns a plan with likeness and claim stops.
+skills/quality-reviewer/examples/nakhla-reel-beats-field.md	60	63bc7a06312a	-	0	Returns a reel that only equals a rival.
+skills/quality-reviewer/examples/qamar-site-verdict.md	60	f12cb9bb7ebd	-	0	Returns a slow site with a weak blind run.
+skills/quality-reviewer/examples/rimal-logo-critique.md	83	773fd50c2070	-	0	Returns one route and reroutes another.
+skills/quality-reviewer/examples/rimal-plan-review.md	77	351eb550541c	-	0	Returns a plan over budget with loose rows.
+skills/quality-reviewer/examples/rimal-shot-attempt.md	63	e62548d8454b	-	0	Accepts a shot with a clean range.
+skills/quality-reviewer/examples/sahaab-design-review.md	84	5008fd2a8109	-	0	Returns exports with an unsupported claim.
+skills/quality-reviewer/examples/wahat-cinema-review.md	87	5360adb14480	-	0	Refuses a date and returns a cinema film.
+skills/quality-reviewer/examples/zahra-batch-under-deadline.md	76	4eb6cd8b7600	-	0	Refuses a small sample and plans four hours.
