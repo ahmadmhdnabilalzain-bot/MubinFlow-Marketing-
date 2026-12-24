@@ -25,3 +25,8 @@ samples, 4 cores, 4 frames measured and scaled up:
 | phone 450x900  | 9 s       | about 19 min     | about 74     |
 
 The desk set the maker renders today is 150 frames: about 112 minutes.
+
+## A film that never moves
+
+`tools/frame-rate.test.mjs` (real ffmpeg): a 3 s flat clip is refused as a
+freeze from 0 to 3 s; it passes only with a hold over the whole of it.

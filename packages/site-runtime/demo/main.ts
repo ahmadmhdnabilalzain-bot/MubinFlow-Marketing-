@@ -2,7 +2,6 @@
 // the page reads and works without it.
 import {
   detectEnv, enhanceLinks, mountHero, mountShaderBg, reveal, splitElement,
-  startSmoothScroll,
 } from "../src/index";
 
 declare global {
@@ -22,7 +21,6 @@ if (h1) {
   site.splitParts = split.parts.length;
 }
 reveal(document, env);
-site.smooth = await startSmoothScroll(env);
 const bg = document.getElementById("bg");
 if (bg) {
   const prim = getComputedStyle(document.documentElement);

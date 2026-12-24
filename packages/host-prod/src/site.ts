@@ -33,7 +33,7 @@ export type SiteDeps = { config: HostConfig; parts: PartBook;
 export async function siteOf(d: SiteDeps): Promise<SiteWiring> {
   const c = d.config.site;
   const purposes = { host: HOST_PURPOSE, integration: INTEGRATION_PURPOSE };
-  d.parts.on("site-runtime", "open tools only (Motion, Lenis, Three.js; "
+  d.parts.on("site-runtime", "open tools only (Motion, Three.js; "
     + "no GSAP); it ships inside each built site, nothing runs here");
   if (!c.on) {
     d.parts.off("site-host"); d.parts.off("site-integration");
