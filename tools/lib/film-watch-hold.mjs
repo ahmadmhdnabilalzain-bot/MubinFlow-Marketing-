@@ -21,6 +21,27 @@ export function assertStudyWatch(cfg, root) {
   if (why) throw new FilmWatchHeld(why);
 }
 
+const audits = (root) => path.join(root, 'org', 'film-audits.json');
+
+/** One film's audit is shown to the owner before any other is paid for
+ * (LEDGER 5au). `film` is the hash of the studied film, written down
+ * before it is paid: the same film may be asked again, another one only
+ * once `filmWatch.firstShownBy` names the LEDGER item that quotes the
+ * owner on the first. */
+export function claimAudit(film, { cfg = loopConfig(), root = ROOT } = {}) {
+  assertStudyWatch(cfg, root);
+  const held = JSON.parse(fs.readFileSync(audits(root), 'utf8')).audits;
+  if (held.includes(film)) return;
+  if (held.length && !liftRecorded(
+    { liftedBy: cfg.filmWatch?.firstShownBy }, root)) {
+    throw new FilmWatchHeld('one film\'s audit is shown to the owner before '
+      + 'any other is paid for, and no word of theirs on it is on record '
+      + '(5au)');
+  }
+  fs.writeFileSync(audits(root), `${JSON.stringify({ audits:
+    [...held, film] }, null, 1)}\n`);
+}
+
 const namesFlash = (id, root) => fs.readFileSync(
   path.join(root, 'LEDGER.md'), 'utf8').split(/^(?=- \*\*)/m)
   .find((t) => t.startsWith(`- **${id}**`)).includes('Flash');

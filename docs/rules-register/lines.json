@@ -37520,36 +37520,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3381",
-   "file": "org/knowledge-map.json",
-   "line": 3381,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3385",
-   "file": "org/knowledge-map.json",
-   "line": 3385,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3389",
    "file": "org/knowledge-map.json",
    "line": 3389,
@@ -37568,6 +37538,36 @@
    "id": "org/knowledge-map.json:3393",
    "file": "org/knowledge-map.json",
    "line": 3393,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3397",
+   "file": "org/knowledge-map.json",
+   "line": 3397,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3401",
+   "file": "org/knowledge-map.json",
+   "line": 3401,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -39235,9 +39235,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1292",
+   "id": "org/ledger-debt.json:1278",
    "file": "org/ledger-debt.json",
-   "line": 1292,
+   "line": 1278,
    "words": [
     "\"File the choice on the order; the build refuses another ",
     "depth\","

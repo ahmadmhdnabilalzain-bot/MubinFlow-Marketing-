@@ -2,6 +2,7 @@
 // judged before it is on file and made again at most twice with the fault
 // named. A lead is chosen by the judge from three. The client's own
 // product and any real person come from their photograph only.
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
@@ -34,7 +35,8 @@ async function judgedPicture(k, { kind, prompt, entry, refs = [] }) {
   let why = '';
   for (let n = 0; n <= AGAIN; n += 1) {
     k.pay(k.d.parts.price, `${kind} picture`);
-    const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs });
+    const got = await k.d.parts.picture({ kind, prompt: ask, entry, refs,
+      shape: shapeOfFilm(k.film) });
     const v = await k.d.parts.judge({ kind, bytes: got.bytes, entry });
     if (v.believed) return { bytes: got.bytes };
     why = v.change;
@@ -69,13 +71,14 @@ function photograph(k, entry, of, what) {
     + `for a photograph of ${what}${consent}: it is never generated`);
   // one already in the film's shape goes as it is; any other is extended
   const size = sizeOf(fs.readFileSync(f.path));
-  if (size && size.w * 16 === size.h * 9) return fs.readFileSync(f.path);
+  const { width: w, height: h } = shapeOfFilm(k.film);
+  if (size && size.w * h === size.h * w) return fs.readFileSync(f.path);
   const out = path.join(k.dir, `${k.id}-photo-${f.id ?? of}.png`);
   // a room is cropped to fill the frame; a person or product is extended,
   // so that nothing of them is cut off
-  const fit = of === 'place' ? 'increase,crop=1080:1920' : 'decrease,pad='
-    + '1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x808080';
-  ffmpeg(['-i', f.path, '-vf', 'scale=1080:1920:force_original_aspect_ratio='
+  const fit = of === 'place' ? `increase,crop=${w}:${h}`
+    : `decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=0x808080`;
+  ffmpeg(['-i', f.path, '-vf', `scale=${w}:${h}:force_original_aspect_ratio=`
     + fit, '-frames:v', '1', out]);
   return fs.readFileSync(out);
 }
