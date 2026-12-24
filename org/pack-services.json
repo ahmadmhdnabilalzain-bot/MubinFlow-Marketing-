@@ -137,7 +137,8 @@
   "document-shapes": "all",
   "ecommerce": [
    "conversion",
-   "website"
+   "website",
+   "paid"
   ],
   "elevenlabs": [
    "organic-social",

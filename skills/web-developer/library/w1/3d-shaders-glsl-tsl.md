@@ -204,7 +204,10 @@ and 1 catches it.
 
 ## Arabic and right-to-left
 
-Shaders do not shape text. Arabic labels are HTML over the canvas, or a
+Shaders do not shape text. Arabic drawn into a canvas or 3D texture is
+allowed only when the browser shapes it (joined, right to left) and the
+same words stand as real text on the page; body text is never drawn.
+Arabic labels are HTML over the canvas, or a
 canvas texture drawn with the browser's text engine (which shapes and
 joins letters), or an MSDF atlas generated from a font that contains
 the shaped forms; troika-three-text: check its Arabic output by eye before use.

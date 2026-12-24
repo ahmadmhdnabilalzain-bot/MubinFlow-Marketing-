@@ -54093,8 +54093,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "hand it up for a person to read; do not judge the law ⏎ - ",
-    "Level 3 and 4: one public line at most, from the Account ",
-    "Manager's"
+    "Level 3 and 4: our own replies wait. One holding line at ",
+    "most, in the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63178,7 +63178,7 @@
    "kinds": "all",
    "words": [
     "steps 3 and 4). At least three members on at least two ",
-    "model vendors ⏎ The whole council is timed: about two ",
+    "different models ⏎ The whole council is timed: about two ",
     "minutes, five at most; a longer run"
    ],
    "check": "review",
@@ -85827,7 +85827,7 @@
   },
   {
    "id": "skills/media-generation/worked-decisions.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "must show beside steam. Assets: a sharp cut-out photo of ",
@@ -109391,7 +109391,7 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-shaders-glsl-tsl.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "- Never branch on large loops; a loop of 64 texture reads ",

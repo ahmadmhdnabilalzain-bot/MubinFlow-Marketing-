@@ -239,24 +239,11 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: research-dossier.
 
-#### `community-rules`
-Service: organic-social. Cadence: quarterly.
-Client approval: always. Release: yes, by client.
-Screen: plan.
-Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
-(piece-carries-arabic).
-
 #### `publishing-log`
 Service: organic-social. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: content-calendar, copy-deliverable, design-deliverable.
-
-#### `engagement-log`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.
 
 #### `social-report`
 Service: organic-social. Cadence: weekly.
@@ -284,3 +271,16 @@ Client approval: none. Release: yes, by agent (performance-lead).
 Screen: campaign.
 Needs: paid-media-plan, copy-deliverable, usage-report, design-deliverable
 (campaign-uses-media), keyword-map (campaign-is-search).
+
+#### `paid-report`
+Service: paid. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
+#### `community-rules`
+Service: paid. Cadence: quarterly.
+Client approval: always. Release: yes, by client.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).

@@ -84,9 +84,7 @@ export const MARKETING_SERVICES = [
       "content-calendar",
       "video-brief",
       "trend-watch",
-      "community-rules",
       "publishing-log",
-      "engagement-log",
       "social-report",
     ],
   },
@@ -99,6 +97,8 @@ export const MARKETING_SERVICES = [
       "paid-media-plan",
       "campaign-build",
       "paid-report",
+      "community-rules",
+      "engagement-log",
     ],
   },
   {
