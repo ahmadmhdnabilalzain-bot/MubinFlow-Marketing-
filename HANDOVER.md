@@ -79,9 +79,9 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 4. PROOF that agents use the pool: waits for the site order's agents
    (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE.
-   - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 86,
-     Marketing 77, Projects 87 (90 needed), 19.70 dollars spent. Facts
-     per service are being filed first, then one more round, stop at 26.
+   - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 94,
+     Marketing 93, Projects 98 (90 needed), 22.54 dollars spent. They
+     join the site with the walk-in build; three small notes stay open.
    - 2fSHW2wf5vguEizvWB `w-walk-in`: composition equal to the picture; the
      lead's nine mends: engraved Projects plate at rest, cool graphite,
      let-in hinges, notch, smooth edges, dark text, gold thread.
