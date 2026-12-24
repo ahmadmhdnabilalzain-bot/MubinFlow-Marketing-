@@ -99,3 +99,19 @@ says the new words.
 
 - README 20-21 and uae-domains 12-17: said uae.md held a wrong free-zone
   fact to correct; the pack already states it right. Now says so.
+
+## web-integrations
+
+- ig1.md 51-54, ig1-b 339: Shopify connector "missing"/to build; it exists
+  (`packages/connect-shopify`). Now says so.
+- ig1.md 93-95, 130-133: endpoint URL and Storefront scope names broken
+  across lines, so copied names would be wrong. Rejoined.
+- ig1.md 423-424, 446-448: agent "lead replies" and marketing send hours;
+  we answer no client chats and send no campaign. Mended.
+- ig1-b 72: "GDPR-style consent wording" (another region's law). Removed.
+- ig1-b 124-126: "welcome event" and client flows as agent work. Now no
+  campaign or flow.
+- ig1-b 209, 280: table rows stranded inside lists. Made list items.
+- ig1-b 231: repeated "not read". Removed.
+- ig1-b 332-333: quote integrations from the rate card. Only the two
+  package prices are told. Mended.

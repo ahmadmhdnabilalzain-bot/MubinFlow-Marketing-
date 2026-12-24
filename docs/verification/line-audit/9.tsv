@@ -46,3 +46,5 @@ docs/benchmarks/web-hosting/common-steps.md	77	00819c8e8125	-	0	Access, DNS, rol
 docs/benchmarks/web-hosting/hosts-shared.md	98	59cce863780b	-	0	Least-access steps for cPanel, Plesk, WordPress, UAE hosts
 docs/benchmarks/web-hosting/platforms.md	118	9aa231f99085	-	0	Least-access steps for Vercel, Netlify, Cloudflare, builders
 docs/benchmarks/web-hosting/uae-domains.md	52	c0171b916876	fd352b4b2e7e	1	Which .ae names a client may hold and handling
+docs/benchmarks/web-integrations/ig1-b.md	434	9515371d26ca	87b925c3bea3	6	Booking, CRM, lists, tags, chat, CMS, search integration facts
+docs/benchmarks/web-integrations/ig1.md	455	6b38f763f80c	b62387093bec	4	Shopify, UAE gateways, wallets, pay later, WhatsApp set-up
