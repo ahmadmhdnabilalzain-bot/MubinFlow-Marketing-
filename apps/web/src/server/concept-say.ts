@@ -67,9 +67,10 @@ async function withOrder<T>(client: string, fn: () => Promise<T>) {
 
 /** The client says something in the concept chat. */
 export async function conceptSay(k: HostKit, seat: Seat, client: string,
-  job: string, words: string, body: Body, lockedTo?: string) {
+  job: string, words: string, body: Body, lockedTo?: string,
+  heard = false) {
   const chat = marketingConceptChat({ ports: k.ports,
-    agent: await agentOf() });
+    agent: await agentOf(), heard });
   // the call names its job, step and role: the door (4sk) needs them
   return withOrder(client, () => withUsage({ job, step: "concept-chat",
     role: "account-manager", service: "website" },

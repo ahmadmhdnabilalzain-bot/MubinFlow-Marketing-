@@ -118,6 +118,9 @@ SceneChatState {
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   schema: SceneSchema; state: SceneChatState; tries?: number;
+  /** The record already holds these words (a turn tried again): they
+   * are not written a second time (5bz). */
+  heard?: boolean;
   rounds?: number;
   /** The scene's settings now; the schema defaults when absent. */
   current?: () => SceneSettings };
@@ -186,7 +189,7 @@ export function marketingSceneChat(d: MarketingSceneChatDeps) {
     if (turns.length === 0) return marketingRefuse("empty", "say something");
     const had = (await d.state.get(client, job)) ?? { turns: [] };
     const st: SceneChatRecord = { ...had,
-      turns: [...had.turns, ...turns] };
+      turns: d.heard ? had.turns : [...had.turns, ...turns] };
     let notice: string | undefined;
     for (let i = 0; i < (d.tries ?? 3); i++) {
       const t = await ask(client, job, st, notice);

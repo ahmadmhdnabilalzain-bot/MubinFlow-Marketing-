@@ -66,7 +66,8 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     sheets: (client: string) => m.sheetOldUploads(h, client) };
 }
 
-export async function runChat(a: ChatAct) {
+export async function runChat(a: ChatAct,
+  step?: ChatPeople["step"]) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
@@ -85,7 +86,7 @@ export async function runChat(a: ChatAct) {
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
       ...(social ? { social } : {}),
-      records: await records() }, a);
+      records: await records(), ...(step ? { step } : {}) }, a);
     });
 }
 

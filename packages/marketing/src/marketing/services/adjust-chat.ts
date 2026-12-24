@@ -53,6 +53,9 @@ export type MarketingAdjustAgent =
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingAdjustChatDeps = { ports: Ports;
   agent: MarketingAdjustAgent; tries?: number;
+  /** The record already holds these words (a turn tried again): they
+   * are not written a second time (5bz). */
+  heard?: boolean;
   /** The rounds the order includes; the shared default (two,
    * LEDGER 4qr) when absent, and never more than two. */
   rounds?: number;
@@ -143,7 +146,7 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
     const st: MarketingAdjustChat = { ...base,
-      turns: [...base.turns, ...said] };
+      turns: d.heard ? base.turns : [...base.turns, ...said] };
     if (no) return used(st, had.ok ? had.version : null, at);
     return advance(st, had.ok ? had.version : null, by, at, left);
   }

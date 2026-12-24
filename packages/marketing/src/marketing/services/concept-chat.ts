@@ -49,7 +49,10 @@ export type MarketingConceptAgent =
 
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingConceptChatDeps = { ports: Ports;
-  agent: MarketingConceptAgent; tries?: number };
+  agent: MarketingConceptAgent; tries?: number;
+  /** The record already holds these words (a turn tried again): they
+   * are not written a second time (5bz). */
+  heard?: boolean; };
 type Answer = MarketingAnswer<{ say: string; adjustment?: number },
   string>;
 const MAX_CHANGE = 600;
@@ -149,7 +152,7 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     const base: MarketingConceptChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
     const st: MarketingConceptChat = { ...base,
-      turns: [...base.turns, ...said] };
+      turns: d.heard ? base.turns : [...base.turns, ...said] };
     const version = had.ok ? had.version : null;
     let notice: string | undefined;
     for (let n = 0; n < (d.tries ?? 3); n++) {

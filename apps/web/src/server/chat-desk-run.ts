@@ -7,9 +7,9 @@ import {
 } from "./chat-desk-state";
 import type { DeskDeps, DeskSaid } from "./chat-desk";
 
-/** Codes that no later try can change: the client is told instead. */
-const FINAL = new Set(["closed", "no-chat", "empty", "too-long",
-  "exists", "upload-refused", "too-many", "card-number"]);
+/** Codes a later try may get past; any other is the client's to read. */
+const AGAIN = new Set(["agent-refused", "reply-out-of-step",
+  "store-failed", "changed", "no-clock", "unavailable", "thrown"]);
 
 /** Takes the waiting messages under a lease, or nothing. */
 async function claim(d: DeskDeps, client: string, service: string) {
@@ -48,12 +48,13 @@ async function perform(d: DeskDeps, client: string, service: string,
   const heard = after.findIndex((x) => x.from === "client");
   if (heard >= 0) {
     return after.slice(heard).some((x) => x.from === "agent")
-      ? { ok: true } : d.engine.resume(client, service, step);
+      ? { ok: true }
+      : d.engine.resume(client, service, step, first.by ?? "");
   }
   const text = mine.map((m) => m.text).filter(Boolean).join(" ");
   return first.kind === "upload"
     ? d.engine.upload(client, service, text, first.files ?? [], step)
-    : d.engine.reply(client, service, text, step);
+    : d.engine.reply(client, service, text, step, first.by ?? "");
 }
 
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
@@ -70,8 +71,9 @@ async function finish(d: DeskDeps, client: string, service: string,
     if (t.lease?.owner !== d.id) return;
     const now = d.now();
     if (said.ok) return settle(t, ids);
-    if (FINAL.has(said.code ?? "")) {
-      return addLine(settle(t, ids), now, "refused");
+    if (!AGAIN.has(said.code ?? "")) {
+      return addLine(settle(t, ids), now, "refused", undefined,
+        said.message);
     }
     const fails = t.fails + 1;
     const out = { ...t, fails, lease: null, nextTry: now + retryIn(fails) };

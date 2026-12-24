@@ -31,6 +31,7 @@ import {
 } from "./intake-chat-social";
 import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
+import { marketingEarlierTalks } from "./intake-chat-history";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
   asError, inputOf, reviewInput, stamp, termsOf,
@@ -93,6 +94,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The reviewer's yes or no on the brief now, kept on the state. */
   async function review(st: State, at: string) {
+    d.step?.("checking-brief");
     const v = await d.reviewer(reviewInput(
       await marketingWithoutRemoved(d.profile, st))).catch(asError);
     if (v instanceof Error) return { error: v.message };
@@ -113,6 +115,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The survey of the client's site, and what it tells us. */
   async function surveyed(st: State, site: string, at: string) {
+    d.step?.("reading-site");
     const study = await marketingStudyOf(d.ports, st.client, site,
       d.survey);
     return { ...st, study, ...marketingPrefillFromStudy(st, study, at) };
@@ -159,6 +162,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     if (so?.ok) r.sa = so.answers;
     if (a.site) r.cur = await surveyed(r.cur, a.site, at);
     if (d.research && marketingNeedsResearch(r.cur)) {
+      d.step?.("researching");
       r.cur = await marketingResearched(d.research, r.cur, at);
     }
     if (vague.length > 0) return followUp(r, vague);
@@ -235,13 +239,16 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
       bad: [] };
     const files = marketingTurnFiles(st0);
-    const known = await marketingProfileShown(d.profile, st1);
+    const known = [await marketingProfileShown(d.profile, st1),
+      await marketingEarlierTalks(d.ports.store, st1)]
+      .filter(Boolean).join("\n") || undefined;
     for (let n = 0; n < (d.tries ?? 4); n++) {
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       const input: MarketingIntakeAgentInput = inputOf(
         await marketingWithoutRemoved(d.profile, r.cur), r.notice, r.sa,
         known);
+      d.step?.("studying");
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);

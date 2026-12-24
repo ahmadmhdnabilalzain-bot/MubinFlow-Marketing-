@@ -10,7 +10,8 @@ import {
 import { runTalk } from "./chat-desk-run";
 
 export type { LineCode, Step };
-export type DeskSaid = { ok: boolean; code?: string; message?: string };
+export type DeskSaid = { ok: boolean; code?: string | undefined;
+  message?: string | undefined };
 type OnStep = (s: Step) => void;
 export type DeskTurn = { from: "client" | "agent"; text: string };
 
@@ -20,10 +21,10 @@ export type DeskEngine = {
   start(client: string, service: string, order: string,
     step: OnStep): Promise<DeskSaid>;
   reply(client: string, service: string, text: string,
-    step: OnStep): Promise<DeskSaid>;
+    step: OnStep, by: string): Promise<DeskSaid>;
   /** Answers the words the record already holds. */
   resume(client: string, service: string,
-    step: OnStep): Promise<DeskSaid>;
+    step: OnStep, by: string): Promise<DeskSaid>;
   upload(client: string, service: string, text: string,
     files: { name: string; ref: string }[],
     step: OnStep): Promise<DeskSaid>;
@@ -39,12 +40,12 @@ export type DeskDeps = { records: ServiceRecords; engine: DeskEngine;
   log?(line: string): void };
 
 export type NewMsg = { id: string; text: string;
-  kind?: Msg["kind"]; order?: string; secret?: boolean;
+  kind?: Msg["kind"]; order?: string; secret?: boolean; by?: string;
   files?: Msg["files"] };
 
 /** What a page adds to the record's turns. */
 export type Extra = { id: string; at: number; from: "client" | "agent";
-  text: string; code?: LineCode; step?: Step };
+  text: string; code?: LineCode; step?: Step; said?: string };
 export type DeskView = { version: number; busy: boolean;
   /** What is truly being done, once the wait is long. */
   step: Step | null; extras: Extra[] };

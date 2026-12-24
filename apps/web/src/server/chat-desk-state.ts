@@ -22,9 +22,13 @@ export type Msg = { id: string; at: number; text: string;
   state: "waiting" | "taken" | "done" | "aside";
   /** Turns the record held when this message was first taken. */
   base?: number; order?: string; secret?: boolean;
-  files?: { name: string; ref: string }[] };
+  /** Who wrote it, for the order chats' own gates. */
+  by?: string;
+  files?: { name: string; ref: string }[] | undefined };
 export type Line = { id: string; at: number; code: LineCode;
-  step?: Step };
+  step?: Step;
+  /** The service's own plain line, when it refused for good. */
+  said?: string };
 export type Talk = { client: string; service: string; said: Msg[];
   lines: Line[]; version: number; fails: number; nextTry: number;
   lease: { owner: string; until: number } | null;
@@ -41,9 +45,9 @@ export const retryIn = (fails: number) =>
   RETRY_MS[Math.min(fails, RETRY_MS.length) - 1]!;
 
 export function addLine(t: Talk, at: number, code: LineCode,
-  step?: Step): Talk {
+  step?: Step, said?: string): Talk {
   const line = { id: `l${t.lines.length + 1}`, at, code,
-    ...(step ? { step } : {}) };
+    ...(step ? { step } : {}), ...(said ? { said } : {}) };
   return { ...t, lines: [...t.lines, line] };
 }
 

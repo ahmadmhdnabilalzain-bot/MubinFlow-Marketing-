@@ -110,6 +110,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
           + "files; nothing was taken");
       }
       const ups: MarketingIntakeUpload[] = [];
+      d.step?.("reading-files");
       for (const f of files) {
         const up = await keepFile(d, client, f, at, held.record,
           field);
