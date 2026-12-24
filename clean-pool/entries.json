@@ -1818,14 +1818,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
@@ -2784,38 +2784,42 @@
   },
   {
    "path": "clean-pool/websites/speed/heavy-pages.md",
-   "sha256": "a364a186b7ae9294eaa2508a3df5739308facbf8a293130d337d412cf27f22b7",
+   "sha256": "ba4058045d1470ce58c38d57a218e416b34f6f2817e64fa817936c5e03f0dcdc",
    "writer": [
     "session_013JoX2hBYo7KRZM45uJYybX"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6"
+   ],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/speed/hosts.md",
-   "sha256": "0e471fea36751f4f5998172506a0c62ab926cf5f69a8fb5bc5dd97325fc115ec",
+   "sha256": "34d6d18f904bf1cd9d8cd08885ac9ebae4f53895cf0586fb93f4700c07d23591",
    "writer": [
     "session_013JoX2hBYo7KRZM45uJYybX"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6"
+   ],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
@@ -2826,14 +2830,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
@@ -2844,14 +2848,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
@@ -2862,32 +2866,34 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/speed/settings.md",
-   "sha256": "452ddca15305f5fb1e9d7abe908b6353e387d2d386338a15afe444a770d84d19",
+   "sha256": "677ad6210b0a880ef8de07c87b4e4d1e5a3b51381b8afeb7a11adc6050744601",
    "writer": [
     "session_013JoX2hBYo7KRZM45uJYybX"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-fast-sources.md",
-    "commit": "ad4d626e5907bc6ff37d1e3166cfc9460e91b851",
+    "commit": "a24531e04c4412a536cdda6d2421ee9eeae2881a",
     "session": "session_013JoX2hBYo7KRZM45uJYybX"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6"
+   ],
    "date": "2026-12-24",
-   "runSha": "89c35df195ff6f93ba959ea02255eca2dffd3034e63f227ca31c0ae78fb796f6",
+   "runSha": "a02b1a6922f994895b68b0b3aef35cb8a1abc511ae213d6b019401fc4f6bad16",
    "outSha": ""
   },
   {
