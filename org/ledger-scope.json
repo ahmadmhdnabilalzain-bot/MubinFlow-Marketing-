@@ -11,6 +11,7 @@
   "`active` switches the doors to the cards: false until the",
   "live A/B (tools/door-ab.mjs run --split) passes; then",
   "node tools/door-split.mjs switch.",
+  "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
   "long entry that one card cannot hold."
  ],
@@ -43,7 +44,11 @@
   "4b": "lead",
   "4c": "lead",
   "4d": "lead",
-  "4e": "lead",
+  "4e": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4f": "lead",
   "4h": "lead",
   "4i": [
@@ -51,8 +56,15 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4j": "lead",
-  "4k": "lead",
+  "4j": [
+   "social-content"
+  ],
+  "4k": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4l": "lead",
   "4m": "lead",
   "4n": [
@@ -74,8 +86,13 @@
   "4y": "lead",
   "4z": "lead",
   "4aa": "lead",
-  "4ad": "lead",
-  "4ae": "lead",
+  "4ad": "all",
+  "4ae": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4af": "lead",
   "4ag": "lead",
   "4ah": "lead",
@@ -103,7 +120,7 @@
   "4au": [
    "ugc-photo-video"
   ],
-  "4aw": "lead",
+  "4aw": "all",
   "4ax": [
    "logo-and-identity",
    "social-content",
@@ -112,19 +129,21 @@
    "ugc-photo-video"
   ],
   "4ay": "lead",
-  "4az": "lead",
-  "4ba": "lead",
+  "4az": [
+   "social-campaigns"
+  ],
+  "4ba": "all",
   "4bb": "lead",
-  "4bc": "lead",
+  "4bc": "all",
   "4bd": "lead",
   "4be": "lead",
   "4bf": "lead",
   "4bg": "lead",
-  "4bh": "lead",
+  "4bh": "all",
   "4bi": "lead",
   "4bj": "lead",
   "4bk": "lead",
-  "4bl": "lead",
+  "4bl": "all",
   "4bm": "lead",
   "4bn": "all",
   "4bo": "all",
@@ -155,7 +174,12 @@
   "4cp": [
    "social-content"
   ],
-  "4cq": "lead",
+  "4cq": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4cr": [
    "social-content",
    "ugc-photo-video"
@@ -168,8 +192,19 @@
   "4cx": "all",
   "4cy": "lead",
   "4cz": "lead",
-  "4da": "lead",
-  "4db": "lead",
+  "4da": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4db": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4dc": [
    "social-content",
    "social-campaigns",
@@ -185,7 +220,12 @@
   "4dg": "lead",
   "4dh": "lead",
   "4di": "lead",
-  "4dk": "lead",
+  "4dk": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4dl": "lead",
   "4dm": "lead",
   "4do": "lead",
@@ -195,7 +235,9 @@
   "4ds": "lead",
   "4dt": "lead",
   "4du": "lead",
-  "4dv": "lead",
+  "4dv": [
+   "logo-and-identity"
+  ],
   "4dw": "lead",
   "4dx": [
    "website"
@@ -216,8 +258,12 @@
   "4ej": "lead",
   "4ek": "lead",
   "4el": "lead",
-  "4en": "lead",
-  "4eo": "lead",
+  "4en": [
+   "website"
+  ],
+  "4eo": [
+   "website"
+  ],
   "4ep": [
    "website"
   ],
@@ -227,7 +273,11 @@
   "4eu": "lead",
   "4ev": "lead",
   "4ex": "lead",
-  "4ey": "lead",
+  "4ey": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4ez": "lead",
   "4fa": "lead",
   "4fb": "lead",
@@ -269,24 +319,43 @@
   "4gg": "lead",
   "4gh": "all",
   "4gi": "all",
-  "4gj": "lead",
-  "4gk": "lead",
-  "4gl": "lead",
-  "4gm": "lead",
+  "4gj": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "4gk": "all",
+  "4gl": [
+   "social-campaigns"
+  ],
+  "4gm": "all",
   "4gn": "lead",
   "4go": "lead",
   "4gp": "lead",
-  "4gq": "lead",
+  "4gq": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4gr": [
    "social-campaigns"
   ],
   "4gs": "lead",
   "4gt": "all",
-  "4gu": "lead",
+  "4gu": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4gv": [
    "website"
   ],
-  "4gw": "lead",
+  "4gw": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4gx": [
    "ugc-photo-video"
   ],
@@ -298,19 +367,26 @@
    "social-campaigns"
   ],
   "4hc": "lead",
-  "4he": "lead",
+  "4he": "all",
   "4hf": "lead",
   "4hg": "lead",
   "4hi": [
    "social-content"
   ],
   "4hj": "lead",
-  "4hl": "lead",
-  "4hm": "lead",
+  "4hl": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4hm": "all",
   "4hn": [
    "social-campaigns"
   ],
-  "4ho": "lead",
+  "4ho": [
+   "social-content",
+   "social-campaigns"
+  ],
   "4hp": [
    "ugc-photo-video"
   ],
@@ -363,12 +439,16 @@
   "4it": "lead",
   "4iu": "lead",
   "4iv": "lead",
-  "4iw": "lead",
+  "4iw": [
+   "website"
+  ],
   "4ix": [
    "website"
   ],
   "4iy": "lead",
-  "4iz": "lead",
+  "4iz": [
+   "website"
+  ],
   "4ja": [
    "website"
   ],
@@ -428,7 +508,9 @@
   "4kp": [
    "website"
   ],
-  "4kq": "lead",
+  "4kq": [
+   "website"
+  ],
   "4kr": "lead",
   "4ks": "lead",
   "4ku": [
@@ -448,8 +530,10 @@
   "4la": "lead",
   "4lb": "lead",
   "4lc": "lead",
-  "4ld": "lead",
-  "4le": "lead",
+  "4ld": [
+   "website"
+  ],
+  "4le": "all",
   "4lf": "lead",
   "4lg": [
    "seo-geo"
@@ -465,7 +549,9 @@
    "website"
   ],
   "4ln": "lead",
-  "4lo": "lead",
+  "4lo": [
+   "website"
+  ],
   "4lp": [
    "website"
   ],
@@ -500,7 +586,9 @@
    "website"
   ],
   "4mh": "lead",
-  "4mi": "lead",
+  "4mi": [
+   "website"
+  ],
   "4mj": "lead",
   "4ml": "lead",
   "4mm": "lead",
@@ -526,7 +614,7 @@
   "4nb": "lead",
   "4nc": "lead",
   "4nd": "lead",
-  "4ne": "lead",
+  "4ne": "all",
   "4nf": [
    "website"
   ],
@@ -543,7 +631,9 @@
   "4nk": [
    "logo-and-identity"
   ],
-  "4nl": "lead",
+  "4nl": [
+   "website"
+  ],
   "4nm": [
    "social-content"
   ],
@@ -554,9 +644,15 @@
    "ugc-photo-video"
   ],
   "4nr": "all",
-  "4ns": "lead",
+  "4ns": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4nt": "all",
-  "4nu": "lead",
+  "4nu": "all",
   "4nv": "lead",
   "4nw": "lead",
   "4nx": "lead",
@@ -570,7 +666,7 @@
   "4of": "lead",
   "4og": "all",
   "4oh": "all",
-  "4oi": "lead",
+  "4oi": "all",
   "4oj": "lead",
   "4ok": "lead",
   "4ol": "lead",
@@ -579,21 +675,45 @@
   "4oo": "lead",
   "4op": "lead",
   "4oq": "lead",
-  "4or": "lead",
-  "4os": "lead",
+  "4or": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4os": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4ot": "lead",
   "4ou": "lead",
   "4ov": "lead",
   "4ow": "lead",
   "4ox": "lead",
-  "4oy": "lead",
-  "4oz": "lead",
+  "4oy": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4oz": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pa": [
    "social-content",
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4pb": "lead",
+  "4pb": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pc": [
    "website",
    "logo-and-identity",
@@ -709,21 +829,27 @@
   "4sa": "lead",
   "4sc": "lead",
   "4sd": "all",
-  "4se": "lead",
+  "4se": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4sf": "all",
   "4sg": "lead",
   "4sh": "all",
   "4si": "lead",
   "4sj": "lead",
   "4sk": "lead",
-  "4sl": "lead",
+  "4sl": "all",
   "4sm": "lead",
   "4sn": "all",
   "4so": "all",
   "4sp": "all",
   "4sq": "all",
   "4sr": "lead",
-  "4ss": "lead",
+  "4ss": "all",
   "4st": "all",
   "4su": "all",
   "4sv": "lead",
@@ -767,7 +893,7 @@
   "4tv": "lead",
   "4tw": "lead",
   "4tx": "lead",
-  "4ty": "lead",
+  "4ty": "all",
   "4tz": "lead",
   "4ua": "lead",
   "4ub": "lead",
@@ -811,7 +937,7 @@
   "4uz": "lead",
   "4va": "lead",
   "4vb": "lead",
-  "4vc": "lead",
+  "4vc": "all",
   "4vd": "lead",
   "4ve": "lead",
   "4vf": [
@@ -819,7 +945,7 @@
   ],
   "4vg": "lead",
   "4vh": "lead",
-  "4vi": "lead",
+  "4vi": "all",
   "4vj": "lead",
   "4vk": "all",
   "4vl": "lead",
@@ -835,14 +961,14 @@
   "4vv": "lead",
   "4vw": "lead",
   "4vx": "lead",
-  "4vy": "lead",
+  "4vy": "all",
   "4vz": [
    "website",
    "social-content",
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "4wa": "lead",
+  "4wa": "all",
   "4wb": [
    "logo-and-identity"
   ],
@@ -860,7 +986,11 @@
    "ugc-photo-video"
   ],
   "4wg": "lead",
-  "4wh": "lead",
+  "4wh": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4wi": [
    "social-content",
    "social-campaigns",
@@ -2020,6 +2150,228 @@
   "5ay": [
    "Films are made and delivered in 1080p and 720p only: no 4K",
    "request, enlargement or export until that changes."
+  ],
+  "4e": [
+   "Edit every film as a senior editor: story and pacing, clean mixed",
+   "audio, matched colour, titles and captions, right delivery format."
+  ],
+  "4j": [
+   "Nothing unused carries over to the next month."
+  ],
+  "4k": [
+   "Write each generation request sharply enough to pass within two",
+   "attempts."
+  ],
+  "4ad": [
+   "Ask of every piece: would the top five brands of this field in the",
+   "world publish it? If not, it is not good enough."
+  ],
+  "4ae": [
+   "Judge render quality and smoothness, not only the subject; use",
+   "code tools (Three.js, Blender, shaders) where they beat a video",
+   "model."
+  ],
+  "4az": [
+   "Set up Meta campaigns fully, as a senior Meta expert would, with",
+   "audience and settings chosen wisely, never just a daily budget."
+  ],
+  "4bl": [
+   "Read the client's whole site, not only the landing page, and the",
+   "social links in its footer; name the top five competitors."
+  ],
+  "4cq": [
+   "Where no real person is available, an AI character may fill the",
+   "role; the client knows it is one."
+  ],
+  "4da": [
+   "Show the client's real product as their site shows it, and keep",
+   "people and products consistent across pieces."
+  ],
+  "4db": [
+   "Use the best model or tool for each kind of media, never a cheap",
+   "one."
+  ],
+  "4dk": [
+   "Never copy a prompt blindly: work out why it works and generalise",
+   "it to the piece in hand."
+  ],
+  "4dv": [
+   "Deliver the logo in every common business file format."
+  ],
+  "4en": [
+   "Master conversion UX, type scales, 8-point spacing, accessibility,",
+   "scroll choreography, interactive 3D and design tokens."
+  ],
+  "4eo": [
+   "A website we build is stronger and more capable than Lovable,",
+   "Figma and Wix combined; we build websites only."
+  ],
+  "4ey": [
+   "Plan each film as a director and director of photography would:",
+   "camera and lens language, coverage, takes and deliverables."
+  ],
+  "4gj": [
+   "Send people to the client's WhatsApp or booking link, the right",
+   "one on each reel, but never answer those chats."
+  ],
+  "4gk": [
+   "Clinics, finance, food and education are served: ask for the one",
+   "sector permit or ad approval that settles it, then carry on."
+  ],
+  "4gl": [
+   "Check and set up the client's profile and settings, then run",
+   "campaigns: ask if they have something in mind, else choose what to",
+   "boost."
+  ],
+  "4gm": [
+   "Every access is one Connect button; never ask the client to go",
+   "into Meta, add us as a partner or change settings."
+  ],
+  "4gq": [
+   "Scheduling puts posts, ours or the client's own, at the peak",
+   "interaction hours for UAE audiences."
+  ],
+  "4gu": [
+   "Use Blender with FFmpeg to do any scene professionally (cities,",
+   "cars, action); no scene is out of reach."
+  ],
+  "4gw": [
+   "Know the whole range of motion; use fonts free for commercial use;",
+   "check spacing, widths and the phone view of every piece."
+  ],
+  "4he": [
+   "Before any proposal, study the client's site and accounts (last 30",
+   "posts, what it sells, past strategy)."
+  ],
+  "4hl": [
+   "Nothing in a piece is random: script, picture, caption and",
+   "hashtags each have a reason; every piece hooks and aims to spread."
+  ],
+  "4hm": [
+   "No service is simplified: aim to be the best agency in the UAE."
+  ],
+  "4ho": [
+   "Offer no WhatsApp marketing for now; Meta's message fees are the",
+   "client's own."
+  ],
+  "4iw": [
+   "Use advanced techniques: multi-plane 3D and parallax, sticky",
+   "storytelling, microinteractions, asymmetric and bento layouts."
+  ],
+  "4iz": [
+   "No CSS terms as copy, no flat SVG clip-art, no stacked colour",
+   "bands: give depth, grain and atmospheric light."
+  ],
+  "4kq": [
+   "Pictures are generated and edited first; then animation concepts",
+   "are proposed, checked and approved before they are applied."
+  ],
+  "4ld": [
+   "Clients select from five pictures, not written concepts."
+  ],
+  "4le": [
+   "Adapt to each client case by case when you talk to them; you",
+   "cannot work from an exact script."
+  ],
+  "4lo": [
+   "The client asks for minor adjustments in the chat and we fix them",
+   "before the site goes live."
+  ],
+  "4mi": [
+   "Take from references their layout, colour combinations, menus and",
+   "animation, not only their pictures."
+  ],
+  "4ne": [
+   "Show no owner's or other person's private details in any guide,",
+   "screen or picture a client sees."
+  ],
+  "4nl": [
+   "A site with a broken build or route, dead main action, severe",
+   "access fault, exposed secret or unproven integration fails."
+  ],
+  "4ns": [
+   "Visuals are far more important than text; a cheap-looking design",
+   "is refused."
+  ],
+  "4nu": [
+   "Never go below the studied references of the category: text,",
+   "visuals, motion, icons, texture, templates and menus."
+  ],
+  "4oi": [
+   "A piece the judge sends back returns to its maker with reasons,",
+   "shortfalls and director notes, and is judged again."
+  ],
+  "4or": [
+   "Judge motion from a full written watch of the video plus",
+   "code-measured figures, never from frames cut out of it."
+  ],
+  "4os": [
+   "A video description is 300 words or more, plus 150 per 10 s after",
+   "20 s: no timeline gap over 2 s, every section filled."
+  ],
+  "4oy": [
+   "Write each video's note as a sheet: opening and end frame, style,",
+   "time-coded action, camera and lens, type and assets, sound."
+  ],
+  "4oz": [
+   "Brief a video model with the sheet of its kind: anchor frames,",
+   "talent, performance, camera, timed action and speech, audio."
+  ],
+  "4pb": [
+   "Video models make live-action, UGC, cinematic and multi-shot work;",
+   "vector, UI and walkthrough motion is built with code tools."
+  ],
+  "4se": [
+   "If a viewer would guess it was made by AI in two minutes, remake",
+   "it: every design has a premium feel."
+  ],
+  "4sl": [
+   "Beat the rivals of the service in every aspect."
+  ],
+  "4ss": [
+   "Show no screen, page, document or picture until the code checker",
+   "passes and the maker carried every rule that binds it."
+  ],
+  "4ty": [
+   "Every generation, of any kind: open the service's pool, make, have",
+   "it reviewed, apply the changes, then make the final version."
+  ],
+  "4vc": [
+   "A reviewer or judge of a piece holds the same knowledge as its",
+   "maker."
+  ],
+  "4vi": [
+   "Offer website, logo and identity, social content, SEO, scheduling",
+   "and campaigns; UGC and photo or video shoots wait."
+  ],
+  "4vy": [
+   "No design or video type the leading studios make is beyond us;",
+   "build it by code first."
+  ],
+  "4wa": [
+   "Show no Arabic the check has not passed: passed text is used,",
+   "everything else shows English. No human reader checks it."
+  ],
+  "4wh": [
+   "Offer no trained characters, new-frame enlarging or relighting of",
+   "real footage yet; try relighting as a Muse regeneration."
+  ],
+  "4aw": [
+   "Before planning, read the client's company profile, trade licence",
+   "and website, and study competitors' content to lead the way."
+  ],
+  "4ba": [
+   "The rival study is for our own work: aim to be better than rivals,",
+   "never copy them."
+  ],
+  "4bc": [
+   "Compare like with like: rivals share the client's speciality and",
+   "grade (pizza with pizza, new cars not used), never just the",
+   "sector."
+  ],
+  "4bh": [
+   "Show the client what they get as totals by type (say 3 UGC videos",
+   "of 30 s), never model or tool names."
   ]
  },
  "more": {
@@ -3034,6 +3386,126 @@
     "Each allowed model has a record of each page of its maker's guide;",
     "each advice is in our guide or left out with a reason."
    ]
+  ],
+  "4e": [
+   [
+    "Catch jump cuts, audio pops, typos and colour mismatches before",
+    "delivery; cut to make the story land."
+   ]
+  ],
+  "4bl": [
+   [
+    "Keep client reports short and commercial; options cover more",
+    "platforms than LinkedIn and Instagram, stories and variety",
+    "included."
+   ]
+  ],
+  "4en": [
+   [
+    "Aim for LCP under 2.5 s and INP under 200 ms; check the result in",
+    "a real browser."
+   ],
+   [
+    "Master 3D animation, UI/UX, visuals, fonts, motion graphics,",
+    "Three.js, WebGPU and HTML."
+   ]
+  ],
+  "4gj": [
+   [
+    "Reply to comments only if the client says yes, within confirmed",
+    "details; a general comment needs no reply."
+   ],
+   [
+    "The dashboard shows each service on its own, with its own chat and",
+    "choices."
+   ]
+  ],
+  "4gl": [
+   [
+    "Set the campaign's aim and where people are sent; show the",
+    "client's insights before we started and after."
+   ]
+  ],
+  "4he": [
+   [
+    "Every agent the service needs takes part before the proposal."
+   ],
+   [
+    "Any business comes in through the chat and picks a service."
+   ]
+  ],
+  "4hl": [
+   [
+    "Study the top five of the sector, Dubai as the bar: who leads,",
+    "why, their content and hooks, and how our client does better."
+   ],
+   [
+    "Where the emirate changes the work (legal offices and their",
+    "courts), study the top five in each emirate."
+   ]
+  ],
+  "4hm": [
+   {
+    "services": [
+     "seo-geo"
+    ],
+    "text": [
+     "Search work is monthly, keeps climbing the client's rank and",
+     "covers being found in AI answers, not only Google."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity"
+    ],
+    "text": [
+     "Logo: five routes; the chosen one carries into the full identity",
+     "(fonts, colours, everything), made to last."
+    ]
+   },
+   {
+    "services": [
+     "social-campaigns"
+    ],
+    "text": [
+     "Paid ads: daily monitoring, comparisons, adjust after three or",
+     "four test days; own targeting, placement and link per post."
+    ]
+   }
+  ],
+  "4oz": [
+   [
+    "Keep speech to about 2.5 words a second; add realism rails and a",
+    "pre-flight checklist."
+   ]
+  ],
+  "4gq": [
+   [
+    "Scheduling connects with limited access: posting only, no deeper",
+    "rights."
+   ]
+  ],
+  "4ld": [
+   [
+    "The creative director is the final approver of the five; then they",
+    "are generated, then the client sees those five images."
+   ]
+  ],
+  "4ne": [
+   [
+    "Only masked copies of guides and screens reach a client."
+   ]
+  ],
+  "4oi": [
+   [
+    "Stop at the round limit and hold the piece for the operator."
+   ]
+  ],
+  "4se": [
+   [
+    "Every picture and page faces the question: would a viewer guess",
+    "this was generated? A yes fails it."
+   ]
   ]
  },
  "first": [
@@ -3139,6 +3611,362 @@
   "5az": "the audit of the pool",
   "4rn": "replaced by 4yc: websites have no change lock",
   "4bm": "replaced: social by 4yz, websites by 4rs",
-  "4xv": "a sign-in setting of our staging app"
+  "4xv": "a sign-in setting of our staging app",
+  "1a": "session, delegation and worker rules for the lead",
+  "4an": "session, delegation and worker rules for the lead",
+  "4aq": "session, delegation and worker rules for the lead",
+  "4bw": "session, delegation and worker rules for the lead",
+  "4co": "session, delegation and worker rules for the lead",
+  "4ev": "session, delegation and worker rules for the lead",
+  "4fl": "session, delegation and worker rules for the lead",
+  "4fn": "session, delegation and worker rules for the lead",
+  "4fo": "session, delegation and worker rules for the lead",
+  "4fr": "session, delegation and worker rules for the lead",
+  "4ge": "session, delegation and worker rules for the lead",
+  "4gf": "session, delegation and worker rules for the lead",
+  "4gp": "session, delegation and worker rules for the lead",
+  "4gy": "session, delegation and worker rules for the lead",
+  "4gz": "session, delegation and worker rules for the lead",
+  "4ha": "session, delegation and worker rules for the lead",
+  "4jl": "session, delegation and worker rules for the lead",
+  "4md": "session, delegation and worker rules for the lead",
+  "4ub": "session, delegation and worker rules for the lead",
+  "4rc": "session, delegation and worker rules for the lead",
+  "4up": "session, delegation and worker rules for the lead",
+  "4uq": "session, delegation and worker rules for the lead",
+  "4uz": "session, delegation and worker rules for the lead",
+  "4vb": "session, delegation and worker rules for the lead",
+  "4vd": "session, delegation and worker rules for the lead",
+  "4ve": "session, delegation and worker rules for the lead",
+  "4vw": "session, delegation and worker rules for the lead",
+  "4ux": "session, delegation and worker rules for the lead",
+  "4nc": "session, delegation and worker rules for the lead",
+  "4af": "repository, public record, hand-over or ledger upkeep",
+  "4ag": "repository, public record, hand-over or ledger upkeep",
+  "4cb": "repository, public record, hand-over or ledger upkeep",
+  "4ct": "repository, public record, hand-over or ledger upkeep",
+  "4fs": "repository, public record, hand-over or ledger upkeep",
+  "4fw": "repository, public record, hand-over or ledger upkeep",
+  "4lr": "repository, public record, hand-over or ledger upkeep",
+  "4nw": "repository, public record, hand-over or ledger upkeep",
+  "4nx": "repository, public record, hand-over or ledger upkeep",
+  "4uh": "repository, public record, hand-over or ledger upkeep",
+  "4uw": "repository, public record, hand-over or ledger upkeep",
+  "4cg": "a test run, exam or judging hold of our own",
+  "4cy": "a test run, exam or judging hold of our own",
+  "4eq": "a test run, exam or judging hold of our own",
+  "4eu": "a test run, exam or judging hold of our own",
+  "4ex": "a test run, exam or judging hold of our own",
+  "4ez": "a test run, exam or judging hold of our own",
+  "4fb": "a test run, exam or judging hold of our own",
+  "4fc": "a test run, exam or judging hold of our own",
+  "4fd": "a test run, exam or judging hold of our own",
+  "4fe": "a test run, exam or judging hold of our own",
+  "4fg": "a test run, exam or judging hold of our own",
+  "4fh": "a test run, exam or judging hold of our own",
+  "4fi": "a test run, exam or judging hold of our own",
+  "4fj": "a test run, exam or judging hold of our own",
+  "4fk": "a test run, exam or judging hold of our own",
+  "4gd": "a test run, exam or judging hold of our own",
+  "4gs": "a test run, exam or judging hold of our own",
+  "4hc": "a test run, exam or judging hold of our own",
+  "4iv": "a test run, exam or judging hold of our own",
+  "4ob": "a test run, exam or judging hold of our own",
+  "4oc": "a test run, exam or judging hold of our own",
+  "4od": "a test run, exam or judging hold of our own",
+  "4oj": "a test run, exam or judging hold of our own",
+  "4ok": "a test run, exam or judging hold of our own",
+  "4om": "a test run, exam or judging hold of our own",
+  "4op": "a test run, exam or judging hold of our own",
+  "4pn": "a test run, exam or judging hold of our own",
+  "4pz": "a test run, exam or judging hold of our own",
+  "4sm": "a test run, exam or judging hold of our own",
+  "4td": "a test run, exam or judging hold of our own",
+  "4ts": "a test run, exam or judging hold of our own",
+  "4ua": "a test run, exam or judging hold of our own",
+  "4va": "a test run, exam or judging hold of our own",
+  "4vh": "a test run, exam or judging hold of our own",
+  "4vr": "a test run, exam or judging hold of our own",
+  "4wg": "a test run, exam or judging hold of our own",
+  "4bs": "how the lead builds, checks and proves the product",
+  "4kg": "how the lead builds, checks and proves the product",
+  "4lc": "how the lead builds, checks and proves the product",
+  "4ll": "how the lead builds, checks and proves the product",
+  "4ln": "how the lead builds, checks and proves the product",
+  "4lv": "how the lead builds, checks and proves the product",
+  "4lx": "how the lead builds, checks and proves the product",
+  "4mq": "how the lead builds, checks and proves the product",
+  "4mr": "how the lead builds, checks and proves the product",
+  "4mx": "how the lead builds, checks and proves the product",
+  "4oo": "how the lead builds, checks and proves the product",
+  "4pt": "how the lead builds, checks and proves the product",
+  "4rv": "how the lead builds, checks and proves the product",
+  "4si": "how the lead builds, checks and proves the product",
+  "4sk": "how the lead builds, checks and proves the product",
+  "4sy": "how the lead builds, checks and proves the product",
+  "4tn": "how the lead builds, checks and proves the product",
+  "4ur": "how the lead builds, checks and proves the product",
+  "4ut": "how the lead builds, checks and proves the product",
+  "4uv": "how the lead builds, checks and proves the product",
+  "4uy": "how the lead builds, checks and proves the product",
+  "4vv": "how the lead builds, checks and proves the product",
+  "4vx": "how the lead builds, checks and proves the product",
+  "4we": "how the lead builds, checks and proves the product",
+  "4cd": "money, keys or vendor accounts of our own",
+  "4cf": "money, keys or vendor accounts of our own",
+  "4ch": "money, keys or vendor accounts of our own",
+  "4cj": "money, keys or vendor accounts of our own",
+  "4cu": "money, keys or vendor accounts of our own",
+  "4cw": "money, keys or vendor accounts of our own",
+  "4do": "money, keys or vendor accounts of our own",
+  "4eg": "the lead's use of a key",
+  "4jf": "money, keys or vendor accounts of our own",
+  "4kk": "money, keys or vendor accounts of our own",
+  "4kr": "money, keys or vendor accounts of our own",
+  "4mf": "money, keys or vendor accounts of our own",
+  "4mv": "money, keys or vendor accounts of our own",
+  "4mz": "money, keys or vendor accounts of our own",
+  "4nd": "money, keys or vendor accounts of our own",
+  "4nv": "money, keys or vendor accounts of our own",
+  "4oe": "money, keys or vendor accounts of our own",
+  "4of": "money, keys or vendor accounts of our own",
+  "4pm": "money, keys or vendor accounts of our own",
+  "4qb": "money, keys or vendor accounts of our own",
+  "4qk": "money, keys or vendor accounts of our own",
+  "4ql": "money, keys or vendor accounts of our own",
+  "4ui": "money, keys or vendor accounts of our own",
+  "4us": "money, keys or vendor accounts of our own",
+  "4vj": "money, keys or vendor accounts of our own",
+  "4vl": "money, keys or vendor accounts of our own",
+  "4vm": "money, keys or vendor accounts of our own",
+  "1b": "build plan, order of work and launch date of the product",
+  "4dg": "build plan, order of work and launch date of the product",
+  "4di": "build plan, order of work and launch date of the product",
+  "4fv": "build plan, order of work and launch date of the product",
+  "4lh": "build plan, order of work and launch date of the product",
+  "4ri": "build plan, order of work and launch date of the product",
+  "4vt": "build plan, order of work and launch date of the product",
+  "4bt": "tooling, providers or models chosen by the lead",
+  "4bu": "tooling, providers or models chosen by the lead",
+  "4bv": "tooling, providers or models chosen by the lead",
+  "4cz": "tooling, providers or models chosen by the lead",
+  "4dl": "tooling, providers or models chosen by the lead",
+  "4dp": "tooling, providers or models chosen by the lead",
+  "4ds": "tooling, providers or models chosen by the lead",
+  "4eh": "tooling, providers or models chosen by the lead",
+  "4jc": "tooling, providers or models chosen by the lead",
+  "4jd": "tooling, providers or models chosen by the lead",
+  "4jt": "tooling, providers or models chosen by the lead",
+  "4ju": "tooling, providers or models chosen by the lead",
+  "4jv": "tooling, providers or models chosen by the lead",
+  "4kc": "tooling, providers or models chosen by the lead",
+  "4lf": "tooling, providers or models chosen by the lead",
+  "4ma": "tooling, providers or models chosen by the lead",
+  "4na": "tooling, providers or models chosen by the lead",
+  "4nb": "tooling, providers or models chosen by the lead",
+  "4pd": "tooling, providers or models chosen by the lead",
+  "4qi": "tooling, providers or models chosen by the lead",
+  "4ei": "our own app, site or brand; that order carries it",
+  "4ej": "our own app, site or brand; that order carries it",
+  "4ek": "our own app, site or brand; that order carries it",
+  "4du": "our own app, site or brand; that order carries it",
+  "4dz": "our own app, site or brand; that order carries it",
+  "4ib": "our own app, site or brand; that order carries it",
+  "4id": "our own app, site or brand; that order carries it",
+  "4if": "our own app, site or brand; that order carries it",
+  "4ih": "our own app, site or brand; that order carries it",
+  "4ii": "our own app, site or brand; that order carries it",
+  "4il": "our own app, site or brand; that order carries it",
+  "4im": "our own app, site or brand; that order carries it",
+  "4ir": "our own app, site or brand; that order carries it",
+  "4is": "our own app, site or brand; that order carries it",
+  "4jy": "our own app, site or brand; that order carries it",
+  "4ka": "our own app, site or brand; that order carries it",
+  "4kb": "our own app, site or brand; that order carries it",
+  "4km": "our own app, site or brand; that order carries it",
+  "4ko": "our own app, site or brand; that order carries it",
+  "4lk": "our own app, site or brand; that order carries it",
+  "4li": "our own app, site or brand; that order carries it",
+  "4my": "our own app, site or brand; that order carries it",
+  "4pl": "our own app, site or brand; that order carries it",
+  "4pq": "our own app, site or brand; that order carries it",
+  "4pr": "our own app, site or brand; that order carries it",
+  "4ps": "our own app, site or brand; that order carries it",
+  "4pv": "our own app, site or brand; that order carries it",
+  "4pw": "our own app, site or brand; that order carries it",
+  "4qa": "our own app, site or brand; that order carries it",
+  "4qc": "our own app, site or brand; that order carries it",
+  "4qd": "our own app, site or brand; that order carries it",
+  "4qu": "our own app, site or brand; that order carries it",
+  "4qv": "our own app, site or brand; that order carries it",
+  "4sa": "our own app, site or brand; that order carries it",
+  "4sc": "our own app, site or brand; that order carries it",
+  "4sr": "our own app, site or brand; that order carries it",
+  "4sv": "our own app, site or brand; that order carries it",
+  "4sw": "our own app, site or brand; that order carries it",
+  "4sx": "our own app, site or brand; that order carries it",
+  "4te": "our own app, site or brand; that order carries it",
+  "4tf": "our own app, site or brand; that order carries it",
+  "4tg": "our own app, site or brand; that order carries it",
+  "4th": "our own app, site or brand; that order carries it",
+  "4vs": "our own app, site or brand; that order carries it",
+  "4ck": "our own app, site or brand; that order carries it",
+  "4et": "feedback on one piece; its rule is carded elsewhere",
+  "4it": "feedback on one piece; its rule is carded elsewhere",
+  "4iu": "feedback on one piece; its rule is carded elsewhere",
+  "4iy": "feedback on one piece; its rule is carded elsewhere",
+  "4jo": "feedback on one piece; its rule is carded elsewhere",
+  "4jp": "feedback on one piece; its rule is carded elsewhere",
+  "4ks": "feedback on one piece; its rule is carded elsewhere",
+  "4kx": "feedback on one piece; its rule is carded elsewhere",
+  "4ky": "feedback on one piece; its rule is carded elsewhere",
+  "4sz": "feedback on one piece; its rule is carded elsewhere",
+  "4tl": "feedback on one piece; its rule is carded elsewhere",
+  "4tr": "feedback on one piece; its rule is carded elsewhere",
+  "4bx": "knowledge or study work for the pool, held by the packs",
+  "4by": "knowledge or study work for the pool, held by the packs",
+  "4ca": "knowledge or study work for the pool, held by the packs",
+  "4cc": "knowledge or study work for the pool, held by the packs",
+  "4cv": "knowledge or study work for the pool, held by the packs",
+  "4dd": "knowledge or study work for the pool, held by the packs",
+  "4dh": "knowledge or study work for the pool, held by the packs",
+  "4dm": "knowledge or study work for the pool, held by the packs",
+  "4ed": "knowledge or study work for the pool, held by the packs",
+  "4ee": "knowledge or study work for the pool, held by the packs",
+  "4ef": "knowledge or study work for the pool, held by the packs",
+  "4ji": "knowledge or study work for the pool, held by the packs",
+  "4nn": "knowledge or study work for the pool, held by the packs",
+  "4ny": "knowledge or study work for the pool, held by the packs",
+  "4nz": "knowledge or study work for the pool, held by the packs",
+  "4on": "knowledge or study work for the pool, held by the packs",
+  "4oq": "knowledge or study work for the pool, held by the packs",
+  "4pf": "knowledge or study work for the pool, held by the packs",
+  "4s": "knowledge or study work for the pool, held by the packs",
+  "4tk": "knowledge or study work for the pool, held by the packs",
+  "4tt": "knowledge or study work for the pool, held by the packs",
+  "4tu": "knowledge or study work for the pool, held by the packs",
+  "4tv": "knowledge or study work for the pool, held by the packs",
+  "4tw": "knowledge or study work for the pool, held by the packs",
+  "4tx": "knowledge or study work for the pool, held by the packs",
+  "4b": "a feature or operation of our app, built in code",
+  "4l": "a feature or operation of our app, built in code",
+  "4m": "a feature or operation of our app, built in code",
+  "4u": "a feature or operation of our app, built in code",
+  "4v": "a feature or operation of our app, built in code",
+  "4gn": "a feature or operation of our app, built in code",
+  "4go": "a feature or operation of our app, built in code",
+  "4ki": "a feature or operation of our app, built in code",
+  "4la": "a feature or operation of our app, built in code",
+  "4lb": "a feature or operation of our app, built in code",
+  "4lt": "a feature or operation of our app, built in code",
+  "4np": "a feature or operation of our app, built in code",
+  "4qw": "a feature or operation of our app, built in code",
+  "4qx": "a feature or operation of our app, built in code",
+  "4qz": "a feature or operation of our app, built in code",
+  "4ra": "a feature or operation of our app, built in code",
+  "4rd": "a feature or operation of our app, built in code",
+  "4rj": "a feature or operation of our app, built in code",
+  "4rt": "a feature or operation of our app, built in code",
+  "4ug": "a feature or operation of our app, built in code",
+  "4vn": "a feature or operation of our app, built in code",
+  "4vo": "a feature or operation of our app, built in code",
+  "4cn": "a feature or operation of our app, built in code",
+  "4cs": "carded under a later or fuller entry (4ro, prices)",
+  "4f": "carded under a later or fuller entry (4ro, prices)",
+  "4fx": "carded under a later or fuller entry (4ro, prices)",
+  "4gg": "carded under a later or fuller entry (4ro, prices)",
+  "4hg": "carded under a later or fuller entry (4ro, prices)",
+  "4ml": "carded under a later or fuller entry (4ro, prices)",
+  "4mm": "carded under a later or fuller entry (4ro, prices)",
+  "4po": "carded under a later or fuller entry (4ro, prices)",
+  "4qq": "carded under a later or fuller entry (4ro, prices)",
+  "4hs": "replaced by 4qt and 4rz: we do not host",
+  "4hj": "carded under a later or fuller entry (4ro, prices)",
+  "4c": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4d": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4h": "replaced by a later entry (packages of 4uk, 4hn)",
+  "4q": "carded as 4ax: the competitor study",
+  "4w": "Arabic editor role; Arabic is now carded under 4wa",
+  "4x": "a specification read into the packs; carded as 4e",
+  "4r": "replaced: Arabic is checked by tool (4wa)",
+  "4ce": "replaced: Arabic is checked by tool (4wa)",
+  "4mn": "replaced: Arabic is checked by tool (4wa)",
+  "4vq": "how Arabic groups pass; the client side is carded as 4wa",
+  "4dt": "carded as 4zh and 4wl",
+  "4dw": "replaced by the higher sector bar of 5af",
+  "4el": "replaced by the higher sector bar of 5af",
+  "4iq": "replaced by the higher sector bar of 5af",
+  "4mj": "carded as 4mi and 5ag",
+  "4dy": "replaced by 4qt and 4rz: no access is taken to host",
+  "4de": "a condition on our own paid tests",
+  "4fa": "carded as 4he: the study of recent posts",
+  "4hf": "tells the lead not to fix agent work in code",
+  "4jj": "carded as 4db",
+  "4jr": "replaced by 4yh",
+  "4qf": "replaced by 4yh",
+  "4ni": "carded as 5ap",
+  "4oa": "carded as 4yk",
+  "4ol": "carded as 4vc",
+  "4ot": "carded in the services of 4or and 4os",
+  "4ou": "carded as 4os",
+  "4ov": "carded as 5ar",
+  "4ow": "carded as 5ar",
+  "4ox": "carded as 4or",
+  "4pe": "about our own test spend",
+  "4py": "carded as 4zq",
+  "4qs": "carded as 4re",
+  "4sg": "carded as 4se",
+  "4sj": "our own testing devices",
+  "4ti": "which tools we connect to",
+  "4tz": "carded as 4zt",
+  "4ud": "replaced by 4zm; video watching carded as 4or",
+  "4ue": "rival-comparison exceptions, carded as 4so",
+  "4vu": "a method on trial for concepts; 4yg holds",
+  "4rw": "replaced by 4vi",
+  "3a": "a lead's build call on the module or its packs, held in code",
+  "3b": "a lead's build call on the module or its packs, held in code",
+  "3c": "a lead's build call on the module or its packs, held in code",
+  "3e": "a lead's build call on the module or its packs, held in code",
+  "3f": "a lead's build call on the module or its packs, held in code",
+  "3i": "a lead's build call on the module or its packs, held in code",
+  "3j": "a lead's build call on the module or its packs, held in code",
+  "3k": "a lead's build call on the module or its packs, held in code",
+  "3l": "a lead's build call on the module or its packs, held in code",
+  "3m": "a lead's build call on the module or its packs, held in code",
+  "3n": "a lead's build call on the module or its packs, held in code",
+  "3o": "a lead's build call on the module or its packs, held in code",
+  "3p": "a lead's build call on the module or its packs, held in code",
+  "3q": "a lead's build call on the module or its packs, held in code",
+  "3r": "a lead's build call on the module or its packs, held in code",
+  "3s": "a lead's build call on the module or its packs, held in code",
+  "3t": "a lead's build call on the module or its packs, held in code",
+  "3u": "a lead's build call on the module or its packs, held in code",
+  "3v": "a lead's build call on the module or its packs, held in code",
+  "4a": "a lead's build call on the module or its packs, held in code",
+  "4y": "a lead's build call on the module or its packs, held in code",
+  "4z": "a lead's build call on the module or its packs, held in code",
+  "4aa": "a lead's build call on the module or its packs, held in code",
+  "4ah": "a lead's build call on the module or its packs, held in code",
+  "4ak": "a lead's build call on the module or its packs, held in code",
+  "4al": "a lead's build call on the module or its packs, held in code",
+  "4be": "a lead's build call on the module or its packs, held in code",
+  "4bf": "a lead's build call on the module or its packs, held in code",
+  "4bg": "a lead's build call on the module or its packs, held in code",
+  "4aj": "order of the lead's build work",
+  "4bb": "order of the lead's build work",
+  "4bd": "order of the lead's build work",
+  "4bj": "order of the lead's build work",
+  "4bk": "order of the lead's build work",
+  "4ic": "order of the lead's build work",
+  "4je": "order of the lead's build work",
+  "4vg": "order of the lead's build work",
+  "4vp": "order of the lead's build work",
+  "4mh": "order of the lead's build work",
+  "4mu": "order of the lead's build work",
+  "4ar": "carded as 4db",
+  "4ay": "carded as 4or",
+  "4bi": "replaced: no price is told (4ro)",
+  "4kj": "approval of one own site's copy",
+  "4lw": "no per-website budget; money limits are ours"
  }
 }
