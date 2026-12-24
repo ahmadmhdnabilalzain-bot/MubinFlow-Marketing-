@@ -1,5 +1,8 @@
 # Building: a scene tied to the native scroll
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H2. A scene tied to the native scroll, both ways
 When: a change the visitor drives.
 1. A tall wrapper (300vh) holds a `position:sticky; top:0; height:100svh`

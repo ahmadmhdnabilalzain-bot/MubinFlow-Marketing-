@@ -14,19 +14,21 @@ names has no page yet.
 - one site studied; which to open:
   `cases/` finder and `cases/*.md`, one a site
 - idea, story, first screen, pages:
-  `concept/` brief concepts grid-and-tools idea index live-or-prepared missing
-  no-case pictures story
+  `concept/` brief concepts frame grid-and-tools hurry idea index
+  live-or-prepared missing no-case pictures proof story type
 - layout, type, scroll, film, Arabic, phone, a form (`build/enquire.md`):
-  `build/` arabic base clip-mask enquire film index phone reduced-motion
-  scroll-scene states type walk-in
+  `build/` arabic base clip-mask enquire film frame index phone reduced-motion
+  review scroll-scene states type walk-in
 - what a movement feels like:
-  `motion/` by-hand camera index panels words
+  `motion/` at-rest by-hand camera canvas choose drag index letters
+  library lists numbers page-changes panels product-states react
+  scroll-driven springs svg three-and-film vector-and-timelines words
 - live 3D: light, materials, models, shaders:
   `3d/` model
 - films, stills, models made in advance:
   `blender/`
 - Nano Banana 3: prompts, edits, people:
-  `pictures/`
+  `pictures/` client-photos
 - copywriting, English and Arabic:
   `words/`
 - tools, libraries, ready materials:
@@ -81,6 +83,6 @@ row only once it has a page: an empty one stops the step.
 | family | folders |
 |---|---|
 | concept | concept/, standard/, blacklist/, motion/ |
-| design | concept/, standard/, blacklist/, motion/ |
-| motion | motion/, standard/, blacklist/ |
-| build | build/, motion/, standard/, blacklist/, 3d/, speed/ |
+| design | concept/, standard/, blacklist/, motion/, pictures/, words/ |
+| motion | motion/, standard/, blacklist/, concept/ |
+| build | build/, motion/, standard/, blacklist/, concept/, 3d/, speed/ |

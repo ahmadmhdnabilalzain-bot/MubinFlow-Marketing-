@@ -136,7 +136,6 @@ function countLines(data) {
       'Largest type size named, at 1920 wide, px'),
     typed(data, (f) => f.body, 'body',
       'Body or small text named, at 1920 wide, px'),
-    `- In no case's sections 4 to 8: ${data.facts.absent.join(', ')}.`,
   ];
 }
 

@@ -1,5 +1,8 @@
 # Movement: a thing turned or switched by the hand
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## M6. A thing turned by the hand, with weight
 
 When: a real model the visitor should examine (H5).

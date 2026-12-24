@@ -1,5 +1,8 @@
 # Building: call, WhatsApp and form
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H10. Ask and enquire: call, WhatsApp, form
 1. Call: `<a href="tel:+971...">`. WhatsApp:
    `<a href="https://wa.me/971...?text=...">` with a first line written

@@ -16,6 +16,17 @@ The client picks one; we advise one (R12). Ask in this order:
 5. A policy, form or buying page needs none: stills, quiet movement. A
    brand's own page always carries one of the three (R12).
 
+6. The firm has only phone clips and no model. The page still carries
+   one of the three (R12); choose by what must be believed:
+   - their real hand, place or machine is the proof: their clips made
+     good (steady, cut to 3-6 s, graded with the stills, sound off),
+     asked for by name as the photos are (`pictures/client-photos.md`);
+   - the clips cannot be made good, or the thing cannot be filmed (inside
+     a tank, under a floor): film or 3D made in advance by us, showing
+     this firm's kind of scene, never standing in for their real job;
+   - stills moved well (wipes, a slow loop, M13, M14) are the supporting
+     cast in both, never the whole answer.
+
 Two yes answers: take the one that proves the idea. Write the reason as:
 "<choice> because the visitor must <verb> <thing>, which <other choices>
 cannot do." Live 3D needs a clean model of their own thing or place with

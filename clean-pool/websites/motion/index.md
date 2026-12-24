@@ -1,7 +1,8 @@
 # Movement: the index
 
 **Movement comes last.** The idea and the still frame are settled first
-(`concept/idea.md`). A movement is allowed only when one sentence ends it:
+(`concept/idea.md`, `concept/frame.md`): a tool page alone makes a
+template. A movement is allowed only when one sentence ends it:
 "this moves because ...". No sentence, no movement (`motion/choose.md`).
 
 For whoever designs or builds movement. Scroll scenes, masks, walking into
@@ -11,6 +12,7 @@ brand's names from its base.
 What a movement must feel like (M1-M12):
 
 - `motion/panels.md`: panels arriving, leaning, hover and press
+- `motion/at-rest.md`: alive at rest, one slow loop
 - `motion/by-hand.md`: a thing turned or switched by the hand
 - `motion/camera.md`: camera, cloud and film tied to scroll
 - `motion/words.md`: words in the scene and the travelling mark
