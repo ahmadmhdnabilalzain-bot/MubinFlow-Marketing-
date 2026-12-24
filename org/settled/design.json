@@ -412,6 +412,24 @@
 "line": 51,
 "says": "Arabic leading 10 to 15 per cent over Latin.",
 "becomes": "Print paragraphs: 1.5 to 1.8 of point size."
+},
+{
+"file": "skills/design-foundations/experience/senior-page-review.md",
+"line": 25,
+"says": "Arabic leading 1.7 to 1.9.",
+"becomes": "1.6 to 1.8 on screen (ui bans)."
+},
+{
+"file": "skills/design-foundations/fonts/pairings-tested.md",
+"line": 80,
+"says": "Arabic leading 1.8 to 2.0.",
+"becomes": "At most 1.8."
+},
+{
+"file": "skills/design-foundations/fonts/choose-by-register.md",
+"line": 95,
+"says": "Arabic body line height 1.6.",
+"becomes": "No change."
 }
 ]
 },
@@ -593,6 +611,18 @@
 "line": 15,
 "says": "two",
 "becomes": "holds"
+},
+{
+"file": "skills/design-foundations/experience/senior-page-review.md",
+"line": 26,
+"says": "At most 2 families and 3 weights.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/fonts/choose-by-register.md",
+"line": 74,
+"says": "One Arabic body and one title face at most.",
+"becomes": "No change."
 }
 ]
 },
@@ -634,6 +664,36 @@
 "line": 37,
 "says": "free choice of a pair",
 "becomes": "default pair unless the brand or concept has one"
+},
+{
+"file": "skills/design-foundations/fonts/choose-by-register.md",
+"line": 14,
+"says": [
+"Inter Display, Inter, IBM Plex Sans Arabic; Roboto for",
+"government."
+],
+"becomes": "No change; same answer."
+},
+{
+"file": "skills/design-foundations/SKILL.md",
+"line": 36,
+"says": "Choose fonts only from the catalogue.",
+"becomes": "Say the four ruled faces come first on websites."
+},
+{
+"file": "skills/design-foundations/fonts/pairings-tested.md",
+"line": 174,
+"says": "Many pairs outside the ruled faces.",
+"becomes": "Mark as options for a client brand only."
+},
+{
+"file": "skills/design-foundations/interface/uae-design-system.md",
+"line": 18,
+"says": "UAE Design System: Noto Kufi, Alexandria, Roboto.",
+"becomes": [
+"Government-only; Arabic stays IBM Plex Sans Arabic unless the",
+"client requires the system."
+]
 }
 ],
 "ownerDecides": [
@@ -1290,6 +1350,12 @@
 "Say this is a printed or brand icon set; screen UI icons are 1",
 "to 1.25 px."
 ]
+},
+{
+"file": "skills/design-foundations/interface/icons-shadows-radii-borders.md",
+"line": 17,
+"says": "Icons 1.5 px regular, 2 px bold.",
+"becomes": "1 to 1.25 px on websites (ui bans)."
 }
 ]
 },
@@ -1715,6 +1781,81 @@
 "line": 38,
 "says": "Draw round or rectangular artwork.",
 "becomes": "Draw the shape chosen, oval included."
+}
+]
+},
+{
+"question": "How thick is the focus ring?",
+"answer": "A 3 px outline offset 2 px, at 3:1 against control and page.",
+"condition": "At least 2 CSS px is the standard floor.",
+"authority": "WCAG 2.4.13 page read by the pack",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/design-foundations/interface/colour-roles-dark-focus.md",
+"line": 63,
+"says": "3 px ring, 2 px offset.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/interface/colour-roles-dark-focus.md",
+"line": 98,
+"says": "2 px ring, 2 px offset.",
+"becomes": "3 px, as above."
+}
+]
+},
+{
+"question": "Up to how many options are radios rather than a select?",
+"answer": "Radios for 2 to 7 options; a select above 7.",
+"condition": "Use radios only when every option can stay visible.",
+"authority": "Buttons and forms file, Choice section",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/design-foundations/interface/buttons-and-forms.md",
+"line": 54,
+"says": "Radios 2 to 7; select above 7.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/interface/buttons-and-forms.md",
+"line": 141,
+"says": "Radios 2 to 5.",
+"becomes": "2 to 7."
+},
+{
+"file": "skills/design-foundations/phone/forms-and-keyboards.md",
+"line": 26,
+"says": "Select only above 7 options.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "From how many fields does a form become steps?",
+"answer": "One page up to 7 fields; steps with progress from 8.",
+"condition": "A short phone form of 3 fields validates on submit.",
+"authority": "Flows decision rules in the pack",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/design-foundations/experience/architecture-and-flows.md",
+"line": 84,
+"says": "One page under 7; steps from 8.",
+"becomes": "No change; say 7 is one page."
+},
+{
+"file": "skills/design-foundations/interface/buttons-and-forms.md",
+"line": 135,
+"says": "One column to 7; steps from 8.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/phone/forms-and-keyboards.md",
+"line": 115,
+"says": "One page up to six fields.",
+"becomes": "Up to 7."
 }
 ]
 }
