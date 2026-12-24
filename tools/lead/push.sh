@@ -13,9 +13,12 @@ run gentext npm run -s gen:text:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
-# types: only the packages that differ from what GitHub already has
+# types: the packages that differ from what GitHub already has; every one
+# when tools/lib changed, for packages import from it
 base=origin/$(git rev-parse --abbrev-ref HEAD)
-run types pnpm -r --filter "[$base]" --if-present typecheck &
+only=(--filter "[$base]")
+git diff --quiet "$base" -- tools/lib || only=()
+run types pnpm -r "${only[@]}" --if-present typecheck &
 wait
 bad=0
 for f in "$T"/*.code; do
