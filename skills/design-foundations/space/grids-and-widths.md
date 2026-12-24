@@ -47,6 +47,9 @@ at the right.
 
 ## Card grids
 
+For apps, admin screens and product catalogues. A brand website holds no
+rows of equal cards (4jb; never list D4).
+
 Auto-fit grids need no breakpoints: [S16]
 
 ```css

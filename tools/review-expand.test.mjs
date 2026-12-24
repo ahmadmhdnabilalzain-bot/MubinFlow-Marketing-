@@ -118,11 +118,11 @@ async function made(p, cfg, verdicts, fresh) {
     if (verdicts[seen.reviews.length - 1] === 'breach') {
       // as the door does: the refused answer travels with the breach
       throw new RuleBreach('creative-director', ['a word of the notes'],
-        'VERDICT: approved\nStand-in point.');
+        'VERDICT: approved\nSCORE: 95/100\nStand-in point.');
     }
     if (verdicts[seen.reviews.length - 1] === 'stop') throw new Error('x');
     return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
-      + '\nStand-in point.' };
+      + '\nSCORE: 95/100\nStand-in point.' };
   };
   const first = (await versionIn(p)) + 1;
   const session = { run: (q) => standInSession(submission(p.order, concept,
@@ -259,7 +259,8 @@ test('stopped after an approval: filed with no second review', async () => {
   const p = picked();
   const v = await sentBack(p);
   fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
-    'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
+    'VERDICT: approved\nSCORE: 95/100\n'
+      + 'Stand-in.', inputTokens: 1, outputTokens: 1,
   thoughtTokens: 0 }, MODEL, '0.0001', []));
   const seen = await made(p, liftsOf(v), ['changes-asked']);
   assert.deepEqual([seen.makers.length, seen.reviews.length], [0, 0]);
@@ -274,7 +275,8 @@ test('an approval never carries over to a corrected document', async () => {
   fs.writeFileSync(p.file, JSON.stringify(p.order));
   const v = await sentBack(p);
   fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
-    'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
+    'VERDICT: approved\nSCORE: 95/100\n'
+      + 'Stand-in.', inputTokens: 1, outputTokens: 1,
   thoughtTokens: 0 }, MODEL, '0.0001', []));
   const seen = await made(p, liftsOf(v, v + 1), ['approved']);
   assert.deepEqual([seen.makers.length, seen.reviews.length], [1, 1]);

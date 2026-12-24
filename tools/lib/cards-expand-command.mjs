@@ -4,6 +4,7 @@
 // --rehearse runs `make website-concept` on a copy of the job folder
 // with stand-ins at USD 0, in a child process. --paid is `make
 // website-concept` itself, refused while the review hold stands (4ua).
+import { readCost } from './rule-price.mjs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,8 @@ import { makeDispatch } from './visual-flow-make.mjs';
 
 const ART = 'website-concept';
 /** Maker session and one review (concept-path-review.md, section 4). */
-export const EXPAND_ESTIMATE_USD = 4;
+// counted: USD 11.24 on card-b-1 (2026-12-24), writer and two reviews
+export const EXPAND_ESTIMATE_USD = 11.5;
 const USAGE = 'usage: node tools/visual-flow.mjs cards-expand <order.json> '
   + '--preflight | --rehearse | --paid --job-number <n>';
 
@@ -37,6 +39,7 @@ async function preflight(file, order) {
   console.log(JSON.stringify({ pick: cardPickOf(order).id,
     words: cardPickOf(order).words, fixes: cardPickOf(order).fixes,
     screens: concept.screenIds, estimateUsd: EXPAND_ESTIMATE_USD,
+    ruleRead: readCost('website', 1, 6000).line,
     holds: holdsOf(order, path.join(dirOf(file), 'runs')) }, null, 2));
 }
 

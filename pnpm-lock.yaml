@@ -1593,6 +1593,9 @@ importers:
       '@payroll/marketing-web-read':
         specifier: workspace:*
         version: link:../web-read
+      '@payroll/video-tools':
+        specifier: workspace:*
+        version: link:../video-tools
       zod:
         specifier: 4.6.7
         version: 4.6.7

@@ -209,7 +209,7 @@ master-guide-2.md).
 
 ### I7. Media off the site's grade
 - Rule: no image, loop or model outside the one colour grade and
-  lighting mood of the site; no unedited bright stock on a dark page.
+  lighting mood of the site; no stock photograph at all (I2).
 - Why: one off-grade asset breaks the world the scene built.
 - Instead: regrade or remake it, or cut it ([G51](master-guide-3.md)).
 - Checked: by eye: assets side by side against the stated grade.

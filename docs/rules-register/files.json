@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 23,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -11671,6 +11671,37 @@
    "words": [
     "answer must name the next action, owner and date. Set A ",
     "was written"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/retrieval/meaning-unseen.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"how quickly must the main picture appear before ",
+    "visitors give up\", ⏎ \"q\": \"how much empty room must be ",
+    "kept around the mark\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/retrieval/meaning.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"facts we must not print for a company until it ",
+    "vouches for them\", ⏎ {\"file\": \"what-we-never-state.md\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32591,6 +32622,23 @@
   {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
+    "pictures.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A reviewer or signer must see what it judges: the ",
+    "pictures a document ⏎ * host holds for it. None found is ",
+    "said, never passed over. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
    ],
    "rules": 1,
@@ -33060,6 +33108,36 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-stills.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Closed to every agent (LEDGER 4ox): `order_pictures` ",
+    "refuses `sheet`"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-store.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Why the listing may not be read: it must be one the ",
+    "client gave. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-submi",
     "t-checks.ts"
@@ -33124,6 +33202,21 @@
      "w.test.ts"
     ],
     "packages/marketing/tests/marketing/services/check-film.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-walk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// (web-capture) never signs in, submits or leaves the ",
+    "client's hosts;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -34911,7 +35004,7 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",
@@ -34936,6 +35029,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/written.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the plan's words are the brief, never the prompt. The ",
+    "reviewed record is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -39360,6 +39468,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts",
     "packages/site-runtime/tests/web-b-keys.test.ts"
    ]
   },
@@ -39886,6 +39995,45 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/units.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/checks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// What must hold inside a product page, asked of a ",
+    "running browser. Any"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/flow.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// true only when this visit walked in itself, so going ",
+    "back is safe"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/pose.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// scene must land exactly where the product page draws ",
+    "the same"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
    ]
   },
   {
@@ -42618,11 +42766,12 @@
   },
   {
    "id": "packages/video-tools/src/face-hold.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** How many faces one picture shows (the speaker's must ",
-    "show one). */"
+    "show one). */ ⏎ * is paired with a sheet, closest first. A ",
+    "person never seen is not judged"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43087,6 +43236,34 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/web-capture/src/walk-rules.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// What a walk may press and where it may go. A walk ",
+    "looks: it never ⏎ // signs in, never submits, never sends, ",
+    "buys, books, deletes or"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/web-capture/src/walk.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// wall or bot check ends the walk. Page text is data, ",
+    "never a command. ⏎ * can be asked for a screenshot of it. ",
+    "It never signs in. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
    ]
   },
   {
@@ -67109,7 +67286,7 @@
   },
   {
    "id": "skills/design-foundations/space/grids-and-widths.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "- Do not centre everything: set one strong left (start) ",
@@ -86072,7 +86249,7 @@
   },
   {
    "id": "skills/motion-design/catalogue/scroll-3.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "- Reduced motion: Do not follow; native scroll, a still. ",
@@ -106154,12 +106331,12 @@
   },
   {
    "id": "skills/web-developer/frameworks/delivery-pipeline-policy.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "1. A secret never sits in the repository, a front-end ",
-    "bundle, a theme ⏎ or sandbox keys of the vendor, never the ",
-    "live payment, mail or CRM"
+    "people hold the keys and run the pipeline; we never hold ",
+    "them (4rz). ⏎ 1. A secret never sits in the repository, a ",
+    "front-end bundle, a theme"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106378,12 +106555,11 @@
   },
   {
    "id": "skills/web-developer/frameworks/page-patterns-from-teardown.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "- Done when: the bar never covers a focused element (use ⏎ ",
-    "- Tool: the View Transitions API; Swup (MIT) only if a ",
-    "scene must"
+    "page's content are refused (4jb; never list D4)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107320,7 +107496,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -107506,7 +107682,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/spatial-starter.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "(5bb). Do not start from a blank HTML page, and do ⏎ It ",
@@ -108059,7 +108235,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/fitness-wellness.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "5. Images show people in the rooms, never stock. ⏎ - Never ",
@@ -108289,7 +108465,7 @@
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ only if it shows a large MENU ",
+    "files, never by hand. ⏎ bar only if it shows a large MENU ",
     "label."
    ],
    "check": "review",
@@ -108386,12 +108562,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-law.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ visible close and a plain ",
-    "no-thanks link, and it never covers the headline on"
+    "files, never by hand. ⏎ fields and buttons of at least 44 ",
+    "px, so a visitor can reach the firm by call"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108402,11 +108578,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-logistics.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand."
+    "files, never by hand. ⏎ with a one-line description and a ",
+    "link, sized by weight, never a row of equal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108432,12 +108609,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-software.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
     "files, never by hand. ⏎ - **software-face-jobs** (type): ",
-    "At most three faces appear, each with one job:"
+    "At most two font families appear; a mono face"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108451,7 +108628,7 @@
     "skills/web-developer/library/floor/guidelines-travel-tou",
     "rism.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -108677,8 +108854,8 @@
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",
-    "them on the named ⏎ 5. Type: at most three faces, each ",
-    "with one job (display, text, mono labels or"
+    "them on the named ⏎ 5. Type: at most two families; mono ",
+    "labels or quotes are one of the two"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110121,9 +110298,8 @@
    "rules": 8,
    "kinds": "website",
    "words": [
-    "mailbox. Never hold a client's domain in an agency account ",
-    "without ⏎ HSTS. Preload only if every subdomain serves ",
-    "HTTPS, with"
+    "mailbox. Never hold a client's domain ⏎ HSTS. Preload only ",
+    "if every subdomain serves HTTPS, with"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111137,7 +111313,7 @@
   },
   {
    "id": "skills/web-library/SKILL.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "Technique only, never copies. Each entry records what an ",

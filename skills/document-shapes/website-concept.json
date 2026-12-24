@@ -998,7 +998,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100000,
-            "aim": 400
+            "aim": 1200
           },
           "elementFamily": {
             "type": "string",

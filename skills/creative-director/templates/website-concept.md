@@ -64,7 +64,8 @@ central idea; the message (what it says about the business); the
 headline; the lead belief; the strategy statement it carries (S1 ...);
 the look and feel; the layout and section order (a list); the type
 (families and scale); the palette (HEX); the hero treatment; how the
-suite is shown (the live products and the coming ones, by name, and how);
+suite is shown (live products by name, and how; ours shows no coming
+ones, 4ya);
 how the product and our real work are shown, and the screens it uses; what
 moves; and one picture prompt aimed at the full landing page. No two
 approved share a headline, message, lead belief or hero treatment (nor say
@@ -113,6 +114,7 @@ Never: what the voice never does.
 Direction: the limits the pictures must meet (subjects, no-go
 imagery); the look is chosen in `website-concept-pictures`.
 3D: "Not applicable:" unless a real object must keep its exact shape.
+Depth: live 3D, film or 3D made in advance, named (5bb).
 Fallback: what shows where 3D cannot load, or "Not applicable:".
 Weight: no fixed whole-page ceiling; the budget for what arrives
 before the first words and picture, and for each scene.
