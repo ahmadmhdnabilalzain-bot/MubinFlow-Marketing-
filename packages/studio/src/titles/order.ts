@@ -1,6 +1,7 @@
 // What a title order says, checked at the door.
 import { z } from 'zod';
-import { ARRIVAL_FRAMES, FPS, SHAPES, TRACKING, type Shape }
+import { ARRIVAL_FRAMES, FPS, SHAPES, SIZES, SOCIAL_FPS, TRACKING,
+  type Shape, type Size }
   from './rules';
 import { LETTER_STYLES, type StyleName } from './letters';
 
@@ -25,6 +26,10 @@ export const orderSchema = z.strictObject({
   style: z.enum(keys(LETTER_STYLES)),
   shape: z.enum(keys(SHAPES)),
   seconds: z.number().min(1).max(8).optional(),
+  size: z.enum(keys(SIZES)).optional(),
+  /** 24 (a cinematic film, the default) or 30 to 60. */
+  fps: z.union([z.literal(FPS), z.number().int().min(SOCIAL_FPS.min)
+    .max(SOCIAL_FPS.max)]).optional(),
   /** Seconds at which the music hits: words, then small words. */
   hits: z.array(z.number().min(0)).max(2).optional(),
   tracking: z.number().min(TRACKING.min).max(TRACKING.max).optional(),
@@ -34,11 +39,11 @@ export interface TitleOrder {
   piece: Piece; words: string; sub?: string;
   brand: { primary: string; accent: string };
   style: StyleName; shape: Shape; seconds?: number; hits?: number[];
-  tracking?: number;
+  tracking?: number; size?: Size; fps?: number;
 }
 
 export interface Plan extends TitleOrder {
-  seconds: number; frames: number;
+  seconds: number; frames: number; fps: number; size: Size;
   /** Frame on which the words, then the small words, land. */
   hitFrames: [number, number];
 }
@@ -46,15 +51,16 @@ export interface Plan extends TitleOrder {
 export function planOf(input: unknown): Plan {
   const o = orderSchema.parse(input) as TitleOrder;
   const seconds = o.seconds ?? LENGTHS[o.piece];
-  const frames = Math.round(seconds * FPS);
+  const fps = o.fps ?? FPS;
+  const frames = Math.round(seconds * fps);
   const first = Math.max(ARRIVAL_FRAMES,
-    Math.round((o.hits?.[0] ?? 0.5) * FPS));
-  const second = o.hits?.[1] === undefined ? first + FPS / 2
-    : Math.max(ARRIVAL_FRAMES, Math.round(o.hits[1] * FPS));
+    Math.round((o.hits?.[0] ?? 0.5) * fps));
+  const second = o.hits?.[1] === undefined ? first + Math.round(fps / 2)
+    : Math.max(ARRIVAL_FRAMES, Math.round(o.hits[1] * fps));
   for (const [h, asked] of [[first, o.hits?.[0]], [second, o.hits?.[1]]]) {
     if (h! >= frames && (asked !== undefined || o.sub)) {
       throw new Error(`a hit at frame ${h} is outside the ${frames} frames`);
     }
   }
-  return { ...o, seconds, frames, hitFrames: [first, second] };
+  return { ...o, seconds, frames, fps, size: o.size ?? '1080p', hitFrames: [first, second] };
 }

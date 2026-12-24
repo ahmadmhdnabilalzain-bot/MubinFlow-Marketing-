@@ -9,7 +9,7 @@ import { findBpyPython, runBlenderScript }
 import { resolveType } from '../../three-d/src/model-type';
 import { hasArabic } from '../../kit/words';
 import { FONT_DIR, faceFor } from './letters';
-import { ARRIVAL_FRAMES, ARRIVAL_FROM, DRIFT_TO, FPS, SHAPES, SHUTTER,
+import { ARRIVAL_FRAMES, ARRIVAL_FROM, DRIFT_TO, SHAPES, SHUTTER,
   arrival, clampColour, driftScale, filmWhite, isFast, safeRect,
   trackingFor } from './rules';
 import type { Plan } from './order';
@@ -67,7 +67,7 @@ export function heroJob(p: Plan) {
     grow: ARRIVAL_FROM + (1 - ARRIVAL_FROM) * arrival(f, p.hitFrames[0]),
   }));
   return {
-    job: { w: W, h: H, fps: FPS, shutter: SHUTTER, lines, frames,
+    job: { w: W, h: H, fps: p.fps, shutter: SHUTTER, lines, frames,
       width, height, px, cy, depth: DEPTH,
       face: filmWhite(p.brand.accent, 0.1),
       side: clampColour(p.brand.accent),

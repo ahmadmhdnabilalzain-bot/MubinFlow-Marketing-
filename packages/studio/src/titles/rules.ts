@@ -2,7 +2,16 @@
 // here has a test in tests/titles-rules.test.ts that fails when broken.
 import { hasArabic } from '../../kit/words';
 
+/** A cinematic film's rate; all other movement runs at 30 to 60. */
 export const FPS = 24;
+export const SOCIAL_FPS = { min: 30, max: 60 } as const;
+/** Films go out in 1080p or 720p, nothing larger (LEDGER 5ay). */
+export const SIZES = { '1080p': 1, '720p': 2 / 3 } as const;
+export type Size = keyof typeof SIZES;
+export function sizeOf(shape: Shape, size: Size): [number, number] {
+  const even = (v: number) => Math.round((v * SIZES[size]) / 2) * 2;
+  return [even(SHAPES[shape][0]), even(SHAPES[shape][1])];
+}
 /** Delivery sizes; 1920 on the long side, no 4K (LEDGER 4vz). */
 export const SHAPES = {
   '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080],

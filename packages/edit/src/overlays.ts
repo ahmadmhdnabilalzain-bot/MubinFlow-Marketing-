@@ -1,5 +1,6 @@
 // Finished overlays with transparency (the studio's title files) laid
-// over a film at their own times. The film stays at 24 frames a second.
+// over a film at their own times. The film keeps its own frame rate: order
+// the titles at that rate (24 cinematic, 30 to 60 otherwise).
 import { ff, ffmpeg } from "./ff";
 
 export interface Overlay { file: string; at: number }
@@ -24,7 +25,7 @@ export async function layOverlays(
         + "the titles in the film's shape");
     }
   }
-  let graph = "[0:v]fps=24[v0]";
+  let graph = "[0:v]null[v0]";
   overlays.forEach((o, i) => {
     graph += `;[${i + 1}:v]setpts=PTS-STARTPTS+${o.at}/TB[o${i}]`
       + `;[v${i}][o${i}]overlay=eof_action=pass:`

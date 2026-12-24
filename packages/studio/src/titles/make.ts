@@ -7,7 +7,7 @@ import { capturePage, fillBlank, layTogether, toProres } from './frames';
 import { heroJob, renderSolid } from './hero';
 import { planOf, type Piece, type Plan, type TitleOrder } from './order';
 import { pageFor, type Layer } from './page';
-import { SHAPES } from './rules';
+import { SHAPES, sizeOf } from './rules';
 
 export interface TitleFile {
   piece: Piece; file: string; seconds: number; frames: number;
@@ -43,11 +43,12 @@ export async function makeTitle(
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'titles-'));
   try {
     const done = path.join(work, 'done');
-    await layTogether(await layersOf(p, work), done);
+    await layTogether(await layersOf(p, work), done, p.fps,
+      sizeOf(p.shape, p.size));
     const file = path.join(outDir, `${p.piece}-${p.shape.replace(':', 'x')}`
       + `-${/[\u0600-\u06ff]/.test(p.words) ? 'ar' : 'en'}.mov`);
-    await toProres(done, file);
+    await toProres(done, file, p.fps);
     return { piece: p.piece, file, seconds: p.seconds, frames: p.frames,
-      landsAt: p.hitFrames[0] / 24 };
+      landsAt: p.hitFrames[0] / p.fps };
   } finally { fs.rmSync(work, { recursive: true, force: true }); }
 }

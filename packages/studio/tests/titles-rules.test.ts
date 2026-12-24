@@ -9,7 +9,7 @@ import { FONT_DIR, LETTER_STYLES } from '../src/titles/letters';
 import { LENGTHS, PIECES, planOf } from '../src/titles/order';
 import { pageFor } from '../src/titles/page';
 import {
-  FPS, SHAPES, SHUTTER, WHITE_MAX, arrival, clampColour, driftScale,
+  FPS, SHAPES, SHUTTER, sizeOf, WHITE_MAX, arrival, clampColour, driftScale,
   filmWhite, isFast, rgbOf, safeRect, trackingFor, type Shape,
 } from '../src/titles/rules';
 
@@ -60,6 +60,21 @@ describe('frame rate and sizes', () => {
     for (const [w, h] of Object.values(SHAPES)) {
       expect(Math.max(w, h)).toBeLessThanOrEqual(1920);
     }
+  });
+});
+
+describe('delivery', () => {
+  it('is 1080p or 720p, never larger', () => {
+    for (const shape of Object.keys(SHAPES) as Shape[]) {
+      expect(sizeOf(shape, '1080p')).toEqual([...SHAPES[shape]]);
+      expect(Math.max(...sizeOf(shape, '720p'))).toBeLessThanOrEqual(1280);
+    }
+    expect(() => planOf(order({ size: '4k' }))).toThrow();
+  });
+  it('runs at 24 for cinema and 30 to 60 otherwise', () => {
+    expect(planOf(order({ fps: 30 })).frames).toBe(105);
+    expect(() => planOf(order({ fps: 25 }))).toThrow();
+    expect(() => planOf(order({ fps: 61 }))).toThrow();
   });
 });
 

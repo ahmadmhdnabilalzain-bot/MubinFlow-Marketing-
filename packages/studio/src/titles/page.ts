@@ -2,7 +2,7 @@
 // window.VIDEO and window.seek(t), the studio's scene contract.
 import { FX_JS } from './fx';
 import { faceFor } from './letters';
-import { ARRIVAL_FRAMES, ARRIVAL_FROM, DRIFT_TO, FPS, SHAPES, filmWhite,
+import { ARRIVAL_FRAMES, ARRIVAL_FROM, DRIFT_TO, SHAPES, filmWhite,
   clampColour, safeRect, trackingFor, type Box } from './rules';
 import type { Plan } from './order';
 import { CSS, PAGE_JS } from './page-runtime';
@@ -31,7 +31,7 @@ export function pageFor(p: Plan, layer: Layer, subTop?: number): Page {
   const words = faceFor(p.style, p.words);
   const sub = faceFor(p.style, p.sub ?? p.words);
   const data: PageData = {
-    w, h, seconds: p.seconds, fps: FPS, frames: p.frames,
+    w, h, seconds: p.seconds, fps: p.fps, frames: p.frames,
     hits: p.hitFrames, layer, piece: p.piece, safe,
     cy: safe.y + safe.h / 2, words: p.words, sub: p.sub ?? '',
     initial: [...p.words][0] ?? '', rtl: /[\u0600-\u06ff]/.test(p.words),

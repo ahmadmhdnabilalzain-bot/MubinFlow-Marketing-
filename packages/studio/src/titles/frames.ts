@@ -9,7 +9,7 @@ import { captureFrames } from '../scenes/capture';
 import { limitsOf } from '../scenes/limits';
 import { openSession } from '../scenes/session';
 import { FONT_DIR } from './letters';
-import { FPS, SHUTTER, WHITE_MAX, isFast } from './rules';
+import { SHUTTER, WHITE_MAX, isFast } from './rules';
 import type { Page } from './page';
 
 export const frameName = (i: number): string =>
@@ -40,7 +40,7 @@ export async function capturePage(
       [all.filter(fast), SUBFRAMES]] as const) {
       for (let i = 0; i < frames.length; i += BATCH) {
         const some = frames.slice(i, i + BATCH);
-        const pngs = await captureFrames(s, some, { fps: FPS, samples,
+        const pngs = await captureFrames(s, some, { fps: d.fps, samples,
           maxSamples: SUBFRAMES, shutter: SHUTTER, seconds: d.seconds,
           alpha: true, deadline: Date.now() + 600_000 });
         some.forEach((f, k) => fs.writeFileSync(
@@ -72,20 +72,23 @@ export const ceilingFilter = `format=rgba,lutrgb=`
 /** Lays the folders over one another, first at the back, holds the
  * white ceiling and writes the numbered frames into `out`. */
 export async function layTogether(
-  dirs: string[], out: string,
+  dirs: string[], out: string, fps: number, [w, h]: [number, number],
 ): Promise<void> {
   fs.mkdirSync(out, { recursive: true });
-  const inputs = dirs.flatMap((d) => ['-framerate', String(FPS), '-i',
+  const inputs = dirs.flatMap((d) => ['-framerate', String(fps), '-i',
     path.join(d, PATTERN)]);
   let graph = '[0]format=rgba[a0]';
   for (let i = 1; i < dirs.length; i++) {
     graph += `;[a${i - 1}][${i}]overlay=format=rgb:alpha=straight[a${i}]`;
   }
-  graph += `;[a${dirs.length - 1}]${ceilingFilter}[v]`;
+  graph += `;[a${dirs.length - 1}]scale=${w}:${h}:flags=lanczos,`
+    + `${ceilingFilter}[v]`;
   await run('ffmpeg', ['-v', 'error', '-y', ...inputs, '-filter_complex',
     graph, '-map', '[v]', path.join(out, PATTERN)]);
 }
 
-export function toProres(frames: string, out: string): Promise<void> {
-  return encodeAlpha('prores-4444', FPS, path.join(frames, PATTERN), out);
+export function toProres(
+  frames: string, out: string, fps: number,
+): Promise<void> {
+  return encodeAlpha('prores-4444', fps, path.join(frames, PATTERN), out);
 }

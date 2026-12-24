@@ -34,7 +34,11 @@ animated page type.
   The hero title lands with a deep hit; the order reports the second.
 - Sparks, smoke and flares sit both behind and in front of the title.
 - Fast arrivals carry the blur of a 180-degree shutter.
-- 24 frames a second.
+- 24 frames a second for a cinematic film; 30 to 60 for all other
+  movement. Order the titles at the film's own rate (`fps`).
+- 1080p or 720p (`size`), never larger.
+- Test a title on a short stretch of a second or two; keep the full
+  render for the final proof.
 - Overlays go out as ProRes 4444 or PNG with transparency, never MP4.
 - Whites are #EDEDED at most, leaning to the film's colour.
 - No system letters and no unreadable script. Latin is spaced +150 to
@@ -68,7 +72,7 @@ when true of that client's film. UAE only.
 or `tsx packages/studio/src/titles/cli.ts orders.json folder`. The
 order: `piece`, `words`, `sub`, `brand` (`primary`, `accent`),
 `style`, `shape` (9:16, 4:5, 1:1, 16:9, 21:9), `seconds`, `hits` (the
-music's hits in seconds), `tracking`. Lay the files over the film with
+music's hits in seconds), `tracking`, `size`, `fps`. Lay the files over the film with
 `marketingEditLayOverlays` in `@payroll/marketing-edit`.
 
 ## Checks
