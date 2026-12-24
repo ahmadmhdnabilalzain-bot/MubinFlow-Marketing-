@@ -82,8 +82,9 @@ steps add weeks (see [UAE angle](../uae.md)).
 1. Day 1 overdue: friendly reminder with invoice copy.
 2. Day 7: write to the finance contact; confirm the payment date.
 3. Day 15: Account Manager involves the client's sponsor.
-4. Day 30: written notice that non-contractual work is held from day 45.
-5. Day 45: Operations holds that work; you write to the signer.
+4. Day 30: work on the account paused in full ([collections and
+   disputes](collections-and-disputes.md)).
+5. Day 45: evidence file complete; you write to the signer.
 6. Day 60: counsel letter; consider terminating per contract.
 
 ## Read the invoice dates before the cash plan
@@ -109,10 +110,11 @@ not due.
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.
 
-Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30.
+Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30
+(old terms; a new order is paid in advance, 4qs).
 On 13 December 2026: A101 (30 September) 44 days overdue, A102
 (31 October) 13 days overdue, A103 (13 November) due today. Overdue
-AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
+AED 84,000; not yet overdue AED 42,000. Chase now: day 30 pause for
 A101, day 7 note for A102. The agency's other inflows are AED 110,000
 a month, outgoings AED 150,000, cash AED 60,000, facility limit
 AED 80,000.
@@ -154,8 +156,8 @@ pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 ## Failure modes
 
 - Counting verbal yeses as signed: fix the weight by stage.
-- One late payer sinking cash: cap exposure per client at one month of
-  fees unpaid.
+- One late payer sinking cash: take the full price before work (4qs),
+  so no new order leaves fees unpaid.
 - Forecasting revenue without invoice dates: cash arrives when invoices
   are paid, not when work is done.
 

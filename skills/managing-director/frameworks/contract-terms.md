@@ -105,9 +105,9 @@ alternatives do not fit.
 - **Package SOW (fixed term, counted monthly deliverables)**: steady
   content, reporting, community work. Fits: predictable load. Misfit:
   uncertain scope; a package with uncounted work becomes a free-for-all.
-- **Project SOW with milestones**: build work with an end (website,
-  campaign, film). Fits: fee tied to dated deliverables, new orders
-  clean. Misfit: ongoing management.
+- **Project SOW with dated stages**: build work with an end (website,
+  campaign, film). Fits: deliverables dated, fee paid in advance
+  (4qs), new orders clean. Misfit: ongoing management.
 - **Framework agreement with call-off orders**: a large buyer with a
   procurement team that wants a rate schedule and orders as needed. The
   law now folds the framework's basic terms into each order [S5801], so
@@ -140,8 +140,8 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: a change that costs less than AED 10 in sheet terms is
-absorbed and logged; say so, so it does not set a habit. Trap: the
+When to depart: never; a small change is still a new order, never
+absorbed (4qr, 4qy). Trap: the
 "quick favour" that becomes the baseline. A favour done twice is scope
 in the client's mind; the third request gets a new order.
 
@@ -157,8 +157,8 @@ and no refund of work in progress (4qr). That shapes every clause:
 
 - **No termination for convenience** by either side. A mutual exit is
   still a cancellation right, so decline it in one sentence and offer
-  the nearest alternative: a shorter fixed term, fees by milestone, or
-  renewal as a new agreement.
+  the nearest alternative: a shorter fixed term or renewal as a new
+  agreement.
 - **Termination for material breach** only after written notice and a
   cure period of 10 working days `[judgment]`. Non-payment of an advance
   suspends work at once; it does not need a cure period.
