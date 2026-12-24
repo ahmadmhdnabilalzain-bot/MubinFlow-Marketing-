@@ -201,11 +201,16 @@ test('check reads the sheet plan beside the case', () => {
   assert.match(check(root).join(), /y\.md: no sheet plan/);
 });
 test('no picture is tracked by git', () => {
-  const ignore = fs.readFileSync(path.join(path.dirname(
-    fileURLToPath(import.meta.url)), '..', '.gitignore'), 'utf8');
-  assert.match(ignore, /^clean-pool\/websites\/pictures\/$/m);
-  const tracked = execFileSync('git', ['ls-files',
-    'clean-pool/websites/pictures'], { cwd: path.join(path.dirname(
-    fileURLToPath(import.meta.url)), '..'), encoding: 'utf8' });
-  assert.equal(tracked, '');
+  const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const git = (...args) => execFileSync('git', args,
+    { cwd: repo, encoding: 'utf8' });
+  const at = 'clean-pool/websites/pictures';
+  // fetched pictures, in a site folder or loose, are all ignored
+  for (const f of [`${at}/site/a.webp`, `${at}/loose.webp`, `${at}/a.png`]) {
+    assert.equal(git('check-ignore', f).trim(), f);
+  }
+  // the folder also holds the picture guides: pages only, never a picture
+  const tracked = git('ls-files', at).split('\n').filter(Boolean);
+  assert.deepEqual(tracked.filter((f) => !/\/pictures\/[^/]+\.md$/.test(f)),
+    []);
 });
