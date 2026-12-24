@@ -23815,7 +23815,7 @@
   },
   {
    "id": "packages/contract/src/marketing-website-copy-languages.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// value: the stored record, and so its approvals, never ",

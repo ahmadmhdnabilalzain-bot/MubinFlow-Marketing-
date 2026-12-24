@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15789545
+   "bytes": 15789551
   },
   "logo-and-identity/studies": {
    "files": 2269,
@@ -42526,9 +42526,9 @@
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "0475972b65079b71",
+       "5af17e901b95f0d9",
        "studies",
-       10490
+       10492
       ]
      },
      "social": {
@@ -43153,9 +43153,9 @@
       "kriss-ai.md": [
        "Kriss.ai",
        "3D clinic whose rooms are the product's uses",
-       "0f8eca4a8120cf94",
+       "23f0bacd9720da84",
        "studies",
-       13520
+       13524
       ],
       "kvart-cafe.md": [
        "Kvart café",

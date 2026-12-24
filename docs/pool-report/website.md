@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 4041 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4071 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -31,7 +31,7 @@ Ingest journal: 4041 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | rules | 32 | 281 KB |
 | craft | 1742 | 11116 KB |
 | taste | 91 | 276 KB |
-| studies | 2844 | 15420 KB |
+| studies | 2844 | 15419 KB |
 | review-bar | 242 | 1215 KB |
 | order-steps | 61 | 419 KB |
 
