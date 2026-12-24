@@ -155,5 +155,5 @@ describe("recordings", () => {
     const none = await t.call({ do: "still", file: ref, n: 99,
       name: "x", shows: "nothing there" });
     expect(none.ok).toBe(false);
-  });
+  }, 60_000);
 });

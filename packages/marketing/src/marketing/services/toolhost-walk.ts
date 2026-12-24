@@ -16,6 +16,7 @@ import { marketingOk } from "../ports";
 import {
   marketingFilePicture, marketingPermission, NO_YES,
 } from "./toolhost-material";
+import { marketingToldCut } from "./told-cut";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -99,15 +100,15 @@ async function trail(env: MarketingToolEnv, v: WalkView,
         randomUUID().slice(0, 4)}`, at: now.instant,
       move: i.do, what: line(what, 200), why: i.why, status: v.status,
       note: v.why === null ? null : line(v.why, 300),
-      url: v.url.slice(0, MARKETING_URL_CHARS), ref });
+      url: marketingToldCut(v.url, MARKETING_URL_CHARS), ref });
   return made.ok ? null
     : marketingToolNo("store-failed", "the walk's trail was not kept");
 }
 
 /** A page's words as one safe line: control and direction marks out. */
-const line = (s: string, n: number) => s
+const line = (s: string, n: number) => marketingToldCut(s
   .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, " ")
-  .trim().slice(0, n);
+  .trim(), n);
 
 const refused = (why: string) =>
   marketingOk({ output: { asData: true, status: "refused", why } });
