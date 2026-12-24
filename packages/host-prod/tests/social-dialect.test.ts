@@ -20,6 +20,13 @@ describe("a social order that asks for a dialect", () => {
       .toBeUndefined();
     await w.h.close();
   }, 60_000);
+  it("is held when the chat recorded any asked dialect", async () => {
+    const w = await world({ unasked: true });
+    await answerLanguage(w.h, w.order, "Arabic", "egyptian");
+    expect(await ask(w)).toMatchObject({ ok: false,
+      message: expect.stringMatching(/egyptian dialect.*held/) });
+    await w.h.close();
+  }, 60_000);
   it("is paid as usual when formal Arabic is asked", async () => {
     const w = await world({ unasked: true });
     await answerLanguage(w.h, w.order, "Arabic, formal, no dialect");

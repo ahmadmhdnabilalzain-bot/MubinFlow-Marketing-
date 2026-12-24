@@ -593,7 +593,13 @@
           "arabic": {
             "type": "object",
             "properties": {
-              "register": {"type": "string", "const": "msa"},
+              "register": {
+                "default": "msa",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 40
+              },
               "digits": {"type": "string", "enum": ["western", "arabic-indic"]},
               "address": {
                 "type": "string",
@@ -602,7 +608,7 @@
                 "aim": 600
               }
             },
-            "required": ["register", "digits", "address"],
+            "required": ["digits", "address"],
             "additionalProperties": false
           },
           "outlook": {

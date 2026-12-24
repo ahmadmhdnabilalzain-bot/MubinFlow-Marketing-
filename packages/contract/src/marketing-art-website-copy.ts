@@ -1,3 +1,4 @@
+import { MarketingArabicRegister } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
@@ -18,7 +19,7 @@ const Brief = marketingSection({
   singleAction: text(1, 200),
   /** How the Arabic is written; only where Arabic was chosen. */
   arabic: marketingSection({
-    register: z.literal("msa"),
+    register: MarketingArabicRegister,
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
   }).optional(),

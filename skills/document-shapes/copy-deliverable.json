@@ -831,7 +831,13 @@
               {
                 "type": "object",
                 "properties": {
-                  "register": {"type": "string", "enum": ["msa", "khaleeji"]},
+                  "register": {
+                    "default": "msa",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100000,
+                    "aim": 40
+                  },
                   "digits": {"type": "string", "enum": ["western", "eastern"]},
                   "route": {
                     "type": "string",
@@ -843,7 +849,7 @@
                     ]
                   }
                 },
-                "required": ["register", "digits", "route"],
+                "required": ["digits", "route"],
                 "additionalProperties": false
               },
               {
