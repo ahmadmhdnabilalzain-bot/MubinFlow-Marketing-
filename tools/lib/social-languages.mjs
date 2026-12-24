@@ -47,7 +47,9 @@ export const lostCaptions = (caption, langs) => langs.filter((l) =>
 export function filmLanguageFaults(w, langs) {
   const out = [];
   const walk = (v, key) => {
-    if (['lang', 'language', 'dub'].includes(key) && NAMES[v]) {
+    // a two-letter code under these keys is a language (5bf)
+    if (['lang', 'language', 'dub'].includes(key)
+      && (NAMES[v] || /^[a-z]{2}$/.test(v))) {
       if (!langs.includes(v)) out.push(`${key} "${v}" is not a language `
         + `of this order: use ${langs.map((l) => `"${l}"`).join(' or ')}`);
     } else if (v && typeof v === 'object') {

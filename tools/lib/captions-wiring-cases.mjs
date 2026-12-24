@@ -30,7 +30,7 @@ const cat = await catalogueSummary();
 out.catalogue = /- captions: \{ lang, audio/.test(cat);
 out.refusals = {
   ok: await motionRefusal({ ...geo, captions: en }),
-  lang: await motionRefusal({ ...geo, captions: { ...en, lang: 'fr' } }),
+  lang: await motionRefusal({ ...geo, captions: { ...en, lang: 'hi' } }),
   audio: await motionRefusal({ ...geo, captions: { ...en,
     audio: '/etc/passwd' } }),
   ratio: await motionRefusal({ ...geo, captions: { ...en,
