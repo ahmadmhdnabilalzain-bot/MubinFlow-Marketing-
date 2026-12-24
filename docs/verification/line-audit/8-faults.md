@@ -185,3 +185,7 @@ docs/benchmarks/repos/sirioberati-ai-filmmaking-camera-control-seedance-2-5.md
 - docs/benchmarks/raw/ufcmena/gemini/DgxA-U3iInv.md line 8 |
   answer says the carousel has 8 slides | added note: 10 slides | data.json
   lists 10
+- docs/benchmarks/site-teardown/inventory.md: said as of 11 December what we cannot make or
+  skip; now a dated note says it is overtaken (lead's re-read).
+- docs/benchmarks/repos/blendi-remade-dioramas.md: said as of 11 December what we cannot make or
+  skip; now a dated note says it is overtaken (lead's re-read).

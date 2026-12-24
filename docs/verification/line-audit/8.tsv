@@ -198,7 +198,7 @@ docs/benchmarks/repos/OpenMontageInc-OpenMontage.md	123	551372eee44d	-	0	agent v
 docs/benchmarks/repos/UzenUPoZiTiV4ik-gpt-image-2-skill.md	63	2868cef8aa41	-	0	thin picture prompt skill study, verdict skip
 docs/benchmarks/repos/amrrs-fal-nanobanana-studio.md	83	76b45d564975	-	0	layer editor study: keep mask per edit, skip
 docs/benchmarks/repos/apekshik-anyscene.md	108	16f35699956f	-	0	3D room skill study: gate sheets and critic idea
-docs/benchmarks/repos/blendi-remade-dioramas.md	110	78953efa5fa6	-	0	scroll 3D site study: brief and review checklist ideas
+docs/benchmarks/repos/blendi-remade-dioramas.md	110	78953efa5fa6	16036d820c7d	1	scroll 3D site study: brief and review checklist ideas
 docs/benchmarks/repos/blendi-remade-sprite-sheet-creator.md	99	6a5517c991b2	d8272efa44b2	1	sprite sheet app study: phase grid and facing wording
 docs/benchmarks/repos/buluslan-gpt-image2-ecommerce.md	125	664b4991b5d9	0cb3c7d522b6	1	shop picture skill study: campaign lock and set plan
 docs/benchmarks/repos/fujc683-awesome-seedance-2-5-flash-prompts.md	81	1bb70d3b3594	-	0	one-line prompt list study, verdict skip
@@ -247,7 +247,7 @@ docs/benchmarks/service-routes/overview.md	206	bdc8c1b6de2f	7ac169c9a662	2	study
 docs/benchmarks/service-routes/profile-kit-route.md	101	044252739e83	50cc6057cc33	2	study: company profile and business kit route
 docs/benchmarks/service-routes/website-route.md	145	5c7f1a33a2ca	c23024dfa22c	1	study: website route sold alone, order and price
 docs/benchmarks/site-teardown/inventory-b.md	120	e78128f6d79d	555ab5f03bec	2	technique inventory: have or missing, and build effort
-docs/benchmarks/site-teardown/inventory.md	225	2c14bd4bd083	-	0	inventory of repository packages usable for creative web
+docs/benchmarks/site-teardown/inventory.md	225	2c14bd4bd083	e2dbf35fef29	1	inventory of repository packages usable for creative web
 docs/benchmarks/site-teardown/ts1-b.md	301	6fa205c9e79f	-	0	teardown of three studio sites: stacks, weights, access
 docs/benchmarks/site-teardown/ts1-c.md	199	f29b1fa1acd7	-	0	teardown of Abeto and Apple pages: techniques seen
 docs/benchmarks/site-teardown/ts1-d.md	178	d8e858efe052	aa3cfbc83fdc	1	library licences and a forty-technique catalogue
