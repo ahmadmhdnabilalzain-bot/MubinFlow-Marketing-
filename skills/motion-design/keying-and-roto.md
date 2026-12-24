@@ -128,7 +128,8 @@ the measures above.
 
 ## Checks
 
-From sampled frames (first, middle, last of each key shot, plus the
+From code measures and the watching note (first, middle, last of each key
+shot, plus the
 hardest frame):
 
 1. The measures above.

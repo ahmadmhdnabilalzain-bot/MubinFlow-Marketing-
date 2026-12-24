@@ -57682,8 +57682,8 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "and luminance series; you do not watch, so what only a ",
-    "viewer can judge ⏎ 5. Mark what the blind viewers ",
+    "luminance series) and the watching note, never frames of a ",
+    "video (4ox); you do ⏎ 5. Mark what the blind viewers ",
     "(`viewer-frames`) must read: faces,"
    ],
    "check": "review",
@@ -58094,12 +58094,12 @@
   },
   {
    "id": "skills/compositor/tools.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Limits**: it refuses cut-out, relight, removal, ",
-    "enlargement and ⏎ - Gate: a pass needs its earlier pass ",
-    "signed. The host refuses a `composite`"
+    "enlargement and ⏎ series) and the watching note, never ",
+    "from frames of a video (4ox)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73152,7 +73152,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/ai-production-chain.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A generated piece is never one tool. It is a chain of ",
@@ -74503,7 +74503,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/speech-to-camera.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "often at first attempt, because the model must make a ",
@@ -85671,7 +85671,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -85751,7 +85751,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
