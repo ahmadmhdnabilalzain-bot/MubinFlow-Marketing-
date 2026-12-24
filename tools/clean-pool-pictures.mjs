@@ -116,7 +116,7 @@ const stopStore = (lane) => keepCommand('kept', ['stop'], lane, {});
 
 /** A machine that has just started may answer 404 for a short while:
  * run again for up to a minute, then fail. */
-async function patient(d, what, run) {
+export async function patient(d, what, run) {
   const clock = d.clock ?? Date.now;
   const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const end = clock() + 60_000;
