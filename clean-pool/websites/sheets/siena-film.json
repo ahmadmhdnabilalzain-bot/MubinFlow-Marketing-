@@ -1,0 +1,53 @@
+{
+ "site": "siena-film",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "a.mp4", "t": 4.4},
+   {"video": "a.mp4", "t": 12},
+   {"video": "a.mp4", "t": 70.4},
+   {"video": "a.mp4", "t": 85},
+   {"video": "a.mp4", "t": 165.4},
+   {"video": "a.mp4", "t": 178.6},
+   {"video": "r.mp4", "t": 83},
+   {"video": "r.mp4", "t": 114},
+   {"video": "r.mp4", "t": 187.2},
+   {"video": "r.mp4", "t": 218.4},
+   {"video": "g.png"},
+   {"video": "c.png"}
+  ]},
+  {"name": "motion", "cols": 4, "width": 497, "stills": [
+   {"video": "a.mp4", "t": 2.4},
+   {"video": "a.mp4", "t": 2.9},
+   {"video": "a.mp4", "t": 3.4},
+   {"video": "a.mp4", "t": 3.9},
+   {"video": "a.mp4", "t": 4.4},
+   {"video": "a.mp4", "t": 4.8},
+   {"video": "a.mp4", "t": 5.3},
+   {"video": "a.mp4", "t": 6},
+   {"video": "a.mp4", "t": 68},
+   {"video": "a.mp4", "t": 68.4},
+   {"video": "a.mp4", "t": 68.9},
+   {"video": "a.mp4", "t": 69.4},
+   {"video": "a.mp4", "t": 69.9},
+   {"video": "a.mp4", "t": 70.4},
+   {"video": "a.mp4", "t": 71},
+   {"video": "a.mp4", "t": 71.8},
+   {"video": "a.mp4", "t": 121.5},
+   {"video": "a.mp4", "t": 121.8},
+   {"video": "a.mp4", "t": 122.1},
+   {"video": "a.mp4", "t": 122.4},
+   {"video": "a.mp4", "t": 122.7},
+   {"video": "a.mp4", "t": 123},
+   {"video": "a.mp4", "t": 123.3},
+   {"video": "a.mp4", "t": 123.6}
+  ]},
+  {"name": "phone", "cols": 3, "width": 662, "stills": [
+   {"video": "p.mp4", "t": 0},
+   {"video": "p.mp4", "t": 3.3},
+   {"video": "p.mp4", "t": 6.6},
+   {"video": "p.mp4", "t": 14.3},
+   {"video": "p.mp4", "t": 22},
+   {"video": "p.mp4", "t": 24}
+  ]}
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "site": "cartier-le-choeur-des-pierres",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "a.mp4", "t": 60.0},
+   {"video": "a.mp4", "t": 76.5},
+   {"video": "a.mp4", "t": 80.0},
+   {"video": "a.mp4", "t": 88.0},
+   {"video": "a.mp4", "t": 124.0},
+   {"video": "a.mp4", "t": 134.0},
+   {"video": "a.mp4", "t": 144.0},
+   {"video": "a.mp4", "t": 170.0},
+   {"video": "a.mp4", "t": 202.0},
+   {"video": "a.mp4", "t": 252.0},
+   {"video": "a.mp4", "t": 292.0},
+   {"video": "a.mp4", "t": 324.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "a.mp4", "t": 75.2},
+   {"video": "a.mp4", "t": 76.0},
+   {"video": "a.mp4", "t": 76.3},
+   {"video": "a.mp4", "t": 77.0},
+   {"video": "a.mp4", "t": 77.8},
+   {"video": "a.mp4", "t": 79.7},
+   {"video": "a.mp4", "t": 81.0},
+   {"video": "a.mp4", "t": 83.0},
+   {"video": "a.mp4", "t": 84.0},
+   {"video": "a.mp4", "t": 85.0},
+   {"video": "a.mp4", "t": 86.0},
+   {"video": "a.mp4", "t": 88.0},
+   {"video": "a.mp4", "t": 130.0},
+   {"video": "a.mp4", "t": 130.5},
+   {"video": "a.mp4", "t": 131.0},
+   {"video": "a.mp4", "t": 134.0},
+   {"video": "a.mp4", "t": 139.0},
+   {"video": "a.mp4", "t": 140.0}
+  ]},
+  {"name": "phone", "cols": 3, "width": 500, "stills": [
+   {"video": "p.mp4", "t": 2.0},
+   {"video": "p.mp4", "t": 6.0},
+   {"video": "p.mp4", "t": 12.0},
+   {"video": "p.mp4", "t": 30.0},
+   {"video": "p.mp4", "t": 42.0},
+   {"video": "p.mp4", "t": 70.0}
+  ]}
+ ]
+}

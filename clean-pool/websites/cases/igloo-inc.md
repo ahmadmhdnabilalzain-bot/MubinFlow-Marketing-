@@ -47,7 +47,7 @@ and links; "Close" brings the scene back.
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Loader characters | page load | 1.8 s; phone 5 s | steady | timed |
-| Dome, snow, words | page load | about 4 s | grows outwards | timed |
+| Dome, snow, words | page load | about 5 s | grows outwards | timed |
 | Igloo opens, shuts | by itself | 6.7 s a turn | soft both ends | timed |
 | Igloo to crystal | a push | 4.8 s, 2 s still | eases in | timed |
 | Crystal to crystal | a push | about 2 s | out top, in below | timed |
@@ -62,14 +62,28 @@ and links; "Close" brings the scene back.
 easing curves were not measured.
 ## 6. Effects, and how each is made
 How they are built is read from the pictures; their code was not read.
-| You see | How it is done | We would make it with |
-|---------|----------------|-----------------------|
-| Lines to solid, blocks | reveal mask, block models | three.js, real models |
-| Brand inside ice | the ice bends the view | 3D crystal, client model |
-| Cloud fall | soft cloud layers pass | made pictures or film |
-| Colour fringes, blocks | a full-screen filter | a three.js filter pass |
-| Figure of beads | many tiny spheres | a real model in beads |
-| Soft words; decoding | drifting text; swaps | pictures; small script |
+- **The dome that draws itself.** Thin lines appear, fill to solid, then
+  snow spreads round them. Model the igloo block by block, show its edges
+  first, then fade the surfaces in behind a mask that grows from the centre.
+  Real models in three.js.
+- **A brand frozen in ice.** A product sits inside a clear block that bends
+  what is behind it. Model the block with rough faces, put the client's model
+  inside, use a see-through material that bends light, with thin colour at
+  the edges and white light from within. Real 3D models.
+- **The fall through cloud.** The view drops and soft layers pass the camera
+  until the next scene is there. Make cloud pictures or a short film, lay
+  them at several depths and move the camera down through them.
+- **The ring and the beads.** Curved ice pieces rise and lock into a ring,
+  it lights, the view passes through, and a figure built of small beads turns.
+  Model the pieces and the figure, move each piece to its place on a timed
+  path, copy one bead many times over the figure's surface. Real models.
+- **The dome rebuilt.** Blocks fly back together and the story loops. Keep
+  the start position of every block and send each home with a rush that
+  settles.
+- **The smear and the scrambled words.** A push change splits the picture
+  into colour fringes; a click also smears it into dark; labels settle out
+  of random letters. A full-screen filter over the finished picture, and a
+  small script that swaps letters for a moment before the true word.
 Objects are real models or made pictures, never shapes drawn by code.
 ## 7. Light, material, colour, type, layout
 - Light: cold, soft, overcast, brightest top right; no hard shadows.
@@ -79,7 +93,8 @@ Objects are real models or made pictures, never shapes drawn by code.
   snow #6b707c, block face #484f5b, seam light #f1f7fc; the brand page
   runs #1b232c to #4b5461. White is the only accent.
 - Type: monospaced, with a rounded wordmark about 195 x 40 px at 1920;
-  text about 17 to 18 px (estimate). The grey "Copyright" line is faint.
+  text about 17 to 18 px (measured). No headline: the wordmark is the
+  largest type. The grey "Copyright" line is faint.
 - Layout: side margins about 128 px at 1920; logo top left, mission top
   right, hint and sound bottom left; the middle is left to the scene.
 ## 8. Pointer, sound, phone, load
@@ -105,6 +120,6 @@ Take this:
 Go further: put a message form in the same ice frame, so a convinced
 visitor can write without leaving.
 Not ours:
-- A grey wait before anything can be read.
-- A scroll that is taken over, so that a push may spring back.
-- Sound that begins without a press on a sound control.
+- A grey wait before anything can be read (B27).
+- A scroll that is taken over, so that a push may spring back (B26).
+- Sound that begins without a press on a sound control (B30).
