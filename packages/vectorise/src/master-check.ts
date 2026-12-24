@@ -29,7 +29,18 @@ export function drawMaster(d: string, w: number, h: number,
   return { w, h, d: out };
 }
 
+// One drawing is measured for every size and look-alike: remember it.
+const boxes = new Map<string, ReturnType<typeof measure>>();
 function inkBox(d: string) {
+  const known = boxes.get(d);
+  if (known) return known;
+  if (boxes.size >= 500) boxes.clear();
+  const box = measure(d);
+  boxes.set(d, box);
+  return box;
+}
+
+function measure(d: string) {
   const s = 8, c = createCanvas(GRID * s, GRID * s).getContext("2d");
   c.scale(s, s);
   c.fill(new Path2D(d), "evenodd");
