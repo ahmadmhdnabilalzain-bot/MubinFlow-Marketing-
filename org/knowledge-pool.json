@@ -828,7 +828,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199493
+   "bytes": 11199534
   },
   "social-content/studies": {
    "files": 2516,
@@ -15193,9 +15193,9 @@
       "office-templates.md": [
        "Framework: Word, Google Docs and slide template...",
        "Verified: 2026-12-14",
-       "e26bfee548b8c9c9",
+       "c4bb637259051ece",
        "studies",
-       4199
+       4240
       ],
       "sector-events.md": [
        "Framework: events and weddings printed set",
