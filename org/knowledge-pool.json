@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750651
+   "bytes": 14750679
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11314875
+   "bytes": 11314903
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12981598
+   "bytes": 12981626
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13926002
+   "bytes": 13926030
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11374844
+   "bytes": 11374954
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254816
+   "bytes": 6254926
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10620199
+   "bytes": 10620309
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6695106
+   "bytes": 6695216
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216018
+   "bytes": 11216128
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10272245
+   "bytes": 10272355
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427462
+   "bytes": 429133
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231476
+   "bytes": 233147
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 377268
+   "bytes": 378939
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 145850
+   "bytes": 147521
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307445
+   "bytes": 309116
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258163
+   "bytes": 259834
   },
   "website/rules": {
    "files": 32,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559582
+   "bytes": 5559610
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624015
+   "bytes": 4624043
   },
   "social-content/rules": {
    "files": 33,
@@ -11012,9 +11012,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "b68ed09f2d7be89d",
+     "ca99d6e7177a7cec",
      "order-steps",
-     29040
+     30711
     ]
    },
    "references": {
@@ -32894,9 +32894,9 @@
     "photographed-people.md": [
      "People who read as photographed",
      "Verified: 2026-12-23",
-     "679e5ea162e6b0cf",
+     "3bc803003e6e84a2",
      "craft",
-     4318
+     4428
     ],
     "preflight.md": [
      "Pre-flight checklist",
@@ -36610,7 +36610,7 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "84ef82a1e7a7dd50",
+     "bb17f5f24082be1b",
      "studies",
      120851
     ],
@@ -37116,9 +37116,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "8c7f3244fad9433e",
+       "023395059d83cf1d",
        "studies",
-       1865
+       1893
       ]
      }
     },

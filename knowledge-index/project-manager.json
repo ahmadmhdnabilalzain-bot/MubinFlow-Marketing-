@@ -997,9 +997,9 @@
   ]},
   {"file":
    "sharjah-furniture-earned-value.md",
-   "hash":"46c130f454",
+   "hash":"20fa568112",
    "tags":[
-   "statics","accepted","counts","agreed","hour","preview","rule","sent"
+   "statics","counts","accepted","hour","preview","agreed","rule","sent"
   ],"sections":[
    [1,1,"Example: Sharjah furniture, earned value (invented)"],
    [8,2,"Step 1: the rule"],

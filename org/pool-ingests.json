@@ -187717,6 +187717,119 @@
     "seo-geo",
     "social-campaigns"
    ]
+  },
+  {
+   "file": "skills/media-generation/photographed-people.md",
+   "sha": "3bc803003e6e84a2",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/ppc-specialist/sources.md",
+   "sha": "bb17f5f24082be1b",
+   "service": "seo-geo",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": {
+    "join": [
+     "skills/project-manager/library/worked-examples/sharjah-furni",
+     "ture-earned-value.md"
+    ]
+   },
+   "sha": "023395059d83cf1d",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 7
+   },
+   "prefixChanged": []
   }
  ]
 }
