@@ -406,6 +406,12 @@
    ]
   },
   {
+   "why": "reads the rivals' own pages for the strategist; a read",
+   "files": [
+    "tools/lib/social-rival-doors.mjs"
+   ]
+  },
+  {
    "why": "web search; a read",
    "files": [
     "packages/rival-find/src/live-search.ts"

@@ -17,7 +17,6 @@ import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
-import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
 import { guidesText } from "./stable-guides.mjs";
 import { unstable } from "./stable-mark.mjs";
@@ -112,14 +111,6 @@ function run(model, system, content, started = () => {}) {
   });
 }
 
-/** The text of this call the API's cache holds now: the whole system
- * text, or the rules prefix alone, or nothing. */
-function warmth(k, system, model) {
-  const at = (text) => isWarm(text, Date.now(), model);
-  return at(system) ? { prefix: system, warm: true }
-    : { prefix: k.prefix, warm: at(k.prefix) };
-}
-
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it.
  * `guides`: repository files every call of this step reads whole; they
@@ -154,9 +145,10 @@ export async function claudeAsk({ model, system = "", task, files = [],
 ${acted}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step, ruleRead, makerWrite, studyRead,
-    estimateUsd: (k) => { const full = systemOf(k);
-      return estimateSeatUsd(alias, full, passages(k),
-        files.length, warmth(k, full, model)); },
+    input: (k) => [systemOf(k), passages(k)], pictures: files.length,
+    // cold, always: a cache taken for warm once said 0.05 for 0.73
+    estimateUsd: (k) => estimateSeatUsd(alias, systemOf(k), passages(k),
+      files.length),
     expectTokensIn: (k) => estimateSeatTokens(systemOf(k),
       passages(k), files.length) }, async (k) => {
     const full = systemOf(k);

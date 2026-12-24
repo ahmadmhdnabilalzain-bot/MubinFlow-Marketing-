@@ -6,6 +6,7 @@
 // names its job, step and role with `withUsage`.
 import { messageOf, runUnits, systemWith }
   from "../../../tools/lib/prompt-cache.mjs";
+import { coldCost } from "../../../tools/lib/cost-before.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import { guideless } from "../../../tools/lib/guideless.mjs";
 import { barless } from "../../../tools/lib/sector-bar-door.mjs";
@@ -35,8 +36,14 @@ export function doorSession(inner: ModelSession,
   spec: DoorSessionSpec): ModelSession {
   return { run: async (r) => {
     let end!: Awaited<ReturnType<ModelSession["run"]>>;
+    const input = (k: Parameters<typeof knowledgeSystem>[1]) =>
+      [knowledgeSystem(r.system, k), knowledgeMessage(r.first, k)];
+    const pictures = r.firstImages?.length ?? 0;
     await gatedCommand({ provider: "anthropic", model: spec.model ?? r.model,
-      query: r.first, estimateUsd: spec.estimateUsd,
+      query: r.first, input, pictures,
+      // a fixed figure never leaves out what the door adds
+      estimateUsd: (k) => Math.max(spec.estimateUsd,
+        coldCost(spec.model ?? r.model, input(k), pictures).usd),
       actions: spec.actions }, async (k) => {
       // the sector bar's point lines are taken off the messages (5af)
       const said: string[] = [];

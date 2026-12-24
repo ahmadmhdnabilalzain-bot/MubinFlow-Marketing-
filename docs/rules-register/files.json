@@ -36878,11 +36878,12 @@
   },
   {
    "id": "packages/runner/src/door-session.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// role's knowledge packs and rules and refuses the call ",
-    "when any is"
+    "when any is ⏎ // a fixed figure never leaves out what the ",
+    "door adds"
    ],
    "check": "review",
    "reasonKey": "guidance",

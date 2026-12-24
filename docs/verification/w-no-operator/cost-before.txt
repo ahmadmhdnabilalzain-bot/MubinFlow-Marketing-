@@ -1,0 +1,8 @@
+# The figure said before a paid call, 2026-12-24 (no paid call)
+# node tools/tmp.mjs --tsx node --test tools/cost-before.test.mjs
+ok 1 - the study call shows at least what it was billed
+ok 2 - a hand figure never lowers the counted one
+ok 3 - the gateway says the figure before the call, and after
+study call, 186,000 tokens in: expected up to USD 0.90 (billed 0.73)
+the showcase figures (3 said, 5.35 paid) as a stand-in of
+640,000 tokens on Opus: expected up to USD 5.42

@@ -35,6 +35,7 @@ import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
+import { coldCost, costNote, doorTexts } from "./cost-before.mjs";
 import { studyCall } from "./study-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { passedOf } from "./set-marks.mjs";
@@ -370,6 +371,7 @@ function toLine(c, r, e, o) {
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
     ...(e.expectTokensIn ? { expectedTokensIn: e.expectTokensIn } : {}),
+    ...(e.atMost ? { atMostUsd: usd(e.atMost) } : {}),
     outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
     ...(o.reason ? { reason: String(o.reason) } : {}),
@@ -498,6 +500,7 @@ function append(dir, line) {
       && l.job === line.job && l.callId !== line.callId).length;
     out = withFlag(out, before);
   }
+  process.stderr.write(`${costNote(out)}\n`);
   fs.appendFileSync(path.join(dir, USAGE_FILE),
     `${JSON.stringify(out)}\n`);
   recordSpend(out, usageContext()); // the repository's spend ledger
@@ -868,6 +871,11 @@ export async function gatedCommand(spec, run) {
     micros: Math.round(est * 1e6),
     ...(norm > 0 ? { expectTokensIn: Math.round(norm) } : {}) };
   const r = { provider: spec.provider };
+  // the most one request can cost, with all the door adds (cost-before)
+  if (spec.provider === "anthropic") {
+    e.atMost = Math.round(1e6 * coldCost(spec.model,
+      spec.input?.(k) ?? doorTexts(k, spec.query), spec.pictures).usd);
+  }
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);

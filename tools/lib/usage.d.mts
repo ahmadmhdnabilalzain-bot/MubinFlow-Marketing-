@@ -81,6 +81,8 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
   expectTokensIn?: number | ((k: DoorKnowledge) => number);
   query?: string | undefined; stepKind?: string | undefined;
   plan?: unknown; actions?: readonly string[] | undefined;
+  /** The texts the call sends, and its pictures (cost-before.mjs). */
+  input?: (k: DoorKnowledge) => string[]; pictures?: number;
   /** A call of someone outside the agency (outsider-door.mjs). */
   outsider?: { system: string } | undefined },
 run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
