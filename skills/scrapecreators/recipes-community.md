@@ -72,7 +72,7 @@ line of its own captions. The 148 is a sample, not the audience.
 
 ## Recipe 5: creator comment health
 
-For influencer vetting: sample 100 comments across five posts; share
+Advice only: not a service we sell. For influencer vetting: sample 100 comments across five posts; share
 that are generic ("nice", emoji only) and repeated across posts;
 distinct commenters. A high generic share is a lead, not proof of
 fake engagement [judgment]. Do not use audience age or gender
@@ -95,8 +95,8 @@ detection (terms-and-privacy.md).
   promise that all can be fetched.
 - Quoting a commenter by name in a client deck: store ids, text and
   dates; quote the text, not the person.
-- Reading Arabic sentiment with an English lexicon: sample by hand and
-  give the Arabic editor the borderline lines.
+- Reading Arabic sentiment with an English lexicon: test a sample
+  and give the Arabic editor the borderline lines.
 - Replying from a read: the agent never does; replies come from the
   client's approved details only (LEDGER 4gj).
 

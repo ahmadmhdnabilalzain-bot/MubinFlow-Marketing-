@@ -51,7 +51,8 @@ Business. Last: "Which platforms the service offers by default".
   Instagram fails with "Param text must be at most 500 characters
   long"; send a shorter `customContent` [S29].
 - Up to 20 images in a carousel (Zernio's 10 with a video is
-  [unverified]); one video MP4 up to 1 GB and 5 minutes; text, image, video, carousel
+  [unverified]); one video MP4 up to 1 GB and 5 minutes; text,
+  image, video, carousel
   and thread sequences [S29].
 - 250 API posts per 24 hours; a restricted Instagram account cannot
   publish to Threads [S29].

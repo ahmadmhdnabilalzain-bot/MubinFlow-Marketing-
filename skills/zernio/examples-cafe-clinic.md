@@ -59,7 +59,7 @@ checker's `timezone` flag showed it before any post was made [S8].
 
 ## Example 2: Al Noor Dental Clinic, Sharjah (clinic)
 
-Brief: scheduling for February 2027, three posts a week on Instagram,
+Brief: scheduling for February 2027, 16 pieces a month on Instagram,
 Facebook and Google Business. Health content is educational only; the
 compliance pack's rules on claims and patient images apply, and the
 clinic's own regulator-facing approvals are the client's to confirm

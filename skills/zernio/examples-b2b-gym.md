@@ -8,7 +8,7 @@ are the agency's cost on the ladder [S5].
 
 ## Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B firm)
 
-Brief: scheduling for March 2027, three posts a week on LinkedIn and
+Brief: scheduling for March 2027, 16 pieces a month on LinkedIn and
 YouTube, nothing on X. The firm's page is a company page; the
 partner's own profile is not connected.
 
@@ -16,8 +16,9 @@ partner's own profile is not connected.
 `scopes=posting,analytics` because the client said yes to the monthly
 report; the member administers the company page, so a
 `select_organization` step follows and the right page is picked
-[S2]. A personal profile would give limited analytics [S27]. YouTube: the channel is a Brand Account owned by the
-Google identity the partner uses; the link must be pressed with that
+[S2]. A personal profile would give limited analytics [S27].
+YouTube: the channel is a Brand Account owned by the Google identity
+the partner uses; the link must be pressed with that
 identity [S28].
 
 **Captions.** A 2,400-character article-style post fits LinkedIn
@@ -50,7 +51,7 @@ A document is one media type; images and a document in one post would
 be refused [S27].
 
 **Analytics.** After four weeks `GET /v1/analytics/best-time` shows
-Tuesday mornings ahead, but only 12 posts exist, under the 40-post
+Tuesday mornings ahead, but only 16 posts exist, under the 40-post
 floor; the grid keeps the UAE overlay hours and says "low
 confidence"
 [S34][judgment].
