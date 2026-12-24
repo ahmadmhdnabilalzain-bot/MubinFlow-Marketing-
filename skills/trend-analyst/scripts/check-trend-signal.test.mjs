@@ -35,3 +35,10 @@ test("edge: short, tiny and flat series give no false alarm", () => {
   const constant = Array(35).fill(30);
   assert.equal(analyseSeries(constant).verdict, "noise");
 });
+
+test("only a plain true is a second kind of source", () => {
+  for (const secondSource of ["no", "false", 1, {}]) {
+    assert.equal(analyseSeries(lifted(85), { secondSource }).verdict,
+      "early-sign");
+  }
+});
