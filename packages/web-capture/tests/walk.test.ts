@@ -29,6 +29,15 @@ const find = (v: { controls: { n: number; label: string }[] },
 const sent = () => app.hits.filter((h) => !h.startsWith("GET "));
 
 describe("walk", () => {
+  it("says there is no browser in words, never an empty answer",
+    async () => {
+      const r = await Walk.open(`${app.url}/`, { hosts: ["127.0.0.1"],
+        out: out(), allowLocal: true, chromium: "/nonexistent/chrome" },
+      "look at it");
+      expect("walk" in r).toBe(false);
+      expect(r.view.status).toBe("refused");
+      expect(r.view.why).toMatch(/no browser could be started/);
+    });
   it("opens, presses, chooses, scrolls and goes back", async () => {
     const { walk, view } = await open();
     let v = await walk.act(find(view, "Open the job list"), "see jobs");
