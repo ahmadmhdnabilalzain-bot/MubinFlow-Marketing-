@@ -5,7 +5,7 @@
 // not allowed go back to the writer. No person of ours is waited for,
 // and nothing here says a regulator accepted anything.
 import { createHash } from "node:crypto";
-import { quoted } from "./client-messages";
+import { permitLine } from "./permit-lines";
 import {
   askNumber, numberOf, PERMITS, type ClientPermit,
 } from "./permit-said";
@@ -54,7 +54,7 @@ function withNumber(c: CreativeState["creative"], n: string) {
     !words || words.includes(n) ? words : `${words}\n${line}`;
   return { ...c, text: {
     en: add(c.text.en, `Permit or licence no.: ${n}`),
-    ar: add(c.text.ar, `رقم التصريح أو الترخيص: ${n}`) } };
+    ar: add(c.text.ar, `№ ${n}`) } };
 }
 
 /** The client's answer: checked for form, filed on their record. */
@@ -62,11 +62,7 @@ export async function takeNumber(r: AdsRun, a: { need: string;
   number: string; at: string; by: string }): Promise<void> {
   const n = numberOf(a.number);
   if (!n) {
-    await tell(r, `permit-form/${a.need}/${a.at}`, {
-      en: "That does not look like a permit or licence number. Please "
-        + "send it exactly as it is written on your permit.",
-      ar: "لا يبدو هذا رقم تصريح أو ترخيص. يرجى إرساله كما هو "
-        + "مكتوب في تصريحكم." });
+    await tell(r, `permit-form/${a.need}/${a.at}`, permitLine("form"));
     return;
   }
   await r.e.records.put(PERMITS, `${r.client}/${a.need}`,
@@ -108,11 +104,7 @@ async function one(r: AdsRun, law: AdLawPort, id: string,
     if (await release(r, id, c)) return;
     await askNumber(r.e.records, r.client, v.need, r.at);
     r.s.held[id] = [`waiting for your ${v.name.en} number`];
-    await tell(r, `permit/${v.need}`, {
-      en: `Your ad needs a number before it can run. Please send your `
-        + `${quoted(v.name.en)} number. The rest goes on meanwhile.`,
-      ar: `يحتاج إعلانكم إلى رقم قبل نشره. يرجى إرسال رقم `
-        + `${quoted(v.name.ar)}. ويستمر العمل على الباقي.` });
+    await tell(r, `permit/${v.need}`, permitLine("ad", v.name));
   } else await refuse(r, law, id, c, { ...q,
     reasons: `${v.why} (${v.page} line ${v.line}: "${v.quote}")` });
 }

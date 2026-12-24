@@ -11,6 +11,7 @@ import { switchBuilt, want } from "./ads-switch";
 import type { AdsCreative } from "./ads-ports";
 import type { AdsGo } from "./ads-order-plan";
 import { mayGo } from "./ad-law";
+import { permitLine } from "./permit-lines";
 
 /** The platform's ads that may go to it now; the held ones wait alone.
  * With none, the platform is built later, when one clears. */
@@ -35,11 +36,7 @@ async function leftOut(r: AdsRun) {
     if (!r.s.built[x] || !mayGo(r, c) || r.s.carried?.includes(id)) continue;
     r.s.held[id] = ["cleared, but its campaign was already built: it "
       + "goes in the next one built for this platform"];
-    await tell(r, `left-out/${r.s.plan!.id}/${id}`, {
-      en: "Your number is in. That ad's campaign was already set up, so "
-        + "the ad joins the next one we set up on that platform.",
-      ar: "وصل الرقم. كانت حملة ذلك الإعلان جاهزة مسبقاً، لذا ينضم "
-        + "الإعلان إلى الحملة التالية على تلك المنصة." });
+    await tell(r, `left-out/${r.s.plan!.id}/${id}`, permitLine("late"));
   }
 }
 

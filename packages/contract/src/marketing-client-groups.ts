@@ -62,6 +62,8 @@ import gAdsReplies from
   "../../../org/client-arabic/groups/ads-replies.json";
 import gAdsReport from
   "../../../org/client-arabic/groups/ads-report.json";
+import gPermit from
+  "../../../org/client-arabic/groups/permit.json";
 import gAdsRun from
   "../../../org/client-arabic/groups/ads-run.json";
 import gAdsRepliesDoor from
@@ -202,6 +204,7 @@ const FILES: Readonly<Record<string, File>> = {
   "ads-preview": gAdsPreview,
   "ads-replies": gAdsReplies,
   "ads-report": gAdsReport,
+  permit: gPermit,
   "ads-run": gAdsRun,
   "intake-website": gIntakeWebsite,
   "intake-organic-social": gIntakeOrganicSocial,
