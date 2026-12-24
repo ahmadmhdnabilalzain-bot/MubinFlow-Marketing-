@@ -6,6 +6,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { missing, numbers, pictures, proseProblems, says, section,
+  tableRows } from './lib/clean-pool-cites.mjs';
+
+export { pictures, section, tableRows };
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const START =
@@ -25,26 +29,12 @@ export function load(root = REPO) {
   const cases = Object.fromEntries(fs.readdirSync(dir)
     .filter((f) => f.endsWith('.md')).sort()
     .map((f) => [f.slice(0, -3), fs.readFileSync(path.join(dir, f), 'utf8')]));
+  if (!Object.keys(cases).length) throw new Error('no cases to check');
   return {
     cases,
     facts: JSON.parse(read(root, 'facts.json')),
     times: JSON.parse(read(root, 'times.json')),
   };
-}
-
-export function section(text, n) {
-  const at = text.search(new RegExp(`^## ${n}\\. `, 'm'));
-  if (at < 0) return '';
-  const rest = text.slice(at).replace(/^.*\n/, '');
-  const next = rest.search(/^## /m);
-  return next < 0 ? rest : rest.slice(0, next);
-}
-
-const cells = (line) => line.split('|').slice(1, -1).map((c) => c.trim());
-
-export function tableRows(text) {
-  return text.split('\n').filter((l) => l.startsWith('|'))
-    .map(cells).filter((c) => !/^-+$/.test(c[0].replace(/[ :]/g, '')));
 }
 
 /** The first "1.2 s" or "1 to 2 s" of a cell, as [low, high]. */
@@ -56,16 +46,6 @@ export function seconds(value) {
 }
 
 const speed = (text) => tableRows(section(text, 5)).slice(1);
-
-export function pictures(text) {
-  const out = new Set();
-  for (const [no] of tableRows(section(text, 3)).slice(1)) {
-    for (const m of no.matchAll(/(\d+)(?:\s*-\s*(\d+))?/g)) {
-      for (let i = +m[1]; i <= +(m[2] ?? m[1]); i += 1) out.add(i);
-    }
-  }
-  return out;
-}
 
 const median = (list) => {
   const s = [...list].sort((a, b) => a - b);
@@ -185,13 +165,30 @@ export function computed(data) {
   return [...timeLines(data), '', ...lines].join('\n');
 }
 
-function factProblems(data) {
+/** Figures or times kept for a case that is gone, or under no kind. */
+function strayProblems(data) {
   const out = [];
+  for (const [file, list] of [['facts.json', data.facts.cases],
+    ['times.json', data.times]]) {
+    for (const slug of Object.keys(list).filter((s) => !data.cases[s])) {
+      out.push(`${file}: ${slug}: no such case`);
+    }
+  }
+  for (const [slug, picks] of Object.entries(data.times)) {
+    for (const kind of Object.keys(picks).filter((k) => !KINDS.includes(k))) {
+      out.push(`${slug}: unknown kind "${kind}" in times.json`);
+    }
+  }
+  return out;
+}
+
+function factProblems(data) {
+  const out = strayProblems(data);
   for (const [slug, text] of Object.entries(data.cases)) {
     const fact = data.facts.cases[slug];
     if (!fact) { out.push(`${slug}: not in facts.json`); continue; }
     for (const key of ['load', 'first', 'head', 'body', 'one']) {
-      if (fact[key] && !text.replace(/\s+/g, ' ').includes(fact[key])) {
+      if (fact[key] && !says(text.replace(/\s+/g, ' '), fact[key])) {
         out.push(`${slug}: "${fact[key]}" is not in the case`);
       }
     }
@@ -212,14 +209,13 @@ function moveProblems(data, [effect, slug, time, nums]) {
   if (!text) return [`finder: no case "${slug}" (${effect})`];
   const out = [];
   if (time !== 'not timed'
-      && !speed(text).some((r) => r[2].includes(time))) {
+      && !speed(text).some((r) => says(r[2], time))) {
     out.push(`finder: ${slug} has no time "${time}" (${effect})`);
   }
-  const have = pictures(text);
-  for (const n of nums.match(/\d+/g) ?? []) {
-    if (!have.has(+n)) out.push(`finder: ${slug} has no picture ${n}`);
+  if (!numbers(nums).length) {
+    out.push(`finder: ${slug}: no pictures named (${effect})`);
   }
-  return out;
+  return out.concat(missing('finder', data, slug, nums));
 }
 
 export function finderProblems(data, finder) {
@@ -227,6 +223,11 @@ export function finderProblems(data, finder) {
   const seen = {};
   const first = new Set();
   let moves = false;
+  for (const head of ['Business', 'Need', 'Effect']) {
+    if (!tableRows(finder).some((r) => r[0] === head)) {
+      out.push(`finder: no "${head}" table`);
+    }
+  }
   for (const row of tableRows(finder)) {
     if (['Business', 'Need', 'Effect'].includes(row[0])) {
       moves = row[0] === 'Effect';
@@ -246,21 +247,18 @@ export function finderProblems(data, finder) {
     if ((seen[slug] ?? 0) < 2) out.push(`finder: ${slug} stands under twice`);
     if (!first.has(slug)) out.push(`finder: ${slug} is never a first choice`);
   }
-  return out;
+  return out.concat(proseProblems(data, finder));
 }
 
 /** Every "case (pictures)" of the master lines must exist. */
 export function masterProblems(data, standard) {
   const out = [];
   const list = standard.split('## What makes')[1] ?? '';
-  for (const m of list.matchAll(/([a-z0-9-]+)\s+\(([\d,\s-]+)\)/g)) {
-    const [, slug, nums] = m;
-    const text = data.cases[slug];
-    if (!text) { out.push(`standard: no case "${slug}"`); continue; }
-    const have = pictures(text);
-    for (const n of nums.match(/\d+/g).filter((x) => !have.has(+x))) {
-      out.push(`standard: ${slug} has no picture ${n}`);
-    }
+  const cited = [...list.matchAll(/([a-z0-9-]+)\s+\(([\d,\s-]+)\)/g)];
+  if (!cited.length) return ['standard: no master lines'];
+  for (const [, slug, nums] of cited) {
+    if (!data.cases[slug]) out.push(`standard: no case "${slug}"`);
+    else out.push(...missing('standard', data, slug, nums));
   }
   return out;
 }
@@ -285,7 +283,10 @@ export function problems(root = REPO) {
 export function write(root = REPO) {
   const file = path.join(base(root), 'standard.md');
   const [head, tail] = fs.readFileSync(file, 'utf8').split(START);
-  const after = tail.split(END)[1];
+  const after = tail?.split(END)[1];
+  if (after === undefined) {
+    throw new Error('standard.md has not both computed markers');
+  }
   fs.writeFileSync(file,
     `${head}${START}\n${computed(load(root))}\n${END}${after}`);
 }

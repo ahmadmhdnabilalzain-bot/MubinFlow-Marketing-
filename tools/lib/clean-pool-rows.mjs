@@ -84,3 +84,20 @@ export function rowProblems(part3, spec) {
   });
   return found;
 }
+
+/** The sheets a plan gives, named and numbered as they are built. */
+export function plannedSheets(site, spec) {
+  let first = 1;
+  return spec.sheets.map((sheet, i) => {
+    const stills = [first, first + sheet.stills.length - 1];
+    first += sheet.stills.length;
+    return { file: `${site}-${i + 1}-${sheet.name}.webp`, stills, sheet };
+  });
+}
+
+/** Where the listed sheets are not the ones the plan would build. */
+export function planProblems(site, spec, list) {
+  const short = (all) => all.map((s) => `${s.file} ${s.stills}`).join('; ');
+  return short(plannedSheets(site, spec)) === short(list) ? []
+    : [`the listed sheets are not the plan's: ${short(list)}`];
+}
