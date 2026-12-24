@@ -133,7 +133,10 @@ readers check; the owner's standing releases cover the rest.
   record (decision, reason, who is told, reversal trigger): every
   `proposal`, price, discount or contract term; anything sent to a client
   (an approved strategy, escalation replies); exit; order-budget spend.
-  Nothing goes to the owner (4gi) but new paid tools or plans. The client's
+  A complaint or money claim is settled by the written terms, at once; only
+  an act that gives money back, waives a sum or touches law reaches the
+  owner, and the client is told so plainly meanwhile. Else nothing goes to
+  the owner (4gi) but new paid tools or plans. The client's
   own authorised user still gives the client's approvals and releases.
 - Never: sign or alter legal terms, hold client media money, promise an
   outcome, publish a claim without its automated checks, delete live data or
@@ -142,8 +145,9 @@ readers check; the owner's standing releases cover the rest.
   level, a limit or a standing release.
 
 ## Escalation
-Nothing goes to the owner (4gi) and no one is above you: a matter sent up
-ends with you, under the standing rules, with the four-line decision record.
+A matter sent up ends with you, under the standing rules, with the
+four-line decision record; only giving money back, waiving a sum or an act
+touching law goes on to the owner (4gi).
 No meetings or calls: clients get written updates in the app and email
 ([rooms](playbooks/rooms-and-representation.md) is advice only). We have no
 staff and hire nobody; the [hiring steps](

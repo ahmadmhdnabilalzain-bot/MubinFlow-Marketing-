@@ -86,9 +86,10 @@ evidence.
   authorised user releases any statement.
 - The channel owner acts on the channel (Performance Lead: paid;
   Social Media Manager: organic). You ask, you do not touch.
-- You settle anything public, legal or involving a claim for money under the
-  standing rules, and write the
-  four-line decision record the same day (4gi).
+- You settle a complaint or money claim at once by the written terms, and
+  write the four-line decision record the same day (4gi). Only an act that
+  gives money back, waives a sum or touches law reaches the owner; tell the
+  client so plainly meanwhile.
 
 ### The first hour
 
@@ -271,8 +272,8 @@ tone [judgment].
 
 - **A service slip, no money or claim involved**: Account Manager fixes, you
   hear. Why not the others: Joining makes the client think it is graver.
-- **A demand for money, a contract term, a price**: You decide, one
-  reply. Why not the others: Waiting loses the day the client set.
+- **A demand for money, a contract term, a price**: You decide by the
+  written terms, one reply. Why not the others: Waiting loses the day the client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
 - **A client threat to leave**: You write at once, with an alternative ready.
