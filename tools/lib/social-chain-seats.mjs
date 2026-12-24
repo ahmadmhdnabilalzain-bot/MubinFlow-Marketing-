@@ -29,7 +29,11 @@ const STRATEGY = 'You are the marketing strategist of a UAE agency. Before '
   + '"constraints": ["..."]}], "notMaking": [{"item": "what we will not '
   + 'make", "reason": "why"}], "plain": {"en": "", "ar": ""}}. Two to four '
   + 'pillars. `plain` says the strategy to the client in three or four '
-  + `plain sentences, in the order's languages only. ${HONEST}`;
+  + `plain sentences, in the order's languages only, in the client's `
+  + 'everyday words with no marketing terms. Use the studies '
+  + 'given. With a rivals study, add "rivals": {"allShow": ["what every '
+  + 'rival shows"], "weDoNot": "what we therefore do not do, and why"}. '
+  + `${HONEST}`;
 
 const PLAN = 'You are the marketing strategist. Plan each piece of this '
   + 'month from the strategy. The days and forms are already set and sold: '
@@ -54,6 +58,10 @@ const JUDGE = 'You are the creative director and wrote none of what follows. '
   + '{"follows": true or false, "anyFirm": true or false, "why": "one '
   + 'sentence naming the broken link, or empty"}.';
 
+const refused = (reasons) => (reasons?.length
+  ? `\nEarlier tries were refused; do not repeat them.\n${
+    data('why they were refused', reasons)}` : '');
+
 // one call, read and checked; a second with the faults, then it fails
 async function asked(ask, call, faultsOf) {
   let why = '';
@@ -68,19 +76,24 @@ async function asked(ask, call, faultsOf) {
 }
 
 export const chainSeats = (ask) => ({
-  strategy: ({ brief, languages }) => asked(ask, {
+  strategy: ({ brief, languages, studies = {} }) => asked(ask, {
     model: models['marketing-strategist'],
     task: `${STRATEGY}\nThe order's languages: ${languages.join(', ')}.\n${
-      data('the signed brief', brief)}` },
+      data('the signed brief', brief)}\n${data('the studies', studies)}` },
   (x) => {
     const r = MarketingOrderStrategy.safeParse(x);
-    return r.success ? [] : r.error.issues.map((i) =>
-      `${i.path.join('.')}: ${i.message}`);
+    if (!r.success) {
+      return r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+    }
+    return studies.rivals && !x.rivals
+      ? ['say what the rivals all show and what we therefore do not'] : [];
   }),
-  async plan({ brief, strategy, slots }) {
+  async plan({ brief, strategy, slots, calendar, reasons }) {
     const got = await asked(ask, { model: models['marketing-strategist'],
       task: `${PLAN}\n${data('the strategy', strategy)}\n${
-        data('the slots', slots)}\n${data('the brief', brief)}` },
+        data('the slots', slots)}\n${data('the brief', brief)}${
+        calendar ? `\n${data('the UAE calendar', calendar)}` : ''}${
+        refused(reasons)}` },
     (x) => {
       const rows = x.pieces;
       if (!Array.isArray(rows) || rows.length !== slots.length) {
@@ -91,9 +104,10 @@ export const chainSeats = (ask) => ({
     });
     return got.pieces.map((r, i) => ({ ...r, form: slots[i].form }));
   },
-  scenario: ({ chain, idea }) => asked(ask, {
+  scenario: ({ chain, idea, reasons }) => asked(ask, {
     model: models.copywriter,
-    task: `${SCENARIO}\n${chain}\n${data('the chosen idea', idea ?? '')}` },
+    task: `${SCENARIO}\n${chain}\n${data('the chosen idea', idea ?? '')}${
+      refused(reasons)}` },
   scenarioFaults),
   judge: ({ chain, script, shown }) => asked(ask, {
     model: models['creative-director'],

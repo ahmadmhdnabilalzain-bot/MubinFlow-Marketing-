@@ -300,16 +300,16 @@
   "social-strategy": {
    "does": "make",
    "artefact": "words",
-   "actions": ["strategy"]},
+   "actions": ["strategy", "content-pillars"]},
   "social-plan": {
    "does": "make",
    "artefact": "words",
-   "actions": ["strategy"]},
+   "actions": ["strategy", "content-pillars"]},
   "social-scenario": {
    "does": "make",
    "artefact": "words",
    "byPiece": true,
-   "actions": ["campaign-ideas"]},
+   "actions": ["campaign-ideas", "headline-hook", "film-script"]},
   "social-chain-judge": {
    "does": "judge",
    "byPiece": true,

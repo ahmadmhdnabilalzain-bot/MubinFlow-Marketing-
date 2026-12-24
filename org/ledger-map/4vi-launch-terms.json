@@ -1736,11 +1736,12 @@
   "grade": "partial",
   "evidence": [
    "tools/audit-hold.test.mjs",
-   "tools/social-chain.test.mjs",
    "tools/chain-gate.test.mjs",
-   "docs/verification/w-audit-hold/door-scenario.md"
+   "tools/social-chain.test.mjs",
+   "tools/ads-chain.test.mjs",
+   "tools/brief-chain.test.mjs"
   ],
-  "why": "held, and no media without its chain; social and ads file one"
+  "why": "held; no media without a chain; only social files a passing one"
  },
  {
   "id": "5ck",

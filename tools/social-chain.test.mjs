@@ -1,12 +1,15 @@
 // No piece without its chain (LEDGER 5cm): each planted missing link is
 // refused before a picture or film is paid for; a good chain passes. The
 // judge is a stand-in here: these prove the block, not its reading.
+import { directDoor } from './lib/social-genfilm-mend.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/ts-load.mjs';
+import { researchFor } from './lib/social-research.mjs';
+import { chainSeats } from './lib/social-chain-seats.mjs';
 import { chainFaults, chainText, madeOf, readChain, shaOf }
   from './lib/piece-chain.mjs';
 const { chainDoors } = await import('./lib/social-chain-steps.mjs');
@@ -68,10 +71,17 @@ for (const [name, chain, want] of planted) {
 }
 
 // the order's doors over a stand-in seat set
-function doors(verdicts, revisions = []) {
+function doors(verdicts, revisions = [], asked = []) {
   const at = fs.mkdtempSync(path.join(os.tmpdir(), 'chain-'));
+  fs.mkdirSync(path.join(at, 'chain'));
+  fs.writeFileSync(path.join(at, 'chain', 'plan.json'),
+    JSON.stringify({ key: 'k', value: [plan] }));
   const k = chainDoors({
-    chain: { judge: async () => verdicts.shift() },
+    chain: { judge: async () => verdicts.shift(),
+      scenario: async (x) => (asked.push(['scenario', x.reasons.length]),
+        scenario),
+      plan: async (x) => (asked.push(['row', x.reasons.length]),
+        [{ ...plan, buyer: 'another buyer' }]) },
     dir: () => at, jobsRoot: at, jobOf: () => 'INT-social-t',
     door: async (_s, _r, _c, _o, fn) => fn(),
     briefOf: async () => ({}), catFor: async () => '',
@@ -102,11 +112,26 @@ test('a sent-back piece is rewritten with the reason, then passes',
     await k.assertChain('c', 'o', 'p1', w);
   });
 
-test('three refusals hold the piece; no picture is reached', async () => {
-  const { k } = doors([no, no, no]);
+test('a new scenario, then a new plan row, then it ends', async () => {
+  const asked = [];
+  const { k, at } = doors(Array.from({ length: 8 }, () => no), [], asked);
   await assert.rejects(k.chained('c', 'o', 'p1', links, piece,
     async (x) => x), /refused before any picture/);
+  assert.deepEqual(asked, [['scenario', 3], ['row', 5], ['scenario', 5],
+    ['row', 7], ['scenario', 7]]);
+  const saved = JSON.parse(fs.readFileSync(path.join(at, 'chain',
+    'plan.json')));
+  assert.equal(saved.value[0].buyer, 'another buyer');
 });
+
+test('the restarted piece passes and is filed with its new links',
+  async () => {
+    const asked = [];
+    const { k, at } = doors([no, no, no, yes], [], asked);
+    await k.chained('c', 'o', 'p1', links, piece, async (x) => x);
+    assert.deepEqual(asked, [['scenario', 3]]);
+    assert.equal(readChain(at, 'p1').judge.anyFirm, false);
+  });
 
 test('changed words are judged again at the picture door', async () => {
   const { k } = doors([yes, no]);
@@ -114,4 +139,55 @@ test('changed words are judged again at the picture door', async () => {
   await assert.rejects(k.assertChain('c', 'o', 'p1',
     { ...piece, picture: 'a table and a worker' }),
   /refused before any picture or film/);
+});
+
+test('the film director reads the whole chain, not the words', async () => {
+  const seen = [];
+  const ask = async ({ task }) => (seen.push(task),
+    { text: '{"why":"ok"}' });
+  await directDoor({ ask, model: 'm', chain: 'STRATEGY: x' })({ shot: 1,
+    scene: 's', model: 'a', faults: ['f'], models: ['a', 'b'] });
+  assert.ok(seen[0].startsWith('STRATEGY: x\n\nYou direct'));
+});
+
+test('the strategist is handed rivals, sector page and calendar', () => {
+  const r = researchFor({ sector: 'food-drink' });
+  assert.ok(r.studies.rivals.study.howWeDoBetter);
+  assert.ok(r.studies.sector.length > 1000);
+  assert.ok(r.calendar.includes('Ramadan'));
+  assert.ok(r.missing.some((m) => m.includes('own site and posts')));
+});
+
+test('a sector with no study is named as missing, never filled', () => {
+  const r = researchFor({ sector: 'logistics' });
+  assert.equal(r.studies.rivals, undefined);
+  assert.ok(r.missing.some((m) => m.includes('local rivals')));
+});
+
+test('every study sector maps to pages that exist', () => {
+  const all = JSON.parse(fs.readFileSync('org/floor-guidelines.json',
+    'utf8')).sectors.map((s) => s.sector);
+  for (const sector of all) {
+    assert.ok(researchFor({ sector }).studies.sector, sector);
+  }
+});
+
+test('a rivals study read but not answered sends the strategy back',
+  async () => {
+    const said = { objective: 'o', pillars: [{ pillar: 'p', purpose: 'u',
+      proofSources: ['b'], formats: ['post'], topics: ['t'],
+      constraints: ['c'] }], notMaking: [{ item: 'i', reason: 'r' }],
+    plain: { en: 'x' } };
+    const ask = async () => ({ text: JSON.stringify(said) });
+    await assert.rejects(chainSeats(ask).strategy({ brief: {},
+      languages: ['en'], studies: { rivals: {} } }), /rivals all show/);
+  });
+
+test('the judge reads every slide of a carousel', () => {
+  const w = { kind: 'carousel', caption: { en: 'c' }, design: {
+    copy: { en: { headline: 'cover' } },
+    slides: [{ en: { headline: 'second slide' }, picture: 'a sofa seam' }] } };
+  const { script, shown } = madeOf(w);
+  assert.equal(script.slides[0].en.headline, 'second slide');
+  assert.equal(shown.slides[0].picture, 'a sofa seam');
 });

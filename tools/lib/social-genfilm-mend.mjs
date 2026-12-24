@@ -127,10 +127,13 @@ export async function lookedShots({ plan, film, dir, d, make }) {
   }
 }
 
-/** The real director seat: the faults in words, its answer as JSON. */
-export const directDoor = ({ ask, model }) => async ({ shot, scene,
-  model: was, faults, models }) => {
-  const task = 'You direct a short film. A shot was made twice and a judge '
+/** The real director seat: the faults in words, its answer as JSON.
+ * `chain` is the piece's chain in words, when the order files one. */
+export const directDoor = ({ ask, model, chain }) => async ({ shot,
+  scene, model: was, faults, models }) => {
+  const above = chain ? `${chain}\n\n` : '';
+  const task = above + 'You direct a short film. A shot was made twice '
+    + 'and a judge '
     + 'refused both takes as looking made. Change the shot so the next take '
     + 'has none of those faults: rewrite its scene (same beat, English, no '
     + 'text on screen), or keep the scene and name the other video model. '

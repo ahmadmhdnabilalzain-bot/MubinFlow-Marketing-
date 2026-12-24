@@ -96,7 +96,7 @@ export async function scriptPiece(c, o, id, w, keep) {
 // the month as planned: statics and carousels made whole, a video as
 // its script only
 async function month(k, c, o, n, at, firstDay, mix) {
-  const { made, people, win, why } = await k.writeMonth(c, o, n, at,
+  const { made, people, win } = await k.writeMonth(c, o, n, at,
     firstDay, mix);
   const pieces = await inParallel(made, PARALLEL, async (w, i) => {
     const id = `p${i + 1}`;
@@ -106,8 +106,6 @@ async function month(k, c, o, n, at, firstDay, mix) {
     await k.samePicture(c, o, id);
     return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
   });
-  // the client reads the strategy with the first preview (5cm)
-  if (why && pieces[0]) pieces[0] = { ...pieces[0], why };
   return { pieces, win };
 }
 

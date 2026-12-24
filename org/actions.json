@@ -661,6 +661,12 @@
    "signals": ["\\b(positioning|marketing strategy|go[- ]to[- ]market)\\b"],
    "judgeGuides": [["@mkt/checklists/review-checks.md"]]
   },
+  "content-pillars": {
+   "is": "content pillars and the month plan they give",
+   "makes": ["text", "social"],
+   "why": "a piece with no pillar is a picture for its own sake",
+   "guides": [["@mkt/playbooks/content-pillars-campaigns.md"]]
+  },
   "client-question": {
    "is": "a question put to the client",
    "makes": ["text"],

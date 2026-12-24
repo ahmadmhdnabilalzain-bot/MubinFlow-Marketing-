@@ -52,6 +52,7 @@ export function keepingDoors(k) {
     standIn: r.standIn,
     ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
     ...(film ? { film } : {}),
+    ...(w.why ? { why: w.why } : {}),
     ...(w.left?.length ? { left: w.left } : {}) });
   // the month written and vetted, before anything is made
   const resume = resumer(jobsRoot, jobOf);

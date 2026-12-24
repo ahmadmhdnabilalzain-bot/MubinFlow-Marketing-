@@ -212,7 +212,8 @@ export async function genFilmPorts(o) {
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
-    direct: directDoor(filmJudges(o)),
+    // the director reads the piece's whole chain (5cm)
+    direct: directDoor({ ...filmJudges(o), chain: o.chain }),
     compareBar: compareBarDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
