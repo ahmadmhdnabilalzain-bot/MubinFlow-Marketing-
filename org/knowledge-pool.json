@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676443
+   "bytes": 15676135
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,15 +832,15 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885602
+   "bytes": 12885563
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847902
+   "bytes": 13847863
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249187
+   "bytes": 11249012
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,19 +848,19 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523746
+   "bytes": 10523682
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6566908
+   "bytes": 6571235
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167747
+   "bytes": 11167490
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173947
+   "bytes": 10173844
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433600
+   "bytes": 5433561
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491515
+   "bytes": 4491482
   },
   "social-content/rules": {
    "files": 34,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e7daa6c0e98368ca",
+   "93c50a75232e9b3a",
    "rules",
-   302725
+   303068
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "a83173aa68e7cb4b",
+     "87a702e913539b6a",
      "order-steps",
      31957
     ]
@@ -13286,9 +13286,9 @@
     "google-app-campaigns.md": [
      "Google app campaigns",
      "Verified: 2026-12-14.",
-     "423ce80c2c1c4751",
+     "59f77f95ca5c7dd3",
      "craft",
-     6111
+     6093
     ],
     "in-app-events.md": [
      "In-app events (Apple) and promotional content (...",
@@ -13356,9 +13356,9 @@
     "store-listing.md": [
      "Store listing: fields, limits and assets",
      "Advice only: app store work is not a service we...",
-     "b4e4b92cc4c32cf2",
+     "68cc398e8b3b871b",
      "craft",
-     8396
+     8332
     ],
     "store-review-privacy.md": [
      "Store review, privacy labels and tracking consent",
@@ -14400,9 +14400,9 @@
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "7ef65c07f32953ca",
+       "f9b76b2c94614e97",
        "studies",
-       11508
+       11469
       ]
      },
      "vehicles-action": {
@@ -22467,9 +22467,9 @@
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "28bff35d16dc43b6",
+      "c9ac479b67b3ddac",
       "studies",
-      11286
+      11139
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
@@ -22747,9 +22747,9 @@
       "experiment-qa.md": [
        "Experiment QA: the test script before launch",
        "Use before every test goes live, after any chan...",
-       "d457f04caa48cf44",
+       "9a698c8682ddcf32",
        "studies",
-       3789
+       3700
       ],
       "feature-flags.md": [
        "Feature flags as the test engine",
@@ -23643,9 +23643,9 @@
     "payments.md": [
      "Payments for UAE merchants",
      "Verified: 2026-12-14. Fees and availability are...",
-     "8a9a1457904b1a81",
+     "40a0c18bcff43e81",
      "craft",
-     6369
+     6326
     ],
     "pricing-promotions.md": [
      "Pricing and promotions",
@@ -23741,9 +23741,9 @@
     "unit-economics.md": [
      "Store KPIs and unit economics",
      "Verified: 2026-12-14.",
-     "14a1f611aa869576",
+     "5af5dde6a1c42fe9",
      "craft",
-     4463
+     4331
     ]
    },
    "elevenlabs": {
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "47e50173856379cf",
+      "9cbb375d26bf5020",
       "craft",
-      15243
+      15178
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -38444,9 +38444,9 @@
      "tharwa-assessment-search.md": [
       "Search assessment (`assessment-search`)",
       "2026-12-06 09:00",
-      "8e8501122b0d1264",
+      "0715b7bb2860541d",
       "studies",
-      5824
+      5791
      ],
      "tharwa-ranking-report.md": [
       "Organic search ranking and traffic report (`ran...",
@@ -38614,9 +38614,9 @@
      "scope-under-a-cut.md": [
       "Framework: scope under a cut",
       "Verified: 2026-12-14.",
-      "b47beacbf24f03a8",
+      "1418dd15ffe93b32",
       "craft",
-      1538
+      5900
      ],
      "search-console-reports.md": [
       "Framework: Search Console and analytics reports...",
@@ -39060,9 +39060,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "9a7ec03e1a526386",
+      "746b7445a2234e3e",
       "craft",
-      9063
+      9122
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -39137,9 +39137,9 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "099d6ccd94f1d378",
+      "833ffd9848b48a7e",
       "craft",
-      13363
+      13333
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
@@ -44949,9 +44949,9 @@
     "framing-composition.md": [
      "Cinematography: framing and composition",
      "We never shoot or reshoot: where this page says...",
-     "bcf7b563e821d7ef",
+     "a106cf3eea51c991",
      "craft",
-     14196
+     14158
     ],
     "light-numbers.md": [
      "Light: numbers for planning",
