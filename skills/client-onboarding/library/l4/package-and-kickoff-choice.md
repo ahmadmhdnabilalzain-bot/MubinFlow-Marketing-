@@ -13,39 +13,20 @@ cases from "Choosing".
 
 ## Package fit
 
-- Foundation (set-up, tracking, listings, one channel): no tracking,
-  no assets, or access in doubt; fits a young or messy account.
-  Does not fit a client who needs leads next month.
-- Single-channel growth (one paid channel plus reporting): a clear
-  offer, tracking in place, a budget that clears the learning floor
-  in [sector budget norms](sector-budget-norms.md).
-  Does not fit under the floor; near alternative, organic first.
-- Multi-channel (two or more channels, shared reporting): a clear
-  goal that one channel cannot reach; needs a stakeholder who can
-  approve across channels. Does not fit a client with one approver
-  who is rarely available.
-- Pilot (capped, 8 weeks, stop rule): doubt about fit on either side.
-- Enterprise: see enterprise onboarding.
-Decision rule restated: if two packages fit, take the smaller; upgrade
-on evidence.
+Five services only: website, logo and brand kit, social content with
+scheduling, search and AI search, paid ads with replies. No all-in-one,
+pilot or tier package. Social content has two packages, 16 or 30 pieces a
+month. Pick from the client's goal and capacity; if two services fit, take
+the smaller and add on evidence.
 
 ## Kickoff format
 
-- Meeting, 60 minutes with all deciders: three or more stakeholders or
-  a conflict flag.
-- Short call, 30 minutes: one decider and a clear brief.
-- Written kickoff pack and a 15-minute call: busy executive; send the
-  [onboarding pack](../../templates/onboarding-pack.md) first.
-- Workshop ([method](workshop-method.md)): goals disagree.
-- On-site visit: a business whose product is the place (clinic,
-  restaurant, showroom), for photos and walk-through.
+No meeting or call. The kick-off is a written note in the inbox and by
+email; questions are asked once, and the client answers in writing.
 
 ## Choosing: why not the others
 
-- Foundation for a client with working tracking wastes weeks.
-- Multi-channel for a first-time client buries them in tasks.
-- A pilot for a client who has already decided hides the real
-  commitment.
-- A meeting for one decider adds delay.
-Trap: choosing the kickoff by habit; the same format every time.
+- A call for one decider adds delay and we hold none.
+- Offering a second service before the first is proven buries a
+  first-time client in tasks.
 Sources: none read for this topic; every rule is [judgment].

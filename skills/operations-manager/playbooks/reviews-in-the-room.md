@@ -2,11 +2,15 @@
 
 Verified: 2026-12-10
 
+We hold no meeting or call with a client: a client review is a written
+report in the app and by email. The in-room parts below are for the
+owner's own meetings only.
+
 **Route, stated plainly.** The Operations Agent cannot attend a meeting,
 speak, read a room or answer a question live. A person presents: the
-Managing Director for the agency's own or board review; the account manager
-for a client's quarterly review (operations supplies the delivery and
-service-level section); an agency director for a staff or supplier
+Managing Director for the agency's own or board review; a client gets the
+written report (operations supplies the delivery and service-level
+section); an agency director for a staff or supplier
 meeting. What the agent can do, and does to a senior standard, is
 everything either side of the room: the pack, the numbers, the
 decision asked for, the hard questions with answers, the follow-up
@@ -53,8 +57,8 @@ decision list, and after the meeting the record and actions.
 5. **Hard-questions sheet** (below).
 6. **Speaker notes** for the presenter: the opening sentence, the two
    numbers to remember, the line not to say, what to do if challenged.
-   For a client review, the account manager's wording rules apply (see
-   the account-manager pack): plain words, causes without blame, one
+   For a written client report, the account manager's wording rules apply
+   (see the account-manager pack): plain words, causes without blame, one
    ask.
 7. **Hand the pack** to the presenter 48 hours before, with a call to walk
    through it. The presenter reads the pack; the agent does not present it.

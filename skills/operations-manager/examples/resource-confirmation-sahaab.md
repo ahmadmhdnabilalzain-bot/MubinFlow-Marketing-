@@ -28,7 +28,7 @@ none, the start moves by one week.
 
 ## Hours
 
-Scope: 12 social posts and 4 emails a month, a rebuilt booking page and
+Scope: 12 social posts a month, a rebuilt booking page and
 paid media at AED 25,000 a month, aiming at 95 new-patient consultations
 a month. Hours per week:
 
@@ -43,7 +43,8 @@ a month. Hours per week:
 
 Overrun ratio 1.25, from the last quarter's time entries. Cost to
 serve: AED 14,200 in month 1 and AED 9,800 in month 3, against a
-package of AED 18,000 per period: margin 21 per cent in month 1 and 46
+package of AED 18,000 per period (invented; not a price we
+sell): margin 21 per cent in month 1 and 46
 per cent in month 3. Internal only.
 
 ## Tools

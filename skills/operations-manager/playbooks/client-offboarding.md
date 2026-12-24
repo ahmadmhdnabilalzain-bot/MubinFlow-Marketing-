@@ -127,18 +127,18 @@ The account manager records on 1 December that the term will not renew.
 
 - Day 0: end date 31 December; handback clause read; Layla (founder) is
   to be the owner, Omar the second admin.
-- Inventory: 7 client assets (Meta portfolio, Shopify staff accounts,
-  Klaviyo, Google Business Profile, Instagram, TikTok, the domain at
-  the client's registrar), 9 shared vault items and 3 automations. The
+- Inventory: 6 client assets (Meta portfolio, Shopify staff accounts,
+  Google Business Profile, Instagram, TikTok, the domain at the client's
+  registrar), 9 shared vault items and 3 automations. The
   agency media buyer is the only full admin on the Meta portfolio
   besides Layla: Omar is added first.
 - Day 3 to 10: admins added; each login confirmed by Omar by message,
   saved to the record.
-- Day 20: agency removed from the Meta portfolio and Shopify; Klaviyo
-  and TikTok next; every shared password rotated on its removal.
+- Day 20: agency removed from the Meta portfolio and Shopify; TikTok
+  next; every shared password rotated on its removal.
 - Day 26: data pack delivered (reports, creative source files, content
-  calendar). Customer list is client-owned and already in Klaviyo; it
-  is not exported by the agency.
+  calendar). The customer list is the client's own and is not exported
+  by the agency.
 - Day 30: automations retired; seats cancelled; deletion list sent for
   release: working copies of customer data after 90 days, on 31 March
   [judgment: set by the contract]. Exit review in January.
