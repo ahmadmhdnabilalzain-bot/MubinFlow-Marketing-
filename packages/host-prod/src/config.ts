@@ -89,6 +89,8 @@ export const HostConfigSchema = z.strictObject({
       .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
     media: z.strictObject({ google: Vendor.optional(),
       fal: Vendor.optional(), elevenlabs: Vendor.optional(),
+      /** The ElevenLabs plan covers client music; off unless set. */
+      musicPlanInPlace: z.boolean().default(false),
       /** Our own RunPod studio worker: site films and Blender shots.
        * The endpoint id is the operator's, not the repository's. */
       runpod: Vendor.extend({

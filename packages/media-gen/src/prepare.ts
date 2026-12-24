@@ -70,6 +70,9 @@ async function route(r: MarketingMediaRequest,
 export async function prepare(o: GeneratingMediaOptions, client: string,
   r0: MarketingMediaRequest) {
   if (r0.step === "render") return marketingOk({ render: true as const });
+  if (r0.kind === "music" && !o.musicPlanInPlace) return refuse(
+    "generated music is refused: the music plan that covers client work "
+    + "is not set as in place; use licensed library music");
   const s = await readSheet(o.files, client, r0.requestSheet);
   if (!s.ok) return s;
   if (r0.kind === "image" || r0.kind === "video") {
