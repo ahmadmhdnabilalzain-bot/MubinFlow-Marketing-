@@ -134,26 +134,26 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a5fdc99c63",
+   "hash":"8109f93ea3",
    "tags":[
-   "file","edit","finished","grade","look","draft","loudness","tools"
+   "file","edit","finished","grade","draft","look","loudness","tools"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
    [17,3,"editlook"],
-   [29,3,"edittry"],
-   [41,3,"editrender"],
-   [50,3,"Bounds"],
-   [55,2,"The timeline document"],
-   [64,2,"Interchange"],
-   [73,2,"Finishing engines"],
-   [90,2,"What is refused (not-connected)"],
-   [100,2,"Probing and loudness"],
-   [118,2,"Captions and titles"],
-   [124,2,"Limits you carry"],
-   [131,2,"filmfinish (the host's finishing tool)"],
-   [148,2,"Choosing"],
-   [166,2,"Traps"]
+   [30,3,"edittry"],
+   [42,3,"editrender"],
+   [51,3,"Bounds"],
+   [56,2,"The timeline document"],
+   [65,2,"Interchange"],
+   [74,2,"Finishing engines"],
+   [91,2,"What is refused (not-connected)"],
+   [101,2,"Probing and loudness"],
+   [119,2,"Captions and titles"],
+   [125,2,"Limits you carry"],
+   [132,2,"filmfinish (the host's finishing tool)"],
+   [149,2,"Choosing"],
+   [167,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -270,18 +270,18 @@
   ]},
   {"file":
    "rahaal-live-fix.md",
-   "hash":"1eac5960a8",
+   "hash":"39565cd648",
    "tags":[
-   "frames","files","shot","class","script","swap","arabic","asked"
+   "frames","files","shot","asked","class","script","swap","arabic"
   ],"sections":[
    [1,1,"Worked example: a live film with script on a cushion"],
    [11,2,"1. Class, and what the Director hears first"],
    [19,2,"2. Files and frames, listed before work"],
    [35,2,"3. The choice"],
-   [55,2,"4. Change record"],
-   [62,2,"5. The clock"],
-   [69,2,"6. Not mine, and what the client decides"],
-   [77,2,"Choosing: why this route"]
+   [56,2,"4. Change record"],
+   [63,2,"5. The clock"],
+   [70,2,"6. Not mine, and what the client decides"],
+   [78,2,"Choosing: why this route"]
   ]},
   {"file":
    "reference-the-fall-cut.md",
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"87676324bf",
+   "hash":"a0891e6c02",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -793,7 +793,7 @@
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
-   "hash":"b8788d3663",
+   "hash":"d240c0818b",
    "tags":[
    "voice","line","file","recording","text","read","fits","never"
   ],"sections":[
@@ -1670,9 +1670,9 @@
   ]},
   {"file":
    "read-a-films-style.md",
-   "hash":"7f3e88424c",
+   "hash":"98cb156216",
    "tags":[
-   "notes","judgment","s50003","film","cuts","editing","ffmpeg","null"
+   "notes","judgment","s50003","film","read","cuts","editing","ffmpeg"
   ],"sections":[
    [1,1,"Read a film's editing style"],
    [8,2,"Rules"],

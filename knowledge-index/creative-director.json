@@ -594,7 +594,7 @@
   ]},
   {"file":
    "ad-format-library.md",
-   "hash":"e14d846459",
+   "hash":"456cf9fd4e",
    "tags":[
    "format","make","because","fits","works","product","angle","real"
   ],"sections":[
@@ -1751,10 +1751,9 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"b9a9085f10",
+   "hash":"1e8aafc5fa",
    "tags":[
-   "sound","music","voice","loudness","carry","fits","generated",
-   "library"
+   "sound","music","voice","loudness","carry","fits","lufs","arabic"
   ],"sections":[
    [1,1,"Framework: sound, music and voice direction"],
    [5,2,"When to use"],

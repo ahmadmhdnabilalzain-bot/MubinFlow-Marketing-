@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"57a29c08f3",
+   "hash":"ae5d0781f6",
    "tags":[
    "reads","render","blender","film","finishing","nodes","build","every"
   ],"sections":[
    [19,1,"Blender finishing"],
    [28,2,"What this pack is for"],
    [48,2,"Operating principles"],
-   [87,2,"Definition of done"],
-   [95,2,"Escalation"],
-   [102,2,"Acting alone"],
-   [114,2,"Router"]
+   [88,2,"Definition of done"],
+   [96,2,"Escalation"],
+   [103,2,"Acting alone"],
+   [115,2,"Router"]
   ]},
   {"file":
    "arabic-and-uae.md",
@@ -667,9 +667,10 @@
   ]},
   {"file":
    "judging-a-finish.md",
-   "hash":"e76914074f",
+   "hash":"6e6071db09",
    "tags":[
-   "render","check","quality","colour","report","against","area","agent"
+   "render","check","quality","colour","report","against","area",
+   "watched"
   ],"sections":[
    [1,1,"Judging a Blender finish"],
    [14,2,"What the agent can and cannot judge"],
@@ -703,7 +704,7 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"41151bd032",
+   "hash":"c607a0fcf1",
    "tags":[
    "models","count","size","frame","product","tower","turned","brief"
   ],"sections":[
@@ -1505,7 +1506,7 @@
   ]},
   {"file":
    "character-lipsync.md",
-   "hash":"9cbfe6d13f",
+   "hash":"2c3f5cf536",
    "tags":[
    "mouth","arabic","lines","voice","cues","s728","english","rhubarb"
   ],"sections":[

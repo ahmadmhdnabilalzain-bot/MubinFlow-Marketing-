@@ -523,7 +523,7 @@
   ]},
   {"file":
    "chroma-and-illuminants.md",
-   "hash":"f99e8d0eb4",
+   "hash":"d3d9ff71a0",
    "tags":[
    "colour","mired","edges","grade","light","temperature","tlci","chroma"
   ],"sections":[
@@ -1240,7 +1240,7 @@
   ]},
   {"file":
    "prove-consistency.md",
-   "hash":"984e649d3d",
+   "hash":"e3cfe3141c",
    "tags":[
    "sheet","readings","shots","table","cent","tests","clipped","panel"
   ],"sections":[
@@ -1250,12 +1250,12 @@
    [13,2,"Steps"],
    [33,2,"Decision points"],
    [42,2,"Preference tests"],
-   [71,2,"When a reading is challenged"],
-   [93,2,"Quality gate"],
-   [98,2,"Output"],
-   [103,2,"Failure modes"],
-   [110,2,"Effort"],
-   [114,2,"Choosing"]
+   [72,2,"When a reading is challenged"],
+   [94,2,"Quality gate"],
+   [99,2,"Output"],
+   [104,2,"Failure modes"],
+   [111,2,"Effort"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "resolve-node-finishing.md",
@@ -1360,7 +1360,7 @@
   ]},
   {"file":
    "version-and-hand-off.md",
-   "hash":"b3bbfeb3ea",
+   "hash":"b7791add2a",
    "tags":[
    "shot","changed","files","version","pass","edit","film","grade"
   ],"sections":[

@@ -445,7 +445,7 @@
   ]},
   {"file":
    "playbook-ad-versions.md",
-   "hash":"8c0e2397db",
+   "hash":"32ddecd0ba",
    "tags":[
    "files","spec","platform","matrix","ad5s","every","json","master"
   ],"sections":[
@@ -481,9 +481,9 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"8a44b9089a",
+   "hash":"3111eb4003",
    "tags":[
-   "arabic","files","captions","language","burned","tracks","both","soft"
+   "arabic","files","captions","burned","language","tracks","both","soft"
   ],"sections":[
    [1,1,"Playbook: the bilingual captioned master"],
    [8,2,"Trigger"],

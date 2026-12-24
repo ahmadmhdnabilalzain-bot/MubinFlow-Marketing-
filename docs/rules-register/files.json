@@ -49054,7 +49054,7 @@
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
     "fits, say so. ⏎ - Never judge Arabic sync by ear alone: ",
-    "check closed-lip and vowel"
+    "ask the watching note about closed lips"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54065,7 +54065,7 @@
   },
   {
    "id": "skills/colourist/playbooks/prove-consistency.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "render must replace it before the pass is signed off by ",
@@ -57955,7 +57955,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "highlight, a shot that must match its neighbours' light. ⏎ ",
-    "must not jump at the cut."
+    "watching note; the light must not jump at the cut."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62814,7 +62814,7 @@
    "words": [
     "by default, a dialect only if the client asks, 4rh; no ",
     "generated ⏎ palette and what it must not sound like. ",
-    "Decide the rights route"
+    "Decide the rights route first:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68197,7 +68197,7 @@
   },
   {
    "id": "skills/elevenlabs/audio-isolation-and-effects.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "[S11]. It is meant for speech; the pages do not say it ",
@@ -68464,7 +68464,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-design.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "already running. Wait and retry once; do not fire a second ",
@@ -68480,7 +68480,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-job-router.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "you must pick between cleaning it, changing the voice, or ",
@@ -68496,7 +68496,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-settings.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "settings only when the script is right and the take is ",
@@ -73582,7 +73582,7 @@
     "skills/generation-specialist/frameworks/makers-finish-vo",
     "ice-sync.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "do not state it. Back to ⏎ available), 5.1 audio (not ",
@@ -73597,11 +73597,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/makers-finish.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "date). \"Not found\" means the pages do not state it. No ",
-    "fact here ⏎ ## Refuse or flag"
+    "fact here ⏎ - Change a recording into a designed or ",
+    "library voice, never a real person's:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85957,7 +85958,7 @@
   },
   {
    "id": "skills/media-generation/model-parameters.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "sheet \"parameters: pack, 2026-12-20\". Never read a ",
@@ -101270,7 +101271,7 @@
   },
   {
    "id": "skills/sound-designer/library/sound-craft/adr-session.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "- The new line must be clean enough to take the room back. ",
@@ -101614,7 +101615,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/brand-sound-system.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "ugc-photo-video",
    "words": [
     "palette, tempo and key, loudness profile, what is never ",
@@ -102049,7 +102050,7 @@
   },
   {
    "id": "skills/sound-designer/tools.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "engine. This role never makes a paid request itself: paid ",

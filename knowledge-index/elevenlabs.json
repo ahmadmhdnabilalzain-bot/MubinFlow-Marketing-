@@ -46,24 +46,24 @@
   ]},
   {"file":
    "audio-isolation-and-effects.md",
-   "hash":"1feaa9087a",
+   "hash":"c113a3941f",
    "tags":[
-   "voice","changer","accents","audio","effects","speech","isolation",
+   "voice","changer","audio","effects","speech","accents","isolation",
    "singing"
   ],"sections":[
    [1,1,"Isolation, voice changer and effects"],
    [9,2,"Audio isolation (voice isolator)"],
-   [32,2,"Voice changer"],
-   [70,2,"Audio effects on speech"],
-   [93,2,"Dubbing"],
-   [97,2,"Traps"],
-   [112,2,"Choosing"]
+   [31,2,"Voice changer"],
+   [69,2,"Audio effects on speech"],
+   [92,2,"Dubbing"],
+   [96,2,"Traps"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "dialogue.md",
-   "hash":"510899fdb3",
+   "hash":"00e902e64e",
    "tags":[
-   "speech","voice","calls","characters","dialogue","line","request",
+   "speech","calls","characters","dialogue","line","request","voice",
    "inputs"
   ],"sections":[
    [1,1,"Dialogue"],
@@ -106,7 +106,7 @@
   ]},
   {"file":
    "judging-output.md",
-   "hash":"961a92a99a",
+   "hash":"3447758406",
    "tags":[
    "voice","word","checks","file","setting","read","sound","transcript"
   ],"sections":[
@@ -154,21 +154,21 @@
   ]},
   {"file":
    "music-craft.md",
-   "hash":"3d1e9c6180",
+   "hash":"176507fb24",
    "tags":[
-   "prompt","instrumental","track","answers","judgment","voice","words",
-   "drums"
+   "prompt","instrumental","track","answers","judgment","music","voice",
+   "words"
   ],"sections":[
    [1,1,"Music: craft"],
-   [8,2,"The five answers"],
-   [16,2,"Levers that move the result [S20]"],
-   [36,2,"Briefs for marketing pieces [judgment]"],
-   [54,2,"Making room for a voice"],
-   [63,2,"Judging a track (checklist)"],
-   [78,2,"Cheap tells"],
-   [88,2,"Rights and marking"],
-   [96,2,"Audio reference and finetunes"],
-   [104,2,"Choosing"]
+   [10,2,"The five answers"],
+   [18,2,"Levers that move the result [S20]"],
+   [38,2,"Briefs for marketing pieces [judgment]"],
+   [56,2,"Making room for a voice"],
+   [65,2,"Judging a track (checklist)"],
+   [80,2,"Cheap tells"],
+   [90,2,"Rights and marking"],
+   [98,2,"Audio reference and finetunes"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "normalisation-and-pronunciation.md",
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"c7ddcb1ebd",
+   "hash":"660bb39e2d",
    "tags":[
    "voice","design","description","previews","default","remix","eleven",
    "generated"
@@ -414,7 +414,7 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"166a7cb484",
+   "hash":"38c90d8239",
    "tags":[
    "voice","dubbing","changer","isolation","recording","right","consent",
    "file"
@@ -429,19 +429,19 @@
   ]},
   {"file":
    "voice-settings.md",
-   "hash":"8210a0e111",
+   "hash":"59038c04e7",
    "tags":[
-   "take","settings","stability","voice","similarity","speed","models",
+   "voice","take","settings","stability","similarity","speed","models",
    "calls"
   ],"sections":[
    [1,1,"Voice settings"],
    [9,2,"The fields"],
    [34,2,"What v4 means for settings"],
    [44,2,"Correcting a take (a named cause per call)"],
-   [61,2,"Seed discipline"],
-   [68,2,"Cheap tells that settings caused"],
-   [78,2,"Pace and its causes (best-practice page read 2026-12-14)"],
-   [89,2,"Choosing"]
+   [60,2,"Seed discipline"],
+   [67,2,"Cheap tells that settings caused"],
+   [77,2,"Pace and its causes (best-practice page read 2026-12-14)"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "voices.md",
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"54bc0f7b5c",
+   "hash":"1e85b2869b",
    "tags":[
    "voice","clients","line","arabic","characters","example","music",
    "brand"

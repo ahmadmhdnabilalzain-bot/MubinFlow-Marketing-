@@ -73,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2851e08833",
+   "hash":"3b43b13d0c",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -84,7 +84,7 @@
    [44,2,"ElevenLabs: voice, sound effects, music"],
    [50,2,"What no tool here does"],
    [57,2,"Choosing"],
-   [75,2,"Decision rule"]
+   [76,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
@@ -717,28 +717,28 @@
   ]},
   {"file":
    "makers-finish-voice-sync.md",
-   "hash":"8e3a4e5cb2",
+   "hash":"5db5eb7e25",
    "tags":[
-   "voice","accent","lists","gulf","arabic","dubbing","language",
-   "changer"
+   "voice","lists","accent","dubbing","gulf","arabic","changer",
+   "elevenlabs"
   ],"sections":[
    [1,1,"Dubbing, voice changer and isolator from the makers"],
    [7,2,"ElevenLabs dubbing"],
-   [33,2,"ElevenLabs voice changer"],
-   [50,2,"ElevenLabs voice isolator"],
-   [55,2,"Choosing"]
+   [32,2,"ElevenLabs voice changer"],
+   [49,2,"ElevenLabs voice isolator"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "makers-finish.md",
-   "hash":"4d1881ed8c",
+   "hash":"b95ab6ec83",
    "tags":[
-   "voice","arabic","refuse","accent","alpha","changer","choosing",
-   "cut-out"
+   "voice","arabic","refuse","accent","alpha","change","changer",
+   "choosing"
   ],"sections":[
    [1,1,"Finishing tools from the makers: choosing"],
    [10,2,"Choosing (by the job)"],
-   [17,2,"Refuse or flag"],
-   [24,2,"Order of work for a spoken Arabic piece"]
+   [18,2,"Refuse or flag"],
+   [25,2,"Order of work for a spoken Arabic piece"]
   ]},
   {"file":
    "makers-picture-nano-banana.md",
@@ -924,7 +924,7 @@
   ]},
   {"file":
    "recipes-food-and-interiors.md",
-   "hash":"dd4be2e9ce",
+   "hash":"10c7e8dbb4",
    "tags":[
    "shots","judgment","light","photograph","dish","layer","food","room"
   ],"sections":[
@@ -936,12 +936,12 @@
    [54,3,"Spec facts that matter (layer 3)"],
    [64,3,"Accept rows (pick three or more)"],
    [74,3,"When to composite"],
-   [82,2,"Interiors"],
-   [84,3,"Shots that land"],
-   [98,3,"Shots that fail"],
-   [108,3,"Spec facts that matter (layer 3)"],
-   [118,3,"Accept rows"],
-   [127,3,"When to composite"]
+   [83,2,"Interiors"],
+   [85,3,"Shots that land"],
+   [99,3,"Shots that fail"],
+   [109,3,"Spec facts that matter (layer 3)"],
+   [119,3,"Accept rows"],
+   [128,3,"When to composite"]
   ]},
   {"file":
    "recipes-fragrance.md",

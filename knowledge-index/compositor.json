@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8787efba27",
+   "hash":"9d1e0b606e",
    "tags":[
    "reads","playbooks","framework","shot","work","checked","product",
    "pass"
@@ -672,7 +672,7 @@
   ]},
   {"file":
    "clean-and-screen-job.md",
-   "hash":"e009fc8a83",
+   "hash":"5373d8b6fa",
    "tags":[
    "solve","fill","screen","clean","plate","track","ghost","inpaint"
   ],"sections":[
@@ -686,7 +686,7 @@
   ]},
   {"file":
    "clean-plates-and-beauty.md",
-   "hash":"28c2654a9c",
+   "hash":"a22c9d8ade",
    "tags":[
    "plate","fill","models","clean","inpainting","frames","median","hole"
   ],"sections":[
@@ -700,9 +700,10 @@
   ]},
   {"file":
    "element-library.md",
-   "hash":"d64593dc50",
+   "hash":"40f48db89e",
    "tags":[
-   "elements","crowds","shafts","layer","shot","smoke","beam","light"
+   "elements","crowds","shafts","layer","smoke","beam","light",
+   "particles"
   ],"sections":[
    [1,1,"Elements: volumetrics, particles, smoke, crowds"],
    [12,2,"When to use"],
@@ -729,7 +730,7 @@
   ]},
   {"file":
    "integration-match-job.md",
-   "hash":"4c3a2365b4",
+   "hash":"634c0b4872",
    "tags":[
    "blur","plate","element","lens","black","angle","disc","distance"
   ],"sections":[
@@ -759,7 +760,7 @@
   ]},
   {"file":
    "matte-craft-2.md",
-   "hash":"e14a1fa4f3",
+   "hash":"a2b6b9ab82",
    "tags":[
    "edge","despill","screen","core","matte","subject","colour","hair"
   ],"sections":[
@@ -787,9 +788,9 @@
   ]},
   {"file":
    "nakhil-screen-and-solve.md",
-   "hash":"f95c0daf22",
+   "hash":"aa9125449c",
    "tags":[
-   "screen","phone","track","solve","needs","plane","show","table"
+   "screen","track","phone","solve","needs","plane","show","table"
   ],"sections":[
    [1,1,"Example: Nakhil Pay, app screen and 3D title"],
    [8,2,"Brief"],
@@ -798,8 +799,8 @@
    [41,2,"Alternatives rejected"],
    [52,2,"Gate and hand-in"],
    [57,2,"Choosing"],
-   [79,2,"Traps"],
-   [90,2,"Decision rule"]
+   [78,2,"Traps"],
+   [89,2,"Decision rule"]
   ]},
   {"file":
    "qamar-matte-and-clean.md",
@@ -832,17 +833,17 @@
   ]},
   {"file":
    "set-and-elements-job.md",
-   "hash":"17b05a0e3b",
+   "hash":"c83e585ce9",
    "tags":[
    "elements","real","plate","read","camera","card","background","claims"
   ],"sections":[
    [1,1,"Playbook: a set, sky and elements job"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
-   [28,2,"Choosing"],
-   [38,2,"Quality gate"],
-   [47,2,"Output"],
-   [52,2,"Failure modes"]
+   [27,2,"Choosing"],
+   [37,2,"Quality gate"],
+   [46,2,"Output"],
+   [51,2,"Failure modes"]
   ]},
   {"file":
    "set-extension.md",
@@ -1165,9 +1166,9 @@
   ]},
   {"file":
    "cut-out-a-subject.md",
-   "hash":"3366794c2f",
+   "hash":"d3be0d101c",
    "tags":[
-   "edge","matte","shot","plate","frame","hair","background","checked"
+   "edge","matte","plate","shot","frame","hair","background","checked"
   ],"sections":[
    [1,1,"Playbook: cut out a subject"],
    [5,2,"Trigger"],
@@ -1238,9 +1239,9 @@
   ]},
   {"file":
    "graphics-over-film.md",
-   "hash":"f753727c88",
+   "hash":"ccf1c650a3",
    "tags":[
-   "graphics","space","logo","screen","tracked","arabic","type","picture"
+   "graphics","space","logo","screen","tracked","arabic","type","codes"
   ],"sections":[
    [1,1,"Playbook: graphics over film"],
    [5,2,"Trigger"],
@@ -1309,7 +1310,7 @@
   ]},
   {"file":
    "relight-a-shot.md",
-   "hash":"19600c76d5",
+   "hash":"8c59f07b91",
    "tags":[
    "light","shot","face","grade","subject","relight","bench","direction"
   ],"sections":[
@@ -1327,7 +1328,7 @@
   ]},
   {"file":
    "repair-generated-faults.md",
-   "hash":"7a9f001a92",
+   "hash":"710b0b4d52",
    "tags":[
    "shots","faults","repair","still","detail","frame","texture","attempt"
   ],"sections":[
@@ -1335,12 +1336,12 @@
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [18,2,"Steps"],
-   [51,2,"Choosing"],
-   [65,2,"Decision points"],
-   [74,2,"Quality gate"],
-   [79,2,"Output"],
-   [84,2,"Failure modes"],
-   [91,2,"Effort"]
+   [50,2,"Choosing"],
+   [64,2,"Decision points"],
+   [73,2,"Quality gate"],
+   [78,2,"Output"],
+   [83,2,"Failure modes"],
+   [90,2,"Effort"]
   ]},
   {"file":
    "run-many-vendors.md",
@@ -1378,7 +1379,7 @@
   ]},
   {"file":
    "track-and-attach.md",
-   "hash":"c5b946e9fb",
+   "hash":"a567db40e2",
    "tags":[
    "track","frame","frames","shot","point","width","judgment","plate"
   ],"sections":[
@@ -1386,14 +1387,14 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [58,2,"Choosing"],
-   [72,2,"Tolerances at other sizes"],
-   [101,2,"Reporting a track"],
-   [135,2,"Decision points"],
-   [146,2,"Quality gate"],
-   [152,2,"Output"],
-   [156,2,"Failure modes"],
-   [163,2,"Effort"]
+   [57,2,"Choosing"],
+   [71,2,"Tolerances at other sizes"],
+   [100,2,"Reporting a track"],
+   [134,2,"Decision points"],
+   [145,2,"Quality gate"],
+   [151,2,"Output"],
+   [155,2,"Failure modes"],
+   [162,2,"Effort"]
   ]},
   {"file":
    "turntable-and-3d-jobs.md",

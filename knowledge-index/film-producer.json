@@ -120,7 +120,7 @@
  {"dir":"checklists","files":[
   {"file":
    "plan-check.md",
-   "hash":"ecf348dbae",
+   "hash":"1ca6499a23",
    "tags":[
    "evidence","every","rows","names","plan","rights","item","line"
   ],"sections":[
@@ -244,19 +244,19 @@
   ]},
   {"file":
    "camera-specs-and-flicker.md",
-   "hash":"93e3195922",
+   "hash":"4e6b98b7e7",
    "tags":[
    "prores","arriraw","alexa","format","drive","bodies","s38800","xtreme"
   ],"sections":[
    [1,1,"Camera bodies: rates, codecs, media, temperature, licen…"],
    [9,2,"Rules first"],
-   [26,2,"Body summary [S38800] [S38801] [S34201]"],
-   [51,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
-   [75,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
-   [101,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
-   [137,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
-   [156,2,"Worked case: a 2-second action at 24 fps playback"],
-   [170,2,"Checks"]
+   [27,2,"Body summary [S38800] [S38801] [S34201]"],
+   [52,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
+   [76,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
+   [102,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
+   [138,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
+   [157,2,"Worked case: a 2-second action at 24 fps playback"],
+   [171,2,"Checks"]
   ]},
   {"file":
    "durations-and-versions.md",
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "studio-standards.md",
-   "hash":"420267f8d3",
+   "hash":"b36795a4a3",
    "tags":[
    "plan","gates","cinema","film","judgment","evidence","made","every"
   ],"sections":[
@@ -377,11 +377,11 @@
    [64,2,"Picture numbers"],
    [84,2,"Sound numbers"],
    [99,2,"Craft ratios a studio plans to [judgment]"],
-   [113,2,"When the standard move is wrong"],
-   [125,2,"Worked mini-example"],
-   [135,2,"Failure modes"],
-   [142,2,"Choosing"],
-   [155,2,"Traps"]
+   [114,2,"When the standard move is wrong"],
+   [126,2,"Worked mini-example"],
+   [136,2,"Failure modes"],
+   [143,2,"Choosing"],
+   [156,2,"Traps"]
   ]},
   {"file":
    "takes-and-attempt-budget.md",
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "playbook-event-and-animation-brief.md",
-   "hash":"3a62c50196",
+   "hash":"c077d8de49",
    "tags":[
    "plan","animated","event","film","sectors","animatic","camera","lock"
   ],"sections":[
@@ -951,23 +951,23 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"8cf935acd9",
+   "hash":"63aeeb5fea",
    "tags":[
-   "film","plan","shot","done","master","versions","estimate","first"
+   "plan","film","shot","done","master","versions","estimate","first"
   ],"sections":[
    [1,1,"Playbook: plan a hero film"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
-   [82,2,"Chapter structure for a 60 s film [judgment]"],
-   [90,2,"Decision points"],
-   [101,2,"Quality gate"],
-   [107,2,"Output"],
-   [112,2,"Failure modes"],
-   [120,2,"Worked mini-example"],
-   [131,2,"Effort"],
-   [136,2,"Traps"],
-   [144,2,"Choosing"]
+   [83,2,"Chapter structure for a 60 s film [judgment]"],
+   [91,2,"Decision points"],
+   [102,2,"Quality gate"],
+   [108,2,"Output"],
+   [113,2,"Failure modes"],
+   [121,2,"Worked mini-example"],
+   [132,2,"Effort"],
+   [137,2,"Traps"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",
@@ -1050,7 +1050,7 @@
   ]},
   {"file":
    "review-gates.md",
-   "hash":"52da89cb92",
+   "hash":"8c3c4ca8ea",
    "tags":[
    "gates","rounds","attempt","date","shot","client","days","seconds"
   ],"sections":[
@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"4984d1566e",
+   "hash":"1b80f44e8c",
    "tags":[
    "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[
@@ -1120,7 +1120,7 @@
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"40530359bd",
+   "hash":"f68139c7af",
    "tags":[
    "piece","line","items","plan","sheet","applicable","call","kind"
   ],"sections":[
