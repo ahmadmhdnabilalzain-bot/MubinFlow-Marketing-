@@ -8,7 +8,8 @@ a month cost?" No brief, no languages stated.
 ## Class and store
 
 Class 4: scope known in outline, no run counts
-([classes](estimate-classes.md)). Store rows, all two-language: 9
+([classes](estimate-classes.md)). The counts show the method; we sell
+16 or 30 pieces a month. Store rows, all two-language: 9
 posts USD 118; 17 posts 205; 30 posts 330. Cost per post 13.1, 12.1,
 11.0; median 12.1. Posts: 20 x 12.1 = USD 242, range 200 to 320 at
 Class 4's wider band ([analogy](analogy-and-parametric.md)).

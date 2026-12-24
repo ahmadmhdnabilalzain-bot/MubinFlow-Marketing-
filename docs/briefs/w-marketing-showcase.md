@@ -2,6 +2,7 @@ ROLE: WORKER
 
 # The Marketing app shown at its best, and not only a tea house
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 Branch: `claude/w-marketing-showcase`, from the integration branch
 `claude/adoring-rubin-ijyjx6`. Push only there. Open no pull request.
 Time limit: 3 hours; first picture to the lead within 60 minutes.

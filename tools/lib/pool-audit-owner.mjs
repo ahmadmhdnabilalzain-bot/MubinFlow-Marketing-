@@ -14,10 +14,10 @@ const NEG = re("\\b(never|banned?|bans?|not|no|refus\\w+|remove\\w*|",
   "outside|unlike|than)\\b");
 const LEDGERS = new Set(["LEDGER.md", "docs/ledger/rules-in-force.md"]);
 
-/** The line with the prices that may stand taken out (4vf, 4ro): the two
- * told packages, and a figure the text holds back until cost is measured. */
+/** The line with a figure the text holds back until cost is measured
+ * taken out: no selling price may stand in the text (5ca). */
 const untold = (line, next = "") => {
-  const rest = line.replace(/AED ?(5,000|8,000)\b/g, "");
+  const rest = line;
   return /cost is measured|price held/i.test(`${line} ${next}`)
     ? rest.replace(/AED ?3,000\b/g, "") : rest;
 };

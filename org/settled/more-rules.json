@@ -11,19 +11,17 @@
    "question": [
     "Must a client consumer ad carry Arabic when the brief asks English?"
    ],
-   "status": "owner",
+   "status": "settled",
    "answer": [
-    "Proposed: keep English by default, tell the client in writing that",
-    "Article 26 asks for Arabic, and ask whether to add it. Recommended:",
-    "add Arabic by default to consumer ads that run in the UAE."
+    "Ask the client which language on every order, with no default (5bf).",
+    "In an ads order say plainly that Article 26 asks for Arabic. The",
+    "client's answer rules."
    ],
    "condition": [
     "Applies to consumer-facing ads, data and contracts."
    ],
    "authority": [
-    "Law 15 of 2020 Art 26 (advertisements must be in Arabic, others may",
-    "be added) against the owner, LEDGER 4yz (English unless the brief",
-    "asks Arabic)."
+    "LEDGER 5bf, which replaces 4yz; Law 15 of 2020 Art 26."
    ],
    "date": "2026-12-24",
    "places": [
@@ -36,7 +34,7 @@
       "be in Arabic; other languages may be added."
      ],
      "becomes": [
-      "Unchanged until the owner answers."
+      "Stands: the law's words, then the language question of 5bf."
      ]
     }
    ]

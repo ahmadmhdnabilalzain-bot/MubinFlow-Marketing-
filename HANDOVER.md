@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T14:32Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T14:55Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -25,157 +25,106 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ch)
 
-- Brief version 11 confirmed; no "live" or "coming soon" mark; Projects
-  leads to the contact form; its screens come from project.management
-  (public, read only; never touch its online demo). That product still
-  lists parts as example pages: to settle before its page goes public.
-- He PICKED CONCEPT 1 (card-b-1, the folio of three panels), with screens
-  that show what each system does, and an opening that is entered: press
-  a panel, walk in through its screen (5bs). He chose LIVE 3D (5bt).
-  Concept 2 is "also fine"; p-4 is not paid again.
-- The rule check goes by meaning, an agent reads the whole section; every
-  mend is for every client (5br).
-- After the client's pick the agents finish alone (5bu); the client's
-  real material comes before the concepts (5bv); the interview is worked
-  out for each client and every tool is confirmed or built (5bw).
-- 5bx: no payment page while something only the client knows is missing;
-  no real client before practice clients pass; a second reader on each
-  reply. 5by: the interview is an open conversation, as a talk with
-  Claude is: no stages, no script; behind a sign-in we ask for
-  screenshots. That answered the demo-account question: no demo account.
-- 5bz: a client's chat is never silent (a true sign at once, a word within
-  3 minutes), never reset, never lost; all chats live in the profile.
-- 5ca: every selling price is 0 (not set yet) until the builds are done
-  and he names prices from real costs; no figure, zero or "free" is shown.
-  2cidvc2yT79PdCtRuQ sets it on `claude/w-review-today`.
+- Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
+  the contact form, its screens come from project.management (public, read
+  only; never touch its online demo). It still lists parts as example
+  pages: settle before its page goes public.
+- He PICKED CONCEPT 1 (card-b-1, folio of three panels) in LIVE 3D (5bs,
+  5bt); press a panel, walk in, and land on that product's own full page
+  (5cb). The build must BE the picture; it comes to him only when the lead
+  has put it beside it and found it equal (5cc). He gave the movement:
+  tilt with the pointer, unfold on arrival, hover focus, then walk in
+  (5cd).
+- Rule check by meaning, every mend for every client (5br). After the
+  pick agents finish alone (5bu); real material before concepts (5bv);
+  interview worked out per client (5bw), an open conversation without
+  stages (5by); practice clients before real ones (5bx); a chat is never
+  silent, reset or lost (5bz).
+- Every selling price is 0 = not set yet; no figure, zero or "free" is
+  ever stated (5ca). He names prices when the builds give real costs.
+- A product is shown by its strongest screen, examples from several
+  trades, never food alone (5ce). The app's whole look is remade later as
+  its own job (5cf); his two lists are its standard, whole in
+  `docs/standards/app-look-owner.md` and `-2.md`, as rules in
+  `app-look.md` and `app-look-2.md` (5cg, 5ch).
 
-- 5cb: the walk-in ends on the product's own full page, at its own
-  address (what it is, for whom, what it does, what next); every client.
-- 5cc: he disliked our 3D build of concept 1 ("extremely outaed"). The
-  pick stands; the build must BE the picture (card-b-1), and comes to him
-  only when the lead has put it beside it and found it equal.
-- 5cd: he gave the opening's movement himself: tilt with the pointer,
-  unfold on arrival, the hovered leaf turns, grows and brightens; then
-  the walk in. Every concept now names arrival, pointer, hover, press.
-- 5ce: the Marketing screen looked cheap and all examples were food.
-- 5cf: the whole app's look will be remade later, as its own job. 5cg and
-  5ch: his two lists are the standard for it, whole in
-  `docs/standards/app-look-owner.md` and `-2.md`; as rules in
-  `app-look.md` and `app-look-2.md` (first, all, tried).
-- The outside audit of the pool file: answered; what it asks is the
-  checklist below. Owed from it: a second picture and film supplier.
-
-Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and
-a phone, once the lead has found it equal to the picture he picked.
-To ask with the prices: what a social piece costs after its free round.
+Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and a
+phone. To ask with the prices: what a social piece costs after its free
+round, and how many working days we promise for a website, a logo, search
+work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE. The line audit read every file whole but passed pages
-   that offer what he refused. Four rule hunts run
-   (`docs/briefs/w-rule-hunt.md`), prefix 013JoX: 2gM1nS9LG5xqCTht5z
-   `claude/w-hunt-visuals`, 2ciitCvbN4zt2nGcSD `-website`,
-   2cecaUN1QdzffLB6bQ `-content`, 2dakwh5asjG3Mb2v2x `-service`. The
-   service hunt FAILED its proof (0 of 5 planted faults found by a fair
-   reader): search misses faults in other words. So the hunts hand in
-   their mends, then the whole pool is read page by page by meaning with
-   hidden planted faults: `docs/briefs/w-page-reading.md`, about 20
-   sessions, started once the hunts and code-backgrounds are joined.
-   Code-drawn pictures: 2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`.
-   Examples and templates against the rules: 2h15W48oRRzPv1Gu9j
-   `claude/w-rule-order`; no work waits for a person who is not there:
-   2fsJuJ4wt18PDPqMjS `claude/w-no-operator`; claims on pages that were
-   opened: 2fWnNsPZe7eQ73aTQi `claude/w-opened-sources`. Line stamps:
-   9 web-blocks pages wait for code-backgrounds. Rule digests are under
-   their limit, the website one by 24 bytes only.
-   Never say "audited" before the page reading passes.
-2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
-   RULINGS.md generated; new clashes in `org/settled/more-*.json`.
-3. STUDIES. Joined, conflicts read again and joined
-   (`claude/w-website-conflicts-3`, 7901c7fa31): most drawn scenes are
-   cut; its open points went to code-backgrounds. Still open: a webp
-   upload turned to png has no record, so hand-over refuses it;
-   product.glb ships with no licence line.
-   USE (he asked 13:50Z): all 53 studies are filed and in the pool. The
-   concept calls of his site got their sector's five whole, but no order
-   records which study shaped what. ef4db225a (joined): design and build
-   now open whole studies by meaning, record move, figure and place, and
-   are refused without two. 2dA6N is adding cards, concept and select,
-   and the four moments of an opening (5cd).
-4. PROOF. `node --import tsx tools/pool-proof.mjs`. Every pool file now
-   reaches some call (354 unreached before, 0 now). The per-agent proof
-   waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
-5. OWN SITE. 2cdbKbznsfPMquDmZo `claude/w-own-site-go`: teaches the
-   expansion gate his blanket lift (5bl), files version 36 of the concept
-   with the restored hero and his movement, one review, then the copy of
-   the three product pages (3 to 9 dollars, stop at 20).
-   2fSHW2wf5vguEizvWB `claude/w-walk-in`: the folio is now modelled in
-   Blender from the picture's own camera. Second still (14:25Z,
-   docs/verification/walk-in/blender-pair.jpg): size and pose hold, the
-   frame is still a bright round tube where the picture has a flat dark
-   graphite face; mending, then browser stills, then his movement, then
-   the walk. Its studies table: studies-used.md, same folder.
-   2h5B4HsvWVQB35i87b `claude/w-marketing-showcase`: the app's client home
-   remade as the first page of the new look, example a made-up furniture
-   maker; its screen goes on the middle leaf (marketing-month stands in).
-   At most 6 dollars. One prompt through the prompt door cost 2.51: 2grhx
-   makes it take a set of prompts in one call, target 0.30 each.
+1. AUDIT, NOT DONE: 153 files wait for the second reader's stamp. Hunts by
+   search proved unfair to count on (0 to 3 of 5 planted faults found), so
+   the whole pool is read page by page by meaning with hidden faults
+   (`docs/briefs/w-page-reading.md`, about 20 sessions) once these join:
+   2dakwh5asjG3Mb2v2x `w-hunt-service`, 2gM1nS9LG5xqCTht5z
+   `w-hunt-visuals`, 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`,
+   2h15W48oRRzPv1Gu9j `w-rule-order`, 2fsJuJ4wt18PDPqMjS `w-no-operator`,
+   2fWnNsPZe7eQ73aTQi `w-opened-sources`. Joined: hunt-website, and
+   hunt-content (2cecaUN1QdzffLB6bQ; last price mends to come). Never say
+   "audited" before the page reading passes.
+2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
+3. STUDIES. 53 filed and in the pool; design and build open whole studies
+   by meaning and record what they took, or are refused.
+   2dA6Ng8JydKWHCLXun `w-live-3d-step`: cards, concept, the four moments
+   of an opening, a browser check of the built page; first the red
+   website-launch journey.
+4. PROOF that agents use the pool: waits for the site order's agents
+   (reopen 2fBo7YJHWbfmeCbJSr).
+5. OWN SITE.
+   - 2cdbKbznsfPMquDmZo `w-own-site-go`: concept version 36 approved
+     (93/100) and SIGNED. It does not name his movements: they go on the
+     order as an amendment in his own words, read by design and build.
+     Product pages: Insurance Brokers written (1.54 dollars), Marketing
+     and Projects next, stop at 20 in total.
+   - 2fSHW2wf5vguEizvWB `w-walk-in`: the folio in Blender from the
+     picture's camera; pose holds, the frame must become flat dark
+     graphite (docs/verification/walk-in/blender-pair.jpg); then browser
+     stills, his movement, the walk.
+   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: the client home as first
+     page of the new look; at most 6 dollars; its screen goes on the
+     middle leaf (marketing-month stands in).
+   - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: reviewer of the built site
+     joined; next the amendments reader for every client.
 
-## Sessions running, none pays anything but 2cdbK
+## Other sessions
 
-- PRACTICE CLIENTS, 13:36Z: 0 of 8 pass (needed 90): today's interview
-  averages 40, the new one 47. Causes sent to both sessions. A round of
-  20 costs about 80 dollars: only once the eight pass; no nightly runs.
-- THE INTERVIEW: 2ghruswKTZFcLs41pc `claude/w-real-material` (open
-  conversation, material, the stranger's check before payment);
-  2gYrgA66WX9FSCFbPf `claude/w-practice-clients` (practice clients, blind
-  judges, comparison with plain Claude, release gate, second reader);
-  w-agent-tools joined and closed: 477 rows, 7 gaps left
-  (docs/step-tools.md).
-- THE CHAT: 2fugHNxiJibBiim1Rf `claude/w-live-chat` (5bz: kept at once,
-  turns run behind, live signs, one history).
-- AFTER THE PICK: 2dA6Ng8JydKWHCLXun `claude/w-live-3d-step`;
-  2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (free run, pick to site,
-  lists every place that needed a person).
-- RULES AND MONEY: 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`
-  (joined; live reads found the planted break in website, social and
-  search; left: ad words in the app and social/UGC word rows);
-  2grhxeC5FEeqwbHE8U `claude/w-prompt-door` (no agent's prompt, no
-  payment); 2cidvc2yT79PdCtRuQ `claude/w-review-today`
-  (first half joined; now 5ca, all prices to 0).
-- RED LIST: 2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`; red-tools-1 is
-  joined whole, 2fESNBNYMWT69qiY9d is free.
-- OTHERS: w-meaning-search joined and closed (a reader picks pages by
-  meaning, 0.10 dollars a task); 2eJZt1YUgm3EHYGJ8D `claude/w-film-debts`
-  (joined to 8df9f3b40; a refused shot is remade once, then rewritten).
+- INTERVIEW: practice clients still fail, 0 of 8 at 90 (four worst: 50,
+  54, 36, 51). A paying client cannot start while no round passes. 2ghrus
+  `w-real-material` ends 15:10Z; then 2gYrgA66WX9FSCFbPf
+  `w-practice-clients` owns the rewrite (no stages, ceiling 25 dollars).
+- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat`.
+- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today` (joined): closes the gap of
+  a bare figure told in chat.
+- PROMPTS: 2grhxeC5FEeqwbHE8U `w-prompt-door` a3b85cb8f7: prompts in sets,
+  estimate 0.28 dollars for five against 2.51 for one. NOT joined: it must
+  first show the reading still stops a rule-breaking prompt. Its paid
+  proof was refused by the safety check: nobody runs it for it; the
+  showcase's own run is the evidence.
+- RED LIST: 2fcmHqKT2ComYMwMTz `w-red-tools-2` holds the exact causes.
+- Joined and closed today: agent-tools, meaning-search, meaning-check,
+  film-debts (a refused shot: one remake, two rewrites, another shot).
 
 ## Code
 
-- Pull request 69 is red (tools, types, journeys). Exact list given out
-  at 13:36Z: 2fcmH the most, 2gQmW screen-choice, 2grhx the prompt door,
-  2cidv the prices. Merge to `main` when green (4bb); `main` is still of
-  23 December.
-- Joined since 13:50Z: prompt-door, live-3d-step (three times),
-  meaning-check, meaning-search, film-debts, hunt-website, red-tools-2,
-  agent-tools, own-site-go (first part). Website-launch passed at
-  red-tools-2; the cards record then refused the new field `suits`:
-  mended with a test that checks every field a writer files.
-- 100 pool files changed by the hunts need the second reader's stamp
-  again (`node tools/line-audit.mjs status`).
-- Tests must read frozen fixtures, never our own live orders: many reds
-  of 12:00Z came from that; 2fcmH mends them.
-- A concept round is priced 39 dollars cold, 4 with the cache: check the
-  cache is read on the first paid call.
-- When real-material is joined: its `materials` must be filed in
-  `tools/lib/order-profile.mjs` (materialFacts), with a test.
-- Launch item: the payment message `order.received` has its Arabic held,
-  so Arabic clients read English there until the Arabic is approved.
-- Open, not started: a held price typed in free chat is refused by the
-  prompt only; adsListen and adsCommerce are joined nowhere; nothing sets
-  a film's music from the client's brief.
-- NOT joined on purpose: `claude/w-measured-costs` (the repository is
-  public; he is told the costs directly).
-- Each code unit gets an independent review (docs/briefs/w-review.md).
+- Pull request 69 is red: website-launch journey, the stand-in screens of
+  the card tests (about 17 cases, one cause), a few single ones. Merge to
+  `main` when green (4bb); `main` is still of 23 December.
+- A fresh reader was sent 55 guides (1.52 dollars a question): being
+  mended by 2cdbK, with the page writer's missing cache.
+- When real-material is joined: its `materials` go into
+  `tools/lib/order-profile.mjs` (materialFacts), and uploads into the
+  order's screenAssets, with tests.
+- At the join of live-chat: practice-clients' step call goes before the
+  watch in its desk.
+- Launch item: Arabic of the payment messages is held, so Arabic clients
+  read English there.
+- Open, not started: adsListen and adsCommerce are joined nowhere; a
+  film's music from the client's brief; ad words in the app judged by
+  meaning; a webp upload turned to png has no record.
+- NOT joined on purpose: `claude/w-measured-costs` (public repository).
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
@@ -258,13 +207,10 @@ manager with our app in place of a full team.
   conflict ours is taken for generated files; org/pool-ingests.json,
   spend/*.jsonl and org/client-arabic/held*.json are joined by keeping
   both sides; then everything is generated again.
-- Regenerate after any merge or LEDGER change:
-  `npm run -s gen && npm run -s gen:web-blocks &&
-  node tools/build-pool.mjs && node tools/pool.mjs ingest-generated`,
-  then `git checkout -- spend lab/door-ab/gated.json`, re-wrap
-  org/pool-ingests.json with jsonOf from tools/lib/pool-ingest-check.mjs,
-  and run `node tools/pool.mjs ingest-check`, `node tools/check-lines.mjs`
-  and `node --test tools/ledger-map.test.mjs tools/ledger-scope.test.mjs`.
+- After any merge or LEDGER change: `bash tools/lead/regen.sh` (about 2
+  minutes; must end "# fail 0"), then `npm run -s pool:chk`,
+  check-lines, check-names, weak-tests; restore `spend` and
+  `lab/door-ab/gated.json` before the commit.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.

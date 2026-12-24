@@ -12,10 +12,16 @@ import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
 type Sums = { lines: PricedLine[]; netFils: number;
-  grossFils: number; creditFils?: number };
+  grossFils: number; creditFils?: number; unpriced?: boolean };
 
 export async function PricedLines({ s }: { s: Sums }) {
   if (!paymentsOn()) return null;
+  // no figure and no 0 while the price is not set (5ca)
+  if (s.unpriced) {
+    const held = await getTranslations("signup.checkoutHeld");
+    return <p className="app-t-small" data-testid="price-later">
+      {held("priceLater")}</p>;
+  }
   const t = await getTranslations("me.money");
   const name = await lineNamer();
   const raw = await getLocale();

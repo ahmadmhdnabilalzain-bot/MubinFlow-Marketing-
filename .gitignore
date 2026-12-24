@@ -143,3 +143,8 @@ lab/w-app-visuals/**/private/
 
 # what agents wrote back: the repository is public
 **/answers.private/
+
+# practice clients: transcripts and judgements (public repository)
+jobs/practice-clients/private/
+# review words name weaknesses; the repository is public
+jobs/*/internal/**/page-review.*

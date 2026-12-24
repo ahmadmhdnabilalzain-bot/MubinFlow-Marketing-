@@ -36,6 +36,7 @@ import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
+import { makerWriteCall } from "./maker-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { takeRecord } from "./prompt-record.mjs";
@@ -386,7 +387,7 @@ export function doorOf(c, dir) {
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, gate: c.gate, order, byStep,
+      query: c.query, queries: c.queries, gate: c.gate, order, byStep,
       stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
@@ -768,7 +769,7 @@ async function asked(run, k) {
  * has a reader (`withUsage({ reader })`): picked before, handed in. */
 async function handedDoor(c, dir) {
   const k = doorOf(c, dir);
-  if (!c.reader || !k.wants) return k;
+  if (!c.reader || !k.wants || c.queries) return k;
   const { pickedPages } = await import("./picked-pages.mjs");
   const picked = await pickedPages({ ...k.wants, query: c.query,
     reader: c.reader });
@@ -830,6 +831,7 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    queries: spec.queries,
     barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
@@ -839,9 +841,13 @@ export async function gatedCommand(spec, run) {
   const rule = spec.ruleRead ? ruleCall(spec) : null;
   if (spec.ruleRead && !rule) fail(`job ${c.job ?? "none"}: only a rule `
     + "read may skip the knowledge door");
+  const write = spec.makerWrite ? makerWriteCall(spec) : null;
+  if (spec.makerWrite && !write) fail(`job ${c.job ?? "none"}: a maker `
+    + "write carries the writer's own guides and nothing else");
   // the sector bar (5af): refused before any spend when it is not there
   const bar = rule ? null : barDoor(c);
-  const k = rule ? rule.k : await doorWords(c, dir, bar);
+  const own = write && bar ? bar.into(write.k) : (rule ?? write)?.k;
+  const k = own ?? await doorWords(c, dir, bar);
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -855,7 +861,7 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
-  const door = rule?.door ?? { ...recordOf(k), delivered: true };
+  const door = (rule ?? write)?.door ?? { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
@@ -873,17 +879,17 @@ export async function gatedCommand(spec, run) {
   // call's record (4zn)
   const said = stripAnswer(a) ?? a?.followed;
   const followed = shaped(said);
-  if (followed) door.pool = { ...door.pool,
+  if (followed && !write) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
-    rule ? "" : sentText(k));
+    rule || write ? "" : sentText(k));
   if (met) door.bar = met;
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
   // findings are not client work, so no output rules judge them
-  if (!rule) await judged(dir, c, r, e, k, a, callId, order);
+  if (!rule && !write) await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),
     units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));

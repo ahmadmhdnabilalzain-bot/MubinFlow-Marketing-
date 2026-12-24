@@ -2,6 +2,7 @@
 // .mjs: the same patterns (owner-terms-table.ts is generated from it by
 // tools/gen-owner-terms.mjs) and the same rules, run where order mail
 // and briefs leave. A parity test holds the two to the same answers.
+import prices from "../../../../org/prices.json";
 import { OWNER_TERM_PATTERNS, OWNER_TERM_TEXTS } from "./owner-terms-table";
 
 export type MarketingOwnerTermFault = {
@@ -13,6 +14,14 @@ const P = Object.fromEntries(Object.entries(OWNER_TERM_PATTERNS)
 const TEXT = Object.fromEntries(OWNER_TERM_TEXTS) as Record<string, string>;
 const rx = (k: string): RegExp => P[k] as RegExp;
 const test = (k: string, l: string) => rx(k).test(l);
+
+// the content packages' set prices, as org/prices.json holds them (5ca)
+const SET = prices.items.filter((x) => x.price > 0
+  && x.id.startsWith("social-package-"))
+  .map((x) => String(x.price).replace(/(?=\d{3}$)/, ",?"));
+const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
+  `\\baed\\s*(?:${SET.join("|")})\\b|\\b(?:${SET.join("|")})`
+  + "\\s*(?:aed|dirhams?)\\b", "gi");
 
 // some match of the pattern has no negation just before it; the words
 // that negated an earlier match do not count again
@@ -34,15 +43,22 @@ const quoteFault = (l: string) => plain(l, "QUOTE");
 const aiFault = (l: string) => test("AI", l) && !test("AI_OK", l);
 const hostFault = (l: string) => test("HOST", l) && test("HOST_OFFER", l)
   && !test("NO_HOST", l);
+const unset = (l: string) =>
+  test("UNSET", l.replace(rx("HARAKAT"), ""));
 function priceFault(l: string): boolean {
-  if (plain(l, "DISCOUNT")) return true;
-  if (test("HINT", l) || (test("MONEY", l) && test("HEDGE", l))) {
+  const honest = unset(l);
+  // beside "not set yet" no "not" before it excuses anything
+  if (test("FREE", l) || test("PROMISE", l)) return true;
+  if (honest ? test("DISCOUNT", l) : plain(l, "DISCOUNT")) return true;
+  if (test("HINT", l)
+    || (!honest && test("MONEY", l) && test("HEDGE", l))) {
     return true;
   }
   if (!test("TOPIC", l)) return false;
   const rest = test("PACKAGE_WORD", l)
-    ? l.replace(rx("PACKAGE_PRICE"), "") : l;
-  return test("COME_BACK", l) || plain(rest, "FIGURE");
+    ? l.replace(PACKAGE_PRICE, "") : l;
+  return test("COME_BACK", l) || (honest ? test("FIGURE", rest)
+    : plain(rest, "FIGURE"));
 }
 
 function brandFaults(l: string): string[] {
@@ -70,7 +86,13 @@ MarketingOwnerTermFault[] {
   const out: MarketingOwnerTermFault[] = [];
   const hit = (id: string, line: string) => out.push({ id,
     term: TEXT[id] ?? id, line: line.trim() });
-  for (const line of marketingOwnerTermLines(text)) {
+  const lines = marketingOwnerTermLines(text);
+  // no promise to come back with a price said in the next sentence
+  const waiting = lines.some(unset);
+  for (const line of lines) {
+    if (waiting && test("COME_BACK", line) && !priceFault(line)) {
+      hit("4qq/4qy", line);
+    }
     for (const [id, f] of TERMS) if (f(line)) hit(id, line);
     for (const id of new Set(brandFaults(line))) hit(id, line);
   }

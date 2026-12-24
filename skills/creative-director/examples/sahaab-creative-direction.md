@@ -150,7 +150,7 @@ the footage; we edit. Option A: six answers and templates. Option B:
 
 | To | What they do next | By |
 |---|---|---|
-| `copywriter` | Write 20 scripts, Arabic and English | 2027-01-10 |
+| `copywriter` | Write 20 scripts, the chosen languages | 2027-01-10 |
 | `graphic-designer` | Build the question card and carousel | 2027-01-12 |
 | `social-media-manager` | Plan the calendar | 2027-01-14 |
 | `account-manager` | Prepare the direction for release | 2027-01-12 |
