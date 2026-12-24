@@ -9,7 +9,7 @@ import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { logoScreen } from "../../../../server/logo-view";
 import { requireClientPerson } from "../../../../server/seat";
-import { Change, Feedback, Files, Ideas, Send } from "./parts";
+import { Brief, Change, Feedback, Files, Ideas, Send } from "./parts";
 import { heldWords } from "./words";
 
 export async function generateMetadata() {
@@ -36,7 +36,9 @@ export default async function Logo({ params, searchParams }: {
       + "bg-app-sunken px-4 py-3"}>{w(w.has(said) ? said : "r-other")}
     </p> : null}
     {early ? <Card>{w("not-open")}</Card> : null}
-    {!early && v.ideas.length === 0 ? <Card>{w("waiting")}</Card> : null}
+    {v.brief ? <Brief order={order} text={v.brief} lang={lang} /> : null}
+    {!early && !v.brief && v.ideas.length === 0
+      ? <Card>{w("waiting")}</Card> : null}
     {v.ideas.length > 0 && !v.done ? <Ideas v={v} order={order} w={w}
       src={(id) => withBase(`/client/logo/${order}/idea/${id}`)} /> : null}
     {v.canMore ? <Send order={order} kind="more" label={w("more")} />

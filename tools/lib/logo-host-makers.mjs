@@ -83,13 +83,32 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     return { ok: true };
   }
 
+  /** The brief the client confirmed, when they have. */
+  function signedOf(list, name) {
+    const w = list.filter((e) => e.kind === 'brief-written').at(-1);
+    const ok = list.filter((e) => e.kind === 'brief-approved').at(-1);
+    return w && ok ? { text: w.text, by: w.by, name, said: ok.said,
+      date: ok.at.slice(0, 10) } : undefined;
+  }
+
+  /** The brief is written before any maker of designs. */
+  const brief = async (c, o) => {
+    const { dir, st } = await open(c, o);
+    const ready = await sheeted(st, c, o);
+    if (!ready.ok) return ready;
+    return ports(dir, { brief: st.get('brief.json'),
+      sheet: st.get('sheet.json'), client: c, order: o }).brief();
+  };
+
   /** One step of the real makers, with the sheet made first. */
   const step = (name, publish) => async (c, o, arg) => {
     const { dir, st } = await open(c, o);
     const ready = await sheeted(st, c, o);
     if (!ready.ok) return ready;
     const m = makers({ st, ...ports(dir, { brief: st.get('brief.json'),
-      sheet: st.get('sheet.json'), client: c, order: o }) });
+      sheet: st.get('sheet.json'), client: c, order: o,
+      signed: signedOf(await events(c, o),
+        st.get('sheet.json').tradeName.en) }) });
     const r = await m[name](c, o, arg);
     if (r.ok && publish) await publish(st, c, o);
     return r;
@@ -116,6 +135,7 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     // money is allowed by the order's own events, before any port is built
     maySpend: async (c, o) => makers({ st: (await open(c, o)).st })
       .maySpend(c, o),
+    brief,
     routes: step('routes', shown),
     adjust: step('adjust', shown),
     revise: step('revise', shown),
