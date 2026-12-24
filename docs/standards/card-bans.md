@@ -244,9 +244,7 @@ colours and two weights, and no rule, border or icon row.
 92. Never make the QR code larger than `14mm × 14mm`—smaller, crisp
     monochrome QR codes look far more tailored and scan effortlessly
     on modern phone cameras.
-93. Never use harsh pure `#000000` digital black if a deep
-    architectural obsidian (`#0A0A0C`) pairs better with warm
-    champagne gold (`#D4AF37` / `#E5B869`).
+93. Withdrawn (5bb): pure black is free to use on a card.
 94. Never overcrowd the logo's clear-space safe zone with adjacent
     text or QR codes.
 95. Never use inconsistent corner radius styles if using rounded
@@ -274,9 +272,7 @@ colours and two weights, and no rule, border or icon row.
    coloured stock is not ink; graphics, patterns and full-bleed
    pictures are (20).
 3. Item 93: the client's own palette leads (4sf: client work keeps
-   its concept's palette). Where the palette calls for black, use a
-   deep near-black such as #0A0A0C, never #000000; gold is the
-   owner's example, not a required accent.
+   its concept's palette). Black is free to use (5bb).
 4. Item 56: the default card is two faces, English on one and Arabic
    on the other (we write EN and AR by default); only the bilingual
    wordmark may appear on both.

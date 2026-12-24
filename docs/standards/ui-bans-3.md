@@ -42,8 +42,7 @@ owner's text word for word; part 2 is the lead's rulings.
 21. Never use more than two font families on a single product.
 22. Never fall back to unstyled system fonts (Arial, Times New Roman) or
     generic Roboto.
-23. Never use pure #FFFFFF text on pure #000000 backgrounds (causes visual
-    halation/eye strain).
+23. Withdrawn (5bb): pure black is free to use. Contrast rules stay.
 24. Never use low-contrast gray text (#999 on #FFF) that fails WCAG AA
     readability.
 25. Never leave tight line-height (1.0-1.1) on multi-line body paragraphs; use
@@ -80,8 +79,7 @@ owner's text word for word; part 2 is the lead's rulings.
 42. Never use muddy, heavy black CSS drop shadows (box-shadow: 0 10px 30px
     rgba(0,0,0,0.8)).
 43. Never use more than one primary accent color competing for attention.
-44. Never use pure #000000 void backgrounds without subtle tonal elevation
-    (#070709, #0D0D11).
+44. Withdrawn (5bb): pure black is free to use. Contrast rules stay.
 45. Never use harsh 1px solid opaque borders (#333333 or #CCCCCC) on modern
     dark/glass surfaces.
 46. Never apply backdrop-blur without a subtle 0.5px top-edge specular light
@@ -95,7 +93,7 @@ owner's text word for word; part 2 is the lead's rulings.
 50. Never allow two-stop CSS gradients to show visible color banding (use
     subtle grain/dithering).
 51. Never invert colors lazily for dark mode (dark mode requires re-tuned
-    elevation and contrast, not #FFFFFF -> #000000).
+    elevation and contrast, not a straight #FFFFFF -> #000000 swap).
 52. Never use harsh pure-white flashes during page loads or route transitions.
 53. Never mix warm grays (stone/sand) with cool grays (slate/zinc) on the same
     canvas.
@@ -404,8 +402,8 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   above, -0.01 to -0.02 em on headings of 20 to 40 px. Never any
   letter-spacing on Arabic, which breaks the joins; ALL CAPS rules do
   not apply to Arabic.
-- 44 and 4sf: the void is #08080A (inside the 070709 to 0D0D11 band);
-  brand inks sit above it; at most three elevations (59).
+- 5bb: no rule on how dark a ground is; at most three elevations
+  (59).
 - 67 against the 4sa WebGL rings: WebGL stays, with a budget: paused
   when off screen or the tab is hidden, device pixel ratio capped at
   2, a still fallback on low-power devices and under reduced motion,

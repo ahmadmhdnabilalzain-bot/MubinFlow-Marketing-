@@ -10,16 +10,16 @@ test('an exclusion does not run past its comma', () => {
   assert.ok(banned('no text, neon glowing sign').includes('neon'));
   assert.ok(banned('without logos, a stock photo of a team')
     .includes('stock'));
-  assert.ok(banned('no people, pure black backdrop')
-    .includes('void-colour'));
+  assert.ok(!banned('no people, pure black backdrop')
+    .includes('void-colour'), 'black is free (5bb)');
 });
 
 test('what a clause or a closed list keeps out is not asked for', () => {
   for (const said of ['No text, no neon, no pure black or white',
     'no text, logos or neon', 'No people, logos, or stock photos',
     'avoid neon and glowing purple']) {
-    assert.deepEqual(banned(said).filter((r) => ['neon', 'stock',
-      'void-colour'].includes(r)), [], said);
+    assert.deepEqual(banned(said).filter((r) => ['neon', 'stock']
+      .includes(r)), [], said);
   }
 });
 

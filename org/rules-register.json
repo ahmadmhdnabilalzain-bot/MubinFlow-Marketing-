@@ -543,7 +543,7 @@
     "Shadows: 4sd wins. A floating layer (dialog, menu, sheet) ",
     "gets its depth from a lighter surface, a top-edge specular ",
     "catch and a very soft ambient occlusion: large blur, at ",
-    "most 8 per cent, tinted with the page's ink, never black."
+    "most 8 per cent, tinted with the page's ink."
    ],
    "applies": [
     "page",
@@ -861,7 +861,8 @@
    },
    "words": [
     "Neutrals are tinted with the brand hue; never flat grey ",
-    "such as #888, never pure black #000 or pure white."
+    "such as #888, never pure white. Black is free to use ",
+    "(5bb)."
    ],
    "applies": [
     "page",
@@ -872,10 +873,6 @@
    "reason": [
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
-   ],
-   "also": [
-    "pure-black",
-    "white-on-black"
    ],
    "kinds": "website social-content social-campaigns ugc-photo-video"
   },
@@ -1761,11 +1758,11 @@
    },
    "words": [
     "Any flat light-mode card layout in our app or an in-app ",
-    "preview fails: it becomes dark obsidian glass (#08080A ",
-    "void, heavy backdrop blur, 0.5 px hairlines). A client's ",
-    "own site keeps the palette of the concept the client ",
-    "chose, but never flat template cards. #08080A is the ",
-    "deepest void; the brand inks sit above it."
+    "preview fails: it becomes dark obsidian glass (dark void, ",
+    "heavy backdrop blur, 0.5 px hairlines). A client's own ",
+    "site keeps the palette of the concept the client chose, ",
+    "but never flat template cards. The brand inks sit above ",
+    "the void."
    ],
    "applies": [
     "page",
@@ -2254,27 +2251,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-023",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 23,
-    "group": "Typography and readability"
-   },
-   "words": [
-    "Never use pure #FFFFFF text on pure #000000 backgrounds ",
-    "(causes visual halation/eye strain)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "white-on-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-024",
    "source": {
     "ledger": "4sh",
@@ -2702,27 +2678,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-044",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 44,
-    "group": "Color, surfaces and lighting"
-   },
-   "words": [
-    "Never use pure #000000 void backgrounds without subtle ",
-    "tonal elevation (#070709, #0D0D11)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "pure-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-045",
    "source": {
     "ledger": "4sh",
@@ -2862,8 +2817,8 @@
    },
    "words": [
     "Never invert colors lazily for dark mode (dark mode ",
-    "requires re-tuned elevation and contrast, not #FFFFFF -> ",
-    "#000000)."
+    "requires re-tuned elevation and contrast, not a straight ",
+    "#FFFFFF -> #000000 swap)."
    ],
    "applies": [
     "page"
@@ -11686,9 +11641,7 @@
     "card"
    ],
    "check": "code",
-   "gate": [
-    "card:text"
-   ],
+   "planned": "card-gates",
    "kinds": "logo-and-identity"
   },
   {

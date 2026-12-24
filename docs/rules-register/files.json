@@ -16922,7 +16922,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 8,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -109999,8 +109999,8 @@
    "kinds": "website",
    "words": [
     "binds, like the [never list](anti-patterns.md). Part 2 ( ⏎ ",
-    "- Do: never `#000`, `#fff`, `black`, `white`, `rgb(0 0 0)` ",
-    "or lightness"
+    "- Do: never `#fff`, `white` or lightness 1 as an opaque ",
+    "fill, text or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110011,7 +110011,7 @@
   },
   {
    "id": "skills/website-guide/minimum-bar.md",
-   "rules": 10,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "The [never list](anti-patterns.md) and [part ",

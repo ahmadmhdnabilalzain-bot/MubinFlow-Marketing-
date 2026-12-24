@@ -111,11 +111,12 @@ test('planted 43, 49, 50, 51, 55, 71, 72: mail, web, address, dates', () => {
 test('planted 58: tracking on Arabic', () => {
   has(run((c) => { c.back.lines[0].tracking = 0.1; }), 'ban-58');
 });
-test('planted 29, 76, 80, 93, 98: weights and colours and production', () => {
+test('planted 29, 76, 80, 98: weights and colours and production', () => {
   has(run((c) => { c.front.lines[2].font = 'light'; }), 'ban-29');
   has(run((c) => { c.front.lines[1].hex = '#c0392b'; }), 'ban-76');
   has(run((c) => { c.front.lines[1].hex = '#0000ff'; }), 'ban-80');
-  has(run((c) => { c.front.ground = '#000000'; }), 'ban-93');
+  assert.ok(!run((c) => { c.front.ground = '#000000'; })
+    .some((f) => f.startsWith('ban-93')), 'black is free (5bb)');
   has(run((c) => { c.front.cmyk = {}; }), 'ban-98 no-cmyk');
   has(run((c) => { c.front.vector = false; c.front.alpha = true; }),
     'ban-98 raster');
@@ -144,7 +145,7 @@ test('the item map equals the gates and covers the brief', () => {
   const items = Object.values(GATES).flat();
   for (const n of [1, 2, 74, 6, 7, 9, 11, 12, 13, 22, 15, 53, 91, 92, 3, 16,
     17, 96, 97, 26, 27, 29, 33, 34, 35, 36, 37, 41, 63, 42, 49, 50, 51, 56,
-    62, 69, 58, 60, 68, 72, 76, 80, 93, 52, 79, 88, 87, 98]) {
+    62, 69, 58, 60, 68, 72, 76, 80, 52, 79, 88, 87, 98]) {
     assert.ok(items.includes(n), `item ${n} has no gate`);
   }
 });

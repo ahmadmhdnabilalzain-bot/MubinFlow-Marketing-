@@ -8,8 +8,9 @@ import { premake } from './lib/pre-make.mjs';
 import { guidelinesOf } from './lib/plan-guidelines.mjs';
 
 test('banned words are faults even inside a "no ..." sentence', () => {
-  assert.equal(banFaults('Deep ink ground, no neon, no pure black.').length,
+  assert.equal(banFaults('Deep ink ground, no neon, no stock photo.').length,
     2);
+  assert.deepEqual(banFaults('A pure black #000 ground.'), []);
   assert.deepEqual(banFaults('Deep ink #10151C ground, cool light.'), []);
 });
 

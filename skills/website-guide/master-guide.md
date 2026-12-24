@@ -32,18 +32,16 @@ How you check, with your own tools only:
 - Check: pictures: name the three; accent seen elsewhere fails. CSS:
   the accent token is read only by action, link, active and focus rules.
 
-### G2. No pure black or white
-- Do: never `#000`, `#fff`, `black`, `white`, `rgb(0 0 0)` or lightness
-  0 or 1 in CSS, SVG, inline styles, canvas code or a WebGL clear or
-  background colour. Dark ground like `#0A0B0E` or `#111318` (L about
-  0.15 to 0.2); light ground like `#F8F9FA` or `#F4F2ED` (L about 0.95
-  to 0.98); text on dark L about 0.93 to 0.96 (colour tokens
-  (`skills/web-developer/frameworks/colour-tokens-oklch.md`) failure modes).
+### G2. No pure white
+- Do: never `#fff`, `white` or lightness 1 as an opaque fill, text or
+  WebGL clear colour. Light ground like `#F8F9FA` or `#F4F2ED` (L about
+  0.95 to 0.98); text on dark L about 0.93 to 0.96 (colour tokens
+  (`skills/web-developer/frameworks/colour-tokens-oklch.md`) failure
+  modes). Black and near-black are free to use (5bb); contrast rules stay.
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).
-- Check: no `site_check` id covers it; read the styles and scene code
-  (`setClearColor`, `scene.background`) with `site_workspace`: zero.
+- Check: `site_check` `pure white`.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand

@@ -13,7 +13,7 @@ made by a machine in two minutes; it reads as premium, crafted work.
 2. Shadows: 4sd wins. A floating layer (dialog, menu, sheet) gets its
    depth from a lighter surface, a top-edge specular catch and a very
    soft ambient occlusion: large blur, at most 8 per cent, tinted with
-   the page's ink, never black.
+   the page's ink.
 3. Motion: 4sd wins for layout, modals, sheets and tabs (springs at
    stiffness 300, damping 28, mass 0.8). A colour or opacity fade of
    150 ms or less may stay ease-out. Reduced motion turns both off.
@@ -48,7 +48,7 @@ Space and grid
 Colour
 - The accent covers at most about 10 per cent of any view.
 - Neutrals are tinted with the brand hue; never flat grey such as
-  #888, never pure black #000 or pure white.
+  #888, never pure white. Black is free to use (5bb).
 
 Components
 - Never ship a component library's defaults unstyled (the stock
@@ -169,7 +169,7 @@ Self-audit before any UI ships (code-checked)
    image or a 3D canvas.
 2. Any solid-fill element used as decoration or illustration fails.
 3. Any flat light-mode card layout in our app or an in-app preview
-   fails: it becomes dark obsidian glass (#08080A void, heavy
+   fails: it becomes dark obsidian glass (dark void, heavy
    backdrop blur, 0.5 px hairlines). A client's own site keeps the
    palette of the concept the client chose, but never flat template
-   cards. #08080A is the deepest void; the brand inks sit above it.
+   cards. The brand inks sit above the void.

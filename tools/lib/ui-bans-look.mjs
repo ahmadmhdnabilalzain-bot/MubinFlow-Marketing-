@@ -1,6 +1,6 @@
 // Colour, surface and artwork detectors (4sd, 4sf, 4sh 41-44).
 import {
-  inVoidBand, isDark, isPureBlack, parseColors, toHsl,
+  parseColors, toHsl,
 } from './ui-bans-color.mjs';
 import { balanced, declarations, lineIndex } from './ui-bans-css.mjs';
 
@@ -25,35 +25,6 @@ export function svgArt({ text, ext }) {
       ? 0 : box);
     if (sizedBox > 28) {
       out.push({ line: at(m.index), why: `<svg> of ${sizedBox} px (4sf)` });
-    }
-  }
-  return out;
-}
-
-function firstColour(value) {
-  return parseColors(value)[0];
-}
-
-// 4sh 44, 4sf: pure #000000 and off-band voids as a background.
-export function pureBlack({ text }) {
-  const out = [];
-  for (const d of declarations(text, BG)) {
-    const c = firstColour(d.value);
-    const word = /^\s*black\b/i.test(d.value);
-    if ((c && isPureBlack(c) && c.a > 0.9) || word) {
-      out.push({ line: d.line, why: 'pure black background (#000)' });
-    }
-  }
-  return out;
-}
-
-export function offBandVoid({ text }) {
-  const out = [];
-  for (const d of declarations(text, BG)) {
-    const c = firstColour(d.value);
-    if (c && c.a > 0.9 && !isPureBlack(c) && isDark(c) && !inVoidBand(c)) {
-      out.push({ line: d.line,
-        why: 'dark void outside #070709-#0D0D11; use #08080A' });
     }
   }
   return out;
