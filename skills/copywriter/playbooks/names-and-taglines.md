@@ -41,7 +41,8 @@ tagline is promised as part of an order.
   by the listener, it fails [judgment].
 - Arabic has no capital letters and no short vowels in print, so a
   Latin name written in Arabic letters can be read two ways. Test the
-  Arabic spelling aloud with the Gulf reader [judgment].
+  Arabic spelling with the listening tool or a fresh Arabic reader agent
+  [judgment].
 - A client brand written in Latin letters stays in Latin letters in
   Arabic copy; it is never transliterated unless the client's own
   Arabic name is in Arabic script (LEDGER 4pu). Other names: the
@@ -115,7 +116,8 @@ name sheet flags each finalist against these heads: descriptive, place
 name, a person's name, an Arabic or English rendering of a known brand.
 The flag is a prompt for the adviser, not a finding.
 1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
-   chosen once, spoken test (said once, written by a listener), meaning
+   chosen once, spoken test (said once by the listening tool and written back, or by
+   the client's own listeners), meaning
    in Arabic and in the client's other audience languages, and any
    negative or accidental reading found by the Arabic gate (4me).
 2. **Call for a search, never a verdict.** The deliverable lists "needs
