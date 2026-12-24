@@ -32,8 +32,8 @@ existing text from the client's previous site, as part of the order.
 - Write each page in the brand voice; read it aloud for rhythm.
 - Show the client the result, not the process: ask what is wrong in
   their words, then adjust within the two rounds.
-- Arabic goes through the Arabic editor and the Gulf reader before it is
-  shown, like every other piece.
+- Arabic goes through the Arabic gate (4me) before it is shown, like
+  every other piece; unchecked Arabic is never shown.
 
 ## Traps
 

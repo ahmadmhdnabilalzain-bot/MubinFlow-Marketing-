@@ -1,6 +1,7 @@
 # Ad and video script craft
 
-Use when a reel, ad, UGC video or film needs a spoken script. Explainer
+Use when a reel, ad or film needs a spoken script (UGC orders are held,
+4so: advice only). Explainer
 and launch shapes: [script shapes](../library/l8/ad-script-shapes.md). The
 fields the script step must return are in the
 [script fields](ad-script-fields.md); the hook bank is
@@ -200,13 +201,13 @@ exact wording to the creator [R] (see
 
 - Delivery has pitch, pace, volume, face and **pauses: one after the
   hook and one before the turn** [G].
-- Plan at about **150 words a minute (2.5 a second)**; fast energetic
-  reads reach 180, a calm read sits near 120 [G][B]. Sources give
+- Plan English at about **150 words a minute (2.5 a second)** and Arabic
+  at about 2 a second; fast energetic reads reach 180, a calm read sits near 120 [G][B]. Sources give
   different word counts for the same length, so time a real read
   instead of trusting a table [B][K][X].
 - Planning bands, spoken words with room for pauses and the end card
   [B][K][X]: 6 s about 8 to 12; 15 s about 25 to 37; 30 s about 60 to
-  80; 60 s about 120 to 150.
+  75; 60 s about 120 to 150.
 - A 15-second reel with no more than one loop is enough; do not stretch
   a short idea to fill a long slot [G][Z].
 

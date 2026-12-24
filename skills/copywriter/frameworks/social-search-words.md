@@ -19,8 +19,8 @@ Media Manager owns the plan and the posting.
 - **Google**: a video watch page needs a title and description unique
   to that video, and a stable thumbnail [S100].
 - **Instagram**: its caption limit is 2,200 characters, at most 5
-  hashtags (the app help page; the publishing API page still states 30
-  [S38]) and alt text up to 1,000 characters. That
+  hashtags (the app help page; the publishing API page still states 30,
+  see [platform specs](../../platform-specs/SKILL.md)) and alt text up to 1,000 characters. That
   Instagram search reads caption words and alt text more than
   hashtags is widely reported by practitioners; no Instagram page I
   could read states the ranking inputs [unverified]. The help pages
@@ -58,7 +58,7 @@ Media Manager owns the plan and the posting.
    No keyword list pasted under the post.
 5. **Hashtags**: three to five that a person searching would type;
    mix one broad, two specific, one place (Jumeirah, Al Quoz), and
-   one Arabic tag where the brief asks for Arabic. Number and format per the
+   one Arabic tag where the order includes Arabic. Number and format per the
    platform file in
    [platform specs](../../platform-specs/SKILL.md); do not restate
    limits here. Done when no tag repeats the caption's lead phrase
@@ -93,7 +93,7 @@ Media Manager owns the plan and the posting.
   search target" in the deliverable.
 - **A trend sound or hashtag outranks the topic phrase**: keep the
   topic phrase first; use the trend only where the post truly fits it.
-- **Brief asks for Arabic too**: two posts, each with its own lead phrase;
+- **Arabic chosen too**: two captions, each with its own lead phrase;
   a caption holding both languages halves each phrase's weight
   [judgment].
 - **Claim in the lead phrase** ("best", "cheapest", "painless"): the
