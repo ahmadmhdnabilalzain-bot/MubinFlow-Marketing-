@@ -2,20 +2,21 @@
 // `RunnerWiring.logo` is. A verified payment opens the order's file,
 // pays it through the verified event only (`paymentRecord`; the one
 // writer of paid), and runs the jobs table at once, so the concepts
-// are made now. The makers are the stand-ins that carry the pause of
-// visual making (4tr) and the hold on judging (4ts): no picture, no
-// model call, USD 0. The order's records are the host's own.
+// are made now. Only real makers may serve an order: while a port they
+// need is missing the order is held with the reason (logo-held.ts). The
+// order's records are the host's own.
 import {
-  logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder, standInMakers,
-  runJobs, type JobPorts, type LogoIntake, type RealKit,
+  logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder,
+  runJobs, type JobPorts, type LogoIntake, type LogoMakers,
+  type WebsiteOrderPorts,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
 import { paymentRecord } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
-import { keepLogoZip } from "./logo-zip";
-import { holdOrders } from "./outside-tools";
+import { heldMakers, logoMissing } from "./logo-held";
+import { holdOrders, noteHeld } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
 import { profiled, profileRecords } from "./client-profile";
@@ -53,14 +54,34 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
 export type LogoWiring = { machine: OrderMachine;
   jobs: Partial<JobPorts> };
 
-/** The logo order's machine and its jobs' ports. `real` is the real kit
- * maker, given only when visual making is open (4tr): the kit step then
- * builds the full kit (`buildKitFull`: mock-ups, signage and the rest). */
+/** Lists no order while the makers are not all there, so nothing runs
+ * and the client is told nothing; the team is told once a day. */
+function held(h: ProdHost, port: WebsiteOrderPorts,
+  reason: () => Promise<string>): WebsiteOrderPorts {
+  return { ...port, orders: async (c) => {
+    const list = await port.orders(c);
+    await noteHeld(h, c, "logo", list.length > 0);
+    const id = `logo-held:${h.time.iso().slice(0, 10)}`;
+    if (list.length && !await h.alerts.book.get(id)) {
+      await h.alerts.book.put({ id, rule: "tool-missing", client: null,
+        severity: "critical", subject: "logo makers",
+        raisedAt: h.time.iso(), sends: {},
+        message: `Logo orders are held: ${await reason()}.` });
+    }
+    return [];
+  } };
+}
+
+/** The logo order's machine and its jobs' ports. `real` are the real
+ * makers, once a host can give them all. */
 export function logoWiring(h: ProdHost, w: () => RunnerWiring,
-  owner: string, real?: RealKit): LogoWiring {
+  owner: string, real?: LogoMakers): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const makers = standInMakers(records, ev.list, keepLogoZip, real);
+  const reason = async () => (await logoMissing(w().env ?? {}))
+    .join("; ");
+  const port = logoOrderPorts(ev,
+    real ?? heldMakers(reason), h.time.iso);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",
@@ -81,10 +102,12 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
       await markLogoPaid(records, p.client, p.order,
         paymentRecord(p.order, p.event, p.at));
       const ran = await run(p.client, p.at);
-      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
+      return { ok: true, ...(ran[0] ? { first: ran[0] } : {}),
+        ...(real ? {} : { message: `logo: paid; held: ${
+          await reason()}` }) };
     } };
   return { machine,
-    jobs: { logoOrders: holdOrders(h, "logo",
-      logoOrderPorts(ev, makers, h.time.iso)),
+    jobs: { logoOrders: real ? holdOrders(h, "logo", port)
+      : held(h, port, reason),
       logoClient: { events: ev } } };
 }
