@@ -1390,6 +1390,14 @@
    ]
   },
   "intake-paid-search": {
+   "q.language": [
+    "Which language or languages should the ads be in: English, ",
+    "Arabic or both? Arabic is formal Arabic unless you want a ",
+    "dialect, and say which. UAE consumer law (Federal Law 15 of ",
+    "2020, article 26) asks for Arabic in adverts to consumers, ",
+    "with other languages beside it. This is not legal advice. ",
+    "The choice is yours."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? A few words or a voice note is enough."
