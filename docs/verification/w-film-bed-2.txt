@@ -1,0 +1,40 @@
+Bed ducking, library by mood, track measures: live runs, 24 December 2026
+
+1. The bed alone on two real library tracks, under a real voice file
+(espeak, -20.7 LUFS). Gain puts it 15 dB under the voice.
+komiku-fetch-dance gain -14.1 dB; over the under-speech level: under speech 
+(0.5-1.5 s) -0 dB, between (6-9 s) 9 dB
+lfm-sugar-and-coffee gain -18.3 dB; over the under-speech level: under 
+speech (0.5-1.5 s) -0.1 dB, between (6-9 s) 9 dB
+speech spans [[0,1.81819],[2.26327,4.00599],[4.40005,4.466939]] voice LUFS 
+-20.7
+
+2. Whole films: BED_ID=<track> node --import tsx
+   tools/genfilm-sound-proof.mjs small
+Real: ffmpeg, beat grid, grade, loudness, ducking, captions, prepared
+gate. Stood in: every paid door, the seat that picks the bed.
+
+== komiku-fetch-dance
+error: null
+file: 
+{"duration":"18.416667","streams":[{"codec_name":"h264","width":1080,"height
+":1920,"r_frame_rate":"24/1","nb_read_frames":"442"},{"codec_name":"aac","r_
+frame_rate":"0/0","nb_read_frames":"859"}],"loud":["I: -17.8 LUFS","Peak: 
+-1.9 dBFS"]}
+"gainDb":-7.6,"riseDb":9,"spans":[[0,1.82],[2.26,4.01]],"aimLufs":-14,"film"
+:{"integratedLufs":-17.8,"truePeakDb":-1.9},"underSpeechDb":15,"betweenDb":6
+}
+
+== lfm-sugar-and-coffee
+error: null
+file: 
+{"duration":"18.041667","streams":[{"codec_name":"h264","width":1080,"height
+":1920,"r_frame_rate":"24/1","nb_read_frames":"433"},{"codec_name":"aac","r_
+frame_rate":"0/0","nb_read_frames":"842"}],"loud":["I: -17.7 LUFS","Peak: 
+-2.0 dBFS"]}
+"gainDb":-10,"riseDb":9,"spans":[[0,1.82],[2.26,4.01]],"aimLufs":-14,"film":
+{"integratedLufs":-17.7,"truePeakDb":-2},"underSpeechDb":15,"betweenDb":6}
+
+The mix aim is -14 LUFS. These films speak for about 4 of 18 seconds;
+with the speech not lifted and the bed at most 6 dB under it, they
+read about -17.7. True peak -1.9 and -2.0 dBTP (limit -1.5).

@@ -50,7 +50,8 @@ async function publish(ctx: PinCtx, client: string,
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
   return once(ctx, client, i.idempotencyKey, "publish", i, (steps) =>
-    pinPublish(classed(ctx, post.rateClass), client, o.session, x, steps));
+    pinPublish(classed(ctx, post.rateClass, post.holds), client,
+      o.session, x, steps));
 }
 
 async function removePost(ctx: PinCtx, client: string, i: {

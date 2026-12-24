@@ -241,11 +241,12 @@ export function judgePage(times, changed) {
   return { ok: faults.length === 0, faults, slowestNewFps, peakFps: peak };
 }
 
-/** The publish context whose file check carries the post's class; a
- * film posted without one is refused by the checker. */
-export function classed(ctx, rateClass) {
+/** The publish context whose file check carries the post's class and
+ * each file's recorded holds; a film posted without a class is refused
+ * by the checker, and so is a still that no hold names. */
+export function classed(ctx, rateClass, holds) {
   const check = ctx.o.check;
   if (!check) return ctx;
   return { ...ctx, o: { ...ctx.o,
-    check: (i) => check({ ...i, rateClass }) } };
+    check: (i) => check({ ...i, rateClass, holds: holds?.[i.file] }) } };
 }

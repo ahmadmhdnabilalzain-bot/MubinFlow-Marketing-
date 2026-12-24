@@ -5,21 +5,21 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-99 commits touched the pool's map, scope, cards or door in the last day:
+108 commits touched the pool's map, scope, cards or door in the last day:
+- Refreshed files
+- Six bare approvals and asides print no rule; check it
+- Delete the client-send path (4uf): we send no campaigns, hold no lists
+- Regenerate after removing the password run
+- Refreshed files after eight joins; handover
 - Revert "Remove the list-send classes and the approved message flow"
 - Remove the list-send classes and the approved message flow
+- A type, and refreshed files after seven joins
 - Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
 - Handover, chat record, two types and refreshed files
-- Join languages, dates and the film's own approval; refresh
-- Pool proof: claims are listed only; unreachable files given a road
-- Mend ten found faults, each with a test that fails if it returns
-- Keep the tested social rule; refresh generated files
-- Regenerate after the merge
-- Join the Muse Video 2 guide and the title kit
-- Refresh generated files; one card per rule
+- Mend pool audit checks 3, 4 and 5
 
-Ingest journal: 4135 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4139 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 476 KB | 121982 |
-| review | 296 KB | 75711 |
-| plan | 261 KB | 66704 |
-| study | 624 KB | 159637 |
-| all | 253 KB | 64787 |
+| make | 477 KB | 122002 |
+| review | 296 KB | 75730 |
+| plan | 261 KB | 66723 |
+| study | 624 KB | 159656 |
+| all | 253 KB | 64807 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 413456 | 103364 |
+| stable door prefix (cached) | 413534 | 103384 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

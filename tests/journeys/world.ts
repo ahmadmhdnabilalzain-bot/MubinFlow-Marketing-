@@ -20,7 +20,8 @@ import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
-import { logoEvents, standInMakers }
+import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
 import { noPicture } from "./no-picture";
 import { signedPaid } from "./kit";
@@ -236,4 +237,16 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
+}
+
+/** The client reads their logo brief and types yes: only then is any
+ * design made. */
+export async function confirmLogoBrief(w: World, client: string,
+  order: string) {
+  const env = jobsEnv(w.h, w.wiring, "live") as unknown as JobEnv;
+  const ev = logoEvents(pgRecords(w.h.db, w.h.time.iso));
+  const r = await logoAct(env, ev, client, order,
+    { kind: "confirm-brief", text: "yes" }, w.h.time.iso());
+  if (!r.ok) throw new Error(`brief not confirmed: ${r.message}`);
+  await runJobs(env, client, w.h.time.iso());
 }

@@ -98,7 +98,10 @@ export async function main() {
   const symbols = DRY ? standInSymbols(standInGuide(out))
     : symbolPorts({ job: JOB, dir: jobDir, maxUsd: CAP,
       order: orderFile });
-  const m = makers({ st, ask, seatAsk, readBack, symbols });
+  // the brief of this made-up cafe is the fixture's; no agent writes it
+  const brief = async () => ({ ok: true, reviewer: 'stand-in',
+    brief: 'Zaytoon Cafe: the fixture brief.' });
+  const m = { ...makers({ st, ask, seatAsk, readBack, symbols }), brief };
 
   const WP = '../packages/worker-service/src';
   const { logoOrderPorts, logoJobs } = await import(`${WP}/logo-ports.ts`);
@@ -157,6 +160,9 @@ export async function main() {
   say(`signed Stripe test event: ${JSON.stringify(verified)}`);
   if (!verified.paid) fail('the verified event did not pay the order');
   await add({ kind: 'paid' });
+  s = await tick('after payment: the logo brief');
+  if (s.step !== 'brief-approval') fail(`no brief to confirm: ${s.step}`);
+  await add({ kind: 'brief-approved', said: 'yes', at: iso() });
   s = await tick('after payment: five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
   const sets = st.get('sets.json');

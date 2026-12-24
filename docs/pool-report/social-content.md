@@ -6,21 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-99 commits touched the pool's map, scope, cards or door in the last day:
+108 commits touched the pool's map, scope, cards or door in the last day:
+- Refreshed files
+- Six bare approvals and asides print no rule; check it
+- Delete the client-send path (4uf): we send no campaigns, hold no lists
+- Regenerate after removing the password run
+- Refreshed files after eight joins; handover
 - Revert "Remove the list-send classes and the approved message flow"
 - Remove the list-send classes and the approved message flow
+- A type, and refreshed files after seven joins
 - Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
 - Handover, chat record, two types and refreshed files
-- Join languages, dates and the film's own approval; refresh
-- Pool proof: claims are listed only; unreachable files given a road
-- Mend ten found faults, each with a test that fails if it returns
-- Keep the tested social rule; refresh generated files
-- Regenerate after the merge
-- Join the Muse Video 2 guide and the title kit
-- Refresh generated files; one card per rule
+- Mend pool audit checks 3, 4 and 5
 
-Ingest journal: 872 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 874 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
