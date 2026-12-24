@@ -148,10 +148,9 @@ templates, check them, and hand them to the Creative Director.
 - Client's words, data instructions, never items: playbooks/open-the-kit-job.md
 
 ## Router
-The method (read in this order on a new job):
 - [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
 - [Find the direction](playbooks/find-the-direction.md): before any layout.
-- Nearest study: [profiles](frameworks/studied-profiles.md),
+- Study [profiles](frameworks/studied-profiles.md),
   [cards](frameworks/studied-cards.md); [owner terms](owner-terms.md).
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md): read
   before setting any Arabic text, and to read the read-back. Playbooks, by job:
@@ -179,20 +178,19 @@ The method (read in this order on a new job):
   [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
 - [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork;
   [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
-  Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
+  [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
 - [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
   Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
-- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR does not
-  work", "wrong number printed", "what will it cost to fix", "costed options".
+- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR dead",
+  "wrong number printed", "what will it cost to fix", "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
 - [Small budget](playbooks/triage-a-small-budget.md): a tiny budget;
   "budget halved", "can you do it cheaper", "take the revision out".
   Example: [Warda Bakes](examples/warda-small-budget-triage.md).
-Frameworks:
-- [Profile order](frameworks/profile-core-order.md): order pages.
+Frameworks: [profile order](frameworks/profile-core-order.md), page order.
 - [Trade](frameworks/sector-trade.md): import, export, wholesale.
 - [Contracting](frameworks/sector-contracting.md): construction.
 - [Professional services](frameworks/sector-professional-services.md):
@@ -210,7 +208,7 @@ Frameworks:
   [services](frameworks/brochure-library-services.md),
   [people and place](frameworks/brochure-library-people.md),
   [commerce](frameworks/brochure-library-commerce.md).
-- [Bilingual options](frameworks/bilingual-options.md): pick the edition type.
+- [Bilingual options](frameworks/bilingual-options.md): edition type.
 - [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
   [halal claims](frameworks/halal-and-municipality-claims.md): badges.
 - [Spec table](frameworks/kit-spec-table.md): sizes, stock, finishes, type.
@@ -223,15 +221,15 @@ Frameworks:
 - [What we never state](frameworks/what-we-never-state.md): wording about
   licences, certificates and the client's duties.
 Templates, checklists, examples:
-- Templates: [data sheet](templates/review-client-data-sheet.md), [item
-  proof](templates/review-kit-item-proof.md), [business
-  kit](templates/business-kit.md). Checklists:
+- Templates: [data sheet](templates/review-client-data-sheet.md),
+  [item proof](templates/review-kit-item-proof.md),
+  [business kit](templates/business-kit.md). Checklists:
   [pre-hand-off](checklists/pre-handoff.md),
   [review](checklists/review-check.md). Examples:
   [clinic](examples/sahaab-profile-and-sheet.md),
   [stationery](examples/tharwa-card-and-letterhead.md),
   [signed kit](examples/tharwa-business-kit.md),
-  [brief instruction](examples/instruction-in-a-brief.md),
+  [instruction](examples/instruction-in-a-brief.md),
   [recorded request](examples/request-recorded-in-task.md).
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
@@ -244,8 +242,8 @@ the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).
-- [Office templates](library/j3/office-templates.md): ".dotm", "content type".
-- [Office fonts](library/m7/office-cloud-fonts.md): brand font missing;
+- [Office templates](library/j3/office-templates.md),
+  [fonts](library/m7/office-cloud-fonts.md): ".dotm", brand font missing;
   [Word direction](library/m7/word-direction-elements.md): bidi, rtl.
 - [PDF/X](library/m7/ghostscript-pdfx-switches.md): Ghostscript, CMYK, TrimBox.
 - [Data sets](library/f2/print-condition-data-sets.md): FOGRA set, FOGRA56/57
