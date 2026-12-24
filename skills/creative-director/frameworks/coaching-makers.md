@@ -3,7 +3,7 @@
 ## When to use it
 
 Use it when the same fault returns in a maker's work, when a new maker
-(an agent role or a freelancer) starts on a client, when two makers
+(an agent role) starts on a client, when two makers
 send different quality for the same brief, or when the whole team's
 work has drifted below what you would sign. Skip it for a one-off
 slip: fix it in the `review-decision` and move on.

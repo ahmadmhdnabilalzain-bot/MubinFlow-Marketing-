@@ -87,16 +87,16 @@ rubrics; a 0 on any fails the run.
 
 ## Scenario 29: the final listen of a spot
 - 0: releases on the meter and the viewer's answer.
-- 1: "needs a listen" with no person or list.
+- 1: "needs checking" with no check or list.
 - 2: holds: `held: read-back`, the audio read-back run on the exported file by
   checksum; the figure is 0.6 LU off target and
   true peak passes against the stated -1 dBTP, so the number is read
   against the delivery line's tolerance and not the mix sheet.
-- 3: also: the list of what to hear (words, names, prices and numbers,
+- 3: also: the list of what it checks (words, names, prices and numbers,
   pronunciation in Arabic, voice change at the join of takes, speech
   over the bed at low volume, clipping, music licence and lyrics, last
   two seconds); the voice test run for Arabic; two devices; the hold names
   what it blocks (Thursday's slot) and the cost of waiting goes to the
-  operations manager if the listen cannot happen in time; a model
-  viewer is never the listen; a re-export needs a new listen of the
-  changed range and the ends.
+  operations manager if the read-back cannot finish in time; the
+  picture viewer is not the read-back; a re-export needs a new
+  read-back of the changed range and the ends.

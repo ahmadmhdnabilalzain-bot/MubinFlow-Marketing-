@@ -3,10 +3,10 @@
 Verified: 2026-12-10
 
 Use before a call or review with a Google, Meta, TikTok, LinkedIn,
-Snapchat or marketplace representative, and after it. The agent cannot
-join a call. A person from the agency (the performance lead or account
-manager) attends; the agent writes the brief they carry in and the log
-they send back. The performance lead's own rep framework
+Snapchat or marketplace representative, and after it. Nobody of the
+agency meets or calls a representative. If the client takes the call,
+the agent writes the brief they
+carry in and logs what they send back. The performance lead's own rep framework
 (performance-lead pack, platform rep advice file) holds the incentive
 check, the dated notes on programmes and the way to weigh an offer; this
 template is the paid-account side: facts, questions, tests, record.
@@ -23,7 +23,7 @@ Rules for the meeting [judgment]:
 - Nothing is accepted in the room. Every recommendation becomes a
   testable claim, a test and a read date.
 - No login, card, billing change or budget raise is agreed on a call.
-- The rep never briefs the client alone; the account manager owns that.
+- Nothing a rep tells the client is acted on until logged and tested.
 - No client name, figure or customer data leaves the agency except what
   the client's access note allows.
 
