@@ -204,4 +204,8 @@ test('no picture is tracked by git', () => {
   const ignore = fs.readFileSync(path.join(path.dirname(
     fileURLToPath(import.meta.url)), '..', '.gitignore'), 'utf8');
   assert.match(ignore, /^clean-pool\/websites\/pictures\/$/m);
+  const tracked = execFileSync('git', ['ls-files',
+    'clean-pool/websites/pictures'], { cwd: path.join(path.dirname(
+    fileURLToPath(import.meta.url)), '..'), encoding: 'utf8' });
+  assert.equal(tracked, '');
 });

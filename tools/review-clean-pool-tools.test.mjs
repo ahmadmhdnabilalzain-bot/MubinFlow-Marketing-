@@ -10,6 +10,7 @@ import {
 } from './clean-pool-finder.mjs';
 import { check, fetchSheets } from './clean-pool-pictures.mjs';
 import { fill, missingSheets } from './clean-pool-sheets.mjs';
+import { rowProblems } from './lib/clean-pool-rows.mjs';
 
 const CASE = (time, load_ = '2.2 MB') => `# A case
 ## 3. The pictures
@@ -162,4 +163,24 @@ test('no sheets listed is not a filled store', async (t) => {
     await assert.rejects(fill({ root: p.root, env }), /no sheets/);
     await assert.rejects(missingSheets({ root: p.root, env }), /no sheets/);
   }
+});
+
+test('a picked timed row with no readable seconds fails', (t) => {
+  assert.match(found(t, { one: CASE('follows the wheel') }),
+    /one: speed row "Loader" has no readable seconds/);
+});
+
+const part3 = (cell) => ['| No. | Second | Look at |', '|---|---|---|',
+  `| 1-3 | ${cell} | x |`].join('\n');
+const rows = (cell, ...times) => rowProblems(part3(cell), { sheets: [
+  { stills: times.map((s) => ({ video: 'v.mp4', t: s })) }] }).join('\n');
+
+test('one second for several pictures claims every one', () => {
+  assert.equal(rows('desktop, 169', 169, 169.4, 169.9), '');
+  assert.match(rows('desktop, 169', 169, 169.4, 190), /picture 3 is at 190/);
+});
+test('"N on" starts at N and nothing is earlier', () => {
+  assert.equal(rows('desktop, 193.7 on', 193.7, 195, 199), '');
+  assert.match(rows('desktop, 193.7 on', 200, 201, 202), /picture 1 is at/);
+  assert.match(rows('desktop, 193.7 on', 193.7, 20, 199), /picture 2 is at/);
 });
