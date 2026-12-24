@@ -249,3 +249,9 @@ not edited. Faults to mend at source:
   checks a client's name for a UAE reader. Why: 4fq; naming not sold. Packs:
   `frameworks/words-that-shift-meaning.md` ("one word, six markets") in
   `skills/gulf-reader/` to check against 4fq.
+- docs/standards/skill-matrix-logo.md: linked
+  `docs/assessment/audit-49/brand.md`, not there. Removed.
+- Same file: routes read as drawn only; no row covers the generated symbol
+  and its vector master. Added a head note; L01 "draw" now "make". Why: 5be,
+  5bd. To add in code or by the lead: a row and proof for symbol generation
+  and vectorising; `tools/skill-matrix.test.mjs` fixes this file at 16 rows.
