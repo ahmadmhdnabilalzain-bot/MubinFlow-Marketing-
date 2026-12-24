@@ -10742,12 +10742,12 @@
   },
   {
    "id": "evals/ppc-specialist/m17-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "target cost with zero results over at least 30 days ",
-    "[judgment]. ⏎ leads which never reached the count. Fix ",
-    "tracking first."
+    "[judgment]. With ⏎ A client refuses tracking fixes and any ",
+    "stop-loss. Rescue, rebuild or stop?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84494,12 +84494,12 @@
   },
   {
    "id": "skills/marketing-strategist/playbooks/effectiveness-case.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "level, LEDGER 4a). The agent never claims an award or a ",
-    "rating. ⏎ - Client wants a bigger number: show the range ",
-    "and the method; never one"
+    "the media spend and what the client paid others, never our ",
+    "price: ⏎ level, LEDGER 4a). The agent never claims an ",
+    "award or a rating."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91633,7 +91633,7 @@
    "words": [
     "2. Never exceed the approved monthly budget or daily cap. ",
     "A daily ⏎ than once in 7 days, never above the plan total ",
-    "[judgment]. Inside"
+    "[judgment]. At level"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92591,7 +92591,7 @@
   },
   {
    "id": "skills/ppc-specialist/library/m17/rescue-an-account.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "one person [S11600]: advise a second, never a condition. ",
@@ -92658,7 +92658,7 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/audit.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "never a login or an invite; screenshots for what Connect ",

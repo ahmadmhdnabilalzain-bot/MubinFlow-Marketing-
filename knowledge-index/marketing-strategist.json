@@ -2320,7 +2320,7 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"2b07170a23",
+   "hash":"bcef151fad",
    "tags":[
    "results","test","case","report","shows","award","business","caused"
   ],"sections":[
@@ -2328,11 +2328,11 @@
    [11,2,"Trigger"],
    [16,2,"Evidence standards"],
    [27,2,"Steps"],
-   [77,2,"Choosing"],
-   [86,2,"More traps"],
-   [91,2,"Quality gate"],
-   [96,2,"Failure modes"],
-   [102,2,"Worked example"]
+   [78,2,"Choosing"],
+   [87,2,"More traps"],
+   [92,2,"Quality gate"],
+   [97,2,"Failure modes"],
+   [103,2,"Worked example"]
   ]},
   {"file":
    "family-statements.md",

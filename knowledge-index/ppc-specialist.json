@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e03c880914",
+   "hash":"812a2a15ad",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"f55bb5f7f7",
+   "hash":"0964f5709c",
    "tags":[
    "campaigns","reads","search","google","limits","spend","account",
    "budgets"
@@ -461,8 +461,8 @@
    [104,2,"Lift and test tools"],
    [110,2,"sitelook (the agency's own tool)"],
    [127,2,"adbuild (the agency's own tool)"],
-   [142,2,"spendwatch (the agency's own tool)"],
-   [174,2,"Google Ads settings read on the vendor pages, 2026-12-14"]
+   [143,2,"spendwatch (the agency's own tool)"],
+   [175,2,"Google Ads settings read on the vendor pages, 2026-12-14"]
   ]},
   {"file":
    "uae.md",
@@ -569,7 +569,7 @@
   ]},
   {"file":
    "daleel-build.md",
-   "hash":"712cc24d73",
+   "hash":"21b41f8677",
    "tags":[
    "dhabi","booked","call","search","applicable","arabic","days",
    "english"
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "guardrails.md",
-   "hash":"ed1a59be75",
+   "hash":"dfdf4de88a",
    "tags":[
    "budget","limits","rules","client","daily","levels","never","plan"
   ],"sections":[
@@ -1960,17 +1960,17 @@
   ]},
   {"file":
    "example-sama-rescue.md",
-   "hash":"9695af7e8f",
+   "hash":"5b8202fb82",
    "tags":[
-   "booked","tracking","visit","campaigns","search","spends","ceiling",
-   "clinic"
+   "tracking","booked","campaigns","visit","clinic","clinic's","counted",
+   "imported"
   ],"sections":[
    [1,1,"Worked example: Sama Dental, Dubai (invented)"],
    [10,2,"Hour 0 to 4"],
    [17,2,"Day 1 to 3"],
    [25,2,"Day 4 to 30"],
-   [33,2,"Result at day 30"],
-   [39,2,"Choosing, here"]
+   [34,2,"Result at day 30"],
+   [40,2,"Choosing, here"]
   ]},
   {"file":
    "index.md",
@@ -2011,17 +2011,18 @@
   ]},
   {"file":
    "rescue-an-account.md",
-   "hash":"3708e39149",
+   "hash":"e4ad7abae4",
    "tags":[
-   "account","spend","tracking","campaign","result","cost","rules","stop"
+   "account","tracking","campaign","spend","result","rules","cost",
+   "change"
   ],"sections":[
    [1,1,"Playbook: rescue an inherited failing account"],
    [13,2,"Inputs"],
    [27,2,"Steps"],
    [55,2,"Decision rules"],
-   [71,2,"Quality gate"],
-   [80,2,"Hand-in"],
-   [86,2,"Choosing"]
+   [73,2,"Quality gate"],
+   [82,2,"Hand-in"],
+   [88,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -2066,7 +2067,7 @@
   ]},
   {"file":
    "audit.md",
-   "hash":"43bf97bc17",
+   "hash":"85588751f7",
    "tags":[
    "campaign","account","audit","fits","search","spend","tracking",
    "history"
@@ -2086,9 +2087,9 @@
   ]},
   {"file":
    "build-from-plan.md",
-   "hash":"21a78c9642",
+   "hash":"8e6e65c52a",
    "tags":[
-   "campaign","checked","search","build","line","list","plan","groups"
+   "campaign","checked","list","plan","build","search","line","groups"
   ],"sections":[
    [1,1,"Playbook: build a Search campaign from the plan"],
    [10,2,"The idea"],
@@ -2300,21 +2301,21 @@
   ]},
   {"file":
    "launch-72h.md",
-   "hash":"8c61d4ebed",
+   "hash":"53511c948a",
    "tags":[
-   "spend","budget","hours","check","time","first","above","campaign"
+   "spend","budget","hours","check","client's","time","first","level"
   ],"sections":[
    [1,1,"Playbook: launch and watch the first 72 hours"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
    [38,2,"Decision points (what is an emergency)"],
-   [57,2,"What not to do"],
-   [63,2,"Quality gate"],
-   [67,2,"Output"],
-   [72,2,"Failure modes"],
-   [79,2,"Spend guardrail"],
-   [84,2,"Effort"]
+   [58,2,"What not to do"],
+   [64,2,"Quality gate"],
+   [68,2,"Output"],
+   [73,2,"Failure modes"],
+   [80,2,"Spend guardrail"],
+   [86,2,"Effort"]
   ]},
   {"file":
    "linkedin.md",

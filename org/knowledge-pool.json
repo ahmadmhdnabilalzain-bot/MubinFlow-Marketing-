@@ -836,31 +836,31 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848306
+   "bytes": 13848569
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249074
+   "bytes": 11249131
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130080
+   "bytes": 6130137
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523566
+   "bytes": 10523623
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571119
+   "bytes": 6571176
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11169294
+   "bytes": 11169599
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173728
+   "bytes": 10173785
   },
   "website/order-steps": {
    "files": 61,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491784
+   "bytes": 4492047
   },
   "social-content/rules": {
    "files": 34,
@@ -32251,9 +32251,9 @@
      "effectiveness-case.md": [
       "Playbook: an effectiveness case",
       "Verified: 2026-12-14 (method file; the Choosing...",
-      "ca32647379aa4b70",
+      "506dbd52d000acd9",
       "craft",
-      4852
+      4909
      ],
      "family-statements.md": [
       "Playbook: strategy statements for a family of p...",
@@ -35628,9 +35628,9 @@
     "SKILL.md": [
      "PPC Specialist",
      "You build and run paid campaigns on Google, Met...",
-     "569bf4cb22cf51a1",
+     "7f5009a8ed46e10a",
      "craft",
-     14952
+     14930
     ],
     "checklists": {
      "brief-edge-checks.md": [
@@ -35680,9 +35680,9 @@
      "daleel-build.md": [
       "Campaign build (`campaign-build`)",
       "currency AED; time zone Asia/Dubai.",
-      "f4dfbded8ae599ae",
+      "f060c7e2c9754f86",
       "studies",
-      7588
+      7551
      ],
      "rimal-report.md": [
       "Paid report (`paid-report`)",
@@ -35878,9 +35878,9 @@
      "guardrails.md": [
       "Guardrails: what an agent may do alone",
       "Use before any action that spends money, launch...",
-      "e7bb86d49f27b47c",
+      "20cf4d1e7adcf697",
       "craft",
-      5213
+      5249
      ],
      "incrementality.md": [
       "Incrementality: what the ads actually caused",
@@ -36347,9 +36347,9 @@
       "example-sama-rescue.md": [
        "Worked example: Sama Dental, Dubai (invented)",
        "Sama Dental is an invented clinic group in Duba...",
-       "c3135ec284960636",
+       "0751563e28c33326",
        "studies",
-       1697
+       1858
       ],
       "index.md": [
        "Account rescue, agency scorecard and tool stack...",
@@ -36375,9 +36375,9 @@
       "rescue-an-account.md": [
        "Playbook: rescue an inherited failing account",
        "Trigger: a client hands over a live Google or M...",
-       "faffa6906c724300",
+       "1c3f1c52ad2a1095",
        "studies",
-       4810
+       4949
       ]
      }
     },
@@ -36406,16 +36406,16 @@
      "audit.md": [
       "Playbook: audit an inherited account",
       "A client arrives with an existing Google, Meta...",
-      "5b894426e4b9a9ee",
+      "73a9b3fcaeeab42f",
       "craft",
-      5200
+      5260
      ],
      "build-from-plan.md": [
       "Playbook: build a Search campaign from the plan",
       "campaign, and you must turn it into an account.",
-      "64dda6624457853d",
+      "b2d4e945d530f0fe",
       "craft",
-      6780
+      6761
      ],
      "craft-comparison.md": [
       "Playbook: compare your plan blind with a leadin...",
@@ -36490,9 +36490,9 @@
      "launch-72h.md": [
       "Playbook: launch and watch the first 72 hours",
       "A `campaign-build` is signed off and the pre-la...",
-      "8b8045b551e317b2",
+      "5374f1066ed3fa06",
       "craft",
-      3301
+      3439
      ],
      "linkedin.md": [
       "Playbook: build LinkedIn",
@@ -36703,9 +36703,9 @@
     "tools.md": [
      "Tools the PPC specialist operates",
      "Verified: 2026-12-06",
-     "e92b145e26f0306a",
+     "b52c8372abc394c5",
      "craft",
-     11325
+     11380
     ],
     "uae.md": [
      "The UAE angle for paid media",
