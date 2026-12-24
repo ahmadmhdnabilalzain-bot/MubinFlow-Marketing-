@@ -258,6 +258,48 @@ describe("the home's surfaces and motion", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(new Set(widths).size).toBe(1);
   });
+  it("draws one corner: every layer of a picture takes its shape",
+    async () => {
+      await home();
+      const shape = await style(".home-frame", "corner-shape");
+      for (const [sel, pseudo] of [[".home-frame", "::before"],
+        [".home-frame", "::after"], [".home-clip", undefined]]) {
+        expect(await style(sel!, "corner-shape", pseudo)).toBe(shape);
+      }
+      // the waiting mark stays a circle
+      expect(await style(".home-frame > .home-glass", "corner-shape"))
+        .toBe("superellipse(1)"); // how "round" computes
+    });
+  it.each([[1440, 900], [1280, 800]])(
+    "stands the header on the page's edges, captions on one line, the "
+      + "column on the picture (%i)", async (width, height) => {
+      await page.setViewportSize({ width, height });
+      await home();
+      const box = (sel: string) => page.locator(sel).first()
+        .evaluate((el: Element) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, bottom: r.bottom };
+        });
+      const head = await box("header > div");
+      const own = await box(".home-look");
+      expect(Math.abs(head.left - own.left)).toBeLessThan(2);
+      expect(Math.abs(head.right - own.right)).toBeLessThan(2);
+      const captions = await page.locator(
+        ":is([data-testid=home-piece], [data-testid=home-lead]) > p")
+        .evaluateAll((all: Element[]) => all.map((e) => ({
+          lines: Math.round(e.getBoundingClientRect().height
+            / parseFloat(getComputedStyle(e).lineHeight)),
+          over: e.scrollWidth - e.clientWidth,
+          wide: e.scrollWidth, room: e.clientWidth })));
+      for (const c of captions) {
+        expect(c.lines, JSON.stringify(captions)).toBe(1);
+        expect(c.over, JSON.stringify(captions)).toBeLessThanOrEqual(0);
+      }
+      const side = await box("[data-testid=home-status]");
+      const picture = await box("[data-testid=home-lead] a");
+      expect(Math.abs(side.bottom - picture.bottom)).toBeLessThan(3);
+      await page.setViewportSize({ width: 1440, height: 900 });
+    });
   it("waits in the home's own shape", async () => {
     await home();
     await page.locator('a[href="/client/plan"]').first().click();

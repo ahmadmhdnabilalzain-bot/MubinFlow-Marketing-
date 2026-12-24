@@ -58,9 +58,16 @@ html[lang="ar"] .home-look h1 { letter-spacing: 0; line-height: 1.4; }
 .home-glass { color: #fff; background: rgb(12 14 19 / 0.55);
   backdrop-filter: blur(16px) saturate(1.5);
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.18); }
-.home-label { letter-spacing: 0.08em; }
+.home-label { letter-spacing: 0.08em; white-space: nowrap; }
+/* a tall tile is narrow: its caption steps down to keep to one line */
+.home-row > li { container-type: inline-size; }
+@container (max-width: 9rem) {
+  .home-label { font-size: 0.75rem; gap: 0.25rem; } }
 /* Arabic letters join: no tracking */
 html[lang="ar"] .home-label { letter-spacing: 0; }
+/* one radius, one clip: each layer of a picture takes its corner shape */
+.home-frame::before, .home-frame::after, .home-frame > .home-clip {
+  corner-shape: inherit; }
 .home-pull { translate: var(--pull-x, 0) var(--pull-y, 0); }
 a.home-frame:hover img { transform: scale(1.02); }
 /* the leading picture lights the ground behind it */
@@ -95,13 +102,21 @@ a.home-frame:hover img { transform: scale(1.02); }
 }
 @media (min-width: 1024px) {
   /* no wider than lets the lead (16:9) and the month's row, as high as
-     its column is wide over the sum of its ratios, share one screen */
-  .home-wide { margin-inline: calc(50% - min(50vw - 2.5rem, 44rem,
+     its column is wide over the sum of its ratios, share one screen; the
+     header stands on the same two edges */
+  .app-scope:has(.home-look) { --home-half: min(50vw - 2.5rem, 44rem,
     max(32rem, (100dvh - 15rem) / (0.5625 + 1 / var(--row-sum, 4)) / 2
-      + 12.25rem))); }
+      + 12.25rem)); }
+  .home-wide { margin-inline: calc(50% - var(--home-half)); }
+  .app-scope:has(.home-look) header > div {
+    max-width: calc(2 * var(--home-half)); padding-inline: 0; }
   .home-top { display: grid; gap: 1.25rem 2.5rem;
     grid-template-columns: minmax(0, 1fr) 22rem; }
-  .home-side { grid-column: 2; grid-row: 1; }
+  /* spread on the picture's height: the last line ends with it (the
+     margin is the caption under the picture) */
+  .home-side { grid-column: 2; grid-row: 1; justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.625rem; }
   .home-under { grid-column: 1; grid-row: 2; }
   .home-beside { grid-column: 2; grid-row: 2; }
 }

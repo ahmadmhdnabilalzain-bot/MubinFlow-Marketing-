@@ -34,7 +34,8 @@ export function PiecePicture({ w, words, lead = false }: { w: Work;
     {lead ? // eslint-disable-next-line @next/next/no-img-element
       <img src={withBase(w.src)} alt="" aria-hidden
         className="home-glow" /> : null}
-    <span className="block size-full overflow-hidden rounded-[inherit]">
+    <span className={"home-clip block size-full overflow-hidden "
+      + "rounded-[inherit]"}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={withBase(w.src)} alt={w.alt} lang={w.altLang} data-fade
         srcSet={srcSetOf(withBase(w.src))}
@@ -57,8 +58,8 @@ export function PiecePicture({ w, words, lead = false }: { w: Work;
 
 export function PieceNote({ w, words, locale }: { w: Work;
   words: PieceWords; locale: string }) {
-  return <p className={"home-label m-0 mt-2 flex flex-wrap "
-    + "gap-x-2 text-[0.875rem] leading-snug md:text-[1rem]"}>
+  return <p className={"home-label m-0 mt-2 flex "
+    + "gap-x-1.5 text-[0.8125rem] leading-snug md:text-[0.875rem]"}>
     <span className="font-semibold">{dayOf(locale, w.day)}</span>
     <span className="text-app-text-3"
       lang={w.place === "website" ? undefined : "en"}>{w.place === "website"

@@ -81,7 +81,8 @@ describe("the home banner and the tiles", () => {
   it("says something waits when the tile counts it", async () => {
     const h = await banner(2, 1);
     expect(h).toContain('data-state="needs"');
-    expect(h).toContain("Something waits for you");
+    expect(h).toContain("2 things wait for you");
+    expect(h).toContain("2 approvals");
     expect(h).toContain('href="/client/waiting"');
   });
   it.each(["en", "ar"] as const)("names open questions as such (%s)",

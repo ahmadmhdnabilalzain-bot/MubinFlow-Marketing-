@@ -176,6 +176,39 @@
    "count": [
     "{n} things wait for you. Each moves on once you ",
     "pay, approve or answer it."
+   ],
+   "count-title": [
+    "{n} things wait for you"
+   ],
+   "count-title-one": [
+    "1 thing waits for you"
+   ],
+   "kind-pay": [
+    "{n} payments"
+   ],
+   "kind-pay-one": [
+    "1 payment"
+   ],
+   "kind-approve": [
+    "{n} approvals"
+   ],
+   "kind-approve-one": [
+    "1 approval"
+   ],
+   "kind-doc-one": [
+    "1 document"
+   ],
+   "kind-step": [
+    "{n} steps"
+   ],
+   "kind-step-one": [
+    "1 step"
+   ],
+   "kind-post": [
+    "{n} posts"
+   ],
+   "kind-post-one": [
+    "1 post"
    ]
   },
   "signup-change": {

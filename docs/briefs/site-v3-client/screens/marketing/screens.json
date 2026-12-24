@@ -9,8 +9,8 @@
   {
     "id": "marketing-dashboard-ar",
     "file": "marketing-dashboard-ar.png",
-    "title": "Client home (Arabic)",
-    "shows": "The same home in Arabic, right to left.",
+    "title": "Client dashboard (Arabic)",
+    "shows": "The same dashboard in Arabic, right to left.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -87,7 +87,7 @@
     "id": "marketing-dashboard-ar-phone",
     "file": "marketing-dashboard-ar-phone.png",
     "title": "Home, Arabic (phone)",
-    "shows": "The same phone home in Arabic, right to left.",
+    "shows": "The order's two top cards, whole.",
     "label": "Example: demo with fictional data"
   },
   {

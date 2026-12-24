@@ -68,8 +68,11 @@ describe("2: what waits is named", () => {
   it("counts several, and never says looked at", async () => {
     const h = await banner({ waiting: 2, openQuestions: 0,
       owed: [{ id: "o1", failed: false }] });
-    expect(h).toContain("Something waits for you");
-    expect(h).toContain("3 things wait");
+    // the count is the heading, said once, with what they are under it
+    expect(h).toContain("3 things wait for you");
+    expect(h.replace(/<[^>]+>/g, " ").replace(/ +/g, " "))
+      .toContain("1 payment , 2 approvals");
+    expect(h).not.toContain("Something waits");
     expect(h).not.toMatch(/looked at/);
   });
   it.each([[0, 1, false, 0, "one"], [0, 0, true, 0, "docs"],

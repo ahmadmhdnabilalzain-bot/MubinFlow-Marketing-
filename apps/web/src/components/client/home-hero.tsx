@@ -28,7 +28,7 @@ export function HomeHero({ w, order, heading = null }: { w: HeroWords;
       <h2 className="sr-only">{w.orderTitle}</h2>
       <p className={"m-0 flex flex-wrap items-center gap-x-3 "
         + "text-[0.9375rem] text-app-text-2"} dir="auto">
-        <span>{order.tier}{"\u00a0·\u00a0"}<bdi>{order.period}</bdi></span>
+        <span>{order.tier}<bdi className="block">{order.period}</bdi></span>
         {order.action || order.job ? <Link className={"app-focus "
           + "inline-flex min-h-11 items-center gap-1 font-medium "
           + "text-app-ink underline underline-offset-4"}

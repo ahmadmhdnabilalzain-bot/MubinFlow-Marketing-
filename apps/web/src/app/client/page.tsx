@@ -81,7 +81,8 @@ export default async function ClientHome() {
     kinds: [latest.stage], paymentsOn: pay,
     payable: payable(latest.id) }) : null;
   const ao = await getTranslations("app.orders");
-  const ord = await getTranslations("me.tier.name");
+  // the client knows the service's name, not our tier names
+  const service = (await getTranslations("shell"))("brand");
   const closed = shut ? { title: ao("closedNew"),
     go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
   const stages = Object.fromEntries(["received", "in-progress",
@@ -90,8 +91,7 @@ export default async function ClientHome() {
     stages[now.stage] = ps(now.code === "payment-failed"
       ? "payment-failed" : "awaiting-payment");
   }
-  const order = latest && now ? { tier: ord.has(latest.tier as never)
-    ? ord(latest.tier as never) : latest.tier, stage: now.stage,
+  const order = latest && now ? { tier: service, stage: now.stage,
   job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: range(locale, latest.period.start, latest.period.end) } : null;
@@ -118,7 +118,9 @@ export default async function ClientHome() {
   const row = works.filter((w) => w !== lead)
     .reduce((sum, w) => sum + RATIO[w.shape], 0);
   return <div className="home-look home-wide"
-    style={row ? { ["--row-sum" as string]: row } : undefined}>
+    >
+    {/* the header above takes the same width as the page */}
+    {row ? <style>{`.app-scope{--row-sum:${row}}`}</style> : null}
     <HomeMotion />
     <HomeViewer words={{ close: ui("close"), previous: ui("previous"),
       next: ui("next"), play: ui("play"), pause: ui("pause") }}

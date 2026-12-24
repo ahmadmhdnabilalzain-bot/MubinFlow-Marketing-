@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../app";
 import { bannerOf, type OwedOrder } from "../../lib/home-waits";
@@ -45,14 +46,22 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     docs: Boolean(docs), questions: openQuestions,
     step: Boolean(step), ...(steps ? { steps } : {}),
     closed: Boolean(closed), waitingUs });
+  // what the things are, under the heading that counts them
+  const kinds = (parts: [string, number][]) => parts
+    .filter(([, x]) => x > 0)
+    .map(([k, x], i) => <Fragment key={k}>{i ? ", " : null}
+      {held(x === 1 ? `kind-${k}-one` : `kind-${k}`, { n: x })}</Fragment>);
+  const counted = (x: number) => lang === "ar" ? a("needsTitle")
+    : held(x === 1 ? "count-title-one" : "count-title", { n: x });
   const all = { href: "/client/waiting", label: a("needsAction") };
   // posts wait on the month's own page: said before mere questions
   const month = posts && ["ask", "clear", "waiting-us"].includes(kind)
-    ? { title: a("needsTitle"), lead: held("count", { n: posts.n }),
+    ? { title: counted(posts.n), lead: kinds([["post", posts.n]]),
       go: { href: posts.href, label: a("needsAction") } } : null;
   const view = month ?? {
-    several: () => ({ title: a("needsTitle"),
-      lead: held("count", { n: things }), go: all }),
+    several: () => ({ title: counted(things), lead: kinds([
+      ["pay", owed.length], ["approve", waiting], ["doc", docs ? 1 : 0],
+      ["step", steps ?? (step ? 1 : 0)]]), go: all }),
     pay: () => ({ title: s(owed[0]!.failed ? "payment-failed"
       : "awaiting-payment"), lead: p("waits"), go: {
       href: `/checkout/${client}?order=${owed[0]!.id}`,
