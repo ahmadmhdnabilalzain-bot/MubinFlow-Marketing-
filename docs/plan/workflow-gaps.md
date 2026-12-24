@@ -120,7 +120,7 @@ All journeys: 22 open, 104 proven.
 - **WEB-AR** client lines in Arabic: proven, unit W-M2
   - code:
     packages/contract/src/marketing-client-arabic.ts:marketingClientLine
-  - test: tests/journeys/website-launch.test.ts:website launch journey
+  - test: tests/journeys/website-launch-walk.ts:website launch journey
   - live: docs/verification/w-arabic-gate.txt
 
 ## Logo, cards, signatures, stamps (logo): 2 open, 15 proven

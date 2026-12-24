@@ -244,6 +244,7 @@
     "tools/lib/drawn-lines.mjs",
     "tools/lib/page-review-words.mjs",
     "tools/lib/practice-gate.mjs",
-    "tools/lib/site-product-page.mjs"
+    "tools/lib/site-product-page.mjs",
+    "tools/lib/clean-pool-rows.mjs"
   ]
 }
