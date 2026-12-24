@@ -3,6 +3,7 @@
 // director's sign-off gate (no person of ours gives a go, LEDGER 4qp).
 // The writer, the image call and the judge are fakes; the order and the
 // gates of the flow are the real ones.
+import { standInReading } from './lib/prompt-write.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,7 +65,9 @@ async function filed(name) {
 function fakes(ids, table = {}) {
   const seen = { ask: 0, image: 0, floor: 0, subjects: [] };
   const tag = { current: '' };
-  return { seen, ask: async ({ task }) => {
+  return { seen, ask: async (q) => {
+    if (q.review) return standInReading(q);
+    const { task } = q;
     seen.ask += 1;
     const hex = /Palette hex values to name: (.*)/.exec(task)[1];
     return { text: `A 16:9 desktop shot, header and hero, with `

@@ -14,6 +14,7 @@ import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { makeImage } from './preview-image.mjs';
+import { onRecord } from './prompt-write.mjs';
 import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
 import { withUsage } from './usage.mjs';
@@ -125,7 +126,7 @@ async function paidRun(cards, i, model) {
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
-    { image: (a) => makeImage(a), ask: claudeAsk, model }));
+    { image: onRecord(i.out, (a) => makeImage(a)), ask: claudeAsk, model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */

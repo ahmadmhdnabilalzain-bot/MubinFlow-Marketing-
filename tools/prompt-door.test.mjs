@@ -5,7 +5,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { code, walk } from './lib/door-scan.mjs';
+import { guidelinesOf } from './lib/plan-guidelines.mjs';
+import { PAID_HOSTS } from './lib/usage-meter.mjs';
+import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
+  from './lib/usage.mjs';
 import { buildRecord, fileRecord, makerCall, recordFaults, requiredGuides,
+  RECORD_FILE,
   speechRecord, takeRecord } from './lib/prompt-record.mjs';
 
 const NANO = 'google/nano-banana-3';
@@ -108,4 +115,67 @@ test('a set of candidates of one reviewed prompt is declared', () => {
   assert.equal(takeRecord(r, dir).why, undefined);
   assert.equal(takeRecord(r, dir).why, undefined);
   assert.ok(takeRecord(r, dir).why);
+});
+
+// Every maker host is paid through the gateway, where the door stands: a
+// new file that calls one with its own request fails here (5bq, 5br).
+const MAKER_HOSTS = Object.entries(PAID_HOSTS).filter(([, p]) =>
+  ['fal', 'google', 'elevenlabs', 'higgsfield', 'runpod'].includes(p))
+  .map(([h]) => h.replace(/\./g, '\\.'));
+const HOST = new RegExp(`(?<![\\w.-])(${MAKER_HOSTS.join('|')})(?![\\w-])`);
+// `fetch(url: string)` is a type's method, not a call
+const OWN_CALL = /(?<![.\w])fetch\((?!\w+: )|https?\.request\(|\bcurl\b/;
+const GATE = /gated(Fetch|Http)\b/;
+const pastDoor = (text) => {
+  const t = code(text);
+  return HOST.test(t) && OWN_CALL.test(t) && !GATE.test(t);
+};
+
+test('no source file calls a maker host past the gateway', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+    '..');
+  const found = ['tools', 'packages', 'apps', 'engines']
+    .flatMap((d) => walk(path.join(root, d)))
+    .filter((f) => pastDoor(fs.readFileSync(f, 'utf8')))
+    .map((f) => path.relative(root, f));
+  assert.deepEqual(found, []);
+});
+
+test('the scan catches a new file that pays a maker itself', () => {
+  assert.ok(pastDoor('await fetch("https://api.elevenlabs.io/v1/music");'));
+  assert.ok(pastDoor('fetch("https://api.runpod.ai/v2/x/run");'));
+  assert.ok(!pastDoor('gatedFetch("https://queue.fal.run/x");'));
+});
+
+test('the gateway refuses, before it pays, what has no record', async () => {
+  const root = tmp();
+  const ctx = { job: 'INT-door-test', step: 'gen',
+    role: 'generation-specialist',
+    service: 'logo-and-identity', root, checklist: guidelinesOf().files,
+    planId: 'plan-1' };
+  writeCap(jobDir(root, 'INT-door-test'), 100);
+  // the plan call a render names, as the loop's writer leaves it (4tz)
+  fs.appendFileSync(path.join(jobDir(root, 'INT-door-test'), USAGE_FILE),
+    `${JSON.stringify({ callId: 'plan-1', outcome: 'ok', delivered: true,
+      pool: { segments: ['s1'] } })}\n`);
+  const real = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (url) => {
+    sent.push(String(url));
+    return new Response('{"request_id":"r1"}', { status: 200 });
+  };
+  const pay = (prompt) => withUsage(ctx, () => gatedFetch(
+    `https://queue.fal.run/${NANO}`, { method: 'POST',
+      body: JSON.stringify({ prompt }) }));
+  try {
+    await assert.rejects(pay(PROMPT), /no written record/);
+    fileRecord(good());
+    await assert.rejects(pay(`${PROMPT} No text.`), /is refused/);
+    assert.deepEqual(sent, [], 'nothing went out');
+    await pay(PROMPT);
+    assert.equal(sent.length, 1);
+    assert.ok(fs.existsSync(path.join(jobDir(root, 'INT-door-test'),
+      RECORD_FILE)), 'the record is filed with the job');
+    await assert.rejects(pay(PROMPT), /no written record/);
+  } finally { globalThis.fetch = real; }
 });
