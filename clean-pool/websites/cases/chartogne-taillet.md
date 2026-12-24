@@ -11,7 +11,7 @@ Seen live: our own desktop and phone walks, recorded and read in stills.
 One idea: the map of the growing land is the shop window.
 - One engraving style carries village, plots, history and tiles.
 - Colour is held back, then floods in when you choose a plot.
-- Every change uses the same three moves: letters, tiles, dots.
+- Most changes use the same three moves: letters, tiles, dots.
 
 ## 3. The pictures
 In the store, listed in `pictures.json`: `chartogne-taillet-1-visit.webp`,
@@ -70,22 +70,25 @@ passes from Enter to a usable village.
 - **Root drawing.** A vine root draws itself as you scroll past named soil
   layers. A line drawing revealed by scroll.
 - **Bottle.** A photographed bottle with a soft shadow that rises into view.
+  A real photograph on its own layer, raised into place.
 
 ## 7. Light, material, colour, type, layout
 - Light: flat paper light, no hard shadows.
 - Material: ink on cream paper; photographs only for soil, barrels, bottles.
 - Colour: cream #f6ead2, ink near #1e1e1e, brick red #c65a5a for pointer and
   chapter titles; full colour only in the painted plot and photos.
-- Type: one classical serif (Sabon) in wide-spaced capitals; titles about
-  80 px, menu words 55 px, body under 20 px.
+- Type: one classical serif (Sabon) in wide-spaced capitals. Capitals on
+  2560 x 1440 frames: plot and page titles 72 px (5.0% of the height), menu
+  words 74 px (5.1%), body about 22 px (1.5%).
 - Layout: centred, very wide margins; "Menu" top left, "Map" top right; the
   plot names in one thin row at the foot.
 
 ## 8. Pointer, sound, phone, load
-- Pointer: a dot trailed by a red square that shrinks into what you pick.
+- Pointer: a dot trailed by a square that shrinks into what you pick: brick
+  red, dark grey over plots and lists.
 - Sound: a note control, but sound starts after "Enter", unasked, and is
   heard from 25 to 139 s and on the plot page, not on menu or wines.
-- Phone: same pieces stacked upright; the red square sits over the logo
+- Phone: same pieces stacked upright; the red square sits top centre
   (stills 26-29); labels overlap text on reading pages.
 - Load (study): full load 6.6 s on phone, 17 s on desktop in a software browser.
 
@@ -100,7 +103,7 @@ Take this:
 Go further: from a plot, show which bottle comes from it and where to get it
 in one press.
 Not ours:
-- An age gate and an 8 s opening before the map (B27).
+- An age gate and an 8 s opening before the village (B27).
 - Sound that starts without a press on a sound control (B30).
 - Small body text on wide screens (B11).
 - A cookie bar that covers the foot links (B32).

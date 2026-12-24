@@ -27,7 +27,7 @@ Each shows its number and the second of its film.
 | 8-9 | stream 0.3, 3.6 | poll of five cities; snow rider, falling emoji |
 | 10-15 | worlds 1.6 to 2.5 | change: the city name swells, flies up |
 | 16-21 | worlds 3.1 to 3.8 | change: slanted wipe brings the next city |
-| 22-25 | phone 1 to 12 | pass: swipe a design, type a name, it prints |
+| 22-25 | phone 1 to 12 | pass: swipe a design, the name shows on the pass |
 
 ## 4. What happens, second by second
 Worlds film (27.6 s):
@@ -47,7 +47,7 @@ the pass as you type.
 |------------|------------|----------|----------------|--------|
 | Name swells, then leaves | the visit | about 0.6 s | slow, fast | timed |
 | Slanted wipe | drag or time | about 0.6 s | quick, soft end | timed |
-| "Watch the show" | last city | appears first | quick | timed |
+| "Watch the show" | last city | appears first | not measured | film |
 | Ticker | by itself | endless | even | film |
 | View sway | drag | with the hand | follows | film |
 | Phone pass swipe | finger | about 0.3 s | snaps | study |
@@ -56,7 +56,8 @@ and frame rate were not seen.
 
 ## 6. Effects, and how each is made
 - **A world per city.** A stylised landmark scene in one colour, the camera
-  low and fixed. Real low-detail models in three.js, one light mood each.
+  low, swaying a little with the drag. Real low-detail models in three.js,
+  one light mood each.
 - **Name as object.** Fat glossy letters for Milan, pixel type for New York,
   neon tubes for Shanghai. Real extruded 3D letters or made pictures of them.
 - **Name lift-off.** It puffs up before it goes, so the eye is warned. A
@@ -73,7 +74,9 @@ and frame rate were not seen.
 - Material: glossy inflated letters, mirror water, flat shaded buildings.
 - Colour: one ruling colour per world; acid yellow for links and buttons.
 - Type: a new display face for each city; tiny spaced mono for ticker and
-  labels; a tall condensed yellow call to action.
+  labels; a tall condensed yellow call to action. Capitals on 1920 x 1080
+  frames: call to action 155 px (14% of the height), ticker 23 px (2.1%),
+  labels 13 px (1.2%).
 - Layout: name dead centre; drag control and small square at the foot;
   ticker along the bottom; top left a destination code (JFK, ICN, PVG).
 
@@ -96,4 +99,4 @@ there, with a press to see it.
 Not ours:
 - A worlds tour that shows no product until the stream (B18).
 - Tiny grey labels and ticker text (B11).
-- Neon violet gradients as the whole mood (B6).
+- Neon violet glow (Shanghai) as a mood (B6).

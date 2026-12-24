@@ -39,7 +39,8 @@ From the walk film (10 s), which jumps between places:
 - 0 to 0.4 s: the name rises out of a hidden line over the beach.
 - 1.5 to 1.7 s: a small outlined button fades in under it.
 - 2 s: the orange garden; a print trail already lies on the white path.
-- 4 s: the camera closes on a white bag plinth; name and "Discover" fade in.
+- 4 s: the camera has closed in on a white bag plinth; the name and
+  "Discover" appear at 4.5 to 5 s.
 - 5.5 s: a white spiral stair with a rainbow, then water and rocks.
 - 7.5 s: a sandal on a stone stack; "drag for 360 view" hovers beside it.
 Other films show a water hall with a fan, a relief wall of carved animals
@@ -86,8 +87,10 @@ grey block models, camera paths drawn as curves).
 - Material: rough grey rock, matte white animals and walls, clear water.
 - Colour: sky blue, sand, saturated orange against white and toile blue; an
   evening sea in pink on the phone.
-- Type: a tall condensed white sans for the name (about two fifths of the
-  width) and product titles; tiny light sans for links; serif house logo.
+- Type: a tall condensed white sans for the name (about half of the width)
+  and product titles; tiny light sans for links; serif house logo. Capitals
+  on 1920 x 1080 frames: name 188 px (17% of the height), product title
+  33 px (3.1%), small lines 12 px (1.1%).
 - Layout: full bleed scene; product name, line, size, colour dots and link
   bottom left; logo top left or centre; two links top right.
 

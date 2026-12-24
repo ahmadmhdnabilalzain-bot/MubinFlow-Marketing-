@@ -12,7 +12,7 @@ show how a thing moves, not how fast the live page runs.
 ## 2. Why it is the standard
 One idea: opening the product is the first event, and it is yours.
 - The visitor's scroll lifts the cap; the red bullet appears.
-- The lipstick never leaves the middle: films and faces circle it.
+- In the product section the lipstick stays in the middle as films circle.
 - One red carries product, films, type and ground.
 
 ## 3. The pictures
@@ -25,7 +25,7 @@ film.
 | 1-2 | product 0.1, 1.7 | name in red, the closed black case |
 | 3-4 | product 2.7, 3.6 | cap lifting; the open red lipstick |
 | 5-6 | product 6, 9 | films circling it, "shop now" |
-| 7-8 | shades 1.5, 6 | "68 shades", a row of models in many colours |
+| 7-8 | shades 1.5, 6 | "68 shades", a row of lipsticks in many shades |
 | 9-10 | campaign 2.5, 18.5 | the live film: a face, the case in hand |
 | 11-16 | product 2.2 to 3.3 | change: the cap comes off |
 | 17-22 | product 7.4 to 8.4 | change: the ring of films turns one card |
@@ -83,10 +83,12 @@ Read from the films; the maker calls it real-time 3D.
 - Material: gloss black, chrome, matte or satin bullet.
 - Colour: near-white #f8f8f8 for the product; deep red #990118 for the
   gallery; black for the shade headline. Two grounds only.
-- Type: high-contrast serif in spaced capitals (the name about a third of
-  the screen width); spaced sans for "68 shades"; product notes tiny.
-- Layout: product dead centre, about half the screen high; headline above;
-  one white pill "shop now" fixed bottom centre.
+- Type: high-contrast serif in spaced capitals; spaced sans for "68 shades";
+  product notes tiny. In the film's 1166 x 753 page window the name's
+  capitals are 49 px (6.5% of its height, 44% of its width), small text 9 px.
+- Layout: product dead centre, three quarters of the window high or more and
+  running off its foot; headline above; one white pill "shop now" fixed
+  bottom centre.
 
 ## 8. Pointer, sound, phone, load
 - Pointer: a thin ring "play the film" drifts over the video card.
@@ -102,7 +104,7 @@ Take this:
   feels like theirs.
 - Hold the product centred and bring people round it, so it never gets lost.
 - Show every variant as the same model in a row: choice at one glance.
-- One action, fixed from first screen to last.
+- One action, fixed from the moment the films rise.
 - One ground colour change marks "now the people": the page reads as two
   acts.
 Go further: let the visitor pick a shade and see the same lipstick turn that

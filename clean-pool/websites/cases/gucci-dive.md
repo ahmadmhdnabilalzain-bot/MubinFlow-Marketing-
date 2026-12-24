@@ -12,7 +12,7 @@ still pictures.
 One idea: the watch's sport, diving, is the thing you do.
 - The play screen is framed by a turning dive bezel marked "Swiss made".
 - A click changes the craft inside the same scene, with no page change.
-- One warm orange marks everything you can press, on a world of blues.
+- Warm orange marks the dive and boost buttons and the arrows, on blues.
 
 ## 3. The pictures
 In the store, listed in `pictures.json`: `gucci-dive-1-stills.webp`,
@@ -80,7 +80,8 @@ counter. The films are edits of the house's maker; load was not seen.
 - Colour: navy to pale cyan; orange the one warm accent; white ribbons; a
   pink-to-cyan frame round the chooser and title.
 - Type: a gold serif logo on a rock plate; a round hand-drawn capitals face
-  for buttons and figures; tiny spaced sans for gauge labels.
+  for buttons and figures; tiny spaced sans for gauge labels. Capitals on a
+  1068 x 646 still: button 16 px (2.5% of the height), labels 8 px (1.2%).
 - Layout: score ribbon top centre; one main button bottom centre; a square
   button in each bottom corner; arrows at the sides in the chooser.
 
@@ -104,4 +105,4 @@ press to see it.
 Not ours:
 - A pink-to-cyan gradient frame (B6).
 - Gauge labels too small to read (B11).
-- A campaign that never shows the product it sells (B18).
+- A campaign that shows only a bezel, never the watch itself (B18).

@@ -41,7 +41,8 @@ second of its recording.
 - Hall: three lattice screens at the back, title "Watches & Wonders", a
   down arrow. The floor light ripples by itself.
 - One push of the wheel: the camera swings, the title rides off, black, the
-  first watch flies up from a dot. 1.8 s after the swing shows.
+  first watch flies up from a dot. The first room shows about 1.8 s after
+  the swing begins.
 - Six rooms, one push each, looping: crafts, the jeweller's eye, movement,
   the manufacture, the film, the sound of craft.
 - "Explore": the room closes down inside the watch's own shape to a white
@@ -67,11 +68,11 @@ curves were not measured.
 ## 6. Effects, and how each is made
 How they are built is read from the pictures and file names, not the code.
 - **The rooms.** Low, simple rooms with one warm light and long floor
-  shadows, black all round. Real 3D with the light baked into pictures (the
-  files are light maps), shown in three.js with one fixed camera.
+  shadows, black all round. Real 3D with the light baked into pictures,
+  shown in three.js with one fixed camera.
 - **The floating watch.** Mirror steel or gold with sharp reflections, turns
-  slowly, casts no hand. A detailed 3D model of the real watch with a baked
-  reflection picture; under 7 MB each, lighter for phones.
+  slowly; no hand holds it. A detailed 3D model of the real watch with a baked
+  reflection picture, lighter for phones.
 - **Silhouette people.** Near-black figures at desks with a thin warm edge.
   Flat or low-detail figures lit from behind; they do not move.
 - **Change by turning.** The watch turns on its edge while the room fades to
@@ -89,8 +90,9 @@ How they are built is read from the pictures and file names, not the code.
 - Material: brushed metal cylinders, rough pale rock, matte leather strap.
 - Colour: hall walls #492f21 with #dad4cd glow; dark room #030303 with a
   #e6e6e3 screen; watch page #f4f4f4 with black text; words on rooms white.
-- Type: tall serif capitals for room names, about 45 px high at 1920, two
-  centred lines; wide thin sans for "Explore"; light serif for text.
+- Type: tall serif capitals for room names, two centred lines; wide thin
+  sans for "Explore"; light serif for text. Capitals on 2560 x 1440 frames:
+  room name 60 px (4.2% of the height), "Explore" 15 px (1.0%).
 - Layout: name top, watch middle, one link foot, six dots right, "Sound"
   top left. The sides hold only scene.
 
@@ -99,7 +101,7 @@ How they are built is read from the pictures and file names, not the code.
   the watch page a ring says "360" and the watch can be dragged.
 - Sound: off until the visitor acts; a "Sound" word switches it. Stories
   also offer a written text. Measured on the track, not heard.
-- Phone (sheet 3): the same six rooms tall; the watch about 55% of the
+- Phone (sheet 3): the same six rooms tall; the watch 25 to 40% of the
   width; a flick moves one room. A white delivery bar eats the top.
 - Load (study, data-centre line): first picture 0.44 s, 274 requests, about
   59 MB desktop and 38 MB phone; 60 frames a second.

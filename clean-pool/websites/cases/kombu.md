@@ -72,10 +72,11 @@ All timed from our recordings of the two walks.
 - Material: matte can photos, cut-out fruit, one styled hand photo.
 - Colour: ground #f0f0f0 and white; bands #fe5759, #a0d780, #f8eb3c,
   #dc9dc7; a flavour page is wholly its band colour.
-- Type: a brush script for flavour names (about 70 px at 1920 wide), a light
-  sans for text (15 to 25 px), very large thin figures.
-- Layout: can left of centre-right, words left of it, fruit in a loose grid on
-  a white wedge; margins about 90 px; logo top left, cart top right.
+- Type: a brush script for flavour names, a light sans for text, very large
+  thin figures. On 2560 x 1440 frames: the name's tall letters about 150 px
+  (10% of the height), text capitals 17 px (1.2%).
+- Layout: can at the centre, words to its left, fruit on a white wedge to its
+  right; margins about 60 px; logo top left, cart top right.
 
 ## 8. Pointer, sound, phone, load
 - Pointer: the system pointer, a hand on controls.
@@ -99,4 +100,4 @@ Not ours:
 - One scroll step moves a whole screen (B26).
 - A home screen that sits still until touched (B25).
 - A cart that never loads (B32).
-- Text of 15 px and less in pale grey (B11).
+- Very small text in pale grey (B11).
