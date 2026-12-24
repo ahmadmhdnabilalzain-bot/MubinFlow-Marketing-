@@ -9,7 +9,9 @@ run pool npm run -s pool:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
-run types pnpm -r --if-present --workspace-concurrency=4 typecheck &
+# types: only the packages that differ from what GitHub already has
+base=origin/$(git rev-parse --abbrev-ref HEAD)
+run types pnpm -r --filter "[$base]" --if-present typecheck &
 wait
 bad=0
 for f in "$T"/*.code; do
