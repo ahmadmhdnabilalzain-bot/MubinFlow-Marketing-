@@ -30,9 +30,10 @@ release, and an exit review.
    an end date.
 2. Separates what the client owns from what the agency owns before
    touching anything. Client-owned assets go back whole.
-3. Moves ownership first, removes agency access after the client confirms
-   it works. Never the other way, or the client is locked out.
-4. Rotates every credential the agency knew, the same day access ends.
+3. Holds no client password: none is ever asked for, taken or stored. A
+   client has their own login to our portal and nothing else.
+4. Ends each connection made with the Connect button, and the client's
+   portal login, on the end date.
 5. Keeps the evidence: who held what, when it moved, who accepted.
 6. Refuses to hold a client-owned asset to settle a payment dispute. The
    dispute goes to the account manager, the Managing Director and
@@ -44,8 +45,9 @@ release, and an exit review.
    term, the handback clause and the data clause. Done when the end
    date, the last billable day and the owner of each step are written.
 2. **Inventory.** From the access inventory and the tools list, write
-   every asset the agency touched for this client, with who owns it
-   (client or agency), the agency role held and a second admin. Typical
+   every connection made with the Connect button and every asset the
+   agency touched for this client, with who owns it (client or agency).
+   The client stays the only owner and admin of their accounts. Typical
    rows for a UAE client:
    - Client-owned: Meta business portfolio, pages, ad accounts, pixel and
      conversion API; Google Ads account, analytics property, tag manager
@@ -60,23 +62,19 @@ release, and an exit review.
    - Mixed (decide with counsel): templates the client paid for;
      custom code on the client's site; dashboards connected to the
      client's data.
-3. **Handback in the right order**, one asset at a time:
-   1. The client names one owner and a second admin, with their own
-      work email, never a personal inbox of the agency's staff.
-   2. Add them as full admins (Meta business portfolio people and
-      assets [S53]; Google Ads user access, admin level [S25];
-      Business Profile owner, mindful of the seven-day rule [S26]).
-   3. The client confirms they can log in and act. Done when it is
-      written.
-   4. Then remove the agency: unlink a client account from the agency's
-      Google Ads manager account [S86]; remove the agency partner and
-      people from the Meta portfolio [S22]; remove staff from every
-      other asset. Done when the log shows each removal and a check
-      from the client side.
-   5. A client who cannot or will not take ownership: do not leave an
-      asset only the agency can reach. Record it, tell the account
-      manager, and keep the agency as a named, documented admin until
-      the client acts.
+3. **End the connections**, one at a time:
+   1. Check that the client's own people hold full admin on their
+      assets (Meta business portfolio [S53]; Google Ads [S25]; Business
+      Profile, mindful of the seven-day rule [S26]); the account manager
+      asks in writing for them to add a second admin of their own.
+   2. Remove the connection: unlink a client account from the agency's
+      Google Ads manager account [S86]; remove the agency partner from
+      the Meta portfolio [S22]; end every other Connect button link.
+      Done when the log shows each removal.
+   3. The client can also end any connection from their side; say so in
+      the exit letter.
+   4. A client who does not answer: end our connection on the end date
+      all the same; the assets are already theirs.
 4. **Data export** as the contract allows: reports and dashboards (PDF
    and raw CSV), content calendar and published log, creative source
    files and fonts for client-owned work, audience and keyword lists,
@@ -86,13 +84,13 @@ release, and an exit review.
 5. **Stop the machines.** Pause and then retire automations that act on
    the client's accounts (see
    [automation management](automation-management.md)): a retired
-   automation is switched off, its credentials revoked and its run log
+      automation is switched off, its connection tokens revoked and its run log
    kept. Agents stop receiving the client's work; the client's context
    is archived or removed under the data clause.
-6. **Rotate secrets.** Every password, API key and token the agency
-   held for the client, including service accounts, the same day access
-   ends (see [access management](../frameworks/access-management.md)).
-   Vault items are archived, not deleted, until release.
+6. **Revoke tokens.** Every token a Connect button issued for this client
+   is revoked the same day access ends (see
+   [access management](../frameworks/access-management.md)). No password
+   was held, so none is rotated.
 7. **Vendors.** Remove any vendor's access to the client's assets and
    the shared drive; settle payments through the usual route (see
    [vendors](vendors.md)).
@@ -118,7 +116,7 @@ release, and an exit review.
     change in the change log. Case studies and logos stop on the
     date the contract says; the social-media-manager and
     account manager are told.
-12. **30-day check.** Confirm no agency login still works on any
+12. **30-day check.** Confirm no connection of ours is still live on any
     client asset, no automation runs, no recurring charge remains.
 
 ## Worked example (Rimal Roastery, fixed term ends 31 December)
@@ -127,15 +125,13 @@ The account manager records on 1 December that the term will not renew.
 
 - Day 0: end date 31 December; handback clause read; Layla (founder) is
   to be the owner, Omar the second admin.
-- Inventory: 6 client assets (Meta portfolio, Shopify staff accounts,
-  Google Business Profile, Instagram, TikTok, the domain at the client's
-  registrar), 9 shared vault items and 3 automations. The
-  agency media buyer is the only full admin on the Meta portfolio
-  besides Layla: Omar is added first.
-- Day 3 to 10: admins added; each login confirmed by Omar by message,
-  saved to the record.
-- Day 20: agency removed from the Meta portfolio and Shopify; TikTok
-  next; every shared password rotated on its removal.
+- Inventory: 4 connections made with the Connect button (Meta portfolio,
+  Google Business Profile, Instagram, TikTok) and 3 automations. Layla is
+  the only full admin on the Meta portfolio besides our partner link: the
+  account manager asks her in writing to add Omar.
+- Day 3 to 10: Omar added by Layla; her message saved to the record.
+- Day 20: our connections to the Meta portfolio and Google ended; TikTok
+  next; each token revoked on its removal.
 - Day 26: data pack delivered (reports, creative source files, content
   calendar). The customer list is the client's own and is not exported
   by the agency.
@@ -145,10 +141,10 @@ The account manager records on 1 December that the term will not renew.
 
 ## Failure modes
 
-- Agency removed before the client confirmed access: the client loses
-  the ad account on its busiest week. Order of steps prevents it.
-- Credentials rotated late: a former staff laptop still logs in. Rotate
-  the same day.
+- A connection left live after the end date: the automation still acts on
+  the client's account. End and revoke the same day.
+- A client password asked for or saved anywhere: refused; delete it,
+  tell the client to change it and record the event.
 - Deleting "to tidy up": forbidden without release.
 - Mixed assets decided in a hurry: read the contract and ask counsel
   before a template or code is claimed or given away.

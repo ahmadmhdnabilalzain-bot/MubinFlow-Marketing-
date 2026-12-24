@@ -492,19 +492,19 @@
   ]},
   {"file":
    "methodology-choice.md",
-   "hash":"33e3f355eb",
+   "hash":"ab48b5d073",
    "tags":[
-   "gate","plan","sprints","dates","three","work","linear","reviews"
+   "gate","plan","dates","work","linear","scope","stage-gate","three"
   ],"sections":[
    [1,1,"Choosing a methodology"],
    [8,2,"The three families"],
    [19,2,"Choose by four questions [judgment]"],
    [33,2,"What the agency usually runs [judgment]"],
    [54,2,"Running the ceremonies in a hybrid agency"],
-   [79,2,"Gates in a stage-gate frame"],
-   [89,2,"Blending: the three rules [judgment]"],
-   [98,2,"Failures"],
-   [106,2,"Worked example (Rimal Roastery)"]
+   [77,2,"Gates in a stage-gate frame"],
+   [87,2,"Blending: the three rules [judgment]"],
+   [96,2,"Failures"],
+   [104,2,"Worked example (Rimal Roastery)"]
   ]},
   {"file":
    "person-in-the-room-routes.md",
@@ -843,17 +843,17 @@
   ]},
   {"file":
    "resource-levelling.md",
-   "hash":"bb3fb0c214",
+   "hash":"864ddd3f5f",
    "tags":[
-   "week","days","tasks","date","float","client","capacity","levelling"
+   "week","days","tasks","date","client","float","capacity","levelling"
   ],"sections":[
    [1,1,"Resource levelling, portfolio choice and schedule diagr…"],
    [12,2,"Why levelling comes first"],
    [20,2,"The method"],
    [46,2,"Worked example (invented clients)"],
-   [62,2,"Many projects: which first"],
-   [74,2,"Diagrams and tools"],
-   [93,2,"Choosing"]
+   [64,2,"Many projects: which first"],
+   [76,2,"Diagrams and tools"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "schedule-risk-simulation.md",
@@ -1367,34 +1367,32 @@
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
-   "hash":"9b0a9387f5",
+   "hash":"f0adf326eb",
    "tags":[
-   "client","contact","date","minutes","decision","time","meeting",
-   "stand-in"
+   "client","contact","date","decisions","stand-in","risk","approval",
+   "decides"
   ],"sections":[
-   [1,1,"Template: stakeholder map, agenda, minutes and contact …"],
-   [17,2,"1. Delivery stakeholder map (one per project)"],
-   [45,2,"2. Expectation settings at kick-off (written, in the mi…"],
-   [52,2,"3. Agenda (send 24 hours before)"],
-   [66,2,"4. Minutes and contact report (send within 24 hours)"],
-   [83,2,"5. Bilingual minutes"],
-   [89,2,"6. Internal contact note (after a client message)"],
-   [98,2,"Worked example (Sahaab Skin Clinic)"],
-   [107,2,"Choosing"],
-   [120,2,"Traps"]
+   [1,1,"Template: stakeholder map and contact report"],
+   [16,2,"1. Delivery stakeholder map (one per project)"],
+   [43,2,"2. What the client is told at the start (in the chat)"],
+   [51,2,"3. Record of decisions (kept in the plan)"],
+   [66,2,"4. Internal contact note (after a client message)"],
+   [75,2,"Worked example (Sahaab Skin Clinic)"],
+   [84,2,"Choosing"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"a6be18757f",
+   "hash":"efd5141115",
    "tags":[
-   "supplier","date","manager","brief","number","booking","quote","needs"
+   "supplier","date","manager","brief","number","quote","booking","scope"
   ],"sections":[
    [1,1,"Supplier and vendor booking"],
-   [31,2,"Steps"],
-   [90,2,"Quote against a cap with VAT"],
-   [98,2,"Events and installations: route"],
-   [104,2,"Failures"],
-   [113,2,"Worked example (Rimal Roastery)"]
+   [29,2,"Steps"],
+   [89,2,"Quote against a cap with VAT"],
+   [97,2,"Events and installations: route"],
+   [103,2,"Failures"],
+   [112,2,"Worked example (Rimal Roastery)"]
   ]},
   {"file":
    "tender-costing.md",

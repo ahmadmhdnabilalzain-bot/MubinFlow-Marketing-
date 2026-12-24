@@ -22,9 +22,9 @@ gates; whether the work is small and repeatable.
 File: frameworks/methodology-choice.md
 
 ### Q4
-How long is the Daily Scrum, and what is the timebox for planning in a
-one-month sprint?
-Expected: 15 minutes; at most eight hours.
+How is the daily check run, and who clears a blocker?
+Expected: in the tracker, not a meeting: agents post what is done, blocked
+and due; the Project Manager clears blockers by the ladder.
 File: frameworks/methodology-choice.md
 
 ### Q5
@@ -84,9 +84,8 @@ File: frameworks/budget-and-commercials.md
 
 ### Q14
 Can the Project Manager book a supplier? What does it produce?
-Expected: no; a booking sheet and a recommendation; the Operations
-Manager approves inside the limit, the managing director above it, and the
-signatory signs the order.
+Expected: no; a booking sheet and a recommendation; no agent signs for the
+client or for us; a contract or spend goes to the owner.
 File: playbooks/supplier-booking.md
 
 ### Q15
@@ -114,8 +113,9 @@ is a risk.
 File: playbooks/stakeholder-map-and-contact-report.md
 
 ### Q19
-How soon are minutes sent, and what is binding?
-Expected: within 24 hours; decisions and actions only, numbered.
+What record follows a client's decision, and what is binding?
+Expected: no minutes: the chat message or approval page entry, recorded the
+same day; decisions and actions only, numbered.
 File: playbooks/stakeholder-map-and-contact-report.md
 
 ### Q20

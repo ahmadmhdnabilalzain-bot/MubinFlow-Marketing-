@@ -167,7 +167,7 @@ read client assurance.
   retro after a close, a red item or an incident.
 - [Team leadership](playbooks/team-leadership.md): read for objectives,
   coaching, underperformance and cover.
-- [Reviews in the room](playbooks/reviews-in-the-room.md): read to
+- [Written reviews](playbooks/reviews-in-the-room.md): read to
   prepare a presenter for a quarterly or client review.
 - [Watch rules](playbooks/watch-rules.md): read to set what is watched,
   when it alerts and who is told.

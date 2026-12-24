@@ -21,10 +21,9 @@ never a person. Risky wording is avoided and the risk is written down.
    register (see
    [Gulf and standard Arabic](../frameworks/gulf-and-standard-arabic.md)).
    Done when each has a value and a reason.
-3. Choose the route: a person recorded; a library voice; a designed
-   voice. No real person's voice is cloned, consent or not
+3. Choose the route: a library voice or a designed voice. No person is
+   recorded for it and no real person's voice is cloned, consent or not
    ([rights](../frameworks/sound-rights-and-consent.md)).
-   Default to a designed or library voice.
 4. Shortlist three voices; render each on the same two real lines (a
    hook and a number line). Done when you hold three takes with the same
    text, model and settings.
@@ -54,8 +53,8 @@ Write it in plain words, with no model names. It carries, in order:
 2. Each other voice in one line: the fault and what was done about it.
 3. What was checked: "read back by automated readers against your
    script"; never "a native speaker checked it" (`LEDGER.md` 4er).
-4. The rights line: where each voice comes from (designed, library or
-   recorded person), that no real person's voice is cloned, the
+4. The rights line: where each voice comes from (designed or library), that no
+   real person's voice is cloned, the
    licence or consent on record, the notice period for a library
    voice and the spare named, and the disclosure where the voice is
    synthetic. A voice whose rights are open is held, never ranked.
@@ -73,9 +72,8 @@ on it." [judgment]
 
 ## Choosing
 
-- A person recorded: when the voice is the founder's, a testimonial,
-  or the client needs a real face and voice to match. Best for trust;
-  costs a session and cannot be remade by text.
+- A recorded person: not offered. We record nobody; a client who wants
+  their own voice films or records it and sends it as their material.
 - A library voice: the default for a campaign voice that must be
   remade many times and has no one owner. Check the notice period
   before building a series on it.
@@ -95,11 +93,9 @@ on it." [judgment]
   campaign.
 - The brand's voice differs by language: use two voices and state it;
   one voice across languages only if the same character holds.
-- A person is available: for a founder-led brand, their own voice with
-  consent beats any generated one. A phone recording is a rough source:
-  ask for a quiet room, the phone close and level, and clean it (see
-  video-editing dialogue cleanup) before use. Nobody's
-  voice is cloned from it.
+- A client sends their own recording: it is their material, not a cast
+  voice. A phone recording is a rough source: clean it (see
+  video-editing dialogue cleanup). Nobody's voice is cloned from it.
 - A default voice: do not use; defaults expire 2026-12-31. [S12]
 
 ## Failure modes

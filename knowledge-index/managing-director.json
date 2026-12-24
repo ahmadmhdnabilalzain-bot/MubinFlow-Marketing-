@@ -989,18 +989,18 @@
   ]},
   {"file":
    "cash-model.md",
-   "hash":"933d63c539",
+   "hash":"23d3a5caa2",
    "tags":[
-   "week","cash","date","month","payroll","receipts","client","payment"
+   "date","cash","week","receipt","bills","month","model","agency"
   ],"sections":[
    [1,1,"13-week cash model"],
-   [11,2,"The rule"],
-   [19,2,"Starting layout"],
-   [51,2,"When to depart"],
-   [60,2,"Traps"],
-   [70,2,"What to do on a breach"],
-   [79,2,"Quality gate"],
-   [85,2,"Choosing"]
+   [13,2,"The rule"],
+   [21,2,"Starting layout"],
+   [54,2,"When to depart"],
+   [63,2,"Traps"],
+   [73,2,"What to do on a breach"],
+   [82,2,"Quality gate"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "client-due-diligence.md",
@@ -1044,13 +1044,13 @@
   ]},
   {"file":
    "g12-example-cash.md",
-   "hash":"ad41c2c58d",
+   "hash":"f216d6104d",
    "tags":[
-   "weeks","plan","cash","floor","json","late","bank","breach"
+   "weeks","plan","card","cash","floor","json","payout","bank"
   ],"sections":[
    [1,1,"Example: a 13-week cash view for Bayt Studio"],
-   [12,2,"Plan file"],
-   [30,2,"What the managing director decides"]
+   [13,2,"Plan file"],
+   [31,2,"What the managing director decides"]
   ]},
   {"file":
    "index.md",

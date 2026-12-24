@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15673511
+   "bytes": 15673799
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198717
+   "bytes": 11199005
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884977
+   "bytes": 12885265
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847336
+   "bytes": 13847624
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11248938
+   "bytes": 11247157
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130373
+   "bytes": 6128776
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523611
+   "bytes": 10521830
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571749
+   "bytes": 6570152
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167482
+   "bytes": 11165701
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173757
+   "bytes": 10171976
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432975
+   "bytes": 5433263
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490896
+   "bytes": 4491184
   },
   "social-content/rules": {
    "files": 34,
@@ -30041,9 +30041,9 @@
       "cash-model.md": [
        "13-week cash model",
        "Verified: 2026-12-14",
-       "bf6aaa7b313a4c84",
+       "e32b611ca1c70fb8",
        "studies",
-       4406
+       4556
       ],
       "client-due-diligence.md": [
        "Client due diligence and conflicts",
@@ -30069,9 +30069,9 @@
       "g12-example-cash.md": [
        "Example: a 13-week cash view for Bayt Studio",
        "Verified: 2026-12-14",
-       "ad8d32dbb6942d67",
+       "33a68c2da1aea67f",
        "studies",
-       1595
+       1610
       ],
       "index.md": [
        "Agency finance, security and continuity: files...",
@@ -33723,9 +33723,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "a7d0f2709f10430d",
+     "39d06cc645bce8f8",
      "craft",
-     14266
+     14262
     ],
     "checklists": {
      "access-review.md": [
@@ -34214,9 +34214,9 @@
      "client-offboarding.md": [
       "Client offboarding and handback",
       "Verified: 2026-12-10",
-      "e785559a41738340",
+      "298f08a0ca77b78a",
       "craft",
-      8586
+      8413
      ],
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
@@ -34228,9 +34228,9 @@
      "confirm-resources.md": [
       "Confirm resources for a new client",
       "resources\", or a client's scope changes (`requ...",
-      "c93888c4f9e19528",
+      "82dc9f0d5cad0815",
       "craft",
-      7530
+      7602
      ],
      "cost-control.md": [
       "Cost control",
@@ -34282,11 +34282,11 @@
       5500
      ],
      "reviews-in-the-room.md": [
-      "Leadership and client reviews in the room",
+      "Leadership and client reviews, in writing",
       "Verified: 2026-12-10",
-      "f68fba2f76e7b1aa",
+      "7047e3f44f680b8d",
       "craft",
-      7778
+      7337
      ],
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
@@ -36899,9 +36899,9 @@
      "methodology-choice.md": [
       "Choosing a methodology",
       "Use when a project starts, or a project's shape...",
-      "01ad06a8513b6a04",
+      "0478d1d27a0eb080",
       "craft",
-      5349
+      5213
      ],
      "person-in-the-room-routes.md": [
       "Routes: work that needs a person in the room",
@@ -37077,9 +37077,9 @@
       "resource-levelling.md": [
        "Resource levelling, portfolio choice and schedu...",
        "Verified: 2026-12-13",
-       "9bc9df23ee981746",
+       "70b3b4460d2edfae",
        "studies",
-       4812
+       4935
       ],
       "schedule-risk-simulation.md": [
        "Schedule risk simulation and reserve sizing",
@@ -37313,18 +37313,18 @@
       7022
      ],
      "stakeholder-map-and-contact-report.md": [
-      "Template: stakeholder map, agenda, minutes and...",
+      "Template: stakeholder map and contact report",
       "The Account Manager owns the client relationshi...",
-      "0c22ba35f4a9e649",
+      "273e13fc5eb05e05",
       "craft",
-      5322
+      4516
      ],
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "4fa2831acf5e4192",
+      "a771e3be07f03e58",
       "craft",
-      6586
+      6477
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
@@ -41062,9 +41062,9 @@
      "cast-a-brand-voice.md": [
       "Cast a brand voice",
       "Read when choosing a voice for a brand or check...",
-      "125233eeb852514d",
+      "203df669432685ef",
       "craft",
-      5538
+      5354
      ],
      "cinema-trailer-sound.md": [
       "Cinema trailer sound",

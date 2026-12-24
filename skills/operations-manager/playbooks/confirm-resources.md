@@ -61,8 +61,10 @@ owner and a tick.
    (client, type, artifact id) and the statuses in the SOP.
 2. Time tracking has the client and task codes; the task id is
    mandatory.
-3. Vault, seats and logins pass a login test; two admins named on every
-   client asset (see [access management](../frameworks/access-management.md)).
+3. The client's portal login works, and the accounts we act on are
+   connected with the Connect button. No client password is asked for,
+   taken or stored (see
+   [access management](../frameworks/access-management.md)).
 4. The service-level sheet is signed and attached (see
    [client service levels](client-service-levels.md)); the escalation
    path has names and backups.

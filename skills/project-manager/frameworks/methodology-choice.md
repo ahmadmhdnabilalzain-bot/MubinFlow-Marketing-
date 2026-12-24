@@ -53,11 +53,9 @@ ceremony that keeps the decision visible.
 
 ## Running the ceremonies in a hybrid agency
 
-Scrum has sprints of one month or less, with sprint planning, a daily
-scrum, a sprint review and a retrospective [S15]. Boundaries from the
-guide: the daily scrum is a 15-minute event; planning is at most eight
-hours for a one-month sprint, review four, retrospective three, shorter
-for shorter sprints [S15]. Adapt as follows:
+Scrum has sprints of one month or less, with planning, a review and a
+retrospective [S15]. We run no daily scrum and no meeting: each step is
+a written entry in the tracker. Adapt as follows:
 
 - **Sprint planning (Monday, 30 to 45 minutes):** the week's pull from
   the [capacity](capacity-and-flow.md) table; each item has an owner, a

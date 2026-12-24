@@ -2,11 +2,13 @@
 
 Verified: 2026-12-14
 
-Read when the agency must know whether it can pay people in the next
-quarter, whether to hire, or whether a late client payment is a
-problem. A profit and loss statement says if the agency earns; this
+Read when the agency must know whether it can pay its bills in the next
+quarter, whether to take on a new cost, or whether a late receipt is a
+problem. The agency has no staff and no payroll: its costs are model,
+picture, film, voice and hosting use, plus suppliers. A profit and loss
+statement says if the agency earns; this
 model says if it can pay. It is not legal advice or tax advice; the
-agency's accountant confirms the tax and payroll lines.
+agency's accountant confirms the tax lines.
 
 ## The rule
 
@@ -25,13 +27,13 @@ Opening cash (bank balances only, not credit). Then, per week:
    add 15 days to terms) [judgment]. Signed packages not yet invoiced
    go in at the invoice date plus terms. Pipeline never goes in as
    cash; at most a second, labelled scenario.
-2. Payroll. Salaries for a month are due on the first day of the next
-   Gregorian month through the Wage Protection System, and at least 85
-   per cent of wages due must go on time [S6702]. Put the full payroll
-   on that week, and add the gratuity accrual as a reserve, not a
-   payment, until someone leaves.
-3. Fixed costs: rent, software seats, licence fees, insurance
-   instalments, loan repayments, each on its real debit date.
+2. Use costs: model, picture, film, voice and hosting use, each on its
+   bill's real debit date (usage bills follow the month of use
+   [judgment]). Supplier invoices go on their due dates. We have no
+   payroll; for a client's own books with staff, put wages on the week
+   they are due through the Wage Protection System [S6702].
+3. Other approved bills: trade licence, insurance and subscriptions,
+   each on its real debit date.
 4. Media and pass-through: none today (the client pays the platform);
    otherwise platform charges paid before the client repays (see
    [banking](banking-and-credit.md)).
@@ -41,7 +43,8 @@ Opening cash (bank balances only, not credit). Then, per week:
 6. Owner draws and capital items, last.
 
 Close each week: opening plus receipts minus payments. Set a floor
-(the cash buffer): start with one month of payroll plus rent, and
+(the cash buffer): start with one month of use costs and supplier
+bills, and
 depart upward where two clients are over 40 per cent of receipts
 [judgment]. The script `scripts/cash-13-week.mjs` takes a plan as
 JSON and prints each week, the lowest week and the first floor
@@ -73,21 +76,22 @@ In order: pull receipts forward (invoice now, chase the largest
 overdue, never a discount); delay
 discretionary spend; move a supplier date by agreement; draw on
 credit (see [banking](banking-and-credit.md)); last, defer a planned cost.
-Never delay wages: staged action by the labour ministry starts soon
-after the due date [S6702].
+For a client's own books with staff, never delay wages: staged action
+by the labour ministry starts soon after the due date [S6702].
 
 ## Quality gate
 
-Every receipt has a named invoice and a pay date; payroll, VAT and
-rent are on their real dates; the floor and the lowest week are stated;
+Every receipt has a named invoice and a pay date; use bills, supplier
+invoices and tax are on their real dates; the floor and the lowest week are
+stated;
 last week's forecast is compared with its actuals; no pipeline in cash.
 
 ## Choosing
 
-- Weekly 13-week model: fits any agency with payroll and uneven
-  receipts, which is nearly all. Not for a one-person shop with no
-  payroll, where a monthly sheet is enough. Why not a monthly model:
-  a payroll week and a late payment fall inside one month and hide.
+- Weekly 13-week model: fits any business with large bills and uneven
+  receipts. Not for one with a few small bills, where a monthly sheet is
+  enough. Why not a monthly model: a large bill and a late receipt fall
+  inside one month and hide.
 - Direct method (receipts and payments by date): fits short horizons
   and a breach hunt. Why not the indirect method (profit adjusted for
   changes): it starts from accruals and hides the date that matters.

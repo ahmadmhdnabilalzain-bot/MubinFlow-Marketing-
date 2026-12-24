@@ -1,21 +1,18 @@
-# Leadership and client reviews in the room
+# Leadership and client reviews, in writing
 
 Verified: 2026-12-10
 
-We hold no meeting or call with a client: a client review is a written
-report in the app and by email. The in-room parts below serve only
-meetings the owner holds.
+We hold no meeting, call or walk-through. The client reviews on the
+approval page and talks to us in the chat; the owner reads the pack and
+answers in writing.
 
-**Route, stated plainly.** The Operations Agent cannot attend a meeting,
-speak, read a room or answer a question live. Only the owner presents, at
-meetings the owner holds; a client gets the written report (operations
-supplies the delivery and service-level section). What the agent can do, and
-does to a senior standard, is everything either side of the room: the pack, the
-numbers, the decision asked for, the hard questions with answers, the follow-up
-record and the standards that outlive the meeting.
+**Route, stated plainly.** Nobody presents. The pack goes in writing:
+the decision asked for, the numbers, the hard questions with answers and
+the follow-up record. A client gets the written report (operations
+supplies the delivery and service-level section).
 
-**Trigger:** the quarterly review is due; the owner asks for a meeting,
-or a client asks for a review (answered in writing); a capacity, quality or
+**Trigger:** the quarterly review is due; the owner asks for a review, or a
+client asks for one (answered in writing); a capacity, quality or
 cost call will be challenged; a standard needs adopting across teams.
 
 **Inputs:** `ops-review` history, `agency-scorecard`, financial page
@@ -23,8 +20,8 @@ cost call will be challenged; a standard needs adopting across teams.
 level report (see [client service levels](client-service-levels.md)),
 incident and change logs, forecast and its score.
 
-**Output:** a briefing pack, speaker notes, a hard-questions sheet, a
-decision list, and after the meeting the record and actions.
+**Output:** a written pack, a hard-questions sheet, a decision list, and
+after the answer the record and actions.
 
 ## What a senior does, in order
 
@@ -53,15 +50,14 @@ decision list, and after the meeting the record and actions.
 4. **Options** with a recommendation: do, do not, or do later, each with
    cost, risk and the first date. Never a menu without an opinion.
 5. **Hard-questions sheet** (below).
-6. **Speaker notes** for the presenter: the opening sentence, the two
-   numbers to remember, the line not to say, what to do if challenged.
+6. **Cover note** for the reader: the opening sentence, the two numbers
+   that matter and the answer wanted.
    For a written client report, the account manager's wording rules apply
    (see the account-manager pack): plain words, causes without blame, one
    ask.
-7. **Hand the pack** to the presenter 48 hours before, with a short note
-   on how to read it. The presenter reads the pack; the agent does not present
-   it. Numbers in it are checked by automated readers first. Done when the
-   presenter has said they can defend each number.
+7. **Send the pack** to the owner with the date an answer is needed by.
+   Numbers in it are checked by automated readers first. Done when the
+   owner has it.
 
 ## Defend a call with data
 
@@ -92,12 +88,12 @@ manager or counsel).
 
 ## Hard-questions sheet
 
-For each likely objection, a row: the question as the room will ask it,
+For each likely objection, a row: the question as the reader will ask it,
 the short answer, the one number, the document that holds it, what to
 concede, and who owns the follow-up. Cover at least: why now, why this
 much, what if we do nothing, what is the cheapest option, what did we
-learn from the last one, and who is accountable. Done when the
-presenter can answer each in two sentences.
+learn from the last one, and who is accountable. Done when each has an answer of
+two sentences.
 
 ## Lead standards by influence
 
@@ -120,7 +116,7 @@ A manager of other managers has no line over every team. Use a process:
 7. Never use the role as a veto: operations asks "what check would make
    this safe?" before "no".
 
-## After the meeting
+## After the answer
 
 Within a day: decisions, owners, dates; the number that changed; what
 was conceded; open questions. File it as the next entry in the change
@@ -129,8 +125,8 @@ open with what happened to the last decisions.
 
 ## Worked example (the new-client capacity call)
 
-The Managing Director wants to sign a package starting in 10 days. The
-owner will take it at Thursday's review. The agent's pack:
+The Managing Director wants to sign a package starting in 10 days. The owner
+will answer it by Thursday. The agent's pack:
 
 - Decision: sign now, sign with a 4-week later start, or sign now with
   more agent runs. Recommendation: later start with the onboarding peak
@@ -144,17 +140,17 @@ owner will take it at Thursday's review. The agent's pack:
 - Hard questions: "can we ask the designer to work late?" (overtime is a
   cost and quality falls; see [uae](../uae.md)); "will the client wait?"
   (the account manager asks, not operations).
-- Presenter notes: open with "we can sign today, we should start on 7
+- Cover note: open with "we can sign today, we should start on 7
   January"; one number: 114 per cent.
 - After: the decision and date recorded; capacity table updated.
 
 ## Failure modes
 
-- Data dump: if the first minute has no decision, the room drifts.
+- Data dump: with no decision in the first lines, the reader drifts.
 - Defending a number that was never checked: check before sending.
 - Winning the argument, losing the relationship: concede the right
   things, and thank the challenger.
-- No follow-up: a meeting without a record did not happen.
+- No follow-up: a decision without a record did not happen.
 
 **Effort:** three hours for a quarterly pack; one hour for a single
 decision.

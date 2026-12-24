@@ -92,11 +92,11 @@ financial or legal claim.
 File: client-service-levels.md
 
 ### Q15
-In what order are assets handed back when a client leaves?
+What happens to our access when a client leaves?
 
-Expected: Client names an owner and second admin; they are added; client
-confirms login in writing; only then the agency is removed or unlinked;
-credentials rotated the same day.
+Expected: The accounts were always the client's; we end each Connect button
+link and the portal login on the end date and revoke the tokens. We hold no
+client password, so none is rotated or asked for.
 
 File: client-offboarding.md
 
@@ -141,9 +141,9 @@ File: team-leadership.md
 ### Q22
 Who presents at a quarterly review, and what does the agent do?
 
-Expected: Only the owner presents, and only at a meeting the owner holds; a
-client gets the written report. The agent cannot attend; it prepares the
-one-page decision, evidence, hard-questions sheet, speaker notes and the record.
+Expected: Nobody presents and no meeting is held: the client gets the written
+report and reviews on the approval page; the agent prepares the one-page
+decision, evidence, hard-questions sheet and the record.
 
 File: reviews-in-the-room.md
 
@@ -151,7 +151,8 @@ File: reviews-in-the-room.md
 Name three operations-side kick-off tasks.
 
 Expected: Any three of: project and fields in the task tool; time codes with
-mandatory task id; login test with two admins; signed service-level sheet;
+mandatory task id; the portal login working and the Connect
+button links made, no password taken; signed service-level sheet;
 change log and burn baseline; backups named; first review date; asset
 inventory started.
 

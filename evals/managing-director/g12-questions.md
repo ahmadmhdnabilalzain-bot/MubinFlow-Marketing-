@@ -6,7 +6,7 @@ approach and why not the others). Technical questions only.
 
 ### QG1 [core]
 Q: Why forecast cash by week rather than by month?
-Key: A payroll week and a late payment fall inside one month and hide a
+Key: A large usage bill and a late receipt fall inside one month and hide a
 breach; weekly dates show the week the balance dips. File: library/g12/cash-
 model.md.
 
@@ -23,8 +23,9 @@ invoiced items are cash. File: library/g12/cash-model.md.
 
 ### QG4 [core]
 Q: What starting floor does the pack suggest for the cash buffer?
-Key: One month of payroll plus rent, raised where two clients exceed 40 per
-cent of receipts. File: library/g12/cash-model.md.
+Key: One month of use costs and supplier bills (we have no payroll), raised
+where two clients exceed 40 per cent of receipts. File:
+library/g12/cash-model.md.
 
 ### QG5 [expert]
 Q: A client pays 15 days later than terms. How does the model treat it and
@@ -37,8 +38,8 @@ library/g12/cash-model.md.
 Q: In what order are the actions on a forecast cash breach, and what is never
 delayed?
 Key: Pull receipts forward, delay discretionary spend, move a supplier date by
-agreement, draw credit; we hire no staff, so for a client's own books
-defer a hire last; never delay wages. File:
+agreement, draw credit, defer a planned cost last. We have no payroll; for
+a client's own books with staff, never delay wages. File:
 library/g12/cash-model.md.
 
 ### QG7 [core]

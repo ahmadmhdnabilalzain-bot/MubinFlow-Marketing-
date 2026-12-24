@@ -1090,16 +1090,16 @@
   ]},
   {"file":
    "cast-a-brand-voice.md",
-   "hash":"b8f0338797",
+   "hash":"37a8f49e2e",
    "tags":[
-   "voice","line","done","library","real","rights","arabic","person"
+   "voice","line","done","recorded","rights","arabic","client","library"
   ],"sections":[
    [1,1,"Cast a brand voice"],
    [16,2,"Steps"],
-   [49,2,"The client message"],
-   [74,2,"Choosing"],
-   [92,2,"Decision points"],
-   [105,2,"Failure modes"]
+   [48,2,"The client message"],
+   [73,2,"Choosing"],
+   [90,2,"Decision points"],
+   [101,2,"Failure modes"]
   ]},
   {"file":
    "cinema-trailer-sound.md",

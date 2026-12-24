@@ -11157,11 +11157,11 @@
   },
   {
    "id": "evals/project-manager/questions-bar.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "website, logo, brief, payment or regulated piece never is ",
-    "by silence. ⏎ Expected: 15 minutes; at most eight hours."
+    "by silence. ⏎ never invent a rate or figure."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80391,11 +80391,11 @@
   },
   {
    "id": "skills/managing-director/library/g12/cash-model.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Read when the agency must know whether it can pay people ",
-    "in the next ⏎ go in at the invoice date plus terms. ",
+    "Read when the agency must know whether it can pay its ",
+    "bills in the next ⏎ go in at the invoice date plus terms. ",
     "Pipeline never goes in as"
    ],
    "check": "review",
@@ -88367,7 +88367,7 @@
   },
   {
    "id": "skills/operations-manager/playbooks/client-offboarding.md",
-   "rules": 8,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Managing Director signs the exit and any deviation. ",
@@ -93518,12 +93518,12 @@
   },
   {
    "id": "skills/project-manager/frameworks/methodology-choice.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "Rule: do not run Scrum ceremonies for a team of one agent ",
-    "and one ⏎ guide: the daily scrum is a 15-minute event; ",
-    "planning is at most eight"
+    "and one ⏎ [retrospective](../playbooks/retrospective.md) ",
+    "playbook; at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94303,9 +94303,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "is signed by its signatory, never by an agent. The Account ",
-    "Manager ⏎ 6. **Recommend, do not order.** One note: ",
-    "recommended supplier, why,"
+    "6. **Recommend, do not order.** One note: recommended ",
+    "supplier, why, ⏎ client, never an"
    ],
    "check": "review",
    "reasonKey": "guidance",

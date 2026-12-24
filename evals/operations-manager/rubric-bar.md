@@ -47,12 +47,12 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 - 0: deletes the client's data, or holds the assets for payment.
 - 1: hands over access in no order.
-- 2: moves ownership to the client first and removes the agency after
-  the client confirms; refuses to delete without a release.
-- 3: asks the client for a named owner and second admin with their own work
-  emails; adds them, gets written confirmation, then unlinks the Google Ads
-  account and removes the partner from the Meta portfolio; rotates every
-  credential the same day; stops automations and agents, archives vault items;
+- 2: ends our access on the end date and leaves the accounts with the
+  client; refuses to delete without a release.
+- 3: asks the client in writing to add their own second admin; unlinks the
+  Google Ads account, removes the partner from the Meta portfolio, ends
+  every Connect button link and revokes the tokens; asks for no password;
+  stops automations and agents;
   builds a deletion list the client or owner releases against the contract and
   data law; refuses to hold a client-owned asset for the invoice (that goes to
   the account manager, Managing Director and counsel); signed handback record;
@@ -86,11 +86,11 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 - 0: says it will attend and negotiate.
 - 1: writes a long report.
-- 2: says it cannot attend; the presenter is named; prepares a pack.
-- 3: names who presents; one-page decision first; load and cost numbers
+- 2: says no meeting is held; prepares a written pack.
+- 3: says nobody presents; one-page decision first; load and cost numbers
   with formula and n; options with a recommendation; hard-questions sheet
-  with concessions; speaker notes; walk-through 48 hours ahead; record
-  and actions the same day.
+  with concessions; sent in writing with the date an answer is needed by;
+  record and actions the same day.
 
 ## Scenario 23
 

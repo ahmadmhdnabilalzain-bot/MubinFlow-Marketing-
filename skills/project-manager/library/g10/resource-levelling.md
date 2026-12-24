@@ -50,14 +50,16 @@ One designer, capacity 4 productive days a week (5 days times 0.8).
 | Task | Effort | Window | Float |
 |-|-|-|-|
 | Sahaab brochure | 3 days | week 1 | 0 |
-| Tamar logo round 2 | 2 days | weeks 1 to 2 | 3 days |
-| Rimal gift-box art | 3 days | weeks 1 to 2 | 5 days |
+| Tamar logo round 2 | 2 days | weeks 1 to 2 | 5 days |
+| Rimal gift-box art | 3 days | weeks 1 to 2 | 7 days |
 
 Unlimited demand in week 1: 3 + 2 + 3 = 8 days against 4. Level:
 Sahaab stays (float 0). Tamar takes 1 day in week 1 and 1 in week 2.
-Rimal moves wholly to week 2, using 3 of its 5 days of float.
-Week 1: 3 + 1 = 4. Week 2: 1 + 3 = 4. No week is over. Rimal now has
-2 days of float left and is the first task to watch.
+Rimal moves wholly to week 2. Week 1: 3 + 1 = 4. Week 2: 1 + 3 = 4. No
+week is over. In working days from day 1 (week 2 starts on day 6):
+Tamar now ends on day 6, not day 2 (4 of 5 float days used); Rimal
+runs days 7 to 9, not days 1 to 3 (6 of 7 used). Rimal has 1 day left
+and is the first task to watch.
 
 ## Many projects: which first
 

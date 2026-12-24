@@ -1,15 +1,14 @@
-# Template: stakeholder map, agenda, minutes and contact report
+# Template: stakeholder map and contact report
 
 The Account Manager owns the client relationship and its own stakeholder
 framework (account-manager pack, stakeholder mapping, named in plain
 text). This template is the delivery side: who approves what, how fast,
-who stands in, and the record of every meeting. You write it; the
+who stands in, and the written record of decisions. You write it; the
 Account Manager confirms it with the client and holds every client
 contact. You never contact the client.
 
-We hold no calls or meetings with a client. Use the agenda, minutes and
-call-note forms below for internal meetings and for written records only;
-send the client a written update.
+We hold no meetings or calls with a client and send no minutes. The
+client reviews on the approval page and talks to us in the chat.
 
 A stakeholder analysis identifies groups, their interest and their
 ability to influence the project [S24]. Map people, not titles.
@@ -39,54 +38,32 @@ Columns, with how to fill each:
 - **Shadow influencers:** the spouse, adviser or partner who sees the
   work before it is final: ask the Account Manager to ask the daily contact.
 
-Refresh at every contact change, before each steering meeting, and at
-the start of each phase.
+Refresh at every contact change and at the start of each phase.
 
-## 2. Expectation settings at kick-off (written, in the minutes)
+## 2. What the client is told at the start (in the chat)
 
-Reply times; round caps; the single consolidated feedback rule;
-approval by named person only; calendar facts (holidays, Ramadan
-hours, the client's leave); channels; the escalation ladder; who
-reports to whom and when (status day and time).
+Reply times; rounds included; one consolidated set of changes; approval
+on the approval page by the named person; calendar facts (holidays,
+Ramadan hours, the client's leave). For a social piece only, 48 hours of
+silence after the preview email has really been sent counts as approval;
+for everything else silence approves nothing.
 
-## 3. Agenda (send 24 hours before)
-
-```
-Meeting: <name>        Date, time (Gulf time), place or link
-Attendees: <names, roles>   Chair: <name>   Minutes: <name>
-Purpose: one sentence: the decision needed, not "update"
-1. <item> (minutes): owner: outcome wanted (decide / agree / inform)
-2. ...
-Pre-read: <links, one page max>
-```
-
-Rules [judgment]: no item without an outcome; decisions first, updates
-last; 45 minutes by default; 30 in Ramadan, in the morning ([UAE](../uae.md)).
-
-## 4. Minutes and contact report (send within 24 hours)
+## 3. Record of decisions (kept in the plan)
 
 ```
-Meeting / call: <name>    Date    Attended    Apologies
+Date    Source: chat message or approval page entry
 Decisions (D-number, what, who decided, date)
 Actions (A-number, action, owner, due date)
 Risks and issues raised (link to register)
 Changes requested (link to change log, with status)
-Next meeting / next status date
 ```
 
 Only decisions and actions are binding. Number them so later documents
-can cite "D14". Copy each decision to the decision log the same day.
-Client minutes say what was agreed. Send them through the Account
-Manager; they stand as the written record [judgment], and a change of
-scope, date or money still needs the client's written yes.
+can cite "D14". Copy each decision to the decision log the same day. A
+change of scope, date or money needs the client's written yes. Where the
+client chose Arabic, names and numbers stay identical in both languages.
 
-## 5. Bilingual minutes
-
-If any attendee reads Arabic only, the Account Manager provides an
-Arabic summary of decisions and actions; the Arabic review time is in
-the plan. Names and numbers stay identical in both.
-
-## 6. Internal contact note (after a client message)
+## 4. Internal contact note (after a client message)
 
 ```
 Source: <the client's message, date>
@@ -100,7 +77,7 @@ Plan impact: <tasks, dates, cost, scope> -> change request / risk entry
 Map: Dr Reem, signer of every medical claim, reply time two working
 days, no stand-in: raised as a risk (a date depends on one person, and
 her turnaround is not published). Faisal, daily contact, same day,
-decides access and bookings. At kick-off minutes, D3: "no ad leaves
+decides access and bookings. In the first chat, D3: "no ad leaves
 without Dr Reem's written approval and the licence number on the
 material"; A5: "Faisal supplies the licence documents by 22 January".
 
@@ -113,14 +90,14 @@ Verified: 2026-12-14. A map of groups, their interest and influence
   the gap as a risk until named.
 - Committee client: map who signs each decision type, not titles.
 - Regulated sector: name the claim signer on the map.
-- A new contact joins: update the map before the next meeting.
-- Contact report needed: send within 24 hours; decisions and dated
-  next steps first.
+- A new contact joins: update the map before the next preview is sent.
+- Contact report needed: record decisions and dated next steps the same
+  day.
 
 ## Traps
 
 - Opinions on a person in a sheet the client could see.
 - No stand-in; the date breaks on the first leave.
 - Contacting the client directly; the Account Manager holds contact.
-- A reply time not written in the minutes.
+- A reply time not written in the plan.
 - A hidden adviser who sees the work last, and rejects it.

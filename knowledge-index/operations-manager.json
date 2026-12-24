@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"baa211f254",
+   "hash":"4242cce88e",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -1126,15 +1126,16 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"56efe1fd0a",
+   "hash":"942ed5548f",
    "tags":[
-   "client","agency","account","data","assets","client's","list","record"
+   "client","account","connection","data","client's","list","date",
+   "record"
   ],"sections":[
    [1,1,"Client offboarding and handback"],
    [27,2,"What a senior does, in order"],
-   [41,2,"Method, step by step"],
-   [124,2,"Worked example (Rimal Roastery, fixed term ends 31 Dece…"],
-   [146,2,"Failure modes"]
+   [42,2,"Method, step by step"],
+   [122,2,"Worked example (Rimal Roastery, fixed term ends 31 Dece…"],
+   [142,2,"Failure modes"]
   ]},
   {"file":
    "client-service-levels.md",
@@ -1154,18 +1155,18 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"d7b5cd8d45",
+   "hash":"aed75b933c",
    "tags":[
-   "client","date","confirm","manager","start","tool","done","client's"
+   "client","date","confirm","manager","start","tool","client's","done"
   ],"sections":[
    [1,1,"Confirm resources for a new client"],
    [20,2,"Steps"],
    [53,2,"Kick-off tasks, the operations side"],
-   [79,2,"A launch ask on a holiday, and a conditional yes"],
-   [115,2,"Decision points"],
-   [126,2,"Failure modes"],
-   [135,2,"Choosing"],
-   [152,2,"Traps"]
+   [81,2,"A launch ask on a holiday, and a conditional yes"],
+   [117,2,"Decision points"],
+   [128,2,"Failure modes"],
+   [137,2,"Choosing"],
+   [154,2,"Traps"]
   ]},
   {"file":
    "cost-control.md",
@@ -1282,20 +1283,19 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"c2374f1537",
+   "hash":"f5a8196d2e",
    "tags":[
-   "decision","numbers","client","meeting","owner","reviews","cost",
-   "first"
+   "decision","answers","numbers","client","owner","cost","dates","first"
   ],"sections":[
-   [1,1,"Leadership and client reviews in the room"],
-   [29,2,"What a senior does, in order"],
-   [41,2,"Build the pack, step by step"],
-   [66,2,"Defend a call with data"],
-   [93,2,"Hard-questions sheet"],
-   [102,2,"Lead standards by influence"],
-   [123,2,"After the meeting"],
-   [130,2,"Worked example (the new-client capacity call)"],
-   [151,2,"Failure modes"]
+   [1,1,"Leadership and client reviews, in writing"],
+   [26,2,"What a senior does, in order"],
+   [38,2,"Build the pack, step by step"],
+   [62,2,"Defend a call with data"],
+   [89,2,"Hard-questions sheet"],
+   [98,2,"Lead standards by influence"],
+   [119,2,"After the answer"],
+   [126,2,"Worked example (the new-client capacity call)"],
+   [147,2,"Failure modes"]
   ]},
   {"file":
    "scope-and-new-orders.md",

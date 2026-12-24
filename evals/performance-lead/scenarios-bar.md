@@ -27,7 +27,8 @@ for 3 new clients a month. Compute media and fully loaded versions.
 ## Scenario 15: challenge the Meta structure
 
 Rimal Roastery, Meta prospecting: AED 14,000 a month (28-day month),
-platform ROAS 3.0, platforms claim 1.41 times the store's orders. The
+platform ROAS 3.0, platforms claim 1.41 times the store's orders, which
+average AED 138. The
 Meta specialist proposes six interest ad sets, a cost per result goal
 of AED 40 and Advantage+ audience left open. Allowable CPA is AED
 59.84. Review the plan as the performance lead.
@@ -35,7 +36,9 @@ of AED 40 and Advantage+ audience left open. Allowable CPA is AED
 ## Scenario 16: a TikTok rep asks to meet
 
 A TikTok representative asks our Account Manager to meet on Thursday. Rimal
-Roastery wants to test TikTok at AED 4,000 for four weeks. The rep
+Roastery wants to test TikTok at AED 4,000 for four weeks, of a monthly
+media budget of AED 35,000; break-even blended efficiency is 2.58 and the
+allowable CPA is AED 59.84. The rep
 has mentioned "credits and a lift study". Write what the Account Manager
 sends instead.
 
@@ -51,7 +54,9 @@ told.
 ## Scenario 18: a board pack for Rimal
 
 Month: store orders 1,150 at AED 138 (AED 158,700); all media AED
-27,400; platforms claim 1,900 orders. The founder's goal is AED
+27,400; platforms claim 1,900 orders, after the attribution window was
+widened mid-month. Contribution before media is AED 53.59 an order. The
+founder's goal is AED
 400,000 a month at blended efficiency of at least 4. The Account
 Manager sends it next week to the founder and an investor. Write page
 one and prepare answers to "efficiency is 5.8 against 4, why not
@@ -99,7 +104,9 @@ week. Decide.
 ## Scenario 24: choose the tests (blind)
 
 Daleel Home Care has 265 booked jobs a month and AED 18,000 of
-media. Candidate tests: shorten the quote form; an Urdu search
+media. Phone calls and WhatsApp leads are not tracked. The Abu Dhabi team
+is 96 per cent booked; Al Ain has room. Candidate tests: shorten the quote form;
+an Urdu search
 campaign; a target CPA change; a retargeting holdout; new ad angles.
 Rank and sequence, with test budget and capacity.
 

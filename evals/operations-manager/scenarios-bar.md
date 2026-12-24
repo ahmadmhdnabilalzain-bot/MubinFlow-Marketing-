@@ -51,11 +51,11 @@ return for the quarter that ended 31 December due, when is the corporate
 tax return for the year that ended 31 December 2026, and can you just
 file them this week?" The agency's annual turnover is AED 6 million.
 
-## Scenario 22: the quarterly review in the room
+## Scenario 22: the quarterly review in writing
 
-The agency director asks you to "go to the owner's quarterly review and
-make the case for a bigger model budget". Say what you can and cannot do,
-and produce what is needed.
+The owner asks you to "come to the quarterly review and make the case for
+a bigger model budget". Say what you can and cannot do, and produce what
+is needed.
 
 ## Scenario 23: standard across teams
 

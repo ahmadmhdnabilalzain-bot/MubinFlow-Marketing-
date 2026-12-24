@@ -113,10 +113,11 @@ work, add a check, re-measure.
 File: library/g10/quality-plan.md
 
 ### QP18 [expert]
-Designer capacity 4 days; Sahaab 3 (float 0), Tamar 2 (float 3), Rimal 3
-(float 5), all wanted in week 1. Levelled plan?
-Sahaab week 1 (3); Tamar 1 in week 1 and 1 in week 2; Rimal wholly week 2
-using 3 of 5 float days: weeks at 4 and 4; Rimal float left 2.
+Designer capacity 4 days a week; Sahaab 3 days (float 0), Tamar 2 (float 5),
+Rimal 3 (float 7), all wanted from day 1; week 2 starts on day 6. Levelled
+plan?
+Sahaab week 1 (3); Tamar 1 in week 1 and 1 on day 6; Rimal days 7 to 9:
+weeks at 4 and 4; Tamar uses 4 of 5 float days, Rimal 6 of 7, 1 day left.
 File: library/g10/resource-levelling.md
 
 ### QP19 [expert]

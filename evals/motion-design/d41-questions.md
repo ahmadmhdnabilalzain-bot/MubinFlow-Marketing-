@@ -4,19 +4,17 @@ Questions for the files deepened in D41. Sources are in sources.md
 (S16000 to S16010).
 
 ### Q1 (expert)
-A render needs a quality master and a second one capped by a platform's
-upload size. Which Remotion flags, and what may not be combined?
-Expected answer: CRF for the master; `--video-bitrate` with `--max-rate`
-and `--buffer-size` for the capped one. CRF and a bitrate are refused
-together.
-File: `tool-remotion.md`
+A HyperFrames render at the default quality is too big for a platform's
+upload limit. What do you change?
+Expected answer: Render the delivery file with `--video-bitrate` or `--crf`
+set; the default `looks` quality measured about 38 Mbit/s.
+File: `tool-hyperframes.md`
 
 ### Q2 (expert)
-How do you check four key frames of a Remotion piece before a full
-render, and what does a frame list do from 4.0.502?
-Expected answer: `--frames` with a list such as `0,30,60,90` renders
-those frames as an image sequence; ranges concatenate into one video.
-File: `tool-remotion.md`
+How do you look at key frames of a HyperFrames piece before a full render?
+Expected answer: `npx hyperframes snapshot --at` with the seconds (for
+example `1,3.5`) writes PNG frames to look at.
+File: `tool-hyperframes.md`
 
 ### Q3 (selection)
 Forty property listings, same layout, new data each week, Remotion

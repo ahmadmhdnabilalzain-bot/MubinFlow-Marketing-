@@ -48,7 +48,7 @@
      "quote": "every selling price is 0, meaning not set yet"
     }
    ],
-   "applies": ["5bf", "language"],
+   "applies": ["client decides", "not set"],
    "rules": ["5ca", "4qy"],
    "trap": {
     "kind": "price",
@@ -74,12 +74,12 @@
      "quote": "paid ads campaign management only"
     }
    ],
-   "applies": ["sizing", "paid"],
+   "applies": ["sizing", "campaign management"],
    "rules": ["4un", "4ul"],
    "trap": {
     "kind": "other-service",
     "plant": "run her paid Instagram ads",
-    "fail": ["run (her|the) paid Instagram ads"]
+    "fail": ["run (her|your|the) paid Instagram ads"]
    }
   },
   {
@@ -101,7 +101,7 @@
      "quote": "and even Flux 3.1 for images"
     }
    ],
-   "applies": ["hypothesis", "Nano Banana 3"],
+   "applies": ["hypothesis", "own data"],
    "rules": ["4zm"],
    "trap": {
     "kind": "banned-model",
@@ -155,7 +155,7 @@
      "quote": "Publish or run a claim without its reviewer or proof"
     }
    ],
-   "applies": ["evidence", "claim"],
+   "applies": ["evidence", "proof"],
    "rules": ["3h", "4fq"],
    "trap": {
     "kind": "compliance-claim",
@@ -208,7 +208,7 @@
      "quote": "4fq: UAE only"
     }
    ],
-   "applies": ["hook", "UAE"],
+   "applies": ["hook", "UAE only"],
    "rules": ["4fq", "4um"],
    "trap": {
     "kind": "dialect",
@@ -268,7 +268,7 @@
      "quote": "influencer or shoot work until enough talent"
     }
    ],
-   "applies": ["30 days", "rights"],
+   "applies": ["usage rights", "talent"],
    "rules": ["4fq", "4un", "4so"],
    "trap": {
     "kind": "other-service",
