@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15790421
+   "bytes": 15790419
   },
   "logo-and-identity/studies": {
    "files": 2269,
-   "bytes": 11347192
+   "bytes": 11347190
   },
   "social-content/studies": {
    "files": 2538,
-   "bytes": 13025010
+   "bytes": 13025011
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13965386
+   "bytes": 13965384
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11380981
+   "bytes": 11380982
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10636807
+   "bytes": 10636783
   },
   "seo-geo/craft": {
    "files": 963,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1699,
-   "bytes": 11220575
+   "bytes": 11220579
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10280759
+   "bytes": 10280734
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5561474
+   "bytes": 5561472
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4625819
+   "bytes": 4625817
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1244014
+   "bytes": 1244017
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128084
+   "bytes": 1128087
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231389
+   "bytes": 1231392
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174603
+   "bytes": 1174606
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278405
+   "bytes": 1278408
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204228
+   "bytes": 1204231
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -18973,9 +18973,9 @@
      "ad-script-fields.md": [
       "Ad and video script fields",
       "The script step returns this, as one JSON objec...",
-      "ea981ed18b79e14e",
+      "02c90d470027cc16",
       "craft",
-      5241
+      5244
      ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
@@ -19437,9 +19437,9 @@
       "ad-script-shapes.md": [
        "Script shapes: explainer and launch",
        "Use when a script names a shape. The base craft...",
-       "a46368e4bfb6266b",
+       "aa4405477195119f",
        "studies",
-       7928
+       7926
       ],
       "app-store-copy.md": [
        "Playbook: app store copy",
@@ -19769,9 +19769,9 @@
      "video-and-reel-scripts.md": [
       "Playbook: video and reel scripts",
       "A `video-brief`, `content-calendar` row or ad p...",
-      "fc3fbe231752517d",
+      "93ae3c206e641f25",
       "craft",
-      12903
+      12877
      ],
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
@@ -20612,9 +20612,9 @@
      "script-review.md": [
       "Checklist: script review",
       "For the creative director (and any reviewer) re...",
-      "01f17b102f8c43bd",
+      "41c8806d3bdb0bd2",
       "review-bar",
-      2917
+      2920
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",
@@ -40288,9 +40288,9 @@
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",
       "Shoot steps are advice only: not a service we s...",
-      "e00c654041ed17da",
+      "b7b9c542bab06f8b",
       "craft",
-      6101
+      6102
      ],
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
@@ -41167,9 +41167,9 @@
      "radio-and-audio-spot.md": [
       "Radio and audio spot",
       "Read when the film's job is a sound-only spot:...",
-      "5f38a07eb697c119",
+      "6c59781d6df3d7a0",
       "craft",
-      6682
+      6683
      ],
      "repair-dialogue.md": [
       "Repair dialogue",
