@@ -2,6 +2,7 @@
 // missing word is refused by name, never invented.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { copyWordHits } from './lib/site-copy-gates.mjs';
 import fs from 'node:fs';
 import { sitePlanOf } from './lib/site-build/inputs.mjs';
 import { stageOf } from './lib/site-build/stage-words.mjs';
@@ -109,25 +110,24 @@ test('screens no section names keep their order, none is left out', () => {
     [['a-x'], ['a-x'], ['a-x']]);
 });
 
-test('words no public page may hold refuse the page by name', () => {
+test('exact facts refuse the page by name; words are noted', () => {
   for (const [bad, why] of [['It costs AED 500.', /a price/],
     ['It includes two rounds of changes.', /an order rule/],
     ['We reply within one day.', /a time promise/],
-    ['Reports are coming soon.', /a later product/],
-    ['It is ISO 27001 certified.', /a compliance claim/],
     ['We guarantee more policies.', /a promise of a result/]]) {
     const { page, ctx } = setup();
     page.copy.text.en.body += `\n\n${bad}`;
     assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '), why,
       bad);
   }
-});
-
-test('the words are checked in Arabic too', () => {
-  const { page, ctx } = setup();
-  page.copy.text.ar.body += '\n\nقريبًا';
-  assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '),
-    /arabic: a later product/);
+  for (const [word, why] of [['Reports are coming soon.', /later product/],
+    ['It is ISO 27001 certified.', /compliance claim/],
+    ['قريبًا', /later product/]]) {
+    const { page, ctx } = setup();
+    page.copy.text.en.body += `\n\n${word}`;
+    assert.deepEqual(productFaults(page, ctx, ['en', 'ar']), [], word);
+    assert.match(copyWordHits(word).map((h) => h.why).join(), why, word);
+  }
 });
 
 test('the stand-in copy refuses no product page', () => {

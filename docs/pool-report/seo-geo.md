@@ -5,7 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
+132 commits touched the pool's map, scope, cards or door in the last day:
+- Lead rulings 24 December: no size ceiling, concept watermark words, 44 px
+  phone targets, pick is final; settled lines and checks
 - Rule hunt, websites: mend header, card, depth and drop wording
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
@@ -17,9 +19,8 @@ token is counted as four characters unless a line says it was measured.
 - Rule cards: no set first question in any service
 - Ledger 5bz: a client's chat is never silent, never gone
 - Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 365 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 298 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes

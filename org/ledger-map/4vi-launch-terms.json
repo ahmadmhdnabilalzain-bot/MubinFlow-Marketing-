@@ -1683,5 +1683,32 @@
    "tools/lib/site-build/pages/opening.mjs"
   ],
   "why": "the walk still ends on a summary; full pages are being joined"
+ },
+ {
+  "id": "5cc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/build-match.mjs"
+  ],
+  "why": "the build is matched to the pick; the folio is being remade"
+ },
+ {
+  "id": "5cd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "the concept step asks for motion; all four moments are not yet held"
+ },
+ {
+  "id": "5ce",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "the new home and the examples of several trades are being made"
  }
 ]

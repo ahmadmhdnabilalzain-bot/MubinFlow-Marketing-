@@ -2742,3 +2742,15 @@ replaced is left out. The full entry is in LEDGER.md
   it does and what to do next; it never ends on a bare screen or a short
   summary. This holds for every client's website, with every page or product an
   opening leads to.
+- 5cc: a pick is final and is not opened again by anyone but him; what is built
+  must be the picture that was picked, piece by piece, and a build that falls
+  short goes back to the maker, never to him. For mubinflow.ae the folio is
+  modelled, lit and shown as in the picture of card-b-1 before he sees it again;
+  his later words on the screens (5bp, 5bs) and the product pages (5cb) stand.
+- 5cd: a website concept says what the opening does on arrival, as the pointer
+  moves, on hover and on press, with the phone's answer to each, and the build
+  receives that plan whole. On mubinflow.ae his three movements are built before
+  the walk in of 5bs.
+- 5ce: a product is shown by its strongest real screen, one that would look well
+  made to a stranger; and our own examples come from several trades, never food
+  alone.

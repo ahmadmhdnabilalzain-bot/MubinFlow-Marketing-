@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430423
+   "bytes": 430574
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378416
+   "bytes": 378584
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "c30dcd16df558d1a",
+   "bf4ed02cbc9632fe",
    "rules",
-   299528
+   301118
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "5801d13e49c3f774",
+     "968f7d46d8fa32b5",
      "order-steps",
-     31882
+     32033
     ]
    },
    "references": {
@@ -40246,9 +40246,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "c4aefed17a8a94e8",
+      "530d4388dc113c21",
       "order-steps",
-      8020
+      8188
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
