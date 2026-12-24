@@ -40,6 +40,7 @@ const CRAFT = [
     [/client-question/]],
   [/^client-talk/, ['client-message']],
   [/^(cards-preview|card-preview)/, [/picture|page-layout/]],
+  [/^screen-choice/, ['app-screen']],
   [/^(bar-|build-match)/, [/page-layout/]],
   [/^screen-choice/, [/app-screen/]],
   [/^social-(write|repair|revise|seat)/, ['caption']],
