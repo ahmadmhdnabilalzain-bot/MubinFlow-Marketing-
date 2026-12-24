@@ -12,3 +12,11 @@ made 3D, no approved model: website-motion: made in advance needs a model
 made for this order by gateway-picture+image-to-3d+blender-clean: invented 
 shapes are code-drawn (4tn, 5bc)
 ```
+
+Film script approval (real functions, no paid port):
+
+```
+not approved: live-hero: nothing is paid for a video before its script is 
+approved on the order | road calls: 0
+approved: stopped here: no paid port | road calls: 1
+```
