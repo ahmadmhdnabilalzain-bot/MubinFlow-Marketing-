@@ -55,17 +55,18 @@ client.
    [gate](../checklists/pre-delivery-gate.md) on the new version; show
    each row with its outcome (done, declined with reason, waiting).
 8. **Version and cap.** Increase the version number; archive the
-   previous. A counted round returns with the cap shown: "revision 1 of 2".
-   After it, a third round is refused plainly; the Account Manager
-   decides how to say it.
+   previous. A counted round returns with the cap shown: "revision 1 of 2"
+   (website, logo) or "1 of 1" (social). After the cap, a further round
+   is refused plainly; the Account Manager decides how to say it.
 
 ## Revisions in the package
 
 Previews are shown only after the client has paid. The price includes
-two rounds with clear, workable feedback (4qr). A new
+two rounds on a website or logo and one on a social piece (4qr). A new
 direction after the pick is not included: it is refused, see
 [change control](change-control.md). Show
-the allowance on every review request ("revision 1 of 2"), count it in
+the allowance on every review request ("revision 1 of 2", or "1 of 1"
+on a social piece), count it in
 the `task-log`, and re-run only the pieces named, never the batch.
 
 ## Approver away, or two batches
@@ -79,9 +80,9 @@ two never reopens batch one. A launch armed on a sighting
 ## The second-round rule
 
 If a second round is asked for, or the same item returns twice, stop the
-cycle [judgment]: ask the Account Manager to hold a short call with the
-decider (agenda: the criteria, the trade-off, who decides); a new direction
-after the pick is refused: the pick is locked (4rk). Most
+cycle [judgment]: ask the Account Manager to send the decider one
+written question (the criteria, the trade-off, who decides); a new
+direction after the pick is refused: the pick is locked (4rk). Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English
@@ -93,13 +94,13 @@ Manager. Review time for each language is a task, not a surprise.
 
 ## Silence and WhatsApp approvals
 
-A preview the client has not answered after 48 hours (a final
-preview, 24) is approved and goes out as it stands (ledger 4ft).
-Say the hour sent and the hour it counted. A regulated review by a
-named reviewer is the exception: no silence rule applies. An approval
-by WhatsApp or phone is still recorded
-the same day in the decision log, with a screenshot reference, the
-person and the time. If the client's approver is away, the plan names
+A preview the client has not answered after 48 hours, the final one
+too, is approved and goes out as it stands (ledger 4ry; a reminder goes
+at 24). Say the hour sent and the hour it counted. A regulated client's
+review, and any website, logo, brief or payment, are never approved by
+silence. An approval given outside the app is recorded the same day in
+the decision log, with the person, the time and a screenshot
+reference. If the client's approver is away, the plan names
 the delegate at kick-off
 ([stakeholder map](stakeholder-map-and-contact-report.md)).
 

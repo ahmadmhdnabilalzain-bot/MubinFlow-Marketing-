@@ -58,8 +58,8 @@ How old may a rate-card line be? 30 days, then re-read. File:
 playbooks/refresh-rate-card.md.
 
 ### Q13
-Who sets the margin or the discount? No one: the price follows the
-sheet and no discount is given; the engine refuses one. Change the
+Who sets the margin or the discount? No one on the sheet: cost never
+sets a price (4ml), the owner does; the engine refuses a discount. Change the
 package. File: frameworks/method-and-formula.md.
 
 ### Q14
@@ -88,8 +88,8 @@ delivery size; 4K only when the client's brief asks in writing (4dc).
 File: frameworks/method-and-formula.md.
 
 ### Q19
-How do client revision rounds enter a sheet? As their own line with
-their own count, never inside the 90% allowance. File:
+How do client revision rounds enter a sheet? They do not: the included
+rounds are on the agency, and there is no further round (4rk). File:
 frameworks/retries-and-rejects.md.
 
 ### Q20
@@ -157,8 +157,8 @@ File: playbooks/refresh-rate-card.md.
 ### Q30
 A tiny job's sheet is a few fils; the client asks for five rounds. Show
 the sheet and the round-up; keep the rule; name review effort as the
-driver; one revision in the price, later rounds new orders at the owner's
-price paid first; Operations Manager sets it; one line to the Managing Director.
+driver; two rounds on a website or logo, one on a social piece, no
+further round; one line to the Managing Director.
 File: frameworks/terms-and-over-budget-offers.md.
 
 ### Q31

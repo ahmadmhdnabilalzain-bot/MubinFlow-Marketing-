@@ -1,5 +1,7 @@
 # Run-sheet and venue file
 
+Advice only: not a service we sell (shoots and events).
+
 Provisional until the venue's own pack is seen. Every unseen fact is
 "unknown" with the date it is due.
 

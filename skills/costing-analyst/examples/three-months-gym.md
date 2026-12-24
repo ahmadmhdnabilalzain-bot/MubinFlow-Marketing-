@@ -1,5 +1,8 @@
 # Three periods: Sadaf Fitness, a new branch
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Client: Sadaf Fitness (fictional gym). Card read 2026-12-10, costed
 in USD. Vertical 1080p; Arabic and English; three platforms. The
 trap: a written "4K" for a network that compresses it, a screen with

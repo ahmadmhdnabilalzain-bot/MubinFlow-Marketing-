@@ -40,12 +40,11 @@ round of review inside the range; add rounds on top.
 - Content batch of 12 captions (copy only): 2 to 4.
 - Static design, one asset with 3 sizes: 1 to 3.
 - Carousel or multi-frame design (5 to 8 frames): 2 to 4.
-- Short video, script to final (15 to 30 seconds): 5 to 10.
+- Reel film, script to final (30 to 45 seconds, up to 60): 5 to 10.
 - Landing page, spec to staging, template based: 5 to 10.
 - Landing page, bespoke: 10 to 20.
 - Paid search account build, from approved plan: 2 to 4.
 - Tracking set-up and test (tags, events, call tracking): 2 to 5.
-- Email flow of 4 emails, copy to scheduled: 5 to 8.
 - SEO technical fix set, up to 10 changes, with developer: 3 to 8.
 - Monthly report, data to client-ready: 2 to 3.
 
@@ -54,13 +53,13 @@ round of review inside the range; add rounds on top.
 - Internal sign-off (Creative Director, Performance Lead): agree 1
   working day per item; escalate at 2.
 - Account Manager review: 1 working day.
-- Client approval: agree 2 working days in the proposal; plan on 3
-  because clients answer late [judgment]. The clock stops while the
-  item waits for the client.
+- Client approval: a social preview is approved by silence after 48
+  hours (reminder at 24); a website, logo, brief, payment or regulated
+  piece waits for the client's own yes, so plan 3 working days for it
+  [judgment]. The clock stops while the item waits for the client.
 - Each revision round costs about 30 to 50 per cent of the original
-  production time plus one approval cycle [judgment]. Plan for the two rounds;
-  a third round is refused plainly
-  the owner's fixed price, paid first ([change
+  production time plus one approval cycle [judgment]. Plan two rounds on
+  a website or logo, one on a social piece, none further ([change
   control](../playbooks/change-control.md)).
 - Regulator and platform reviews are fixed external durations: use
   the published figure and add the buffer, never the optimistic case

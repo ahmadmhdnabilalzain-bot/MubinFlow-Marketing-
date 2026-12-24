@@ -81,9 +81,11 @@ Sheets cost each kind on the dearer of the allowed models.
 - DataForSEO Google SERP from USD 0.0006 a SERP, AI Mode included;
   the AI Overview add-on not read `[unverified]` [S35497].
 - Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
-- Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
+- Resend (unused: order mail goes through the owner's Microsoft
+  mailbox) Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
   10,000 outbound messages a month included, then USD 1 per 10,000
-  [S23]; WhatsApp UAE per message, 1 Oct 2026: marketing 0.0576,
+  [S23]; WhatsApp UAE per message in USD list rates,
+  1 Oct 2026: marketing 0.0576,
   utility 0.0157, authentication 0.0157, service 0.0157 [S35499]:
   reference only, WhatsApp marketing is not offered (LEDGER 4ho).
 - Cloudflare Pro USD 20 a month annual, 25 monthly, 2026-12-14 [S35500].

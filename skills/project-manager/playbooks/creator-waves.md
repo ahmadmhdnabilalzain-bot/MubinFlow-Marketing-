@@ -1,5 +1,7 @@
 # Launch with creator waves
 
+Advice only: not a service we sell (until talent signs up).
+
 ## Trigger
 
 A campaign uses many creators posting in groups over days or weeks
