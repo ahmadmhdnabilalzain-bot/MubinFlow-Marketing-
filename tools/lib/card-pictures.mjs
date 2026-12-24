@@ -82,7 +82,7 @@ export async function cardPicturesStep({ file, deps, jobNumber }) {
   const i = inputs(order, file, deps);
   const c = { file, journal: path.join(docsDir(file), 'journal'), d: {
     image: onRecord(i.out, deps.image),
-    ask: deps.ask, model: deps.readerModel } };
+    ask: deps.ask, model: deps.readerModel, eye: deps.eye } };
   const ctx = { job: jobNumber, step: 'card-preview', service: 'website',
     role: WRITER, root: deps.jobsRoot, spend: order.spend };
   const rows = await withUsage(ctx, () => Promise.all(cards.map((card) =>

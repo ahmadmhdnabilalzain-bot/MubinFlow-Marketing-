@@ -63,9 +63,10 @@ function pool(t, over = {}) {
     cases: { one: fact, two: fact, ...o.facts } }));
   p.put('times.json', JSON.stringify({ one: { loader: ['Loader'] },
     two: { loader: ['Loader'] }, ...o.times }));
-  p.put('finder.md', o.finder);
-  p.put('standard.md', `${START}\n${END}\n`);
-  p.put('standard.md', `${START}\n${computed(load(p.root))}\n${END}\n`
+  p.put('cases/finder.md', o.finder);
+  p.put('standard/cases-share.md', `${START}\n${END}\n`);
+  p.put('standard/cases-share.md',
+    `${START}\n${computed(load(p.root))}\n${END}\n`
     + o.master);
   return p;
 }
@@ -114,15 +115,16 @@ test('an empty pool is not a sound one', (t) => {
   const p = temp(t);
   p.put('facts.json', '{"cases":{},"absent":[]}');
   p.put('times.json', '{}');
-  p.put('finder.md', '');
-  p.put('standard.md', '');
+  p.put('cases/finder.md', '');
+  p.put('standard/cases-share.md', '');
   assert.throws(() => problems(p.root), /no cases/);
 });
 test('write refuses a standard with no end mark and leaves it', (t) => {
   const p = pool(t);
-  p.put('standard.md', `${START}\nkeep me\n`);
+  p.put('standard/cases-share.md', `${START}\nkeep me\n`);
   assert.throws(() => write(p.root), /markers/);
-  assert.equal(fs.readFileSync(path.join(p.dir, 'standard.md'), 'utf8'),
+  assert.equal(fs.readFileSync(path.join(p.dir,
+    'standard/cases-share.md'), 'utf8'),
     `${START}\nkeep me\n`);
 });
 

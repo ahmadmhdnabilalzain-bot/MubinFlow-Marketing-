@@ -1772,9 +1772,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-clean-pool-entry.md"
+   "tools/clean-pool-entry.test.mjs",
+   "tools/clean-pool-proof.test.mjs"
   ],
-  "why": "the entry check is being built"
+  "why": "checked; draft mode until the pool is confirmed"
  },
  {
   "id": "5cq",
