@@ -136,11 +136,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
       - run: pnpm install --frozen-lockfile
-      # the road renders a real picture and a real film on its way
+      # the road renders a real picture and a real film on its way, and
+      # the walk of a client's site opens a real browser
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Point the studio at that Chromium
+      - name: Point the browser tests at that Chromium
         run: |
-          echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+          at=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          echo "MARKETING_SITE_CHROMIUM=$at" >> "$GITHUB_ENV"
+          echo "MARKETING_STUDIO_CHROMIUM=$at" >> "$GITHUB_ENV"
       - run: pnpm --filter @payroll/marketing-studio assets
       - run: npm run test:core
   studio-tests:

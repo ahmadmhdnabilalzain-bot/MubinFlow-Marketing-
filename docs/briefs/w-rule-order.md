@@ -2,6 +2,7 @@
 
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 Read `CLAUDE.md` ("Worker", "Everyone") and your unit below. The message
 that started you names the unit and the branch. Time: a note at 45
 minutes, 180 minutes at most. Reports go to

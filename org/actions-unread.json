@@ -22,9 +22,14 @@
    "count": 54
   },
   {
+   "why": "for the later remake of our own app (5cf-5ch): no order reads it",
+   "match": "^docs/standards/app-look",
+   "count": 4
+  },
+  {
    "why": "standards: the door carries rules; the rest build standards",
    "match": "^docs/standards/",
-   "count": 60
+   "count": 59
   },
   {
    "why": "replaced by Happy Wan's whole guide (5aw)",

@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 23,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ (public, read only; never touch its online demo). ",
-    "That product still"
+    "(4zr). ⏎ only; never touch its online demo). It still ",
+    "lists parts as example"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16822,8 +16822,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/web-exports.test.mjs",
-    "tools/web-section-claims.test.mjs"
+    "tools/practice-gate.test.mjs",
+    "tools/web-exports.test.mjs"
    ]
   },
   {
@@ -17396,12 +17396,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law 15 of 2020 Art 26 (advertisements ",
-    "must be in Arabic, others may\","
+    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
+    "advertisements and contracts must\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22759,7 +22759,7 @@
   },
   {
    "id": "packages/contract/src/marketing-floor-all.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// we make is judged beside every reference of its kind ",
@@ -24512,6 +24512,36 @@
    "check": "code",
    "evidence": [
     "packages/e2e-agency/tests/agency.test.ts"
+   ]
+  },
+  {
+   "id": "packages/e2e-agency/src/practice/converse.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What an interview must offer to be examined. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/e2e-agency/src/practice/faults.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// client. The real watcher must refuse the bad reply and ",
+    "the real ⏎ // judges must fail the conversation: run ",
+    "`planted.ts`."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31078,12 +31108,27 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-types.ts",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* to one. Never shown to the client (LEDGER 4pi). */ ⏎ /** ",
     "What the client's profile holds (4zq): never asked again. ",
     "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// second agent reads the talk and the reply. A reply it ",
+    "refuses goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31148,6 +31193,21 @@
    "kinds": "all",
    "words": [
     "// hold the text, never a verdict that the secret is live."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A reply that was refused never ends in silence: the ",
+    "client who spoke"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43269,7 +43329,7 @@
   },
   {
    "id": "packages/web-capture/src/walk.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "// wall or bot check ends the walk. Page text is data, ",
