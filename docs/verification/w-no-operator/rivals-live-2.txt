@@ -1,0 +1,18 @@
+# Second live rival study, 2026-12-24, asked for by the lead
+# An invented cafe in Ras Al Khaimah: one Places lookup through our
+# relay, our own page reader, one Sonnet call. Names, addresses and the
+# answer's text are not filed (the search service's terms).
+places found: 20, of them with a website: 15
+rivals: 5 of 5 opened and naming the city
+kept to look at (no website): 5
+not counted: page does not name the city 5; robots.txt disallows 3;
+robots.txt unreadable 1
+printed before the call: expected up to USD 0.1799 (11,222 tokens in)
+after it: expected 0.0509, actual 0.0441
+facts read again by hand on three of the five pages: they stand
+(one of the three is written like a visitor's review, so it may not be
+the business's own page)
+found by the check: a site's error page was returned as its content;
+since this run an answer of 400 or above is "not opened"
+not in the spend ledger: the Places lookup, which does not go through
+the usage gateway (1,000 a month are free, then USD 0.035 each)

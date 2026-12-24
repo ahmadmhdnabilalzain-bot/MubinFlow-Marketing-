@@ -57,6 +57,25 @@ test('a page that does not name the city is no rival there', async () => {
   assert.match(r.file().notOpened[0].why, /does not name Ras Al Khaimah/);
 });
 
+test('a place with no website is kept to look at, not dropped', async () => {
+  const r = rig([]);
+  r.o.find = async () => ({ places: [...places.slice(0, 2),
+    { id: 'place-z', name: 'Maps z', website: null }], note: '' });
+  const got = await briefWithRivals(BRIEF, r.o);
+  assert.match(got.rivals.note, /1 more have no website/);
+  assert.equal(r.file().toLook[0].placeId, 'place-z');
+  assert.doesNotMatch(JSON.stringify(r.file()), /Maps /);
+});
+
+test('an error page is not an opened page', async () => {
+  const r = rig([]);
+  r.o.read = async () => ({ status: 405, title: 'x',
+    markdown: 'Ras Al Khaimah' });
+  const got = await briefWithRivals(BRIEF, r.o);
+  assert.equal(got.rivals.list.length, 0);
+  assert.match(r.file().notOpened[0].why, /answered 405/);
+});
+
 test('no city: asked, and the order goes on as before', async () => {
   const r = rig([], ['We sell coffee']);
   assert.deepEqual(await briefWithRivals(BRIEF, r.o), BRIEF);

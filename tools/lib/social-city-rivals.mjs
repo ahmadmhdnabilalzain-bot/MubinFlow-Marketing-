@@ -48,6 +48,10 @@ async function opened(places, read, city) {
     if (!c.website) continue;
     try {
       const page = await read(c.website);
+      // an error page is not the business's page
+      if (page.status >= 400) {
+        throw new Error(`the site answered ${page.status}`);
+      }
       if (!citiesIn(page.title, page.markdown).includes(city)) {
         not.push({ placeId: c.id, why: `the page does not name ${city}` });
         continue;
@@ -67,6 +71,10 @@ async function found(o) {
   if (!o.find) return { unsearched: 'the local search is not connected' };
   const { places, note } = await o.find(
     o.sector.replace(/-/g, ' '), o.city);
+  // many small businesses have only a social page: kept to look at, by
+  // id (the service's terms forbid keeping its names)
+  const toLook = places.filter((p) => !p.website).map((p) => ({
+    placeId: p.id, why: 'no website: look at its public social page' }));
   if (!places.length) return { unsearched: `the local search gave no `
     + `business: ${note}` };
   const { out, not } = await opened(places, o.read, o.city);
@@ -74,7 +82,7 @@ async function found(o) {
     role: 'marketing-strategist', system: studySystem(),
     task: JSON.stringify({ sector: o.sector, city: o.city, rivals: out
       .map(({ url, title, page }) => ({ url, title, page })) }) })) : [];
-  return { source: 'local search, opened pages', notOpened: not,
+  return { source: 'local search, opened pages', notOpened: not, toLook,
     rivals: out.map((r) => ({ placeId: r.placeId, name: r.title,
       study: studies.find((s) => s.url === r.url)?.study ?? '' })) };
 }
@@ -100,8 +108,12 @@ export async function studyRivals(o) {
       note: got.unsearched };
   }
   const n = got.rivals.length;
+  const look = got.toLook?.length ?? 0;
+  const short = n >= WANTED ? [] : [`only ${n} of ${WANTED} rivals `
+    + 'were opened'];
   const study = { sector: o.sector, city: o.city, ...got,
-    note: n >= WANTED ? '' : `only ${n} of ${WANTED} rivals were opened` };
+    note: [...short, ...look ? [`${look} more have no website, to be `
+      + 'looked at on their social page'] : []].join('; ') };
   fs.mkdirSync(o.dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(study, null, 2)}\n`);
   return study;
