@@ -40968,9 +40968,54 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3827",
+   "id": "org/ledger-scope.json:3747",
    "file": "org/ledger-scope.json",
-   "line": 3827,
+   "line": 3747,
+   "words": [
+    "\"A word found by code is only a note to the reader, never ",
+    "a reason to\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3748",
+   "file": "org/ledger-scope.json",
+   "line": 3748,
+   "words": [
+    "\"drop; and a mend is made for every client, never one ",
+    "case.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3770",
+   "file": "org/ledger-scope.json",
+   "line": 3770,
+   "words": [
+    "\"steps need, for this client, never from a list by kind of ",
+    "business.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3862",
+   "file": "org/ledger-scope.json",
+   "line": 3862,
    "words": [
     "\"4zs\": \"refuses one piece of our own\","
    ],
@@ -40982,9 +41027,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3828",
+   "id": "org/ledger-scope.json:3863",
    "file": "org/ledger-scope.json",
-   "line": 3828,
+   "line": 3863,
    "words": [
     "\"4zu\": \"refuses our own earlier pieces\","
    ],
@@ -40996,9 +41041,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:4126",
+   "id": "org/ledger-scope.json:4161",
    "file": "org/ledger-scope.json",
-   "line": 4126,
+   "line": 4161,
    "words": [
     "\"4hs\": \"replaced by 4qt and 4rz: we do not host\","
    ],

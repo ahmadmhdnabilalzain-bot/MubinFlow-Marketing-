@@ -16993,6 +16993,22 @@
    ]
   },
   {
+   "id": "org/pool-scope-allow/part-07.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Fix by syncing feed and store on a schedule at least ",
+    "daily\" ⏎ \"Large catalogue with price changes: scheduled ",
+    "feed fetch at least\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/rival-gaps/logo.json",
    "rules": 7,
    "kinds": "logo-and-identity",
