@@ -34294,9 +34294,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-compositor.md:223",
+   "id": "docs/standards/skill-matrix-compositor.md:224",
    "file": "docs/standards/skill-matrix-compositor.md",
-   "line": 223,
+   "line": 224,
    "words": [
     "- Gap: the suite refuses both; no engine here."
    ],
@@ -34309,9 +34309,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-compositor.md:248",
+   "id": "docs/standards/skill-matrix-compositor.md:249",
    "file": "docs/standards/skill-matrix-compositor.md",
-   "line": 248,
+   "line": 249,
    "words": [
     "- Mastery: the real product is never redrawn; every change ",
     "is"

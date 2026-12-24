@@ -3606,7 +3606,7 @@
   },
   {
    "id": "evals/costing-analyst/rubric.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "and a mean of at least 2.5. Exact totals may differ by the ",
@@ -5367,7 +5367,7 @@
   },
   {
    "id": "evals/film-editor/d30-questions.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "Separate takes join with the same pace and breath only ",
@@ -5976,9 +5976,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "Expected answer: 720p by default; 1080p or 4K only if the ",
-    "brief names ⏎ Expected answer: No: the adapters refuse it ",
-    "(4mn); lettering is laid"
+    "Happy Wan). A film is 1080p or 720p and never 4K, even in ",
+    "writing (5ay). ⏎ Expected answer: No: the adapters refuse ",
+    "it (4mn); lettering is laid"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6053,12 +6053,12 @@
   },
   {
    "id": "evals/gemini/questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Factual questions an agent must answer from the pack. ⏎ ",
-    "How is a film edited across turns without re-uploading, ",
-    "and what must the"
+    "Factual questions an agent must answer from the pack. ⏎ is ",
+    "Muse Video 2.0 or Happy Wan, never 4K, no generation ",
+    "upscaler (4pa, 5ay)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9520,7 +9520,7 @@
   },
   {
    "id": "evals/motion-design/rubric.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "ugc-photo-video",
    "words": [
     "a mean of at least 2.5. A junior writes \"smooth\", \"snappy\" ",
@@ -47233,12 +47233,12 @@
   },
   {
    "id": "skills/arabic-editor/playbooks/review-timed-text.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "- Line length: 42 characters per line. Two lines at most; ",
-    "avoid one ⏎ - Do not break a line inside: verb and ",
-    "subject, preposition and its"
+    "- These are streaming limits; a phone-first social film is ",
+    "at most 17 ⏎ - Line length: 42 characters per line. Two ",
+    "lines at most; avoid one"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52145,7 +52145,7 @@
   },
   {
    "id": "skills/colourist/frameworks/cinema-and-hdr-finishing.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "Read only when a film goes to a cinema screen, an HDR wall ",
@@ -55991,7 +55991,7 @@
   },
   {
    "id": "skills/compositor/frameworks/cinema-delivery-exr-acescg.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "> We make no cinema package: films are 1080p at most, 1920 ",
@@ -59114,7 +59114,7 @@
   },
   {
    "id": "skills/copywriter/playbooks/video-and-reel-scripts.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "website social-content seo-geo",
    "words": [
     "`story-structures.md`); use its names and do not invent a ",
@@ -59528,12 +59528,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/method-and-formula.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "never sets a price (4ml): the sheet works out the ",
-    "estimated cost of ⏎ (1080p film and 2K pictures for ",
-    "vertical social). Films are never 4K;"
+    "estimated cost of ⏎ kept results do not settle the model; ",
+    "it is never delivered (5at)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70695,6 +70695,22 @@
    ]
   },
   {
+   "id": "skills/film-editor/playbooks/take-in-the-assets.md",
+   "rules": 2,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- An asset that is not in the plan (a client file; never a ",
+    "stock ⏎ - **A client file** (never a stock clip) enters ",
+    "only with a rights record"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/film-editor/playbooks/take-in-the-passes.md",
    "rules": 2,
    "kinds": "ugc-photo-video",
@@ -70712,7 +70728,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/versions-and-cover.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "length ceiling or a language, never a new idea per ",
@@ -70980,12 +70996,12 @@
   },
   {
    "id": "skills/film-producer/frameworks/format-and-look.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "- 25 fps: the PAL television rate; used only if a ",
-    "station's sheet asks ⏎ The shot must be planned for it ",
-    "(more light, shorter exposure)."
+    "2160. [S-p1-13] Our films are 1920 wide at most (5ay); the ",
+    "larger ⏎ - 25 fps: the PAL television rate; used only if a ",
+    "station's sheet asks"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70996,12 +71012,12 @@
   },
   {
    "id": "skills/film-producer/frameworks/frame-rate-arithmetic.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "1. Write a rate as a ratio, never as a rounded decimal. ",
-    "\"23.98\" in a ⏎ (750 frames / 24) [arithmetic]. Audio must ",
-    "be stretched by the same"
+    "\"23.98\" in a ⏎ plan names which. Repeated frames are never ",
+    "used to reach a rate"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71089,11 +71105,12 @@
   },
   {
    "id": "skills/film-producer/library/m10/dcp-delivery.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "supported, but a projector may refuse them [S10902]. For ",
-    "an unknown"
+    "**Advice only: not a service we sell.** Our films are 1920 ",
+    "wide at most ⏎ supported, but a projector may refuse them ",
+    "[S10902]. For an unknown"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75283,7 +75300,7 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/stickers.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "- A static sticker is at most 100 KB; an animated one at ",
@@ -76674,7 +76691,7 @@
   },
   {
    "id": "skills/gulf-reader/library/l10/read-a-voice-over.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "maker, never you. It adds to [read a ",
@@ -84871,7 +84888,7 @@
   },
   {
    "id": "skills/media-generation/model-parameters.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "sheet \"parameters: pack, 2026-12-20\". Never read a ",
@@ -85158,7 +85175,7 @@
   },
   {
    "id": "skills/media-generation/video-from-text.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
@@ -85189,7 +85206,7 @@
   },
   {
    "id": "skills/media-generation/voice.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "voice-over, so a voice-over is never requested from them. ",
@@ -85519,7 +85536,7 @@
   },
   {
    "id": "skills/motion-design/code-or-generation.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "sketch by nature. A paid generation call is never the ",
@@ -85756,12 +85773,12 @@
   },
   {
    "id": "skills/motion-design/interface-animation.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "5. **Speed.** Do not cut out waiting if the piece is about ",
-    "speed. A ⏎ principle). Seeded: a deterministic offset per ",
-    "move, never random at"
+    "recapture with demo data (in a film, never rebuild). A ",
+    "blur or box laid ⏎ 5. **Speed.** Do not cut out waiting if ",
+    "the piece is about speed. A"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85819,12 +85836,12 @@
   },
   {
    "id": "skills/motion-design/library/styles/drawn-and-paper.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Arabic: boil the outline of the whole word as one shape; ",
-    "dots must ⏎ - Arabic: a torn strip holds one whole line; ",
-    "do not scatter letters as"
+    "- Timing: a new drawing every frame at 30 or more a ",
+    "second, never on ⏎ - Arabic: boil the outline of the whole ",
+    "word as one shape; dots must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86529,8 +86546,8 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "keep one captured hero moment only if recaptured from a ",
-    "demo"
+    "screens in a film are the client's own capture, never ",
+    "rebuilt in code"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98108,7 +98125,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/vertical-cutdowns.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content",
    "words": [
     "the cover must suit those crops, set `cover_url`, an image ",
@@ -101773,7 +101790,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/dialect-checklist.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Markers help you spot a voice, never to write one. ",
@@ -102077,11 +102094,12 @@
     "skills/trend-analyst/library/g11/example-culture-map-nak",
     "hla-bakehouse.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "neighbourhood WhatsApp groups; insider word: \"starter\"; ",
-    "never"
+    "never ⏎ Emirati voice, not a borrowed one: the client's ",
+    "own people, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103416,7 +103434,7 @@
   },
   {
    "id": "skills/video-editing/broll-and-archive.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "Done when no cutaway shows something the words do not say. ",
