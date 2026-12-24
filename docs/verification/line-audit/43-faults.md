@@ -144,9 +144,16 @@ One entry a fault. Line numbers are those before the mend.
   Told the agent to shoot vertical or 4K; the client films.
 - `skills/video-editing/export-review.md` line 98.
   Assumed every order delivers both Arabic and English; language is asked.
-- `skills/trend-analyst` playbooks ride-a-trend, review-rides, set-a-trend,
-  review-ride-retention, weekly-trend-watch and when-not-to-follow.
-  "A person releases" or exports; it is the client who does.
+- `skills/trend-analyst/playbooks/ride-a-trend.md`.
+  Left the release or the export to "a person"; it is the client's.
+- `skills/trend-analyst/playbooks/review-rides.md`.
+  Left the release or the export to "a person"; it is the client's.
+- `skills/trend-analyst/playbooks/review-ride-retention.md`.
+  Left the release or the export to "a person"; it is the client's.
+- `skills/trend-analyst/playbooks/weekly-trend-watch.md`.
+  Left the release or the export to "a person"; it is the client's.
+- `skills/trend-analyst/playbooks/when-not-to-follow.md`.
+  Left the release or the export to "a person"; it is the client's.
 - `skills/trend-analyst/playbooks/set-a-trend.md` line 100.
   Example asked for Gulf speech; our Arabic is formal unless asked.
 - `skills/trend-analyst/playbooks/replay-a-query.md` step 7.
