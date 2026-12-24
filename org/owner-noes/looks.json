@@ -249,9 +249,12 @@
     "lettering made at top craft"
    ],
    "gap": [
-    "only a judge can tell; judging is held (4oj)"
+    "the craft gate is built (tools/lib/lettering-craft.mjs,",
+    "letteringFaults) but the logo order still sets the name plainly in a",
+    "font; its lockup is being rebuilt and must call the gate"
    ],
-   "due": "2026-12-28"
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-logo-symbol"
   }
  ]
 }
