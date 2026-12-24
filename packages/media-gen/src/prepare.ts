@@ -4,7 +4,9 @@
 import {
   marketingOk, marketingRefuse, type MarketingMediaRequest,
 } from "@payroll/marketing/marketing";
-import { refuseYoung } from "./adults";
+import { refuseEmirati, refuseYoung } from "./adults";
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { refuseCopied } from "./copy-guard";
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
@@ -76,6 +78,13 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     const young = refuseYoung([s.sheet.prompt],
       (s.sheet.references?.length ?? 0) > 0);
     if (young) return refuse(young.message);
+    const emirati = refuseEmirati([s.sheet.prompt]);
+    if (emirati) return refuse(emirati.message);
+  }
+  // a voice sheet's prompt is the words to be spoken
+  if (r0.kind === "voice") {
+    const why = emiratiVoiceFault(s.sheet.prompt);
+    if (why) return refuse(`refused: ${why}`);
   }
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
