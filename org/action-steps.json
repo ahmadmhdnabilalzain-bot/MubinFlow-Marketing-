@@ -342,6 +342,10 @@
   "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
+  "screen-choice": {
+   "add": true, "does": "call",
+   "artefact": "page",
+   "actions": ["website-guide", "page-layout", "app-screen"]},
   "card-preview": {
    "add": true, "does": "call",
    "artefact": "page",
