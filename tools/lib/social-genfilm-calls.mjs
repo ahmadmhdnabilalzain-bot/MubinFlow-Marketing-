@@ -13,16 +13,17 @@ const file = (dir, id) => path.join(dir, `${id}-paid-calls.json`);
 export const paidCalls = (dir, id) => (fs.existsSync(file(dir, id))
   ? JSON.parse(fs.readFileSync(file(dir, id), 'utf8')) : []);
 
-export function countCall(dir, id, what, usd) {
+export function countCall(dir, id, what, usd, changed = []) {
   fs.mkdirSync(dir, { recursive: true });
   const all = [...paidCalls(dir, id), { what,
-    usd: usd === null ? null : Math.round(usd * 1000) / 1000 }];
+    usd: usd === null ? null : Math.round(usd * 1000) / 1000,
+    ...(changed.length ? { changed } : {}) }];
   fs.writeFileSync(file(dir, id), `${JSON.stringify(all, null, 1)}\n`);
 }
 
 /** One call of a paid door of the film, written down before it is made.
  * `usd` is null where the table in code holds no price for that door. */
-export function countDoor(dir, id, name, a) {
+export function countDoor(dir, id, name, a, changed) {
   const test = name === 'shot' && /^test(\d+)$/.exec(String(a.shot));
   const what = test ? `test take ${test[1]} ${a.model ?? 'happy_wan'}`
     : name === 'shot' ? `shot ${a.shot}`
@@ -30,5 +31,5 @@ export function countDoor(dir, id, name, a) {
   const usd = name === 'shot' ? shotUsd(a.model ?? 'happy_wan', a.seconds,
     a.video, a.size) : name === 'speech' ? voiceUsd(a.text)
     : name === 'music' ? (a.seconds / 60) * MUSIC_MINUTE : null;
-  countCall(dir, id, what, usd);
+  countCall(dir, id, what, usd, changed);
 }
