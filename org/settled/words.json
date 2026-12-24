@@ -2,16 +2,12 @@
   "topic": "words",
   "note": [
     "A string given as a list is one text",
-    [
-      "(join with a space; a file path joins with nothing)."
-    ]
+    "(join with a space; a file path joins with nothing)."
   ],
   "questions": [
     {
       "id": "headline-first-screen",
-      "question": [
-        "How many words is a website first-screen headline?"
-      ],
+      "question": "How many words is a website first-screen headline?",
       "answer": [
         "Open. Two owner decisions meet: 4jh (2 to 4 words)",
         "and 4zc (his approved headline has 9 words)."
@@ -39,32 +35,30 @@
         },
         {
           "file": [
-            "skills/web-developer/frameworks/ux-writing-and-content.md"
+            "skills/web-developer/frameworks/",
+            "ux-writing-and-content.md"
           ],
           "line": 43,
           "says": "2 to 4 words",
           "becomes": "One figure everywhere"
         },
         {
-          "file": [
-            "skills/web-developer/frameworks/cro-page-design.md"
-          ],
+          "file": "skills/web-developer/frameworks/cro-page-design.md",
           "line": 82,
           "says": "2 to 4 words",
           "becomes": "One figure everywhere"
         },
         {
           "file": [
-            "skills/web-developer/playbooks/first-screen-category-leader.md"
+            "skills/web-developer/playbooks/",
+            "first-screen-category-leader.md"
           ],
           "line": 32,
           "says": "4 to 7 words",
           "becomes": "One figure everywhere"
         },
         {
-          "file": [
-            "skills/copywriter/playbooks/first-screen-company-site.md"
-          ],
+          "file": "skills/copywriter/playbooks/first-screen-company-site.md",
           "line": 64,
           "says": "4 to 7 words",
           "becomes": "One figure everywhere"
@@ -101,9 +95,7 @@
         "8 words or more, except the signed concept's",
         "headline word for word."
       ],
-      "condition": [
-        "Creative director's scoring of concepts and pieces."
-      ],
+      "condition": "Creative director's scoring of concepts and pieces.",
       "authority": [
         "org/cd-rubric.json and",
         "packages/contract/src/marketing-cd.ts"
@@ -119,9 +111,7 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/creative-director/checklists/review-bar.md"
-          ],
+          "file": "skills/creative-director/checklists/review-bar.md",
           "line": 10,
           "says": "8 or more fails",
           "becomes": "Stays"
@@ -151,40 +141,33 @@
         "Words printed on a picture, not platform text",
         "fields."
       ],
-      "authority": [
-        "Sourced playbooks; CD m15 figure is marked judgment"
-      ],
+      "authority": "Sourced playbooks; CD m15 figure is marked judgment",
       "date": "2026-12-23",
       "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/static-ad-copy-formats.md"
-          ],
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
           "line": 23,
           "says": "at most 7",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/graphic-designer/frameworks/small-screen.md"
-          ],
+          "file": "skills/graphic-designer/frameworks/small-screen.md",
           "line": 21,
           "says": "at most 7",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/creative-director/library/m15/copy-direction.md"
-          ],
+          "file": "skills/creative-director/library/m15/copy-direction.md",
           "line": 68,
           "says": "12 or fewer",
           "becomes": "7 or fewer"
         },
         {
           "file": [
-            "skills/creative-director/frameworks/ad-format-library-2.md"
+            "skills/creative-director/frameworks/",
+            "ad-format-library-2.md"
           ],
           "line": 16,
           "says": "under 10",
@@ -225,9 +208,7 @@
           "becomes": "Condition: film shot"
         },
         {
-          "file": [
-            "skills/copywriter/playbooks/video-and-reel-scripts.md"
-          ],
+          "file": "skills/copywriter/playbooks/video-and-reel-scripts.md",
           "line": 52,
           "says": "about 6",
           "becomes": "Condition: card"
@@ -262,7 +243,8 @@
       "places": [
         {
           "file": [
-            "skills/creative-director/frameworks/platform-native-creative.md"
+            "skills/creative-director/frameworks/",
+            "platform-native-creative.md"
           ],
           "line": 49,
           "says": "the one table",
@@ -275,25 +257,19 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/ad-script-craft.md"
-          ],
+          "file": "skills/copywriter/frameworks/ad-script-craft.md",
           "line": 78,
           "says": "about 1.5 s",
           "becomes": "Cite the table"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/verbal-hooks-retention.md"
-          ],
+          "file": "skills/copywriter/frameworks/verbal-hooks-retention.md",
           "line": 254,
           "says": "about 1.5 s",
           "becomes": "Cite the table"
         },
         {
-          "file": [
-            "skills/creative-director/checklists/signoff-review.md"
-          ],
+          "file": "skills/creative-director/checklists/signoff-review.md",
           "line": 89,
           "says": "3 s",
           "becomes": "Cite the table"
@@ -320,25 +296,19 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "packages/engine/src/marketing/ad-script-shapes.ts"
-          ],
+          "file": "packages/engine/src/marketing/ad-script-shapes.ts",
           "line": 16,
           "says": "2.5 overall",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "packages/engine/src/marketing/ad-script-shapes.ts"
-          ],
+          "file": "packages/engine/src/marketing/ad-script-shapes.ts",
           "line": 17,
           "says": "3 a line",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/ad-script-craft.md"
-          ],
+          "file": "skills/copywriter/frameworks/ad-script-craft.md",
           "line": 199,
           "says": "2.5",
           "becomes": "Stays"
@@ -351,7 +321,8 @@
         },
         {
           "file": [
-            "skills/film-producer/frameworks/durations-and-versions.md"
+            "skills/film-producer/frameworks/",
+            "durations-and-versions.md"
           ],
           "line": 98,
           "says": "2",
@@ -359,7 +330,8 @@
         },
         {
           "file": [
-            "skills/social-media-manager/playbooks/direct-the-video.md"
+            "skills/social-media-manager/playbooks/",
+            "direct-the-video.md"
           ],
           "line": 32,
           "says": "2 to 2.5",
@@ -367,7 +339,8 @@
         },
         {
           "file": [
-            "skills/generation-specialist/playbooks/speech-to-camera.md"
+            "skills/generation-specialist/playbooks/",
+            "speech-to-camera.md"
           ],
           "line": 36,
           "says": "2.5 to 3",
@@ -405,7 +378,8 @@
         },
         {
           "file": [
-            "skills/film-producer/frameworks/durations-and-versions.md"
+            "skills/film-producer/frameworks/",
+            "durations-and-versions.md"
           ],
           "line": 101,
           "says": "same as English",
@@ -442,17 +416,13 @@
       "arabicChangeNone": true,
       "places": [
         {
-          "file": [
-            "packages/delivery-profiles/src/captions-limits.ts"
-          ],
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
           "line": 35,
           "says": "32 upright",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "packages/delivery-profiles/src/captions-limits.ts"
-          ],
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
           "line": 22,
           "says": "42 wide",
           "becomes": "Stays"
@@ -479,17 +449,13 @@
         "characters a second at most."
       ],
       "condition": "Same source and overlap as the line length.",
-      "authority": [
-        "captions-limits.ts (Netflix guides, read 2026-12-10)"
-      ],
+      "authority": "captions-limits.ts (Netflix guides, read 2026-12-10)",
       "date": "2026-12-23",
       "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "packages/delivery-profiles/src/captions-limits.ts"
-          ],
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
           "line": 23,
           "says": "7 s wide",
           "becomes": "Stays"
@@ -581,9 +547,7 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "packages/engine/src/marketing/taste-entries-en.ts"
-          ],
+          "file": "packages/engine/src/marketing/taste-entries-en.ts",
           "line": 29,
           "says": "writing lint list",
           "becomes": "One shared list"
@@ -628,9 +592,7 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/compliance/comparative-and-endorsements.md"
-          ],
+          "file": "skills/compliance/comparative-and-endorsements.md",
           "line": 41,
           "says": "proof needed",
           "becomes": "Stays"
@@ -648,14 +610,10 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "packages/worker-service/src/ads-words-gate.ts"
-          ],
+          "file": "packages/worker-service/src/ads-words-gate.ts",
           "line": 19,
           "says": "refused always, 'first' in any sense",
-          "becomes": [
-            "Read the claims log; match 'first' only as a rank"
-          ]
+          "becomes": "Read the claims log; match 'first' only as a rank"
         }
       ]
     },
@@ -701,9 +659,7 @@
         "AI answers (4ip); never as the headline or the",
         "selling point."
       ],
-      "condition": [
-        "Our own words; a client's own product names stay."
-      ],
+      "condition": "Our own words; a client's own product names stay.",
       "authority": [
         "LEDGER 4kl and 4to; owner message 2026-12-21",
         "(mentioned in the right way is fine, no emphasis on",
@@ -715,7 +671,8 @@
       "places": [
         {
           "file": [
-            "skills/copywriter/library/ambition/before-after-first-screens.md"
+            "skills/copywriter/library/ambition/",
+            "before-after-first-screens.md"
           ],
           "line": 22,
           "says": "rule with both exceptions",
@@ -744,7 +701,8 @@
         },
         {
           "file": [
-            "packages/marketing/src/marketing/services/council-prompts.ts"
+            "packages/marketing/src/marketing/services/",
+            "council-prompts.ts"
           ],
           "line": 42,
           "says": "headlines and messages",
@@ -778,25 +736,19 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "packages/engine/src/marketing/taste-lint-structure.ts"
-          ],
+          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
           "line": 48,
           "says": "one per 1800 characters",
           "becomes": "Same threshold"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/british-house-style.md"
-          ],
+          "file": "skills/copywriter/frameworks/british-house-style.md",
           "line": 48,
           "says": "one a paragraph",
           "becomes": "Same threshold"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/machine-text-marks.md"
-          ],
+          "file": "skills/copywriter/frameworks/machine-text-marks.md",
           "line": 55,
           "says": "one a paragraph",
           "becomes": "Same threshold"
@@ -810,9 +762,7 @@
         "At most one; none on medical, complaint or safety",
         "lines."
       ],
-      "condition": [
-        "Google ads allow none in headlines (platform rule)."
-      ],
+      "condition": "Google ads allow none in headlines (platform rule).",
       "authority": [
         "British house style and Arabic punctuation packs",
         "(sourced)"
@@ -822,25 +772,19 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/british-house-style.md"
-          ],
+          "file": "skills/copywriter/frameworks/british-house-style.md",
           "line": 49,
           "says": "one",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/arabic-editor/frameworks/punctuation-and-marks.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/punctuation-and-marks.md",
           "line": 28,
           "says": "one",
           "becomes": "Stays"
         },
         {
-          "file": [
-            "packages/engine/src/marketing/taste-lint-structure.ts"
-          ],
+          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
           "line": 69,
           "says": "flags from four",
           "becomes": "Flag from two"
@@ -897,9 +841,7 @@
           "becomes": "MSA unless asked"
         },
         {
-          "file": [
-            "skills/ppc-specialist/frameworks/arabic-ad-copy.md"
-          ],
+          "file": "skills/ppc-specialist/frameworks/arabic-ad-copy.md",
           "line": 30,
           "says": "white dialect default",
           "becomes": "MSA unless the client asked"
@@ -918,16 +860,15 @@
         },
         {
           "file": [
-            "skills/social-media-manager/frameworks/bilingual-posting.md"
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
           ],
           "line": 35,
           "says": "when brand voice calls",
           "becomes": "When the client asked"
         },
         {
-          "file": [
-            "skills/copywriter/library/g2/behavioural-levers.md"
-          ],
+          "file": "skills/copywriter/library/g2/behavioural-levers.md",
           "line": 60,
           "says": "write in the reader's own dialect",
           "becomes": "formal MSA unless client asks"
@@ -939,65 +880,49 @@
           "becomes": "formal MSA"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/verbal-hooks-retention.md"
-          ],
+          "file": "skills/copywriter/frameworks/verbal-hooks-retention.md",
           "line": 204,
           "says": "question hook in spoken white register",
           "becomes": "MSA unless client asks"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/sector-hospitality.md"
-          ],
+          "file": "skills/copywriter/frameworks/sector-hospitality.md",
           "line": 73,
           "says": "Gulf warmth for social",
           "becomes": "MSA unless client asks"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/sector-government.md"
-          ],
+          "file": "skills/copywriter/frameworks/sector-government.md",
           "line": 80,
           "says": "Gulf warmth for social",
           "becomes": "MSA unless client asks"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/sector-real-estate.md"
-          ],
+          "file": "skills/copywriter/frameworks/sector-real-estate.md",
           "line": 103,
           "says": "Gulf warmth in social and WhatsApp",
           "becomes": "MSA unless client asks"
         },
         {
-          "file": [
-            "skills/copywriter/examples/noura-micro-business.md"
-          ],
+          "file": "skills/copywriter/examples/noura-micro-business.md",
           "line": 49,
           "says": "example uses Gulf warm unasked",
           "becomes": "state the client asked, or MSA"
         },
         {
-          "file": [
-            "skills/copywriter/examples/noura-micro-business.md"
-          ],
+          "file": "skills/copywriter/examples/noura-micro-business.md",
           "line": 78,
           "says": "example flyer in Gulf",
           "becomes": "state the client asked, or MSA"
         },
         {
-          "file": [
-            "skills/copywriter/examples/raha-reopening-platform.md"
-          ],
+          "file": "skills/copywriter/examples/raha-reopening-platform.md",
           "line": 23,
           "says": "example writes Gulf warm unasked",
           "becomes": "state client asked, or MSA"
         },
         {
-          "file": [
-            "skills/copywriter/examples/raha-reopening-platform.md"
-          ],
+          "file": "skills/copywriter/examples/raha-reopening-platform.md",
           "line": 84,
           "says": "film voice in Gulf",
           "becomes": "state client asked, or MSA"
@@ -1013,7 +938,8 @@
         },
         {
           "file": [
-            "skills/arabic-editor/examples/rimal-arabic-brand-sheet.md"
+            "skills/arabic-editor/examples/",
+            "rimal-arabic-brand-sheet.md"
           ],
           "line": 22,
           "says": "example: MSA captions with light Gulf words",
@@ -1021,7 +947,8 @@
         },
         {
           "file": [
-            "skills/arabic-editor/examples/rimal-arabic-brand-sheet.md"
+            "skills/arabic-editor/examples/",
+            "rimal-arabic-brand-sheet.md"
           ],
           "line": 161,
           "says": "example brand has a plain Gulf voice",
@@ -1029,24 +956,21 @@
         },
         {
           "file": [
-            "skills/arabic-editor/examples/sahaab-arabic-brand-sheet.md"
+            "skills/arabic-editor/examples/",
+            "sahaab-arabic-brand-sheet.md"
           ],
           "line": 29,
           "says": "example: light Gulf words in clinic posts",
           "becomes": "plain MSA"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/m1/greetings-table.md"
-          ],
+          "file": "skills/arabic-editor/library/m1/greetings-table.md",
           "line": 52,
           "says": "unlisted greeting answered Gulf-neutral",
           "becomes": "answered in MSA"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/m1/m1-examples.md"
-          ],
+          "file": "skills/arabic-editor/library/m1/m1-examples.md",
           "line": 87,
           "says": "a price line moved to plain Gulf",
           "becomes": "moved to MSA"
@@ -1082,22 +1006,16 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/gulf-reader/frameworks/emirati-markers.md"
-          ],
+          "file": "skills/gulf-reader/frameworks/emirati-markers.md",
           "line": 139,
           "says": "refused, passed on",
-          "becomes": [
-            "Condition: the reader only reads; voice may be made"
-          ]
+          "becomes": "Condition: the reader only reads; voice may be made"
         },
         {
           "file": "skills/copywriter/frameworks/arabic-craft.md",
           "line": 61,
           "says": "none named",
-          "becomes": [
-            "Condition: not for a client's requested voiceover"
-          ]
+          "becomes": "Condition: not for a client's requested voiceover"
         }
       ],
       "recommendation": [
@@ -1119,9 +1037,7 @@
       "arabicChangeNone": true,
       "places": [
         {
-          "file": [
-            "packages/engine/src/marketing/brief-routes.ts"
-          ],
+          "file": "packages/engine/src/marketing/brief-routes.ts",
           "line": 105,
           "says": "existing Arabic posts are also a ground",
           "becomes": "Ask the client instead"
@@ -1140,7 +1056,8 @@
         },
         {
           "file": [
-            "skills/social-media-manager/frameworks/bilingual-posting.md"
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
           ],
           "line": 22,
           "says": "audience split picks the language",
@@ -1168,9 +1085,7 @@
       "arabicChangeNone": true,
       "places": [
         {
-          "file": [
-            "packages/worker-service/src/ads-words-gate.ts"
-          ],
+          "file": "packages/worker-service/src/ads-words-gate.ts",
           "line": 28,
           "says": "both required",
           "becomes": "Per owner"
@@ -1182,9 +1097,7 @@
           "becomes": "Per owner"
         }
       ],
-      "recommendation": [
-        "Ads follow 4yz: English alone unless the brief asks."
-      ]
+      "recommendation": "Ads follow 4yz: English alone unless the brief asks."
     },
     {
       "id": "naming-rivals",
@@ -1209,17 +1122,13 @@
           "becomes": "Stays"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/static-ad-copy-formats.md"
-          ],
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
           "line": 32,
           "says": "a brand if the comparison file is cleared",
           "becomes": "Never a rival brand"
         },
         {
-          "file": [
-            "skills/compliance/comparative-and-endorsements.md"
-          ],
+          "file": "skills/compliance/comparative-and-endorsements.md",
           "line": 196,
           "says": "hold and ask",
           "becomes": "Refused; say the category"
@@ -1228,9 +1137,7 @@
     },
     {
       "id": "arabic-gender-default",
-      "question": [
-        "Which address form for a mixed audience in Arabic?"
-      ],
+      "question": "Which address form for a mixed audience in Arabic?",
       "answer": [
         "Nouns or the brand's 'we'; plural where a verb is",
         "needed."
@@ -1248,9 +1155,7 @@
       "arabicChangeNone": true,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/arabic-address-gender.md"
-          ],
+          "file": "skills/copywriter/frameworks/arabic-address-gender.md",
           "line": 26,
           "says": "masculine is the conventional default",
           "becomes": "follow the correction"
@@ -1262,36 +1167,27 @@
           "becomes": "point to the correction"
         },
         {
-          "file": [
-            "skills/copywriter/playbooks/brand-voice-and-messaging.md"
-          ],
+          "file": "skills/copywriter/playbooks/brand-voice-and-messaging.md",
           "line": 45,
           "says": "masculine singular as mixed-audience default",
           "becomes": "point to the correction"
         },
         {
-          "file": [
-            "skills/arabic-editor/frameworks/gender-and-address.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/gender-and-address.md",
           "line": 22,
-          "says": [
-            "masculine singular third choice for mixed audience"
-          ],
+          "says": "masculine singular third choice for mixed audience",
           "becomes": "one order"
         },
         {
-          "file": [
-            "skills/arabic-editor/frameworks/gender-and-address.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/gender-and-address.md",
           "line": 17,
-          "says": [
-            "noun forms are first choice for mixed audience"
-          ],
+          "says": "noun forms are first choice for mixed audience",
           "becomes": "stands"
         },
         {
           "file": [
-            "skills/arabic-editor/playbooks/review-crisis-statement.md"
+            "skills/arabic-editor/playbooks/",
+            "review-crisis-statement.md"
           ],
           "line": 41,
           "says": "crisis instruction in masculine plural",
@@ -1322,17 +1218,13 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/copy-rejections.md"
-          ],
+          "file": "skills/copywriter/frameworks/copy-rejections.md",
           "line": 85,
           "says": "other languages not offered",
           "becomes": "add the website-order exception"
         },
         {
-          "file": [
-            "skills/copywriter/playbooks/micro-budget-business.md"
-          ],
+          "file": "skills/copywriter/playbooks/micro-budget-business.md",
           "line": 50,
           "says": "write nothing publishable in them",
           "becomes": "add the website-order exception"
@@ -1344,9 +1236,7 @@
           "becomes": "add the website-order exception"
         }
       ],
-      "recommendation": [
-        "Allow it for websites only and name who checks it."
-      ]
+      "recommendation": "Allow it for websites only and name who checks it."
     },
     {
       "id": "page-title-length",
@@ -1368,25 +1258,19 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/headlines-hooks-ctas.md"
-          ],
+          "file": "skills/copywriter/frameworks/headlines-hooks-ctas.md",
           "line": 146,
           "says": "55-60 and 150-155",
           "becomes": "keep"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/website-system-copy.md"
-          ],
+          "file": "skills/copywriter/frameworks/website-system-copy.md",
           "line": 77,
           "says": "no length limit",
           "becomes": "say the house limit is 55-60"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/website-system-copy.md"
-          ],
+          "file": "skills/copywriter/frameworks/website-system-copy.md",
           "line": 80,
           "says": "description has no length limit",
           "becomes": "say the house limit is 150-155"
@@ -1431,25 +1315,19 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/copywriter/frameworks/static-ad-copy-formats.md"
-          ],
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
           "line": 23,
           "says": "at most seven words",
           "becomes": "2 to 4 words"
         },
         {
-          "file": [
-            "skills/copywriter/frameworks/static-ad-copy-formats.md"
-          ],
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
           "line": 136,
           "says": "at most seven words",
           "becomes": "2 to 4 words"
         },
         {
-          "file": [
-            "skills/copywriter/playbooks/names-and-taglines.md"
-          ],
+          "file": "skills/copywriter/playbooks/names-and-taglines.md",
           "line": 54,
           "says": "taglines at most seven words",
           "becomes": "keep: a tagline is not a headline"
@@ -1484,7 +1362,8 @@
         },
         {
           "file": [
-            "skills/arabic-editor/frameworks/machine-and-translated-arabic.md"
+            "skills/arabic-editor/frameworks/",
+            "machine-and-translated-arabic.md"
           ],
           "line": 264,
           "says": "a headline is transcreated by a person",
@@ -1492,25 +1371,23 @@
         },
         {
           "file": [
-            "skills/arabic-editor/frameworks/transliteration-of-names.md"
+            "skills/arabic-editor/frameworks/",
+            "transliteration-of-names.md"
           ],
           "line": 124,
           "says": "voice reading confirmed by a person",
           "becomes": "client or gate confirms"
         },
         {
-          "file": [
-            "skills/arabic-editor/frameworks/diacritics.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/diacritics.md",
           "line": 73,
-          "says": [
-            "a mark is settled by read-back and a listener"
-          ],
+          "says": "a mark is settled by read-back and a listener",
           "becomes": "gate read-back"
         },
         {
           "file": [
-            "skills/arabic-editor/playbooks/review-generated-speech.md"
+            "skills/arabic-editor/playbooks/",
+            "review-generated-speech.md"
           ],
           "line": 69,
           "says": "effort counts a person's listen",
@@ -1518,7 +1395,8 @@
         },
         {
           "file": [
-            "skills/arabic-editor/playbooks/review-generated-speech.md"
+            "skills/arabic-editor/playbooks/",
+            "review-generated-speech.md"
           ],
           "line": 98,
           "says": "a listener judges a recording",
@@ -1527,9 +1405,7 @@
         {
           "file": [
             "skills/arabic-editor/playbooks/",
-            [
-              "review-lettering-and-subtitles-in-motion.md"
-            ]
+            "review-lettering-and-subtitles-in-motion.md"
           ],
           "line": 186,
           "says": "example asks a person to confirm a sign",
@@ -1537,7 +1413,8 @@
         },
         {
           "file": [
-            "skills/arabic-editor/playbooks/review-crisis-statement.md"
+            "skills/arabic-editor/playbooks/",
+            "review-crisis-statement.md"
           ],
           "line": 114,
           "says": "gate lists what only a person settles",
@@ -1565,32 +1442,25 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/arabic-editor/frameworks/arabic-web-typography.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/arabic-web-typography.md",
           "line": 88,
           "says": "no formula gives the margin",
           "becomes": "stands"
         },
         {
-          "file": [
-            "skills/copywriter/library/l8/brochure-deck-packaging.md"
-          ],
+          "file": "skills/copywriter/library/l8/brochure-deck-packaging.md",
           "line": 29,
           "says": "about 20 to 30 per cent wider",
           "becomes": "say: set real text and measure"
         },
         {
           "file": [
-            "skills/copywriter/playbooks/arabic-copy-and-transcreation.md"
+            "skills/copywriter/playbooks/",
+            "arabic-copy-and-transcreation.md"
           ],
           "line": 39,
-          "says": [
-            "short strings 200-300 per cent, long about 130"
-          ],
-          "becomes": [
-            "keep, as a source figure for interface strings"
-          ]
+          "says": "short strings 200-300 per cent, long about 130",
+          "becomes": "keep, as a source figure for interface strings"
         }
       ]
     },
@@ -1614,24 +1484,21 @@
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/arabic-editor/playbooks/review-website-arabic.md"
-          ],
+          "file": "skills/arabic-editor/playbooks/review-website-arabic.md",
           "line": 39,
           "says": "listed as a dialect marker",
           "becomes": "stands"
         },
         {
-          "file": [
-            "skills/arabic-editor/playbooks/run-the-arabic-gate.md"
-          ],
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
           "line": 57,
           "says": "not a marker: also heard in the UAE",
           "becomes": "not flagged by script; still not MSA"
         },
         {
           "file": [
-            "skills/arabic-editor/library/m1/slang-and-youth-arabic.md"
+            "skills/arabic-editor/library/m1/",
+            "slang-and-youth-arabic.md"
           ],
           "line": 24,
           "says": "slang table: UAE word",
@@ -1653,65 +1520,49 @@
         "Where the page refuses reading, say so and ask the",
         "client."
       ],
-      "authority": [
-        "docs/briefs/w-pool-conflicts.md (who wins, rule 3)"
-      ],
+      "authority": "docs/briefs/w-pool-conflicts.md (who wins, rule 3)",
       "date": "2026-12-23",
       "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
-          "file": [
-            "skills/arabic-editor/library/g4/terms-health.md"
-          ],
+          "file": "skills/arabic-editor/library/g4/terms-health.md",
           "line": 28,
           "says": "licensing authority per emirate not read",
           "becomes": "read now"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/g4/terms-property-retail.md"
-          ],
+          "file": "skills/arabic-editor/library/g4/terms-property-retail.md",
           "line": 130,
           "says": "trade-name rules not read",
           "becomes": "read now"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/g4/legal-notice-arabic.md"
-          ],
+          "file": "skills/arabic-editor/library/g4/legal-notice-arabic.md",
           "line": 84,
           "says": "legal Arabic label words not read",
           "becomes": "read now"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/m1/terms-to-avoid.md"
-          ],
+          "file": "skills/arabic-editor/library/m1/terms-to-avoid.md",
           "line": 29,
           "says": "government wording page not reached",
           "becomes": "read now"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/m1/mqm-and-iso-17100.md"
-          ],
+          "file": "skills/arabic-editor/library/m1/mqm-and-iso-17100.md",
           "line": 104,
           "says": "TAUS pages unread",
           "becomes": "stays unread"
         },
         {
-          "file": [
-            "skills/arabic-editor/library/m1/nlp-tools-and-corpora.md"
-          ],
+          "file": "skills/arabic-editor/library/m1/nlp-tools-and-corpora.md",
           "line": 35,
           "says": "tool licences not read",
           "becomes": "check before use"
         },
         {
-          "file": [
-            "skills/arabic-editor/frameworks/uae-address-format.md"
-          ],
+          "file": "skills/arabic-editor/frameworks/uae-address-format.md",
           "line": 15,
           "says": "postal page read only as a summary",
           "becomes": "read now"
@@ -1738,18 +1589,15 @@
       "arabicChangeNone": true,
       "places": [
         {
-          "file": [
-            "skills/arabic-editor/playbooks/run-the-arabic-gate.md"
-          ],
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
           "line": 133,
-          "says": [
-            "plain line or leave it out until the client answers"
-          ],
+          "says": "plain line or leave it out until the client answers",
           "becomes": "stands"
         },
         {
           "file": [
-            "skills/arabic-editor/playbooks/build-arabic-brand-sheet.md"
+            "skills/arabic-editor/playbooks/",
+            "build-arabic-brand-sheet.md"
           ],
           "line": 67,
           "says": "sheet: two rewrites, then refused",
@@ -1762,9 +1610,7 @@
           "becomes": "add: only a line the gate passed"
         },
         {
-          "file": [
-            "skills/copywriter/checklists/arabic-review.md"
-          ],
+          "file": "skills/copywriter/checklists/arabic-review.md",
           "line": 56,
           "says": "a piece failing twice is refused",
           "becomes": "stands"
