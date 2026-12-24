@@ -7,7 +7,8 @@ import {
   type MarketingSocialAnswers, type MarketingWatchNotice,
 } from "@payroll/marketing/marketing";
 import {
-  newStats, runnerIntakeAgent, runnerIntakeReviewer, runnerIntakeWatch,
+  newStats, runnerIntakeAgent, runnerIntakeLooker, runnerIntakeReviewer,
+  runnerIntakeWatch,
   type IntakeAgentsConfig,
 } from "@payroll/marketing-runner";
 import { createIntakeReader, sdkSee }
@@ -37,6 +38,7 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
     agent: seat("client-onboarding", runnerIntakeAgent(cfg, stats)),
     reviewer: seat("account-manager",
       runnerIntakeReviewer(cfg, stats)),
+    looker: seat("client-onboarding", runnerIntakeLooker(cfg, stats)),
     release: marketingIntakeRelease({ kindOf: () => "practice",
       problems: async () => [] }),
     reader: createIntakeReader({ see: sdkSee(cfg.model) }).reader,
