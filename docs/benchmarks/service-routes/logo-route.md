@@ -1,5 +1,10 @@
 # Route: logo and identity, sold alone
 
+Note (2026-12-24): dated study. Pictures come only from Nano Banana 3,
+Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+is a new order, paid first. Only the two social package prices are shown
+to a client. Gemini no longer checks Arabic (4mn).
+
 Read `overview.md` first. Facts read 2026-12-11 from the files named.
 The craft itself (process, formats, tools) is study LG1
 (`docs/benchmarks/logo-identity/`); this file is only the route.
@@ -52,7 +57,7 @@ New artifacts:
    what to avoid; colours the client already owns; constraints;
    Arabic section with the attested-usage record; the trade mark note
    (below).
-3. `logo-routes`: two or three concept routes. Each route: idea in one
+3. `logo-routes`: five concept routes, the recommended one first. Each route: idea in one
    sentence, construction (grid, geometry), Arabic and Latin pairing,
    colour set, at-size tests (favicon 16 and 32 px up to a large
    sign), mono and reverse, two or three mock-ups. The client chooses
@@ -97,7 +102,7 @@ appears anywhere (CLAUDE.md "No claim of compliance").
 
 ## 5. Price
 
-Costed: Claude runs for logo designer (discovery synthesis, three
+Costed: Claude runs for logo designer (discovery synthesis, five
 routes, refinement, file set, guidelines), creative director, arabic
 editor, gulf reader, quality reviewer, graphic designer (mock-ups),
 project and account manager, operations of sign-off; Gemini reads of
@@ -108,7 +113,7 @@ code-written vector files cost no API call (the brand kit writes them,
 Apart at cost: paid fonts or font licences; printing proofs; trade
 mark search or registration fees (client's own); Pantone or RAL
 physical swatch books (client's own).
-Scope variables: concept routes (default three [judgment]), refinement
+Scope variables: concept routes (five), refinement
 rounds (default two on the chosen route, the two-round package term),
 languages (Arabic mark yes or no), lockups (horizontal, stacked, icon
 only, Arabic-only, bilingual), file set (fixed list), mock-up count.

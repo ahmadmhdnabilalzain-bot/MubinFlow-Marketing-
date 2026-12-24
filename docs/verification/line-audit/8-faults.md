@@ -104,3 +104,56 @@
   answer: no stock or free-library photograph
 - docs/benchmarks/routes/g19-long-films-60s-or-more.md:19 | upscale with Topaz
   or Bytedance upscale | plain resize | settled answer: no generation upscaler
+- docs/benchmarks/service-routes/inquiry-and-payment.md:30 | offered refunds
+  of unworked part | no refund and no credit | 4no, and contradicts the same
+  file further down
+- docs/benchmarks/service-routes/logo-route.md:55 | two or three logo routes |
+  five, recommended first | settled answer
+- docs/benchmarks/service-routes/logo-route.md:111 | default three concept
+  routes | five | settled answer
+- docs/benchmarks/service-routes/logo-route.md:100 | costed three routes |
+  five | settled answer
+- docs/benchmarks/service-routes/build-changes.md:186 | three logo routes |
+  five | settled answer
+- docs/benchmarks/service-routes/overview.md:192 | stock licences passed to
+  the client | removed | no stock photograph or video
+- docs/benchmarks/service-routes/profile-kit-route.md:95 | stock licences
+  passed to the client | removed | no stock photograph or video
+- docs/benchmarks/service-routes/build-changes.md:3 | design relies on points
+  since ruled otherwise | added dated note | There is no change order: extra
+  work is a new order, paid first. Only the two social package prices are
+  shown to a client. We never sell or host a site: the client gets a zip and
+  set-up guides, and adds DNS records; the host access and go-live flow is not
+  built as written.
+- docs/benchmarks/service-routes/host-access-flow.md:3 | design relies on
+  points since ruled otherwise | added dated note | We never sell or host a
+  site: the client gets a zip and set-up guides, and adds DNS records; the
+  host access and go-live flow is not built as written.
+- docs/benchmarks/service-routes/inquiry-and-payment.md:3 | design relies on
+  points since ruled otherwise | added dated note | There is no change order:
+  extra work is a new order, paid first. Only the two social package prices
+  are shown to a client.
+- docs/benchmarks/service-routes/logo-route.md:3 | design relies on points
+  since ruled otherwise | added dated note | Pictures come only from Nano
+  Banana 3, Flux 3.1 or Muse Image 2 through fal. There is no change order:
+  extra work is a new order, paid first. Only the two social package prices
+  are shown to a client. Gemini no longer checks Arabic (4mn).
+- docs/benchmarks/service-routes/overview.md:3 | design relies on points since
+  ruled otherwise | added dated note | Pictures come only from Nano Banana 3,
+  Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+  is a new order, paid first. Only the two social package prices are shown to
+  a client. Gemini no longer checks Arabic (4mn). We never sell or host a
+  site: the client gets a zip and set-up guides, and adds DNS records; the
+  host access and go-live flow is not built as written.
+- docs/benchmarks/service-routes/profile-kit-route.md:3 | design relies on
+  points since ruled otherwise | added dated note | Pictures come only from
+  Nano Banana 3, Flux 3.1 or Muse Image 2 through fal. There is no change
+  order: extra work is a new order, paid first. Only the two social package
+  prices are shown to a client. Gemini no longer checks Arabic (4mn).
+- docs/benchmarks/service-routes/website-route.md:3 | design relies on points
+  since ruled otherwise | added dated note | Pictures come only from Nano
+  Banana 3, Flux 3.1 or Muse Image 2 through fal. There is no change order:
+  extra work is a new order, paid first. Only the two social package prices
+  are shown to a client. Gemini no longer checks Arabic (4mn). We never sell
+  or host a site: the client gets a zip and set-up guides, and adds DNS
+  records; the host access and go-live flow is not built as written.

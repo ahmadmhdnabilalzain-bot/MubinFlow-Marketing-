@@ -217,7 +217,7 @@ docs/benchmarks/repos/wuyoscar-GPT-Image2-Skill.md	113	17049fb9d3d8	5bb822d045f4
 docs/benchmarks/routes/README-gc1.md	63	9bb24edd4e47	212738840c74	1	route table gaps 1-10, verdicts and proof costs
 docs/benchmarks/routes/README-gc2.md	57	b914c05ecff6	1130a2231c3a	1	route table gaps 11-20 and how verdicts were set
 docs/benchmarks/routes/a1-named-real-people.md	46	836b3fb73fed	-	0	route for named people: invented character or signed footage
-docs/benchmarks/routes/a2-licensed-and-third-party-footage.md	41	d77f1ff5a36c	b243f47d951a	2	route for third-party footage: licence log, no stock
+docs/benchmarks/routes/a2-licensed-and-third-party-footage.md	41	d77f1ff5a36c	b243f47d951a	1	route for third-party footage: licence log, no stock
 docs/benchmarks/routes/a3-client-product-venue-property-inputs.md	43	888413a88186	7dc2dbc6bfa3	1	route for client product and property inputs
 docs/benchmarks/routes/g01-product-held-true.md	73	7e6183cbdb3d	332372690975	1	route to hold real product true, plate compositing
 docs/benchmarks/routes/g02-cards-and-stamps.md	84	470a5cb2da57	8eadd5dbfd65	1	route for cards and carousels with code-set type
@@ -239,3 +239,10 @@ docs/benchmarks/routes/g17-two-to-five-people-contact-crowds.md	92	79bbc0fe0b9e	
 docs/benchmarks/routes/g18-mascot-across-clips.md	81	197367a734bc	5c86621c6a6e	1	route for mascot held across clips
 docs/benchmarks/routes/g19-long-films-60s-or-more.md	65	78812c67e45c	f962b43844fc	2	route for films of 60 seconds or more
 docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md	118	467f58658985	6388efcf023f	1	route for Gulf Arabic voice and lip-sync
+docs/benchmarks/service-routes/build-changes.md	206	69f55c0ea823	f01da34b5898	2	study: files the standalone service routes would change
+docs/benchmarks/service-routes/host-access-flow.md	208	934dfcc6bd2b	53e886023450	1	study: website host access flow and approvals
+docs/benchmarks/service-routes/inquiry-and-payment.md	131	11c2890f464b	7aaf3b9cd14e	2	study: inquiry, pay first, billing changes, keys
+docs/benchmarks/service-routes/logo-route.md	115	e9b979ceb2d8	dd4086a72cb1	4	study: logo route sold alone, artifacts and price
+docs/benchmarks/service-routes/overview.md	206	bdc8c1b6de2f	7ac169c9a662	2	study: route mechanism, always artifacts, pricing
+docs/benchmarks/service-routes/profile-kit-route.md	101	044252739e83	50cc6057cc33	2	study: company profile and business kit route
+docs/benchmarks/service-routes/website-route.md	145	5c7f1a33a2ca	c23024dfa22c	1	study: website route sold alone, order and price
