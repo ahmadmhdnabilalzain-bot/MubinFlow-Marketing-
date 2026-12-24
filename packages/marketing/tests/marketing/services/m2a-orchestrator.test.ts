@@ -136,17 +136,12 @@ describe("orchestrator: the budget", () => {
     await askAsClient(r, uid(1));
     return go(r);
   };
-  it("does not run a piece past its ceiling; the operator is told",
+  it("runs a piece past its ceiling and tells the operator (4ys)",
     async () => {
       const r = await withPiece(3_500_000);
       const w = await ask(r);
-      expect(w.ok && w.walk.ran).toEqual([]);
-      expect(w.ok && w.walk.stopped.some((s) => /ceiling/.test(s.why)))
-        .toBe(true);
-      const t = await r.ports.store.list(CLIENT, "task",
-        (x) => x.todo.includes(uid(1)));
-      expect(t.ok && t.records.map((x) => x.record.state))
-        .toEqual(["blocked"]);
+      expect(w.ok && w.walk.ran.length).toBeGreaterThan(0);
+      expect(w.ok && w.walk.stopped).toEqual([]);
       const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
       expect(box.ok && box.items.length).toBe(1);
     });

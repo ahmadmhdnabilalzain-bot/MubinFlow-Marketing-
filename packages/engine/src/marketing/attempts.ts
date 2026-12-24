@@ -72,12 +72,10 @@ export type MarketingAttemptRequest = {
   decisions?: readonly MarketingAttemptDecision[];
 };
 
-type Reason = "undeclared-step" | "third-attempt" | "past-ceiling"
-  | "unpaid-calls";
+type Reason = "undeclared-step" | "third-attempt" | "unpaid-calls";
 const MESSAGES: Record<Reason, string> = {
   "undeclared-step": "The step was not declared before the first call.",
   "third-attempt": "The step has used all its paid attempts.",
-  "past-ceiling": "The cost would pass the piece's ceiling.",
   "unpaid-calls": "The step has had too many refused or failed calls.",
 };
 
@@ -114,9 +112,8 @@ function ledger(r: MarketingAttemptRequest):
 const tooLarge = (): Refused => marketingRefuse("too-large",
   "An amount is too large to add up safely.");
 
-function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[],
-  cost: number) {
-  const { attemptsPerStep: limit, pieceCeilingFactor: f } = r.settings;
+function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[]) {
+  const { attemptsPerStep: limit } = r.settings;
   const paid = mine.filter((a) => marketingJobCharged(a.state)).length;
   const unpaid = mine.length - paid;
   const out: Reason[] = [];
@@ -125,9 +122,6 @@ function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[],
   }
   if (paid >= limit) out.push("third-attempt");
   if (unpaid >= limit) out.push("unpaid-calls");
-  if (cost + r.callEstimate > f * r.pieceEstimate) {
-    out.push("past-ceiling");
-  }
   return { out, paid };
 }
 
@@ -186,16 +180,22 @@ export function marketingMayAttempt(r: MarketingAttemptRequest):
   if ("ok" in led) return led;
   if (!Number.isSafeInteger(led.cost + r.callEstimate)) return tooLarge();
   const mine = r.history.filter((a) => a.step === r.step);
-  const { out, paid } = reasons(r, mine, led.cost);
+  const { out, paid } = reasons(r, mine);
+  // money never stops work before launch (4ui, 4ys): a cost past the
+  // piece's ceiling is a flag on the job, for the owner to see
+  const { pieceCeilingFactor: f } = r.settings;
+  const flags: MarketingBeyondRule[] =
+    led.cost + r.callEstimate > f * r.pieceEstimate ? ["past-ceiling"] : [];
   if (out.length === 0) {
-    return { ok: true, attemptNumber: paid + 1, beyondRules: [] };
+    return { ok: true, attemptNumber: paid + 1, beyondRules: flags };
   }
   const got = authorise(r, out, used(r.history));
   if (typeof got === "string") {
     return marketingRefuse(got, MESSAGES[got]);
   }
-  const beyondRules = out.filter(
-    (x): x is MarketingBeyondRule => x !== "unpaid-calls");
+  const beyondRules = [...out.filter(
+    (x): x is Exclude<Reason, "unpaid-calls"> => x !== "unpaid-calls"),
+  ...flags];
   return { ok: true, attemptNumber: paid + 1, via: got.via, beyondRules };
 }
 

@@ -66,7 +66,9 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
   ctx.addIssue({ code: "custom", path, message });
 
 function checkAttempt(j: Job, ctx: Ctx) {
-  const needs = j.attempt >= 3 || (j.beyondRules ?? []).length > 0;
+  // past-ceiling is a flag on money, not a rule that needs allowing (4ys)
+  const needs = j.attempt >= 3
+    || (j.beyondRules ?? []).some((x) => x !== "past-ceiling");
   if (needs && !j.via) {
     fail(ctx, ["via"],
       "a job beyond the rules carries the operator's release or decision");

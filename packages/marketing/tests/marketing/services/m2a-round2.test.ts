@@ -202,9 +202,12 @@ describe("round 2, 6: the budget fails closed, at the ceiling", () => {
     expect(at.walk.ran.some((x: any) => x.artifact === "work-request"))
       .toBe(true);
   });
-  it("does not run one unit past the ceiling", async () => {
-    const over = await ask(await piece(2_700_001));
-    expect(over.walk.ran).toEqual([]);
+  it("runs one unit past the ceiling and flags it (4ys)", async () => {
+    const r = await piece(2_700_001);
+    const over = await ask(r);
+    expect(over.walk.ran.length).toBeGreaterThan(0);
+    const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
+    expect(box.ok && box.items.length).toBe(1);
   });
   it("refuses when the step it is for is used up, though another is not",
     async () => {

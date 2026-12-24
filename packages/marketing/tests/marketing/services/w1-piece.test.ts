@@ -218,7 +218,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
   });
 
 describe("the piece of a slot is the one the render tool makes", () => {
-  it("stops a slot's documents when its piece is past its ceiling",
+  it("runs a slot's documents past its piece's ceiling, flagged (4ys)",
     async () => {
       const r = await w1Rig();
       await planned(r);
@@ -234,9 +234,11 @@ describe("the piece of a slot is the one the render tool makes", () => {
       const w = await r.make({ order: onlyPieces })
         .runClient({ client: CLIENT, period: PERIOD });
       expect(w.ok && w.walk.stopped.some((s) => /ceiling/.test(s.why)))
-        .toBe(true);
+        .toBe(false);
+      const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
+      expect(box.ok && box.items.length).toBeGreaterThan(0);
       const m = await made(r);
-      expect(m.of(VIDEO_KEY)).toEqual([]);
+      expect(m.of(VIDEO_KEY).length).toBeGreaterThan(0);
       expect(m.of(PICTURE_KEY).length).toBeGreaterThan(0);
     }, 60_000);
 });
@@ -334,10 +336,10 @@ describe("a render step is never the next paid step of a piece", () => {
     expect(w.ok && w.walk.stopped).toEqual([]);
     expect(w.ok && w.walk.ran.length).toBeGreaterThan(0);
   }, 60_000);
-  it("still stops a piece whose paid step is over its ceiling", async () => {
+  it("does not stop a paid step over its ceiling (4ys)", async () => {
     const w = await over((paid) => [render(1), ...paid], 3_500_000);
     expect(w.ok && w.walk.stopped.some((x) => /ceiling/.test(x.why)))
-      .toBe(true);
+      .toBe(false);
   }, 60_000);
 });
 

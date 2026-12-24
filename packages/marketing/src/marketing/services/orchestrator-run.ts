@@ -50,6 +50,9 @@ async function budgetOk(p: Ports, d: Deps, client: string,
   if (next === undefined) return "free";
   const r = await d.meter.mayAttempt({ client, piece: id,
     step: next.id, callEstimate: Math.max(1, next.estimate) });
+  if (r.ok && r.beyondRules.includes("past-ceiling")) {
+    await tellOnce(p, client, id, "past-ceiling");
+  }
   return r.ok ? "paid" : "no";
 }
 
@@ -212,7 +215,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     await marketingSetTask(p.store, v.client, o.task.id, "blocked",
       { reason: "budget", at: now.instant });
     w.stopped.push({ task: o.task.id, why: "the piece is past its "
-      + "ceiling or its attempts, or its facts cannot be read" });
+      + "attempts, or its facts cannot be read" });
     await tellOnce(p, v.client, o.task.id, "budget");
     return "stopped";
   }

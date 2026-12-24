@@ -67,10 +67,10 @@ describe("marketingMayAttempt", () => {
   });
   it("sums the charged cost of every step of the piece itself", () => {
     const h = [...made(1, 80, undefined, "s2"), ...made(1, 70)];
-    expect(code(marketingMayAttempt(req({ history: h,
-      callEstimate: 50 })))).toBe("ok");
-    expect(code(marketingMayAttempt(req({ history: h,
-      callEstimate: 51 })))).toBe("past-ceiling");
+    expect(marketingMayAttempt(req({ history: h, callEstimate: 50 })))
+      .toMatchObject({ ok: true, beyondRules: [] });
+    expect(marketingMayAttempt(req({ history: h, callEstimate: 51 })))
+      .toMatchObject({ ok: true, beyondRules: ["past-ceiling"] });
   });
   it("refuses an entry of another piece, an unknown outcome, a charge " +
     "without a cost, an uncharged cost", () => {
@@ -102,11 +102,11 @@ describe("marketingMayAttempt", () => {
     expect(code(marketingMayAttempt(req({ callEstimate: 1.5 }))))
       .toBe("bad-input");
   });
-  it("refuses a cost past the ceiling, allows exactly the ceiling", () => {
-    expect(code(marketingMayAttempt(req({ history: made(1, 151) }))))
-      .toBe("past-ceiling");
-    expect(code(marketingMayAttempt(req({ history: made(1, 100),
-      callEstimate: 100 })))).toBe("ok");
+  it("flags a cost past the ceiling, never refuses it (4ys)", () => {
+    expect(marketingMayAttempt(req({ history: made(1, 151) })))
+      .toMatchObject({ ok: true, beyondRules: ["past-ceiling"] });
+    expect(marketingMayAttempt(req({ history: made(1, 100),
+      callEstimate: 100 }))).toMatchObject({ ok: true, beyondRules: [] });
   });
   it("refuses a batch larger than one", () => {
     expect(code(marketingMayAttempt(req({ batchSize: 2 })))).toBe("batch");
@@ -140,14 +140,19 @@ describe("marketingMayAttempt", () => {
     expect(code(marketingMayAttempt(two))).toBe("third-attempt");
   });
   it("a decision covers one reason; two reasons need a release", () => {
-    const h = charged(2);
-    const both = req({ history: h, callEstimate: 500,
-      decisions: [decision(),
-        decision({ id: "d2", refused: "past-ceiling" })] });
-    expect(code(marketingMayAttempt(both))).toBe("third-attempt");
-    const rel = marketingMayAttempt({ ...both, release: release() });
+    const both = req({ step: "ghost", history: made(2, 0, undefined,
+      "ghost"), decisions: [decision({ step: "ghost" }), decision({
+      id: "d2", step: "ghost", refused: "undeclared-step" })] });
+    expect(code(marketingMayAttempt(both))).toBe("undeclared-step");
+    const rel = marketingMayAttempt({ ...both,
+      release: release({ step: "ghost" }) });
     expect(rel).toMatchObject({ ok: true,
-      beyondRules: ["third-attempt", "past-ceiling"] });
+      beyondRules: ["undeclared-step", "third-attempt"] });
+  });
+  it("adds the money flag beside a rule a decision allows", () => {
+    expect(marketingMayAttempt(req({ history: charged(2),
+      callEstimate: 500, decisions: [decision()] }))).toMatchObject({
+      ok: true, beyondRules: ["third-attempt", "past-ceiling"] });
   });
   it("make-another-way and drop allow none", () => {
     for (const choice of ["make-another-way", "drop"]) {
@@ -168,8 +173,8 @@ describe("marketingMayAttempt", () => {
       history: made(3, 150) })))).toBe("ok");
     expect(code(marketingMayAttempt(req({ settings: s,
       history: charged(4) })))).toBe("third-attempt");
-    expect(code(marketingMayAttempt(req({ settings: s,
-      history: made(1, 451) })))).toBe("past-ceiling");
+    expect(marketingMayAttempt(req({ settings: s, history: made(1, 451) })))
+      .toMatchObject({ ok: true, beyondRules: ["past-ceiling"] });
     expect(code(marketingMayAttempt(req({
       settings: { attemptsPerStep: 0, pieceCeilingFactor: 2 } }))))
       .toBe("bad-input");
@@ -239,11 +244,6 @@ describe("attempt properties", () => {
           beyond += Math.max(0, paid - limit);
         }
         expect(beyond).toBeLessThanOrEqual(freeBought);
-        const cost = history.reduce((a, h) => a + (h.cost ?? 0), 0);
-        const viaCalls = history.filter((h) => h.via).length;
-        if (viaCalls === 0) {
-          expect(cost).toBeLessThanOrEqual(factor * estimate);
-        }
       }));
   });
   it("without a valid release or decision, nothing goes past the limits",
@@ -277,6 +277,10 @@ describe("attempt properties", () => {
                 decision({ choice: "make-another-way", step: c.step,
                   id: "w" })] });
             if (!r.ok) continue;
+            // the money flag stands exactly when the ceiling is passed
+            const so = history.reduce((a, h) => a + (h.cost ?? 0), 0);
+            expect(r.beyondRules.includes("past-ceiling"))
+              .toBe(so + c.est > factor * estimate);
             history.push({ piece: "p1", step: c.step,
               state: c.end as "succeeded",
               ...(isPaid(c.end) ? { cost: c.est } : {}) });
@@ -286,8 +290,6 @@ describe("attempt properties", () => {
               && isPaid(h.state)).length).toBeLessThanOrEqual(limit);
           }
           expect(history.some((h) => h.step === "ghost")).toBe(false);
-          const cost = history.reduce((a, h) => a + (h.cost ?? 0), 0);
-          expect(cost).toBeLessThanOrEqual(factor * estimate);
         }));
     });
   it("each valid release buys exactly one attempt", () => {

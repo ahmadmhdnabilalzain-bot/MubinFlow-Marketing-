@@ -42,8 +42,6 @@ describe("media job (rules 2 and 3)", () => {
     ["a fifth attempt with no release or decision", "attempt", 5, "via"],
     ["a step not declared with no release or decision", "beyondRules",
       ["undeclared-step"], "via"],
-    ["a cost past the ceiling with no release or decision", "beyondRules",
-      ["past-ceiling"], "via"],
     ["a via with neither a release nor a decision", "via", {}, "via"],
     ["a via decision that is not an id", "via", { decision: "yes" },
       "via.decision"],
@@ -125,6 +123,10 @@ describe("media job (rules 2 and 3)", () => {
   it("accepts a release and a decision together", () => {
     expect(issuePath(MarketingMediaJob,
       third({ release: OPREL, decision: REL }))).toBe(null);
+  });
+  it("accepts a cost past the ceiling as a flag, with no via (4ys)", () => {
+    const j = { ...product("media-job"), beyondRules: ["past-ceiling"] };
+    expect(issuePath(MarketingMediaJob, j)).toBe(null);
   });
   it("accepts an undeclared step or a cost past the ceiling with via", () => {
     for (const why of ["undeclared-step", "past-ceiling"]) {
