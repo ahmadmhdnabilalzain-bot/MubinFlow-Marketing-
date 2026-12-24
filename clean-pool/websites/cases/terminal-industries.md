@@ -26,14 +26,15 @@ second of its recording.
 | 13-18 | home, 489-522 | change: truck view swings up into yard |
 | 19-24 | home, 525-567 | change: real yard becomes data |
 | 25-30 | home, 435-450 | change: top view swaps wire and daylight |
-| 31-36 | phone, 8, 16, 20, 44, 3, 111 | truck, typed line, yard, menu, quote |
+| 31-36 | phone, 8, 16, 20, 44, 3, 111 | truck, text, yard, logos, menu, quote |
 ## 4. What happens, second by second
-- 0 to 2 s: pale grey with faint route lines.
+- 0 to 2 s: a mauve-grey screen with a large "100%" bottom right; white
+  at 2.5 s, plain pale grey from 2.75 s.
 - 3.9 to 5.5 s: the T mark, then the name grows out of it.
 - 6.1 to 6.8 s: a thin dark slot opens into the whole screen with the
   truck in it. Menu pill at 6.8 s.
-- The truck waits side on; after about 10 s idle "scroll to explore"
-  types in.
+- The truck waits side on. On the phone "scroll to explore" shows by 8 s;
+  the desktop walk idles from 6.8 to 28 s without it.
 - Scroll: the camera swings behind and up, words type letter by letter,
   the newest in lime; the yard appears.
 - A scan turns trucks and containers into pale points and lines, all
@@ -47,7 +48,7 @@ second of its recording.
 | Film camera | scroll | about 80 s of hand | with hand | study |
 | Typed words | scroll | letter by letter | with hand | seen |
 | Fast rewind | wheel | about 2 s | replays | study |
-| Idle hint | waiting | after about 10 s | types in | study |
+| Idle hint, phone | waiting | after about 10 s | types in | study |
 | Top view swap | itself | about every 5 s | circle opens | study |
 | Menu panel | pointer | about 1 s | drops | study |
 | Page change | link | about 4 s | logo and slot | study |
@@ -75,8 +76,8 @@ not re-timed. Easing curves were not measured.
   #f0f0f0 to #ffffff, card dark green #042523, lime #abff02.
 - Type: a neutral grotesque with a small spaced mono.
 - Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  section headline capitals 87 px (6.0 percent of screen height), body
-  18 px (1.25).
+  section headline capitals 87 px (6.0 percent of screen height), film
+  line capitals about 105 px (7.3), body 18 px (1.25).
 - Layout: film full bleed with words in the dark lower half; then a centred
   column, three cards, inputs beside a dark result card.
 ## 8. Pointer, sound, phone, load
