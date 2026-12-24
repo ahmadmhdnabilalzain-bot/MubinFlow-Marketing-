@@ -8,7 +8,7 @@ with its frames.
 1. Frame 0 shows the subject, not a logo, title card or black.
    Evidence: still of frame 0.
 2. Motion begins by frame 6 of the film. Evidence: frames 0, 3 and 6.
-3. The hook on screen is 4 to 6 words, landed by 2 s, and held for its
+3. The hook on screen is at most 6 words, landed by 2 s, and held for its
    reading time. Evidence: the titles sheet row and its frames.
 4. The cover candidate reads at 120 pixels wide. Evidence: the shrunk still.
 5. One turn is named, at 60 to 75 per cent of the length (or the reason
