@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11179156
+   "bytes": 11178715
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -11984,9 +11984,9 @@
     "skill-matrix-crm-email-specialist.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "07fa89b00427451d",
+     "87fc09345a3b4895",
      "craft",
-     15820
+     15379
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
