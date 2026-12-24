@@ -799,11 +799,9 @@ For every task:
   finance, food and education give one sector document at intake. [4gk, 4hb]
 - Six services (4rw); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
-  (4nr). A website concept pick has no lock window: the build starts at once and
-  the client may pick again within the day (4yc).
-- Social is two services: content creation and scheduling (16 or 30 pieces a
-  month, each also a story, published through connected accounts) and ads
-  management (no organic posts). [4uk, 4ul, 4un, 4uo]
+  (4nr). A website pick locks nothing: re-pick that day (4yc).
+- Social: content (16 or 30 a month, each with a story, via connected accounts)
+  and ads management (no organic posts). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor
   research uses public pages only (4ic). Name products "MubinFlow - <Product>"
   in both languages, in Latin letters (4sv); only Marketing is live (4sx).
