@@ -109,8 +109,8 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
   tool moves a mouth on a finished clip. The lengths differ, so give the
   longer language the shot length.
 - **A real person speaks:** their own recording beats any generated mouth;
-  generation is for an invented speaker or a short extension the person
-  agreed to. Consent is a rights row in the plan.
+  generation is for an invented speaker only, never to add words or
+  movement to a real person. Their consent is a rights row in the plan.
 - **The brief insists on a handshake, a pour, a hug:** these are contact
   shots. Make them a stills sequence, film them, or show the moment before
   and after.

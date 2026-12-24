@@ -1,0 +1,213 @@
+{
+ "ledger": [
+  "5at"
+ ],
+ "note": [
+  "Every source that builds, names or sends a film request, found by",
+  "search. refuses: it refuses a film from words alone. through: it",
+  "goes out by one that does, or only from pictures. no-film: it asks",
+  "for no film. tools/generation-roads.test.mjs holds the list."
+ ],
+ "roads": [
+  {
+   "path": "packages/contract/src/marketing-art-generation-plan.ts",
+   "status": "refuses",
+   "why": "a plan asset film-from-words is refused"
+  },
+  {
+   "path": "packages/depth-relight/live/run.ts",
+   "status": "no-film",
+   "why": "depth of a still; no film asked"
+  },
+  {
+   "path": "packages/depth-relight/src/depth-fal.ts",
+   "status": "no-film",
+   "why": "depth of a still; no film asked"
+  },
+  {
+   "path": "packages/host-prod/src/first-shot.ts",
+   "status": "through",
+   "why": "rule-table mode; the gate of media-gen refuses first"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/first-shot-types.ts",
+   "status": "no-film",
+   "why": "the needs a kind must confirm; sends nothing"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/make-routes.ts",
+   "status": "refuses",
+   "why": "no route holds a film from words"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/make-sheet.ts",
+   "status": "through",
+   "why": "builds the sheet; the fal builder refuses words alone"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/toolhost-finish.ts",
+   "status": "no-film",
+   "why": "names the look of a made film; asks for no film"
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/toolhost-make-film.ts",
+   "status": "no-film",
+   "why": "files a film the flow made; asks for no film"
+  },
+  {
+   "path": "packages/media-gen/src/adapter-fal.ts",
+   "status": "through",
+   "why": "sends only what planFal built"
+  },
+  {
+   "path": "packages/media-gen/src/catalogue-data.ts",
+   "status": "no-film",
+   "why": "what each model offers; sends nothing"
+  },
+  {
+   "path": "packages/media-gen/src/dialogue-shot.ts",
+   "status": "through",
+   "why": "reference-to-video through planFalOp"
+  },
+  {
+   "path": "packages/media-gen/src/fal-cost.ts",
+   "status": "no-film",
+   "why": "prices a request"
+  },
+  {
+   "path": "packages/media-gen/src/fal-plan.ts",
+   "status": "refuses",
+   "why": "the sheet builder refuses words alone"
+  },
+  {
+   "path": "packages/media-gen/src/fal-run.ts",
+   "status": "refuses",
+   "why": "the typed builder refuses words alone"
+  },
+  {
+   "path": "packages/media-gen/src/film-chain.ts",
+   "status": "through",
+   "why": "plans film-from-still shots"
+  },
+  {
+   "path": "packages/media-gen/src/film-plan.ts",
+   "status": "through",
+   "why": "plans reference-to-video shots"
+  },
+  {
+   "path": "packages/media-gen/src/first-shot.ts",
+   "status": "refuses",
+   "why": "the gate refuses words alone and a still with none"
+  },
+  {
+   "path": "packages/media-gen/src/route-table.ts",
+   "status": "no-film",
+   "why": "price rows; the make routes and gate refuse"
+  },
+  {
+   "path": "packages/media-gen/src/sheet.ts",
+   "status": "through",
+   "why": "the sheet form; the fal builder refuses words alone"
+  },
+  {
+   "path": "packages/spec-cost/src/shots.ts",
+   "status": "through",
+   "why": "every shot is costed from a still"
+  },
+  {
+   "path": "tools/fixtures/premake-env.mjs",
+   "status": "no-film",
+   "why": "a test picture ask"
+  },
+  {
+   "path": "tools/lib/asset-3d/photo-model.mjs",
+   "status": "no-film",
+   "why": "a 3D model from a photograph"
+  },
+  {
+   "path": "tools/lib/door-scan.mjs",
+   "status": "no-film",
+   "why": "the scan of provider hosts"
+  },
+  {
+   "path": "tools/lib/fal-scribe.mjs",
+   "status": "no-film",
+   "why": "speech to text"
+  },
+  {
+   "path": "tools/lib/logo-symbol-ports.mjs",
+   "status": "no-film",
+   "why": "pictures of a symbol"
+  },
+  {
+   "path": "tools/lib/people-render.mjs",
+   "status": "no-film",
+   "why": "pictures of people"
+  },
+  {
+   "path": "tools/lib/preview-image.mjs",
+   "status": "no-film",
+   "why": "preview pictures"
+  },
+  {
+   "path": "tools/lib/social-genfilm-cases.mjs",
+   "status": "no-film",
+   "why": "free cases of the plan; sends nothing"
+  },
+  {
+   "path": "tools/lib/social-genfilm-long.mjs",
+   "status": "through",
+   "why": "free check of job waves, from stills"
+  },
+  {
+   "path": "tools/lib/social-genfilm-plan.mjs",
+   "status": "through",
+   "why": "image or reference to video only"
+  },
+  {
+   "path": "tools/lib/social-genfilm-ports.mjs",
+   "status": "through",
+   "why": "sends through planFalOp"
+  },
+  {
+   "path": "tools/lib/social-genfilm-restyle.mjs",
+   "status": "through",
+   "why": "a clip as reference, through planFalOp"
+  },
+  {
+   "path": "tools/lib/social-genfilm-shotrefs.mjs",
+   "status": "through",
+   "why": "picks a function with a picture or clip"
+  },
+  {
+   "path": "tools/lib/social-pictures.mjs",
+   "status": "no-film",
+   "why": "social pictures"
+  },
+  {
+   "path": "tools/lib/usage-meter.mjs",
+   "status": "no-film",
+   "why": "counts calls by host"
+  },
+  {
+   "path": "tools/profile-pictures.mjs",
+   "status": "no-film",
+   "why": "profile pictures"
+  },
+  {
+   "path": "tools/prompt-door-scenario.mjs",
+   "status": "no-film",
+   "why": "a picture door scenario"
+  },
+  {
+   "path": "tools/prompt-pair-scenario.mjs",
+   "status": "no-film",
+   "why": "a picture scenario"
+  },
+  {
+   "path": "tools/social-study-read.mjs",
+   "status": "no-film",
+   "why": "reads a video; makes none"
+  }
+ ]
+}

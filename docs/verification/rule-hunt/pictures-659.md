@@ -45,3 +45,9 @@ Numbers count the lines of the readers' list in the order given.
 429-436, 440, 442, 444-446, 448-449, 453, 462-463, 477-479, 485, 493-494, 496,
 505-508, 514, 516, 519-520, 522-523, 526-527, 539, 547-554, 558-561, 563-566,
 598-601, 603-604, 607, 611, 614, 618-620, 629-631
+
+## The 122 of the second reader, checked on its newest head
+
+Sentence no longer there: 107. Still there and mended here: 2
+(404, 514). Still there and a false alarm: 13:
+160, 385, 412, 419, 429, 430, 434, 446, 448, 449, 462, 519, 547.

@@ -71,6 +71,7 @@ Our own words throughout; no text is copied.
 - Voice from a reference: do not describe the voice in adjectives, the
   model follows the words over the sample; a clean 10 to 12 s clip of
   one speaker; similar voices blend, so one speaker per clip. official
+  The sample is a designed or library voice, never a real person's.
 - If a source video has off-screen speech, the model may lip-sync it
   onto a person on screen: silence it in the input. official
 

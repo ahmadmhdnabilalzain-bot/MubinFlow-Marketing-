@@ -39100,6 +39100,193 @@
    ]
   },
   {
+   "id": "org/generation-roads.json:7",
+   "file": "org/generation-roads.json",
+   "line": 7,
+   "words": [
+    "\"search. refuses: it refuses a film from words alone. ",
+    "through: it\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:14",
+   "file": "org/generation-roads.json",
+   "line": 14,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:30",
+   "file": "org/generation-roads.json",
+   "line": 30,
+   "words": [
+    "\"why\": \"rule-table mode; the gate of media-gen refuses ",
+    "first\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:35",
+   "file": "org/generation-roads.json",
+   "line": 35,
+   "words": [
+    "\"why\": \"the needs a kind must confirm; sends nothing\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:39",
+   "file": "org/generation-roads.json",
+   "line": 39,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:45",
+   "file": "org/generation-roads.json",
+   "line": 45,
+   "words": [
+    "\"why\": \"builds the sheet; the fal builder refuses words ",
+    "alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:79",
+   "file": "org/generation-roads.json",
+   "line": 79,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:80",
+   "file": "org/generation-roads.json",
+   "line": 80,
+   "words": [
+    "\"why\": \"the sheet builder refuses words alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:84",
+   "file": "org/generation-roads.json",
+   "line": 84,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:85",
+   "file": "org/generation-roads.json",
+   "line": 85,
+   "words": [
+    "\"why\": \"the typed builder refuses words alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:99",
+   "file": "org/generation-roads.json",
+   "line": 99,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:100",
+   "file": "org/generation-roads.json",
+   "line": 100,
+   "words": [
+    "\"why\": \"the gate refuses words alone and a still with ",
+    "none\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:105",
+   "file": "org/generation-roads.json",
+   "line": 105,
+   "words": [
+    "\"why\": \"price rows; the make routes and gate refuse\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:110",
+   "file": "org/generation-roads.json",
+   "line": 110,
+   "words": [
+    "\"why\": \"the sheet form; the fal builder refuses words ",
+    "alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
    "id": "org/interface-pairs.json:9",
    "file": "org/interface-pairs.json",
    "line": 9,
