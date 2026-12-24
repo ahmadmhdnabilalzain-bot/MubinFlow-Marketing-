@@ -189,6 +189,15 @@ function takeAnswer({ a, dir, step, opened, judging }) {
   return a;
 }
 
+/** What a clean call adds beyond the door's text, held high for an
+ * estimate made before the choice: the longest cases and two sheets of
+ * each. */
+export function caseAllowance(root = rootOfPool()) {
+  const texts = caseSites(root).map((s) => caseText(s, root))
+    .sort((a, b) => b.length - a.length).slice(0, COUNT[1]);
+  return { text: texts.join("\n"), pictures: texts.length * 2 };
+}
+
 /** Opens the cases of a clean call: { into(k), take(a) }, or null for
  * the choice call itself. `ask(task)` makes the choice call. */
 export async function casesFor({ family, step, dir, task, judging, ask,

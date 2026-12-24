@@ -39,7 +39,8 @@ export function preflight(order, models) {
   const sized = (call, model, role, step, system, task) => {
     const sent = sentText({ role, service: 'website', step, order, system,
       task });
-    const got = estimateSeatCalls(aliasOf(model), sent.system, sent.message);
+    const got = estimateSeatCalls(aliasOf(model), sent.system, sent.message,
+      sent.pictures);
     return { call, model, tokens: got.tokens, usd: got.firstUsd,
       cachedUsd: got.cachedUsd };
   };

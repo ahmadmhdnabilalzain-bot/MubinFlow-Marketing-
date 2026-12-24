@@ -25,8 +25,9 @@ export class CleanRefusal extends Error {
 // by family: the maker and its reviewer open the same cases
 const FAMILIES = [
   ["concept", new RegExp("^(creative-direction|website-concept.*|council|"
-    + "cards?-preview|concept-(cards|new|judge|preview|select|card-pick|"
-    + "create|edit|distinct))$")],
+    + "cards?-preview|bar-fresh|concept-(cards|new|judge|preview|select|"
+    + "card-pick|create|edit|distinct|bench|independent|fresh|adjust|"
+    + "adjustment))$")],
   ["design", /^website-((design|visuals)|build-(system|design-pass))$/],
   ["motion", /^(website-motion|website-film-script|film-prepare|scene)$/],
   ["build", new RegExp("^(website-build(-.*)?|build-match|bar-compare|"
@@ -77,11 +78,10 @@ const HEAD = [
 
 /** What every clean call carries, whole: the four pages (and the maker
  * manual where the step plans pictures). */
-export function cleanPrefix(family, root = rootOfPool(), repo = REPO) {
+export function cleanPrefix(root = rootOfPool(), repo = REPO) {
   const pages = DOCS.map((d) => `${POOL}/${d}.md`);
-  const manual = ["concept", "design"].includes(family) ? [NANO] : [];
   const blocks = [...pages.map((f) => [f, whole(root, f)]),
-    ...manual.map((f) => [f, whole(repo, f)])];
+    [NANO, whole(repo, NANO)]];
   return { files: blocks.map(([f]) => f), text: [...HEAD, "",
     ...blocks.flatMap(([f, t]) => [`### ${f}`, t, ""])].join("\n") };
 }

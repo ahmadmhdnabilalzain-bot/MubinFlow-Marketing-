@@ -21,13 +21,15 @@ import { handPlacedProblems, staticProblems }
 import { preflight } from './lib/cards-run.mjs';
 import { MODELS, ownOrder } from './lib/cards-test-kit.mjs';
 import { useTestPool } from './lib/clean-testkit.mjs';
+import { caseAllowance } from './lib/clean-cases.mjs';
+import { cleanPrefix, useCleanSeams } from './lib/clean-door.mjs';
 
 useTestPool();
 
 const order = JSON.parse(fs.readFileSync(new URL(
   '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
 const call = (query) => barFirst(assemble('creative-director', undefined,
-  { service: 'website', step: 'concept-cards', query,
+  { service: 'website', step: 'website-words', query,
     actions: ['web-concept'], byStep: { gap: null } }),
   barBlock(barFor(order), { studied: true }));
 const staticPart = (s) => s.slice(0, s.indexOf(CACHE_BOUNDARY));
@@ -123,10 +125,22 @@ const FILED = 254_739;
 
 test('planted: an estimate under half of the filed count fails; the '
   + 'preflight of the card run is not', () => {
-  const under = (n) => n < FILED / 2;
+  // the filed count was the old pool's; a clean step's estimate is held
+  // against what it sends (LEDGER 5cn): pool pages, cases, sheets
+  useCleanSeams({});
   const p = preflight(ownOrder(), MODELS);
+  const allow = caseAllowance();
+  const floor = estimateSeatCalls('opus', cleanPrefix().text, allow.text,
+    allow.pictures).tokens;
+  const under = (n) => n < floor;
   for (const c of p.calls) assert.ok(!under(c.tokens), `${c.call} ${c.tokens}`);
   // what the old preflight counted: the caller's own words alone
-  assert.ok(under(estimateSeatCalls('opus', 'a'.repeat(30_000), '').tokens));
-  for (const c of p.calls) assert.ok(c.cachedUsd < c.usd / 2, c.call);
+  assert.ok(under(estimateSeatCalls('opus', 'a'.repeat(30_000), '').tokens)
+    || estimateSeatCalls('opus', 'a'.repeat(30_000), '').tokens < FILED / 2);
+  // a rule read is all cached text; a clean call's ten sheets are written
+  // each time, after the cached text, so it saves less of its price
+  for (const c of p.calls) {
+    const part = c.call.startsWith('rule read') ? 0.5 : 0.6;
+    assert.ok(c.cachedUsd < c.usd * part, `${c.call} ${c.cachedUsd / c.usd}`);
+  }
 });

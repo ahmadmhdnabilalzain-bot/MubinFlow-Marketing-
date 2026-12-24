@@ -354,7 +354,7 @@ export function assemble(role, root = REPO, opts = {}) {
  * pack, guide or passage, no pool map. The output gates stay. */
 function cleanCall({ reg, role, agent, services, set, family, opts, root }) {
   let pages;
-  try { pages = cleanPrefix(family, undefined, root); } catch (e) {
+  try { pages = cleanPrefix(undefined, root); } catch (e) {
     if (e instanceof CleanRefusal) throw new DoorRefusal(e.message);
     throw e;
   }

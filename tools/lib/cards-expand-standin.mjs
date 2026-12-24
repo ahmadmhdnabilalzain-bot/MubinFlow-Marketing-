@@ -2,6 +2,7 @@
 // rehearsal, USD 0; LEDGER 4sm): a maker session that submits the
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
+import { cleanBlocksFor } from './clean-testkit.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
@@ -78,6 +79,8 @@ export const standInSession = (doc) => ({ async run(r) {
   const out = (await r.dispatch('artifact_submit', made)).text;
   r.emit({ kind: 'message', text: /"ok":\s*true/.test(out)
     ? 'Submitted for review.' : out });
+  const blocks = cleanBlocksFor(`${r.system ?? ''}\n${r.first ?? ''}`);
+  if (blocks) r.emit({ kind: 'message', text: blocks });
   return END;
 } });
 

@@ -191,7 +191,8 @@ test('4vc: maker, director, judge and the independent seat read the '
     'marketing-strategist'));
   // the concept step's rules, as every seat of the order is sent them
   const door = (role) => withActions({ ruleStep: 'web-concept' }, () =>
-    assemble(role, REPO, { service: 'website' }));
+    assemble(role, REPO, { service: 'website',
+      step: 'website-concept' }));
   const [maker, director, judge, seat] = ['creative-director',
     'creative-director', 'judge', 'marketing-strategist'].map(door);
   assert.equal(judge.agent, director.agent, 'the judge is the director\'s '
