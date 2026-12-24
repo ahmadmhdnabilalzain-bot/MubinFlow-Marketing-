@@ -78,7 +78,8 @@ by the client: plain words. No result is guaranteed.
     line that prices follow.
   - Services apart from content (SEO and GEO, website, logo, paid
     ads): one line each with its plain name and,
-    as its price, `price not set yet`: only the two social packages' prices may be told; every
+    as its price, `price not set yet`: only the two
+    social packages' prices may be told; every
     other price is held, and scheduling is inside the content package.
     We never host a site: a client with a host has it connected there; one
     with none yet gets the site as a zip and we connect it later (4qt).
