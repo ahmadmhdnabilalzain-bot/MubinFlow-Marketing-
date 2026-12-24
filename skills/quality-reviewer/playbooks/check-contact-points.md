@@ -12,8 +12,8 @@ the string on the piece and compare it with the approved string; the
 web reader (`web-read`) opens each address on a phone profile
 (`site-runtime`). No tool of yours decodes a QR: ask for the decoded
 string from the export, with its tool and date. A contact point with
-no contact test is `held: contact test`, never `pass`. A typo in a digit is critical, as a
-changed price is.
+no contact test is `held: contact test`, never `pass`. A typo in a digit is
+critical, as a changed price is.
 
 ## Inputs
 The export file (or the frame of the end card), the approved contact

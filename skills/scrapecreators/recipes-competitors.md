@@ -72,7 +72,8 @@ Worked example, fictional: Rimal Roastery vs three Dubai roasters,
 last 28 days, Instagram. Posts: Rimal 11, A 20, B 8, C 14. Plays on
 reels (public): 61k, 180k, 22k, 95k. Share of public plays: Rimal
 17 per cent. Read: Rimal posts a decent amount and loses on reach per
-post (about 5.5k median against A's 9k); the cause is a hypothesis
+post (about 5.5k plays a post on average against A's 9k); the cause
+is a hypothesis
 (format mix, sounds) to test, not a finding.
 
 ## Recipe 6: ad creative watch (weekly)

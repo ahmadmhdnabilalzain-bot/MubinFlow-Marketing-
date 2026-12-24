@@ -133,9 +133,10 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   named; no RGB images unless the printer converts them. Ask the printer which
   profile the press uses; when none is named, PSO Coated v3 (FOGRA51)
   for coated and PSO Uncoated v3 (FOGRA52) for uncoated (FOGRA39 is the
-  older coated reference [S6827] [unverified: the page did not load]). A total ink limit near 300 per cent
-  for coated stock is a common rule [judgment, recalled; confirm with the
-  printer]; 280 for uncoated, 240 when the stock is unknown [judgment].
+  older coated reference [S6827] [unverified: the page did not load]). A total
+  ink limit near 300 per cent for coated stock is a common rule [judgment,
+  recalled; confirm with the printer]; 280 for uncoated, 240 when the stock is
+  unknown [judgment].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
   lower for a large-format board, as the viewing distance allows
   ([glance reading](../../../out-of-home/glance-reading.md)).

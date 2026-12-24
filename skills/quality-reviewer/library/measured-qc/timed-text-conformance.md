@@ -65,9 +65,9 @@ target, because a vertical frame holds fewer [judgment].
 ## 3. A check for a host with a shell: the ten-line reader
 
 You have no command line: ask the host for its output, or check the
-cues by eye against the rows below. Run [run here] on a three-cue SRT with deliberate faults (a 0.5 s cue,
-a cue that overlaps the next, an over-long English line, and a 53
-character-a-second Arabic cue). The checker, as run:
+cues by eye against the rows below. Run [run here] on a three-cue SRT with
+deliberate faults (a 0.5 s cue, a cue that overlaps the next, an over-long
+English line, and a 53 character-a-second Arabic cue). The checker, as run:
 
     python3 srtcheck.py t.srt
     1 short 0.5

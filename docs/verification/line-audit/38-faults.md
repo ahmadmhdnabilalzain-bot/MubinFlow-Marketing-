@@ -358,3 +358,111 @@ Line numbers are those of the text as read.
   Now: a left hand offering or taking food or a gift is avoided where the shot
   allows [unverified: no page read].
   Why: the same sole-of-foot rule was written twice in one row
+- skills/scrapecreators/SKILL.md, line 23.
+  Said: uses public pages only, read with `tools/web.mjs`. The
+  Now: uses public pages only, read with the `web_read` tool. The
+  Why: agents have no command line; the tool they hold is web_read
+- skills/scrapecreators/SKILL.md, line 40.
+  Said: client set (credits-and-costs.md).
+  Now: order's budget (credits-and-costs.md).
+  Why: spend inside an order's budget is the only spend agents settle (4gi)
+- skills/scrapecreators/SKILL.md, line 71.
+  Said: single paid reads inside the budget the client set, analysis,
+  Now: single paid reads inside the order's budget, analysis,
+  Why: same: the ceiling is the order's budget
+- skills/scrapecreators/SKILL.md, line 74.
+  Said: - Prepared for the client to release (release level, LEDGER 4a): any
+  batch above the stated budget, any contact
+  Now: - A batch above the order's budget is the owner's decision (4gi). -
+  Prepared for the client to release (release level, LEDGER 4a): any contact
+  Why: a client does not release spend of our credits; new spend is the owner's
+  (4gi)
+- skills/scrapecreators/credits-and-costs.md, line 53.
+  Said: Compare with the budget the client set. Over it: stop and ask.
+  Now: Compare with the order's budget. Over it: stop; more spend is the owner's
+  decision (4gi).
+  Why: who is asked was not said
+- skills/scrapecreators/credits-and-costs.md, line 95.
+  Said: stop at the ceiling and ask the managing director; a top-up is a spend
+  decision, never the agent's.
+  Now: stop at the ceiling and report to the managing director; a top-up is the
+  owner's decision (4gi).
+  Why: the managing director settles only spend inside an order's budget
+- skills/scrapecreators/ad-libraries.md, line 26.
+  Said: rival's commercial ads is the Meta Ad Library website, read through a
+  provider that scrapes it. Say so in every deliverable.
+  Now: rival's commercial ads is the Meta Ad Library website (the trend
+  analyst's `read-ad-library` playbook). The provider endpoints below are not
+  called while this pack is held (4ic, 4uo). Say what was not read in every
+  deliverable.
+  Why: said a paid scraper was the way to read, while the pack is held
+- skills/scrapecreators/ad-libraries.md, line 55.
+  Said: part of the product. A rival's paid ads are read through the vendor
+  endpoints above and the official libraries, or reported as not read.
+  Now: part of the product. A rival's paid ads are read from the official
+  libraries' public pages (the vendor endpoints above only once the hold is
+  lifted), or reported as not read.
+  Why: sent the agent to held paid endpoints
+- skills/scrapecreators/ad-libraries.md, line 94.
+  Said: anywhere before reporting an advertiser as absent [S24].
+  Now: anywhere before reporting an advertiser as absent [S25].
+  Why: cited the Meta API page for a Google rule
+- skills/scrapecreators/how-the-api-works.md, line 116.
+  Said: - Retry on a 5xx: yes, up to a few times with a 30-second client
+  timeout; no retry on 4xx, which cost nothing and will not change.
+  Now: - Retry on a 5xx: once after a pause, at most twice, with the 45-second
+  timeout (errors-and-recovery.md); no retry on a 4xx, which will not change.
+  Why: contradicted the 45 s floor and the twice-only retry rule
+- skills/scrapecreators/integrations.md, line 6.
+  Said: (how-the-api-works.md). These are the other doors; know them so a person
+  can choose one.
+  Now: (how-the-api-works.md). These are the other doors; know them so the owner
+  can choose one.
+  Why: there is no person of ours to choose; the owner does
+- skills/scrapecreators/integrations.md, line 18.
+  Said: - Use: interactive research by the client's own user. It spends the same
+  credits.
+  Now: - Use: not part of the product; only if the owner asks for it. It spends
+  the same credits.
+  Why: offered a client's user spending our credits
+- skills/scrapecreators/integrations.md, line 80.
+  Said: - A person doing a one-off look in a chat: the MCP server, under a key
+  with a small credit limit.
+  Now: - A one-off look the owner asks for in a chat: the MCP server, under a
+  key with a small credit limit.
+  Why: there is no person of ours doing look-ups
+- skills/scrapecreators/recipes-community.md, line 66.
+  Said: comments hourly only if the client sets the budget; use the
+  Now: comments hourly only inside the order's budget; use the
+  Why: spend is bounded by the order's budget (4gi)
+- skills/scrapecreators/recipes-competitors.md, line 74.
+  Said: 17 per cent. Read: Rimal posts a decent amount and loses on reach per
+  post (about 5.5k median against A's 9k); the cause is a hypothesis
+  Now: 17 per cent. Read: Rimal posts a decent amount and loses on reach per
+  post (about 5.5k plays a post on average against A's 9k); the cause is a
+  hypothesis
+  Why: the figures are averages (61k/11, 180k/20), not medians
+- skills/scrapecreators/routes.md, line 46.
+  Said: Price the job before asking; a vendor key and a payment need a person's
+  release (SKILL.md, Acting alone).
+  Now: Price the job before asking; a vendor key and a payment need the owner's
+  release (SKILL.md, Acting alone).
+  Why: only the owner releases a key or a payment
+- skills/scrapecreators/sources.md, line 4.
+  Said: so those pages were read through a web reader. The TikTok Commercial
+  Content Library help page refused automated access; the pack states its
+  coverage with [unverified].
+  Now: so those pages were read through a web reader. The TikTok Commercial
+  Content Library help page refused automated access on 2026-12-10; it was
+  read on 2026-12-14 (S14612).
+  Why: stale: the coverage is now sourced, not unverified
+- skills/scrapecreators/terms-and-privacy.md, line 30.
+  Said: discretion; the agreement is under Texas law. [S31]
+  Now: discretion; the vendor's terms name their own governing law. [S31]
+  Why: named another country's law (4fq)
+- skills/scrapecreators/tiktok.md, line 124.
+  Said: (free in the base price) before the AI transcript, which costs 1 to 10
+  credits a minute.
+  Now: (free in the base price) before the AI transcript: 1 credit up to 120
+  seconds, or 10 a started minute with long transcription on.
+  Why: price did not match the vendor's figures in credits-and-costs

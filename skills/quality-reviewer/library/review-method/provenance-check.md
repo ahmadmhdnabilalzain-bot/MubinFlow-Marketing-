@@ -75,8 +75,8 @@ Rule: find, validate, record, and never over-read.
    found are written, including "none".
 3. **Look for a manifest.** Use the supplied output of
    `scripts/c2pa-sniff.mjs` (exit 0: marks found, 1: none); you have no
-   command line, so with none write `held for machine check`. Done when the result is
-   written as "marks found" or "none found". It never says valid.
+   command line, so with none write `held for machine check`. Done when the
+   result is written as "marks found" or "none found". It never says valid.
 4. **Validate** a found manifest with an approved validator or an online
    verifier; write the validator, its version, the date and its state
    (well-formed, valid, trusted, or failed with the reason). Without a

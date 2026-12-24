@@ -28,9 +28,10 @@ decide, this one produces the evidence. Verified: 2026-12-14.
    Done when the two-column change list and the impact map are written and
    the "found, not stated" list is answered.
 6. **Read the mechanical checks:** the output of the Arabic lint, probe
-   and caption scripts where they apply (you have no command line) ([Arabic proof rows](arabic-proof-rows.md),
-   [measured QC](../measured-qc/measured-qc-run.md)). Done when each
-   finding is fixed or marked intended with a reason.
+   and caption scripts where they apply (you have no command line) ([Arabic
+   proof rows](arabic-proof-rows.md), [measured
+   QC](../measured-qc/measured-qc-run.md)). Done when each finding is fixed or
+   marked intended with a reason.
 7. **Run the language checks:** back-translation of every number, name,
    condition and claim; panel read of the opening and call to action;
    register rubric on every Arabic line that carries tone
