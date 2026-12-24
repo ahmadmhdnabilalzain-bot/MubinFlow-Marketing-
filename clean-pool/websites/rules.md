@@ -32,7 +32,7 @@ R11. A concept is shown as its first screen, a picture by Nano Banana 3 given
   the real logo and screens, facts checked; code adds none, save typeset Arabic
   words [4yh, 4qg, 4qf, 4qj]
 R12. The client picks ONE depth: live 3D, film, or 3D made in advance. We advise
-  one, with why. Policy, form and buying pages need no 3D or film but still move
+  one, with why. Policy, form and buying pages need no 3D or film, still move
   quietly [5bb]
 R13. The client picks within the day; the pick is then final [4yc, 5cc]
 
@@ -66,8 +66,7 @@ R23. Check at 320 to 1920 px and a phone held sideways, in each ordered
 R24. Make, review against the same rules, mend, check again; a piece must score
   90 of 100, returning with reasons; work only fine or good fails at any score
   [4ty, 4uc, 4oi, 4tq]
-R25. Build at once after the pick; show live progress, promise no days [4xm,
-  4yc]
+R25. Build at once after the pick; show progress, promise no days [4xm, 4yc]
 R26. Two revision rounds; the client's facts (phone, address, staff, prices) are
   corrected free, at any time, in minutes [4qr, 4rl]
 R27. Say "done" only after a live check; the client just checks [4kg, 4yx]
