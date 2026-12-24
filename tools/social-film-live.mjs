@@ -161,7 +161,8 @@ const tag = `${writer}${dub ? `-${dub}` : ''}`;
 const dest = path.join(out, tag);
 fs.mkdirSync(dest, { recursive: true });
 const pieces = path.join(work, 'base', 'pieces', C, O);
-for (const f of fs.readdirSync(pieces)) {
+// an order held before any piece was written has no folder
+for (const f of fs.existsSync(pieces) ? fs.readdirSync(pieces) : []) {
   fs.copyFileSync(path.join(pieces, f), path.join(dest, f));
 }
 fs.writeFileSync(path.join(dest, 'order-record.json'),

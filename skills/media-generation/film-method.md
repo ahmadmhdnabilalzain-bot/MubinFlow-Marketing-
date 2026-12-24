@@ -18,7 +18,7 @@ maker's page or an earlier owner decision differs, the notes below say
 which holds. [judgment]
 
 - Shape follows the platform the piece is for; 21:9 only for a cinema
-  film on a wide screen. One film, one shape from blocking on, every
+  film on a wide screen. One film, one frame ratio from blocking on, every
   reference cropped to it first. A reel or story is 9:16.
 - 24 frames a second in every stage; never 30 or 60 in one timeline.
 - One folder per film; each file named by its shot number.
@@ -72,7 +72,7 @@ sheets go on every extension, or faces drift: follow Meta where the call
 takes them); 13 Muse restyle for wide outdoor travel; 14 references with
 marks or stray words; 15 one front portrait for a full turn; 16 a
 reference tied to no name; 17 dozens of references in different light
-(use 2 to 4); 18 a reference of another shape; 19 a video with no stated
+(use 2 to 4); 18 a reference of another frame ratio; 19 a video with no stated
 job; 20 full price for untested movement (on our road Muse's cheapest
 test is 4 s; Happy Wan has 480p). [judgment]
 
@@ -209,7 +209,7 @@ is refused by name and nothing paid is sent. Parts and what each holds:
 
 - `beatSheet`: first. `{kind: "social", pace}`, or for a trailer or
   launch film `{kind, acts: [{act, shots, secondsAShot}]}`.
-- `aspect`: "9:16"; every reference picture has that shape.
+- `aspect`: "9:16"; every reference picture has that frame ratio.
 - `story`: scenes, each `{line, place}`.
 - `look`: `{light, colour, lens, texture}`.
 - `storyboard`: a frame per beat, `{beat, who, size, camera}`.

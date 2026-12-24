@@ -12,7 +12,9 @@ const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
   + 'shot earns the next, the brand name arrives where the idea pays off. '
   + 'Every film carries `prepared`, the list in the guide: settle the '
-  + 'story first and write the parts that are words. '
+  + 'story first and write the parts that are words. The frame ratio '
+  + 'goes in `prepared.aspect`, never in `film.shape`. One shot at most '
+  + 'carries a `line`, and a film with a line has a `speaker`. '
   + 'Follow the guide below exactly. Its example shows the shape of the '
   + 'answer only: its trade, lines and pictures are not this client\'s.';
 
