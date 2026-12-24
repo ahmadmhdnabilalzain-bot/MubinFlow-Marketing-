@@ -10,6 +10,20 @@ const SVG_TAG = /<svg\b[^>]*>/gi;
 const attr = (tag, name) =>
   new RegExp(`\\b${name}\\s*=\\s*(?:\\{?["']?)([\\d.]+)`, 'i').exec(tag)?.[1];
 
+const SHAPE = /<(circle|rect|ellipse|line|polygon|polyline|image|use|text)\b/i;
+
+// 5bd: lettering may be drawn by code (a wordmark, a monogram, a
+// headline). It says the words it spells and is paths alone: a shape is
+// an object, and a name merely typed in a font is not lettering. Whether
+// the paths are good lettering is the art judge's to say.
+const lettering = (text, m) => {
+  if (!/\bdata-lettering\s*=\s*\{?(["'])\s*[^\s"'][^"']*\1/i.test(m[0])) {
+    return false;
+  }
+  const end = text.indexOf('</svg>', m.index);
+  return end > 0 && !SHAPE.test(text.slice(m.index + m[0].length, end));
+};
+
 // 4sf: any <svg> larger than 28 px is hand-drawn art, not a UI icon.
 export function svgArt({ text, ext }) {
   const at = lineIndex(text);
@@ -23,7 +37,7 @@ export function svgArt({ text, ext }) {
     const box = vb ? +vb[1] : 0;
     const sizedBox = sized ? Math.max(w, h) : (/class|style/i.test(m[0])
       ? 0 : box);
-    if (sizedBox > 28) {
+    if (sizedBox > 28 && !lettering(text, m)) {
       out.push({ line: at(m.index), why: `<svg> of ${sizedBox} px (4sf)` });
     }
   }

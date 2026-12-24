@@ -171,3 +171,16 @@ test('every agent carries the whole card standard through the door', () => {
     assert.ok(door.text.includes(std), `${a} lacks the standard`);
   }
 });
+
+test('5bf: a card ordered in one language passes with both faces in it',
+  () => {
+    for (const [lang, dir] of [['en', 'ltr'], ['ar', 'rtl']]) {
+      const f = run((c) => {
+        Object.assign(c.back, { lang, dir });
+        Object.assign(c.front, { lang, dir });
+      }).filter((x) => /ban-(56|62|69|60|68)\b/.test(x));
+      assert.deepEqual(f, [], lang);
+    }
+    // an Arabic face set left to right is not a one-language card
+    has(run((c) => { c.back.dir = 'ltr'; }), 'ban-56');
+  });

@@ -209,3 +209,15 @@ test('a minified page is scanned, not skipped', () => {
   const css = '.a{color:red}'.repeat(300) + 'x{box-shadow:0 0 20px #00ff66}';
   has('a.css', css, 'neon-glow');
 });
+
+test('5bd: lettering drawn by code passes; other svg art still fails', () => {
+  const svg = (attrs, body) => `<svg width="480" height="120" ${attrs}>`
+    + `${body}</svg>`;
+  clean('a.html', svg('data-lettering="Mubin"', '<title>Mubin</title>'
+    + '<g><path d="M0 0L9 9"/></g>'), 'svg-art');
+  has('a.html', svg('data-lettering=""', '<path d="M0 0"/>'), 'svg-art');
+  has('a.html', svg('data-lettering="Mubin"', '<circle r="40"/>'), 'svg-art');
+  // a name merely typed in a font is not lettering
+  has('a.html', svg('data-lettering="Mubin"', '<text>Mubin</text>'),
+    'svg-art');
+});

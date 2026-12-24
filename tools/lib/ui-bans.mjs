@@ -28,7 +28,9 @@ const CODE = ['.html', '.css', '.tsx', '.ts', '.mjs', '.js'];
 export const GATES = [
   { id: 'svg-art', items: [61, 62], ledger: '4sf',
     exts: ['.html', '.tsx', '.svg', '.js'],
-    text: 'No hand-drawn SVG illustration: an <svg> over 28 px fails.',
+    text: 'No hand-drawn SVG illustration: an <svg> over 28 px fails, unless '
+      + 'it is lettering (5bd): data-lettering="the words it spells", paths '
+      + 'only, never text typed in a font.',
     detect: svgArt },
   { id: 'neon-gradient', items: [41], ledger: '4sh-41', exts: MARKUP,
     text: 'No purple-to-cyan or rainbow gradients.', detect: neonGradient },
