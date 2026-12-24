@@ -1,0 +1,78 @@
+# Rival study, a client in Ras Al Khaimah, 2026-12-24
+# node lab/w-no-operator/rivals-standin.mjs
+# Stand-in strategist and pages: the names are not real businesses.
+{
+  "sector": "restaurants-and-cafes",
+  "city": "Ras Al Khaimah",
+  "source": "opened pages",
+  "notOpened": [
+    {
+      "url": "https://two.example",
+      "why": "robots.txt disallows"
+    }
+  ],
+  "rivals": [
+    {
+      "name": "Stand-in one",
+      "url": "https://one.example",
+      "title": "https://one.example",
+      "study": "stand-in study line"
+    },
+    {
+      "name": "Stand-in three",
+      "url": "https://three.example",
+      "title": "https://three.example",
+      "study": "stand-in study line"
+    },
+    {
+      "name": "Stand-in four",
+      "url": "https://four.example",
+      "title": "https://four.example",
+      "study": "stand-in study line"
+    },
+    {
+      "name": "Stand-in five",
+      "url": "https://five.example",
+      "title": "https://five.example",
+      "study": "stand-in study line"
+    },
+    {
+      "name": "Stand-in six",
+      "url": "https://six.example",
+      "title": "https://six.example",
+      "study": "stand-in study line"
+    }
+  ],
+  "note": ""
+}
+
+{
+ "business": "Demo Cafe",
+ "sector": "restaurants-and-cafes",
+ "city": "Ras Al Khaimah",
+ "rivals": {
+  "note": "",
+  "list": [
+   {
+    "name": "Stand-in one",
+    "study": "stand-in study line"
+   },
+   {
+    "name": "Stand-in three",
+    "study": "stand-in study line"
+   },
+   {
+    "name": "Stand-in four",
+    "study": "stand-in study line"
+   },
+   {
+    "name": "Stand-in five",
+    "study": "stand-in study line"
+   },
+   {
+    "name": "Stand-in six",
+    "study": "stand-in study line"
+   }
+  ]
+ }
+}

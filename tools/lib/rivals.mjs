@@ -96,6 +96,18 @@ function entryProblems(e, root, now) {
   return [...out, ...freshProblems(at, e, root, now)];
 }
 
+const cityKey = (city) => String(city ?? '').trim().toLowerCase();
+
+/** The entry of a category for the client's own city, or a plain note.
+    Another city's entry never stands in for it. */
+export function pickRivals(file, category, city) {
+  if (!cityKey(city)) throw new Error('pickRivals: the client city is empty');
+  const entry = (file.categories ?? []).find((e) => e.category === category
+    && cityKey(e.city) === cityKey(city));
+  return entry ? { entry }
+    : { entry: null, note: 'no entry for this city yet' };
+}
+
 export function checkRivals(file, now = Date.now()) {
   const out = [];
   if (file.market !== 'Dubai') out.push('category-rivals: market is Dubai');

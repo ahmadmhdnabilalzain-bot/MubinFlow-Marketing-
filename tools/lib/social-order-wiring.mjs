@@ -7,6 +7,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { askSenior } from './second-read.mjs';
+import { briefWithRivals } from './social-rivals.mjs';
+import { rivalDoors } from './social-rival-doors.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
@@ -71,6 +73,9 @@ export async function socialOrderWiring({ records, profile = records, model,
   // who looks at a chosen take to lock it, and its person, on the piece
   // what the signed-in client wrote to support (the answer to a question)
   words,
+  // where the client is: `texts(c, o)` they wrote, `askCity(c, o)`; a
+  // test's own `rivalStudy` stands in for the model and the reader
+  place, rivalStudy,
   lockSeat = given ? undefined
     : { ask: claudeAsk, model: loopModels(loopConfig()).review } }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
@@ -120,10 +125,16 @@ export async function socialOrderWiring({ records, profile = records, model,
         brief })(asked));
     });
   // who buys is known to every seat, drafted when nobody said (4zd)
+  const placed = place && ((c, o, brief) => briefWithRivals(brief, {
+    dir: path.join(base, c, o),
+    texts: () => place.texts(c, o), askCity: () => place.askCity(c, o),
+    ...(rivalStudy ?? rivalDoors({ jobsRoot, job: jobName(o), order: o,
+      brief, model, root })) }));
   const briefOf = async (c, o) => {
     const brief = await all(c, o);
-    return positionedBrief({ records, profile, client: c, order: o, brief,
-      draft: draftFor(c, o, brief) });
+    const full = await positionedBrief({ records, profile, client: c,
+      order: o, brief, draft: draftFor(c, o, brief) });
+    return placed ? placed(c, o, full) : full;
   };
   const said = commentPorts({ records, profile, ask: claudeAsk, briefOf, base,
     jobsRoot, jobOf: jobName });
