@@ -213,11 +213,10 @@ Every volatile fact in this pack cites one of these.
 - publisher: Dubai Land Department
 - url: https://dubailand.gov.ae/ar/eservices/real-estate-ad-permit/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
-- supports: a permit for property advertising through the Trakheesi system,
-  the service text was not fully read; page opened 2026-12-24 and its terms
-  found
+- supports: a permit for property advertising through the Trakheesi system, the
+  service text was not fully read; page opened 2026-12-24 and its terms found
 
 ## S5907
 - title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
@@ -265,7 +264,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: UAE Government portal
 - url: https://u.ae/ar/information-and-services/infrastructure/telecommunications
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: the regulator's Arabic name, mobile and 5G wording; page opened
   2026-12-24 and its terms found
@@ -423,29 +422,29 @@ Every volatile fact in this pack cites one of these.
 - publisher: Gulf News
 - url: https://gulfnews.com/uae/what-is-the-significance-of-dhul-hijjah-1.500544984
 - published: 2026
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: Dhul Hijjah is the Hajj month; its tenth day is Eid Al Adha, the
-  festival of sacrifice (2026: Wednesday 27 May); Arafat Day is the day
-  before; page opened 2026-12-24 and its terms found
+  festival of sacrifice (2026: Wednesday 27 May); Arafat Day is the day before;
+  page opened 2026-12-24 and its terms found
 
 ## S6608
 - title: Arab Youth Center study: family centrality 81.4, digital influence 59.4
 - publisher: Al Etihad
 - url: https://en.aletihad.ae/news/uae/4706854/arab-youth-center-study-finds-family-centrality-score-at-81
 - published: 2026-11-18
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
-- supports: Family Centrality Index in major life decisions 81.4 of 100
-  against Digital Influence Index 59.4 among participants (sample not read);
-  page opened 2026-12-24 and its terms found
+- supports: Family Centrality Index in major life decisions 81.4 of 100 against
+  Digital Influence Index 59.4 among participants (sample not read); page
+  opened 2026-12-24 and its terms found
 
 ## S6609
 - title: Young Emiratis prioritise work-life balance
 - publisher: Al Etihad
 - url: https://en.aletihad.ae/news/uae/4635093/young-emiratis-prioritise-work-life-balance--flag-private-se
 - published: 2026-01-05
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: 46% of young Emiratis surveyed say parents and family are the
   strongest influence on career; 53% put work-life balance first; page opened
@@ -468,7 +467,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: UAE Government portal
 - url: https://assets.u.ae/api/public/content/524e37d6c4ca4c61b176817362b36965?v=e7f3d0ab
 - published: 2017-04-25
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: acts that offend public decency prohibited; alcohol in public
   places and while driving prohibited (older leaflet, check the live page);
@@ -479,7 +478,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: Visit Sharjah
 - url: https://visitsharjah.com/help/frequently-answered-questions
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: visitors asked to dress conservatively in city and public areas;
   smoking banned in closed public areas; page opened 2026-12-24 and its terms
@@ -490,7 +489,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: UAE Government portal
 - url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
 - published: 2026
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: children in traditional clothes visit neighbouring houses reciting
   songs; meals at mosques and tents; Red Crescent counters for giving; page
@@ -568,7 +567,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: Google Search Help
 - url: https://support.google.com/websearch/answer/2466433
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: quotation marks for an exact phrase; site: with no space after the
   colon; minus to exclude a word; page opened 2026-12-24 and its terms found
@@ -578,11 +577,11 @@ Every volatile fact in this pack cites one of these.
 - publisher: X Developer Platform documentation
 - url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: lang: filter, -is:retweet and has:media operators, OR grouping and
-  a worked build-up of a query (Arabic code not tested); page opened
-  2026-12-24 and its terms found
+  a worked build-up of a query (Arabic code not tested); page opened 2026-12-24
+  and its terms found
 
 ## S9907
 - title: Language and region support, text to speech

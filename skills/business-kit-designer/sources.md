@@ -451,7 +451,7 @@ those opened again for this pack are listed.
 - publisher: SE Forms, knowledge base
 - url: https://www.seforms.com/resources/knowledge_base/paper_grain.html
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: laser printing usually runs best on long grain; fold parallel to
   the grain; page opened 2026-12-24 and its terms found
@@ -461,7 +461,7 @@ those opened again for this pack are listed.
 - publisher: European Color Initiative
 - url: https://eci.org/doku.php_id=en_colorstandards_offset.html
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: FOGRA51 PSO Coated v3 is first printing condition for ISO
   12647-2:2013 paper type PC 1; FOGRA39 ISO Coated v2 is the 2009 profile a
@@ -520,7 +520,7 @@ those opened again for this pack are listed.
 - publisher: NameBadge
 - url: https://www.namebadge.com/learn/id-cards-printing/id-card-size-dimensions
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: CR80 is usually 30 mil (0.76 mm) thick and fits standard holders,
   lanyards, slot punches and readers; page opened 2026-12-24 and its terms
@@ -531,7 +531,7 @@ those opened again for this pack are listed.
 - publisher: Plastics News
 - url: https://www.plasticsnews.com/public-policy/sp-uae-single-use-plastic-ban-2026/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: from 1 January 2024 single-use bags of any material, paper
   included, under 50 microns are banned; paper, wood, recycled plastics are
@@ -543,10 +543,10 @@ those opened again for this pack are listed.
 - publisher: Environment Agency Abu Dhabi
 - url: https://www.ead.gov.ae/-/media/Project/EAD/EAD/Documents/KnowledgeHub/LawsandPolicies/en/SINGLEUSEPLASTICPOLICY313.pdf
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
-- supports: the emirate has its own single-use plastic policy; read the
-  current text before any bag spec; page opened 2026-12-24 and its terms found
+- supports: the emirate has its own single-use plastic policy; read the current
+  text before any bag spec; page opened 2026-12-24 and its terms found
 
 ## S5211
 - title: Print FAQ: bleed, line weights, foil, letterpress, die cuts
@@ -566,7 +566,7 @@ those opened again for this pack are listed.
 - publisher: Logic Pac
 - url: https://logic-pac.com/guides/packaging-finish-guide
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: minimum line weight 0.5 pt positive and 1 pt reverse; allow 1 mm
   clearance from die-cut and fold lines; page opened 2026-12-24 and its terms
@@ -611,7 +611,7 @@ those opened again for this pack are listed.
 - publisher: Sassy Digitizing
 - url: https://sassydigitizing.com/blog/embroidery/left-chest-digitizing
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: standard left-chest logo is 3.5 to 4 inches wide on polos; page
   opened 2026-12-24 and its terms found
@@ -678,7 +678,7 @@ those opened again for this pack are listed.
 - publisher: Abu Dhabi Agriculture and Food Safety Authority
 - url: https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: a food code of practice exists; validity dates are not written on
   the Arabic sticker but on the original label (; the client reads the full
@@ -711,7 +711,7 @@ those opened again for this pack are listed.
 - publisher: Walton Press
 - url: https://waltonpress.com/perfect-binding-vs-saddle-stitch/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: spine thickness is the caliper of one sheet times half the page
   count; ask the printer for the stock's caliper; page opened 2026-12-24 and
@@ -753,7 +753,7 @@ those opened again for this pack are listed.
 - publisher: Promotion Select
 - url: https://www.promotionselect.com/blog/imprint-everything-a-guide-to-printing-methods
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: pad printing suits oddly shaped or rounded hard items such as
   tumblers, glasses, pens; page opened 2026-12-24 and its terms found
@@ -763,7 +763,7 @@ those opened again for this pack are listed.
 - publisher: The Print Warehouse
 - url: https://theprintwarehouse.uk/blog/roller-banner-dimensions
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: an 800 x 2000 mm banner is set up at 806 x 2006 mm, 3 mm extra all
   round; page opened 2026-12-24 and its terms found
@@ -951,41 +951,41 @@ those opened again for this pack are listed.
 - publisher: Dubai Land Department
 - url: https://dubailand.gov.ae/en/eservices/real-estate-permit-application/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
 - supports: the Dubai Land Department advertising permit covers newspaper,
   outdoor, vehicle, printed, electronic and billboard adverts; fees; a QR code
-  is not on the page
+  is not on the page; opened again 2026-12-24
 
 ## S7916
 - title: Events and activations
 - publisher: Dubai Department of Economy and Tourism
 - url: https://dubaidet.gov.ae/en/licences-and-permits/events-and-activations
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
 - supports: a DET event permit page exists; ticketing registration was not in
-  the text read
+  the text read; opened again 2026-12-24
 
 ## S7917
 - title: Create a template; Save a Word document as a template
 - publisher: Microsoft Support
 - url: https://support.microsoft.com/en-us/word/create-a-template
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
 - supports: how to save a Word file as a template; theme detail was not on the
-  page
+  page; opened again 2026-12-24
 
 ## S7918
 - title: Change the theme, background or layout in Google Slides
 - publisher: Google Docs Editors Help
 - url: https://support.google.com/docs/answer/1705254
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
 - supports: changing a Google Slides theme, background and layout; master
-  editing was not on the page
+  editing was not on the page; opened again 2026-12-24
 
 ## S7919
 - title: Navigating the SCA amendments
@@ -1005,21 +1005,21 @@ those opened again for this pack are listed.
 - publisher: Al Tamimi and Co
 - url: https://www.tamimi.com/news/sca-freshens-up-the-corporate-governance-code-for-uae-listed-companies
 - published: 2024-02-07
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
-- supports: the audit committee report is a separate document inside the
-  annual corporate governance report; integrated report timeline (SCA Decision
-  2/R.M of 2024)
+- supports: the audit committee report is a separate document inside the annual
+  corporate governance report; integrated report timeline (SCA Decision 2/R.M
+  of 2024); opened again 2026-12-24
 
 ## S7921
 - title: Visual Identity Guidelines for UAE Federal Government Entities
 - publisher: UAE Government portal (u.ae)
 - url: https://u.ae/en/resources/guidelines
 - published: 2023-10-23
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: S
-- supports: federal design guidelines exist for government entities; emblem
-  and language-edition rules were not in the text read
+- supports: federal design guidelines exist for government entities; emblem and
+  language-edition rules were not in the text read; opened again 2026-12-24
 
 ## S7922
 - title: Dubai Brand Guidelines 2024

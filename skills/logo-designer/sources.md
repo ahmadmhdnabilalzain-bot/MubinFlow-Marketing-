@@ -1460,10 +1460,10 @@ thin the sentence also carries `[unverified]`.
 - publisher: Wolff Olins
 - url: https://wolffolins.com/about
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: Wolff Olins calls itself a global brand consultancy; the founding
-  year was not on the page
+  year was not on the page; opened again 2026-12-24
 
 ## S19116
 - title: Trademarks

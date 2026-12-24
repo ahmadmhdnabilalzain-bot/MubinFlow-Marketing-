@@ -763,10 +763,11 @@
 - publisher: GitHub
 - url: https://docs.github.com/en/rest/search/search#search-repositories
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: the GitHub search API; last-push dates and star counts in
-  repos-and-add-ons.md were read through it on 2026-12-13
+  repos-and-add-ons.md were read through it on 2026-12-13; opened again
+  2026-12-24
 
 ## S428
 - title: Principled BSDF

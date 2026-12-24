@@ -328,11 +328,11 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: TikTok Ads Manager Help Center
 - url: https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: two strategies, Maximum Results and Target Cost per Result; daily
   budget at least 10 times the CPA or CPA bid; raise budget or bid by at least
-  20%
+  20%; opened again 2026-12-24
 
 ## S37
 - title: Campaign bidding strategies
@@ -350,60 +350,64 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/app-ads/SKAdNetwork-aem-and-limitations/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: Aggregated Event Measurement: the developer page still names a
-  limit of 8 prioritised conversion events per domain or app
+  limit of 8 prioritised conversion events per domain or app; opened again
+  2026-12-24
 
 ## S39
 - title: Best practices: Conversions API
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: customer information parameters and event_id; better matching
-  helps; event match quality is scored out of 10, no target score is stated
+  helps; event match quality is scored out of 10, no target score is stated;
+  opened again 2026-12-24
 
 ## S40
 - title: Dataset Quality API
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
-- supports: event match quality, a score out of 10, can be read by API
+- supports: event match quality, a score out of 10, can be read by API; opened
+  again 2026-12-24
 
 ## S41
 - title: Lift Study
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: lift studies split a randomised test and control group; access
-  through the Meta representative; objectives cannot change once running
+  through the Meta representative; objectives cannot change once running;
+  opened again 2026-12-24
 
 ## S45
 - title: UAE Media Council launches Advertiser Permit
 - publisher: WAM (Emirates News Agency)
 - url: https://www.wam.ae/en/article/bkxzoe1-uae-media-council-launches-advertiser-permit
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: S
 - supports: Advertiser Permit for individuals who publish promotional content,
   paid or unpaid, announced 30 July 2025; free for three years; own-business
-  promotion is exempt
+  promotion is exempt; opened again 2026-12-24
 
 ## S46
 - title: UAE introduces mandatory Advertiser Permit for content creators
 - publisher: Al Tamimi and Company
 - url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: S
 - supports: the permit is a legal requirement for paid, gifted or unpaid
-  promotion; no enforcement date is stated
+  promotion; no enforcement date is stated; opened again 2026-12-24
 
 ## S47
 - title: Federal Law No. 15 of 2020 on consumer protection (translation)
@@ -808,10 +812,10 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Display & Video 360 Help
 - url: https://support.google.com/displayvideo/answer/15582747
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: DV360 fees by inventory type: upper (exchange) and lower
-  (non-exchange) rates
+  (non-exchange) rates; opened again 2026-12-24
 
 ## S9017
 - title: Advantage+ Shopping Campaigns

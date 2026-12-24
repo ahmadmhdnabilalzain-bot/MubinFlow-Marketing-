@@ -217,11 +217,11 @@ Every volatile fact in this pack cites one of these.
 - publisher: Dubai Film and TV Commission
 - url: https://www.filmdubai.gov.ae/s/site/how-to-film-in-dubai/permit-fees
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: processing fee AED 520; scripted long-form government location fee
-  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 681,
-  6,807, 4,084); licensed producer or broadcaster
+  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 681, 6,807,
+  4,084); licensed producer or broadcaster; opened again 2026-12-24
 
 ## S6001
 - title: Adobe Stock license information
@@ -263,7 +263,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: Entertainment Partners
 - url: https://www.ep.com/production-incentives/africa-and-middle-east/uae/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: Abu Dhabi cash rebate of 30% on qualifying spend, applied for
   online; the rate is read from the film commission on the day; page opened
@@ -284,7 +284,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: Print Playbook
 - url: https://playbook.nd4c.com/guide/how-quantity-and-print-run-length-affect-unit-cost
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: X
 - supports: set-up, file preparation and make-ready are fixed, so unit cost
   falls as the run grows; page opened 2026-12-24 and its terms found

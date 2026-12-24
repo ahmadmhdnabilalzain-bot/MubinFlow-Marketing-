@@ -390,11 +390,11 @@
 - publisher: US Government Accountability Office
 - url: https://www.gao.gov/assets/d1689G.pdf
 - published: 2015-12-22
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: schedule risk analysis by simulation: confidence in the date,
-  reserve, priority risks, three-point durations; risk-critical path may
-  differ from the critical path
+  reserve, priority risks, three-point durations; risk-critical path may differ
+  from the critical path; opened again 2026-12-24
 
 ## S6506
 - title: NASA Lessons Learned, and Review of NASA's Lessons Learned
@@ -402,10 +402,10 @@
 - publisher: NASA and NASA Office of Inspector General
 - url: https://oig.nasa.gov/docs/IG-12-012.pdf
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: NASA lessons system: lessons are submitted, reviewed and uploaded
-  by a curator
+  by a curator; opened again 2026-12-24
 
 ## S6507
 - title: OpenProject user guide: Gantt chart; Team planner

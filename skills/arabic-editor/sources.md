@@ -468,11 +468,10 @@ Every volatile fact in this pack cites one of these.
 - publisher: Dubai Land Department
 - url: https://dubailand.gov.ae/ar/eservices/real-estate-ad-permit/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
-- supports: a permit for property advertising through the Trakheesi system,
-  the service text was not fully read; page opened 2026-12-24 and its terms
-  found
+- supports: a permit for property advertising through the Trakheesi system, the
+  service text was not fully read; page opened 2026-12-24 and its terms found
 
 ## S5907
 - title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
@@ -581,7 +580,7 @@ Every volatile fact in this pack cites one of these.
 - publisher: UAE Government portal
 - url: https://u.ae/ar/information-and-services/infrastructure/telecommunications
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: P
 - supports: the regulator's Arabic name, mobile and 5G wording; page opened
   2026-12-24 and its terms found
@@ -1024,21 +1023,21 @@ Every volatile fact in this pack cites one of these.
 - publisher: DeepL
 - url: https://developers.deepl.com/docs/getting-started/supported-languages
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: Arabic is listed for text translation and glossaries; formality
-  behaviour was not on the page
+  behaviour was not on the page; opened again 2026-12-24
 
 ## S13715
 - title: Creating and using glossaries (Advanced); Language support
 - publisher: Google Cloud
 - url: https://docs.cloud.google.com/translate/docs/advanced/glossary
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: glossaries with adaptive translation requests;
   contextual_translation_enabled; 10,485,760-byte glossary file limit; Arabic
-  coverage was not on the page
+  coverage was not on the page; opened again 2026-12-24
 
 ## S13716
 - title: Zero VAT rated supplies (Arabic); VAT for business (Arabic)

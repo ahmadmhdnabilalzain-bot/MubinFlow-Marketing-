@@ -56,7 +56,7 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - publisher: SMPTE
 - url: https://pub.smpte.org/doc/st428-1/20060929-pub/st0428-1-2006.pdf
 - published: 2006-09-29
-- retrieved: 2026-12-24
+- retrieved: 2026-12-11
 - tier: P
 - supports: 2048 by 858 as the 2.39:1 frame in a 2K container; 24 frames a
   second; the PDF text did not load, so the figures come from the search

@@ -1849,13 +1849,13 @@ page was opened.
 - publisher: TikTok; dpl.company
 - url: https://www.tiktok.com/discover/tiktok-shop-uae
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: S
 - supports: : TikTok's page speaks of checking UAE registration in Seller
-  Center, a third-party list says Seller Center is not open in the UAE. The
-  two disagree, so the pack states no availability and tells the agent to
-  check the Seller Center region list on the day; page opened 2026-12-24 and
-  its terms found
+  Center, a third-party list says Seller Center is not open in the UAE. The two
+  disagree, so the pack states no availability and tells the agent to check the
+  Seller Center region list on the day; page opened 2026-12-24 and its terms
+  found
 
 ## S5304
 - title: LinkedIn Page admin roles and permissions
@@ -2016,9 +2016,10 @@ page was opened.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
-- supports: post-level permission for creators to approve partnership ads
+- supports: post-level permission for creators to approve partnership ads;
+  opened again 2026-12-24
 
 ## S7806
 - title: Distinctive Brand Assets Framework (Ehrenberg-Bass)
@@ -2056,10 +2057,10 @@ page was opened.
 - publisher: Instagram Help Center
 - url: https://help.instagram.com/ipad-app/1168446653551639
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: an ad code is entered at the ad level of a partnership ad; turning
-  a code off was not in the text read
+  a code off was not in the text read; opened again 2026-12-24
 
 ## S10500
 - title: Choose live encoder settings, bitrates, and resolutions

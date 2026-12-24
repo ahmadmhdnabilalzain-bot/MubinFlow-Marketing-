@@ -604,10 +604,10 @@ Every source used in this pack, retrieved on the date shown.
 - publisher: Gainsight
 - url: https://www.gainsight.com/essential-guide/quarterly-business-reviews-qbrs/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-13
 - tier: X
 - supports: QBR elements: return on investment, wins, challenges, next steps;
-  reviews and renewal
+  reviews and renewal; opened again 2026-12-24
 ## S6329
 - title: In brief: limiting contractual liability in the UAE
 - publisher: Lexology

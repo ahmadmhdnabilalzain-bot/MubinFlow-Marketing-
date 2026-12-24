@@ -2942,10 +2942,11 @@
 - publisher: TikTok Ads Manager Help
 - url: https://ads.tiktok.com/help/article/budget-and-bidding-faq
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: minimum budget USD 50 a campaign and USD 20 an ad group; raise the
-  bid or use Maximum Results when a target cost campaign cannot spend
+  bid or use Maximum Results when a target cost campaign cannot spend; opened
+  again 2026-12-24
 ## S9137
 - title: About Smart+ Web Campaigns
 - publisher: TikTok Ads Manager Help

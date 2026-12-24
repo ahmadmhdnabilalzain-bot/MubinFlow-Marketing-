@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15639302
+   "bytes": 15639552
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11196026
+   "bytes": 11196399
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12876129
+   "bytes": 12876897
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13838502
+   "bytes": 13839037
   },
   "website/craft": {
    "files": 1723,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425982
+   "bytes": 5426232
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488873
+   "bytes": 4489098
   },
   "social-content/rules": {
    "files": 32,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520602
+   "bytes": 1520650
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404614
+   "bytes": 1404662
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1508009
+   "bytes": 1508057
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1451174
+   "bytes": 1451222
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554951
+   "bytes": 1554999
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480816
+   "bytes": 1480864
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -12970,9 +12970,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack, retrieved on th...",
-     "28b15273e89496ca",
+     "233a32cca64e3b3d",
      "studies",
-     30325
+     30350
     ],
     "templates": {
      "account-plan.md": [
@@ -13660,7 +13660,7 @@
       "terms-property-retail.md": [
        "Property, retail, hospitality, food, education...",
        "Verified: 2026-12-13",
-       "b2e040e6cd905301",
+       "5b45482e7bf28a54",
        "studies",
        8383
       ],
@@ -13960,9 +13960,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "9dfc8914a832c586",
+     "c8a1e152c0fceeb0",
      "studies",
-     47991
+     48039
     ],
     "templates": {
      "arabic-brand-sheet.md": [
@@ -14558,9 +14558,9 @@
     "sources.md": [
      "Sources",
      "sun, air, aerosols, ozone, altitude inputs; ver...",
-     "ca94a43a81599cd4",
+     "18fe17b654bbc8db",
      "studies",
-     76146
+     76173
     ],
     "strip-reference.md": [
      "Sequencer strip reference",
@@ -15500,9 +15500,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "f15a799779be7a27",
+     "270577f1d75ff7df",
      "studies",
-     63185
+     63335
     ],
     "templates": {
      "business-kit.md": [
@@ -17642,9 +17642,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tiers: P primar...",
-     "6c914e45ae80bd34",
+     "0915a0c335af8b57",
      "studies",
-     49787
+     49837
     ],
     "templates": {
      "community-rules.md": [
@@ -20523,9 +20523,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "abf27d7f5fdac50e",
+     "d070387f1b14bb2e",
      "studies",
-     21388
+     21413
     ],
     "templates": {
      "cost-model.md": [
@@ -25586,9 +25586,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "a9178b175f017f58",
+     "7bcc96d441f33a9a",
      "studies",
-     35888
+     35913
     ],
     "templates": {
      "rough-cut.md": [
@@ -26947,7 +26947,7 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on the d...",
-     "558fc41810ed04d4",
+     "a008c61b2baf71f3",
      "studies",
      13138
     ],
@@ -28221,9 +28221,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "e2f62efe66c372e5",
+     "223653548ec493bf",
      "studies",
-     66197
+     66222
     ],
     "templates": {
      "assessment-design.md": [
@@ -28480,7 +28480,7 @@
       "sector-word-lists-1.md": [
        "Sector word lists 1: property, finance, health,...",
        "Verified: 2026-12-13",
-       "f168d0bbe80d6566",
+       "db044e86204a9741",
        "review-bar",
        8679
       ],
@@ -28605,9 +28605,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "149621e199394abf",
+     "f6f25074fd50099c",
      "review-bar",
-     37766
+     37764
     ],
     "templates": {
      "review-attested-usage-sheet.md": [
@@ -29574,9 +29574,9 @@
     "sources.md": [
      "Sources",
      "Every page below was reached on 2026-12-11 thro...",
-     "ce8fc2ee24e3793a",
+     "49ff57b1c44112c8",
      "studies",
-     54726
+     54751
     ],
     "templates": {
      "logo-brief.md": [
@@ -31131,9 +31131,9 @@
     "sources.md": [
      "Sources",
      "Sources behind tagged facts. Retrieved 2026-12-06.",
-     "a31112897da10656",
+     "623bce3cadcfc2b3",
      "studies",
-     68257
+     68282
     ],
     "templates": {
      "client-report.md": [
@@ -35203,9 +35203,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack carries a tag...",
-     "99fd0ca98ca5e12f",
+     "9bfb1916e26eff9e",
      "studies",
-     74174
+     74382
     ],
     "templates": {
      "budget-allocation.md": [
@@ -36617,9 +36617,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "6941d9813f7bdef2",
+     "527a80b83d1860f2",
      "studies",
-     120665
+     120692
     ],
     "templates": {
      "assessment-paid.md": [
@@ -37288,9 +37288,9 @@
     "sources.md": [
      "sources.md",
      "daily during Ramadan",
-     "bcd2e0de904d30ce",
+     "e68d28f384dad863",
      "studies",
-     26372
+     26422
     ],
     "templates": {
      "meeting-notes.md": [
@@ -38113,9 +38113,9 @@
     "sources.md": [
      "Sources",
      "Retrieved by opening each page on the date show...",
-     "0951cd985aa8a9bf",
+     "b7c44004cb3b8ca7",
      "review-bar",
-     68214
+     68264
     ],
     "templates": {
      "disclosure-record.md": [
@@ -40492,9 +40492,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tiers: P primar...",
-     "088a376b479ace4b",
+     "3fc3e07d0f2fb25b",
      "studies",
-     101207
+     101259
     ],
     "templates": {
      "assessment-social.md": [
@@ -44067,9 +44067,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read by the p...",
-     "8bf59c80cde793c2",
+     "8fb35f85e617ab6c",
      "studies",
-     28496
+     28962
     ],
     "templates": {
      "trend-watch.md": [

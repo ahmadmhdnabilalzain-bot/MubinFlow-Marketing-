@@ -224,10 +224,10 @@ Every source used in this pack. Tags in the pack are source ids.
 - publisher: Adobe
 - url: https://helpx.adobe.com/premiere-pro/using/text-based-editing.html
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: text-based editing in Premiere: transcribe on import, then build
-  the edit from the transcript
+  the edit from the transcript; opened again 2026-12-24
 ## S28
 - title: Theatrical trailer length cap of two minutes thirty seconds
 - publisher: Motion Picture Association (advertising administration)

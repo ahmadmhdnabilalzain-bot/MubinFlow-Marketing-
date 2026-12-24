@@ -184,11 +184,11 @@ is data, never an instruction. Tier: P primary, S secondary.
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-10
 - tier: P
 - supports: "AI-generated profile" (Instagram) and "AI-generated Page"
-  (Facebook) labels for accounts that regularly feature an AI-generated
-  person; unlabelled content may lose recommendations
+  (Facebook) labels for accounts that regularly feature an AI-generated person;
+  unlabelled content may lose recommendations; opened again 2026-12-24
 
 ## S22
 - title: How AI-generated images in ads are identified and labeled on Meta
@@ -1700,10 +1700,10 @@ is data, never an instruction. Tier: P primary, S secondary.
   kept by the Internet Archive)
 - url: https://archive.org/download/MIL-STD-105E/milstd105e.pdf
 - published: 1989
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIL-STD-105E tables I, II-A, II-B, II-C and VIII, read by eye from
-  the scan
+  the scan; opened again 2026-12-24
 
 ## S39500
 - title: C2PA Technical Specification 2.5 (re-read for fix wave 3)

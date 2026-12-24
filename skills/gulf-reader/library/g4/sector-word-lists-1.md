@@ -13,10 +13,10 @@ confirms every claim, and no compliance is claimed.
 
 ## Map
 
-- How to use a list, line 21; Property, 29; Finance and money, 57; Health and
-  disability, 84; Food, restaurants and Ramadan offers, 103; Government and
-  public service, 126; Schools and education, 139; Choosing the depth of a
-  read for a sector line, 150.
+- How to use a list, line 21; Property, 29; Finance and money, 58; Health and
+  disability, 85; Food, restaurants and Ramadan offers, 104; Government and
+  public service, 127; Schools and education, 140; Choosing the depth of a
+  read for a sector line, 151.
 
 ## How to use a list
 

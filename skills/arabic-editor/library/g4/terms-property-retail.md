@@ -12,7 +12,7 @@ confirms each line and the agency claims no compliance.
 
 - Property (Dubai words read), line 17; The consumer-law words, 46; Price,
   discount and warranty lines, 71; Hospitality, 90; Food and halal, 102;
-  Education, 113; Trade names, 124; Choosing the wording for a brief, 135.
+  Education, 112; Trade names, 123; Choosing the wording for a brief, 134.
 
 ## Property (Dubai words read)
 

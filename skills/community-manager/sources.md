@@ -438,7 +438,7 @@ bot wall), so the law's articles were not read there.
 - publisher: WhatsApp Business
 - url: https://business.whatsapp.com/products/platform-pricing
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-11
 - tier: P
 - supports: free entry points across all categories; this page says 3 days (72
   hours) and no charge for service messages, which differs from S18; the rate
@@ -516,11 +516,11 @@ bot wall), so the law's articles were not read there.
 - publisher: Orbit, on GitHub
 - url: https://raw.githubusercontent.com/orbit-love/orbit-model/main/README.md
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: the Orbit model for high gravity communities, first used 2014,
   published 2019, no longer maintained; love, reach and gravity; level names
-  were not in the text read
+  were not in the text read; opened again 2026-12-24
 
 ## S8003
 - title: How to Set Up Your Server's Roles for Members, Mods & Admins
@@ -1156,10 +1156,10 @@ bot wall), so the law's articles were not read there.
 - publisher: Instagram Help Center
 - url: https://help.instagram.com/320320152895514
 - published: n.d.
-- retrieved: 2026-12-24
+- retrieved: 2026-12-14
 - tier: P
 - supports: business accounts can pin positive comments; comment filter,
-  comment controls, restrict; no pin count is stated
+  comment controls, restrict; no pin count is stated; opened again 2026-12-24
 
 ## S21102
 - title: TikTok pin comment help pages
