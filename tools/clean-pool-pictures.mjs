@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rowProblems } from './lib/clean-pool-rows.mjs';
 import { outDir } from './lib/visit/client.mjs';
 import { keep, keepCommand, store } from './lib/visit/keep-cli.mjs';
-import { fetchKept } from './lib/visit/kept.mjs';
+import { fetchKept, upload } from './lib/visit/kept.mjs';
 import { needsProxy } from './site-visit.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -114,41 +114,56 @@ function writeIndex(root, site, list) {
 
 const stopStore = (lane) => keepCommand('kept', ['stop'], lane, {});
 
+/** A machine that has just started may answer 404 for a short while:
+ * run again for up to a minute, then fail. */
+async function patient(d, what, run) {
+  const clock = d.clock ?? Date.now;
+  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const end = clock() + 60_000;
+  for (;;) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!/answered 404/.test(e.message)) throw e;
+      if (clock() >= end) {
+        throw new Error(`${e.message}, still after 60 s: ${what}`);
+      }
+      await sleep(5000);
+    }
+  }
+}
+
+/** Uploads the files, sending again only those the store refused. */
+async function keepAll(d, s, files, lane) {
+  const read = (...a) => patient(d, a[1], () => d.fetchKept(...a));
+  const names = new Map();
+  await patient(d, 'upload', async () => {
+    const left = files.filter((f) => !names.has(f));
+    const r = await d.keep(s, STORE_SITE, left, lane,
+      { upload: d.upload, fetchKept: read });
+    const refused = new Set(r.failed.map((x) => x.file));
+    left.filter((f) => !refused.has(f))
+      .forEach((f, i) => names.set(f, r.kept[i].name));
+    if (r.failed.length) throw new Error(`not kept: ${r.failed[0].why}`);
+  });
+  return files.map((f) => names.get(f));
+}
+
 /** Uploads the built sheets and notes the store's name for each. */
 export async function keepSheets(site, lane, root = REPO,
-  d = { store, keep, stop: stopStore }) {
+  d = { store, keep, stop: stopStore, upload, fetchKept }) {
   const list = readIndex(root)[site]?.sheets;
   if (!list) throw new Error(`${site} has no sheets: run "sheet" first`);
   const files = list.map((s) => path.join(base(root), 'pictures', site,
     s.file));
   const s = await d.store(lane);
   try {
-    const r = await d.keep(s, STORE_SITE, files, lane);
-    if (r.failed.length) throw new Error(`not kept: ${r.failed[0].why}`);
-    const named = list.map((x, i) => ({ ...x, stored: r.kept[i].name }));
+    const stored = await keepAll(d, s, files, lane);
+    const named = list.map((x, i) => ({ ...x, stored: stored[i] }));
     writeIndex(root, site, named);
     return named.map((x) => `${STORE_SITE}/${x.stored}`);
   } finally {
     await d.stop(lane);
-  }
-}
-
-/** A machine that has just started may answer 404 for a short while:
- * ask again for up to a minute, then fail. */
-async function patient(d, s, which, dir) {
-  const clock = d.clock ?? Date.now;
-  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const end = clock() + 60_000;
-  for (;;) {
-    try {
-      return await d.fetchKept(s, which, dir);
-    } catch (e) {
-      if (!/answered 404/.test(e.message)) throw e;
-      if (clock() >= end) {
-        throw new Error(`${e.message}, still after 60 s: ${which}`);
-      }
-      await sleep(5000);
-    }
   }
 }
 
@@ -167,7 +182,9 @@ export async function fetchSheets(site, lane, root = REPO,
     const temp = outDir(`${lane}-sheets`);
     const got = [];
     for (const x of rows) {
-      const from = await patient(d, s, `${STORE_SITE}/${x.stored}`, temp);
+      const which = `${STORE_SITE}/${x.stored}`;
+      const from = await patient(d, which,
+        () => d.fetchKept(s, which, temp));
       if (sha256(from) !== x.sha256) {
         throw new Error(`${x.file}: sha256 differs from pictures.json`);
       }

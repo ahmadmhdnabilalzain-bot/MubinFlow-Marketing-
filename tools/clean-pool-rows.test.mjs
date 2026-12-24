@@ -35,9 +35,11 @@ test('a number off the sheet or missing from the table fails', () => {
   assert.match(run([['1', '1']], 1, 2).join(),
     /picture 2 is in no row of part 3/);
 });
-test('a row of stills has no second to compare', () => {
-  assert.deepEqual(run([['1', 'still'], ['2-3', 'still; film A 1.5']],
-    0, 0, 1.5), []);
+test('a row of picture files has no second to compare', () => {
+  const png = { video: 'p.png', t: 0 };
+  const plan = { sheets: [{ stills: [png, png, still(1.5)] }] };
+  assert.deepEqual(rowProblems(table(['1', 'still'],
+    ['2-3', 'still; film A 1.5']), plan), []);
 });
 test('a picture stands in one row only', () => {
   assert.match(run([['1-2', '1 to 2'], ['2', '2']], 1, 2).join(),

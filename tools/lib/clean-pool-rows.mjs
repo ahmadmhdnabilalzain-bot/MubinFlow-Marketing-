@@ -2,6 +2,7 @@
 // number in the table is on a sheet, every picture is in a row, and
 // the row's seconds are the plan's, within one second.
 const SLACK = 1;
+const PICTURE = /\.(jpe?g|png|webp)$/i;
 const NUM = '(\\d+(?:\\.\\d+)?)';
 /* "R2" and "LM26" are names, "film 1," and "2030," label a recording */
 const NAMES = /[A-Za-z]\d+|\bfilm \d+,|\b\d{4},/g;
@@ -37,12 +38,17 @@ function oneRow(line, times, seen) {
   const [, first = '', second = ''] = line.split('|').map((c) => c.trim());
   const numbers = pictures(first);
   if (!numbers.length) return [`no picture number in ${line}`];
+  const twice = numbers.filter((n) => seen.has(n))
+    .map((n) => `picture ${n} is in two rows: ${line}`);
   numbers.forEach((n) => seen.add(n));
+  if (twice.length) return twice;
   const off = numbers.filter((n) => n < 1 || n > times.length)
     .map((n) => `picture ${n} is not on the sheets: ${line}`);
-  /* a still picture has no second of its own to compare */
-  if (off.length || /\bstills?\b/.test(second)) return off;
-  const found = pairs(numbers, second);
+  if (off.length) return off;
+  /* a still picture has no time in the plan, so nothing to compare */
+  const timed = numbers.filter((n) => times[n - 1] !== undefined);
+  if (!timed.length) return [];
+  const found = pairs(timed, second);
   if (!found.length) return [`no second in ${line}`];
   return found.filter(([n, s]) => !(Math.abs(times[n - 1] - s) <= SLACK))
     .map(([n, s]) => `picture ${n} is at ${times[n - 1]} s on the sheet,`
@@ -51,7 +57,8 @@ function oneRow(line, times, seen) {
 
 /** What is wrong with a part 3 table, each naming its row. */
 export function rowProblems(part3, spec) {
-  const times = spec.sheets.flatMap((s) => s.stills.map((x) => x.t));
+  const times = spec.sheets.flatMap((s) => s.stills
+    .map((x) => (PICTURE.test(x.video) ? undefined : x.t)));
   const rows = part3.split('\n').filter((l) => l.startsWith('|')).slice(2);
   const seen = new Set();
   const found = rows.flatMap((line) => oneRow(line, times, seen));
