@@ -28,6 +28,11 @@ mask-image:linear-gradient(135deg,#000 45%,rgba(0,0,0,.2))}
 .wi-3d.wi-warm .wi-pin{background:radial-gradient(calc(var(--u)*430)
 calc(var(--u)*330) at calc(50% + var(--u)*950) calc(50% - var(--u)*110),
 rgba(150,110,52,.42),transparent 70%),${room("var(--ink)")}}
+.wi-3d .wi-pin::before{content:"";position:absolute;pointer-events:none;
+left:calc(50% - var(--u)*1150);width:calc(var(--u)*2300);
+top:calc(50% + var(--u)*500);height:calc(var(--u)*200);
+background:radial-gradient(closest-side,rgba(130,148,176,.2),
+transparent)}
 .wi-3d .wi-intro{display:block}
 .wi-3d h1{font-size:calc(var(--u)*80);font-weight:600;line-height:1.11;
 letter-spacing:-.02em;max-width:calc(var(--u)*1150);margin:0 auto}
@@ -83,7 +88,7 @@ grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
 object-fit:cover;object-position:0 0;border-radius:.4rem}
 .wi-name{display:inline-block;padding:.35rem 0;font-weight:500;
 text-decoration:none}
-.wi-dash{color:var(--accent)}
+.wi-dash{color:inherit}
 .wi-name:hover{text-decoration:underline;
 text-decoration-color:var(--accent)}
 .wi-3d .wi-pin{height:100svh;overflow:hidden;position:sticky;top:0;
@@ -101,7 +106,7 @@ bottom:7vh;margin:0;grid-template-columns:repeat(3,1fr)}
 white-space:nowrap;will-change:transform}
 .wi-3d[data-ready] .wi-card{display:none}
 .wi-3d .wi-name{font-size:clamp(.75rem,calc(var(--u,.6px)*23),1.4rem);
-font-weight:500;color:var(--paper);text-shadow:0 1px 3px var(--ink)}
+font-weight:400;color:var(--slate);text-shadow:0 1px 3px var(--ink)}
 .wi-3d[data-armed] .wi-leaf.on .wi-name::after{content:"  open \\203A";
 color:var(--accent);white-space:pre}
 .wi-head,.wi-note,.wi-3d .wi-leaf{transition:opacity .25s}

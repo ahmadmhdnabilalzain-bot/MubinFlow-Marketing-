@@ -80,19 +80,43 @@ def adopt(parent, child):
     child.matrix_world = world
 
 
-def soften(image):
-    """A contact shadow only: the catcher's faint overall veil is taken
-    off, and it fades out before the ground's own edges."""
+def mirrored(objects, z, path):
+    """The folio seen in the floor: flipped through it for one render."""
+    flip = Matrix.Translation((0, 0, 2 * z)) @ Matrix.Scale(-1, 4,
+                                                           (0, 0, 1))
+    old = {o: o.matrix_world.copy() for o in objects}
+    for obj, was in old.items():
+        obj.matrix_world = flip @ was
+    image = render(path)
+    for obj, was in old.items():
+        obj.matrix_world = was
+    return image
+
+
+def pixels(image):
     w, h = image.size
     px = np.empty(w * h * 4, dtype=np.float32)
     image.pixels.foreach_get(px)
-    px = px.reshape(h, w, 4)
+    return px.reshape(h, w, 4)
+
+
+def soften(image, glass):
+    """The ground's picture: a contact shadow, the catcher's faint veil
+    taken off, over a faint reflection; both fade before the edges."""
+    w, h = image.size
+    px, seen_in = pixels(image), pixels(glass)
     x = np.arange(w) / w
     y = np.arange(h) / h  # rows run up from the picture's foot
     across = np.clip(np.minimum(x, 1 - x) / 0.12, 0, 1)
     down = np.clip((0.21 - y) / 0.07, 0, 1) * np.clip(y / 0.05, 0, 1)
     shade = np.clip((px[..., 3] - 0.08) * 1.5, 0, 0.85)
-    px[..., 3] = shade * across[None, :] * down[:, None]
+    shade = shade * across[None, :] * down[:, None]
+    fade = np.clip((y - 0.02) / 0.14, 0, 1)[:, None] * across[None, :]
+    shine = seen_in[..., 3] * 0.16 * fade * (1 - shade)
+    alpha = shade + shine
+    px[..., :3] = seen_in[..., :3] * (shine / np.maximum(alpha, 1e-5))[
+        ..., None]
+    px[..., 3] = alpha
     image.pixels.foreach_set(px.ravel())
     image.update()
     image.pack()
@@ -138,7 +162,12 @@ def main(shots, out, samples, width):
     ground.hide_render = False
     seen(solid, False)
     shade = render(os.path.join(tmp, "shadow.png"))
-    soften(shade)
+    seen(glass, True)
+    seen(solid, True)
+    ground.hide_render = True
+    below = mirrored(solid + glass, ground.location.z,
+                     os.path.join(tmp, "mirror.png"))
+    soften(shade, below)
     for i, m in enumerate(made):
         pose = glass[i].matrix_world.copy()
         leaf = empty(f"leaf{i}_pose", pose)

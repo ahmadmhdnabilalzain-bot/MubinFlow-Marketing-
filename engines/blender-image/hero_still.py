@@ -89,7 +89,7 @@ def build(shots, samples, width):
     mats = {"metal": material("metal", (0.12, 0.128, 0.14), 0.4),
             "edge": material("edge", (0.5, 0.52, 0.55), 0.3),
             "hinge": material("hinge", (0.24, 0.25, 0.27), 0.36),
-            "plate": material("plate", (0.3, 0.31, 0.33), 0.4),
+            "plate": material("plate", (0.085, 0.08, 0.076), 0.34),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
@@ -105,7 +105,9 @@ def build(shots, samples, width):
                                   mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
     light(low - 0.04)
-    graze([o for o in made[2]["parts"] if o.name.startswith("plate")])
+    plates = [o for m in made for o in m["parts"]
+              if o.name.startswith("plate")]
+    graze(plates)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = samples

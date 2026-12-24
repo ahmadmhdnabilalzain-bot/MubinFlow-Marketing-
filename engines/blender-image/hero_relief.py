@@ -6,8 +6,8 @@ import math
 import bpy
 import numpy as np
 
-CUT = 0.028  # how deep a main line is cut (units of 100 picture pixels)
-STEP = 0.008  # grid spacing
+CUT = 0.022  # how deep a main line is cut (units of 100 picture pixels)
+STEP = 0.006  # grid spacing
 
 
 class Sheet:
@@ -95,6 +95,83 @@ def details(s):
         s.line((62 + i * 1.5, 52), (63 + i * 1.5, 59), width=0.12)
 
 
+HEAVY, MID, FINE = 0.75, 0.44, 0.27
+
+
+def rooms(s, x0, y0, x1, y1, nx, ny):
+    """A floor laid out inside a building: walls, doors, stairs."""
+    for i in range(1, nx):
+        x = x0 + (x1 - x0) * i / nx
+        s.line((x, y0), (x, y1 - 1.6), width=MID)
+        s.arc((x, y1 - 1.6), 1.1, 0, 90, width=FINE)
+    for j in range(1, ny):
+        y = y0 + (y1 - y0) * j / ny
+        s.line((x0, y), (x1 - 1.4, y), width=MID)
+    for k in range(6):
+        s.line((x0 + 0.6 + k * 0.55, y0 + 0.6),
+               (x0 + 0.6 + k * 0.55, y0 + 2.8), width=FINE)
+
+
+def chain(s, a, b, parts):
+    """A dimension chain: ticks and witness lines, never figures."""
+    s.line(a, b, width=FINE)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    size = math.hypot(dx, dy)
+    nx, ny = -dy / size, dx / size
+    for t in parts:
+        x, y = a[0] + dx * t, a[1] + dy * t
+        s.line((x - nx * 1.1, y - ny * 1.1), (x + nx * 0.8, y + ny * 0.8),
+               width=FINE)
+        s.line((x - 0.5, y + 0.5), (x + 0.5, y - 0.5), width=MID)
+
+
+def title(s, x0, y0, x1, y1):
+    """An empty title block: cells only."""
+    s.path([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], width=MID)
+    for k in range(1, 4):
+        y = y0 + (y1 - y0) * k / 4
+        s.line((x0, y), (x1, y), width=FINE)
+    for t in (0.3, 0.72):
+        x = x0 + (x1 - x0) * t
+        s.line((x, y0 + (y1 - y0) / 4), (x, y1), width=FINE)
+
+
+def trees(s, at):
+    for x, y in at:
+        s.ring((x, y), 1.0, width=FINE)
+        for k in range(4):
+            a = k * math.pi / 4
+            d = (0.55 * math.cos(a), 0.55 * math.sin(a))
+            s.line((x - d[0], y - d[1]), (x + d[0], y + d[1]), width=FINE)
+
+
+def survey(s):
+    """The density of a real sheet: grid axes, setting-out, planting."""
+    for k, x in enumerate((19, 27, 35, 61, 68, 75)):
+        y0 = 6.5 + (k % 2)
+        for y in range(int(y0), 66, 3):
+            s.line((x, y), (x, y + 1.5), width=FINE)
+        s.ring((x, y0 - 0.8), 0.8, width=FINE)
+    rooms(s, 14, 17, 34, 35, 4, 3)
+    rooms(s, 59, 19, 70, 31, 3, 3)
+    rooms(s, 58, 50, 80, 60, 5, 2)
+    chain(s, (13, 14), (13, 36), (0, 0.3, 0.55, 1))
+    chain(s, (44, 10), (71, 10), (0, 0.2, 0.45, 0.62, 1))
+    chain(s, (57, 46.5), (81, 42), (0, 0.33, 0.66, 1))
+    chain(s, (14, 65), (56, 65), (0, 0.24, 0.5, 0.76, 1))
+    chain(s, (85, 26), (87, 58), (0, 0.4, 0.7, 1))
+    title(s, 74, 64, 96, 72.6)
+    title(s, 79, 3.4, 96.5, 11)
+    trees(s, [(11 + 3.1 * i, 60.5) for i in range(1, 2)] +
+          [(41 + 2.6 * i, 49.5) for i in range(5)] +
+          [(82 - 0.2 * i, 34 + 4 * i) for i in range(6)])
+    for r in (7, 8.6, 10.4):  # contours
+        s.arc((8, 70), r, 270, 360, width=FINE)
+        s.arc((92, 16), r, 90, 170, width=FINE)
+    for i in range(26):  # kerb ticks
+        s.line((13 + i * 1.5, 41), (13 + i * 1.5, 42), width=FINE)
+
+
 def buildings(s):
     s.block([(14, 17), (25, 17), (25, 13), (41, 13), (41, 29), (34, 29),
              (34, 35), (14, 35)])
@@ -159,6 +236,7 @@ def plate(name, w, h, mat):
     grounds(s)
     buildings(s)
     details(s)
+    survey(s)
     margins(s)
     xs = (s.x / 100 - 0.5) * w
     zs = (0.5 - s.y / 76) * h

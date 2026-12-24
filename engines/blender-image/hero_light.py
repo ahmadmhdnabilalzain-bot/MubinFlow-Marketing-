@@ -97,8 +97,8 @@ def light(floor_z):
     the right, each falling off."""
     room()
     floor(floor_z)
-    area("warm", (1.0, 0.82, 0.64), 900, (5, 9), (17, -7, 4))
-    area("warm-rim", (1.0, 0.68, 0.36), 800, (2, 6), (14, 2, 3))
+    area("warm", (1.0, 0.7, 0.42), 700, (5, 9), (17, -7, 4))
+    area("warm-rim", (1.0, 0.56, 0.2), 420, (0.6, 6), (14, 2, 3))
     area("warm-left", (1.0, 0.66, 0.32), 520, (6, 0.8), (-9, -1.5, 5.5),
          (-7, 0, 1))
     area("cool", (0.6, 0.74, 1.0), 1100, (3, 9), (-17, -7, 3))
@@ -109,9 +109,10 @@ def light(floor_z):
 def graze(receivers):
     """A low light from the right that only the engraving takes: it
     shows the depth of the cuts."""
-    lamp = area("graze", (1.0, 0.9, 0.8), 520, (1, 8), (15, -3.5, 2),
+    lamp = area("graze", (1.0, 0.9, 0.78), 380, (3, 9), (15, -6, 2),
                 (5, 0, -2))
     group = bpy.data.collections.new("graze")
     for obj in receivers:
         group.objects.link(obj)
     lamp.light_linking.receiver_collection = group
+    lamp.light_linking.blocker_collection = group  # no frame shadow

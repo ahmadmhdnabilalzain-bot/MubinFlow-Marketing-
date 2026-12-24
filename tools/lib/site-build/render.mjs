@@ -146,6 +146,7 @@ function body(page, lang, plan, ctx) {
   const scene = page.key === 'home' ? ctx.scene : null;
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
+      screensLanguage: ctx.screensLanguage,
       direction: ctx.direction,
       links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
     // each product's own page, where the brief has one

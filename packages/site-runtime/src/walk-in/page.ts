@@ -28,7 +28,7 @@ const note = (s: WalkInSpec): string =>
   s.note === undefined ? "" : `<p class="wi-note">${esc(s.note)}</p>`;
 
 const THREAD = '<svg class="wi-thread" viewBox="0 0 170 80" ' +
-  'aria-hidden="true"><path d="M4 14H120Q152 14 152 46V76" fill="none" ' +
+  'aria-hidden="true"><path d="M4 14H124Q152 14 152 40V54" fill="none" ' +
   'stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></svg>';
 
 const brand = (s: WalkInSpec): string => s.wordmark ?

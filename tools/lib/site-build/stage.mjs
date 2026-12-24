@@ -71,9 +71,9 @@ export function productName(g, lang, tag) {
 export const altOf = (g, lang) => [g.product[lang], g.note?.[lang]]
   .filter(Boolean).join(', ');
 
-const cards = (g, lang, screens) => g.screens.filter((id) => screens[id])
-  .map((id, i) => shot(id, screenIn({ screens }, id, lang),
-    altOf(g, lang), i === 0))
+const cards = (g, p) => g.screens.filter((id) => p.screens[id])
+  .map((id, i) => shot(id, screenIn(p, id, p.lang),
+    altOf(g, p.lang), i === 0))
   .join('\n');
 
 /** A product's action as a button, when the copy gives its label. A
@@ -125,7 +125,7 @@ export function stageHero(lead, p) {
   const groups = p.first.groups.map((g, i) => `<div class="st-group `
     + `st-${i ? 'b' : 'a'}">\n${productName(g, p.lang, 'p')}\n${
       word(g.note, p.lang, 'st-note')}\n<div class="st-stack">\n${
-      cards(g, p.lang, p.screens)}\n</div>\n</div>`).join('\n');
+      cards(g, p)}\n</div>\n</div>`).join('\n');
   const title = tagOf(head ? { k: 'h1', t: head } : h1);
   const lede = text ? tagOf(text, 'lede') : '';
   return `<section class="hero st" style="${measureOf(head ?? h1.t, p)}">\n`

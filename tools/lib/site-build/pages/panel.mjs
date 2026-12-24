@@ -37,9 +37,21 @@ export function panel(s, cls, alt, { eager, crop, sizes, measured } = {}) {
 }
 
 /** The screen of an id in a language: its own capture where one is
- * filed under "<id>-ar". */
-export const screenIn = (ctx, id, lang) => ctx.screens[`${id}-${lang}`]
-  ?? ctx.screens[id];
+ * filed under "<id>-ar". An order's `screensLanguage` settles the
+ * language of the captures, whatever the page's is. */
+export const screenIn = (ctx, id, lang) =>
+  ctx.screens[`${id}-${ctx.screensLanguage ?? lang}`] ?? ctx.screens[id];
+
+/** An order that asks for English screens registers no Arabic one. */
+export function screenLanguageFaults(order) {
+  const asked = order?.screensLanguage;
+  if (asked === undefined) return [];
+  if (asked !== 'en') {
+    return [`screensLanguage is "${asked}": only "en" is known`];
+  }
+  return (order.screenAssets ?? []).filter((a) => /-ar(-|$)/.test(a.id))
+    .map((a) => `screensLanguage is "en" but screen "${a.id}" is Arabic`);
+}
 
 /** A screen as a composed page shows it: its crop ending on whole rows
  * (`variant`), and on a phone its twin, else its detail. */
