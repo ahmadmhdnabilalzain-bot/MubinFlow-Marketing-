@@ -7,7 +7,7 @@ feedback and asks for fewer changes. Extends
 
 Decision rule: teach three things in the first week (how work moves,
 how to give feedback, what to expect and when), each in one page and
-no call, and test understanding by asking in the inbox.
+no call, and read understanding from what they do; ask nothing.
 
 Map: client guide from "The guide"; check from "The check"; feedback
 rule from "Review rounds"; choice from "Choosing".

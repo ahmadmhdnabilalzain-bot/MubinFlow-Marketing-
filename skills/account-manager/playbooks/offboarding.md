@@ -64,7 +64,7 @@ onboarding, and the licence record for assets
    booking tools. For each: (a) the client holds admin; (b) the
    agency's own users are removed; (c) the removal is read back from
    the platform's user list [S39] [S40]; (d) date logged. Where the
-   agency owns an account (a card on file, a shared login), name it
+   agency owns an account (a card on file), name it
    and move it to the client's own account. Done when every row shows
    admin held by the client and our access removed.
 6. **Return the files.** Brand files, source files, raw footage,

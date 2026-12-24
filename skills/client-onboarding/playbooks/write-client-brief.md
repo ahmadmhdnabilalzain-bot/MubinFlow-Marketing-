@@ -55,8 +55,7 @@ Output: `client-brief` using
    activity is never compared with what the client offers or
    advertises. List every difference as an open item for the client,
    stating both sides and their sources, and decide none of them.
-   Done when each difference is an open item with a question for the
-   client.
+   Done when each difference is an open item settled from the record.
 4. Compute the budget verdict with the
    [ratio method](../frameworks/qualification-and-budget-ratios.md);
    show arithmetic. Done when the verdict line says workable, tight or
@@ -79,8 +78,8 @@ Output: `client-brief` using
    write the channels: every social profile, maps listing, messaging
    number or app the client's own site links in its header or footer
    is the client's account, found by the host with the page it was
-   found on. Write each as "linked from the site" and ask the client
-   to confirm it. Never write that no account is known while the site
+   found on. Write each as "linked from the site" and say so in the brief.
+   Never write that no account is known while the site
    links one: the host refuses such a brief.
 7. Add the brand inventory result and the access status. Done when
    missing items have owners.
@@ -140,5 +139,5 @@ Effort: 3 to 4 hours after the intake is read.
 
 - Complete intake: write the brief in one pass.
 - Missing numbers: use the [assumed path](../frameworks/assumed-path.md).
-- Conflicting statements: record both and ask one clarifying question.
+- Conflicting statements: record both and take the safe reading.
 - Regulated claims: mark each claim "needs permit holder".

@@ -252,9 +252,9 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"795dbf9174",
+   "hash":"763a5fd5f6",
    "tags":[
-   "owner","khalid","agency","status","platform","record","account",
+   "owner","khalid","status","connect","platform","record","account",
    "asset"
   ],"sections":[
    [1,1,"Access checklist (access-checklist)"],
@@ -410,7 +410,7 @@
   ]},
   {"file":
    "visibility-baseline-worked.md",
-   "hash":"670cdd3ecd",
+   "hash":"0eff5537ef",
    "tags":[
    "search","tool","prompt","terms","client","date","read","arabic"
   ],"sections":[
@@ -445,20 +445,20 @@
   ]},
   {"file":
    "assumed-path.md",
-   "hash":"434f12e394",
+   "hash":"36f5531c3d",
    "tags":[
    "client","assumed","fields","target","baseline","budget","date",
    "value"
   ],"sections":[
    [1,1,"The assumed path: a truthful brief that does not stop t…"],
-   [11,2,"What may be assumed"],
-   [21,2,"The basis: a source with a date"],
-   [41,2,"What follows from an assumption"],
-   [56,2,"Every open field has a route"],
-   [64,2,"Stock"],
-   [71,2,"Failure modes"],
-   [80,2,"Choosing"],
-   [91,2,"Traps"]
+   [10,2,"What may be assumed"],
+   [20,2,"The basis: a source with a date"],
+   [40,2,"What follows from an assumption"],
+   [55,2,"Every open field has a route"],
+   [63,2,"Stock"],
+   [70,2,"Failure modes"],
+   [79,2,"Choosing"],
+   [90,2,"Traps"]
   ]},
   {"file":
    "brand-asset-inventory.md",
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"97f5e33fdd",
+   "hash":"8ea5c892ab",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","proposal",
    "order"
@@ -834,7 +834,7 @@
   ]},
   {"file":
    "setup-search-console.md",
-   "hash":"edf935a14a",
+   "hash":"ba5bb5503c",
    "tags":[
    "properties","client","owners","user","prefix","s37800","siteurl",
    "verified"
@@ -959,7 +959,7 @@
   ]},
   {"file":
    "client-education.md",
-   "hash":"21d93271dd",
+   "hash":"05ad09de54",
    "tags":[
    "rounds","client","guide","feedback","agency","check","comments",
    "frameworks"
@@ -1297,7 +1297,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"cfadb35296",
+   "hash":"f542929fcf",
    "tags":[
    "client","intake","done","answer","brief","client's","questions",
    "notes"
@@ -1326,21 +1326,21 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"75fd20ef78",
+   "hash":"c04ab9fe27",
    "tags":[
-   "note","dates","client","first","pack","approver","order","owners"
+   "note","dates","first","client","pack","order","approver","owners"
   ],"sections":[
    [1,1,"Playbook: the kick-off note"],
    [8,2,"Who does what"],
    [17,2,"Order of work"],
    [33,2,"The preparation pack (one page)"],
-   [56,2,"The note, in order"],
-   [67,2,"The note's words (tune to the reader)"],
-   [89,2,"The nervous client"],
-   [110,2,"Quality gate"],
-   [116,2,"Failure modes"],
-   [124,2,"Worked example: Sahaab Skin Clinic"],
-   [135,2,"Choosing"]
+   [55,2,"The note, in order"],
+   [66,2,"The note's words (tune to the reader)"],
+   [88,2,"The nervous client"],
+   [109,2,"Quality gate"],
+   [115,2,"Failure modes"],
+   [123,2,"Worked example: Sahaab Skin Clinic"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "lead-a-non-marketer.md",
@@ -1473,16 +1473,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"cceb73b5b7",
+   "hash":"4ff6e5e53e",
    "tags":[
-   "client","intake","write","brief","done","every","read","date"
+   "client","intake","brief","write","done","read","every","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
    [20,2,"Steps"],
-   [113,2,"Decision points"],
-   [124,2,"Quality gate"],
-   [130,2,"Failure modes"],
-   [139,2,"Choosing"]
+   [112,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [129,2,"Failure modes"],
+   [138,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

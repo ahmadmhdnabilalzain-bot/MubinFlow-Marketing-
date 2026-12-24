@@ -1,12 +1,10 @@
 # Template: website-motion-choice
 
-The client picks one of three for the website (`LEDGER.md` 5bb): live
-3D, film, or 3D made in advance, asked after payment. The
-`account-manager` asks and records it (our own brand site carries all
-three); the order is paid. The choice is the client's own and is binding.
-On our own site the owner chooses. Film or made 3D means a
-`website-motion` is made; live 3D is made in the build. An order that
-stored the old answer "static" is asked again.
+The website moves in one of three ways (`LEDGER.md` 5bb): live 3D, film, or 3D
+made in advance. It comes with the concept the client picks (on our own site,
+the one the owner picks); the client is asked nothing more (5bu). The agents
+settle anything left open and the `account-manager` records it. Film or made 3D
+means a `website-motion` is made; live 3D is made in the build.
 
 ```
 # Website motion choice (`website-motion-choice`)
@@ -19,15 +17,15 @@ stored the old answer "static" is asked again.
 - Built from: `website-concept-pictures` v<n> (signed off, required)
 - Reviews: `creative-director`: agree | change | object, YYYY-MM-DD
 - Sign-off: `operations-manager`, YYYY-MM-DD
-- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Client approval: the pick: name and role, YYYY-MM-DD, where the proof is
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Choice
 Motion: live-3d | film | made-3d.
 Job: client | agency-only.
-Decided by: name, role (client on a client job, owner on our own site).
+Decided by: the pick (name, role), or the agent that settled it.
 Date: YYYY-MM-DD.
-Note: what the client said, in their words where possible.
+Note: how the picked concept moves.
 
 ## Open items
 | Item | Owner | Due |

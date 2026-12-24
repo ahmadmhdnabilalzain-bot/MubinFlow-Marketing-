@@ -43,7 +43,7 @@ rhythm; "Choosing" for which move fits.
   offers move around it; first offers matter most when one side knows
   the bargaining zone better [S5820]. The agency knows its zone
   exactly (the sheet), the client rarely does. So the agency opens
-  first with the full package at its price, never with a range.
+  first with the full package at the order's price, never with a range.
 - Open with the scope, then the price, then the options: the full
   package, then the smaller package at its own told price.
   A decoy is a tier priced so another looks cheap; the agency does not
@@ -127,8 +127,8 @@ why the near ones do not.
   undecided buyer; each option is costed by its own sheet. Misfit: a
   buyer under time pressure; two clear options beat five.
 
-Worked case: Majlis Al Sama Furniture (fictional) answers a proposal of AED
-18,500 per period with "we need 25% off or we go to another agency". The
+Worked case: Majlis Al Sama Furniture (fictional) answers a proposal with "we
+need 25% off or we go to another agency". The
 managing director asks what would make it an easy yes; the answer is the
 board's approval limit of AED 14,000 a month. The costing analyst issues a
 sheet for the same strategy and posts without the monthly film: AED 2,760;

@@ -19,8 +19,7 @@ These are readings to test with the client, not facts [judgment].
 
 - "Make it pop": low contrast or attention. Direction: raise contrast between
   subject and background, enlarge the focal point, reduce the number of
-  elements. Ask: "Pop in what way: brighter, bigger, more different from the
-  feed?"
+  elements. Try brighter and more different first and say how it was read.
 - "It is not on brand": a gut feeling of mismatch. Direction: compare with the
   brand guidelines on colour, tone and typography; find the exact element that
   deviates. If the brand guide is silent, the gap is in the guide, not the
@@ -28,8 +27,8 @@ These are readings to test with the client, not facts [judgment].
 - "Can we make the logo bigger?": the person fears nobody will notice the brand.
   Direction: improve brand recall (placement, repeated colour, sign-off line)
   instead of size alone.
-- "I do not like it": no information. Ask which of the three: the idea, the
-  look, the words.
+- "I do not like it": no information. Judge from the brief which of idea, look
+  or words.
 - "More premium": fewer elements, more space, restrained colour, better
   photography, calmer copy. Not a higher price.
 - "More energy": faster cuts, closer crops, active verbs.
@@ -62,8 +61,8 @@ These are readings to test with the client, not facts [judgment].
 ## Rules
 
 - Never pass the raw quote to a creative without direction.
-- Ask the client for a reference, not an adjective.
-- Where feedback conflicts, ask the approver to choose; do not average.
+- Read the adjective against the references on record.
+- Where feedback conflicts, follow the named approver; do not average.
 - Where feedback is a solution ("change the colour to green"), ask for the
   problem it solves.
 - A senior client's taste is a constraint; a test can show the effect without a

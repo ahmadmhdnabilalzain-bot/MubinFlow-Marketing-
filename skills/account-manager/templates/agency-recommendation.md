@@ -64,7 +64,7 @@ by the client: plain words. No result is guaranteed.
   tier's total: AED <figure the client gave at intake> for the period, paid
   by the client to the platform. One line: keep that amount available
   on your card; after you Connect, we spend up to it, never above.
-- Lean: content AED <sum> for the period; boosting AED <sum> for the period.
+- Lean: content, price not set yet; boosting: the client's own budget.
   Holds
   actions: <which>. Leaves out: <what>.
   - Plan: <n> <picture posts | carousels | reels | short films |

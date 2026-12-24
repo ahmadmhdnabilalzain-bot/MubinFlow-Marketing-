@@ -24,7 +24,7 @@ invoice status; the `account-plan`.
 ## Steps
 
 1. **Prepare 24 hours ahead.** Read the status report, the numbers and the open
-   actions. Done when you hold one headline, no more than three decisions to ask
+   actions. Done when you hold one headline, no more than three yeses to ask
    for, and one risk.
 2. **Pre-wire anything sensitive.** If a result is poor or a date is at risk,
    tell the client contact by written message before the update goes. Done when
@@ -53,8 +53,8 @@ invoice status; the `account-plan`.
   a written reconciliation within two working days.
 - Ramadan or a long weekend: shorten the update and send it at the client's
   best time of day.
-- Decision makers absent: do not take decisions; ask them in writing within
-  five working days.
+- Decision makers absent: do not take decisions; send the yes needed in writing
+  within five working days.
 
 ## Quality gate
 

@@ -22,8 +22,8 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 950 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 1007 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24.
 
 ## What it includes
 
@@ -47,7 +47,7 @@ Ingest journal: 950 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10655 KB) are common to every service and copied into this one;
+1796 sources (10654 KB) are common to every service and copied into this one;
 2496 (13115 KB) are shared with some services; 531 (2943 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 301945 | 75486 |
+| stable door prefix (cached) | 301942 | 75486 |
 | pack list after it | 462 | 116 |
 
 By size, 91.7 per cent of a call is the stable prefix, which a warm call reads

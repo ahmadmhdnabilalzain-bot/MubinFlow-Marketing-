@@ -33,8 +33,8 @@ rules, not examples.
    say how). One class per point.
 4. **Same class given earlier?** Look in the log. A point already
    used as a free round is not free again; a point that undoes an
-   earlier written approval is a change request: show the approval,
-   ask what changed ([feedback rounds](feedback-rounds.md)).
+   earlier written approval is a change request: show the approval and log what
+   they say ([feedback rounds](feedback-rounds.md)).
 5. **A "no" on the first preview** is feedback: read it against the brief
    and the pick, make the safe change and say what was read; the 48 hours
    keep running. A "no" with no workable

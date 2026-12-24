@@ -42,7 +42,8 @@ All from Meta's business help. [S5307][S5308][S5309]
 1. **Rule.** The client creates the portfolio and keeps two full- control
    people. The client presses Connect; we add no people, not as individuals
    with full control.
-2. **Start.** Share the Page with partial access (business tools and
+2. **Start.** Connect first; only where it cannot reach, share the Page with
+   partial access (business tools and
    Facebook) for the social manager; ad account with the task
    "manage campaigns"; Instagram profile. No WhatsApp account: the
    agency does not answer a client's WhatsApp.

@@ -31,7 +31,7 @@ skills/costing-analyst/frameworks/gpu-render-lines.md	105	8f85487c4009	-	0	Cost 
 skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md	113	b6402590be9a	2e9ea2d338f4	2	Cost a part-shot, part-generated film with quotes apart.
 skills/costing-analyst/frameworks/media-rates.md	43	e6c6ba61be99	-	0	Plan reach from dated rates; spend is clients.
 skills/costing-analyst/frameworks/method-and-formula.md	105	81ea3c5b7694	bd377b231a49	1	Cost a package in six steps and one formula.
-skills/costing-analyst/frameworks/pass-through-lines.md	79	aa3b7a421208	0f0c634512e0	2	List permits, licences and printing apart at cost.
+skills/costing-analyst/frameworks/pass-through-lines.md	79	aa3b7a421208	70a1eaddf2ab	2	List permits, licences and printing apart at cost.
 skills/costing-analyst/frameworks/price-ladder-and-cuts.md	49	8148ca04595a	-	0	Cost tiers and reduced variants, never a lower price.
 skills/costing-analyst/frameworks/price-research.md	189	3c4fc4920489	aebfa1b73861	2	Run a price study that shapes packages, never price.
 skills/costing-analyst/frameworks/price-rises.md	72	405be465fc53	4a13dbd713a0	1	Move cost on a rate change; price stays owners.
@@ -40,12 +40,12 @@ skills/costing-analyst/frameworks/rate-card.md	227	ce2b336616e3	1289698588f4	4	P
 skills/costing-analyst/frameworks/resolution-and-resizes.md	75	43a12f28c82f	0ad83e0f4022	1	Price delivery size, refuse 4K film, cost outpaints.
 skills/costing-analyst/frameworks/retries-and-rejects.md	80	e7bff166241b	79ed26393632	2	Allow 90 per cent pass rate, no revision lines.
 skills/costing-analyst/frameworks/reverse-costing-and-vat.md	72	47936ca587b5	e9e43eafd2ae	1	Fit a package under a budget; never bend a price.
-skills/costing-analyst/frameworks/service-costs-2.md	193	03a5cac9497e	c39cc593bbb6	1	cost ads, community and website work from counted run units
+skills/costing-analyst/frameworks/service-costs-2.md	193	03a5cac9497e	30870e7171f8	1	cost ads, community and website work from counted run units
 skills/costing-analyst/frameworks/service-costs.md	253	4c5102dde235	55c00de5b8ec	3	Cost search, scheduling and logo at full scope.
 skills/costing-analyst/frameworks/service-route-lines.md	91	4ace796d4495	052354f63f58	4	List the cost lines of each standalone service route.
 skills/costing-analyst/frameworks/service-run-counts.md	78	4b2b1fd2fee8	b47d23c5e226	1	Stored run costs for logo, website and kit work.
-skills/costing-analyst/frameworks/shared-and-fixed-costs.md	75	ef719fe384f5	536eb6ddd45d	1	Share fixed monthly costs across active clients.
-skills/costing-analyst/frameworks/terms-and-over-budget-offers.md	80	965feaae206c	-	0	Answer offers the terms do not sell, quote nothing.
+skills/costing-analyst/frameworks/shared-and-fixed-costs.md	75	ef719fe384f5	366d12dd5b92	1	Share fixed monthly costs across active clients.
+skills/costing-analyst/frameworks/terms-and-over-budget-offers.md	80	965feaae206c	9d89e6751a18	0	Answer offers the terms do not sell, quote nothing.
 skills/costing-analyst/frameworks/token-budgets.md	137	dd332f590b82	93cf6571c09a	3	Count Claude tokens per run from the playbook.
 skills/costing-analyst/frameworks/two-part-costing.md	145	72909a035b62	5277fa661505	2	Add agent work and generation into one monthly cost.
 skills/costing-analyst/frameworks/uae-benchmarks.md	25	6c092bd2c005	9c2d847942bb	1	Hold no market price; research only supplier costs.
@@ -72,7 +72,7 @@ skills/costing-analyst/library/m5/ai-model-pricing-rules.md	81	05ff449ea8fe	0993
 skills/costing-analyst/library/m5/analogy-and-parametric.md	55	13cb4c434963	-	0	Estimate a first range from closed past packages.
 skills/costing-analyst/library/m5/audit-trail-and-sign-off.md	57	5dc854ab43f8	-	0	Keep each rate traceable and checked by another.
 skills/costing-analyst/library/m5/build-an-estimate-with-range.md	59	665f78470098	bf375647b4e1	1	Class an ask, count it, give a cost range.
-skills/costing-analyst/library/m5/contingency-sizing.md	68	d4b79e3432e5	7cb379314b60	1	Size contingency for shoot budgets, never the sheet.
+skills/costing-analyst/library/m5/contingency-sizing.md	68	d4b79e3432e5	a0a018fb75ed	1	Size contingency for shoot budgets, never the sheet.
 skills/costing-analyst/library/m5/cost-simulation.md	79	e08796e6a487	2946aa4e3a11	1	Simulate uncertain lines and read the P80 cost.
 skills/costing-analyst/library/m5/estimate-calibration.md	61	d175341eb00b	0dd72cc32bc5	1	Correct run estimates by median actual ratio.
 skills/costing-analyst/library/m5/estimate-classes.md	66	1bee576f8c73	8b50d6109b9c	1	Give each figure a class and a range.
@@ -93,15 +93,15 @@ skills/costing-analyst/library/m5/saas-seats-and-quotas.md	58	f2ffd15ecf06	-	0	C
 skills/costing-analyst/library/m5/savings-ranking.md	57	d1498cdc2c9d	bde59bebd9ac	1	Rank savings; refuse those that break rules.
 skills/costing-analyst/library/m5/standard-costing-and-mix.md	60	c07847479a50	5f1206f75c5c	1	Split variance into rate, usage and mix.
 skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md	65	511d57095c89	6c0748b2942c	1	Cost a hybrid shoot, advice only.
-skills/costing-analyst/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	bc00028a3008	1	Cost each period on its own sheet, then sum.
+skills/costing-analyst/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	37b58eb0735c	1	Cost each period on its own sheet, then sum.
 skills/costing-analyst/playbooks/cost-field-work.md	67	48092a7b9804	39f94586b4aa	3	Cost field work lines; outside talent plus 20%.
 skills/costing-analyst/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c202	1	Cost each post type and show the mix bounds.
 skills/costing-analyst/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing-analyst/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.
-skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md	66	094a90d60a2c	-	0	Fit scope under a ceiling, never cut price.
+skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md	66	094a90d60a2c	dda9d13cceaf	0	Fit scope under a ceiling, never cut price.
 skills/costing-analyst/playbooks/monthly-variance-check.md	80	f51c22c6426d	babcf6e5568e	1	Split each month against its sheet and flag.
 skills/costing-analyst/playbooks/refresh-rate-card.md	70	5b58223eff5e	e9da9222a986	0	Re-read rates; keep each card row proven.
-skills/costing-analyst/playbooks/run-a-price-study.md	90	b11b4ec2bef6	c0eb5f4f4540	1	Run a price study, parked until owner reopens.
+skills/costing-analyst/playbooks/run-a-price-study.md	90	b11b4ec2bef6	f95928ef86bc	1	Run a price study, parked until owner reopens.
 skills/costing-analyst/sources.md	617	2c6e45f8ac0e	d44283dcd755	1	Cite every volatile price and rule with dates.
 skills/costing-analyst/templates/cost-model.md	56	59e9beb1b2b9	4be5ceb80085	1	Record cost per line; no price or margin.
 skills/costing-analyst/templates/review-cost-sheet.md	49	d476871c6626	175ab76fbed7	1	Lay out the internal sheet; client never sees.

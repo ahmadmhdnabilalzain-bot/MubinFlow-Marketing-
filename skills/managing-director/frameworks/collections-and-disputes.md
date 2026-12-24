@@ -19,8 +19,8 @@ same message what it will do the day the money arrives.
 
 - Day 1: reminder with the invoice, the bank details and the SOW clause.
 - Day 7: second reminder; ask for the payment date, not "soon".
-- Day 14: written notice of suspension of the unpaid item; delay
-  interest is stated from here.
+- Day 14: written notice of suspension of the unpaid item; no delay interest is
+  charged.
 - Day 21: formal demand letter (see below), copy to the named approver.
 - Day 30: the unpaid order stays unstarted; client accounts stay
   theirs.
@@ -46,9 +46,8 @@ whether to pay or move the date.
   interest on commercial debts accrues from maturity [S5803]. The
   creditor need not prove loss [S5804].
 - No interest on accrued interest (Article 88) [S5804].
-- Starting point: state "delay interest at 9% a year on the overdue
-  amount, simple, from the due date" `[judgment]`. It sits at the
-  stated statutory cap and is easy to defend. A higher rate invites a
+- Starting point: charge no delay interest; payment is in full in advance
+  `[judgment]`. A higher rate invites a
   court to cut it as a penalty [S5801].
 - Trap: adding collection costs as a percentage. Claim documented
   costs only; a percentage is a penalty a court may reduce [S5801].

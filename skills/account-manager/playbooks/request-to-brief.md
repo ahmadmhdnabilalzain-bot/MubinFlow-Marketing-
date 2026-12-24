@@ -70,7 +70,7 @@ before you brief: it holds voice, proof and off-limits for every agent.
   time. If nothing breaks, give the normal date. If something does, ask the
   Project Manager what moves and tell the client the trade [judgment].
 - Request contradicts the strategy: do not refuse; show the strategy line and
-  ask whether the strategy or the request should change.
+  tell the client which of the two changes.
 - Two contacts at the client ask for opposite things: stop, do not choose, and
   ask the economic buyer's delegate to decide in writing.
 - Voice notes: treat as unconfirmed until your written recap is

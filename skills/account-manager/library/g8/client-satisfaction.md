@@ -15,11 +15,11 @@ score swings on one answer: use it with the open comment.
    approve and what they reject.
 2. Use neutral, clear language; avoid double-barrelled questions and
    unbalanced scales; do not ask the client to predict behaviour [S6313].
-3. Send to the sponsor and the day-to-day lead, not only one; name who
-   answered (do not hide it for a small base).
+3. Read the sponsor and the day-to-day lead, not only one; name who
+   wrote (do not hide it for a small base).
 4. Timing: after a milestone and at the QBR; not in the week of a crisis
    or an invoice dispute. Avoid Ramadan's last days and Eid weeks.
-5. Channel: a short email or form in the client's language; no calls.
+5. No survey, form or question is sent; no calls.
 
 ## How far to trust a score (computed, run 2026-12-14)
 
@@ -51,8 +51,8 @@ Three limits to state in the report [S12170]:
 
 ## Method rules
 
-- Relationship score (twice a year, to the sponsor and the lead) and
-  milestone pulse (after delivery, three questions) are two different
+- A score the client gives unasked and a reading of their messages are two
+  different
   instruments: do not add them or plot them on one line.
 - Same client, same people, same wording each time; a changed word
   breaks the trend.
@@ -86,8 +86,8 @@ Three limits to state in the report [S12170]:
 
 | Need | Tool | Why not the others |
 | --- | --- | --- |
-| Trend over a year | NPS twice a year | Monthly annoys |
-| After a milestone | Pulse of 3 questions | NPS alone misses cause |
+| Trend over a year | Read approvals and messages | A survey asks of them |
+| After a milestone | Read what they wrote | A score misses the cause |
 | Large account | Written questions | A score alone hides cause |
 | Below 5 clients | Comments, no score | One answer swings it |
 | Board asks | Score with its margin | A bare number overclaims |

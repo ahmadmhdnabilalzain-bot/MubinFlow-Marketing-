@@ -1,18 +1,18 @@
-skills/client-onboarding/playbooks/discovery-interview.md	121	961901a1029b	-	0	Derive ten intake questions, ask each gap once or assume
+skills/client-onboarding/playbooks/discovery-interview.md	121	961901a1029b	f55f23d0e54d	0	Derive ten intake questions, ask each gap once or assume
 skills/client-onboarding/playbooks/inherited-account-and-billing.md	113	1e7cfeb602a0	-	0	Move an inherited account without shared logins, client card first
-skills/client-onboarding/playbooks/kickoff-meeting.md	141	cbea1e1f0f40	974bf36e778d	3	Send a written kick-off note, never hold a meeting
-skills/client-onboarding/playbooks/lead-a-non-marketer.md	57	e81cffe425f5	-	0	Recommend answers for clients who do not know marketing
-skills/client-onboarding/playbooks/platform-setup-and-audit.md	135	20099c00459f	fccf4dd51167	1	Set up platform assets and audit tracking before spend
-skills/client-onboarding/playbooks/project-setup.md	125	b77a6e824cfa	-	0	Create workspace, approval rules, dated timeline for the order
+skills/client-onboarding/playbooks/kickoff-meeting.md	141	cbea1e1f0f40	7b7b83f71854	3	Send a written kick-off note, never hold a meeting
+skills/client-onboarding/playbooks/lead-a-non-marketer.md	57	e81cffe425f5	340437476ae0	0	Recommend answers for clients who do not know marketing
+skills/client-onboarding/playbooks/platform-setup-and-audit.md	135	20099c00459f	dc9d34b4b364	1	Set up platform assets and audit tracking before spend
+skills/client-onboarding/playbooks/project-setup.md	125	b77a6e824cfa	ca7a48a0fa4d	0	Create workspace, approval rules, dated timeline for the order
 skills/client-onboarding/playbooks/regulated-launch-path.md	160	1c3d64bb1291	a34d428e5820	1	Plan a permit-gated launch backward from the public date
 skills/client-onboarding/playbooks/remove-a-former-agency.md	88	757887978070	-	0	Remove a dismissed agency's access after exports and admin proof
-skills/client-onboarding/playbooks/takeover-baseline.md	127	5658b6b631e3	-	0	Test a former agency's ROAS claim against shop ceilings
+skills/client-onboarding/playbooks/takeover-baseline.md	127	5658b6b631e3	1198e9bc2596	0	Test a former agency's ROAS claim against shop ceilings
 skills/client-onboarding/playbooks/triage-qualify-enquiry.md	109	76446137abca	-	0	Qualify, redirect or decline an intake with evidence
-skills/client-onboarding/playbooks/welcome-and-setup.md	139	717a2cb405f3	-	0	Welcome the client and guide the set-up screens
-skills/client-onboarding/playbooks/write-client-brief.md	145	54fb9f7abc3c	cc839eabd00c	1	Write a labelled client brief from intake and site
+skills/client-onboarding/playbooks/welcome-and-setup.md	139	717a2cb405f3	b838184d3689	0	Welcome the client and guide the set-up screens
+skills/client-onboarding/playbooks/write-client-brief.md	145	54fb9f7abc3c	0544ffa750c0	1	Write a labelled client brief from intake and site
 skills/client-onboarding/sources.md	974	c95adde35326	-	0	Lists sources with dates and what each one supports
 skills/client-onboarding/templates/access-checklist.md	80	57cc85df68f0	-	0	Records each access grant, owner and status, no passwords
-skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	aca08af6f99b	2	Shapes the signed client brief every agent reads
+skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	3662f55b06f1	2	Shapes the signed client brief every agent reads
 skills/client-onboarding/templates/onboarding-pack.md	85	87ce50dc1e2c	-	0	Shapes welcome, walk-through, setup, timeline for the client
 skills/client-onboarding/tools.md	92	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
 skills/client-onboarding/uae.md	194	7b79268ab3a4	95194bed3fac	1	Gives UAE intake rules: licence, language, permits, money

@@ -45440,7 +45440,7 @@
    "words": [
     "solution. Do not translate feedback that is precise and ",
     "consistent with the ⏎ - \"I do not like it\": no ",
-    "information. Ask which of the three: the idea, the"
+    "information. Judge from the brief which of idea, look"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45627,7 +45627,7 @@
    "kinds": "all",
    "words": [
     "unbalanced scales; do not ask the client to predict ",
-    "behaviour [S6313]. ⏎ answered (do not hide it for a small ",
+    "behaviour [S6313]. ⏎ wrote (do not hide it for a small ",
     "base)."
    ],
    "check": "review",
@@ -46422,7 +46422,7 @@
    "kinds": "all",
    "words": [
     "actions. Done when you hold one headline, no more than ",
-    "three decisions to ask ⏎ - Disagreement on results: do not ",
+    "three yeses to ask ⏎ - Disagreement on results: do not ",
     "argue numbers live; take the issue away, send"
    ],
    "check": "review",
@@ -52790,7 +52790,7 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/discovery-interview.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "# Playbook: read the intake and list what it must answer ⏎ ",
@@ -94005,7 +94005,7 @@
    "words": [
     "4. **State the options, each costed.** Done when at least ",
     "two ⏎ - **Acknowledge, do not agree.** One line: ",
-    "\"received, we will confirm"
+    "\"received, we will confirm scope by"
    ],
    "check": "review",
    "reasonKey": "guidance",

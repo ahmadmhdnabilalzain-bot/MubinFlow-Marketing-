@@ -87,7 +87,7 @@ skills/web-developer/library/craft/cap-gpgpu-field.md	143	daa05ce582cd	-	0	make 
 skills/web-developer/library/craft/cap-gpgpu.md	177	05d2d8a9a281	-	0	morph particle clouds between shapes on the GPU
 skills/web-developer/library/craft/cap-imagery.md	176	4964e5286d97	-	0	art-direct generated photographs and grade them in page
 skills/web-developer/library/craft/cap-kinetic.md	217	be0dfb8c7978	-	0	move large type and morph between pages safely
-skills/web-developer/library/craft/cap-layoutsys.md	168	a00a852344b2	-	0	build a glass-letter hero that flies through on scroll
+skills/web-developer/library/craft/cap-layoutsys.md	168	a00a852344b2	81c0818653a3	0	build a glass-letter hero that flies through on scroll
 skills/web-developer/library/craft/cap-micro.md	253	efdaea8dc42c	-	0	give every control timed feedback with reduced motion kept
 skills/web-developer/library/craft/cap-perf.md	208	c5b2fa67d375	-	0	load a heavy 3D hero poster first and budget pixels
 skills/web-developer/library/craft/cap-physics.md	280	6ec8839ae4fc	4157450e3825	1	add physics piles and weighted motion that sleep at rest

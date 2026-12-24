@@ -91,8 +91,8 @@ ends; choose by whether work depends on it.
 - The intake holds customer data or a password: stop and follow the
   data protection or access rules.
 - The intake is nearly empty: do not draft a thin brief; send the
-  account manager one inbox item listing the three answers that
-  unblock the rest.
+  account manager one inbox item listing the answers that still block, while
+  the interview is open.
 
 ## Quality gate
 
@@ -101,7 +101,7 @@ parts; each gap is asked once or assumed with a date; no question was
 sent twice.
 
 Output: the draft brief (see [write the brief](write-client-brief.md))
-and at most one inbox item of questions.
+and any question still open, only while the interview is open.
 
 ## Failure modes
 

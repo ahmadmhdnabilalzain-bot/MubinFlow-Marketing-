@@ -120,8 +120,8 @@ paying, and is held until its cost is measured (4ro).
 
 Rate each: fit with capacity (weeks loaded >90 per cent: no-go unless
 dates move), margin after contingency, terms that turn work into
-risk (uncapped rounds, penalties, retention longer than 60 days
-[judgment]), dependency on a client who is slow. Give the Managing
+risk (uncapped rounds, penalties, any retention, since payment is in full in
+advance [judgment]), dependency on a client who is slow. Give the Managing
 Director one line: go, go with changes (list), or no-go, with the
 single reason. A no-go that preserves capacity for retained clients
 is a good answer.

@@ -12,7 +12,7 @@ client agrees it is getting results makes renewal a non-event [S6328].
 - T-120 days: health check against
   [account health](../../playbooks/account-health.md);
   list wins in numbers, open risks, and who left or joined the client.
-- T-90: written note to the sponsor: how do they judge the year? Draft
+- T-90: written note to the sponsor with the year's results. Draft
   the renewal proposal; no price change is offered by the agent.
 - T-75: the written review ([QBR](qbr.md) is advice only) with a plan.
 - T-60: send the proposal and a draft of the new scope and term.
@@ -72,7 +72,7 @@ Risk signals: slow replies, a new marketing head, approvals going to
 procurement, requests for a "proposal comparison", payment slowing,
 silence in meetings. Responses:
 1. Write to the sponsor within a week.
-2. Ask: "what would have to be true for you to renew?".
+2. Name what would have to be true to renew, from their own words.
 3. Fix the named gap with a dated plan; do not discount first.
 4. If price is the issue, offer the smaller package; price stays; see
    [negotiation moves](negotiation-moves.md).

@@ -771,9 +771,9 @@
   ]},
   {"file":
    "procurement.md",
-   "hash":"ad72c27127",
+   "hash":"92b1272c1b",
    "tags":[
-   "supplier","dates","orders","price","rules","client","risk","three"
+   "supplier","dates","orders","price","rules","work","client","risk"
   ],"sections":[
    [1,1,"Procurement: quotes, orders, milestones and negotiation"],
    [11,2,"Whose rules"],
@@ -870,9 +870,9 @@
   ]},
   {"file":
    "website-delivery.md",
-   "hash":"88174e1f8e",
+   "hash":"bcde2ac5df",
    "tags":[
-   "tested","page","staging","client","forms","live","signed","site"
+   "tested","page","client","forms","live","signed","site","staging"
   ],"sections":[
    [1,1,"Website and app delivery"],
    [5,2,"Trigger"],
@@ -1032,9 +1032,9 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"a920e5b816",
+   "hash":"89393462b8",
    "tags":[
-   "change","date","costed","client","signed","request","work","buffer"
+   "change","date","costed","client","signed","request","buffer","work"
   ],"sections":[
    [1,1,"Control change"],
    [7,2,"Trigger"],
@@ -1351,9 +1351,9 @@
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"fd29083b90",
+   "hash":"33222a6bce",
    "tags":[
-   "acceptance","client","baseline","scope","accepts","reviewed",
+   "acceptance","baseline","client","scope","accepts","reviewed",
    "against","assumptions"
   ],"sections":[
    [1,1,"Scope, requirements and acceptance"],
@@ -1398,7 +1398,7 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"eb63b58986",
+   "hash":"6b2cf74743",
    "tags":[
    "costing","days","work","managing","director","client","contingency",
    "quote"

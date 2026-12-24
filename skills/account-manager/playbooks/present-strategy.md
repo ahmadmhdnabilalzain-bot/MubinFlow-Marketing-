@@ -40,7 +40,7 @@ objections from the client.
    Managing Director has read it for any major strategy.
 4. **Shape the deck around the decision, not the work.** Order: the goal as the
    client stated it; what we found; the recommendation; alternatives rejected
-   and why; plan and cost; what we need from you; risks. Done when slide one is
+   and why; plan and cost; your yes; risks. Done when slide one is
    the decision and the headline of each later slide is a sentence that argues.
 5. **Prepare the bilingual layer.** If any reader prefers Arabic, the decision
    memo and key slides exist in both languages, put through the gulf-reader's

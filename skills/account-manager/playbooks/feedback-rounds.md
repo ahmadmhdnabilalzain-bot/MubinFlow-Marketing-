@@ -20,10 +20,10 @@ contact, the stakeholder map.
 
 1. **Log every piece of feedback** with sender, channel, date and version. Done
    when nothing lives only in chat or in your head.
-2. **Consolidate to one list from one voice.** Ask the client's day-to-day
-   contact to merge feedback from all reviewers and resolve conflicts before you
-   act. Done when a single numbered list exists, signed off by the contact. If
-   they cannot, you merge, flag conflicts and ask them to choose.
+2. **Consolidate to one list from one voice.** Merge what all reviewers
+   sent, the named approver's word first. Done when a single numbered list
+   exists. Where points conflict, take the safe reading and say so; ask
+   nothing.
 3. **Interpret each item** using
    [Feedback translation](../frameworks/feedback-translation.md): what the
    person sees, what they feel, what need sits underneath. Done when each item

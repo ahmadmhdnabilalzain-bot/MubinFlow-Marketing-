@@ -57,8 +57,8 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 ### 3. Realistic demo data, and no real customer data
 
-- The client builds a demo account on their own product (we never
-  hold its login) with plausible but invented people, orders and
+- The client films their own product (we never hold a login or demo account)
+  with plausible but invented people, orders and
   figures; use a fictional name style that fits the client (for example
   an invented customer called "Customer A" or a clearly sample name,
   never a real person).
@@ -122,7 +122,7 @@ treated as exposed: rotate it, then re-record. [judgment]
 - The client's own screen recording or capture is the only source of an
   app screen; it is never rebuilt, mocked up or animated in code.
 - If a screen cannot be shown (private data, an unreleased design, a
-  fault), the client records a demo account, or the shot is cut.
+  fault), the client records it with invented data, or the shot is cut.
   Where unreleased, do not depict it.
 
 ### 8. Callouts, highlights and device frames without misrepresenting
@@ -167,7 +167,8 @@ treated as exposed: rotate it, then re-record. [judgment]
 ## The capture plan the agent writes
 
 ```
-Product/feature: ...  Version/date: ...   Account: demo account
+Product/feature: ...  Version/date: ...   Account: the client's own, invented
+data
 Screen size: ...   Frame rate: 30 fps (screens)   Audio: separate VO
 Steps: 1 <screen> / <action> / <exact label> / <narration> / <s>
 Pre-flight list: ticked by Person: screen operator (with time)
@@ -182,7 +183,7 @@ A 40 second clip shows a customer choosing beans and a delivery
 frequency on the Shopify store (`rimalroastery.example`). The agent
 writes the six steps with the real button labels from the store, the
 narration in English with Arabic captions, and the pre-flight list. The
-screen operator uses a demo account with an invented customer, hides
+screen operator, the client's, uses invented customer data, hides
 the admin tab, and records at the screen's size. Layla confirms the
 subscription option exists on the day. The agent reads the watching note:
 one frame shows the browser's autofill suggestion with a real email

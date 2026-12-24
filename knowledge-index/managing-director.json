@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0490da404a",
+   "hash":"ecb432dd3d",
    "tags":[
    "frameworks","playbook","agency","read","client","proposals",
-   "checklist","price"
+   "checklist","pricing"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
@@ -441,10 +441,10 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"6a4e1c55c3",
+   "hash":"698f58754e",
    "tags":[
-   "client","managing-director","daleel","days","delivery","margin",
-   "months","sahaab"
+   "client","managing-director","daleel","delivery","margin","months",
+   "sahaab","days"
   ],"sections":[
    [1,1,"Agency scorecard (agency-scorecard)"],
    [11,2,"Cut-off and sources"],
@@ -597,17 +597,17 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"aac3d9f831",
+   "hash":"606944cf83",
    "tags":[
-   "s5804","work","court","order","clause","interest","payment","claim"
+   "s5804","work","court","order","payment","clause","interest","claim"
   ],"sections":[
    [1,1,"Collections, the legal route and dispute resolution"],
    [14,2,"Chase ladder"],
    [41,2,"Delay interest"],
-   [59,2,"The legal route"],
-   [86,2,"Disputes before court"],
-   [101,2,"Forum clause"],
-   [114,2,"Choosing a forum"]
+   [58,2,"The legal route"],
+   [85,2,"Disputes before court"],
+   [100,2,"Forum clause"],
+   [113,2,"Choosing a forum"]
   ]},
   {"file":
    "consult-answer.md",
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"1bdfe82130",
+   "hash":"90d7a677fa",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -630,8 +630,8 @@
    [18,2,"What the 2026 civil law changes for drafting"],
    [58,2,"Structure"],
    [94,2,"Choosing a contract structure for a brief"],
-   [122,2,"New orders"],
-   [154,2,"Termination and handover"]
+   [123,2,"New orders"],
+   [155,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -742,7 +742,7 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"2c8279ecd4",
+   "hash":"852ec45448",
    "tags":[
    "price","package","terms","fixed","agency","client","sheet","fits"
   ],"sections":[

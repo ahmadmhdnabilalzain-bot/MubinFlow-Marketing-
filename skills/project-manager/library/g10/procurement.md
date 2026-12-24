@@ -12,7 +12,7 @@ file is the buying method, the order and the payment shape.
 
 The UAE federal procurement law governs procurement in the federal
 government [S6510]. It does not bind a private agency buying a
-photographer. The agency's rules are its own, set by the managing
+printer. The agency's rules are its own, set by the managing
 director; the client's rules apply when the client buys, and its
 contract may bind the agency to them. State which rule is in force on
 the order. A client that is a government body brings its own
@@ -79,8 +79,8 @@ same pattern appears in a published public-sector buyer guide, where a
 change is authorised by the buyer before the supplier implements it
 (pack source S36, read 2026-12-06).
 
-Trap: a verbal "go ahead" on the day of a shoot. Send the order
-first; a shoot started on a message is a shoot of unknown price.
+Trap: a verbal "go ahead" on the day of a booking. Send the order
+first; work started on a message is work of unknown price.
 
 ## Payment milestones
 

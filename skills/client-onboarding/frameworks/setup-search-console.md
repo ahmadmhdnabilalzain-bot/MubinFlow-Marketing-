@@ -83,7 +83,8 @@ Methods and the rule that fails in practice:
    consent (4gm), so nobody adds us as a user; only where there is no
    Connect button yet does the client add the agency as Full user.
    Done when Users and permissions shows two owners.
-5. Run `sites.list` as the agency user (scope `webmasters.readonly`)
+5. Run `sites.list` through the client's Connect consent (scope
+   `webmasters.readonly`)
    [S37804]. For each `siteEntry` read `siteUrl` and `permissionLevel`
    [S37803]. Done when every property the plan needs appears with
    `siteFullUser` or `siteOwner`.
@@ -100,7 +101,7 @@ by an old agency's HTML tag) and nothing else. Step 2 adds
 shows two methods. The old agency's tag is the unused token: step 4
 removes its owner and the tag. `sites.list` then returns two
 entries, `https://www.client.ae/` and `sc-domain:client.ae`, both
-`siteOwner` for the client, `siteFullUser` for the agency. A pull
+`siteOwner` for the client, `siteFullUser` for any user the client added. A pull
 for the whole brand uses the `sc-domain:` string; the prefix string
 would miss the booking subdomain.
 

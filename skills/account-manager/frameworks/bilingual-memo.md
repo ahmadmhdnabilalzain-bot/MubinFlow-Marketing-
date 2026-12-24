@@ -56,8 +56,8 @@ Subject: Decision needed by <weekday>, <date>: <topic>
 
 ## Worked example: Rimal Roastery, Ramadan gift box
 
-English: "Decision needed by Thursday, 2027-01-28: choose the pictures for
-the gift-box posts. Option A: we make pictures from your product photos,
+English: "Decision needed by Thursday, 2027-01-28: your yes to the gift-box
+pictures. Option A: we make pictures from your product photos,
 live 2027-02-05. Option B: we use your finished photos as they are, live
 2027-02-03. Both sit inside the order. We recommend A. If we hear nothing by
 17:00 Thursday, the posts stay held."

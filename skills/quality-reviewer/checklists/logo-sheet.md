@@ -1,4 +1,4 @@
-# Logo sheet: 20 points, pass 16, with floors
+# Logo sheet: 20 points, pass 18, with floors
 
 Use to score a logo or mark, ours or a reference, alone or inside a
 [blind comparison](../frameworks/blind-comparison.md). The scorer sees

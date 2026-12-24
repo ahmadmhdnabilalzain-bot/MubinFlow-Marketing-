@@ -37,7 +37,7 @@ a cell with no source says "Not known:" and who is asked.
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
 | Rounds per deliverable | proposal | social 1 round, free |
-| Round clock | preview email | approved after 48 h silence |
+| Round clock | preview email | no silent yes: regulated client |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |
 | Media budget and cap | set-up screen | AED 25,000, owner Faisal |

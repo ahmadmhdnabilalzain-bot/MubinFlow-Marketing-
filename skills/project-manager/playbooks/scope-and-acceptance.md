@@ -83,8 +83,8 @@ accepted [S24]. Write criteria so two people reach the same verdict.
    languages are accepted in the order; other extra work is a new order
    the client places and pays first. No change order, no price set or
    adjusted by hand.
-4. Grey area (a verb with no number): the Account Manager decides with
-   the client, using the scope line as written; a "concession" (accepting
+4. Grey area (a verb with no number): the Account Manager decides, using the
+   scope line as written; a "concession" (accepting
    something outside the specified requirement) is recorded as one [S24].
 5. No free favours: anything outside the signed scope is a new order,
    logged in the decision log with the Account Manager's name.

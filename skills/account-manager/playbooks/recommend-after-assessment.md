@@ -50,7 +50,7 @@ show what each package holds, with no figure. The signed
 `cost-model` is made first because it checks the margin; if the
 costing analyst flags a plan whose cost passes half the price, the
 managing-director sees it before the recommendation goes out. Done when each
-package lists its piece ids, its fixed price and what the client
+package lists its piece ids, its price (not set yet) and what the client
 receives.
 
 ## Steps
@@ -117,8 +117,8 @@ receives.
     a rhythm an account keeps. If the answer says it is not
     available because a cost "is not yet set by the operator or
     measured", do not price: write each tier's plan with its reasons
-    and counts, mark the tier `pricesToFollow`, state no price and a
-    content sum of 0.00, and say in the summary that prices follow
+    and counts, mark the tier `pricesToFollow`, state no price and no sum, and
+    say in the summary that prices follow
     once the operator has set the cost. A real client's tier cannot
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.

@@ -113,7 +113,8 @@ alternatives do not fit.
   procurement team that wants a rate schedule and orders as needed. The
   law now folds the framework's basic terms into each order [S5801], so
   price the rate schedule from the owner's fixed price and never below it.
-- **Performance-linked fee**: only with a baseline, a data source both
+- **Performance-linked fee** (not used: payment is in full in advance): only
+  with a baseline, a data source both
   trust and a cap; see [pricing models](pricing-models.md). Misfit: a
   regulated sector where outcome promises are restricted.
 

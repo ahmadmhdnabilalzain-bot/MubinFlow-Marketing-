@@ -19,7 +19,7 @@ tomorrow. Make it feel premium."
 
 Wants: the Ethiopian lot to sell out in its first four weeks. So that:
 subscription sign-ups rise. Goal metric: orders of the lot and new
-subscriptions. Target: Not known: asked of Layla on 2026-10-22. Baseline: Not
+subscriptions. Target: Not known: none on record. Baseline: Not
 known: `marketing-analyst` reads the last lot's first-month orders by
 2026-10-23. Judged by: Layla, founder.
 
@@ -52,8 +52,8 @@ claim.
 
 ## Assumptions
 
-- The launch is ready for the first roast on 2026-10-31: not confirmed; asked of
-  Layla on 2026-10-22.
+- The launch is ready for the first roast on 2026-10-31: not confirmed; settled
+  from the record.
 - Influencers: not sold until talent signs up; declined in writing.
 
 ## Open items

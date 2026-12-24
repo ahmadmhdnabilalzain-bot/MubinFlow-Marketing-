@@ -36,7 +36,7 @@ plan and Rimal's video work took two extra reworks.
 Cash: invoiced AED 270,000; collected AED 241,000; overdue over 30 days
 AED 63,000; over 60 days AED 0; days sales outstanding 41; cash 2.4
 months of fixed cost.
-Largest overdue invoice: Sahaab Skin Clinic, AED 30,000, 52 days.
+Largest unpaid order: Sahaab Skin Clinic; no work has started on it.
 Forecast, AED:
 | Month | Committed | Likely | Possible |
 |---|---|---|---|

@@ -31,7 +31,7 @@ question trees.
 ## Question trees (starting points)
 
 - "Make it pop": pop for whom, in which place, against which rivals?
-  Show two examples they like and two they dislike; ask what each does.
+  Read it against examples already on record.
 - "More premium": price tier of the rivals they admire; which three
   cues (type, space, material, price, tone); who judges it.
 - "More engagement": which action counts (saves, replies, bookings)?

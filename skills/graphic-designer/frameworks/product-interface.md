@@ -38,7 +38,7 @@ product, so it carries the same duty as a written claim
    - check every frame at 200%, and again after export.
 4. Keep labels and figures exact. Copy each label, price, count and
    date from the live screen, not from memory. If the design needs a
-   shorter label, ask the client for approved short copy; do not
+   shorter label, take short copy from the approved brief; do not
    re-type the interface and call it the screen.
 5. Rebuild only what you must. A redrawn screen is allowed to fix
    legibility or to create an empty-state demo, if it matches the live
@@ -91,7 +91,7 @@ product, so it carries the same duty as a written claim
 
 Rimal Roastery (fictional) wants a story ad for its subscription
 screen. The designer asks for the approved capture: version 3.2 of the
-store, dated 2026-12-01, a demo account with a fictional name. Capture
+store, dated 2026-12-01, the client's own screen with a fictional name. Capture
 at 1170 x 2532. A banner "Pause any time" is visible on the live
 screen and stays in the crop, because the offer depends on it. The
 design uses full-bleed crop (no frame) with the top 14 per cent and

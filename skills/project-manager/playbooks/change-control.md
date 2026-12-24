@@ -100,10 +100,10 @@ the supplier implements a change only once the buyer authorises it
   question for the Account Manager.
 - **Classify the vague request.** Split it into readings, each with a
   count: inside the baseline (same pieces, different tone, inside the
-  round cap), or new pieces (a new order). Ask the client which they
-  mean, in writing, before work. Until answered, do neither.
-- **Acknowledge, do not agree.** One line: "received, we will confirm
-  scope and cost by Tuesday". This acknowledgement does not agree to
+  round cap), or new pieces (a new order). Decide from the brief which was
+  meant and tell the client in writing.
+- **Acknowledge, do not agree.** One line: "received, we will confirm scope by
+  Tuesday". This acknowledgement does not agree to
   scope or cost; nothing moves until the approver says yes in writing.
 
 Guidance for marketers, not legal advice; check the primary source and note the

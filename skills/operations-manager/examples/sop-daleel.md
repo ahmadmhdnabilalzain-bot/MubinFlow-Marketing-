@@ -47,7 +47,7 @@ dispatch spreadsheet, the campaign list with daily budgets.
 ## Tools and access
 
 Google Ads (standard access for the PPC specialist agent; admin stays
-with Khalid and the second agency admin), the app inbox, the
+with Khalid and the client's own second admin), the app inbox, the
 dispatch spreadsheet (read-only), the capacity log.
 
 ## Steps
@@ -99,8 +99,8 @@ dispatch spreadsheet (read-only), the capacity log.
   stopped that the plan marks "never stop" (emergency brand search).
 - By: `operations-manager` after each change.
 - Evidence: the platform's budget page and the log row, both dated.
-- On fail: restore the budgets in the log and ask Mariam, dispatcher
-  (`client`), to confirm the state.
+- On fail: restore the budgets in the log and read Mariam's (dispatcher,
+  `client`) own status.
 
 ## Guardrails
 
@@ -111,8 +111,8 @@ dispatch spreadsheet (read-only), the capacity log.
 
 ## Failure modes
 
-- Status stale: Mariam's last message is older than 4 hours. Ask
-  before acting.
+- Status stale: Mariam's last message is older than 4 hours. Hold the change
+  until a current status is read.
 - Restart too fast: a surge of enquiries after Red. Use steps in
   step 7.
 - Agent changes the wrong account: confirm the account id in the log

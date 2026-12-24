@@ -3,8 +3,8 @@
 Verified: 2026-12-14
 
 Read when the agency must know that its own pages, a webhook or a tool is up
-(no client site after delivery), and when a client asks for a
-status page. Nothing is adopted; a server and any paid alert channel
+(no client site after delivery). Nothing is adopted; a server and any paid
+alert channel
 (SMS, voice) need the owner. The signals and alert rules are in
 [ai run observability](../g12/ai-run-observability.md); this file holds
 the two tools' own settings.
@@ -86,7 +86,7 @@ a push check from outside.
 ## Choosing
 
 - Uptime Kuma fits an agency that wants a screen to click through,
-  per-client status pages and many alert channels in minutes. It does
+  status pages and many alert channels in minutes. It does
   not fit configuration kept in git or review, or an agency that wants
   no admin account to protect.
 - Gatus fits monitoring defined as code with explicit conditions

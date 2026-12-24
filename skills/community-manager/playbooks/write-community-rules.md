@@ -20,7 +20,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
 1. Take from the interview and the client's material the top questions and
    the complaints that hurt most. Done when each has an
    approved answer pattern, not a fixed text for complaints.
-2. Choose the setting with the client: they handle replies, or the
+2. Take the setting from the brief: they handle replies, or the
    agents reply inside the rules. No default; until chosen, no reply is
    sent. Done when the choice is recorded.
 3. Set voice in four lines

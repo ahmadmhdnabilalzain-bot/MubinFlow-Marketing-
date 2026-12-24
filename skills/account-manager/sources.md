@@ -794,9 +794,9 @@ Every source used in this pack, retrieved on the date shown.
 - published: 2026-12-13
 - retrieved: 2026-12-14
 - tier: P
-- supports: first preview at least five days before due; 48 hours;
-  revision back in 24 hours; 24 hours on the final preview; silence
-  is approval; a final "no" takes the piece off, no refund
+- supports: previews and their timing; silence approves a social piece
+  only, never a regulated client's or a website; a final "no" takes the
+  piece off, with no refund
 
 ## S37601
 - title: Ledger 4ea, 4ga and 4gb, free revision, reshoot, refunds
@@ -805,10 +805,8 @@ Every source used in this pack, retrieved on the date shown.
 - published: 2026-12-13
 - retrieved: 2026-12-14
 - tier: P
-- supports: one free revision on clear feedback; reshoot is a new
-  order paid first; no refund and no credit on any service (4no);
-  a UGC payment is held, taken on a creator's acceptance, or let go
-  at the deadline (4nq)
+- supports: one free round on clear feedback; no refund and no credit on
+  any service (4no); its shoot and creator lines no longer apply (4wc)
 
 ## S40306
 - title: About conversion windows (worked example, interaction March 1)

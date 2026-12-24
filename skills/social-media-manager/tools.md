@@ -198,7 +198,7 @@ equivalent, the agent says "not available" and writes the spec.
 
 ## social_report (the agency's own tool)
 
-- Use: the figures of the weekly social report, worked out by code from
+- Use: the figures of the period's social report, worked out by code from
   the daily readings against the client's own earlier weeks. Call it
   once the week's readings are in, before you write the report, and
   again with your figures as claims before the report goes out.

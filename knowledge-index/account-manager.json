@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"aa62e6672d",
+   "hash":"ad4aa7c1ac",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -129,7 +129,7 @@
    [781,2,"S36409"],
    [790,2,"S37600"],
    [801,2,"S37601"],
-   [813,2,"S40306"]
+   [811,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -150,7 +150,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"1d83784804",
+   "hash":"6e50d34cb1",
    "tags":[
    "client","approvals","skill","compliance","dates","plan","time","work"
   ],"sections":[
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"86c7acab1e",
+   "hash":"c8d906b2ea",
    "tags":[
    "pages","client","store","order","product","arabic","version","owner"
   ],"sections":[
@@ -389,10 +389,10 @@
   ]},
   {"file":
    "motion-choice.md",
-   "hash":"7e20fce0bc",
+   "hash":"8e89da8c2b",
    "tags":[
-   "choice","client","najma","account-manager","creative-director","film",
-   "items","motion"
+   "choice","client","film","najma","pick","account-manager",
+   "creative-director","items"
   ],"sections":[
    [1,1,"Website motion choice (website-motion-choice)"],
    [13,2,"Choice"],
@@ -462,9 +462,9 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"d8f3abd369",
+   "hash":"6984391154",
    "tags":[
-   "date","layla","launch","orders","roasted","founder","influencers",
+   "date","launch","orders","roasted","founder","influencers","layla",
    "omar"
   ],"sections":[
    [1,1,"Client request turned into an internal brief (work-requ…"],
@@ -538,7 +538,7 @@
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"6bf99f6768",
+   "hash":"162ca0b46b",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -556,7 +556,7 @@
   ]},
   {"file":
    "bilingual-memo.md",
-   "hash":"c71b62a044",
+   "hash":"9ed99d161f",
    "tags":[
    "line","date","arabic","check","decision","memo","read","clients"
   ],"sections":[
@@ -673,20 +673,21 @@
   ]},
   {"file":
    "feedback-translation.md",
-   "hash":"cd13e07e36",
+   "hash":"34fb91045a",
    "tags":[
-   "direction","feedback","feeling","brand","client","make","need","test"
+   "direction","feedback","feeling","brand","make","need","readings",
+   "test"
   ],"sections":[
    [1,1,"Framework: feedback translation"],
    [3,2,"When to use, and when not"],
    [9,2,"The method"],
    [16,2,"Common phrases and what they usually mean"],
-   [50,2,"Procedure"],
-   [62,2,"Rules"],
-   [72,2,"Worked mini-example"],
-   [80,2,"Failure modes"],
-   [88,2,"Choosing"],
-   [98,2,"Traps"]
+   [49,2,"Procedure"],
+   [61,2,"Rules"],
+   [71,2,"Worked mini-example"],
+   [79,2,"Failure modes"],
+   [87,2,"Choosing"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "inside-an-order.md",
@@ -703,7 +704,7 @@
   ]},
   {"file":
    "negotiation-scope.md",
-   "hash":"a6815d5033",
+   "hash":"6c282883b3",
    "tags":[
    "price","scope","client","work","hours","never","terms","client's"
   ],"sections":[
@@ -842,10 +843,10 @@
   ]},
   {"file":
    "client-satisfaction.md",
-   "hash":"e9e402bd74",
+   "hash":"5b47f9f3dc",
    "tags":[
-   "score","answer","client","margin","minus","detractors","promoter",
-   "plus"
+   "score","answer","client","margin","minus","read","detractors",
+   "promoter"
   ],"sections":[
    [1,1,"Client satisfaction: NPS, pulse and closing the loop"],
    [12,2,"Survey design"],
@@ -905,9 +906,9 @@
   ]},
   {"file":
    "executive-notes.md",
-   "hash":"eb7cb1cc30",
+   "hash":"b6964dda9d",
    "tags":[
-   "need","decision","memos","three","first","line","page","choice"
+   "need","decision","memos","three","first","line","page","date"
   ],"sections":[
    [1,1,"Executive notes and decision memos"],
    [9,2,"Structure"],
@@ -1026,10 +1027,10 @@
   ]},
   {"file":
    "industry-fluency.md",
-   "hash":"e1ccc6b7a5",
+   "hash":"552a4e7d33",
    "tags":[
-   "cost","client","figures","marketing","sales","lever","price",
-   "reading"
+   "cost","client","figures","marketing","sales","client's","lever",
+   "price"
   ],"sections":[
    [1,1,"Industry fluency: reading a client's economics"],
    [9,2,"Method: the five-line P&L"],
@@ -1171,7 +1172,7 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"e88b707254",
+   "hash":"a860f1064c",
    "tags":[
    "renewal","notice","price","term","client","date","scope","read"
   ],"sections":[
@@ -1199,10 +1200,10 @@
   ]},
   {"file":
    "vague-ask-hypothesis.md",
-   "hash":"1fc601d9e4",
+   "hash":"0a750c8c2a",
    "tags":[
-   "feels","read","premium","book","hypothesis","question","action",
-   "against"
+   "read","feels","premium","against","book","hypothesis","question",
+   "record"
   ],"sections":[
    [1,1,"From a vague ask to a testable hypothesis"],
    [11,2,"Method"],
@@ -1400,9 +1401,9 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"2ad04c5d14",
+   "hash":"1f11ed8a98",
    "tags":[
-   "rounds","brief","feedback","client","client's","counted","items",
+   "rounds","brief","feedback","client","counted","items","client's",
    "done"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
@@ -1467,7 +1468,7 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"5f850daaa4",
+   "hash":"6d4de76890",
    "tags":[
    "client","data","date","list","close","access","done","account"
   ],"sections":[
@@ -1518,7 +1519,7 @@
   ]},
   {"file":
    "present-strategy.md",
-   "hash":"068ef3598f",
+   "hash":"281fb4a92f",
    "tags":[
    "client","approval","decision","done","memo","strategy","approved",
    "cost"
@@ -1536,24 +1537,24 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"9c66917cb5",
+   "hash":"8f76fd3326",
    "tags":[
-   "lines","client","done","shoots","client's","piece","plan","reshoot"
+   "lines","client","done","shoots","client's","piece","plan","price"
   ],"sections":[
    [1,1,"Playbook: present the plan and the field work to a clie…"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [39,2,"Decision points"],
-   [47,2,"Quality gate"],
-   [52,2,"Output"],
-   [55,2,"Failure modes"],
-   [59,2,"Effort"],
-   [62,2,"Choosing"]
+   [40,2,"Decision points"],
+   [48,2,"Quality gate"],
+   [53,2,"Output"],
+   [56,2,"Failure modes"],
+   [60,2,"Effort"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"907a074360",
+   "hash":"d7da5e8b89",
    "tags":[
    "piece","client","approval","preview","rounds","window","final",
    "first"
@@ -1583,7 +1584,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"c7ced49a77",
+   "hash":"00e7ef6a4d",
    "tags":[
    "client","tiers","assessments","price","never","write","done","holds"
   ],"sections":[
@@ -1616,7 +1617,7 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"03fa4efc0a",
+   "hash":"5c1beae8bc",
    "tags":[
    "brief","client","scope","request","done","date","work","start"
   ],"sections":[
@@ -1700,7 +1701,7 @@
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"b1d8fdc955",
+   "hash":"6816d642b6",
    "tags":[
    "update","client","decisions","done","client-update","weekly",
    "working","actions"
@@ -1729,9 +1730,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"dd573e3e1a",
+   "hash":"9107886de8",
    "tags":[
-   "client","line","price","tiers","choice","name","reads","saying"
+   "client","line","price","tiers","choice","client's","name","reads"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},
@@ -1775,9 +1776,9 @@
   ]},
   {"file":
    "website-motion-choice.md",
-   "hash":"505782a4e9",
+   "hash":"2b7fe5d43d",
    "tags":[
-   "client","yyyy-mm-dd","choice","made","film","name","asked","owner"
+   "yyyy-mm-dd","client","made","picks","choice","film","name","agents"
   ],"sections":[
    [1,1,"Template: website-motion-choice"]
   ]},

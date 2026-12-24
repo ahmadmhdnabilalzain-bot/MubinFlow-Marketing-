@@ -15,7 +15,7 @@ alternative to a negotiated agreement (BATNA) [S17].
 
 Procedure:
 
-1. Ask "what would that give you?" until you hear the interest (cost control, a
+1. Read the record for the interest (cost control, a
    launch date, looking good to a boss, risk cover).
 2. State your own interests (the price rule, a team that can deliver, a long
    relationship).
@@ -119,7 +119,7 @@ on its own terms and the foreign request leaves no figure on the table.
 1. Yes to the goal: "I understand why this matters."
 2. No to the method or timing with a reason in their terms.
 3. A path: what we can do and by when.
-4. Ask which they prefer.
+4. State the safe one and say so.
 
 Never say "that is not in the contract" first. Lead with the path.
 

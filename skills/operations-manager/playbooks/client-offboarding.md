@@ -128,7 +128,7 @@ The account manager records on 1 December that the term will not renew.
   to be the owner, Omar the second admin.
 - Inventory: 6 client assets (Meta portfolio, Shopify staff accounts,
   Google Business Profile, Instagram, TikTok, the domain at the client's
-  registrar), 9 shared vault items and 3 automations. The
+  registrar), 9 connections and 3 automations. The
   agency media buyer is the only full admin on the Meta portfolio
   besides Layla: Omar is added first.
 - Day 3 to 10: admins added; each login confirmed by Omar by message,

@@ -64,7 +64,7 @@ day, the trigger becomes 34 (48 - 14).
 
 On a first boost there is no history. Use these defaults [judgment]
 and replace each with a measured figure as it arrives.
-- C unknown: do not start. Ask the dispatcher for the number; a boost
+- C unknown: do not start. Use the capacity on record; a boost
   with no capacity figure is not handed over.
 - r unknown: assume the full capacity could arrive in 5 days, so r =
   C / 5 a day. Start paid at a quarter of the planned daily spend, and

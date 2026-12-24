@@ -33,7 +33,7 @@ Google Analytics 4
 - Method: Connect button.
 - Level: Editor for set-up, then Marketer; to create key events and
   audiences [S5].
-- Agency identifier: the agency analytics mailbox, invited by Khalid.
+- Agency identifier: none: Khalid presses Connect.
 - Status: not asked.
 - Verified by: not yet; will read the retention setting after the grant.
 
@@ -42,7 +42,7 @@ Search Console
 - Owner of record: Daleel Home Care.
 - Method: Connect button.
 - Level: full user; enough to read data and submit sitemaps.
-- Agency identifier: the agency search mailbox.
+- Agency identifier: none: Connect.
 - Status: not asked.
 - Verified by: not yet; will open the performance report.
 
@@ -51,7 +51,7 @@ Google Business Profile, Abu Dhabi and Al Ain
 - Owner of record: Daleel Home Care.
 - Method: Connect button.
 - Level: manager; edit info, reviews, photos; no user changes.
-- Agency identifier: the agency profile mailbox.
+- Agency identifier: none: Connect.
 - Status: asked on 2026-12-06.
 - Verified by: not yet; will edit a draft post after seven days.
 
@@ -72,7 +72,7 @@ WordPress, `daleelhome.example`
 - Method: Connect button.
 - Level: Editor [S15]; Administrator only for the quote-form fix on
   2026-12-17, then demoted.
-- Agency identifier: the agency web mailbox.
+- Agency identifier: none: Connect.
 - Status: not asked.
 - Verified by: not yet; will edit a draft page.
 

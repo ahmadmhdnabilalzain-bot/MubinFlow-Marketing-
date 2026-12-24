@@ -5,8 +5,7 @@ Verified: 2026-12-11.
 Use when the client has given no baseline, target, date, cost ceiling
 or budget, and the strategy, measurement plan and budget would
 otherwise wait for an invented number. Never invent one. Assume one
-only with a basis you can name, mark it, and ask the client to confirm
-or replace it.
+only with a basis you can name, mark it, and say so; the client may correct it.
 
 ## What may be assumed
 
@@ -80,8 +79,8 @@ held until the stock is back or the promotion is changed.
 ## Choosing
 
 - Client gives a baseline: use it; no assumed path.
-- No baseline, but a monthly figure exists in their books: ask for it
-  and mark it "client figure, unaudited".
+- No baseline, but a monthly figure exists in their books: use it, marked
+  "client figure, unaudited".
 - Nothing known: assume from a named basis (a category range from a
   read source, or the first four weeks of data) and state the
   confirmation date.

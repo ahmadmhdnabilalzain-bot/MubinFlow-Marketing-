@@ -539,10 +539,9 @@
   ]},
   {"file":
    "software-demos.md",
-   "hash":"84ce3dd6fa",
+   "hash":"3a54204229",
    "tags":[
-   "screen","real","frame","product","steps","capture","customer",
-   "feature"
+   "screen","real","data","frame","product","steps","capture","customer"
   ],"sections":[
    [1,1,"Filming software and product demonstrations"],
    [19,2,"Who does what"],
@@ -558,9 +557,9 @@
    [140,3,"9. Check the version and that the feature exists on the…"],
    [152,3,"10. Coordinate screen changes with the narration"],
    [167,2,"The capture plan the agent writes"],
-   [179,2,"Worked mini-example (Rimal Roastery, subscription walkt…"],
-   [194,2,"Failure modes"],
-   [203,2,"Choosing"]
+   [180,2,"Worked mini-example (Rimal Roastery, subscription walkt…"],
+   [195,2,"Failure modes"],
+   [204,2,"Choosing"]
   ]},
   {"file":
    "sources.md",

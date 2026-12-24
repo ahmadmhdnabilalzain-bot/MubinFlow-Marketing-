@@ -50,8 +50,7 @@ and sends it to the client's inbox and sign-up email.
    place, falling on a working day outside Friday prayer and any
    holiday; if access is not in, write "first read: 14 days after
    access".
-6. **Two asks of the client**: the three needs from the welcome, with
-   dates.
+6. **Needs**: take them from the interview, with dates.
 
 ## The note, in order
 
@@ -135,5 +134,5 @@ any time." With an Arabic version for Dr Reem if the order chose Arabic.
 ## Choosing
 
 - Several decision-makers: send the note to all, with one approver named.
-- No answer: one reminder every 24 hours; a client silent about a month
-  closes the case.
+- No answer: one reminder every 24 hours; an unpaid order closes after about a
+  month; a paid one stays open.

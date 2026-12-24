@@ -105,8 +105,8 @@ with no rollback is a bet.
 - Landing page, one form: skip a separate design sign-off; the build
   is the proof; keep tracking and form tests.
 - App with payments: add a provider test pass and a rollback rehearsal.
-- Content-only update to a live site: a change request, tested on
-  staging, no UAT cycle.
+- Content-only update to a live site: a new order after handover; we hold no
+  access.
 
 Why not the others: UAT on a one-form page costs more than the page; no
 staging on a payments app tests on customers; a design sign-off

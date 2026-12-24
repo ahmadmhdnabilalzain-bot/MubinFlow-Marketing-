@@ -50,7 +50,7 @@ Say so kindly and keep decisions there
 - Federal government offices work Monday to Friday: eight hours Monday to
   Thursday and four and a half on Friday, with Saturday and Sunday as the
   weekend since January 2022 [S24]. Private firms choose their own pattern
-  [S25]. Ask each client for its days and service hours and record them in the
+  [S25]. Record each client's days and service hours from the interview in the
   account record. The [UAE market](../uae-market/SKILL.md) pack (working week
   file) holds the detail.
 - Islamic public holidays follow moon sighting [S28]. The estimates for 2027 are
@@ -81,7 +81,7 @@ Say so kindly and keep decisions there
   order and tender documents before the first payment. Ask early and put the
   lead time into the plan.
 - Do not mistake politeness for agreement. "Inshallah", "we will see" and "let
-  me discuss" usually mean not yet. Ask for a date.
+  me discuss" usually mean not yet. Note the date they name, or hold.
 
 ## Payment customs
 

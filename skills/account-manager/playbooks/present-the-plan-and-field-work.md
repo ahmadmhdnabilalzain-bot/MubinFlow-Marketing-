@@ -22,7 +22,8 @@ one-line choice; the media source per piece; the costing desk's lines
 4. For each piece say where its photos and video come from: yours
    (checked), made by us from your material, or a shoot. Done when
    each piece has one.
-5. Show each real-world service as one line with its total. Done when
+5. Show each real-world service as one line, its price from the price tool
+   only. Done when
    no shooter price, 20%, source or cost is on the page.
 6. No shoot is booked: we arrange none. Say the pieces use the client's own
    files or what we make.
@@ -62,7 +63,6 @@ About 20 minutes; 30 with a new order.
 ## Choosing
 
 - Non-marketer client: plain words, three options at most.
-- Shoot or field work in the quote: show what is shot, who, where, and
-  the redo rule before approval.
+- Shoot work: we arrange none, so none is quoted.
 - Redo of shot work asked: separate agency fault from taste; the first
   is ours, the second is a new order.

@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675085
+   "bytes": 15674858
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198261
+   "bytes": 11198015
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884585
+   "bytes": 12884385
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846820
+   "bytes": 13846571
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247020
+   "bytes": 11246645
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127901
+   "bytes": 6127580
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521368
+   "bytes": 10521060
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568940
+   "bytes": 6568655
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11165182
+   "bytes": 11164861
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171549
+   "bytes": 10171246
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430869
+   "bytes": 430812
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233569
+   "bytes": 233573
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379176
+   "bytes": 379173
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148237
+   "bytes": 148241
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308889
+   "bytes": 308886
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260317
+   "bytes": 260321
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432519
+   "bytes": 5432273
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490440
+   "bytes": 4490194
   },
   "social-content/rules": {
    "files": 34,
@@ -12357,9 +12357,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "5b156146332e7ec7",
+      "4d7697dbd8025934",
       "studies",
-      7635
+      7639
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12385,9 +12385,9 @@
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
       "Website motion choice (`website-motion-choice`)",
-      "abcda89f0dfd882d",
+      "761b2f5db1687e9e",
       "studies",
-      908
+      922
      ],
      "najma-website-brief.md": [
       "Website brief: goals, pages, audience, proof, l...",
@@ -12420,9 +12420,9 @@
      "work-request-rimal.md": [
       "Client request turned into an internal brief (`...",
       "Sender: Layla, founder. Date: 2026-10-21. Chann...",
-      "fc7070a9141dea69",
+      "5b8eb74b776b3ef1",
       "order-steps",
-      2913
+      2894
      ]
     },
     "frameworks": {
@@ -12450,16 +12450,16 @@
      "bad-news-recovery.md": [
       "Framework: bad news and service recovery",
       "Missed target, agency error, platform failure,...",
-      "ad760a9fc7742b25",
+      "26211c3af16f7994",
       "craft",
-      6232
+      6198
      ],
      "bilingual-memo.md": [
       "Framework: bilingual decision memo (Arabic and...",
       "We hold no meetings, calls or visits with clien...",
-      "fe510ebe36481aab",
+      "26e136e9fee34512",
       "craft",
-      13299
+      13290
      ],
      "client-context.md": [
       "One client context: the file every agent reads...",
@@ -12499,9 +12499,9 @@
      "feedback-translation.md": [
       "Framework: feedback translation",
       "When client feedback is vague, emotional, contr...",
-      "150a5934d8239c79",
+      "6b97a49c1bc27808",
       "craft",
-      4505
+      4492
      ],
      "inside-an-order.md": [
       "Framework: what is inside an order, and how the...",
@@ -12513,9 +12513,9 @@
      "negotiation-scope.md": [
       "Framework: negotiation and scope economics",
       "When a client asks for more for the same fee, a...",
-      "9e8555a2bd8c72d9",
+      "d2b64811ab42a689",
       "craft",
-      7146
+      7127
      ],
      "platform-change-history.md": [
       "Platform measurement changes, dated",
@@ -12586,9 +12586,9 @@
       "client-satisfaction.md": [
        "Client satisfaction: NPS, pulse and closing the...",
        "Verified: 2026-12-14",
-       "5794fd7c19eeb84d",
+       "6237445522a9e41d",
        "studies",
-       4984
+       4926
       ],
       "creative-brief-craft.md": [
        "Creative brief craft: insight and proposition",
@@ -12621,9 +12621,9 @@
       "executive-notes.md": [
        "Executive notes and decision memos",
        "Verified: 2026-12-13",
-       "3556cd3e9e926a6b",
+       "73d945a337008b7c",
        "studies",
-       2203
+       2205
       ],
       "g8-meeting-basma-family-group.md": [
        "Example: a first meeting with a family group (B...",
@@ -12684,9 +12684,9 @@
       "industry-fluency.md": [
        "Industry fluency: reading a client's economics",
        "Verified: 2026-12-13",
-       "6d1c9409e8f462f7",
+       "082cfca6ca863507",
        "studies",
-       2466
+       2478
       ],
       "invoicing-queries.md": [
        "Invoicing queries",
@@ -12768,9 +12768,9 @@
       "renewal.md": [
        "Renewal and retention motion",
        "Verified: 2026-12-14",
-       "6ecf29bffd4bd4b1",
+       "229d412cab356b0e",
        "studies",
-       5172
+       5179
       ],
       "upsell-method.md": [
        "Upsell, cross-sell and expansion",
@@ -12782,9 +12782,9 @@
       "vague-ask-hypothesis.md": [
        "From a vague ask to a testable hypothesis",
        "Verified: 2026-12-13",
-       "44fda23b51f604ac",
+       "cd2eb006d30272a2",
        "studies",
-       2389
+       2363
       ]
      },
      "m11": {
@@ -12878,9 +12878,9 @@
      "feedback-rounds.md": [
       "Playbook: handle feedback and revision rounds",
       "A client reacts to a deliverable in any form: c...",
-      "9ace65035d9c1bee",
+      "65b6f48cc124aaf5",
       "craft",
-      7723
+      7653
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -12906,9 +12906,9 @@
      "offboarding.md": [
       "Playbook: pause, cancel and offboard a client",
       "We hold no meetings, calls or visits with clien...",
-      "c2d9203273539a93",
+      "10c5c45d11b6a189",
       "craft",
-      6539
+      6523
      ],
      "partnerships-and-sponsorship.md": [
       "Playbook: sponsorship and government programmes",
@@ -12927,23 +12927,23 @@
      "present-strategy.md": [
       "Playbook: present a strategy or body of work an...",
       "We present nothing live: the plan goes to the c...",
-      "bd7ea45f7c2b4b3f",
+      "f0ee773cc567ebdc",
       "craft",
-      5531
+      5518
      ],
      "present-the-plan-and-field-work.md": [
       "Playbook: present the plan and the field work t...",
       "Advice only: not a service we sell (we sell no...",
-      "89c70a32f1650656",
+      "f16bf27b7459aa28",
       "craft",
-      2928
+      2898
      ],
      "preview-clock.md": [
       "Playbook: the preview clock",
       "A piece is due; a preview is out, a client has...",
-      "9fcf10c7bb784c95",
+      "d7214275cc675886",
       "craft",
-      6018
+      6022
      ],
      "production-handover.md": [
       "Playbook: production hand-over and asset delivery",
@@ -12955,9 +12955,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "5c83009e827ff1cd",
+      "a5dd577b9a897801",
       "craft",
-      15051
+      15044
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -12969,9 +12969,9 @@
      "request-to-brief.md": [
       "Playbook: turn a client request into an interna...",
       "We hold no meetings, calls or visits with clien...",
-      "90e1900e644a5d92",
+      "e6819aa7bb20198a",
       "craft",
-      5491
+      5478
      ],
      "roster-review.md": [
       "Playbook: roster review and a new sponsor's fir...",
@@ -13004,17 +13004,17 @@
      "weekly-meeting.md": [
       "Playbook: write the weekly update",
       "The standing weekly slot (same day and time) or...",
-      "f43cc280502f9f3c",
+      "156d8c1f1a90e7ce",
       "craft",
-      3757
+      3764
      ]
     },
     "sources.md": [
      "Sources",
      "Every source used in this pack, retrieved on th...",
-     "233a32cca64e3b3d",
+     "c6d385edb8ba1d69",
      "studies",
-     30350
+     30247
     ],
     "templates": {
      "account-plan.md": [
@@ -13027,9 +13027,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "ee2643459945c0db",
+      "db0e2de34e8d9755",
       "craft",
-      6337
+      6331
      ],
      "client-update.md": [
       "Template: client-update",
@@ -13061,10 +13061,10 @@
      ],
      "website-motion-choice.md": [
       "Template: website-motion-choice",
-      "The client picks one of three for the website (...",
-      "38e3074882c19499",
+      "The website moves in one of three ways (`LEDGER...",
+      "d0f6689290ec02a6",
       "craft",
-      1664
+      1574
      ],
      "work-request.md": [
       "Template: work-request",
@@ -13084,9 +13084,9 @@
     "uae.md": [
      "The UAE and the Account Manager's craft",
      "Verified: 2026-12-06 (calendar, hours and data-...",
-     "ff54bb0b13734bc0",
+     "c7bea08888bb8856",
      "craft",
-     6356
+     6374
     ]
    },
    "ai-search": {
@@ -15633,9 +15633,9 @@
      "daleel-access-checklist.md": [
       "Access checklist (`access-checklist`)",
       "on first and confirms by 2026-12-08.",
-      "f6a02675b0f019b1",
+      "cfa585dc0daa12a3",
       "studies",
-      5502
+      5449
      ],
      "g1-setup-marsa-dental.md": [
       "Worked example: set-up and audit for Marsa Dent...",
@@ -15703,9 +15703,9 @@
      "visibility-baseline-worked.md": [
       "Example: search and AI-search visibility baseli...",
       "Verified: 2026-12-10. Fixture client: Sahaab Sk...",
-      "32695cd288d20bdc",
+      "610f9b0e335a1c08",
       "studies",
-      6084
+      6086
      ]
     },
     "frameworks": {
@@ -15719,9 +15719,9 @@
      "assumed-path.md": [
       "The assumed path: a truthful brief that does no...",
       "Verified: 2026-12-11.",
-      "067a6d3983503369",
+      "d088724d8131eba0",
       "craft",
-      4121
+      4107
      ],
      "brand-asset-inventory.md": [
       "Brand asset inventory",
@@ -15845,9 +15845,9 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "7f4bf6a48323ec40",
+      "0346e66ad7e3ef15",
       "order-steps",
-      9225
+      9229
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
@@ -15887,9 +15887,9 @@
      "setup-search-console.md": [
       "Set-up: Search Console properties, verification...",
       "Verified: 2026-12-14 on the Search Console help...",
-      "e7fc7f693e477cc6",
+      "11ea10e41512a60f",
       "craft",
-      5650
+      5686
      ],
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
@@ -15962,9 +15962,9 @@
       "client-education.md": [
        "Client education: how the agency works and how...",
        "Use at welcome and again at day 14. A client wh...",
-       "ca063677696d939b",
+       "14129a2061d86cda",
        "studies",
-       2478
+       2486
       ],
       "competitor-baseline.md": [
        "Competitor and market baseline: share of search...",
@@ -16133,9 +16133,9 @@
      "discovery-interview.md": [
       "Playbook: read the intake and list what it must...",
       "Trigger: the client has submitted the intake sc...",
-      "fb6b8e5917c7a5e5",
+      "f55f23d0e54da6e1",
       "craft",
-      5802
+      5842
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -16147,9 +16147,9 @@
      "kickoff-meeting.md": [
       "Playbook: the kick-off note",
       "Verified: 2026-12-24. Trigger: paid, terms acce...",
-      "aebf85a515dd8396",
+      "7b7b83f71854d216",
       "craft",
-      6450
+      6446
      ],
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
@@ -16210,9 +16210,9 @@
      "write-client-brief.md": [
       "Playbook: write the client brief",
       "Trigger: the intake is read and its questions l...",
-      "d8e6608ce108b6bc",
+      "0544ffa750c0478d",
       "order-steps",
-      7934
+      7909
      ]
     },
     "sources.md": [
@@ -17676,9 +17676,9 @@
      "write-community-rules.md": [
       "Playbook: write the community rules",
       "A new client, a quarterly review, a level 3 or...",
-      "18de840deaad1a4a",
+      "256eb96ca07fa1cd",
       "studies",
-      6249
+      6246
      ],
      "write-reply-sets-and-holding-line.md": [
       "Write every reply set, greeting and holding line",
@@ -17954,9 +17954,9 @@
     "licence-record.md": [
      "The licence record: what to log for every asset",
      "Verified: 2026-12-14",
-     "5d06a1201096f91b",
+     "e418831b350a4178",
      "craft",
-     11693
+     11670
     ],
     "map-of-regulators.md": [
      "Map of regulators: who regulates a marketer, an...",
@@ -27532,9 +27532,9 @@
      "product-interface.md": [
       "Product interface in design: screens, labels, f...",
       "Verified: 2026-12-06",
-      "471f576382c97f8f",
+      "bc8004edf7f9113c",
       "craft",
-      6236
+      6246
      ],
      "register.md": [
       "Polished or creator style",
@@ -29669,9 +29669,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "94c118d3ee1cc6fc",
+     "b499b5ff2cab7c11",
      "order-steps",
-     14727
+     14710
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29784,9 +29784,9 @@
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
       "agents, with the fixture clients as accounts)",
-      "edf9d2d2942f913c",
+      "7c734105f1fbd23e",
       "studies",
-      4492
+      4495
      ],
      "tender-response-bahar.md": [
       "Example: a tender answered (fictional)",
@@ -29849,9 +29849,9 @@
      "collections-and-disputes.md": [
       "Collections, the legal route and dispute resolu...",
       "Verified: 2026-12-13. Read when an invoice is l...",
-      "3042a8aa51265553",
+      "f6d632f98f594663",
       "craft",
-      7009
+      6913
      ],
      "consult-answer.md": [
       "Answering a consult in 600 characters",
@@ -29863,9 +29863,9 @@
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
       "Verified: 2026-12-13. Read when drafting or rev...",
-      "fb6ab3fad00b7def",
+      "85af2991f8cdd198",
       "craft",
-      9684
+      9728
      ],
      "data-and-confidentiality.md": [
       "Data protection terms, confidentiality and rest...",
@@ -29919,9 +29919,9 @@
      "negotiation.md": [
       "Negotiation craft for an agency with a fixed pr...",
       "Verified: 2026-12-13. Read before any written t...",
-      "7e2e03a446e1b592",
+      "ad20cc0917e04b6e",
       "craft",
-      7189
+      7172
      ],
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
@@ -33887,9 +33887,9 @@
      "sop-daleel.md": [
       "Standard operating procedure (`sop`)",
       "Daleel's capacity is limited by technicians. Ma...",
-      "41a70fc5ed430fa1",
+      "7cbb51000a3ec0f0",
       "studies",
-      6145
+      6172
      ],
      "usage-report-nakhla.md": [
       "Usage report: what a job's paid calls cost (`us...",
@@ -33903,9 +33903,9 @@
      "access-management.md": [
       "Access management",
       "Verified: 2026-12-06",
-      "5e0b5156154e5422",
+      "b05eda870fa5e5e6",
       "craft",
-      7797
+      7799
      ],
      "ad-account-risk.md": [
       "Ad account and page risk",
@@ -34176,9 +34176,9 @@
       "status-uptime.md": [
        "Status and uptime: Uptime Kuma and Gatus",
        "Verified: 2026-12-14",
-       "d624fa169ccffc12",
+       "7cd54003ab5455d6",
        "studies",
-       4724
+       4671
       ],
       "workflow-open-source.md": [
        "Workflow automation: Activepieces and n8n, read...",
@@ -34214,9 +34214,9 @@
      "client-offboarding.md": [
       "Client offboarding and handback",
       "Verified: 2026-12-10",
-      "7d6948c8dda3363b",
+      "44b47116eaeab9f3",
       "craft",
-      8468
+      8461
      ],
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
@@ -37042,9 +37042,9 @@
       "procurement.md": [
        "Procurement: quotes, orders, milestones and neg...",
        "Verified: 2026-12-13",
-       "7934b9343692521c",
+       "5377ed4565bd295b",
        "studies",
-       5224
+       5215
       ],
       "production-coordination.md": [
        "Production coordination: shoots, call sheets an...",
@@ -37091,9 +37091,9 @@
       "website-delivery.md": [
        "Website and app delivery",
        "Verified: 2026-12-13",
-       "b397ec05e1475507",
+       "81ab6250cb1d8da2",
        "studies",
-       5345
+       5341
       ]
      },
      "m4": {
@@ -37189,9 +37189,9 @@
      "change-control.md": [
       "Control change",
       "Read this first when a client says \"can we go...",
-      "0988c316ae396b87",
+      "0e3a94535a7388e4",
       "craft",
-      8481
+      8457
      ],
      "client-input-chasing.md": [
       "Chase blocked client inputs",
@@ -37308,9 +37308,9 @@
      "scope-and-acceptance.md": [
       "Scope, requirements and acceptance",
       "is added; a client says \"that was always inclu...",
-      "f9a6497ffc8ec871",
+      "b582fd05671c108b",
       "craft",
-      6944
+      6928
      ],
      "stakeholder-map-and-contact-report.md": [
       "Template: stakeholder map, agenda, minutes and...",
@@ -37329,9 +37329,9 @@
      "tender-costing.md": [
       "Tender, RFP and bid costing",
       "tender, request for quotation or a new-business...",
-      "915b8693e6078ec4",
+      "d8a218e005048cb3",
       "craft",
-      7842
+      7863
      ]
     },
     "sources.md": [
@@ -37459,9 +37459,9 @@
       3011
      ],
      "logo-sheet.md": [
-      "Logo sheet: 20 points, pass 16, with floors",
+      "Logo sheet: 20 points, pass 18, with floors",
       "Use to score a logo or mark, ours or a referenc...",
-      "8132c617db35bd0a",
+      "fc9371a3ec9c2bcb",
       "review-bar",
       4345
      ],
@@ -39910,9 +39910,9 @@
       "meta-business-suite-map.md": [
        "Meta Business Suite: assets, roles and partner...",
        "Verified: 2026-12-13",
-       "f8967592b8e9cb0a",
+       "c8a35b9899f9f467",
        "studies",
-       3807
+       3853
       ],
       "pacing-models.md": [
        "Pacing models for short video",
@@ -40197,16 +40197,16 @@
      "assess-new-client.md": [
       "Playbook: assess a new client's social presence...",
       "The `client-brief` is signed off and the host s...",
-      "585db387f98cd05b",
+      "5fd84f5f71bca7b7",
       "craft",
-      12762
+      12773
      ],
      "boost-handoff.md": [
       "Playbook: choose what to boost and hand it to t...",
       "Weekly report review, or a campaign that needs...",
-      "3cc9ab2abbe8654c",
+      "60340d1322731b6a",
       "order-steps",
-      4921
+      4914
      ],
      "brand-collaborations.md": [
       "Playbook: brand-to-brand collaborations",
@@ -40592,9 +40592,9 @@
     "tools.md": [
      "Tools the role operates",
      "Verified: 2026-12-06",
-     "7dbbf57d00561857",
+     "fc3a42e8215c2932",
      "craft",
-     12623
+     12625
     ],
     "uae.md": [
      "The UAE: what changes in this craft",
@@ -45068,9 +45068,9 @@
     "software-demos.md": [
      "Filming software and product demonstrations",
      "Read when a video shows a website, an app, a da...",
-     "6cd85f70cc9ab019",
+     "e2be47a49fd86202",
      "craft",
-     10347
+     10365
     ],
     "sources.md": [
      "Sources",

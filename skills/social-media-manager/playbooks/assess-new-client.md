@@ -232,7 +232,7 @@ and the latest reviews read; an assessment of two to four pages.
 - Public reading shows posts, comments and visible counts; it does not
   show insights, which need admin access and hold only 90 days on
   Instagram [S157]. The assessment says "not seen" for reach, saves and
-  audience figures and asks for the screenshots, dated.
+  audience figures and uses only screenshots already given, dated.
 - Instagram's Account Status shows reach limits from originality and
   other rules [S15003]; read it only where the client's connection
   shows it, else say not seen. A flat account may be a limited one.

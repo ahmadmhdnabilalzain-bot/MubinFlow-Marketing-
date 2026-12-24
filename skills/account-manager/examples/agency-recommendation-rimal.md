@@ -97,7 +97,7 @@
 - Days 61 to 90
   - A lighter home page: one slider replaced by one picture (website).
     Owner: `web-developer`. From the client: theme access. Measured by:
-    page weight and the largest paint, in one lab look each period.
+    page weight and the largest paint, in one lab look before handover.
     Product today: after-connection (the store).
   - Reels of the roaster at work from your own footage (social). Owner:
     `social-media-manager`. From the client: footage of the roaster. We

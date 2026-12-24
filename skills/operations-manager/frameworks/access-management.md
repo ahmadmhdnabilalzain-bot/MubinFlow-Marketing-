@@ -129,7 +129,7 @@ week, including a weekend or a public holiday):
 5. Never guess passwords, log in as the leaver, or open a
    replacement account or payment profile.
 6. Only then ask the leaver, in writing, for the handover (accounts,
-   scheduled work, passwords held in their head). No answer does not
+   scheduled work, our own account passwords only). No answer does not
    reopen step 1.
 
 | Asset | Closed now (hour 1) | Waits for a second admin |

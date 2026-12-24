@@ -324,11 +324,11 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"02fe56ea7f",
+   "hash":"c9f03fd989",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
-   [1,1,"Logo sheet: 20 points, pass 16, with floors"],
+   [1,1,"Logo sheet: 20 points, pass 18, with floors"],
    [20,2,"Header"],
    [28,2,"The sheet"],
    [65,2,"Totals"],

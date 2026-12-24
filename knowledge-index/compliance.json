@@ -530,9 +530,9 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"6c0a9c0df3",
+   "hash":"ea900d3ee4",
    "tags":[
-   "licence","asset","paid","record","client","date","term","logos"
+   "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
    [1,1,"The licence record: what to log for every asset"],
    [16,2,"1. Why the record matters"],

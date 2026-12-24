@@ -468,10 +468,10 @@
   ]},
   {"file":
    "sop-daleel.md",
-   "hash":"33f38c87d2",
+   "hash":"e6e58c2529",
    "tags":[
-   "budgets","capacity","campaigns","stop","change","done","hours",
-   "steps"
+   "budgets","capacity","campaigns","change","stop","status","done",
+   "hours"
   ],"sections":[
    [1,1,"Standard operating procedure (sop)"],
    [10,2,"Identity"],
@@ -514,7 +514,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"38bebb4230",
+   "hash":"c9ed18b42d",
    "tags":[
    "access","accounts","admins","client","owner","assets","person",
    "tokens"
@@ -1052,9 +1052,9 @@
   ]},
   {"file":
    "status-uptime.md",
-   "hash":"edd153638d",
+   "hash":"647e9fdcfb",
    "tags":[
-   "monitoring","pages","status","alert","s10365","server","arabic",
+   "monitoring","pages","alert","s10365","status","server","arabic",
    "http"
   ],"sections":[
    [1,1,"Status and uptime: Uptime Kuma and Gatus"],
@@ -1126,7 +1126,7 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"20f0f03e20",
+   "hash":"ebc8d75dda",
    "tags":[
    "client","agency","account","data","assets","client's","list","record"
   ],"sections":[

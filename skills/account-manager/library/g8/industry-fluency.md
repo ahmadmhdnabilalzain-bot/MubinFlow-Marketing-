@@ -8,7 +8,7 @@ loses money, so the marketing is aimed at the lever that matters.
 
 ## Method: the five-line P&L
 
-Ask the client for the last year's figures, or build them from ratios:
+Take last year's figures from the interview, or build them from ratios:
 revenue; cost of goods; labour; rent and fixed costs; marketing; what
 remains. Then find the one number the sector watches.
 
@@ -51,8 +51,8 @@ remains. Then find the one number the sector watches.
 | Demand-bound | Reach and offer | Cost cuts do not grow it |
 | Cash-bound | Quick payback | Brand-building waits |
 
-The trap: quoting benchmarks you cannot source. Ask the client for their
-own numbers first.
+The trap: quoting benchmarks you cannot source. Use the client's own numbers
+from the interview first.
 
 Not legal advice or financial advice; confirm figures with the client's
 accountant.
