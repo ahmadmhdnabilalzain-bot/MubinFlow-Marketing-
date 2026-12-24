@@ -45,7 +45,6 @@ export function stageOf(copy, { pages, concept, assets }) {
   const calls = pages[0].copy.callsToAction ?? [];
   const groups = names.map((name, i) => ({
     product: { en: name, ar: name },
-    live: first.liveMark,
     note: first.demoLabel,
     action: first.actions?.find((a) => a.product === name)?.label,
     screens: screens[i],

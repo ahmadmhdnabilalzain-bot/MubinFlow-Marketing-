@@ -63,22 +63,8 @@
   "Notifications"
  ],
  "/client/job/[job]": [
-  "Approve this version",
-  "Ask for this change",
-  "Changes",
-  "Domain",
-  "Final approval",
-  "Host",
   "NO",
-  "Notifications",
-  "Payment",
-  "Registrar",
-  "Save",
-  "The build can start",
-  "The live site has not been checked yet",
-  "This order is paid",
-  "What should change",
-  "Where is the site hosted"
+  "Notifications"
  ],
  "/client/job/[job]/concepts": [
   "NO",

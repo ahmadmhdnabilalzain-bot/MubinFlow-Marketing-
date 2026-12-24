@@ -8,7 +8,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { cardFacts, cardPrompt, cardRefs } from './card-preview.mjs';
+import { cardFacts, cardRefs } from './card-preview.mjs';
+import { standInWriter, writerModel } from './card-prompt-write.mjs';
 import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
@@ -18,7 +19,8 @@ import { estimate, readPrices } from './preview-cost.mjs';
 import { withUsage } from './usage.mjs';
 
 // what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['judge:picture-product'];
+const ACTIONS = ['judge:picture-product', 'judge:web-concept',
+  'judge:page-layout', 'judge:logo-mark'];
 
 const ROOT = new URL('../../', import.meta.url);
 const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
@@ -47,19 +49,27 @@ export function shownCards(file, lines) {
 export function cardEstimate(n, model) {
   const e = estimate(readPrices(new URL('tools/lib/usage-prices.json',
     ROOT)), { writer: model, judge: model, n });
-  const base = n * (e.image + e.writer);
+  const w = estimate(readPrices(new URL('tools/lib/usage-prices.json',
+    ROOT)), { writer: writerModel(), judge: model, n });
+  // the prompt and its second reading, then the picture and its reading
+  const base = n * (e.image + e.writer + 2 * w.writer);
   return { base, worst: base * TRIES };
 }
 
 /** A stand-in picture and reading: the real plan, no network. */
-function standIns(cards, facts) {
+function standIns(cards, { facts, order, opts }) {
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
     + 'AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   const image = (a) => makeImage(a, { run: async () => ({ ok: true,
     files: [png], cost: 0 }) });
-  const ask = async ({ card }) => {
+  const ask = async (q) => {
+    if (q.prompting) return standInWriter(q);
+    const { card } = q;
     const c = cards.find((x) => x.id === card);
-    return { costUsd: 0, text: JSON.stringify({ faults: [], lines: [
+    const ids = cardRefs(c, order, opts).screens.map((s) => s.id);
+    return { costUsd: 0, text: JSON.stringify({ faults: [],
+      logo: { differences: [] },
+      screens: ids.map((id) => ({ id, differences: [] })), lines: [
       c.headline, c.lead, ...facts.products, ...facts.actions,
       ...facts.marks] }) };
   };
@@ -78,8 +88,7 @@ function preflight(cards, i, model) {
     r.reasons.push(...gate, ...(c.planWhy ? [c.planWhy] : []));
     if (r.reasons.length === 0) ready += 1;
     console.log(`  ${c.id}: ${r.reasons.join('; ') || `ready (screens: ${
-      ids.join(', ')}; wordmark ${path.basename(r.wmFile)}; prompt ${
-      cardPrompt(c, i.facts, ids).length} characters)`}`);
+      ids.join(', ')}; wordmark ${path.basename(r.wmFile)})`}`);
   }
   const e = cardEstimate(cards.length, model);
   console.log(`ESTIMATE cards-preview: ${cards.length} cards, USD ${
@@ -131,7 +140,7 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   const model = readerModel();
   if (opts.preflight) return preflight(cards, i, model);
   const s = paid ? await paidRun(cards, i, model) : await runCardPreviews(
-    cards, i, { ...standIns(cards, i.facts), model });
+    cards, i, { ...standIns(cards, i), model });
   report(s, i.out);
   if (s.passed < s.total) process.exitCode = 1;
 }

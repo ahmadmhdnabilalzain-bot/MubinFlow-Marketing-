@@ -37,3 +37,12 @@
   its length and plays only, which stand.
 - Code: the viewing step saved an answer although no video was attached. It
   should refuse an answer whose input tokens show no media.
+- docs/benchmarks/raw/reference-realtor/cost.md
+- docs/benchmarks/raw/reference-realtor/pending.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.
+
+Renamed sources in this unit: the rows carry the hash after a scripted
+name substitution on the text audited earlier; they were not reread.

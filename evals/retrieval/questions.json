@@ -2764,7 +2764,7 @@
       "The client wants us to plan a bulk promotional chat",
       "campaign; do we quote it?"
     ],
-    "expect": ["3a67d750405a"]
+    "expect": ["a82909343e16", "9c1e82244b71"]
   },
   {
     "id": "nc-07", "type": "none", "step": "make",

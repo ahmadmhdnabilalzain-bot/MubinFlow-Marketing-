@@ -11,9 +11,8 @@ can run: layers, rules, suppression, and the late-announcement drill.
 ## When to use, and when not
 
 Use to build the annual send calendar for a client and to review it
-each quarter. Do not use for a single campaign's creative timing
-([launch send](../../playbooks/launch-send.md)) or to state a date as
-fact: every moving date is an estimate until announced.
+each quarter. Do not use for a single campaign's creative timing, or to
+state a date as fact: every moving date is an estimate until announced.
 
 ## 1. The four layers
 

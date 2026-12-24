@@ -90,7 +90,8 @@ describe("live run: one bakery orders its logo and its website", () => {
       os.tmpdir(), "combo-zips-"));
     const story: string[] = [];
     const tell = (s: string) => story.push(s);
-    const { world, signUp, payAndStart, briefChat } = await journeys();
+    const { world, signUp, payAndStart, briefChat,
+      confirmLogoBrief } = await journeys();
     const w = await world({ freshSessions: true });
     const rec = pgRecords(w.db, w.h.time.iso);
     // 1. sign-up, then the logo order, form and payment (production door)
@@ -134,6 +135,7 @@ describe("live run: one bakery orders its logo and its website", () => {
     expect(at0).toMatchObject({ step: "concept" });
     // 4. the logo's five concepts are the ones shown; the client chooses
     // one, once, for both services
+    await confirmLogoBrief(w, client, logo.id);
     const work = await logoWorkOf(rec, client, logo.id);
     const shown = work.sets[0]!.concepts.map((c) => ({ id: c.id,
       headline: c.name, idea: c.note }));

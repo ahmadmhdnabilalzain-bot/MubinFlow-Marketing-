@@ -11,10 +11,11 @@ import { forCall } from './lib/actions.mjs';
 import { craftFor } from './lib/craft-handover.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
-import { readRecord, RECORD }
+import { readRecord, unbacked }
   from './lib/social-genfilm-models.mjs';
 import { PREPARED } from './lib/social-genfilm-prepared.mjs';
-import { filedTake, wholeList } from './lib/genfilm-prepared-kit.mjs';
+import { filedTake, wholeList, keptRecord }
+  from './lib/genfilm-prepared-kit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'prep-'));
 const PAID = ['portrait', 'speech', 'shot', 'music'];
@@ -22,7 +23,7 @@ const PAID = ['portrait', 'speech', 'shot', 'music'];
  * copy of the model record so a test never writes the repository's. */
 const real = (log, dir) => {
   const modelRecord = path.join(dir, 'record.json');
-  if (!fs.existsSync(modelRecord)) fs.copyFileSync(RECORD, modelRecord);
+  if (!fs.existsSync(modelRecord)) keptRecord(modelRecord);
   return { ...fakePorts(log), prepared: undefined, modelRecord };
 };
 // Muse makes 4 s at least, so both shots are 4 s here
@@ -239,3 +240,21 @@ test('takes are made of three framings at most, and the count is shown',
     assert.match(r.error, /3 framings at most, and 3 are used/);
     assert.deepEqual(paid, []);
   });
+
+test('5av: no model is fixed to a kind of shot: a shot with no person on '
+  + 'the default model needs a result on file too', async () => {
+  const { dir, list } = whole();
+  list.shotList.forEach((e) => { e.framing = 'wide'; });
+  const { r, paid } = await make(list, { dir });
+  assert.match(r.error, /shot s1: nothing backs its model/);
+  assert.match(r.error, /shot s2: nothing backs its model/);
+  assert.deepEqual(paid, []);
+});
+
+test('5av: a shot only one model can make needs no comparison', () => {
+  const shots = [{ shot: 's1', framing: 'wide', model: 'happy_wan' }];
+  const open = (plan) => unbacked(shots, plan, { entries: [] });
+  assert.deepEqual(open([{ id: 's1', seconds: 3 }]), []);
+  assert.deepEqual(open([{ id: 's1', seconds: 5, end: 'plate' }]), []);
+  assert.deepEqual(open([{ id: 's1', seconds: 5 }]), ['s1']);
+});

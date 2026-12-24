@@ -87,30 +87,30 @@ skills/creative-director/review-kits.md	148	8cb198d3c93f	-	0	List which files th
 skills/creative-director/sources.md	1575	23c6a61f66bd	-	0	Trace source tags used by creative director files to their pages
 skills/creative-director/templates/brand-guidelines.md	131	e4828cb3ccd1	4e2d56d34d7e	2	Fill a short, checkable brand guidelines document for a logo order
 skills/creative-director/templates/concept-cards.md	37	1ad9f120c5f2	-	0	Record twelve concept cards per client before pictures are made
-skills/creative-director/templates/council-record.md	63	bf762bd18e4f	-	0	Record council members, models and choices for a website concept
+skills/creative-director/templates/council-record.md	64	493531f6ffae	-	0	Record council members, models and choices for a website concept
 skills/creative-director/templates/creative-brief.md	186	5c41042c2543	66c674ace294	2	Fill a one-page brief with proof, languages and approvals
 skills/creative-director/templates/creative-direction.md	98	1c0d628d9e77	4e3f2a7a3256	2	Fill the campaign concept document for account manager sign-off
 skills/creative-director/templates/review-decision.md	102	230788401675	-	0	Record a dated sign-off or decline for one asset version
 skills/creative-director/templates/website-concept.md	151	b31371a4f2a7	6ddbbdcee705	5	Write five landing designs, then the chosen site's map and look
 skills/creative-director/tools.md	120	8fc5ab6cc791	2f9e3c188054	2	State the tools the role operates and those it lacks
 skills/creative-director/uae.md	169	052878f63774	d56f08f505b7	3	Apply UAE people, calendar and language facts to creative calls
-skills/crm-email-specialist/SKILL.md	249	86f670298809	7fd02b5af2dd	2	Define the advice-only email role, its limits and columns
+skills/crm-email-specialist/SKILL.md	230	a48e7944846b	-	2	Define the advice-only email role, its limits and columns
 skills/crm-email-specialist/checklists/flow-go-live.md	25	8fb33d657351	-	0	Check a flow before the client's team switches it on
 skills/crm-email-specialist/checklists/governance-review.md	37	eacfe9a92f2d	-	0	Audit caps, consent and ownership across a lifecycle set-up
-skills/crm-email-specialist/checklists/incident-containment.md	59	4d172044d71b	-	0	Contain a misdirected or harmful send and report it
+skills/crm-email-specialist/checklists/incident-containment.md	59	e465da254f31	6f949816f582	1	Contain a harmful message or list incident and tell people
 skills/crm-email-specialist/checklists/pre-send.md	66	0b82725f1020	eb37785f6d55	1	Check audience, links, rendering and release before any send
-skills/crm-email-specialist/checklists/signoff-review.md	26	e7a3ce0083b9	-	0	Confirm approvals and evidence before lifecycle work is signed off
-skills/crm-email-specialist/examples/daleel-renewal-email.md	111	05e67b318f87	-	0	Model a renewal reminder email for a home-care client
+skills/crm-email-specialist/checklists/signoff-review.md	26	e7a3ce0083b9	eb0de9d7c719	1	Confirm approvals and evidence before lifecycle work is signed off
+skills/crm-email-specialist/examples/daleel-renewal-email.md	111	05e67b318f87	7bce4f67fe16	1	Model a renewal reminder email for a home-care client
 skills/crm-email-specialist/examples/fanar-micro-budget.md	93	085cfcb6635b	8dad1fd109a8	1	Model honest advice when budget and list are tiny
-skills/crm-email-specialist/examples/raha-kids-launch-send.md	162	cac2e1c0282a	-	0	Model refusing an unconsented launch send and offering alternatives
+skills/crm-email-specialist/examples/raha-kids-launch-send.md	161	99744f2011b7	-	0	Model refusing an unconsented launch send and offering alternatives
 skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md	93	da0cd128fba7	-	0	Model assessing a coffee client's lifecycle from evidence
 skills/crm-email-specialist/examples/rimal-lifecycle-report.md	91	6317f3baaff3	-	0	Model reporting flow results with honest caveats
 skills/crm-email-specialist/examples/rimal-roastery-flows.md	137	fef2d45d54ac	42ccaa1b025c	1	Model welcome, basket and replenishment flows for a roaster
-skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md	116	b42f721a7f5c	-	0	Model a clinic WhatsApp offer plan with approvals and costs
+skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md	116	b42f721a7f5c	6f2ef55d7bb9	1	Model a clinic WhatsApp offer plan with approvals and costs
 skills/crm-email-specialist/examples/tharwa-nurture-scoring.md	139	0d1ff9cfb625	863919947465	1	Model lead scoring, routing and nurture for an advisory firm
 skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md	81	7e74d2610de7	-	0	Nurture slow business-to-business leads alongside the salesperson
 skills/crm-email-specialist/frameworks/bimi-records.md	88	dd42d98a4828	2ab23a56fdec	1	Publish the logo-in-inbox record safely around change freezes
-skills/crm-email-specialist/frameworks/chatbots-ai-replies.md	72	72e140e5b743	-	0	Decide what a bot may answer and what goes to people
+skills/crm-email-specialist/frameworks/chatbots-ai-replies.md	72	c6f0875190b1	-	0	Decide what a bot may answer and what goes to people
 skills/crm-email-specialist/frameworks/conversions-to-ad-platforms.md	81	d32491a51c01	-	0	Return CRM outcomes to ad platforms with consent and id capture
 skills/crm-email-specialist/frameworks/crm-bulk-and-flows.md	139	cd15912b448a	-	0	Import and upsert contacts without accidentally firing flows
 skills/crm-email-specialist/frameworks/crm-data-model.md	146	7a7dd3d57d79	-	0	Model contacts, companies and deals and merge duplicates safely
@@ -125,7 +125,7 @@ skills/crm-email-specialist/frameworks/engagement-merges-and-rule-checks.md	107	
 skills/crm-email-specialist/frameworks/flow-timing.md	137	dfc9622d916a	-	0	Set delays, quiet hours and per-platform skip behaviour in flows
 skills/crm-email-specialist/frameworks/frequency-sunset.md	192	37a15e83498f	-	0	Cap sends and retire inactive contacts without losing seasonal buyers
 skills/crm-email-specialist/frameworks/header-line-limits.md	76	8e29c7915a9d	-	0	Fold long headers and Arabic subjects within mail limits
-skills/crm-email-specialist/frameworks/health-reminders-recycled-numbers.md	85	60aa4e2e30bb	-	0	Send clinic reminders safely when numbers may have changed hands
+skills/crm-email-specialist/frameworks/health-reminders-recycled-numbers.md	84	87efeea2462c	-	0	Send clinic reminders safely when numbers may have changed hands
 skills/crm-email-specialist/frameworks/inline-images-cid.md	63	5262a630390d	cf634bae5bf3	1	Check inline image identifiers match between header and markup
 skills/crm-email-specialist/frameworks/lead-source-taxonomy.md	77	eb89907e1be3	-	0	Carry link sources into CRM fields to map revenue
 skills/crm-email-specialist/frameworks/lifecycle-models.md	49	c3d655928b0e	-	0	Pick stages that fit shop, service, business or blended clients
@@ -142,4 +142,4 @@ skills/crm-email-specialist/frameworks/stop-rules.md	102	c591be2bec50	-	0	Pause 
 skills/crm-email-specialist/frameworks/subject-lines.md	118	e4e5c34529cd	-	0	Write honest subjects and previews, Arabic checked before release
 skills/crm-email-specialist/frameworks/testing-small-lists.md	143	f69e401333c4	-	0	Decide whether a split test can learn anything on a list
 skills/crm-email-specialist/frameworks/volume-ramp.md	197	56b53a635b36	4770deb3cced	1	Grow send volume slowly for new domains and launches
-skills/crm-email-specialist/frameworks/whatsapp-cost-model.md	280	799953e45020	3b4273d522b5	1	Price WhatsApp messages by category and window before budgets
+skills/crm-email-specialist/frameworks/whatsapp-cost-model.md	280	99efe5ed2dd6	-	1	Price WhatsApp messages by category and window before budgets

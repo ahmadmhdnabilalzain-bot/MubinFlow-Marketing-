@@ -691,3 +691,29 @@ outfits; then film. Modest dress stays.
   the second reading still found faults the first had missed.)
 - A clash in the audit's own rows: keep both fault lists; for a row take
   the one whose hash fits the file on disk.
+
+## 24 December, 10:15Z
+
+- A message to a session deep in a long command is read only when that
+  command ends. When the owner has just answered, send it with priority
+  "now" and look a minute later that the work has truly begun; only then
+  tell the owner it is running.
+- Archive a finished session in the same turn its branch is joined: a
+  finished one shows to the owner as waiting for input.
+- A worker closes on the tests of its own files; GitHub runs the whole.
+
+## 24 December, 11:15Z
+
+- When the owner stops a call, check with `list_sessions` whether any of it
+  went through before saying what runs; then wait for a yes, do not resend.
+- Before telling the owner a mend is permanent, name the roads it covers,
+  the ones it does not, and the test that fails if the gap returns.
+
+## 24 December, 12:00Z
+
+- Tests that load TypeScript run as `node --import tsx --test`; without
+  it whole files fail on a missing module and look like a bad join.
+- Before adding a row to a JSON table, look whether the id is there:
+  writing 4pj anew in org/ledger-supersedes.json lost its text once.
+- `card` holds one rule card, `more` the further ones; the card fidelity
+  test names every clause that no card carries.

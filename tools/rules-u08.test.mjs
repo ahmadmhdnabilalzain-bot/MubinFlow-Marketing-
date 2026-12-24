@@ -74,8 +74,8 @@ test('4fr: runtime.json holds no Haiku off a mechanical seat', () => {
 });
 
 test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
-  const OPUS_SET = ['account-manager', 'client-onboarding',
-    'creative-director', 'generation-specialist', 'graphic-designer',
+  const OPUS_SET = ['client-onboarding', 'creative-director',
+    'generation-specialist', 'graphic-designer',
     'managing-director', 'sound-designer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
@@ -92,14 +92,15 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
   assert.ok(missing(bad, CONDUCT).length);
 });
 
-// 4hg: every agent runs Sonnet but the managing director, the client
-// agents (4lf), the creative director (4na) and the final-prompt
+// 4hg: every agent runs Sonnet but the managing director, client
+// onboarding (4lf; the account manager is Sonnet, 5bn), the creative director
+// (4na) and the final-prompt
 // writers (generation-specialist, graphic-designer, sound-designer).
-test('4hg: the Opus set is these seven and the runner note says so', () => {
+test('4hg: the Opus set is these six and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
     .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
-  assert.deepEqual(opus, ['account-manager', 'client-onboarding',
-    'creative-director', 'generation-specialist', 'graphic-designer',
+  assert.deepEqual(opus, ['client-onboarding', 'creative-director',
+    'generation-specialist', 'graphic-designer',
     'managing-director', 'sound-designer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
@@ -107,7 +108,7 @@ test('4hg: the Opus set is these seven and the runner note says so', () => {
   bad.models['costing-analyst'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
     .filter(([, v]) => v === 'claude-opus-5-6').length;
-  assert.equal(got, 8, 'an extra Opus agent changes the set');
+  assert.equal(got, 7, 'an extra Opus agent changes the set');
 });
 
 // 4fl: use the installed skills and plugins without asking.

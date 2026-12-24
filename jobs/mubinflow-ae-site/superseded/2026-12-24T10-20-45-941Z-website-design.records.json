@@ -1,0 +1,193 @@
+{
+  "records": [
+    {
+      "artifact": "website-design",
+      "role": "generation-specialist",
+      "kind": "make",
+      "design": "card-s-3",
+      "model": "claude-sonnet-5-6",
+      "loop": {
+        "version": 1,
+        "job": "INT-mubinflow-ae-site:website-design",
+        "kind": "picture",
+        "service": "website",
+        "pool": {
+          "segments": [
+            {
+              "id": "website/rules",
+              "sha": "de888126be68f2e2"
+            },
+            {
+              "id": "website/order-steps",
+              "sha": "26e0dd0042928b63"
+            }
+          ]
+        },
+        "draftModel": "claude-sonnet-5-6",
+        "reviewModel": "claude-opus-5-6",
+        "steps": [
+          {
+            "name": "pool",
+            "status": "done"
+          },
+          {
+            "name": "draft",
+            "status": "done"
+          },
+          {
+            "name": "review",
+            "status": "done"
+          },
+          {
+            "name": "adjust",
+            "status": "done"
+          },
+          {
+            "name": "final",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "step": "draft",
+            "model": "claude-sonnet-5-6",
+            "segments": [
+              "de888126be68f2e2",
+              "26e0dd0042928b63"
+            ]
+          },
+          {
+            "step": "review",
+            "model": "claude-opus-5-6",
+            "segments": [
+              "de888126be68f2e2",
+              "26e0dd0042928b63"
+            ]
+          },
+          {
+            "step": "review",
+            "model": "claude-opus-5-6",
+            "segments": [
+              "de888126be68f2e2",
+              "26e0dd0042928b63"
+            ]
+          },
+          {
+            "step": "adjust",
+            "model": "claude-sonnet-5-6",
+            "segments": [
+              "de888126be68f2e2",
+              "26e0dd0042928b63"
+            ]
+          }
+        ],
+        "adjustments": [
+          {
+            "what": "Replace the invented product screens with the supplied files, placed as finished pictures with their own words and figures unchanged. The render redraws them with garbled labels such as 'Prodangs Details', 'Tneeline' and 'Papescan Support'.",
+            "where": "Hero, all six screens in the left and right stacks",
+            "rule": "ui-bans-2 C: no melted or garbled text and no fake dashboards; signed brief: real Insurance Brokers app screenshots",
+            "outcome": "applied",
+            "reason": "The prompt now treats each attached screen as a fixed picture layer, with no redrawing, retyping or substitutes. A prompt can't guarantee this, so compare every rendered screen with its file, or composite the files afterwards. The brief records no Marketing screenshots, so confirm the two Marketing files are approved and attached."
+          },
+          {
+            "what": "Remove the placeholder Latin text ('Lorem ipsum dolor sit amet') from the calendar's side cards. Show only the content of the supplied marketing-content-calendar file.",
+            "where": "Right stack, front screen, timeline cards",
+            "rule": "ui-bans-3 item 141: no lorem ipsum; signed brief: no placeholders",
+            "outcome": "applied",
+            "reason": "Side cards and content may come only from the supplied calendar file, and filler or placeholder text is excluded."
+          },
+          {
+            "what": "Remove the invented dollar figures ('$904,10', '$35.00', '$182.00') and the table amounts that do not add up. Only figures inside the supplied screenshots may appear.",
+            "where": "Left stack, front screen, metric row and table",
+            "rule": "ui-bans-2 C: no numbers that do not add up; ui-bans-3 item 155 and its Part 2 ruling: amounts carry AED",
+            "outcome": "applied",
+            "reason": "No amounts, metrics or table figures may appear unless they are already in a supplied screenshot."
+          },
+          {
+            "what": "Remove the file names shown as lettering: 'client-claims', 'company-medical', 'company-fleet', 'broker-home', 'marketing-concepts' and 'marketing-content-calendar', and the page titles built from them such as 'Broker-Home'. State in the prompt that file names are instructions only.",
+            "where": "Title bars and page headings of all six screens",
+            "rule": "ui-bans-3 item 40: no unformatted slugs in visible copy",
+            "outcome": "applied",
+            "reason": "File names are declared instructions only, never lettering, and no page titles may be built from them."
+          },
+          {
+            "what": "Remove the added grey window frames and title bars around each screen. Show the screens bare with one small corner radius, so there is no frame inside a frame inside the browser window.",
+            "where": "Hero, both screen stacks",
+            "rule": "ui-bans 1: no box-in-box; ui-bans-3 items 2 and 19",
+            "outcome": "applied",
+            "reason": "Screens are bare, with one 8 px corner radius and no window frames or title bars."
+          },
+          {
+            "what": "Give both stacks the same width, top line and bottom line. The left stack ends near y 990 and the right near y 854, which leaves the right column empty below.",
+            "where": "Hero, left and right groups",
+            "rule": "Concept card-s-3, hero: equal height",
+            "outcome": "applied",
+            "reason": "Both stacks share a 576 px width, a top line at y 288 and a bottom line at y 792."
+          },
+          {
+            "what": "Align the side edges of the stacked screens and step each one up by the same amount. The left stack now shifts left and right at random and reads as untidy.",
+            "where": "Left stack, and the offset pair on the right",
+            "rule": "ui-bans 1: Swiss-grid alignment; ui-bans-3 item 11: 4 or 8 px spacing scale",
+            "outcome": "applied",
+            "reason": "Side edges align. The left stack uses three equal 48 px upward steps. The right pair uses one 144 px step so both stacks keep the same top and bottom."
+          },
+          {
+            "what": "Replace the outlined 'Live' pills with a 4 px #F7C948 dot and the plain word 'Live' in #F4F6F8, with no fill and no outline.",
+            "where": "Beside both product names",
+            "rule": "ui-bans-2 A4: a 4 px dot and neutral text; ui-bans-3 item 100: no badge styled like a button",
+            "outcome": "applied",
+            "reason": "Each status is now a 4 px yellow dot and the plain word Live, with no fill or outline."
+          },
+          {
+            "what": "Bring the two buttons together as one pair, 16 px apart, with equal width and height. They now sit about 76 px apart at different widths, so the second action looks detached.",
+            "where": "Hero, middle column, below the lead",
+            "rule": "ui-bans-3 items 11 and 188: spacing scale and consistent buttons; concept hero: both actions together",
+            "outcome": "applied",
+            "reason": "The buttons are one centred pair, both 480 by 56 px, 16 px apart."
+          },
+          {
+            "what": "Set the headline flat in #F4F6F8 with no shadow behind the letters.",
+            "where": "Hero, middle column, headline",
+            "rule": "ui-bans 2: no muddy drop shadows; ui-bans-3 item 42",
+            "outcome": "applied",
+            "reason": "The headline is flat, with no shadow, glow or effect."
+          },
+          {
+            "what": "Split the twelve column ticks into three groups of four with a wider gap between groups, so the specimen shows the layout the first screen uses. They are now evenly spaced.",
+            "where": "Specimen strip, Grid",
+            "rule": "Concept card-s-3, layout: three equal columns; job: the board shows the grid system",
+            "outcome": "applied",
+            "reason": "The twelve ticks are in three groups of four, with a clearly wider gap between groups."
+          }
+        ],
+        "status": "final",
+        "render": {
+          "model": "nano_banana_3",
+          "route": "fal"
+        },
+        "ownerLift": {
+          "ledger": "4yq",
+          "words": "allow all"
+        },
+        "finalHash": "e89d7a457e19d50e2649a8b36f58bd89f44099201ab556220bb52d6fc2064c2d"
+      },
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/pictures/website-design-card-s-3.png"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T13:21:52.558+04:00",
+      "finished": "2026-12-22T13:24:22.761+04:00",
+      "costUsd": 1.5481189,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "pictures/website-design-card-s-3.png": "v2:e89d7a457e19d50e2649a8b36f58bd89f44099201ab556220bb52d6fc2064c2d"
+      }
+    }
+  ],
+  "awaiting": null
+}

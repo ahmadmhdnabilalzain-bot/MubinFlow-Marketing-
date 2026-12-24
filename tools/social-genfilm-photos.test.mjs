@@ -7,10 +7,10 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
-import { header } from './lib/genfilm-prepared-kit.mjs';
+import { header, keptRecord }
+  from './lib/genfilm-prepared-kit.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
-import { RECORD } from './lib/social-genfilm-models.mjs';
 import { madeFile, readMade } from './lib/social-genfilm-prepared.mjs';
 import { attachFile, filesOfOrder } from './lib/social-motion-files.mjs';
 
@@ -53,7 +53,7 @@ async function make(list, files = {}) {
   const dir = tmp();
   const log = [];
   const modelRecord = path.join(dir, 'record.json');
-  fs.copyFileSync(RECORD, modelRecord);
+  keptRecord(modelRecord);
   const d = { ...fakePorts(log), prepared: undefined, modelRecord,
     parts: partsDoors(log, { list }) };
   const r = await makeGenFilm({ w: { film: FILM }, plate: header(90, 160),

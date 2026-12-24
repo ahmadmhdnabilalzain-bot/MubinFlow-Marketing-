@@ -2,8 +2,8 @@
 
 **Advice only: not a service we sell.**
 
-Use from the first minute of a mis-send or deliverability incident
-([playbook](../playbooks/incident-misend-deliverability.md)). Tick with
+Use from the first minute of a mis-send or deliverability incident.
+Tick with
 a time; a gap is written as "not known".
 
 ## Contain
@@ -38,7 +38,7 @@ a time; a gap is written as "not known".
       unaffected group joined too: mismatches ____
 - [ ] Items that are health or financial counted: ____
 - [ ] Customer asking for advice referred to the named professional
-- [ ] Owner told with the filled message in the playbook
+- [ ] Owner told what happened, the counts above and what is stopped
 - [ ] Holding statement is facts only; no "no personal data"
 - [ ] Counsel reached for notification duties; no contact before
 

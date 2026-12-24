@@ -62,7 +62,10 @@ let refusal = null;
 
 /** A paid call that was not sent, and why. */
 export class UsageRefusal extends Error {
-  constructor(message) { super(`usage refused: ${message}`); }
+  constructor(message) {
+    super(`usage refused: ${message}`);
+    this.name = "UsageRefusal";
+  }
 }
 
 /** The most recent refusal of this process (the seam of an adapter
@@ -365,7 +368,7 @@ function toLine(c, r, e, o) {
 
 /** The knowledge door (LEDGER 4sk): what a call of this caller's role
  * carries, or a refusal that is logged and thrown. */
-function doorOf(c, dir) {
+export function doorOf(c, dir) {
   const a = actionContext();
   const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
   const order = c.order ?? readOrderId(dir) ?? undefined;

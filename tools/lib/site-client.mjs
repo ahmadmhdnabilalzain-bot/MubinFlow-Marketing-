@@ -47,7 +47,7 @@ export function contentOf(artifact, body) {
 /** The first screen's words, shown as the first thing to approve. */
 function screenPage(s) {
   const lines = [s.headline, s.lead, ...s.actions.map((a) => a.label),
-    s.liveMark, s.demoLabel, ...s.menu].filter(Boolean);
+    s.demoLabel, ...s.menu].filter(Boolean);
   const text = (lang) => lines.map((l) => l[lang]).join('\n');
   return { path: 'first-screen', heading: 'First screen', english: text('en'),
     arabic: text('ar') };

@@ -2,9 +2,9 @@
 
 Dated 2026-12-10. Owner rule (`LEDGER.md` 4db): no cheap models, no draft
 ladders. For each kind of media we name the one best model or tool, the
-fall-back, the route we have and the access we lack. Part 2 is
-`best-tools-2.md` (sound, upscaling, 3D, editing, captions, grading, and
-the access list). The jobs come from `standard.md`, `capability-gaps.md`
+fall-back and the route we have. Part 2 is `best-tools-2.md` (sound,
+upscaling, 3D, editing, captions and grading). The jobs come from
+`standard.md`, `capability-gaps.md`
 and `capability-gaps-2.md`.
 
 The boards below are evidence of 2026-12-10. Later rulings replace the
@@ -125,8 +125,7 @@ Boards (Artificial Analysis, 2026-12-10, with audio, interval):
 
 Reached through Higgsfield: Seedance 2.5, Wan 3.0, MAGI-2, Kling 4.0,
 MiniMax H3, FLUX 3 Video, Cinema Studio 4.0, Gemini Omni Flash 1.2
-(also on the Gemini relay). Not reached: Agnes, Utopai X, Boreal-H3,
-HeyGen Video 1 (see part 2, "Access we lack").
+(also on the Gemini relay).
 
 Rule: client video is made only by Muse Video 2 or Happy Wan (not Prime),
 chosen per shot from kept results, else by a small costed test of the

@@ -1,7 +1,7 @@
 # Template: council-record
 
 The record of the concept council of a website order (`LEDGER.md` 4lm
-steps 3 and 4). At least three members on at least two model vendors
+steps 3 and 4). At least three members on at least two different models
 brainstorm the sector, what makes the site attractive and the extra value
 we can give, draft whole-page concepts, cross-review, and return five.
 The whole council is timed: about two minutes, five at most; a longer run
@@ -22,7 +22,8 @@ Where something does not apply write "Not applicable:" and why.
 - Sign-off: `operations-manager`, YYYY-MM-DD
 
 ## Members
-At least three, on at least two vendors. Vendor: anthropic | google |
+At least three, on at least two different models (one vendor may
+supply both). Vendor: anthropic | google |
 openai | other.
 | Id | Vendor | Model |
 |----|--------|-------|

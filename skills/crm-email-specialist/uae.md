@@ -77,7 +77,6 @@ for this craft.
   applies only once the client confirms it in writing [judgment];
   screen every promotional list against
   the register. Gateways add their own sender registration steps [S66].
-- Details and the playbook: [SMS](playbooks/sms-marketing.md).
 
 ## Data and consent
 

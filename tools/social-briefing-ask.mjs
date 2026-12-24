@@ -6,7 +6,7 @@
 // and no Opus. Every call logs expected and actual cost; nothing is
 // capped (4ui), an overrun is flagged.
 import { spawnClaude } from "./lib/claude-spawn.mjs";
-import { withKnowledge } from "./lib/model-door.mjs";
+import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
 // what these calls make or judge, for the guides (4zn)
@@ -72,7 +72,7 @@ function doorTry(ctx, system, task, query) {
   return withUsage(ctx, () => gatedCommand({ provider: "anthropic", model:
     MODEL, query, estimateUsd: 0.7 }, async (k) => {
     const j = await plainRun(withKnowledge(system, k),
-      [k.guides, task].filter(Boolean).join("\n\n"));
+      withPassages(task, k));
     const u = j.usage ?? {};
     return { costUsd: j.total_cost_usd ?? 0, text: j.result.trim(),
       kind: "agent", requestId: j.session_id, units: { tokensIn:

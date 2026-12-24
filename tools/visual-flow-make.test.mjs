@@ -210,9 +210,11 @@ test('the brief waits for the client: the typed word signs, nothing '
   assert.match(by.out, /REFUSED signoff-self-signed: /);
   assert.ok(!read(w.file).signed.includes('client-brief'));
   const ok = await run('signoff', w.file, 'client-brief',
-    { typed: 'Confirmed' });
+    { typed: 'Confirmed', said: 'Asked "Sign?": "brief confirmed"' });
   assert.equal(ok.code, 0, ok.out);
   order = read(w.file);
+  assert.match(order.records.findLast((r) => r.artifact === 'client-brief')
+    .said, /brief confirmed/);
   assert.ok(order.signed.includes('client-brief'));
   assert.deepEqual(order.awaiting, []);
   const doc = read(path.join(w.dir, 'docs', 'client-brief.json'));

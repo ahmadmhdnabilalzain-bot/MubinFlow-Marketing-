@@ -122,5 +122,6 @@ export const ALLOW = [
     ['rules-assets.mjs', 'b.length > 24'],
     ['rules-assets.mjs', 'b.length > 10'],
     ['rules-assets.mjs', 'b.length > 30'],
+    ['pool-reach.mjs', 'l.length >= 30'], // a line long enough to know
   ]),
 ];

@@ -3,7 +3,7 @@
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
-import { listFaults, standInFaults } from './social-piece-faults.mjs';
+import { listFaults } from './social-piece-faults.mjs';
 import { refusedFaults } from './social-refused.mjs';
 import { claimFaults } from './social-positioning.mjs';
 import { bestLeft, buyerNo, VERSIONS } from './social-best.mjs';
@@ -14,6 +14,8 @@ import { languagesOf, strayArabic } from './social-languages.mjs';
 import { layoutReasons, leftToDesigner } from './social-layout-seam.mjs';
 import { DESIGNED } from './social-order-kept.mjs';
 import { withPiece } from './action-steps.mjs';
+import { inRuleStep } from './rule-binding.mjs';
+import { isFilm } from './social-film.mjs';
 
 export function judgingDoors(k) {
   const {
@@ -54,7 +56,7 @@ export function judgingDoors(k) {
     return stranger && lay && DESIGNED.has(w.kind) && pics[0]
       ? { ...read, stranger: await look(c, o, w, pics.slice(0, 1)) } : read;
   };
-  const designed = async (c, o, w0, asked, id = 'p1', idea = '',
+  const design = async (c, o, w0, asked, id = 'p1', idea = '',
     locked = false) => {
     const had = fs.existsSync(sidecar(c, o, id))
       ? written(c, o, id).design : undefined;
@@ -74,7 +76,7 @@ export function judgingDoors(k) {
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
-      why.push(...standInFaults(cur, b), ...listFaults(cur));
+      why.push(...listFaults(cur));
       if (b.positioning) why.push(...refusedFaults(set.things, cur,
         set.passed));
       why.push(...claimFaults(cur, b.positioning, b));
@@ -121,5 +123,8 @@ export function judgingDoors(k) {
         design: normaliseDesign(cur.design, langs) });
     }
   };
+  // the designer and the readers of a post read one rule prefix (4vc)
+  const designed = (c, o, w0, ...rest) => inRuleStep(
+    isFilm(w0) ? 'film' : 'social-design', () => design(c, o, w0, ...rest));
   return { look, coldLook, reading, buyerLook, seenBy, designed };
 }

@@ -1002,20 +1002,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5at",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "One method guide in the film agents' calls, and a paid shot refused",
-   "while any prepared part of the film is missing."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-refs.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5au",
   "grade": "partial",
   "unit": "w-film-audit",
@@ -1025,34 +1011,6 @@
   ],
   "files": [
    "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5av",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "The model of each shot is chosen from kept side-by-side results or a",
-   "small test of both; a test fails when a shot has neither on file."
-  ],
-  "files": [
-   "tools/lib/social-genfilm.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5aw",
-  "grade": "partial",
-  "unit": "w-maker-guides",
-  "plan": [
-   "A record of each maker page and line of advice for every allowed model;",
-   "a check fails when a page, a line or its hand-over is missing."
-  ],
-  "files": [
-   "org/craft-handover.json"
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
@@ -1236,6 +1194,204 @@
   ],
   "files": [
    "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bm",
+  "grade": "partial",
+  "unit": "w-models-5-6",
+  "plan": [
+   "Move the app default and the guide check to the pair; a call to any",
+   "other name is refused before it is paid, with a test."
+  ],
+  "files": [
+   "packages/host-prod/src/config.ts",
+   "tools/lib/action-gaps.mjs",
+   "tools/model-ids.test.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bo",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "Sign version 11 with his words and open the new round; a test fails",
+   "when Projects or Insurance Brokers does not lead to the form."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bp",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "File the pick with his words; a round of concepts cannot be",
+   "shown until a reader's check against the rules is on record."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bq",
+  "grade": "partial",
+  "unit": "w-concept-gates",
+  "plan": [
+   "An agent writes each prompt from the guide, a review adjusts it;",
+   "a picture call without that record is refused by a test."
+  ],
+  "files": [
+   "tools/lib/card-preview.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5br",
+  "grade": "partial",
+  "unit": "w-meaning-check",
+  "plan": [
+   "An agent reads the whole section and judges by meaning;",
+   "a test fails when a word alone drops a draft."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bs",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "An agent picks each screen by what it tells a stranger; the",
+   "opening's panels are pressed and entered; tests on each."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bt",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "File the choice on the order; the build refuses another depth",
+   "for it; the owner tries the opening on laptop and phone."
+  ],
+  "files": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bu",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The depth is chosen with the pick; a test fails on a step after",
+   "the pick that asks the client; blind runs prove the plan alone."
+  ],
+  "files": [
+   "tools/lib/card-path.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bv",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "The interview asks by kind of business, files what comes and",
+   "captures public pages; concepts wait for it; tests on each."
+  ],
+  "files": [
+   "org/intake/website.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bw",
+  "grade": "partial",
+  "unit": "w-agent-tools",
+  "plan": [
+   "A needs list worked backwards and a stranger's check; a table of",
+   "steps and tools that fails on a step with no reachable tool."
+  ],
+  "files": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bx",
+  "grade": "partial",
+  "unit": "w-practice-clients",
+  "plan": [
+   "Practice clients, blind judges, a release gate on the last round,",
+   "and a second reader on each reply; the stranger before payment."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5by",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "Take the stages, fixed order and set wordings out of the interview",
+   "in every service; the agent ends it, a second check agrees."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bz",
+  "grade": "partial",
+  "unit": "w-live-chat",
+  "plan": [
+   "Words kept at once, the turn runs behind, live signs, a word within",
+   "3 minutes, one history; a check that no code resets a chat."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ca",
+  "grade": "partial",
+  "unit": "w-review-today",
+  "plan": [
+   "Every price 0 in the one price file; a live order stops before",
+   "payment, a practice order runs through; no figure is shown."
+  ],
+  "files": [
+   "org/prices.json"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

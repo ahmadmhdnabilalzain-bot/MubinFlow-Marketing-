@@ -19,6 +19,7 @@ import {
 import { measureVideo } from './lib/motion-measure.mjs';
 import { hashOf, noteProblems, readNote } from './lib/motion-notes.mjs';
 import { jobDir, nowUae, readCap, writeCap } from './lib/usage.mjs';
+import { assertStudyWatch } from './lib/film-watch-hold.mjs';
 import { ensureSectorNotes, refusal } from './lib/sector-notes.mjs';
 
 const VALUE = new Set(['--cap', '--jobs-root', '--sector']);
@@ -59,6 +60,7 @@ async function one(file, a, usage) {
   if (have && !a.redo && noteProblems(have).length === 0) {
     return { file, hash, status: 'kept', words: have.words };
   }
+  assertStudyWatch();
   const r = await describeVideo(file, { usage, date: nowUae() });
   if (r.note) {
     return { file, hash, status: 'written', words: r.note.words,

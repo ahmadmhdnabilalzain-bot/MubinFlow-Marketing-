@@ -4,31 +4,75 @@
 // the ask again by removing its file.
 import fs from 'node:fs';
 import path from 'node:path';
+import { UsageRefusal } from './usage.mjs';
 
 export const ASKS = 2;
 
-const file = (dir, key) => path.join(dir, 'asks', `${key}.json`);
-const read = (f) => (fs.existsSync(f)
-  ? JSON.parse(fs.readFileSync(f, 'utf8')) : { sent: 0 });
-function write(f, v) {
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, JSON.stringify(v));
+/** A count kept in the one-file form (`<at>.json`), read once and moved
+ * into the folder; the old file goes only when the new ones stand. */
+function carry(at) {
+  const old = `${at}.json`;
+  let was;
+  try {
+    was = JSON.parse(fs.readFileSync(old, 'utf8'));
+  } catch (e) {
+    if (e.code === 'ENOENT') return;
+    throw e;
+  }
+  fs.mkdirSync(at, { recursive: true });
+  for (let n = 1; n <= Math.min(was.sent, ASKS); n += 1) {
+    try {
+      fs.writeFileSync(path.join(at, `${n}.json`),
+        JSON.stringify(was.why ? { why: was.why } : {}), { flag: 'wx' });
+    } catch (e) {
+      // another process is moving the same count
+      if (e.code !== 'EEXIST') throw e;
+    }
+  }
+  fs.rmSync(old, { force: true });
 }
+
+/** Takes a free send: one file each, made only if it is not there, so
+ * two processes never take the same one. Null when both are taken. */
+function take(at) {
+  fs.mkdirSync(at, { recursive: true });
+  for (let n = 1; n <= ASKS; n += 1) {
+    const f = path.join(at, `${n}.json`);
+    try {
+      fs.writeFileSync(f, '{}', { flag: 'wx' });
+      return f;
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+    }
+  }
+  return null;
+}
+
+const whyOf = (at) => fs.readdirSync(at).map((f) => {
+  // a send still out has no reason yet
+  const text = fs.readFileSync(path.join(at, f), 'utf8');
+  return text.startsWith('{"why"') ? JSON.parse(text).why : null;
+}).find(Boolean);
 
 /** Counts one send of `key`. Returns why it is refused, or the ways to
  * close it: `done` (answered), `failed(why)`, `unsent` (nothing went). */
 export function asking(dir, key) {
-  const f = file(dir, key);
-  const was = read(f);
-  if (was.sent >= ASKS) return { refused: `it was asked twice and failed `
-    + `twice (${was.why ?? 'no answer was kept'}): held, and no more is `
-    + `asked until a person removes ${f}` };
-  write(f, { ...was, sent: was.sent + 1 });
+  const at = path.join(dir, 'asks', key);
+  carry(at);
+  const f = take(at);
+  if (!f) return { refused: `it was asked twice and failed `
+    + `twice (${whyOf(at) ?? 'no answer was kept'}): held, and no more is `
+    + `asked until a person removes ${at}` };
+  const unsent = () => fs.rmSync(f, { force: true });
   return {
-    done: () => fs.rmSync(f, { force: true }),
-    failed: (why) => write(f, { sent: was.sent + 1,
-      why: String(why) }),
-    unsent: () => (was.sent ? write(f, was)
-      : fs.rmSync(f, { force: true })),
+    done: () => fs.rmSync(at, { recursive: true, force: true }),
+    // refused by the spend gate: nothing went, nothing was charged
+    failed: (why) => {
+      if (why instanceof UsageRefusal) return unsent();
+      fs.mkdirSync(at, { recursive: true });
+      return fs.writeFileSync(f,
+        JSON.stringify({ why: String(why?.message ?? why) }));
+    },
+    unsent,
   };
 }

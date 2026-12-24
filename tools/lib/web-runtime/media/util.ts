@@ -72,3 +72,31 @@ export async function settle(block: Block, kept: Element[],
   const back = tuck(kept);
   return { dispose: () => { extra(); block.dispose(); back(); } };
 }
+
+/** Waits until the element is within a screen of the view. */
+export function near(el: Element) {
+  let watch: IntersectionObserver | undefined;
+  const seen = new Promise<void>((done) => {
+    watch = new IntersectionObserver((all) => {
+      if (all.some((e) => e.isIntersecting)) { watch!.disconnect(); done(); }
+    }, { rootMargin: "100% 0px" });
+    watch.observe(el);
+  });
+  return { seen, stop: () => watch!.disconnect() };
+}
+
+/** Mounts once the host is near: the page's load asks for nothing heavy.
+ * What goes wrong later leaves the still and says so on the host. */
+export function whenNear(host: HTMLElement,
+  run: () => Promise<Done> | Done): Done {
+  const wait = near(host);
+  let done: Done | undefined, gone = false;
+  wait.seen.then(async () => {
+    done = await run();
+    if (gone) done.dispose?.();
+  }).catch((e: unknown) => {
+    console.warn(`[mf] kept its still: ${String(e)}`);
+    host.setAttribute("data-mf-state", "fallback");
+  });
+  return { dispose: () => { gone = true; wait.stop(); done?.dispose?.(); } };
+}

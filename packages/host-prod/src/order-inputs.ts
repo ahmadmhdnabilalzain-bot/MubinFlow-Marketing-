@@ -75,12 +75,15 @@ async function approvedBrief(h: ProdHost, client: string, job: string) {
 /** Puts the approved brief on the order's records, once. */
 export async function briefOnOrder(h: ProdHost, client: string,
   job: string, orderFile: string): Promise<void> {
-  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
-    { records?: { artifact: string }[] };
-  const records = order.records ?? [];
-  if (records.some((r) => r.artifact === BRIEF)) return;
+  type Kept = { records?: { artifact: string }[] };
+  const read = () => JSON.parse(fs.readFileSync(orderFile, "utf8")) as Kept;
+  const has = (o: Kept) => o.records?.some((r) => r.artifact === BRIEF);
+  if (has(read())) return;
   const doc = await approvedBrief(h, client, job);
-  if (!doc) return;
+  // read again: a payment may have been put on the file meanwhile
+  const order = read();
+  if (!doc || has(order)) return;
+  const records = order.records ?? [];
   const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
@@ -93,9 +96,10 @@ export async function briefOnOrder(h: ProdHost, client: string,
  * translated, never the client's id. */
 export async function namesOnOrder(h: ProdHost, client: string,
   orderFile: string): Promise<void> {
+  const a = await h.ports.store.get(client, "signup-account", client);
+  // read after the wait: a payment may have been put on the file
   const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
     { names?: object };
-  const a = await h.ports.store.get(client, "signup-account", client);
   if (order.names || !a.ok) return;
   const business = a.record.business;
   writeAtomic(orderFile, `${JSON.stringify({ ...order,

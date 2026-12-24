@@ -59,6 +59,11 @@ export const reframeSchema = z.strictObject({
   zoom: z.number().min(1).max(4).default(1),
 });
 
+/** A still already inside the source (an end card a generated film
+ * carries): named, with its stretch on the source's clock. */
+const still = z.strictObject({
+  name: z.string().trim().min(1).max(80), from: sec, to: sec });
+
 export const clipSchema = z.strictObject({
   id, kind: z.literal("clip").default("clip"), source: id,
   in: sec, out: sec,
@@ -70,6 +75,7 @@ export const clipSchema = z.strictObject({
   hold: z.number().min(0.1).max(30).optional(),
   /** The shot list's name for the freeze: a hold is a chosen effect. */
   effect: z.string().trim().min(1).max(80).optional(),
+  stills: z.array(still).max(20).optional(),
   grade: gradeSchema.optional(),
   reframe: reframeSchema.optional(),
   local: z.strictObject({ mask: maskSchema, grade: gradeSchema })
@@ -155,6 +161,18 @@ export function readTimeline(raw: unknown):
 export const videoTrack = (t: Timeline) =>
   t.tracks.find((x) => x.kind === "video");
 
+function stillFaults(c: z.infer<typeof clipSchema>): Refusal[] {
+  if (!c.stills?.length) return [];
+  const say = (message: string) => [{ where: c.id, message }];
+  if (c.reverse || c.ramp || c.hold !== undefined) {
+    return say("a still is named only on a clip played forward at one "
+      + "speed");
+  }
+  const bad = c.stills.some((s) => s.from < c.in || s.to > c.out
+    || s.to <= s.from);
+  return bad ? say("a still lies inside the clip's in and out") : [];
+}
+
 function structure(t: Timeline): Refusal[] {
   const out: Refusal[] = [];
   const big = filmSizeProblem(t.canvas.width, t.canvas.height);
@@ -181,6 +199,7 @@ function structure(t: Timeline): Refusal[] {
     if (c.hold !== undefined && !c.effect) out.push({ where: c.id,
       message: "a hold is a chosen effect named in the shot list "
         + "(effect), never padding for a short shot" });
+    out.push(...stillFaults(c));
   }
   return out;
 }

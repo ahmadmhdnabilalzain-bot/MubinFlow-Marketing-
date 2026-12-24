@@ -13,7 +13,9 @@
 //  - a dry run makes no call to storage and removes nothing.
 import type { JobResult } from "./types";
 
-export type FileKind = "take" | "join" | "render" | "final" | "other";
+export type FileKind = "take" | "join" | "render" | "final" | "other"
+  /** A leftover of an interrupted write: removed, never stored. */
+  | "temp";
 export type WorkFile = { path: string; month: string; kind: FileKind;
   bytes: number; stored: boolean };
 export type MonthRow = { month: string; approvedAt: string | null };
@@ -59,7 +61,8 @@ export function planClean(files: WorkFile[], months: MonthRow[],
   // under pressure the kept months go too, oldest of them last
   const pressure = [...approved].reverse().map((m) => m.month);
   const order = used > high ? pressure : older.reverse();
-  const move: WorkFile[] = [];
+  // a leftover waits for no approval and no month
+  const move: WorkFile[] = files.filter((f) => f.kind === "temp");
   let left = used;
   for (const month of order) {
     if (used > high && left <= high) break;
@@ -85,8 +88,8 @@ export async function cleanDisk(client: string, p: DiskPorts,
     failed: [] };
   if (dryRun) return out;
   for (const f of plan.move) {
-    if (!MOVABLE.includes(f.kind)) continue;
-    if (!f.stored) {
+    if (!MOVABLE.includes(f.kind) && f.kind !== "temp") continue;
+    if (f.kind !== "temp" && !f.stored) {
       const s = await p.store(client, f).catch((x) => ({ ok: false as
         const, message: String((x as Error)?.message ?? x) }));
       if (!s.ok || s.bytes !== f.bytes) {
@@ -111,8 +114,10 @@ export function diskCleanJob(p: DiskPorts, o: CleanOptions = {}):
     if (r.failed.length > 0) return { ok: false, code: "failed",
       message: `${r.failed.length} file(s) not stored: `
         + `${r.failed[0]!.path}: ${r.failed[0]!.why}`.slice(0, 250) };
+    const temps = r.plan.move.every((f) => f.kind === "temp");
     return { ok: true, note: r.dryRun ? `dry run: ${r.plan.move.length} `
-      + `file(s), ${mb(r.plan.bytes)} MB would move`
-      : `${r.moved} file(s), ${mb(r.freed)} MB moved to storage` };
+      + `file(s), ${mb(r.plan.bytes)} MB would ${temps ? "go" : "move"}`
+      : `${r.moved} file(s), ${mb(r.freed)} MB `
+        + (temps ? "removed" : "moved to storage") };
   };
 }

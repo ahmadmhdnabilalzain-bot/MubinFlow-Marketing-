@@ -1,0 +1,169 @@
+{
+  "records": [
+    {
+      "artifact": "website-build",
+      "role": "web-developer",
+      "kind": "make",
+      "design": "card-s-3",
+      "round": 1,
+      "buildDir": "build",
+      "origin": "https://mubinflow.ae",
+      "seoGeo": {
+        "brand": [
+          "MubinFlow"
+        ],
+        "signedScreen": [
+          {
+            "headline": "أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.",
+            "lead": "يجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة. ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد."
+          },
+          {
+            "headline": "Complete business systems built for the work you do.",
+            "lead": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
+          }
+        ]
+      },
+      "pages": [
+        "en/index.html",
+        "ar/index.html",
+        "en/insurance-brokers.html",
+        "ar/insurance-brokers.html",
+        "en/marketing.html",
+        "ar/marketing.html",
+        "en/about.html",
+        "ar/about.html",
+        "en/contact.html",
+        "ar/contact.html",
+        "en/privacy.html",
+        "ar/privacy.html",
+        "en/terms.html",
+        "ar/terms.html"
+      ],
+      "fallbacks": [],
+      "designPass": {
+        "done": true,
+        "said": [
+          {
+            "page": "home",
+            "say": "Hero: keep the three equal columns. The headline breaks into six ragged lines, so reduce its size and set the line breaks to give four balanced lines, keeping it at least four times body size. Enlarge the two buttons and their labels. Hero screens: the stacks read as piled browser windows, with slivers of cut-off titles. Keep company-fleet, company-medical and client-claims all behind broker-home on one even, deliberate offset, with no title sliced through, and keep marketing-concepts behind marketing-content-calendar in the same way. Enlarge or crop each front screen until its text is at least 11 px effective, and keep both groups the same height. On phone, show a phone-shaped crop of the front screen of each group, in this order: headline, actions, Insurance Brokers screen, Marketing screen, with tight label rows. Sector section: the giant paragraph competes with the headline and repeats the hero's weight, while the second paragraph is tiny grey text stranded beside it. Set both on one column grid, bring the large one down to lead size and set the small one at no less than 14 px on desktop and 16 px on phone. On phone, the large paragraph must not fill the screen with display text. Product rows: give the descriptions body size, at least 14 px on desktop and 16 px on phone, and more contrast. Marketing tour: the two screens are staggered into opposite corners, with captions floating against large voids. Place them as one composed pair on a shared baseline grid, each caption directly under its own screen, matching the Insurance Brokers tour."
+          },
+          {
+            "page": "insurance-brokers",
+            "say": "Hero: the dashboard is shrunk too far and the two small screens below are cut mid-row. Show the dashboard larger, bleeding toward the inline-end edge, with its text at least 11 px effective, and crop the supporting screens on complete cards. Middle sections: quote and renewals are the stock alternating image-and-text rows, with narrow screens, wide dead space and text starting on a different indent each time. Put them on one grid with shared text edges, scale the screens up until the text inside them is at least 11 px effective, keep page body text at least 14 px on desktop and 16 px on phone, and vary the composition, for example one wide feature band and one compact pairing. Clients section: the three screens sit at random heights and the Claims card has a large blank middle. Align their tops, match their heights with tighter crops and centre the group under the heading and text. Carry the hairline that ends in the product name into the section breaks, so the page is not just full-width grey rules."
+          },
+          {
+            "page": "marketing",
+            "say": "Hero: the concepts screen is almost wholly hidden behind the posts screen, leaving a clipped title that looks like a rendering error, and the same posts screen repeats even larger in the next section. Lead the hero with the concepts screen, showing whole idea cards, and keep the full calendar for its own section. Concepts section: the narrow phone-like screen beside a floating paragraph leaves most of the row empty. Use the wider three-idea crop seen on Home at large size, with text inside it at least 11 px effective, and set the heading and text (at least 14 px on desktop, 16 px on phone) on the same edges as the section above. Keep the Example labels clear of the frame edges."
+          },
+          {
+            "page": "about",
+            "say": "Screen pair: a short Insurance Brokers card sits beside a Posts card more than twice its height, leaving a large hole and making one product look secondary. Crop both to the same height, top and bottom aligned, at equal widths spanning the content grid. Align these edges with the two text columns below. Vision: give the statement more presence with a larger size on desktop and more space above and below, keeping the 128 px section rhythm."
+          }
+        ],
+        "kept": true,
+        "forTeam": [
+          {
+            "page": "home",
+            "say": "Hero: keep the three equal columns. The headline breaks into six ragged lines, so reduce its size and set the line breaks to give four balanced lines, keeping it at least four times body size. Enlarge the two buttons and their labels. Hero screens: the stacks read as piled browser windows, with slivers of cut-off titles. Keep company-fleet, company-medical and client-claims all behind broker-home on one even, deliberate offset, with no title sliced through, and keep marketing-concepts behind marketing-content-calendar in the same way. Enlarge or crop each front screen until its text is at least 11 px effective, and keep both groups the same height. On phone, show a phone-shaped crop of the front screen of each group, in this order: headline, actions, Insurance Brokers screen, Marketing screen, with tight label rows. Sector section: the giant paragraph competes with the headline and repeats the hero's weight, while the second paragraph is tiny grey text stranded beside it. Set both on one column grid, bring the large one down to lead size and set the small one at no less than 14 px on desktop and 16 px on phone. On phone, the large paragraph must not fill the screen with display text. Product rows: give the descriptions body size, at least 14 px on desktop and 16 px on phone, and more contrast. Marketing tour: the two screens are staggered into opposite corners, with captions floating against large voids. Place them as one composed pair on a shared baseline grid, each caption directly under its own screen, matching the Insurance Brokers tour."
+          },
+          {
+            "page": "insurance-brokers",
+            "say": "Hero: the dashboard is shrunk too far and the two small screens below are cut mid-row. Show the dashboard larger, bleeding toward the inline-end edge, with its text at least 11 px effective, and crop the supporting screens on complete cards. Middle sections: quote and renewals are the stock alternating image-and-text rows, with narrow screens, wide dead space and text starting on a different indent each time. Put them on one grid with shared text edges, scale the screens up until the text inside them is at least 11 px effective, keep page body text at least 14 px on desktop and 16 px on phone, and vary the composition, for example one wide feature band and one compact pairing. Clients section: the three screens sit at random heights and the Claims card has a large blank middle. Align their tops, match their heights with tighter crops and centre the group under the heading and text. Carry the hairline that ends in the product name into the section breaks, so the page is not just full-width grey rules."
+          },
+          {
+            "page": "marketing",
+            "say": "Hero: the concepts screen is almost wholly hidden behind the posts screen, leaving a clipped title that looks like a rendering error, and the same posts screen repeats even larger in the next section. Lead the hero with the concepts screen, showing whole idea cards, and keep the full calendar for its own section. Concepts section: the narrow phone-like screen beside a floating paragraph leaves most of the row empty. Use the wider three-idea crop seen on Home at large size, with text inside it at least 11 px effective, and set the heading and text (at least 14 px on desktop, 16 px on phone) on the same edges as the section above. Keep the Example labels clear of the frame edges."
+          },
+          {
+            "page": "about",
+            "say": "Screen pair: a short Insurance Brokers card sits beside a Posts card more than twice its height, leaving a large hole and making one product look secondary. Crop both to the same height, top and bottom aligned, at equal widths spanning the content grid. Align these edges with the two text columns below. Vision: give the statement more presence with a larger size on desktop and more space above and below, keeping the 128 px section rhythm."
+          }
+        ],
+        "redone": []
+      },
+      "englishOnArabic": [
+        "site-forms.name",
+        "site-forms.email",
+        "site-forms.phone",
+        "site-forms.message",
+        "site-forms.send",
+        "site-forms.trap",
+        "site-forms.consent"
+      ],
+      "files": [
+        "jobs/mubinflow-ae-site/build/en/index.html",
+        "jobs/mubinflow-ae-site/build/ar/index.html",
+        "jobs/mubinflow-ae-site/build/en/insurance-brokers.html",
+        "jobs/mubinflow-ae-site/build/ar/insurance-brokers.html",
+        "jobs/mubinflow-ae-site/build/en/marketing.html",
+        "jobs/mubinflow-ae-site/build/ar/marketing.html",
+        "jobs/mubinflow-ae-site/build/en/about.html",
+        "jobs/mubinflow-ae-site/build/ar/about.html",
+        "jobs/mubinflow-ae-site/build/en/contact.html",
+        "jobs/mubinflow-ae-site/build/ar/contact.html",
+        "jobs/mubinflow-ae-site/build/en/privacy.html",
+        "jobs/mubinflow-ae-site/build/ar/privacy.html",
+        "jobs/mubinflow-ae-site/build/en/terms.html",
+        "jobs/mubinflow-ae-site/build/ar/terms.html"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T20:41:54.946+04:00",
+      "finished": "2026-12-22T20:46:56.397+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "build/en/index.html": "v2:1e285deee396045cf40a8e129c1129a46533ca0f01d30aa49443a50e399d5e25",
+        "build/ar/index.html": "v2:673bf1745444f550d779d66683ce993efedaa2182cf7851ae276f2e02c196812",
+        "build/en/insurance-brokers.html": "v2:b6a5eb02d01e4492010b7ffa65adafc3ae5a852ff7d209ffe856becbd5b17633",
+        "build/ar/insurance-brokers.html": "v2:1cc0b253900867c83f0d814ae9a0639020c95e2cae764e28cc09651f1d2bd658",
+        "build/en/marketing.html": "v2:feaa1988bd4d83d0dc7e1d5c37bc48c0a6c62c6122530c9f25fdc48b63099334",
+        "build/ar/marketing.html": "v2:7068723fab7a50115491cf399344cfbb8a97e1625ef88ad2cffb7acdca19538d",
+        "build/en/about.html": "v2:80b3d55795542d22a241035e589558201718e2287a0befecfd26335fe465adb1",
+        "build/ar/about.html": "v2:b07578a484283b21e98823a060693736fdb47fb2137092990ba8f30450871ca5",
+        "build/en/contact.html": "v2:bd6a5bcb7340c314227b0f03edb2eaf2d9d3a44b8add9a6fd1d187f62b49717e",
+        "build/ar/contact.html": "v2:b93d21bcf3a26d84adf485f01666cd254e48bfa3c69da5b2295d9e92fb3295c9",
+        "build/en/privacy.html": "v2:7e17415dfea7b95ce9f55995fb12a8fb7b699988af0f76f4bc61bcee87d3b380",
+        "build/ar/privacy.html": "v2:f3eab42aa092c5f9fa362710da31900243f2efe516b60627ebe1b020cefb406c",
+        "build/en/terms.html": "v2:c2d74a1ecb91c42a9f6984fe178dfaa2257018a180e7659c4dcad7b0917d1f15",
+        "build/ar/terms.html": "v2:82344a07fb873d2a0cd00628973f77bb2433c3dd56e462957983896743d8d7ac"
+      },
+      "handEdited": [
+        "build/en/index.html",
+        "build/ar/index.html",
+        "build/en/insurance-brokers.html",
+        "build/ar/insurance-brokers.html",
+        "build/en/marketing.html",
+        "build/ar/marketing.html",
+        "build/en/about.html",
+        "build/ar/about.html",
+        "build/en/contact.html",
+        "build/ar/contact.html",
+        "build/en/privacy.html",
+        "build/ar/privacy.html",
+        "build/en/terms.html",
+        "build/ar/terms.html"
+      ],
+      "handEdits": [
+        "build/en/index.html",
+        "build/ar/index.html",
+        "build/en/insurance-brokers.html",
+        "build/ar/insurance-brokers.html",
+        "build/en/marketing.html",
+        "build/ar/marketing.html",
+        "build/en/about.html",
+        "build/ar/about.html",
+        "build/en/contact.html",
+        "build/ar/contact.html",
+        "build/en/privacy.html",
+        "build/ar/privacy.html",
+        "build/en/terms.html",
+        "build/ar/terms.html"
+      ]
+    }
+  ],
+  "awaiting": null
+}

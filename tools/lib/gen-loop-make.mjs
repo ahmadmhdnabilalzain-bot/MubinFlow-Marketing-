@@ -7,6 +7,7 @@ import { LoopRefusal } from "./gen-loop-config.mjs";
 import { locked } from "./gen-loop-lock.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
 import { neverAccepted, watch } from "./usage-watch.mjs";
+import { UsageRefusal } from "./usage.mjs";
 
 export const MOST_MAKES = 2;
 /** Calls in a row the vendor never accepted before the run stops. */
@@ -59,6 +60,8 @@ async function attempt(ctx, shelf, at, steps) {
     if (!neverAccepted(e, sent)) throw e;
     shelf.tried(entry);
     ctx.record.makes.pop();
+    // the spend gate refused: no call went out, so it is no try either
+    if (e instanceof UsageRefusal) throw e;
     (ctx.record.tries ??= []).push({ ...entry, why: e.message });
     return { error: e };
   }

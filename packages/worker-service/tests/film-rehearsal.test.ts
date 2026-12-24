@@ -9,7 +9,7 @@ import { fakePorts, SPOKEN } from "../../../tools/lib/genfilm-fakes.mjs";
 import { partsDoors, textList }
   from "../../../tools/lib/genfilm-parts-kit.mjs";
 import { makeGenFilm } from "../../../tools/lib/social-genfilm.mjs";
-import { RECORD } from "../../../tools/lib/social-genfilm-models.mjs";
+import { keptRecord } from '../../../tools/lib/genfilm-prepared-kit.mjs';
 import { PREPARED }
   from "../../../tools/lib/social-genfilm-prepared.mjs";
 import { MIX1, monthRig } from "./social-month-kit";
@@ -21,7 +21,7 @@ const FILM = { ...SPOKEN, shots: SPOKEN.shots.map((s: object) => ({ ...s,
 async function order(without?: string) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rehearse-"));
   const modelRecord = path.join(dir, "record.json");
-  fs.copyFileSync(RECORD, modelRecord);
+  keptRecord(modelRecord);
   const log: { name: string }[] = [];
   const list = textList(dir);
   if (without && without !== "testTake") delete list[without];

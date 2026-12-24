@@ -15,5 +15,18 @@ posting, hold named elsewhere: {"ok":false,"differences":["freeze from 3.96 s to
  6 s: no new frame, and the shot list names no hold there"]}
 ```
 
-Not covered: a still baked into a source file (an end card already inside
-a generated film) is not a timeline hold, so posting still refuses it.
+## A still already inside a source file
+
+The clip names it (`stills`: name, from, to on the source clock), and
+it is mapped onto the film. Same export and posting check.
+
+```
+holds of the timeline (a still inside the source) [{"from":4,"to":6,"name":"end 
+card in the generated film"}]
+export: passes
+posting, with the recorded holds: {"ok":true}
+posting, with no holds (old path): {"ok":false,"differences":["freeze from 3.96 
+s to 6 s: no new frame, and the shot list names no hold there"]}
+posting, hold named elsewhere: {"ok":false,"differences":["freeze from 3.96 s to
+ 6 s: no new frame, and the shot list names no hold there"]}
+```

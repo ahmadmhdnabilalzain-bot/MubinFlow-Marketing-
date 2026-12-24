@@ -117,13 +117,10 @@ export function demoScreens(order, brief) {
     && !DENIED.test(a.finding));
 }
 
-/** The two words of the first screen, as every whole page states them
- * (concept-expand's rules): the Live mark only when the signed record
- * has a live product (4qa), the label only for screens with demo data;
- * each added only when the card says nothing. */
-const WORDS = [['live', /\w+ mark\b/, 'A Live mark on each live product.'],
-  ['demo', /label .+? beside/, 'The label Example: demo with fictional '
-    + 'data beside demo screens.']];
+/** The word of the first screen every whole page states: the label for
+ * screens with demo data, added only when the card says nothing. */
+const WORDS = [['demo', /label .+? beside/,
+  'The label Example: demo with fictional data beside demo screens.']];
 const HERO_MAX = 400;
 
 // the label's own words, and the phrase that hangs it on the page
@@ -179,5 +176,4 @@ export function cardsForOrder(order, cards) {
 
 /** What an order holds that the two words speak of. */
 export const orderWords = (order) => ({
-  live: list(suiteRecordOf(order)?.live).length > 0,
   demo: demoScreens(order, briefOf(order)) });

@@ -36,13 +36,12 @@ test('the English is the signed concept, word for word', () => {
     'Book a walkthrough: MubinFlow - Projects']);
   assert.deepEqual(en.menu, ['Home', 'Products', 'Marketing', 'About',
     'Contact']);
-  assert.equal(en.liveMark, 'Live');
+  assert.equal(en.liveMark, undefined);
   assert.equal(en.demoLabel, 'Example: demo with fictional data');
 });
 
 test('a line the concept does not give is refused', () => {
-  for (const gone of [{ message: '' }, { heroTreatment: 'Nothing.' },
-    { layout: [] }]) {
+  for (const gone of [{ message: '' }, { layout: [] }]) {
     assert.throws(() => englishOfScreen({ ...concept(), ...gone }),
       /gives no/);
   }

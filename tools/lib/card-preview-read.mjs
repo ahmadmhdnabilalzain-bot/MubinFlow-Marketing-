@@ -13,14 +13,22 @@ const list = (v) => (Array.isArray(v) ? v : []);
 export const SYSTEM = 'You proof-read one website picture. Report only '
   + 'what you can see. Answer with JSON and nothing else.';
 
-export const readerTask = (facts) => 'Read the picture. Answer '
-  + '{"lines":[...],"faults":[...]}. "lines": every piece of lettering '
-  + 'the designed page draws, each exactly as drawn (keep misspellings), '
-  + 'a sentence that wraps as one line. Leave out all text inside the '
-  + 'app screenshots. "faults": garbled or half-formed lettering, a '
-  + `misspelling, a redrawn or misspelt ${facts.brand ?? 'MubinFlow'} `
-  + 'wordmark, another '
-  + `company's logo. Expected product names: ${facts.products.join(', ')}.`;
+export const readerTask = (facts, ids = []) => 'The first file is the '
+  + 'picture; the second is the real logo file'
+  + `${ids.length ? `; then the real screen files ${ids.join(', ')}` : ''}. `
+  + 'Answer {"lines":[...],"faults":[...],"logo":{"differences":[...]},'
+  + '"screens":[{"id":"...","differences":[...]}]}. "lines": every piece '
+  + 'of lettering the designed page draws outside the app screens, each '
+  + 'exactly as drawn (keep misspellings), a sentence that wraps as one '
+  + 'line. "faults": garbled or half-formed lettering, a misspelling, '
+  + 'another company\'s logo. "logo": compare the drawn '
+  + `${facts.brand ?? 'MubinFlow'} wordmark with the logo file and name `
+  + 'every difference: shape, colour, spacing, shading, shadow, glow, '
+  + 'bevel or an added mark. "screens": one entry for each screen file; '
+  + 'compare the screen drawn in the picture with that file and name '
+  + 'every difference: a word, figure, label, row, control, chart or '
+  + 'layout changed, added or missing (angle and light of the scene are '
+  + `no difference). Expected product names: ${facts.products.join(', ')}.`;
 
 const flat = (s) => String(s).toLowerCase().replace(/[\u2019']/g, '\'')
   .replace(/[^a-z0-9\u00a9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -88,13 +96,32 @@ function banned(lines, facts) {
     ...rivals.map((r) => `another company is named: ${r}`)];
 }
 
-/** The faults of a read picture: `read` is the model's JSON. */
-export function readFaults(read, card, facts) {
+/** The logo and each real screen compared with its file (4yh, 5bi): not
+ * compared, or any difference, holds the picture. */
+function fileFaults(read, ids) {
+  const logo = Array.isArray(read.logo?.differences)
+    ? read.logo.differences.map((d) => `the logo differs from its file: ${d}`)
+    : ['the logo was not compared with its file'];
+  const screens = ids.flatMap((id) => {
+    const row = list(read.screens).find((s) => s?.id === id);
+    if (!Array.isArray(row?.differences)) {
+      return [`the screen ${id} was not compared with its file`];
+    }
+    return row.differences.map((d) => `the screen ${id} differs from its `
+      + `file: ${d}`);
+  });
+  return [...logo, ...screens];
+}
+
+/** The faults of a read picture: `read` is the model's JSON, `ids` the
+ * screens whose files went with it. */
+export function readFaults(read, card, facts, ids = []) {
   const lines = list(read.lines).map(String);
   const all = ` ${flat(lines.join(' '))} `;
   return [...missing(all, card, facts), ...footerFaults(lines, facts),
     ...wrongNames(lines, card, facts), ...later(lines, facts),
-    ...banned(lines, facts), ...list(read.faults).map(String)];
+    ...banned(lines, facts), ...fileFaults(read, ids),
+    ...list(read.faults).map(String)];
 }
 
 /** The reader's JSON, or null when the answer holds none. */

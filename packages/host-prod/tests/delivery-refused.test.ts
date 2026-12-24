@@ -25,6 +25,8 @@ function world(clients: string[], page: (c: string) => string) {
   const h = { time: { iso: () => "" }, db: { query: async (q: string,
     p: string[]) => {
     if (q.startsWith("select")) return { rows: [] };
+    // the order's lock: always free here
+    if (p[0]!.startsWith("svc/")) return { rows: [{}] };
     const rows = keys.has(p[0]!) ? [] : [{}];
     keys.add(p[0]!);
     return { rows };

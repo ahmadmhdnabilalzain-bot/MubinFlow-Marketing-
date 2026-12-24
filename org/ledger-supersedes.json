@@ -90,13 +90,16 @@
   },
   "4uk": {
    "by": [
-    "4wn"
+    "4wn",
+    "5ca"
    ],
    "gone": [
     "pieces a week",
-    "a week \\(1 static"
+    "a week \\(1 static",
+    "AED 5,000",
+    "AED 8,000"
    ],
-   "why": "packages are 16 and 30 pieces a month"
+   "why": "packages are 16 and 30 pieces a month; no price is set yet"
   },
   "4bq": {
    "by": [
@@ -293,8 +296,8 @@
     "Cost in two parts: the agents' own runs as a fixed average per",
     "package, and generation per piece by the footage generated, plus",
     "GPU, voice, sound and effects. Agents run Sonnet; the managing",
-    "director, the writers of final generation prompts and the",
-    "client-facing agents run Opus."
+    "director, the writers of final generation prompts and client",
+    "onboarding run Opus; the account manager runs Sonnet (5bn)."
    ]
   },
   "4ho": {
@@ -857,12 +860,18 @@
   },
   "4ph": {
    "by": [
-    "4pi"
+    "4pi",
+    "5by"
    ],
    "gone": [
-    "one of the 22"
+    "one of the 22",
+    "Ask the business sector first"
    ],
-   "why": "the sector list is open"
+   "why": "the sector list is open; no set first question",
+   "stands": [
+    "The order carries the business sector, in the client's own words; no",
+    "order moves on without it, and every later step reads it there."
+   ]
   },
   "4pl": {
    "by": [
@@ -878,6 +887,31 @@
     "For the mubinflow.ae upgrade the lead answers the order chat as",
     "the client from the owner's known decisions; it is a rework of",
     "scope, not a refresh."
+   ]
+  },
+  "4lf": {
+   "by": [
+    "5bn"
+   ],
+   "gone": [
+    "account manager runs? on (Claude )?Opus"
+   ],
+   "why": "The owner moved the account manager to Sonnet 5.6.",
+   "stands": [
+    "Client onboarding, which talks to clients, runs Opus."
+   ]
+  },
+  "4sx": {
+   "by": [
+    "5bk"
+   ],
+   "gone": [
+    "shows as Live"
+   ],
+   "why": "no product carries a readiness mark",
+   "stands": [
+    "On mubinflow.ae, the Start of MubinFlow - Marketing links to the",
+    "client app built in this repo (sign-in and start), not to Contact."
    ]
   },
   "4ps": {
@@ -1268,19 +1302,21 @@
   "4pj": {
    "by": [
     "4um",
-    "4vk"
+    "4vk",
+    "5by"
    ],
    "gone": [
     "\\bTRN\\b",
-    "asks set questions"
+    "asks set questions",
+    "order questions in stages"
    ],
-   "why": "questions follow the business; no TRN",
+   "why": "an open conversation, no set stages; no TRN",
    "stands": [
-    "Each service's order chat asks in stages, adding what the business",
-    "needs. Show permit numbers as given, never as a compliance claim;",
-    "offer three style directions when no sites are named, flag missing",
-    "assets, and wait for the client's \"Confirmed\" on the deliverable",
-    "list before building."
+    "Each service's order chat is an open talk led by the agent, asking",
+    "what this business needs. Show permit numbers as given, never as a",
+    "compliance claim; offer three style directions when no sites are",
+    "named, flag missing assets, and wait for the client's \"Confirmed\" on",
+    "the deliverable list before building."
    ]
   },
   "4ax": {
@@ -1538,6 +1574,39 @@
    ],
    "gone": "all",
    "why": "the hold is lifted; 4sm carries the condition"
+  },
+  "4lz": {
+   "by": [
+    "5by"
+   ],
+   "gone": [
+    "Ask first whether the client has a website"
+   ],
+   "why": "an open conversation has no set first question",
+   "stands": [
+    "Settle whether the client has a website, by looking or asking, before",
+    "any requirement is written."
+   ]
+  },
+  "4vf": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
+  },
+  "4wn": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
   }
  },
  "noRule": {

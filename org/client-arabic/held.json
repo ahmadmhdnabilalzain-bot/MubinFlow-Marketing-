@@ -580,11 +580,11 @@
     "remove it on your list."
    ],
    "lines.making-one": [
-    "Payment received. We are writing and designing your ",
+    "We are writing and designing your ",
     "first {count} posts now."
    ],
    "lines.month-making": [
-    "Payment received. We are making your whole month, ",
+    "We are making your whole month, ",
     "{count} posts, now. It will be ready within 24 hours, by ",
     "{by}, and your first post is planned for {first}."
    ],
@@ -759,7 +759,7 @@
     "approved, so this change was not used."
    ],
    "lines.month-making-plan": [
-    "Payment received. We are making your month plan now: ",
+    "We are making your month plan now: ",
     "every post with its day, time, hook, caption and hashtags, and ",
     "the script of every video. Posts without a video will be ready ",
     "within 24 hours, by {by}. Each video is made only after you ",
@@ -920,6 +920,22 @@
    ]
   },
   "order": {
+   "read-back": [
+    "Here is what we understood: {page} Tap conf",
+    "irm if this is right, or tell us what is wro",
+    "ng."
+   ],
+   "read-back-which": [
+    "More than one page is waiting for your word,",
+    " so we have not taken this as an answer to a",
+    "ny of them. Start your reply with the number ",
+    "of the page. {pages}"
+   ],
+   "received": [
+    "We have your order. Next we send you what we",
+    " understood, for you to confirm. Nothing is ",
+    "due from you now."
+   ],
    "fact.about-the-business": [
     "a short description of your business"
    ],
@@ -952,7 +968,7 @@
     "{items}. Please reply to this message with it."
    ],
    "confirm-brief": [
-    "Please read your logo brief on your order page and confirm it."
+    "Please read your logo brief in your messages and confirm it."
    ],
    "fact-noted": [
     "Thank you. We noted {fact}: ",

@@ -7,7 +7,7 @@ import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
 import { Submit } from "./submit";
 import type { Typed } from "../../server/job-typed";
-import { checkConnected, connectCloudflare, saveHosting } from
+import { checkConnected, saveHosting } from
   "../../app/client/job/[job]/actions";
 
 const HOSTS = ["cloudflare", "uae-registrar", "godaddy", "other",
@@ -102,9 +102,6 @@ async function Connect({ v, job, next, lang }: { v: JobView;
         {t("connect.link")}<ExternalLink size={14} aria-hidden /></a> : null}
       <ol dir="auto" className={`${list} list-decimal`}>
         {(route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}</ol></>}
-    {v.grant?.state === "ended" ? <p data-testid="token-delete"
-      className="app-t-small mt-3">{t("token.deleted")}
-      {" "}{v.grant.advice}</p> : null}
     <form action={checkConnected} className="mt-4">
       <Hidden job={job} />
       <input type="hidden" name="lang" value={lang} />

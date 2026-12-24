@@ -209,5 +209,15 @@ the topic files.
   straight after payment; the pictures of the finished pieces once the
   plan is approved.
 - **4K** (5ay): the no is for films. A still for print may need the size.
+- **Which model a seat runs** (4ty, 5bm, 5bn): a seat that
+  `org/runtime.json` gives Opus runs Opus, making or signing. The account
+  manager always runs Sonnet. Every other seat makes on Sonnet and is
+  reviewed on Opus.
+- **A real screen in a picture** (4yh, 5bi): a finished preview is never
+  pasted over by code. On the built site the real screen file is the
+  surface of the panel, so nothing is redrawn.
+- **The review of a picture prompt** (5bq against 5bl): it is a part of
+  making the picture and comes before the payment, on every order. The
+  hold of 5bl is on the judging of finished work, and it stays.
 
 Nothing is open any more.

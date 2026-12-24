@@ -191,3 +191,12 @@ docs/benchmarks/repos/sirioberati-ai-filmmaking-camera-control-seedance-2-5.md
 - docs/benchmarks/repos/blendi-remade-dioramas.md: said as of 11 December what
   we cannot make or
   skip; now a dated note says it is overtaken (lead's re-read).
+- docs/benchmarks/raw/reference-filmmaker/cost.md
+- docs/benchmarks/raw/reference-filmmaker/pending.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.
+
+Renamed sources in this unit: the rows carry the hash after a scripted
+name substitution on the text audited earlier; they were not reread.

@@ -59,7 +59,7 @@ describe("the content zip", () => {
     expect(rows[1]).toContain('"Fresh ""bread"", 2026-12-20"');
     expect(rows).toHaveLength(4);
   });
-  it("carries both languages and a guide in both, and marks stand-ins",
+  it("carries both captions and marks stand-ins",
     () => {
       const r = contentZip({ paid: true, pieces: [{ ...piece("2026-12-21",
         "Instagram"), captionAr: "خبز طازج", files: [{ name: "a.png",
@@ -74,7 +74,9 @@ describe("the content zip", () => {
         .toBe("date,platform,folder,caption,caption_ar,files");
       const g = z.get("usage-guide.txt")!;
       expect(g).toContain("How to use your content package");
-      expect(g).toMatch(/[\u0600-\u06FF]/);
+      // no `social` line has judged Arabic, so the guide has no Arabic
+      // half rather than the English twice
+      expect(g).not.toContain("=".repeat(40));
       expect(g).toContain("we do not post it");
       expect(g).not.toMatch(/team member|someone from|our staff/i);
     });

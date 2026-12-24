@@ -5,7 +5,8 @@ import path from "node:path";
 import { hostRecords } from "./host-records";
 import { capacityCheck } from "./social-capacity-node";
 import {
-  confirmFact, fileComment, fileRecords, liveFacts, liveWishes,
+  answerOpenReadBack, confirmFact, fileComment, fileRecords, liveFacts,
+  liveWishes, openOrderReadBack,
   offerFirstDay, openLessons, readBook, removeLine,
   recordSocialAct, setFirstDay, setSplit,
   socialPieces,
@@ -34,6 +35,24 @@ export async function serviceMessages(client: string,
   if (!r) return [];
   return (await r.list<ServiceMessage>("client-message"))
     .map((x) => x.value).filter((m) => m.client === client);
+}
+
+/** The order whose read-back page waits for this client, or null. */
+export async function waitingReadBack(client: string,
+  records?: ServiceRecords): Promise<string | null> {
+  const r = records ?? serviceRecords();
+  return r ? (await openOrderReadBack(r, client))?.order ?? null : null;
+}
+
+/** The client's reply to the pages waiting; false when none waits. With
+ * two waiting and no word of which, the client is asked. */
+export async function replyReadBack(client: string,
+  said: Parameters<typeof answerOpenReadBack>[2],
+  ports: Parameters<typeof answerOpenReadBack>[0]["host"]["ports"],
+  records?: ServiceRecords): Promise<boolean> {
+  const r = records ?? serviceRecords();
+  return r ? await answerOpenReadBack({ host: { ports }, records: r },
+    client, said) !== null : false;
 }
 
 export type DeliveryRow = { client: string; order: string; name: string;

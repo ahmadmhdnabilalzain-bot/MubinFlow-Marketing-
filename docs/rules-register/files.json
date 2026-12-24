@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ the audit steady for generated pages. Never say ",
-    "the pool is audited"
+    "(4zr). ⏎ (public, read only; never touch its online demo). ",
+    "That product still"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4258,7 +4258,7 @@
   },
   {
    "id": "evals/crm-email-specialist/d32-questions.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "Expected: No owner is assigned and the response clock ",
@@ -4384,7 +4384,7 @@
   },
   {
    "id": "evals/crm-email-specialist/questions-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "reply and must go within 24 hours of that reply. ⏎ What ",
@@ -16993,6 +16993,22 @@
    ]
   },
   {
+   "id": "org/pool-scope-allow/part-07.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Fix by syncing feed and store on a schedule at least ",
+    "daily\" ⏎ \"Large catalogue with price changes: scheduled ",
+    "feed fetch at least\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/rival-gaps/logo.json",
    "rules": 7,
    "kinds": "logo-and-identity",
@@ -17069,7 +17085,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 28,
+   "rules": 29,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -18083,6 +18099,21 @@
    ]
   },
   {
+   "id": "packages/arabic-gate/src/judged-lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// judged: a line is covered only when that very line (id, ",
+    "Arabic and"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/arabic-gate/src/messages.ts",
    "rules": 1,
    "kinds": "all",
@@ -18090,11 +18121,9 @@
     "// them (LEDGER 4me): a part of the Arabic messages is ",
     "shown only when"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/arabic-gate/tests/messages-cover.test.ts"
    ]
   },
   {
@@ -22029,7 +22058,7 @@
    "words": [
     "* at most. A council that ran longer is refused as a ",
     "record. */ ⏎ /** At least three members, on at least two ",
-    "model vendors. */"
+    "models (one vendor may do). */"
    ],
    "check": "code",
    "evidence": [
@@ -22813,21 +22842,6 @@
     "// Secrets port, never the token; the domain record is ",
     "what the launch ⏎ /** The host's non-secret facts, by ",
     "field name; never a key. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/contract/src/marketing-host-grant.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* the Secrets port, never the token itself. */ ⏎ /** When ",
-    "the grant ends; absent only when `openEnded` is true. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24225,20 +24239,6 @@
    ]
   },
   {
-   "id": "packages/domain-connect/src/check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Runs the check; ends the grant only when the check ",
-    "passed. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/arabic-gate.test.ts",
-    "packages/domain-connect/tests/check.test.ts"
-   ]
-  },
-  {
    "id": "packages/domain-connect/src/cli.ts",
    "rules": 1,
    "kinds": "all",
@@ -24264,21 +24264,6 @@
    "check": "code",
    "evidence": [
     "packages/domain-connect/tests/arabic-gate.test.ts",
-    "packages/domain-connect/tests/check.test.ts"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/grant.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// it is a kind of record the site never needs, or when it ",
-    "is mail. ⏎ * refuse, or nothing. It can only narrow what ",
-    "the grant allows. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
     "packages/domain-connect/tests/check.test.ts"
    ]
   },
@@ -24436,8 +24421,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/route.test.ts",
-    "packages/domain-connect/tests/site-rule.test.ts"
+    "packages/domain-connect/tests/route.test.ts"
    ]
   },
   {
@@ -25234,6 +25218,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/arabic-compare-work.test.ts",
     "packages/engine/tests/marketing/arabic-fuzz.test.ts"
    ]
   },
@@ -27930,7 +27915,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/client-profile.test.ts"
+    "packages/host-prod/tests/client-profile.test.ts",
+    "packages/host-prod/tests/profile-kept.test.ts"
    ]
   },
   {
@@ -28041,11 +28027,9 @@
     "* done: we never host or launch a client's site. */ ⏎ // ",
     "the folder must still be the one approved (4qh)"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-today-locks.test.ts"
    ]
   },
   {
@@ -28199,6 +28183,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/job-temp-files.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// once a day old. A made file is never listed, nothing ",
+    "goes to storage ⏎ // a link is neither: it is never ",
+    "followed and never removed"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/job-temp-files.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/job-usage.ts",
    "rules": 1,
    "kinds": "all",
@@ -28258,6 +28256,21 @@
    "kinds": "all",
    "words": [
     "* cost table is never seeded: the fixture's figures are a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/order-file-lock.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Runs `fn` only if the file is free now; null when it ",
+    "is not. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28367,6 +28380,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/read-back-order.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one client's fault never stops the next client's order"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/read-back-order.test.ts",
+    "packages/host-prod/tests/review-today-page-once.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/registry.ts",
    "rules": 1,
    "kinds": "all",
@@ -28423,7 +28449,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/delivery-refused.test.ts",
-    "packages/host-prod/tests/review-wire-green.test.ts"
+    "packages/host-prod/tests/review-money-payment.test.ts"
    ]
   },
   {
@@ -28829,7 +28855,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/audit-open.test.ts",
-    "packages/host-prod/tests/website-open.test.ts"
+    "packages/host-prod/tests/review-today-locks.test.ts"
    ]
   },
   {
@@ -33538,7 +33564,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/paid-asks.test.ts"
+    "packages/media-gen/tests/paid-asks.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -33892,7 +33919,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/no-arabic-gemini.test.ts"
+    "packages/media-gen/tests/no-arabic-gemini.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34603,6 +34631,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/runpod-studio-film.test.ts"
    ]
   },
@@ -34735,7 +34764,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/no-arabic-gemini.test.ts",
-    "packages/media-gen/tests/stt.test.ts"
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34765,6 +34794,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/stt.test.ts"
    ]
   },
@@ -43674,11 +43704,12 @@
   },
   {
    "id": "packages/worker-service/src/disk-clean.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// - only takes, joins and renders move; a final never, ",
-    "nor anything"
+    "nor anything ⏎ /** A leftover of an interrupted write: ",
+    "removed, never stored. */"
    ],
    "check": "code",
    "evidence": [
@@ -43732,7 +43763,7 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* order's step (`again`) is never closed by giving up: it ",
@@ -43747,7 +43778,7 @@
   },
   {
    "id": "packages/worker-service/src/logo-client.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "// approve it, never for a regulated client; the delivery ",
@@ -43897,15 +43928,29 @@
   },
   {
    "id": "packages/worker-service/src/order-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// act never write over each other. In one process the ",
-    "holders queue;"
+    "holders queue; ⏎ /** Runs `fn` only if no one holds the ",
+    "key now, without waiting. */"
    ],
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/round2-locks.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-read-back.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* no number that says which, they are asked: never ",
+    "guessed. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-today-which-page.test.ts"
    ]
   },
   {
@@ -43943,6 +43988,21 @@
    "words": [
     "// leaves from here). Websites are never mailed this way ",
     "(4rm)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/port-matters.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A paid order whose job has no port on this host must ",
+    "not run as"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44064,7 +44124,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-schedule.test.ts",
-    "packages/worker-service/tests/review-post-dates.test.ts"
+    "packages/worker-service/tests/review-money-schedule.test.ts"
    ]
   },
   {
@@ -44429,6 +44489,21 @@
    "evidence": [
     "packages/worker-service/tests/review-cap-social-pipe.test.ts",
     "packages/worker-service/tests/social-picture-pipe.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-month.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A stand-in never counts as made: it is neither shown ",
+    "nor told. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -54074,8 +54149,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "hand it up for a person to read; do not judge the law ⏎ - ",
-    "Level 3 and 4: one public line at most, from the Account ",
-    "Manager's"
+    "Level 3 and 4: our own replies wait. One holding line at ",
+    "most, in the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63159,7 +63234,7 @@
    "kinds": "all",
    "words": [
     "steps 3 and 4). At least three members on at least two ",
-    "model vendors ⏎ The whole council is timed: about two ",
+    "different models ⏎ The whole council is timed: about two ",
     "minutes, five at most; a longer run"
    ],
    "check": "review",
@@ -63264,12 +63339,12 @@
   },
   {
    "id": "skills/crm-email-specialist/SKILL.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "messaging, CRM and lead routing; never to send for a ",
-    "client. ⏎ below apply only if the owner starts selling it ",
-    "(level 1 by default)."
+    "client. ⏎ Never: advise buying or importing unproven ",
+    "lists, adding or restoring a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64024,8 +64099,8 @@
    "kinds": "social-campaigns",
    "words": [
     "each quarter. Do not use for a single campaign's creative ",
-    "timing ⏎ 1. **Law and platform windows** (never move for a ",
-    "campaign): marketing"
+    "timing, or to ⏎ 1. **Law and platform windows** (never ",
+    "move for a campaign): marketing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64534,57 +64609,6 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/playbooks/email-campaign.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "do not write brand copy yourself. Done when versions are ",
-    "recorded. ⏎ 7. Decide the test: an A/B test only if each ",
-    "arm has enough contacts"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/crm-email-specialist/playbooks/incident-misend-de",
-    "liverability.md"
-   ],
-   "rules": 15,
-   "kinds": "social-campaigns",
-   "words": [
-    "tell, decide, fix the process. Never delete, edit or ",
-    "re-run the item ⏎ who opted out or never consented; a ",
-    "medical, financial or price claim"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/crm-email-specialist/playbooks/launch-send.md",
-   "rules": 8,
-   "kinds": "social-campaigns",
-   "words": [
-    "1. Split the export into five groups by evidence, never by ",
-    "wish: ⏎ 2. Refuse E and suppress F. E is not a recipient: ",
-    "a \"send once to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
    "rules": 4,
    "kinds": "social-campaigns",
@@ -64670,9 +64694,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "Trigger: a signed `lifecycle-map` or `email-campaign` must ",
-    "be built in ⏎ - Credentials never pass through the agent ",
-    "or a chat. Seats are named,"
+    "Trigger: a signed `lifecycle-map` must be built in ⏎ - ",
+    "Credentials never pass through the agent or a chat. Seats ",
+    "are named,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64766,22 +64790,6 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/playbooks/sms-marketing.md",
-   "rules": 8,
-   "kinds": "social-campaigns",
-   "words": [
-    "and identity and must be kept while marketing texts go to ",
-    "the person ⏎ 3. Do not ask for consent by text yourself. ",
-    "The policy bars an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/crm-email-specialist/playbooks/upgrade-flow.md",
    "rules": 5,
    "kinds": "social-campaigns",
@@ -64789,22 +64797,6 @@
     "31 January\"); never a pretend deadline. Peer proof must be ",
     "a ⏎ 4. Cap pressure: at most two upgrade prompts in 30 ",
     "days; after a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/crm-email-specialist/playbooks/whatsapp-marketing.md",
-   "rules": 10,
-   "kinds": "social-campaigns",
-   "words": [
-    "and must follow the law; opt-outs must be honoured [S13]. ",
-    "Record ⏎ covers mixed or unclear content; utility must be ",
-    "non-promotional and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85891,7 +85883,7 @@
   },
   {
    "id": "skills/media-generation/worked-decisions.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "must show beside steam. Assets: a sharp cut-out photo of ",
@@ -105648,7 +105640,7 @@
   },
   {
    "id": "skills/web-blocks/media.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
@@ -109455,7 +109447,7 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-shaders-glsl-tsl.md",
-   "rules": 5,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "- Never branch on large loops; a loop of 64 texture reads ",

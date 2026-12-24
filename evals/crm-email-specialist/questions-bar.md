@@ -107,41 +107,6 @@ and never logs in; evidence returns and is read back.
 
 File: playbooks/platform-build-handoff.md
 
-### Q13
-What are the first four things done in a mis-send, in order?
-
-Expected: pause the send and flows sharing the audience; cancel
-scheduled sends; tell the performance lead and account manager in
-writing; save evidence before any edit.
-
-File: playbooks/incident-misend-deliverability.md
-
-### Q14
-When is a correction email sent after a mis-send?
-
-Expected: only when people may act on the error or the client decides;
-a harmless slip is not corrected by a second send.
-
-File: playbooks/incident-misend-deliverability.md
-
-### Q15
-How long before a Gmail bulk sender with spam rate above 0.30 per cent
-is eligible for mitigation again?
-
-Expected: after seven consecutive days below 0.30 per cent, with
-one-click unsubscribe working.
-
-File: playbooks/incident-misend-deliverability.md
-
-### Q16
-What controls does the pack add to stop a wrong-audience send?
-
-Expected: audience locked at approval with the live count within 2 per
-cent of the signed count; staged send (10 per cent, 30 minutes) for lists
-of 5,000 or more; time zone Asia/Dubai; automated reader.
-
-File: playbooks/incident-misend-deliverability.md
-
 ### Q17
 What exercise ends operator training, and what is the pass mark?
 

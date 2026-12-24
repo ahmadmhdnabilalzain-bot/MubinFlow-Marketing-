@@ -218,7 +218,10 @@ export function sdkSession(exe?: string,
     try {
       for await (const m of q) {
         const t = (m as Msg)["type"];
-        if (t === "assistant") f.assistant(m as Msg);
+        if (t === "assistant") {
+          r.started?.();
+          f.assistant(m as Msg);
+        }
         else if (t === "user") f.user(m as Msg);
         else if (t === "result") f.result(m as Msg);
         else if (t === "system" && (m as Msg)["subtype"] === "init") {

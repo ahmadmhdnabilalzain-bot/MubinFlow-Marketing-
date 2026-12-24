@@ -80,7 +80,8 @@ const FirstScreen = z.strictObject({
   actions: z.array(z.strictObject({ product: text(1, 120), label: Both }))
     .min(1),
   products: z.array(text(1, 120)).min(1),
-  liveMark: Both,
+  // 5bk: no longer written; kept so filed copy still reads
+  liveMark: Both.optional(),
   /** Only where a screen holds demo data. */
   demoLabel: Both.optional(),
   menu: z.array(Both).min(1),

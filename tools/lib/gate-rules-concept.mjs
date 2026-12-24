@@ -31,7 +31,7 @@ import {
 import { productsOf, wholeOfferFaults } from './concept-whole-offer.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { liveOnly, liveOnlyFaults } from './live-only.mjs';
+import { liveOnly } from './live-only.mjs';
 import {
   AA, ARABIC_LINE_MIN, designProblems,
 } from './make-concept-design.mjs';
@@ -100,11 +100,6 @@ export function coverageGate(order, body) {
  * the client's sector leaders recorded on the order. */
 export const patternGate = (order, body) => approvedOf(body).flatMap(
   (c) => patternFaults(c, order.sectorPatterns?.names ?? []));
-
-/** Live products only (4ya): no roadmap or coming-soon line when the
- * order's suite record holds nothing but live products. */
-export const liveOnlyGate = (order, body) => approvedOf(body).flatMap(
-  (c) => liveOnlyFaults(c, suiteRecordOf(order)));
 
 const pct = (n) => `${Math.round(n * 100)}%`;
 const facts = (order) => { try { return signedFactsOf(order); } catch {
@@ -261,13 +256,10 @@ export const CONCEPT_GATES = [
       + 'The order\'s sector guide and any-site.md must be studied.',
     lists: (c) => sectorBarLists(c.order),
     run: (c) => sectorBarFaults(c.order, c.body) },
-  { id: 'live-only', ledger: '4ya', by: 'code',
+  { id: 'live-only', ledger: '4ya', by: 'host',
     checks: 'When the suite record holds only live products, no '
-      + 'concept carries a roadmap, a "coming soon" mark or a "+N '
-      + 'more" count.',
-    refusals: ['concept <id>: the site shows only its live products '
-      + 'and this line shows more (<line>) (4ya)'],
-    run: (c) => liveOnlyGate(c.order, c.body) },
+      + 'concept shows a later product. Code notes the words and the '
+      + 'rule reader judges their meaning (5br).' },
   { id: 'fresh-eyes', ledger: '4xt', by: 'host',
     checks: 'Only on an order that records what to expect: a reader who '
       + 'has not seen the brief reads each concept\'s first screen '

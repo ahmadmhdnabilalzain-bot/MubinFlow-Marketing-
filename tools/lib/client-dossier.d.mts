@@ -29,3 +29,7 @@ export function briefWithProfile<B extends ProfileBrief>(records: Records,
   client: string, brief: B, ask?: ProfileAsk): Promise<B
   & { clientFacts?: ClientFact[]; factsLeftOut?: string[];
   approvedBefore?: { kind: string; service: string; say: string }[] }>;
+
+/** `records` with each approval also filed in `profile` (4zq). */
+export function filingApprovals<R extends ServiceRecords>(records: R,
+  profile: ServiceRecords): R;
