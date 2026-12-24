@@ -3,7 +3,8 @@
 // the caller gives; a symbol no reader looked at does not pass.
 import { createCanvas, Path2D } from "@napi-rs/canvas";
 import {
-  bounds, counts, mirrored, overlapOf, thinLoss, toPng, type Mask,
+  bounds, counts, mirrored, overlapOf, ridgeWidths, thinLoss, toPng,
+  type Mask,
 } from "./mask";
 import { GRID, MAX_NODES, type Master } from "./master";
 
@@ -80,6 +81,24 @@ function sizeFaults(master: Master, picture: Mask): string[] {
   return out;
 }
 
+/** A mark whose usual width is under this share of its larger side is
+ * drawn in strokes; wider ink is a solid shape and has no line weight. */
+const STROKE_UNDER = 0.16;
+/** Of a stroke mark's length, this share keeps within a fifth of the
+ * usual width; ends, corners and joins take the rest. */
+const EVEN_SHARE = 0.75;
+
+function weightFaults(master: Master): string[] {
+  const widths = ridgeWidths(atSize(master.d, 402)).sort((a, b) => a - b);
+  const usual = widths[widths.length >> 1] ?? 0;
+  if (usual >= 400 * STROKE_UNDER) return [];
+  const near = widths.filter((w) => Math.abs(w - usual) <= usual * 0.2);
+  return near.length >= widths.length * EVEN_SHARE ? []
+    : [`strokes of uneven weight: ${Math.round(100 * near.length
+      / widths.length)}% of their length is one width, ${EVEN_SHARE * 100
+    }% asked`];
+}
+
 export type Read = (png: Buffer) => Promise<string>;
 
 export async function checkMaster(input: {
@@ -99,7 +118,7 @@ export async function checkMaster(input: {
     faults.push("a shape or an opening of the picture was lost or added");
   }
   if (master.nodes > MAX_NODES) faults.push(`${master.nodes} points`);
-  faults.push(...sizeFaults(master, picture));
+  faults.push(...sizeFaults(master, picture), ...weightFaults(master));
   const letters = (await read(toPng(atSize(master.d, 512)))).trim();
   if (letters) faults.push(`letters read in the symbol: "${letters}"`);
   faults.push(...lookAlikes(master.d, input.others));

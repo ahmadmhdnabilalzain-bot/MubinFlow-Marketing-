@@ -67,3 +67,45 @@ describe("the clean master", () => {
       .toEqual([]);
   });
 });
+
+describe("even weight", () => {
+  const faultsOf = async (png: Buffer) => {
+    const { master, mask } = await cleanMaster(png);
+    return (await checkMaster({ master, picture: mask, read: silent,
+      others: [] })).faults.filter((f) => f.includes("weight"));
+  };
+
+  it("passes strokes of one width", async () => {
+    const even = sample((x) => {
+      x.fillRect(200, 200, 70, 620);
+      x.fillRect(200, 750, 620, 70);
+      x.fillRect(450, 200, 70, 420);
+    });
+    expect(await faultsOf(even)).toEqual([]);
+  });
+
+  it("fails a thick stroke beside a thin one", async () => {
+    const uneven = sample((x) => {
+      x.fillRect(200, 200, 130, 620);
+      x.fillRect(200, 780, 620, 40);
+    });
+    expect(await faultsOf(uneven)).toEqual([expect.stringMatching(
+      /strokes of uneven weight/)]);
+  });
+
+  it("fails a tapering stroke", async () => {
+    const taper = sample((x) => {
+      x.beginPath();
+      x.moveTo(150, 500);
+      x.lineTo(870, 430);
+      x.lineTo(870, 570);
+      x.fill();
+    });
+    expect(await faultsOf(taper)).toHaveLength(1);
+  });
+
+  it("does not judge a solid shape", async () => {
+    expect(await faultsOf(house)).toEqual([]);
+    expect(await faultsOf(ring)).toEqual([]);
+  });
+});

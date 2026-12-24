@@ -176,3 +176,19 @@ function distances(m: Mask, of: 0 | 1): Float64Array {
   }
   return out;
 }
+
+/** The ink's width along its middle: at every pixel whose largest
+ * inscribed disc lies in no neighbour's. Crests of a pixel or two are
+ * the jagged edge; parts that thin are the thickness check's. */
+export function ridgeWidths(m: Mask): number[] {
+  const far = distances(m, 1), out: number[] = [];
+  const near: [number, number][] = [[1, 1], [m.w, 1], [m.w + 1, 1.414],
+    [m.w - 1, 1.414]];
+  for (let i = m.w; i < far.length - m.w; i++) {
+    const v = far[i]!;
+    if (v <= 2) continue;
+    if (near.every(([s, c]) => far[i - s]! < v + c - 0.01
+      && far[i + s]! < v + c - 0.01)) out.push(2 * v - 1);
+  }
+  return out;
+}
