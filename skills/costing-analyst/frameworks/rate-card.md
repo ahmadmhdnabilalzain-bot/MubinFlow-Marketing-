@@ -21,7 +21,8 @@ size; films 1080p or 720p only, never 4K (5ay).
   model of Managing Director, Generation Specialist, Sound
   Designer, Graphic Designer.
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
-  superseded: no agent runs it after LEDGER 4hg, never priced.
+  superseded: no agent runs it after LEDGER 4hg; kept only as the
+  worst-case ceiling shown in [service costs](service-costs.md).
 - 2026-12-14, reference, not used [S1]: Haiku 5.5 0.10 / 0.50 up to
   100,000 prompt tokens, 0.50 / 2.50 above. Fable cache writes 10 (5
   minutes) and 16 (1 hour), cache hit 0.20 (0.025 x); batch 50% off;
@@ -38,7 +39,8 @@ Sheets cost each kind on the dearer of the allowed models.
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
 - Nano Banana 3, 4K: USD 0.133 an image on fal (35.294 a million
   image tokens, 2026-12-18), the only route (4pc). Google's list is
-  0.113 [S35494]; 1K 0.0336, 2K 0.0504,
+  0.113 [S35494], still in the figures of [service
+  costs](service-costs.md); 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
 - Delivery is 1080p, the vertical size 1080 x 1920 (4dc). A 4K film is

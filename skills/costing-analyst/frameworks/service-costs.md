@@ -24,7 +24,9 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
   and [run counts](service-run-counts.md), tokens counted 2026-12-10,
   no cache credit. A task with no counted run takes the nearest counted
   run of the same kind, tagged [estimate].
-- Pictures at Nano Banana 3 4K USD 0.113 [S35494]; GPU at L40S USD 1.09
+- Pictures at Nano Banana 3 4K USD 0.113 [S35494] in these figures;
+  the only route is fal at USD 0.133 (4pc), so re-price them at the
+  next refresh ([rate card](rate-card.md)). GPU at L40S USD 1.09
   an hour with 20% [S6] ([rate card](rate-card.md)). Ad spend is the
   client's, never here (4hn).
 
@@ -223,7 +225,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 | 3 Logo package | - (-) | - (-) | 157.97 (34.25) | 88.40 (14.60) |
 | 4 Paid ads | 178.88 (74.56) | 72.49 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
 | 5 Community | 64.05 (32.75) | 16.09 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
-| 6a Website | - (-) | - (-) | 141.00 (39.23) | 36.95 (11.50) |
+| 6a Website | - (-) | - (-) | 126.80 (39.23) | 33.39 (11.50) |
 | 6b Email, ref. | 43.76 (284.73) | 25.95 (264.87) | 10.87 | 4.05 |
 
 6b is reference only: email is not offered (4hq), WhatsApp left out (4ho).
