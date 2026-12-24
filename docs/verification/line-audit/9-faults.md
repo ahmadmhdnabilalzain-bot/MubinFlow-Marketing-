@@ -262,3 +262,11 @@ Their faults are in the sections above, under the short names.
 
 Renamed sources in this unit: the rows carry the hash after a scripted
 name substitution on the text audited earlier; they were not reread.
+- docs/benchmarks/words/ws1-hooks-first-seconds.md
+- docs/benchmarks/words/ws2-story-for-ads.md
+- docs/benchmarks/words/ws3-direct-response.md
+- docs/benchmarks/words/ws4-arabic-gulf-copy.md
+- docs/benchmarks/words/ws5-creator-founder-scripts.md
+  Said (the files above): a passage that does not belong in a public file.
+  Now: removed.
+  Why: the repository is public.

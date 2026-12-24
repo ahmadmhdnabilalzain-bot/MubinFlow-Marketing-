@@ -5,9 +5,11 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-119 commits touched the pool's map, scope, cards or door in the last day:
+139 commits touched the pool's map, scope, cards or door in the last day:
+- Study files: neutral names for four sources
 - Refreshed files
 - Six bare approvals and asides print no rule; check it
+- Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
 - A type, and refreshed files after seven joins
@@ -16,22 +18,20 @@ token is counted as four characters unless a line says it was measured.
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
-- Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 4114 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4191 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5012 sources, 28730 KB.
+5012 sources, 28715 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 281 KB |
 | craft | 1742 | 11118 KB |
 | taste | 91 | 276 KB |
-| studies | 2844 | 15421 KB |
+| studies | 2844 | 15406 KB |
 | review-bar | 242 | 1216 KB |
 | order-steps | 61 | 419 KB |
 
@@ -45,7 +45,7 @@ Ingest journal: 4114 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2393 (12525 KB) are shared with some services; 826 (5567 KB) are this
+2393 (12510 KB) are shared with some services; 826 (5567 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 477 KB | 122095 |
 | review | 296 KB | 75823 |
 | plan | 261 KB | 66816 |
-| study | 624 KB | 159749 |
+| study | 623 KB | 159584 |
 | all | 254 KB | 64900 |
 
 - make opens: rules, craft, taste

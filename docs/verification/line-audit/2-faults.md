@@ -153,3 +153,8 @@
   person's name.
   Now: a neutral name for the source, with the post code.
   Why: the repository is public.
+- docs/benchmarks/business-kit/README.md
+- docs/benchmarks/business-kit/profile-structure.md
+  Said (the files above): a passage that does not belong in a public file.
+  Now: removed.
+  Why: the repository is public.

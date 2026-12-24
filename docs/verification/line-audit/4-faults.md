@@ -332,3 +332,7 @@ One entry a fault. Line numbers are those before the mend.
 
 Renamed sources in this unit: the rows carry the hash after a scripted
 name substitution on the text audited earlier; they were not reread.
+- docs/benchmarks/makers/picture-seedream-5-5.md
+  Said (the files above): a passage that does not belong in a public file.
+  Now: removed.
+  Why: the repository is public.

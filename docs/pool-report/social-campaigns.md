@@ -6,9 +6,11 @@ measured.
 
 ## What was upgraded (from git)
 
-119 commits touched the pool's map, scope, cards or door in the last day:
+139 commits touched the pool's map, scope, cards or door in the last day:
+- Study files: neutral names for four sources
 - Refreshed files
 - Six bare approvals and asides print no rule; check it
+- Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
 - A type, and refreshed files after seven joins
@@ -17,22 +19,20 @@ measured.
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
-- Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 813 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 890 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4806 sources, 26596 KB.
+4806 sources, 26581 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 220 KB |
 | craft | 1698 | 10956 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13640 KB |
+| studies | 2706 | 13625 KB |
 | review-bar | 251 | 1249 KB |
 | order-steps | 45 | 301 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 813 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2477 (12983 KB) are shared with some services; 536 (2982 KB) are this
+2477 (12968 KB) are shared with some services; 536 (2982 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 408 KB | 104409 |
 | review | 236 KB | 60446 |
 | plan | 198 KB | 50758 |
-| study | 548 KB | 140385 |
+| study | 548 KB | 140220 |
 | all | 193 KB | 49307 |
 
 - make opens: rules, craft, taste

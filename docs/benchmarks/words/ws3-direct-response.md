@@ -227,45 +227,6 @@ devices, emotion in ads) were not read this round. Marked **not
 retrieved**; WS1 and WS2 cover the last two. Message mining is already
 in `voice-of-customer.md`.
 
-## What our packs lack
-
-These gaps are as found on the date above; read the pack before acting.
-
-- `skills/copywriter/frameworks/awareness-stages.md`: market
-  sophistication (claim, enlarge, mechanism, improve, identify) beside
-  awareness. Without it the writer cannot choose the claim in a crowded
-  UAE market.
-- `skills/copywriter/frameworks/copy-structures.md`: no lead types and
-  no rule for the opening paragraph's one job (get the next line read).
-  Only four formulas.
-- `skills/copywriter/frameworks/` (new or inside `static-ad-copy-formats.md`):
-  an offer-building framework: package, risk reducer, price framing
-  (per-day only for small amounts), when to show price. The pack has
-  "offer, bundle, price anchor" at `static-ad-copy-formats.md:50`
-  but no method for building the offer itself.
-- `skills/copywriter/frameworks/persuasion-and-manipulation.md`: the
-  four-question working test; the experimental evidence that mild
-  patterns work and hide (Luguri); the UAE statute by name; the
-  retention rule "easy to leave as to join". It cites FTC and the EU
-  but not the randomised evidence.
-- `skills/copywriter/frameworks/testing-copy.md`: the evidence that
-  headline "rules" do not reliably transfer (Banerjee and Urminsky),
-  and keyed per-ad cost per customer (Hopkins).
-- `skills/copywriter/playbooks/landing-page-copy.md:72`: the long
-  versus short rule has no evidence base and no layered-page pattern.
-- `skills/copywriter/frameworks/specificity-proof-claims.md`: a proof
-  order and the "a real group fact beats a general appeal" result.
-- `skills/creative-director/frameworks/single-minded-proposition.md`
-  and the CD pack: the Binet and Field split, so brand copy is not
-  judged by last-click and activation copy is not asked to build
-  brand.
-- `skills/copywriter/frameworks/voice-of-customer.md`: objection
-  mapping to the place the doubt arises, not only a list by
-  frequency.
-- No file names the canon (Hopkins, Caples, Ogilvy, Schwartz,
-  Sugarman) as sources with a one-line use each; `sources.md` holds
-  S37 (Schwartz) only. Add as P/book entries.
-
 ## Not done
 
 - Opened no book; ideas are from summaries and are marked.

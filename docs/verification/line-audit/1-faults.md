@@ -313,3 +313,8 @@ Old entry, then the later entry, then what was replaced.
 
 Renamed sources in this unit: the rows carry the hash after a scripted
 name substitution on the text audited earlier; they were not reread.
+- docs/benchmarks/best-tools.md
+- docs/benchmarks/best-tools-2.md
+  Said (the files above): a passage that does not belong in a public file.
+  Now: removed.
+  Why: the repository is public.
