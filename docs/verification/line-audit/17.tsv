@@ -12,7 +12,7 @@ skills/client-onboarding/playbooks/welcome-and-setup.md	139	717a2cb405f3	-	0	Wel
 skills/client-onboarding/playbooks/write-client-brief.md	145	54fb9f7abc3c	cc839eabd00c	1	Write a labelled client brief from intake and site
 skills/client-onboarding/sources.md	974	c95adde35326	-	0	Lists sources with dates and what each one supports
 skills/client-onboarding/templates/access-checklist.md	80	57cc85df68f0	-	0	Records each access grant, owner and status, no passwords
-skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	d972d9cb3ddd	2	Shapes the signed client brief every agent reads
+skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	aca08af6f99b	2	Shapes the signed client brief every agent reads
 skills/client-onboarding/templates/onboarding-pack.md	85	87ce50dc1e2c	-	0	Shapes welcome, walk-through, setup, timeline for the client
 skills/client-onboarding/tools.md	92	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
 skills/client-onboarding/uae.md	194	7b79268ab3a4	95194bed3fac	1	Gives UAE intake rules: licence, language, permits, money
@@ -97,7 +97,7 @@ skills/colourist/sources.md	993	147226bf7021	f91a7da9a4c3	1	Lists the sources be
 skills/colourist/templates/grade-pass.md	84	59dbefa4cea0	a80037e76556	1	Gives the grade-pass form every film fills.
 skills/colourist/tools.md	110	e953fa740a51	a7267519b2a0	2	Says which grading engines and probes exist here.
 skills/colourist/uae.md	79	4735fb1e6d93	f4f0bc790c49	1	Adds UAE light, dress, season and screen points.
-skills/community-manager/SKILL.md	250	f3355b3988fb	17115e4469c3	1	Routes every community task and sets reply limits.
+skills/community-manager/SKILL.md	250	f3355b3988fb	2bc2aec4eb1f	1	Routes every community task and sets reply limits.
 skills/community-manager/checklists/community-rules-review.md	33	09d153405e2d	98f3e688b1df	1	Gates the reply rules before sign-off.
 skills/community-manager/checklists/engagement-log-review.md	26	336815523119	-	0	Checks the weekly log before it goes.
 skills/community-manager/checklists/moderation-action.md	44	19d119fcc188	-	0	Stops a wrong hide, delete, block or report.
@@ -137,5 +137,5 @@ skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7
 skills/community-manager/frameworks/measuring-answers.md	105	f25ce8e718a2	-	0	Defines measures of answering and their reading.
 skills/community-manager/frameworks/messaging-outside-the-window.md	71	96263bf10dfa	8b2beac5e8cc	1	Lists what exists past the 24-hour window.
 skills/community-manager/frameworks/moderation-ladder.md	122	e3e052b42b2f	-	0	Orders hide, delete, block and report.
-skills/community-manager/frameworks/out-of-hours-and-night-cover.md	147	b3bad0e463a7	8fbe72be301b	1	Routes night matters to the client's people.
+skills/community-manager/frameworks/out-of-hours-and-night-cover.md	147	b3bad0e463a7	caa0ab1a8c14	1	Routes night matters to the client's people.
 skills/community-manager/frameworks/patient-enquiries-and-privacy.md	110	29c3ab7c409a	5717291273b7	1	Refuses to confirm anyone is a patient.
