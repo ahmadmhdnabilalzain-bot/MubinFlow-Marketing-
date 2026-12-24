@@ -60,9 +60,8 @@ export const MarketingSetupSilenceIn = z.strictObject({
   hours: z.number().int().min(1).max(720).nullable(),
 });
 
-/** The five choices and the Arabic box (`LEDGER.md` 4br, 4bm). A
+/** The set-up choices and the Arabic box (`LEDGER.md` 4br, 4bm). A
  * choice left out is left as it was; none is free text. */
 export const MarketingSetupChoicesIn = MarketingClientSettings.pick({
-  offers: true, leads: true, focus: true, messages: true, comments: true,
-  considerArabic: true,
+  messages: true, comments: true, considerArabic: true,
 }).extend({ session, client });

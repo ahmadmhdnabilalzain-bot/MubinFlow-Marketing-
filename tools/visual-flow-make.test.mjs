@@ -49,7 +49,8 @@ async function withRead(name, change) {
   const file = openOrder(w.dir, change);
   const o = { 'job-number': w.job, ...NAME };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   return { ...w, file, o };
 }
@@ -304,7 +305,8 @@ test('a trial may run the agents on one named Claude model, and no '
   const file = openOrder(w.dir);
   const seen = [];
   const spy = inOrder(...[writesRead(readText()),
-    says('VERDICT: approved\nGrounded.')].map((s) => ({ run: (r) => {
+    says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')].map((s) => ({ run: (r) => {
     seen.push(r.model); return s.run(r); } })));
   const o = { 'job-number': w.job, ...NAME };
   const bad = await run('make', file, 'business-read',
@@ -413,7 +415,8 @@ test('a kept Latin name passes the real store and is recorded as '
   const o = { 'job-number': w.job, 'name-en': 'Rasid',
     'name-ar': 'Rasid' };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(read(file).names,
     { en: 'Rasid', ar: 'Rasid', arKept: true });

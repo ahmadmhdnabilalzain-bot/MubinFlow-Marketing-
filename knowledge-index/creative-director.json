@@ -479,10 +479,10 @@
   ]},
   {"file":
    "sahaab-creative-direction.md",
-   "hash":"2412532bb9",
+   "hash":"a62a47e999",
    "tags":[
    "arabic","question","book","clinic","answers","doctor","consultation",
-   "english"
+   "skin"
   ],"sections":[
    [1,1,"Creative direction (creative-direction)"],
    [15,2,"Summary"],
@@ -2575,7 +2575,7 @@
   ]},
   {"file":
    "the-ambition-bar.md",
-   "hash":"45d97a6c84",
+   "hash":"ac1be98f94",
    "tags":[
    "tests","concept","rules","check","company","fails","first","idea"
   ],"sections":[
@@ -2584,13 +2584,13 @@
    [15,2,"Why this playbook exists"],
    [25,2,"The bar"],
    [37,2,"The three tests"],
-   [64,2,"Telling a concept from a rule-follower"],
-   [71,2,"Sending work back"],
-   [97,2,"Make first, check second"],
-   [114,2,"Fresh-chat comparison"],
-   [124,2,"Failure modes"],
-   [134,2,"Output"],
-   [140,2,"Effort"]
+   [65,2,"Telling a concept from a rule-follower"],
+   [72,2,"Sending work back"],
+   [98,2,"Make first, check second"],
+   [115,2,"Fresh-chat comparison"],
+   [125,2,"Failure modes"],
+   [135,2,"Output"],
+   [141,2,"Effort"]
   ]},
   {"file":
    "website-concept-pictures.md",
@@ -2659,7 +2659,7 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"6d8f72e027",
+   "hash":"11612613d3",
    "tags":[
    "concept","client","five","page","approves","shown","never",
    "yyyy-mm-dd"

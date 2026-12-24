@@ -300,12 +300,15 @@ export function assemble(role, root = REPO, opts = {}) {
   // the guides of the call's actions (4zn); retrieval by words is only
   // an addition, and never repeats a file the guides already carry
   const had = new Set((act.record.opened ?? []).map((x) => x.file));
-  const passages = opts.query && !lean ? retrieve({ services, role: agent,
-    kind: opts.stepKind, query: opts.query, root,
-    // other crafts' pages only when the call's actions open them
-    ...(had.size ? { opened: { actions: act.ids,
-      packs: new Set([...had].map(packOf)) } } : {}) })
-    .filter((p) => !had.has(p.path)) : [];
+  // what a task's passages are chosen for; other crafts' pages only
+  // when the call's actions open them
+  const wants = opts.query && !lean ? { services, role: agent,
+    kind: opts.stepKind, ...(had.size ? { opened: { actions: act.ids,
+      packs: new Set([...had].map(packOf)) } } : {}) } : undefined;
+  // `picked`: chosen by meaning before the door (lib/picked-pages.mjs)
+  const passages = (wants ? opts.picked
+    ?? retrieve({ ...wants, query: opts.query, root }) : [])
+    .filter((p) => !had.has(p.path));
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
@@ -316,7 +319,7 @@ export function assemble(role, root = REPO, opts = {}) {
   // all of it: the per-call passages go in the MESSAGE (`withPassages`)
   const tail = ["## Your knowledge packs", "", packs.map((p) =>
     `- ${p.id} (${p.sha256})`).join("\n")].join("\n");
-  return { agent, packs, rules, pool, prefix, tail, order, passages,
+  return { agent, packs, rules, pool, prefix, tail, order, passages, wants,
     gate: opts.gate, guides: act.block, gaps: act.gaps,
     ...(opts.byStep ? { stepGuides: true } : {}),
     passageBlock: passageBlock(passages),

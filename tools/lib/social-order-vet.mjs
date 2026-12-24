@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeFilm, motionReasons } from './social-film.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
+import { titleRuleFaults } from './social-genfilm-title.mjs';
 import {
   requiredScriptReasons
 } from '../../packages/engine/src/marketing/ad-script.ts';
@@ -27,6 +28,8 @@ export function vettingDoors(k) {
       // MUST carry it; both go back together
       const why = [...(await motionReasons(cur, motion,
         await clientFiles(c, o))).map((x) => `motion: ${x}`),
+        ...(cur.film ? titleRuleFaults(cur.film, await briefOf(c, o)) : [])
+          .map((x) => `motion: ${x}`),
         ...filmLanguageFaults(cur, await langsOf(c, o))
           .map((x) => `motion: ${x}`),
         ...strayArabic(cur, await langsOf(c, o)),

@@ -48,14 +48,18 @@ describe("4re: payment is asked only after the brief is confirmed", () => {
 
 describe("4qq 4qs 4vf: only the two social packages have a price",
 () => {
-  // 4vf is the one lift of the price hold (4ro): AED 5,000 and 8,000
-  // a month for package 1 and 2; any other service's price fails here
+  // the figures are frozen test prices (4vf); the real table holds
+  // none (5ca)
   it("the table of the product holds no price of its own", () => {
     expect(Object.keys(MARKETING_PRICE_TABLE)).toEqual([]);
     expect(marketingPriceOf(MARKETING_PRICE_TABLE, "website")).toBeNull();
   });
-  it("the owner's file holds the two package prices and no other", () => {
-    const t = loadPriceTable(path.join(here, "..", "texts",
+  it("the owner's table holds no price yet (5ca)", () => {
+    expect(loadPriceTable(path.join(here, "..", "..", "..", "org",
+      "prices.json"))).toEqual({});
+  });
+  it("the frozen file holds the two package prices and no other", () => {
+    const t = loadPriceTable(path.join(here, "fixtures",
       "prices.json"));
     expect(Object.keys(t).sort()).toEqual(
       ["organic-social-1", "organic-social-2"]);

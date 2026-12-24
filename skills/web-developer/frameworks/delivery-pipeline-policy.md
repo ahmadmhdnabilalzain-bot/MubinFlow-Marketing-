@@ -9,7 +9,8 @@ staging-and-rollback.md); read it first.
 Decision rule: one environment per purpose, each with its own keys; a
 secret is written once, read by the build only, and rotated on a
 schedule; every environment has a named owner and a spending line the
-client approved. No owner, no environment.
+client approved. No owner, no environment. On a client's site their
+people hold the keys and run the pipeline; we never hold them (4rz).
 
 Verified: 2026-12-13
 
@@ -20,12 +21,12 @@ Verified: 2026-12-13
    OWASP's cheat sheet describes secrets hard-coded in source and
    scattered through configuration as the problem to remove, and asks
    for central storage, auditing and rotation. [S261]
-2. Hold secrets in the host's environment settings or the agency's
-   password manager. On one major host, values are encrypted at rest, a
-   Secret value is write-only after saving, and a change applies only to
-   new deployments. [S262] So: after a change, redeploy; after a leak,
-   rotate then redeploy. Done when the old key fails and the new one
-   works in each environment.
+2. Hold secrets in the host's environment settings, or for our own
+   site the agency's password manager. On one major host, values are
+   encrypted at rest, a Secret value is write-only after saving, and a
+   change applies only to new deployments. [S262] So: after a change,
+   redeploy; after a leak, rotate then redeploy. Done when the old key
+   fails and the new one works in each environment.
 3. Least privilege: a key for the form service can only post forms; the
    build gets read-only keys where the vendor offers them. [S261]
 4. Rotate on a calendar (judgment: every 90 days, and at once when

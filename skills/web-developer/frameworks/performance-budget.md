@@ -139,7 +139,8 @@ element so the heavy scene cannot become it. [judgment]
    mobile profile; done when no line is over budget.
 3. If a stakeholder asks for something that breaks the budget (video
    background, chat widget, three pixels), show the cost in
-   milliseconds and ask which item to drop. Never silently exceed.
+   milliseconds and ask which third-party item to drop; motion and depth
+   are optimised, never dropped (4xp). Never silently exceed.
 4. Re-measure in field data after two weeks of traffic; the lab number
    is a forecast.
 

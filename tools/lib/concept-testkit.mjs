@@ -202,7 +202,7 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     if (task.startsWith('Read the five concepts below')) {
       o.independent.push(task);
       return answered({ ...base,
-        text: `VERDICT: ${wire.independent ?? 'approved'}` });
+        text: `VERDICT: ${wire.independent ?? 'approved'}\nSCORE: 95/100` });
     }
     if (task.startsWith('[DATA concept X]')) {
       judged.push(task);
@@ -212,7 +212,8 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
     seen.push(task);
     if (!task.startsWith('Ten landing-page')) {
       const v = left.shift() ?? verdicts.at(-1);
-      return answered({ ...base, text: `VERDICT: ${v}\nThe five differ.` });
+      return answered({ ...base, text:
+        `VERDICT: ${v}\nSCORE: 95/100\nThe five differ.` });
     }
     const rows = [...task.matchAll(/^([A-J])\. (.+)$/gm)];
     const s = Object.fromEntries(rows.map(([, l, title]) => {

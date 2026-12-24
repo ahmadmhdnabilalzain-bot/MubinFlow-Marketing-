@@ -1277,6 +1277,14 @@
   "5by": "all",
   "5bz": "all",
   "5ca": "all",
+  "5cc": "lead",
+  "5cd": [
+   "website"
+  ],
+  "5ce": "lead",
+  "5cf": "lead",
+  "5cg": "lead",
+  "5ch": "lead",
   "5cb": [
    "website"
   ]
@@ -2433,6 +2441,10 @@
   "5ca": [
    "Every selling price is 0, meaning not set yet, until the builds are",
    "finished and the owner names it from real costs."
+  ],
+  "5cd": [
+   "A concept says what its opening does on arrival, as the pointer moves,",
+   "on hover and on press, with the phone's answer; the build gets it whole."
   ],
   "5cb": [
    "An opening that is entered ends on that product's own full page: what",
@@ -4151,6 +4163,11 @@
   "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
   "5bp": "one order's pick and the check of its round",
-  "5bt": "one order: the lead carries it to the own-site session"
+  "5bt": "one order: the lead carries it to the own-site session",
+  "5cc": "one order: the lead carries it; build-match holds every client",
+  "5ch": "our own app: read by its makers in docs/standards/app-look-2.md",
+  "5cg": "our own app: read by its makers in docs/standards/app-look.md",
+  "5cf": "our own app: a later job of its own, carried by the lead",
+  "5ce": "our own example screens: the lead carries it to their maker"
  }
 }

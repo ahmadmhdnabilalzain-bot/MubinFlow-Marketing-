@@ -64,7 +64,8 @@ central idea; the message (what it says about the business); the
 headline; the lead belief; the strategy statement it carries (S1 ...);
 the look and feel; the layout and section order (a list); the type
 (families and scale); the palette (HEX); the hero treatment; how the
-suite is shown (the live products and the coming ones, by name, and how);
+suite is shown (live products by name, and how; ours shows no coming
+ones, 4ya);
 how the product and our real work are shown, and the screens it uses; what
 moves; and one picture prompt aimed at the full landing page. No two
 approved share a headline, message, lead belief or hero treatment (nor say

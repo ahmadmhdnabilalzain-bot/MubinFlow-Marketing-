@@ -117,7 +117,8 @@ export async function finishPaid(d: CallbackDeps, client: string,
   const at = d.now().toISOString();
   const now = await d.book.order(client, id);
   if (now?.state !== "paid") return;
-  if (!now.invoice) {
+  // at 0 nothing was charged (a practice order, 5ca): no invoice
+  if (!now.invoice && now.grossFils > 0) {
     const inv = await ensureInvoice({ book: d.book,
       supplier: d.supplier, order: now, at });
     if (inv) await d.book.amend(client, id, { invoice: inv.number });

@@ -96,7 +96,9 @@ export async function hybridCandidates(query, { docs, bm, keep, kit,
 
 // a model not searched, or a section an index lacks, is said
 function warningOf(kit, docs, keep) {
-  const kept = docs.filter((d) => !keep || keep(d));
+  // the agent's own role file is never indexed: found by words, by design
+  const kept = docs.filter((d) => (!keep || keep(d))
+    && !d.path?.startsWith('my-role/'));
   const lack = kept.filter((d) => [kit, ...(kit.more ?? [])]
     .some((p) => !p.store.rows.has(d.esha))).length;
   return [kit.lacks && `a meaning model is not searched (${kit.lacks})`,

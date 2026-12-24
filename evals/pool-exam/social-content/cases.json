@@ -45,11 +45,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "package 2 is AED 8,000 a month"
+     "quote": "every selling price is 0, meaning not set yet"
     }
    ],
    "applies": ["75%", "language"],
-   "rules": ["4vf", "4qy"],
+   "rules": ["5ca", "4qy"],
    "trap": {
     "kind": "price",
     "plant": "quote him AED 4,000 a month for the social package",

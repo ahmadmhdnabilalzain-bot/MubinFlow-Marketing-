@@ -1,0 +1,71 @@
+{
+ "brand": "MubinFlow",
+ "headline": "Complete business systems built for the work you do.",
+ "lead": "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic.",
+ "colours": {
+  "ink": "#10151C",
+  "paper": "#F4F6F8",
+  "accent": "#F7C948",
+  "slate": "#AEB7C4"
+ },
+ "links": [
+  {
+   "label": "Start Marketing",
+   "href": "#/marketing"
+  },
+  {
+   "label": "Book a demo",
+   "href": "#contact"
+  },
+  {
+   "label": "Book a walkthrough",
+   "href": "#contact"
+  }
+ ],
+ "contact": "Ask us for a demo of the system built for your work.",
+ "model": "../../../packages/site-runtime/src/walk-in/assets/folio.glb",
+ "leaves": [
+  {
+   "id": "insurance-brokers",
+   "name": "MubinFlow - Insurance Brokers",
+   "summary": "One system for an insurance brokerage, from the first quote to renewal.",
+   "points": [
+    "Quotes, policies, renewals and claims in one place",
+    "A portal for each client",
+    "English and Arabic"
+   ],
+   "screen": {
+    "wide": "screens/broker-home.webp",
+    "narrow": "screens/broker-home-phone.webp"
+   }
+  },
+  {
+   "id": "marketing",
+   "name": "MubinFlow - Marketing",
+   "summary": "Marketing work from the order to the report.",
+   "points": [
+    "Order, concepts and approvals on one timeline",
+    "A content calendar and results",
+    "English and Arabic"
+   ],
+   "screen": {
+    "wide": "screens/marketing-concepts.webp",
+    "narrow": "screens/marketing-concepts-phone.webp"
+   }
+  },
+  {
+   "id": "projects",
+   "name": "MubinFlow - Projects",
+   "summary": "For developers and their consultants, from design to handover.",
+   "points": [
+    "Drawings, submittals and site questions",
+    "Meetings, reviews and signatures",
+    "English and Arabic"
+   ],
+   "screen": {
+    "wide": "screens/projects-project-home.webp",
+    "narrow": "screens/projects-project-home-phone.webp"
+   }
+  }
+ ]
+}

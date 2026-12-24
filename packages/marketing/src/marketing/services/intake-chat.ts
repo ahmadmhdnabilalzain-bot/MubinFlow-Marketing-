@@ -114,7 +114,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         ups.push(up.upload);
       }
       const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
-        u.read ? u.summary : "it could not be read"}]`);
+        u.read ? u.summary : unreadNote(u.name)}]`);
       const texts = [...marketingWordParts(words),
         ...marketingPackNotes(notes)];
       const st = held.record;
@@ -217,13 +217,22 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
   };
 }
 
+/** A film is far larger than a logo (4wj): it is kept as one. */
+const FILM = /^(mp4|mov|m4v|webm)$/;
+
+const unreadNote = (name: string) =>
+  FILM.test(name.split(".").pop()!.toLowerCase())
+    ? "a film; you see none of its frames: ask for screenshots"
+    : "it could not be read";
+
 async function keepFile(d: MarketingIntakeChatDeps, client: string,
   f: { name: string; bytes: Uint8Array }, at: string,
   st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
   const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
-  const put = await d.ports.files.put(client, { purpose: "other",
-    bytes: f.bytes, ...(ext ? { extension: ext } : {}) });
+  const put = await d.ports.files.put(client, {
+    purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
+    ...(ext ? { extension: ext } : {}) });
   if (!put.ok) return marketingRefuse("upload-refused", put.message);
   const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
     purpose: "other" }).catch(() => null) : null;

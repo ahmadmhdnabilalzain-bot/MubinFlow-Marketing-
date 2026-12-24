@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e2f216ff26",
+   "hash":"617b37fd5a",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -13,8 +13,8 @@
    [61,2,"Operating principles"],
    [76,2,"Definition of done"],
    [85,2,"Acting alone"],
-   [102,2,"Escalate to"],
-   [108,2,"Router"]
+   [103,2,"Escalate to"],
+   [109,2,"Router"]
   ]},
   {"file":
    "g8-index.md",
@@ -273,9 +273,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"dbd478fdb8",
+   "hash":"f25ec7d9c6",
    "tags":[
-   "client","action","names","pieces","claim","first","month","package"
+   "client","action","names","price","reads","claim","first","month"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"b346016aea",
+   "hash":"8ae66871f3",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
@@ -1582,19 +1582,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"4d1431dff9",
+   "hash":"f26f3f86a4",
    "tags":[
    "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [33,2,"Social media: two packages from one plan"],
-   [54,2,"Steps"],
-   [185,2,"Two tracks from day one"],
-   [209,2,"Decision points"],
-   [232,2,"Quality gate"],
-   [246,2,"Failure modes"],
-   [265,2,"Effort"],
-   [270,2,"Choosing"]
+   [55,2,"Steps"],
+   [186,2,"Two tracks from day one"],
+   [210,2,"Decision points"],
+   [233,2,"Quality gate"],
+   [247,2,"Failure modes"],
+   [266,2,"Effort"],
+   [271,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1729,9 +1729,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"79ea31f325",
+   "hash":"0d096f64b5",
    "tags":[
-   "client","line","tiers","choice","name","price","reads","saying"
+   "client","line","price","tiers","choice","name","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},

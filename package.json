@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "search:setup": "node tools/setup-search.mjs",
     "lines": "node tools/check-lines.mjs",
     "defined": "node tools/check-names.mjs",
     "handover:fresh": "node tools/check-handover-fresh.mjs",

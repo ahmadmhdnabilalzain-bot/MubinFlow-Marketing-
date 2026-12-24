@@ -475,6 +475,16 @@
    "path": "tools/lib/website-motion-maker.mjs",
    "status": "not-claude",
    "why": "the reduced-motion still for the site; no model is given it"
+  },
+  {
+   "path": "tools/walk-live.mjs",
+   "status": "not-claude",
+   "why": "shrinks filed still pictures for the proof folder"
+  },
+  {
+   "path": "packages/video-tools/src/stills.ts",
+   "status": "not-claude",
+   "why": "closed: order_pictures refuses sheet and still (4ox)"
   }
  ]
 }

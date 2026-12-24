@@ -69,6 +69,12 @@ describe("the set-up screen shows the settings as choices", () => {
     expect(all.every((i) => i.type === "radio" || i.type === "checkbox"))
       .toBe(true);
   });
+  it("asks no business fact as a tick (5by)", async () => {
+    const names = inputs(await page()).map((i) => i.name);
+    for (const n of ["offers", "leads", "focus"]) {
+      expect(names).not.toContain(n);
+    }
+  });
   it("has Consider Arabic as an unticked box", async () => {
     const box = inputs(await page()).find((i) =>
       i.name === "considerArabic");
@@ -76,14 +82,14 @@ describe("the set-up screen shows the settings as choices", () => {
     expect(box).not.toHaveProperty("checked");
   });
   it("holds what was saved, and has a Save button", async () => {
-    held.choices = { offers: "no", leads: "whatsapp",
+    held.choices = { messages: "client", comments: "agency",
       considerArabic: true };
     const html = await page();
     held.choices = { considerArabic: false };
     const on = inputs(html).filter((i) => "checked" in i)
       .map((i) => `${i.name}=${i.value}`);
-    expect(on.sort()).toEqual(["considerArabic=yes", "leads=whatsapp",
-      "offers=no"]);
+    expect(on.sort()).toEqual(["comments=agency", "considerArabic=yes",
+      "messages=client"]);
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*>Save your choices/);
   });
   it("lists one item for each line of the access checklist", async () => {
