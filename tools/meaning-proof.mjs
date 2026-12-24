@@ -64,7 +64,10 @@ function report(questions, plain, full) {
       + `${questions.length}`,
     `- whole search (words, two meaning models, reranker): ${count(full)} `
       + `of ${questions.length}`, '', ...CAUSE,
-    '## The questions', '', ...rows, '']
+    '## The questions', '', ...rows, '', '## Still weak', '',
+    'The answer key was written before any meaning result was seen and',
+    'was not widened afterwards, so it is narrow: a right passage not in',
+    'it counts as a miss. A miss here is a search still to improve.', '']
     .join('\n');
 }
 
