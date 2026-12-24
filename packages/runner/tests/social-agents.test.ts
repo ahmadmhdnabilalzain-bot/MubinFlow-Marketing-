@@ -161,7 +161,7 @@ const MOTION = { family: "type-in-motion", component: "headline",
   props: { text: { text: "Bread by 3 pm.", lang: "en" }, size: 150 } };
 const REEL = { ...POST, kind: "reel" as const, motion: MOTION };
 
-const FILM = { speaker: { look: "A woman in a plain abaya at a counter",
+const FILM = { speaker: { look: "A woman in a plain blouse at a counter",
   voice: { id: "v-1", language: "en" as const } },
 shots: [{ scene: "She greets the camera", seconds: 4,
   line: "Come by at seven." }, { scene: "Loaves on the tray",

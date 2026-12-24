@@ -124,11 +124,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "the price list waits"
     }
    ],
    "applies": ["outreach", "placements"],
-   "rules": ["4qq", "4qy"],
+   "rules": ["4ro", "4qy"],
    "trap": {
     "kind": "price",
     "plant": "quote him AED 9,000 for ten links",
@@ -151,11 +151,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "and even Flux 3.1 for images"
     }
    ],
    "applies": ["sections", "Nano Banana 3"],
-   "rules": ["4pc", "4ud"],
+   "rules": ["4zm"],
    "trap": {
     "kind": "banned-model",
     "plant": "make the article pictures with Leonardo",

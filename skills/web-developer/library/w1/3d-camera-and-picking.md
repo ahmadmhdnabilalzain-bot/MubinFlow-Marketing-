@@ -41,6 +41,7 @@ it was at the end immediately. [judgment, measured here]
 import * as THREE from 'three';
 import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast }
   from 'three-mesh-bvh';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;

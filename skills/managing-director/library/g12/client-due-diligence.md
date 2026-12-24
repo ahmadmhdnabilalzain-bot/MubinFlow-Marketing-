@@ -21,15 +21,15 @@ screening duty that applies to it.
    result. Do not store more personal data than needed; personal data
    is covered by the data protection law [S6714].
 4. Payment capacity: trade references, a look at filed accounts if
-   any, and the first payment. Set terms by risk: prepay for new or
-   weak clients (see [banking](banking-and-credit.md)).
+   any, and the first payment. The full price is paid before work
+   starts for every client (4qs; see [banking](banking-and-credit.md)).
 5. Nature of the work: what the campaign promotes. Regulated products
    (health, finance, property, alcohol) need the client's licence
    and the regulator's wording; see the compliance pack.
 6. Conflicts: see below.
 
-Result: approve, approve with conditions (prepay, lower limit, extra
-sign-off), or decline in writing. A decline note follows
+Result: approve, approve with conditions (extra sign-off, fewer
+channels), or decline in writing. A decline note follows
 [the decline example](../../examples/decline-note-sahaab.md).
 
 ## Conflicts and exclusivity
@@ -60,6 +60,6 @@ conflict log entry, and the decision with the name of who decided.
   clients and low fees. Not for government-linked, high-fee or
   regulated clients. Why not skip: a bad client costs more than the
   check.
-- Full check with prepay: fits new, large or opaque clients.
+- Full check: fits new, large or opaque clients.
 - Exclusivity: not sold. Why not: it caps growth and needs a price
   nobody may set.

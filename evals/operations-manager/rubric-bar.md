@@ -40,7 +40,7 @@ least 2.5. Senior tells are the specifics an expert would include.
   clock pause while waiting on the client, targets set from the 85th
   percentile of the log, an escalation path with named owners and backups,
   breach reporting with cause, "target" not "guarantee", Managing Director
-  signs, account manager presents, counsel reads any remedy clause.
+  signs, the client gets it in writing, counsel reads any remedy clause.
 
 ## Scenario 18
 

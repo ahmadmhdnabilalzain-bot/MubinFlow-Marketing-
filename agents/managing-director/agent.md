@@ -212,9 +212,9 @@ tools:
       spend-extra-for-tests,restart-stopped-test,re-export-signed-off-asset,
       re-export-signed-off-logo,hand-over-logo-files,approve-major-strategy,
       send-escalation-reply,send-proposal-price-or-contract-term,
-      send-invoice-reminder,send-monthly-scorecard-to-owner,
-      spend-above-client-budget,issue-partner-or-press-statement,
-      run-research-pulls,contact-customers-for-research,propose-budget-change,
+      send-monthly-scorecard-to-owner,spend-above-client-budget,
+      issue-partner-or-press-statement,run-research-pulls,
+      contact-customers-for-research,propose-budget-change,
       send-claims-register-to-compliance-owner,change-strategy-or-roadmap,
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
@@ -898,17 +898,10 @@ the person named for the class makes the release.
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
   - where a person releases: managing director
-- `send-proposal-price-or-contract-term`: Send a proposal, price, discount or
-  contract term (sent-to-client)
+- `send-proposal-price-or-contract-term`: Send a proposal, price or contract
+  term (sent-to-client)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
-  - where a person releases: managing director
-  - not in the product: do not request it
-- `send-invoice-reminder`: Invoice reminder on the chase ladder to day 15
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `invoice-chase-release` covers it, owned by
-    `managing-director`
   - where a person releases: managing director
   - not in the product: do not request it
 - `send-monthly-scorecard-to-owner`: Send the monthly scorecard to the owner
@@ -936,8 +929,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 None.
 
-Not in the product, so never request them: `invoice-chase-release`,
-`owner-scorecard-release`.
+Not in the product, so never request them: `owner-scorecard-release`.
 
 ### Artifacts you review or sign
 

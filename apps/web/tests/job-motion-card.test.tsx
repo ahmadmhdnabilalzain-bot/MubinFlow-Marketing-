@@ -21,7 +21,7 @@ vi.mock("../src/app/client/job/[job]/actions", () => ({
 import { JobMotion } from "../src/components/client/job-cards";
 
 const card = (canChoose: boolean) => ({ open: true, chosen: null,
-  offered: ["static" as const], motionOffered: false, canChoose });
+  offered: ["live-3d" as const], motionOffered: false, canChoose });
 const html = async (canChoose: boolean) => {
   const { prelude } = await prerender(await JobMotion({ job: "J-1",
     card: card(canChoose) }));

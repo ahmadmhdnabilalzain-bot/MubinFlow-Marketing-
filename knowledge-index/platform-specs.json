@@ -96,7 +96,7 @@
   ]},
   {"file":
    "quick-reference.md",
-   "hash":"776875c4d3",
+   "hash":"2ebf7bcdea",
    "tags":[
    "video","files","page","headline","first","image","instagram",
    "judgment"
@@ -108,14 +108,14 @@
    [32,2,"Safe margins on 9:16"],
    [39,2,"Copy that must not be cut"],
    [53,2,"Weights and lengths"],
-   [67,2,"Display banners that cover most buys"],
-   [70,2,"Decision rules"],
-   [74,2,"Traps"],
-   [80,2,"Read log 2026-12-14"]
+   [68,2,"Display banners that cover most buys"],
+   [71,2,"Decision rules"],
+   [75,2,"Traps"],
+   [81,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "refresh-procedure.md",
-   "hash":"a4982d19c3",
+   "hash":"efe065b4a7",
    "tags":[
    "pages","file","readings","figure","specs","every","help","organic"
   ],"sections":[
@@ -133,7 +133,7 @@
   ]},
   {"file":
    "sms-segments.md",
-   "hash":"99b37009bc",
+   "hash":"e3ba9fde83",
    "tags":[
    "characters","message","part","arabic","counts","ucs2","s825","text"
   ],"sections":[
@@ -1020,18 +1020,18 @@
   ]},
   {"file":
    "whatsapp.md",
-   "hash":"3ba529ce2b",
+   "hash":"dba137b411",
    "tags":[
    "marketing","buttons","messaging","limits","characters","template",
-   "templates","hour"
+   "hour","templates"
   ],"sections":[
    [1,1,"WhatsApp: templates, media, Status and Channels"],
-   [15,2,"Template components [S46]"],
-   [27,2,"Template buttons [S46]"],
-   [39,2,"Limited-time offer templates [S30020]"],
-   [62,2,"Template category and time to live [S30021][S30023]"],
-   [85,2,"Media sizes [S47]"],
-   [97,2,"Messaging limits and throughput"],
+   [16,2,"Template components [S46]"],
+   [28,2,"Template buttons [S46]"],
+   [40,2,"Limited-time offer templates [S30020]"],
+   [63,2,"Template category and time to live [S30021][S30023]"],
+   [86,2,"Media sizes [S47]"],
+   [98,2,"Messaging limits and throughput"],
    [129,2,"Dates that change what you can send"],
    [151,2,"Session messages are not templates"],
    [160,2,"Arabic and character counts"],
@@ -1058,7 +1058,7 @@
   ]},
   {"file":
    "x.md",
-   "hash":"86c9415df5",
+   "hash":"ee663f3f6b",
    "tags":[
    "posts","read","videos","pages","search","matched","premium","photos"
   ],"sections":[
@@ -1067,17 +1067,17 @@
    [20,2,"Photos and GIFs [S28]"],
    [27,2,"Conflict settled 2026-12-14 [S16600][S16601]"],
    [38,2,"Video [S16601]"],
-   [60,2,"X API: search and monitoring [S30015][S30016][S30017][S…"],
-   [107,2,"X API pricing [S30019]"],
-   [137,2,"Profile [S31]"],
-   [142,2,"Failure modes"],
-   [149,2,"Traps"],
-   [160,2,"Choosing"],
-   [170,2,"Read log 2026-12-14"]
+   [61,2,"X API: search and monitoring [S30015][S30016][S30017][S…"],
+   [108,2,"X API pricing [S30019]"],
+   [138,2,"Profile [S31]"],
+   [143,2,"Failure modes"],
+   [150,2,"Traps"],
+   [161,2,"Choosing"],
+   [171,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "youtube.md",
-   "hash":"dd82e1462c",
+   "hash":"674b3ba15d",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"
@@ -1088,12 +1088,12 @@
    [47,2,"Shorts [S45]"],
    [77,2,"Thumbnails [S2]"],
    [88,2,"Upload API [S30006][S30007][S30008][S30009]"],
-   [111,2,"Channel branding [S42]"],
-   [120,2,"Failure modes"],
-   [125,2,"Reading note for 2026-12-14 [S14409]"],
-   [132,2,"Traps"],
-   [142,2,"Choosing"],
-   [155,2,"Read log 2026-12-14"]
+   [110,2,"Channel branding [S42]"],
+   [119,2,"Failure modes"],
+   [124,2,"Reading note for 2026-12-14 [S14487]"],
+   [131,2,"Traps"],
+   [141,2,"Choosing"],
+   [154,2,"Read log 2026-12-14"]
   ]}
  ]}
 ]}

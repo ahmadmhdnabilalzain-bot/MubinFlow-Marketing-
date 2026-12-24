@@ -145,8 +145,8 @@ File: playbooks/digital-pr-data-studies.md
 ### Q18
 How many follow-ups to a journalist, and who sends outreach?
 
-Expected: One, after about a week. A person releases and sends; the agent
-drafts.
+Expected: One, after about a week. The client releases and sends; the
+agent drafts.
 
 File: playbooks/digital-pr-data-studies.md
 
@@ -275,7 +275,7 @@ File: playbooks/governance-and-training.md
 ### Q35
 Who runs a Screaming Frog crawl for this agent, and what does the agent do?
 
-Expected: A person runs it from the agent's spec and sends exports; the agent
-reads them. The agent cannot run it.
+Expected: The client's team may run it from the agent's spec and send
+exports; the agent reads them. The agent cannot run it.
 
 File: tools.md

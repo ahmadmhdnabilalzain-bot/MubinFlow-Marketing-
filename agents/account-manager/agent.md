@@ -214,9 +214,9 @@ tools:
       spend-extra-for-tests,restart-stopped-test,re-export-signed-off-asset,
       re-export-signed-off-logo,hand-over-logo-files,approve-major-strategy,
       send-escalation-reply,send-proposal-price-or-contract-term,
-      send-invoice-reminder,send-monthly-scorecard-to-owner,
-      spend-above-client-budget,issue-partner-or-press-statement,
-      run-research-pulls,contact-customers-for-research,propose-budget-change,
+      send-monthly-scorecard-to-owner,spend-above-client-budget,
+      issue-partner-or-press-statement,run-research-pulls,
+      contact-customers-for-research,propose-budget-change,
       send-claims-register-to-compliance-owner,change-strategy-or-roadmap,
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
@@ -898,7 +898,7 @@ For every task:
     row)
   - feeds: none
   - released: yes, by the client's own release
-- `website-motion-choice`: Website motion choice: static, 3D or animated
+- `website-motion-choice`: Website motion choice: live 3D, film or made 3D
   - stage production; cadence once
   - reviewed by: `creative-director`
   - signed off by: `operations-manager`

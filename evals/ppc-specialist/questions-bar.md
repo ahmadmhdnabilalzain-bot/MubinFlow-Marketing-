@@ -85,11 +85,11 @@ asset).
 File: frameworks/arabic-ad-copy.md
 
 ### Q10
-Who attends a platform rep meeting, and what does the agent produce?
+Who meets a platform rep, and what does the agent produce?
 
-Expected: a person from the agency attends; the agent writes the brief
-beforehand and the log afterwards, with claim, source, test, exposure
-and read date.
+Expected: nobody of ours meets or calls one; the agent sends written
+questions and logs each answer with claim, source, test, exposure and
+read date.
 
 File: checklists/rep-meeting-brief.md
 

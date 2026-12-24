@@ -58,6 +58,11 @@ the topic files.
   a supplied model, a Blender render or a generated plate, or are refused.
 - **No 4K anywhere** (his word: 1080p and 720p): where a guide names a
   screen owner's 4K file, it is their fact, marked "we do not supply it".
+- **Pass mark**: 90 of 100 everywhere (4uc), exams included: a rubric scored
+  0 to 3 passes at a mean of 2.7, not 2.5, with no hard fail.
+- **After a website is delivered** we hold no access and keep no watch: no
+  monitoring, maintenance mandate, live rollback or incident duty on a
+  client's site (4qt, 4rz). Help is given in the chat; a change is an order.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website

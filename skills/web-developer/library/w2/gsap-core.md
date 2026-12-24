@@ -13,10 +13,10 @@ below records what was studied and is never copied into a build.
 
 Verified: 2026-12-13. Every pattern here was built and run, below.
 
-Map: licence, line 34; reveal, line
-71; pinned story, line
-115; reflow, line
-192; failures, line 245.
+Map: licence, line 33; reveal, line
+67; pinned story, line
+111; reflow, line
+179; failures, line 241.
 
 ## What the code run proved
 

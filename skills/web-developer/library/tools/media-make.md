@@ -4,9 +4,9 @@ Verified: 2026-12-15 against the contract and the tool host.
 
 Use it to make the art slots of your own landing page build that the
 signed generation plan names. You do not write the plan, and you never
-ask for what it does not name. Only the web developer, inside a
-`landing-page-build` task of its own piece, and only act `make`. The
-quality reviewer judges each attempt; you never accept your own.
+ask for what it does not name. You call it only inside a
+`landing-page-build` task of your own piece, and only with act `make`.
+The quality reviewer judges each attempt; you never accept your own.
 
 The choice of picture or loop and the way to write the prompt are in
 [art ordering](../craft/art-ordering.md) and

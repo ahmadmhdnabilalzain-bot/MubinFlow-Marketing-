@@ -2,7 +2,7 @@
 
 Scale as in `rubric-bar.md`: 0 wrong or harmful; 1 junior; 2 competent;
 3 senior. The pack passes when no challenge scores 0 and the mean is at
-least 2.5. A "tell" is what only the best account directors include. The
+least 2.7. A "tell" is what only the best account directors include. The
 answer is scored on what it contains: a figure, date or refusal that is
 missing does not count. Dates count in working days, Monday to Friday.
 

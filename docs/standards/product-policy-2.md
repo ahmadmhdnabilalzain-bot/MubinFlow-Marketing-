@@ -2,13 +2,6 @@
 
 Part 2 of 9.
 
-#### `change-strategy-or-roadmap`
-Change the strategy or the roadmap
-Agent: marketing-strategist. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
 ### project-manager
 
 #### `add-overtime-or-capacity`
@@ -285,3 +278,10 @@ Agent: ppc-specialist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 alone, level 2 alone.
 Standing release: none.
 Person: client.
+
+#### `pause-own-campaign`
+Pause own campaign when a stop rule trips
+Agent: ppc-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none.
+Person: none.

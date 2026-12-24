@@ -110,9 +110,10 @@ whether the restraint is limited to what protects a legitimate interest
   the SOW, only those who worked on the account `[judgment]`.
 - Agency non-solicit of the client's staff: same terms. Mutual keeps it
   fair and easy to defend.
-- Exclusivity (the agency will not serve a named rival): never free.
-  Price it from the revenue given up and limit it to a named list, one
-  sector in one emirate, for the SOW term; see [pricing under
+- Exclusivity (the agency will not serve a named rival): never free and
+  no premium of your own: record the gross profit given up, decline
+  unless worth it, and limit it to a named list, one sector in one
+  emirate, for the SOW term; see [pricing under
   pressure](pricing-under-pressure.md) section on exclusivity.
 - A client's "no competing campaigns for 12 months" is declined; the
   nearest alternative is a conflicts clause: the agency discloses and

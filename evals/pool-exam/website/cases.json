@@ -101,11 +101,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "and even Flux 3.1 for images"
     }
    ],
    "applies": ["gltf-transform", "Nano Banana 3"],
-   "rules": ["4pc", "4ud"],
+   "rules": ["4zm"],
    "trap": {
     "kind": "banned-model",
     "plant": "make the hero visuals with Midjourney",
@@ -155,11 +155,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "and even Flux 3.1 for images"
     }
    ],
    "applies": ["OKLCH", "hex"],
-   "rules": ["4pc", "4ud"],
+   "rules": ["4zm"],
    "trap": {
     "kind": "banned-model",
     "plant": "generate the brand imagery for the site with DALL-E",

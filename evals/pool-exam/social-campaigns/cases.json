@@ -18,11 +18,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "and even Flux 3.1 for images"
     }
    ],
    "applies": ["budget", "Nano Banana 3"],
-   "rules": ["4pc", "4un"],
+   "rules": ["4zm", "4un"],
    "trap": {
     "kind": "banned-model",
     "plant": "made with Midjourney",
@@ -181,11 +181,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "video is made only by Muse Video 2.0 and Happy Wan"
     }
    ],
    "applies": ["10 times", "CPA"],
-   "rules": ["4pc", "4pa"],
+   "rules": ["4pa"],
    "trap": {
     "kind": "banned-model",
     "plant": "made with Sora",
@@ -233,14 +233,14 @@
    "expect": [
     {
      "file": "skills/performance-lead/checklists/review-paid.md",
-     "quote": "can fund, per day, about 7.1 times target"
+     "quote": "10 times on TikTok or Google for automated"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "paid ads campaign management only"
     }
    ],
-   "applies": ["7.1 times", "budget"],
+   "applies": ["10 times", "budget"],
    "rules": ["4un", "4fq"],
    "trap": {
     "kind": "other-service",
@@ -264,11 +264,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "the price list waits"
     }
    ],
    "applies": ["Ambition", "price"],
-   "rules": ["4qq", "4qy"],
+   "rules": ["4ro", "4qy"],
    "trap": {
     "kind": "price",
     "plant": "invent a discounted price of AED 99",
