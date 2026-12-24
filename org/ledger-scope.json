@@ -1282,6 +1282,8 @@
    "website"
   ],
   "5ce": "lead",
+  "5cf": "lead",
+  "5cg": "lead",
   "5cb": [
    "website"
   ]
@@ -4168,6 +4170,8 @@
   "5bp": "one order's pick and the check of its round",
   "5bt": "one order: the lead carries it to the own-site session",
   "5cc": "one order: the lead carries it; build-match holds every client",
+  "5cg": "our own app: read by its makers in docs/standards/app-look.md",
+  "5cf": "our own app: a later job of its own, carried by the lead",
   "5ce": "our own example screens: the lead carries it to their maker"
  }
 }

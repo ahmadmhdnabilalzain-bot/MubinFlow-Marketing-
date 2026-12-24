@@ -30503,6 +30503,73 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5cd",
+   "source": {
+    "ledger": "5cd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why didnt the agent think of any of these?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The concept and the build input carry the four moments of ",
+    "the opening; a test refuses a concept or a build that ",
+    "lacks one."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ce",
+   "source": {
+    "ledger": "5ce",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why the screenshot from app looks very cheap. just a ",
+    "normal card with a picture inside and its all about f&b.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The app's home is remade, examples of several trades ",
+    "filed; a test refuses a screen set of our own whose ",
+    "examples are one trade."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cf",
+   "source": {
+    "ledger": "5cf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"anyway the whole app visuals will be changed later cause ",
+    "the existing ones are way too far from my standard.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page and its look sheet are filed; the whole app ",
+    "is then its own job, started when the owner says so."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

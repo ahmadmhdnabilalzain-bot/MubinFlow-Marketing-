@@ -5325,3 +5325,16 @@ The owner's words are in
   picture inside and its all about f&b." Rule: a product is shown by its
   strongest real screen, one that would look well made to a stranger; and
   our own examples come from several trades, never food alone.
+- **5cf** (2026-12-24) Owner: "anyway the whole app visuals will be changed
+  later cause the existing ones are way too far from my standard." Rule: the
+  look of the MubinFlow - Marketing app is to be remade as a whole, later, as
+  its own job; until then its present look is no example for any work, no
+  other page is restyled, and the one new home page made for the website is
+  the first proposal of the new look. Website screens are retaken after it.
+- **5cg** (2026-12-24) Owner, with a long list of standards for movement,
+  depth, type, speed, sound and Arabic, kept whole in
+  `docs/standards/app-look-owner.md`: "these stuff need to be considered in
+  the app". Rule: the new look of the app is built and judged by that list,
+  point by point, as `docs/standards/app-look.md` sets it out; a point that
+  is left out is named with its reason. The new client home is the first
+  page held to it.

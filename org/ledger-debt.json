@@ -1421,7 +1421,7 @@
   "files": [
    "tools/lib/cards-run.mjs"
   ],
-  "due": "2026-12-27",
+  "due": "2026-12-26",
   "added": "2026-12-24"
  },
  {
@@ -1435,7 +1435,35 @@
   "files": [
    "docs/briefs/w-marketing-showcase.md"
   ],
-  "due": "2026-12-27",
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cf",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The first page and its look sheet are filed; the whole app",
+   "is then its own job, started when the owner says so."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cg",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look.md"
+  ],
+  "due": "2026-12-26",
   "added": "2026-12-24"
  }
 ]

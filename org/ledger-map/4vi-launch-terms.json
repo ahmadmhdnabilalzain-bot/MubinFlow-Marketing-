@@ -1710,5 +1710,23 @@
    "docs/briefs/w-marketing-showcase.md"
   ],
   "why": "the new home and the examples of several trades are being made"
+ },
+ {
+  "id": "5cf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "the first page is being made; the whole app follows later"
+ },
+ {
+  "id": "5cg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-look.md"
+  ],
+  "why": "the standard is filed; the first page is being made to it"
  }
 ]
