@@ -45,10 +45,11 @@ you do not. Weekly planning starts from it too.
    then send it to the Account Manager and Operations Manager by
    12:00 Monday. For a client-facing version the Account Manager edits;
    you do not write to the client. Before it goes:
-   1. Silence on a preview: a preview unanswered 48 hours, final ones
-      too, counts as approved from that hour, goes out as it stands and
+   1. Silence on a preview: a social or content preview unanswered 48
+      hours counts as approved from that hour, goes out as it stands and
       is credited in earned value (ledger 4ry). Say the hour sent and the
-      hour counted. A regulated review is not a preview.
+      hour counted. A website, logo, brief, payment or regulated review
+      never counts by silence.
    2. Use the rule written into the acceptance schedule as the board
       figure ([earned value](../frameworks/progress-and-earned-value.md)).
    3. Carry the full set: planned value, earned value, actual cost,

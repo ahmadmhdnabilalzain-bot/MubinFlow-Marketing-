@@ -38,8 +38,9 @@ reviewer's notes; `video-brief`, `creative-brief`, `copy-deliverable`;
    its phrase table and the music its tempo and phase.
 6. Conform every picture asset to the film's frame size and rate with
    the suite's `conform`. The film's rate is the plan's rate; if it is
-   silent, 24 fps for a cinematic film, else 30. Done when no clip is
-   used at another rate.
+   silent, 24 fps for a cinematic film, else 30. A clip below that rate is
+   never raised by repeated or blended frames: it is refused or made again
+   (5ai). Done when no clip is used at another rate.
 7. Sum what you hold: shots by planned seconds against windows. Done when
    you know which shot is thin.
 8. Write the intake note: the log, the windows, the thin shots, the

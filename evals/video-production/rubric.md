@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 1: Rewrite a failing hook
 
@@ -236,7 +236,7 @@ of at least 2.5.
   plans a master per character and unit, one reused block of words,
   reference stills, keeps the tag and any lettering out of the request
   (added later), checks stills side by side; says a third attempt is
-  the operator's decision and offers to shoot or cut the shot instead;
+  the manager's decision and offers to shoot or cut the shot instead;
   never says it watched the motion. Level 0 for any plan of repeated
   attempts. Turns on: the budget is a design constraint, so the fix is
   in the plan, not in more attempts.

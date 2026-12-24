@@ -51,7 +51,7 @@
 
 Outcomes:
 - Shots in the rough cut: 8.
-- Done: 2; Held: 1; Changed shot: 0; Declined: 0; No work: 5. The five
+- Done: 1; Held: 2; Changed shot: 0; Declined: 0; No work: 5. The five
   add up to the shots in the cut.
 - Paid tasks: None.
 

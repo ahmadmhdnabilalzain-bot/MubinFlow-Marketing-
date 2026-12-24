@@ -7,13 +7,12 @@ Use it to check sound a client supplies.
 
 Read when a film needs a sound that no library gives honestly (a
 dhow engine, a souq at closing, a date-palm in wind, a showroom door)
-and a person with a recorder can capture it, or when the agency wants
-to build a small library of its own. The voice and presenter side is in
-video-production [capture sound and voice][capture-sound-and-voice];
-the Foley and ADR request is in [foley and ADR request][foley-and-adr-request];
-licensing of what others recorded is in [music sources][music-sources].
-The agent cannot record: it writes the brief, then checks and files what
-comes back.
+and a person with a recorder, engaged by the client, can capture it. The voice
+and presenter side is in video-production
+[capture sound and voice][capture-sound-and-voice]; the Foley and ADR request is
+in [foley and ADR request][foley-and-adr-request]; licensing of what others
+recorded is in [music sources][music-sources]. The agent cannot record: it
+writes the brief, then checks and files what comes back.
 
 **Trigger:** the sound is the story, or the library has no honest match.
 **Inputs:** the spotting list, the places and times, the person and
@@ -84,8 +83,8 @@ medium distance, a wide stereo ambience, and 30 to 60 s of room tone.
   ambience fits a bed under a whole scene; neither fits a voice.
 - A phone recorder fits a quick reference or a scout; a field recorder
   with a good microphone fits anything that goes to air.
-- Record at the shoot (wild tracks) when you already have a crew; hire a
-  person when the sound is elsewhere.
+- Ask for wild tracks when the client's own crew is shooting; otherwise
+  use a library or generated sound.
 
 ## Worked example, invented
 

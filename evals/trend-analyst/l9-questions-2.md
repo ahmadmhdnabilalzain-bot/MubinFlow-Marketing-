@@ -8,7 +8,7 @@ Give three of the pack's paid boost rules and the reason for each.
 
 Expected: Boost only posts beating the median (money buys a flat post
   otherwise); never in fade; keep to the UAE and language mix; stop on the
-  review day. Sum is needs the owner.
+  review day. A paid sum needs the owner.
 
 File: library/l9/trend-formats-and-paid.md
 

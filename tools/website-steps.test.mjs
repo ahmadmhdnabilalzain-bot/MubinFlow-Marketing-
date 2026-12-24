@@ -110,7 +110,7 @@ test('a filed step is not run again (re-tick is idempotent)', async () => {
 test('the build waits for payment: the port holds it unpaid', async () => {
   const o = orderAt({ signed: ['website-concept',
     'website-concept-pictures', 'website-visuals', 'website-design'],
-  records: [], picks: [1], motion: 'static', records_: 0,
+  records: [], picks: [1], motion: 'live-3d', records_: 0,
   payments: [] });
   const f = put(o);
   const port = websiteOrderPort('c', { c: f }, flowStub([]), false, {});

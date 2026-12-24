@@ -155,7 +155,7 @@ File: frameworks/presenting-and-pitching.
 Q: A slip costs little and is undone in a day; a price must change. Who
 decides each?
 Key: The slip: Account Manager within a limit. The price: the Managing
-Director on a new sheet.
+Director on a new sheet, for the owner to decide (4qs).
 File: frameworks/decision-rights.
 
 ### QD36-md26 [expert]
@@ -195,8 +195,8 @@ File: playbooks/ai-package-pricing.
 
 ### QD36-md32 [expert]
 Q: Why not cut the price to win?
-Key: It leaves no room for rework and breaks the rule that price is cost times
-five.
+Key: The price is the owner's fixed price; nobody sets or cuts it by hand
+(4ml, 4qs).
 File: playbooks/ai-package-pricing.
 
 ### QD36-md33 [expert]

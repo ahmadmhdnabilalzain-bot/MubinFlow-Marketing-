@@ -58,9 +58,10 @@ figure of a proposal.
 
 ## Choosing
 
-- A first reply to an inquiry: Class 5 or 4, written as a range.
+- A first figure for an inquiry: Class 5 or 4, written to the
+  Managing Director as a cost range; the client sees no cost.
   Does not fit: a signed price.
 - A package with run counts and quotes: Class 2 and the
-  [simulation](cost-simulation.md) for the margin at risk.
+  [simulation](cost-simulation.md) for the P80 cost.
 - Nearest alternative: a single-point sheet with a flat 10% added.
   Not chosen: it hides which line is uncertain.

@@ -12,8 +12,8 @@ asked for everything pulled and every customer phoned.
 - 11:20. Log opened. Ranking: push (72 min, 30,000), paid (about 20
   orders an hour), creator post (permanent, but slow), orders (the
   client's). Method: reach, speed of spread, time to the next spread.
-- 11:22. CRM and Email Specialist: hold the 12:30 push (hold, not
-  cancel); reply by 11:32.
+- 11:22. Account Manager: ask the client to hold their own 12:30 app
+  push (hold, not cancel); reply by 11:32.
 - 11:23. PPC Specialist: pause the Arabic ad set, not delete; English
   untouched; save ids and spend by hour. The landing page owner is asked
   to hold the page edit until evidence is saved.
@@ -21,7 +21,8 @@ asked for everything pulled and every customer phoned.
   to take the post down; screenshot first.
 - 11:28. Account Manager told in one line: contained so far, three owners
   asked, orders are the client's decision.
-- 11:32. A missing reply: phone, then the Operations Manager's deputy. The
+- 11:32. A missing reply: alert again in the app and by email, then the
+  Operations Manager's deputy. The
   emergency route is each owner's standing right to pause for a factual
   error, logged with the reason.
 - 11:40. Three confirmations logged; the push held, with proof.

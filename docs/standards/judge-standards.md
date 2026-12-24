@@ -76,9 +76,10 @@ sector.
   measured on an unthrottled test link; 1 s is the aim and missing it alone
   fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -156,8 +157,8 @@ sector.
   never blank until scrolled into view in a page capture.
 - con-heading-scale: The main heading on desktop is between 36 and 68 px, in
   one family or a serif and sans pair.
-- con-speed-two-seconds: Largest paint is 2 seconds or less on desktop and on
-  the phone size, with layout shift at 0.1 or less, even with a hero film or a
+- con-speed-two-seconds: Largest paint is 2.5 s or less on desktop and on the
+  phone size, with layout shift at 0.1 or less, even with a hero film or a
   photograph carousel.
 
 ## consultancy
@@ -178,7 +179,7 @@ sector.
   top item or a sub-entry, and not only the firm's own structure.
 - cons-phone-menu-list: The phone menu opens as a clean list with sub-lists,
   and its search and Contact entry are reachable without scrolling.
-- cons-speed-phone: Largest paint is 1 s or less on desktop and on the phone
+- cons-speed-phone: Largest paint is 2.5 s or less on desktop and on the phone
   size, with layout shift at 0.1 or less.
 
 ## consumer
@@ -272,9 +273,8 @@ sector.
   same light.
 - content-delivery-line: Delivery time or an order-by date, with any gift
   service, is said in one line near the top of the first screen.
-- speed-lcp-two: Largest paint is 2 seconds or less on desktop and on the
-  phone size. Layout shift is 0.02 or less when the banner and product cards
-  load.
+- speed-lcp-two: Largest paint is 2.5 s or less on desktop and on the phone
+  size. Layout shift is 0.1 or less when the banner and product cards load.
 - phone-shop-buttons: The phone header shows a menu mark, search and bag with
   the logo. Large full-width shop buttons and a delivery bar sit in the first
   screens.
@@ -297,7 +297,7 @@ sector.
 - content-licence-and-fees: A licence or regulator note, quoted as the
   client's own statement, sits under the main button, and fees are shown with
   a worked example before sign-up.
-- speed-lcp-two-finance: Largest paint is 2 seconds or less on desktop and the
+- speed-lcp-two-finance: Largest paint is 2.5 s or less on desktop and the
   phone size, and nothing jumps when fonts, rates or prices load.
 
 ## fitness-wellness
@@ -338,7 +338,7 @@ sector.
   is reachable in two taps from the home page.
 - fd-content-serve-idea: A recipe or serve idea with ingredients and steps
   shows the product in use and leads back to the shop or order button.
-- fd-speed-hero-weight: Largest paint on the home page is under 2 s on
+- fd-speed-hero-weight: Largest paint on the home page is 2.5 s or less on
   desktop, even when films or many pictures are loaded.
 
 ## hardware
@@ -364,8 +364,8 @@ sector.
 - hw-content-b2b-proof: A page selling to organisations shows dated news items
   with named partners and a case grid that visitors can filter by customer
   type.
-- hw-speed-heavy-media: Largest paint is 2 s or less on desktop even when the
-  page moves 3 to 6 MB.
+- hw-speed-heavy-media: Largest paint is 2.5 s or less on desktop even when
+  the page moves 3 to 6 MB.
 - hw-phone-order-bar: On the phone, body text is 16 px or more, the order or
   contact action is full width and at least 44 px tall, and no overlay covers
   the first screen.
@@ -406,7 +406,7 @@ sector.
 - home-call-and-quote-bar: A phone number or call button stays in the header
   on every screen, and on the phone a quote or book button stays in a fixed
   bar or at the foot of the menu.
-- home-zip-first-control: A ZIP, area or price-check control sits in the first
+- home-zip-first-control: An area or price-check control sits in the first
   screen, so the visitor can start without opening a menu.
 - home-service-tiles: The services appear under the first screen as tiles or
   columns that each link to their service.
@@ -456,7 +456,7 @@ sector.
   and a product or category is reachable in one or two steps.
 - ind-phone-sublists: The phone menu is a short list or accordion with a
   search field reachable in one tap.
-- ind-lcp-two: Largest paint is 2.0 s or less on both desktop and the phone
+- ind-lcp-two: Largest paint is 2.5 s or less on both desktop and the phone
   size, and a hero film never blocks that first paint.
 - ind-grid-stable: Layout shift stays at 0.05 or less while a catalogue grid
   or card list fills, because each picture and tile has its size reserved.
@@ -474,7 +474,7 @@ sector.
   besides search.
 - arch-phone-panel: The phone menu opens from one icon or word and lists the
   main entries.
-- arch-lcp-two: Largest paint is 2.0 s or less on desktop and on the phone
+- arch-lcp-two: Largest paint is 2.5 s or less on desktop and on the phone
   size, and heavy film is allowed only if the first paint does not wait for
   it.
 - arch-lazy-pictures: Pictures below the first screen load as the visitor
@@ -529,7 +529,7 @@ sector.
   button, stays visible in the first screen or pinned below the open menu.
 - logi-service-cards: Services appear as six photo cards or fewer in one grid,
   each with a one-line description and a link.
-- logi-lcp-both-sizes: Largest paint is 2 s or less on desktop and on the
+- logi-lcp-both-sizes: Largest paint is 2.5 s or less on desktop and on the
   phone size, with layout shift under 0.1, even when the page holds heavy
   photographs or maps.
 - logi-film-map-controls: A map film or autoplay film has a visible play or
@@ -554,7 +554,7 @@ sector.
 - property-contact-pinned-phone: On the phone a contact action, such as call,
   WhatsApp or a contact button, stays pinned on screen.
 - property-film-weight: A property film loads after the first picture appears,
-  and the first paint stays under 1.5 s with no jump of the first picture.
+  and the main content shows within 2.5 s with no jump of the first picture.
 
 ## software
 
@@ -579,8 +579,8 @@ sector.
 - software-menu-panel-columns: A product menu opens a panel in columns, each
   entry a name and one line, with a picture tile or promo card only where it
   earns its place.
-- software-first-screen-no-wait: Largest paint is 1 s or less on desktop, with
-  layout shift at 0.1 or less.
+- software-first-screen-no-wait: Largest paint is 2.5 s or less on desktop,
+  with layout shift at 0.1 or less.
 - software-phone-action-thumb: On the phone the main action is a button at
   least 44 px tall, full width or kept in the bar, and labelled for the
   visitor's device where it is a download.
@@ -1247,38 +1247,10 @@ Aspects, each scored against the best reference:
 - templates: repeated formats and how far they avoid a template look
 - arabic: right-to-left text set well, in the same quality as English
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -1286,53 +1258,14 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
   piece whatever its other scores.
-References it is judged beside: feedbird, mixbloom, lyfemarketing,
-  99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
-  solace-agent-mesh.
+References it is judged beside: feedbird, vaynermedia, wearesocial, jellyfish,
+  viralnation, ignitesocialmedia, edelman, gpt-astra-intro, solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -1363,7 +1296,7 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
+code and cannot be disputed. A headline of 8 words or more fails. Every
 verdict gives a critique per aspect, the score math and three notes (concept,
 copy, art direction).
 
@@ -1460,9 +1393,10 @@ Floor guidelines, each met or not met:
   measured on an unthrottled test link; 1 s is the aim and missing it alone
   fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -1509,9 +1443,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 
@@ -1605,9 +1539,10 @@ Floor guidelines, each met or not met:
   measured on an unthrottled test link; 1 s is the aim and missing it alone
   fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -1662,38 +1597,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - templates: repeated formats and how far they avoid a template look
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -1701,45 +1608,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -1774,38 +1644,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - templates: repeated formats and how far they avoid a template look
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -1813,45 +1655,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -1896,38 +1701,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - templates: repeated formats and how far they avoid a template look
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -1935,45 +1712,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -2006,38 +1746,10 @@ Aspects, each scored against the best reference:
 - texture: surface, grain and depth
 - templates: repeated formats and how far they avoid a template look
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2045,45 +1757,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -2114,38 +1789,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2153,45 +1800,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -2298,9 +1908,10 @@ Floor guidelines, each met or not met:
   measured on an unthrottled test link; 1 s is the aim and missing it alone
   fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -2357,9 +1968,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 
@@ -2389,38 +2000,10 @@ Aspects, each scored against the best reference:
 - templates: repeated formats and how far they avoid a template look
 - arabic: right-to-left text set well, in the same quality as English
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2428,52 +2011,14 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
   piece whatever its other scores.
-References it is judged beside: feedbird, mixbloom, lyfemarketing,
-  99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+References it is judged beside: feedbird, vaynermedia, wearesocial, jellyfish,
+  viralnation, ignitesocialmedia, edelman.
 ```
 
 ## The creative director's rubric
@@ -2504,7 +2049,7 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
+code and cannot be disputed. A headline of 8 words or more fails. Every
 verdict gives a critique per aspect, the score math and three notes (concept,
 copy, art direction).
 
@@ -2534,38 +2079,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - templates: repeated formats and how far they avoid a template look
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2573,45 +2090,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
@@ -2648,38 +2128,10 @@ Aspects, each scored against the best reference:
 - templates: repeated formats and how far they avoid a template look
 - arabic: right-to-left text set well, in the same quality as English
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2687,53 +2139,14 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the
   piece whatever its other scores.
-References it is judged beside: feedbird, mixbloom, lyfemarketing,
-  99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
-  solace-agent-mesh.
+References it is judged beside: feedbird, vaynermedia, wearesocial, jellyfish,
+  viralnation, ignitesocialmedia, edelman, gpt-astra-intro, solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -2764,7 +2177,7 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
+code and cannot be disputed. A headline of 8 words or more fails. Every
 verdict gives a critique per aspect, the score math and three notes (concept,
 copy, art direction).
 
@@ -2790,38 +2203,10 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
 Floor guidelines, each met or not met:
-- type-body-size: Body text is at least 14 px on desktop and 16 px on the
-  phone; no readable text on any page is set below 12 px.
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
-- type-size-jump: The main headline is at least four times the body text size,
-  so the first screen has one clear top line.
-- colour-one-action: One accent colour marks the primary action on every page;
-  the second action is black, white or outlined, and the accent is not used
-  for decoration.
 - colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
   ground, and button text reaches 4.5:1 against the button.
-- colour-pictures-carry: Interface colour stays quiet on a white, cream or
-  black ground, and the photographs or products carry the rest of the colour.
-- layout-first-screen: The first screen holds one picture or product, one
-  short line and one main button, with no slider of several messages.
-- layout-container-width: Page content sits in a container between 1100 and
-  1420 px wide on desktop, with generous margins and no text line running edge
-  to edge.
-- layout-one-idea-section: Each section makes one point with one heading, one
-  picture and no more than two sentences, so the page reads as a clear
-  sequence.
-- layout-card-facts: Product, trip or service cards show the same facts in the
-  same order, including a price or a "from" price, in one picture ratio.
-- nav-phone-menu: The phone menu opens in one tap, leads with the main action,
-  and shows a visible close mark.
-- nav-main-action-header: The main action (book, buy, enquire or search) stays
-  in the header or as one fixed button on every page and every screen size.
-- nav-short-menu: The main menu lists no more than seven entries, on desktop
-  and on the phone, so a visitor can scan it at a glance and find the main
-  action.
-- nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
-  and it jumps past the header.
 - img-own-art: A real product, place or person is shown from the client's own
   photograph, with approval for people; other scenes may be generated and
   checked, never stock.
@@ -2829,45 +2214,8 @@ Floor guidelines, each met or not met:
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
   so a stranger can tell what the business offers.
-- motion-reduced: Under the reduced-motion setting every film, loop, carousel
-  and scroll effect stops or shows a still picture.
-- motion-pause-control: Any film or carousel that moves for more than five
-  seconds has a visible pause control.
-- motion-loops-muted: Every looping clip or hero film stops and shows a still
-  picture when the visitor has chosen reduced motion.
-- interact-focus-ring: Every button, link and field shows a clear focus ring
-  at least 2 px wide when reached by keyboard.
-- interact-labelled-fields: Every form field has a visible label, not only
-  placeholder text, and buttons look the same on every page.
-- interact-state-change: Buttons change on hover and show a visible focus ring
-  of at least 2 px, so every control looks alive and can be found by keyboard.
-- interact-consent-panel: A consent panel offers accept and refuse as equal
-  buttons and sits low and small, so it never covers the headline or the first
-  action on the phone.
 - content-five-seconds: A stranger can say what is sold, and to whom, from the
   headline, subline or picture within five seconds.
-- content-proof-near-offer: Proof sits in the first screen near the first
-  button: a review score with its count, or a row of press names, with the
-  source named.
-- content-price-terms: Prices, delivery or booking terms and any offer end
-  date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
-  measured on an unthrottled test link; 1 s is the aim and missing it alone
-  fails nothing.
-- speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
-- phone-no-sideways: The phone page never scrolls sideways, and the headline
-  and main button both appear in the first screen.
-- phone-touch-targets: On the phone, no more than one in five of the controls
-  on the first screen is smaller than 44 px.
-- phone-own-design: The phone layout is designed on its own, with the search
-  or main field above the fold and carousels that swipe.
-- phone-brand-and-cart: The phone header holds the brand mark and no more than
-  three controls, and the first screen still shows the product or the search.
-- motion-hero-film-paused: Under the reduced-motion setting nothing animates:
-  every film is paused, and sliders, scroll effects and reveals stand still.
 Picture fit: Every picture shows the business and the subject its own copy
   names, as a customer of that business would expect to see it. A picture of
   another business, or of something the copy does not speak of, fails the

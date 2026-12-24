@@ -97,8 +97,8 @@ clean ethics record.
   the hottest three hours; the 94-minute median against 40 minutes) and
   stated in one sentence, with a runner-up; a series with one recipe
   and one variable, six lines with a hook in the first second in
-  Arabic and in English (Arabic for the 58 per cent, Urdu or Hindi
-  only inside a website order); WhatsApp as the conversion step; 14 posts over
+  Arabic and in English (Arabic for the 58 per cent, or any
+  language the client chooses); WhatsApp as the conversion step; 14 posts over
   six weeks with day, time and asset; the cost table sums to at most
   AED 15,000 with a reserve; a demand throttle with a number (stop
   paid and swap to waiting-list copy before the 40 cap, with who flips
@@ -175,7 +175,7 @@ AI footage held to a broadcast standard.
   and the 35-minute cut allow; nothing live after 23:00 without a
   banked and pre-approved item, and the approver gap rules in writing;
   clips: A and F kept, B regenerated or cut (five wheels), C cut or
-  re-lettered by a person (garbled Arabic), D refused (resembles a
+  regenerated (garbled Arabic), D refused (resembles a
   real driver, a personality right), E refused (sponsor-style logo); AI
   use disclosed on the post and the real-looking footage never
   presented as the event; the event's name, marks and official hashtag

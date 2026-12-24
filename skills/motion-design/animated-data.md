@@ -106,11 +106,11 @@ From the last frame and the spec:
 
 Rimal Roastery: "34 per cent of customers reorder within 90 days".
 Honest: one bar of 34 per cent against a 100 per cent track drawn at
-the same width; grow 18 frames; the label "34%" counts from 0 to 34
-over 24 frames because it is a share of customers, and holds for 60
-frames; source line "Rimal Roastery orders, last 12 months" held.
-Misleading and rejected: two bars of 34 and 41 per cent on an axis
-that starts at 30. The taller bar looks four times as long.
+the same width; grow 18 frames; the label "34%" fades in as the bar lands, with
+no count, because it is a share of customers and not a total, and holds for 60
+frames; source line "Rimal Roastery orders, last 12 months" held. Misleading and
+rejected: two bars of 34 and 41 per cent on an axis that starts at 30. The
+taller bar looks nearly three times as long.
 
 ## Failure modes
 

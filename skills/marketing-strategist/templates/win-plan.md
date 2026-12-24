@@ -40,7 +40,7 @@ win](../playbooks/win-plan.md). The whole structure sits in the block below.
   count of posts read that shows none does it).
 
 ## What we will do better
-- One entry for each discipline (social, copy, design, arabic, search,
+- One entry for each chosen discipline (social, copy, design, arabic, search,
   paid, conversion, lifecycle, website): Discipline; What we will do
   (stated as an aim, never a promised result); Rests on (figure or
   finding); Basis (the figure with its reading, or the finding with

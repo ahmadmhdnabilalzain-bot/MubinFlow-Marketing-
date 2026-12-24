@@ -53,8 +53,8 @@ Invented: AED 18,000 creator fee; 240 code sales at AED 220 (AED 52,800,
 margin 40 percent = AED 21,120); estimated 25 percent of buyers did not
 use the code (floor read), so 320 sales; baseline sales in the window
 estimated at 90 from the same weekday last month. Incremental 230;
-cost per incremental sale AED 78; profit lift AED 22,880 - 18,000 =
-AED 4,880 on those figures (arithmetic checked 2026-12-14). The 25
+cost per incremental sale AED 78; profit lift AED 20,240 - 18,000 =
+AED 2,240 on those figures (arithmetic checked 2026-12-14). The 25
 percent share is an assumption to confirm with a survey.
 
 Sources: [S6212], [S6224].

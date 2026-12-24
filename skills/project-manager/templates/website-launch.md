@@ -42,8 +42,8 @@ site goes live on no one else's say. Needs `website-build` and
 ## Post-launch watch
 | When | What is checked | Owner |
 |------|-----------------|-------|
-| First hour | What is checked | agent id |
-- Rows cover the first 48 hours; at least three
+| First hour | What is checked | the client's person |
+- Rows are the client's own checks (we keep no watch); at least three
 
 ## Open items
 | Item | Owner | Due |
@@ -55,8 +55,8 @@ site goes live on no one else's say. Needs `website-build` and
 | To | What they do next | By |
 |----|-------------------|----|
 | `account-manager` | tell the client the site is live | YYYY-MM-DD |
-| `web-developer` | keep the rollback point for 48 hours | YYYY-MM-DD |
-| `seo-specialist` | watch indexing after go-live | YYYY-MM-DD |
-| `marketing-analyst` | confirm tracking on the live site | YYYY-MM-DD |
-| `performance-lead` | read the first 48 hours | YYYY-MM-DD |
+| `web-developer` | give the client the rollback steps | YYYY-MM-DD |
+| `seo-specialist` | put indexing checks in the guide | YYYY-MM-DD |
+| `marketing-analyst` | list tracking checks for them | YYYY-MM-DD |
+| `performance-lead` | note the launch for any ads order | YYYY-MM-DD |
 ```

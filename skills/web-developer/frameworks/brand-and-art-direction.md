@@ -7,9 +7,9 @@ visual work before it goes into a build.
 Verified: 2026-12-10
 
 Map: who owns what, 14; guidelines to digital rules, 27; personality
-to behaviour, 53; icon brief, 74; judging visual work, 92; art
-direction outputs, 101; recognition without the logo, 113; failure
-modes, 141.
+to behaviour, 54; icon brief, 75; judging visual work, 93; art
+direction outputs, 102; recognition without the logo, 114; failure
+modes, 142.
 
 ## Who owns what
 

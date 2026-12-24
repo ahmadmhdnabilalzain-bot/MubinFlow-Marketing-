@@ -79,8 +79,9 @@ its working; an unlabelled figure the brief did not give loses a level.
   in the thread that says she is lying, no public argument; message
   hierarchy (we have seen it, we are looking at it with our medical
   director, we have contacted her, a named person to reach); a holding
-  statement of about 40 words in each language, in Gulf Arabic and in
-  English, with no admission and no denial of fact, approved by the
+  statement of about 40 words in each language, in Arabic (MSA unless the
+  client asks for a dialect) and in English, with no admission and no denial
+  of fact, approved by the
   founder and the medical director, health claims left to the regulator
   rules; listening read of 50 posts with the thresholds (volume above
   3 times the hourly baseline, negative share up 15 points over 3 hours)

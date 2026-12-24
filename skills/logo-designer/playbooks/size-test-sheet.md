@@ -124,8 +124,8 @@ reads in [tools](../tools.md)). More on intervals and tests:
    it down; do not escalate it to a person, and do not claim a person
    read the mark. The words are "checked by automated readers".
 
-Worked case (Najma Tea, fictional; Arabic name نجمة, dots on the
-first and last letters). Question: does the name misread at 24 px
+Worked case (Najma Tea, fictional; Arabic name نجمة, dots on three
+of its four letters). Question: does the name misread at 24 px
 often enough to matter? Threshold, written first: misreads of 5 per
 cent or fewer. Defect that matters: one render variant in ten, so
 n = 29; 40 reads are run, ten renders of each of four grounds and

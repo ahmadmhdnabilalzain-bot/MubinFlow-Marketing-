@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"da7e0efccc",
+   "hash":"817e7feaab",
    "tags":[
    "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
@@ -13,21 +13,21 @@
    [42,2,"Operating principles"],
    [60,2,"Definition of done"],
    [68,2,"Acting alone"],
-   [84,2,"Router"]
+   [85,2,"Router"]
   ]},
   {"file":
    "ad-libraries.md",
-   "hash":"edcc5aabda",
+   "hash":"6167f5a4e5",
    "tags":[
    "libraries","advertisers","searched","commercial","country","dates",
    "region","company"
   ],"sections":[
    [1,1,"Ad libraries"],
    [9,2,"What each library covers"],
-   [29,2,"ScrapeCreators endpoints (direct API)"],
-   [59,2,"Method"],
-   [76,2,"Failure modes"],
-   [89,2,"Choosing"]
+   [31,2,"ScrapeCreators endpoints (direct API)"],
+   [61,2,"Method"],
+   [78,2,"Failure modes"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "adapter.md",
@@ -62,7 +62,7 @@
   ]},
   {"file":
    "credits-and-costs.md",
-   "hash":"8f41bce2bc",
+   "hash":"9095e2592e",
    "tags":[
    "credits","costs","page","cache","limits","read","endpoints",
    "instagram"
@@ -71,10 +71,10 @@
    [5,2,"What a credit costs"],
    [19,2,"The costs that are not one credit"],
    [44,2,"Pricing a job before it runs"],
-   [62,2,"Keys, limits and storage (pages read 2026-12-14) [S1462…"],
-   [86,2,"Choosing"],
-   [100,2,"Budget rules"],
-   [109,2,"Traps"]
+   [63,2,"Keys, limits and storage (pages read 2026-12-14) [S1462…"],
+   [87,2,"Choosing"],
+   [101,2,"Budget rules"],
+   [110,2,"Traps"]
   ]},
   {"file":
    "errors-and-recovery.md",
@@ -107,7 +107,7 @@
   ]},
   {"file":
    "how-the-api-works.md",
-   "hash":"7ee0b41e25",
+   "hash":"b768ddb056",
    "tags":[
    "cache","endpoint","credits","read","true","fields","post","requests"
   ],"sections":[
@@ -121,7 +121,7 @@
    [88,2,"Versions inside the path"],
    [101,2,"Not covered by the API"],
    [109,2,"Choosing"],
-   [124,2,"Traps"]
+   [125,2,"Traps"]
   ]},
   {"file":
    "instagram.md",
@@ -140,9 +140,9 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"fb0902157e",
+   "hash":"86b7f13bfb",
    "tags":[
-   "agent","credits","pack","skill","spends","vendor's","claude","never"
+   "agent","credits","pack","owner","skill","spends","vendor's","claude"
   ],"sections":[
    [1,1,"Integrations"],
    [9,2,"MCP server"],
@@ -204,10 +204,9 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"25d878d994",
+   "hash":"064f51662a",
    "tags":[
-   "comments","posts","reads","reply","recipe","arabic","question",
-   "client"
+   "comments","posts","reads","reply","recipe","arabic","question","page"
   ],"sections":[
    [1,1,"Community recipes"],
    [10,2,"What comments are available"],
@@ -222,9 +221,9 @@
   ]},
   {"file":
    "recipes-competitors.md",
-   "hash":"9c7ad3b0f8",
+   "hash":"c5539b3ee4",
    "tags":[
-   "posts","recipe","plays","rival","followers","last","median","credits"
+   "posts","recipe","plays","rival","followers","last","credits","median"
   ],"sections":[
    [1,1,"Competitor recipes"],
    [8,2,"Recipe 1: one-page rival snapshot (about 3 credits)"],
@@ -232,10 +231,10 @@
    [36,2,"Recipe 3: outlier hunt"],
    [53,2,"Recipe 4: creator and partnership map"],
    [65,2,"Recipe 5: share of voice, honest version"],
-   [78,2,"Recipe 6: ad creative watch (weekly)"],
-   [85,2,"Writing it up"],
-   [94,2,"Traps"],
-   [105,2,"Choosing"]
+   [79,2,"Recipe 6: ad creative watch (weekly)"],
+   [86,2,"Writing it up"],
+   [95,2,"Traps"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "recipes-trends.md",
@@ -257,7 +256,7 @@
   ]},
   {"file":
    "routes.md",
-   "hash":"4f73ee37cf",
+   "hash":"327670a1ff",
    "tags":[
    "tiktok","instagram","need","posts","facebook","followers","endpoint",
    "profile"
@@ -269,7 +268,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"cca591d01a",
+   "hash":"162594bf47",
    "tags":[
    "creators","https","title","published","publisher","retrieved",
    "supports","tier"
@@ -318,10 +317,10 @@
   ]},
   {"file":
    "terms-and-privacy.md",
-   "hash":"a80ebc96e2",
+   "hash":"e806830179",
    "tags":[
-   "data","terms","compliance","publicly","read","platforms","vendor",
-   "vendor's"
+   "terms","data","compliance","publicly","read","vendor's","platforms",
+   "vendor"
   ],"sections":[
    [1,1,"Terms and privacy"],
    [8,2,"The vendor's terms (effective 15 November 2026)"],
@@ -334,7 +333,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"c4c85ec78d",
+   "hash":"3b18eef1b1",
    "tags":[
    "videos","count","posted","comment","region","profile","credit","page"
   ],"sections":[

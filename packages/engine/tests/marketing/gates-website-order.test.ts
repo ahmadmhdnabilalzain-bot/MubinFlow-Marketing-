@@ -76,11 +76,11 @@ describe("website-concept needs the intake and a council record", () => {
 });
 
 describe("motion follows the client's choice", () => {
-  const moving = marketingClientFacts([], undefined, { motion: "3d" });
+  const moving = marketingClientFacts([], undefined, { motion: "made-3d" });
   const have = signed("website-design", "website-motion-choice");
   it("is not made for a static site, by rule", () => {
     const r = ask("website-motion", have, marketingClientFacts([],
-      undefined, { motion: "static" }));
+      undefined, { motion: "live-3d" }));
     expect(r.ok).toBe(false);
     expect(r.code).toBe("not-applicable");
   });
@@ -89,7 +89,7 @@ describe("motion follows the client's choice", () => {
   });
   it("is made for 3D and for animated", () => {
     expect(ask("website-motion", have, moving).ok).toBe(true);
-    const anim = marketingClientFacts([], undefined, { motion: "animated" });
+    const anim = marketingClientFacts([], undefined, { motion: "film" });
     expect(ask("website-motion", have, anim).ok).toBe(true);
   });
   it("waits for the client's own approval of the choice", () => {
@@ -118,7 +118,7 @@ describe("payment gates the build", () => {
     expect(ask("website-build", core, [], PAID).ok).toBe(true);
   });
   it("needs the motion too when the client chose 3D or animated", () => {
-    const moving = marketingClientFacts([], undefined, { motion: "3d" });
+    const moving = marketingClientFacts([], undefined, { motion: "made-3d" });
     const r = ask("website-build", core, moving, PAID);
     expect(missing(r)).toEqual(["website-motion"]);
     expect(ask("website-build", [...core, ...signed("website-motion")],

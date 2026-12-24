@@ -13,9 +13,9 @@
 Blended efficiency (all revenue over all marketing spend) was 4.40
 against the 4.0 target, but paid orders returned only 2.31 against the
 break-even of 2.58, and Meta prospecting (return 1.5) lost money on
-first orders. We cut Meta prospecting by 25% from April, moved AED 3,000
-to Search, and paused TikTok. Decision needed from Layla: a funded
-subscription test.
+first orders. We cut Meta prospecting by 25% from April, moved the AED
+6,500 this and TikTok free to Google, and paused TikTok. Decision
+needed from Layla: a funded subscription test.
 
 ## Scorecard
 - Media spend: AED 35,000; target AED 35,000; at most; previous period
@@ -56,8 +56,9 @@ subscription test.
   order, return 2.58): Meta loses AED 22 per AED 100 spent, AED 4,690
   on the month; Google earns AED 59 per AED 100 (AED 6,514) but brand
   search inflates it; TikTok loses AED 1,952. Repeat does not rescue
-  Meta: 34% reorder in 90 days, so 90-day contribution per customer is
-  AED 71.8, below Meta's first-order cost.
+  Meta prospecting: 34% reorder in 90 days, so 90-day contribution per
+  customer is AED 71.8, below prospecting's first-order cost of AED 92
+  (138 / 1.5).
 
 ## Reconciliation
 - Platform results: 651 orders worth AED 89,800; client records: 585
@@ -101,9 +102,9 @@ subscription test.
 - Meta gifting set (return 1.5): lost AED 835.
 
 ## Next period
-- April media AED 35,000: Meta AED 15,750 (prospecting down 25%),
-  Google AED 18,250 including AED 3,000 for brewing-gear Search,
-  TikTok AED 0 (paused as a safe stop; restart is the client's release).
+- April media AED 35,000: Meta AED 17,500 (prospecting down 25%, to
+  AED 10,500), Google AED 17,500 including AED 3,000 for brewing-gear
+  Search, TikTok AED 0 (paused as a safe stop; restart is the client's release).
 - Targets: first-order return at or above 2.58 on prospecting, or an
   agreed funded repeat-order test; 3.47 for 10% profit
   ([break-even](../frameworks/break-even.md)).

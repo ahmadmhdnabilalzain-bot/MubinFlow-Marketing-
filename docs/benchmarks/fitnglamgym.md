@@ -70,9 +70,9 @@ Capability: agent and tool: verdict.
 
 - Class montage reel, women in groups: generation-specialist: Gap
 - Single stylish woman in a styled interior: generation-specialist, Nano
-  Banana: Close
+  Banana 3: Close
 - Trainer explainer, voice and text: generation-specialist, ElevenLabs: Close
-- Equipment how-to carousel: graphic-designer, Nano Banana: Close
+- Equipment how-to carousel: graphic-designer, Nano Banana 3: Close
 - Warm grade and pink brand look: colourist: Close
 - Electronic music edit on the beat: film-editor, sound-designer: Close
 - Hashtag-heavy caption copy: copywriter: Can today
@@ -81,14 +81,14 @@ Capability: agent and tool: verdict.
 What closes each Gap or Close:
 
 - Groups: many women exercising together with matching kit break continuity;
-  shoot real class footage and let the app edit.
-- Equipment how-to: needs correct machine use; a person checks the exercise.
+  the client supplies real class footage and the app edits it.
+- Equipment how-to: needs correct machine use; the client confirms it.
 - Booking CTA: needs the client's booking link; a tracking test closes it.
 
-## Needs real filming, people or products
+## Needs the client's real footage, people or products
 
-- The real gyms, machines and classes: filmed; a generated gym is not the
-  client's venue.
+- The real gyms, machines and classes: the client supplies footage; a
+  generated gym is not the client's venue.
 - Real trainers and members: consented. AI characters may not pose as real
   trainers.
 - Licensed pop tracks: rights; use cleared music only.

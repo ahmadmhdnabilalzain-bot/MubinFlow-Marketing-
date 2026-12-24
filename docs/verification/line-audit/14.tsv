@@ -36,7 +36,7 @@ skills/arabic-editor/library/g4/legal-notice-arabic.md	151	386b0ac3e669	-	0	Writ
 skills/arabic-editor/library/g4/review-sector-copy.md	129	1a15f06860d0	142cb21bbb2e	2	Review regulated-sector Arabic step by step with a claims scan
 skills/arabic-editor/library/g4/sector-copy-reviews.md	140	f24380bd437b	d73619c5393c	1	Shows four worked sector reviews with fixes for invented clients
 skills/arabic-editor/library/g4/terms-finance.md	186	b640ff4b0323	5efe3dba195f	2	Word finance, takaful and tax lines without promising outcomes
-skills/arabic-editor/library/g4/terms-health.md	146	0d60b72d7554	d4f0d5365fa2	3	Place health words on a claim ladder before approval
+skills/arabic-editor/library/g4/terms-health.md	148	48012d832271	-	3	Place health words on a claim ladder before approval
 skills/arabic-editor/library/g4/terms-property-retail.md	165	397eae63a209	-	0	Choose sourced words for property, offers, hotels, food and schools
 skills/arabic-editor/library/g4/terms-technology.md	146	8539acca0024	013f011aadcf	1	Pick attested technology, data and telecom words over coinages
 skills/arabic-editor/library/m1/arabic-search-rules.md	114	001f8bdd2a32	a7f7b2a5b278	2	Normalise Arabic spellings so search and name matching work
@@ -52,7 +52,7 @@ skills/arabic-editor/library/m1/official-titles.md	111	912258f7228b	-	0	Copy tit
 skills/arabic-editor/library/m1/play-culture-and-name-check.md	54	2470e8ab60b5	acdcbc04ebec	1	Run form and risk checks on greetings, jokes and names
 skills/arabic-editor/library/m1/play-formal-copy-review.md	59	421642c879e3	-	0	Review, score and hand in a formal notice or terms
 skills/arabic-editor/library/m1/play-strings-and-print-proof.md	60	db71ac180a2b	-	0	Proof a strings file, a built screen and a PDF
-skills/arabic-editor/library/m1/sentence-order-and-readability.md	127	8030e2423246	9db615f471c1	1	Measure sentence length and reorder English-shaped Arabic
+skills/arabic-editor/library/m1/sentence-order-and-readability.md	127	9db615f471c1	e48e1fc770e4	2	Measure sentence length and reorder English-shaped Arabic
 skills/arabic-editor/library/m1/slang-and-youth-arabic.md	106	1ded9d5b63ed	c1c31a1bba3f	2	Read slang and Arabizi and limit where they may go
 skills/arabic-editor/library/m1/speech-phoneme-hints.md	116	8a1fe2eaf37f	1dcfb66cec85	3	Fix ambiguous words for speech engines, cheapest method first
 skills/arabic-editor/library/m1/terms-to-avoid.md	115	1d9dca9458b7	-	0	Flag risky labels, double meanings and jokes before release
@@ -70,7 +70,7 @@ skills/arabic-editor/playbooks/review-crisis-statement.md	173	098504b46c10	-	0	R
 skills/arabic-editor/playbooks/review-generated-speech.md	98	e1386b93054b	87c50572b135	2	Judge generated speech from transcript and listening report only
 skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md	224	136d416f407a	-	0	Check moving Arabic type and subtitle timing on stills and files
 skills/arabic-editor/playbooks/review-replies-and-community.md	98	9c2cdfb7da0e	-	0	Review reply templates and house rules before they post
-skills/arabic-editor/playbooks/review-timed-text.md	97	2fbaf3c980a7	6a6bbe7c466c	2	Check Arabic subtitle files against reading speed and length limits
+skills/arabic-editor/playbooks/review-timed-text.md	100	0f84c3aef1d2	-	2	Check Arabic subtitle files against reading speed and length limits
 skills/arabic-editor/playbooks/review-titles-and-graphics.md	109	e7d05450b6f9	-	0	Read on-screen Arabic from stills and return exact fixes
 skills/arabic-editor/playbooks/review-transcreated-advert.md	111	a85e8bf0648c	-	0	Test an Arabic advert against the English and platform policy
 skills/arabic-editor/playbooks/review-voice-script.md	101	0023cbc07b65	14f23a3cfac8	5	Review a speech script and list what stays unconfirmed
@@ -80,7 +80,7 @@ skills/arabic-editor/playbooks/run-the-arabic-gate.md	159	7863e56d2206	af982c4ca
 skills/arabic-editor/playbooks/site-audit-fix-list.md	87	e4a651b398b6	-	0	Turn a site audit file into a ranked Arabic fix list
 skills/arabic-editor/playbooks/voice-lexicon-and-normalisation.md	70	f98208791b80	8bca6597bc03	2	Build a pronunciation list and normalise text before speech
 skills/arabic-editor/sources.md	1309	11c3053e3c76	-	0	Look up the dated source behind each cited identifier
-skills/arabic-editor/templates/arabic-brand-sheet.md	112	3de7c52d2925	605ddfbf7f5d	3	Fill the fields every client brand sheet must hold
+skills/arabic-editor/templates/arabic-brand-sheet.md	113	605ddfbf7f5d	0577dafa41cb	4	Fill the fields every client brand sheet must hold
 skills/arabic-editor/templates/assessment-arabic.md	100	54994f56b089	-	0	Fill the outside assessment that feeds the recommendation
 skills/arabic-editor/tools.md	131	cccd4dae773b	74be2b520156	3	Use the seven tools for review within their limits
 skills/arabic-editor/uae.md	102	337c4fc7df04	37863f7ff155	1	Apply UAE language facts to names, voices and readers

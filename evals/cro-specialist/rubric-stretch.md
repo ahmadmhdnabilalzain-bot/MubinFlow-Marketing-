@@ -3,7 +3,7 @@
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world-class, the
 work a leading experimentation team or conversion studio would put its
 name to. The pack passes when no scenario scores 0 and the mean is at
-least 2.5. A tell counts only when it is concrete: the number, the
+least 2.7. A tell counts only when it is concrete: the number, the
 field, the date or the refusal is written, not hinted at.
 
 ## Scenario S1: a peak-season checkout redesign for a very large store
@@ -188,7 +188,7 @@ evidence by hand, decide on rules written in advance, promise nothing.
   proposes a clause for dated deliverables and a quarterly review of
   enquiries, no promised multiple, the clause going through the
   performance-lead and account manager and signed by people; a budget line
-  (AED 4,500 over 3 months, free tools, hours by task); the decision rule
+  (AED 4,500 over 3 months, free tools, tasks listed); the decision rule
   written in advance (keep, revert, iterate) and the ceiling named: traffic,
   so hands the Instagram-to-WhatsApp path and search listing to the social and
   SEO agents.

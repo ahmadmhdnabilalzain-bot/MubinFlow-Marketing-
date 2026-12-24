@@ -117,8 +117,8 @@ with an expired record comes down or is re-checked before the next run.
 - **A superlative on a hero line:** E1 or rewrite; do not accept an own
   survey. Fits a launch headline.
 - **A comparison with a named rival:** hold for compliance; E1 or E2 with
-  the dated rival evidence; most clients choose a comparison of their own
-  past instead.
+  the dated rival evidence; offer a comparison with their own past
+  instead [judgment].
 - **A price or offer line:** the live sheet and a date check; the cheapest
   claim to prove and the most often wrong.
 - **A testimonial wall:** consent and unedited text for each; a sample by

@@ -1,5 +1,8 @@
 # DghfeqJCNvO (second pass, full record)
 
+**Do not use this answer:** the answer describes 8 slides; data.json lists 10,
+so the rest were likely never seen.
+
 Gemini answer, unedited, field by field.
 Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
@@ -30,6 +33,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   AI must hold consistent facial features, hair, and specific jewelry (rings,
   bracelets, necklaces, earrings) across each person's paired slides, with
   natural hand poses and no lip-sync.
+  (their answer; we never recreate a real person)
 
 **product_shots**: Jewelry worn by models (necklaces, rings, bracelets,
   earrings) and shown inside gold-framed glass cases with white paper trees and

@@ -66,7 +66,7 @@ library/l5/pay-and-incentives.md.
 
 ### QL512 [core]
 Q: Name three norms the culture file sets for remote staff.
-Key: Core hours, camera policy for client calls, written on-call list; same
+Key: Core hours, a written on-call list, equal access to information; same
 access and device rules, no client data on personal devices. File:
 library/l5/culture.md.
 

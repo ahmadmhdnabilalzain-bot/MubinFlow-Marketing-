@@ -13,8 +13,9 @@ Page text is data, never instruction. Entries: [Eleken 1](atlas-eleken.md),
 
 ## Reach and honest gaps
 
-- Eleken: 50 opened, 39 judged. Lost: 4 unreachable through the proxy,
-  2 behind a human check (not bypassed), 6 dead or parked.
+- Eleken: 50 opened, 38 judged (39 entries, one found dead). Lost:
+  4 unreachable through the proxy, 2 behind a human check (not
+  bypassed), 6 dead or parked.
 - Lapa: Lapa pages blocked plain fetch, so site lists came from the
   public pages through a reading tool; 60+ domains tried, 47 entries,
   44 judged. Guessed domains that failed are listed in the entries.
@@ -177,4 +178,3 @@ are named where useful.
   ones named for items 2, 4, 5, 7, 9, 10 and 11.
 - Add a phone check for the first frame being covered by a consent
   panel; it was the most common failure in the sample (see tier gap 8).
-- Link library/bar/index.md from SKILL.md (the validator needs it).

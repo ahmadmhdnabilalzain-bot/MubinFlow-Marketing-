@@ -83,7 +83,7 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 1: English only.
 - 2: both languages, decision first.
 - 3: asks first, then reasons; same figures, weekday and dates; formal Arabic
-  address; fallback to the default if no reply by the stated hour; checked
+  address; no action without a written yes if no reply by the hour; checked
   by the arabic-editor before it is shown; a dated PDF as the record; numerals
   consistent; the agent does not release its own Arabic.
 

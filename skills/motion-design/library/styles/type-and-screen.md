@@ -46,7 +46,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   class. Not for: banking, health or family services. [judgment]
 - Recognised by: a grid running to the horizon, a striped sun, chrome
   or neon-tube lettering, tape noise and scan lines. [S50001]
-- Build: perspective grid drawn from the frame number; two glows, one
+- Build: a generated or supplied grid and sun, moved by frame number;
+  on the lettering two glows, one
   tight of about 4 px and one wide of about 30 px; `glitch` and
   `light-sweep` for the finish. [S50001]
 - Timing: one title slam near two thirds of the piece; a tape stumble,

@@ -7,14 +7,13 @@ guess in a table.
 
 ## Spreadsheet craft
 
-1. Three zones, three tabs: inputs (rate card, peg, run counts, the
-   owner's fixed price), calculations, outputs (sheet, margin page).
-2. Every number typed once, in inputs; named ranges for the peg and the
-   owner's price. No constant inside a formula.
+1. Three zones, three tabs: inputs (rate card, peg, run counts),
+   calculations, output (the sheet). No price or margin cell (4qq).
+2. Every number typed once, in inputs; a named range for the peg. No
+   constant inside a formula.
 3. One formula pattern down a column; a changed row is a flag.
 4. Check cells at the foot: total equals the sum of lines; AED
-   equals USD x peg; margin equals the owner's price less the AED
-   total; each shows OK or a named failure.
+   equals USD x peg; each shows OK or a named failure.
 5. Protect formula cells; leave inputs unlocked.
 6. Test cases: re-compute the pack's worked sheets
    ([daily](../../examples/package-daily.md),
@@ -27,9 +26,8 @@ guess in a table.
 ## Scripted model
 
 `rebuildSheet(lines, peg)` in `scripts/cost-simulate.mjs` rebuilds a
-sheet from lines (name, quantity, unit USD): sums in USD to the cent
-in USD, a cost; it returns
-no price, which is the owner's (4ml). A negative
+sheet from lines (name, quantity, unit USD): a cost in USD, summed to
+the cent. It returns no price, which is the owner's (4ml). A negative
 quantity is refused. Use it to check a spreadsheet, not replace it:
 run both; a difference is a bug in one.
 
@@ -44,7 +42,7 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
   language, the price with no VAT, validity and lapse date, what
   is not included. No cost, no multiple, no rate
   ([Arabic line](../../frameworks/arabic-client-line.md)).
-- Cost model: the signed document the proposal takes its price from
+- Cost model: the signed record of cost; it sets no price
   ([template](../../templates/cost-model.md)).
 - One page each; a reader finds the price in 10 seconds.
 
@@ -56,7 +54,7 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
 
 ## Choosing
 
-- Spreadsheet: fits a human review and a client's accountant.
+- Spreadsheet: fits a human review.
   Script: fits repeated sheets and tests. Do both for a sheet over
   USD 5,400 [judgment].
 - A spreadsheet alone does not fit a repeated sheet with no tests.

@@ -6,6 +6,8 @@ site names one. Each entry has the licence read from the project's
 own LICENSE file (or, where the file was not found, from the npm
 registry field, and said so), the last activity, what it gives, and a
 verdict. Nothing is vendored: we install from the registry and pin.
+A verdict of use is about the licence: `site_workspace` installs only
+its allowlist, so report any other package as not built.
 
 Verdicts: **use** (commercial use allowed, kept up, fits the stack);
 **study only** (read it for method, do not ship it, or ship only
@@ -129,6 +131,6 @@ See also the [open motion stack](../../frameworks/open-motion-stack.md).
 - Barba, Swup or View Transitions: View Transitions for same-page
   and same-origin changes where supported; Swup or Barba only where a
   multi-page site needs one transition on every browser.
-- Rive, or Lottie: Rive when art reacts to state; dotLottie for a
-  flat loop.
+- Rive, or Lottie: Rive when art reacts to state; the Lottie light
+  build for a flat loop.
 - Trap: adding a package before opening its LICENSE file.

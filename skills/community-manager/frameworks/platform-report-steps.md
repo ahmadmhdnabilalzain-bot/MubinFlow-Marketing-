@@ -143,8 +143,7 @@ the day.
 2. No hide step was read: never offer "hide" to the client. Before
    any menu step is promised, re-read the live help page that day.
 3. Hand up to the Account Manager (level 2 if money is claimed) with
-   the alternatives: a factual line, a private fix. Phone LinkedIn:
-   there is none.
+   the alternatives: a factual line, a private fix.
 4. One public line: sorry about the experience, a role and a time
    (see [holding lines](holding-lines.md)); no "sorry we were hard to
    reach" and no argument. Invoice facts go to the partner, not the
@@ -169,6 +168,8 @@ the day.
 - YouTube: hold, block words, hide users, pause comments. [S6]
 
 ## WhatsApp
+
+Advice only: we do not answer WhatsApp chats.
 
 - Reply inside 24 hours; templates outside; opt-in and opt-out. [S4][S5]
   Cost and AI rules: [WhatsApp economics](whatsapp-economics-and-policy.md).

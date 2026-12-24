@@ -97,6 +97,12 @@ describe("what is refused", () => {
     expect(await build(w, image, "tiktok")).toMatchObject({ ok: false,
       why: expect.stringContaining("film") });
   });
+  it("never asks for a Learn more button on Meta", async () => {
+    const w = world();
+    await zernioCampaignPort(w.d, "meta")
+      .build(C, "o1", plan("meta"), ad("meta", image));
+    expect(JSON.parse(w.sent[0]!.body!).callToAction).toBe("CONTACT_US");
+  });
   it("takes a corrected body after a clean refusal", async () => {
     const w = world();
     w.script.create = 422;

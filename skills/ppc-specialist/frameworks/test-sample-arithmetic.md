@@ -58,8 +58,9 @@ People per cell = 16 x 0.09 x 0.91 / 0.0004 = 3,276 clicks. At an
 illustrative AED 2.40 a click that is AED 7,862 a cell, AED 15,700 for
 two, above the whole reserve (10 to 15% of AED 18,000 is AED 1,800 to
 2,700). Decision: detect a larger gain (d = 0.04, 8% to 12%: 16 x 0.10 x
-0.90 / 0.0016 = 900 clicks, AED 2,160 a cell), or test the higher
-event (call starts) and accept a proxy, written on the card.
+0.90 / 0.0016 = 900 clicks, AED 2,160 a cell, AED 4,320 for two, so
+budget it from two months' reserve), or test the higher event (call
+starts) and accept a proxy, written on the card.
 
 ## Failure modes
 

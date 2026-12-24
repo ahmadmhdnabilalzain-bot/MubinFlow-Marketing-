@@ -17,6 +17,10 @@ model data and edges from step 3; build from step 5; the gate from
 
 ## Steps
 
+`site_workspace` writes, installs, builds and previews only. Git, tests,
+lint and type checks run in the client's pipeline or by its developer:
+write them into the workflow file and report what was not run.
+
 0. **Taking over an existing build** (if a repository is supplied).
    Never overwrite a working app. Before any change: read the file
    tree and any README; run `git status` and note the branch and
@@ -155,7 +159,8 @@ Worked examples: [Rimal order flow](rimal-order-webhook-email.md),
   rung cannot meet (sign-in, live data, many content types).
 - **Buy or build** auth, email and search: buy when the client cannot
   patch and monitor; build when the vendor's price or data rules fail.
-  A recurring price goes to the managing-director agent.
+  A recurring price needs the client's approval, and a new paid
+  service the owner's yes.
 - **Tests**: unit tests for maths and validators, one end-to-end test
   per money path; not a test for every component.
 - **Does not fit**: a one-page campaign site; use

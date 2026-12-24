@@ -87,9 +87,10 @@ into the `qa-report`.
 
 Read [the motion audit](../../scripts/motion-audit.mjs) for what it
 flags, and check the page's CSS and JS against those rules. Fix
-every finding or write why it stays. Then record a trace on a mid
-phone, or a 4x CPU slowdown labelled as such, while scrolling the
-whole story. Done when no scroll frame has a task over 50 ms. [S1][S2]
+every finding or write why it stays. Then record a trace on an
+emulated mid phone with a 4x CPU slowdown, labelled as such, while
+scrolling the whole story. Done when no scroll frame has a task over
+50 ms. [S1][S2]
 
 ## 9. Arabic and keyboard pass
 

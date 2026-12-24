@@ -21,7 +21,8 @@ framework.
    delivered, with a line saying what it permits. Done when each face
    in the mark has its text.
 3. Write the rights line: the client owns the mark when paid; fonts
-   are licensed as stated; no generated picture is in the mark; no
+   are licensed as stated; a symbol's picture model and written idea
+   are on record (5be); no
    claim of registrability or uniqueness. Done when the line is in the
    guidelines and the hand-over message.
 4. Add the editable masters note: the SVG, EPS and PDF masters open

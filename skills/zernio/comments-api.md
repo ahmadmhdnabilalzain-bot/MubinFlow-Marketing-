@@ -159,9 +159,11 @@ Facebook DM event; `message.received` carries `message.platform`.
 
 ## Rate limits
 
-No comment-only limit is published; calls draw on the workspace
-request budget in [rate limits and caps](rate-limits-and-caps.md)
-(60 a minute to 2 accounts, 600 above) [S14603].
+Calls draw on the workspace request budget in
+[rate limits and caps](rate-limits-and-caps.md) (60 a minute to 2
+accounts, 600 above), and reads of comments, ad comments and reviews
+by key are also capped at 1,800 an hour for the workspace, each group
+counted apart (read 2026-12-24) [S14603]. Use webhooks, not polling.
 
 - Comment replies are free; private replies are DMs and count as
   outbound messages [S14600][S14624].

@@ -76,10 +76,10 @@ figure is scaled with the width.
 
 For a line of `n` words, spoken or silent:
 
-1. **Speech-led:** word in-frame is the word's start minus 2 frames
-   ([kinetic-type.md](kinetic-type.md)). The 2-frame lead exists
-   because the eye needs about a frame to arrive and a frame to
-   resolve; a word that appears on the spoken frame already feels late.
+1. **Speech-led:** word in-frame is the word's start minus 3 frames
+   at 30 fps ([kinetic-type.md](kinetic-type.md)); 0.1 to 0.2 s early or on
+   the spoken frame is the range, never after. The lead exists because the
+   eye needs about a frame to arrive and a frame to resolve.
 2. **Music-led:** hero words on beats, support on the half beat. At
    120 bpm and 30 fps a beat is 15 frames and a half beat 7 or 8. The
    viewer hears the beat before seeing the word, so a word one or two

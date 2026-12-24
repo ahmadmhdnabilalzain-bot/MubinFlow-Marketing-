@@ -151,8 +151,8 @@ sensitive. Rules:
    content](ai-generated-content.md).
 9. **Replication needs the speaker's own consent recording.** Some
    voice tools ask for a clip of the same adult reading a fixed consent
-   sentence beside the reference clip (Gemini speech pack, read on the
-   integration branch [unverified here]). Keep that clip with the
+   sentence beside the reference clip (read the tool's own terms
+   [unverified]). Keep that clip with the
    written consent in the client's consent file, named in the licence
    record (see [licence-record.md](licence-record.md)): who, tool, date,
    term, deletion date. Never use a client's voice-over artist's
@@ -198,8 +198,9 @@ Hessa, who is travelling, announcing a corporate tax update, using her
 voice from last year's webinar.
 1. The webinar consent covered the webinar. No consent to cloning
    exists. Stop.
-2. Offer: record Hessa for ten minutes on a call, or use a real
-   recording; or an on-screen text version with no synthetic voice.
+2. Offer: Hessa records ten minutes themselves and sends the file, or
+   a real recording is used; or an on-screen text version with no
+   synthetic voice.
 3. If Hessa agrees to a clone, the consent names cloning, the tool, the
    uses, term, per-script approval, and deletion of the model on a
    date. She reads and approves the script before every use. The label

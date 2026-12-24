@@ -36,7 +36,7 @@ not a spec.
 Worked, a 30-second film (storyboard: three hero, one people, two
 plates shots): generated 5 x (3 x 3 + 4 + 2 x 2) = 85 s; billed
 85 / 0.9 = 94.44 s. At 1080p, Happy Wan: x 0.20 = USD 18.89. A film
-is USD 27.56 with all lines in; there is no 4K row.
+is USD 27.21 with all lines in; there is no 4K row.
 
 ## A landscape version of a vertical master
 One piece, one generation (LEDGER 4df). A 16:9 cut from a 9:16

@@ -663,3 +663,13 @@ outfits; then film. Modest dress stays.
 
 - Pack checker: a link broken over two lines passes unseen (found in
   cro-specialist video-on-page.md). Mend with the pack-scripts review.
+
+## 24 December, 02:41Z
+
+- The pull request's own logs are the quickest full test run: list the red
+  tests with `gh api repos/<repo>/actions/jobs/<id>/logs`, and wait for all
+  eight shards before giving a number.
+- Two lanes may merge the same studies: name one branch to join, once.
+- `tools/lead/regen.sh` must be read, never sent to /dev/null: a stale line
+  in org/knowledge-map.json stopped the pool build unseen for some joins and
+  turned five more of the pull request's checks red.

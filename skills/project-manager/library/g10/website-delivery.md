@@ -43,9 +43,9 @@ playbook covers the build phases between.
 9. Go-live: we do not host or sell domains. The client's administrator
    makes the switch from our hand-over zip and set-up guide; then run the
    live checks (below) with the old site still reachable.
-10. Hypercare: daily checks for the first week; errors, forms received,
-    tracking events seen, speed measured on live.
-11. Handover: access, documentation, the set-up guide; domain, hosting
+10. No hypercare: the guide tells the client what to check in week one
+    (errors, forms, tracking, speed); we keep no watch and hold no access.
+11. Handover: documentation, the set-up guide; domain, hosting
     and certificate renewals are the client's own ([project
     closure](project-closure.md)).
 
@@ -53,7 +53,7 @@ playbook covers the build phases between.
 
 - Entry: staging complete, internal test passed, test accounts ready.
 - Cases: 15 to 30 written steps for the main journeys: find the page,
-  read in Arabic and English, fill the form, pay or book, receive the
+  read in each chosen language, fill the form, pay or book, receive the
   confirmation, reach the thank-you page where the tag fires. Each
   has an expected result.
 - Who: the client's named testers, on their own phones and laptops;

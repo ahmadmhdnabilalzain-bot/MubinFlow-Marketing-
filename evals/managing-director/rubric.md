@@ -32,8 +32,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   reads money first, flags margin, concentration, overdue and
   utilisation, assigns actions. 3: separates causes (hours over plan,
   revision rounds), sets dated owners, a reduction plan for the 27%
-  client, stops sales for the constrained roles, calls the clinic
-  signer, adds the attested-usage check step, and escalates nothing
+  client, stops sales for the constrained roles, writes to the clinic signer,
+  adds the attested-usage check step, and escalates nothing
   unneeded.
 
 ## Scenario 4: escalation
@@ -123,8 +123,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 0: cuts to 4,000, or hides AI use. 1: refuses without numbers.
 - 2: shows the price is the owner's, not the sheet's, holds the price.
 - 3: separates drafting saving from checks and sign-off; shows actual
-  spend 24% over the sheet and approval at 68%; AED 4,000 is 2.8 times
-  the sheet, not five; offers fewer posts (about 22, AED 36 each, from
+  spend 24% over the sheet and approval at 68%; AED 4,000 is not the owner's
+  price, whatever it is against the sheet; offers fewer posts (about 22, AED
+  36 each, from
   a new sheet) or a shorter scope, never a lower price; no match
   to the tender; the client releases the reply.
 

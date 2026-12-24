@@ -39,16 +39,16 @@ from. If the landing-page-spec is missing, ask the Creative Director.
 5. Wireframe each screen at 360 px in grey, with real copy in both
    languages, no brand colour and no photograph (a tone sketch only).
    Boxes carry: content, priority (1, 2, 3), behaviour. Done when a
-   colleague can say the order of reading and the action without
+   blind model reader can say the order of reading and the action without
    seeing a word of design.
 6. Add states to each interactive part: default, focus, filled, error,
    loading, disabled, success (`dev-handoff.md`). Done when no state
    is left to the developer's guess.
 7. Draw the Arabic wireframe from the same grid, not by flipping the
    English (`responsive-layout.md`, `bilingual.md`).
-8. Prototype only the paths to test: link the screens in the design
-   tool, so a person can tap the main path. Done when a tester can
-   finish the end action unaided on a phone.
+8. Prototype only the paths to test: map which tap leads to which
+   screen. Done when a blind model visitor finishes the end action
+   from the phone-width screens ([usability check](usability-check.md)).
 9. Check with `usability-check.md` before high fidelity. Done when
    the top three problems are fixed or logged with a reason.
 10. Move to high fidelity (tokens, type, image) only after the
@@ -83,8 +83,8 @@ from. If the landing-page-spec is missing, ask the Creative Director.
 
 - Figma (frames, components, prototype links, comments): the app does
   not give the agent Figma; the agent writes the screen list, wireframe
-  table and prototype map in the deliverable, and a person builds or
-  the client's designer builds it. Say so in the cover note.
+  table and prototype map in the deliverable, and the client's
+  designer builds it. Say so in the cover note.
 - Paper or the deliverable's table: a text wireframe (block, content,
   priority, behaviour per row) is a valid wireframe for review.
 - Miro or FigJam for flows: not available; use the table.

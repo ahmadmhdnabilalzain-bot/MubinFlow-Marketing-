@@ -45,8 +45,8 @@ is refused, not forgotten.
 - Rule: take savings 1 to 4 first; they need no owner decision.
 - Start: measure the baseline from the run log, then change one.
 - Depart: skip a saving whose quality gate fails twice in a row.
-- Trap: counting a saving the price does not pass on. The price
-  stays the owner's fixed price, so a cheaper sheet lowers the price; say so.
+- Trap: saying a saving lowers the price. The price stays the owner's
+  fixed price; a cheaper sheet lowers only our cost; say so.
 
 ## Choosing
 

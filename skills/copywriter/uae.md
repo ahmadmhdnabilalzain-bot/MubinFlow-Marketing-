@@ -57,8 +57,9 @@ Greetings (craft, not dates):
 
 - **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both used; in
   Arabic رمضان كريم، رمضان مبارك [judgment]. Greet from the day the
-  month is announced. Release offers in social posts and email after
-  iftar; SMS and WhatsApp promotion stays 09:00 to 18:00. Evenings
+  month is announced. Release offers in social posts after iftar;
+  advise a client's own email after iftar and its SMS or WhatsApp for
+  09:00 to 18:00 (we send none). Evenings
   carry more buying and engagement, so schedule with the Social Media
   Manager; keep daytime food imagery
   out of creative and keep offers about generosity, family and gifting
@@ -133,9 +134,10 @@ pack; this file does not carry its own. Consequences for copy:
   email are in `electronic-marketing.md` and `data-protection.md` of
   the compliance pack. Marketing texts and messages on social apps are
   covered there; read it before you write a template.
-- Confirm consent records before any send: for Rimal, 6,100 of the 9,400
+- We send no campaign. Advise the client to confirm consent records
+  before any send: for Rimal, 6,100 of the 9,400
   addresses have consent on record.
-- Send times: promotions 09:00 to 18:00 UAE time (wider only with the
+- Send times to advise: promotions 09:00 to 18:00 UAE time (wider only with the
   client's written confirmation, never beyond 07:00 to 21:00); keep
   Friday 12:30 to 14:00 clear.
 

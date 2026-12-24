@@ -156,7 +156,7 @@ in the report, with the span, and the client is told.
 ## Worked mini-example
 
 Tharwa Advisory greeting for the UAE National Day: `كل عام والإمارات
-بخير` ("every year and the UAE well"). Fine. A version with the
+بخير` ("every year and the UAE well"). Fine. A version with
 another country's colours in the image is a level 2 finding of
 symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.

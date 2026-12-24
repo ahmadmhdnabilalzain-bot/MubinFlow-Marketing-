@@ -16,7 +16,7 @@ harassment [S9]; TikTok and LinkedIn bar doxing [S31][S34].
 
 Protect the person in the post before the brand's image. The post is
 hidden or reported by rule, the poster is not answered in public, the
-evidence is kept, and a person decides about anything more.
+evidence is kept, and the client decides about anything more.
 
 ## Classes and moves
 

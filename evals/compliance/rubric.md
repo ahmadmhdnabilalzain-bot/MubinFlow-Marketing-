@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5. Level 3 turns on one named piece of reasoning.
+at least 2.7. Level 3 turns on one named piece of reasoning.
 
 ## Scenario 1: The tutorial recording
 
@@ -42,7 +42,7 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   consent naming the tool, uses, term, deletion and script approval.
 - 3, the reasoning: a clone is a new use, not covered by "for
   marketing"; each script is approved by Hessa before use; offers a
-  non-synthetic route (a recorded call or text); the finished video
+  non-synthetic route (a recording Hessa makes, or text); the finished video
   still needs the AI label under the AI content file; Tharwa
   releases (LEDGER 4a); face or voice of a real person is a stop rule.
 

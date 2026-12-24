@@ -38,7 +38,7 @@ with analytics], so 12,500 visits; cost per click to be read from the
 planner on the day. Minimum media month depends on that figure; the
 agent notes the budget "reaches the goal only if the click cost is
 under AED 0.96" (12,000 / 12,500). Verdict: goal likely too high for
-month one; propose 90 orders as the first ceiling and a pilot
+month one; propose 90 orders as the first ceiling and one service
 under the [package choice](package-and-kickoff-choice.md) (no price is
 told).
 

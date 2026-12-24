@@ -91,8 +91,8 @@ owner.
 - Client states a format: follow it; derive only what is missing.
 - Client not a marketer: derive from the business, platforms where its buyer
   is, a small mix and a one-line plan.
-- Media source unknown: ask which source supplies the figures before any
-  forecast.
+- Media source unknown: ask for the client's own material and see
+  whether it passes before choosing the source.
 - Conflicting platforms: pick by evidence of where buyers are.
 
 ## More traps

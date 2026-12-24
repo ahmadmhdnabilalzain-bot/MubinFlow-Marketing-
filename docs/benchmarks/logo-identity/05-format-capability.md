@@ -6,6 +6,9 @@ decision with its cost. Licences were read from the npm registry on
 2026-12-11 (`npm view <name> license version`); web facts are search
 summaries (re-read).
 
+Sections A, B and the build order are as studied. What the kit writes
+now is in `packages/brand-kit/src/file-matrix.ts`.
+
 ## A. Already written in code
 
 SVG, RGB vector PDF, PNG, ICO, favicon and app PNGs (read from
@@ -84,11 +87,8 @@ Sources: [S12] and
 
 A native .ai file comes from Illustrator. The format is private to
 Adobe; plain SVG and PDF open in Illustrator and Affinity, and are
-the editable masters we can write. Whether a PDF renamed .ai is
-reliable was not tested; do not do it [judgment]. Recommended wording
-for the client: "Editable masters: SVG and PDF. A native Illustrator
-file can be made on request with a paid tool and is quoted
-separately." The owner decides whether to buy a seat.
+the editable masters we write, with EPS. A native AI file is not
+written or offered. Do not rename a PDF to .ai [judgment].
 
 ## Recommended build order
 
@@ -96,7 +96,7 @@ separately." The owner decides whether to buy a seat.
 2. EPS writer, JPG, WebP.
 3. CMYK logo PDF, X-4 option if wanted.
 4. Spot-colour reference field in the decision (reference only).
-5. Owner decisions: Ghostscript, Inkscape, Pantone data, Illustrator.
+5. Owner decisions: Ghostscript, Inkscape, Pantone data.
 
 ## Checks to add to the package
 

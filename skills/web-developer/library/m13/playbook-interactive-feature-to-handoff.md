@@ -41,8 +41,7 @@ client's own figures), the brand files, the current page weights.
 - Weights within budget; the heavy script loads late.
 - Real-device result or a stated gap; no AR claim from a desktop run.
 - Zoom, keyboard, reduced motion and RTL checked.
-- Paid tools named "settled by the managing-director agent"; nothing
-  bought or assumed.
+- Paid tools named "needs the owner"; nothing bought or assumed.
 
 **Engineering note** (hand-in): feature, technique and rung, files and
 weights, fallbacks, test list with results and gaps, review date.

@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 Whenever a pass uses an element not photographed or generated for
 the job: a fire, smoke or spark plate, a lens flare, a texture, a font
-for a graphic, a music-free sound is not yours but its picture is.
+for a graphic. Sound is not logged here.
 The log is a form kept with the pass. It feeds the record of changes
 and the Content Credentials ingredients ([credentials](
 content-credentials-handback.md)).
@@ -16,8 +16,8 @@ content-credentials-handback.md)).
 1. Every element has a source and a right. No element is pulled from
    a web page, a video site, a film or a trailer. An element whose
    right cannot be shown is not used.
-2. The person who licenses is the client's authorised user, or a desk
-   vendor who simulates the element and assigns it. The Compositor
+2. The person who licenses is the client's authorised user; a
+   simulated element is made in Blender. The Compositor
    records it; the Compositor does not pay and does not sign. A paid
    element is only an asset of the signed `generation-plan`, inside
    its estimate.
@@ -39,24 +39,24 @@ Copy into the pass, one block per element:
 ```
 Id: E-001
 What: fireball plate, 2 s, 2048 x 858
-Source kind: simulated by vendor
-Licensor: Vendor A       Licence id: L-17
+Source kind: stock licensed
+Licensor: Library A      Licence id: L-17
 Media: cinema, online    Territory: worldwide
 Term to: 2028-12-31      Alterable: yes (colour, scale, combine)
-Cost: 0 USD micros (inside quote Q-A)
+Cost: 0 USD micros (free licence)
 Used in: T07, frames 1032 to 1055
 ```
 
-- Source kind: shot, simulated by a vendor, stock licensed, generated
+- Source kind: shot, simulated in Blender, stock licensed, generated
   (with the model and generation id), client supplied.
 - Cost: whole USD micros, matched to the asset id of the generation
-  plan; "0" and the reason for a vendor element inside a quote.
+  plan; "0" and the reason for an element with no charge.
 - Used in: shot ids and frame ranges.
 
 ## Choosing
 
-- Vendor-simulated element with an assigned licence: fits a hero shot
-  that needs exact media, term and alter rights on paper.
+- Element simulated in Blender: fits a hero shot that needs exact
+  media, term and alter rights.
 - Stock licensed: fits a quick atmosphere plate; read media, territory
   and term first, since web use does not cover cinema.
 - Generated element: fits when the plan holds the asset and the model's

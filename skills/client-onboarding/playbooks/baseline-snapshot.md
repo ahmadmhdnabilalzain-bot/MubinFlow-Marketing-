@@ -14,7 +14,7 @@ nothing can be proven later without a starting number.
 
 - GA4 has no backfill for a new property; only data collected since
   set-up exists [S25]. Event data retention is 2 or 14 months on
-  standard properties; set 14 months now [S6].
+  standard properties; set 14 months once the plan is approved [S6].
 - Search Console shows 16 months of performance data; export it
   before it ages out [S26].
 - Business Profile metrics in Analytics cover the last 6 months
@@ -22,8 +22,9 @@ nothing can be proven later without a starting number.
 
 ## Steps
 
-1. Set GA4 event retention to 14 months if analytics exists. Done when
-   the setting shows 14 months [S6].
+1. If analytics exists, read its event retention; under 14 months,
+   make 14 months the first change in the plan. Done when the setting
+   or the plan line is recorded [S6].
 2. Export performance history while it exists: Search Console 16
    months, Business Profile 6 months, ad accounts all available,
    social insights all available. Done when each export is dated in

@@ -9,7 +9,7 @@ freelancer or an AI agent. Do not use it to decide a client's staffing.
   brand voice ownership, anything needing accountability or approval,
   work with confidential data. Costs fixed; capacity limited by hours.
 - **Freelancer or contractor:** a peak, a specialist skill (video,
-  Arabic copy, illustration, development), a defined deliverable.
+  illustration, development), a defined deliverable.
   Cost variable; quality varies; needs a brief and a check; onboarding
   and offboarding each take time. See vendors-freelancers playbook.
 - **AI agent:** high-volume, rule-bound, repeatable work: first drafts,
@@ -41,14 +41,15 @@ approver's rate, and watch the release queue (see AI agents).
 Score each task on five questions and take the lowest-cost option
 that passes all:
 
-1. Is the output reversible before a client sees it? If no, a person
-   approves.
+1. Is the output reversible before a client sees it? If no, it waits
+   for an agent sign-off and, where public, the client's release.
 2. Does it use personal or confidential data? If yes, check the tool's
    data terms and location first (see uae.md).
 3. Is the pattern stable enough to write down? If no, a person.
 4. Is volume high or deadline short? If yes, lean to agent.
-5. Does it need cultural nuance, Arabic idiom or local judgement? If
-   yes, a person, with an agent for first draft only.
+5. Does it need Arabic idiom or local judgement? If yes, send it
+   through the Arabic gate and the Arabic editor; no step waits for a
+   person.
 
 ## Cost comparison
 

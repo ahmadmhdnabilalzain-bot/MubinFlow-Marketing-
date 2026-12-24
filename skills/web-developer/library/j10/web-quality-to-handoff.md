@@ -12,30 +12,32 @@ audit asks for them. Files for each step are in [index](index.md).
    logins, keys and environments. Output: one table.
 2. Secrets: apply [environments and secrets](secrets-and-config.md);
    list each key with owner, scope and rotation date.
-3. Headers: build the policy in [CSP and hardening](csp-and-hardening.md);
-   check it by hand against the rules in
-   [CSP and hardening](csp-and-hardening.md); send it report-only.
+3. Headers: build the policy and check it against the rules in
+   [CSP and hardening](csp-and-hardening.md). A build of ours enforces
+   it from the first deploy: site QA fails a report-only header.
 4. Caching: write the route table in [edge caching](edge-caching.md);
    check the response headers of each route.
-5. Assistive technology: run the script in [screen-reader
-   tests](screen-reader-tests.md) on each template.
-6. Triage the report-only week; enforce the policy.
+5. Assistive technology: print the tree and tab through each template
+   (see [screen-reader tests](screen-reader-tests.md)); list the reader
+   pass as not run.
+6. Retrofit of a client's site with third-party tags only: triage a
+   report-only week, then enforce.
 7. If an award entry is wanted, do the jury pass in
    [award jury model](award-jury-model.md).
 8. Write the Engineering note and hand over.
 
 ## Quality gate
 
-- `csp-check.mjs` passes; enforced after one week of reports.
+- `csp-check.mjs` passes and the policy is enforced.
 - Cache table matches live headers; no cart or login page cached.
-- Screen-reader record exists per template; faults fixed or listed.
+- Tree and keyboard record per template; faults fixed or listed.
 - No secret in code, bundle, image or ticket; rotation dates set.
 - The note below is filled.
 
 ## Engineering note
 
 Host and CDN; policy value and what it does not cover; cache table;
-readers tested and not tested; keys and owners; what the host would
+readers not run; keys and owners; what the host would
 not allow; next review date.
 
 ## Misfit
@@ -47,10 +49,10 @@ headers: do steps 1, 2 and 5 only and say why the others are skipped.
 
 - **Full run, or the short run**: the full eight steps for a shop, a
   booking site or any site with accounts or third-party scripts; the
-  short run (inventory, secrets, screen reader) for a brochure site on a
+  short run (inventory, secrets, tree and keyboard) for a brochure site on a
   builder that cannot set headers.
-- **Report-only first, always**: a policy enforced on day one breaks a
-  tag you did not list; a week of reports shows it.
+- **Report-only, only on a retrofit**: an existing site's unlisted tag
+  shows up in a week of reports; our own builds enforce at once.
 - **Award entry**: only after the jury pass; see
   [award jury model](award-jury-model.md).
 - **Trap**: a cache table that does not match live headers; check the

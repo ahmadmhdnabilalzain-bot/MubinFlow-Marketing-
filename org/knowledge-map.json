@@ -1103,7 +1103,7 @@
   },
   {
    "file": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "item": "- Gulf Arabic reply drafts, da",
+   "item": "- Arabic reply drafts, daily",
    "services": [
     "social-campaigns"
    ],
@@ -3074,7 +3074,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-campaign`",
    "services": [
     "seo-geo",
@@ -3392,7 +3392,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-in-listed-classes`",
    "services": [
     "social-campaigns"
@@ -3578,6 +3578,10 @@
   {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
   },
   {
    "match": "org/gate.json",

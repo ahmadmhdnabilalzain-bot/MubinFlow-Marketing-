@@ -76,8 +76,9 @@ an email. Do not use for web pages; email is a hostile renderer.
 
 ## Seed-test pass criteria
 
-Send the live build to a seed list before release: Gmail, Outlook.com,
-Yahoo, Apple Mail, and one phone set to Arabic. Pass [judgment]:
+Before release the client's operator sends the live build to a seed
+list: Gmail, Outlook.com, Yahoo, Apple Mail, and one phone set to
+Arabic. Pass [judgment]:
 - SPF, DKIM and DMARC show pass and align in the headers of each;
 - the message lands in the inbox, not junk or promotions, at Gmail
   and Outlook (record the tab);

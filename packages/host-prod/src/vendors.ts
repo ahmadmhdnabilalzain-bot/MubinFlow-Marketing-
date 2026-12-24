@@ -161,6 +161,7 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
     noteCheck: d.noteCheck ?? motionNoteCheck(d.ownNotes
       ? { own: d.ownNotes } : {}), keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
+    musicPlanInPlace: m.elevenlabs?.musicPlanInPlace ?? false,
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 

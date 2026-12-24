@@ -99,8 +99,9 @@ Never promise a format that this file lists as missing.
   the native app (by the client's own hand) for Stories that need a
   sticker, a link sticker or music, Story poll stickers and live
   features.
-- A Story with a link: not through this route; put the link in the
-  first comment or the bio and say so before the client expects it.
+- A Story with a link: not through this route, and a Story takes no
+  first comment; put the link in the bio and say so before the client
+  expects it.
 - A change to a published post: not an edit on Instagram or a cover
   swap; delete and repost only with the client's yes, and say what is
   lost (reach, comments).
