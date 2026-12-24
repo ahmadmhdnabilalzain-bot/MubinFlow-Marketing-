@@ -710,6 +710,12 @@
 "line": 58,
 "says": "A mark with four colours passes on a written exception.",
 "becomes": "No exception unless the client brand already owns the colours."
+},
+{
+"file": "skills/logo-designer/library/m15/editable-masters-and-tools.md",
+"line": 65,
+"says": "At most four colours in a mark; the script default.",
+"becomes": "Two, which is the script default."
 }
 ],
 "ownerDecides": [
@@ -754,6 +760,12 @@
 "line": 142,
 "says": "0.25 pt",
 "becomes": "holds for non-logo lines"
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library-uae-sectors.md",
+"line": 205,
+"says": "No hairline under 0.25 pt on a shape.",
+"becomes": "A mark keeps 1.5 pt; say printed rule."
 }
 ]
 },
@@ -815,6 +827,12 @@
 "line": 59,
 "says": "Worked sign: 133 mm letters at 4 mm per metre.",
 "becomes": "Same as the answer for signs."
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-signage-artwork.md",
+"line": 98,
+"says": "Road-sign rule: 30 to 40 ft per inch of letter height.",
+"becomes": "Do not apply to shop or vehicle signs; use 25 mm per 3 m."
 }
 ]
 },
@@ -923,6 +941,12 @@
 "line": 23,
 "says": "4, 8 or 12",
 "becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/frameworks/profile-core-order.md",
+"line": 39,
+"says": "Short profile: 6 to 8 pages.",
+"becomes": "8 to 12 stitched; 6 only folded or PDF."
 }
 ]
 },
@@ -1372,6 +1396,12 @@
 "line": 84,
 "says": "Silhouette named by 5 of 5 test readers.",
 "becomes": "Say 5 of 5 automated reads."
+},
+{
+"file": "skills/business-kit-designer/frameworks/sign-arithmetic.md",
+"line": 24,
+"says": "Two people judge the parity at distance.",
+"becomes": "Judged on the rendered mock-up by automated readers."
 }
 ]
 },
@@ -1430,6 +1460,155 @@
 "line": 47,
 "says": "Trace settings for a clean logo scan, then rebuild.",
 "becomes": "No change."
+}
+]
+},
+{
+"question": "What safe margin does a printed item other than a card keep?",
+"answer": [
+"5 mm inside the trim unless the printer sheet gives another; a",
+"business card keeps 6 mm."
+],
+"condition": [
+"Folds and stitched books keep the larger fold and creep",
+"margins."
+],
+"authority": "Business kit print code SAFE 5; hand-off to print",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 45,
+"says": "3 mm safe margin is the floor for kit items.",
+"becomes": "5 mm unless the printer says otherwise."
+},
+{
+"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"line": 54,
+"says": "Live type at least 3 mm inside the trim.",
+"becomes": "5 mm unless the printer says otherwise."
+},
+{
+"file": "skills/business-kit-designer/frameworks/card-library.md",
+"line": 52,
+"says": "3 mm is the floor for other kit items.",
+"becomes": "5 mm for other kit items."
+},
+{
+"file": "skills/business-kit-designer/playbooks/hand-off-to-print.md",
+"line": 25,
+"says": "Bleed 3 mm and safe margin 5 mm.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "From how many pages is a book perfect bound, not stitched?",
+"answer": [
+"Stitch up to 48 pages in multiples of four; over 48 take the",
+"binding the printer sheet confirms."
+],
+"condition": [
+"A printer may stitch more; the spine script stops calling it",
+"stitchable above 64."
+],
+"authority": "Brochure library format codes",
+"date": "2026-12-11",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"line": 46,
+"says": "Perfect bound is over 48 pages.",
+"becomes": "No change."
+},
+{
+"file":
+"skills/business-kit-designer/frameworks/brochure-library-built-environment.md",
+"line": 16,
+"says": "A 32 to 40 page piece filed as perfect bound.",
+"becomes": "Stitched or bound as the printer confirms."
+},
+{
+"file": "skills/business-kit-designer/frameworks/brochure-library-people.md",
+"line": 41,
+"says": "A 40 page piece filed as perfect bound.",
+"becomes": "Stitched or bound as the printer confirms."
+},
+{
+"file": "skills/business-kit-designer/frameworks/kit-spec-table.md",
+"line": 97,
+"says": "Saddle stitch is for 4 to 12 pages; more need perfect binding.",
+"becomes": "Saddle stitch up to 48 pages."
+},
+{
+"file": "skills/business-kit-designer/scripts/print-checks.mjs",
+"line": 55,
+"says": "Stitchable up to 64 pages.",
+"becomes": "Keep; a limit of the machine, not the default."
+},
+{
+"file": "skills/business-kit-designer/playbooks/make-brochures-and-folders.md",
+"line": 84,
+"says": "48 or more pages is perfect bound.",
+"becomes": "Over 48, as the printer sheet confirms."
+},
+{
+"file": "skills/business-kit-designer/playbooks/plan-the-book-print.md",
+"line": 136,
+"says": "Stitching works best at 64 pages or fewer.",
+"becomes": "Keep as the source; 48 is our default."
+},
+{
+"file": "skills/business-kit-designer/playbooks/plan-the-book-print.md",
+"line": 138,
+"says": "A second printer: 8 to 60 pages, 100 at most.",
+"becomes": "Keep as the source; the printer sheet decides."
+}
+]
+},
+{
+"question": "Do we deliver InDesign IDML files?",
+"answer": [
+"Yes, only as our own templates written by the kit, marked as",
+"not yet opened in InDesign; no IDML of a client job is",
+"promised."
+],
+"condition": [
+"An outside designer paid job in InDesign stays an owner",
+"decision."
+],
+"authority": [
+"Business kit tools file and the code under",
+"packages/business-kit/src/idml"
+],
+"date": "2026-12-11",
+"places": [
+{
+"file": "skills/business-kit-designer/tools.md",
+"line": 129,
+"says": "The kit writes our InDesign templates as IDML.",
+"becomes": "Add: open one in InDesign before sending."
+},
+{
+"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"line": 29,
+"says": "IDML is not promised; only an outside paid job.",
+"becomes": [
+"Our templates are written by the kit; job IDML is not",
+"promised."
+]
+},
+{
+"file": "skills/business-kit-designer/playbooks/deliver-editable-sources.md",
+"line": 42,
+"says": "IDML is not promised.",
+"becomes": "Same as the answer."
+},
+{
+"file": "skills/business-kit-designer/frameworks/formats-and-libraries.md",
+"line": 77,
+"says": "IDML or INDD is refused.",
+"becomes": "Refused for a client job only."
 }
 ]
 }
