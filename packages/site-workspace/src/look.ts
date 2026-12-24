@@ -13,6 +13,10 @@ import type { WorkspaceTree } from "./tree";
 
 export type Records = { sha: string[]; seeds: Seed[] };
 
+/** The mark inside our stand-in model; a page holding it is not built. */
+const STAND_IN = "mubinflow-stand-in";
+const MODEL = /\.(glb|gltf)$/i;
+
 /** Files that run or lay out the page: a record never excuses them. */
 const CODE = /\.(html?|m?js|cjs|[jt]sx?|mts|cts|css|glsl|frag|vert|wgsl)$/i;
 /** A starter's own build and test tools, which make no page. */
@@ -58,6 +62,12 @@ export function lookBeforeBuild(tree: WorkspaceTree, home: string) {
     recorded: (f) => unchanged(f)
       && (!CODE.test(f.path) || toolOf(recs.seeds, f.path)),
     listed: unchanged });
+  for (const f of files) {
+    if (MODEL.test(f.path) && f.text.includes(STAND_IN)) {
+      faults.push(`${f.path}: refused, it is the stand-in model; put a `
+        + `supplied model with a record in its place, or remove it`);
+    }
+  }
   const lacks = recs.seeds.flatMap((s) => missingFor(tree.root, s));
   if (lacks.length) faults.push(`the starter needs files that are not `
     + `there, supply each (a picture, film or model with a record): `

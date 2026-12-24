@@ -4,12 +4,11 @@ Verified: 2026-12-14
 
 ## Technique
 
-One fullscreen triangle, one `ShaderMaterial`, no textures unless the
+One fullscreen quad, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and native scroll, nothing else. The build refuses it as it stands
-(`src/lib/stage.js` builds a surface from its own points list, 5ad).
+and native scroll, nothing else.
 Four patterns below: hero backdrop, hover reveal and transition, cursor
 fluid, glass over a real screen. Each has a phone tier and a poster for
 reduced motion. Finish every shader with the same two lines: film grain,
@@ -35,8 +34,8 @@ loop(stage, (t, dt) => { u.uTime.value = t; renderer.render(...); });
   Palette tokens are display-space hex, mixed and dithered in the
   shader. Otherwise the tokens drift and dither lands on the wrong
   curve.
-- Triangle, not quad: `position (-1,-1) (3,-1) (-1,3)`, uv `(0,0) (2,0)
-  (0,2)`. No diagonal seam, one less vertex.
+- A `PlaneGeometry(2, 2)` quad carries the shader. A triangle built
+  from its own points list is refused at the build (5ad).
 - `detectTier()` has no three import: `poster` (reduced motion,
   software GL, no WebGL2), `low` (coarse pointer, <=4 cores or <700
   px), `high`. `renderSize()` caps DPR and a 2560x1440 pixel budget,

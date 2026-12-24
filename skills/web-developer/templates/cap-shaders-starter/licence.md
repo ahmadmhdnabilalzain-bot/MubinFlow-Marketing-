@@ -4,6 +4,7 @@
 - `src/glsl/noise.glsl`: simplex noise 3D from "webgl-noise" by Ashima
   Arts and Stefan Gustavson, MIT licence. Kept in this form so the
   recipe can name its origin.
+- `public/grain.svg`: film grain filter, written for this repository.
 - `public/screens/`: self-made fictional product screens (a page built
   in this lab, `tools/screens/*.html`, screenshotted). No third-party
   assets. Brand names are invented.

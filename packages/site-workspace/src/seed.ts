@@ -18,11 +18,8 @@ export type Seeded = { copied: string[]; skipped: string[] };
  * camera, loading, lighting and physics code is still copied. */
 export const DRAWN_FILES: Record<string, RegExp> = {
   "blender-products-starter": /^(blender\/|public\/(models|posters)\/)/,
-  "cap-physics-starter": /^src\/(pile-example\.js|lib\/items\.js)$/,
   "cap-perf-starter": /^public\/poster-\w+\.webp$/,
   "cap-depth-starter": /^public\/art\//,
-  "spatial-starter": new RegExp("^(public/stills/|src/scene/(GlassShards|"
-    + "FragmentField|shardGeometry)\\.tsx?$)"),
 };
 const WHY = "objects are never drawn in code: ask the picture seat for a "
   + "generated picture or film, or use a supplied 3D model";

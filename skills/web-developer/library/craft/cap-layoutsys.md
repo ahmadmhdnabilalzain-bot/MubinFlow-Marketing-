@@ -2,16 +2,12 @@
 
 Verified: 2026-12-14
 
-Recipe for a first screen where one canvas is the page. The runnable
-files are the hero starter (`templates/hero-glass-starter`):
-seed a workspace from it with `site_workspace` (seed, install, build,
-preview), check it with `site_check` at eight widths, make extra
-pictures with `media_make`. Technique only; the two references below
-are never copied. [S39524][S39525]
-
-The build refuses the starter as it stands: `src/glyph.js` and
-`src/Fragments.jsx` build solids in code (5ad). Replace them with a
-supplied or generated model, or a film, before building.
+Recipe for a first screen where one canvas is the page. It has no
+starter: seed `spatial-starter` with `site_workspace`, bring the letter
+as a supplied or generated model, check with `site_check` at eight
+widths, make extra pictures with `media_make`. Technique only; the two
+references below are never copied. [S39524][S39525] No solid is built
+from shapes or hulls in code (5ad).
 
 ## What it is
 
@@ -107,8 +103,8 @@ crosses bright glass. That crossing is the signature moment.
 
 ## Scroll flight
 
-The lab's fragments are code-built hulls, which the build refuses: use
-supplied glb pieces for them or leave the field out.
+Fragments are supplied glb pieces or left out: the build refuses
+code-built hulls.
 
 Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
@@ -157,7 +153,7 @@ headline or the main action.
   it); canvas paused when hidden.
 - Check the headline fits at 375, 390, 768, 1024, 1280, 1440, 1920 and
   2560 in both languages: bar above, sub line below, nothing past the
-  sides (all pass in the starter).
+  sides.
 
 ## Pitfalls hit
 

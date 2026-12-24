@@ -2,11 +2,9 @@
 // the width in CSS, one icon slot, label swaps by transform+opacity.
 import { animate, move, wait, SPRING, reduced } from './motion';
 
-const ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">
-<path class="g arrow" d="M5 12h13M13 6l6 6-6 6"/>
-<circle class="g ring" cx="12" cy="12" r="9"/>
-<path class="g tick" d="M5 12.5l4.5 4.5L19 7.5"/>
-<path class="g cross" d="M6 6l12 12M18 6L6 18"/></svg>`;
+// One-colour menu icons as real type; the loading ring is a CSS border.
+const ICON = `<span class="g arrow">&rarr;</span><span class="g ring"></span>
+<span class="g tick">&check;</span><span class="g cross">&times;</span>`;
 
 type State = 'idle' | 'loading' | 'done' | 'error';
 
@@ -28,7 +26,7 @@ export function statefulButton(
   btn: HTMLElement, task: () => Promise<void>,
 ): void {
   btn.insertAdjacentHTML('afterbegin',
-    `<span class="btn__icon">${ICON}</span>`);
+    `<span class="btn__icon" aria-hidden="true">${ICON}</span>`);
   btn.dataset.state = 'idle';
   let busy = false;
   btn.addEventListener('click', async (e) => {

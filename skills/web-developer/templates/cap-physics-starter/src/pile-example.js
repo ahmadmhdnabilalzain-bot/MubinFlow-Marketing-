@@ -1,11 +1,9 @@
 import { loadRapier, restDamping, Sim } from './lib/physics.js';
 import { detectTier } from './lib/tier.js';
 import {
-  addLights, fitShadow, loadEnvironment, makeCatcher, makeStage,
+  addLights, fitShadow, loadEnvironment, makeStage,
 } from './lib/stage.js';
-import {
-  loadCamera, makeCameraItem, makeItem, materials,
-} from './lib/items.js';
+import { loadModel, makeModelItem } from './lib/items.js';
 import { Grab } from './lib/grab.js';
 import { demandLoop, note, params, rng } from './lib/util.js';
 
@@ -16,7 +14,7 @@ const isStill = q.has('still') || q.has('manual');
 
 function staticCopy() {
   document.querySelector('.copy p').textContent =
-    'A pile of cameras at rest. Motion is off on this device.';
+    'A pile at rest. Motion is off on this device.';
 }
 
 if (tier.name === 'poster') {
@@ -32,13 +30,13 @@ async function boot() {
   const stage = makeStage(canvas, tier);
   await loadEnvironment(stage.renderer, stage.scene,
     '/hdr/studio_small_09_1k.hdr');
-  const cam = await loadCamera('/models/camera/Camera_01_1k.gltf',
+  // The stand-in model must be replaced: the build refuses it.
+  const model = await loadModel('/models/stand-in.glb',
     tier.name === 'low');
-  const app = { R, stage, cam, sim: null, meshes: [], grab: null,
-    key: addLights(stage.scene, tier), mats: materials() };
+  const app = { R, stage, model, sim: null, meshes: [], grab: null,
+    key: addLights(stage.scene, tier) };
   app.render = () => render(app);
   app.wake = demandLoop((dt) => frame(app, dt));
-  stage.scene.add(makeCatcher(-1.5));
   build(app);
   window.addEventListener('resize', debounce(() => {
     build(app); app.wake();
@@ -126,14 +124,6 @@ function addBounds(sim, R, view, u) {
   wall(0, 0, depth + t, view.hw + 2 * t, tall, t);
 }
 
-// Two thirds real camera models, one third glossy accessories.
-function pick(app, i, size, rand) {
-  const { R, mats, cam } = app;
-  if (i % 3 !== 0) return makeCameraItem(cam, size * 1.15, R);
-  const kind = ['coin', 'pill', 'ring'][(i / 3 | 0) % 3];
-  return makeItem(kind, size * 0.8, R, mats[Math.floor(rand() * 5)]);
-}
-
 function spawn(app, u) {
   const { sim, R, stage } = app;
   const { view, scene } = stage;
@@ -142,7 +132,7 @@ function spawn(app, u) {
   const meshes = [];
   for (let i = 0; i < count; i += 1) {
     const size = u * (0.82 + rand() * 0.38);
-    const { mesh, col } = pick(app, i, size, rand);
+    const { mesh, col } = makeModelItem(app.model, size, app.R);
     const x = (rand() - 0.5) * (view.hw * 2 - 5 * u);
     const y = view.hh + 2 * u + i * u * 0.75;
     const body = sim.world.createRigidBody(R.RigidBodyDesc.dynamic()
