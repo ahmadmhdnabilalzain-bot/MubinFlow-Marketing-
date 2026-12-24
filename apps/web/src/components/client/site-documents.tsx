@@ -3,6 +3,7 @@
 // and the form to ask for a change to it.
 import { Button, Card, CardHeader, Field, Textarea } from "../app";
 import type { SiteDoc } from "../../server/client-docs";
+import { clientWords } from "../../lib/client-words";
 import { docLine, DocWords } from "./doc-words";
 import { WordGuard }
   from "./word-guard";
@@ -15,7 +16,7 @@ type Locale = "en" | "ar";
 function Text({ value, lang }: { value: string; lang: Locale }) {
   return <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}
     className="grid content-start gap-2">
-    {value.split(/\n{2,}/).map((b, i) => /^#+ /.test(b)
+    {clientWords(value).split(/\n{2,}/).map((b, i) => /^#+ /.test(b)
       ? <p key={i} className="app-t-label">{b.replace(/^#+ /, "")}</p>
       : <p key={i} className="app-t-body whitespace-pre-line">{b}</p>)}
   </div>;
@@ -63,7 +64,8 @@ export function SiteDocument({ doc, locale, action }: { doc: SiteDoc;
     {doc.state !== "waiting" ? <p className="app-t-body">
       <DocWords id={`state-${doc.state}`} locale={locale} /></p> : null}
     {doc.text ? <div lang="en" dir="ltr"
-      className="app-t-small whitespace-pre-wrap">{doc.text}</div> : null}
+      className="app-t-small whitespace-pre-wrap">
+      {clientWords(doc.text)}</div> : null}
     {doc.pages ? <Pages pages={doc.pages} locale={locale} /> : null}
     {doc.state === "waiting" && action
       ? <Change doc={doc} locale={locale} action={action} /> : null}

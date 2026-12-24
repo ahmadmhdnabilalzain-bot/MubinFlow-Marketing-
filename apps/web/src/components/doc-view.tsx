@@ -2,6 +2,7 @@
 // tables. The words are shown as they were written, in the language
 // they were written in (`dir="auto"`); only the labels are ours.
 import { getTranslations } from "next-intl/server";
+import { clientBody } from "../lib/client-words";
 import { cn } from "../lib/cn";
 
 type T = (k: string) => string;
@@ -97,6 +98,7 @@ export async function DocView({ body }: { body: Record<string, Json> }) {
   const t = await getTranslations("docKeys");
   const label: T = (k) => t.has(k as never) ? t(k as never) : human(k);
   return <article className="doc-body">
-    <Sections o={body} label={label} depth={2} />
+    <Sections o={clientBody(body) as Record<string, Json>} label={label}
+      depth={2} />
   </article>;
 }
