@@ -15,3 +15,5 @@ C112. **Never** two parts that look made by different people; **instead** one
   grade, type and motion voice [eye]
 C113. **Never** invented dashboards, charts or numbers as decoration;
   **instead** real screens and figures [eye] (B4, B20)
+B63. **Never** a page or inner page that ends with no next step; **instead** the
+  action, or the next page, at every end [code] [5cq]

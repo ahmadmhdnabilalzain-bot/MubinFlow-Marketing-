@@ -16,3 +16,5 @@ C106. **Never** mixed digit kinds (Arabic-Indic and Western) on one page;
   **instead** one kind [code]
 C107. **Never** English and Arabic of different weight side by side; **instead**
   pair the two faces by eye [eye] (B41)
+B66. **Never** a flag for a language; **instead** the language's own name in its
+  own script: "العربية", "English" [code] [5cq]

@@ -21,3 +21,8 @@ C89. **Never** a floating chat bubble over the page; **instead** contact where
   it is asked for [code] (B32)
 C90. **Never** default browser form fields; **instead** fields in the page's
   type and tone [code] (B5)
+B64. **Never** a default embedded map that takes the scroll or a finger;
+  **instead** a still map in the brand that opens the maps app [code] [5cq]
+B65. **Never** a phone number, price or address set as a picture, or a number or
+  address that cannot be pressed; **instead** real text, `tel:`, WhatsApp, a
+  maps link [code] [5cq]
