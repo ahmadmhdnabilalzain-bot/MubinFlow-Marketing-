@@ -62,7 +62,7 @@ test('a symbol with no request behind it is refused', async () => {
     d: 'M0 0L9 9Z' } }).join(), /drawn as paths/);
 });
 
-test('no paid picture without a judge, or past the budget', async () => {
+test('no paid picture without a judge; a figure only flags (4ys)', async () => {
   let asked = 0;
   const p = { ...ports(), picture: async () => { asked += 1;
     return { bytes: shapePicture(0) }; } };
@@ -71,9 +71,9 @@ test('no paid picture without a judge, or past the budget', async () => {
   assert.equal(no.ok, false);
   assert.equal((await makeSymbol(idea, { ports: { ...p,
     judge: undefined } })).ok, false);
-  assert.equal((await makeSymbol(idea, { ports: { ...p, maxUsd: 0 } })).ok,
-    false);
   assert.equal(asked, 0);
+  await makeSymbol(idea, { ports: { ...p, maxUsd: 0 } });
+  assert.ok(asked > 0);
 });
 
 test('a picture that fails its checks is not kept', async () => {
