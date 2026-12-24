@@ -30,7 +30,8 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       why: "not the words of this ad" };
     const brief = await briefOfBook(h)(seat.client, order)
       .catch(() => undefined);
-    const bad = adWordsWhy(words, brief?.mustNotSay);
+    const bad = adWordsWhy(words, brief?.mustNotSay,
+      c.creative.text?.ar !== "");
     if (bad) return { ok: false, why: bad };
     const read = given !== undefined ? given : await readerOf(process.env,
       { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })

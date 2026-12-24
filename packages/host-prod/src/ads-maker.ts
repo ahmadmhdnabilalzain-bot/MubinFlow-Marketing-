@@ -50,14 +50,15 @@ const SYSTEM = "You write one paid social ad for each platform, for a "
   + "The google entry also has \"keywords\" (3 to 15 searches a buyer "
   + "types), \"headlines\" (3 to 8, 30 characters each at most) and "
   + "\"descriptions\" (2 to 4, 90 at most), written in the languages "
-  + "asked, under the same rules.";
+  + "asked, under the same rules. When the languages asked do not "
+  + "include Arabic, leave \"ar\" empty.";
 
 const hasArabic = (t: string) => /[\u0600-\u06FF]/.test(t);
 
 /** The ads of an answer, one for each platform of the plan, or why the
  * answer is not usable. */
 export function creativesFrom(text: string, plan: AdsPlan,
-  never: readonly string[] = []):
+  never: readonly string[] = [], arabic = true):
 { ok: true; creatives: AdsCreative[] } | { ok: false; why: string } {
   const json = /\{[\s\S]*\}/.exec(text)?.[0];
   let ads: Record<string, unknown>[] = [];
@@ -70,8 +71,8 @@ export function creativesFrom(text: string, plan: AdsPlan,
       === p.platform) : undefined;
     const en = typeof a?.en === "string" ? a.en.trim() : "";
     const ar = typeof a?.ar === "string" ? a.ar.trim() : "";
-    if (!en || !ar || en.length > 200 || ar.length > 200
-      || !hasArabic(ar)) return { ok: false, why: `the creative maker `
+    if (!en || (arabic && !ar) || en.length > 200 || ar.length > 200
+      || (ar && !hasArabic(ar))) return { ok: false, why: `the creative maker `
       + `gave no usable ${p.platform} ad` };
     const list = (v: unknown) => Array.isArray(v)
       ? v.map((x) => String(x).trim()).filter(Boolean) : [];
@@ -79,7 +80,7 @@ export function creativesFrom(text: string, plan: AdsPlan,
       list(a!.keywords), headlines: list(a!.headlines),
     descriptions: list(a!.descriptions) } : undefined;
     const bad = adWordsWhy({ en, ar, ...(search ? { search } : {}) },
-      never);
+      never, arabic);
     if (bad) return { ok: false, why: `the creative maker's `
       + `${p.platform} ad did not pass: ${bad}` };
     out.push({ id: `cr-${p.platform}`, platform: p.platform,
@@ -109,7 +110,8 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
         + `wording): ${change.note}` : "");
     const text = await d.ask({ role: "ads-copywriter", system: SYSTEM,
       task });
-    const made = creativesFrom(text, plan, b.mustNotSay);
+    const made = creativesFrom(text, plan, b.mustNotSay,
+      form.languages.some((l) => l !== "english"));
     if (!made.ok) throw new Error(made.why);
     return Promise.all(made.creatives.map(async (c) => {
       const media = await d.media?.(client, c.platform);
