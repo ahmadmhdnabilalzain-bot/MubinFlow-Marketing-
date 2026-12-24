@@ -22897,6 +22897,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-intake-needs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Concepts do not start while a must-have is open. */ ⏎ ",
+    "/** A real file must be held for it, not only words. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-intake-stages.ts",
    "rules": 1,
    "kinds": "all",
@@ -30949,7 +30964,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
@@ -31249,12 +31264,43 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-needs.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// agent works the list out; the code holds only what must ",
+    "never pass: ⏎ // an open must-have, a \"met\" that no file ",
+    "stands behind, a capture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-parts.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-scrub.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A password, key or bank number typed into the chat is ",
+    "never kept: it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36867,6 +36913,21 @@
    "words": [
     "// packs and must submit its answer with one tool. Nothing ",
     "is scripted"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-needs-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// org/services.json and the lifecycle, never a list kept ",
+    "here; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52078,13 +52139,28 @@
    ]
   },
   {
-   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 20,
+   "id": "skills/client-onboarding/frameworks/needs-method.md",
+   "rules": 25,
    "kinds": "all",
    "words": [
-    "LEDGER 4fy). Do not use to skip a number the work cannot ",
-    "start ⏎ Read \"The questions\" to ask. Read \"I don't know\" ",
-    "for a vague or wrong"
+    "floor, never the whole interview. ⏎ what a stranger must ",
+    "see or believe before they act. Then picture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
+   "rules": 21,
+   "kinds": "all",
+   "words": [
+    "> Prices (5ca): no price is set yet. State no figure, no 0 ",
+    "and never ⏎ LEDGER 4fy). Do not use to skip a number the ",
+    "work cannot start"
    ],
    "check": "review",
    "reasonKey": "guidance",
