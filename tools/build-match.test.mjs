@@ -53,7 +53,7 @@ const run = (args) => {
 
 const initOwnSite = (order) => run(['init', order, '--job',
   'agency-only', '--stand-in', put('brief.md', '# brief'), '--sector',
-  'consultancy', '--client', 'ownsite']);
+  'consultancy', '--client', 'ownsite', '--languages', 'en,ar']);
 
 test('4qh: the go keeps the picked preview, file and fingerprint', () => {
   const [kept] = keptFrom(doc, ['c-1']);

@@ -495,3 +495,13 @@ Line numbers are those of the text as read.
 - skills/operations-manager/library/g12/restore-and-recovery-drill.md
 - skills/operations-manager/library/l5/spc.md
 - skills/operations-manager/library/m4/m4-example-backup-status.md
+- skills/operations-manager/frameworks/ai-agent-operations.md
+  line 195. Said: a maintenance mandate is a standing limit.
+  Now: the example is gone.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/operations-manager/playbooks/sign-off-gates.md
+  line 23. Said: a mandate covers our fixes on the client site.
+  Now: the client makes them.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

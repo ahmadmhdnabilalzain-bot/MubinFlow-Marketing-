@@ -192,7 +192,7 @@ The client's switch sets the level; the default is level 1.
   email, never for a regulated client.
   Standing releases are allowed for flows the client signed.
 - **Level 2:** agents act alone inside standing releases with
-  limits (budget, rates, templates, a maintenance mandate). Needs a
+  limits (budget, rates, templates). Needs a
   written scope, caps, a kill switch and the client's
   signature on the standing release.
 

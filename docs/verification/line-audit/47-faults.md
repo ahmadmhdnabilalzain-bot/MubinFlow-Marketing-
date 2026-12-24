@@ -144,3 +144,38 @@ Line numbers are those of the text as read.
 - `skills/web-developer/templates/spatial-starter/README.md`:
   said every visual hero starts here; a brand page may take film or 3D made
   in advance (5bb)
+- skills/web-developer/playbooks/automated-ux-checks.md
+  line 86. Said: Tier 1 done in mandate.
+  Now: on our site.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/playbooks/automated-ux-checks.md
+  line 94. Said: fix inside a mandate.
+  Now: fix only our own site.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/playbooks/monitor-and-maintain.md
+  line 179. Said: renew inside a mandate.
+  Now: renew on our own site.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/playbooks/technical-seo-changes.md
+  line 20. Said: Tier 1 inside a mandate.
+  Now: our own site only.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/playbooks/technical-seo-changes.md
+  line 127. Said: inside the mandate.
+  Now: our own site only.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/playbooks/wordpress-build-maintain.md
+  line 58. Said: Tier 1 inside a mandate.
+  Now: our own site only.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/web-developer/templates/landing-page-build.md
+  line 105. Said: record the maintenance mandate in force.
+  Now: record the client's own care.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

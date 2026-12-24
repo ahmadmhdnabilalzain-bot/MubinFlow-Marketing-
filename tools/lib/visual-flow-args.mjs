@@ -5,6 +5,8 @@
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
 //     [--scenario new|upgrade] [--order-id id]
 //     [--stand-in file --stand-in-by role]
+//     [--languages en,ar]  (the client's answer, for an order with no
+//     signed intake; without an answer no step is made, LEDGER 5bf)
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
 //     --intake <signed-intake.json> (a client job: the intake chat's
