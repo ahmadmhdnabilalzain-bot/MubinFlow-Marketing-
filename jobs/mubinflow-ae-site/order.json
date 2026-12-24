@@ -1409,6 +1409,20 @@
       ],
       "picked": "card-s-3",
       "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-2",
+        "card-b-1",
+        "card-p-4",
+        "card-b-2",
+        "card-s-3"
+      ],
+      "picked": "card-b-1",
+      "at": "2026-12-24T10:47:11.414Z"
     }
   ],
   "needsMet": [
@@ -1763,5 +1777,43 @@
         "date": "2026-12-24"
       }
     }
-  ]
+  ],
+  "ownerPick": {
+    "ids": [
+      "card-b-1"
+    ],
+    "by": "owner",
+    "words": "yea concept 1 is good and we can proceed. and as a note that you need to check since this is also testing the system, confirm that the agents didnt break any role while designing these.",
+    "at": "2026-12-24T10:47:11.414Z",
+    "card": {
+      "id": "card-b-1",
+      "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719",
+      "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-b-1/preview.png",
+      "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
+      "readerOutcome": "held",
+      "fixes": {}
+    },
+    "shown": [
+      {
+        "id": "card-s-2",
+        "picture": "sha256:8fa6a29ad9bc93f42e25473a390ce429e1245e92cf920cc53e1ee2e562cd93e0"
+      },
+      {
+        "id": "card-b-1",
+        "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719"
+      },
+      {
+        "id": "card-p-4",
+        "picture": "sha256:4da1f2961ae54098d70baca0cca5ff2654ba2a971e970dbd4f5771f6b4ae4947"
+      },
+      {
+        "id": "card-b-2",
+        "picture": "sha256:a00771e9f2ea77c4b73c5784d278a8bfa23d9db121df6adb7b242e346756eb35"
+      },
+      {
+        "id": "card-s-3",
+        "picture": "sha256:5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695"
+      }
+    ]
+  }
 }

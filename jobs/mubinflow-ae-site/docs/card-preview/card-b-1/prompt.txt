@@ -1,0 +1,27 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Centre: a dark machined-metal folio, rendered in advance from a real model, with its three leaves open. One carries the real broker home screen for MubinFlow - Insurance Brokers, one the real marketing dashboard for MubinFlow - Marketing, and one an embossed site plan for MubinFlow - Projects. The paper wordmark sits above, with Start Marketing and Book a demo under the lead.
+Look: Headline #F4F6F8 on #10151C; lead #AEB7C4 on #10151C; primary button #10151C on #F7C948. Brushed dark metal, one soft key light from the upper side.
+Motion, shown as one still moment: Scroll turns the folio leaf by leaf. A yellow dash draws out from the wordmark, the product name settles after it, and that leaf comes forward to fill the view. Phone: swipe turns the leaves. Reduced motion holds the open folio.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "Complete business systems built for the work you do."
+Lead: "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-home, marketing-dashboard): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+=== round 2 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Centre: a dark machined-metal folio, rendered in advance from a real model, with its three leaves open. One carries the real broker home screen for MubinFlow - Insurance Brokers, one the real marketing dashboard for MubinFlow - Marketing, and one an embossed site plan for MubinFlow - Projects. The paper wordmark sits above, with Start Marketing and Book a demo under the lead.
+Look: Headline #F4F6F8 on #10151C; lead #AEB7C4 on #10151C; primary button #10151C on #F7C948. Brushed dark metal, one soft key light from the upper side.
+Motion, shown as one still moment: Scroll turns the folio leaf by leaf. A yellow dash draws out from the wordmark, the product name settles after it, and that leaf comes forward to fill the view. Phone: swipe turns the leaves. Reduced motion holds the open folio.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "Complete business systems built for the work you do."
+Lead: "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-home, marketing-dashboard): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.
+The last picture was wrong. Correct exactly these faults: Insurance Brokers screen, search bar: reads "Asak, search or run a command" ("Ask" is misspelt).; Insurance Brokers screen, line under the large heading: reads "One family for glance.", which is garbled and seems to borrow words from the page subline.; Marketing screen, button on the dark card: reads "See pragress" ("progress" is misspelt).; Projects panel: the small dimension figures on the engraved plan are partly half-formed and hard to read..
