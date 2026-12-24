@@ -24,7 +24,18 @@ export const hasZone = (s) => /(Z|[+-]\d\d:?\d\d)$/.test(s || '');
 // the instant of a time: as written when it has an offset, else Gulf
 const instant = (at) => Date.parse(hasZone(at) ? at : `${at}+04:00`);
 
+// `Date.parse` rolls the 30th of February into March
+const realDate = (at) => {
+  const [, y, m, d, h] = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d)/.exec(at) || [];
+  return !y || (new Date(Date.UTC(+y, m - 1, +d)).getUTCMonth() === m - 1
+    && +h < 24);
+};
+
 function clockFlag(at, e, p, now) {
+  if (!realDate(at)) {
+    return flag('time', 'error', `Time ${at} is not a real date.`,
+      'Use a date that is in the calendar.', p.id);
+  }
   if (instant(at) <= now) {
     return flag('time', 'error',
       `Time ${at} has gone by: it would publish at once.`,

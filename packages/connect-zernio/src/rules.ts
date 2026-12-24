@@ -182,7 +182,9 @@ export function postOutcome(status: number, body: unknown):
   if (status === 201 || status === 200 || status === 202) return "posted";
   if (status === 207) return "partial";
   const e = (body as { error?: { retryable?: boolean } })?.error;
-  if (status === 429 || status >= 500 || e?.retryable === true) {
+  // 408 and 409 do not say the post was not made
+  if (status === 408 || status === 409 || status === 429 || status >= 500
+    || e?.retryable === true) {
     return "retry";
   }
   return "refused";

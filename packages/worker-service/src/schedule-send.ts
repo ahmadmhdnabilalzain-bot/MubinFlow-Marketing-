@@ -8,7 +8,7 @@ import {
 import { marketingSchedulePrepublish } from "@payroll/marketing/marketing";
 import type { PostPayload } from "@payroll/marketing-queue";
 import {
-  COLL, gateCtx, gateOf, gulf, POSTS, postKey, tell,
+  COLL, gateCtx, gateOf, gulf, MAX_TRIES, POSTS, postKey, tell,
   type PostResult, type Run, type ScheduleState, type SchedulePorts,
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
@@ -45,8 +45,12 @@ async function notSent(r: Run, id: string, got: PostResult) {
   r.s.held[id] = why;
   const held = got.state === "held";
   if (held) (r.s.freed ??= {})[id] = (r.s.freed[id] ?? 0) + 1;
+  // no try is left: the client is sent to the files and the caption
+  const spent = r.s.attempts[id]! - (r.s.freed?.[id] ?? 0) >= MAX_TRIES;
+  const page = spent ? (await r.p.content(r.client, r.order))
+    .find((c) => c.id === id)?.page : undefined;
   await tell(r, `held/${id}/${held ? why.join("-") : r.s.attempts[id]}`,
-    say.held(id, heldWhy(why)));
+    say.held(id, heldWhy(why)), page);
 }
 
 /** A post that went out, whole or in part: its record, the store's, and
@@ -120,9 +124,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     how: s.approvals[body.piece]!.how, at });
   if (holds.length) return refuse(holds, "held");
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
-  const base = { content: x.caption, idempotencyKey:
-    `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
-      zernioPlatform(body.platform), accountId: body.accountId }],
+  // the key names the order too: two orders may number a piece alike
+  const base = { content: x.caption, idempotencyKey: externalId,
+    platforms: [{ platform: zernioPlatform(body.platform),
+      accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
   alsoStory: true,
   // the calendar's slot while it is ahead; a missed one was given anew

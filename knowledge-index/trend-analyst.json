@@ -702,9 +702,9 @@
   ]},
   {"file":
    "example-deep-read-hayat-padel.md",
-   "hash":"6898792fee",
+   "hash":"7d377198e0",
    "tags":[
-   "days","read","club","counts","ratio","slot","turn","arabic"
+   "days","read","counts","second","turn","against","arabic","club"
   ],"sections":[
    [1,1,"Example: deep read for Hayat Padel Club (invented)"],
    [9,2,"Lead"],
@@ -714,8 +714,8 @@
    [38,2,"Meaning"],
    [46,2,"Insight"],
    [53,2,"Action and sum"],
-   [60,2,"Measure"],
-   [66,2,"Verdict and why-not"]
+   [59,2,"Measure"],
+   [64,2,"Verdict and why-not"]
   ]},
   {"file":
    "horizon-scanning.md",
@@ -732,10 +732,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2c78822f0f",
+   "hash":"195228253c",
    "tags":[
-   "trend","read","playbook","index","method","signs","activation",
-   "analysis"
+   "trend","read","playbook","index","method","activation","analysis",
+   "club"
   ],"sections":[
    [1,1,"Trend detection, activation and analysis: index (unit L…"],
    [7,2,"Detection (T2)"],
@@ -812,9 +812,9 @@
   ]},
   {"file":
    "trend-effect-and-category-map.md",
-   "hash":"83ed694d77",
+   "hash":"2ad4691eba",
    "tags":[
-   "post","trend","ride","against","branded","lift","read","category"
+   "post","trend","ride","against","branded","category","lift","read"
   ],"sections":[
    [1,1,"Trend effect and the category trend map"],
    [14,2,"Measuring a trend's effect"],
@@ -851,18 +851,18 @@
   ]},
   {"file":
    "trend-statistics.md",
-   "hash":"410c20e370",
+   "hash":"7e21e56ce0",
    "tags":[
-   "baseline","read","rules","days","lambda","points","ratio","trend"
+   "baseline","read","rules","days","lambda","points","trend","counts"
   ],"sections":[
    [1,1,"Trend statistics: baselines, change points, triangulati…"],
    [16,2,"The moving baseline"],
    [25,2,"The z-score of a week"],
    [35,2,"Smoothing and change points"],
-   [63,2,"Cross-platform triangulation"],
-   [74,2,"Sentiment and share of voice, tied to a decision"],
-   [89,2,"Who is driving it"],
-   [102,2,"Choosing"]
+   [64,2,"Cross-platform triangulation"],
+   [75,2,"Sentiment and share of voice, tied to a decision"],
+   [90,2,"Who is driving it"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "trend-to-insight.md",

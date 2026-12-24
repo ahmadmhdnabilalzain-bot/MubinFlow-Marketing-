@@ -145,3 +145,12 @@ test('a row over 15 minutes from the calendar time is an error', () => {
     x.calendarAt = '2027-01-05T15:15:00Z';
   }), []);
 });
+
+test('a date that is not in the calendar is flagged', () => {
+  for (const at of ['2027-02-30T10:00:00+04:00', '2027-04-31T10:00:00+04:00']) {
+    const out = checkPlan({ posts: [{ id: 'p1', content: 'x',
+      scheduledFor: at, platforms: [{ platform: 'instagram' }] }] },
+    { now: '2026-12-21T06:00:00Z' });
+    assert.match(out.map((f) => f.reason).join(), /not a real date/);
+  }
+});

@@ -38,8 +38,9 @@ export function analyseSeries(values, opt = {}) {
   let verdict = "noise";
   // org/settled: rising is 2.0 with a second kind of source agreeing;
   // from 1.25 with z of 3 it is an early sign, never sold as rising
-  if (e > limit && z >= 3 && ratio >= 2 && secondSource) verdict = "rising";
-  else if (z >= 3 && ratio >= 1.25) verdict = "early-sign";
+  if (e > limit && z >= 3 && ratio >= 2 && secondSource === true) {
+    verdict = "rising";
+  } else if (z >= 3 && ratio >= 1.25) verdict = "early-sign";
   else if (e > limit || cusum > 4 * s) verdict = "watch";
   return { verdict, baselineMean: +m.toFixed(2), z: +z.toFixed(2),
     ewma: +e.toFixed(2), limit: +limit.toFixed(2),

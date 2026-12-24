@@ -178,7 +178,8 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
     const caption = `${words.join("\n\n")}${tags}`;
     const fingerprint = fault && media.length < p.files.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
-    out.push({ id: p.id, platform: p.platform as ContentPiece["platform"],
+    const page = `/client/month/${rec.contentOrder}`;
+    out.push({ page, id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
       ...(p.publishAt ? { publishAt: p.publishAt } : {}),
       aiLabelSet: sendsAiLabel(p.platform), media,
