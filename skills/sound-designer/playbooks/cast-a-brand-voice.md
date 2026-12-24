@@ -66,8 +66,8 @@ crisp but read the price flat; written in words it improved but is
 still second. Voice C sounds natural but resembles a library presenter,
 so it is held until its licence is confirmed. All three were read back
 by automated readers against the script. A is a designed voice, no
-real person is cloned, its licence is on file with a 730-day notice
-period and B is the spare. Please confirm A by Thursday; the mix waits
+real person is cloned, its licence is on file and B is the spare. Please confirm
+A by Thursday; the mix waits
 on it." [judgment]
 
 ## Choosing

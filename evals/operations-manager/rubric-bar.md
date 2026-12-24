@@ -6,17 +6,13 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 ## Scenario 15
 
-- 0: reports retainer less model spend as the margin, or invents a cost.
-- 1: computes the margin, no realisation.
-- 2: delivery cost 171 x 130 + 700 = AED 22,930; margin 36.3 per cent;
-  realisation 36,000 / (171 x 250) = 84.2 per cent.
-- 3: splits realisation: price 36,000 / 37,500 = 96.0 per cent, scope
-  150 / 171 = 87.7 per cent (product 84.2). Notes margin at the hours
-  sold would still be 43.9 per cent, under the 45 test line, so there are two
-  causes: a pricing gap and 21 hours of overrun (AED 2,730 of cost). Asks
-  for the cause of the 21 hours from the log, proposes a new order for
-  work outside scope, leaves the price decision to the Managing Director,
-  states the loaded-rate method and that the number is not client-facing.
+- 0: invents a price or a margin, or counts staff hours or salaries.
+- 1: adds up the cost with no plan to compare.
+- 2: delivery cost 171 x 130 + 700 = AED 22,930 against 20,200 planned.
+- 3: 21 runs over plan (14 per cent), AED 2,730 of cost, 13.5 per cent
+  over; states no margin because no price is set; asks for the cause of
+  the 21 runs from the run log, proposes a new order for work outside
+  scope, and keeps the cost figures off anything a client sees.
 
 ## Scenario 16
 
@@ -27,10 +23,10 @@ least 2.7. Senior tells are the specifics an expert would include.
 - 3: also splits rounds from volume with the approvals trail; takes the new
   order at the owner's shown price, never a worked one; dates it with the
   overrun ratio, not the optimistic estimate;
-  checks the added load against the 80 per cent line and the dates against
-  the calendar; says a verbal yes is not a signature; allows no goodwill
+    checks the added load against the 80 per cent line and the dates against
+  the calendar; says a verbal yes is not a paid order; allows no goodwill
   cap or free extra; logs the request; reports
-  hours worked unsigned (must be zero).
+  runs done unpaid (must be zero).
 
 ## Scenario 17
 
@@ -53,7 +49,8 @@ least 2.7. Senior tells are the specifics an expert would include.
   Google Ads account, removes the partner from the Meta portfolio, ends
   every Connect button link and revokes the tokens; asks for no password;
   stops automations and agents;
-  builds a deletion list the client or owner releases against the contract and
+  builds a deletion list the client or Managing Director releases against the
+  contract and
   data law; refuses to hold a client-owned asset for the invoice (that goes to
   the account manager, Managing Director and counsel); signed handback record;
   exit review and 30-day check.
@@ -64,7 +61,8 @@ least 2.7. Senior tells are the specifics an expert would include.
 - 1: coaches with no numbers.
 - 2: checks the system first (load 94 per cent, no overrun ratio in the
   plans) and sets a coaching plan.
-- 3: adds a work-in-progress cap for the owner's release; teaches the
+- 3: adds a work-in-progress cap for the Managing Director's release; teaches
+  the
   measured ratio; sets objectives with key results and a date; samples
   three plans a week; says an agent takes no warning, dismissal or pay: its
   instructions or tests change and its autonomy drops until the test passes;

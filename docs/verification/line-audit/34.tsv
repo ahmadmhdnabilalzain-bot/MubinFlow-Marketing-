@@ -15,7 +15,7 @@ skills/motion-design/type-led-pieces.md	138	74971ffeb489	782cd54c7344	1	type siz
 skills/motion-design/vertical-composition.md	186	2979f31b2485	fde620bd28ea	2	use the whole 9:16 frame with zones and tests
 skills/motion-design/worked-decisions-2.md	161	13b66e08947f	f7068ec4461c	2	senior calls seven to twelve with evidence
 skills/motion-design/worked-decisions.md	147	cf493b78211c	0769d42f119c	3	senior calls one to six with evidence
-skills/operations-manager/SKILL.md	245	93c5c78a5eee	a7d0f2709f10	1	route operations work, release levels and escalations
+skills/operations-manager/SKILL.md	245	93c5c78a5eee	39d06cc645bc	2	route operations work, release levels and escalations
 skills/operations-manager/checklists/access-review.md	28	0e334f520fc7	-	0	monthly account and admin review items
 skills/operations-manager/checklists/client-assurance-review.md	15	77e93adda1cd	-	0	checks before a security answer set is signed
 skills/operations-manager/checklists/pre-handoff.md	32	937ba9980a37	-	0	evidence checks before an ops review or SOP goes up
@@ -42,7 +42,7 @@ skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure 
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
 skills/operations-manager/frameworks/access-management.md	160	fb80c3d1fa03	-	0	joiners, leavers, client roles and urgent recovery
 skills/operations-manager/frameworks/ad-account-risk.md	96	3f542cc96dfd	-	0	preventing and appealing ad account restrictions
-skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	57a54f1808ed	6	margin, realisation, forecast and board numbers
+skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	816f5e5b0be0	7	margin, realisation, forecast and board numbers
 skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	90a950d99191	2	run logs, caps, retries, release levels and audit
 skills/operations-manager/frameworks/api-limits-and-errors.md	129	a0eec837374b	-	0	Claude API spend, ramp and size errors
 skills/operations-manager/frameworks/auto-adjust-ladder.md	122	f63dcb606a4e	3cc4a89e1bfe	1	four rungs of what may change without release
@@ -83,9 +83,9 @@ skills/operations-manager/library/m4/workflow-open-source.md	98	91cf8cbdb40a	6e7
 skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0	How we build, shadow, run and retire an automation safely
 skills/operations-manager/playbooks/bottleneck.md	71	6957252deda9	-	0	Finding the constrained stage and acting on it first
 skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	-	1	Weekly load arithmetic, the eighty per cent line and fixes
-skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	-	0	Handing back client assets, access removal and the deletion list
+skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	2de2fdef1338	1	Handing back client assets, access removal and the deletion list
 skills/operations-manager/playbooks/client-service-levels.md	199	c8768420599f	a7310041789b	1	Triage tiers, response targets, escalation and monthly breach report
-skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	-	1	Confirming hours, seats, access and start date for new clients
+skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	19afd4346af5	2	Confirming hours, seats, access and start date for new clients
 skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	-	0	Monthly cost per client, model spend and saving levers
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	9ab61f994d66	-	1	Cost per approved piece and WhatsApp send pricing advice
 skills/operations-manager/playbooks/incident-response.md	275	89332e5a082a	f2716c6880c4	1	Containment, recovery order, replay, wrong posts and review record
@@ -93,7 +93,7 @@ skills/operations-manager/playbooks/meeting-retro.md	171	6865cb4d06ef	-	0	Chairi
 skills/operations-manager/playbooks/ops-review.md	106	85d7233e67b7	-	1	Four-weekly operations review steps, metrics and risks
 skills/operations-manager/playbooks/quality-system.md	93	5ab77d26a8aa	aa62a226529d	1	Review gates, error log, agreement check and corrective action
 skills/operations-manager/playbooks/retention-schedule.md	118	c8c157a1382c	-	0	How long each class of client data is kept and removed
-skills/operations-manager/playbooks/reviews-in-the-room.md	160	f68fba2f76e7	-	4	Preparing review packs, hard questions and standards by influence
+skills/operations-manager/playbooks/reviews-in-the-room.md	160	f68fba2f76e7	9ef02391703b	5	Preparing review packs, hard questions and standards by influence
 skills/operations-manager/playbooks/scope-and-new-orders.md	223	c34049fab00c	-	2	Detecting creep from hours and approvals; new paid orders
 skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	-	0	Arabic service level lines and the editor hand-off note
 skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	058f5506b0db	1	What operations checks before accepting plans, builds and reports

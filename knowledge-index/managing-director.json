@@ -989,9 +989,9 @@
   ]},
   {"file":
    "cash-model.md",
-   "hash":"23d3a5caa2",
+   "hash":"6787ca7d67",
    "tags":[
-   "date","cash","week","receipt","bills","month","model","agency"
+   "date","cash","week","receipt","bills","month","model","client's"
   ],"sections":[
    [1,1,"13-week cash model"],
    [13,2,"The rule"],
@@ -1044,9 +1044,9 @@
   ]},
   {"file":
    "g12-example-cash.md",
-   "hash":"f216d6104d",
+   "hash":"a45e7726f9",
    "tags":[
-   "weeks","plan","card","cash","floor","json","payout","bank"
+   "weeks","floor","plan","card","cash","json","payout","bank"
   ],"sections":[
    [1,1,"Example: a 13-week cash view for Bayt Studio"],
    [13,2,"Plan file"],

@@ -22,10 +22,10 @@ the forecast.
 
 Opening cash (bank balances only, not credit). Then, per week:
 
-1. Receipts. Each open invoice at its expected pay date: due date plus
+1. Receipts. Our orders are paid before work. For a client's own books,
+   each open invoice at its expected pay date: due date plus
    the client's real lateness (use the client's own history; if none,
-   add 15 days to terms) [judgment]. Signed packages not yet invoiced
-   go in at the invoice date plus terms. Pipeline never goes in as
+   add 15 days to terms) [judgment]. Pipeline never goes in as
    cash; at most a second, labelled scenario.
 2. Use costs: model, picture, film, voice and hosting use, each on its
    bill's real debit date (usage bills follow the month of use

@@ -109,7 +109,7 @@ release, and an exit review.
    records the date.
 10. **Sign the handback record.** Lists what moved, to whom, when, what
     remains with the agency and why, what is to be deleted and when.
-    The client signs; the Managing Director countersigns.
+    The client confirms it; the Managing Director records its sign-off.
 11. **Exit review within 30 days**: reason code (price, results, service,
     change at the client, scope, other), margin history, the service-
     level breaches, what the log says went right or wrong, and one
@@ -130,8 +130,8 @@ The account manager records on 1 December that the term will not renew.
   the only full admin on the Meta portfolio besides our partner link: the
   account manager asks her in writing to add Omar.
 - Day 3 to 10: Omar added by Layla; her message saved to the record.
-- Day 20: our connections to the Meta portfolio and Google ended; TikTok
-  next; each token revoked on its removal.
+- Day 30, the end date: our connections to Meta, Google and TikTok ended;
+  each token revoked on its removal.
 - Day 26: data pack delivered (reports, creative source files, content
   calendar). The customer list is the client's own and is not exported
   by the agency.

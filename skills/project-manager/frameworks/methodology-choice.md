@@ -57,7 +57,7 @@ Scrum has sprints of one month or less, with planning, a review and a
 retrospective [S15]. We run no daily scrum and no meeting: each step is
 a written entry in the tracker. Adapt as follows:
 
-- **Sprint planning (Monday, 30 to 45 minutes):** the week's pull from
+- **Sprint planning (Monday, a tracker entry):** the week's pull from
   the [capacity](capacity-and-flow.md) table; each item has an owner, a
   definition of done and acceptance criteria
   ([scope and acceptance](../playbooks/scope-and-acceptance.md)).

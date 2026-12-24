@@ -549,3 +549,21 @@ Line numbers are those of the text as read.
 - skills/motion-design/toolbox.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/operations-manager/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/frameworks/agency-financials.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/client-offboarding.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/confirm-resources.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/reviews-in-the-room.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

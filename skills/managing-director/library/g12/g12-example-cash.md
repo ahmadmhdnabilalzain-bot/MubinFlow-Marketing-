@@ -32,10 +32,13 @@ payout reaches the bank in week 7, not week 5. Week 13 closes at -40.
 
 The week-5 breach is a timing gap (the payout is late), the week-13
 shortfall is structural: after week 10 no receipts are planned. Order
-of action: chase the card processor on day 1; ask a
-supplier for 14 days in week 5; defer the planned tool spend. Then
+of action: chase the card processor on day 1; delay the planned tool
+spend; ask a supplier for 14 days in week 5. Then
 close the week-13 gap of 90 with a new package or a credit line (which
 needs the owner) from
 [banking](banking-and-credit.md) before week 12.
+
+The floor of 50 is this example's chosen figure, below the starting rule
+of one month of costs.
 
 Method: [13-week cash model](cash-model.md).

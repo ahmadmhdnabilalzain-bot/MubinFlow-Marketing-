@@ -27,14 +27,14 @@ evals/operations-manager/g12-questions.md	193	886faabd3978	724dd29940c3	2	test s
 evals/operations-manager/l5-questions.md	195	4a0bfb9086cf	-	0	Key improvement methods for fixing repeated operating faults
 evals/operations-manager/m4-questions.md	87	e61f3cdcb896	6f2d4d8f7938	1	Key open-source operations tools, licences and running needs
 evals/operations-manager/qf-questions.md	8	9757dec6ecce	4c3f84bc110d	2	Key how an order gets its fixed price and payment
-evals/operations-manager/questions-bar.md	212	7dcbf9a07afe	10f2a0846fd0	2	recall senior operations facts with their pack files
+evals/operations-manager/questions-bar.md	212	7dcbf9a07afe	2a69d756a027	3	recall senior operations facts with their pack files
 evals/operations-manager/questions-website.md	56	06a386ccb252	dfd9a6d9370b	1	Key website launch sign-off checks before going live
-evals/operations-manager/rubric-bar.md	113	1a236fe5513e	8003e2818d50	3	judge senior operations scenarios on margins and exits
+evals/operations-manager/rubric-bar.md	113	1a236fe5513e	a15ffcf37b45	4	judge senior operations scenarios on margins and exits
 evals/operations-manager/rubric-stretch.md	181	2109a4a942be	c753a6d2b3aa	2	judge stretch operations scenarios against network standards
 evals/operations-manager/rubric-u09.md	14	ee54de6ffc7f	-	0	Score tools and access handling after the fix round
 evals/operations-manager/rubric-w3.md	19	f89397302ba9	-	0	Score finding exact operating facts in the named file
 evals/operations-manager/rubric.md	150	0d758008e402	264219ace41e	1	score operations flow, capacity, incident and budget scenarios
-evals/operations-manager/scenarios-bar.md	71	ed18674791dc	af191e2a5fb3	1	pose senior operations scenarios with full inputs
+evals/operations-manager/scenarios-bar.md	71	ed18674791dc	cd811344332d	2	pose senior operations scenarios with full inputs
 evals/operations-manager/scenarios-e1r2.md	61	5d2097938fc8	-	0	Set re-sit practice on form and completeness for operations
 evals/operations-manager/scenarios-stretch.md	145	a66eeefc4da9	43e584338818	1	Set hardest operations incidents an agency could face
 evals/operations-manager/scenarios-u09.md	29	9e7cf057feda	-	0	Set tool and access cases for the operations manager
@@ -69,7 +69,7 @@ evals/performance-lead/rubric-u06.md	32	b586a8cc0fd1	-	0	Score search, paid and 
 evals/performance-lead/rubric-w3.md	50	996e11c96d91	-	0	Score retrieval wave three from the paid lead files
 evals/performance-lead/rubric-w4.md	39	bf68feda741d	-	0	Score retrieval wave four of exact paid values
 evals/performance-lead/rubric.md	177	09884bc1aa3f	f268d1cb00e6	1	Score core paid scenarios, break-even and escalation behaviour
-evals/performance-lead/scenarios-bar.md	139	f0261f9413f1	e596e7917a00	4	Set senior paid situations across budgets and platforms
+evals/performance-lead/scenarios-bar.md	139	f0261f9413f1	a54e7dd9fd35	5	Set senior paid situations across budgets and platforms
 evals/performance-lead/scenarios-cu.md	96	a2cdfc670de0	-	0	Set course upgrade cases for the performance lead
 evals/performance-lead/scenarios-pp1.md	36	b39353dd881f	-	0	Set candidate pairs about running a lift test
 evals/performance-lead/scenarios-resit.md	41	9a4f0530a58b	-	0	Set practice cases after the failed first sitting
@@ -143,9 +143,9 @@ evals/ppc-specialist/scenarios-w4.md	23	5720d7b1c8b6	-	0	Set exact value lookups
 evals/ppc-specialist/scenarios.md	163	e2b20bc18979	-	0	Set core PPC briefs including outside assessment and AI Max
 evals/project-manager/d17-questions.md	169	92fbd5e4418c	-	0	Key which planning method to use and why
 evals/project-manager/d36-questions.md	245	d850ca651293	-	0	Key briefs, chasing, run-sheets and task state choices
-evals/project-manager/g10-questions.md	232	31a32d5d3a08	cdc838cccb5c	1	Key charters, levelling, simulation and delivery type answers
+evals/project-manager/g10-questions.md	232	31a32d5d3a08	39087c3917b2	2	Key charters, levelling, simulation and delivery type answers
 evals/project-manager/m4-questions.md	71	f0b726d0e259	-	0	Key open-source project tools and when to migrate
-evals/project-manager/questions-bar.md	161	dbddef981cc3	346d7c83cd28	2	Key senior delivery answers, on-site lead is the client's
+evals/project-manager/questions-bar.md	161	dbddef981cc3	8195e7d68b28	3	Key senior delivery answers, on-site lead is the client's
 evals/project-manager/rubric-bar.md	152	088dd61412d2	49ceb537487c	4	Score delivery cases where the client books and orders
 evals/project-manager/rubric-stretch.md	203	8d9479ffa134	a5b6251297a7	3	Score crisis, launch and activation plans without agency staff on site
 evals/project-manager/rubric-u09.md	30	c5943e98d7d5	-	0	Record before and after marks for delivery method tasks

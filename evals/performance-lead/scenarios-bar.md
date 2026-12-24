@@ -20,8 +20,9 @@ assumptions and a decision.
 Tharwa pays AED 900 per qualified lead; 22 per cent of qualified
 leads become clients; average client AED 30,000 a year for 3.4 years;
 gross margin 52 per cent. The managing partner asks "what is a client
-worth, and how fast does it pay back?". Hessa adds that the agency fee
-and Arjun's time cost AED 7,000 a month on top of AED 12,000 of media
+worth, and how fast does it pay back?". Hessa adds that
+Arjun's time costs AED 7,000 a month (our price is not set) on top of AED 12,000
+of media
 for 3 new clients a month. Compute media and fully loaded versions.
 
 ## Scenario 15: challenge the Meta structure

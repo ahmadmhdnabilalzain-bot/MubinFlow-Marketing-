@@ -131,14 +131,14 @@ will answer it by Thursday. The agent's pack:
 - Decision: sign now, sign with a 4-week later start, or sign now with
   more agent runs. Recommendation: later start with the onboarding peak
   planned.
-- Evidence: designer 60 hours available, 51 planned; new work 14 hours a
-  month (assumed for the example) times a measured overrun ratio of 1.25
-  = 17.5; load = (51 + 17.5) / 60 = 114 per cent against 80; reviewer
-  has 10 spare hours against 12 needed.
+- Evidence: the design seat's run cap 60 a month, 51 planned; new work 14
+  runs a month (assumed for the example) times a measured overrun ratio of 1.25
+  = 17.5; load = (51 + 17.5) / 60 = 114 per cent against 80; the reviewer
+  seat has 10 spare runs against 12 needed.
 - Options: agent drafts with review for 18 hours a month; a later
   start by four weeks.
-- Hard questions: "can we ask the designer to work late?" (overtime is a
-  cost and quality falls; see [uae](../uae.md)); "will the client wait?"
+- Hard questions: "can we add agent runs?" (their use cost, against the
+  cap); "will the client wait?"
   (the account manager asks, not operations).
 - Cover note: open with "we can sign today, we should start on 7
   January"; one number: 114 per cent.

@@ -6,19 +6,19 @@ numbering of `scenarios.md`.
 
 ## Scenario 15: agency margin and realisation
 
-The Managing Director asks why November looks busy but thin. Sahaab
-Skin Clinic's content retainer: fee AED 36,000 for 150 hours sold;
-standard rate AED 250 an hour; hours logged 171; loaded cost AED 130 an
-hour; tools and model spend AED 700; no supplier bill. Produce the client's
-delivery margin and realisation, say what they mean, and what you would
-put on the board page.
+The Managing Director asks why November looks busy but costly. Sahaab
+Skin Clinic's content package: 150 runs planned, 171 used; each run's
+model and generation use costs AED 130; hosting and other tool use AED
+700; no supplier bill. Our selling price is not set yet. Produce the
+delivery cost against plan, say what it means, and what you would put on
+the board page.
 
 ## Scenario 16: out-of-scope work without a signature
 
 At Sahaab Skin Clinic the client's marketing contact asks for a fourth
 review round on all 12 posts and six extra reels. The project manager
 says "do the rounds now, we will sort the paper later, they are an
-important client." The log shows 1.35 hours logged for each hour sold
+important client." The log shows 1.35 runs used for each run planned
 to date. Decide what happens.
 
 ## Scenario 17: a service-level promise

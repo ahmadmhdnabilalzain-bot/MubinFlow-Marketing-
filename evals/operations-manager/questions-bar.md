@@ -67,7 +67,7 @@ File: scope-and-new-orders.md
 ### Q12
 Can out-of-scope work begin on a verbal yes?
 
-Expected: No. No signature, no start, and no goodwill cap or free extra:
+Expected: No. No paid new order, no start, and no goodwill cap or free extra:
 the free changes (one per social piece, two per website or logo) are in the
 price; more is a new order at the owner's price, paid first.
 
@@ -85,9 +85,9 @@ File: client-service-levels.md
 What does the resolution clock do while the agency waits for the client, and
 where is deemed approval barred?
 
-Expected: It pauses and the paused time is shown in the report; deemed
-approval applies only if the contract says so and never for a medical,
-financial or legal claim.
+Expected: It pauses and the paused time is shown in the report; only a
+social piece is approved by 48 hours of silence after the preview e-mail,
+nothing else, and never a medical, financial or legal claim.
 
 File: client-service-levels.md
 
@@ -105,7 +105,8 @@ May the agency delete client data on exit, or hold an ad account for an unpaid
 invoice?
 
 Expected: No to both without release: deletions go on a list the client's
-authorised user releases (the owner for the agency's own records) against the
+authorised user releases (the Managing Director for the agency's own
+records) against the
 contract and data law; client-owned assets are not held for payment; the
 dispute goes to the account manager, Managing Director and counsel.
 

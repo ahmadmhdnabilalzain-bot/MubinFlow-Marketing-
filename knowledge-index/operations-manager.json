@@ -543,25 +543,25 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"35d15b4091",
+   "hash":"fd91d4ed57",
    "tags":[
-   "margin","hours","cost","client","fees","monthly","cent","delivery"
+   "margin","cost","hours","client","fees","monthly","cent","delivery"
   ],"sections":[
    [1,1,"Agency financials: P&L, margin, realisation, forecast"],
    [17,2,"What a senior owns"],
    [30,2,"Sources of numbers, and who gets them"],
    [54,2,"Actual spend against the cost sheet"],
    [72,2,"Definitions the page prints"],
-   [96,2,"Method, step by step"],
-   [127,2,"The forecast"],
-   [146,2,"The board page: six numbers"],
-   [156,2,"Worked example (Rimal Roastery content package, Novembe…"],
-   [174,2,"Reconcile a requested margin, and answer for the bank"],
-   [200,2,"Checks before praise or alarm"],
-   [219,2,"Pricing a remedy clause from the service log"],
-   [227,2,"Worked month: four clients, forecast and error"],
-   [270,2,"Failure modes and how to catch them"],
-   [283,2,"Related"]
+   [95,2,"Method, step by step"],
+   [126,2,"The forecast"],
+   [145,2,"The board page: six numbers"],
+   [155,2,"Worked example (Rimal Roastery content package, Novembe…"],
+   [173,2,"Reconcile a requested margin, and answer for the bank"],
+   [199,2,"Checks before praise or alarm"],
+   [218,2,"Pricing a remedy clause from the service log"],
+   [226,2,"Worked month: four clients, forecast and error"],
+   [269,2,"Failure modes and how to catch them"],
+   [282,2,"Related"]
   ]},
   {"file":
    "ai-agent-operations.md",
@@ -1126,9 +1126,9 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"942ed5548f",
+   "hash":"fec280bb79",
    "tags":[
-   "client","account","connection","data","client's","list","date",
+   "client","account","connection","data","client's","date","list",
    "record"
   ],"sections":[
    [1,1,"Client offboarding and handback"],
@@ -1155,7 +1155,7 @@
   ]},
   {"file":
    "confirm-resources.md",
-   "hash":"aed75b933c",
+   "hash":"99945157e9",
    "tags":[
    "client","date","confirm","manager","start","tool","client's","done"
   ],"sections":[
@@ -1283,7 +1283,7 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"f5a8196d2e",
+   "hash":"f4ea615dbd",
    "tags":[
    "decision","answers","numbers","client","owner","cost","dates","first"
   ],"sections":[

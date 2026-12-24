@@ -796,3 +796,24 @@ One line a fault: file, line after mending, said, now, why.
 - evals/protocol/scenarios.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/operations-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/operations-manager/rubric-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/operations-manager/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/performance-lead/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/project-manager/g10-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/project-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

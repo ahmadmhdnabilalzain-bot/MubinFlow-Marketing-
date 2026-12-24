@@ -73,9 +73,8 @@ Operations never re-prices; it reports the gap with the method.
 
 - **Fees**: invoiced fees (no VAT is charged), excluding media paid
   through to platforms; show pass-through on its own line.
-- **Delivery cost**: loaded staff hours (salary, gratuity accrual,
-  visa and insurance, divided by paid hours) at the hours logged to
-  the client, plus allocated tools and model spend.
+- **Delivery cost**: the model, picture, film, voice and hosting use
+  logged to the client, plus its supplier bills. We have no staff.
 - **Delivery margin** = (fees - delivery cost) / fees. Gross margin per
   client uses the same formula [S81].
 - **Net margin** = (fees - delivery cost - allocated overhead) / fees

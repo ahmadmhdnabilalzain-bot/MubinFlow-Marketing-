@@ -108,7 +108,7 @@ client.
 | More agent runs (about 15 h of drafts) | operations-manager | before work |
 | Deputy approver for the leave week | account manager | before signing |
 | Review windows held in the client's own hours | account manager | day 1 |
-| Eid go-live one working day earlier | account manager | at presenting |
+| Eid go-live one working day earlier | account manager | plan sent |
 
 A confirmation with open conditions says "yes, if" in its first line,
 never a plain yes. Start only when every condition is closed or accepted

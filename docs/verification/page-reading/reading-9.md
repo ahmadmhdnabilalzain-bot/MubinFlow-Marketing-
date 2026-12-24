@@ -984,3 +984,7 @@ also carry a mend above.
   gsap-plugins.md keep their code as study only: a test requires it.
 - Fresh readers read the changed exams whole with two planted faults (both
   found) and the 13 edited guides whole; their faults are mended.
+- Second round: cash model, client access, meetings, supplier signing,
+  cast voice, the social exam and the thin rubrics are mended. Each social
+  case passed a right answer and caught a wrong one in the exam's scorer.
+  A fresh reader found both planted faults.

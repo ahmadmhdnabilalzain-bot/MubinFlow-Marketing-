@@ -419,3 +419,9 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/owner-terms.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/sound-designer/playbooks/cast-a-brand-voice.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

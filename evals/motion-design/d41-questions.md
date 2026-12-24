@@ -17,8 +17,8 @@ example `1,3.5`) writes PNG frames to look at.
 File: `tool-hyperframes.md`
 
 ### Q3 (selection)
-Forty property listings, same layout, new data each week, Remotion
-licence not settled. Which tool?
+Forty property listings, same layout, new data each week.
+Which tool?
 Expected answer: Repeated data-driven work suits code rendering; Remotion
 is not used, so build in HyperFrames, which is Apache-2.0.
 File: `tool-remotion.md`
@@ -132,7 +132,8 @@ Expected answer: 60 fps; 30 for social, 24 for a film look.
 File: `principles-as-numbers.md`
 
 ### Q21 (expert)
-A 600 px move in 12 frames on the standard curve: pass or fail?
+A 600 px move in 12 frames on the standard curve, in a 1080 px wide
+frame: pass or fail?
 Expected answer: Largest step 184 px, over four times the 4 per cent
 limit; add blur, lengthen or cut the distance.
 File: `principles-as-numbers.md`

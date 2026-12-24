@@ -681,3 +681,12 @@ Line numbers are those of the text as read.
 - skills/managing-director/library/g12/banking-and-credit.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/library/g12/cash-model.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/library/g12/g12-example-cash.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

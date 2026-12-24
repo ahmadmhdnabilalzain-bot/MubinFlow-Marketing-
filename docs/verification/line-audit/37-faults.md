@@ -305,3 +305,18 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+
+## Lead rulings, reading-9, second round
+
+- skills/project-manager/frameworks/methodology-choice.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/project-manager/library/g10/resource-levelling.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/project-manager/playbooks/stakeholder-map-and-contact-report.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/project-manager/playbooks/supplier-booking.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
