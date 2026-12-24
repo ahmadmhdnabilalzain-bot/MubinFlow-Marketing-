@@ -54,7 +54,8 @@ export function linkOf(dest, lang, ctx) {
 /** Every call to action that points nowhere. */
 export function linkFaults(ctx) {
   return ctx.pages.flatMap((p) => p.copy.callsToAction
-    .filter((c) => linkOf(c.destination, 'en', ctx) === null)
+    .filter((c) => linkOf(c.destination, ctx.languages[0], ctx)
+      === null)
     .map((c) => `website-copy page "${p.name}": the action "${c.label.en}" `
       + `goes to "${c.destination}", which is not a page of the brief`));
 }
@@ -189,7 +190,7 @@ function body(page, lang, plan, ctx) {
 const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
   && !page.englishOnly
   ? [...ctx.languages, 'x-default'].map((l) => {
-    const file = page.files[l === 'x-default' ? 'en' : l];
+    const file = page.files[l === 'x-default' ? ctx.languages[0] : l];
     return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}${
       urlOf(file)}">`;
   }).join('\n') : '');

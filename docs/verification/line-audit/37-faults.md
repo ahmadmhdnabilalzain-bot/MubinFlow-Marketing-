@@ -290,3 +290,6 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
 - skills/project-manager/templates/service-plan.md
 - skills/quality-reviewer/SKILL.md
 - skills/quality-reviewer/checklists/creator-piece.md
+- skills/ppc-specialist/sources.md line 1821: said: S827,
+  "covers 24 European markets"; now: entry removed with the only line
+  that cited it; why: 4fq, UAE only.

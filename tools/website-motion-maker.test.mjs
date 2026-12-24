@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileApproval } from './lib/social-script-approval.mjs';
 import { register } from 'tsx/esm/api';
 import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
@@ -131,17 +132,30 @@ test('the film port asks the writer and uses the film road', async () => {
     records: [design('film'), {
     artifact: 'website-visuals', kind: 'make', files: [png] }] };
   const asked = { size: '720p', shots: [{ scene: 'a shelf', seconds: 4 }] };
+  let paid = 0;
+  let written = 0;
   const road = async ({ w, dir, id, approved }) => {
     assert.deepEqual(w.film, asked);
     assert.equal(approved, true);
+    paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
     return { spendUsd: 0.7 };
   };
-  const r = await motionMaker({ filmRoad: road, filmPorts: async () => ({}),
-    ask: async () => ({ text: JSON.stringify(asked), costUsd: 0.1 }) })(
-    ctxOf(order));
+  const maker = motionMaker({ filmRoad: road, filmPorts: async () => ({}),
+    ask: async () => { written += 1; return { text: JSON.stringify(asked),
+      costUsd: 0.1 }; } });
+  const ctx = ctxOf(order);
+  // nothing is paid before the client approves the film's script (4xa)
+  const early = await maker(ctx);
+  assert.match(early.message, /before its script is approved/);
+  assert.equal(paid, 0);
+  const dir = path.join(path.dirname(ctx.file), 'motion');
+  fileApproval(dir, 'INT-motion-hero', { kind: 'reel', film: asked });
+  const r = await maker(ctx);
   assert.ok(r.records, r.message);
+  // the approved script is the one filmed: not written a second time
+  assert.equal(written, 1);
   assert.ok(Math.abs(r.records[0].costUsd - 0.8) < 1e-9);
 });
 

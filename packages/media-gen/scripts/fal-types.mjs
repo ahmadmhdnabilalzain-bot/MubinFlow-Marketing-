@@ -18,7 +18,10 @@ const pascal = (id) => id.split(/[^a-z0-9]+/i).filter(Boolean)
 
 function typeOf(p) {
   let t;
-  if (p.t === "array") t = "string[]";
+  if (p.t === "array") t = p.of === "object"
+    ? "Record<string, unknown>[]" : "string[]";
+  else if (p.t === "size") t = [...p.e.map((x) => JSON.stringify(x)),
+    "{ width: number; height: number }"].join(" | ");
   else if (p.e) t = p.e.map((x) => JSON.stringify(x)).join(" | ");
   else t = { string: "string", boolean: "boolean", integer: "number",
     number: "number" }[p.t];

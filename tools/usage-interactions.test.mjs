@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // The Interactions route is paid and metered, and a model alias reads
 // its table row (w-meter-interactions).
 import './lib/gate-testkit.mjs';

@@ -39,7 +39,7 @@ function rig() {
     storeZip: async (_o, name, bytes) => { zips.push({ name, bytes }); },
     revise: async (set: ChangeSet, notes) => { revised.push(notes);
       return changeSetOf(set.site, set.at, [...F["audit-onpage"]!,
-        ...F["audit-geo"]!]); },
+        ...F["audit-geo"]!], undefined, ["en", "ar"]); },
     tell: async (_o, key, kind, line, _at, link) => {
       if (!said.some((m) => m.key === key)) said.push({ key, kind,
         en: line.en, ...(link ? { link } : {}) });
@@ -50,7 +50,8 @@ function rig() {
   return { said, zips, revised, p };
 }
 const paid = (): SearchOrder => {
-  const o = newOrder("S-1", "c1", "https://client.example/", false);
+  const o = newOrder("S-1", "c1", "https://client.example/", false, undefined,
+    ["en", "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "yes");
   clientStep(o, "payment", "evt");
   return o;
@@ -175,7 +176,7 @@ describe("SEO-13: the delivery zip with the set-up guide", () => {
   });
   it("the zip builder keeps a guide folder out of the pack's own names",
     () => {
-      const z = deliveryZip({ "README.md": "x" });
+      const z = deliveryZip({ "README.md": "x" }, ["en", "ar"]);
       expect(z.paths).toContain("README.md");
       expect(z.paths.filter((p) => p.startsWith("guide/")).length)
         .toBeGreaterThan(0);

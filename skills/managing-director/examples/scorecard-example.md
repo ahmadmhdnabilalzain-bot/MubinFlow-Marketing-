@@ -100,7 +100,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `operations-manager` | act on utilisation and freelancer rows | 2026-11-12 |
+| `operations-manager` | act on the utilisation rows | 2026-11-12 |
 | `account-manager` | chase Sahaab; take Daleel price change up | 2026-11-10 |
 | `creative-director` | add the attested-usage step | 2026-11-20 |
 | `performance-lead` | read only: channel rows need no action | 2026-11-12 |

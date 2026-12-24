@@ -1,0 +1,32 @@
+LEDGER 5bf, 4rh: a dialect the client asks for, live dry run (no paid
+call, 24 December 2026). Real sign-up flow and host on a test database,
+made-up client. The writer's model call is replaced by a stop, so the
+run shows whether it was reached.
+
+# Client says: Arabic, in Emirati dialect
+checkout: ["dialect-held","You asked for \"Emirati dialect\". Our Arabic 
+check can only judge formal Modern Standard Arabic today, so this order is 
+held: nothing is written or charged. To go on, choose formal Arabic."]
+brief: languages ar, dialect Emirati dialect
+writer: refused: You asked for "Emirati dialect". Our Arabic check can only 
+judge formal Modern Standard Arabic today, so this order is held: nothing is 
+written or charged. To go on, choose formal Arabic.
+writer reached the model: false
+# Client says: English and Arabic, formal, no dialect
+checkout: "payment page opened"
+brief: languages en,ar, dialect undefined
+writer: refused: stop: dry run, no model call
+writer reached the model: true
+# Client says: English only
+checkout: "payment page opened"
+brief: languages en, dialect undefined
+writer: refused: stop: dry run, no model call
+writer reached the model: true
+# Arabic check with a dialect piece
+gate: refused: You asked for "Emirati dialect". Our Arabic check can only 
+judge formal Modern Standard Arabic today, so this order is held: nothing is 
+written or charged. To go on, choose formal Arabic.
+# Briefing chat, a client asks for an Emirati voice
+chat: {"ok":false,"problems":["voiceover: no generated voice speaks Emirati 
+dialect in an advertisement; only Modern Standard Arabic, English can be 
+made: offer the client those"]}

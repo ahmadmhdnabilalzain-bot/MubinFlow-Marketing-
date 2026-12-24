@@ -24,6 +24,7 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
 import { boundCall } from './social-genfilm-shotrefs.mjs';
+import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -34,7 +35,14 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
+export async function makeGenFilm(a) {
+  const r = await genFilm(a);
+  // every paid call asked for so far, shown with the answer
+  const calls = paidCalls(a.dir, a.id);
+  return calls.length ? { ...r, paidCalls: calls } : r;
+}
+
+async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
@@ -97,13 +105,14 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
   const prompt = shotPrompt(s, personText(film.speaker));
   let call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
     : callOf({ s, film, start, speaker, guest, plate, prompt });
-  // the plan is traced on its own words; the made parts are added after
   const t = promptTrace({ s, film, call, voiceText: voice?.text,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
-  if (s.bound) call = boundCall({ s, call, plate, speaker });
-  const got = await d.shot({ fn: s.fn, seconds: s.seconds + handleOf(s),
-    shot: s.id,
+  // the plan's own numbering of pictures does not fit the made files
+  if (s.bound) call = boundCall({ s, call: { ...call,
+    prompt: s.extends ? call.prompt : prompt }, plate, speaker });
+  const seconds = s.seconds + handleOf(s);
+  const got = await d.shot({ fn: s.fn, seconds, shot: s.id,
     ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
   return { ...got, trace: { shot: t.shot, prompt: call.prompt } };

@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
-import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
+import { PRICE, PAIR_TAKE_USD, SECOND } from './social-genfilm-price.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
@@ -69,8 +70,10 @@ const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + 'split the shot rather than chain actions. `side` names the side of '
   + 'the room the shot looks at; `end` says where each person and thing '
   + 'is when the next shot opens; `direction` is screen direction and '
-  + '`eyeline` where eyes go. `hardest` is true on the one shot hardest '
-  + 'to make (hands on things), and false elsewhere. A prop that belongs '
+  + '`eyeline` where eyes go. Give a side the same words every time it is '
+  + 'looked at, and use as few sides as the film needs. `hardest` is true '
+  + 'on the one shot hardest to make (hands on things), false elsewhere. '
+  + 'A prop that belongs '
   + 'to the room has "room": true. `refs` names every part the shot shows '
   + 'by its exact cast role, place name or prop name. '
   + '`blender` is {"clip": what the grey blocking shows} where the camera '
@@ -147,7 +150,8 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
  * final counted, and no shot of the film itself (filmCost is the figure
  * to show). `usd`: every picture passes first time and one paired test
  * take with its blocking. `worstUsd`: every picture needs all its tries
- * and the take is made twice. */
+ * and every
+ * framing takes its two test takes. */
 export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
   const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
@@ -155,5 +159,5 @@ export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
-    worstUsd: usd(pictures * (AGAIN + 1), TAKES) };
+    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length) };
 }

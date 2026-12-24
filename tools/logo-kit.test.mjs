@@ -3,6 +3,7 @@ import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
 import { makeKit, KitRefused, identityOf } from './lib/logo-kit.mjs';
 import { drawRoute, OFFERED } from './lib/logo-routes.mjs';
+import { buildLogoZip } from './lib/logo-zip.mjs';
 
 const mark = OFFERED[0];
 const route = () => ({ mark: mark.id, font: 'inter', layout: 'side',
@@ -79,6 +80,37 @@ test('a route on a dark ground still makes a kit (dark ink, light paper)',
     assert.equal(hex('paper'), '#f5ebd3');
     const kit = await makeKit(r, cafeSheet());
     assert.ok(kit.checks.every((c) => c.ok));
+  });
+
+test('an English-only order gets an English-only kit (LEDGER 5bf)',
+  { timeout: 240_000 }, async () => {
+    const s = { ...cafeSheet(), languages: ['en'] };
+    // a client who chose English gives no Arabic name
+    s.tradeName = { en: s.tradeName.en };
+    s.legalName = { en: s.legalName.en };
+    s.stampWording = { en: s.stampWording.en };
+    const kit = await makeKit(withSvg(), s);
+    const paths = kit.files.map((f) => f.path);
+    assert.ok(paths.includes('print/card-1-en.pdf'));
+    assert.deepEqual(paths.filter((p) => /arabic|bilingual|-ar\b|\/ar\//i
+      .test(p)), []);
+    assert.ok(kit.checks.length > 0, 'the kit was checked');
+    assert.ok(kit.checks.every((c) => c.ok), JSON.stringify(
+      kit.checks.filter((c) => !c.ok)));
+    const stamp = kit.files.find((f) => f.path.endsWith('round-blue.svg'));
+    assert.ok(!/[\u0600-\u06FF]/.test(stamp.bytes.toString()));
+    const z = buildLogoZip('Zaytoon Cafe', kit.files, ['en']);
+    const names = z.listing.map((f) => f.path);
+    assert.ok(names.includes('guide/index.html'));
+    assert.ok(!names.includes('guide/ar/index.html'));
+  });
+
+test('an Arabic-only kit and a sheet with no answer are refused',
+  async () => {
+    const s = { ...cafeSheet(), languages: ['ar'] };
+    await assert.rejects(makeKit(withSvg(), s), /Arabic-only logo kit/);
+    delete s.languages;
+    await assert.rejects(makeKit(withSvg(), s), /no language answer/);
   });
 
 test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {

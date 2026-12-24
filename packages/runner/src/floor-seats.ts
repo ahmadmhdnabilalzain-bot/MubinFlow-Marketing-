@@ -50,9 +50,11 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
         stepKind: a.phase === "review" ? "review" : "make",
         estimateUsd: a.maxCostUsd ?? c.estimateOf?.(a)
           ?? c.estimateUsd }, async (k) => {
-        // the door's knowledge and rules go into the seat's system
+        // the door's knowledge, rules and sector bar go into the seat's
+        // system: a council question holds 2,000 characters
         const answer = await inner.ask({ ...a,
           system: [knowledgeSystem(a.system, k),
+            (k as { passageBlock?: string }).passageBlock,
             (k as { guides?: string }).guides].filter(Boolean)
             .join("\n\n") });
         return { costUsd: answer.costUsd, requestId: randomUUID(), answer,

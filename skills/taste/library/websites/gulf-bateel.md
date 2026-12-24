@@ -91,8 +91,8 @@ first picture loads, product shots on pure white with no box in sight, and
   borders.
 - Show a company buyer their logo on the box.
 - Cut step markers and small ornaments from the brand's own patterns.
-- Choose one display and one text face for Arabic and set every heading in
-  them; check for fallback faces.
+- Keep to two families counting the Arabic one, set every heading in it
+  and check for fallback faces.
 - State one founding year, the same everywhere.
 - Text written for search still needs a reader's layout, or it goes on its
   own page.

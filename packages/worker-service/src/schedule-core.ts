@@ -65,7 +65,11 @@ export type Planned = { accountId: string; publishAt: string };
 export type ScheduleState = { step: Step; since: string;
   linked: LinkedAccount[]; baseline?: Totals; planned: Record<string,
     Planned>; approvals: Record<string, ScheduleApproval>;
-  sent: Record<string, { postId?: string; at: string }>;
+  sent: Record<string, { postId?: string; at: string;
+    /** Its publish was read back. */
+    seen?: boolean }>;
+  /** The time a piece had before it was given a new one. */
+  was?: Record<string, string>;
   failures: Record<string, number>; held: Record<string, string[]>;
   /** Times a post was sent back to the queue after a refusal. */
   attempts: Record<string, number>; asked: string[];
@@ -86,6 +90,10 @@ export type ScheduleState = { step: Step; since: string;
 export const HOUR = 3_600_000;
 export const COLL = "schedule-order";
 export const MAX_TRIES = 3;
+/** A post: the first send and one retry, then the client's own hands. */
+export const POST_TRIES = 2;
+export const spent = (s: ScheduleState, id: string) =>
+  (s.attempts[id] ?? 0) - (s.freed?.[id] ?? 0) >= POST_TRIES;
 export const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
   linked: [], planned: {}, approvals: {}, sent: {}, failures: {}, held: {},
   attempts: {}, asked: [], shown: {},

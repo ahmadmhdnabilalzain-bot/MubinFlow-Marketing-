@@ -9,8 +9,10 @@ export const notes = {
     "- whole, part: files that reached a real call, all of it or a cut "
     + "of it.",
     "- used: six words in a row found in that file alone, not in what "
-    + "the agent", "  was told about the job, and seen in what it wrote."
+    + "the agent", "  was told about the job, and seen in what it wrote there."
     + " A lower bound: a rule", "  followed in other words is not seen.",
+    "- named: files a seat named with a rule whose words are in the work."
+    + " Listed", "  only: a claim never makes an agent proved.",
     "- unshown: files a seat named with a rule that is in the file, but whose "
     + "words", "  are not in the work. false: claims of a file not sent or a "
     + "rule not", "  in it.",
@@ -28,7 +30,6 @@ export const notes = {
     + "its run file.",
     "- From now each seat also names the files it worked from and the rule;"
     + "", "  the door checks them and records only file names and results.",
-    + "its run file.",
     "- Costs are the sum of the usage lines of the stored jobs; a route "
     + "never run", "  has no figure, and none is guessed."],
 };

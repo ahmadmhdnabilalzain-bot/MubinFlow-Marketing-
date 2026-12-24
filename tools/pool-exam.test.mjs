@@ -3,6 +3,7 @@
 // and judge, no spend) with planted faults: a missing pool record
 // scores 0, a trap taken fails the case, a case below 90 fails the
 // service.
+import './lib/order-testkit.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

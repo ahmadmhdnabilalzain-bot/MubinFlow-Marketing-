@@ -1690,6 +1690,7 @@
     "action": "Pay the full amount",
     "waits": "Nothing after payment starts until it is paid.",
     "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
     "no-price": "The price is not set yet. Your order waits here."
   },

@@ -62,7 +62,7 @@
     "handOff": [
       {
         "to": "operations-manager",
-        "next": "act on utilisation and freelancer rows",
+        "next": "act on the utilisation rows",
         "by": "2026-11-12"
       },
       {
@@ -511,7 +511,6 @@
         "value": 9,
         "unit": "percent"
       },
-      "freelancerSpend": "14000.00",
       "vacancies": [],
       "keyPersonDependencies": [
         "paid media depends on one person"

@@ -9,15 +9,19 @@ const NO_VOLUME = "No volume data: these are words people may type, "
   + "read from your pages, your areas and the sector. No search volume, "
   + "rank or difficulty was measured, and none is claimed.";
 
-const cell = (t: Term, l: "en" | "ar") => (t[l] ?? "-").replace(/\|/g,
+type L = "en" | "ar";
+
+const cell = (t: Term, l: L) => (t[l] ?? "-").replace(/\|/g,
   "/");
 
-function table(terms: Term[]): string[] {
-  return ["| EN | AR |", "| --- | --- |", ...terms.map((t) =>
-    `| ${cell(t, "en")} | ${cell(t, "ar")} |`), ""];
+function table(terms: Term[], langs: readonly L[]): string[] {
+  const row = (xs: string[]) => `| ${xs.join(" | ")} |`;
+  return [row(langs.map((l) => l.toUpperCase())),
+    row(langs.map(() => "---")),
+    ...terms.map((t) => row(langs.map((l) => cell(t, l)))), ""];
 }
 
-function briefLines(t: Theme, l: "en" | "ar"): string[] {
+function briefLines(t: Theme, l: L): string[] {
   const b = t.brief;
   const page = b.target.kind === "existing" ? b.target.url
     : "new page";
@@ -31,7 +35,7 @@ function briefLines(t: Theme, l: "en" | "ar"): string[] {
   return [...out, ""];
 }
 
-function sheet(s: ThemeSet, l: "en" | "ar"): string {
+function sheet(s: ThemeSet, l: L, langs: readonly L[]): string {
   const head = ["# Keyword themes and content briefs", "",
     `${s.site} · ${s.at}`, "", NO_VOLUME, ""];
   if (s.themes.length === 0) return [...head, `No themes: ${s.note}`, ""]
@@ -40,16 +44,17 @@ function sheet(s: ThemeSet, l: "en" | "ar"): string {
   if (s.writeFor) head.push("## Write for", "", ...s.writeFor
     .map((x) => `- ${x}`), "");
   const body = s.themes.flatMap((t) => [`## ${t.title[l]}`, "",
-    `Basis: ${t.basis}`, "", ...table(t.terms), "### Brief", "",
+    `Basis: ${t.basis}`, "", ...table(t.terms, langs),
+    "### Brief", "",
     ...briefLines(t, l)]);
   return [...head, ...body].join("\n");
 }
 
 /** The pack's theme files; none when the order made no themes. */
-export function themeFiles(s: ThemeSet | undefined):
-Record<string, string> {
+export function themeFiles(s: ThemeSet | undefined,
+  langs: readonly L[]): Record<string, string> {
   if (!s || s.themes.length === 0) return {};
-  return { "themes/themes.en.md": sheet(s, "en"),
-    "themes/themes.ar.md": sheet(s, "ar"),
+  return { ...Object.fromEntries(langs.map((l) =>
+    [`themes/themes.${l}.md`, sheet(s, l, langs)])),
     "themes/themes.json": JSON.stringify(s, null, 2) + "\n" };
 }

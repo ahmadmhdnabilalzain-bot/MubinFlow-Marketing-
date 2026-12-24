@@ -121,6 +121,7 @@ test('a bed with no clear beat is still laid; the cuts are left and '
   assert.match(x.finish.beat.reason, /no clear beat/);
   // only the handles come off: no shot is moved to a beat
   const join = log.find((l) => l.name === 'join').files;
+  assert.equal(join.length, 3);
   assert.ok(join.every((f) => /-cut\.mp4$/.test(f)));
 });
 

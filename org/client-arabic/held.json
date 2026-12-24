@@ -206,6 +206,12 @@
     "d)."
    ]
   },
+  "payFirst": {
+   "dialect-held": [
+    "Your dialect order waits: we check formal A",
+    "rabic only."
+   ]
+  },
   "signup-error": {
    "order-replaced": [
     "Dates changed: old page closed. Pay this o",
@@ -1225,6 +1231,13 @@
    ]
   },
   "search": {
+   "form.err.arabic-not-ready": [
+    "Arabic only is not ready yet: some findings have no checked ",
+    "Arabic words. Choose English and Arabic, or wait."
+   ],
+   "form.language": [
+    "Language of the work"
+   ],
    "title.cro-cta-missing": [
     "No call to action found"
    ],
@@ -1918,6 +1931,15 @@
    "unread": [
     "We could not read the figures of {list}, so they are not ",
     "counted here."
+   ]
+  },
+  "schedule-order": {
+   "postYourself": [
+    "The post \"{id}\" could not be published. Please post it ",
+    "yourself: the files and the caption are on your page."
+   ],
+   "slotMoved": [
+    "The post \"{id}\" has a new time: {when} (Gulf time)."
    ]
   }
  }

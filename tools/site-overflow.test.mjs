@@ -89,6 +89,7 @@ test('the throttled phone run reports the wide row', async () => {
 test('the build gate fails a wide page, viewport tag or none', async () => {
   const { faults } = await layoutFaults(dir,
     ['bad.html', 'nometa.html'], new Map(), { repeats: false });
+  assert.equal([...faults].length, 2, 'both wide pages have faults');
   for (const [f, list] of faults) {
     assert.match(list.join('\n'), /390 px: scrolls sideways/, f);
   }

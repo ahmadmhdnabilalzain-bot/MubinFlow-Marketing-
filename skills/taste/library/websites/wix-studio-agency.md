@@ -26,6 +26,9 @@
   inside it, then a split screen with a sample site on one side.
 - Finish: the download button stays in the same corner all the way down.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 Building blocks: little cubes stack into sites, and a glass block reveals the
