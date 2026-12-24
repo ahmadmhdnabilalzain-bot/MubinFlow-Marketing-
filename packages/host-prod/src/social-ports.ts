@@ -111,8 +111,10 @@ export function briefOfBook(h: ProdHost) {
       doc.body);
     // 5bf: no social work starts until the client has said which
     // language (the ads order answers on its own form)
+    // only a signup for another service answers elsewhere; with no
+    // signup record at all, nobody has answered: hold and ask
     const order = await h.ports.store.get(c, "signup-order", o);
-    if (!asked && order.ok && order.record.service === SOCIAL_SERVICE) {
+    if (!asked && !(order.ok && order.record.service !== SOCIAL_SERVICE)) {
       throw new Error(`order ${o}: the client has not said which `
         + "language they want; ask before any work starts");
     }
@@ -132,10 +134,11 @@ async function askedLanguages(h: ProdHost, c: string, o: string,
     marketingChatKey(c, "organic-social"));
   const chat = r.ok && r.record.order === o ? r.record : undefined;
   const fromSite = chat?.prefilled?.["language"] === "site-study";
+  // 5bf: "English" on the form is an answer too, when nothing else says
   return requestedLanguages({ form: form?.languages,
     voice: form?.voiceover?.language,
     ...(fromSite ? {} : { chat: chat?.floor["language"]?.value,
-      brief: (body as Floor).floor?.language?.value }) });
+      brief: (body as Floor).floor?.language?.value }) }) ?? form?.languages;
 }
 
 /** The runner's wiring: the seams, and (an older wiring) its own reader

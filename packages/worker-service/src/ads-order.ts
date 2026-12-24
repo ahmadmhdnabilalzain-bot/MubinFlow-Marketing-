@@ -181,13 +181,17 @@ async function launch(r: AdsRun): Promise<AdsGo> {
     .filter((c) => c.status === "approved").map((c) => ({
       id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
       channel: c.creative.platform, format: "ad",
-      idea: marketingToldCut(c.creative.text.en, 120),
-      hook: marketingToldCut(
-        c.creative.text.en.split(/(?<=[.!?])\s/)[0]!, 120) })));
+      idea: marketingToldCut(wordsKept(c.creative.text), 120),
+      hook: marketingToldCut(wordsKept(c.creative.text)
+        .split(/(?<=[.!?\u061F])\s/)[0]!, 120) })));
   if (!there) await tell(r, `launched/${p.id}`, say.launched(p.totalAed));
   r.s.step = "running";
   return "next";
 }
+
+/** The ad's words as memory keeps them: the English, else the Arabic
+ * when the client chose Arabic alone (5bf). */
+const wordsKept = (t: { en: string; ar: string }) => t.en || t.ar;
 
 const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
   ["plan", plan], ["creatives", creatives], ["build", build],

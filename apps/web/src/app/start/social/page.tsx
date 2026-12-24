@@ -234,8 +234,8 @@ export default async function SocialStart({ searchParams }:
             <legend className="app-t-h3">{w("languages")}</legend>
             {LANGUAGES.map(([k, v]) => <label key={k}
               className="flex min-h-11 items-center gap-3">
-              <input type="radio" name="languages" value={k}
-                defaultChecked={(q["l"] || "en") === k} />{v[lang]}
+              <input type="radio" name="languages" value={k} required
+                defaultChecked={q["l"] === k} />{v[lang]}
             </label>)}
           </fieldset>
           {PACKAGES.some(([k]) => cost(Number(k))) ? <div
