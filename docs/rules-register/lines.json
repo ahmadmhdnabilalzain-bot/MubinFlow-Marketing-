@@ -42954,6 +42954,20 @@
    ]
   },
   {
+   "id": "org/prices.json:6",
+   "file": "org/prices.json",
+   "line": 6,
+   "words": [
+    "\"cost (4ro): dry runs may use it, a live order never.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/proposal.test.ts",
+    "tools/landed-scheduling-bundles.test.mjs"
+   ]
+  },
+  {
    "id": "org/product.json:170",
    "file": "org/product.json",
    "line": 170,
