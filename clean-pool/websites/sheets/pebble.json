@@ -1,0 +1,49 @@
+{
+ "site": "pebble",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 4.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 30.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 44.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 88.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 104.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 148.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 188.0},
+   {"video": "20261223-153040-study-a-rec-135-desktop.mp4", "t": 204.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 40.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 130.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 215.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 305.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 4.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 4.5},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 5.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 5.5},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 6.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 6.5},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 43.25},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 43.5},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 43.75},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 44.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 44.25},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 45.75},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 298.6},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 299.0},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 299.2},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 299.4},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 299.6},
+   {"video": "rec-20261223-214406-r5-002-desktop.mp4", "t": 300.0}
+  ]},
+  {"name": "phone", "cols": 4, "width": 496, "stills": [
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 1.5},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 4.5},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 9.0},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 15.0},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 18.0},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 22.5},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 25.5},
+   {"video": "20261223-153042-study-a-rec-158-phone.mp4", "t": 28.5}
+  ]}
+ ]
+}
