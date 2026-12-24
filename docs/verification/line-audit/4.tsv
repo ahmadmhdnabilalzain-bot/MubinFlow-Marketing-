@@ -35,7 +35,7 @@ docs/benchmarks/makers/picture-flux-3-1.md	127	fbec3a9ac041	-	0	write a Flux 3.1
 docs/benchmarks/makers/picture-gpt-image-2-6.md	110	bc0ae2656740	47aa7cefca38	3	Record GPT Image request fields, not a model we use
 docs/benchmarks/makers/picture-index.md	47	b9abfebd3291	6e7bdbc6950b	5	Compare picture makers; lay lettering by code, not models
 docs/benchmarks/makers/picture-muse-image-2.md	105	1522291c1fa8	-	0	write a Muse Image 2 request as its maker advises
-docs/benchmarks/makers/picture-nano-banana-3.md	109	a0001be64ba0	7a177e7870c7	2	write a Nano Banana 3 request within the owner's picture rules
+docs/benchmarks/makers/picture-nano-banana-3.md	113	8fd9a8972f08	-	2	write a Nano Banana 3 request within the owner's picture rules
 docs/benchmarks/makers/picture-seedream-5-5.md	98	9905761db7f1	db20f88e3421	2	Record Seedream fields; a maker we do not use
 docs/benchmarks/makers/picture-soul.md	54	f600a01ff450	9fa06dc41c04	2	Record Soul catalogue fields; never used for our work
 docs/benchmarks/makers/routing-refresh.md	269	690d46e36f77	a9a29ad0e61f	3	Record dated route prices; current rulings name our models

@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-115 commits touched the pool's map, scope, cards or door in the last day:
+120 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after joining the integration branch
+- Regenerate after removing the password run
 - Refreshed files after eight joins; handover
 - A type, and refreshed files after seven joins
 - Refresh generated files
@@ -17,8 +19,6 @@ measured.
 - Regenerate after the merge
 - Pool proof: claims are listed only; unreachable files given a road
 - Mend ten found faults, each with a test that fails if it returns
-- Keep the tested social rule; refresh generated files
-- Join the Muse Video 2 guide and the title kit
 
 Ingest journal: 402 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 360 KB | 92087 |
-| review | 208 KB | 53298 |
-| plan | 177 KB | 45256 |
-| study | 302 KB | 77409 |
-| all | 172 KB | 44132 |
+| make | 360 KB | 92132 |
+| review | 208 KB | 53343 |
+| plan | 177 KB | 45301 |
+| study | 303 KB | 77454 |
+| all | 173 KB | 44177 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355054 | 88764 |
+| stable door prefix (cached) | 355223 | 88806 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads
