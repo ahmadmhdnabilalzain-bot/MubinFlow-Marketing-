@@ -32,7 +32,8 @@ the account manager signs it.
 
 - Versions: horizontal wordmark (primary), stacked, compact mark (an
   "R" inside a roast-date stamp ring), wordmark only.
-- Scripts: Latin wordmark in a geometric sans; Arabic logotype رمال
+- Scripts: Latin wordmark in a geometric sans; Arabic logotype (the
+  Arabic name the client already uses) رمال
   (Rimal, "sands") drawn on a Kufic-based skeleton with the same
   stroke weight; the bilingual lockup stacks Arabic above Latin,
   aligned on the centre line.
@@ -135,12 +136,12 @@ checked in the platform preview before sign-off.
 ## Motion and sound
 
 - Principle: "quick, confident, no bounce".
-- Timings: text in 300 ms; transitions 200 ms; hold a caption 2
-  seconds plus 0.3 seconds per extra word [judgment].
-- Logo animation: a 1.2-second reveal, then a static frame for one
-  second.
+- Timings: text in 300 ms; transitions 200 ms; hold words 1.5
+  seconds plus 0.3 seconds a word at least.
+- Logo animation: a 1.2-second reveal, then an end card held its reading
+  time plus one second, never under two.
 - Sonic asset: a two-note crack sound at the roast-date reveal.
-- Subtitle rules: on every video, in Arabic and English.
+- Subtitle rules: on every video, in the order's languages.
 
 ## Voice and messaging
 
@@ -161,8 +162,7 @@ checked in the platform preview before sign-off.
 ## Templates and applications
 
 Locked Canva templates for five assets, each in Arabic and English:
-Instagram post (4x5), Story (9x16), paid ad (1x1), email header (600 px
-wide) and a one-page price list (A4). Mock-ups show the compact mark on
+Instagram post (4x5), Story (9x16), paid ad (1x1), 4x5 carousel slide and a one-page price list (A4). Mock-ups show the compact mark on
 a bag, the stamp on a box and the post on a phone.
 
 ## Rights
