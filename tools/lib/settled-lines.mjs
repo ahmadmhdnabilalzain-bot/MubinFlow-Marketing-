@@ -98,6 +98,19 @@ export const HELD = [
   },
   { id: 'package-count', says: 'we sell 16 or 30 pieces a month (4wn)',
     bad: /\bwe sell\b[^.;]{0,40}\b(?!16\b|30\b)\d+ (pieces|posts)\b/i },
+  // forbids: a "not at cost" later in the sentence must not excuse it
+  { id: 'no-shoot', says: 'we arrange no shoot or creator (4so)',
+    forbids: true, bad: new RegExp('\\b(the agency|we) (can |will )?'
+      + '(arrange|book|hire)s?\\b(?![^.;]{0,15}\\b(no|none)\\b)'
+      + '[^.;]{0,15}\\b(shoot|creator|photographer|videographer)', 'i') },
+  { id: 'own-account', says: 'screenshots, never an account (5by)',
+    bad: new RegExp('\\buse the product yourself\\b|\\b(ask for|send us|'
+      + 'give us)\\b[^.;]{0,20}\\b(demo|test) account\\b', 'i') },
+  { id: 'our-price', says: 'no page states a price figure (5ca)',
+    forbids: true, bad: new RegExp('\\bpackage ?[12]?\\b[^.;|]{0,30}'
+      + '\\bAED ?[58],000\\b|\\bAED ?5,000\\b[^.;|]{0,20}\\b(16 pieces|'
+      + 'and\\s+(AED ?)?8,000)\\b|\\btwo (content |social )?package prices',
+      'i') },
 ];
 
 /** Sentences of a page, each with the line it starts on. */
