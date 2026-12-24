@@ -9,7 +9,8 @@ button{background:var(--accent);color:var(--ground);border:0;
   transform:translateY(-2px)}}
 button:active{transform:translateY(1px);filter:brightness(.9)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-button[aria-busy=true]{filter:saturate(.4);cursor:progress}.error{color:var(--alert)}
+button[aria-busy=true]{filter:saturate(.4);cursor:progress}
+.error{color:var(--alert)}
 @media (prefers-reduced-motion:reduce){button{transition:none}
   button:hover{transform:none}}
 ```

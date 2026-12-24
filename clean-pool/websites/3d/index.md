@@ -20,10 +20,12 @@ phones, budget, then only what the idea needs, then done.
 - [budget.md](budget.md): What a room may weigh and what shows first
 - [loses.md](loses.md): Where our best scene still loses to a case
 - [place.md](place.md): A real place round the object (D27-D30)
-- [materials.md](materials.md): Real materials: metal, glass, liquid, cloth, lamps (D6)
+- [materials.md](materials.md): Real materials: metal, glass, liquid, cloth,
+  lamps (D6)
 - [models.md](models.md): GLB models: loading and compression (D7)
 - [textures.md](textures.md): Textures you add to a model (D8)
-- [loading.md](loading.md): Loading order, first frame, and no 3D at all (D9, D18)
+- [loading.md](loading.md): Loading order, first frame, and no 3D at all (D9,
+  D18)
 - [animation.md](animation.md): Animation clips tied to the scroll (D10)
 - [turning.md](turning.md): Turning by hand and picking a part (D11)
 - [labels.md](labels.md): A label that stays on its part (D12)

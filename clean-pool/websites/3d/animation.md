@@ -21,6 +21,7 @@ const p = () => { const r = track.getBoundingClientRect();
 addEventListener('scroll', ask, { passive: true });
 ```
 Page: a tall `.track` (320vh) with the stage `position:sticky;top:0`
-(H2, `../build/scroll-scene.md`). The scroll is the visitor's own (B26). Change the words by the same
+(H2, `../build/scroll-scene.md`). The scroll is the visitor's own (B26). Change
+the words by the same
 number. Reduced motion: `p = 0` or the end state, and the track back to
 `height:auto`; ran: one screen tall, nothing moves.

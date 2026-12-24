@@ -15,3 +15,6 @@
 | arabic | arabic |
 
 Not run, so not claimed: a real phone, a real GPU, WebGPU itself.
+
+animation.md and materials.md: lines rewrapped after the run, no word
+changed.

@@ -25,7 +25,8 @@ sweep.colorSpace = THREE.SRGBColorSpace; scene.background = sweep;
 **Thin glass panes** (a lantern's sides): cheaper and clearer than
 transmission: `transparent=true`, `opacity=.18`, `roughness=.05`,
 `depthWrite=false`, no shadow cast.
-**Liquid** (weak live; film if it is the point). A second mesh inside the glass: `transmission` kept,
+**Liquid** (weak live; film if it is the point). A second mesh inside the
+glass: `transmission` kept,
 `ior=1.33`, `thickness` about its width (.25), casts the shadow.
 
 **Cloth: live 3D is weak at it** (`place.md` D30). A near view needs a
@@ -41,5 +42,6 @@ a real surface; it is not a drawing of a thing.
 **Leather, rubber, painted parts.** Trust the maps in the file
 (`map`, `normalMap`, `roughnessMap`); do not override roughness.
 
-**Screens and lamps** (a cloth shade needs more: `evening.md`). `emissive` plus `emissiveIntensity` 1 to 2. Over
+**Screens and lamps** (a cloth shade needs more: `evening.md`). `emissive` plus
+`emissiveIntensity` 1 to 2. Over
 that they burn to white.
