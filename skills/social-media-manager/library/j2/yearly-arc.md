@@ -13,10 +13,10 @@ from the pack's UAE calendar files on the day; they move each year.
 
 ## Always-on and burst [judgment]
 
-- **Always-on**: a steady base (2 to 5 posts a week, community replies, a
-  retargeting floor). It keeps memory and search alive.
+- **Always-on**: a steady base (the content package, 16 or 30 pieces a
+  month; with ads management, replies and a retargeting floor). It keeps memory and search alive.
 - **Burst**: a dated push (launch, Ramadan, Eid, National Day, an event) with
-  extra content, paid and creators for 2 to 6 weeks.
+  extra paid reach for 2 to 6 weeks; the package count stays.
 
 The IPA work on short and long timescales supports keeping a base between
 bursts rather than switching off [S7801].
@@ -33,7 +33,7 @@ bursts rather than switching off [S7801].
    the dates checked in the client's data.
 4. **A rest rule.** After a burst, hold two weeks of base only, and measure
    what stayed. Trap: starting the next burst on the hangover.
-5. **Prepare in the quarter before.** Content and creator contracts for a
+5. **Prepare in the quarter before.** Content for a
    burst are ready four weeks ahead; Ramadan work starts before the month
    begins.
 
@@ -41,7 +41,7 @@ bursts rather than switching off [S7801].
 
 A Ras Al Khaimah beach café. Sales rise in the cooler months and at Eid.
 Bursts: a late-autumn reopening, Ramadan evenings, Eid weekend, National Day.
-Base all year: 3 posts a week and a monthly creator visit. Summer: a loyalty
+Base all year: the 16-piece package, four a week. Summer: a loyalty
 drive and review replies, no paid reach.
 
 ## Choosing

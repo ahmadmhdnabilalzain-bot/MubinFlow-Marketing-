@@ -7,6 +7,9 @@ represent a brand over months for a defined return. The pack's [UGC and
 advocacy](../../playbooks/ugc-and-advocacy.md) covers customer content; this
 file designs the programme.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## When to use, and when not
 
 Use for a client with repeat purchase, a community or a product that is shown
