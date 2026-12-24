@@ -1,3 +1,9 @@
 Dry run: a business kit built from the test sheet, no spend.
 classic qr-print:card-1-back-ar: ok read from the page
 html qr-print:card-1-back-ar: ok read from the page
+
+Dry run: social caption gates, no model call.
+Fresh sourdough, AED 25 a loaf.
+  -> passed
+Our artisan loaf, always the cheapest at AED 19!
+  -> held: instagram caption: absolute promise "always": say only what can be kept; a claim we do not make: "Our artisan loaf, always the cheapest at AED 19!"; a price the brief does not hold: AED 19
