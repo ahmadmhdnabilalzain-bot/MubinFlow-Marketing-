@@ -34,7 +34,8 @@ policy [judgment]:
 2. Show them to five customers or staff outside the team.
 3. Count correct brand attributions. Four of five with a given asset
    means keep and feature it; two or fewer means invest or drop.
-Done when each asset has a result written beside it.
+The client runs it, and nothing of ours waits on it. Done when each
+asset has a result written beside it, or "not tested".
 
 ## Brand timing (owner rule)
 
