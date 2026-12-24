@@ -65,7 +65,7 @@
   },
   {
    "files": [
-    "tools/logo-live-run.mjs"
+    "tools/lib/logo-ports-order.mjs"
    ],
    "kind": "logo",
    "why": "logo routes (text plan)"

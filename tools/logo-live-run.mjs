@@ -10,12 +10,9 @@ import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
-import { orderAsk } from './lib/order-context.mjs';
-import { generateWith } from './lib/gen-loop-ports.mjs';
-import { withUsage, writeCap, writeOrderId } from './lib/usage.mjs';
-import { buildSystem } from './media-review.mjs';
+import { writeCap, writeOrderId } from './lib/usage.mjs';
+import { routeWriter } from './lib/logo-ports-order.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore, writeSignedBrief } from
   './lib/logo-run.mjs';
@@ -25,9 +22,6 @@ import { standInGuide, standInSymbols } from
 import { symbolPorts } from './lib/logo-symbol-ports.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
-
-// what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['logo-mark', 'colour-type'];
 
 export async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
@@ -68,32 +62,18 @@ export async function main() {
   fs.writeFileSync(orderFile, JSON.stringify({ intake: { file: path.join(
     orderDir, 'intake.json') }, businessRead: { file: path.join(orderDir,
     'business-read.md') } }));
-  const claudeAsk = orderAsk(raw, orderFile);
 
   const DRY = process.argv.includes('--dry');
   const dryRoutes = (t = '') => standInRoutes(Number(
     /Make set (\d)/.exec(t)?.[1] ?? 1));
-  // Live, a set of routes is a generation: the five-step loop (4ty).
-  // While the review is held (4ts) the draft is not a set of routes.
-  let n = 0;
-  const loopAsk = async (task) => {
-    const r = await generateWith({ actions: ACTIONS,
-      id: `${JOB}:logo-routes:${n += 1}`,
-      kind: 'logo', service: 'logo-and-identity', task }, (c) =>
-    withUsage({ job: JOB, step: `logo-routes-${c.step}`,
-      role: 'logo-designer' }, async () => {
-      const { text: system } = buildSystem('logo-designer');
-      return claudeAsk({ ...c, system: `${system}\n\n${c.system}` });
-    }));
-    if (r.held) throw new Error('logo routes: review held (4ts); the '
-      + 'draft is not final');
-    asked.push({ step: 'logo-routes', seat: 'logo-designer',
-      model: r.record.draftModel, costUsd: r.costUsd });
-    fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
-    fs.writeFileSync(path.join(out, 'answers', `${asked.length}-logo-`
-      + `routes.txt`), `${task}\n\n=== ANSWER ===\n${r.content}\n`);
-    return r.content;
-  };
+  const loopAsk = routeWriter({ job: JOB, orderFile,
+    onAnswer: (task, r) => {
+      asked.push({ step: 'logo-routes', seat: 'logo-designer',
+        model: r.record.draftModel, costUsd: r.costUsd });
+      fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
+      fs.writeFileSync(path.join(out, 'answers', `${asked.length}-logo-`
+        + `routes.txt`), `${task}\n\n=== ANSWER ===\n${r.content}\n`);
+    } });
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
     ? dryRoutes(task)
     // the stand-in adjustment changes type and colour, not the symbol

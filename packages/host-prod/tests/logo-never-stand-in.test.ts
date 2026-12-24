@@ -23,7 +23,7 @@ describe("the logo order on the production host", () => {
     const { h, r, records } = await paid();
     expect(r.ok).toBe(true);
     expect(r.message).toMatch(/held: .*MF_JOBS_ROOT/);
-    expect(r.message).toMatch(/not connected to this host/);
+    expect(r.message).toMatch(/judging is held/);
     expect(await logoEvents(records).list(CLIENT, "l1")).toContainEqual(
       expect.objectContaining({ kind: "paid" }));
     await h.close();
@@ -35,7 +35,7 @@ describe("the logo order on the production host", () => {
     expect(await port.orders(CLIENT)).toEqual([]);
     const ran = await port.run(CLIENT, "l1", "routes", h.time.iso());
     expect(ran).toMatchObject({ ok: false,
-      message: expect.stringContaining("not connected") });
+      message: expect.stringContaining("judging is held") });
     expect(await records.get("logo-work", `${CLIENT}/l1`)).toBeFalsy();
     const day = h.time.iso().slice(0, 10);
     expect(await h.alerts.book.get(`logo-held:${day}`)).toBeTruthy();

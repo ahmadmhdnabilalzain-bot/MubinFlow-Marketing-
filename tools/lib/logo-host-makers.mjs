@@ -38,7 +38,11 @@ async function concepts(st) {
     set: s.set, concepts: await Promise.all(s.routes.map(shown)) })));
 }
 
-/** `ports(dir)` answers { ask, seatAsk, readBack, symbols }. */
+const fileName = (name) => path.basename(name).replace(/[^\w.-]+/g, '-')
+  .replace(/^\.+/, '') || 'file';
+
+/** `ports(dir, { brief, sheet, client, order })` answers
+ * { ask, seatAsk, readBack, symbols }. */
 export function hostMakers({ records, root, events, sheetOf, ports,
   keepZipFile }) {
   const dirOf = (c, o) => {
@@ -60,21 +64,32 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     st.put('events.json', list);
     const pick = list.filter((e) => e.kind === 'picked').at(-1)?.concept;
     if (pick) st.put('pick.json', { concept: pick });
-    return { st, m: makers({ st, ...ports(dir) }) };
+    return { dir, st };
+  }
+
+  /** The signed sheet and the rivals, put in the folder once. */
+  async function sheeted(st, c, o) {
+    if (st.get('sheet.json', null)) return { ok: true };
+    const made = await sheetOf(c, o);
+    if (!made.ok) {
+      return { ok: false, code: 'failed', message: 'ask the client for: '
+        + made.missing.join(', ') };
+    }
+    for (const r of made.rivals ?? []) {
+      st.save(`rivals/${fileName(r.name)}`, r.bytes);
+    }
+    st.put('sheet.json', made.sheet);
+    st.put('brief.json', made.brief);
+    return { ok: true };
   }
 
   /** One step of the real makers, with the sheet made first. */
   const step = (name, publish) => async (c, o, arg) => {
-    const { st, m } = await open(c, o);
-    if (!st.get('sheet.json', null)) {
-      const made = await sheetOf(c, o);
-      if (!made.ok) {
-        return { ok: false, code: 'failed', message: 'ask the client for: '
-          + made.missing.join(', ') };
-      }
-      st.put('sheet.json', made.sheet);
-      st.put('brief.json', made.brief);
-    }
+    const { dir, st } = await open(c, o);
+    const ready = await sheeted(st, c, o);
+    if (!ready.ok) return ready;
+    const m = makers({ st, ...ports(dir, { brief: st.get('brief.json'),
+      sheet: st.get('sheet.json'), client: c, order: o }) });
     const r = await m[name](c, o, arg);
     if (r.ok && publish) await publish(st, c, o);
     return r;
@@ -98,7 +113,9 @@ export function hostMakers({ records, root, events, sheetOf, ports,
   }
 
   return {
-    maySpend: async (c, o) => (await open(c, o)).m.maySpend(c, o),
+    // money is allowed by the order's own events, before any port is built
+    maySpend: async (c, o) => makers({ st: (await open(c, o)).st })
+      .maySpend(c, o),
     routes: step('routes', shown),
     adjust: step('adjust', shown),
     revise: step('revise', shown),

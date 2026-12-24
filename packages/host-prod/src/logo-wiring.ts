@@ -3,8 +3,9 @@
 // pays it through the verified event only (`paymentRecord`; the one
 // writer of paid), and runs the jobs table at once, so the concepts
 // are made now. Only real makers may serve an order: while a port they
-// need is missing the order is held with the reason (logo-held.ts). The
-// order's records are the host's own.
+// need is missing the order is held with the reason (logo-held.ts); once
+// nothing is, the real makers (logo-host.ts) serve it. The order's
+// records are the host's own.
 import {
   logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder,
   runJobs, type JobPorts, type LogoIntake, type LogoMakers,
@@ -16,6 +17,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import type { OrderMachine } from "./order-machines";
 import { heldMakers, logoMissing } from "./logo-held";
+import { hostLogoMakers } from "./logo-host";
 import { holdOrders, noteHeld } from "./outside-tools";
 import { jobsEnv } from "./runner-steps";
 import type { RunnerWiring } from "./runner-steps";
@@ -54,11 +56,14 @@ Promise<{ intake: LogoIntake; confirmedAt?: string } | undefined> {
 export type LogoWiring = { machine: OrderMachine;
   jobs: Partial<JobPorts> };
 
-/** Lists no order while the makers are not all there, so nothing runs
- * and the client is told nothing; the team is told once a day. */
-function held(h: ProdHost, port: WebsiteOrderPorts,
-  reason: () => Promise<string>): WebsiteOrderPorts {
+/** Lists no order while something is missing, so nothing runs and the
+ * client is told nothing; the team is told once a day. */
+function gated(h: ProdHost, port: WebsiteOrderPorts,
+  missing: () => Promise<string[]>): WebsiteOrderPorts {
+  const open = holdOrders(h, "logo", port);
   return { ...port, orders: async (c) => {
+    const why = await missing();
+    if (!why.length) return open.orders(c);
     const list = await port.orders(c);
     await noteHeld(h, c, "logo", list.length > 0);
     const id = `logo-held:${h.time.iso().slice(0, 10)}`;
@@ -66,22 +71,38 @@ function held(h: ProdHost, port: WebsiteOrderPorts,
       await h.alerts.book.put({ id, rule: "tool-missing", client: null,
         severity: "critical", subject: "logo makers",
         raisedAt: h.time.iso(), sends: {},
-        message: `Logo orders are held: ${await reason()}.` });
+        message: `Logo orders are held: ${why.join("; ")}.` });
     }
     return [];
   } };
 }
 
-/** The logo order's machine and its jobs' ports. `real` are the real
- * makers, once a host can give them all. */
+/** The real makers, asked at each step whether they may serve. */
+function whenReady(missing: () => Promise<string[]>,
+  build: () => Promise<LogoMakers>): LogoMakers {
+  const held = heldMakers(async () => (await missing()).join("; "));
+  let made: Promise<LogoMakers> | undefined;
+  const to = async () => (await missing()).length ? held
+    : made ??= build();
+  type Call = (...a: unknown[]) => unknown;
+  const via = <K extends keyof LogoMakers>(k: K) => (async (
+    ...a: unknown[]) => ((await to())[k] as Call)(...a)) as LogoMakers[K];
+  return { routes: via("routes"), adjust: via("adjust"),
+    revise: via("revise"), fix: via("fix"), kit: via("kit"),
+    gates: via("gates"), approve: via("approve"),
+    deliver: via("deliver"), maySpend: via("maySpend") };
+}
+
+/** The logo order's machine and its jobs' ports. `given` stands in for
+ * the host's own real makers (tests). */
 export function logoWiring(h: ProdHost, w: () => RunnerWiring,
-  owner: string, real?: LogoMakers): LogoWiring {
+  owner: string, given?: LogoMakers): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const reason = async () => (await logoMissing(w().env ?? {}))
-    .join("; ");
-  const port = logoOrderPorts(ev,
-    real ?? heldMakers(reason), h.time.iso);
+  const missing = async () => given ? [] : logoMissing(w().env ?? {});
+  const makers = given ?? whenReady(missing, () => hostLogoMakers(h,
+    records, w().env!["MF_JOBS_ROOT"]!));
+  const port = logoOrderPorts(ev, makers, h.time.iso);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",
@@ -102,12 +123,12 @@ export function logoWiring(h: ProdHost, w: () => RunnerWiring,
       await markLogoPaid(records, p.client, p.order,
         paymentRecord(p.order, p.event, p.at));
       const ran = await run(p.client, p.at);
+      const why = await missing();
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}),
-        ...(real ? {} : { message: `logo: paid; held: ${
-          await reason()}` }) };
+        ...(why.length ? { message: `logo: paid; held: ${
+          why.join("; ")}` } : {}) };
     } };
   return { machine,
-    jobs: { logoOrders: real ? holdOrders(h, "logo", port)
-      : held(h, port, reason),
+    jobs: { logoOrders: gated(h, port, missing),
       logoClient: { events: ev } } };
 }

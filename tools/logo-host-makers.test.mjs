@@ -78,3 +78,12 @@ test('the picked route becomes the kit and the zip the client gets',
     assert.equal(z.bytes, Buffer.from(z.base64, 'base64').length);
     assert.ok(z.paths.includes('logo/favicon.svg'));
   });
+
+test('the rival logos of the intake go into the order\'s folder', async () => {
+  const w = world({ ok: true, sheet: cafeSheet(), brief: cafeBrief,
+    rivals: [{ name: '../x/Rival One.png', bytes: Buffer.from('png') }] });
+  w.events.push({ kind: 'picked', concept: 'none' });
+  await w.m.gates('cafe', 'l1').catch(() => {});
+  assert.deepEqual(fs.readdirSync(path.join(w.root, 'cafe', 'l1',
+    'rivals')), ['Rival-One.png']);
+});

@@ -21,9 +21,6 @@ export async function logoMissing(env: Env): Promise<string[]> {
     ...(config().visualMaking?.paused
       ? ["picture making is paused (4tr)"] : []),
     ...modelFaults("nano_banana_3") as string[],
-    // no signed fact sheet is made from the intake, and the client's
-    // pick reads no route of the real makers
-    "the real logo makers are not connected to this host's orders",
   ];
 }
 
