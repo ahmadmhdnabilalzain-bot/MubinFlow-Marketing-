@@ -506,17 +506,17 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"3be0abd627",
+   "hash":"589bde2283",
    "tags":[
    "lines","quote","costs","three","licence","apart","dated","figure"
   ],"sections":[
    [1,1,"Lines kept apart"],
    [11,2,"The three"],
-   [30,2,"Rules"],
-   [45,2,"Worked"],
-   [54,2,"Wrong lines to correct"],
-   [63,2,"When the standard move is wrong"],
-   [70,2,"Choosing"]
+   [31,2,"Rules"],
+   [46,2,"Worked"],
+   [55,2,"Wrong lines to correct"],
+   [64,2,"When the standard move is wrong"],
+   [71,2,"Choosing"]
   ]},
   {"file":
    "price-ladder-and-cuts.md",

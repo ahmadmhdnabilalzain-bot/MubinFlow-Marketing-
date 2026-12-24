@@ -127,11 +127,11 @@
    "n": 4,
    "question": "Which prices may be quoted or shown?",
    "answer": [
-    "Only the social packages (AED 5,000 and 8,000). Every other",
-    "price is held until real cost per order is measured."
+    "None. No page or agent states a price figure; the price is",
+    "shown before paying (5ca, over the earlier answer)."
    ],
    "condition": "Figures kept inside costing work are not quotes.",
-   "authority": "LEDGER 4ro, 4qq, 4vf",
+   "authority": "LEDGER 4ro, 4qq, 5ca",
    "date": "2026-12-20",
    "places": [
     {

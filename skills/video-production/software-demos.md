@@ -45,9 +45,10 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 ### 2. Learn the real workflow before scripting
 
-- Use the product yourself through the steps a customer takes, with
-  the owner: the entry point, the order of screens, the failure paths
-  and the time each step takes. Write the steps as a numbered list
+- Follow the steps a customer takes on public pages and, behind a
+  sign-in, on the client's screenshots or recording, never an account
+  of ours (5by): the entry point, the order of screens, the failure
+  paths and the time each step takes. Write the steps as a numbered list
   before the script. Done when each step has the real screen name and
   the button's real label.
 - Script the real route, not the shortest imaginary one; show the
@@ -56,7 +57,8 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
 
 ### 3. Realistic demo data, and no real customer data
 
-- Build a demo account with plausible but invented people, orders and
+- The client builds a demo account on their own product (we never
+  hold its login) with plausible but invented people, orders and
   figures; use a fictional name style that fits the client (for example
   an invented customer called "Customer A" or a clearly sample name,
   never a real person).

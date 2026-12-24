@@ -31,9 +31,10 @@ product, so it carries the same duty as a written claim
    - no real customer names, e-mail addresses, phone numbers, order
      numbers, tokens, API keys, internal records, notification
      banners or browser tabs;
-   - use a demo account with fictional data. Ask the client to build
-     it; never edit a real customer's screen to look fictional, because
-     a missed field is a data leak (`compliance`);
+   - where the screen is behind a sign-in, ask the client to capture it
+     on their own account with fictional data; we never hold its login
+     (5by). Never edit a real customer's screen to look fictional,
+     because a missed field is a data leak (`compliance`);
    - check every frame at 200%, and again after export.
 4. Keep labels and figures exact. Copy each label, price, count and
    date from the live screen, not from memory. If the design needs a
