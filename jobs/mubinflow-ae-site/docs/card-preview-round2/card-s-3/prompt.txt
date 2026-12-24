@@ -1,0 +1,13 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Paper wordmark top left. Three very large typeset answers, stacked: brokering cover (MubinFlow - Insurance Brokers), running campaigns (MubinFlow - Marketing), delivering buildings (MubinFlow - Projects). The first is already chosen, and behind it a large phone shows the real client claims screen. Start Marketing and Book a demo stay at the foot.
+Look: Type as architecture, one kept ground for each answer: #F4F6F8 on #10151C, then #F4F6F8 on #232B36, then #10151C on #AEB7C4. A thin yellow underline marks the choice. Primary action #10151C on #F7C948. Inter Display, Inter.
+Motion, shown as one still moment: Pressing an answer opens its letters into a window onto a film made from real models: the phone turns through a claim, calendar sheets lift into a street poster, or drawings rise into a tower. Reduced motion swaps stills.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "What work do you run?"
+Lead: "Choose yours and MubinFlow shows the complete system made for it, with the screens, records and next step that belong to your sector."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 2 are the real app screens (client-claims): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.

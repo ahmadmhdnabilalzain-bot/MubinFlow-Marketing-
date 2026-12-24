@@ -1,6 +1,7 @@
 // The design step under the owner's one-use lift (4yv): the step is
 // named for the lead to lift, the pictures reach the draft, and with the
 // lift the four steps run. Prints one JSON line.
+import { isRuleRead, ruleAnswer } from './rule-read-standin.mjs';
 import './ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,6 +16,8 @@ const lift = (step, agent) => ({ order: 'o1', artifact: 'social-piece-p1',
   ledger: '4yq', words: 'allow all' });
 const calls = [];
 const ask = async (c) => {
+  if (isRuleRead(c)) return { text: ruleAnswer(c.task), costUsd: 0,
+    model: c.model };
   calls.push({ step: c.step, files: c.files.map((f) => f.name) });
   const text = c.step === 'review' ? JSON.stringify({ adjustments: [{
     what: 'larger', where: 'headline', rule: 'r' }], checked: [] })

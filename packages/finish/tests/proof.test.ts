@@ -1,7 +1,9 @@
 // The proof of part F, scripted, no model and no paid call: a film of
-// three shots walked from a signed generation plan through media_make
-// (scripted adapters, real small files; one redo, one refused
-// over-estimate, one refused unplanned asset) and film_finish (the
+// three shots. The still and the music walk from a signed generation
+// plan through media_make (scripted adapters, real small files; one
+// redo, one refused over-estimate, one refused unplanned asset); the
+// shots are films, which media_make refuses, so they arrive as real
+// clips the way the film flow files them. Then film_finish (the
 // Blender engine) to a deliverable that passes the reel profile and
 // the viewer; the cost of the piece from its records. Each act of
 // the finish is a unit of the queue (a worker takes it, with a lease);
@@ -31,6 +33,7 @@ import {
   said, storeDoc,
 } from "../../marketing/tests/marketing/services/m2a-kit";
 import { ask, CLIENT, finishRig, PIECE, planBody } from "./kit";
+import { filmShot } from "./real-media";
 
 const OUT = path.join(os.tmpdir(), "finish-proof-out");
 const hasBlender = (() => { try {
@@ -72,29 +75,38 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(said(await gen.call("media_make", make("voice-one",
       "key-voice")))).toMatch(/over-estimate/);
     expect(r.media.log).toHaveLength(0);
-    // The still: refused once, redone, accepted; then the shots, music.
+    // The still: refused once, redone, accepted; then the music.
     await call(gen, "media_make", make("still-one", "key-still-1"));
     await call(rev, "media_make", judge("still-one", 1, "refuse",
       { note: "The light is cold" }));
     await call(gen, "media_make", make("still-one", "key-still-2",
       { redo: { replaces: 1, why: "The light is cold" } }));
     await call(rev, "media_make", judge("still-one", 2, "accept"));
-    for (const id of ["shot-one", "shot-two", "shot-three", "music-one"]) {
-      expect((await call(gen, "media_make", make(id, `key-${id}`)))
-        .output.usable).toBe(true);
-      await call(rev, "media_make", judge(id, 1, "accept"));
+    expect((await call(gen, "media_make", make("music-one", "key-music")))
+      .output.usable).toBe(true);
+    await call(rev, "media_make", judge("music-one", 1, "accept"));
+    // Films have one road, the film flow: none is made or paid here.
+    const shots: Record<string, string> = {};
+    for (const [i, id] of ["shot-one", "shot-two", "shot-three"]
+      .entries()) {
+      expect(said(await gen.call("media_make", make(id, `key-${id}`))))
+        .toMatch(/a film is made in the film flow/);
+      shots[id] = await filmShot(r.ports.files, CLIENT, 140 + i);
     }
-    expect(r.media.log).toHaveLength(6);
-    // The plan is amended without the voice and signed again.
+    expect(r.media.log).toHaveLength(3);
+    // The plan is amended and signed again: without the voice, and
+    // without the films, which it can no longer get accepted here.
+    const unmade = ["voice-one", "shot-one", "shot-two", "shot-three"];
     await storeDoc(r, "generation-plan", 2, "signed-off", signed, CLIENT,
-      false, (b: any) => ({ ...planBody(b), total: { total: 2_000_000 },
-        rejected: planBody(b).rejected.map((x) => ({ ...x,
-          covers: x.covers.filter((c) => c !== "voice-one") })),
-        assets: planBody(b).assets.filter((a: any) =>
-          a.id !== "voice-one") }));
+      false, (b: any) => ({ ...planBody(b), total: { total: 200_000 },
+        rejected: planBody(b).rejected.map((x: { covers: string[] }) => ({
+          ...x, covers: x.covers.filter((c) => !unmade.includes(c)) })),
+        assets: planBody(b).assets.filter((a: { id: string }) =>
+          !unmade.includes(a.id)) }));
     const files = (await r.attempts.list(CLIENT, PIECE))
       .filter((a) => a.state === "accepted");
-    const of = (id: string) => files.find((a) => a.asset === id)!.file!;
+    const of = (id: string) => shots[id]
+      ?? files.find((a) => a.asset === id)!.file!;
     const film = (gain: number, layers: unknown[]) => ({
       canvas: { width: 1080, height: 1920, fps: 30 },
       sources: [["s1", "shot-one"], ["s2", "shot-two"],
@@ -198,8 +210,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     const cost = await marketingPieceCost(r.ports.store, CLIENT,
       r.pieceId, marketingMachineRates("2026-12-08").rates);
     console.log(JSON.stringify(cost));
-    expect(cost.byCraft.generation).toBe(40_000 * 2 + 600_000 * 3
-      + 100_000);
+    // the films' own cost is kept by the film flow, not by these records
+    expect(cost.byCraft.generation).toBe(40_000 * 2 + 100_000);
     expect(cost.machineMs).toBeGreaterThan(0);
     expect(cost.byCraft.finishing).toBeGreaterThan(0);
     expect(cost.unrated).toEqual([]);

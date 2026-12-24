@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { cardFacts } from './card-preview.mjs';
+import { standInWriter } from './card-prompt-write.mjs';
 import { modelsOf } from './cards-command.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { otherOrder } from './cards-test-kit.mjs';
@@ -50,12 +51,16 @@ export function standInDeps(file, o = {}) {
     const bad = o.failImageFor !== undefined
       && shownId()[o.failImageFor] === q.card;
     return { costUsd: 0, text: JSON.stringify({ faults: bad
-      ? ['garbled lettering'] : [], lines: [card.headline, card.lead,
+      ? ['garbled lettering'] : [], logo: { differences: [] },
+    screens: (q.files ?? []).map((x) => /^screen-(.+)\.\w+$/.exec(x.name)?.[1])
+      .filter(Boolean).map((id) => ({ id, differences: [] })),
+    lines: [card.headline, card.lead,
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
   const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
     brandDir: path.dirname(file),
     ask: async (q) => {
+      if (q.prompting) return standInWriter(q);
       calls.push('ask');
       return q.card ? reading(q) : writers(q);
     },

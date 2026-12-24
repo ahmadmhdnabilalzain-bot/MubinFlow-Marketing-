@@ -29,7 +29,7 @@ export const sha = (x) => createHash('sha256').update(x).digest('hex');
 const DRAWN = /<svg|<path|\bd\s*=\s*"|[MLC]\s?-?\d+[ ,]+-?\d+\s*[LCHVZ]/;
 
 /** What is wrong with an idea: empty means it may be judged. */
-export function ideaFaults(idea, { sector, vocab = vocabulary() } = {}) {
+export function ideaFaults(idea) {
   const out = [];
   for (const k of ['says', 'why', 'subject']) {
     if (String(idea?.[k] ?? '').trim().length < 12) {
@@ -43,21 +43,29 @@ export function ideaFaults(idea, { sector, vocab = vocabulary() } = {}) {
   if (DRAWN.test(JSON.stringify(idea ?? {}))) {
     out.push('a symbol drawn as paths by an agent is refused (5be)');
   }
-  const words = ` ${String(idea?.subject ?? '').toLowerCase()} `;
-  for (const [tag, v] of Object.entries(vocab)) {
-    if (v.except?.includes(sector)) continue;
-    const word = new RegExp(`\\b${tag.replace(/-/g, '[ -]?')}s?\\b`);
-    if (word.test(words)) out.push(`ban-${v.ban}: the subject is a ${tag}`);
-  }
   return out;
 }
 
+/** The cliche subject words of `text`: notes for the reader of the idea
+ * or piece (5br), never a fault by themselves. */
+export function clicheHits(text, { sector, vocab = vocabulary() } = {}) {
+  const words = ` ${String(text ?? '').toLowerCase()} `;
+  return Object.entries(vocab).filter(([tag, v]) => !v.except?.includes(
+    sector) && new RegExp(`\\b${tag.replace(/-/g, '[ -]?')}s?\\b`)
+    .test(words)).map(([tag, v]) => ({ tag, ban: v.ban }));
+}
+
+const clicheNotes = (idea, sector) => clicheHits(idea?.subject,
+  { sector }).map((c) => ` Note from code, answer it: the subject names `
+    + `"${c.tag}" (ban-${c.ban}); is it that cliche here?`).join('');
+
 /** The judge reads the idea against the 150 bans (4ta), before money is
  * spent. No judge, or no clear yes, is a no. */
-export async function judgeIdea(idea, judge) {
+export async function judgeIdea(idea, judge, sector) {
   if (!judge) return { ok: false, reasons: ['no judge read the idea'] };
   const r = await judge({ idea, rubric: `${clicheRubric()}\nJudge this `
-    + 'symbol idea, not a picture, against all 150 logo bans you hold. '
+    + 'symbol idea, not a picture, against all 150 logo bans you hold, '
+    + 'by meaning.' + clicheNotes(idea, sector) + ' '
     + 'Reply approve only if it commits none and is this brand\'s own.' });
   return { ok: r?.verdict === 'approve', reasons: r?.reasons ?? [] };
 }

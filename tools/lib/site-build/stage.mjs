@@ -20,7 +20,7 @@ export function stageFaults(first, languages) {
   }
   const out = [];
   first.groups.forEach((g, i) => {
-    for (const k of ['product', 'live', 'note', 'action']) {
+    for (const k of ['product', 'note', 'action']) {
       for (const lang of languages) {
         if (!g[k]?.[lang]) out.push(`website-copy home: firstScreen group ${
           i + 1} has no ${lang} "${k}"`);
@@ -61,12 +61,9 @@ const shot = (id, s, alt, front) => {
 const word = (v, lang, cls) => (v?.[lang]
   ? `<p class="${cls}">${esc(v[lang])}</p>` : '');
 
-/** A product's name with its live mark. */
+/** A product's name, alone: no readiness mark (LEDGER 5bk). */
 export function productName(g, lang, tag) {
-  const live = g.live?.[lang] ? ` <span class="st-live"><i></i>${
-    esc(g.live[lang])}</span>` : '';
-  return `<${tag} class="st-name">${nameLines(g.product[lang])}${
-    live}</${tag}>`;
+  return `<${tag} class="st-name">${nameLines(g.product[lang])}</${tag}>`;
 }
 
 /** What a screen's picture shows, in the page's language: the product

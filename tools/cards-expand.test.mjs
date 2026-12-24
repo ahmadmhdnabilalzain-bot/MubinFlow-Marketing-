@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
-  cardPickProblems, cardPickRecord, cardPictureProblems,
+  cardFiles, cardPickProblems, cardPickRecord, cardPictureProblems,
+  recordDraft,
 } from './lib/card-pick.mjs';
 import {
   cardConcept, cardExpandFaults, countsOf, expandShared, pickedCard,
@@ -36,9 +37,9 @@ const picked = () => {
 
 test('a pick of a card that was not shown is refused', () => {
   const { file, order } = copy();
-  const bad = cardPickProblems(order, file, { ...PICK, ids: ['card-b-1'] },
+  const bad = cardPickProblems(order, file, { ...PICK, ids: ['card-s-4'] },
     'owner');
-  assert.match(bad.join(' '), /card-b-1 was not shown/);
+  assert.match(bad.join(' '), /card-s-4 was not shown/);
   assert.deepEqual(cardPickProblems(order, file, PICK, 'owner'), []);
   assert.match(cardPickProblems(order, file, { ids: PICK.ids }, 'owner')
     .join(' '), /owner's words/);
@@ -134,6 +135,13 @@ for (const on of [false, true]) test(`the rehearsal files the one picked `
   const env = { ...process.env, TMPDIR: tempDir('cards-expand-run-') };
   const flow = (...a) => execFileSync('node', ['--import', 'tsx',
     'tools/visual-flow.mjs', ...a], { cwd: ROOT, encoding: 'utf8', env });
+  // the owner's filed pick is of a picture that failed its check: shown
+  // only as the lead's recorded draft, never as a pass (4yg)
+  const id = JSON.parse(fs.readFileSync(pick, 'utf8')).ids[0];
+  assert.throws(() => flow('owner-pick', file, pick, '--by', 'owner'),
+    (e) => /did not pass its check/.test(`${e.stdout}${e.stderr}`));
+  assert.equal(recordDraft(cardFiles(file, id).picture, 'lead',
+    '2026-12-24T00:00:00Z').outcome, 'draft');
   flow('owner-pick', file, pick, '--by', 'owner');
   const out = flow('cards-expand', file, '--rehearse');
   assert.match(out, /RECORDED website-concept make/);

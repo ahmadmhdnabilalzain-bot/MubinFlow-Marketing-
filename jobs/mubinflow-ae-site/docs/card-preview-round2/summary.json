@@ -1,0 +1,68 @@
+{
+  "passed": 2,
+  "total": 5,
+  "costUsd": 3.0374,
+  "cards": [
+    {
+      "card": "card-s-2",
+      "headline": "Complete business systems built for the work you do.",
+      "outcome": "passed",
+      "reasons": [],
+      "rounds": 1,
+      "costUsd": 0.3703,
+      "seconds": 50
+    },
+    {
+      "card": "card-b-1",
+      "headline": "Complete business systems built for the work you do.",
+      "outcome": "held",
+      "reasons": [
+        "Projects panel, site plan: 'SITE PLNE' is garbled or misspelt, beside 'SITE LINE'.",
+        "Projects panel, site plan: 'CRXI' is not a word.",
+        "Projects panel, site plan: the label at the bottom right reads like 'SURVEY CAV / ENTREE', which is garbled.",
+        "Projects panel, site plan: several other small labels and dimension figures are half-formed and can't be read reliably.",
+        "Insurance Brokers screen (app screenshot, left out of lines): 'Mismatchs wathing for sign-off' appears misspelt.",
+        "Insurance Brokers screen (app screenshot, left out of lines): the top-right control reads like 'Hide aonmmadi', which is garbled."
+      ],
+      "rounds": 2,
+      "costUsd": 0.8145,
+      "seconds": 89
+    },
+    {
+      "card": "card-p-4",
+      "headline": "The whole working day, in one system",
+      "outcome": "held",
+      "reasons": [
+        "Projects drawing (G1): the red note beside the elevation is garbled, a malformed 'ELEVATIONS' over a second non-word that reads about as 'EFLATIONS'.",
+        "Projects drawing (G1): the title block under and beside 'CONSTRUCTION PLAN' is filled with half-formed pseudo-lettering, and many dimension figures are malformed.",
+        "Projects drawing (G1): a cut-off 'AN' shows on the lower sheet at the right edge.",
+        "Insurance Brokers screen (G1): the screen has been redrawn. The dark top bar reads as garbled text, and several small labels and lines are half-formed.",
+        "Marketing screen (G1): the language switch shows English followed by two Arabic labels, one of them malformed.",
+        "Phone screen (G1): the small chart labels and the footnote at the bottom are garbled."
+      ],
+      "rounds": 2,
+      "costUsd": 0.7471,
+      "seconds": 99
+    },
+    {
+      "card": "card-b-2",
+      "headline": "A complete system for the sector you run.",
+      "outcome": "held",
+      "reasons": [
+        "Faint, half-formed pseudo-lettering in the small annotations on the architectural drawings, lower right of the desk. It is very small and unreadable."
+      ],
+      "rounds": 2,
+      "costUsd": 0.7371,
+      "seconds": 93
+    },
+    {
+      "card": "card-s-3",
+      "headline": "What work do you run?",
+      "outcome": "passed",
+      "reasons": [],
+      "rounds": 1,
+      "costUsd": 0.3684,
+      "seconds": 60
+    }
+  ]
+}

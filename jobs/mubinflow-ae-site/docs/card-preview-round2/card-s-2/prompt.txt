@@ -1,0 +1,13 @@
+=== round 1 ===
+Design one finished first screen of a premium company website: a single desktop shot, 16:9, scene, layout and text designed together. No browser chrome, no footer.
+The first screen: Ink wordmark top left. A daylight gallery with depth: a large standing screen carries the real broker home (MubinFlow - Insurance Brokers), a tablet beside it carries the real marketing approvals screen (MubinFlow - Marketing), and a drafting table holds a scale building on its drawings (MubinFlow - Projects). Names are set beneath each exhibit, with Start Marketing and Book a demo below the headline.
+Look: Pale stone, smoked glass edges, long soft shadows. Headline #10151C on #F4F6F8, lead #434C59 on #F4F6F8, exhibit notes #5B6471 on #F4F6F8, second action #F4F6F8 on #10151C, primary action #10151C on #F7C948. Inter Display, Inter.
+Motion, shown as one still moment: A rendered camera walk, paced by scroll. At each exhibit the screen comes forward and turns to its next real screen, while the building gains a floor. Drag to look closer. Phones walk the gallery upright.
+Draw only this lettering, in English, spelled exactly, each once:
+Headline: "Complete business systems built for the work you do."
+Lead: "See the screens brokers and campaign teams work in, and follow a building from drawing to handover on one shared record."
+Product names: "MubinFlow - Insurance Brokers" and "MubinFlow - Marketing" and "MubinFlow - Projects"
+Actions (buttons): "Start Marketing" and "Book a demo"
+Reference 1 is the official wordmark: place it exactly as supplied, never redrawn.
+References 2 to 3 are the real app screens (broker-home, marketing-approvals): place each as supplied, never redrawn or relabelled.
+Colour codes and font names are instructions, never written. No other words, logos or company names, no prices, no Arabic lettering.

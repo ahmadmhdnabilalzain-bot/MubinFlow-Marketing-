@@ -43,7 +43,8 @@ Our own words throughout; no text is copied.
   dialogue several clips are safer. Over 20 s: split, each part
   continuing the last. official
 - A film is built from short shots cut in the edit (our film method);
-  these figures bound one request, not the film.
+  these figures bound one request, not the film. Each shot is its own
+  call unless the shot list plans several in one. our rule
 - A long single take suits one continuous action with few beats. With
   many beats it drops shots, adds cuts and reorders events. official
 - At 20 s or more a jump cut can appear; ask "one continuous shot, no

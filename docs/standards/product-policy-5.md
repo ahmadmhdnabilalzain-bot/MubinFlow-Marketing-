@@ -59,13 +59,14 @@ escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Organic social: available.
-Documents: content-calendar, video-brief, trend-watch, community-rules,
-publishing-log, engagement-log, social-report.
+Documents: content-calendar, video-brief, trend-watch, publishing-log,
+social-report.
 
 #### `paid`
 Paid media: available.
 In scope when any part is: paid-social, paid-search.
-Documents: assessment-paid, paid-media-plan, campaign-build, paid-report.
+Documents: assessment-paid, paid-media-plan, campaign-build, paid-report,
+community-rules, engagement-log.
 
 #### `paid-social`
 Paid social: available.
@@ -281,9 +282,4 @@ Holds when in scope: the client's profile says so.
 #### `brand-is-none`
 Row: website-concept-pictures needs logo-routes (signed-off).
 When: the client has no brand, so the logo job comes first.
-Holds when in scope: the client's profile says so.
-
-#### `brand-guidelines-ordered`
-Row: website-concept-pictures needs brand-guidelines (signed-off).
-When: the order includes a brand-guidelines document.
 Holds when in scope: the client's profile says so.

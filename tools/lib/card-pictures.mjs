@@ -29,7 +29,7 @@ const triesOf = (out) => json(path.join(out, 'tries.json'), {});
  * next run asks the reader again about the same journalled picture. */
 const readable = (ask) => async (q) => {
   const r = await ask(q);
-  return parseRead(r.text) ? r : { ...r, ok: false };
+  return q.prompting || parseRead(r.text) ? r : { ...r, ok: false };
 };
 
 /** One card until it passes or its tries are spent. */

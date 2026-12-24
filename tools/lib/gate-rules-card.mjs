@@ -13,6 +13,8 @@ import { conceptCopyFaults } from './concept-copy.mjs';
 import { IDEA_SAME } from './concept-distinct.mjs';
 import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { stockOf } from './card-effects.mjs';
+import { arabicFaults, buildFaults, headlineTwin, moduleFaults,
+  reachFaults } from './card-text-rules.mjs';
 import { fillCard, slotFaults, slotTable } from './concept-slots.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { liveOnly, liveOnlyFaults } from './live-only.mjs';
@@ -76,6 +78,9 @@ export function keptColourFaults(card, id, order) {
 export function distinctCardFaults(cards) {
   const out = [];
   cards.forEach((b, j) => cards.slice(0, j).forEach((a, i) => {
+    const twin = headlineTwin(a.headline, b.headline);
+    if (twin) out.push(`card ${idOf(b, j)} says what card ${idOf(a, i)} `
+      + `says: ${twin}`);
     const o = overlap(`${a.idea} ${a.firstScreen}`,
       `${b.idea} ${b.firstScreen}`);
     if (o >= IDEA_SAME) out.push(`card ${idOf(b, j)} says what card ${
@@ -92,9 +97,9 @@ export const CARD_GATES = [
   { id: 'card-facts', ledger: '4yg', by: 'code',
     checks: 'Every fact is a slot: product names, marks, the brief\'s '
       + 'actions and the client\'s name are written `{product:N}`, '
-      + '`{status:N}`, `{action:primary}`, `{action:secondary}`, '
-      + '`{brand}`; a year, a web address, a licence or a copyright line '
-      + 'is never typed.',
+      + '`{status:N}` (only where the offer lists one), '
+      + '`{action:primary}`, `{action:secondary}`, `{brand}`; a year, a '
+      + 'web address, a licence or a copyright line is never typed.',
     run: (c) => each(c, (card, id, x) => slotFaults({ ...card, id },
       x.t)) },
   { id: 'card-size', ledger: '4yg', by: 'code',
@@ -102,6 +107,23 @@ export const CARD_GATES = [
       CARD_WORDS_AIM} words.`,
     run: (c) => each(c, (card, id) => FIELDS.filter((f) => !String(
       card[f] ?? '').trim()).map((f) => `card ${id}: ${f} is empty`)) },
+  { id: 'card-reach', ledger: '5ag', by: 'code',
+    checks: '`reaches` says how the card reaches the reference sites of its '
+      + 'sector; `studyLines` quotes, word for word and parted by ||, the '
+      + 'study lines of the pool it used.',
+    run: (c) => each(c, (card, id) => reachFaults(card, id)) },
+  { id: 'card-build', ledger: '5bb', by: 'code',
+    checks: '`phone` says what the phone does; `carries` is one of live '
+      + '3D, film, 3D made in advance.',
+    run: (c) => each(c, (card, id) => buildFaults(card, id)) },
+  { id: 'card-arabic', ledger: '4qg', by: 'code',
+    checks: 'When the client\'s site has Arabic, `headlineAr` and `leadAr` '
+      + 'give the headline and lead in Arabic, as text beside the picture.',
+    run: (c) => each(c, (card, id) => arabicFaults(card, id, c.order)) },
+  { id: 'card-modules', ledger: '4zg', by: 'code',
+    checks: 'A complete system is never worded as modules.',
+    run: (c) => each(c, (card, id) => moduleFaults([textOf(card),
+      card.reaches, card.phone].join(' '), id)) },
   { id: 'card-ai-word', ledger: '4yb', by: 'code',
     checks: 'The word "AI" is never the headline idea or the emphasis of '
       + 'a card, and appears only where a sentence says a product '

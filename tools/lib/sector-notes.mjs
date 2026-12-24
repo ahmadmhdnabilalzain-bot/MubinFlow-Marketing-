@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { heldFile } from './live-evidence.mjs';
+import { assertStudyWatch } from './film-watch-hold.mjs';
 import { describeVideo } from './motion-gemini.mjs';
 import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { rawEvidenceNow, SECTORS } from './reference-index.mjs';
@@ -51,6 +52,8 @@ export async function ensureSectorNotes(sector, o = {}) {
   const out = { described: [], kept: [] };
   for (const [v, f] of files) {
     if (validNote(f, o.notesRoot)) { out.kept.push(v.id); continue; }
+    // a test's `askFn` sends nothing
+    if (!o.askFn) assertStudyWatch();
     const r = await describeVideo(f, { usage: o.usage, date: o.date,
       root: o.notesRoot, askFn: o.askFn });
     if (!r.note) {

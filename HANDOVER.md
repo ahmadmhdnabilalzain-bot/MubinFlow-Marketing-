@@ -1,172 +1,123 @@
 # Handover
 
-Updated: 2026-12-24T11:24Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T12:17Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
-## THE ORDER IN FORCE (5bh, given before he went to sleep)
-
-Each step finished before the next is called done:
+## THE ORDER IN FORCE (5bh)
 
 1. Finish the full audit of the pool, line by line (5bg).
 2. Remove conflicts; where no word of his settles one, the higher
    standard holds, visuals above all.
-3. Put the 53 website studies into the pool; check websites for
-   conflicts a second time.
-4. Confirm, with proof from the records of real calls, that every agent
-   reaches the pool and uses it.
-5. Upgrade mubinflow.ae through the coded flow, now with a third
-   product, MubinFlow - Projects (5bi).
+3. Put the 53 website studies into the pool; check conflicts again.
+4. Confirm, with proof from real calls, that every agent reaches the
+   pool and uses it.
+5. Upgrade mubinflow.ae through the coded flow, with a third product,
+   MubinFlow - Projects (5bi).
 
-Given with it: pictures for mubinflow.ae may be made with Nano Banana 3
-(5bj): this site only, no film, no other model. Nothing goes live before
-his yes; he sees the opening first (5ad).
+Pictures for that site may be made with Nano Banana 3 (5bj): this site
+only, no film, no other model. All its reviews are open (5bl). Nothing
+goes live before his yes; he sees the opening first (5ad). Claude is
+Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-HE HAS SAID GO. 09:30Z: "the brief is fine", with one change: no product
-is marked "live" or "coming soon" (5bk); then "since its settled then the
-agent should start building the concepts". About 09:58Z: "Allow all site
-reviews" (5bl): every review of this order is open, no other order's.
-Then: "make sure its sonnet 5.6 and opus 5.6. no one should be used any
-old versions" (5bm) and "account manager should be sonnet 5.6" (5bn).
-He says we move very slowly and that sessions wait on the lead: his
-website comes before every side unit; a worker's unit is closed on its
-own tests, GitHub judges the rest; read `status_bucket` each check.
-Nobody signs or types words he did not say: his own are recorded.
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ca)
 
-10:15Z: "brief confirmed" (version 11), then "the projects product also
-lead to contact form" (5bo): the brief already says so.
+- Brief version 11 confirmed; no "live" or "coming soon" mark; Projects
+  leads to the contact form; its screens come from project.management
+  (public, read only; never touch its online demo). That product still
+  lists parts as example pages: to settle before its page goes public.
+- He PICKED CONCEPT 1 (card-b-1, the folio of three panels), with screens
+  that show what each system does, and an opening that is entered: press
+  a panel, walk in through its screen (5bs). He chose LIVE 3D (5bt).
+  Concept 2 is "also fine"; p-4 is not paid again.
+- The rule check goes by meaning, an agent reads the whole section; every
+  mend is for every client (5br).
+- After the client's pick the agents finish alone (5bu); the client's
+  real material comes before the concepts (5bv); the interview is worked
+  out for each client and every tool is confirmed or built (5bw).
+- 5bx: no payment page while something only the client knows is missing;
+  no real client before practice clients pass; a second reader on each
+  reply. 5by: the interview is an open conversation, as a talk with
+  Claude is: no stages, no script; behind a sign-in we ask for
+  screenshots. That answered the demo-account question: no demo account.
+- 5bz: a client's chat is never silent (a true sign at once, a word within
+  3 minutes), never reset, never lost; all chats live in the profile.
+- 5ca: every selling price is 0 (not set yet) until the builds are done
+  and he names prices from real costs; no figure, zero or "free" is shown.
+  2cidvc2yT79PdCtRuQ sets it on `claude/w-review-today`.
 
-10:40Z: "Use that repository": screens of MubinFlow - Projects come from
-project.management (public, read only; demo data; never touch its online
-demo). `claude/w-projects-screens`, brief docs/briefs/w-projects-screens.md.
-Only its working parts are shown. That product's own state page lists
-parts still as example pages; he has said it will be complete by the time
-he sells it. He was told at 10:39Z; to settle before the site goes live.
-
-10:42Z: "yea concept 1 is good and we can proceed", and check that the
-agents broke no rule (5bp). Concept 1 = card-b-1, the three panels that
-open. A separate reader checked the round the same hour: rules WERE
-broken (redrawn screens, one headline twice, four alike, no picture guide
-in the picture calls, no study named on a card, 90 mark not applied,
-seats swapped at the brief's sign-off, no Arabic beside the cards) and
-the lead broke two: showed held drafts, and had code paste screens (4yh).
-Told to him with this handover. Mends: `claude/w-concept-gates`.
-
-10:55Z, NEW AND FIRST: the five concept pictures do not count as seen. An
-agent writes the prompts from the guide, the same five are pictured
-again, and he sees old against new, prompts and pictures (5bq). The pick
-of concept 1 waits; nothing is built from it, no paid call on it.
-
-11:08Z: the rule check is by meaning, by an agent that reads the whole
-pool section, never a word search that drops a draft; and every mend is
-for every client, for good (5br).
-
-11:16Z: "Start both jobs". Both run, 90 minutes each:
-1. 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`: 5br in all six services: one
-   shared rule
-   reader (whole rules and review-bar sections; code's word hits are
-   notes; a fault goes back to the writer; code refuses only exact facts:
-   names, prices, approvals, payments, makers).
-2. 2grhxeC5FEeqwbHE8U `claude/w-prompt-door`: one refusal at the point every
-   paid maker call
-   passes: no record of an agent's prompt, guide and review, no payment.
-   Known roads where code writes the prompt: tools/lib/logo-symbol.mjs,
-   tools/lib/asset-3d/photo-model.mjs; the others are not checked.
-
-Next to show him: old against new, prompts and pictures. Told to him at
-11:04Z: who made each step of the old round, and that nobody adjusted the
-ideas after the review and no agent wrote the prompt.
-
-11:24Z: old against new was sent to him (one page: pictures, prompts in
-full, guide lines, what the second reading changed). Round 3: b-1 and
-b-2 passed; s-2 held (logo spacing), s-3 held (garbled words on a drawn
-prop); p-4 has no picture yet: its writer was not told the crop limits,
-2cdbK mends and pays that one alone. Real money 0.61 dollars. ASKED: does
-concept 1 stand? Nothing is built before his answer.
-
-He asked "Are there any other stuff that you want to do in parallel and
-subsessions?" Six more started 11:22Z, none pays anything:
-- 2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`: tools and packages reds.
-- 2gb67PSMaNxLzhuc7Z `claude/w-call-cost`: guides sent uncached, about
-  330,000 tokens a call; mended for every service.
-- 2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (from own-site-go): free
-  run from the pick to the built site, on a scratch copy.
-- 2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`: the pool's meaning search.
-- 2eJZt1YUgm3EHYGJ8D `claude/w-film-debts`: the eight rules due 25 Dec;
-  the lead enters its proposed grades.
-- 2cidvc2yT79PdCtRuQ `claude/w-review-today`: independent review of
-  today's money and refusal joins.
+Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and
+a phone, once the lead has found it equal to the picture he picked.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT. DONE at 11:01Z: `node tools/line-audit.mjs status` exits 0 on
-   this branch: 7845 files, 994517 lines, all read whole by a second
-   reader. Every later join must bring it back to 0 (a changed guide or
-   exam is read again by its own worker).
-2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
-   rulings, above all; RULINGS.md generated. New clashes come in
-   `org/settled/more-*.json`: rule in README.md.
-3. STUDIES. Joined: the website studies, 13 sector guides, the bar. Left:
-   scenes drawn by code out of the site builder and the last wording,
+1. AUDIT. Sweep 15 joined; 3 files changed since. The second reader
+   (in-session agent a6c4c776aa515ec30) shortens the rule cards (digests
+   over 33000 bytes) and reads them, `claude/w-line-sweep-16`. Done when `node
+   tools/line-audit.mjs status` exits 0.
+2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
+   RULINGS.md generated; new clashes in `org/settled/more-*.json`.
+3. STUDIES. Joined. Left: scenes drawn by code out of the site builder,
    2fvXskcZi83fPzAoo3 (`claude/w-website-conflicts-3`).
-4. PROOF. `node --import tsx tools/pool-proof.mjs`: 3 agents proved, 9
-   reached the pool in a real call. The site's six agents: every step
-   names the guides and studies it should carry (tests, no paid call).
-   2dRPNkMGN2ZGjRrjYe does the other agents (`claude/w-pool-reach`).
-   Session 2fBo7YJHWbfmeCbJSr is archived: open it again for the proof
-   when the site order's agents have run. Plan and price:
-   docs/verification/pool-proof-plan.md.
-5. OWN SITE. Order `mubinflow-ae-site`, 2cdbKbznsfPMquDmZo on
-   `claude/w-own-site-go` (95ef3572e7: seats and guide refusal pushed,
-   not joined). Brief version 11 confirmed. Round 2: 12 ideas, 5 dropped
-   by code, 5 pictured; it does not count as seen. The prompt step is
-   e769f1f5c1 on `claude/w-concept-gates`, read and accepted by the lead.
-   2cdbK now adds the ranking's note, his whole website guide and the
-   real Projects screen, rehearses once, then pays the five: Nano Banana
-   3, two tries a card, 1.70 dollars at most. Output:
-   docs/card-preview-round3/ of the order; round 2 stays for comparison.
-   The lead looks at each at full size, then makes one page: old and new
-   prompt in full, old and new picture, guide lines followed.
-   After his pick: the full concept at 90, the opening on real 3D panels,
-   then `docs/briefs/w-site-3d.md`. To ask him later: which of the three
-   depths. Review lifts in org/gen-loop.json are the lead's to enter.
+4. PROOF. `node --import tsx tools/pool-proof.mjs`. Every pool file now
+   reaches some call (354 unreached before, 0 now). The per-agent proof
+   waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
+5. OWN SITE. 2cdbKbznsfPMquDmZo on `claude/w-own-site-go`: the full
+   concept of card-b-1 with the chosen screens, one picture, two tries at
+   most. His pick on the order stands; nothing is filed in his name
+   again: 5bs and 5bt reach the makers as the lead's note. 2fSHW2wf5vguEizvWB
+   on `claude/w-walk-in`: the opening in live 3D works on a laptop; the lead
+   looked and sent back its look (thick separate handhelds, a screen with
+   black bars; the picture shows one slim folio), then the phone.
 
-## Code units
+## Sessions running, none pays anything but 2cdbK
 
-- Pull request 69: run 51571110071 on d715b2abb8 under way. Red at 11:15Z:
-  eleven parts (journeys 1 to 4, types, package-tests, tools-tests 1, 2,
-  4, 5, 6); the list was sent to the worker, one comment on the request.
-   2fESNBNYMWT69qiY9d mends the causes.
-  Merge to `main` when green (4bb); `main` is still of 23 Dec 22:56Z.
-  [skip ci] while a run is under way.
-- Joined since 10:50Z: settled-code, red-tools-1, projects-screens,
-  review-money, every-no, pool-reach (2e447b09d0), line-sweep-14.
-- Running, each on its branch:
-  - 2cdbKbznsfPMquDmZo `claude/w-own-site-go`: step 5, the one that counts.
-  - 2fgbyCxnHJjDYV1T3n `claude/w-concept-gates`: next the gate "adjust
-    after the review"; 5br told to it 11:16Z.
-  - 2eDzoCX8bQK2RSym5C `claude/w-profile-kept`: the client's one profile
-    kept up at every step; his own had stopped on 23 December.
-  - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: step 3.
-  - 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`: Sonnet 5.6 and Opus 5.6 only.
-  - 2dRPNkMGN2ZGjRrjYe `claude/w-pool-reach`: 354 pool files reach no
-    call; the lead's four rulings sent 11:06Z.
-  - 2fESNBNYMWT69qiY9d `claude/w-red-tools-1`: the reds of the run.
-- Archived today, all pushed: 2dUAK, 2epE5, 2dexS, 2fWXk, 2dX9e, 2gXYH,
-  2edPD, 2ebnE, 2hLdV, 2f5rw, 2gJfe, 2gWMr, 2gieH, 2eiYn,
-  2fYek, 2g5Vs (logo, joined; NO paid run before the lead says so), 2d1o4.
-- Open from the reports, not started: the finish proof.test must be
-  rewritten onto the film flow; a held price typed in a free chat
-  message is refused by the prompt only; adsListen and adsCommerce are
-  joined nowhere, so every paid ads order files a team matter; nothing
-  yet sets a film's music from the client's brief.
-- NOT joined on purpose: `claude/w-measured-costs` (our costs; the
-  repository is public).
-- TRUE COST of a prepared 30-second film: a little over 13 US dollars,
-  about 8 to 9 with no movement guide. He has been told.
+- THE INTERVIEW: 2ghruswKTZFcLs41pc `claude/w-real-material` (open
+  conversation, material, the stranger's check before payment);
+  2gYrgA66WX9FSCFbPf `claude/w-practice-clients` (practice clients, blind
+  judges, comparison with plain Claude, release gate, second reader);
+  2fGFzwUgMhMs6MS6eu `claude/w-agent-tools` (each agent's steps against
+  its tools; the missing ones built).
+- THE CHAT: 2fugHNxiJibBiim1Rf `claude/w-live-chat` (5bz: kept at once,
+  turns run behind, live signs, one history).
+- AFTER THE PICK: 2dA6Ng8JydKWHCLXun `claude/w-live-3d-step`;
+  2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (free run, pick to site,
+  lists every place that needed a person).
+- RULES AND MONEY: 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`;
+  2grhxeC5FEeqwbHE8U `claude/w-prompt-door` (no agent's prompt, no
+  payment); 2cidvc2yT79PdCtRuQ `claude/w-review-today`
+  (first half joined; five open points on the read-back page).
+- RED LIST: 2fESNBNYMWT69qiY9d `claude/w-red-tools-1`;
+  2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`.
+- OTHERS: 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`; 2dRPNkMGN2ZGjRrjYe
+  `claude/w-pool-reach` (joined, full check still to report);
+  2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
+  `claude/w-film-debts` (rules due 25 December; the lead enters grades).
+
+## Code
+
+- Pull request 69 was red on d715b2abb8 (journeys, types, package and
+  tools tests); the red list sessions mend it. Merge to `main` when green
+  (4bb); `main` is still of 23 December.
+- Joined since 11:50Z: profile-kept, call-cost, pool-reach, concept-gates,
+  review-today (first half), line-sweep-15, red-tools-1 (e317f2c5e4).
+- Tests must read frozen fixtures, never our own live orders: many reds
+  of 12:00Z came from that; 2fcmH mends them.
+- A concept round is priced 39 dollars cold, 4 with the cache: check the
+  cache is read on the first paid call.
+  Known red here: test "4qf: the address bar ..." (red before the join).
+- When real-material is joined: its `materials` must be filed in
+  `tools/lib/order-profile.mjs` (materialFacts), with a test.
+- Launch item: the payment message `order.received` has its Arabic held,
+  so Arabic clients read English there until the Arabic is approved.
+- Open, not started: a held price typed in free chat is refused by the
+  prompt only; adsListen and adsCommerce are joined nowhere; nothing sets
+  a film's music from the client's brief.
+- NOT joined on purpose: `claude/w-measured-costs` (the repository is
+  public; he is told the costs directly).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
 
 ## Rules that are easy to break
@@ -241,7 +192,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bs. A push of notes alone carries [skip ci].
+- Next ledger number: 5cb. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
