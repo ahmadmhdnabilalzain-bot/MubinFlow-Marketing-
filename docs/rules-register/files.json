@@ -25496,7 +25496,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/announcement-guard.test.ts"
+    "packages/engine/tests/marketing/announcement-guard.test.ts",
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -25750,11 +25751,9 @@
     "days surely in ⏎ // it); a report never names one that ",
     "does not apply. Summer is taken as"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -31361,6 +31360,38 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// and its shape is another check's to refuse. ⏎ /** The ",
+    "client's filed legal text is carried whole, never ",
+    "rewritten. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pack-gate-words.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// says what must be mended, what is advice, and what it ",
+    "could not check. ⏎ /** On the client's own legal text a ",
+    "finding is told, never refused. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/paid-request.ts",
    "rules": 1,
    "kinds": "all",
@@ -32474,6 +32505,26 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-pack-",
+    "gates.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// one runner. A fault refuses the document with the ",
+    "finding in plain ⏎ // words; a check without its input ",
+    "says so and never passes silently."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-pack-",
+     "gates.test.ts"
+    ]
    ]
   },
   {
