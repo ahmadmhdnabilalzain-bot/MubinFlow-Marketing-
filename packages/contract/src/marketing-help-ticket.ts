@@ -2,7 +2,8 @@
 // complaint from the help widget on any client page. The ticket is
 // opened on the job with the page, the step and the client's own
 // words.
-// A complaint is held for a person: no agent answers it.
+// Nothing waits for a person (LEDGER 4er, 4qp): each ask is also filed
+// as a support entry, which a senior agent answers.
 import { z } from "zod";
 import { Lang, Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
@@ -13,7 +14,7 @@ export const MarketingTicketKind = z.enum(MARKETING_TICKET_KINDS);
 export type MarketingTicketKind = z.infer<typeof MarketingTicketKind>;
 
 /** One ticket. Key: its `id`. Written once; `state` is the only part
- * that changes, and only a person changes it. */
+ * that changes. */
 export const MarketingHelpTicket = z.strictObject({
   id: z.string().regex(/^tk-[a-z0-9][a-z0-9-]{0,60}$/),
   client: MarketingClientId,
@@ -29,12 +30,7 @@ export const MarketingHelpTicket = z.strictObject({
   lang: Lang,
   at: Timestamp,
   state: z.enum(["open", "closed"]),
-  /** A complaint is never answered by an agent (LEDGER 4gj). */
-  heldForPerson: z.boolean(),
-}).superRefine((t, ctx) => {
-  if (t.kind === "complaint" && !t.heldForPerson) {
-    ctx.addIssue({ code: "custom", path: ["heldForPerson"],
-      message: "a complaint is held for a person" });
-  }
+  /** Tickets filed before 4er was applied carry it; not written now. */
+  heldForPerson: z.boolean().optional(),
 });
 export type MarketingHelpTicket = z.infer<typeof MarketingHelpTicket>;

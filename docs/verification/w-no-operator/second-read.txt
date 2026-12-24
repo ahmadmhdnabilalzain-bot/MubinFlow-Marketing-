@@ -1,0 +1,39 @@
+# A piece returned for the last time, 2026-12-24
+# node --import tsx lab/w-no-operator/second-read-live.mjs <dir> <answer>
+order opened: <tmp>
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.0084)
+SECOND READ by managing-director: {"road":"another-road","words":"The maker sets aside the returned document, which describes a skin clinic (Sahaab) and not this order, and writes the client brief afresh from demo-bakery's signed intake and the signed business read only: a home bakery in Dubai selling custom cakes, pastry boxes and gift sets to families and offices, with one landing page in English and Arabic, orders through WhatsApp, a launch on 1 February, no domain yet and the trade licence recorded as given. No clinic name, person, figure, competitor, permit or claim is carried over, and nothing absent from the record is invented. Every open item and every question says plainly who is asked: Mariam, the client's contact, on WhatsApp. No open item is assigned to anyone at the agency."}
+RECORDED client-brief make by client-onboarding (USD 0.0042)
+RECORDED client-brief sign-off by account-manager (changes-asked) (USD 0.0042)
+RECORDED client-brief make by client-onboarding (USD 0.0042)
+RECORDED client-brief sign-off by account-manager (changes-asked) (USD 0.0042)
+RECORDED client-brief make by client-onboarding (USD 0.0042)
+RECORDED client-brief sign-off by managing-director (changes-asked) (USD 0.0042)
+RECORDED client-brief make by client-onboarding (USD 0.0042)
+RECORDED client-brief sign-off by managing-director (approved) (USD 0.0042)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+exit 0
+make client-onboarding  round 1
+sign-off account-manager changes-asked round 1
+make client-onboarding  round 2
+sign-off account-manager changes-asked round 2
+make client-onboarding  round 3
+sign-off managing-director changes-asked round 3
+make client-onboarding  round 4
+sign-off managing-director approved round 4
+approval second-read managing-director
+approval escalation account-manager>managing-director
+approval approval managing-director
+
+## The senior seat's answer (a fresh in-session reader)
+{"road": "another-road", "words": "The maker sets aside the returned 
+document, which describes a skin clinic (Sahaab) and not this order, and 
+writes the client brief afresh from demo-bakery's signed intake and the 
+signed business read only: a home bakery in Dubai selling custom cakes, 
+pastry boxes and gift sets to families and offices, with one landing page in 
+English and Arabic, orders through WhatsApp, a launch on 1 February, no 
+domain yet and the trade licence recorded as given. No clinic name, person, 
+figure, competitor, permit or claim is carried over, and nothing absent from 
+the record is invented. Every open item and every question says plainly who 
+is asked: Mariam, the client's contact, on WhatsApp. No open item is assigned 
+to anyone at the agency."}

@@ -184,7 +184,7 @@
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"313bb0034f",
+   "hash":"accae2aa94",
    "tags":[
    "sets","site","first","item","screen","apple","fail","real"
   ],"sections":[
@@ -198,23 +198,23 @@
    [75,2,"Phone and Arabic parity"],
    [84,2,"Speed"],
    [93,2,"Rich media (5bb): one of three, and fast"],
-   [113,2,"Scoring rule"],
-   [124,2,"Gates in code"]
+   [115,2,"Scoring rule"],
+   [126,2,"Gates in code"]
   ]},
   {"file":
    "owner-guide-2.md",
-   "hash":"e9bd9d9ea4",
+   "hash":"e8f9b6ebab",
    "tags":[
-   "page","first","never","site","every","words","fine","headline"
+   "page","first","site","never","every","phone","words","action"
   ],"sections":[
    [1,1,"The owner's website guide: all that is in force, part 2"],
    [7,2,"5. Words on the page"],
    [21,2,"6. Look and layout"],
-   [42,2,"7. Depth, motion, speed"],
-   [66,2,"8. Delivery and hosting"],
-   [76,2,"9. Studies and checklists"],
-   [88,2,"10. Our own website (mubinflow.ae)"],
-   [107,2,"Sources"]
+   [43,2,"7. Depth, motion, speed"],
+   [67,2,"8. Delivery and hosting"],
+   [77,2,"9. Studies and checklists"],
+   [89,2,"10. Our own website (mubinflow.ae)"],
+   [108,2,"Sources"]
   ]},
   {"file":
    "owner-guide.md",

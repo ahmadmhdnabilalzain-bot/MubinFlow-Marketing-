@@ -180,7 +180,7 @@ free exclusivity caps growth for nothing. File: library/g12/client-due-
 diligence.md.
 
 ### QG30 [selection]
-Q: A small known client with a AED 8,000 fee: light check or full check with
+Q: A small known client with a small fee: light check or full check with
 prepay?
 Key: Light check: identity, ownership and a quick screen fit small known
 clients. Why not full: effort exceeds the risk; full checks fit large, opaque

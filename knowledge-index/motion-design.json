@@ -687,16 +687,16 @@
   ]},
   {"file":
    "reduced-motion-and-lottie-weight.md",
-   "hash":"300c5d536f",
+   "hash":"7d094a7c45",
    "tags":[
    "motion","lottie","reduce","rule","judgment","setting","keeps","page"
   ],"sections":[
    [1,1,"Reduced motion and Lottie weight: the rule to point to"],
    [9,2,"The reduced-motion rule"],
    [38,2,"Lottie and Rive weight budget"],
-   [64,2,"Failure modes"],
-   [79,2,"Read again today (2026-12-14)"],
-   [102,2,"Choosing"]
+   [63,2,"Failure modes"],
+   [78,2,"Read again today (2026-12-14)"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "repo-patterns.md",
@@ -1342,7 +1342,7 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"0294baed3a",
+   "hash":"c4c8b391a0",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[

@@ -17,7 +17,7 @@ import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { folderDigest, madeMedia }
   from './lib/rich-media-record.mjs';
-import { LIMITS } from './lib/site-optimise.mjs';
+import { AIMS, LIMITS } from './lib/site-optimise.mjs';
 import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
 import { main } from './visual-flow.mjs';
@@ -70,7 +70,7 @@ function checkMade(order, rec) {
   const [desk, phone, still] = files;
   assert.match(still, /still\.jpg$/);
   assert.ok(width(desk) <= 1280 && width(phone) <= 540);
-  assert.ok(fs.statSync(desk).size <= LIMITS.film);
+  assert.ok(fs.statSync(desk).size <= AIMS.film);
   assert.ok(fs.statSync(still).size <= LIMITS.picture);
   // the record's files are the compressed ones: the build matches them
   const made = madeMedia({ ...order, records: [...order.records, rec] });

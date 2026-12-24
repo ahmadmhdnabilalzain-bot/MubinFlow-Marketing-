@@ -10,7 +10,8 @@ import { writeAtomic } from './atomic-write.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { sharedTask } from './site-shared.mjs';
+import { sharedStable, sharedTask } from './site-shared.mjs';
+import { withStable } from './stable-mark.mjs';
 import { withUsage } from './usage.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -22,7 +23,9 @@ export const keyOf = (s) => crypto.createHash('sha256').update(s)
   .digest('hex').slice(0, 16);
 
 /** The default call: one seat through the loop and the usage gateway. */
-async function live(ctx, { step, role, system, message: task }, held) {
+async function live(ctx, spec, held) {
+  const { step, role, system, message: task, shared: queries } = spec;
+  const same = queries ? sharedStable(ctx, spec) : [];
   const meter = (fn, as) => withUsage({ job: ctx.jobNumber, step: as,
     role, service: 'website', root: ctx.jobsRoot,
     spend: ctx.order.spend }, fn);
@@ -43,8 +46,9 @@ async function live(ctx, { step, role, system, message: task }, held) {
   const r = await generateWith({ actions: ACTIONS,
     id: `${ctx.jobNumber}:${step}`,
     kind: 'text', service: 'website', madeBy: 'gateway', task },
-  (q) => meter(() => ask({ ...q, system: `${system}\n\n${q.system}` }),
-    `${step}-${q.step}`), { config: ctx.loop });
+  (q) => meter(() => ask({ ...q, queries,
+    system: withStable(`${system}\n\n${q.system}`, same) }),
+  `${step}-${q.step}`), { config: ctx.loop });
   fs.rmSync(held, { force: true });
   return r.content ?? r.draft;
 }

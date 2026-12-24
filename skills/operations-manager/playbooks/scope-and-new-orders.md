@@ -178,10 +178,10 @@ complete.
 
 Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
-Worked case (invented agency, fixed fee AED 9,000 per period, 40 hours sold, 3
+Worked case (invented agency, fixed fee F per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
 rounds against 1 free; approvals trail from three reviewers. Memo:
-finding, margin 46 per cent down to 31 per cent (n = 6 deliverables, one month);
+finding, margin down (n = 6 deliverables, one month);
 cause, extra rounds were taken on a verbal yes (no round past the free one
 is taken); effect, 12 hours, AED 1,560 cost; prevention,
 from next month one consolidated round from one named approver, no second

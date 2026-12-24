@@ -43,9 +43,8 @@ a month. Hours per week:
 
 Overrun ratio 1.25, from the last quarter's time entries. Cost to
 serve: AED 14,200 in month 1 and AED 9,800 in month 3, against a
-package of AED 18,000 per period (invented; not a price we
-sell): margin 21 per cent in month 1 and 46
-per cent in month 3. Internal only.
+package fee F per period (no price is set yet, 5ca):
+margin (F - cost) / F in month 1 and in month 3. Internal only.
 
 ## Tools
 

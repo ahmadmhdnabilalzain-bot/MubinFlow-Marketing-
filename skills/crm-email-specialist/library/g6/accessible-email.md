@@ -16,8 +16,8 @@ standard; say which checks were run.
 
 - Text contrast at least 4.5 to 1; large text (about 24 px, or 19 px
   bold) at least 3 to 1 [S6106].
-- Tap targets at least 24 by 24 CSS pixels; for thumbs use 44 px high
-  buttons [S6107]; 44 px is common practice [judgment].
+- Tap targets 44 by 44 CSS px or more, 48 px high for the main button; a
+  link inside a running sentence is exempt. WCAG AA asks less [S6107].
 - Body text 16 px or more; line height about 1.5. [judgment]
 - `lang` set on the page; `role="presentation"` on layout tables,
   supported in most clients but not Windows Mail [S6104].

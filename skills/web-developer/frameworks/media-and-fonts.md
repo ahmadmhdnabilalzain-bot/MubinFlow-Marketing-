@@ -125,7 +125,7 @@ agent environment), 2026-12-06.
   Naskh Arabic first [unverified]; see the
   [RTL playbook](../playbooks/bilingual-rtl-pages.md).
 - Two families and up to three weights: regular (400), medium (500)
-  and bold (600 or 700). Every extra weight spends the 150 KB cap.
+  and bold (600 or 700). Every extra weight spends the 150 KB aim.
 - Self-host Inter and IBM Plex Sans Arabic. SF Pro and SF Arabic are
   reached only through the system stack, never shipped as files.
 - Self-host the font files (fewer origins) with long `Cache-Control`

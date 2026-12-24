@@ -100,10 +100,12 @@ Each step needs the one before it signed off. Nothing starts early.
    strategist (fit to the business read). Sign-off: creative-director.
    The client sees the five pictures and picks one: the pick and
    comments are recorded and a picture turned down feeds the lessons.
-   There is no change window after the pick: work starts on the
-   chosen concept (4yc). A picture is never watermarked; payment came first
-   (4re). A rejected look is retired, not polished: words, logic and
-   legal text carry over.
+   The client picks when ready, within the day; the build starts the
+   moment they pick and the pick is then final (4yc). Concept pictures
+   shown to a client carry the watermark and cannot be downloaded until
+   the work is delivered; delivered work never carries one (4kv). A
+   rejected look is retired, not polished: words, logic and legal text
+   carry over.
 4. **Copy and the picture set**, both from what is signed.
    - `website-copy`: the copywriter writes every page in the
      languages the client chose (5bf), from the signed concept. Reviewers:

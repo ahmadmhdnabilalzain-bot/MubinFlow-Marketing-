@@ -1,8 +1,8 @@
 // The help widget's tickets (LEDGER 4np). "I'm stuck" and "Raise a
 // complaint" each open a ticket on the job with the page, the step
-// and the client's own words, and tell the operator's inbox. A
-// complaint is held for a person, never answered by an agent
-// (LEDGER 4gj).
+// and the client's own words. No person is told or waited for (LEDGER
+// 4er, 4qp): the caller files the same words as a support entry, and
+// the senior agent of the matter answers it.
 import { marketingCardRefusal } from "./card-words";
 import type {
   MarketingHelpTicket, MarketingTicketKind,
@@ -11,12 +11,11 @@ import { MarketingHelpTicket as Ticket } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer,
 } from "../ports/common";
-import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
 
 /** What raising a ticket works with. */
 export type MarketingHelpEnv = { store: MarketingStore;
-  notify: MarketingNotify; now: () => string };
+  now: () => string };
 export type MarketingTicketInput = { kind: MarketingTicketKind;
   page: string; step?: string | undefined; words: string;
   lang: "en" | "ar" };
@@ -31,8 +30,8 @@ export function marketingJobOfPage(page: string): string | undefined {
   return JOB_PAGE.exec(page)?.[1]?.toUpperCase();
 }
 
-/** Opens a ticket on the job and tells the operator. The client's
- * words are kept as they were written, and go nowhere else. */
+/** Opens a ticket on the job. The client's words are kept as they were
+ * written. */
 export async function marketingRaiseTicket(
   env: MarketingHelpEnv, client: string, i: MarketingTicketInput,
 ): A {
@@ -48,15 +47,12 @@ export async function marketingRaiseTicket(
     const parsed = Ticket.safeParse({ id, client, kind: i.kind,
       ...(jobNumber ? { jobNumber } : {}), page: i.page,
       ...(step ? { step } : {}), words: i.words, lang: i.lang,
-      at: env.now(), state: "open", heldForPerson: i.kind === "complaint" });
+      at: env.now(), state: "open" });
     if (!parsed.success) return marketingRefuse("invalid-input",
       parsed.error.issues.map((x) => x.message).join("; "));
     const put = await env.store.create(client, "help-ticket", parsed.data);
     if (!put.ok && put.code === "exists") continue;
     if (!put.ok) return marketingRefuse("store-failed", put.message);
-    const told = await env.notify.put(client, { to: { kind: "operator" },
-      kind: "operator-advice", refersTo: [id], idempotencyKey: id });
-    if (!told.ok) return marketingRefuse("notify-failed", told.message);
     return marketingOk({ ticket: parsed.data });
   }
   return marketingRefuse("store-failed", "no free ticket number");

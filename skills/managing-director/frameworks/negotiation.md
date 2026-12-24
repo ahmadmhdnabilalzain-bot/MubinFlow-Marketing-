@@ -132,8 +132,9 @@ Worked case: Majlis Al Sama Furniture (fictional) answers a proposal of AED
 managing director asks what would make it an easy yes; the answer is the
 board's approval limit of AED 14,000 a month. The costing analyst issues a
 sheet for the same strategy and posts without the monthly film: AED 2,760;
-the owner's price is AED 13,800 (invented). The reply offers that package at
-AED 13,800, with the film back as a new order at the owner's fixed price
+no price is set yet (5ca). The reply offers that
+package at the owner's price once set, with the film back as a new order at
+the owner's fixed price
 when the board raises the limit, and asks for a six-month term in return. No
 discount was given: the package changed, and each price is its own fixed
 price.
