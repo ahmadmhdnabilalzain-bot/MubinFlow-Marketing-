@@ -49,7 +49,7 @@
   ]},
   {"file":
    "arabic-sentiment-research.md",
-   "hash":"423df4bcf4",
+   "hash":"d4c90c1e13",
    "tags":[
    "arabic","model","labels","test","datasets","dialect","sarcasm","task"
   ],"sections":[
@@ -260,19 +260,19 @@
   ]},
   {"file":
    "tool-limits.md",
-   "hash":"e430b12343",
+   "hash":"f051d6b8b5",
    "tags":[
-   "tool","read","failed","test","posts","platform","sentiment","client"
+   "tool","failed","read","test","posts","platform","sentiment","client"
   ],"sections":[
    [1,1,"When a tool cannot be trusted"],
    [6,2,"1. Decide what failed"],
    [14,2,"2. Sentiment fails"],
-   [35,2,"3. Coverage fails"],
-   [50,2,"4. Data cannot be had"],
-   [58,2,"5. A vendor claim you cannot check"],
-   [68,2,"6. What to tell the client"],
-   [75,2,"Failure modes"],
-   [83,2,"Choosing"]
+   [36,2,"3. Coverage fails"],
+   [51,2,"4. Data cannot be had"],
+   [59,2,"5. A vendor claim you cannot check"],
+   [69,2,"6. What to tell the client"],
+   [76,2,"Failure modes"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
@@ -292,7 +292,7 @@
   ]},
   {"file":
    "worked-example.md",
-   "hash":"a4f524e95e",
+   "hash":"aa099b34cd",
    "tags":[
    "read","posts","clinic","share","سحاب","first","english","query"
   ],"sections":[

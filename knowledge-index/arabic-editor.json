@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"97e2878f3b",
+   "hash":"bcde07de45",
    "tags":[
    "read","arabic","frameworks","playbooks","sheet","lines","name",
    "checklist"
@@ -10,11 +10,11 @@
    [14,1,"Arabic Language Editor"],
    [16,2,"Start here: the client's words, and the file to open"],
    [47,2,"Role in brief"],
-   [69,2,"Operating principles"],
-   [92,2,"Definition of done"],
-   [99,2,"Acting alone"],
-   [111,2,"Escalate"],
-   [125,2,"Router"]
+   [70,2,"Operating principles"],
+   [93,2,"Definition of done"],
+   [100,2,"Acting alone"],
+   [112,2,"Escalate"],
+   [126,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -265,7 +265,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-arabic-rimal.md",
-   "hash":"c2ab0f699a",
+   "hash":"28a222110f",
    "tags":[
    "arabic","pages","english","name","read","seen","owner","checkout"
   ],"sections":[
@@ -342,7 +342,7 @@
   ]},
   {"file":
    "volume-review-plan.md",
-   "hash":"8ee794fb4b",
+   "hash":"6d3caebcee",
    "tags":[
    "hours","words","reading","returns","check","arabic","labels","review"
   ],"sections":[
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "machine-and-translated-arabic.md",
-   "hash":"6912755194",
+   "hash":"4931deaeba",
    "tags":[
    "lines","tells","arabic","translated","edit","english","finding",
    "word"
@@ -481,8 +481,8 @@
    [205,2,"Platform translation tools"],
    [211,2,"Failure modes"],
    [217,2,"Machine translation settings that change Arabic output"],
-   [240,2,"Traps"],
-   [252,2,"Choosing: edit, rewrite or retranslate"]
+   [243,2,"Traps"],
+   [255,2,"Choosing: edit, rewrite or retranslate"]
   ]},
   {"file":
    "machine-made-phrasing.md",
@@ -601,22 +601,22 @@
   ]},
   {"file":
    "samples-and-panels.md",
-   "hash":"04456887f2",
+   "hash":"230c0d97ca",
    "tags":[
-   "lines","check","found","reader","left","panels","draw","random"
+   "lines","check","found","reader","panels","left","draw","random"
   ],"sections":[
    [1,1,"Samples and panels: turning a partial check into a verd…"],
    [5,2,"When to use it"],
    [21,2,"Map"],
    [26,2,"The rule"],
    [56,2,"A partial render matrix"],
-   [86,2,"Generated speech: what to return before anyone listens"],
+   [86,2,"Generated speech: what to return before the listening t…"],
    [123,2,"A small panel: a signal, not a verdict"],
-   [154,2,"Two readers, one set: how many errors are left"],
-   [212,2,"What to write in the report"],
-   [220,2,"Failure modes"],
-   [231,2,"A sampling frame from the quality trade (read 2026-12-1…"],
-   [250,2,"Choosing: sample, panel or read all"]
+   [155,2,"Two readers, one set: how many errors are left"],
+   [213,2,"What to write in the report"],
+   [221,2,"Failure modes"],
+   [232,2,"A sampling frame from the quality trade (read 2026-12-1…"],
+   [251,2,"Choosing: sample, panel or read all"]
   ]},
   {"file":
    "sector-vocabulary.md",
@@ -698,7 +698,7 @@
   ]},
   {"file":
    "transliteration-of-names.md",
-   "hash":"699a36ffe7",
+   "hash":"19999a186c",
    "tags":[
    "names","arabic","form","latin","letters","sheet","spelling","person"
   ],"sections":[
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "web-ui-and-insurance-terms.md",
-   "hash":"7f0ed9073c",
+   "hash":"e17929cc6e",
    "tags":[
    "word","terms","arabic","form","insurance","policy","s40201",
    "confirms"
@@ -760,8 +760,8 @@
    [90,2,"Software terms"],
    [100,2,"Insurance words"],
    [127,2,"Terms a software and insurance-broker site meets"],
-   [143,2,"Open items"],
-   [150,2,"Traps"]
+   [144,2,"Open items"],
+   [151,2,"Traps"]
   ]},
   {"file":
    "writing-for-the-ear.md",
@@ -963,9 +963,9 @@
   ]},
   {"file":
    "greetings-table.md",
-   "hash":"04dd23f833",
+   "hash":"b23ad0e199",
    "tags":[
-   "replies","greetings","الله","gulf","answers","brand","السلام",
+   "replies","greetings","الله","gulf","answers","السلام","brand",
    "arabic"
   ],"sections":[
    [1,1,"Greetings and replies: the table an editor checks"],
@@ -1365,48 +1365,48 @@
   ]},
   {"file":
    "review-generated-speech.md",
-   "hash":"285334e6a0",
+   "hash":"642a481d3a",
    "tags":[
-   "transcript","names","word","sound","text","number","report","checked"
+   "transcript","names","word","sound","text","checked","number","report"
   ],"sections":[
    [1,1,"Review generated speech from its transcript and report"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
    [43,2,"Decisions"],
-   [52,2,"Quality gate"],
-   [57,2,"Output"],
-   [61,2,"Failure modes"],
-   [68,2,"Effort"],
-   [72,2,"Method notes: reading a transcript against a script"],
-   [88,2,"Choosing: accept, retake or drop the line"]
+   [53,2,"Quality gate"],
+   [58,2,"Output"],
+   [62,2,"Failure modes"],
+   [69,2,"Effort"],
+   [73,2,"Method notes: reading a transcript against a script"],
+   [89,2,"Choosing: accept, retake or drop the line"]
   ]},
   {"file":
    "review-lettering-and-subtitles-in-motion.md",
-   "hash":"eae8ded946",
+   "hash":"e3aa843b7d",
    "tags":[
    "line","event","arabic","second","check","files","reading","text"
   ],"sections":[
    [1,1,"Review lettering, on-screen type and subtitles in motion"],
    [11,2,"Trigger"],
    [17,2,"Inputs"],
-   [26,2,"The reading-speed rule"],
-   [51,2,"Steps"],
-   [96,2,"Letters in motion: what to look for"],
-   [123,2,"Decision points"],
-   [148,2,"Quality gate"],
-   [154,2,"Output"],
-   [160,2,"Failure modes"],
-   [172,2,"Worked example (fictional)"],
-   [189,2,"Method of a senior, in more detail"],
-   [201,2,"More traps"],
-   [214,2,"Choosing: cut, split, extend or burn in"]
+   [27,2,"The reading-speed rule"],
+   [52,2,"Steps"],
+   [97,2,"Letters in motion: what to look for"],
+   [124,2,"Decision points"],
+   [149,2,"Quality gate"],
+   [155,2,"Output"],
+   [161,2,"Failure modes"],
+   [173,2,"Worked example (fictional)"],
+   [190,2,"Method of a senior, in more detail"],
+   [202,2,"More traps"],
+   [215,2,"Choosing: cut, split, extend or burn in"]
   ]},
   {"file":
    "review-replies-and-community.md",
-   "hash":"7947cf904e",
+   "hash":"ec0c417c10",
    "tags":[
-   "replies","hold","arabic","template","answer","line","check","names"
+   "replies","hold","arabic","template","answer","check","line","names"
   ],"sections":[
    [1,1,"Review replies and community text"],
    [5,2,"Trigger"],
@@ -1438,9 +1438,9 @@
   ]},
   {"file":
    "review-titles-and-graphics.md",
-   "hash":"1e074e331b",
+   "hash":"dc24edeecd",
    "tags":[
-   "text","arabic","check","frame","copy","read","finding","line"
+   "text","arabic","check","frame","copy","read","still","finding"
   ],"sections":[
    [1,1,"Review on-screen titles and graphics"],
    [3,2,"Trigger"],
@@ -1496,7 +1496,7 @@
   ]},
   {"file":
    "review-website-arabic.md",
-   "hash":"a82cad5b88",
+   "hash":"0928af0df1",
    "tags":[
    "arabic","frameworks","line","page","words","english","s40201","site"
   ],"sections":[
@@ -1512,7 +1512,7 @@
   ]},
   {"file":
    "review-written-copy.md",
-   "hash":"b785ffa527",
+   "hash":"b4b44b0bc9",
    "tags":[
    "lines","framework","client","every","finding","sheet","pass","read"
   ],"sections":[
@@ -1532,7 +1532,7 @@
   ]},
   {"file":
    "run-the-arabic-gate.md",
-   "hash":"bb0e34a7cc",
+   "hash":"23bc2f6705",
    "tags":[
    "reads","word","arabic","line","check","claude","opus","passed"
   ],"sections":[
@@ -1544,8 +1544,8 @@
    [43,3,"2. Dialect word list (script)"],
    [79,3,"3. Second check by Claude Opus (playbook)"],
    [107,3,"4. Rendered check (playbook)"],
-   [132,3,"5. \"Unsure\" goes to the account manager"],
-   [148,2,"What the gate cannot catch"]
+   [133,3,"5. \"Unsure\" goes to the account manager"],
+   [149,2,"What the gate cannot catch"]
   ]},
   {"file":
    "site-audit-fix-list.md",

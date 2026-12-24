@@ -16,7 +16,7 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"feae3a1600",
+   "hash":"b6e6ee4c36",
    "tags":[
    "posts","limits","page","hours","account","read","access","publish"
   ],"sections":[
@@ -35,26 +35,26 @@
   ]},
   {"file":
    "delivery-ceilings.md",
-   "hash":"43dbbab68a",
+   "hash":"b19ba137c8",
    "tags":[
-   "master","files","ceilings","size","instagram","destination",
-   "judgment","linkedin"
+   "files","master","ceilings","size","instagram","destination",
+   "judgment","rate"
   ],"sections":[
    [1,1,"Delivery ceilings: the rule for choosing an output"],
    [12,2,"The rule: a procedure"],
    [43,2,"Choosing"],
-   [52,2,"What going above a ceiling costs"],
-   [66,2,"What going below a ceiling costs"],
-   [78,2,"Generated media"],
-   [98,2,"Worked table"],
-   [103,3,"1. Square post: Instagram and Facebook"],
-   [109,3,"2. Vertical short: Instagram, TikTok, YouTube, Snapchat"],
-   [122,3,"3. Landscape video: YouTube and LinkedIn"],
-   [131,3,"4. Carousel: Instagram and LinkedIn"],
-   [138,3,"5. Story: Instagram, Facebook and Snapchat"],
-   [147,2,"When the rule is wrong"],
-   [154,2,"Traps"],
-   [160,2,"Read log 2026-12-14"]
+   [53,2,"What going above a ceiling costs"],
+   [67,2,"What going below a ceiling costs"],
+   [79,2,"Generated media"],
+   [99,2,"Worked table"],
+   [104,3,"1. Square post: Instagram and Facebook"],
+   [110,3,"2. Vertical short: Instagram, TikTok, YouTube, Snapchat"],
+   [123,3,"3. Landscape video: YouTube and LinkedIn"],
+   [132,3,"4. Carousel: Instagram and LinkedIn"],
+   [139,3,"5. Story: Instagram, Facebook and Snapchat"],
+   [148,2,"When the rule is wrong"],
+   [155,2,"Traps"],
+   [161,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "email.md",
@@ -576,7 +576,7 @@
   ]},
   {"file":
    "dooh.md",
-   "hash":"33cc6e74af",
+   "hash":"44b6946cee",
    "tags":[
    "files","owner","pixel","seconds","sheet","loops","judgment","reading"
   ],"sections":[
@@ -691,9 +691,9 @@
   ]},
   {"file":
    "meta-advantage-creative.md",
-   "hash":"653244dffb",
+   "hash":"3a949881f5",
    "tags":[
-   "generated","image","text","read","features","creative","crops",
+   "image","text","generated","features","creative","read","crops",
    "opt-in"
   ],"sections":[
    [1,1,"Meta Advantage+ creative: what the system changes"],
@@ -702,11 +702,11 @@
    [32,2,"Features that change the picture or video [S116]"],
    [56,2,"Features that change the words [S116]"],
    [66,2,"Rules for UAE work [judgment]"],
-   [81,2,"When the standard move is wrong"],
-   [88,2,"Advanced methods"],
-   [99,2,"Choosing"],
-   [107,2,"Traps"],
-   [113,2,"Read log 2026-12-14"]
+   [79,2,"When the standard move is wrong"],
+   [86,2,"Advanced methods"],
+   [97,2,"Choosing"],
+   [104,2,"Traps"],
+   [110,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "meta-delivery-limits.md",
@@ -754,7 +754,7 @@
   ]},
   {"file":
    "microsoft-apple-ads.md",
-   "hash":"9fbd68d8ed",
+   "hash":"63fd8cd263",
    "tags":[
    "pages","search","apple","microsoft","image","text","audience",
    "character"
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "noon-talabat-careem.md",
-   "hash":"ca3a13d5ec",
+   "hash":"ab7b663f2f",
    "tags":[
    "brand","banner","page","noon","careem","logo","name","read"
   ],"sections":[
@@ -929,7 +929,7 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"d6095bd248",
+   "hash":"ac0e4b5f32",
    "tags":[
    "stories","caption","reels","carousel","covers","polls","publishing",
    "read"

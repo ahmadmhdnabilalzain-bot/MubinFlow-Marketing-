@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e7bf594ed4",
+   "hash":"f5ff5b8943",
    "tags":[
    "read","calls","places","field","quotas","data","figures","youtube"
   ],"sections":[
@@ -10,8 +10,8 @@
    [17,2,"What this pack is for"],
    [37,2,"Start here: the words a client uses, and the file to op…"],
    [45,2,"Operating principles"],
-   [69,2,"Definition of done"],
-   [77,2,"Acting alone"],
+   [68,2,"Definition of done"],
+   [76,2,"Acting alone"],
    [90,2,"Router"]
   ]},
   {"file":
@@ -60,7 +60,7 @@
   ]},
   {"file":
    "pagespeed-metrics.md",
-   "hash":"74f7d986a7",
+   "hash":"40de94542d",
    "tags":[
    "field","page","data","good","answer","lighthouse","score","metrics"
   ],"sections":[
@@ -74,11 +74,11 @@
    [111,2,"Failure modes"],
    [118,2,"Read again on 2026-12-14"],
    [141,2,"Choosing"],
-   [154,2,"More traps"]
+   [155,2,"More traps"]
   ]},
   {"file":
    "pagespeed-recipes.md",
-   "hash":"96699e46fa",
+   "hash":"771b5253f3",
    "tags":[
    "page","field","sites","data","origin","metrics","test","auditing"
   ],"sections":[
@@ -370,7 +370,7 @@
   ]},
   {"file":
    "youtube-quota.md",
-   "hash":"336bfcdc28",
+   "hash":"2706240e5c",
    "tags":[
    "list","units","cost","call","page","videos","channels","quota"
   ],"sections":[
@@ -422,7 +422,7 @@
   ]},
   {"file":
    "youtube-terms-errors.md",
-   "hash":"00832626ab",
+   "hash":"b894773f73",
    "tags":[
    "data","read","days","s14337","youtube","client","count","date"
   ],"sections":[
@@ -434,8 +434,8 @@
    [91,2,"What to check first when results are wrong"],
    [102,2,"Failure modes"],
    [108,2,"Read again on 2026-12-14"],
-   [132,2,"Choosing"],
-   [143,2,"More traps"]
+   [133,2,"Choosing"],
+   [144,2,"More traps"]
   ]}
  ]}
 ]}

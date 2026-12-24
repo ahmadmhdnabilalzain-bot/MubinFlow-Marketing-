@@ -238,21 +238,21 @@
   ]},
   {"file":
    "recipes-trends.md",
-   "hash":"07308acfbe",
+   "hash":"50fb07e033",
    "tags":[
    "trend","search","post","read","recipe","count","sound","videos"
   ],"sections":[
    [1,1,"Trend recipes"],
    [8,2,"Sources by cost"],
    [17,2,"Recipe 1: a rising hashtag (about 6 credits)"],
-   [36,2,"Recipe 2: a sound"],
-   [48,2,"Recipe 3: a format"],
-   [59,2,"Recipe 4: outlier breakouts in a niche"],
-   [67,2,"Recipe 5: search intent"],
-   [73,2,"Judging a trend before recommending it"],
-   [85,2,"UAE seasonality"],
-   [91,2,"Traps"],
-   [102,2,"Choosing"]
+   [37,2,"Recipe 2: a sound"],
+   [49,2,"Recipe 3: a format"],
+   [60,2,"Recipe 4: outlier breakouts in a niche"],
+   [68,2,"Recipe 5: search intent"],
+   [74,2,"Judging a trend before recommending it"],
+   [86,2,"UAE seasonality"],
+   [92,2,"Traps"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "routes.md",
@@ -317,7 +317,7 @@
   ]},
   {"file":
    "terms-and-privacy.md",
-   "hash":"e806830179",
+   "hash":"fb5d8ef526",
    "tags":[
    "terms","data","compliance","publicly","read","vendor's","platforms",
    "vendor"
@@ -333,7 +333,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"3b18eef1b1",
+   "hash":"de8b10793b",
    "tags":[
    "videos","count","posted","comment","region","profile","credit","page"
   ],"sections":[
@@ -344,7 +344,7 @@
    [86,2,"When to pay for audience countries"],
    [95,2,"UAE notes"],
    [102,2,"Traps"],
-   [115,2,"Choosing"]
+   [116,2,"Choosing"]
   ]},
   {"file":
    "uae-use.md",

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -54384,7 +54384,7 @@
   },
   {
    "id": "skills/community-manager/frameworks/clinic-review-replies.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content social-campaigns",
    "words": [
     "public; the clinic's reply is not a record. Never say ",
@@ -54487,7 +54487,7 @@
   },
   {
    "id": "skills/community-manager/frameworks/holding-statement.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
     "changes it, the client approves and posts it. You never ",
@@ -54562,7 +54562,7 @@
    "words": [
     "4. **A route is named only when it is staffed.** A family ",
     "line, a ⏎ 9. **Do not reply to everyone.** After the one ",
-    "line, answer only new"
+    "released holding line our"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54658,7 +54658,7 @@
   },
   {
    "id": "skills/community-manager/frameworks/moderation-ladder.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
     "never a feeling. Do not use it to remove criticism: a ",
@@ -55263,8 +55263,8 @@
    "rules": 1,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Do not argue; ask the person to message so the shop can ",
-    "look."
+    "Do not argue; our replies wait, and one holding line in ",
+    "the client's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55619,8 +55619,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "- A reply posts as the business, never your personal name; ",
-    "the ⏎ QR code; never screen by satisfaction first, which ",
-    "the policy bars."
+    "the ⏎ link or QR code (we send nothing to a list, 4uf); ",
+    "never screen by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68500,7 +68500,7 @@
   },
   {
    "id": "skills/external/_bridge/SKILL.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "- **Ask the user for the brief in one message:** do not ",
@@ -74706,9 +74706,9 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "state the figure in AED when the client must release it ⏎ ",
-    "5. One call per page; never loop on an error. Read the ",
-    "error table"
+    "figure; the client is never shown a cost (4bn, 5ca) ⏎ 5. ",
+    "One call per page; never loop on an error. Read the error ",
+    "table"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90592,6 +90592,21 @@
    ]
   },
   {
+   "id": "skills/platform-specs/ads/meta-advantage-creative.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "(5bf) and our own writing, never the platform's ",
+    "translation."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/platform-specs/ads/meta-delivery-limits.md",
    "rules": 11,
    "kinds": "all",
@@ -96285,7 +96300,7 @@
   },
   {
    "id": "skills/scrapecreators/tiktok.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "proxy; \"you will just see the content that isn't banned in ",
@@ -98441,7 +98456,7 @@
   },
   {
    "id": "skills/social-listening/tool-limits.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
     "collect closed groups or WhatsApp.\" Never present a ",

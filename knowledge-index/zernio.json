@@ -238,7 +238,7 @@
   ]},
   {"file":
    "media-and-uploads.md",
-   "hash":"f802ac90b2",
+   "hash":"d869264ba7",
    "tags":[
    "jpeg","post","file","upload","platform","webp","limits","media"
   ],"sections":[
@@ -248,7 +248,7 @@
    [16,2,"Three calls"],
    [39,2,"Limits table"],
    [57,2,"Ratios that matter"],
-   [65,2,"Failure modes"]
+   [66,2,"Failure modes"]
   ]},
   {"file":
    "other-platforms-posting.md",
