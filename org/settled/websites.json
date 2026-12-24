@@ -68,6 +68,11 @@
      "at": "skills/web-developer/checklists/pre-handoff.md:100",
      "says": "Hero under 1 MB, page under 3 MB",
      "becomes": "First view only"
+    },
+    {
+     "at": "skills/web-developer/frameworks/never-ship-may-bend.md:121",
+     "says": "Bend only with written client acceptance",
+     "becomes": "First view only"
     }
    ],
    "studies": [
@@ -233,6 +238,16 @@
      "at": "skills/website-guide/anti-patterns-2.md:38",
      "says": "No intro without a skip",
      "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/never-ship-may-bend.md:109",
+     "says": "Never, not even as a bend",
+     "becomes": "Allow a short, skippable opening"
+    },
+    {
+     "at": "skills/web-developer/frameworks/never-ship-may-bend.md:104",
+     "says": "Gate may bend where mood is the product",
+     "becomes": "Same file: make it agree"
     }
    ],
    "studies": [
@@ -380,6 +395,11 @@
      "at": "skills/design-foundations/experience/senior-page-review.md:26",
      "says": "Two families, three weights",
      "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/never-ship-may-bend.md:91",
+     "says": "May bend for a display face",
+     "becomes": "Depends on the owner"
     }
    ],
    "ownerToDecide": [
@@ -472,6 +492,11 @@
     {
      "at": "skills/quality-reviewer/frameworks/website-standard.md:84",
      "says": "3D or rendered depth; may be N/A",
+     "becomes": "Depends on the owner"
+    },
+    {
+     "at": "skills/web-developer/frameworks/premium-brand-sites.md:14",
+     "says": "Brand site starts with a live 3D scene",
      "becomes": "Depends on the owner"
     }
    ],
@@ -951,6 +976,33 @@
     "zettajoule.md:110 three cards"
    ],
    "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
+  },
+  {
+   "question": [
+    "May GSAP be used?"
+   ],
+   "answer": [
+    "No. Motion, CSS scroll-driven animation and Theatre.js are used."
+   ],
+   "condition": [
+    "Studying a reference that uses it is fine; our build does not."
+   ],
+   "authority": [
+    "Owner: LEDGER 4dx"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:98",
+     "says": "No GSAP in anything we build",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/premium-brand-sites.md:39",
+     "says": "GSAP with a client licence",
+     "becomes": "Remove the exception"
+    }
+   ]
   }
  ]
 }
