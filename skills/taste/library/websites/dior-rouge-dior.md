@@ -17,6 +17,8 @@ in real-time 3D.
 - Business and audience: a beauty house; shoppers of a relaunched lipstick
 - Source: the owner's list names Dior Sauvage and Parfums. Maker of this
   one: makemepulse, who call it real-time 3D
+  The owner's address is dior.com: the house refuses automated visitors,
+  it was never visited, and this study is from public films.
 - Seen: 23 December 2026, lane r23 (counts under "Second look")
 - Store (kept dior): five `rouge-dior-*.mp4`
 

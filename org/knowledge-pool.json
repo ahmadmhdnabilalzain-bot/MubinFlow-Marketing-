@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2830,
-   "bytes": 15655017
+   "files": 2834,
+   "bytes": 15694443
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,28 +736,28 @@
    "bytes": 204824
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 320404
+   "files": 91,
+   "bytes": 281112
   },
   "logo-and-identity/taste": {
-   "files": 154,
-   "bytes": 517083
+   "files": 141,
+   "bytes": 402547
   },
   "social-content/taste": {
-   "files": 90,
-   "bytes": 350374
+   "files": 77,
+   "bytes": 235838
   },
   "seo-geo/taste": {
-   "files": 54,
-   "bytes": 248403
+   "files": 41,
+   "bytes": 133867
   },
   "social-campaigns/taste": {
-   "files": 90,
-   "bytes": 350374
+   "files": 77,
+   "bytes": 235838
   },
   "ugc-photo-video/taste": {
-   "files": 54,
-   "bytes": 248403
+   "files": 41,
+   "bytes": 133867
   }
  },
  "tree": {
@@ -42113,7 +42113,7 @@
        "Any website: the minimum we make",
        "The floor for every website we make, whatever t...",
        "407df40f874c6009",
-       "taste",
+       "studies",
        8652
       ],
       "automotive-mobility.md": [
@@ -42134,14 +42134,14 @@
        "Energy, industrial and engineering: the minimum...",
        "The owner's floor for this sector. No site of o...",
        "eda62b12eca2378b",
-       "taste",
+       "studies",
        9585
       ],
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
        "097d9ff84e2afe52",
-       "taste",
+       "studies",
        11061
       ],
       "food-beverage-culinary.md": [
@@ -42197,7 +42197,7 @@
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
        "42686c0ab23f8244",
-       "taste",
+       "studies",
        9994
       ]
      },
@@ -42599,9 +42599,9 @@
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
        "NOT VISITED: the house's site is barred to auto...",
-       "5020651092871852",
+       "9f33be8568845540",
        "studies",
-       10081
+       10215
       ],
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",

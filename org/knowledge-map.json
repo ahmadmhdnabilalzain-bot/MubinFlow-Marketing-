@@ -13757,12 +13757,7 @@
     "ty.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13776,12 +13771,7 @@
     "ility-non-profit.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13795,12 +13785,7 @@
     "inary.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13814,12 +13799,7 @@
     "ertainment.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13833,12 +13813,7 @@
     "ducation.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13852,12 +13827,7 @@
     "h-wellness.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13871,12 +13841,7 @@
     "tchmaking.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13890,12 +13855,7 @@
     "tecture-hospitality.md"
    ],
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
@@ -13920,14 +13880,59 @@
    }
   },
   {
+   "match": "skills/taste/library/sector-bars/any-site.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/energy-industrial",
+    "-engineering.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/taste/library/sector-bars/finance-commoditi",
+    "es-web3.md"
+   ],
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
+   "match": "skills/taste/library/sector-bars/tech-ai-saas.md",
+   "services": [
+    "website"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
    "match": "skills/taste/library/sector-bars/index.md",
    "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
+    "website"
    ],
    "in": {
     "website": {
