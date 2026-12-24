@@ -25,12 +25,34 @@ export const CACHE_ENV = { ENABLE_PROMPT_CACHING_1H: "1" };
  * prefix: the role's words, the pack list and the task come after. */
 export const CACHE_BOUNDARY = "__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__";
 
+/** What is the same on every call of one step (call-cost): the
+ * sector bar, the action guides the step's row fixes (`stepGuides`;
+ * guides picked from the task's words stay beside the task), then the
+ * caller's own guides. It was
+ * sent in the message, after the pictures, and was written again on
+ * every call. A clock time or an id in the caller's part would void
+ * the cache of each call, so it is refused. */
+export function stableOf(k, own = "") {
+  const bad = volatileIn(own);
+  if (bad.length) throw new Error(`stable guides: ${bad.join("; ")}`);
+  return [k.barBlock, k.stepGuides ? k.guides : null, own].filter(Boolean).join("\n\n");
+}
+
 /** The system text of a call through the command line or the SDK:
  * the door's prefix (the same bytes for every call of the service),
- * the boundary, then what varies. */
-export const systemWith = (k, system) => [k.prefix, CACHE_BOUNDARY,
-  ...(system ? [system, ""] : []), k.tail,
-  ...(k.order ? ["", k.order] : [])].join("\n").trim();
+ * the boundary, then the step's guides, the role's words, the pack
+ * list and the order. */
+export function systemWith(k, system, own) {
+  const guides = stableOf(k, own);
+  return [k.prefix, CACHE_BOUNDARY, ...(guides ? [guides, ""] : []),
+    ...(system ? [system, ""] : []), k.tail,
+    ...(k.order ? ["", k.order] : [])].join("\n").trim();
+}
+
+/** The call's message: this task's own passages and guides, then the
+ * task. */
+export const messageOf = (text, k) => [k.taskPassages ?? k.passageBlock,
+  k.stepGuides ? null : k.guides, text].filter(Boolean).join("\n\n");
 
 /** The same text for the agent SDK, which takes the system prompt as
  * blocks with the boundary as an element of its own: the text split at
@@ -90,7 +112,7 @@ export function firstDifference(a, b) {
 /** Text in a prefix that changes from one call to the next: a clock
  * time, an id, a call or run number. */
 const VOLATILE = [
-  ["a clock time", /\b20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d/],
+  ["a clock time", /\b20\d\d-\d\d-\d\dT\d\d:\d\d/],
   ["an id", /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/],
   ["a call id", /\b(callId|requestId|session_id)\b\s*[:=]/],
 ];

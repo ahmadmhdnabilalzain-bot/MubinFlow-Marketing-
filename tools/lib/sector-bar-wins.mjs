@@ -65,8 +65,10 @@ function guidesWithout(text, rows, root) {
 export function barFirst(k, block, rows = beaten(), root = barRoot()) {
   const passages = list(k.passages).filter((p) => !hit(p, rows));
   const kept = k.passages ? passageBlock(passages) : k.passageBlock;
-  return { ...k, passages, guides: guidesWithout(k.guides,
-    rows, root),
-    passageBlock: [`${block}\n\n${WINS}`, kept].filter(Boolean)
-      .join('\n\n') };
+  const barBlock = `${block}\n\n${WINS}`;
+  // `passageBlock` is all of it, for the record and the checks; a call
+  // sends `barBlock` in the cached system and `taskPassages` with the task
+  return { ...k, passages, guides: guidesWithout(k.guides, rows, root),
+    barBlock, taskPassages: kept,
+    passageBlock: [barBlock, kept].filter(Boolean).join('\n\n') };
 }
