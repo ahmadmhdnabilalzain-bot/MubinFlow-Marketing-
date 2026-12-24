@@ -65,9 +65,17 @@ await box.fill("half typed while offline");
 await shot("14-offline-words-kept");
 await start();
 note("server up");
+// the dev host forgets its sessions at a restart: the page then asks
+// for a sign-in, and what waits on the device goes after it
+await p.waitForURL(/sign-in/, { timeout: 30_000 }).then(async () => {
+  note("the restart signed the client out; signing in again");
+  await signInAs(p, url, "owner");
+  await p.goto(`${url}/client/chat?lang=en`,
+    { timeout: 180_000, waitUntil: "networkidle" });
+}, () => note("still signed in"));
 await p.locator('[data-testid="talk-unsent"]')
   .waitFor({ state: "detached", timeout: 120_000 });
-note("sent by itself, with no press");
+note("sent by itself, with no press of send");
 await p.getByText("We deliver").waitFor({ timeout: 180_000 });
 note(`answered; still typed: ${await box.inputValue()}`);
 await shot("15-back-and-answered");

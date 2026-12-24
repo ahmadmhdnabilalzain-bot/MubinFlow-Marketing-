@@ -14,3 +14,13 @@ export function talkStoreRefusal(env: Env,
   }
   return NO_STORE;
 }
+
+/** Ends the process here, out of the file the edge build also reads. */
+export function stopIfNoTalkStore(env: Env = process.env) {
+  // read from the settings alone: opening the host is not for start-up
+  const refusal = talkStoreRefusal(env,
+    env["MARKETING_HOST"] === "prod" ? "prod" : "file");
+  if (!refusal) return;
+  console.error(refusal);
+  process.exit(1);
+}
