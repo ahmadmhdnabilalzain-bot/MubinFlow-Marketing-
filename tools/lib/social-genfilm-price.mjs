@@ -4,8 +4,10 @@
 export const PRICE = { picture: 0.057 + 0.077 };
 /** USD a second of film, draft and final, by model (fal table). */
 export const SECOND = { muse_video_2_0: 2 * 0.08, happy_wan: 2 * 0.10 };
-/** A clip sent with a shot is billed by its seconds too. */
-export const shotUsd = (model, seconds, video) => seconds * SECOND[model]
-  * (video ? 2 : 1);
+/** A clip sent with a shot is billed by its seconds too. Happy Wan at
+ * 1080p costs twice its 720p second; Muse makes 720p only. */
+export const shotUsd = (model, seconds, video, size) => seconds
+  * SECOND[model] * (video ? 2 : 1)
+  * (model === 'happy_wan' && size === '1080p' ? 2 : 1);
 /** USD of the paired test take, 4 s on both models. */
 export const PAIR_TAKE_USD = 4 * (SECOND.muse_video_2_0 + SECOND.happy_wan);

@@ -10,7 +10,9 @@ import { header } from './lib/genfilm-prepared-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { RECORD } from './lib/social-genfilm-models.mjs';
 import { readMade, madeFile } from './lib/social-genfilm-prepared.mjs';
-import { inOrderJob } from './lib/social-genfilm-parts-ports.mjs';
+import { shotUsd } from './lib/social-genfilm-price.mjs';
+import { inOrderJob, partsPorts }
+  from './lib/social-genfilm-parts-ports.mjs';
 import { usageContext } from './lib/usage.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rfp-'));
@@ -124,4 +126,24 @@ test('lead candidates that passed are kept over a hold', async () => {
   // one face candidate, and then the views of the chosen face
   assert.equal(again.of('picture').filter((l) => l.arg.kind === 'cast'
     && !l.arg.refs?.length).length, 1);
+});
+
+test('the real verdict door answers with what the judge said',
+  async () => {
+    const said = { pass: true, judged: 'the face holds',
+      moreReal: 'happy_wan' };
+    const ports = partsPorts({ job: 'C-0001-J001', jobsRoot: tmp(),
+      dir: tmp() }, { watch: async () => 'a man at a table',
+      ask: async () => ({ text: JSON.stringify(said) }) });
+    const got = await ports.verdict({ takes: [{ model: 'happy_wan',
+      file: 'x.mp4' }], refs: [Buffer.from('p')], shot: {} });
+    assert.deepEqual(got, said);
+  });
+
+test('a Happy Wan second at 1080p is counted at its own price', () => {
+  // fal table: 0.10 a second at 720p, 0.20 at 1080p, draft and final
+  assert.equal(shotUsd('happy_wan', 5, false, '720p'), 1);
+  assert.equal(shotUsd('happy_wan', 5, false, '1080p'), 2);
+  // Muse is made at 720p whatever the film's size
+  assert.equal(shotUsd('muse_video_2_0', 5, false, '1080p'), 0.8);
 });

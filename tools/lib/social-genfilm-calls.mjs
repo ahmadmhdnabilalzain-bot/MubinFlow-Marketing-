@@ -28,7 +28,7 @@ export function countDoor(dir, id, name, a) {
   const what = test ? `test take ${test[1]} ${a.model}`
     : name === 'shot' ? `shot ${a.shot}` : name;
   const usd = name === 'shot' ? shotUsd(a.model ?? 'happy_wan', a.seconds,
-    a.video) : name === 'speech' ? String(a.text).length * SPEECH_CHAR
+    a.video, a.size) : name === 'speech' ? String(a.text).length * SPEECH_CHAR
     : name === 'music' ? (a.seconds / 60) * MUSIC_MINUTE : null;
   countCall(dir, id, what, usd);
 }
