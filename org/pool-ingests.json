@@ -214995,6 +214995,552 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/business-kit-designer/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/community-manager/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/copywriter/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/film-editor/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/generation-specialist/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/logo-designer/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/performance-lead/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/ppc-specialist/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/owner-terms.md",
+   "sha": "63b90f73fd1c3ea5",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/seo-specialist/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "seo-geo",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/social-media-manager/owner-terms.md",
+   "sha": "bf6dd7bb7176e64f",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/owner-terms.md",
+   "sha": "df0aa2d5c072538f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/web-developer/owner-terms.md",
+   "sha": "66a9d4a2e072fd48",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 2,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   }
  ]
 }

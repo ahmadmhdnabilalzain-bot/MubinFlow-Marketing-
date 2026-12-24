@@ -5,26 +5,27 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
-- Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
-- Handover, lead notes, chat record; composer joined [skip ci]
-- Refreshed files
-- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
-- The owner lifts the review hold for his own site (5bl)
-- Bound guides by step, and cut the design and social design seats
-- The owner approves his site's brief, with one word off (5bk)
-- Send the concept step its own rules, once, under a cap
-- Two stale rows out of the lists
-- Leave the line audit's registry out of the pool, with a reason
-- Line sweep 8: seven changed files read whole, two faults mended
-- Regenerate after joining the integration branch
+133 commits touched the pool's map, scope, cards or door in the last day:
+- Order of rules as its own agent section; commerce page back in the pool
+- One order of rules at every agent's door; 4bq and 4br cards agree with 5by
+- LEDGER 5cb: an entered opening ends on the product's own full page
+- Ledger 5ca: no selling price is set until the builds are done
+- Rule cards: no set first question in any service
+- Ledger 5bz: a client's chat is never silent, never gone
+- Line audit sweep 15: 15 changed files read whole, three packs mended
+- Joins: profile, call cost, pool reach, concept gates
+- Joins: checks settled, whole cards for 5br to 5bw
+- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
+  ci]
+- Regenerate after the merge
+- Ledger 5bv: the client's real material before the concepts [skip ci]
 
-Ingest journal: 4306 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4311 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28710 KB.
+5011 sources, 28711 KB.
 
 | segment | sources | size |
 | --- | --- | --- |

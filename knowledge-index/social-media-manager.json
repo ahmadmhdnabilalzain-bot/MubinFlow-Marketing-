@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"3f2ef24d2c",
+   "hash":"4be6b05a4c",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [39,2,"What to do instead of conceding"],
-   [49,2,"Worked case (fictional)"],
-   [64,2,"How to use the terms in a live exchange"],
-   [75,2,"Advanced method: the written restatement"],
-   [82,2,"Traps"],
-   [90,2,"Choosing"]
+   [41,2,"What to do instead of conceding"],
+   [51,2,"Worked case (fictional)"],
+   [66,2,"How to use the terms in a live exchange"],
+   [77,2,"Advanced method: the written restatement"],
+   [84,2,"Traps"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "sources.md",

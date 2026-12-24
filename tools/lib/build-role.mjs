@@ -323,7 +323,9 @@ const OWNER_TERMS = [
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',
-   'A third round is refused plainly: there is no third set (4rq). Correcting'
+   'For a website or logo there is no third set: refuse it plainly (4rq). A social'
+     + ' piece takes no round after its free one: a new piece comes from what'
+     + ' is left in the package or a new order (5ba). Correcting'
      + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
      + ' and never a round (4rl). A website pick has no lock window: the'
      + ' client may pick again within the day (4yc).'],
