@@ -39,7 +39,12 @@ export class Walk {
     const no = addressRefusal(url, o.hosts) ?? await robots(url, o);
     if (no) return { view: blank("refused", no, url) };
     mkdirSync(o.out, { recursive: true });
-    const l = await lockedBrowser(walkOpts(o));
+    let l: Locked;
+    try { l = await lockedBrowser(walkOpts(o)); } catch (e) {
+      // never silent: the caller is told there is no browser to walk with
+      return { view: blank("refused", `no browser could be started: ${
+        String((e as Error).message).split("\n")[0]}`, url) };
+    }
     try {
       const sc = await openPage(l, walkOpts(o), url, o.size ?? "desktop",
         [...o.hosts], makeGate(0), WALK_LIMITS.stepMs);
