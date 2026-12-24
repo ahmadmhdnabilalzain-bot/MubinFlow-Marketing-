@@ -1,5 +1,9 @@
 # Stills from a real screen recording, 24 December 2026
 
+**Not proof, and not to be repeated.** This run showed frames of a film
+to Claude, which LEDGER 4ox forbids. `order_pictures` now refuses `sheet`
+and `still`; the agent asks the client for screenshots instead.
+
 Real tool host, real client-onboarding agent. The recording is a public
 CC0 screencast of MoodleNet (archive.org item
 `moodle-net-screencast-for-thought-shrapnel`): 1280 by 708, 195 seconds,

@@ -222,7 +222,7 @@ const FILM = /^(mp4|mov|m4v|webm)$/;
 
 const unreadNote = (name: string) =>
   FILM.test(name.split(".").pop()!.toLowerCase())
-    ? "a film; cut its pictures with order_pictures, do sheet"
+    ? "a film; you see none of its frames: ask for screenshots"
     : "it could not be read";
 
 async function keepFile(d: MarketingIntakeChatDeps, client: string,

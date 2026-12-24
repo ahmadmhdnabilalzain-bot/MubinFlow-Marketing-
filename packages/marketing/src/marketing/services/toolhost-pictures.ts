@@ -2,7 +2,8 @@
 import {
   MARKETING_MATERIAL_CALLERS, type MarketingOrderPicturesInput,
 } from "@payroll/contract";
-import { marketingStills, marketingUpload } from "./toolhost-stills";
+import { marketingOk } from "../ports";
+import { marketingUpload } from "./toolhost-stills";
 import { marketingStorePictures } from "./toolhost-store";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -17,7 +18,13 @@ export async function marketingToolOrderPictures(env: MarketingToolEnv,
       + "the order's pictures");
   }
   if (i.do === "store") return marketingStorePictures(env, i);
-  if (i.do === "sheet" || i.do === "still") return marketingStills(env, i);
+  // no Claude call sees frames of a film (LEDGER 4ox)
+  if (i.do === "sheet" || i.do === "still") {
+    return marketingOk({ output: { asData: true, status: "refused",
+      why: "4ox: you are not shown frames of a recording. Ask the client "
+        + "for screenshots of the screens you need, by name, and say why" }
+    });
+  }
   if (i.do === "look" || i.do === "upload") return marketingUpload(env, i);
   return marketingWalkMove(env, i);
 }

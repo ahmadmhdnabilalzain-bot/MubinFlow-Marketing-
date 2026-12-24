@@ -33,8 +33,8 @@ const address = z.string().min(8).max(MARKETING_URL_CHARS);
 
 /** One tool for all of it: `do` says which.
  * Walk: open, press, choose, scroll, back, keep, end; `store`: the app
- * store page. A recording: `sheet` shows numbered stills; `still` with n
- * shows one, and with name and shows files it. An upload: `look` shows
+ * store page. `sheet` and `still` (frames of a recording) are refused:
+ * no Claude call sees them (LEDGER 4ox). An upload: `look` shows
  * it, `upload` files it. */
 export const MarketingOrderPicturesInput = z.strictObject({
   do: z.enum(["open", "press", "choose", "scroll", "back", "keep", "end",

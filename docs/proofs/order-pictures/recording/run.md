@@ -1,5 +1,9 @@
 # order_pictures live run: recording
 
+**Not proof, and not to be repeated.** This run showed frames of a film
+to Claude, which LEDGER 4ox forbids. `order_pictures` now refuses `sheet`
+and `still`; the agent asks the client for screenshots instead.
+
 An 8 second screen recording of the made-up app, four screens. Agent:
   client-onboarding, real tool host.
 

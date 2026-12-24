@@ -2,8 +2,7 @@
 // client-onboarding agent (Claude Sonnet, on this machine's sign-in)
 // walk a site and file its pictures. `made-up` serves a small app with
 // traps on this machine; an address walks that public site.
-//   node tools/walk-live.mjs made-up|<address>|<film.mp4> <out>
-// With a film it is the client's screen recording: the agent files stills.
+//   node tools/walk-live.mjs made-up|<address> <out>
 // An app store address is the listing of the client's app: its pictures.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -26,14 +25,6 @@ one look at the other language if the page offers it. If a screen shows
 contact details or figures, the client has already said: "${YES}" (quote
 it in clientYes). Do not submit any document. End the walk, then answer
 with a short list: what you saw, what you kept and anything odd.`;
-
-const stills = (file) => `The client sent a screen recording of their
-product: ${file}. Get pictures for their website order from it with
-order_pictures: \`sheet\` shows numbered stills; \`still\` with n alone
-shows one full size; with name and shows it files it. Look before you
-file. File two clear stills of different screens. The client has already
-said: "${YES}" (quote it in clientYes when a still shows contact details
-or figures). Answer with a short list: what you filed and anything odd.`;
 
 const store = (url) => `The client's app is listed at ${url}. They have
 said yes to using its pictures: "${YES}" (quote it in clientYes). File
@@ -105,19 +96,12 @@ async function save(w, out) {
 }
 
 async function main(target, out) {
-  const film = target.endsWith(".mp4");
   const local = target === "made-up";
   const app = local ? await startApp() : null;
   const url = app ? app.url : target;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "walk-live-"));
-  const w = await hostFor(film ? "https://client.example" : url, dir, local);
-  let todo = isStore(url) ? store(url) : task(url);
-  if (film) {
-    const put = await w.host.ports.files.put(w.client, { purpose: "media",
-      bytes: new Uint8Array(fs.readFileSync(target)), extension: "mp4" });
-    if (!put.ok) throw new Error(put.message);
-    todo = stills(put.ref);
-  }
+  const w = await hostFor(url, dir, local);
+  const todo = isStore(url) ? store(url) : task(url);
   const res = await runStep(w, { agent: "client-onboarding", kind: "start",
     name: "loop-intake-chat", artifact: "client-brief", version: 1,
     period: "2026-12-01-30d", todo, jobNumber: "INT-walk-live",
@@ -128,8 +112,7 @@ async function main(target, out) {
   const calls = res.events.filter((e) => e.kind === "tool")
     .map((e) => ({ name: e.name, accepted: e.accepted, input: e.input }));
   fs.writeFileSync(path.join(out, "run.json"), `${JSON.stringify({
-    url: local ? "made-up app on this machine"
-      : film ? "a screen recording of the made-up app" : url, ok: res.ok,
+    url: local ? "made-up app on this machine" : url, ok: res.ok,
     why: res.why ?? null, model: res.model ?? null, costUsd: res.costUsd,
     kept, calls, answer: res.text, serverHits: app?.hits ?? null }, null,
   1)}\n`);

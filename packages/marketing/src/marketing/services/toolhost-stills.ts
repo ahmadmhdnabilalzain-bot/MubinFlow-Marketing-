@@ -96,6 +96,8 @@ export async function marketingUpload(env: MarketingToolEnv,
   });
 }
 
+/** Closed to every agent (LEDGER 4ox): `order_pictures` refuses `sheet`
+ * and `still` before this. Kept for a road where no model looks. */
 export async function marketingStills(env: MarketingToolEnv,
   i: MarketingOrderPicturesInput): Promise<MarketingToolAnswer> {
   const ref = i.file;

@@ -33033,6 +33033,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-stills.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Closed to every agent (LEDGER 4ox): `order_pictures` ",
+    "refuses `sheet`"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-store.ts",
    "rules": 1,
    "kinds": "all",

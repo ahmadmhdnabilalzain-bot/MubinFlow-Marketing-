@@ -135,26 +135,16 @@ describe("store page", () => {
   });
 });
 
+// No Claude call sees frames of a film (LEDGER 4ox): both moves are shut.
 describe("recordings", () => {
-  it("shows stills and files the one picked by number", async () => {
-    const film = join(dir, "film.mp4");
-    execFileSync("ffmpeg", ["-y", "-v", "error",
-      "-f", "lavfi", "-i", "testsrc=size=960x600:duration=3:rate=10",
-      "-f", "lavfi", "-i", "smptebars=size=960x600:duration=3:rate=10",
-      "-filter_complex", "[0]trim=0:1,loop=30:1:5,setpts=N/10/TB[a];"
-        + "[1]setpts=PTS-STARTPTS[b];[a][b]concat=n=2[v]", "-map", "[v]",
-      "-pix_fmt", "yuv420p", film]);
+  it.each(["sheet", "still"])("%s shows no agent a frame", async (move) => {
     const t = await rig();
-    const ref = await t.upload(new Uint8Array(readFileSync(film)), "mp4");
-    const s = await t.call({ do: "sheet", file: ref });
-    expect(s.output.status, JSON.stringify(s)).toBe("sheet");
-    expect(s.output.candidates.length).toBeGreaterThanOrEqual(2);
-    const k = await t.call({ do: "still", file: ref, n: 2,
-      name: "bars", shows: "the second screen" });
-    expect(k.output.status, JSON.stringify(k)).toBe("filed");
-    expect((await t.filed())[0]!.source).toMatch(/#t=/);
-    const none = await t.call({ do: "still", file: ref, n: 99,
-      name: "x", shows: "nothing there" });
-    expect(none.ok).toBe(false);
-  }, 60_000);
+    const ref = await t.upload(new Uint8Array([0, 0, 0, 24]), "mp4");
+    const r = await t.call({ do: move, file: ref, n: 1,
+      name: "screen", shows: "a screen" });
+    expect(r.output.status).toBe("refused");
+    expect(r.output.why).toMatch(/4ox.*screenshots/);
+    expect(r.output.picture).toBeUndefined();
+    expect(await t.filed()).toEqual([]);
+  });
 });
