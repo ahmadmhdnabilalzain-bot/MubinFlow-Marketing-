@@ -54,14 +54,14 @@ docs/benchmarks/makers/video-index.md	71	e500bada93b6	66472908095d	2	Find which 
 docs/benchmarks/makers/video-kling.md	84	85eb80acc14a	cb4c3278b5ef	1	Record Kling request rules; not a model we use
 docs/benchmarks/makers/video-minimax.md	95	02d3456b2d18	4467f4e74d7d	1	Record MiniMax request fields; not a model we use
 docs/benchmarks/makers/video-muse.md	138	0d2559ffeb70	276f41bfcfd3	1	write a Muse Video prompt, its sound and its Arabic lines
-docs/benchmarks/melissaortarealtor.md	138	9ac58300ad15	ce8d7cb80637	5	Study realtor reels; judge which hooks we can make
-docs/benchmarks/melissaortarealtor-pieces-1.md	243	c39ead5c5740	-	0	Read first three reels: Spanish pitch, montage, prop gag
-docs/benchmarks/melissaortarealtor-pieces-2.md	259	e773fca80aff	-	0	Read donation drive, Target news, intruder skit, lot vision
-docs/benchmarks/melissaortarealtor-pieces-3.md	217	d95879ba7c4b	-	0	Read bullet hook, Walmart update, priced home tour
-docs/benchmarks/melissaortarealtor-pieces-4.md	210	1d955bbb4271	-	0	Read award recap, Spanish listing reel, day-in-life montage
-docs/benchmarks/melissaortarealtor-pieces-5.md	272	0a065950317e	-	0	Read redevelopment pitch, chair meme, car talk, fight hook
-docs/benchmarks/melissaortarealtor-pieces-6.md	267	601d123bf591	-	0	Read food news, Halloween promo, couch talk, scooter tour
-docs/benchmarks/melissaortarealtor-pieces-7.md	134	0f45e5711aec	-	0	Read lip-sync listing reel and price-comparison tour
+docs/benchmarks/reference-realtor.md	139	eb58127791ae	-	6	Study realtor reels; judge which hooks we can make
+docs/benchmarks/reference-realtor-pieces-1.md	243	09387f71fca6	-	1	Read first three reels: Spanish pitch, montage, prop gag
+docs/benchmarks/reference-realtor-pieces-2.md	259	d84aa351fd77	-	1	Read donation drive, Target news, intruder skit, lot vision
+docs/benchmarks/reference-realtor-pieces-3.md	217	afbfc0d2e9cd	-	1	Read bullet hook, Walmart update, priced home tour
+docs/benchmarks/reference-realtor-pieces-4.md	210	e3a8ee79a671	-	1	Read award recap, Spanish listing reel, day-in-life montage
+docs/benchmarks/reference-realtor-pieces-5.md	272	ed2c6656e6af	-	1	Read redevelopment pitch, chair meme, car talk, fight hook
+docs/benchmarks/reference-realtor-pieces-6.md	267	825ba11552fa	-	1	Read food news, Halloween promo, couch talk, scooter tour
+docs/benchmarks/reference-realtor-pieces-7.md	134	7deaebd28cc0	-	1	Read lip-sync listing reel and price-comparison tour
 docs/benchmarks/nike-pieces-1.md	229	1bffd97090fa	-	0	Read Nike posts one to six: shoes, F1, carousels
 docs/benchmarks/nike-pieces-2.md	272	573b33991032	-	0	Read Nike product carousels and a Alphafly teaser
 docs/benchmarks/nike-pieces-3.md	271	fe6bc6de87c0	-	0	Read Nike films: beer spoof, athlete, puppet, Philadelphia

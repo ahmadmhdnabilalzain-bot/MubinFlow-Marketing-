@@ -159,19 +159,19 @@ Old entry, then the later entry, then what was replaced.
   records hold all 35.
 - docs/benchmarks/2pdesigners.md line 80: said the piece was not viewed; a full
   record of it is in pieces-6.
-- docs/benchmarks/advocatesabdullaalawadi.md line 4: said 16 pieces were
+- docs/benchmarks/uae-law-firm-a.md line 4: said 16 pieces were
   viewed; the piece records hold all 33.
-- docs/benchmarks/advocatesabdullaalawadi.md line 107: named Seedance 2.5; film
+- docs/benchmarks/uae-law-firm-a.md line 107: named Seedance 2.5; film
   models are Muse Video 2 or Happy Wan (4pa, 5av).
-- docs/benchmarks/advocatesabdullaalawadi.md line 111: offered stock pictures;
+- docs/benchmarks/uae-law-firm-a.md line 111: offered stock pictures;
   no stock or free-library picture (4uf).
-- docs/benchmarks/advocatesabdullaalawadi.md line 119: said the AI-character
+- docs/benchmarks/uae-law-firm-a.md line 119: said the AI-character
   reading replaces the need for real people; a real person is shown by their
   own photograph, never a generated face.
-- docs/benchmarks/advocatesabdullaalawadi.md line 135: planned the real founder
+- docs/benchmarks/uae-law-firm-a.md line 135: planned the real founder
   and partners as generated faces in Emirati dress with Arabic lip-sync; now
   their own footage only (RULINGS).
-- docs/benchmarks/advocatesabdullaalawadi-pieces-5.md line 158: quoted a
+- docs/benchmarks/uae-law-firm-a-pieces-5.md line 158: quoted a
   lawyer's first name although the study hides names; now hidden (public
   repository).
 - docs/benchmarks/agency-ops/operating-model-b.md line 16: listed as lacking
@@ -183,21 +183,21 @@ Old entry, then the later entry, then what was replaced.
   and nothing buys one (4qr).
 - docs/benchmarks/agency-ops/operating-model-b.md line 199: same: the check
   expected a change-order route for another round.
-- docs/benchmarks/albanna_advocates.md line 4: said 8 pictures were viewed; the
+- docs/benchmarks/uae-law-firm-b.md line 4: said 8 pictures were viewed; the
   piece records hold all 24.
-- docs/benchmarks/albanna_advocates.md line 16: said one Russian caption and no
+- docs/benchmarks/uae-law-firm-b.md line 16: said one Russian caption and no
   Chinese; the records show two Russian and one Chinese.
-- docs/benchmarks/albanna_advocates.md line 85: asked for a named editor or
+- docs/benchmarks/uae-law-firm-b.md line 85: asked for a named editor or
   review of Russian; no human review is ours (4no, 5bf).
-- docs/benchmarks/albanna_advocates.md line 99: said the AI-character reading
+- docs/benchmarks/uae-law-firm-b.md line 99: said the AI-character reading
   replaces the need for real people; a real person is shown by their own
   photograph.
-- docs/benchmarks/albanna_advocates.md line 113: planned generated faces for
+- docs/benchmarks/uae-law-firm-b.md line 113: planned generated faces for
   named lawyers, some in Emirati dress, and a consent for a look-alike; now
   real photographs only (RULINGS).
-- docs/benchmarks/albanna_advocates-pieces-1.md line 155: left the start of a
+- docs/benchmarks/uae-law-firm-b-pieces-1.md line 155: left the start of a
   lawyer's first name in a quoted caption; now hidden (public repository).
-- docs/benchmarks/albanna_advocates.md line 107: piece records call stock
+- docs/benchmarks/uae-law-firm-b.md line 107: piece records call stock
   imagery enough; the study now says we generate instead (no stock, README).
 - docs/benchmarks/apple.md line 6: named six record files; there are seven.
 - docs/benchmarks/apple.md line 80: named Seedance 2.5 (not an allowed film
@@ -294,3 +294,22 @@ Old entry, then the later entry, then what was replaced.
   now: "Make a still at the size needed. Upscale only a finished still, for
   print past the model's largest size, last, inventing no detail; never a face
   or a film."; why: Upscaling: one wording everywhere (lead, sweep 7 ruling 1).
+- docs/benchmarks/uae-law-firm-a.md
+- docs/benchmarks/uae-law-firm-a-pieces-1.md
+- docs/benchmarks/uae-law-firm-a-pieces-2.md
+- docs/benchmarks/uae-law-firm-a-pieces-3.md
+- docs/benchmarks/uae-law-firm-a-pieces-4.md
+- docs/benchmarks/uae-law-firm-a-pieces-5.md
+- docs/benchmarks/uae-law-firm-a-pieces-6.md
+- docs/benchmarks/uae-law-firm-b.md
+- docs/benchmarks/uae-law-firm-b-pieces-1.md
+- docs/benchmarks/uae-law-firm-b-pieces-2.md
+- docs/benchmarks/uae-law-firm-b-pieces-3.md
+- docs/benchmarks/uae-law-firm-b-pieces-4.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.
+
+Renamed sources in this unit: the rows carry the hash after a scripted
+name substitution on the text audited earlier; they were not reread.

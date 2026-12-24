@@ -238,15 +238,15 @@ One entry a fault. Line numbers are those before the mend.
   Cited absent `google-film.ts`; removed.
 - `docs/benchmarks/makers/video-index.md` line 19.
   Cited absent `google-film.ts`; removed.
-- `docs/benchmarks/melissaortarealtor.md` line 90.
+- `docs/benchmarks/reference-realtor.md` line 90.
   Offered Remotion, which is not used; removed.
-- `docs/benchmarks/melissaortarealtor.md` line 94.
+- `docs/benchmarks/reference-realtor.md` line 94.
   Offered Seedance 2.5; now Muse Video 2 or Happy Wan.
-- `docs/benchmarks/melissaortarealtor.md` line 98.
+- `docs/benchmarks/reference-realtor.md` line 98.
   Offered lip-sync as a separate step; removed, client films it.
-- `docs/benchmarks/melissaortarealtor.md` line 107.
+- `docs/benchmarks/reference-realtor.md` line 107.
   Offered generated music; none until the agency plan.
-- `docs/benchmarks/melissaortarealtor.md` line 120.
+- `docs/benchmarks/reference-realtor.md` line 120.
   A character holding the presenter's face; now an invented adult character,
   never a real face.
 - `docs/benchmarks/makers/fal-catalogue.md` line 11.
@@ -317,3 +317,18 @@ One entry a fault. Line numbers are those before the mend.
   "Make a still at the size needed. Upscale only a finished still, for print
   past the model's largest size, last, inventing no detail; never a face or a
   film."; why: Upscaling: one wording everywhere (lead, sweep 7 ruling 1).
+- docs/benchmarks/reference-realtor.md
+- docs/benchmarks/reference-realtor-pieces-1.md
+- docs/benchmarks/reference-realtor-pieces-2.md
+- docs/benchmarks/reference-realtor-pieces-3.md
+- docs/benchmarks/reference-realtor-pieces-4.md
+- docs/benchmarks/reference-realtor-pieces-5.md
+- docs/benchmarks/reference-realtor-pieces-6.md
+- docs/benchmarks/reference-realtor-pieces-7.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.
+
+Renamed sources in this unit: the rows carry the hash after a scripted
+name substitution on the text audited earlier; they were not reread.

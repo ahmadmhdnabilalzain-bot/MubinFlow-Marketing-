@@ -145,3 +145,11 @@
   cinematic rate.
 - docs/benchmarks/capability-gaps-2.md: the PT17 pass line read "Pass:
   expected to fail at first. Pass:"; now "Expected to fail at first. Pass:".
+- docs/benchmarks/bm4-summary.md
+- docs/benchmarks/bm5-summary.md
+- docs/benchmarks/capability-gaps-2.md
+- docs/benchmarks/capability-gaps.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.

@@ -6,8 +6,8 @@ docs/benchmarks/binghatti.md	136	f8f32848e06d	994d370a74d4	6	Sets what agents ne
 docs/benchmarks/bm1-gemini-cost.md	15	7034cc02c1ca	-	0	Records Gemini calls, tokens and ceiling cost of one study run.
 docs/benchmarks/bm1-summary.md	52	6fb5490d1bfc	-	1	Sums the sport sector standard and names the capability gaps.
 docs/benchmarks/bm3-summary.md	77	19ada3db6ad8	79afacd6ff5f	2	Sums food and coffee accounts and how to close five gaps.
-docs/benchmarks/bm4-summary.md	101	e1ae0a75abce	33241515b8ff	6	Sums real estate accounts, gaps and what the app can do today.
-docs/benchmarks/bm5-summary.md	100	7e83eec2d092	f3e52dbde25e	3	Sums law, jewellery and design accounts and the gaps to close.
+docs/benchmarks/bm4-summary.md	101	e1ae0a75abce	fca2bdaa793f	7	Sums real estate accounts, gaps and what the app can do today.
+docs/benchmarks/bm5-summary.md	100	7e83eec2d092	5eea41fd6b2c	4	Sums law, jewellery and design accounts and the gaps to close.
 docs/benchmarks/bmwmiddleeast.md	94	c64874c323c8	f83c800f8d7d	2	Sets what agents need to match a car brand account.
 docs/benchmarks/bmwmiddleeast-pieces-1.md	240	d9335a4534f6	-	0	Records six car carousels as seen, for style reference.
 docs/benchmarks/bmwmiddleeast-pieces-2.md	272	309a8f275ab2	-	0	Records car carousels and two reels, one creator-style day.
@@ -24,8 +24,8 @@ docs/benchmarks/business-kit/kit-items.md	198	3f8605b7ade3	f444b7773bbe	5	Sets p
 docs/benchmarks/business-kit/print-and-formats.md	191	eeac7313de8f	77134c3d021c	6	Sets print spec, editable formats and allowed libraries for kits.
 docs/benchmarks/business-kit/profile-structure.md	190	55c6c886745a	59f72625cd25	4	Orders a company profile by sector and language edition.
 docs/benchmarks/business-kit/sources.md	55	ab5561f30990	-	0	Records the sources the business kit study read.
-docs/benchmarks/capability-gaps-2.md	241	6bf85468dc6e	bc18a231679d	9	Lists gaps eleven to twenty and the client inputs apart.
-docs/benchmarks/capability-gaps.md	213	c07366eeae12	f54c14514267	9	Ranks what the studied accounts need and how to prove it.
+docs/benchmarks/capability-gaps-2.md	241	6bf85468dc6e	ebb0ea88b6a9	10	Lists gaps eleven to twenty and the client inputs apart.
+docs/benchmarks/capability-gaps.md	213	c07366eeae12	7abd64c1963b	10	Ranks what the studied accounts need and how to prove it.
 docs/benchmarks/costacoffeeuae-pieces-2.md	287	bc5a9dfa8005	-	0	Records coffee chain fitness reels and offer stills as seen.
 docs/benchmarks/costacoffeeuae-pieces-3.md	263	ce69cf494df9	-	0	Records fitness series and cake partnership reels as seen.
 docs/benchmarks/costacoffeeuae-pieces-4.md	225	d3f9bba00353	-	0	Records festive stills, staff skits and app advert reel.
