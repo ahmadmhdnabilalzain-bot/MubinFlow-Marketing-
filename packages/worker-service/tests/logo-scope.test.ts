@@ -41,7 +41,7 @@ async function run() {
 }
 
 describe("a logo order reaches no naming and no packaging (4wy)", () => {
-  it("goes from payment to the routes and delivers neither", async () => {
+  it("no 4wy: goes from payment to the routes, delivers neither", async () => {
     const r = await run();
     await r.tick();
     const kinds = async () => (await r.ev.list("cafe", "L1"))

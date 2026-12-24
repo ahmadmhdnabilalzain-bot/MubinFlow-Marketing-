@@ -1,7 +1,7 @@
 # Rubric (course upgrade): crm-email-specialist
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 Client sends (4uf): we plan and send none, so no mark is for planning a
 client's campaign; marks are for the advice and the refusals.

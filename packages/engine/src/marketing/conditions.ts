@@ -58,7 +58,7 @@ export function marketingConditions(input: MarketingConditionsInput):
 
 const JobFacts = z.object({
   scenario: z.enum(["new", "upgrade"]).optional(),
-  motion: z.enum(["static", "3d", "animated"]).optional(),
+  motion: z.enum(["live-3d", "film", "made-3d"]).optional(),
   brand: z.enum(["existing", "none"]).optional(),
   brandConfirmed: z.boolean().optional(),
   brandGuidelinesOrdered: z.boolean().optional(),
@@ -68,7 +68,7 @@ const JobFacts = z.object({
  * upgrades a site that exists, and the motion the client chose. */
 export type MarketingJobFacts = {
   scenario?: "new" | "upgrade";
-  motion?: "static" | "3d" | "animated";
+  motion?: "live-3d" | "film" | "made-3d";
   /** The signed intake's brand source (LEDGER 4lu): an existing brand
    * (and whether the client confirmed it) or none; and whether the
    * order includes a brand-guidelines document. */
@@ -87,7 +87,7 @@ export function marketingClientFacts(languages: readonly string[],
   return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
     ...(cameBy === "proposal" ? ["came-by-proposal"] : []),
     ...(f.scenario === "upgrade" ? ["site-is-upgrade"] : []),
-    ...(f.motion === "3d" || f.motion === "animated"
+    ...(f.motion === "film" || f.motion === "made-3d"
       ? ["motion-is-moving"] : []),
     ...(f.brand === "existing" && f.brandConfirmed === true
       ? ["brand-is-existing"] : []),

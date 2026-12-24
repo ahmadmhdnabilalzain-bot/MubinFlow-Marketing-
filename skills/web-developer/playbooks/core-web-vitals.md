@@ -101,7 +101,7 @@ sub-parts by share and act on the largest:
 Invented case: origin LCP 3.0 s = first byte 1.2, load delay 0.2, load
 time 1.0, render delay 0.6. First byte is 40%: first fix is edge caching
 of the HTML with a Dubai location, measured by first byte under 0.6 s
-from a UAE phone. Second: ask for page-level data for the three
+in field data from UAE visitors. Second: ask for page-level data for the three
 templates. Third in rank: load time, an image-size pass.
 
 ## LCP

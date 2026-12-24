@@ -75,46 +75,46 @@ begins 99; "Same-day AC service" 150; "in Abu Dhabi and Al Ain" 195;
 
 ```
 E01 0-360   photo    scale     100>104 %     linear
-E02 4-16    hook.1   y         77>0 px       ease.enter
-E03 7-19    hook.2   y         77>0 px       ease.enter
+E02 3-15    hook.1   y         77>0 px       ease.enter
+E03 6-18    hook.2   y         77>0 px       ease.enter
 E04 84-90   hook.*   opacity   1>0           linear
 E05 84-90   hook.*   y         0>-12 px      ease.exit
 E06 97-106  logo     opacity   0>1           linear
 E07 97-112  logo     scale     96>100 %      (0.05,0.7,0.1,1)
-E08 148-154 claim    opacity   0>1           linear
-E09 148-160 claim    y         24>0 px       ease.enter
-E10 197-206 chip.1   y         24>0 px       ease.enter
-E11 200-209 chip.2   y         24>0 px       ease.enter
-E12 197-203 chip.1   opacity   0>1           linear
-E13 200-206 chip.2   opacity   0>1           linear
+E08 147-153 claim    opacity   0>1           linear
+E09 147-159 claim    y         24>0 px       ease.enter
+E10 192-201 chip.1   y         24>0 px       ease.enter
+E11 195-204 chip.2   y         24>0 px       ease.enter
+E12 192-198 chip.1   opacity   0>1           linear
+E13 195-201 chip.2   opacity   0>1           linear
 E14 264-270 claim.*  opacity   1>0           linear
-E15 268-274 cta      opacity   0>1           linear
-E16 268-282 cta      scale     0>100 %       spring k200 c20 d14
+E15 267-273 cta      opacity   0>1           linear
+E16 267-281 cta      scale     0>100 %       spring k200 c20 d14
 E17 300-312 url      opacity   0>1           linear
 E18 300-312 url      y         24>0 px       ease.enter
 ```
 
-Beat lines: B1 0-90 lead hook; B2 90-148 lead logo (hit frame 110,
-hold to 148); B3 148-270 lead claim then chips; B4 268-300 lead cta;
+Beat lines: B1 0-90 lead hook; B2 90-147 lead logo (hit frame 110,
+hold to 147); B3 147-270 lead claim then chips; B4 268-300 lead cta;
 B5 300-360 end card, 60 frames (2 s).
 
 Reasons (selected):
 
 - E02, E03: the hook is the lead of beat 1. In frame is word start 6
-  minus 2 (the title sheet rule), the two lines stagger by 3 frames. The
+  minus 3 (the title sheet rule), the two lines stagger by 3 frames. The
   mask rise (the line comes up from a clipped box) is the house style;
   77 px is the line height. Check: largest step `77 x 0.41` = 32 px, under
   the 43 px unblurred limit (4 per cent of 1080 pixels wide).
-- E04, E05: hook rests at frame 19. Seven words: reading time 0.3 + 7 x
-  0.25 = 2.05 s = 62 frames, so exit at 81 or later; exit at 84 holds it
-  65 frames.
+- E04, E05: hook rests at frame 18. Seven words: reading time 0.3 + 7 x
+  0.25 = 2.05 s = 62 frames, so exit at 80 or later; exit at 84 holds it
+  66 frames.
 - E07: the logo is guarded, so scale is uniform, 96 to 100 per cent,
   emphasized decelerate; 15 frames; the sound hit is placed on frame
   110 (99 per cent). Check the final frame against the artwork.
-- E09: claim starts 2 frames before its first word (150 - 2 = 148).
-  Four words, 39 frames reading time, rest at 160, holds to 264.
+- E09: claim starts 3 frames before its first word (150 - 3 = 147).
+  Four words, 39 frames reading time, rest at 159, holds to 264.
 - E10 to E13: chips are one group (same direction, curve and length,
-  3 frames apart). They are support until frame 209 and the claim
+  3 frames apart). They are support until frame 204 and the claim
   stays still beneath.
 - E16: spring `k200 c20`, 4.3 per cent overshoot, peak scale 1.043 on a
   760 px button is 793 px, leaving 143 px each side. Check against the

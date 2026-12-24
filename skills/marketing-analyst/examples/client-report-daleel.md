@@ -141,4 +141,4 @@ decides.
 | To | What they do next | By |
 |---|---|---|
 | `managing-director` | Reviewed; no further step | 2026-04-06 |
-| `account-manager` | Prepare it for release to Khalid | 2026-04-08 |
+| `account-manager` | Show it to Khalid (released when shown) | 2026-04-08 |

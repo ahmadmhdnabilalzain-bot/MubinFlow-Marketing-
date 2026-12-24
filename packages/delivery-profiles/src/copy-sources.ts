@@ -13,6 +13,9 @@ export const COPY_SOURCES: Record<string, Source> = {
   "meta-fb-feed": row("Traffic image ad specs on Facebook Feed",
     "https://www.facebook.com/business/ads-guide/update/image/"
     + "facebook-feed/link-clicks"),
+  "meta-reels": row("Video ad specs, Instagram Reels",
+    "https://www.facebook.com/business/ads-guide/update/video/"
+    + "instagram-reels"),
   "tt-topview": row("TopView ad specifications",
     "https://ads.tiktok.com/resources/help/article/"
     + "tiktok-reservation-topview"),

@@ -193,9 +193,9 @@ File: hiring-onboarding.md
 ### Q22
 Who presents at a quarterly review, and what does the agent do?
 
-Expected: A person presents (the Managing Director for the owner, the account
-manager for a client). The agent cannot attend; it prepares the one-page
-decision, evidence, hard-questions sheet, speaker notes and the record.
+Expected: Only the owner presents, and only at a meeting the owner holds; a
+client gets the written report. The agent cannot attend; it prepares the
+one-page decision, evidence, hard-questions sheet, speaker notes and the record.
 
 File: reviews-in-the-room.md
 

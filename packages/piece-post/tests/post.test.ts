@@ -47,7 +47,7 @@ function rig(over: Partial<Seams> = {}) {
 }
 const slot: Slot = { id: "s1", date: "2027-01-05", time: "19:30" };
 const one = async () => {
-  const [spec] = await planPackage("twice-a-week", writer);
+  const [spec] = await planPackage("four-a-week", writer);
   return pieceOf(spec!, "instagram");
 };
 
@@ -111,7 +111,7 @@ describe("one piece", () => {
   });
 
   it("refuses a missing cover on a film", async () => {
-    const specs = await planPackage("twice-a-week", writer);
+    const specs = await planPackage("four-a-week", writer);
     const reel = pieceOf(specs.find((s) => s.kind === "reel")!, "tiktok");
     const bare = { ...reel, cover: null };
     const r = await postPiece(bare, approve(reel), slot, rig().seams);
@@ -143,7 +143,7 @@ describe("one piece", () => {
   });
 
   it("keeps YouTube for films", async () => {
-    const specs = await planPackage("twice-a-week", writer);
+    const specs = await planPackage("four-a-week", writer);
     const pic = specs.find((s) => s.kind === "picture")!;
     const p = pieceOf(pic, "youtube");
     const r = await postPiece(p, approve(p), slot, rig().seams);
@@ -158,36 +158,36 @@ describe("one piece", () => {
   });
 });
 
-describe("a period of 9 posts from a package plan", () => {
-  it("schedules all nine, each on its own day", async () => {
-    const specs = await planPackage("twice-a-week", writer);
-    expect(specs).toHaveLength(9);
+describe("a period of 16 posts from a package plan", () => {
+  it("schedules all sixteen, each on its own day", async () => {
+    const specs = await planPackage("four-a-week", writer);
+    expect(specs).toHaveLength(16);
     const nets: Network[] = ["instagram", "tiktok", "youtube"];
     let f = 0;
     const pieces = specs.map((s) => pieceOf(s, s.kind === "reel"
       || s.kind === "motion" ? nets[f++ % 3]! : "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
-    const slots = periodSlots(PERIOD, 9);
+    const slots = periodSlots(PERIOD, 16);
     const { c, seams, log } = rig();
     const out = await postPeriod(pieces, approvals, slots, seams);
-    expect(out.filter((r) => r.ok)).toHaveLength(9);
-    expect(new Set(slots.map((s) => s.date)).size).toBe(9);
-    expect(log.rows.size).toBe(9);
+    expect(out.filter((r) => r.ok)).toHaveLength(16);
+    expect(new Set(slots.map((s) => s.date)).size).toBe(16);
+    expect(log.rows.size).toBe(16);
     const total = Object.values(c).reduce((n, x) => n + x.sent.length, 0);
-    expect(total).toBe(9);
+    expect(total).toBe(16);
     for (const s of slots) {
       expect(s.date >= "2027-01-01" && s.date <= "2027-01-31").toBe(true);
     }
   });
 
-  it("one refusal leaves the other eight scheduled", async () => {
-    const specs = await planPackage("twice-a-week", writer);
+  it("one refusal leaves the other fifteen scheduled", async () => {
+    const specs = await planPackage("four-a-week", writer);
     const pieces = specs.map((s) => pieceOf(s, "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
     pieces[3] = { ...pieces[3]!, file: bytes("tampered") };
-    const out = await postPeriod(pieces, approvals, periodSlots(PERIOD, 9),
+    const out = await postPeriod(pieces, approvals, periodSlots(PERIOD, 16),
       rig().seams);
-    expect(out.filter((r) => r.ok)).toHaveLength(8);
+    expect(out.filter((r) => r.ok)).toHaveLength(15);
     expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
   });
 });
@@ -225,7 +225,7 @@ describe("posting-only scope", () => {
 
 describe("a story (4nm)", () => {
   const story = async () => {
-    const specs = await planPackage("twice-a-week", writer, {}, ["x"],
+    const specs = await planPackage("four-a-week", writer, {}, ["x"],
       ["en"], 1);
     return pieceOf(specs.find((s) => s.kind === "story")!, "instagram");
   };
@@ -253,13 +253,13 @@ describe("a story (4nm)", () => {
 
 describe("slots over a period of any length (LEDGER 4nr)", () => {
   it("spreads 9 slots over 45 days across a year end, none outside", () => {
-    const slots = periodSlots("2026-12-20-45d", 9);
-    expect(slots).toHaveLength(9);
+    const slots = periodSlots("2026-12-20-45d", 16);
+    expect(slots).toHaveLength(16);
     expect(slots[0]!.date).toBe("2026-12-20");
     for (const s of slots) {
       expect(s.date >= "2026-12-20" && s.date <= "2027-02-02").toBe(true);
     }
-    expect(new Set(slots.map((s) => s.date)).size).toBe(9);
+    expect(new Set(slots.map((s) => s.date)).size).toBe(16);
     expect(slots.some((s) => s.date.startsWith("2027-01"))).toBe(true);
   });
   it("starts no sooner than `from`, and gives none for a month", () => {

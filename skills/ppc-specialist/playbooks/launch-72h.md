@@ -45,9 +45,9 @@ stops, export access to platform reports.
   check, not a pause. Escalate when the account approaches its spending
   limit ([bids and budgets](../frameworks/meta-bid-and-budget.md))
   [judgment].
-- Zero conversions after spend of 3 times target CPA with tracking
-  confirmed firing: do not panic; check the funnel (page, form, reply)
-  before touching bids [judgment].
+- No conversion after spend of 2 times target CPA: alert, then check
+  tracking and the funnel (page, form, reply). At 3 times (and 7 days
+  for an ad), with tracking confirmed firing, pause.
 - Disapproval: go to [disapproval](disapproval.md).
 - Click-through very high with no sessions: check final URLs and invalid
   traffic.

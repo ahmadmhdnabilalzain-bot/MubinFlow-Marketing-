@@ -19,7 +19,8 @@ voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
   2. <fact>
 - Facts not confirmed (never stated): <list>
 - Approved by: <name, role>, <time>; posted by: <name>, <time>
-- Languages: English and Arabic, same facts, Arabic Editor-read
+- Languages: <the client's chosen languages>, same facts; Arabic is
+  Arabic Editor-read
 
 ## Statement (four sentences)
 
@@ -29,7 +30,7 @@ voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
    route, private channel>."
 4. When we will update: "We will update this post by <time> <date>."
 
-## Arabic (same four sentences, read by the Arabic Editor)
+## Arabic, where chosen (same four sentences, Arabic Editor-read)
 
 Marked unreviewed until read. Unreviewed Arabic is a draft and is never
 posted. The Arabic Editor reads at any hour; until it is read and released,
@@ -66,8 +67,9 @@ today." Not stated: cause, "safe", numbers beyond two, refunds.
 - On YouTube blocked words and links also apply to Community posts
   [S15050], so a filter set for the incident can hide replies to the
   statement; check before posting.
-- Arabic and English are two posts or two paragraphs of the same
-  facts; the Arabic is read by the Arabic Editor before posting.
+- Where both are chosen, Arabic and English are two posts or two
+  paragraphs of the same facts; the Arabic is read by the Arabic
+  Editor before posting.
 
 ## Advanced method: the fact ledger
 

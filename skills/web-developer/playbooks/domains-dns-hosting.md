@@ -73,16 +73,18 @@ change (4rz).
      electronic-marketing file of the
      [compliance](../../compliance/SKILL.md) pack). We sell no email
      campaigns; the client's mail provider handles that set-up.
-   Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
-   as pass.
+   Done when the client's test message to a Gmail inbox shows SPF,
+   DKIM and DMARC as pass.
 9. **Hosting location.** Choose near visitors: UAE regions exist at AWS
    (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central Abu Dhabi
    restricted); Google Cloud lists no UAE region (the nearest is outside the
    UAE). [S119][S120][S121] A CDN with a Dubai city location covers static
    assets. [S122] AWS's regions table, read 2026-12-14, lists Middle East (UAE)
-   `me-central-1`. [S18920] Measure from UAE mobile.
-10. **Verify.** Check the live site from two networks, the
-    certificate chain, the redirect from `www` to apex (or the reverse),
+   `me-central-1`. [S18920] Judge from field data
+   for UAE visitors; no UAE phone is here.
+10. **Verify.** Check the live site from here and ask the client to
+    check from their own network; check the certificate chain,
+    the redirect from `www` to apex (or the reverse),
     email tests, and the old host kept for a week as fallback.
 11. **Document** the record sheet and renewal dates in the hand-over
     notes.

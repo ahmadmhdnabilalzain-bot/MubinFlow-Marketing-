@@ -63,7 +63,7 @@ steps add weeks (see [UAE angle](../uae.md)).
 
 - Forecast cash weekly for 6 weeks, and review receivables against
   payables weekly; chase anything past 60 days and treat 45 as the
-  trigger for a first call [S5]. [judgment]
+  trigger for a first written chase [S5]. [judgment]
 - Clients pay the full price before work (4qs), so there is no 50% start
   and no balance. The ageing steps below serve failed payments only.
 - Reserve: three months of fixed costs in cash. Below two, stop
@@ -104,9 +104,8 @@ not due.
    time, a month late, two months late. Put cash after each month-end
    against any bank limit or facility. Done when the lowest cash and
    the share of the limit used are written for each case.
-5. Offer no longer terms in return for paying what is already due.
-   Longer terms are priced only by the owner's fixed price (see net 90
-   below).
+5. Offer no terms in return for paying what is already due: the next
+   order is paid in full in advance (4qs; see net 90 below).
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.
 
@@ -114,7 +113,7 @@ Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30.
 On 13 December 2026: A101 (30 September) 44 days overdue, A102
 (31 October) 13 days overdue, A103 (13 November) due today. Overdue
 AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
-A101, day 7 call for A102. The agency's other inflows are AED 110,000
+A101, day 7 note for A102. The agency's other inflows are AED 110,000
 a month, outgoings AED 150,000, cash AED 60,000, facility limit
 AED 80,000.
 - On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
@@ -122,8 +121,8 @@ AED 80,000.
 - A month late: 31 December AED 20,000; 31 January AED 106,000.
 - Two months late: 31 December AED 20,000; 31 January AED -20,000, so
   AED 20,000 (25%) of the limit is used.
-Reply to the client: pay A101 and A102 this week; then a 45-day term
-can be quoted on a new sheet. The facility holds in every case, so no
+Reply to the client: pay A101 and A102 this week; the next order is
+paid in full in advance (4qs). The facility holds in every case, so no
 hire is delayed on this client alone.
 
 ## Fee receivable at net 90

@@ -49,8 +49,9 @@ the render-route decision on file, the QA report with the gate.
 
 ## Quality gate
 
-- Option list works by keyboard and screen reader with the canvas
-  removed; the price is HTML text.
+- Option list works by keyboard with the canvas removed and reads in
+  the accessibility tree (no screen reader is run); the price is HTML
+  text.
 - Every valid configuration renders (test loop with screenshots);
   invalid ones cannot be reached.
 - Page price equals server price for each tested configuration.
@@ -68,8 +69,8 @@ Sharjah Cycle Works, an invented custom road-bike workshop. Options:
 frame colour (5), wheels (3), saddle (2), bar tape (3): 90
 combinations. Base price AED 6,900; options AED 0 to 4,200.
 
-- Route A would need 90 combinations times 3 angles, 270 images: too
-  many to render and a weak "turn it" feel. The client wants free orbit
+- Route A would need 90 combinations times 3 angles, 270 images: near
+  its limit and a weak "turn it" feel. The client wants free orbit
   and wheel close-ups, so Route B, with Route D on phones: the phone
   loads three still angles of the chosen build and a "Rotate in 3D"
   button.
@@ -94,8 +95,8 @@ combinations. Base price AED 6,900; options AED 0 to 4,200.
 ## Choosing
 
 - **Route A (images)**: few independent options and fixed angles; the
-  image total (angles times combinations) is under a few dozen. Does
-  not fit 90 combinations or a free orbit.
+  image total (angles times combinations) is under about 300. Does not
+  fit a free orbit.
 - **Route B (real-time)**: many options, a free camera, wheel close-ups.
   Does not fit a weak-phone audience on its own; pair it with Route D.
 - **Route D (hybrid)**: real-time on desktop, three stills and a

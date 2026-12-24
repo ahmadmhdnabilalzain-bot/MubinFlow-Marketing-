@@ -42,8 +42,7 @@ How you check, with your own tools only:
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).
-- Check: no `site_check` id covers it; read the styles and scene code
-  (`setClearColor`, `scene.background`) with `site_workspace`: zero.
+- Check: `site_check` `pure white`.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand

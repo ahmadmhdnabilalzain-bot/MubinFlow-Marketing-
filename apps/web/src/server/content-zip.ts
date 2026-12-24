@@ -2,6 +2,9 @@
 // the client takes the finished posts and reels as one zip, organised
 // for any scheduling tool, and is told plainly that the agency does not
 // post them. A zip of stored entries, no dependency.
+import { createHash } from "node:crypto";
+import rejected from "../../../../org/rejected-pieces.json" with {
+  type: "json" };
 import { crc32 } from "node:zlib";
 import { marketingClientArabicShown, marketingClientLine }
   from "@payroll/contract";
@@ -113,6 +116,8 @@ export function zipOf(entries: Entry[]): Buffer {
   return Buffer.concat([...locals, cd, end]);
 }
 
+const REJECTED = new Set(rejected.sha256);
+
 /** The package for a client, or the reason it is not given: nothing
  * is handed over before the order is paid, and an empty package is no
  * package. */
@@ -121,5 +126,10 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
   if (!o.paid) return { ok: false, reason: "the order is not paid yet" };
   if (o.pieces.length === 0) return { ok: false,
     reason: "there is no finished content to download yet" };
+  // LEDGER 4zs, 4zu: nothing of a refused piece is used again
+  const refused = o.pieces.flatMap((p) => p.files).find((f) =>
+    REJECTED.has(createHash("sha256").update(f.bytes).digest("hex")));
+  if (refused) return { ok: false, reason: `${refused.name} is a picture `
+    + "the owner refused, and it is not used again" };
   return { ok: true, zip: zipOf(contentEntries(o.pieces)) };
 }

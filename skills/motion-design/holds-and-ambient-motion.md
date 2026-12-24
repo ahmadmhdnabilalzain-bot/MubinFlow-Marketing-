@@ -44,8 +44,8 @@ one or two; the more you stack the busier the hold.
 - **Light**: a slow soft sweep or glow whose opacity changes by 3 to 6
   per cent over 45 to 90 frames. Total frame luminance changes by under
   2 per cent a second: no flash question arises.
-- **Particles**: not drawn by code (lettering only); only those in a
-  supplied or generated plate.
+- **Particles**: in a supplied or generated plate, or code particles
+  moving over a real picture and never forming one.
 - **Grain** alone passes the identical-frame test but is not
   perceived as life; pair it with one of the above.
 

@@ -47,11 +47,11 @@ File: checklists/uae-hiring-and-exit-steps.md
 ### Q6
 How is a package priced, and what is quoted apart from it?
 
-Expected: The Costing Analyst's total API cost for the exact package times
-five, in AED, rounded up to AED 10; no margin of the agent's own and no
-minimum until the owner sets one. Ad spend, permits, third-party licences
-and printing are separate lines at cost, not multiplied. The client sees
-kinds and counts, never a model or tool.
+Expected: The owner's fixed price (4hj, 4ho), never cost times a number (4ml);
+an item in no table has no price until the owner sets one; the cost sheet
+stays internal. Ad spend is the client's own; permits, third-party licences
+and printing are separate lines at cost. The client sees kinds and counts,
+never a model or tool.
 
 File: frameworks/ai-agency-pricing.md
 
@@ -59,7 +59,8 @@ File: frameworks/ai-agency-pricing.md
 Who attends a pitch with a fee above AED 20,000 a month, and may an
 avatar present?
 
-Expected: The owner with the Account Manager; no, a generated presenter
+Expected: The Account Manager, with price and legal terms settled beforehand;
+no, a generated presenter
 may not stand in for the agency in a pitch, review or public talk.
 
 File: playbooks/rooms-and-representation.md

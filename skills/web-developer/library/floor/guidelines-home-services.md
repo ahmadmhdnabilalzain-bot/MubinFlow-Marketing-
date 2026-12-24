@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## Sector: home-services
 
@@ -14,8 +14,8 @@ A changed study file makes this stale: rerun the step. Study hash:
   in a fixed bar or at the foot of the menu.
   Gate: page-capture. Sites: orkin.com, bellhop.com.
 
-- **home-zip-first-control** (interaction): A ZIP, area or price-check control
-  sits in the first screen, so the visitor can start without opening a menu.
+- **home-zip-first-control** (interaction): An area or price-check control sits
+  in the first screen, so the visitor can start without opening a menu.
   Gate: page-capture. Sites: orkin.com, fantasticservices.com.
 
 - **home-service-tiles** (layout): The services appear under the first screen as
@@ -27,9 +27,9 @@ A changed study file makes this stale: rerun the step. Study hash:
   known before the visitor starts.
   Gate: page-capture. Sites: bellhop.com, fantasticservices.com.
 
-- **home-real-staff-photos** (imagery): Pictures show the client's own staff, in
-  uniform and on real jobs, with their vehicles where relevant, not stock people
-  or unedited generated images.
+- **home-real-staff-photos** (imagery): Staff and vehicles shown as the client's
+  own come from the client's photographs; a generated scene may show the work
+  but never poses as their people; no stock.
   Gate: picture. Sites: orkin.com, fantasticservices.com.
 
 - **home-menu-ends-book** (phone): A quote or book action stays reachable on the

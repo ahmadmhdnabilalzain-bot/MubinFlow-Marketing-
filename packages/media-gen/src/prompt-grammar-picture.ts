@@ -11,7 +11,8 @@ import {
   type PictureSpec,
 } from "./prompt-types";
 
-/** Every picture is Nano Banana 3 (LEDGER 4pc). */
+/** One prompt grammar for every picture, written for Nano Banana 3;
+ * TODO: none yet for the other two allowed models (LEDGER 4zm). */
 const ROUTE: Record<PictureKind, string> = {
   "photo": "nano-banana", "product": "nano-banana",
   "edit": "nano-banana", "background": "nano-banana",

@@ -38,8 +38,8 @@ Lines that do not apply are marked N/A, not scored.
 ## Pass mark
 
 - No 0 on any line.
-- Mean of scored lines at least 2.0 for hand-off; at least 2.5 for a
-  pitch or flagship piece. [judgment]
+- Mean of scored lines at least 2.7 (90 of 100, the one pass mark,
+  LEDGER 4uc), for every piece.
 - Lines 1 to 3 each at least 2.
 
 ## Process
@@ -72,7 +72,7 @@ Brand timing: [distinctive assets][da]. Hero story, five parts:
 
 ## Choosing
 
-- A flagship or pitch piece: all scored lines, mean 2.5 or better.
+- A flagship or pitch piece: all scored lines, mean 2.7 or better.
 - A routine post: lines 1, 4 or 5, 11 and 12, the rest N/A. Not all
   thirteen lines.
 - A piece with only one language: line 5 is N/A, not 0.

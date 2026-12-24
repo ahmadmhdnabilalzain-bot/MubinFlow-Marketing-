@@ -84,7 +84,7 @@ refused row, fault and cause; "nine in ten" is a target.
 File: `audit-first-attempt.md`
 
 ### QB15
-What three lines does the person in the client meeting never move?
+What three lines does the person who faces the client never move?
 
 Expected answer: cost outside the signed estimate, consent for any face or
 voice, truth about the product and results.

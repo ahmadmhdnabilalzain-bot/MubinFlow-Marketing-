@@ -101,7 +101,7 @@ shows spam rate 0.18 per cent: above 0.10, below 0.30. Unique clicks 4.1 per
 cent of delivered, up from 3.6; orders from the CRM 61 (AED 8,400). Reading:
 healthy outcomes, one early warning. 31 per cent of sends went to people with
 no click in 180 days, and the extra complaints sit there. Action: the CRM and
-email specialist suppresses the sunset pool from promotional sends and runs one
+email specialist advises the client to suppress the sunset pool and send one
 "still want this?" email to those in it who gave consent (none to the others);
 owner and date set; recheck spam rate in two sends. Gap named: Apple Mail opens
 are not used, and the dashboard covers only mailbox users of one provider.
@@ -138,9 +138,9 @@ page can now be read [S14104]. What both pages state:
    to check SPF, DKIM, DMARC alignment and PTR first.
 3. **Size gate.** At 5,000 or more a day to one provider, the DMARC and
    one-click rules apply; below it they are still the safe default.
-4. **Sunset first, then ask once.** Suppress the never-engaged pool
-   from promotions, then send one "still want this?" mail to those in it
-   who gave consent; no consent on file, no mail. Do not delete rows
+4. **Sunset first, then ask once.** Advise the client to suppress the
+   never-engaged pool, then send one "still want this?" mail to those in
+   it who gave consent; no consent on file, no mail. Do not delete rows
    until the CRM owner confirms the consent record.
 
 ## Traps

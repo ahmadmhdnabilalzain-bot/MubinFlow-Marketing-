@@ -38,7 +38,8 @@ launch record.
 2. **Choose the motion per chapter**, cheapest first: nothing; a CSS
    reveal; a CSS pinned section; a scrubbed clip; a scene. Write the
    choice and its cost in the build file. Done when no chapter has a
-   scene without a reason the text cannot give.
+   scene without a reason the text cannot give. A brand story still
+   carries one of live 3D, film or 3D made in advance, recorded (5bb).
 3. **CSS first.** A reveal needs no script:
 
    ```css
@@ -92,7 +93,8 @@ launch record.
 - LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less at
   the 75th percentile, per rung.
 - No `scroll` listener doing layout work; a trace of a full scroll
-  on the target phone shows no frame over budget
+  on the emulated target phone, labelled so (no real-device tool),
+  shows no frame over budget
   ([scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md)).
 - Reduced motion: no animation; pinned scene replaced by stills.
 - `rich-site-check.mjs` passes on the template; headline and text are

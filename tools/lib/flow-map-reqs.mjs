@@ -171,8 +171,8 @@ export const REQS = {
       fn(OW, 'designBuildProblems', OWT)] },
   ],
   'motion-choice': [
-    { id: 'motion-choice', ledger: '4lm 6, 4lo', text: 'the client ' +
-      'chooses static, 3D or animated after the pick', probes: [
+    { id: 'motion-choice', ledger: '4lm 6, 4lo, 5bb', text: 'the client ' +
+      'picks live 3D, film or made 3D after the pick', probes: [
       fn(OW, 'motionChoiceProblems', OWT), fn('packages/contract/src/' +
       'marketing-art-website-motion-choice.ts',
       'MarketingWebsiteMotionChoice', 'packages/contract/tests/' +
@@ -224,7 +224,7 @@ export const REQS = {
   ],
   motion: [
     { id: 'motion-build', ledger: '4lm 6', text: 'motion is built only ' +
-      'when the client chose 3D or animated', probes: [
+      'when the client chose a film or made 3D', probes: [
       fn(OW, 'onlyWhenProblems', OWT)] },
   ],
   build: [

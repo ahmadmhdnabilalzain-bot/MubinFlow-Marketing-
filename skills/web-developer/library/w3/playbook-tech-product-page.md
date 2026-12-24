@@ -29,8 +29,9 @@ tracking plan.
 3. **Gather proof**: three real facts or customer lines from the client;
    no invented logos or figures.
 4. **Build**: type-led layout, the interface image as a WebP at the shown
-   size, a Rive or short video loop under 1.5 MB only if it explains a
-   flow. Scroll reveals by CSS timelines. [S713]
+   size, a short video loop under 1.5 MB only if it explains a flow
+   (Rive is not on the `site_workspace` install allowlist).
+   Scroll reveals by CSS timelines. [S713]
 5. **Arabic**: mirrored layout; the interface shown in both languages
    if the product supports both.
 6. **Fallbacks and reduced motion**: still frame of every loop.

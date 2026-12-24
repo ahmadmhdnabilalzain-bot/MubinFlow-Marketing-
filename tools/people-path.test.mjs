@@ -34,15 +34,15 @@ test('the main path with people: the table, the sheet and dress', async () => {
   const log = [];
   const shot = (character) => makePicture({ prompt: 'At the counter',
     people: true, job: 'INT-path', dir, character, ...seats(log) });
-  const him = await shot(who('man', 'kandura'));
+  const him = await shot(who('man', 'smart-modest'));
   assert.equal(him.ok, true, him.why);
   assert.match(log.at(-1).endpoint, /muse-image-2/);
-  const her = await shot(who('woman', 'abaya'));
+  const her = await shot(who('woman', 'headscarf'));
   assert.equal(her.ok, true, her.why);
   const cast = fs.readdirSync(path.join(dir, 'cast')).filter((f) =>
     f.startsWith('char-1')).sort();
-  assert.deepEqual(cast, ['char-1-man-40-kandura',
-    'char-1-woman-40-abaya']);
+  assert.deepEqual(cast, ['char-1-man-40-smart-modest',
+    'char-1-woman-40-headscarf']);
   fs.rmSync(dir, { recursive: true });
 });
 
@@ -64,7 +64,7 @@ test('casting views keep their own size under a huge final', async () => {
   const log = [];
   const door = falDoor({ job: 'INT-path', dir, ...seats(log),
     need: { width: 3000, height: 4000 } });
-  await door.person(who('man', 'kandura'));
+  await door.person(who('man', 'smart-modest'));
   assert.ok(log.length && log.every((l) => l.resolution !== '4K'));
   fs.rmSync(dir, { recursive: true });
 });
@@ -74,7 +74,7 @@ test('slides: nobody goes the place way, each person is theirs', async () => {
   const slides = [{ picture: 'A shop shelf of jars' },
     { picture: 'She wraps a tin', people: { sex: 'woman' } }];
   const w = { picture: 'He weighs saffron', design: { slides,
-    people: { dress: 'kandura', sex: 'man', age: 45 } } };
+    people: { dress: 'smart-modest', sex: 'man', age: 45 } } };
   const out = await sceneSet({ w, cover: PNG, who: { business: 'Kestrel',
     order: 'o' }, keep: (_n, _k, make) => make(),
   edit: async (a) => (sent.push(a), { bytes: PNG }),
