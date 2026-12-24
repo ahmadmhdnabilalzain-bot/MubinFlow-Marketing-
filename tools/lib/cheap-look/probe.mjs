@@ -137,8 +137,9 @@ export function readPage() {
     .map((e) => {
       const kids = [...e.children].filter((k) => shown.includes(k)
         && k.textContent.trim().length > 8);
-      return { el: name(e), kids: kids.map(rect), boxed: kids.filter((k) =>
-        boxes.includes(k)).length };
+      const priced = kids.every((k) => /AED|د\.إ|درهم/.test(k.textContent));
+      return { el: name(e), priced, kids: kids.map(rect), boxed: kids
+        .filter((k) => boxes.includes(k)).length };
     }).filter((r) => r.kids.length >= 3);
   const images = [...document.images].map((i) => ({ el: name(i),
     broken: i.complete && !i.naturalWidth && !!i.getAttribute('src'),
@@ -151,6 +152,7 @@ export function readPage() {
     shown.includes(e)).map((e) => ({ el: name(e), rect: rect(e),
     lettering: e.hasAttribute('data-lettering'),
     chart: !!e.closest('[data-chart]'),
+    logo: !!e.closest('[class*=logo i],[id*=logo i],[aria-label*=logo i]'),
     stroke: [...e.querySelectorAll(
       '[stroke]:not([stroke=none]),[stroke-width]')]
       .concat(e.matches('[stroke-width]') ? [e] : [])

@@ -10,7 +10,7 @@ Command: `node --import tsx --test tools/cheap-look.test.mjs
 Output:
 
 ```
-# tests 76
-# pass 76
+# tests 84
+# pass 84
 # fail 0
 ```

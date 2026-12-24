@@ -30,7 +30,7 @@ export function C33(p) {
 const white = (c) => c && c.r > 253 && c.g > 253 && c.b > 253 && c.a > 0.9;
 export function C34(p) {
   const big = p.styles.filter((s) => s.rect.w > p.vw * 0.9
-    && s.rect.h > p.vh * 0.5 && white(rgba(s.bg))).map((s) => s.el);
+    && s.rect.h >= 120 && white(rgba(s.bg))).map((s) => s.el);
   const page = white(rgba(p.bodyBg)) ? ['the page ground'] : [];
   return uniq([...page, ...big]);
 }
@@ -65,7 +65,9 @@ export const C41 = (p) => uniq(p.styles.filter((s) => shadows(s.shadow)
 
 export function C43(p) {
   const all = p.styles.filter((s) => s.rect.w > 60 && s.rect.h > 30);
-  const n = all.filter((s) => s.border > 0);
+  // A faint hairline is not a border round everything.
+  const n = all.filter((s) => s.border > 0
+    && (rgba(s.borderColor)?.a ?? 1) > 0.15);
   return n.length >= 8 && n.length > all.length * 0.3
     ? [`${n.length} bordered boxes of ${all.length}`] : [];
 }
@@ -114,6 +116,7 @@ export const C66 = (p) => p.svgs.filter((s) => s.parentRect && s.rect.w <= 40
     .test(s.parentBg) || /gradient/.test(s.parentImage))).map((s) => s.el);
 
 export const C71 = (p) => p.svgs.filter((s) => !s.lettering && !s.chart
+  && !s.logo
   && (s.rect.w > 96 || s.rect.h > 96)).map((s) => `${s.el} ${Math.round(
   s.rect.w)} px`);
 
