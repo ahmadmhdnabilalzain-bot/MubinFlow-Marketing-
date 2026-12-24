@@ -1,6 +1,7 @@
 // Automated accessibility walk: a task done by keyboard alone, with
 // the accessibility tree read at each stop. No person is in the loop.
 import type { Browser, BrowserContext, Page } from "playwright-core";
+import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 import { launch, open } from "./browser";
 import { HELPERS } from "./a11y-inpage";
 import { motionChecks, staticChecks } from "./a11y-static";
@@ -23,9 +24,9 @@ export interface A11yOptions {
 }
 type Wire = Pick<A11yOptions, "allow" | "prepare">;
 
-const DESKTOP: Viewport = { name: "desktop", width: 1280, height: 800,
+const DESKTOP: Viewport = { name: "desktop", width: DESK, height: 800,
   mobile: false };
-const PHONE: Viewport = { name: "phone", width: 390, height: 844,
+const HANDSET: Viewport = { name: "phone", width: PHONE, height: 844,
   mobile: true };
 const where = (u: string): string => u.split("#")[0] ?? u;
 
@@ -86,7 +87,7 @@ export async function a11yWalk(o: A11yOptions): Promise<A11yReport> {
   const base = o.url ?? (srv as { url: string }).url;
   const b = o.browser ?? await launch(undefined, o.chromiumArgs ?? []);
   try {
-    const v = o.phone ? PHONE : DESKTOP, l = o.locale ?? "en";
+    const v = o.phone ? HANDSET : DESKTOP, l = o.locale ?? "en";
     const w: Wire = { ...o.allow !== undefined ? { allow: o.allow } : {},
       ...o.prepare ? { prepare: o.prepare } : {} };
     const s = await session(b, base, v, l, w);
