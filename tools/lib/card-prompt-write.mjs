@@ -45,11 +45,19 @@ const HOW = 'Describe the scene as a photographer would: subject, place, '
   + 'lead stay as they are. One 16:9 first screen, scene, layout and text '
   + 'designed together, ending at the foot of the hero, in Latin script.';
 
-const SHAPE = '{"prompt":"...","crops":[{"screen":"<id>","box":[x,y,w,h],'
-  + '"words":["..."]}],"followed":["a guide line quoted word for word"]}. '
-  + '"box" is the crop of that screen file in fractions of its width and '
-  + 'height; code cuts it from the real file and sends it as the '
-  + 'reference. "followed": at least three lines of the guides.';
+const LIMITS = '"box" is the crop of that screen file in fractions of its '
+  + 'width and height, [left, top, width, height]: at least 0.15 wide and '
+  + '0.1 high, inside the file, and width or height at most 0.8. Code cuts '
+  + 'it from the real file and sends it as the reference.';
+const shape = (b) => '{"prompt":"...","crops":[{"screen":"<id>","box":'
+  + '[x,y,w,h],"words":["..."]}],"followed":["a guide line quoted word for '
+  + `word"]}. ${LIMITS} "crops" holds one crop for each of: ${
+    b.screenIds.join(', ') || 'no screen'}. "followed": at least three `
+  + 'lines of the guides.';
+
+const STRIKE = 'Strike every callout, dimension and note from any drawn '
+  + 'prop (a plan, drawing, paper or model): it is fine lines only, and the '
+  + 'prompt asks for nothing written on it.';
 
 const PRODUCT_SCREEN = /^projects-/;
 /** What one screen reference is for. */
@@ -83,13 +91,14 @@ const guides = () => guideText().map((g) => `## Guide ${g.file}\n${g.text}`)
 export const writeTask = (card, b, fix = []) => `${guides()}\n\n${
   facts2text(card, b)}\n\n## How\n${HOW}${fix.length ? `\n\nCorrect exactly `
   + `these faults of the last attempt: ${fix.join('; ')}.` : ''}\n\n`
-  + `Answer JSON only: ${SHAPE}`;
+  + `Answer JSON only: ${shape(b)}`;
 
 export const reviewTask = (card, b, draft) => `${guides()}\n\n${
   facts2text(card, b)}\n\n## How\n${HOW}\n\n## The draft\n${
-  JSON.stringify(draft)}\n\nRead the draft against the guides and the card. `
+  JSON.stringify(draft)}\n\n${STRIKE}\nRead the draft against the guides and `
+  + 'the card. '
   + 'Answer JSON only: the draft with every adjustment applied, as '
-  + `${SHAPE} plus "adjustments": ["each change and why"] (empty when the `
+  + `${shape(b)} plus "adjustments": ["each change and why"] (empty when the `
   + 'draft stands).';
 
 const json = (text) => {
@@ -101,6 +110,16 @@ const json = (text) => {
 const boxOk = ([x, y, w, h] = []) => [x, y, w, h].every(Number.isFinite)
   && x >= 0 && y >= 0 && w >= 0.15 && h >= 0.1 && x + w <= 1.001
   && y + h <= 1.001 && (w <= 0.8 || h <= 0.8);
+
+/** The screens whose crop is missing or out of the limits, and why. */
+export function cropFaults(written, b) {
+  return b.screenIds.flatMap((id) => {
+    const box = list(written?.crops).find((c) => c.screen === id)?.box;
+    return boxOk(box) ? [] : [{ id, fault: `the screen ${id} has no close `
+      + `crop: ${box ? `its box ${JSON.stringify(box)} is outside the `
+      + 'limits' : 'no box was given'}` }];
+  });
+}
 
 /** What code holds a written prompt to. */
 export function promptFaults(written, b) {
@@ -114,9 +133,7 @@ export function promptFaults(written, b) {
     .map((l) => `the lettering "${l}" is not quoted exactly`),
   ...b.refs.map((_, i) => `Reference ${i + 1}`)
     .filter((r) => !p.includes(r)).map((r) => `${r} is given no job`),
-  ...b.screenIds.filter((id) => !boxOk(list(written.crops)
-    .find((c) => c.screen === id)?.box)).map((id) => `the screen ${id} has `
-    + 'no close crop'),
+  ...cropFaults(written, b).map((c) => c.fault),
   ...((p.match(/\b(never|no|not)\b/gi) ?? []).length > 4
     ? ['say what is wanted, not a list of bans'] : []),
   ...(followed.length >= 3 && followed.every((l) => flat(l).length > 15
@@ -141,21 +158,43 @@ export function recordFaults(record, prompt) {
     : ['the prompt sent is not the prompt on record'])];
 }
 
+/** One recorded call of the writer; its answer is kept as it came. */
+async function call(card, b, d, prompting, task, files) {
+  const r = await d.ask({ model: writerModel(), system: SYSTEM, task, files,
+    step: prompting === 'review' ? 'review' : 'preview-prompt', prompting,
+    card: card.id, brief: b });
+  d.cost(r.costUsd ?? 0);
+  d.keep?.({ call: prompting, callId: r.callId, text: r.text });
+  return { ...r, got: json(r.text) };
+}
+
+/** The faulty crops alone, each asked with its own screen file. */
+async function recrop(card, b, d, files, final) {
+  const bad = cropFaults(final, b);
+  if (!bad.length) return final;
+  const task = `Give the crop of each screen listed, for the picture of `
+    + `this prompt:\n${final.prompt}\n\n${bad.map((x) => x.fault).join('\n')}`
+    + `\n\n${LIMITS}\nAnswer JSON only: {"crops":[{"screen":"<id>",`
+    + '"box":[x,y,w,h]}]}';
+  const ids = bad.map((x) => x.id);
+  const got = (await call(card, b, d, 'crop', task, files.filter((f) => ids
+    .some((id) => f.name.startsWith(`screen-${id}.`))))).got;
+  const fresh = list(got?.crops).filter((c) => ids.includes(c.screen));
+  return { ...final, crops: [...list(final.crops).filter((c) => !fresh
+    .some((n) => n.screen === c.screen)), ...fresh] };
+}
+
 /** One write and its second reading: { prompt, crops, record } or
- * { faults }. `ask` answers both calls; `cost(r)` counts each. */
+ * { faults }. `ask` answers each call; `cost(r)` counts it. */
 async function once(card, b, d, files, fix) {
-  const call = async (prompting, task, step) => {
-    const r = await d.ask({ model: writerModel(), system: SYSTEM, task,
-      files, step, prompting, card: card.id, brief: b });
-    d.cost(r.costUsd ?? 0);
-    return { ...r, got: json(r.text) };
-  };
-  const draft = await call('write', writeTask(card, b, fix), 'preview-prompt');
+  const draft = await call(card, b, d, 'write', writeTask(card, b, fix),
+    files);
   if (!draft.got) return { faults: ['the writer gave no readable answer'] };
-  const second = await call('review', reviewTask(card, b, draft.got),
-    'review');
+  const second = await call(card, b, d, 'review',
+    reviewTask(card, b, draft.got), files);
   if (!second.got) return { faults: ['the second reading gave no answer'] };
-  const final = { ...draft.got, ...second.got };
+  const final = await recrop(card, b, d, files,
+    { ...draft.got, ...second.got });
   const faults = promptFaults(final, b);
   if (faults.length) return { faults };
   const record = { seat: WRITER_SEAT, model: writerModel(),

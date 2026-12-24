@@ -120,14 +120,21 @@ function inputsOf(orderFile, opts, order) {
   return { cards, i: { order, opts, out, facts: cardFacts(order) } };
 }
 
+// the prompt's writer is a picture maker: its action's rules and guides
+// (4zn), never actions found in the words of the guides it is sent
+const MAKER = ['picture-place', 'picture-product'];
+export const askOf = (ask) => (q) => ask(q.prompting
+  ? { ...q, actions: MAKER, actionText: q.system }
+  : { ...q, actions: ACTIONS });
+
 /** The paid run, every call on the job's spend line. */
 async function paidRun(cards, i, model) {
-  const ctx = { actions: ACTIONS,
+  const ctx = {
     job: i.opts['job-number'], step: 'cards-preview',
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
-    { image: (a) => makeImage(a), ask: claudeAsk, model }));
+    { image: (a) => makeImage(a), ask: askOf(claudeAsk), model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */
