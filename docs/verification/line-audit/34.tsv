@@ -24,7 +24,7 @@ skills/operations-manager/checklists/signoff-assessment-website.md	42	78e3ec0a87
 skills/operations-manager/checklists/signoff-landing-page.md	25	2eca275e3515	-	0	sign-off items for a landing page build
 skills/operations-manager/checklists/signoff-project-plan.md	31	b7d8c4890ac2	-	0	sign-off items for a project plan
 skills/operations-manager/checklists/signoff-qa-report.md	20	537d979ab9ce	-	0	sign-off items for a quality report
-skills/operations-manager/checklists/signoff-website-launch.md	41	82590b86f6f2	-	0	sign-off items for a bilingual site launch
+skills/operations-manager/checklists/signoff-website-launch.md	41	b36d8ffef4e9	86d00aac4120	4	sign-off items for a bilingual site launch
 skills/operations-manager/examples/answers-daleel.md	110	2a6535f595f9	-	0	filled security questionnaire for a home care client
 skills/operations-manager/examples/bottleneck-tharwa.md	95	e52478bf132a	-	0	finding the tax review constraint in a weekly post line
 skills/operations-manager/examples/capacity-bias-abu-dhabi.md	57	badb736718ef	-	0	estimating bias turns a safe load into an overload
@@ -105,7 +105,7 @@ skills/operations-manager/playbooks/tool-governance.md	77	8c8d7be8bc09	-	0	Inven
 skills/operations-manager/playbooks/usage-recording.md	78	36f09a87f502	449710b705e7	1	Writing the usage report from the metered gateway record
 skills/operations-manager/playbooks/vendors-freelancers.md	94	47b9a042d343	5d7aaa126b08	2	Selecting, contracting, briefing and paying vendors and freelancers
 skills/operations-manager/playbooks/watch-rules.md	114	1371ca779d60	4d36e4187168	2	Alert rules, budget lines, who is told and hard stops
-skills/operations-manager/playbooks/website-launch-signoff.md	97	e303e6854d98	78a4c97fde20	1	Operations gate before a client releases a whole website
+skills/operations-manager/playbooks/website-launch-signoff.md	96	a6b7f723c485	0c4d7c4386ec	7	Operations gate before a client releases a whole website
 skills/operations-manager/sources.md	1366	576de40b53d8	-	0	Numbered source list behind the operations pack with dates read
 skills/operations-manager/templates/ops-review.md	101	e4a3ebef7849	-	0	Shape of the monthly operations review artifact and its tables
 skills/operations-manager/templates/resource-confirmation.md	65	daf07b4ed55a	-	0	Shape of the resource confirmation with people, tools and date
