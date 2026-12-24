@@ -2,6 +2,7 @@
 // second one: a silent film of a few shots, asked of the writer seat and
 // made by the road's real doors under the order's job and spend.
 import fs from 'node:fs';
+import path from 'node:path';
 import { conceptText } from './preview-prompt.mjs';
 
 const task = (concept) => 'Write the film of a brand website hero as JSON '
@@ -19,6 +20,24 @@ function plateOf(order) {
   return f ? fs.readFileSync(f) : null;
 }
 
+/** The film's script, written once and kept: what the client approves is
+ * what is filmed. { film, costUsd } | { refusal }. */
+async function script({ ask, concept, dir, id }) {
+  const file = path.join(dir, `${id}.script.json`);
+  if (fs.existsSync(file)) {
+    // with what writing it cost, so the film's record carries it
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  }
+  const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
+    task: task(concept), files: [] });
+  const film = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0]
+    ?? 'null');
+  if (!film) return { refusal: 'the film writer answered no JSON' };
+  const wrote = { film, costUsd: said.costUsd ?? 0 };
+  fs.writeFileSync(file, JSON.stringify(wrote));
+  return wrote;
+}
+
 /** The film port of the motion maker: { file, costUsd } | { refusal }.
  * `deps.filmRoad` and `deps.filmPorts` stand in for a test. */
 export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
@@ -26,10 +45,15 @@ export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
   const plate = plateOf(order);
   if (!plate) return { refusal: 'the order has no visual to start the '
     + 'film from, or it is not signed off' };
-  const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    task: task(concept), files: [] });
-  const film = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
-  if (!film) return { refusal: 'the film writer answered no JSON' };
+  const wrote = await script({ ask, concept, dir, id });
+  if (wrote.refusal) return wrote;
+  const { film } = wrote;
+  // nothing is paid for a film before the client approves its script
+  // (4xa): the same record the social films read
+  const { assertApproved } = await import('./social-script-approval.mjs');
+  try { assertApproved(dir, id, { kind: 'reel', film }); } catch (e) {
+    return { refusal: e.message };
+  }
   const road = deps.filmRoad
     ?? (await import('./social-genfilm.mjs')).makeGenFilm;
   const ports = deps.filmPorts ?? (await import(
@@ -40,5 +64,5 @@ export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
     approved: true });
   if (made.error) return { refusal: made.error };
   return { file: `${dir}/${id}.mp4`,
-    costUsd: (made.spendUsd ?? 0) + (said.costUsd ?? 0) };
+    costUsd: (made.spendUsd ?? 0) + wrote.costUsd };
 };

@@ -18896,6 +18896,20 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The languages a sheet asks for, English first; never a ",
+    "default. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/card-art.test.ts",
+    "packages/business-kit/tests/card-design.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/typeset.ts",
    "rules": 1,
    "kinds": "all",
@@ -23780,6 +23794,19 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-website-copy-languages.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// value: the stored record, and so its approvals, never ",
+    "change."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/website-copy-languages.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/primitives.ts",
    "rules": 3,
    "kinds": "all",
@@ -28549,7 +28576,7 @@
   },
   {
    "id": "packages/host-prod/src/search-doors.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
@@ -28574,6 +28601,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/search-form.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// held before payment, never paid for and then left stuck ",
+    "(5bf)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/search-form.test.ts"
    ]
   },
   {
@@ -44318,12 +44358,13 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/search-languages.test.ts",
     "packages/worker-service/tests/search-weekly.test.ts"
    ]
   },
   {
    "id": "packages/worker-service/src/search-set.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* names the store lines it is written from (all must have ",
@@ -102471,7 +102512,7 @@
   },
   {
    "id": "skills/trend-analyst/examples/trend-watch-rimal.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- Rules used: search, last 7 days' mean at least 2.0 times ",

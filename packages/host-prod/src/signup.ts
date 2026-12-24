@@ -19,6 +19,7 @@ import { livePayOnly } from "@payroll/marketing-pay-stripe";
 import { paymentsOn } from "../../../apps/web/src/server/flags";
 import type { ProdHost } from "./build";
 import { adsFormGate } from "./ads-checkout";
+import { socialDialectWait } from "./social-dialect";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -51,6 +52,8 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
         b.enteredAt.localeCompare(a.enteredAt))[0]?.period : undefined;
     },
     ...adsFormGate(h),
+    readyToPay: async (c, o) => await adsFormGate(h).readyToPay(c, o)
+      ?? socialDialectWait(h.ports.store, c, o),
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
     onPaid: (order) => onPaid(order),
     tiers: storeTiers(h.ports.store, now) });
