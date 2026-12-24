@@ -1,5 +1,5 @@
 // Frame sequence on a pinned canvas, scrubbed by native scroll.
-import { Sequence, pickSet, supportsAvif, SETS } from './seq.js';
+import { Sequence, pickSet, supportsAvif, readCounts } from './seq.js';
 import { makePainter } from './draw.js';
 import { startScroll, reducedMotion, query } from './scroll.js';
 import { applyBeats, BEATS } from './beats.js';
@@ -34,14 +34,19 @@ export async function run({ beats = true } = {}) {
   film.style.height = `${SCROLL_SVH[set]}svh`;
   const pin = film.querySelector('.pin');
   const els = beats ? buildBeats(pin) : [];
-  const seq = new Sequence({ set, ext: fmt });
   const canvas = document.getElementById('c');
   // Poster under a hidden canvas: no black flash, no wrong frame while
   // the keyframes arrive. The canvas shows on its first honest paint.
   const kind = set === 'phone' ? 'phone' : 'desk';
-  pin.style.background = `var(--bg) url(/seq/still/${kind}-0.webp) ` +
-    'center / cover no-repeat';
+  const poster = `${import.meta.env.BASE_URL}seq/still/${kind}-0.webp`;
+  pin.style.background = `var(--bg) url(${poster}) center / cover no-repeat`;
   canvas.style.visibility = 'hidden';
+  // The first screen never waits for the sequence: its still comes first.
+  const still = new Image();
+  still.src = poster;
+  await still.decode().catch((e) => console.error('poster', poster, e));
+  await readCounts();
+  const seq = new Sequence({ set, ext: fmt });
   const painter = makePainter(canvas);
   let frame = 0;
   startScroll((p) => {

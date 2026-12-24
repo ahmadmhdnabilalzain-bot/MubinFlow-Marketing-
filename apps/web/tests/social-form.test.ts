@@ -289,6 +289,15 @@ describe("4yz: the page's one choice of language", () => {
     expect(radios.filter((r) => r.includes("checked"))).toHaveLength(0);
     expect(radios[0]).toContain("required");
   });
+  it("asks which Arabic dialect, if any (4rh)", async () => {
+    const res = await prerender(await Page({
+      searchParams: Promise.resolve({ order: social }) }));
+    const html = await new Response(res.prelude).text();
+    const box = /<input[^>]*name="dialect"[^>]*>/.exec(html)?.[0];
+    expect(box).toBeDefined();
+    expect(box).not.toContain("required");
+    expect(html).toContain("Arabic dialect, if you want one");
+  });
 });
 
 describe("words put in the address", () => {

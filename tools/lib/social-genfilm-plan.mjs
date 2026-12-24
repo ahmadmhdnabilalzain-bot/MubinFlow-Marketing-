@@ -6,6 +6,7 @@
 // .mjs). This is the free part: what the ask must hold, the words it
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
+import { holdFault } from './film-holds.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
 import { craftOf, camRefusal } from './craft-lines.mjs';
@@ -70,6 +71,7 @@ function shotFaults(s, i, lang) {
     + `${LIMITS.minShot} to ${LIMITS.maxShot}`);
   if (s.line === undefined && s.seconds === undefined) out.push(`${at}: `
     + 'a silent shot names its seconds');
+  if (holdFault(s)) out.push(`${at}: ${holdFault(s)}`);
   return out;
 }
 

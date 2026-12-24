@@ -159,15 +159,14 @@ vi.mock("../src/app/auth-actions", () => ({ signOut: async () => {} }));
 vi.mock("../src/app/actions", () => ({ setLocale: async () => {} }));
 vi.mock("../src/app/client/job/[job]/actions", () => Object.fromEntries(
   ["saveHosting", "askChange", "checkConnected", "approveFinal",
-    "connectCloudflare", "adjustSay", "sceneSay", "keepLogin",
-    "startAssisted",
-    "sendCode", "chooseMotionAction"].map((n) => [n, async () => undefined])));
+    "connectCloudflare", "adjustSay", "sceneSay",
+    "chooseMotionAction"].map((n) => [n, async () => undefined])));
 const jobView = {
   job: { kind: "website", title: "Your website", number: "C-0042-J001" },
   gate: { ok: true, code: null, waiting: [] }, order: "o-1", paid: true,
   hosting: { host: "none-yet" }, rounds: [{ round: 1, request: "تغيير",
     done: false }], approval: null, live: null, grant: null,
-  requestRoutings: [], chat: [], built: 1, assisted: {}, paths: [],
+  requestRoutings: [], chat: [], built: 1,
   stage: { rows: timelineOf({ paid: true, documentsIn: true, built: true,
     checked: true, live: false }), progress: clockOf({ paid: true,
     documentsIn: true, built: true, checked: true, live: false }) },

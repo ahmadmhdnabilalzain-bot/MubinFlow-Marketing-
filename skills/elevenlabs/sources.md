@@ -569,3 +569,39 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: model ids, limits, languages
+
+## S17440
+- title: Voices
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/voices
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: default voice expiry
+
+## S17441
+- title: Eleven Music
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/music
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: music length
+
+## S17442
+- title: Design a voice (reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/design
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: design models and fields
+
+## S17443
+- title: Voice Design prompting
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/eleven-creative/voices/voice-design
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: prompt rules

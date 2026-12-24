@@ -5,7 +5,6 @@
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
 import { socialActRecords } from "./social-ports";
-import { marketingSweepLogins } from "@payroll/marketing-domain-connect";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
 } from "@payroll/marketing-site-deploy";
@@ -134,11 +133,6 @@ function schedulerStep(h: ProdHost, w: RunnerWiring,
         body: new Uint8Array(await res.arrayBuffer()) };
     },
     resolver: systemResolver, ...orderWatchOf(h, w),
-    // a saved hosting login is destroyed once it has run out (4np)
-    sweepLogins: (client) => marketingSweepLogins({
-      env: { store: h.ports.store, now: h.time.iso },
-      secrets: h.ports.secrets, adapter: h.pg.capabilities.adapter,
-      now: new Date(h.time.ms()) }, client),
   }) };
 }
 

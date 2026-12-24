@@ -188,10 +188,6 @@ own (its value); the part that uses it is "not connected" without it.
   previews.
 - `MARKETING_MODEL_FOLDER`: folder of 3D models shown. Without it: none shown.
 - `MARKETING_TUNE_FOLDER`: folder of tuning pages. Without it: none shown.
-- `MARKETING_ASSISTED_SHOTS`: folder of assisted set-up shots. Without it: a
-  default.
-- `MARKETING_CHROMIUM`: Chromium of the assisted set-up. Without it:
-  Playwright's own.
 - `MARKETING_SITE_HOST_IP`: address of the site host. Without it: not named.
 - `MARKETING_SITE_HOST_CNAME`: name of the site host. Without it: not named.
 - `MARKETING_INVOICE_CONTACT`: contact printed on invoices. Without it: no

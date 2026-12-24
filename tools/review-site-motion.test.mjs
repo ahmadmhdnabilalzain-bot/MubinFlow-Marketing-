@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 
@@ -81,4 +82,26 @@ test('a film starts only from a signed-off picture', async () => {
   const r = await motionMaker({ ask: () => assert.fail('asked'),
     filmRoad: () => assert.fail('made') })(ctx(o));
   assert.match(r.message, /not signed off/);
+});
+
+test('the scene writer drafts, is reviewed and mends in the loop', async () => {
+  const glb = write(temp(), 'm.glb', 'glb');
+  const made = { artifact: 'model-3d', kind: 'make', files: [glb],
+    madeBy: 'gateway-picture+image-to-3d+blender-clean' };
+  const scene = (z) => JSON.stringify({ objects: [{ id: 'a', model: 'm1',
+    transform: { position: [0, 0, z] } }], camera: {} });
+  const log = [];
+  const say = fakeModel({ draft: () => scene(0), adjust: () =>
+    JSON.stringify({ outcomes: [{ index: 0, status: 'applied' }],
+      text: scene(1) }), review: (c) => JSON.stringify({ adjustments: [{
+    what: 'raise it', where: 'a', rule: 'bar' }], checked: [] }) },
+  log);
+  let used;
+  const r = await motionMaker({ loop: config(false), ask: say,
+    motionRender: (spec) => { used = spec; throw new Error('stop here'); } })(
+    ctx(order('made-3d', [made])));
+  assert.match(r.message, /stop here/);
+  assert.deepEqual(log.map((c) => c.step), ['draft', 'review', 'adjust']);
+  assert.match(log[0].carried, /## segment /);
+  assert.deepEqual(used.objects[0].transform.position, [0, 0, 1]);
 });

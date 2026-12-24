@@ -147,8 +147,8 @@ export async function websiteCopy(order, given, seats) {
     ? f.concept.message : '';
   const pages = wanted.map((p) => (LEGAL.test(p)
     ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
-  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.arabic
-    ?? '')?.[1];
+  const h1 = /^# (.+)$/m.exec(pages.find((p) => p.path === '/')?.text
+    ?.ar?.body ?? '')?.[1];
   const { screen, turns, form, home, faqs } = await lineParts(ctx, f,
     concept, h1);
   const changes = await legalChanges(ctx, f);

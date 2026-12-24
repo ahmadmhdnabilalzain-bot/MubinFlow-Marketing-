@@ -12,7 +12,7 @@ import { LEGAL, slugOf } from './site-facts.mjs';
 import { splitPage } from './site-gate-lines.mjs';
 import { listed } from './site-copy-points.mjs';
 import { pageFaults } from './site-return-page.mjs';
-import { edited, editable, sameEnglish, textAt, timesIn } from
+import { edited, editable, sameEnglish, textAt, timesIn, newAddress } from
   './site-edit-table.mjs';
 import { seatRepaired } from './site-seat.mjs';
 
@@ -120,7 +120,8 @@ export function withProposals(body, proposals) {
   const had = list(body.legalChanges);
   const fresh = proposals.filter((p) => p.from !== p.to
     && !had.some((h) => h.page === p.page && h.from === p.from))
-    .map(({ page, language, from, to }) => ({ page, language, from, to,
+    .map(({ page, language, from, to }) => ({ page,
+      language: language === 'arabic' ? 'ar' : 'en', from, to,
       names: ['plural address'], why: 'language' }));
   return fresh.length ? { ...body, legalChanges: [...had, ...fresh] } : body;
 }
@@ -134,7 +135,8 @@ export function editGroups(f, body, edits) {
   return ats.map((at) => {
     const text = textAt(body, at);
     const en = textAt(body, sameEnglish(at));
-    const page = at.endsWith('/arabic') ? splitPage(text, en ?? '') : null;
+    const page = at.endsWith('/text/ar/body')
+      ? splitPage(text, en ?? '') : null;
     const key = `edit-${at.replace(/\W+/g, '-')}`;
     return { at, key, step: key,
       lines: page?.lines ?? [{ id: 'text', ar: text, en }],
@@ -160,6 +162,6 @@ export function reapplied(ctx, body) {
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
     .map((n) => JSON.parse(fs.readFileSync(path.join(ctx.cacheDir, n),
       'utf8')));
-  return all.reduce((b, a) => withProposals(edited(b, a.edits),
-    a.proposals), body);
+  return all.reduce((b, a) => withProposals(edited(b, a.edits
+    .map((e) => ({ ...e, at: newAddress(e.at) }))), a.proposals), body);
 }

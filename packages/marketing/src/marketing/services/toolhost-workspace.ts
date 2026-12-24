@@ -53,30 +53,40 @@ function guard(env: MarketingToolEnv): MarketingToolAnswer | null {
 const extOf = (s: string) => /\.([A-Za-z0-9]+)$/.exec(s)?.[1]
   ?.toLowerCase() ?? "";
 
-/** What `import` copies: this client's own file, of a type the site
- * may hold and a size within the limit. Bytes, or the refusal. */
-async function importBytes(env: MarketingToolEnv, ref: string,
-  path: string): Promise<Uint8Array | MarketingToolAnswer> {
+/** Why this client may not copy `ref` into a page, or null. Only files
+ * made for the public (art, renders): a customer list or a licence is
+ * never copied into a site. */
+function notForPages(env: MarketingToolEnv, ref: string):
+  MarketingToolAnswer | null {
+  if (!ref.startsWith(`${env.run.client}/`)) {
+    return marketingToolNo("other-client", "that file is not this "
+      + "client's: name a file the client has");
+  }
+  return MARKETING_PUBLIC_PURPOSES.includes(ref.split("/")[1] ?? "")
+    ? null : marketingToolNo("action-refused", "only a picture, film or "
+      + "render made for the client's pages can be imported");
+}
+
+/** A frame set (`.tar`) goes into a folder; any other import is one
+ * file of a type the site may hold, its path ending in the same. */
+function wrongType(ref: string, path: string): MarketingToolAnswer | null {
+  if (extOf(ref) === "tar") return null;
   const types = MARKETING_IMPORT_EXTENSIONS as readonly string[];
   if (!types.includes(extOf(ref)) || !types.includes(extOf(path))) {
     return marketingToolNo("bad-input", "an import is one of: "
       + `${types.join(" ")}; the file and its path must end in one`);
   }
-  if (extOf(ref) !== extOf(path)) {
-    return marketingToolNo("bad-input", "the path must end in the "
-      + "same type as the file");
-  }
+  return extOf(ref) === extOf(path) ? null : marketingToolNo("bad-input",
+    "the path must end in the same type as the file");
+}
+
+/** What `import` copies: this client's own file, of a type the site
+ * may hold and a size within the limit. Bytes, or the refusal. */
+async function importBytes(env: MarketingToolEnv, ref: string,
+  path: string): Promise<Uint8Array | MarketingToolAnswer> {
+  const no = wrongType(ref, path) ?? notForPages(env, ref);
+  if (no) return no;
   const { client } = env.run;
-  if (!ref.startsWith(`${client}/`)) {
-    return marketingToolNo("other-client", "that file is not this "
-      + "client's: name a file the client has");
-  }
-  // Only files made for the public (art, renders): a customer list or
-  // a licence is never copied into a site.
-  if (!MARKETING_PUBLIC_PURPOSES.includes(ref.split("/")[1] ?? "")) {
-    return marketingToolNo("action-refused", "only a picture, film or "
-      + "render made for the client's pages can be imported");
-  }
   // The size is asked first: a client's film is never read whole to be
   // refused for being over the limit.
   const size = await marketingFileSize(env.ports.files, client, ref);
@@ -111,7 +121,14 @@ export async function marketingToolWorkspace(env: MarketingToolEnv,
     if (i.act === "import") {
       const b = await importBytes(env, i.ref, i.path);
       if (isAnswer(b)) return b;
-      r = await env.opts.workspace!.putBytes(ctx, i.path, b);
+      // A frame set names the file it was made from: held only when
+      // that too is this client's and made for its pages.
+      const held = async (source: string) => !notForPages(env, source)
+        && await marketingFileSize(env.ports.files, run.client, source)
+          !== null;
+      r = extOf(i.ref) === "tar"
+        ? await env.opts.workspace!.putFrames(ctx, i.path, b, held)
+        : await env.opts.workspace!.putBytes(ctx, i.path, b);
     } else {
       r = await env.opts.workspace!.act(ctx, i);
     }

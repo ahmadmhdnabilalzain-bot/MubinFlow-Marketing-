@@ -1,4 +1,5 @@
-export type RichScan = { plan: string | null; loaded: string[] };
+export type RichScan = { path?: string; plan: string | null;
+  loaded: string[] };
 export type RichResult = { id: string; status: "PASS" | "FAIL" | "INFO";
   evidence: unknown };
 export const KINDS: string[];

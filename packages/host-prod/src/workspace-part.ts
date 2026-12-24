@@ -56,6 +56,8 @@ export function workspacePart(c: WorkspaceConfig, d: WorkspaceDeps):
   return {
     host: { act: (ctx, call) => service.act(ctx, call),
       putBytes: (ctx, rel, bytes) => service.putBytes(ctx, rel, bytes),
+      putFrames: (ctx, dir, bytes, held) =>
+        service.putFrames(ctx, dir, bytes, held),
       builtFiles: (ctx) => service.builtFiles(ctx),
       resolvePreview: (a, b, id) => service.resolvePreview(a, b, id),
       ownsUrl: (a, b, url) => service.ownsUrl(a, b, url) },
