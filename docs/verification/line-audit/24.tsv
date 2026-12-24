@@ -114,4 +114,4 @@ skills/elevenlabs/dialogue.md	100	2c4f3c6f1a54	-	0	write and call two-voice audi
 skills/elevenlabs/dubbing.md	123	b4668a740b95	581c991bec34	1	scope and price a dub before any language run
 skills/elevenlabs/errors-and-recovery.md	96	58a6e2449ddb	1f26439e1b7f	1	handle each audio API error without paying twice
 skills/elevenlabs/judging-output.md	111	65772f8420ee	261565540f55	2	measure and read back each clip before passing it
-skills/elevenlabs/models-and-limits.md	101	63407e9fe1f0	-	0	name the model, its limits and price before calling
+skills/elevenlabs/models-and-limits.md	101	63407e9fe1f0	02d7718b358a	1	name the model, its limits and price before calling
