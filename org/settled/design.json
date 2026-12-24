@@ -2445,6 +2445,33 @@
 "becomes": "5 mm unless the printer agrees."
 }
 ]
+},
+{
+"question": "Which tool may generate a picture?",
+"answer": [
+"Only Nano Banana 3 through fal. No other generator, including",
+"one inside a design tool connector."
+],
+"condition": "A design tool may still resize, export or remove a background.",
+"authority": [
+"Owner rules 4pc, 4ud and 4qi, as quoted by the image tools",
+"file"
+],
+"date": "2026-12-18",
+"places": [
+{
+"file": "skills/graphic-designer/library/m7/adobe-affinity-and-image-tools.md",
+"line": 70,
+"says": "Nano Banana 3 through fal only.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/library/f1/tools-canva-depth.md",
+"line": 53,
+"says": "Connector lists image generation.",
+"becomes": "Say pictures are not generated there."
+}
+]
 }
 ]
 }
