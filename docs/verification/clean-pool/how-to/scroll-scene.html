@@ -1,0 +1,21 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><style>
+.track{height:300vh}.stage{position:sticky;top:0;height:100svh;
+  display:grid;place-items:center;overflow:hidden}
+.thing{width:30vmin;height:50vmin;background:#6b5a45;
+  transform:translateY(calc((1 - var(--p,0))*40vh))
+  scale(calc(.6 + var(--p,0)*.4))}
+.tail{height:100vh}</style>
+<div class="track"><div class="stage"><div class="thing"></div></div></div>
+<div class="tail"></div>
+<script>
+const track=document.querySelector('.track');
+let queued=false;
+function draw(){queued=false;
+  const r=track.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  track.style.setProperty('--p',p.toFixed(4));}
+function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',ask);draw();
+</script>

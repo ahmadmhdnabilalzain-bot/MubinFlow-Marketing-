@@ -1,0 +1,22 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><style>
+.hero{position:relative;height:100svh}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero div{position:absolute;left:5vw;bottom:6vh;color:var(--paper)}
+button{min-height:48px;padding:0 1.25rem;font:inherit}</style>
+<section class="hero">
+<video muted loop playsinline preload="none" poster="poster.jpg"
+  aria-hidden="true"></video>
+<div><h1>Made this morning</h1><button aria-pressed="false">
+Play sound</button></div></section>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  v.src=innerWidth<700?'loop-720.mp4':'loop-1080.mp4';
+  new IntersectionObserver(([x])=>{
+    if(!x.isIntersecting)return v.pause();
+    v.play().catch(err=>console.warn('film did not start',err.name));
+  }).observe(v);}
+b.onclick=()=>{v.muted=!v.muted;b.setAttribute('aria-pressed',!v.muted);
+  b.textContent=v.muted?'Play sound':'Sound off';};
+</script>

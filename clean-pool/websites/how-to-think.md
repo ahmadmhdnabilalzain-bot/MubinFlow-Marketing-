@@ -1,0 +1,221 @@
+# Websites: how to think (direction, concept, page plan)
+
+For whoever directs, writes concepts or plans pages. Building it:
+`how-to-build.md`. Read `rules.md`, `blacklist.md` and `cheap-look.md`
+first; a no there stands. Cases are in `cases/`, chosen by `finder.md`.
+Picture numbers are the case's own sheet numbers. Nothing here tells you
+to copy a case (B2): take how it works, make it from the client's things.
+
+## T1. From the business to one idea only this client could have
+
+When: the first thing on every order, before any picture.
+
+1. Read their site and social pages, then ask openly until nothing is left
+   to guess (R1). Never a questionnaire (B47).
+2. Write five lists, in their words: what they sell; who pays; what that
+   person fears or wants; what they do with their hands; what they can
+   show that others cannot (place, kit, stock, people, proof, before and
+   after, a habit, a fact with its source).
+3. Ask by name for what is missing: "a photo of your yard at 7 in the
+   morning", not "send photos" (R2). Never invent it (B20).
+4. Pick one item from the fifth list. Write the idea in one sentence:
+   "<their thing> <does something the visitor can watch> so that <what the
+   visitor now believes>."
+5. Swap test: put a rival's name in. If the sentence still reads well,
+   it is not theirs; go back to step 2 (C48, C91).
+6. Keep their logo, colours and agreed words (R3, B21).
+
+Figures: one sentence; one main object or place; one action asked for.
+Goes wrong: the idea is a mood ("quality", "trust"); the object is a stock
+emblem of the trade (a tooth for every dentist, a skyline for UAE, C53);
+the idea cannot be filmed or modelled from what they have.
+Case: m2-clinic, the tooth answers "what is inside?" (1-2, 11-16);
+sea-shepherd-no-fishing-net, your gift clears the net (18-23).
+
+## T2. Five concepts that are truly different
+
+When: soon after payment (R8). Never before full payment (B48).
+
+1. Write eight one-line ideas from T1's lists, then keep five.
+2. Give each a different answer on all four axes. Fill this table first:
+
+   | Axis | What differs | Example choices |
+   |---|---|---|
+   | Idea | what the visitor learns | proof; process; person; choice |
+   | Story | the order of parts | day; journey; before and after |
+   | Structure | how the page moves | one stage; walk-in; reel; map |
+   | Visual world | light, material, place | dawn yard; workshop; paper |
+
+3. Test each pair: say both in one line each. If two begin the same way,
+   or differ only in colour, font or layout, remake one.
+4. At least one stays close to what their trade shows its visitors, told
+   apart by a detail only this client has; none is a template (B1).
+5. Every concept carries the whole brief (T7).
+6. Advise one and say why in two lines.
+
+Figures: five; four axes; at most two rounds of five (B51).
+Goes wrong: five heroes and no pages; five palettes of one idea; a
+concept that reads as another kind of business (B53).
+Case: the spread of structures: lightship one stage (17-22), montfort one
+journey (13-18), explore-primland a map (21-28), bennos-light documents
+beside a speaker (25-30), kombu one layout per flavour (13-18).
+
+## T3. What each concept holds
+
+Write each concept as this card. An empty line means it is not ready.
+
+1. Name, three words or fewer.
+2. Idea in one sentence (T1).
+3. Story: the parts in order (T4).
+4. Structure and visual world: light, material, ground, one accent.
+5. Depth advised: live 3D, film or 3D made in advance, and why (T6).
+6. The four moments, each with the phone's answer (R9):
+
+   | Moment | Desktop | Phone's answer |
+   |---|---|---|
+   | Arrival | what moves unasked | the same, upright, its own crop |
+   | Pointer | what answers movement | tilt is not asked; drag or scroll |
+   | Hover | what a target does | the same on press, or shown at rest |
+   | Press | what opens or changes | the same, at 44 px or more |
+
+7. First screen as one picture, by Nano Banana 3 with the real logo and
+   screens (R11), with its reason on file (T5).
+8. Words for the first screen: headline of 2-4 words, one line, one action
+   named by what happens ("Book a lesson"), never "Learn more" (B34).
+9. What we still need from the client, asked by name.
+
+Figures: arrival at most about 1 s before words are readable; no loader
+holding the action (B27). A scene change about 2 s, text in under 1 s
+(`standard.md`). Menus and hovers: take the nearest case's time.
+Goes wrong: a hover that is the only way to learn something (B29); a
+"pointer" moment on a phone left blank (C100); sound that starts itself.
+Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble
+19-24; press lightship 17-22.
+
+## T4. The page as one story, part by part
+
+1. Give the page one question the visitor arrives with, and answer it in
+   order. Each part has one job; a part without a job goes.
+
+   | Part | Job | Must show |
+   |---|---|---|
+   | First screen | "what is this, is it for me" | their thing, one action |
+   | Proof | "can they do it" | real work, a named sourced fact |
+   | How it goes | "what happens to me" | steps, with their real pictures |
+   | Choice or price | "what do I pick" | options, real price or "ask" |
+   | Doubts | "what stops me" | the honest answers, in their words |
+   | Ask | "do it now" | one action, phone and hours |
+
+2. Order by what the buyer needs first, not by company habit.
+3. Keep one device from first to last (a light bar, one mark, one path);
+   it changes each part and also carries between parts (C111, C112).
+4. Vary the form of each part: full-bleed, short, tall (C8-C13).
+5. Every press into a product or service lands on its own page: what it
+   is, who it is for, what it does, what to do next (R18).
+6. Plan these too: menu, 404, form sent, form failed, nothing-to-show,
+   footer with licence number as plain fact (B35).
+
+Figures: one idea to a screen; three to eight parts is a working range,
+not a standard. Prices only if the client gave them; never invent.
+Goes wrong: the first screen is strong and the rest are cards (B3, C111);
+a testimonial or logo wall put in by habit.
+Case: casa-momo's end asks for one thing (9-12); forge-automotive shows
+craft, then car, then contact (2-3, 12); on-energy unit then yard (19-24).
+
+## T5. Why a picture is made
+
+No picture without this on file (R7). Write five lines:
+
+1. Whom for: a named person ("a mother booking a first lesson").
+2. What it must change: from what they think to what they will think.
+3. Which line of the scenario and script it serves.
+4. What is in frame, from the client's real things, and where words sit
+   (a calm area made for them, never a dimmed photo, C1).
+5. Why this one beat two others you weighed.
+
+Refuse the piece if the reason would fit any business of the trade.
+Then: an agent writes the prompt from the maker's guide, it is reviewed
+before the picture is paid for (R10). Pictures: Nano Banana 3, Flux 3.1
+or Muse Image 2; film: Muse Video 2 or Happy Wan (B43). Code never draws
+a picture, object or scene (B14). Arabic words are typeset by code, never
+written by a picture model (B23).
+Case: good-meat changes one word as the picture wipes (11-16): the word
+and picture were planned as one.
+
+## T6. Live 3D, prepared film or 3D made in advance
+
+The client picks one; we advise one (R12). Ask in this order:
+
+1. Must the visitor turn, open or choose it? Yes: live 3D (model, light,
+   three 0.187.0). Case: m2-clinic 11-16, rivian 17-22.
+2. Is the proof a real place, hand, machine or person? Yes: film.
+   Case: on-energy 19-24, forge-automotive 13-18.
+3. Is it a thing that needs perfect light or liquid that a phone cannot
+   draw live? Yes: 3D made in advance, shown as film or stills.
+   Case: kombu 13-18, springs 21-28.
+4. None, or a policy, form or buying page: stills with quiet movement.
+
+Write the reason as: "<choice> because the visitor must <verb> <thing>,
+which <other choices> cannot do." Needs live 3D: a clean model of their
+own thing with real materials (B16); if they have none, say what photos a
+model is made from. Needs film: real footage or generated film that shows
+this firm (B18); generated film never stands in for their real job,
+person or result.
+
+## T7. A full brief, nothing dropped
+
+1. Turn the brief into a numbered list: every product, service, audience,
+   place, language, action, must-say and must-not.
+2. Give each a priority. Priority sets size, order and space; never
+   whether it appears (B52).
+3. In each concept and page plan, write beside every part the numbers it
+   carries.
+4. Count: every number appears at least once. A number missing means the
+   concept is remade, not patched with a list at the foot.
+5. More items than screens? Group by the buyer's question, give each group
+   one stage with switches (lightship 17-22), and each item its own page.
+
+Goes wrong: one product shown as the business; a footer of names counted
+as "carried".
+
+## T8. No case is near
+
+A concept is still owed (B46).
+
+1. Name the need, not the trade, and open its cases:
+
+   | Need | Cases |
+   |---|---|
+   | Explain something hidden | zettajoule, m2-clinic |
+   | Let a buyer choose | rivian, lightship, polestar |
+   | Prove scale | anduril, on-energy |
+   | Tell one person's story | santioni-spirits, bennos-light |
+   | Make one thing desired | oryzo, kombu |
+   | Take a booking | casa-momo, forge-automotive |
+   | Teach something | esa-eclipse-trio, navigate |
+   | Show a place | explore-primland, springs |
+
+2. Name the one thing only this business can show; ask for it.
+3. Find the movement in that thing: what does it do? (fills, drains, opens,
+   wears, grows, travels, cools, dries, settles). Then pick the effect in
+   `finder.md` "By movement" that behaves the same way.
+4. Make it from their own material, then run T1's swap test.
+5. If the thing is invisible (advice, insurance, accounting): show the
+   person doing it, the paper or screen they hand over, and the change in
+   the client's day. Never a globe, handshake or chart made up (C47, C113).
+
+Case: a water tank cleaner shows its own tanks before and after, a band of
+light passing and the silt gone (the way of m2-clinic, 11-16).
+
+## T9. When something is missing
+
+| Missing | Do this |
+|---|---|
+| Logo | the logo service first, by its own link (R3) |
+| Photos of work | ask by name; else capture public ones with their yes |
+| Screens of an app | ask; never draw or invent one (B19) |
+| Prices | write "Ask for a price" with the real way to ask; invent none |
+| Reviews or figures | leave the part out; never invent (B20) |
+| Language | ask before work starts; never assume (R4, B40) |
+| An open choice after the pick | a named agent decides, records why (R15) |
+| A tool or guide | decide and offer a way forward; never stop (B46) |

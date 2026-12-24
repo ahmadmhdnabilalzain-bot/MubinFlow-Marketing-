@@ -1,0 +1,35 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><style>
+main{padding:6vw;display:grid;gap:2rem;justify-items:start}
+button,input{font:inherit;min-height:48px;padding:0 1.25rem}
+input{width:min(100%,22rem);background:transparent;color:inherit;
+  border:1px solid rgb(28 26 23/.45)}
+button{background:var(--accent);color:var(--paper);border:0;
+  margin-top:1rem;cursor:pointer;transition:transform .18s,filter .18s}
+@media (hover:hover){button:hover{filter:brightness(1.15);
+  transform:translateY(-2px)}}
+button:active{transform:translateY(1px);filter:brightness(.9)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button[aria-busy=true]{filter:saturate(.4);cursor:progress}
+.error{color:#8c1d18}
+@media (max-width:600px){button,input{width:100%}}
+@media (prefers-reduced-motion:reduce){button{transition:none}
+  button:hover{transform:none}}</style>
+<main><h1>Cool again today</h1><h2>AC repair in Ajman</h2>
+<p id="empty">No times are free today. Ring us and we will fit you in.</p>
+<form novalidate><label for="t">Your mobile</label><br>
+<input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel"
+  aria-describedby="e">
+<p id="e" class="error" role="alert"></p>
+<button>Book a visit</button></form></main>
+<script>
+const f=document.querySelector('form'),t=f.t,e=document.querySelector('#e'),
+  b=f.querySelector('button');
+f.addEventListener('submit',ev=>{ev.preventDefault();
+  const ok=/^\+?[\d\s]{9,15}$/.test(t.value.trim());
+  t.setAttribute('aria-invalid',!ok);
+  if(!ok){e.textContent='Enter your mobile, for example 050 123 4567';
+    t.focus();return;}
+  e.textContent='';b.setAttribute('aria-busy','true');
+  b.textContent='Sending';});
+</script>

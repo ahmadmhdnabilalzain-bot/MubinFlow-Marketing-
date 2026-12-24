@@ -1,0 +1,7 @@
+@view-transition{navigation:auto}
+::view-transition-group(panel){animation-duration:.8s;
+  animation-timing-function:cubic-bezier(.7,0,.2,1)}
+.plate{view-transition-name:panel;background:#6b5a45;color:#f4f1ea;
+  display:flex;align-items:flex-end;padding:1.5rem}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}}
