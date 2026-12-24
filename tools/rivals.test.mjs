@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkRivals, awaitingSignOff } from './lib/rivals.mjs';
+import { checkRivals, awaitingSignOff, pickRivals }
+  from './lib/rivals.mjs';
 
 const NOW = Date.parse('2026-12-14');
 const five = ['a', 'b', 'c', 'd', 'e'].map((h) => ({
@@ -10,7 +11,8 @@ const five = ['a', 'b', 'c', 'd', 'e'].map((h) => ({
 const study = { whoLeads: 'x', whyTheyWin: 'x', engagement: 'x',
   contentAndHooks: 'x', howWeDoBetter: 'x' };
 const read = (o = {}) => ({ category: 'cafes', accounts: five, study,
-  readOn: '2026-12-01', signedBy: 'marketing-strategist', ...o });
+  readOn: '2026-12-01', signedBy: 'marketing-strategist', city: 'Dubai',
+  ...o });
 const file = (...cats) => ({ market: 'Dubai', staleAfterDays: 45,
   signedBy: 'marketing-strategist', perEmirate: ['legal'],
   categories: cats });
@@ -158,4 +160,27 @@ test('4hl: every stored entry holds five accounts and a study', () => {
 
 test('a reading date that is no real date is refused, never fresh', () => {
   has(file(read({ readOn: '2026-99-99' })), 'is not a date');
+});
+
+test('every entry names its city', () => {
+  has(file(read({ city: undefined })), 'has no city');
+  assert.deepEqual(checkRivals(file(read(), read({ city: 'Ajman' })), NOW),
+    []);
+});
+
+test('the reader picks the entry of the client\'s city', () => {
+  const ajman = read({ city: 'Ajman' });
+  const f = file(read(), ajman);
+  assert.equal(pickRivals(f, 'cafes', ' ajman ').entry, ajman);
+});
+
+test('a city with no entry is said plainly, never Dubai instead', () => {
+  assert.deepEqual(pickRivals(file(read()), 'cafes', 'Fujairah'),
+    { entry: null, note: 'no entry for this city yet' });
+  assert.throws(() => pickRivals(file(read()), 'cafes', ''), /city/);
+});
+
+test('the stored legal rows are picked by their own city', () => {
+  const got = pickRivals(real, 'legal-services', 'Sharjah').entry;
+  assert.equal(got.emirate, 'sharjah');
 });
