@@ -145,6 +145,8 @@ function countLines(data) {
     `- Phone: one column ${n((f) => f.phone === 'col')}, scene recomposed ${
       n((f) => f.phone === 'tall')}, not seen ${
       n((f) => f.phone === 'unseen')}.`,
+    `- One idea to a screen, said outright: ${n((f) => f.one)} (the rest
+      do not say).`.replace(/\s+/g, ' '),
     quoted(data, 'load', 'Desktop load, MB'),
     quoted(data, 'first', 'First picture, seconds'),
     quoted(data, 'head', 'Largest type named, px'),
@@ -174,7 +176,7 @@ function factProblems(data) {
   for (const [slug, text] of Object.entries(data.cases)) {
     const fact = data.facts.cases[slug];
     if (!fact) { out.push(`${slug}: not in facts.json`); continue; }
-    for (const key of ['load', 'first', 'head', 'body']) {
+    for (const key of ['load', 'first', 'head', 'body', 'one']) {
       if (fact[key] && !text.replace(/\s+/g, ' ').includes(fact[key])) {
         out.push(`${slug}: "${fact[key]}" is not in the case`);
       }

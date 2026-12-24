@@ -33,6 +33,7 @@ A case is borrowed for how it works, never copied (B2).
 |  | rivian |  |
 | Caravan or leisure vehicle | lightship, pebble, rivian | price, real states |
 | Furniture or outdoor maker | floema, casa-momo, springs | files, materials |
+| Shipyard or marine | hanwha-ocean, on-energy | one real vessel |
 | Energy or heavy industry | on-energy, general-fusion | scale, proof |
 |  | zettajoule |  |
 | Defence or hardware | anduril, zettajoule, general-fusion | large, dark |
@@ -112,8 +113,9 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Card widens, others pale | pebble | 0.75 s | 19-24 |
 | Scene forms from dust | pendereckis-garden | 1 to 2 s | 13-20 |
 | Blur sharpens into title | star-atlas | 1.5 s | 13-18 |
-| White shape becomes the card | umami-land | 0.5 to 1 s | 29-36 |
+| White shape becomes the card | umami-land | 0.4 to 1.4 s | 29-36 |
 | One word changes on the wipe | good-meat | with the edge | 11-16 |
 | Mark folds into a doorway | zentry | about 1 s | 12-17 |
 | Doors part on the scroll | anduril | follows wheel | 19-24 |
-| Season spreads on a map | explore-primland | about 1.4 s | 21-28 |
+| Season spreads on a map | explore-primland | about 1.5 s | 21-28 |
+| Camera circles a model at sea | hanwha-ocean | with the hand | 7 |

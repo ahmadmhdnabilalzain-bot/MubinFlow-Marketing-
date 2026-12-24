@@ -1,6 +1,6 @@
 # Websites: what the cases share
 
-Numbers from the 52 cases in `cases/`, by `tools/clean-pool-finder.mjs`.
+Numbers from the 53 cases in `cases/`, by `tools/clean-pool-finder.mjs`.
 "timed" was measured on our recordings; "study" was timed earlier and not
 again: the two are never mixed. A * is under a third of the cases: a
 range to know, not a standard. Seconds, lowest, middle, highest.
@@ -8,28 +8,28 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 <!-- computed: node tools/clean-pool-finder.mjs write -->
 | What, figure | Cases | Low | Middle | High |
 |---|---|---|---|---|
-| Loader, timed* | 10 | 1.8 igloo-inc | 5 | 31 kpr |
-| Loader, study* | 7 | 2 cartier-watches-and-wonders | 3.2 | 14 artis-milky-way |
-| Page change, timed* | 9 | 0.45 on-energy | 1.5 | 4.5 zentry |
-| Page change, study* | 5 | 0.6 floema | 1.95 | 4.5 autopilot |
-| Scene change, timed | 31 | 0.2 lightship | 1.85 | 5.5 igloo-inc |
-| Scene change, study* | 8 | 0.4 casa-momo | 1.25 | 4 pendereckis-garden |
+| Loader, timed* | 12 | 1.8 igloo-inc | 5 | 31 kpr |
+| Loader, study* | 6 | 2 cartier-watches-and-wonders | 3.35 | 14 artis-milky-way |
+| Page change, timed* | 10 | 0.45 on-energy | 1.4 | 4.5 zentry |
+| Page change, study* | 4 | 0.6 floema | 2.4 | 4.5 autopilot |
+| Scene change, timed | 34 | 0.2 lightship | 1.8 | 5.5 igloo-inc |
+| Scene change, study* | 5 | 0.5 vibrant-wellness | 1.8 | 4 pendereckis-garden |
 | Hover, timed* | 7 | 0.07 lightship | 0.3 | 0.75 pebble |
-| Hover, study* | 14 | 0.1 floema | 0.35 | 1.5 landonorris |
-| Text in, timed | 24 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
-| Text in, study* | 11 | 0.1 zentry | 0.4 | 2 explore-primland |
-| Menu, timed* | 11 | 0.2 rivian | 0.4 | 1.1 chartogne-taillet |
-| Menu, study* | 13 | 0.2 pendereckis-garden | 0.5 | 1.1 montfort |
+| Hover, study* | 13 | 0.1 floema | 0.35 | 1.5 landonorris |
+| Text in, timed | 28 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
+| Text in, study* | 8 | 0.1 zentry | 0.4 | 1.4 star-atlas |
+| Menu, timed* | 12 | 0.2 rivian | 0.4 | 1.1 chartogne-taillet |
+| Menu, study* | 11 | 0.2 pendereckis-garden | 0.5 | 1.1 montfort |
 
-- 52 cases. Product or subject on the first screen: 31.
-- Ground: dark 15, light 17, both 20.
-- Live 3D 27, prepared film 27, photographs 24 (a case may hold several).
-- Phone: one column 25, scene recomposed 22, not seen 5.
-- Desktop load, MB, 43 cases: 0.7 (forge-automotive), 8.4, 59
+- 53 cases. Product or subject on the first screen: 32.
+- Ground: dark 15, light 18, both 20.
+- Live 3D 28, prepared film 28, photographs 24 (a case may hold several).
+- Phone: one column 26, scene recomposed 22, not seen 5.
+- One idea to a screen, said outright: 12 (the rest do not say).
+- Desktop load, MB, 44 cases: 0.7 (forge-automotive), 8.2, 59
   (cartier-watches-and-wonders).
-- First picture, seconds, 26 cases: 0.17 (autopilot), 0.6, 4.4
-  (esa-eclipse-trio).
-- Largest type named, px, 23 cases: 30 (montfort), 80, 464 (bennos-light).
+- First picture, seconds, 26 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- Largest type named, px, 22 cases: 30 (montfort), 80, 464 (bennos-light).
 - Body or small text named, px, 11 cases: 13 (hubtown), 18, 24 (on-energy).
 - In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
   purple gradient, stock photo, pop-up, drop shadow.
@@ -37,13 +37,13 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 
 ## What this means
 - A scene change takes about 2 s and text comes in under 1 s. Those two,
-  with the product early (31 of 52), are what the cases truly share.
+  with the product early (32 of 53), are what the cases truly share.
 - Loaders, page changes, hover and menus are timed in too few cases to set
   a number: take the case nearest your job.
-- One idea to a screen is stated outright by only a few cases; where a case
-  says it, it is in its sections 2 and 9. It is not counted here.
-- The phone either stacks in one column or recomposes the scene; no case
-  settles which is better.
+- One idea to a screen is said outright by under a third: a good habit,
+  not a standard.
+- On the phone, columns stack, or the scene is recomposed upright with the
+  same story; the menu and the order or enquiry button stay.
 - Weights run from under 1 MB to over 50 MB: a case's weight is no licence.
   Speed is what the visitor feels.
 

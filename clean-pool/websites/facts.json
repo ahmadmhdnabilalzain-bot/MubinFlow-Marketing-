@@ -22,7 +22,8 @@
                         },
            "bbf": {
                    "theme": "l", "product": 1, "made": "fp", "phone": "col",
-                   "load": "1.0 MB", "first": "", "head": "", "body": ""
+                   "load": "1.0 MB", "first": "", "head": "", "body": "",
+                   "one": "one idea to a screen"
                   },
            "bennos-light": {
                             "theme": "d", "product": 0, "made": "3fp",
@@ -34,7 +35,8 @@
                                              "made": "p", "phone": "col",
                                              "load": "19.9 MB",
                                              "first": "0.45 s",
-                                             "head": "130 px", "body": ""
+                                             "head": "130 px", "body": "",
+                                             "one": "One sentence to a screen"
                                             },
            "cartier-watches-and-wonders": {
                                            "theme": "m", "product": 0,
@@ -74,8 +76,8 @@
                        },
            "explore-primland": {
                                 "theme": "m", "product": 1, "made": "3",
-                                "phone": "tall", "load": "7.1 MB",
-                                "first": "0.9 s", "head": "52 px", "body": ""
+                                "phone": "tall", "load": "7 MB", "first": "",
+                                "head": "", "body": ""
                                },
            "floema": {
                       "theme": "l", "product": 1, "made": "fp", "phone": "col",
@@ -85,28 +87,35 @@
            "forge-automotive": {
                                 "theme": "d", "product": 0, "made": "fp",
                                 "phone": "col", "load": "0.7 MB",
-                                "first": "1.0 s", "head": "", "body": ""
+                                "first": "1.0 s", "head": "", "body": "",
+                                "one": "one car a screen"
                                },
            "general-fusion": {
                               "theme": "m", "product": 1, "made": "fp",
                               "phone": "col", "load": "32 MB",
                               "first": "0.35 s", "head": "", "body": ""
                              },
-           "gucci-dive": {
-                          "theme": "d", "product": 1, "made": "3",
-                          "phone": "unseen", "load": "", "first": "",
-                          "head": "", "body": ""
-                         },
            "good-meat": {
                          "theme": "m", "product": 1, "made": "fp",
                          "phone": "col", "load": "6.3 MB", "first": "1.1 s",
-                         "head": "145 px", "body": "20 px"
+                         "head": "145 px", "body": "20 px",
+                         "one": "one short claim per screen"
                         },
            "google-cloud-healthcare": {
                                        "theme": "l", "product": 1, "made": "",
                                        "phone": "unseen", "load": "",
                                        "first": "", "head": "", "body": ""
                                       },
+           "gucci-dive": {
+                          "theme": "d", "product": 1, "made": "3",
+                          "phone": "unseen", "load": "", "first": "",
+                          "head": "", "body": ""
+                         },
+           "hanwha-ocean": {
+                            "theme": "l", "product": 1, "made": "3f",
+                            "phone": "col", "load": "3 MB", "first": "8.8 s",
+                            "head": "", "body": ""
+                           },
            "hubtown": {
                        "theme": "d", "product": 0, "made": "3", "phone": "tall",
                        "load": "23.3 MB", "first": "", "head": "38 px",
@@ -115,11 +124,13 @@
            "igloo-inc": {
                          "theme": "l", "product": 0, "made": "3",
                          "phone": "tall", "load": "15 MB", "first": "",
-                         "head": "", "body": "18 px"
+                         "head": "", "body": "18 px",
+                         "one": "very few words on each screen"
                         },
            "kombu": {
                      "theme": "l", "product": 1, "made": "p", "phone": "col",
-                     "load": "5 MB", "first": "", "head": "70 px", "body": ""
+                     "load": "5 MB", "first": "", "head": "70 px", "body": "",
+                     "one": "one flavour to a screen"
                     },
            "kpr": {
                    "theme": "m", "product": 0, "made": "3p", "phone": "col",
@@ -133,7 +144,8 @@
            "landonorris": {
                            "theme": "m", "product": 1, "made": "3p",
                            "phone": "tall", "load": "5.3 MB", "first": "",
-                           "head": "", "body": ""
+                           "head": "", "body": "",
+                           "one": "one centred subject per screen"
                           },
            "lightship": {
                          "theme": "l", "product": 1, "made": "fp",
@@ -158,12 +170,14 @@
            "monet-100": {
                          "theme": "d", "product": 0, "made": "fp",
                          "phone": "tall", "load": "3.9 MB",
-                         "first": "0.2 to 0.4 s", "head": "320 px", "body": ""
+                         "first": "0.2 to 0.4 s", "head": "320 px", "body": "",
+                         "one": "one thought at a time"
                         },
            "montfort": {
                         "theme": "l", "product": 0, "made": "3",
                         "phone": "tall", "load": "12.3 MB", "first": "",
-                        "head": "30 px", "body": "16 px"
+                        "head": "30 px", "body": "16 px",
+                        "one": "one idea a screen"
                        },
            "navigate": {
                         "theme": "m", "product": 0, "made": "f",
@@ -219,16 +233,18 @@
                                           },
            "seed": {
                     "theme": "m", "product": 1, "made": "fp", "phone": "col",
-                    "load": "3.3 MB", "first": "0.6 s", "head": "", "body": ""
+                    "load": "3.3 MB", "first": "0.6 s", "head": "", "body": "",
+                    "one": "one block to a screen"
                    },
            "siena-film": {
                           "theme": "m", "product": 0, "made": "fp",
                           "phone": "tall", "load": "7.4 MB", "first": "3 s",
-                          "head": "", "body": ""
+                          "head": "", "body": "", "one": "one film per screen"
                          },
            "springs": {
                        "theme": "m", "product": 1, "made": "fp", "phone": "col",
-                       "load": "", "first": "", "head": "", "body": ""
+                       "load": "", "first": "", "head": "", "body": "",
+                       "one": "One huge word to a screen"
                       },
            "star-atlas": {
                           "theme": "m", "product": 0, "made": "3",

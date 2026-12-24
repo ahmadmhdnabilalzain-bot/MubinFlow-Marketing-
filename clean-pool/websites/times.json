@@ -22,10 +22,8 @@
                "menu": ["Menu panel"]
               },
  "bbf": {
-         "loader": ["Loader words"],
-         "page": ["Menu link to page", "Card to page"],
-         "hover": ["Hover colon", "Button arrow"],
-         "menu": ["Menu panel", "Phone menu"]
+         "loader": ["White loader"],
+         "page": ["Menu link to page", "Card to page"], "menu": ["Menu panel"]
         },
  "bennos-light": {
                   "scene": ["Picture to picture", "Panel into chapter"],
@@ -44,11 +42,7 @@
                                  "scene": ["Hall to first", "Room to room"],
                                  "text": ["Room names"]
                                 },
- "casa-momo": {
-               "page": ["Card page change"], "scene": ["Dark to cream"],
-               "text": ["Sentence words", "Text on new"],
-               "menu": ["Phone menu"]
-              },
+ "casa-momo": {"page": ["Card page change"], "text": ["Text on new"]},
  "chartogne-taillet": {
                        "scene": ["Camera to straight", "Drawing fades"],
                        "menu": ["Menu assembles"]
@@ -79,7 +73,6 @@
                       "text": ["Home words arrive"], "menu": ["Menu opens"]
                      },
  "general-fusion": {"scene": ["Plant to city"], "text": ["Headline words"]},
- "gucci-dive": {"scene": ["New cave ring"]},
  "good-meat": {
                "page": ["Page change"], "hover": ["Menu word turns"],
                "menu": ["Menu open"]
@@ -88,6 +81,11 @@
                              "scene": ["Fade between"],
                              "text": ["Headline leaves"]
                             },
+ "gucci-dive": {"scene": ["New cave ring"]},
+ "hanwha-ocean": {
+                  "loader": ["Loader"], "scene": ["Ship tab change"],
+                  "text": ["Headline rise"]
+                 },
  "hubtown": {
              "scene": ["Tile swap of"], "hover": ["List row", "Button hover"],
              "text": ["Headline decodes"], "menu": ["Menu: dim", "Menu close"]
@@ -174,7 +172,8 @@
                 "menu": ["Menu panel", "Menu close"]
                },
  "springs": {
-             "scene": ["Water change"], "text": ["Headline rise", "Text lines"]
+             "scene": ["Water change"],
+             "text": ["Headline rise", "Paragraph writes"]
             },
  "star-atlas": {
                 "scene": ["Planet appears", "Station nears"],
