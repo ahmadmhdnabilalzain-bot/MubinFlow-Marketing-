@@ -27,12 +27,12 @@ Four levels. A level is reached when the automated checks have passed on
 the evidence, not after a time [judgment].
 
 - Level 1, read and shadow (weeks 1 to 2): reads the pack's playbooks
-  in the order lifecycle map, consent, deliverability, email campaign;
+  in the order lifecycle map, consent, deliverability;
   watches two releases; reproduces a pre-send checklist on a past send
   with the answers hidden. Evidence: the checklist matches the
   answer key's on 90 per cent of lines.
 - Level 2, build in draft (weeks 3 to 6): builds a campaign in a test
-  workspace from a `email-campaign` sheet; finds five seeded faults
+  workspace from a signed `lifecycle-map`; finds five seeded faults
   (a wrong audience, a missing fallback, a staging link, a missing
   Arabic version, a UTM typo). Evidence: all five found, none missed.
 - Level 3, prepare for release (weeks 7 to 10): prepares real sends and

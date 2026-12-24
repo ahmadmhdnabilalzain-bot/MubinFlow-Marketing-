@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T10:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T10:22Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -36,19 +36,19 @@ website comes before every side unit; a worker's unit is closed on its
 own tests, GitHub judges the rest; read `status_bucket` each check.
 Nobody signs or types words he did not say: his own are recorded.
 
-WAITING ON HIM NOW:
-- The word "Confirmed" for brief version 11 (asked 10:12Z). The flow
-  takes only that word. With it: sign, then the concepts at once.
-- May we take screens of MubinFlow - Projects, with demo data, from his
-  repository project.management? Not opened. Needed for the build, not
-  for the concepts.
+10:15Z: "brief confirmed" (version 11), then "the projects product also
+lead to contact form" (5bo): the brief already says so.
+
+WAITING ON HIM NOW: may we take screens of MubinFlow - Projects, with
+demo data, from his repository project.management? Not opened. Needed for
+the build, not for the concepts.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT. `node tools/line-audit.mjs status` tells the true share. It
-   was 0 left on 180d9a951d; the joins since changed about 40 files, and
-   2fYekHvJ85akpxwXHs reads them (`claude/w-line-sweep-11`). Never say
-   the pool is audited before the tool exits 0 on this branch.
+1. AUDIT. DONE at 10:20Z: `node tools/line-audit.mjs status` exits 0 on
+   this branch: 7845 files, 994517 lines, all read whole by a second
+   reader. Every later join must bring it back to 0 (a changed guide or
+   exam is read again by its own worker).
 2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
    rulings, above all; RULINGS.md generated. New clashes come in
    `org/settled/more-*.json`: rule in README.md.
@@ -65,8 +65,9 @@ WAITING ON HIM NOW:
 5. OWN SITE. Order `mubinflow-ae-site`, 2cdbKbznsfPMquDmZo on
    `claude/w-own-site-go`. Version 11 is made (1.46 dollars) and passed
    by the account manager (2.28); the lead read it against version 10:
-   only the mark and our own follow-up list changed. Next: his word, the
-   signature, several NEW concepts for the three products by the creative
+   only the mark and our own follow-up list changed. He confirmed it. Next:
+   the signature, a coded new round (the old concept is kept), several NEW
+   concepts for the three products by the creative
    director, pictures by Nano Banana 3 only. The lead looks at them, on
    laptop and phone, before he does. He picks, then sees the opening
    before anything more is built. Then `docs/briefs/w-site-3d.md`. Free
@@ -85,23 +86,22 @@ WAITING ON HIM NOW:
 - Joined since 09:48Z: settled-code, small-code-2, red-tools-1,
   line-sweep-10, host-sites, film-bed-2, code-service, no-client-password,
   named-people, pool-reach (site agents), host-ports, own-site-go to
-  d3bec6f20f, composer-media.
+  d3bec6f20f, composer-media, order-starts, line-sweep-11.
 - Running, each on its branch:
   - 2cdbKbznsfPMquDmZo `claude/w-own-site-go`: step 5, the one that counts.
   - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: step 3.
   - 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`: only Sonnet 5.6 and Opus
     5.6 anywhere, any other name refused before it is paid (5bm).
-  - 2eiYn5duMU53whJxVg `claude/w-order-starts`: every paid order starts
-    by itself; told to close and report.
   - 2edPDUG662hAScL7bq `claude/w-review-money`: clash with one-paid-make
     in gen-loop-make and gen-loop-shelf; it merges and reports.
   - 2ebnEMMv5Am42eDeuc: the noes still open; told to close and report.
   - 2hMbY9hBqMzr5tA7gg `claude/w-settled-code`: see above.
   - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: typecheck of LogoMakers.
     NO spend before the lead says so.
-  - 2fYekHvJ85akpxwXHs and 2dRPNkMGN2ZGjRrjYe: steps 1 and 4.
+  - 2dRPNkMGN2ZGjRrjYe: step 4.
 - Archived today, all pushed: 2dUAK, 2epE5, 2dexS, 2fWXk, 2dX9e, 2gXYH,
-  2f5rw, 2gJfe, 2gWMr, 2gieH.
+  2f5rw, 2gJfe, 2gWMr, 2gieH, 2eiYn,
+  2fYek.
 - Open from the reports, not started: a held price typed in a free chat
   message is refused by the prompt only; adsListen and adsCommerce are
   joined nowhere, so every paid ads order files a team matter; nothing
@@ -184,7 +184,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bo. A push of notes alone carries [skip ci].
+- Next ledger number: 5bp. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

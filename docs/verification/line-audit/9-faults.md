@@ -281,3 +281,21 @@ name substitution on the text audited earlier; they were not reread.
 
 - docs/ledger/rules-in-force.md line 1702: Sweep 9 clash now mended: a
   supersede row keeps only the Start link of 4sx.
+
+## Sweep 11
+
+- docs/ledger/rules-in-force.md row 4hl: same stale "Open (owner)"
+  line; generated, so it follows LEDGER.md.
+
+## Sweep 12
+
+Read: the 5bo row, the only lines added since e8efd5f20163, and the rows
+around it.
+
+- docs/ledger/rules-in-force.md row 5bo: cites 5bk for a new concept round,
+  which 5bk does not speak of; generated, so it follows LEDGER.md.
+- docs/ledger/rules-in-force.md row 5bo: prints the question and answers, not
+  a rule; generated, so it follows LEDGER.md.
+
+Read again at 3669fb1d04: the reworded 5bo lines; both
+Sweep 12 faults above are mended.

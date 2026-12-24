@@ -4,6 +4,7 @@
 // the ask again by removing its file.
 import fs from 'node:fs';
 import path from 'node:path';
+import { UsageRefusal } from './usage.mjs';
 
 export const ASKS = 2;
 
@@ -24,11 +25,13 @@ export function asking(dir, key) {
     + `twice (${was.why ?? 'no answer was kept'}): held, and no more is `
     + `asked until a person removes ${f}` };
   write(f, { ...was, sent: was.sent + 1 });
+  const unsent = () => (was.sent ? write(f, was)
+    : fs.rmSync(f, { force: true }));
   return {
     done: () => fs.rmSync(f, { force: true }),
-    failed: (why) => write(f, { sent: was.sent + 1,
-      why: String(why) }),
-    unsent: () => (was.sent ? write(f, was)
-      : fs.rmSync(f, { force: true })),
+    // refused by the spend gate: nothing went, nothing was charged
+    failed: (why) => (why instanceof UsageRefusal ? unsent()
+      : write(f, { sent: was.sent + 1, why: String(why?.message ?? why) })),
+    unsent,
   };
 }

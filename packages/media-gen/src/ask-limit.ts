@@ -25,7 +25,10 @@ export async function limited<T extends { ok: boolean }, H>(a: Ask,
   const ask = asking(a.jobs, jobKey("ask", scope(a.client), a.work ?? "",
     a.url, JSON.stringify(a.body, hashed)));
   if (ask.refused !== undefined) return held(ask.refused);
-  const got = await send();
+  const got = await send().catch((e: unknown) => {
+    ask.failed(e);
+    throw e;
+  });
   const why = (got as { message?: string }).message ?? "";
   if (got.ok) ask.done();
   else if (FREE.test(why)) ask.unsent();

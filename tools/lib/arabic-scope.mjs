@@ -154,6 +154,7 @@ export const RULES = [
   M('packages/field-library/src/',
     'activity and place words matched against licences; never shown'),
   S(['packages/host-prod/scripts/w-f2-run.ts',
+    'packages/host-prod/scripts/order-lease-proof.ts',
     'packages/host-prod/scripts/w-mail-run.ts', 'tools/lib/logo-fixture.mjs',
     'tools/logo-live-run.mjs'], 'made-up clients in live runs'),
   I('apps/web/src/owner/', 'the owner console: no client sees it'),

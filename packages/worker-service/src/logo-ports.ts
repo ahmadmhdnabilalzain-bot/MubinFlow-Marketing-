@@ -11,9 +11,10 @@ import {
 } from "./logo-order";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
-import type { JobResult, WebsiteOrderPorts } from "./types";
+import type { JobPorts, JobResult } from "./types";
 import { logoClientSteps } from "./logo-client";
 import { logoWords } from "./logo-words";
+import { clearMatter, fileMatter } from "./team-matter";
 import { ordersOf } from "./website-order";
 
 export interface LogoEvents {
@@ -42,9 +43,14 @@ export interface LogoMakers {
 }
 
 export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
-  now: () => string): WebsiteOrderPorts {
+  now: () => string): NonNullable<JobPorts["logoOrders"]> {
   return {
     orders: (c) => ev.orders(c),
+    // the makers come from plain tools: one may lack the brief's
+    stuck: async (c, o) => typeof m.brief !== "function"
+      && logoState(await ev.list(c, o), now()).step === "brief"
+      ? "the logo makers of this host have no `brief` step: the order "
+        + "waits and no design is made" : null,
     state: async (c, o) => {
       const list = await ev.list(c, o);
       const st = logoState(list, now());
@@ -138,13 +144,32 @@ export async function logoJobs(e: JobEnv, row: JobRow, client: string,
   at: string, zone: string): Promise<JobRan[]> {
   const c = e.ports.logoClient;
   if (c) await logoClientSteps(e, c.events, client, at);
+  const held: JobRan[] = [];
+  const p = e.ports.logoOrders;
+  const open = p && await canTake(e, p, client, at, held);
   const out = await ordersOf(e, row,
-    e.ports.logoOrders ? { record: "logo-order",
-      ports: e.ports.logoOrders,
+    p ? { record: "logo-order",
+      ports: { ...p, orders: async () => open! },
       isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
       paid: PAID_STEPS, words: logoWords } : null, client, at, zone);
   if (c) await logoClientSteps(e, c.events, client, at);
   await logoMemory(e, client, at);
+  return [...held, ...out];
+}
+
+/** The orders a step can be taken for. One this host cannot take goes to
+ * the team by name, and is not tried: retries would not mend it. */
+async function canTake(e: JobEnv, p: NonNullable<JobPorts["logoOrders"]>,
+  client: string, at: string, held: JobRan[]): Promise<string[]> {
+  const out: string[] = [];
+  for (const o of await p.orders(client)) {
+    const why = await p.stuck?.(client, o);
+    const key = `logo-brief/${client}/${o}`;
+    if (!why) { await clearMatter(e, key); out.push(o); continue; }
+    await fileMatter(e, key, { client, order: o, kind: "logo-brief-maker",
+      at, reasons: [why] });
+    held.push({ job: `logo-order:${o}`, slot: "brief", state: "held", why });
+  }
   return out;
 }
 

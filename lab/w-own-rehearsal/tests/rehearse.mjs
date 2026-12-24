@@ -2,33 +2,34 @@
 // approved: run it ONLY in a scratch copy of the repository (it edits
 // the order). Stand-in seats and stand-in paid doors; real gates, real
 // filing, real builder. No paid call, nothing live.
-//   node --import tsx lab/w-own-rehearsal/rehearse.mjs <scratch-repo>
-import '../../tools/lib/gate-testkit.mjs';
-import '../../tools/lib/sector-bar-testkit.mjs';
-import '../../tools/lib/gen-loop-open-testkit.mjs';
+//   node --import tsx lab/w-own-rehearsal/tests/rehearse.mjs <scratch-repo>
+import '../../../tools/lib/gate-testkit.mjs';
+import '../../../tools/lib/sector-bar-testkit.mjs';
+import '../../../tools/lib/gen-loop-open-testkit.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { config as loopOf, stepAsk } from '../../tools/lib/gen-loop-testkit.mjs';
+import { config as loopOf, stepAsk }
+  from '../../../tools/lib/gen-loop-testkit.mjs';
 import { standInSeat, reviewingSession }
-  from '../../tools/lib/site-standins-testkit.mjs';
-import { signs } from '../../tools/lib/make-testkit.mjs';
-import { standInAsk } from '../../tools/lib/site-build-fixture.mjs';
-import { standInPageGate } from '../../tools/lib/site-arabic-gate.mjs';
-import { standInGate } from '../../tools/lib/arabic-headlines.mjs';
-import { makeDispatch } from '../../tools/lib/visual-flow-make.mjs';
+  from '../../../tools/lib/site-standins-testkit.mjs';
+import { signs } from '../../../tools/lib/make-testkit.mjs';
+import { standInAsk } from '../../../tools/lib/site-build-fixture.mjs';
+import { standInPageGate } from '../../../tools/lib/site-arabic-gate.mjs';
+import { standInGate } from '../../../tools/lib/arabic-headlines.mjs';
+import { makeDispatch } from '../../../tools/lib/visual-flow-make.mjs';
 import { readOrderFile as read, writeOrderFile as write }
-  from '../../tools/lib/hand-edit.mjs';
-import { websiteOrderPort } from '../../tools/lib/website-order-port.mjs';
-import { makersFor } from '../../tools/lib/website-makers.mjs';
-import { stateOf } from '../../tools/lib/website-state.mjs';
-import { motionMaker } from '../../tools/lib/website-motion-maker.mjs';
+  from '../../../tools/lib/hand-edit.mjs';
+import { websiteOrderPort } from '../../../tools/lib/website-order-port.mjs';
+import { makersFor } from '../../../tools/lib/website-makers.mjs';
+import { stateOf } from '../../../tools/lib/website-state.mjs';
+import { motionMaker } from '../../../tools/lib/website-motion-maker.mjs';
 import { approveFilmScript, filmScriptOf }
-  from '../../tools/lib/website-film-script.mjs';
-import * as vf from '../../tools/visual-flow.mjs';
+  from '../../../tools/lib/website-film-script.mjs';
+import * as vf from '../../../tools/visual-flow.mjs';
 
-const here = path.resolve(import.meta.dirname, '..', '..');
+const here = path.resolve(import.meta.dirname, '..', '..', '..');
 if (here === process.env.MF_REAL_REPO) throw new Error('scratch only');
 process.chdir(here);
 const ID = 'mubinflow-ae-site';

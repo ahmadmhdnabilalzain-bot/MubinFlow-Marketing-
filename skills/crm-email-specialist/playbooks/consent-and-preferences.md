@@ -72,8 +72,7 @@ a preference centre exists; one request handled end to end in testing.
 
 ## Output
 
-Consent section of the `lifecycle-map` and the audience block of each
-`email-campaign`.
+Consent section of the `lifecycle-map`.
 
 ## Failure modes
 

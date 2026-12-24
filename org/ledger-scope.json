@@ -1263,6 +1263,7 @@
   "5bl": "lead",
   "5bm": "lead",
   "5bn": "lead",
+  "5bo": "lead",
   "5bf": "all"
  },
  "card": {
@@ -3814,6 +3815,7 @@
   "5bi": "the offer of our own site only",
   "5bj": "a spending approval for one order",
   "5bm": "tooling, providers or models chosen by the lead",
+  "5bo": "one order's brief approval and its product links",
   "5bn": "tooling, providers or models chosen by the lead",
   "5bl": "a review lift for one order",
   "5bk": "one order's brief approval and a word off its products",

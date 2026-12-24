@@ -52,6 +52,19 @@ export async function orderAskingFact(seat: Seat, client: string) {
   return undefined;
 }
 
+/** The client's logo order whose brief waits for their yes, if any. */
+export async function orderAwaitingBrief(seat: Seat, client: string) {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return undefined;
+  const all = await s.value.ports.store.list(client, "signup-order",
+    (o) => o.service === "logo-identity");
+  for (const { record } of all.ok ? all.records : []) {
+    const v = await (await node()).screenOf(client, record.id);
+    if (v?.brief) return { order: record.id, text: v.brief };
+  }
+  return undefined;
+}
+
 /** The code of a refusal the client has words for, or "ok". */
 export async function logoDo(seat: Seat, client: string, order: string,
   a: LogoAct): Promise<string> {

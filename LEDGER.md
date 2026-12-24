@@ -5161,3 +5161,11 @@ The owner's words are in
 - **5bn** (2026-12-24) Owner: "account manager should be sonnet 5.6".
   Rule: the account manager runs on Sonnet 5.6. This replaces 4lf for the
   account manager; client onboarding stays on Opus.
+- **5bo** (2026-12-24) Owner, asked "Do you confirm version 11 of the
+  mubinflow.ae brief, so the concepts can start?": "brief confirmed".
+  Then: "the projects product also lead to contact form". Rule: the brief
+  is his; Insurance Brokers and Projects lead to the contact form, and
+  Marketing's Start opens the client app. Version 11 says the same, so no
+  new version is needed. The agent opens a new round of concepts, by his
+  earlier words "since its settled then the agent should start building
+  the concepts"; the old concept is kept on record.

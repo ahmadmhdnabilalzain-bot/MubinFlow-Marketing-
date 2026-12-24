@@ -60,7 +60,10 @@ let refusal = null;
 
 /** A paid call that was not sent, and why. */
 export class UsageRefusal extends Error {
-  constructor(message) { super(`usage refused: ${message}`); }
+  constructor(message) {
+    super(`usage refused: ${message}`);
+    this.name = "UsageRefusal";
+  }
 }
 
 /** The most recent refusal of this process (the seam of an adapter

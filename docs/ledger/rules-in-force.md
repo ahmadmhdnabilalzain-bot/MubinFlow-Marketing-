@@ -2691,3 +2691,8 @@ replaced is left out. The full entry is in LEDGER.md
   records keep the name of the model that made them.
 - 5bn: the account manager runs on Sonnet 5.6. This replaces 4lf for the account
   manager; client onboarding stays on Opus.
+- 5bo: the brief is his; Insurance Brokers and Projects lead to the contact
+  form, and Marketing's Start opens the client app. Version 11 says the same, so
+  no new version is needed. The agent opens a new round of concepts, by his
+  earlier words "since its settled then the agent should start building the
+  concepts"; the old concept is kept on record.
