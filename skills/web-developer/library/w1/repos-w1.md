@@ -134,7 +134,8 @@ project: the dates above are a snapshot.
 - Core or R3F: three.js core for a single scene on a plain page; R3F
   and drei when the page around it is React.
 - Compression: Meshopt or Draco with KTX2 textures from glTF
-  Transform, self-hosted decoders; a model of 1.5 MB or less.
+  Transform, self-hosted decoders; 1.5 MB is a starting point for one
+  model, not a ceiling (the concept writes the scene's budget).
 - Shaders: hold back stale add-ons and any package with no licence
   text.
 - Trap: trusting the dates; they are a snapshot. Re-read the list
