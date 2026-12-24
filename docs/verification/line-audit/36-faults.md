@@ -79,6 +79,22 @@ Line numbers are those of the text as read.
 - skills/ppc-specialist/frameworks/fraud-response-ladder.md:39 linked the
   measurement index for a figure held in its data-quality checklist.
 
+- skills/ppc-specialist/frameworks/meta-automated-rules.md:51 had "a
+  person decides" on the last ad; now the rule notifies and the agent
+  adds the replacement first. Why: no person of ours.
+- skills/ppc-specialist/frameworks/meta-lead-routes.md:17-18 said "agent
+  messages" stay charged; now "Meta Business Agent messages".
+- skills/ppc-specialist/frameworks/meta-retargeting-ladder.md:17-20 gave
+  30 days and 7 to 14 days; now visitors 60 to 90, carts 7, viewers 14 or
+  30. Why: settled windows.
+- skills/ppc-specialist/frameworks/meta-settings-that-conflict.md:27 gave
+  a cap formula of people over people; now impressions wanted over reach.
+- skills/ppc-specialist/frameworks/meta-settings-that-conflict.md:41 gave
+  an unsourced rule without a mark; marked [judgment].
+- skills/ppc-specialist/frameworks/test-sample-arithmetic.md:59-62 offered
+  a two-cell test of AED 4,320 as fitting a reserve of at most 2,700; now
+  says it needs two months' reserve.
+
 ## Changed outside the unit
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
