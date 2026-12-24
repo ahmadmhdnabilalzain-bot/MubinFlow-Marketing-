@@ -23,3 +23,16 @@
   [Trainer]. Why: public repository, health detail about a named person. The
   same name stands in docs/benchmarks/fitnglamgym-pieces-1.md line 39 (not
   unit 7, not edited).
+
+- docs/benchmarks/raw/fitnglamgym/gemini/De9X1CASS54.md whole answer: said
+  what a 71 s reel shows (a man on a city bridge); 212 input tokens, the
+  prompt alone, so the reel was never seen. Warning added under the header.
+  Same text stands in docs/benchmarks/fitnglamgym-pieces-5.md from line 50
+  (not unit 7): it must be removed or marked, or the reel viewed again.
+- docs/benchmarks/raw/nike/gemini/Df0U_JQP8Y3.md whole answer: the same
+  fault on a 157 s reel (213 input tokens, a kitchen cooking clip). Warning
+  added. Same text in docs/benchmarks/nike-pieces-1.md from line 177.
+  docs/benchmarks/standard.md line 109 and nike.md line 62 cite the reel for
+  its length and plays only, which stand.
+- Code: the viewing step saved an answer although no video was attached. It
+  should refuse an answer whose input tokens show no media.

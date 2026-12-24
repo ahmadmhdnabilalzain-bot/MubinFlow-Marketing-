@@ -115,7 +115,7 @@ docs/benchmarks/raw/fitnglamgym/cost.md	46	3f792a9dcc24	-	0	Cost log for fitngla
 docs/benchmarks/raw/fitnglamgym/gemini/Dd6femuSmUh.md	54	dc61397133ec	-	0	Record of skincare co-brand gym reel, fast macro cuts
 docs/benchmarks/raw/fitnglamgym/gemini/DdrDNA7T6Ol.md	56	c053550dc070	-	0	Record of boxing-gym activewear reel with whip pans
 docs/benchmarks/raw/fitnglamgym/gemini/De631l5FMQy.md	44	d99211ecbd01	0466f01fb82b	1	Record of audio-story carousel; coach name redacted
-docs/benchmarks/raw/fitnglamgym/gemini/De9X1CASS54.md	56	25f8331911b0	-	0	Record of urban fashion walk reel with captions
+docs/benchmarks/raw/fitnglamgym/gemini/De9X1CASS54.md	56	25f8331911b0	bb4282635dd0	1	Invented answer for unseen reel; marked do-not-use
 docs/benchmarks/raw/fitnglamgym/gemini/DePGWwkT8F-.md	45	cddf60d016ff	-	0	Record of playlist-UI workout montage reel
 docs/benchmarks/raw/fitnglamgym/gemini/Deb-S9wTA9i.md	64	583be5b86e7f	-	0	Record of gym-facility tour reel, fast rhythmic cuts
 docs/benchmarks/raw/fitnglamgym/gemini/DehH3LEFO6_.md	43	ad6b0eb86efc	-	0	Record of doctor Q&A awareness carousel, name already redacted
@@ -171,3 +171,41 @@ docs/benchmarks/raw/melissaortarealtor/gemini/DgpozHgOipZ.md	70	38f4778abc71	-	0
 docs/benchmarks/raw/melissaortarealtor/gemini/Dgqx9F4Oq1p.md	53	834fcbc0ed45	-	0	Record of lyric montage music reel
 docs/benchmarks/raw/melissaortarealtor/gemini/DgxWOs2Npse.md	64	389af13f34b4	-	0	Record of Spanish buyer-help tour reel
 docs/benchmarks/raw/melissaortarealtor/pending.md	3	5a209e15d2fb	-	0	Note that every pulled piece was viewed
+docs/benchmarks/raw/nike/cost.md	50	83f6a866d983	-	0	Cost log for Nike Gemini calls; totals check out
+docs/benchmarks/raw/nike/gemini/DZ5AciixUMQ.md	57	7ecd2455d1cf	-	0	Record of football meditation behind-the-scenes teaser reel
+docs/benchmarks/raw/nike/gemini/DZ7mOgExGs3.md	61	6f06323f0b6f	-	0	Record of Cantona parody film reel
+docs/benchmarks/raw/nike/gemini/DZsIbPVReM7.md	65	8ca988acf9f0	-	0	Record of burning-set football film reel
+docs/benchmarks/raw/nike/gemini/Da9yH96NB_n.md	58	66bd23300b3c	-	0	Record of library monologue comedy reel
+docs/benchmarks/raw/nike/gemini/Da_ZgEaPvCN.md	59	5723f2a1847d	-	0	Record of Spanish motivational glitch-effect reel
+docs/benchmarks/raw/nike/gemini/Db6EzJxRewC.md	68	e0d0d99f2ae4	-	0	Record of basketball shoe glitch hype reel
+docs/benchmarks/raw/nike/gemini/DbJCoXguNF5.md	70	09dd07b5ab43	-	0	Record of performance-fabric macro montage reel
+docs/benchmarks/raw/nike/gemini/Dbdo4gTupuE.md	44	c019fb4fc39b	-	0	Record of cosmic logo reveal reel
+docs/benchmarks/raw/nike/gemini/DcG26tpx7WA.md	65	74a59e75776e	-	0	Record of retiring athlete legacy reel
+docs/benchmarks/raw/nike/gemini/Dcjh2FFx9VX.md	58	307d0c8d2d8a	-	0	Record of record-shop story reel
+docs/benchmarks/raw/nike/gemini/DctPchKOVcw.md	53	5786ca9dd300	-	0	Record of tennis and musician teaser reel
+docs/benchmarks/raw/nike/gemini/Dd7YYNtn-9H.md	44	af0d24fa2428	-	0	Record of lunar-set sneaker carousel
+docs/benchmarks/raw/nike/gemini/Dd9Etk7R91I.md	53	08adb44fa085	-	0	Record of athlete and child dialogue reel
+docs/benchmarks/raw/nike/gemini/Ddl5eH-u4le.md	51	49b6951077b2	-	0	Record of deadpan story reel with type
+docs/benchmarks/raw/nike/gemini/DdlXX5sIZSO.md	55	88c68d0c3550	-	0	Record of barber-shop streetwear story reel
+docs/benchmarks/raw/nike/gemini/De-XRdaPg2A.md	51	249bd46c527c	-	0	Record of single-shot throne athlete reel
+docs/benchmarks/raw/nike/gemini/De0HqGihUYv.md	71	df038350998b	-	0	Record of city community spoken-word film
+docs/benchmarks/raw/nike/gemini/De1uJmpqUcb.md	55	9972672086f2	-	0	Record of puppet-narrated storm jacket reel
+docs/benchmarks/raw/nike/gemini/DePopGlnxXJ.md	47	6e1817656dc4	-	0	Record of collaboration sneaker collage carousel
+docs/benchmarks/raw/nike/gemini/DePzV26vLFB.md	58	8f7ebc48bc55	-	0	Record of athlete answers critics reel
+docs/benchmarks/raw/nike/gemini/DeXh9YDSac8.md	43	8c1be7bb5240	-	0	Record of tennis single-image post
+docs/benchmarks/raw/nike/gemini/Dehl7Xohfah.md	67	9c1f61454412	-	0	Record of office-comedy collection launch reel
+docs/benchmarks/raw/nike/gemini/Dek_RAKjMDJ.md	47	61d64cec873a	-	0	Record of custom sneaker macro carousel
+docs/benchmarks/raw/nike/gemini/DeySgo5Bn_M.md	40	30fb80fc3c68	-	0	Record of stadium teaser image post
+docs/benchmarks/raw/nike/gemini/Df0U_JQP8Y3.md	52	21abbe1f227c	ffdca2051f09	1	Invented answer for unseen reel; marked do-not-use
+docs/benchmarks/raw/nike/gemini/Df4ywsum3SV.md	44	5e3396da735f	-	0	Record of themed sneaker detail carousel
+docs/benchmarks/raw/nike/gemini/Df7rLfhmWLN.md	49	bad9e720caf0	-	0	Record of concept race car carousel
+docs/benchmarks/raw/nike/gemini/Df8Tj7uNwUe.md	44	f126174735af	-	0	Record of light-up sneaker teaser reel
+docs/benchmarks/raw/nike/gemini/DfEAmf9P2yM.md	58	44f38e24204d	-	0	Record of delivery-truck mystery ad reel
+docs/benchmarks/raw/nike/gemini/DfLpjWZm1h0.md	46	9129a924a1d7	-	0	Record of team celebration photo carousel
+docs/benchmarks/raw/nike/gemini/DfZ4N5cls24.md	47	16b71e4eef85	-	0	Record of night-street collaboration carousel
+docs/benchmarks/raw/nike/gemini/DfkZJHZFu17.md	46	a368fb40e919	-	0	Record of sneaker tech-sketch carousel
+docs/benchmarks/raw/nike/gemini/DfpU4xcsnw8.md	50	beb8725958fd	-	0	Record of running shoe CGI teaser reel
+docs/benchmarks/raw/nike/gemini/Dfz16cXJVbj.md	48	4c4bf83cc993	-	0	Record of translucent sole design carousel
+docs/benchmarks/raw/nike/gemini/DfznoVTm6dH.md	43	74f9cd25b27d	-	0	Record of running shoe flat-lay carousel
+docs/benchmarks/raw/nike/gemini/DfzvBbKJaxF.md	42	c609f3f500ed	-	0	Record of hands-and-shoes concept carousel
+docs/benchmarks/raw/nike/gemini/DgB1IxoOO14.md	42	21aef2745c18	-	0	Record of football celebration image post
