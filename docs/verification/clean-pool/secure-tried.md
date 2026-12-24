@@ -24,3 +24,4 @@ were mended; the mended code was run again, the trial was not.
 | backups | archive, checksum, restore, compare |
 | domain-mail | only the DNS reads; no record was published |
 | checking | the command run on built sample folders; its tests |
+| ../MAP | security row added; `clean-pool-shape.mjs check` passed |
