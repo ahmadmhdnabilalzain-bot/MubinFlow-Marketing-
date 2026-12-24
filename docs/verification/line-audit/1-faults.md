@@ -328,3 +328,8 @@ name substitution on the text audited earlier; they were not reread.
 
 - LEDGER.md line 3306: Sweep 9 clash (4sx "Live" mark) now mended by
   the lead: 4sx and 5bk each say the mark is replaced.
+
+## Sweep 11
+
+- LEDGER.md row 4hl: says "Open (owner): where the study is kept";
+  4hm answers it. Stale line for the lead to close.

@@ -281,3 +281,8 @@ name substitution on the text audited earlier; they were not reread.
 
 - docs/ledger/rules-in-force.md line 1702: Sweep 9 clash now mended: a
   supersede row keeps only the Start link of 4sx.
+
+## Sweep 11
+
+- docs/ledger/rules-in-force.md row 4hl: same stale "Open (owner)"
+  line; generated, so it follows LEDGER.md.
