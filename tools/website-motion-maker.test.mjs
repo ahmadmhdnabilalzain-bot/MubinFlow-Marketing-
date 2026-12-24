@@ -25,7 +25,9 @@ import { stateOf } from './lib/website-state.mjs';
 
 register();
 /** The maker with the loop open and the stub as its draft seat. */
-const maker = (deps) => motionMaker({ loop: config(false), ...deps,
+const maker = (deps) => motionMaker({ loop: config(false),
+  // a stand-in renderer brings its own clean: no Blender is asked for
+  ...(deps.motionRender ? { blenderClean: () => {} } : {}), ...deps,
   ...(deps.ask ? { ask: stepAsk(deps.ask) } : {}) });
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);

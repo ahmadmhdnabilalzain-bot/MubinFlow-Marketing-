@@ -11,7 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sceneFaults } from './social-people.mjs';
-import { assemblyText } from './social-genfilm-assemble.mjs';
+import { laidEffects } from './social-genfilm-effects.mjs';
+import { assemblyText, captioned } from './social-genfilm-assemble.mjs';
 
 /** How near the shots end: distance of their mean colour and of their
  * spread, on the 0 to 255 scale of the edit package's `distance`. */
@@ -66,6 +67,10 @@ async function oneShot({ m, ref, id, dir, d }) {
   const graded = path.join(dir, `${id}-${m.id}-graded.mp4`);
   await d.applyGrade(m.file, d.matchGrade(from, ref), graded);
   const after = d.distance(await d.shotLook(graded, m.seconds), ref);
+  // a match that takes the shot further off is dropped
+  if (!near(after) && after.mean > before.mean) return { id: m.id,
+    applied: false, before: rounded(before), after: rounded(before),
+    refused: rounded(after) };
   fs.copyFileSync(m.file, raw);
   fs.copyFileSync(graded, m.file);
   return { id: m.id, applied: true, before: rounded(before),
@@ -131,11 +136,34 @@ export async function loudened({ out, d }) {
   const held = !after.verdict && after.truePeakDb <= LOUD.maxTruePeakDb;
   return { normalised: held, before: figs(before),
     after: after.verdict ? after : figs(after), target: LOUD,
-    ...(held || after.verdict ? {} : { reason: `true peak ${round(
-      after.truePeakDb)} dBTP is over the ${LOUD.maxTruePeakDb} limit` }) };
+    ...(after.verdict || !missed(after) ? {} : { reason: missed(after) }) };
 }
+const missed = (l) => [
+  ...(l.truePeakDb > LOUD.maxTruePeakDb ? [`true peak ${round(l
+    .truePeakDb)} dBTP is over the ${LOUD.maxTruePeakDb} limit`] : []),
+  ...(Math.abs(l.integratedLufs - LOUD.targetLufs) > LOUD.toleranceLu
+    ? [`${round(l.integratedLufs)} LUFS is outside ${LOUD.targetLufs} +/- ${
+      LOUD.toleranceLu}`] : [])].join('; ');
 const figs = (l) => ({ lufs: round(l.integratedLufs),
   truePeakDb: round(l.truePeakDb) });
+
+/** The film's score laid and its loudness set (social-genfilm-finish):
+ * what each step did, or nothing when no step has a door. */
+export async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
+  id, d }) {
+  const secs = made.reduce((a, m) => a + m.seconds, 0);
+  const score = await laidScore({ film, out, seconds: secs, d,
+    bed: bed?.file ? bed : undefined });
+  const effects = await laidEffects({ film, made, cut, out, d });
+  const loudness = await loudened({ out, d });
+  // the captions are burned last: the film's own sound is copied
+  const captions = await captioned({ film, made, cut, out, id, dir, d });
+  const fin = { ...(grade.length ? { grade } : {}),
+    ...(score ? { score } : {}), ...(effects ? { effects } : {}),
+    ...(beat ? { beat } : {}),
+    ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
+  return Object.keys(fin).length ? fin : undefined;
+}
 
 /** What the finish did of a film, in words for the seat; '' if none. */
 export function finishText(fin) {
@@ -143,10 +171,15 @@ export function finishText(fin) {
   const col = (fin.grade ?? []).filter((g) => g.applied).map((g) => `${
     g.id} brought to the first shot (colour distance ${g.before.mean} to `
     + `${g.after.mean})`);
-  const l = fin.loudness?.normalised ? ` Loudness set from ${fin.loudness
-    .before.lufs} to ${fin.loudness.after.lufs} LUFS.` : '';
+  const l = fin.loudness?.reason && fin.loudness.after
+    ? ` Loudness not met: ${fin.loudness.reason}.`
+    : fin.loudness?.normalised ? ` Loudness set from ${fin.loudness.before
+      .lufs} to ${fin.loudness.after.lufs} LUFS.` : '';
+  const x = fin.effects?.verdict === 'laid' ? ` Effects laid: ${fin.effects
+    .cues.map((c) => `${c.kind} at ${c.at.toFixed(1)} s`).join(', ')}.`
+    : '';
   const s = fin.score?.verdict === 'laid' ? ' A music bed is laid under '
     + 'the film.' : '';
   return ` Finish:${col.length ? ` ${col.join('; ')}.` : ' shots left '
-    + 'as made.'}${l}${s}${assemblyText(fin)}`;
+    + 'as made.'}${l}${s}${x}${assemblyText(fin)}`;
 }
