@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11382944
+   "bytes": 11383072
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288165
+   "bytes": 288187
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262791
+   "bytes": 262813
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211353
+   "bytes": 211375
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226014
+   "bytes": 226036
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240484
+   "bytes": 240506
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204361
+   "bytes": 204383
   },
   "website/taste": {
    "files": 91,
@@ -11823,9 +11823,9 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "c3779524f7423c16",
+     "ea84ea7555b9f879",
      "rules",
-     5620
+     5621
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
@@ -11844,7 +11844,7 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the person who makes the grant.",
-     "83c906c386b85917",
+     "49f6d777ff26e973",
      "rules",
      9537
     ],
@@ -11865,9 +11865,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: organic-social. Cadence: weekly.",
-     "5e1fc5658ad4080f",
+     "fe77e6fc9bb17fa9",
      "rules",
-     8440
+     8461
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -47768,9 +47768,9 @@
       "README.md": [
        "Scroll sequence starter",
        "A pinned canvas that shows a pre-rendered frame...",
-       "7610bee7d6a0e1b7",
+       "bf6ef3b4c97ce691",
        "craft",
-       1311
+       1439
       ]
      },
      "cap-shaders-starter": {
