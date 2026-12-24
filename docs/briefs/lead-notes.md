@@ -726,3 +726,29 @@ outfits; then film. Modest dress stays.
 - The pool as one file for the owner: walk `pool/`, each page once with
   the services that use it, rules first; about 41 MB, sent with a zip.
 - j.sh prints "NOT IN HEAD" when an earlier join is still uncommitted.
+
+## 24 December, 13:50Z
+
+- A hunt by search is no proof: planted faults must be worded unlike the
+  rule, set mid-page, with equal file times, and the reader must read,
+  not search (hunt-service: 5 of 5 by file time, 0 of 5 fairly).
+- A client's later word is an amendment on the order, never a new intake.
+  Everything reads the order with its amendments applied.
+- An outside report is weighed claim by claim against the files; what is
+  true becomes a unit, the rest is said plainly.
+- A rule read is exempt at the door from sector bar and role knowledge,
+  one named kind only (given to 2gQmW).
+
+## 24 December, 13:50Z: why the lead kept missing things
+
+He asked. The causes, so the next lead does not repeat them:
+
+- "Done" was said on a worker's report or on a narrow check, and heard
+  as the whole. Say what was checked, how, and what was not.
+- A rule was written down and taken as followed. A rule counts only when
+  a check stops work that breaks it, tried once with a planted break.
+- Work was briefed by hand beside the coded flow (the walk-in), so the
+  flow's inputs, the studies among them, never reached it. Every brief
+  names the studies and rules it needs, and the lead asks for the trace.
+- A question from him found the gap, not the lead. At each half-hour
+  check take one thing reported as done and try to prove it false.

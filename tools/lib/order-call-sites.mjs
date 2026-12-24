@@ -51,15 +51,18 @@ export const ORDER_CALL_SITES = [
     needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
     needle: 'orderAsk(raw, o.orderFile)' },
+  { file: 'tools/lib/prompt-write.mjs',
+    call: 'maker prompt writer and its second reading (5bq)',
+    needle: 'orderContext(order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
-  { file: 'tools/lib/prompt-write.mjs',
-    why: 'the prompt writer\'s one call: its brief is the sheet the order\'s '
-      + 'signed plan wrote, with the maker\'s guide pages, nothing else' },
+  { file: 'tools/lib/screen-choice-command.mjs',
+    why: 'screens are read against the signed brief\'s stock line; the '
+      + 'blind reader goes by the picture alone, so no order context' },
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
   { file: 'tools/lib/bed-cast-seat.mjs',

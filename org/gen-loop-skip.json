@@ -211,6 +211,10 @@
   }
  ],
  "notGeneration": [
+    {
+      "why": "a no-paid proof: media_make with the writer and fal stood in",
+      "files": ["tools/prompt-door-make-scenario.mjs"]
+    },
   {
    "why": "a stand-in proof of the gateway's refusal; no model, no vendor",
    "files": [
@@ -576,6 +580,12 @@
    "files": [
     "tools/lib/visit/rent.mjs"
    ]
+  },
+  {
+   "files": [
+    "tools/lib/screen-choice-command.mjs"
+   ],
+   "why": "picks screens on file, then reads them blind; makes nothing"
   }
  ]
 }

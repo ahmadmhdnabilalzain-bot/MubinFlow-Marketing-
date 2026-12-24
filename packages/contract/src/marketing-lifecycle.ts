@@ -1517,9 +1517,9 @@ export const MARKETING_LIFECYCLE = {
       {
         artifact: "engagement-log",
         status: "draft",
-        when: "the agency handles the replies",
-        whenId: "agency-handles-replies",
-        holdsWhen: "plan",
+        when: "the order has the ads service, which replies",
+        whenId: "ads-service-replies",
+        holdsWhen: ["paid-social", "paid-search"],
       },
     ],
     cadence: "weekly",

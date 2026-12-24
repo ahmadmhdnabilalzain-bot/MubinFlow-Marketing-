@@ -106,3 +106,6 @@ Line numbers are those of the text as read.
 - skills/client-onboarding/frameworks/platform-access-models.md
 - skills/client-onboarding/frameworks/scope-and-rounds.md
 - skills/client-onboarding/frameworks/setup-domain-email.md
+
+- `skills/business-kit-designer/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

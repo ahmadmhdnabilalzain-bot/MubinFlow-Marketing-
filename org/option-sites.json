@@ -722,6 +722,18 @@
    "file": "build-gate.ts",
    "export": "shownLaunch",
    "why": "reads the one built site up for approval; no option set"
-  }
+  },
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "choiceOf",
+   "why": "reads the filed choice back; no client is shown options"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "screenChoiceCommand",
+   "why": "the agents' own choice of screens; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "chooseViews",
+   "why": "the creative director's own choice; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "choiceProblems",
+   "why": "a check of the filed record; shows nothing"}
  ]
 }
