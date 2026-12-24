@@ -28448,7 +28448,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-runner-pace.test.ts"
+    "packages/host-prod/tests/review-runner-pace.test.ts",
+    "packages/host-prod/tests/six-orders.test.ts"
    ]
   },
   {
