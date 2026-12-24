@@ -33,8 +33,9 @@ in the sheet (12 per arm at most).
 2. Decide the rule in advance: visitors who have not consented are
    either left out of the test and see control, or are assigned with no
    identifier stored. Write which.
-3. Check the data for the refused branch: it should show the control with
-   no variant event, and no cookie.
+3. Check the data for the refused branch against the written rule: left
+   out shows the control with no variant event; assigned shows the variant
+   with no identifier stored. No cookie either way.
 4. Count the loss: share of visits excluded by consent. If over 40
    percent [judgment], the result speaks only for consenters; say so in
    the read-out.

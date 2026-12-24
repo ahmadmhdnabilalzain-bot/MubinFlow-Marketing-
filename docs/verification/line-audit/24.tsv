@@ -1,6 +1,6 @@
 skills/cro-specialist/library/j8/prioritisation-models.md	85	835e73e77a22	-	0	choose a scoring model and rank the test backlog by it
-skills/cro-specialist/library/j8/programme-management.md	77	8888586beaa6	-	0	run many tests: traffic lanes, cadence, holdouts and the log
-skills/cro-specialist/library/j8/programme-review-sidra-logistics.md	42	b7ac1f46fd0a	-	0	shows a quarterly programme review for a logistics client, figures checked
+skills/cro-specialist/library/j8/programme-management.md	77	feb9202a68a7	-	0	run many tests: traffic lanes, cadence, holdouts and the log
+skills/cro-specialist/library/j8/programme-review-sidra-logistics.md	43	85806ff00b8b	-	0	shows a quarterly programme review for a logistics client, figures checked
 skills/cro-specialist/library/j8/programme-review.md	54	7f59decdd380	-	0	write the periodic review of tests run, wins and next steps
 skills/cro-specialist/library/j8/saas-activation.md	63	0ebfa09b01f6	b8c99883b75f	3	find where new software sign-ups stall before first value
 skills/cro-specialist/library/j8/sample-ratio-diagnosis.md	80	20434e6e307c	-	0	test the split with chi-square and void results that fail
@@ -9,35 +9,35 @@ skills/cro-specialist/library/j8/statistics-readout.md	58	0f4347482537	40824e493
 skills/cro-specialist/library/j8/stats-readout-souq-fresh.md	40	20917d595f14	4070595c8ead	3	shows a worked grocery read-out ending in a decision
 skills/cro-specialist/library/m14/choosing-research-method.md	98	4d31957c337b	-	0	match the question to a research method the agency can run
 skills/cro-specialist/library/m14/consent-and-test-branches.md	93	fe722a11fb51	3544cb45adc2	2	size a test for consent loss and gate tags on opt-in
-skills/cro-specialist/library/m14/example-hadaf-training-prototype.md	38	34bfdc800bc4	-	0	shows a blind prototype round for a training enquiry path
+skills/cro-specialist/library/m14/example-hadaf-training-prototype.md	38	7eb2eaa1eb37	-	0	shows a blind prototype round for a training enquiry path
 skills/cro-specialist/library/m14/example-zahra-beauty-consent-test.md	39	06e73a577aa2	-	0	shows sizing a beauty store test after consent loss
-skills/cro-specialist/library/m14/index.md	45	c3ac8e572bfc	-	0	route a research or prototype task to the right file
-skills/cro-specialist/library/m14/playbook-prototype-round.md	63	987ac5331222	5fc371208bf2	2	plan, pilot, run and report one round on a prototype
-skills/cro-specialist/library/m14/prototype-tests.md	63	64073f7287a2	c16331334788	3	set tasks and pass marks for a clickable prototype test
-skills/cro-specialist/library/m14/test-platform-reference.md	243	2a3215362da8	b46c55d75342	3	set snippet, consent and statistics options on named test platforms
+skills/cro-specialist/library/m14/index.md	44	f4131c3fac53	-	0	route a research or prototype task to the right file
+skills/cro-specialist/library/m14/playbook-prototype-round.md	64	fd3b971cb7fe	-	0	plan, pilot, run and report one round on a prototype
+skills/cro-specialist/library/m14/prototype-tests.md	66	6ca403be234e	-	0	set tasks and pass marks for a clickable prototype test
+skills/cro-specialist/library/m14/test-platform-reference.md	243	0d2935c6d9b2	-	0	set snippet, consent and statistics options on named test platforms
 skills/cro-specialist/library/m14/uae-benchmarks-refresh.md	68	c5060cc18caf	ae61588f2e90	1	quote only sourced UAE figures and say which are missing
 skills/cro-specialist/playbooks/ai-referred-visitors.md	101	4e4b31a02248	-	0	find visitors sent by AI assistants and judge their pages
 skills/cro-specialist/playbooks/arabic-reader-review.md	136	504024ab20fe	e5eaeaf4cc01	1	send Arabic pages through the gate without asking any person
-skills/cro-specialist/playbooks/assess-from-outside.md	139	602457c85ddb	e4f0ded91a15	1	judge a new client's site from public pages alone
+skills/cro-specialist/playbooks/assess-from-outside.md	137	ebb4c5ecf739	-	0	judge a new client's site from public pages alone
 skills/cro-specialist/playbooks/b2b-software-demo-funnel.md	125	247dc1008196	175d3bf5c7e7	9	map and improve a business software demo request path
-skills/cro-specialist/playbooks/clarity-settings.md	141	c820619cb7f8	c7d9e9754f47	2	set up Clarity masking, consent call and recording review
+skills/cro-specialist/playbooks/clarity-settings.md	145	3ecd5c7ca091	-	0	set up Clarity masking, consent call and recording review
 skills/cro-specialist/playbooks/cro-audit.md	121	46fca08bc544	462570a152f0	3	produce the ranked audit of a page or funnel
 skills/cro-specialist/playbooks/cro-tool-build.md	75	41294bbffabb	a01ce8218794	3	specify a calculator or checker page that earns enquiries
-skills/cro-specialist/playbooks/experiment-plan.md	259	b0d90caae27f	e8700aa1d75f	3	write a test plan with sample, stop rule and guardrails
+skills/cro-specialist/playbooks/experiment-plan.md	259	f63edb03ade4	-	0	write a test plan with sample, stop rule and guardrails
 skills/cro-specialist/playbooks/forms-and-lead-flows.md	169	85909c83269b	1c9c5a6d1dc7	4	cut and order form fields and the contact hand-off
 skills/cro-specialist/playbooks/funnel-analysis.md	160	96739f989dd1	891014d7d6c7	1	count each step and name the biggest leak by segment
 skills/cro-specialist/playbooks/heuristic-evaluation.md	157	9082b07e0567	-	0	walk pages against ten heuristics and rate each problem
 skills/cro-specialist/playbooks/hypotheses-and-backlog.md	186	caca00840c15	682801ecd206	4	turn findings into valued hypotheses, one live test per page
 skills/cro-specialist/playbooks/landing-page-spec.md	104	dc521ec299ee	d0f8d100cdfe	3	write build requirements a developer can follow without asking
 skills/cro-specialist/playbooks/low-traffic-pages.md	166	cc09ebebb1ed	91845f875b2c	2	choose fixes and measures when a test cannot reach numbers
-skills/cro-specialist/playbooks/rollout-and-learning.md	72	af687a542f3d	0f54d858a738	2	ramp a winner, hold some back and log what was learned
+skills/cro-specialist/playbooks/rollout-and-learning.md	74	e21b2239d0c9	-	0	ramp a winner, hold some back and log what was learned
 skills/cro-specialist/playbooks/site-audit-fix-list.md	53	2f6a892cf9fd	-	0	turn the site tool's findings into an owned fix list
 skills/cro-specialist/playbooks/small-scale-personalisation.md	101	aee5f061d34a	-	0	decide whether a segment version is worth its sample cost
 skills/cro-specialist/playbooks/store-conversion.md	111	67907644f16d	3621b00ff26a	1	improve product, basket and checkout steps of an online shop
 skills/cro-specialist/playbooks/test-platform-statistics.md	164	f30449c3887b	d8cf7e45c974	3	configure each testing engine's thresholds, or refuse to test
 skills/cro-specialist/playbooks/usability-tests-and-interviews.md	192	06b8a79a7309	00b04bb8a2ed	4	run task-visitor runs and write up what failed
 skills/cro-specialist/playbooks/user-research.md	133	05c2eca1677d	28241240bbf4	3	gather questions from data, recordings and the client's own surveys
-skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	d91f99fafb10	1daf9611d15c	1	write page structure and component states as text for builders
+skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	1daf9611d15c	-	0	write page structure and component states as text for builders
 skills/cro-specialist/sources.md	3105	4d9c44e3b6e1	-	0	look up the page behind every source tag in this pack
 skills/cro-specialist/templates/assessment-conversion.md	89	9df9481fb35b	-	0	fill the outside-look conversion assessment for a new client
 skills/cro-specialist/templates/cro-audit.md	88	2bdeca3d5738	69f4a5f94bc4	1	fill every field of the conversion audit artifact
@@ -98,9 +98,9 @@ skills/ecommerce/product-page.md	127	2f532c1efa6d	2600f98e51dd	1	audit a product
 skills/ecommerce/quick-commerce-retail-media.md	113	a401f43ef919	a076507fa984	3	buy unpriced retail networks only with measurement written down
 skills/ecommerce/referral-and-affiliate.md	178	76bd7255b013	a4cff0fe3218	2	size a referral or affiliate reward from first-order margin
 skills/ecommerce/retail-media-measurement.md	144	9fe2eecfbac7	-	0	pick which return to trust and test that ads add sales
-skills/ecommerce/retention.md	110	dc722044d2ab	6e6ecf8f1738	1	set repeat-purchase and churn targets for a client's own flows
+skills/ecommerce/retention.md	111	38031e40e009	-	0	set repeat-purchase and churn targets for a client's own flows
 skills/ecommerce/reviews-ugc.md	113	e2c9f23b79c6	-	4	collect and answer reviews honestly within marketplace rules
-skills/ecommerce/seasonal-playbooks.md	137	1caa05864fd4	d053a8b9aef4	2	back-plan Ramadan, Eid and sale season work by date
+skills/ecommerce/seasonal-playbooks.md	137	59b903451ff8	-	0	back-plan Ramadan, Eid and sale season work by date
 skills/ecommerce/sources.md	776	1b5f1ed62a45	-	0	look up the page behind each commerce tag
 skills/ecommerce/store-platforms.md	117	fde93afe4de5	-	0	choose Shopify or WooCommerce on total cost and fit
 skills/ecommerce/store-structure.md	133	717c7bf500e8	08de426b602c	2	structure menus, search, filters and home page

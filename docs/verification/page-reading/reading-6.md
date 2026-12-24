@@ -589,3 +589,16 @@ Mended (old and new text are in the branch diff):
 
 Web blocks: the list went to the unit that owns code-drawn pictures.
 
+
+## Fresh read of every changed page
+
+Two fresh readers, 81 pages, one planted fault in each half; both found.
+Mended after that read: tharwa-assessment-search, first-90-days,
+migration-protection, google-app-campaigns, store-listing,
+experiment-qa.
+
+Named, not mended:
+
+- skills/app-marketing/meta-app-promotion.md
+  - 9 ad accounts per app against no second SKAdNetwork campaign in
+    another account; needs the platform page read again

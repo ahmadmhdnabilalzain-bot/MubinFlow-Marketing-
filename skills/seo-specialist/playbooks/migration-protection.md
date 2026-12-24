@@ -59,15 +59,16 @@ Verified: 2026-12-14.
    firewall or DoS protection does not block Googlebot. [S48]
 8. Launch timing: not during a core update or a client peak; pick a
    low-traffic window (for a retail client, not Ramadan evenings or
-   Eid weeks [judgment]); keep the developer on call. For a large site, move one
+   Eid weeks [judgment]); have the client's developer on call. For a
+   large site, move one
    section that changes rarely first, then the rest, remembering that a
    pilot does not show every problem. [S12]
 9. Day 0 checks: robots.txt, redirects sample, sitemap submitted,
    indexability of key pages, one canonical host (the other redirects
    permanently to it [S4]), analytics firing, no 5xx.
-10. Weeks 1 to 8: monitor indexed pages, 404 and 5xx, clicks by URL
-    group against baseline; fix unmapped URLs the logs and Search Console
-    reveal.
+10. Weeks 1 to 8: the client's team watches indexed pages, 404 and 5xx
+    and clicks by URL group against baseline, and sends what it sees in
+    the chat; we keep no watch (4rz).
 
 ## Decision points
 
@@ -98,8 +99,8 @@ the performance lead.
 
 ## Effort
 
-Planning and mapping 2 to 5 days; launch week full attention; monitoring
-8 weeks [judgment].
+Planning and mapping 2 to 5 days; the client's team watches for 8 weeks
+[judgment].
 
 ## When several changes are asked for on one date
 

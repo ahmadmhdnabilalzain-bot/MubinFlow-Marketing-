@@ -78,15 +78,16 @@
   published. Can start: now.
 - O2: Write a title and description for each of the five pages. Because: F2, F1.
   Effect: The firm's listing in the results says what it does and for whom.
-  Effort: small. Needs: Edit access to the site. Can start: after-connection.
-- O3: Verify Search Console and analytics for the site. Because: F5, F6. Effect:
-  From the first week the agency sees which searches already reach the site.
-  Effort: small. Needs: The owner adds the agency as a user. Can start:
+  Effort: small. Needs: The client's developer publishes them. Can start:
   needs-client.
+- O3: Verify Search Console and analytics and send the exports. Because: F5,
+  F6. Effect: From the first week the agency sees which searches already reach
+  the site. Effort: small. Needs: The owner sends exports in the chat; we take
+  no login (4rz). Can start: needs-client.
 
 ## Not assessed
-- Searches, clicks and indexing. Why: No access. Would let it be: A verified
-  Search Console property.
+- Searches, clicks and indexing. Why: No export. Would let it be: A Search
+  Console export.
 - Real-user speed. Why: A lab look is one machine. Would let it be: The field
   report from Search Console.
 - Links to the site. Why: No link export. Would let it be: A link report with

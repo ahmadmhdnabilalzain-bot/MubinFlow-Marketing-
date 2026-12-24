@@ -28,7 +28,8 @@ variants and tests are in
 - Required sets: iPhone with Dynamic Island (medium display), and iPad
   13-inch if the app supports iPadOS. [S1]
 - If the interface is consistent across sizes and languages, upload
-  only the largest set; App Store Connect scales it down. [S1]
+  only the largest set; App Store Connect scales it down [S1], except
+  that the medium iPhone set is still required (below).
 - Large iPhone portrait sizes include 1260 x 2736, 1290 x 2796 and
   1320 x 2868 pixels. [S1] Re-read the page: new device sizes are
   added every autumn and a size you remember may be retired.
@@ -64,7 +65,7 @@ variants and tests are in
 
 ## Decisions
 
-1. **Which locale first.** Build a listing for each language the client
+1. **Which locale first.** Advise a listing for each language the client
    chose (5bf). Each store indexes a localisation as its own text
    [judgment], so an Arabic listing, where chosen, is a second chance to
    rank, not a translation of the first. Write the Arabic from the

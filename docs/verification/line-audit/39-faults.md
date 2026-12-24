@@ -342,3 +342,8 @@ Line numbers are those of the text as read.
 
 - `skills/seo-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/seo-specialist/playbooks/first-90-days.md
+  - mended after the fresh read (reading-6)
+- skills/seo-specialist/playbooks/migration-protection.md
+  - mended after the fresh read (reading-6)

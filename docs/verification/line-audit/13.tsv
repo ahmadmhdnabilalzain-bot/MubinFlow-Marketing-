@@ -120,15 +120,15 @@ skills/ai-search/access-decision.md	152	904c94b32eaa	-	0	Helps the client decide
 skills/ai-search/ai-agent-readiness.md	93	f2e3218d5fc1	-	0	Checks a site so AI agents can read, fill and buy safely.
 skills/ai-search/arabic-and-bilingual.md	124	0458140935d9	74d41425e5c4	1	Makes Arabic pages real, matched and measured apart from English.
 skills/ai-search/arabic-prompt-sets.md	138	acc2b5c169ee	71e3184a5a6f	1	Builds five-form Arabic and English prompt sets and scores each.
-skills/ai-search/content-that-gets-cited.md	124	e22892367610	d98d3ec81189	1	Writes answer-first, sourced, dated pages meant to be quoted.
+skills/ai-search/content-that-gets-cited.md	120	a305c8a7f94f	-	0	Writes answer-first, sourced, dated pages meant to be quoted.
 skills/ai-search/crawlers-and-access.md	171	01ddce562e2c	-	0	Lists AI bots, robots.txt patterns, firewall and preview controls.
 skills/ai-search/entity-and-brand-signals.md	102	748e8fc1f7b3	3ca5a6177822	1	Aligns brand facts, markup and profiles so machines tell it apart.
 skills/ai-search/evidence-table.md	103	b0d16089866e	7d308f7f4d6c	1	Grades each AI search claim by proof before it is used.
-skills/ai-search/geo-decision-test.md	91	f223f34486e0	-	0	Decides in five questions whether AI search work pays off.
+skills/ai-search/geo-decision-test.md	91	3918f1a383c9	-	0	Decides in five questions whether AI search work pays off.
 skills/ai-search/how-ai-search-works.md	112	f603559517e8	-	0	Explains retrieval, grounding and citation and where to diagnose.
 skills/ai-search/measurement.md	152	1d0bfc7eb0df	-	0	Measures AI visibility with platform data, referrals and prompt sets.
-skills/ai-search/paid-in-answers.md	230	234517c00df5	-	0	Says which AI ad products reach the UAE and how to test.
-skills/ai-search/playbooks/audit.md	141	fc55f21d99eb	-	0	Audits access, eligibility, facts, prompts and sources in eleven steps.
+skills/ai-search/paid-in-answers.md	230	b28f039a810e	-	0	Says which AI ad products reach the UAE and how to test.
+skills/ai-search/playbooks/audit.md	142	efd31660a7c8	-	0	Audits access, eligibility, facts, prompts and sources in eleven steps.
 skills/ai-search/playbooks/first-90-days.md	128	a48f014531be	-	0	Orders the 90 days: blockers, foundations, off-site, then measure.
 skills/ai-search/playbooks/snippet-format-test.md	68	481946ac4103	-	0	Tests snippet formats per language against an untouched control page.
 skills/ai-search/playbooks/wrong-facts.md	131	2c214388b632	-	3	Traces a false AI fact to its source and fixes it.
@@ -136,25 +136,25 @@ skills/ai-search/products.md	74	0540366fe764	-	0	Says how each AI product picks 
 skills/ai-search/shopping-and-local.md	112	b53383cabb23	-	0	Keeps feeds and business profiles matching the site for AI answers.
 skills/ai-search/signposts.md	117	3e3a4aadc860	-	0	Ranks sitemaps, markup, feeds and llms files by real effect.
 skills/ai-search/sources.md	973	d8b956cc0ed4	a275a80f4d01	4	Records AI search sources with what each one supports.
-skills/ai-search/third-party-citations.md	148	a1b36f2c0cbb	-	0	Plans honest, disclosed third-party mentions the client sends.
+skills/ai-search/third-party-citations.md	149	8b5ca2426f2c	-	0	Plans honest, disclosed third-party mentions the client sends.
 skills/app-marketing/SKILL.md	87	53d0160574f1	b9daccfa1004	2	Routes app marketing questions; store, push and paywall work is advice.
 skills/app-marketing/apple-ads.md	129	e2699b99ba12	-	0	Plans and audits Apple Ads placements, structure and search terms.
 skills/app-marketing/aso-keywords.md	116	4ed88463c07b	45517344758a	2	Advises on store search inputs, keyword sheets and Arabic search.
 skills/app-marketing/attribution-partners.md	125	e492f2875277	7b4f21700d31	2	Chooses and audits attribution partners, reconciles installs, checks fraud.
 skills/app-marketing/deep-links.md	110	001a83dfca31	-	0	Builds and tests links that open the right app screen.
-skills/app-marketing/google-app-campaigns.md	134	ecb8f806fe8b	-	0	Structures Google app campaigns, assets, bids and learning rules.
+skills/app-marketing/google-app-campaigns.md	134	59f77f95ca5c	423ce80c2c1c	1	Structures Google app campaigns, assets, bids and learning rules.
 skills/app-marketing/in-app-events.md	115	62ae21413171	e98b76255656	1	Advises on timed store events, limits, UAE calendar and copy.
-skills/app-marketing/launch-and-audit-playbook.md	102	7996b4814d16	d4a7d318093f	1	Steps to launch or audit an app before spending.
-skills/app-marketing/meta-app-promotion.md	104	2a8a883bef2d	-	0	Sets Meta app campaigns within iOS limits and event choices.
+skills/app-marketing/launch-and-audit-playbook.md	103	93a0c75fec65	-	0	Steps to launch or audit an app before spending.
+skills/app-marketing/meta-app-promotion.md	105	30e3c60da4a3	-	0	Sets Meta app campaigns within iOS limits and event choices.
 skills/app-marketing/paywalls-and-upgrade-screens.md	193	e14d361ee209	e87b30b1cd1b	1	Advises on paywall timing, contents, trials and cancellation only.
 skills/app-marketing/product-page-variants.md	137	3a62c3986bb5	12740ff726d2	1	Advises on custom store pages and honest listing tests.
-skills/app-marketing/push-and-in-app-messages.md	120	aeda4b5577ae	-	0	Advises on push permission, message types, cadence and testing.
+skills/app-marketing/push-and-in-app-messages.md	120	874f182e2f6c	-	0	Advises on push permission, message types, cadence and testing.
 skills/app-marketing/retention-uninstalls.md	119	a614da8212e9	-	0	Diagnoses why installed users leave, source by source.
 skills/app-marketing/skan-adattributionkit.md	126	0698ff9a6486	-	0	Explains iOS postback windows, tiers, delays and value maps.
 skills/app-marketing/sources.md	701	33f4061d675c	72df986ed9ba	1	Records app marketing sources with what each one supports.
-skills/app-marketing/store-listing.md	167	4a429aa5ae63	4c2d09f680eb	1	Advises on store text and image limits for both stores.
+skills/app-marketing/store-listing.md	169	68cc398e8b3b	b4e4b92cc4c3	1	Advises on store text and image limits for both stores.
 skills/app-marketing/store-review-privacy.md	122	b0e29481dfa5	-	0	Checks store privacy forms, tracking consent and review risks.
-skills/app-marketing/uae-app-sectors.md	96	9410b6f67a48	-	0	Gives UAE mobile facts and app plans per sector.
+skills/app-marketing/uae-app-sectors.md	96	f7d9006d3751	-	0	Gives UAE mobile facts and app plans per sector.
 skills/arabic-editor/SKILL.md	249	1a4f4cd820e6	20444b863f2d	1	Routes the Arabic editor: reviews pieces, writes brand sheet, never releases.
 skills/arabic-editor/checklists/place-names-gender-numbers.md	37	e38cc44e4f22	-	0	Checks Arabic place names, gender, counted nouns and calques.
 skills/arabic-editor/checklists/pre-handoff.md	37	b3376caeb12a	-	0	Gates the Arabic brand sheet before the Arabic gate runs.

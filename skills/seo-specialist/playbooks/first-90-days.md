@@ -166,10 +166,9 @@ Worked sample, a micro plan of 72 hours (14, 12, 12, 12, 12, 10):
 | 5 | 12 | links from real partners, profile posts |
 | 6 | 10 | results report, next plan |
 
-Each plan shows the half-budget version (drop links and posts, keep the
-profile, fixes and 3 pages) and the double-budget version (add Arabic
-research, a second location, a test). Put the hours, the output and the
-named date of the report on one page.
+The table sizes our own work inside an order; it is not a plan on sale,
+and no half or double version is drawn up (4qy). Put the hours, the
+output and the named date of the report on one page.
 
 ## Triage: from 140 issues to 5
 

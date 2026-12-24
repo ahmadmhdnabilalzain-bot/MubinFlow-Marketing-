@@ -80,9 +80,9 @@ adjustment instead of cycling bids. [S25]
 
 ## Worked mini-example (fictional)
 
-Rimal Roastery's Android installs campaign: 5 Arabic and 5 English
-headlines, 3 videos (15 seconds, portrait), a custom store listing
-about subscriptions, goal "first subscription". After 100
+Rimal Roastery's Android installs campaigns, one Arabic and one English,
+each with 5 headlines, 3 videos (15 seconds, portrait), a custom store
+listing about subscriptions, goal "first subscription". After 100
 conversions the weakest two headlines are replaced. [S24][S25]
 
 Guidance for marketers, not legal advice; check the primary source and note the
