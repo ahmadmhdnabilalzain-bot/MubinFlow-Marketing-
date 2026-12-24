@@ -48,7 +48,7 @@ evals/web-developer/build-exam-judging.md	130	e5788f7f6f6f	d958b3474e46	1	Gates 
 evals/web-developer/build-exam-review-prompt.md	78	8d36f864e791	-	0	Instructs cold reviewers to score twenty-one bar items.
 evals/web-developer/build-exam.md	106	1a9c4497bce3	-	0	Sets the timed bilingual build task and three briefs.
 evals/web-developer/d29-questions.md	75	9eda1f3c0378	-	0	Tests platform, rollback, preview and address-form choices.
-evals/web-developer/d4-questions-2.md	115	0a48a9d4f5e9	631f675beb9e	1	Tests performance fixes, fonts, images and playbook choice.
+evals/web-developer/d4-questions-2.md	115	befd974b44c6	fe0123d308c7	1	recall performance, fonts and three-dimensional route choices
 evals/web-developer/d4-questions-3.md	169	ab0ab5986356	-	0	Tests 3D effects, shaders, sequences and motion choices.
 evals/web-developer/d4-questions-4.md	186	6933d404d0b7	f05f743e9694	1	Tests forms, CRM, scope, assessment and feasibility calls.
 evals/web-developer/d4-questions-5.md	126	1b08bbfde7ae	-	0	Tests configurator gates, menu choices and story playbooks.
@@ -63,22 +63,22 @@ evals/web-developer/j10-questions.md	292	5ab43bc2da71	-	0	Tests CSP, caching, sc
 evals/web-developer/m13-questions-2.md	172	2fbcebe24b69	-	0	Tests AR, physics, fonts, audio and data loading.
 evals/web-developer/m13-questions.md	163	4819d3b0e38a	-	0	Tests choosing interactive techniques, type scale and AR setup.
 evals/web-developer/master-guide-cases.md	203	3b77a86b99c8	3623880c5843	4	Judges CSS and page excerpts against the master guide.
-evals/web-developer/never-list-cases.md	234	992dc7580f19	-	3	Sets twenty-two adversarial briefs against the never list.
+evals/web-developer/never-list-cases.md	234	bf3e746d5d2a	-	0	test refusals of never-list patterns in adversarial briefs
 evals/web-developer/p2a-questions.md	48	42d24828f8ea	-	0	Tests preview filming, picture retries, installs and shot source.
 evals/web-developer/p3-questions.md	38	8c9690fa140d	551628384270	1	Tests licence traps, anchor positioning and splat scenes.
 evals/web-developer/questions-bar.md	215	52ce975f92b3	-	0	Tests senior design, accessibility, consent and estimate facts.
 evals/web-developer/rubric-bar.md	173	fd033dd8b214	fcaf33c35db3	8	Scores senior-bar web design, QA and security judgement.
 evals/web-developer/rubric-cu.md	45	284c49c7db8a	-	1	Scores redesign, inventory, prerender and passkey advice.
-evals/web-developer/rubric-direction.md	127	a79478c706e3	-	1	Scores choosing between two design directions for buyers.
+evals/web-developer/rubric-direction.md	127	cb5887d3f7db	-	0	score judgements between two page directions for buyers
 evals/web-developer/rubric-e1r2.md	29	59b5b7884d8c	-	1	Scores eight exam fixes by file, line and completeness.
 evals/web-developer/rubric-leader-hero.md	27	e57829122f91	-	0	Scores first screen choices for a category leader.
-evals/web-developer/rubric-stretch.md	143	202d021bd696	c6d927a18bbc	6	Scores five stretch challenges at world-class level.
+evals/web-developer/rubric-stretch.md	143	e670b2886b7d	-	0	judge stretch web scenarios against world-class standards
 evals/web-developer/rubric-u05.md	81	38daa9540ff7	-	4	Scores fixes by opened file, applied rule and completeness.
 evals/web-developer/rubric-web3d.md	133	6d2184c03fcf	3b1aee6c3647	5	Scores 3D, weight, GSAP, domain and store launch scenarios.
 evals/web-developer/rubric.md	220	9baefd248889	a894c2ee35b1	5	Scores landing, tracking, QA, domain and assessment scenarios.
 evals/web-developer/scenarios-bar.md	126	8998c43276a1	7ff2664db7a1	3	Poses seventeen senior cases: design, research, incidents, security, monitoring.
 evals/web-developer/scenarios-cu.md	29	afb2ac07572b	-	0	Poses redesign, platform, inventory, prerender and passkey requests.
-evals/web-developer/scenarios-direction.md	149	993cfd68070c	-	0	Poses eight paired design directions to choose between.
+evals/web-developer/scenarios-direction.md	149	969006d279e5	-	0	pose two-direction choices for fictional client pages
 evals/web-developer/scenarios-e1r2.md	39	0cf47e56c638	-	0	Poses banner, field data, Arabic sign-off and slot cases.
 evals/web-developer/scenarios-leader-hero.md	21	3e23c8949f50	-	0	Poses product count, screens, crowded hero and mirroring.
 evals/web-developer/scenarios-stretch.md	90	20e1973e9728	-	2	Poses perfume, sales-day, poetry, landing page and migration work.

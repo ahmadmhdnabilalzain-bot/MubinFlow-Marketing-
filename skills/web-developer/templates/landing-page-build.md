@@ -102,7 +102,7 @@ than leave a field empty. Event rows answer the rows of the
   or "Not known:" and how it will be found.
 - Renewal dates: domain and certificate (YYYY-MM-DD), or "Not known:".
 - Hand-over notes: where they are and in which languages.
-- Standing release (maintenance mandate) in force, or "None".
+- Who looks after the site after delivery: the client or their host.
 
 ## Grade
 - Level: weekend (the default) or agency-scale. Agency-scale only

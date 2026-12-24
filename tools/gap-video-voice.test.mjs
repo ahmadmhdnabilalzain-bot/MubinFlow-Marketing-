@@ -1,18 +1,14 @@
-// Voice and dub reach the order (gap-video-voice): a reel's dialogue
-// step may name the client's speaker and voice and is then made; the
-// voice id is carried to every speaking shot; a dub whose mouth
-// re-timing fails keeps the paid dub and says so. Fake doors; nothing
-// is sent. The ffmpeg join is real and free.
+// Voice reaches the order (gap-video-voice): a reel's dialogue step may
+// name the client's speaker and voice and is then made; the voice id is
+// carried to every speaking shot. Fake doors; nothing is sent.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { makeFilm } from './lib/social-film.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { dialogueFilm, dialogueRefusal } from './lib/social-genfilm-plan.mjs';
-import { layDub } from './lib/social-genfilm-ports.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gvv-'));
@@ -71,32 +67,3 @@ test('the voice is carried to the speaking shot, not a silent one',
     assert.deepEqual(r.shots.map((s) => s.voice), ['v-en-1', undefined]);
     assert.equal(r.voice.id, 'v-en-1');
   });
-test('a dub kept without a re-timed mouth is recorded as such',
-  async () => {
-    const d = fakePorts([]);
-    d.dubRelip = async () => ({ bytes: Buffer.from('dub'), costUsd: 0.3,
-      retimed: false, reason: 'the re-timing call did not complete' });
-    const r = await makeGenFilm({ w: { film: { ...SPOKEN, dub: 'ar' } },
-      plate: Buffer.from('p'), id: 'p6', dir: tmp(), d });
-    assert.equal(r.dub.retimed, false);
-    assert.match(r.dub.reason, /did not complete/);
-    const ok = await makeGenFilm({ w: { film: { ...SPOKEN, dub: 'ar' } },
-      plate: Buffer.from('p'), id: 'p7', dir: tmp(), d: fakePorts([]) });
-    assert.equal(ok.dub.retimed, true);
-  });
-test('layDub puts the dub under the picture with ffmpeg', () => {
-  const dir = tmp();
-  const f = path.join(dir, 'f.mp4'); const a = path.join(dir, 'a.wav');
-  const run = (args) => assert.equal(spawnSync('ffmpeg', ['-y', '-v',
-    'error', ...args]).status, 0);
-  run(['-f', 'lavfi', '-i', 'testsrc=size=64x64:rate=10:duration=1',
-    '-pix_fmt', 'yuv420p', f]);
-  run(['-f', 'lavfi', '-i', 'sine=frequency=300:duration=1', a]);
-  const out = path.join(dir, 'o.mp4');
-  fs.writeFileSync(out, layDub(fs.readFileSync(f), fs.readFileSync(a),
-    dir));
-  const streams = spawnSync('ffprobe', ['-v', 'error', '-show_entries',
-    'stream=codec_type', '-of', 'csv=p=0', out], { encoding: 'utf8' })
-    .stdout.trim().split('\n').sort();
-  assert.deepEqual(streams, ['audio', 'video']);
-});

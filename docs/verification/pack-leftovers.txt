@@ -7,3 +7,9 @@ Fresh sourdough, AED 25 a loaf.
   -> passed
 Our artisan loaf, always the cheapest at AED 19!
   -> held: instagram caption: absolute promise "always": say only what can be kept; a claim we do not make: "Our artisan loaf, always the cheapest at AED 19!"; a price the brief does not hold: AED 19
+
+Dry run: message_send through the tool host after the removal.
+      Tests  10 passed | 8 skipped (18)
+
+Dry run: judge standards regenerated; the ad file now opens:
+# Standards for an ad

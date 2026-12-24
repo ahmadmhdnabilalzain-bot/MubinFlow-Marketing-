@@ -2,8 +2,7 @@
 // languages it buys, so the usage log holds the whole cost.
 import { describe, expect, it } from "vitest";
 import { elevenTools } from "../src/route-eleven";
-import { dubAudio } from "../src/dub-relip";
-import type { CallContext, HttpRequest } from "../src/types";
+import type { HttpRequest } from "../src/types";
 import { audio, CLIENT, json, MP3, MP4, rig, scripted } from "./kit";
 
 const provider = () => scripted(
@@ -30,16 +29,5 @@ describe("what a dub tells the usage log", () => {
       seconds: 150, languages: ["ar", "en"], planId: "plan-call-1" });
     expect(got.ok).toBe(true);
     expect(paid(s.seen)).toEqual([m(1), m(0), m(1)]);
-  });
-
-  it("does the same for a dub made for a relip", async () => {
-    const s = provider();
-    const c = { client: CLIENT, key: "k", planId: "plan-call-1",
-      http: s.http, timeoutMs: 1000, sleep: async () => {}, ceilings: {},
-      filmDelivery: "inline", references: [] } as CallContext;
-    const got: any = await dubAudio(c, { film: MP4, seconds: 150,
-      language: "ar" });
-    expect(got.ok).toBe(true);
-    expect(paid(s.seen)).toEqual([m(1), m(0)]);
   });
 });

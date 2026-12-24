@@ -37,3 +37,6 @@ threw. The import is now marked for both bundlers.
 Proof: next build of apps/web passes; the built loader, run as compiled,
 loads 16 of 16 gate scripts from the repository root and 0 of 16 from a
 missing root.
+
+7. A landing page build with nothing built is refused at submit:
+"nothing is built to check" (same submit check, empty build).

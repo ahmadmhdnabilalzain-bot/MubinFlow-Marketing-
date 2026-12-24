@@ -80,7 +80,6 @@ export type { GatePiece, GatePorts, GateResult }
 export * from "./prepublish";
 export * from "./prepublish-rules";
 export * from "./prepublish-schedule";
-export * from "./send-pass";
 export * from "./intake-guard-secrets";
 export * from "./intake-guard-hold";
 export * from "./intake-guard-cost";

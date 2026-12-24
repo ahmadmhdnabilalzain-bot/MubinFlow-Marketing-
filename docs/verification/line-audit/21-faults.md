@@ -506,3 +506,10 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/costing-analyst/SKILL.md
 - skills/costing-analyst/playbooks/refresh-rate-card.md
 - skills/creative-director/frameworks/colour-accessibility.md
+- skills/costing-analyst/frameworks/service-costs-2.md line 91: said: "website
+  cost counts host configuration and a live smoke test"; now: "note added that
+  these are not done for a client; totals need a costing refresh"; why: 4qt
+  4rz.
+- `skills/creative-director/checklists/script-review.md` line 36. Said:
+  "(3 in one line)". Now: "in every line too".
+  Why: the script check holds one line to 2.5 words a second.

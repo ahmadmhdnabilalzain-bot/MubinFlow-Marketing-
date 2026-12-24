@@ -47,7 +47,6 @@ COPY engines/gpu-studio/studio_jobs.py engines/gpu-studio/zimage.py \
      engines/gpu-studio/egress.py \
      engines/gpu-studio/setup.sh /app/
 COPY packages/studio/three-d/engines/blender/ /app/scripts/three-d/
-COPY packages/scene-kit/src/render/blender/ /app/scripts/scene-kit/
 COPY packages/studio/three-d/assets/ /app/assets/
 RUN chmod +x /app/setup.sh
 

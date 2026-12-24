@@ -562,3 +562,6 @@ One line a fault: file, line after mending, said, now, why.
 - skills/social-media-manager/library/m6/capacity-model.md
 - skills/social-media-manager/library/m6/index.md
 - skills/social-media-manager/playbooks/briefing-first-meeting.md
+- `skills/social-media-manager/playbooks/direct-the-video.md` line 34. Said:
+  "never above 3 in one line". Now: "never above it in one line".
+  Why: the script check holds one line to 2.5 words a second.

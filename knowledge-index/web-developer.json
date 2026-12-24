@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8bbf3270a7",
+   "hash":"f2a4a19eee",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -14,7 +14,7 @@
    [82,2,"Definition of done"],
    [91,2,"Escalate"],
    [103,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [119,2,"Router"]
+   [118,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"f29675ccf2",
+   "hash":"3cd03edb27",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -3012,26 +3012,26 @@
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"d06a0aba13",
+   "hash":"d3e7d94628",
    "tags":[
-   "bodies","step","cards","pile","page","every","motion","pointer"
+   "bodies","step","cards","pile","pages","motion","every","pointer"
   ],"sections":[
    [1,1,"Physics and tactile interaction: Rapier pile, pointer f…"],
    [8,2,"Technique"],
-   [23,2,"Who uses it"],
-   [37,2,"Decision: main thread, not a worker"],
-   [51,2,"Minimal code"],
-   [84,2,"Pile you can throw"],
-   [112,2,"Pointer-repelled cluster"],
-   [133,2,"Magnetic buttons and custom cursor"],
-   [150,2,"Cards that fall into place"],
-   [171,2,"Weight without an engine (no physics library)"],
-   [205,2,"Settings that matter"],
-   [229,2,"Phone and low-tier versions"],
-   [247,2,"Pitfalls hit"],
-   [260,2,"Never-list check"],
-   [270,2,"Verify"],
-   [278,2,"Sources"]
+   [25,2,"Who uses it"],
+   [39,2,"Decision: main thread, not a worker"],
+   [53,2,"Minimal code"],
+   [86,2,"Pile you can throw"],
+   [114,2,"Pointer-repelled cluster"],
+   [135,2,"Magnetic buttons and custom cursor"],
+   [152,2,"Cards that fall into place"],
+   [173,2,"Weight without an engine (no physics library)"],
+   [207,2,"Settings that matter"],
+   [231,2,"Phone and low-tier versions"],
+   [249,2,"Pitfalls hit"],
+   [262,2,"Never-list check"],
+   [272,2,"Verify"],
+   [280,2,"Sources"]
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
@@ -3051,7 +3051,7 @@
   ]},
   {"file":
    "cap-scrollseq.md",
-   "hash":"1a67d8f8cc",
+   "hash":"c3f15ba9ea",
    "tags":[
    "frame","frames","video","phone","avif","render","scroll","seeked"
   ],"sections":[
@@ -5726,7 +5726,7 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"0ee258f706",
+   "hash":"b146510441",
    "tags":[
    "checks","test","page","forms","links","path","change","live"
   ],"sections":[
@@ -5756,7 +5756,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"6b26272141",
+   "hash":"12402271e0",
    "tags":[
    "pages","site","default","brand","hero","build","client","client's"
   ],"sections":[
@@ -5991,9 +5991,9 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"1018720374",
+   "hash":"d947310f2d",
    "tags":[
-   "alert","test","events","days","sites","judgment","cause","change"
+   "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
    [1,1,"Playbook: monitor and maintain live sites"],
    [15,2,"Set up monitoring"],
@@ -6005,8 +6005,8 @@
    [140,2,"Sale-day comms plan"],
    [156,2,"Isolate a duplicate Purchase event"],
    [177,2,"Decision points"],
-   [189,2,"Failure modes"],
-   [195,2,"Effort"]
+   [188,2,"Failure modes"],
+   [194,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
@@ -6082,22 +6082,22 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"d4c8b55719",
+   "hash":"c8f5b09154",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
-   [44,2,"Steps"],
-   [69,2,"A sizing scale, in hours, a senior starts from"],
-   [86,2,"A flagship build calendar with a gate day"],
-   [123,2,"Contingency base and price against cost"],
-   [149,2,"The usual bottlenecks"],
-   [162,2,"Prioritise features (MVP vs later)"],
-   [168,2,"Extra work a client asks for"],
-   [176,2,"How this agent gets the result"],
-   [182,2,"Choosing"],
-   [198,2,"Failure modes"],
-   [205,2,"Worked example: Rimal Roastery"]
+   [45,2,"Steps"],
+   [70,2,"A sizing scale, in hours, a senior starts from"],
+   [87,2,"A flagship build calendar with a gate day"],
+   [124,2,"Contingency base and price against cost"],
+   [150,2,"The usual bottlenecks"],
+   [163,2,"Prioritise features (MVP vs later)"],
+   [169,2,"Extra work a client asks for"],
+   [177,2,"How this agent gets the result"],
+   [183,2,"Choosing"],
+   [199,2,"Failure modes"],
+   [206,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",
@@ -6170,7 +6170,7 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"4702670b01",
+   "hash":"8e8fd181a0",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
@@ -6288,9 +6288,9 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"de3b232c47",
+   "hash":"e85a2a091e",
    "tags":[
-   "plugins","staging","core","host","page","site","theme","updates"
+   "plugins","staging","site","core","host","page","theme","updates"
   ],"sections":[
    [1,1,"Playbook: build and maintain on WordPress"],
    [12,2,"Versions to know"],
@@ -6316,9 +6316,9 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"107a964f33",
+   "hash":"7689827d37",
    "tags":[
-   "yyyy-mm-dd","name","event","client","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","known","page","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],

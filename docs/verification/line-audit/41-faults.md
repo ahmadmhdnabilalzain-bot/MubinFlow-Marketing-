@@ -380,3 +380,6 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/library/sound-craft/mix-space-and-buses.md
 - skills/sound-designer/playbooks/effects-to-picture.md
 - skills/sound-designer/playbooks/make-the-sound-pass.md
+- `skills/sound-designer/playbooks/radio-and-audio-spot.md` line 20. Said:
+  "never above 3 in one line". Now: "never above it in one line".
+  Why: the script check holds one line to 2.5 words a second.

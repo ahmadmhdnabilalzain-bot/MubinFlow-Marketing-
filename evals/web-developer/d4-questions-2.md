@@ -59,7 +59,7 @@ Only the Arabic copy of one page changed. How many widths do you look at,
 and what do you write in the report?
 
 Expected: Three (390, 768, 1440) in Arabic, and say only three were looked
-  at. Layout or type changes need every width in both languages.
+  at. Layout or type changes need every width in every order language.
 File: playbooks/eight-widths.md
 
 ### Q38 [Expert]

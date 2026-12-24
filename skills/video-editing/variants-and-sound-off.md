@@ -82,7 +82,7 @@ A variant changes only the opening so a test can say which opening works.
   body can lose it (log the change).
 - **Naming**: the same pattern as the final file with a variant token
   before the version, for example
-  `rim_c0142_vid_9x16_ar_hkA_v03_review_2026-12-06.mp4`: `hkA`, `hkB` for
+  `rim_c0142_vid_9x16_ar_hkA_v3_review_2026-12-06.mp4`: `hkA`, `hkB` for
   hook variants, `opA` for an opening shot variant. One variant letter
   per file, recorded in the version log (media-management.md).
 - **Delivery**: each variant exported to the same delivery sheet line as the
