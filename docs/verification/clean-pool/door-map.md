@@ -43,14 +43,14 @@ it is measured on the live proof, before and after.
 |---------------------|------|-------|-------|
 | creative-direction | creative-director | door, runner tools | yes |
 | concept-cards | three writers | door, card rules, studies | yes |
-| website-concept and its draft, review, repair | creative-director | door, bar, studies | yes |
+| website-concept, with its loop | creative-director | door, bar, studies | yes |
 | council | creative-director | door, bar | yes |
 | concept-distinct | marketing-strategist | door | yes |
 | concept-select, concept-card-pick | creative-director | door | yes |
 | card-preview, cards-preview, concept-preview | generation-specialist | door, guides | yes |
 | website-concept-pictures | generation-specialist | door, maker guides | yes |
-| website-interaction-* | creative-director, quality-reviewer | door, index of old studies | yes |
-| website-studies-* | creative and build seats | index of old studies | yes: the case choice takes its place |
+| website-interaction-* | director, reviewer | door, index of old studies | yes |
+| website-studies-* | director, developer | index of old studies | yes: replaced |
 | website-design | creative-director | door, bar, studies | yes |
 | website-visuals, its picture judge | generation-specialist, judge | door | yes |
 | website-motion, website-film-script | film seats | door | yes |
