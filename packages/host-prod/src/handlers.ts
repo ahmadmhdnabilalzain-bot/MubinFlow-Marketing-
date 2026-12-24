@@ -2,6 +2,7 @@
 // is data (config.ts); this file is only the handlers, one for each
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
+import { deliveryGate } from "./publish-gate";
 import {
   marketingWorker, type FinishJob, type FinishPayload,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
@@ -72,7 +73,8 @@ export function finishHandler(act?: (p: FinishPayload) =>
 /** The handlers of every kind. */
 export function kindHandlers(w: Work): Record<string, Handler> {
   const jobs = figuresJobs(w.figures);
-  const worker = marketingWorker({ ...w.ports }, w.cap.worker);
+  const worker = marketingWorker({ ...w.ports,
+    connector: deliveryGate(w.ports.connector, w.ports.store) }, w.cap.worker);
   return {
     "agent-run": w.agent,
     "due-action": job(async (u) => {

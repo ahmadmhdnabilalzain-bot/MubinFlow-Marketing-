@@ -26,7 +26,8 @@ const routes = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? routes(path.join(dir, e.name))
     : e.name === 'route.ts' ? [path.join(dir, e.name)] : []));
 const SENDS = /new (Next)?Response\(|commerceDoor/;
-const GATED = /\brelease\(|\bconceptImage\(|\bcopyOfRef\(|\bzipOf\(/;
+const GATED = new RegExp(
+  "\\b(release|conceptImage|copyOfRef|zipOf|mayGoClean)\\(");
 // read for a road that gates below its route file
 export const conceptsGated = () => /await release\(/.test(fs.readFileSync(
   path.join(ROOT, 'apps/web/src/server/data/mine-concepts.ts'), 'utf8'));
@@ -39,3 +40,15 @@ export const unblocked = (files) => files
 
 export const routeFiles = () => routes(path.join(ROOT, APP)).map((f) =>
   [path.relative(path.join(ROOT, APP), f), fs.readFileSync(f, 'utf8')]);
+
+/** The two message channels. They carry words and links only; the day
+ * one carries a file it is a delivery and must use release(). */
+export const CHANNELS = [
+  'packages/host-prod/src/mail-transport.ts',
+  'packages/marketing/src/marketing/services/client-send.ts'];
+
+export function channelsCarryingFiles(sources) {
+  return sources.filter(([, text]) =>
+    /\battachments?\??\s*:/i.test(text) && !/\brelease\(/.test(text))
+    .map(([file]) => file);
+}

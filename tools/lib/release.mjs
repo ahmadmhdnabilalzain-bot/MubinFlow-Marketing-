@@ -11,6 +11,12 @@ import { makePreview, readMark, visibleLayer, ID_LENGTH }
 
 /** Whether the clean original may leave. Our own site needs no mark. Any
  * fact that is not exactly true counts as not so. */
+/** The client's own sign-off on record; ours is never their yes. */
+export const clientSignedOff = (order, artifact) =>
+  (order.records ?? []).some((x) => x.kind === 'sign-off'
+    && x.role === 'client' && x.verdict === 'approved'
+    && x.artifact === artifact);
+
 export const mayGoClean = ({ approved, paid, own } = {}) =>
   own === true || (approved === true && paid === true);
 

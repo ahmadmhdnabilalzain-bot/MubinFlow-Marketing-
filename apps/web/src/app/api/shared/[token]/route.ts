@@ -2,9 +2,10 @@
 // no sign-in, but the address is signed by us and runs out.
 import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
-import { sizeOfFile, streamFile, typeOf }
-  from "../../../../server/files";
-import { copyOfRef } from "../../../../server/release-ref";
+import { sizeOfFile, streamFile } from "../../../../server/files";
+import { refFacts } from "../../../../server/release-facts";
+import { mayGoClean }
+  from "../../../../../../../tools/lib/release.mjs";
 import { kit } from "../../../../server/host";
 
 const gone = () => new NextResponse("not found", { status: 404 });
@@ -16,14 +17,11 @@ export async function GET(_req: Request,
     { client: string; ref: string } | undefined } | undefined;
   const at = prod?.openShared?.(token);
   if (!at || await sizeOfFile(at.client, at.ref) === null) return gone();
-  // a shared link is a delivery too: publishing fetches through it (4kv)
-  const copy = await copyOfRef(at.client, at.ref, typeOf(at.ref));
-  if (copy === null) return gone();
-  if (copy !== "clean") {
-    return new NextResponse(new Uint8Array(copy.bytes), { headers: {
-      "Content-Type": copy.type, "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff" } });
-  }
+  // a shared link is how publishing fetches (4kv): an outside service
+  // gets the original once cleared, and otherwise nothing, never a
+  // marked copy that it would then post
+  const facts = await refFacts(at.client, at.ref);
+  if (facts !== "own" && !mayGoClean(facts)) return gone();
   const f = await streamFile(at.client, at.ref);
   if (!f) return gone();
   return new NextResponse(Readable.toWeb(Readable.from(f.stream)) as
