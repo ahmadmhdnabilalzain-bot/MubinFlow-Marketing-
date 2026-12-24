@@ -43,7 +43,8 @@ The note names the times and the item it covers (inputs.md).
    shot lengthens the shot, not shrinks the font.
 8. **Mute test.** Write the piece's message as the muted viewer would
    take it: from text and the watching note alone, at the hook, each title
-   change and the end. If it differs from the story sentence, return the cut with notes (feedback-notes.md).
+   change and the end. If it differs from the story sentence, return the cut
+   with notes (feedback-notes.md).
 9. **Element timing (mandatory).** The legal line, the price, the name and
    the call to action each stay on screen for their full reading time
    while muted. Compute each element's reading time first
