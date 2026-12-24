@@ -344,3 +344,9 @@
 - evals/web-developer/d4-questions-2.md line 62: said: "every width in both
   languages"; now: "every width in every order language"; why: 5bf: the client
   chooses the languages, never two by default.
+
+## Sweep 9
+
+- evals/web-developer/senior-website-questions.md Q11: said: a native reviewer
+  checks the Arabic; now: the Arabic gate, no human reader; why: no person is
+  in the loop (4er).

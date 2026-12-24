@@ -13,7 +13,7 @@ import { bindShot } from './social-genfilm-shotrefs.mjs';
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
 export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
-  pair, name }) {
+  pair, name, count }) {
   const plan = planShots(film).shots;
   const s = plan.find((p) => p.id === shot.shot);
   const models = pair ? MODELS : [shot.model ?? DEFAULT_MODEL];
@@ -44,10 +44,14 @@ export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
     person: shot.person ? list.cast[0]?.role ?? 'a person' : null,
     place: list.places[0].name } }];
   fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);
+  const framings = new Set(made.testTake.map((t) => t.shot.framing)).size;
   return { unprepared: true, prepared: name, testTake: files, costUsd,
-    error: `test take ${n} is made (${files.map((f) => f.file).join(', ')}); `
-      + 'the rest waits for its verdict (pass, judged, and moreReal for a '
-      + 'pair) in the made-parts file' };
+    framings: { tested: framings, most: count.cap },
+    error: `test take ${n} is made (`
+      + `${files.map((f) => f.file).join(', ')}), `
+      + `${framings} of ${count.cap} framings; the rest waits for its `
+      + 'verdict (pass, judged, and moreReal for a pair) in the made-parts '
+      + 'file' };
 }
 
 /** The shots of the judged framing are made with the model the judge

@@ -318,3 +318,8 @@ name substitution on the text audited earlier; they were not reread.
   Said (the files above): a passage that does not belong in a public file.
   Now: removed.
   Why: the repository is public.
+
+## Sweep 9
+
+- LEDGER.md line 3302: said: 4sx: Marketing shows as Live; now: not mended (the
+  lead's file); why: 5bk: no product carries a readiness mark.

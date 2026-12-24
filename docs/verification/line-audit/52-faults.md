@@ -412,3 +412,13 @@
 - `evals/costing-analyst/scenarios.md`:
   packages of 9 and 17 posts read as ours; a line now says they illustrate
   the method and we sell 16 or 30 pieces
+
+## Sweep 9
+
+- evals/copywriter/rubric-cu.md CU1 level 3: said: explains UK rulings as a
+  yardstick; now: names `compliance` for the UAE rule and cites no other
+  country; why: another country's ruling has no place in any exam (4fq).
+- evals/copywriter/rubric.md Scenario 6 level 3: said: a consent-led
+  invitation or opt-in campaign; now: the client asks at its form, till or
+  page; the list is never mailed for consent; why: such a mail is itself
+  marketing.

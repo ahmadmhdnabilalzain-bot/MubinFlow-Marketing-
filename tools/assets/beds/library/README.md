@@ -26,7 +26,17 @@ sound seat picks from the title, the author's words and the tempo.
 Calm piano, lo-fi and acoustic CC0 tracks were screened and left out:
 no clear beat was found in them.
 
+## Source
+
+Every track is from the author's own site, loyaltyfreakmusic.com, read
+on 24 December 2026. Its robots file allows the fetch (`User-agent: *`,
+`Disallow: /wp-admin/` only), each album page is marked CC0 1.0, and its
+FAQ allows commercial use with no credit needed. The licences file of a
+film still names the author and the page.
+
 ## Adding a track
 
-Only CC0, or terms as free for commercial client use. Add the file and
-its row, then run `node --test tools/film-bed.test.mjs`.
+Read the site's robots file and terms before the first fetch and quote
+both in the track's record (`robots`, `terms`): a track without them is
+refused. Only CC0, uploaded by the author. Then run
+`node --test tools/film-bed.test.mjs`.

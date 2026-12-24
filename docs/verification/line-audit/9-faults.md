@@ -270,3 +270,9 @@ name substitution on the text audited earlier; they were not reread.
   Said (the files above): a passage that does not belong in a public file.
   Now: removed.
   Why: the repository is public.
+
+## Sweep 9
+
+- docs/ledger/rules-in-force.md line 1702: said: 4sx: Marketing shows as Live;
+  now: not mended (generated file); why: 5bk: no readiness mark; 4sx is not
+  marked as replaced in part.

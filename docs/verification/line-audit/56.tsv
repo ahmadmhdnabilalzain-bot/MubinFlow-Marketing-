@@ -74,7 +74,7 @@ evals/social-listening/rubric-w3.md	7	87580e1c339e	-	0	Score the X repost query 
 evals/social-listening/scenarios-w3.md	9	43d03af3a334	-	0	Pose the X repost and long post case.
 evals/social-media-manager/d1-questions-2.md	158	969c9caadc2a	510ecacda98a	1	Ask 19 platform questions.
 evals/social-media-manager/d1-questions.md	245	e60f91ad94df	-	0	Ask 27 platform, timing, metric and hook questions.
-evals/social-media-manager/d31-questions-2.md	240	9f95a153e85c	-	0	Ask 31 report, ledger and framework questions.
+evals/social-media-manager/d31-questions-2.md	240	9f95a153e85c	c808be389e32	1	Ask 31 report, ledger and framework questions.
 evals/social-media-manager/d31-questions-3.md	34	e0f375e65fc1	-	0	Ask four launch and comment row questions.
 evals/social-media-manager/d31-questions.md	241	796fceef389b	-	0	Ask 28 language, creator, funnel and live questions.
 evals/social-media-manager/d31b-questions-2.md	240	b59371925c1e	-	0	Ask 31 paid, stage, award and series questions.
@@ -135,7 +135,7 @@ evals/sound-designer/scenarios.md	153	3016c96db80a	-	0	Pose sound scenarios 1 to
 evals/sound-designer/sound-craft-questions-2.md	204	543dd112c320	a0251ec89c71	2	Ask 24 mastering, rights and hand-over questions.
 evals/sound-designer/sound-craft-questions.md	199	c5acbef8907a	-	0	Ask 24 ADR, premix, repair and mix questions.
 evals/taste/d28-questions.md	119	c45386a4914b	-	0	Ask 20 taste method questions.
-evals/taste/questions.md	255	a78db46fb036	c624f9874157	1	Ask 37 pair, slop-spotting and standard questions.
+evals/taste/questions.md	257	9e3b0252c225	4eaa39a28554	3	Ask 37 pair, slop-spotting and standard questions.
 evals/taste/rubric.md	36	487daea0c010	2ae62ec979d0	1	Score taste pair, spotting and method items.
 evals/trend-analyst/d10-questions-2.md	251	006fa09bbecb	-	0	Ask 82 one-line questions on 27 pack files.
 evals/trend-analyst/d10-questions.md	69	b7433d099680	-	0	Ask 30 trend method and UAE date questions.

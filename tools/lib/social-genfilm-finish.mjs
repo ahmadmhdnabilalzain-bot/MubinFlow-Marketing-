@@ -79,15 +79,27 @@ async function oneShot({ m, ref, id, dir, d }) {
 }
 const rounded = (x) => ({ mean: round(x.mean), spread: round(x.spread) });
 
+// "no music", "without any music", "بدون موسيقى" in the client's words
+const NO_MUSIC = new RegExp('\\b(?:no|without)\\s+(?:(?:any|background)'
+  + '\\s+)?music\\b|(?:بدون|بلا) (?:أي )?(?:موسيقى|موسيقا)', 'i');
+
+/** Whether any of the client's words ask for no music (4um). */
+export const noMusicAsked = (v) => (typeof v === 'string' ? NO_MUSIC.test(v)
+  : Boolean(v) && typeof v === 'object'
+    && Object.values(v).some(noMusicAsked));
+
+const refusing = (why) => async () => { throw new Error(why); };
+
 /** The door to generated music: shut unless the setting that says the
  * music plan covers client work is on (off by default). An owner's own
  * test sets it; a client piece waits for the plan. */
-export function musicDoor({ music, musicPlanInPlace }) {
+export function musicDoor({ music, musicPlanInPlace, brief }) {
+  if (music && noMusicAsked(brief)) {
+    return refusing('the client asked for no music (4um)');
+  }
   if (!music || musicPlanInPlace === true) return music;
-  return async () => {
-    throw new Error('generated music is refused: the music plan that '
-      + 'covers client work is not set as in place');
-  };
+  return refusing('generated music is refused: the music plan that '
+    + 'covers client work is not set as in place');
 }
 
 /** The music bed made and laid under the joined film; { error } and
@@ -159,7 +171,7 @@ export async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
   const loudness = await loudened({ out, d });
   // the library bed goes on after, so the loudness step cannot lift it
   const library = film.score ? undefined
-    : await laidBed({ bed, made, out, seconds: secs, d });
+    : await laidBed({ bed, film, made, cut, out, seconds: secs, d });
   // the captions are burned last: the film's own sound is copied
   const captions = await captioned({ film, made, cut, out, id, dir, d });
   const fin = { ...(grade.length ? { grade } : {}),
@@ -183,8 +195,9 @@ export function finishText(fin) {
   const b = fin.bed;
   const m = b?.verdict === 'laid' ? ` Bed: "${b.track.title}" by ${
     b.track.author} (${b.track.licence})${b.underSpeechDb ? `, ${
-    b.underSpeechDb} dB under the speech` : ''}; the film with its bed `
-    + `measures ${b.film.integratedLufs} LUFS.`
+    b.underSpeechDb} dB under the speech and ${b.betweenDb} dB under it `
+    + 'between' : ''}; the mix measures ${b.film.integratedLufs} LUFS (aim `
+    + `${b.aimLufs}), true peak ${b.film.truePeakDb} dBTP.`
     : b ? ` No music bed: ${b.reason}.` : '';
   const x = fin.effects?.verdict === 'laid' ? ` Effects laid: ${fin.effects
     .cues.map((c) => `${c.kind} at ${c.at.toFixed(1)} s`).join(', ')}.`

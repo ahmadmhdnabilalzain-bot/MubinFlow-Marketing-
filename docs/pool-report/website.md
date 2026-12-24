@@ -6,6 +6,7 @@ token is counted as four characters unless a line says it was measured.
 ## What was upgraded (from git)
 
 139 commits touched the pool's map, scope, cards or door in the last day:
+- Docs: drop passages that do not belong in a public repository
 - Study files: neutral names for four sources
 - Refreshed files
 - Six bare approvals and asides print no rule; check it
@@ -17,9 +18,8 @@ token is counted as four characters unless a line says it was measured.
 - Handover, chat record, two types and refreshed files
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
-- Join languages, dates and the film's own approval; refresh
 
-Ingest journal: 4191 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4259 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 477 KB | 122095 |
-| review | 296 KB | 75823 |
-| plan | 261 KB | 66816 |
-| study | 623 KB | 159584 |
-| all | 254 KB | 64900 |
+| make | 477 KB | 122114 |
+| review | 296 KB | 75843 |
+| plan | 261 KB | 66836 |
+| study | 623 KB | 159604 |
+| all | 254 KB | 64919 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 413950 | 103488 |
+| stable door prefix (cached) | 414028 | 103507 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

@@ -124,7 +124,10 @@ function pictureMaker(step, deps) {
     const made = (asked, id) => generateWith({ actions: ACTIONS,
       id:
       `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
-    madeBy: 'gateway', premakeConfig: deps.premake, task: asked },
+    madeBy: 'gateway', premakeConfig: deps.premake, task: asked,
+    // a re-run of the step takes what is filed for this picture
+    shelf: { dir: path.join(dirOf(ctx.file), 'shelf'), take: true,
+      refs: [ctx.model ?? null, ...refsKey(refs)] } },
     (q) => meter(() => ask({ ...q, system: `${SYSTEM}\n\n${q.system}` }),
       `${id}-${q.step}`),
     { config: deps.loop, render: async ({ plan, stage, planId }) => {

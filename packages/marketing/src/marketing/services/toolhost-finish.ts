@@ -149,6 +149,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
     ...(j.act === "export" && i.rateClass ? { rateClass: i.rateClass } : {}),
+    ...(j.act === "export" && j.out?.holds ? { holds: j.out.holds } : {}),
     outcome: j.state === "done" && !bad ? "done"
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",

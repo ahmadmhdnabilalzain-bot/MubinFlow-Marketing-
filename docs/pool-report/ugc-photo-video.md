@@ -7,6 +7,7 @@ measured.
 ## What was upgraded (from git)
 
 139 commits touched the pool's map, scope, cards or door in the last day:
+- Docs: drop passages that do not belong in a public repository
 - Study files: neutral names for four sources
 - Refreshed files
 - Six bare approvals and asides print no rule; check it
@@ -18,7 +19,6 @@ measured.
 - Handover, chat record, two types and refreshed files
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
-- Join languages, dates and the film's own approval; refresh
 
 Ingest journal: 416 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
