@@ -24,11 +24,11 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (318,492 lines) at 02:39Z, 35 in ",
+    "(4zr). ⏎ of 7,780 files (475,926 lines) at 02:49Z, 51 in ",
     "100. Never say the"
    ],
    "check": "review",
@@ -94108,7 +94108,7 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "for large text [S1]. Compute it, never judge it: the grey ",
@@ -94139,12 +94139,11 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/measured-qc-run.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "is named; a missing one is `held: <input>`, never assumed. ",
-    "⏎ A measured run is accepted into the verdict only if all ",
-    "hold:"
+    "the row is `held for machine check`, never a pass. ⏎ is ",
+    "named; a missing one is `held: <input>`, never assumed."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94155,12 +94154,12 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/measured-qc.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "Rule: write the container facts first, from a probe, never ",
-    "from the ⏎ pulldown read. Do not run pulldown checks on a ",
-    "pure phone file: the false"
+    "the row is `held for machine check`, never a pass. ⏎ Rule: ",
+    "write the container facts first, from a probe, never from ",
+    "the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94179,7 +94178,7 @@
    "words": [
     "[recalled] means from memory and must be confirmed before ",
     "a client ⏎ the method, do not run), **Paid** (paid or ",
-    "needs a person's sign-in; the"
+    "needs a person's sign-in; a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94225,11 +94224,12 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/web-qa-run.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Each fail has the element, the number and one change, ",
-    "never \"slow\"."
+    "axe and Playwright runs need a command line you do not ",
+    "have: use their ⏎ - Each fail has the element, the number ",
+    "and one change, never \"slow\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94651,8 +94651,8 @@
    "kinds": "all",
    "words": [
     "verdict, on the export that will be released, never the ",
-    "master. ⏎ `held: contact test`, never `pass`. A typo in a ",
-    "digit is critical, as a"
+    "master. ⏎ no contact test is `held: contact test`, never ",
+    "`pass`. A typo in a digit is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95009,8 +95009,8 @@
    "kinds": "all",
    "words": [
     "biases [S10]; ask each attempt alone, never two together; ",
-    "do not ⏎ you judge from. It reads and scrolls; it never ",
-    "clicks, so a gated"
+    "do not ⏎ It reads and scrolls; it never clicks, so a gated ",
+    "page is judged at"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95101,7 +95101,7 @@
   },
   {
    "id": "skills/scrapecreators/credits-and-costs.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "- Purchased credits do not expire; the vendor says it will ",
@@ -95148,7 +95148,7 @@
   },
   {
    "id": "skills/scrapecreators/how-the-api-works.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- Authentication: the key goes in the `x-api-key` header, ",
@@ -95180,12 +95180,12 @@
   },
   {
    "id": "skills/scrapecreators/integrations.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "- Rule: never. Purchases are the owner's decision ",
-    "(SKILL.md). Do not ⏎ own API; do not route through the ",
-    "vendor's Apify actors."
+    "- Use: not part of the product; only if the owner asks for ",
+    "it. It ⏎ - Rule: never. Purchases are the owner's decision ",
+    "(SKILL.md). Do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95244,12 +95244,11 @@
   },
   {
    "id": "skills/scrapecreators/recipes-community.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "1. Do not trust a score on short Arabic or mixed-language ",
-    "text from a ⏎ comments hourly only if the client sets the ",
-    "budget; use the"
+    "text from a ⏎ never answers from a read."
    ],
    "check": "review",
    "reasonKey": "guidance",

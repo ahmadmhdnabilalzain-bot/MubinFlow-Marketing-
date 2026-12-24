@@ -625,15 +625,15 @@
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12967892
+   "bytes": 12967894
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13907630
+   "bytes": 13907632
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11372594
+   "bytes": 11372605
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,15 +641,15 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10614238
+   "bytes": 10614400
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6694958
+   "bytes": 6695174
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11210187
+   "bytes": 11210453
   },
   "ugc-photo-video/craft": {
    "files": 1512,
@@ -657,7 +657,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427775
+   "bytes": 427835
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -669,7 +669,7 @@
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146339
+   "bytes": 146399
   },
   "social-campaigns/order-steps": {
    "files": 45,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1324751
+   "bytes": 1326079
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1209395
+   "bytes": 1210459
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1312281
+   "bytes": 1313609
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1255730
+   "bytes": 1257058
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1359236
+   "bytes": 1360564
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1285116
+   "bytes": 1286444
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -37426,9 +37426,9 @@
      "field-data-after-launch.md": [
       "Field data after launch",
       "Read after any website verdict, and before writ...",
-      "ef72cee80651ba5b",
+      "6d78687cfd7f52d7",
       "review-bar",
-      4578
+      4573
      ],
      "independence.md": [
       "Independence",
@@ -37461,9 +37461,9 @@
      "marks-through-the-chain.md": [
       "Marks through the chain",
       "Verified: 2026-12-10 (Meta's newsroom text only...",
-      "d0fa518152661fb6",
+      "c645698603ed196e",
       "review-bar",
-      6599
+      6592
      ],
      "named-moves.md": [
       "Named moves: six words a maker can act on",
@@ -37482,9 +37482,9 @@
      "reference-sets.md": [
       "Reference sets: what we compare against",
       "Read before building or refreshing the set of p...",
-      "da53973dc3c394b0",
+      "571cd704976fc987",
       "review-bar",
-      6108
+      6068
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -37524,16 +37524,16 @@
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
       "Read before reviewing any website, landing page...",
-      "44749f805fa3ba43",
+      "3841e11f3c4e0d2b",
       "review-bar",
-      9498
+      9517
      ],
      "words-on-screen-and-captions.md": [
       "Words on screen, lettering and captions",
       "Read before judging any word shown in a picture...",
-      "6eca06ace3ad442c",
+      "cb5e25628fa38bb4",
       "review-bar",
-      12355
+      12346
      ]
     },
     "library": {
@@ -37557,9 +37557,9 @@
       "design-print-qa.md": [
        "Design and print QA: type, layout, preflight an...",
        "Read with the [design review checklist](../../c...",
-       "eb9f6e4853dc0e2c",
+       "47948febd8b46985",
        "review-bar",
-       10162
+       10277
       ],
       "index.md": [
        "Measured QC: index",
@@ -37571,81 +37571,81 @@
       "measured-qc-run.md": [
        "Measured QC run for a finished film: brief to h...",
        "Read when a film file arrives for the audit and...",
-       "923c849704854029",
+       "76875a7fc59e3c73",
        "review-bar",
-       5312
+       5488
       ],
       "measured-qc.md": [
        "Measured film QC: the numbers behind a picture...",
        "Read before a film verdict that rests on a file...",
-       "7c24e6929264846e",
+       "8325ddc50b8bdc03",
        "review-bar",
-       11984
+       12160
       ],
       "qc-tools-register.md": [
        "QC tools register: what is free, what it reads,...",
        "Read before you name a tool in a verdict or ask...",
-       "32ecbe401bf87cab",
+       "68cdaedb39a9461d",
        "review-bar",
-       5869
+       5821
       ],
       "timed-text-conformance.md": [
        "Timed text conformance: subtitles and captions...",
        "Read when a film ships with subtitles, captions...",
-       "05c1138abc9d7e08",
+       "68b6f61715119145",
        "review-bar",
-       6821
+       6920
       ],
       "video-metrics.md": [
        "Video metrics: VMAF, SSIM and PSNR for a re-enc...",
        "Read when the question is \"did the encode, the...",
-       "956756c60f62b103",
+       "a2405def408ee8d4",
        "review-bar",
-       7129
+       7262
       ],
       "web-qa-run.md": [
        "Web QA run: brief to hand-in",
        "Read when a page or site is staged and the revi...",
-       "b753ded9a79ce500",
+       "426b2e1551cb5f55",
        "review-bar",
-       3690
+       3907
       ],
       "web-qa.md": [
        "Web QA: measured rows for a page or a site",
        "Read with [review a website](../../playbooks/re...",
-       "be1dea2c8cfed295",
+       "b427774e19e6fab0",
        "review-bar",
-       10189
+       10207
       ]
      },
      "review-method": {
       "acceptance-sampling.md": [
        "Acceptance sampling: AQL, plans and lot rules f...",
        "Read when a batch (200 stills, 40 localised cut...",
-       "2f6983327431952a",
+       "54399ba97a83dd5a",
        "review-bar",
-       7254
+       7332
       ],
       "approach-fit.md": [
        "Approach fit and rejected alternatives",
        "Read when a plan, a pitch or a maker's method i...",
-       "42bb8de127e50bda",
+       "2c7b1337d7f6a285",
        "review-bar",
-       5343
+       5323
       ],
       "arabic-proof-rows.md": [
        "Arabic proofreading rows: what the reviewer rea...",
        "Read when Arabic copy reaches the reviewer for...",
-       "63e302b0bfd7244e",
+       "09240c74e84f3c99",
        "review-bar",
-       7340
+       7434
       ],
       "back-translation-panel.md": [
        "Back-translation and the reader panel",
        "Read when a line, a script or a page exists in...",
-       "54ccc431e55fab9e",
+       "144d76927dfd7622",
        "review-bar",
-       5494
+       5602
       ],
       "brief-traceability.md": [
        "Brief traceability: reviewing a plan or a piece...",
@@ -37664,9 +37664,9 @@
       "claim-substantiation.md": [
        "Claim substantiation: grading the evidence behi...",
        "Read when copy says \"best\", \"number one\",...",
-       "a645604e6451e5e8",
+       "4a93f4fd792013fc",
        "review-bar",
-       7549
+       7548
       ],
       "claims-and-provenance-run.md": [
        "Claims and provenance run: a paid piece, brief...",
@@ -37678,16 +37678,16 @@
       "defect-root-cause.md": [
        "Defect reports and root-cause grouping",
        "Read when you write up what is wrong with a pie...",
-       "e0cefff618c86930",
+       "6b847a8fc6bd6f97",
        "review-bar",
-       6993
+       7007
       ],
       "gulf-register-rubric.md": [
        "Gulf register and tone: a scored rubric for UAE...",
        "Read when Arabic copy must sound right for a UA...",
-       "873a4a8a17bad1ee",
+       "96a8a44f950f5a2a",
        "review-bar",
-       6119
+       6118
       ],
       "index.md": [
        "Review method: index",
@@ -37699,16 +37699,16 @@
       "platform-policy-rows.md": [
        "Platform policy rows: the reviewer's pre-flight...",
        "Read before paid work goes to a platform: an ad...",
-       "433a4ef5638aa44f",
+       "ef79779304e24797",
        "review-bar",
-       7979
+       7984
       ],
       "provenance-check.md": [
        "Provenance checks: C2PA manifests, watermarks a...",
        "Read when a file arrives with a claim about whe...",
-       "6a570085a4d14d54",
+       "50642934c1c81ef5",
        "review-bar",
-       8124
+       8157
       ],
       "regression-review.md": [
        "Regression and change review: what moved since...",
@@ -37720,9 +37720,9 @@
       "review-method-run.md": [
        "Review method run: a bilingual piece, brief to...",
        "Read when a piece in Arabic and English (a camp...",
-       "069c15acaecfdaae",
+       "33f13daa2ffe1e8c",
        "review-bar",
-       5699
+       5739
       ],
       "test-case-design.md": [
        "Test-case design for a deliverable: what to try...",
@@ -37758,16 +37758,16 @@
      "accept-voice-effects-music.md": [
       "Playbook: accept or refuse a voice, effect or m...",
       "A request of kind `voice`, `effects` or `music`...",
-      "ed87f7b378a0720f",
+      "386999413c7049e2",
       "review-bar",
-      8308
+      8415
      ],
      "audit-finished-film.md": [
       "Playbook: audit a finished film",
       "A `video-deliverable` is sent for review, after...",
-      "ab9d114446cbf923",
+      "c04dd450e7439e61",
       "review-bar",
-      8525
+      8562
      ],
      "beat-the-field-side-by-side.md": [
       "Playbook: beat the client and the rivals, piece...",
@@ -37779,16 +37779,16 @@
      "check-contact-points.md": [
       "Playbook: check that phone numbers, URLs and QR...",
       "Any piece, film end card, design export or crea...",
-      "d93cb103d6bfacd1",
+      "33834a9d31c6f55c",
       "review-bar",
-      6184
+      6199
      ],
      "critique-rendered-work.md": [
       "Playbook: critique rendered work",
       "A finished piece a person will look at arrives...",
-      "5b6429a7a663c787",
+      "c01e7c35e4465ec9",
       "review-bar",
-      5810
+      5767
      ],
      "first-attempt-share.md": [
       "Playbook: the share accepted at the first attempt",
@@ -37800,9 +37800,9 @@
      "hold-or-release.md": [
       "Playbook: hold, and when not to hold",
       "An item cannot be answered from the evidence in...",
-      "137629998b069162",
+      "3f2ebf5d3c6a9287",
       "review-bar",
-      9391
+      9392
      ],
      "hook-and-journey.md": [
       "Playbook: hook and journey step of the film audit",
@@ -37814,23 +37814,23 @@
      "label-the-piece.md": [
       "Label the piece",
       "Read for any piece that a generator, an AI edit...",
-      "65ae7603b24e8f30",
+      "5c104236b07e022d",
       "review-bar",
-      7684
+      7686
      ],
      "review-a-page-film.md": [
       "Playbook: judge a film of a page",
       "Verified: 2026-12-16",
-      "655d8eef3af03884",
+      "478875eab7351dc4",
       "review-bar",
-      6944
+      6962
      ],
      "review-a-website.md": [
       "Review a website against the minimum standard",
       "Read when a landing page, site or app interface...",
-      "0c5ab3c55a706c81",
+      "049ef572e26bd531",
       "review-bar",
-      4742
+      4752
      ],
      "review-cinema-frames.md": [
       "Playbook: review a film for the big screen, fra...",
@@ -37849,16 +37849,16 @@
      "review-generation-plan.md": [
       "Playbook: review a generation plan before money...",
       "A `generation-plan` is sent for review. The cre...",
-      "971dea9e395de8f6",
+      "ad26d0396f00ac94",
       "review-bar",
-      6773
+      6804
      ],
      "review-under-deadline.md": [
       "Playbook: review in order of risk under a deadline",
       "A lot is large, the hours are few and the media...",
-      "1d311a7d05cb0c48",
+      "0f756328031321d9",
       "review-bar",
-      5293
+      5284
      ],
      "run-a-blind-comparison.md": [
       "Run a blind comparison",
@@ -37877,9 +37877,9 @@
      "search-for-look-alikes.md": [
       "Playbook: search for look-alike designs and copy",
       "A mark, a layout, a picture or a line of copy i...",
-      "b9d46717e343e6e4",
+      "689c25f983632a6b",
       "review-bar",
-      4724
+      4704
      ],
      "write-a-refusal.md": [
       "Playbook: write a refusal the maker can act on...",
@@ -37936,32 +37936,32 @@
     "tools.md": [
      "Tools the Quality Reviewer uses",
      "Verified: 2026-12-06. Features, limits and pric...",
-     "bdb570fb9c7c02be",
+     "a28b612662f89999",
      "review-bar",
-     7310
+     7357
     ],
     "uae.md": [
      "The UAE angle for the Quality Reviewer",
      "Verified: 2026-12-14",
-     "aa8579ac0fb4568d",
+     "c6e4a2422a93aef9",
      "review-bar",
-     8662
+     8600
     ]
    },
    "scrapecreators": {
     "SKILL.md": [
      "ScrapeCreators",
      "This pack is held. No paid credits are bought,...",
-     "43a99882e34d9e9a",
+     "063275595c5e8560",
      "craft",
-     5892
+     5924
     ],
     "ad-libraries.md": [
      "Ad libraries",
      "Verified: 2026-12-10",
-     "b51bb058cf3c8544",
+     "09c37674db4ed900",
      "craft",
-     4735
+     4876
     ],
     "adapter.md": [
      "The product's adapter",
@@ -37980,9 +37980,9 @@
     "credits-and-costs.md": [
      "Credits and costs",
      "Verified: 2026-12-14",
-     "904f560a16ea6c28",
+     "fecaebc95282279c",
      "craft",
-     5900
+     5927
     ],
     "errors-and-recovery.md": [
      "Errors and recovery",
@@ -38001,9 +38001,9 @@
     "how-the-api-works.md": [
      "How the API works",
      "Verified: 2026-12-14",
-     "92bb1d94c3fb2856",
+     "243aa3f8457c214c",
      "craft",
-     5901
+     5920
     ],
     "instagram.md": [
      "Instagram",
@@ -38015,9 +38015,9 @@
     "integrations.md": [
      "Integrations",
      "Verified: 2026-12-14",
-     "7c19f79b9bec6bf0",
+     "ea6f35c1ec08d3d5",
      "craft",
-     3741
+     3755
     ],
     "linkedin.md": [
      "LinkedIn",
@@ -38043,16 +38043,16 @@
     "recipes-community.md": [
      "Community recipes",
      "Verified: 2026-12-14",
-     "0dc358b044088697",
+     "c8204bbf5061c4f9",
      "craft",
-     5074
+     5070
     ],
     "recipes-competitors.md": [
      "Competitor recipes",
      "Verified: 2026-12-14",
-     "51c3e71111756890",
+     "04f7edad1b811937",
      "craft",
-     4971
+     4988
     ],
     "recipes-trends.md": [
      "Trend recipes",
@@ -38064,30 +38064,30 @@
     "routes.md": [
      "Which need is served by which endpoint",
      "Verified: 2026-12-10",
-     "96a4651919f35f06",
+     "dfb1c578cc48b657",
      "craft",
-     2451
+     2452
     ],
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "f8c01e41285e0a5a",
+     "5703b350488ff40b",
      "studies",
-     11832
+     11834
     ],
     "terms-and-privacy.md": [
      "Terms and privacy",
      "Verified: 2026-12-10",
-     "c928a06304727efc",
+     "938600751e14d3d3",
      "craft",
-     5557
+     5572
     ],
     "tiktok.md": [
      "TikTok",
      "Verified: 2026-12-14",
-     "e12dd7937ef576de",
+     "80dfc54f727b8fb5",
      "craft",
-     6329
+     6370
     ],
     "uae-use.md": [
      "UAE and Gulf use",
@@ -38115,9 +38115,9 @@
     "SKILL.md": [
      "SEO Specialist",
      "You report to the performance-lead. You grow qu...",
-     "019d1cce48844456",
+     "e3c05d0169d21fe3",
      "order-steps",
-     14988
+     15048
     ],
     "checklists": {
      "change-set-review.md": [
@@ -38174,7 +38174,7 @@
      "tharwa-ranking-report.md": [
       "Organic search ranking and traffic report (`ran...",
       "cent on November 2025.",
-      "83a56aa6eb26c326",
+      "41d6320be25a5179",
       "studies",
       4368
      ]
@@ -38183,23 +38183,23 @@
      "ai-overviews-ai-mode.md": [
       "Framework: AIO, being in Google's own generated...",
       "Verified: 2026-12-16.",
-      "752b4779df21df9f",
+      "6430b3d8d0dd15e5",
       "craft",
-      8368
+      8428
      ],
      "answer-engine-optimisation.md": [
       "Framework: AEO, being the direct answer",
       "Verified: 2026-12-16.",
-      "2c10cd952c2bc0c7",
+      "e72bb0c198ce7d98",
       "craft",
-      9044
+      9101
      ],
      "arabic-english-search-craft.md": [
       "Framework: Arabic and English search craft",
       "Verified: 2026-12-14. Use when: building or rev...",
-      "212cf625f3a6acc7",
+      "bcf88c1280ff2e5e",
       "craft",
-      11274
+      11256
      ],
      "architecture-linking.md": [
       "Framework: site architecture and internal linking",
@@ -38225,9 +38225,9 @@
      "core-web-vitals.md": [
       "Framework: Core Web Vitals",
       "Verified: 2026-12-14.",
-      "72ab605748cfef58",
+      "44ab1b28b2702cba",
       "craft",
-      6570
+      6581
      ],
      "crawl-render-index.md": [
       "Framework: crawling, rendering and indexing",
@@ -38246,16 +38246,16 @@
      "executive-seo-communication.md": [
       "Framework: explaining SEO and algorithm change...",
       "Verified: 2026-12-14.",
-      "ba7d3b9777f8fba0",
+      "4ca1c2a72442f131",
       "craft",
-      8211
+      8210
      ],
      "forecasting-testing.md": [
       "Framework: forecasting organic traffic and test...",
       "Verified: 2026-12-14.",
-      "581176cbf2f7a9fe",
+      "653499c8c255ffa6",
       "craft",
-      5965
+      6072
      ],
      "geo-aeo-strategy.md": [
       "Framework: GEO strategy and method",
