@@ -20,19 +20,19 @@ token is counted as four characters unless a line says it was measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 
-Ingest journal: 4316 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4325 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28711 KB.
+5011 sources, 28713 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 31 | 279 KB |
-| craft | 1723 | 10978 KB |
+| craft | 1723 | 10979 KB |
 | taste | 91 | 276 KB |
-| studies | 2822 | 15271 KB |
+| studies | 2822 | 15272 KB |
 | review-bar | 283 | 1484 KB |
 | order-steps | 61 | 422 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 4316 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
-2412 (12639 KB) are shared with some services; 807 (5432 KB) are this
+1792 sources (10641 KB) are common to every service and copied into this one;
+2412 (12639 KB) are shared with some services; 807 (5434 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 473 KB | 121201 |
 | review | 300 KB | 76684 |
 | plan | 260 KB | 66465 |
-| study | 619 KB | 158564 |
+| study | 619 KB | 158572 |
 | all | 252 KB | 64549 |
 
 - make opens: rules, craft, taste

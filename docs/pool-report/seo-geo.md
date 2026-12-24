@@ -20,19 +20,19 @@ token is counted as four characters unless a line says it was measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 
-Ingest journal: 307 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 316 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2102 sources, 12690 KB.
+2102 sources, 12691 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 205 KB |
 | craft | 944 | 6409 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4382 KB |
+| studies | 814 | 4383 KB |
 | review-bar | 256 | 1417 KB |
 | order-steps | 21 | 146 KB |
 
@@ -45,7 +45,7 @@ Ingest journal: 307 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
+1792 sources (10641 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)

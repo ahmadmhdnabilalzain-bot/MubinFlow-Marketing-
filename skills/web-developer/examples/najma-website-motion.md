@@ -33,6 +33,9 @@
 
 ## Choice
 - Winner: both-depth
+- Depth: 3D made in advance; the ring and card layers are stills rendered
+  from real models. Why: a clinic's visitor is nervous, and a calm object
+  with volume settles the eye better than a flat photograph.
 - Why: it gives the hero depth on the approved pictures without hiding
   the booking button.
 - Approved by: `creative-director`, 2027-06-23

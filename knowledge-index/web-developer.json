@@ -1419,30 +1419,30 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"0190426b35",
+   "hash":"0899615905",
    "tags":[
-   "page","analytics","clinic","event","laser","form","once","checks"
+   "page","laser","analytics","clinic","event","form","once","checks"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
-   [23,2,"Inputs used"],
-   [30,2,"Stack and reason"],
-   [37,2,"Performance"],
-   [49,2,"Accessibility and language"],
-   [57,2,"Form and leads"],
-   [74,2,"Tracking"],
-   [91,2,"Experiment hooks"],
-   [95,2,"Search basics"],
-   [103,2,"Restore point and rollback"],
-   [109,2,"Maintenance"],
-   [119,2,"Grade"],
-   [124,2,"Review loop"],
-   [128,2,"Open items"],
-   [134,2,"Hand-off"]
+   [24,2,"Inputs used"],
+   [31,2,"Stack and reason"],
+   [40,2,"Performance"],
+   [53,2,"Accessibility and language"],
+   [61,2,"Form and leads"],
+   [78,2,"Tracking"],
+   [95,2,"Experiment hooks"],
+   [99,2,"Search basics"],
+   [107,2,"Restore point and rollback"],
+   [113,2,"Maintenance"],
+   [122,2,"Grade"],
+   [131,2,"Review loop"],
+   [135,2,"Open items"],
+   [141,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"7b7dbc29c8",
+   "hash":"5d6c2c4eb9",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
@@ -1482,19 +1482,19 @@
   ]},
   {"file":
    "najma-website-motion.md",
-   "hash":"93dc768243",
+   "hash":"1fea75d2fb",
    "tags":[
-   "both-depth","motion","agree","cro-specialist","previews",
-   "quality-reviewer","ring-drift","round"
+   "both-depth","motion","agree","still","cards","cro-specialist",
+   "previews","quality-reviewer"
   ],"sections":[
    [1,1,"Website motion (website-motion)"],
    [12,2,"Motion concepts"],
    [19,2,"Previews"],
    [26,2,"Checks"],
    [34,2,"Choice"],
-   [40,2,"Apply"],
-   [45,2,"Open items"],
-   [50,2,"Hand-off"]
+   [43,2,"Apply"],
+   [48,2,"Open items"],
+   [53,2,"Hand-off"]
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
@@ -1509,18 +1509,18 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"1b08075b3d",
+   "hash":"17f1eb0368",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
-   [26,2,"Build and tests"],
-   [39,2,"Tracking"],
-   [50,2,"Findings of the last round"],
-   [62,2,"What is left"],
-   [66,2,"Open items"],
-   [72,2,"Hand-off"]
+   [29,2,"Build and tests"],
+   [42,2,"Tracking"],
+   [53,2,"Findings of the last round"],
+   [65,2,"What is left"],
+   [69,2,"Open items"],
+   [75,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -6313,13 +6313,13 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"7689827d37",
+   "hash":"bc0878073a",
    "tags":[
-   "yyyy-mm-dd","name","client","event","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","page","known","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [139,2,"Choosing"]
+   [143,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",
@@ -6333,13 +6333,13 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"e7ee7a433e",
+   "hash":"8f3adf7bfb",
    "tags":[
    "round","yyyy-mm-dd","build","applicable","signed","version","event",
    "name"
   ],"sections":[
    [1,1,"Template: website-build"],
-   [73,2,"Choosing"]
+   [75,2,"Choosing"]
   ]},
   {"file":
    "website-motion.md",
@@ -6478,15 +6478,15 @@
  {"dir":"templates/cap-shaders-starter","files":[
   {"file":
    "README.md",
-   "hash":"ce0fedb8f4",
+   "hash":"c35f9606eb",
    "tags":[
-   "colour","poster","field","keep","noise","button","check","copy"
+   "colour","field","poster","keep","noise","site","button","carry"
   ],"sections":[
    [1,1,"Shader hero starter"],
-   [9,2,"Seed and build"],
-   [18,2,"What to edit"],
-   [34,2,"Budgets"],
-   [45,2,"Keep"]
+   [11,2,"Seed and build"],
+   [20,2,"What to edit"],
+   [36,2,"Budgets"],
+   [47,2,"Keep"]
   ]},
   {"file":
    "licence.md",

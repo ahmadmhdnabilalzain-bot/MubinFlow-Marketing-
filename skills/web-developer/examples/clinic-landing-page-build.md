@@ -15,7 +15,8 @@
 
 ## Summary
 - Staging URL: https://staging.sahaab.example/laser/ (password, noindex).
-- Live URL: https://sahaab.example/laser/ (live after the release).
+- Live URL: https://sahaab.example/laser/, not live at hand-over: the
+  clinic's own person uploads the zip and follows the guide (4qt).
 - Build reference: commit a41c9e0, 2026-12-04.
 - Pages and languages: /laser/ (lang en, dir ltr) and /ar/laser/
   (lang ar, dir rtl).
@@ -32,6 +33,8 @@
   child theme, no page builder on this page.
 - Why this choice: staff edit text weekly and the site already runs
   WordPress.
+- Delivery: a zip of the template and media with a guide in English and
+  Arabic; questions are answered in the chat.
 - Yearly upkeep for the client: AED 0 added; no new plugin.
 
 ## Performance
@@ -41,7 +44,8 @@
 - Lab LCP 2100 ms, CLS 0.02, weight 372 KB, 24 requests; throttled
   mobile profile, 2026-12-04.
 - Lab interaction: total blocking time 110 ms.
-- Main assets: hero 58 KB AVIF with a JPEG fallback; fonts, one Arabic
+- Main assets: film poster 58 KB AVIF with a JPEG fallback, the film loaded
+  after the first words; fonts, one Arabic
   and Latin pair at two weights, 54 KB in total.
 - Field data: Not known: new URL; read the three vitals in Search
   Console after 28 days of traffic.
@@ -101,22 +105,25 @@
 - Schema: Not applicable: none on this page.
 
 ## Restore point and rollback
-- Restore point location: host snapshot plus a copy of the theme.
+- Restore point location: a copy of the old theme, sent with the zip.
 - Restore point time: 2026-12-04 21:10.
-- Rollback steps and time: unpublish the page and restore the
-  snapshot; 10 minutes.
+- Rollback steps and time: in the guide: the clinic's person unpublishes the
+  page and restores the copy; 10 minutes. We hold no access after delivery.
 
 ## Maintenance
-- Owners: domain and hosting, `client`; tags and analytics,
-  `web-developer`; CRM, Not known: the clinic has none; the
-  `account-manager` proposes one by 2026-12-12.
+- Owners: domain and hosting, `client`; tags and analytics, `client`; CRM,
+  Not known: the clinic has none; the `account-manager` proposes one by 2026-12-12.
 - Renewal dates: domain 2027-03-02; certificate Not known: it renews
   itself and the host's certificate page shows the next date.
 - Hand-over notes: attached to this build, in English.
-- Standing release in force: None; Tier 1 fixes are prepared for the
-  client's release.
+- Standing release in force: None. After delivery we keep no watch: help
+  is given in the chat and a change is a new order.
 
 ## Grade
+- Depth: film. A 6 second muted loop of light moving across the clinic's
+  own treatment room, generated from the clinic's photograph; no patient, no
+  skin. Why: a first laser visit is feared for the room as much as the
+  treatment, and seeing it calm lowers that. Poster first, film after.
 - Level: weekend.
 - Premium: no.
 - Authored 3D: none.

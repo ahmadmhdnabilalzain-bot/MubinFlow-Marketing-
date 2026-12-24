@@ -21,7 +21,7 @@ measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 
-Ingest journal: 892 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 901 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -33,7 +33,7 @@ Ingest journal: 892 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 32 | 256 KB |
 | craft | 1596 | 10260 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12571 KB |
+| studies | 2516 | 12572 KB |
 | review-bar | 278 | 1472 KB |
 | order-steps | 50 | 372 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 892 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
+1792 sources (10641 KB) are common to every service and copied into this one;
 2436 (12831 KB) are shared with some services; 321 (1701 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)

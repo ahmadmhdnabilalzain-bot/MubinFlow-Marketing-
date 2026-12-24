@@ -63292,7 +63292,7 @@
   },
   {
    "id": "skills/creative-director/templates/website-concept.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "director signs it off; the client never sees or approves ",
@@ -111043,10 +111043,11 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "applicable:\" and why; never an empty field."
+    "why for this business, and the pages that carry it. Never ",
+    "none. ⏎ applicable:\" and why; never an empty field."
    ],
    "check": "review",
    "reasonKey": "guidance",

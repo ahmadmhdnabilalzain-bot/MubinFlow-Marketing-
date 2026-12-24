@@ -112,8 +112,11 @@ Never: what the voice never does.
 ## Visual and 3D direction
 Direction: the limits the pictures must meet (subjects, no-go
 imagery); the look is chosen in `website-concept-pictures`.
-3D: "Not applicable:" unless a real object must keep its exact shape.
-Fallback: what shows where 3D cannot load, or "Not applicable:".
+Depth: one of three (`LEDGER.md` 5bb): live 3D, film, or 3D made in advance
+(stills or a sequence rendered from real models). Name it and why it suits this
+business. Never none, and never a flat page. The client picks it (5af).
+3D: the real objects that must keep their exact shape, or "Not applicable:".
+Fallback: the still that shows where the depth cannot load or play.
 Weight: no fixed whole-page ceiling; the budget for what arrives
 before the first words and picture, and for each scene.
 

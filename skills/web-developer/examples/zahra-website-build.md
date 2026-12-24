@@ -15,6 +15,9 @@
 - Round: 2.
 - Staging URL: https://staging.zahra.example/ (password, noindex).
 - Build reference: commit 7be41d2, 2026-12-12.
+- Depth: 3D made in advance. A short sequence of the client's own sofa,
+  rendered from a Blender model, on the Home hero. Why: a buyer of furniture
+  wants to see the piece from more than one side; a flat photograph cannot.
 - Pages built: / (lang en, dir ltr, changed); /ar/ (lang ar, dir rtl,
   changed); /collections/ (lang en, dir ltr, unchanged); /ar/collections/
   (lang ar, dir rtl, unchanged); /contact/ (lang en, dir ltr, new);

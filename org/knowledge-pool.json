@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637597
+   "bytes": 15638984
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194284
+   "bytes": 11194564
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873141
+   "bytes": 12873421
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836863
+   "bytes": 13837143
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11241915
+   "bytes": 11242715
   },
   "logo-and-identity/craft": {
    "files": 899,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424277
+   "bytes": 5424557
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487534
+   "bytes": 4487814
   },
   "social-content/rules": {
    "files": 32,
@@ -20656,9 +20656,9 @@
      "qahwa-hadi-website-concept.md": [
       "Website concept (`website-concept`)",
       "his written reply in the account folder",
-      "8605b3b5fcf94fee",
+      "89e0823ff56f0886",
       "studies",
-      5930
+      6210
      ],
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
@@ -21575,9 +21575,9 @@
      "website-concept.md": [
       "Template: website-concept",
       "The concept of a whole website: five landing-pa...",
-      "6ddbbdcee705eca0",
+      "0ce982edcc0bf20e",
       "craft",
-      7147
+      7385
      ]
     },
     "tools.md": [
@@ -45313,16 +45313,16 @@
      "clinic-landing-page-build.md": [
       "Built landing page with tracking (`landing-page...",
       "thread of the staging page (copy only; gallery...",
-      "6aee447800c752a5",
+      "a21305f236afcdd5",
       "studies",
-      5728
+      6353
      ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",
       "checkout, and the Arabic versions.",
-      "9cce9a16043164e3",
+      "bf9e78097dde39eb",
       "studies",
-      6089
+      6137
      ],
      "home-care-tracking-repair.md": [
       "Example: tracking repair, Daleel Home Care",
@@ -45333,10 +45333,10 @@
      ],
      "najma-website-motion.md": [
       "Website motion (`website-motion`)",
-      "the booking button.",
-      "3a5e3430e87cc721",
+      "from real models. Why: a clinic's visitor is ne...",
+      "e3de933d2fc1efbc",
       "studies",
-      2028
+      2237
      ],
      "site-migration-cutover-marsa.md": [
       "Example: cut-over for Marsa Furnishings (invent...",
@@ -45348,9 +45348,9 @@
      "zahra-website-build.md": [
       "Built website, one record for each build round...",
       "agree, 2026-12-13; `seo-specialist`: agree, 202...",
-      "460d61e0cee54a8b",
+      "9b40c7b5636d16e4",
       "studies",
-      3185
+      3410
      ]
     },
     "frameworks": {
@@ -47728,9 +47728,9 @@
       "README.md": [
        "Shader hero starter",
        "A full-screen animated colour field behind the...",
-       "90aa2076dd6febc1",
+       "2abb3d78d47e1cb2",
        "craft",
-       2317
+       2455
       ],
       "licence.md": [
        "Licences in this lab",
@@ -47818,9 +47818,9 @@
      "landing-page-build.md": [
       "Template: landing-page-build",
       "Artifact id `landing-page-build`. Produced by t...",
-      "f61b24b1f0464220",
+      "208c6462361a5484",
       "craft",
-      5905
+      6187
      ],
      "micro-starter": {
       "LICENCE.md": [
@@ -47882,9 +47882,9 @@
      "website-build.md": [
       "Template: website-build",
       "Artifact id `website-build`. Produced by the we...",
-      "814966d59a0a8271",
+      "3291fda1ca0d8395",
       "craft",
-      3208
+      3350
      ],
      "website-motion.md": [
       "Template: website-motion",
