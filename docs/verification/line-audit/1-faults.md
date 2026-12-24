@@ -347,3 +347,8 @@ the entries it rests on. The rest of the file stands as read before.
 
 Read again at 3669fb1d04: the reworded 5bo lines; both
 Sweep 12 faults above are mended.
+
+## Sweep 13
+
+Read: entry 5bp, the only lines added since the last reading,
+with 5bi, 5bl and 5bo. No fault.
