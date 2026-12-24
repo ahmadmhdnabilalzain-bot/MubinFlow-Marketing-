@@ -1,0 +1,21 @@
+# The kit: which file to open
+
+- `code-bench.md`: every need, its one tool and the page that teaches it
+- `libraries.md`: the one list of outside libraries, versions and weights
+- `code-refused.md`: what was tried and not taken, and why
+- `code-3d-base.md`: the stage every three.js recipe imports
+- `code-physics.md`: falling and thrown things
+- `code-glow.md`: glow on lit edges
+- `code-glass.md`: real glass
+- `code-splats.md`: captured places
+- `code-map.md`: a map with no outside tiles
+- `code-arabic-words.md`: Arabic words with depth
+- `code-particle-words.md`: a word made of particles
+- `code-grounds.md`: a moving ground in brand colours
+- `code-loops.md`: water light
+- `code-turn.md`: turning by hand, pointer and appear
+- `code-scroll-film.md`: a film the scroll plays
+- `code-sound.md`: sound on a page
+- `code-chart.md`: a small chart
+- `code-models.md`: preparing a 3D model
+- `materials/index.md`: ready light, surfaces, models, type and icons

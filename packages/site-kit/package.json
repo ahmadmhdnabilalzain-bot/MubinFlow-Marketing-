@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-site-kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@sparkjsdev/spark": "2.4.0",
+    "maplibre-gl": "6.23.1",
+    "three": "0.187.0"
+  }
+}
