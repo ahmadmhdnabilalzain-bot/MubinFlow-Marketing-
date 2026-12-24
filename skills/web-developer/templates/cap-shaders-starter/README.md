@@ -5,6 +5,8 @@ Teal, coral and sand drift like silk, react to the pointer and to
 scroll, and carry film grain so the dark areas never band. The page
 around it is a ready headline block, one button and two statements that
 reveal as you scroll. Recipe: `library/craft/cap-shaders.md`.
+This field is a ground, not the depth of a brand website (`LEDGER.md` 5bb):
+such a site also carries live 3D, film or 3D made in advance.
 
 ## Seed and build
 

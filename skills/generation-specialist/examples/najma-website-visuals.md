@@ -20,7 +20,7 @@
 | home | hero, wide | home-hero, home-hero-ring, home-hero-cards | 2 |
 | home | hero, phone | home-hero-phone | 0 |
 | home | hero, Arabic | home-hero-ar | 0 |
-| whitening | product | kit-packshot | 0 |
+| home | product, live 3D | kit-packshot | 0 |
 | services | list | services-icons | 0 |
 
 ## Assets
@@ -123,7 +123,7 @@
 
 ### Asset kit-packshot
 - id: kit-packshot
-- page: whitening
+- page: home
 - kind: scene-3d
 - maker: blender
 - route: blender-exact-shape
@@ -137,6 +137,8 @@
 - words in the picture: NAJMA WHITE; spelling: checked
 - checks:
   - the box matches the client's own box in shape and label
+  - the Home page's depth (`LEDGER.md` 5bb): live 3D; the flat hero layers
+    are not depth on their own
   - GLB under 1.5 MB and the poster under 120 KB
 - licence: the client's supplied box model; the client's own only
 
