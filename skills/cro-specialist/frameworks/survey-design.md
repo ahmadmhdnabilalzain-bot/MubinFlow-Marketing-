@@ -20,7 +20,7 @@ Open-ended, short, tied to the page and moment:
   would have made you contact us today?" [judgment].
 - On a pricing or service page: "What question could we answer for
   you that is missing here?" [judgment].
-- Post-enquiry (thank-you page or first WhatsApp message): "What made
+- Post-enquiry (thank-you page or the client's own first reply): "What made
   you choose to contact us rather than a competitor?"
 - A simple structure from a vendor guide for post-purchase surveys:
   overall rating, a follow-up asking why, and the "almost stopped"
@@ -98,8 +98,8 @@ them.
   best signal, fewest bias problems.
 - Key page exit on desktop: one open question. Mobile: scroll or time
   trigger instead of exit intent.
-- Existing customers list: a short email survey in the language each
-  customer uses.
+- Existing customers list: a short survey the client sends itself,
+  in the language each customer uses.
 - Few responses (under 30): treat as leads for a test, not findings.
 - Need for a number: a proper sample or a test; not a survey of
   convenience.

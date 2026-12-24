@@ -62,8 +62,8 @@ limit. Grade C: practice, no study found.
 3. Compare Arabic and English sessions on the same device and source
    before blaming the translation; the segments differ
    ([analytics](analytics-for-cro.md)).
-4. Test Arabic copy with Arabic speakers before and after: five to
-   six users from the audience ([user research](../playbooks/user-research.md)).
+4. Check Arabic copy before and after: five to six Arabic
+   task-visitor runs ([user research](../playbooks/user-research.md)).
    The arabic-editor reviews the
    language.
 5. For a test of Arabic against a machine translation, randomise by

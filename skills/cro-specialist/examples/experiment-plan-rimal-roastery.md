@@ -51,8 +51,8 @@
   chosen with the client (see [tools](../tools.md)).
 - Holds: `ppc-specialist` keeps campaign targeting and budgets on the
   five pages unchanged, 2027-01-11 to 2027-02-01;
-  `crm-email-specialist` keeps Klaviyo sends equal across arms (sends
-  are random by recipient, not by arm), 2027-01-11 to 2027-02-01.
+  the client keeps its own Klaviyo sends equal across arms (random by
+  recipient, not by arm; we send none), 2027-01-11 to 2027-02-01.
 
 ## Metrics
 - Primary metric: purchases per product page session, event `purchase`
@@ -126,5 +126,5 @@
 |----|-------------------|----|
 | `web-developer` | builds the variant, split and events | 2027-01-08 |
 | `ppc-specialist` | holds campaign changes on the five pages | 2027-02-01 |
-| `crm-email-specialist` | keeps sends equal across arms | 2027-02-01 |
+| Client (own sends) | keeps sends equal across arms | 2027-02-01 |
 | `marketing-analyst` | confirms events; runs sample-ratio check | 2027-01-14 |

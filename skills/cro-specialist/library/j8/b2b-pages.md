@@ -34,7 +34,8 @@ never met you.
    can forward; test it by sending it to a colleague's phone.
 4. Pricing: show a realistic scenario ("a 20-person office, one year")
    with what changes the price, instead of "contact us" alone [S8412].
-5. The form: three to five fields for a first enquiry; ask size and need
+5. The form: three to five fields for a first enquiry, longer
+   for a quote or application that needs files; ask size and need
    in a choice list; phone with WhatsApp as an option
    ([form design](../../frameworks/form-design-evidence.md)).
 
