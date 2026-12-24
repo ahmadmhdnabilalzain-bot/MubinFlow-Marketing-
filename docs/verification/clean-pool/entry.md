@@ -65,3 +65,13 @@ a second reader) on the copy: `servedFiles()` returned that one path.
 tools/review-clean-pool-tools.test.mjs tools/video-paths.test.mjs`: 96
 pass. Of the first build's refusals, each was removed from the code in turn
 (19 removals) and a test failed every time.
+
+## Serving without git (lead's ruling, same day)
+
+- `check` (npm run check, CI, push) proves proofs, sessions and commits.
+  `servedFiles()` and `loadSheets` compare the file's sha256 with its row
+  and read the row only; they open no proof and ask git nothing.
+- Live on a copy of the real pool with no `.git` and no `docs/`:
+  `servedFiles(copy, {draft: true})` gave 61 paths, the same count as in
+  the repository. Tests cover a changed file being refused there.
+- `node --import tsx --test tools/clean-pool*.test.mjs`: 74 pass.

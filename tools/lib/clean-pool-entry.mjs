@@ -79,14 +79,15 @@ function usedFaults(root, row) {
   return found;
 }
 
+const selfRead = (row) =>
+  Boolean(row.read && row.writer?.includes(row.read.session));
+
 /** What is false in a row: a given record that does not hold. */
 function recordFaults(root, row) {
   const found = row.tried ? sound(root, 'tried', row.tried) : [];
   if (row.used) found.push(...usedFaults(root, row));
   if (!row.writer?.length) found.push('no writer named');
-  if (row.read && row.writer?.includes(row.read.session)) {
-    found.push('the writer is its own reader');
-  }
+  if (selfRead(row)) found.push('the writer is its own reader');
   return found;
 }
 
@@ -134,12 +135,15 @@ export function faults(root = REPO, opts = {}) {
     claimProblems(root, files), guarded(finder, root));
 }
 
-/** In draft a file needs a run filed, or, for a case, a second read;
- * `used` is earned in the live proof. */
+/** At run time there is no git checkout: the file's sha256 against its
+ * row decides, and `check` has already proved the row's proofs. In draft
+ * a file needs a run filed, or, for a case, a second read; `used` is
+ * earned in the live proof. */
 function ready(root, rel, mine, draft) {
-  if (fileFaults(root, rel, mine, draft).length) return false;
-  if (!draft) return true;
   const [row] = mine;
+  if (mine.length !== 1 || row.sha256 !== shaOf(root, rel)) return false;
+  if (selfRead(row)) return false;
+  if (!draft) return !missing(row).length;
   return Boolean(row.tried || (rel.split('/').includes('cases') && row.read));
 }
 

@@ -109,6 +109,15 @@ test('a case the pool has not admitted gets no pictures', async () => {
     /alpha: not admitted to the clean pool/);
 });
 
+test('without .git the gate still serves, and still refuses', async () => {
+  const root = repo({ gamma: ['g1'] });
+  const env = await filled(root, folder());
+  fs.rmSync(path.join(root, '.git'), { recursive: true });
+  assert.equal((await loadSheets('gamma', { root, env })).length, 1);
+  put(root, 'clean-pool/websites/cases/gamma.md', '# changed\n');
+  await assert.rejects(loadSheets('gamma', { root, env }), /not admitted/);
+});
+
 test('unsigned: no credentials, no sheets', async () => {
   const root = repo();
   await assert.rejects(loadSheets('alpha', { root, env: {} }),

@@ -40,7 +40,6 @@ test('a made-up session or commit is refused', () => {
   const [row] = rows(root);
   const forged = (more) => {
     save(root, [{ ...row, tried: { ...row.tried, ...more } }]);
-    assert.equal(servedFiles(root).size, 0);
     return check(root);
   };
   assert.match(forged({ session: 'session_other' }), /was not made by/);
@@ -60,9 +59,25 @@ test('fetched picture sheets are not files of the pool', () => {
   put(root, 'clean-pool/websites/pictures/zentry/1.webp', 'a picture');
   assert.equal(check(root), '');
 });
+/** The pool as the running app has it: no .git, no proof files. */
+function deployed() {
+  const root = pool();
+  put(root, CASE, '# Zentry\n');
+  enter(root);
+  enter(root, CASE);
+  fs.rmSync(path.join(root, '.git'), { recursive: true });
+  fs.rmSync(path.join(root, 'docs'), { recursive: true });
+  return root;
+}
+test('serving needs no git: the hash alone decides', () => {
+  const root = deployed();
+  assert.deepEqual([...servedFiles(root)], [CASE, PAGE]);
+  put(root, PAGE, '# Light\nChanged.\n');
+  assert.deepEqual([...servedFiles(root)], [CASE]);
+});
 test('outside a repository the check stops loudly', () => {
   const root = pool();
   enter(root);
   fs.rmSync(path.join(root, '.git'), { recursive: true });
-  assert.throws(() => servedFiles(root), /git/);
+  assert.throws(() => check(root), /git/);
 });

@@ -43,7 +43,6 @@ test('a proof that is missing, empty or in the pool fails', () => {
   enter(root);
   put(root, 'docs/run.md', '  \n');
   assert.match(check(root), /tried proof is empty/);
-  assert.equal(servedFiles(root).size, 0);
   fs.rmSync(path.join(root, 'docs/out.md'));
   assert.match(check(root), /used proof cannot be opened/);
   const list = rows(root);
