@@ -9,7 +9,8 @@ December 2026; written from our own recordings of it.
 One idea: real buildings in real sunlight, on a quiet white page.
 - Film of people living there fills the first screen before any claim.
 - One mark, the colon from the logo, is the loader, page change and hover.
-- Price, status and city sit on the project cards, not behind a form.
+- Status and city sit on the project list; the starting price is a large
+  figure on the project page, not behind a form.
 ## 3. The pictures
 In the store, listed in `pictures.json`: `bbf-1-visit.webp`,
 `bbf-2-motion.webp`, `bbf-3-phone.webp`. Each picture shows its number and
@@ -31,13 +32,14 @@ the second of its recording.
 ## 4. What happens, second by second
 Arrival on desktop (the first dark frame is our recorder, not the site):
 - 0.9 to 1.7 s: white page, "build." and a black dot that grows.
-- 2.2 to 2.9 s: "better." and a second dot.
-- 3.2 s: the film appears; the dots turn into a colon; "future." beside it.
-- 3.8 to 4.6 s: the dots fly to the top and stretch into "contact us".
-- By 5.3 s the button words are in and the tagline shows at the foot.
+- 2.2 to 3.1 s: "better." and a second dot.
+- 3.3 s: the film appears with a cookie box bottom right; the dots are a
+  colon with "future." beside it.
+- 4.1 to 4.8 s: the dots fly to the top and stretch into "contact us".
+- By 4.8 s the button words and the tagline at the foot are in.
 Chapters, scrolling down the home page:
-1. Film: about 25 hard cuts in a 29 s loop; towers from below, pools from
-   above, curtains, a boy on a bicycle, a couple above the sea.
+1. Film: hard cuts; towers from below, pools from above, curtains, a boy
+   on a bicycle, a couple above the sea.
 2. The film shrinks upward, still playing; a colon and "19 years" fade in;
    small photos rise at different speeds.
 3. Two columns of project cards; a grey block first, then the picture.
@@ -50,19 +52,13 @@ then the new photo fades or slides up. A project card gives the short form
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Loader words, dots | page load | about 3.2 s | dots grow | study |
-| Dots to button | page load | about 1.5 s | fly, stretch | study |
-| Film cuts | by itself | 0.5 to 1.7 s | hard cuts | study |
-| Card picture fade | scroll | 0.5 s | fades in | study |
-| "19 years" line | scroll | 0.4 s | left to right | study |
-| Menu panel, open | click | about 0.35 s | slides from right | study |
-| Hover colon | pointer | 0.2 s | grows | study |
-| Button arrow | pointer | 0.2 to 0.35 s | out, then in | study |
+| White loader | page load | 2.4 s | dots grow | timed |
+| Dots to button | page load | 0.7 s | fly, stretch | timed |
+| Film cuts | by itself | 0.6 to 1.8 s | hard cuts | timed |
+| Menu panel, open | click | about 0.45 s | slides from right | timed |
 | Menu link to page | click | about 2.5 s | white, colon, fade | timed |
-| Card to page | click | about 1.7 s | fade, then slide up | timed |
-| List hero slide | by itself | every 10 s | 0.4 s wipe | study |
-| Phone menu | tap | about 0.4 s | wipes from right | study |
-Scroll parallax speeds and exact easing curves were not measured.
+| Card to page | click | about 1.8 s | fade, then slide up | timed |
+Scroll parallax, hover and phone speeds were not timed.
 ## 6. Effects, and how each is made
 - **The film that steps aside.** The full screen film shrinks upward on
   scroll and keeps playing while white page arrives below. One muted video
@@ -78,8 +74,8 @@ Scroll parallax speeds and exact easing curves were not measured.
 - **Depth from flat photos.** Small photos at different sizes move at
   different speeds past the headline. Each is a separate image shifted by
   its own share of the scroll. We would use the client's real photographs.
-- **Cards that are alive.** A card with two dots swaps between a still and
-  a short film of the same building, cross-faded in under a second.
+- **Cards that are alive.** A card with two dots changes its picture in
+  place, between views of the same building.
 Not seen: 3D models, particles, glow or grain.
 ## 7. Light, material, colour, type, layout
 - Light: all of it is in the pictures: low warm sun, long shadows, clear
@@ -92,26 +88,27 @@ Not seen: 3D models, particles, glow or grain.
 - Layout: margins about 62 px; logo left, button centre, "menu" right;
   very large gaps, one idea to a screen; two cards across, three on lists.
 ## 8. Pointer, sound, phone, load
-- Pointer: the system arrow and hand; hovers add the colon or swap arrows.
-- Sound: none heard on the recording and no sound switch seen.
+- Pointer: the system arrow and hand.
+- Sound: no sound switch seen.
 - Phone (sheet 3): the same order in one column, film full screen, one
   card to a row, menu as a full white screen with languages at the foot.
-- Load (study): 1.0 MB in 45 requests on desktop, 1.3 MB on phone; about
-  60 frames a second. First scene about 3 s after the page answers.
+- Load (measured in the study, not seen in pictures): 1.0 MB desktop, 1.3
+  MB phone; about 60 frames a second.
 ## 9. Take this, go further, not ours
 Take this:
 - Let real photography lead and keep the page almost empty: the visitor
   believes the building before reading a word about it.
 - Turn one shape from the logo into every state: the brand is remembered
   without being shown large.
-- Put status and starting price on the card: the buyer sorts out what fits
-  alone and trusts the rest.
+- Show status on the list and the starting price large on the project
+  page: the buyer sorts out what fits alone and trusts the rest.
 - Set key facts as four large figures: they are read at a glance.
 - Keep "contact us" on top of every screen: the urge to ask lasts seconds.
-Go further: take the price off sold-out project pages and let a visitor
-filter by budget, so no one falls for a home that is gone.
+Go further: put the starting price on the list card too and let a visitor
+filter by budget, so no one falls for a home out of reach.
 Not ours:
-- A loader that holds the page for about three seconds (B27).
+- A loader that holds the page for over two seconds (B27).
+- A cookie box over the first screen (B32).
 - A smooth, eased scroll that replaces the native one (B26).
 - Pure white page background (B8).
 - Pale grey filter words and small thin footer text (B11).
