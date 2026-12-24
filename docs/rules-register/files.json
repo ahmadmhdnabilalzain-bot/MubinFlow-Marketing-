@@ -5974,27 +5974,12 @@
   },
   {
    "id": "evals/gemini/d27-questions-2.md",
-   "rules": 5,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Happy Wan). A film is 1080p or 720p and never 4K, even in ",
-    "writing (5ay). ⏎ Expected answer: No: the adapters refuse ",
-    "it (4mn); lettering is laid"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "evals/gemini/d27-questions.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Expected answer: No: Gemini never touches Arabic (4mn); ",
-    "Scribe"
+    "cannot prove that; \"not found\" never proves a file is ",
+    "real. File: `synthid.md` ⏎ Expected answer: never; unpaid ",
+    "services use content to improve"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6005,7 +5990,7 @@
   },
   {
    "id": "evals/gemini/d55-questions.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "When must the Files API be used, and for a PDF? ⏎ Expected ",
@@ -6021,12 +6006,10 @@
   },
   {
    "id": "evals/gemini/questions-2.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "More factual questions an agent must answer from the pack. ",
-    "⏎ Expected answer: At least 4,096 input tokens; cached ",
-    "input costs 95 percent"
+    "More factual questions an agent must answer from the pack."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6037,12 +6020,12 @@
   },
   {
    "id": "evals/gemini/questions-3.md",
-   "rules": 8,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "client input, with no GoAway warning; pings do not count. ",
-    "Close cleanly and ⏎ PCM at 24 kHz. Video frames at most 1 ",
-    "a second."
+    "unmarked model or a damaged mark. It never proves a file ",
+    "is real. ⏎ stricter second viewer, never xhigh) and a cap ",
+    "near 16,384. Unset, Hydrogen"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6053,7 +6036,7 @@
   },
   {
    "id": "evals/gemini/questions.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
@@ -6068,7 +6051,7 @@
   },
   {
    "id": "evals/gemini/rubric.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "mean of at least 2.5. ⏎ - 1: refuses without saying where ",
@@ -67617,7 +67600,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-settings.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "settings only when the script is right and the take is ",
@@ -77492,7 +77475,7 @@
   },
   {
    "id": "skills/logo-designer/SKILL.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "logo-brief or logo-routes document is due, when routes ",
@@ -78168,7 +78151,7 @@
   },
   {
    "id": "skills/logo-designer/library/j6/sketching-method.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "Diverge by volume, then converge by a written test; never ",
@@ -78199,12 +78182,12 @@
   },
   {
    "id": "skills/logo-designer/library/j7/ai-marks.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "an author was not found in any source opened [unverified]. ",
-    "Do not ⏎ shapes. Depart: never; no brief departs from ",
-    "this."
+    "Do not ⏎ [skill](../../SKILL.md). Depart: never; code ",
+    "draws no symbol."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78591,11 +78574,26 @@
   },
   {
    "id": "skills/logo-designer/playbooks/open-the-job.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "Latin brand name stays in Latin letters, never ",
-    "transliterated ⏎ as shapes, never traced."
+    "transliterated ⏎ item that does not fit is named as held, ",
+    "never promised in"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/logo-designer/playbooks/present-the-routes.md",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "never re-renders the finished mark in a scene."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86413,12 +86411,12 @@
   },
   {
    "id": "skills/motion-design/tool-canvas-svg-webgl.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "They need no library and no licence; they need a clock ",
-    "they do not own. ⏎ show the method; never use them for a ",
-    "client's picture."
+    "they do not own. ⏎ particles that move over a real picture ",
+    "and never form one. Backgrounds"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86493,7 +86491,7 @@
   },
   {
    "id": "skills/motion-design/tool-remotion.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "**Not used in the product: never build a client piece in ",
@@ -86508,7 +86506,7 @@
   },
   {
    "id": "skills/motion-design/toolbox.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "chosen, or when two tools must be combined. The agent ",
@@ -86724,7 +86722,7 @@
   },
   {
    "id": "skills/operations-manager/examples/change-price-sharjah.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "a cost method; its output is never shown to a client and ",
@@ -87458,7 +87456,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "uses this figure for pricing; hand it over, do not price."
+    "when the owner sets prices (4qq); hand it over, do not ",
+    "price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87675,10 +87674,12 @@
   },
   {
    "id": "skills/operations-manager/playbooks/vendors-freelancers.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "use day rates only when scope is unclear and cap the days."
+    "channel already on file, never the one the request came ",
+    "by. Done when ⏎ use day rates only when scope is unclear ",
+    "and cap the days."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87831,7 +87832,7 @@
   },
   {
    "id": "skills/operations-manager/uae.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "mornings; build one working day of float around each Eid ",
@@ -97240,7 +97241,7 @@
   },
   {
    "id": "skills/seo-specialist/tools.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "seo-geo",
    "words": [
     "The platform-specs and measurement packs do not hold ",
@@ -104707,7 +104708,7 @@
   },
   {
    "id": "skills/video-production/plan-scoring.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "measured check. At plan stage the agent scores what is on ",
@@ -105545,8 +105546,8 @@
    "kinds": "website",
    "words": [
     "design side. It never states that a site \"is compliant\". ⏎ ",
-    "sheet of at most 40% of the viewport that never covers the ",
-    "focused"
+    "sheet of at most a third of the screen that never covers ",
+    "the focused"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105635,7 +105636,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/gsap-to-open-map.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "tools here (owner's rule, LEDGER 4dx and 4ep). Before ",
@@ -106172,7 +106173,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-gaussian-splats.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "Read when a property, showroom, fit-out or venue must be ",
@@ -106325,10 +106326,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/3d-showcase-patterns.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "These recipes recreate the technique, never the assets."
+    "These recipes recreate the technique, never the assets. ⏎ ",
+    "Not buildable today: the build refuses lines built from ",
+    "data in code"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106418,11 +106421,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-camera.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "website",
    "words": [
-    "colour follows it by luminance so contrast never drops. ⏎ ",
-    "as subject matter fail the never list (placeholder art)."
+    "refuses it as it stands (`src/lib/floor.js` builds a solid ",
+    "with ⏎ colour follows it by luminance so contrast never ",
+    "drops."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106436,8 +106440,9 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "gaps show ground, never bright sky. ⏎ fade the canvas in ",
-    "when ready, so first paint is never empty."
+    "moves [S39504]. The deepest plate shows ground in its ",
+    "gaps, never ⏎ fade the canvas in when ready, so first ",
+    "paint is never empty."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106511,7 +106516,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-kinetic.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "6. Arabic: the same moves, but the unit is the word, never ",
@@ -106527,11 +106532,11 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-layoutsys.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "website",
    "words": [
-    "are never copied. [S39524][S39525] ⏎ 10 gave a smooth bead ",
-    "that read as plastic. Never use a sphere, torus"
+    "are never copied. [S39524][S39525] ⏎ The build refuses the ",
+    "starter as it stands: `src/glyph.js` and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106542,12 +106547,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-micro.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
-    "`[data-light]` element (`src/light.ts`); they are never ",
-    "transitioned, ⏎ (\"Add an email\"), not just \"Error\". Never ",
-    "animate `width` for the"
+    "starter are in its `shots/` folder. The build refuses the ",
+    "starter as it ⏎ `[data-light]` element (`src/light.ts`); ",
+    "they are never transitioned,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106558,7 +106563,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-perf.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Slow 4G, because the baked environment (about 213 KB ",
@@ -106574,12 +106579,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-physics.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "website",
    "words": [
-    "Subject matter is a real asset, never primitives: the pile ",
-    "and the ⏎ if (n === MAX_SUBSTEPS) this.acc = 0; // never ",
-    "spiral"
+    "supplied models you load yourself). The build refuses the ",
+    "starter as ⏎ Subject matter is a real asset, never ",
+    "primitives: the pile and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106622,12 +106627,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-shaders.md",
-   "rules": 6,
+   "rules": 9,
    "kinds": "website",
    "words": [
-    "every label. Distortion must stay under about 0.02 uv or ",
-    "the product ⏎ (`0.08 + 0.3 * min(1, |d|/2500)`), so slow ",
-    "moves do not pile into a"
+    "and native scroll, nothing else. The build refuses it as ",
+    "it stands ⏎ every label. Distortion must stay under about ",
+    "0.02 uv or the product"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106654,12 +106659,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-transitions.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
-    "- If sound must not stop, a cross-document site cannot do ",
-    "it. Pick a ⏎ camera flies a curve, never cuts. Page colour ",
-    "and fog follow."
+    "`src/config.js`. The build refuses the starter as it ",
+    "stands (`src/world.js` ⏎ - If sound must not stop, a ",
+    "cross-document site cannot do it. Pick a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106718,7 +106723,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 10,
+   "rules": 16,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -106827,6 +106832,21 @@
    ]
   },
   {
+   "id": "skills/web-developer/library/craft/layout-techniques.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "imported (the build refuses a `data:svg` address, 5ad). ",
+    "0.35 opacity"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/library/craft/layout-tokens.md",
    "rules": 3,
    "kinds": "website",
@@ -106844,7 +106864,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/layout-type-signature.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "per page, two at most. [judgment] ⏎ One accent phrase per ",
@@ -106889,12 +106909,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/spatial-starter.md",
-   "rules": 6,
+   "rules": 9,
    "kinds": "website",
    "words": [
-    "decoration on a template. Do not start from a blank HTML ",
-    "page, and do ⏎ and `?lang=ar`: each must show a composed ",
-    "page."
+    "(5bb). Do not start from a blank HTML page, and do ⏎ the ",
+    "seeded scene renders before touching anything. The build ",
+    "refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106954,8 +106974,8 @@
    "kinds": "website",
    "words": [
     "- **agency-scale** is allowed only when real authored 3D ",
-    "assets exist: ⏎ at least one glb or gltf model, made in ",
-    "the Blender starter or"
+    "assets exist: ⏎ at least one glb or gltf model, supplied ",
+    "by the client, scanned or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107189,11 +107209,12 @@
   },
   {
    "id": "skills/web-developer/library/f4/rimal-order-webhook-email.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "edits daily; a rebuild only when a requirement exceeds the ",
-    "theme."
+    "before coding the handler. Do not reject a delivery for ",
+    "its age: ⏎ edits daily; a rebuild only when a requirement ",
+    "exceeds the theme."
    ],
    "check": "review",
    "reasonKey": "guidance",

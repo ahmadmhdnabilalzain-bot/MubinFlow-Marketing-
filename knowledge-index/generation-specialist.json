@@ -781,7 +781,7 @@
   ]},
   {"file":
    "model-facts.md",
-   "hash":"8772e105c6",
+   "hash":"cff13d5f7f",
    "tags":[
    "model","plans","fields","video","code","references","change","date"
   ],"sections":[
@@ -1422,19 +1422,19 @@
   ]},
   {"file":
    "mascot-held-across-clips.md",
-   "hash":"a183d71599",
+   "hash":"18de873467",
    "tags":[
-   "mascot","sheet","clips","shot","colours","drift","every","scene"
+   "mascot","sheet","shot","clips","colours","drift","every","scene"
   ],"sections":[
    [1,1,"Playbook: a mascot held across clips"],
    [5,2,"Trigger"],
    [13,2,"Inputs"],
    [21,2,"Steps"],
-   [68,2,"Decision points"],
-   [79,2,"Choosing"],
-   [90,2,"Output"],
-   [95,2,"Failure modes"],
-   [103,2,"Effort"]
+   [70,2,"Decision points"],
+   [81,2,"Choosing"],
+   [92,2,"Output"],
+   [97,2,"Failure modes"],
+   [105,2,"Effort"]
   ]},
   {"file":
    "match-generated-to-live.md",
