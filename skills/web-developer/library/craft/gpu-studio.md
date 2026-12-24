@@ -132,8 +132,9 @@ recipes say.
 - The provenance record of each picture carries the model and the
   seed. Keep both with the file.
 - Blender 5.3.1 is the renderer [S39656]. Blender is GPL software;
-  whether that covers images it renders is not verified here
-  [unverified]. Check with the lead before a client delivery.
+  its licence page says what you create with it is yours to use,
+  renders included (blender.org/about/license, read 2026-12-24). Assets
+  and add-ons brought into a scene keep their own licences.
 - Nothing is delivered as "photographed": a generated picture is made,
   and the provenance record says so. Keep that wording in any client
   note.
