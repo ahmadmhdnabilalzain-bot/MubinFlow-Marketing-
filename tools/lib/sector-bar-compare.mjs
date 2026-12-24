@@ -29,9 +29,9 @@ const filesOf = (sheets, label, counts) => Object.entries(counts).flatMap(
     name: `site-${label}-${kind}-${k + 1}.jpg`,
     bytes: fs.readFileSync(f) })));
 
-/** The sites under letters, in an order only the seed decides: ours is
- * not named, and no reference is. `ours` and each ref: { kind: files }.
- * Returns { files, ourFiles, ourLabel, labels, counts }. */
+/** Two or more sites under letters, in an order only the seed decides:
+ * ours is not named, and no reference is. `ours` and each ref:
+ * { kind: files }. Returns { files, ourLabel, labels, counts }. */
 export function blindSet(ours, refs, seed) {
   const sites = [{ sheets: ours, mine: true },
     ...refs.map((r) => ({ sheets: r.sheets }))]
@@ -42,8 +42,23 @@ export function blindSet(ours, refs, seed) {
   const files = sites.flatMap((s, i) => filesOf(s.sheets, labels[i],
     counts));
   const mine = sites.findIndex((s) => s.mine);
-  return { files, labels, counts, ourLabel: labels[mine],
-    ourFiles: filesOf(ours, 'ours', counts) };
+  return { files, labels, counts, ourLabel: labels[mine] };
+}
+
+/** Our sheets alone, for the call that answers the points. */
+export const oursAlone = (ours) =>
+  filesOf(ours, 'ours', sameCounts([ours]));
+
+/** One blind ranking per reference as one order, weakest first: the
+ * references ours beat, ours, then those that beat it, with every reason
+ * given against ours. */
+export function combineDuels(duels) {
+  const beat = duels.filter((d) => d.won).map((d) => d.name);
+  const lost = duels.filter((d) => !d.won);
+  const why = new Map(lost.flatMap((d) => d.why)
+    .map((r) => [`${r.aspect}|${r.why}`, r]));
+  return { order: [...beat, 'ours', ...lost.map((d) => d.name)],
+    why: { ours: [...why.values()] } };
 }
 
 export function compareTask({ labels, counts }) {

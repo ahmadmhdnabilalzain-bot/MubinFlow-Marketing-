@@ -19,8 +19,9 @@ import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
-import { barDue, blindSet, compareTask, enough, POINTS_TASK, readPoints,
-  readRanking, verdictOf } from './sector-bar-compare.mjs';
+import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
+  POINTS_TASK, readPoints, readRanking, verdictOf }
+  from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
 import { referenceSheets } from './sector-bar-sheets.mjs';
 import { withUsage } from './usage.mjs';
@@ -58,8 +59,9 @@ async function shown(order, file, deps) {
   const dir = buildOf(order, file);
   const ours = await (deps.walk ?? walkSite)(path.resolve(
     path.dirname(file), dir.dir));
-  return { bar, rec, dir, set: blindSet(ours, refs,
-    `${order.orderId}|${rec.stamp}`) };
+  const duels = refs.map((r) => ({ name: r.name, set: blindSet(ours, [r],
+    `${order.orderId}|${rec.stamp}|${r.name}`) }));
+  return { bar, rec, dir, ours, duels };
 }
 
 /** One question of the senior seat, metered under the job. */
@@ -71,20 +73,29 @@ function asker({ file, jobNumber, deps }) {
     ?? seatModel(), ...q }));
 }
 
-/** The entry of one comparison: the blind ranking, then every point of
- * the bar answered about our site alone. */
+/** Our site beside one reference, blind, in a call of its own. */
+async function duel(ask, { name, set }) {
+  const ranked = await ask({ step: 'rank', task: compareTask(set),
+    files: set.files });
+  const { order, why } = readRanking(ranked.text, set.labels);
+  const won = order[1] === set.ourLabel;
+  return { name, won, why: won ? [] : why[set.ourLabel],
+    by: ranked.model };
+}
+
+/** The entry of one comparison: a blind ranking against each reference,
+ * then every point of the bar answered about our site alone. */
 async function compare(ctx, got) {
   const ask = asker(ctx);
-  const ranked = await ask({ step: 'rank', task: compareTask(got.set),
-    files: got.set.files });
-  const ranking = readRanking(ranked.text, got.set.labels);
+  const duels = [];
+  for (const d of got.duels) duels.push(await duel(ask, d));
   const checked = await ask({ step: 'review', task: POINTS_TASK,
-    files: got.set.ourFiles });
+    files: oursAlone(got.ours) });
   const points = readPoints(checked.barAnswers, got.bar.points);
   return { version: got.rec.rec.version ?? got.rec.n,
     record: got.rec.stamp, build: { sha256: got.dir.sha256 },
-    row: got.bar.row.id, frames: got.set.counts, points,
-    ...verdictOf(ranking, got.set.ourLabel, points), by: ranked.model,
+    row: got.bar.row.id, frames: got.duels[0].set.counts, points,
+    ...verdictOf(combineDuels(duels), 'ours', points), by: duels[0].by,
     at: uae(Date.now()) };
 }
 

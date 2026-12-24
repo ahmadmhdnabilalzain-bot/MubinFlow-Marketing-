@@ -55,8 +55,9 @@ function world(over = {}) {
   return { dir, file, walk };
 }
 
-/** A judge: ours stands above `beaten` references; `no` points fail. */
-const judge = (beaten, no = [], asked = []) => async (q) => {
+/** A judge: ours stands above `beaten` references, one call for each;
+ * `no` points fail. */
+const judge = (beaten, no = [], asked = [], duels = []) => async (q) => {
   asked.push(q);
   const base = { model: 'claude-opus-5-6', costUsd: 0 };
   if (q.step === 'review') {
@@ -70,7 +71,7 @@ const judge = (beaten, no = [], asked = []) => async (q) => {
     .name.split('-')[1];
   const all = [...new Set(q.files.map((f) => f.name.split('-')[1]))];
   const order = all.filter((l) => l !== label);
-  order.splice(beaten, 0, label);
+  order.splice(duels.push(label) <= beaten ? 1 : 0, 0, label);
   const why = Object.fromEntries(order.slice(0, -1).map((l) => [l, [
     { aspect: 'motion', why: 'nothing moves with the scroll at all' },
     { aspect: 'design', why: 'the type is small and flat on phones' }]]));
@@ -88,12 +89,18 @@ test('blind: letters only, the same sheets of every walk, then every '
   const w = world();
   const asked = [];
   assert.deepEqual(await step(w, judge(2, [], asked)), { ok: true });
-  const [rank, check] = asked;
+  // one blind call for each reference, never more than 20 pictures
+  const ranks = asked.slice(0, -1);
+  const check = asked.at(-1);
+  assert.equal(ranks.length, STUDIES.length);
+  assert.ok(asked.every((q) => q.files.length <= 20));
+  const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;
   for (const s of STUDIES) assert.doesNotMatch(sent, new RegExp(s.store));
   assert.equal(rank.step, 'rank');
-  assert.equal(rank.files.length, 4 * 3 * 3);
+  assert.equal(rank.files.length, 2 * 3 * 3);
   assert.equal(check.step, 'review');
+  assert.equal(check.files.length, 3 * 4);
   assert.ok(check.files.every((f) => f.bytes.toString().startsWith('ours')));
   const entry = read(w.file).barCompare[0];
   assert.equal(entry.place, 3);

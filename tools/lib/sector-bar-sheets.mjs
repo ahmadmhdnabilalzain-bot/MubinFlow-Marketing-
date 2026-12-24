@@ -15,8 +15,10 @@ export const KINDS = ['main', 'menu', 'change', 'hovers', 'phone'];
 /** A reference without these has no walk to compare. */
 export const NEEDED = ['main', 'phone'];
 export const LEAST_REFERENCES = 3;
-/** Pictures one call may carry. */
-export const MOST_PICTURES = 95;
+/** Pictures one call may carry: above 20 the model's side limit falls to
+ * 2000 px, and more would be refused or shrunk past reading. */
+export const MOST_PICTURES = 20;
+export const MOST_SIDE = 2000;
 
 /** Which walk a recording of the store is, by its name. */
 export function kindOf(name) {
