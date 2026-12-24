@@ -43,8 +43,9 @@ customer is), the platform's window rules.
 - Portal leads: the portal-lead speed rule is in industry-playbooks
   lead-platforms.md, through the
   [industry-playbooks](../../industry-playbooks/SKILL.md) pack.
-- Out of hours: a holding line inside the platform's window; the lead
-  goes to the client contact first thing; do not quote.
+- Outside the client's hours: we reply in 15 minutes from the sheet; the
+  lead goes to the client contact, who follows at their duty start; do
+  not quote.
 - Price haggling: give the public price and the next step; discounts
   are the client's.
 - The person is rude but wants to buy: hand over; manners are not a
