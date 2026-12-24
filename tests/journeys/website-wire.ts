@@ -40,8 +40,9 @@ const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }, colours: [{ hex: "C9A227",
   from: "client-upload" }], fonts: [], tone: [],
 confirmedByClient: true };
-const SHOT = "skills/web-developer/templates/cap-shaders-starter/"
-  + "public/posters/hero-desktop.jpg";
+// the render of the model the order files as the client's product
+const SHOT = "skills/web-developer/templates/blender-products-starter/"
+  + "public/posters/bottle.jpg";
 const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
   like: "calm layout" }], assets: { copy: true, photos: true,
   logo: true }, deliverables: LIST };

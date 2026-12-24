@@ -74,19 +74,9 @@ export const shownCards = (order: string): string[] => JSON.parse(
 export function designSaid(q: { unit: string; task: string;
   model: string }) {
   let last = "";
-  // the product's model stands on the opening page (5bb)
-  const screen = /Product screens \(real, shown unaltered\): ([^,.\n]+)/
-    .exec(q.task)?.[1]?.trim();
-  let shown = false;
   const sections = [...q.task.matchAll(/^section \d+: .*may use: (.+?)"?$/gm)]
     .map((m) => {
       const can = m[1]!.trim().split(" ");
-      if (!shown && q.unit === "page-home" && screen && screen !== "none"
-        && can.includes("object")) {
-        shown = true;
-        last = "object";
-        return { layout: last, screen };
-      }
       last = can.find((l) => l !== last) ?? can[0]!;
       return { layout: last, screen: null };
     });

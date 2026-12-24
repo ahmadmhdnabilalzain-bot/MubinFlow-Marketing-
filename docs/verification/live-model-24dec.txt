@@ -3,8 +3,13 @@ Run: node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts \
   website
 Result: 5 files, 21 tests passed.
 The client uploads a product picture in the intake chat; the order files
-a model from the starters; the built opening page shows it in a viewer.
-Built page opened in headless Chromium (software WebGL): the viewer
-loaded assets/product.glb and drew it, turnable.
+a model from the starters; the built home page places it in the model
+block, under the page's own words.
+Built page opened in headless Chromium (software WebGL, a slow machine):
+the block fell back and the product's picture stood, with the pause
+control. The live turning model was not seen on that machine.
+Found by the walk and mended: the still of made media had no size; a
+block that waits to load got no pause control; a block that gave up
+late left its still hidden.
 Stand-ins (4sm): the seats' answers, the references' recordings and the
 frame-rate measurement (no graphics card here).

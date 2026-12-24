@@ -79,10 +79,10 @@ function filed(f: string, cmd: string, step?: string) {
     fs.copyFileSync(path.resolve("skills/web-developer/templates/"
       + "blender-products-starter/public/models/bottle.glb"), model);
     o.productModel = { file: model };
-    // the model's poster: a picture of the product, filed the same way
+    // the model's poster: the client's own picture of the product
     const shot = path.join(uploads, "product-shot.jpg");
     fs.copyFileSync(path.resolve("skills/web-developer/templates/"
-      + "cap-shaders-starter/public/posters/hero-desktop.jpg"), shot);
+      + "blender-products-starter/public/posters/bottle.jpg"), shot);
     o.screenAssets = [{ id: "product-shot", product: "Demo cake",
       file: shot }];
     writeOrder(f, o);
