@@ -66,7 +66,8 @@ the build, not for the concepts.
    `claude/w-own-site-go`. Version 11 is made (1.46 dollars) and passed
    by the account manager (2.28); the lead read it against version 10:
    only the mark and our own follow-up list changed. He confirmed it. Next:
-   the signature, a coded new round (the old concept is kept), several NEW concepts for the three products by the creative
+   the signature, a coded new round (the old concept is kept), several NEW
+   concepts for the three products by the creative
    director, pictures by Nano Banana 3 only. The lead looks at them, on
    laptop and phone, before he does. He picks, then sees the opening
    before anything more is built. Then `docs/briefs/w-site-3d.md`. Free
