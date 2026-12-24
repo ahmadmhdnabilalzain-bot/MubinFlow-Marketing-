@@ -124,7 +124,6 @@ function cdSection(kind) {
     + 'three notes (concept, copy, art direction).', ''];
 }
 
-/** "an ad", "an email", "a page". */
 
 function standardsFile(kind, guidelines, ev) {
   // a reference retired for want of a sector is left out (LEDGER 4pg)
