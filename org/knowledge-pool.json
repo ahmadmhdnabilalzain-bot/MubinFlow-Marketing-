@@ -24572,9 +24572,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "6988659ad8e4355a",
+     "63830b57acdf56e3",
      "order-steps",
-     14368
+     14424
     ],
     "checklists": {
      "caption-check.md": [
@@ -25277,6 +25277,13 @@
       "craft",
       3211
      ],
+     "read-a-films-style.md": [
+      "Read a film's editing style",
+      "Read when a client says \"edit it like this one...",
+      "28d5359a28dba642",
+      "studies",
+      3264
+     ],
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
@@ -25358,9 +25365,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "65e6aa132fce1ef6",
+     "b0b40623f914dc53",
      "studies",
-     37144
+     37589
     ],
     "templates": {
      "rough-cut.md": [
@@ -33094,6 +33101,52 @@
      "craft",
      7468
     ],
+    "library": {
+     "styles": {
+      "depth-and-material.md": [
+       "Styles: depth, material and light",
+       "Read when the piece needs volume, liquid, glass...",
+       "b3019cd306391a1f",
+       "craft",
+       3953
+      ],
+      "drawn-and-paper.md": [
+       "Styles: hand-drawn, paper and print",
+       "Read when the piece should look made by hand or...",
+       "d53261829b9635f3",
+       "craft",
+       4194
+      ],
+      "flat-and-line.md": [
+       "Styles: flat, line and geometry",
+       "Read when the piece needs a named look built fr...",
+       "79afbd2c0acf2273",
+       "craft",
+       4531
+      ],
+      "index.md": [
+       "Which style",
+       "Read when a client asks for a different look, o...",
+       "c5e41d0b5e551a32",
+       "craft",
+       2862
+      ],
+      "information.md": [
+       "Styles: information",
+       "Read when the piece teaches: a part, a figure,...",
+       "a8cb74f9c919d529",
+       "craft",
+       2299
+      ],
+      "type-and-screen.md": [
+       "Styles: type, screens and eras",
+       "Read when words, an interface or a period look...",
+       "edfc13dc7e0bdaeb",
+       "craft",
+       5485
+      ]
+     }
+    },
     "logo-reveals.md": [
      "Logo reveals and brand stings",
      "Read when a brand mark appears, resolves or clo...",
@@ -33237,9 +33290,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "661570082d7f04b9",
+     "8e300d88732b2b49",
      "studies",
-     48613
+     49557
     ],
     "studied-motion.md": [
      "What the studied pieces that move teach",
@@ -40278,9 +40331,9 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "96f830fcac6ea60e",
+     "b886330a715b2ce3",
      "craft",
-     13717
+     13743
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -40876,6 +40929,13 @@
       "order-steps",
       2492
      ],
+     "tie-sound-to-picture.md": [
+      "Tie sound to picture and keep approved music",
+      "Read when a late cut moves a shot, or a client...",
+      "67cf870297450ac0",
+      "craft",
+      2224
+     ],
      "trending-sound-request.md": [
       "A trending sound",
       "Read when a client, the calendar or the `trend-...",
@@ -40894,9 +40954,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on 2026-...",
-     "9612503341fd565f",
+     "79b6fdb0187db11e",
      "studies",
-     39928
+     40333
     ],
     "templates": {
      "sound-pass.md": [
