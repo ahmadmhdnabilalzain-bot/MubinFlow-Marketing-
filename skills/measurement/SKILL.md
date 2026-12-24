@@ -16,7 +16,7 @@ description: >-
 
 # Measurement: one meaning for every number
 
-Seventeen agents read the same dashboards. This pack is the single definition of
+Many agents read the same dashboards. This pack is the single definition of
 each metric, of how conversions are tracked and named, and of how a test is
 judged. Role packs link here and keep only their own procedures. Formulas live
 in the KPI files and unit economics; do not restate them, link to them.

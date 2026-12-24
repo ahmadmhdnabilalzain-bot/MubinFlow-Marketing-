@@ -124,3 +124,29 @@
   Creative Director reviews a strategy
 - `skills/marketing-strategist/templates/win-plan.md` line 43: asked for every
   discipline; its playbook asks for chosen ones
+- `skills/measurement/SKILL.md` line 19: said seventeen agents; the roster is
+  larger and grows
+- `skills/measurement/benchmarks.md` line 104: gave the 2026 edition as current;
+  a 2027 one is in the uae-market pack
+- `skills/measurement/consent-and-privacy.md` line 182: sent a metric dispute to
+  the managing director; this file's own rule escalates to the account manager
+- `skills/measurement/first-party-data-stack.md` line 240: named a person to
+  release a list and implied an upload by us
+- `skills/measurement/google-ads-upload-errors.md` line 177: the file stopped
+  mid-sentence in the worked case
+- `skills/measurement/google-ads-upload-errors.md` line 18: map range after the
+  fix
+- `skills/measurement/gtm-server-side.md` line 65: costed two live instances;
+  three are recommended
+- `skills/measurement/gtm-server-side.md` line 127: gate passed two instances
+  against the file's own "plan on 3"
+- `skills/measurement/gtm-server-side.md` line 132: gate waited on an unnamed
+  person
+- `skills/measurement/incrementality.md` line 100: AED 25,000 is above USD
+  5,000, so the budget claim did not hold; the cited page no longer states
+  minimums
+- `skills/measurement/library/examples/tracking-build-shop.md` line 21:
+  optimised to begin_checkout while the taxonomy says secondary events are never
+  optimised for, with no word of the departure
+- `skills/measurement/gtm-server-side.md` line 62: said 2 instances; the same
+  file's later reading says at least 3
