@@ -7,7 +7,7 @@ import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
-import { planFalOp, runFalOp } from "../src";
+import { matteRunpod, planFalOp, runFalOp } from "../src";
 import { elevenSend } from "../src/eleven-call";
 import { CLIENT, json, scripted } from "./kit";
 
@@ -59,6 +59,22 @@ describe.each(Object.entries(DOORS))("%s", (_name, send) => {
   });
 });
 
+it("a cut-out on the GPU is sent twice at most", async () => {
+  const jobs = dir(), src = path.join(jobs, "in.mov");
+  fs.writeFileSync(src, "film");
+  const s = scripted(() => json(400, { error: "no worker" }));
+  const d = { key: "k", endpointId: "e", http: s.http, jobs,
+    secondsPerFrame: 1, sleep: async () => {}, write: async () => {},
+    transfer: { share: async () => "https://s/in",
+      fetch: async () => new Uint8Array([1]), discard: async () => {},
+      slot: async () => ({ put: "https://s/p", get: "https://s/g" }) } };
+  const job = { mode: "film" as const, src, outDir: jobs, frames: 10 };
+  let out: any;
+  for (let i = 0; i < 4; i++) out = await matteRunpod(d, job);
+  expect(posts(s.seen)).toBe(2);
+  expect(out.message).toContain("failed twice");
+});
+
 // Every file of this package that sends a POST, and what holds it to two.
 // A new one fails here until it is under the limit or named with a reason.
 const SENDS: Record<string, string> = {
@@ -69,6 +85,7 @@ const SENDS: Record<string, string> = {
   "stt-scribe.ts": "limited: transcription",
   "stt-gemini.ts": "limited: the second transcription",
   "runpod-studio-film.ts": "limited: a new film on the GPU studio",
+  "matte-runpod.ts": "limited: a new cut-out on the GPU",
   "eleven-convert.ts": "through elevenSend",
   "eleven-dub.ts": "through elevenSend",
   "eleven-pron.ts": "through elevenSend",
@@ -79,7 +96,7 @@ it("lists every door that sends, each under the limit", () => {
   const src = path.join(import.meta.dirname, "../src");
   const text = (f: string) => fs.readFileSync(path.join(src, f), "utf8");
   const found = fs.readdirSync(src).filter((f) => f.endsWith(".ts")
-    && /method: ("POST"|s\.method)/.test(text(f))).sort();
+    && /method: ("POST"|s\.method)|call\(d, "POST"/.test(text(f))).sort();
   expect(found).toEqual(Object.keys(SENDS).sort());
   for (const [file, how] of Object.entries(SENDS)) {
     expect(text(file), file).toContain(how.startsWith("limited")
