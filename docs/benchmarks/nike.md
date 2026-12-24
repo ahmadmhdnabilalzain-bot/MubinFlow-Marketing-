@@ -29,11 +29,12 @@ the second page.
 
 ## Production
 
-- Viewed: 37 pieces (23 films, 14 stills or carousels). Style: high-contrast,
-  saturated grade (25 and 26 of 37 records), bold sans-serif Latin type,
+- Viewed: 36 pieces (22 films, 14 stills or carousels); one more film was
+  not seen. Style: high-contrast,
+  saturated grade (24 and 25 of 36 records), bold sans-serif Latin type,
   product and athlete as the hero.
 - Sound: films carry hip-hop or trap (7) and cinematic or orchestral (7)
-  music; 10 of 23 films have a male voice-over, some in other languages (a
+  music; 10 of 22 films have a male voice-over, some in other languages (a
   Spanish voice-over seen); 6 have none.
 - Pace: 2 to 10 cuts per 10 s; long films are slower and story-led. Hooks are
   a close face, a product on a big screen or a bold statement.
@@ -59,7 +60,8 @@ the second page.
   Motorsport tie-in announcement; works by a short film and a major tie-in.
 - https://www.instagram.com/p/Df7rLfhmWLN/ 285K likes. A sample-size joke
   caption of 25 characters; works by a personal, humorous tone.
-- https://www.instagram.com/reel/Df0U_JQP8Y3/ 13.3M plays, 157 s. The longest
+- https://www.instagram.com/reel/Df0U_JQP8Y3/ 13.3M plays, 157 s. (Not seen.)
+  The longest
   reel in the sample is also the most played; long form can work when the
   subject is strong.
 - https://www.instagram.com/reel/De-XRdaPg2A/ 12.0M plays, 13 s. A very short

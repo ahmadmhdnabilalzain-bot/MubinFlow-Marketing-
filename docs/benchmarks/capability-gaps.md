@@ -1,5 +1,8 @@
 # Capability gaps (1 of 2): what the 25 accounts need, by pieces
 
+Note: five of the 827 records were invented (the viewer never got the
+film; listed in `standard.md`). A count here may be high by up to five.
+
 One deduplicated list of every capability the 25 reference accounts
 need (LEDGER 4cp), merged from the five unit summaries and the 827 piece
 records. Ordered by how many pieces depend on it. Part 2 is

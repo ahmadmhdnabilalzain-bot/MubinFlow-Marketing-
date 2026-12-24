@@ -2,7 +2,8 @@
 
 Accounts: nike, adidasuae, pumame, ufcmena, fitnglamgym. Public data
 read 2026-12-10: 175 pieces (nike 37, adidasuae 39, pumame 35,
-ufcmena 31, fitnglamgym 33), every one viewed through Gemini (one
+ufcmena 31, fitnglamgym 33), 170 viewed through Gemini (five
+films never reached it; one
 machine read each, `bm1-gemini-cost.md`), every one with a record in
 `<handle>-pieces-N.md`. Verdicts are strict (LEDGER 4cq): Can today
 only where a named tool and agent make it at that quality now. None
@@ -41,7 +42,7 @@ is marked Can today; only copy is.
    continuity of face, outfit and product across stitched clips.
 3. The client's real product and venue: a generated shoe or gym is not
    the product; the app needs a real-photo input path with checks.
-4. Talking heads with lip-sync for 20 to 85 s, in English and Arabic
+4. Talking heads with lip-sync for 20 s and more, in English and Arabic
    dialects, and Arabic type on screen with native sign-off.
 5. Compositing looks: 3D screens, CGI in real footage, whip-pan and
    speed-ramp edits matched to the beat of licensed music (cleared

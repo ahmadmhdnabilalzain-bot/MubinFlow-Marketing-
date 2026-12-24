@@ -1,5 +1,8 @@
 # Capability gaps (2 of 2): gaps 11 to 20, and what is listed apart
 
+Note: five of the 827 records were invented (the viewer never got the
+film; listed in `standard.md`). A count here may be high by up to five.
+
 Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 
 ## G11. Creator-style handheld, selfie and POV footage
