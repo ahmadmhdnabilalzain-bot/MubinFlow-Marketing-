@@ -30,9 +30,13 @@ more than one day of a stated limit.
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
    happen (limits are starting points [judgment]):
-   - spend for the day above 150 per cent of the daily plan, or
-     below 50 per cent when budget is available;
-   - zero conversions after spend above 2 times the target CPA;
+   - spend for the day above 150 per cent of the daily plan (a look;
+     above the platform's own day cap, Meta 175 per cent or Google
+     2 times, it is an incident), or below 50 per cent when budget is
+     available;
+   - zero conversions after spend above 2 times the target CPA (check
+     tracking); at 3 times, and 7 days for an ad, pause it if tracking
+     works;
    - conversion rate down by more than half against the trailing
      14-day median;
    - cost per click up 50 per cent in a day;

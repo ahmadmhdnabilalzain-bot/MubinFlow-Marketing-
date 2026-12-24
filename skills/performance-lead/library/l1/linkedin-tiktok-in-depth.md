@@ -71,8 +71,8 @@ CRM list, not with look-alike names.
 - Lifetime budget with a set schedule must meet a minimum shown in
   Campaign Manager; daily spend may reach 100 per cent over the daily
   budget on a day, but a week does not exceed seven times it
-  [S39027]. Read the floor in the account on the day: the older "USD
-  10 a day" figure was not found on the pages read today.
+  [S39027]. The minimum is USD 10 a day for any format [judgment];
+  read the account's own figure on the day.
 - Amounts above are USD; read the account currency in the account
   [judgment].
 

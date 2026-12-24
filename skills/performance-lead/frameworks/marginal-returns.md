@@ -56,8 +56,8 @@ whose last step returned above 2.58 (here Google Shopping at 3.1).
 ## Rules
 
 - Compare channels by their marginal return, never their average.
-- Move money in steps of 15 to 25 per cent of a campaign's budget,
-  at most once a week, and never during the first learning period of
+- Move money in steps of up to 20 per cent of a campaign's budget,
+  once in 7 days at most, and never during the first learning period of
   an automated strategy ([automation governance](automation-governance.md)).
 - When two channels have marginal returns within 15 per cent of each
   other, stop moving money; the estimate error is larger than the

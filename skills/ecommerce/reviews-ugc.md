@@ -60,13 +60,14 @@ and should be re-read before a client brief.
 - Ask permission in writing before reposting a customer photo; credit
   by first name or handle.
 - Keep a record of consent for each use; remove on request.
-- Prefer short videos from real buyers for ads; label paid creators as
-  advertising per the rules in the compliance pack.
+- Buyer videos and paid creators are not sold until talent signs up:
+  advice only. A client that runs its own labels them as advertising
+  per the rules in the compliance pack.
 
 ## Failure modes
 
-- Review drought on a new product: seed through samples with honest
-  disclosure of the gift, never through compensation on Amazon. [S31]
+- Review drought on a new product: the client may seed samples, with
+  honest disclosure of the gift, never through compensation on Amazon. [S31]
 - A single bad batch dragging the rating: fix, reply, and request
   fresh reviews from recent buyers.
 - Reviews copied across product variants incorrectly.
