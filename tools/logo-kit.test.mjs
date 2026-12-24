@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 import { makeKit, KitRefused, identityOf } from './lib/logo-kit.mjs';
 import { drawRoute, OFFERED } from './lib/logo-routes.mjs';
 import { buildLogoZip } from './lib/logo-zip.mjs';
 
 const mark = OFFERED[0];
-const route = () => ({ mark: mark.id, font: 'inter', layout: 'side',
+const route = () => drawnSample({ mark: mark.id, font: 'inter', layout: 'side',
   palette: { ground: '#fbf8f1', ink: '#1f2a1c', primary: '#556b2f',
     secondary: '#c8a24a', accent: '#8b3a2b' }, name: 'r', idea: 'i',
-  story: 's', headline: { en: 'a', ar: 'ب' } });
+  story: 's', headline: { en: 'a', ar: 'ب' } }, cafeSheet());
 const withSvg = () => { const r = route();
   r.svg = drawRoute(r, 'Zaytoon Cafe'); return r; };
 
@@ -115,7 +116,9 @@ test('an Arabic-only kit and a sheet with no answer are refused',
 
 test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {
   const id = identityOf(route(), cafeSheet());
-  assert.equal(id.wordmark.arabic.font, 'ibm-plex-sans-arabic-bold');
+  // the wordmark itself is drawn, never typed in a font (5bd)
+  assert.equal(id.wordmark.arabic.label, cafeSheet().tradeName.ar);
+  assert.ok(id.wordmark.arabic.d && !id.wordmark.arabic.font);
   assert.equal(id.type.arabic.heading, 'ibm-plex-sans-arabic-bold');
   assert.equal(id.type.arabic.body, 'ibm-plex-sans-arabic-bold');
   const F = await import(new URL(

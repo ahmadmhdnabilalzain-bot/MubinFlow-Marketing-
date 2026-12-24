@@ -216,5 +216,8 @@ the topic files.
 - **A real screen in a picture** (4yh, 5bi): a finished preview is never
   pasted over by code. On the built site the real screen file is the
   surface of the panel, so nothing is redrawn.
+- **The review of a picture prompt** (5bq against 5bl): it is a part of
+  making the picture and comes before the payment, on every order. The
+  hold of 5bl is on the judging of finished work, and it stays.
 
 Nothing is open any more.

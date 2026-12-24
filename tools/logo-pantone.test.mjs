@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 import { colourRows, colourSheet, markColours, onlyPantone,
   pantoneProblems, SUGGESTED } from './lib/logo-pantone.mjs';
 import { guidePage } from './lib/logo-guide.mjs';
@@ -62,7 +63,8 @@ test('shown as a suggestion to confirm; a missing one is left out', () => {
 
 test('a date-palm kit meets the Pantone gate on all its colours',
   { timeout: 240_000 }, async () => {
-    const sheet = cafeSheet(), r = route('date-palm');
+    const sheet = cafeSheet();
+    const r = drawnSample(route('date-palm'), sheet);
     r.spec = standInSpec(r);
     r.svg = drawRoute(r, sheet.tradeName.en);
     const kit = await makeKit(r, sheet);

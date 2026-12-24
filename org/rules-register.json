@@ -30161,6 +30161,34 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bq",
+   "source": {
+    "ledger": "5bq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I will not consider the current pictures as files that I ",
+    "saw. I want that fixed and then regenerate the 5 concepts ",
+    "again. Visually, I'm not talking about what they are. I ",
+    "mean, I want to see the new prompts, like the old prompts ",
+    "against the new prompts, and the old pictures versus the ",
+    "new pictures.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent writes each prompt from the guide, a review ",
+    "adjusts it; a picture call without that record is refused ",
+    "by a test."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

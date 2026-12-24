@@ -8,8 +8,8 @@
   "screenPx": 280
  },
  "wing-pair": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "fold-pair": {
   "iconPx": 32,
@@ -36,8 +36,8 @@
   "screenPx": 128
  },
  "spire": {
-  "iconPx": 32,
-  "screenPx": 128
+  "iconPx": 48,
+  "screenPx": 160
  },
  "orange-loop": {
   "iconPx": 32,
@@ -68,8 +68,8 @@
   "screenPx": 128
  },
  "arch-door": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "dune-bands": {
   "iconPx": 24,

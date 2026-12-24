@@ -13,6 +13,7 @@ import { cardBansGate, surfaceBansGate, SURFACE_GATES } from
 import { plantFires } from './lib/card-ban-plants.mjs';
 import { cafeSheet } from './lib/logo-fixture.mjs';
 import { fitIdentity } from './lib/logo-kit.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 
 const only = process.argv.includes('--records-only');
@@ -32,7 +33,7 @@ const sheet = KIT.parseSheet({ ...cafeSheet(),
 const route = { mark: 'flourish', palette: { ground: '#f8edd3',
   ink: '#3a2f14', primary: '#566421', secondary: '#c5c885',
   accent: '#8b3a2b' } };
-const identity = fitIdentity(route, sheet);
+const identity = fitIdentity(drawnSample(route, cafeSheet()), sheet);
 const views = { en: KIT.viewOf(sheet, 'en'), ar: KIT.viewOf(sheet, 'ar') };
 
 /** A page's filled outlines drawn at `k` px per mm (y down). */

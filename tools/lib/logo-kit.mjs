@@ -77,23 +77,17 @@ export function identityOf(route, sheet) {
     pngWidths: [256] };
 }
 
-/** A generated symbol's name is drawn (5bd), never typed; the other
- * routes set it in the brand kit's faces. */
+/** Every route's name is drawn (5bd), never set in a font. */
 function wordmarksOf(route, sheet) {
-  const names = namesOf(sheet);
-  if (route.symbol) {
-    const gap = letteringGap(route, names);
-    if (gap) throw new KitRefused([gap]);
-  }
-  const drawn = (w) => w && { label: w.label, d: w.d, capTop: w.capTop,
-    baseline: w.baseline, colour: 'primary' };
-  return {
-    latin: drawn(route.lettering?.en) ?? { text: names.en,
-      font: 'inter-bold', colour: 'primary' },
-    // an order without Arabic gets no Arabic wordmark (LEDGER 5bf)
-    ...(sheet.languages?.includes('ar') === false ? {} : {
-      arabic: drawn(route.lettering?.ar) ?? { text: names.ar ?? names.en,
-        font: 'ibm-plex-sans-arabic-bold', colour: 'primary' } }) };
+  const gap = letteringGap(route, namesOf(sheet));
+  if (gap) throw new KitRefused([gap]);
+  const drawn = (w) => ({ label: w.label, d: w.d, capTop: w.capTop,
+    baseline: w.baseline, colour: 'primary' });
+  const { en, ar } = route.lettering;
+  // an order without Arabic gets no Arabic wordmark (LEDGER 5bf)
+  return { latin: drawn(en),
+    ...(ar && sheet.languages?.includes('ar') !== false
+      ? { arabic: drawn(ar) } : {}) };
 }
 
 export const slugOf = (s) => String(s).toLowerCase()
