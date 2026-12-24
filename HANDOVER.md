@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T13:05Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T13:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -23,7 +23,7 @@ only, no film, no other model. All its reviews are open (5bl). Nothing
 goes live before his yes; he sees the opening first (5ad). Claude is
 Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ca)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cb)
 
 - Brief version 11 confirmed; no "live" or "coming soon" mark; Projects
   leads to the contact form; its screens come from project.management
@@ -49,23 +49,39 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   and he names prices from real costs; no figure, zero or "free" is shown.
   2cidvc2yT79PdCtRuQ sets it on `claude/w-review-today`.
 
+- 5cb: the walk-in ends on the product's own full page, at its own
+  address (what it is, for whom, what it does, what next); every client.
+- He sent an outside audit of the pool file (13:15Z). Weighed and
+  answered: its conflicts are real. The order of rules is now in
+  `docs/briefs/w-rule-order.md`: his latest word, the settled rulings,
+  service rules, packs, playbooks, examples last. Its six-month plan is
+  not taken up. Owed to him from it: a proposal for a second picture and
+  film supplier.
+
 Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and
 a phone, once the lead has found it equal to the picture he picked.
+To ask with the prices: what a social piece costs after its free round.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT, NOT DONE. The line audit read every file whole but passed pages
-   that offer what he refused (code-drawn liquid backgrounds, seen by him
-   on 24 Dec). Told to him plainly. Now rule by rule over the whole pool,
-   `docs/briefs/w-rule-hunt.md`, started 12:47Z, prefix 013JoX:
-   2gM1nS9LG5xqCTht5z `claude/w-hunt-visuals`, 2ciitCvbN4zt2nGcSD
-   `-website`, 2cecaUN1QdzffLB6bQ `-content`, 2dakwh5asjG3Mb2v2x
-   `-service`. Code-drawn pictures in builder and pool:
-   2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`, ruled: no shader,
-   aurora, bolt, particle or pattern for a client; a flat or two-colour
-   ground stays. The second reader (a6c4c776aa515ec30) shortens rule
-   cards and stamps changed files, `claude/w-line-sweep-16`; 12 files
-   wait for a stamp. Never say "audited" before the hunts pass.
+   that offer what he refused. Four rule hunts run
+   (`docs/briefs/w-rule-hunt.md`), prefix 013JoX: 2gM1nS9LG5xqCTht5z
+   `claude/w-hunt-visuals`, 2ciitCvbN4zt2nGcSD `-website`,
+   2cecaUN1QdzffLB6bQ `-content`, 2dakwh5asjG3Mb2v2x `-service`. The
+   service hunt FAILED its proof (0 of 5 planted faults found by a fair
+   reader): search misses faults in other words. So the hunts hand in
+   their mends, then the whole pool is read page by page by meaning with
+   hidden planted faults: `docs/briefs/w-page-reading.md`, about 20
+   sessions, started once the hunts and code-backgrounds are joined.
+   Code-drawn pictures: 2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`.
+   Examples and templates against the rules: 2h15W48oRRzPv1Gu9j
+   `claude/w-rule-order`; no work waits for a person who is not there:
+   2fsJuJ4wt18PDPqMjS `claude/w-no-operator`; claims on pages that were
+   opened: 2fWnNsPZe7eQ73aTQi `claude/w-opened-sources`. Line stamps:
+   9 web-blocks pages wait for code-backgrounds. Rule digests are under
+   their limit, the website one by 24 bytes only.
+   Never say "audited" before the page reading passes.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
    RULINGS.md generated; new clashes in `org/settled/more-*.json`.
 3. STUDIES. Joined, conflicts read again and joined
@@ -73,6 +89,11 @@ a phone, once the lead has found it equal to the picture he picked.
    cut; its open points went to code-backgrounds. Still open: a webp
    upload turned to png has no record, so hand-over refuses it;
    product.glb ships with no licence line.
+   USE (he asked 13:50Z): all 53 studies are filed and in the pool. The
+   concept calls of his site got their sector's five whole, but no order
+   records which study shaped what, and the walk-in was built without
+   them. Mends given out: 2fSHW reads nine and files what it took;
+   2dA6N opens all 53 to every look seat, and records and gates it.
 4. PROOF. `node --import tsx tools/pool-proof.mjs`. Every pool file now
    reaches some call (354 unreached before, 0 now). The per-agent proof
    waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
@@ -84,10 +105,19 @@ a phone, once the lead has found it equal to the picture he picked.
    `claude/w-walk-in`: the opening in live 3D with real screens; phone
    and the way back were mended at 12:51Z, final recording running. The
    lead looks at laptop and phone against the picked picture, then he
-   tries it, before anything more is built.
+   tries it, before anything more is built. The first version was sent
+   back (metal, one folio, screens fill the glass, real product pages,
+   smaller script); mending since 13:12Z. Its real frame rate cannot be
+   measured here. After its review 2cdbK writes the copy of the three
+   product pages (estimate first, stop at 20 dollars). The order holds
+   the third product as an amendment; the build must read the order with
+   its amendments (2en9p mends that for every client).
 
 ## Sessions running, none pays anything but 2cdbK
 
+- PRACTICE CLIENTS, 13:36Z: 0 of 8 pass (needed 90): today's interview
+  averages 40, the new one 47. Causes sent to both sessions. A round of
+  20 costs about 80 dollars: only once the eight pass; no nightly runs.
 - THE INTERVIEW: 2ghruswKTZFcLs41pc `claude/w-real-material` (open
   conversation, material, the stranger's check before payment);
   2gYrgA66WX9FSCFbPf `claude/w-practice-clients` (practice clients, blind
@@ -111,13 +141,13 @@ a phone, once the lead has found it equal to the picture he picked.
 
 ## Code
 
-- Pull request 69 was red on d715b2abb8 (journeys, types, package and
-  tools tests); the red list sessions mend it. Merge to `main` when green
-  (4bb); `main` is still of 23 December.
-- Joined since 12:17Z: models-5-6, own-site-go and prompt-door (first
-  parts), film-debts, website-conflicts-3, meaning-check (part),
-  red-tools-1. Before: profile-kept, call-cost, pool-reach, concept-gates,
-  review-today (first half), line-sweep-15, red-tools-1 (e317f2c5e4).
+- Pull request 69 is red (tools, types, journeys). Exact list given out
+  at 13:36Z: 2fcmH the most, 2gQmW screen-choice, 2grhx the prompt door,
+  2cidv the prices. Merge to `main` when green (4bb); `main` is still of
+  23 December.
+- Joined since 13:05Z: site-rehearsal-2 (first part), film-debts round
+  two (5au enforced; 5ar, 5as, 5ax partial, due 25 December),
+  red-tools-2 (twice), line-sweep-16.
 - Tests must read frozen fixtures, never our own live orders: many reds
   of 12:00Z came from that; 2fcmH mends them.
 - A concept round is priced 39 dollars cold, 4 with the cache: check the
@@ -133,6 +163,25 @@ a phone, once the lead has found it equal to the picture he picked.
 - NOT joined on purpose: `claude/w-measured-costs` (the repository is
   public; he is told the costs directly).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
+
+## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
+
+"confirm once all fixes that came from audit report are done, tested,
+green and merged". Tell him only when every line is on `main`:
+
+- [ ] order of rules in every agent's reading (`w-rule-order`)
+- [ ] examples and templates against the rules, 5bb first (same)
+- [ ] 4bq and 4br worded so 5by cannot be misread (same)
+- [ ] the page missing from the pool, linked from five (same)
+- [ ] every deliverable has a rubric that fits it (same)
+- [ ] no work waits for a person who is not there (`w-no-operator`)
+- [ ] claims stand on opened pages; connectors told truly
+      (`w-opened-sources`)
+- [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
+- [ ] no refused rule offered as active: hunts joined, page reading
+      passed with its hidden faults found, line audit exits 0
+- [ ] pull request 69 green and merged
+- [ ] he has the second-supplier proposal and a fresh pool file
 
 ## Rules that are easy to break
 

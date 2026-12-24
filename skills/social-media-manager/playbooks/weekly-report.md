@@ -13,8 +13,9 @@ built from the weekly reads.
 
 ## Inputs
 
-Platform insights exports, `publishing-log`, `engagement-log`,
-`measurement-plan`, last week's report, the calendar.
+Platform insights exports, `publishing-log`, `measurement-plan`, last
+week's report, the calendar; `engagement-log` only when the order has
+the ads service, which replies.
 
 ## Steps
 
@@ -26,8 +27,8 @@ Platform insights exports, `publishing-log`, `engagement-log`,
 3. Rank posts by the metric of their job
    ([social metrics](../frameworks/social-metrics.md)); name the top
    three and bottom three with one-sentence reasons.
-4. Read the community: volume, share inside window, escalations,
-   common questions.
+4. On an order with the ads service, read the community: volume, share
+   inside window, escalations, common questions.
 5. Find causes: hook, format, time, topic, platform change, outside
    event. Write each as observation, cause, confidence, evidence.
 6. Judge angles and series: when a series reaches its verdict date
