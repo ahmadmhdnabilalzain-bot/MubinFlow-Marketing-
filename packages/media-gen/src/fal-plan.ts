@@ -3,6 +3,7 @@
 // against the endpoint's schema. The functions a sheet cannot carry
 // (a source film, layers, segment, upsample, ...) are typed operations
 // in `fal-run.ts`. A model not on org/gen-models.json is refused.
+import { promptFaults } from "../../../tools/lib/pre-make.mjs";
 import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
@@ -124,6 +125,9 @@ const recordOf = (fn: string, model: string, kind: string) =>
         .digest("hex") };
   };
 
+// the owner's banned looks, held on this road as on the others (4sd)
+const LOOKS = ["neon", "stock", "emoji"];
+
 /** The plan of a request, or why it cannot be made. */
 export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   refs: Ref[], roles: (string | undefined)[]): FalPlan | Failure {
@@ -132,6 +136,9 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     "fal makes pictures and film only");
   const off = whyNotAllowed(kind, r.model);
   if (off) return refuse(off);
+  const banned = promptFaults({ kind, prompt: sheet.prompt })
+    .filter((x) => LOOKS.includes(x.rule));
+  if (banned.length) return refuse(banned.map((x) => x.why).join("; "));
   const model = genModelOf(kind, r.model)!;
   const named = FAL_ENDPOINTS[r.model]?.fn;
   const used = refs.filter((x) => x.role !== "mask");

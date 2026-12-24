@@ -39,3 +39,21 @@ describe("4K asked for without the word", () => {
       .toBeUndefined();
   });
 });
+
+describe("the banned looks on the main media road", () => {
+  const asked = (prompt: string) => said(planFal(
+    request("image", { model: "nano_banana_3", requestSheet: "x",
+      asked: { width: 1024, height: 1024, format: "png" } }),
+    { sheet: 1, kind: "image", prompt } as never, [], []));
+  it("no 4sd: refuses neon, stock and emoji before anything is sent", () => {
+    for (const p of ["a shop front lit in neon purple",
+      "a stock photo from shutterstock of a baker",
+      "a shop sign with emoji \u{1F389}"]) {
+      expect(asked(p), p).toMatch(/4sd/);
+    }
+  });
+  it("lets a plain prompt, a ban named and pure black through", () => {
+    for (const p of ["a baker at a counter", "a shop front, no neon",
+      "a watch on pure black"]) expect(asked(p), p).toBe("");
+  });
+});

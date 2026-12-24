@@ -104,7 +104,7 @@ const EXCLUDED = new RegExp("\\b(?:no|not|without|never|avoid|nor|free of)"
   + "(?:(?:,\\s*[\\w-]+)*,?\\s+n?or\\b(?:(?!\\bbut\\b)[^.,;:\\n])*)?", "gi");
 
 /** Prompt rules for picture and film plans (ui-bans, 4mn, 4sd). */
-function promptFaults(plan, cfg) {
+export function promptFaults(plan, cfg = {}) {
   const p = String(plan.prompt ?? "");
   if (p === "" || !PICTURE.has(plan.kind)) return [];
   const out = [];
