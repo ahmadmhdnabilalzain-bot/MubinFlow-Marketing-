@@ -91,7 +91,9 @@ part of the balance. File: library/g12/banking-and-credit.md.
 ### QG15 [selection]
 Q: A new, small client wants AED 80,000 of media on 30-day terms. Prepay or
 credit?
-Key: Prepay in full: new or small clients and volatile budgets fit prepayment.
+Key: We fund no media (the client pays the platform direct). As general
+practice, prepay in full: new or small clients and volatile budgets fit
+prepayment.
 Why not credit: one default can sink cash; credit with a limit is for proven
 payers. File: library/g12/banking-and-credit.md.
 

@@ -4,7 +4,8 @@ Verified: 2026-12-06
 
 **Trigger**: a new WordPress build, or care of an existing site
 (Sahaab Skin Clinic, Daleel Home Care).
-**Inputs**: hosting and admin access, the spec or change request, a
+**Inputs**: a staff role the client grants (never their password or host
+login), the spec or change request, a
 list of installed plugins.
 **Output**: working site or change, change log entry, `qa-report`.
 

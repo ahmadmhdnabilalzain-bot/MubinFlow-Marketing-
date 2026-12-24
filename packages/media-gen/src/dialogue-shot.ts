@@ -7,6 +7,8 @@
 // take limits (read from its schema) or the line is refused in words.
 // The prompt only says who speaks and that the mouth follows the
 // sound; nothing here claims the result: dialogue-check.ts reads it.
+import { emiratiVoiceFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { refuse } from "./answer";
 import type { NoteCheck } from "./copy-guard";
 import { FAL_ENDPOINTS, falEndpoint } from "./fal-ops";
@@ -77,6 +79,8 @@ export function planDialogueShot(a: DialogueArgs): DialoguePlan | Failure {
   const model = a.model ?? "muse_video_2_0";
   if (a.speaker.pictures.length === 0) return refuse("a dialogue shot "
     + "carries the speaker's pictures");
+  const dialect = emiratiVoiceFault(a.line);
+  if (dialect) return refuse(`refused: ${dialect}`);
   const fit = fitDialogue(a.line, { model,
     ...(a.voiceSeconds === undefined ? {}
       : { voiceSeconds: a.voiceSeconds }),

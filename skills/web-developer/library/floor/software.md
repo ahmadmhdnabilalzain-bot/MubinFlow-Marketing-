@@ -49,7 +49,7 @@ criteria (LEDGER 4mg).
 10. Motion never carries meaning; reduced motion is honoured with real style
    rules and no video plays under it (Clay, Glean, Granola and Raycast still ran
    animation or video).
-11. Speed on the same test: largest paint 3.0 s or less, load 4.5 s or less,
+11. Speed on the same test: largest paint 2.5 s or less, load 4.5 s or less,
    layout shift 0.1 or less. Of 17 sites the median load was 1.8 s and the
    slowest paint 2.9 s; two loaded in over 4 s [judgment from measured set].
 12. Colour pairs: headline and body text at 4.5 to 1 or better on their ground

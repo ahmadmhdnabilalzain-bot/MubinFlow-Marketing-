@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ageInvoice, parse } from './invoice-aging.mjs';
+import { ageInvoice, parse, STEPS } from './invoice-aging.mjs';
 
 test('step follows days late', () => {
   const inv = { ref: 'A', amount: 23100, issued: '2026-10-01',
     due: '2026-10-31' };
-  assert.equal(ageInvoice(inv, '2026-11-08').step, 'call');
+  assert.equal(ageInvoice(inv, '2026-11-08').step, 'second reminder');
   assert.equal(ageInvoice(inv, '2026-12-01').step, 'formal letter');
+});
+
+test('every chase step is written: no call (4qp)', () => {
+  for (const [, step] of STEPS) assert.doesNotMatch(step, /call|phone/i);
 });
 
 test('edge: not yet due, and due date before issue date', () => {

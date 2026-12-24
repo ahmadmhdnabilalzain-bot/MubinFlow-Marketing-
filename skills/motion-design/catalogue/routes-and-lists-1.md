@@ -8,10 +8,10 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - view transition cross-fade: line 17
-- shared element morph: line 48
-- curtain wipe: line 79
-- slide push: line 109
-- flip list reorder: line 144
+- shared element morph: line 50
+- curtain wipe: line 83
+- slide push: line 115
+- flip list reorder: line 151
 - not used (GSAP): line 186
 
 ## 16. View Transition cross-fade

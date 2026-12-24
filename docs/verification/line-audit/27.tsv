@@ -6,9 +6,9 @@ skills/film-producer/playbooks/qc-time-and-technical-rejection.md	200	bffd5da0e2
 skills/film-producer/playbooks/review-gates.md	111	26cb7aec2fce	20a41a6b8880	2	Place client gates before spend and review generated attempts.
 skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md	130	eb402672b723	74b2daf2d7d6	2	Count steps, not files, against the estimate for big briefs.
 skills/film-producer/playbooks/storage-and-disclosure.md	148	d5e5f944b2e2	-	0	Size storage, checksum copies, plan paid and AI disclosure rows.
-skills/film-producer/playbooks/write-the-production-plan.md	170	31a01cc33ef0	234e592a138c	1	Write and self-check the plan before any paid call.
+skills/film-producer/playbooks/write-the-production-plan.md	169	04981422541c	-	1	Write and self-check the plan before any paid call.
 skills/film-producer/sources.md	583	dcf0694b256f	c6d9c548a471	0	Holds the dated sources behind the producer's figures.
-skills/film-producer/templates/production-plan.md	139	2178a2534a1e	-	0	Gives the production plan its fixed fields and tables.
+skills/film-producer/templates/production-plan.md	140	0b11b3cccc16	dbff45da5c91	1	Gives the production plan its fixed fields and tables.
 skills/film-producer/tools.md	172	28dae05ced50	c2d9b825d600	2	Say what each tool can do for a shot row.
 skills/film-producer/uae.md	139	463cff9cd418	-	0	Apply UAE scope, permits, calendar, language and light to plans.
 skills/gemini/SKILL.md	95	af311e3362ad	-	0	Sets what Gemini is for: describing finished films only.
@@ -50,7 +50,7 @@ skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTu
 skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
 skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
 skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors
-skills/graphic-designer/SKILL.md	250	d883ebc91100	dacb7f6e5edf	1	route a design task to the right playbook or framework
+skills/graphic-designer/SKILL.md	250	d883ebc91100	07ce6b64df5a	2	route a design task to the right playbook or framework
 skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
@@ -92,7 +92,7 @@ skills/graphic-designer/frameworks/naming.md	104	fb0c79faa7bc	-	0	name exports s
 skills/graphic-designer/frameworks/packaging-and-finishing.md	228	74143df968b7	014e604365d2	1	prepare dielines, finishes and barcodes for packs
 skills/graphic-designer/frameworks/photo-release.md	69	7beb9370a68b	-	0	hold any picture of a person without release
 skills/graphic-designer/frameworks/photo.md	76	87a5ed929351	98dfe525ab5a	1	accept, crop and retouch photographs honestly
-skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	-	0	check uncoated ink limit and print review list
+skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	5d1206a2b574	1	check uncoated ink limit and print review list
 skills/graphic-designer/frameworks/print.md	300	5b16c79b1cf0	-	0	set bleed, profiles and resolution for print jobs
 skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	-	0	show only real, approved product screens in designs
 skills/graphic-designer/frameworks/register.md	94	811e6b5f55c6	-	0	pick polished or creator style per buyer
@@ -104,7 +104,7 @@ skills/graphic-designer/frameworks/sector-hospitality.md	135	c15dd1e1fe49	656f6f
 skills/graphic-designer/frameworks/sector-luxury.md	131	95e12f2fe736	f165819151a2	2	keep luxury layouts restrained and gifting-ready
 skills/graphic-designer/frameworks/small-screen.md	100	42f485c9a7ff	-	0	compose for a phone and test at 360 px
 skills/graphic-designer/frameworks/stock-look.md	70	4932436562b2	-	0	reject images any rival could run unchanged
-skills/graphic-designer/frameworks/studied-cards.md	175	001f859795e6	-	0	judge small printed pieces against studied cards
+skills/graphic-designer/frameworks/studied-cards.md	175	001f859795e6	751a6bb6dad8	1	judge small printed pieces against studied cards
 skills/graphic-designer/frameworks/studied-profiles.md	195	e3984fab10f1	-	0	judge multi-page pieces by their one system
 skills/graphic-designer/frameworks/studied-social.md	191	205160f289d9	-	0	choose between social candidates using studied campaigns
 skills/graphic-designer/frameworks/text-in-images.md	105	eb33f2d3cd5c	-	0	set burned-in words with stable contrast backing
@@ -112,10 +112,10 @@ skills/graphic-designer/frameworks/tokens.md	98	5d84a22f9c78	-	0	define three-ti
 skills/graphic-designer/frameworks/type.md	100	eaf1adac738e	-	0	build a Latin type scale with real weights
 skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md	130	ee6aff1343ec	a36a328c6b32	1	fit ranked copy into layouts with the copywriter
 skills/graphic-designer/frameworks/variations.md	97	27a0cf13d2d3	-	0	build single-variable test sets with creative ids
-skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	-	0	fix shape, icon, illustration and finish choices
+skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	80baf46c0c19	1	fix shape, icon, illustration and finish choices
 skills/graphic-designer/frameworks/wcag-22-design.md	143	5505ff20b841	12e6d79cb42f	1	run the design-side WCAG 2.2 tests honestly
 skills/graphic-designer/library/d13/index.md	21	a16912b4b8ac	-	0	point colour-critical print jobs to the depth files
-skills/graphic-designer/library/d13/print-inks-and-pdfx.md	132	81637790c15e	-	0	choose a PDF/X flavour and set blacks correctly
+skills/graphic-designer/library/d13/print-inks-and-pdfx.md	132	81637790c15e	0df248c8d892	1	choose a PDF/X flavour and set blacks correctly
 skills/graphic-designer/library/d39/adobe-express-depth.md	69	8af400d405fd	-	0	set up Express brands and know its limits
 skills/graphic-designer/library/d39/after-effects-depth.md	147	a4a76d93890b	-	0	build editor-safe After Effects templates and renders
 skills/graphic-designer/library/d39/index.md	18	7667a7a21fd4	-	0	choose the Express or After Effects depth file

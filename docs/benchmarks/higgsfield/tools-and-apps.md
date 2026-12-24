@@ -6,6 +6,10 @@ public `/apps` and `/effects` pages: the pages give one line each, no
 inputs or prices, so each entry says only what the line says and what
 we would test. Nothing here was run.
 
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
+
 ## 3D (touches CC1 item 9)
 
 - Image to 3D from Meshy (one image, or 1 to 4 views; texture, PBR,
@@ -37,10 +41,10 @@ we would test. Nothing here was run.
 - Games and characters, extras, trends: Game Dump, Nano Strike, Nano
   Theft, Simlife, Plushies, AI Meme Generator, Micro-Beasts, Signboard,
   Paint App, On Fire, Skibidi, Mukbang, Cloud Surf, Idol.
-- Pick for client work: Angles, Shots, Transitions, Expand, Relight,
-  Video Background Remover, Click to Ad, Virality Predictor. Never for:
-  face swap or recast of any person without recorded consent (house
-  rule). The meme and game apps are not for a brand.
+- The record's picks were Angles, Shots, Transitions, Expand, Relight, Video
+  Background Remover, Click to Ad and Virality Predictor; none is our route.
+  Never face swap or recast a person: a real person is shown by their own
+  photograph. The meme and game apps are not for a brand.
 
 ## Presets (`/effects`, about 50, one example page each)
 

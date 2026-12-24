@@ -41,8 +41,9 @@ concentration risk is high (squared-share sum 0.46); B and C lose
 money after shared cost. Actions in order: at renewal B's order is cut
 to what the catalogue price covers, or ends; fix scope on C (the cost is
 over revenue
-before any shared cost, so scope or price is wrong); open a plan to
-bring A below 40% of revenue within 12 months [judgment].
+before any shared cost, so scope or price is wrong); write a plan within
+90 days to bring A to the 25% cap ([agency economics](
+../../frameworks/agency-economics.md)) [judgment].
 
 ## When to depart
 

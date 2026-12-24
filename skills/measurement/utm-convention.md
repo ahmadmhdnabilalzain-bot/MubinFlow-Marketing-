@@ -8,13 +8,13 @@ comes from [naming conventions](naming-conventions.md).
 
 ## Map
 
-- Lines 19-36: what the parameters mean.
-- Lines 37-59: agency rules.
-- Lines 60-128: the allowed values.
-- Lines 129-193: examples.
-- Lines 194-211: platform tagging mechanics.
-- Lines 212-233: what breaks reports.
-- Lines 234-240: quality gate.
+- Lines 19-38: what the parameters mean.
+- Lines 39-61: agency rules.
+- Lines 62-130: the allowed values.
+- Lines 131-196: examples.
+- Lines 197-244: platform tagging mechanics.
+- Lines 245-266: what breaks reports.
+- Lines 267-274: quality gate.
 
 ## What the parameters mean
 

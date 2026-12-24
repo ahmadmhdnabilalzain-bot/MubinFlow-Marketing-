@@ -76,9 +76,9 @@ unverified projects, from "Upload API".
 
 ## Thumbnails [S2]
 - Videos: 3840 x 2160 recommended by YouTube, 640 px minimum width;
-  16:9. Make 1920 x 1080; no 4K film is made (5ay).
+  16:9. Make 1920 x 1080 unless the client asks in writing (4dc).
 - Shorts: 2160 x 3840 recommended by YouTube, 640 px minimum height;
-  9:16. Make 1080 x 1920; no 4K film is made (5ay).
+  9:16. Make 1080 x 1920 unless the client asks in writing (4dc).
 - Podcast playlists: 1:1.
 - JPG or PNG; up to 50 MB on desktop, 10 MB for podcast on mobile.
 - A vertical video with a 16:9 custom thumbnail is replaced by an
@@ -105,8 +105,7 @@ unverified projects, from "Upload API".
   100 MiB with 413 [S30008].
 - Upload quota: 1 unit a call from a separate upload bucket, with
   100 uploads a day and 100 a minute per project by default
-  [S30006]. This replaces the unverified "100 uploads a day" in
-  the API limits file.
+  [S30006].
 
 ## Channel branding [S42]
 - Profile picture: JPG, GIF, BMP or PNG, up to 15 MB, renders at
@@ -122,7 +121,7 @@ unverified projects, from "Upload API".
   and desktop [S42].
 - We export no 4K film: 1080p at 8 Mbps (12 at 60 fps) [S44].
 
-## Reading note for 2026-12-14 [S14409]
+## Reading note for 2026-12-14 [S14487]
 Google's help pages now fold the size tables behind headings that a
 text render does not open. The figures above for thumbnails, encoding
 bitrates and banner are kept from the 2026-12-06 reading and are not
@@ -155,6 +154,6 @@ hours) and the Shorts text were re-read and match.
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S43] [S44]
-[S45] [S2] [S42] [S14409].
+[S45] [S2] [S42] [S14487].
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

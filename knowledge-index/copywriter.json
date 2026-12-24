@@ -455,7 +455,7 @@
   ]},
   {"file":
    "car-hire-price-condition.md",
-   "hash":"3588a1d58f",
+   "hash":"d746979196",
    "tags":[
    "condition","price","hire","versions","descriptions","pinned",
    "headline","arabic"
@@ -481,9 +481,9 @@
   ]},
   {"file":
    "daleel-search-ads.md",
-   "hash":"1306204c26",
+   "hash":"63b651dc17",
    "tags":[
-   "arabic","review","called","owner","search","booking","c0412","khalid"
+   "arabic","review","owner","booking","called","khalid","search","c0412"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [17,2,"Brief"],
@@ -493,18 +493,18 @@
    [79,3,"dalc0412rsaarv1"],
    [107,2,"Attention case"],
    [120,2,"Claims log"],
-   [132,3,"Claim checks"],
-   [150,2,"Policy and compliance"],
-   [161,2,"Test plan"],
-   [169,2,"Self-check"],
-   [173,2,"Open items"],
-   [181,2,"Hand-off"]
+   [134,3,"Claim checks"],
+   [154,2,"Policy and compliance"],
+   [165,2,"Test plan"],
+   [173,2,"Self-check"],
+   [177,2,"Open items"],
+   [185,2,"Hand-off"]
   ]},
   {"file":
    "daleel-video-script.md",
-   "hash":"e50dd3c30b",
+   "hash":"235497407a",
    "tags":[
-   "arabic","hook","called","first","text","waiting","c0422","form"
+   "arabic","hook","called","first","text","waiting","booking","c0422"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -516,16 +516,16 @@
    [121,3,"dalc0423vid9x16arv1"],
    [137,2,"Attention case"],
    [153,2,"Claims log"],
-   [161,3,"Claim checks"],
-   [170,2,"Policy and compliance"],
-   [177,2,"Test plan"],
-   [186,2,"Self-check"],
-   [190,2,"Open items"],
-   [197,2,"Hand-off"]
+   [162,3,"Claim checks"],
+   [172,2,"Policy and compliance"],
+   [179,2,"Test plan"],
+   [188,2,"Self-check"],
+   [192,2,"Open items"],
+   [199,2,"Hand-off"]
   ]},
   {"file":
    "fragrance-test-rule.md",
-   "hash":"87384e1770",
+   "hash":"286d7467d6",
    "tags":[
    "order","control","click","variant","budget","cost","step","cent"
   ],"sections":[
@@ -959,7 +959,7 @@
   ]},
   {"file":
    "copy-rejections.md",
-   "hash":"379c02b966",
+   "hash":"387224c8a5",
    "tags":[
    "replace","real","review","bars","client","customers","meta","wants"
   ],"sections":[
@@ -1427,7 +1427,7 @@
   ]},
   {"file":
    "website-copy-kit.md",
-   "hash":"fb91e996e9",
+   "hash":"2156bc0458",
    "tags":[
    "cards","page","line","first","words","proof","screen","action"
   ],"sections":[
@@ -2402,7 +2402,7 @@
   ]},
   {"file":
    "first-screen-company-site.md",
-   "hash":"eebdfe0c67",
+   "hash":"86310a4732",
    "tags":[
    "products","headline","company","live","name","words","lead","line"
   ],"sections":[
@@ -2607,7 +2607,7 @@
   ]},
   {"file":
    "radio-copy.md",
-   "hash":"790269e8cd",
+   "hash":"eaf95ce994",
    "tags":[
    "words","seconds","line","spot","names","arabic","read","idea"
   ],"sections":[
@@ -2706,7 +2706,7 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"682d9512cc",
+   "hash":"73734fed1c",
    "tags":[
    "page","arabic","copy","claims","every","done","reads","deck"
   ],"sections":[

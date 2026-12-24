@@ -221,9 +221,9 @@ const DCopy = z.object({ headline: z.string().min(1),
 // keys of a language not asked for are dropped by the object itself
 const inEach = <T extends z.ZodType>(langs: Lang[], t: T) => z.object(
   Object.fromEntries(langs.map((l) => [l, t])) as Record<Lang, T>);
-// the platforms' own maxima when published: 10 pictures, 30 hashtags
+// house cap of 10 pictures; five hashtags, as Instagram's help page
 const MOST_SLIDES = 10;
-const MOST_HASHTAGS = 30;
+const MOST_HASHTAGS = 5;
 // what each monitor facing the camera shows, left to right (4zd)
 const Monitors = z.array(z.object({ screen: z.string().optional(),
   form: z.object({ style: z.string(), title: z.string(),

@@ -93,6 +93,7 @@ the idea" for sound-off social, where the picture and captions carry.
 - **Generated music.** No client piece carries it before the agency
   has ElevenLabs' Scale plan (terms read 24 December 2026: Free to Pro
   are for individual use); film, TV and radio need enterprise terms.
-- **Voice actor.** Fits a real accent and a legal-read line; **cloned
-  or synthetic voice** fits quick variants when consent is signed.
+- **Client's own voice file.** Fits a real accent; we hire no voice
+  actor. **Cloned or synthetic voice** fits quick variants; a clone
+  needs signed consent.
 - **No music.** Fits intimacy, a serious message; not a retail sale.

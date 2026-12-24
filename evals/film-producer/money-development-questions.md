@@ -50,7 +50,9 @@ the broker. File: `contingency-and-insurance.md`.
 A client asks what a camera operator costs per day in the UAE. What do you
 answer?
 
-Answer: Give the row of the dated rate table with its quote reference, or say
+Answer: Say we do not sell shoots yet (4so), and that this is not our
+price. For the client's own shoot, give the row of the dated rate table with
+its quote reference, or say
 there is no UAE quote yet and ask two houses for the same crew list; never from
 memory or another country. File: `uae-rate-table.md`.
 

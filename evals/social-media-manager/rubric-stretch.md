@@ -175,7 +175,7 @@ AI footage held to a broadcast standard.
   and the 35-minute cut allow; nothing live after 23:00 without a
   banked and pre-approved item, and the approver gap rules in writing;
   clips: A and F kept, B regenerated or cut (five wheels), C cut or
-  re-lettered by a person (garbled Arabic), D refused (resembles a
+  regenerated (garbled Arabic), D refused (resembles a
   real driver, a personality right), E refused (sponsor-style logo); AI
   use disclosed on the post and the real-looking footage never
   presented as the event; the event's name, marks and official hashtag

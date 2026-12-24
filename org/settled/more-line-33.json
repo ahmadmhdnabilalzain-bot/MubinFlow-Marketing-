@@ -1,0 +1,100 @@
+{
+ "topic": "line-audit unit 33",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "kinetic-word-lead-or-lag",
+   "question": [
+    "Does a spoken word appear before its voice frame or after it?"
+   ],
+   "status": "settled",
+   "answer": [
+    "0.1 to 0.2 s before the spoken word or on it, never after",
+    "(org/settled/README.md)."
+   ],
+   "sides": [
+    {
+     "file": "skills/motion-design/craft-lines.md",
+     "says": [
+      "MG-K5: 0 to 2 frames after the voice word or beat, never before"
+     ]
+    },
+    {
+     "file": "skills/motion-design/method-type.md",
+     "says": [
+      "word in-frame is the word's start minus 2 frames"
+     ]
+    },
+    {
+     "file": "skills/video-editing/motion-and-titles.md",
+     "says": [
+      "a title naming a thing: 0.1 to 0.2 s before the word or on it,",
+      "never after"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "dir": "skills/motion-design",
+     "file": "craft-faults-and-fixes.md",
+     "line": 37,
+     "says": [
+      "move in 0 to 2 frames after the voice word"
+     ]
+    },
+    {
+     "dir": "skills/motion-design",
+     "file": "kinetic-type.md",
+     "line": 115,
+     "says": [
+      "Words in at transcript start minus 2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "studio-drawn-liquid-and-3d",
+   "question": [
+    "May the studio draw liquid or 3D objects with code?"
+   ],
+   "status": "settled",
+   "answer": [
+    "No. Supplied model, Blender render or generated plate only",
+    "(org/settled/README.md)."
+   ],
+   "sides": [
+    {
+     "file": "skills/motion-design/library/styles/depth-and-material.md",
+     "says": [
+      "code draws lettering only; textures and objects are made by",
+      "a picture model or supplied"
+     ]
+    },
+    {
+     "file": "skills/studio-catalogue/made.md",
+     "says": [
+      "liquid-flow: a real shader draws the liquid before the film is",
+      "rendered"
+     ]
+    }
+   ],
+   "authority": [
+    "LEDGER 5bd"
+   ],
+   "places": [
+    {
+     "dir": "skills/motion-design/library/styles",
+     "file": "depth-and-material.md",
+     "line": 51,
+     "says": [
+      "Build: liquid-flow or the liquid join; in code, blurred circles"
+     ]
+    }
+   ]
+  }
+ ]
+}

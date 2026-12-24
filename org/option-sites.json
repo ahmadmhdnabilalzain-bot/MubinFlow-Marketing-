@@ -109,6 +109,18 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "owner-noes-services.mjs",
+   "export": "DROPPED",
+   "why": "the services the owner dropped; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "owner-noes-services.mjs",
+   "export": "droppedServiceUses",
+   "why": "the services the owner dropped; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
    "file": "logo-standin-routes.mjs",
    "export": "PICKED_MARK",
    "why": "the mark a stand-in answer names in tests; shows nothing"

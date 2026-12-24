@@ -49,15 +49,13 @@ describe("the gate: every refusal names what is missing", () => {
       prompt: "A loaf with subtitles along the bottom" }));
     expect(said(a)).toMatch(/words on screen/);
   });
-  it("refuses cheap rows and a 4K size without the written ask",
+  it("refuses cheap rows and any 4K size",
     async () => {
       const g = gate();
       expect(said(await g.admit(CLIENT, spec({ model: "x-flash" }))))
         .toMatch(/not used for client work/);
       expect(said(await g.admit(CLIENT, spec({ size: "4K" }))))
-        .toMatch(/4K needs/);
-      const ok = gate({ written4k: () => true });
-      expect((await ok.admit(CLIENT, spec({ size: "4K" }))).ok).toBe(true);
+        .toMatch(/4K is not made/);
     });
   it("refuses a rule break from the rule table", async () => {
     const g = gate({ rules: () => ({ model: "happy_wan",

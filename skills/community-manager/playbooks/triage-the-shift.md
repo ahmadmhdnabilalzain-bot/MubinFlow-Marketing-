@@ -4,7 +4,8 @@
 
 ## Trigger
 
-The start of every duty period, and again at the evening peak. Output:
+Any hour; at the least at the start of each of the client's duty periods
+and at the evening peak. Output:
 a sorted queue, replies sent or drafted, hand-ups made, and log rows
 for every item.
 

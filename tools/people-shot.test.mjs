@@ -20,7 +20,7 @@ const PNG = Buffer.from('p');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ps-'));
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
-const HIM = { ...who, sex: 'man', age: 40, dress: 'kandura' };
+const HIM = { ...who, sex: 'man', age: 40, dress: 'smart-modest' };
 const yes = async () => ({ believed: true, tells: [] });
 
 function door(dir, log, more = {}) {
@@ -118,11 +118,11 @@ test('no boxes: asked again, then read in tiles', async () => {
 
 test('the faceless picture is written and judged as faceless', async () => {
   const words = facelessTask('The main person is one adult man aged 40, '
-    + 'slim, wearing a white kandura. He weighs dates.',
-  { bible: { dress: 'kandura' } });
+    + 'slim, wearing a soft shirt. He weighs dates.',
+  { bible: { dress: 'smart-modest' } });
   assert.doesNotMatch(words, /main person|aged 40/i);
   assert.match(words, /He weighs dates/);
-  assert.match(words, /adult's, dressed in a white kandura/);
+  assert.match(words, /adult's, dressed in their own long-sleeved shirt/);
   const dir = tmp();
   const seen = [];
   const d = door(dir, [], { judge: async (_b, more) => {

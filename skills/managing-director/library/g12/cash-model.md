@@ -32,8 +32,9 @@ Opening cash (bank balances only, not credit). Then, per week:
    payment, until someone leaves.
 3. Fixed costs: rent, software seats, licence fees, insurance
    instalments, loan repayments, each on its real debit date.
-4. Media and pass-through: platform charges that the agency pays
-   before the client repays (see [banking](banking-and-credit.md)).
+4. Media and pass-through: none today (the client pays the platform);
+   otherwise platform charges paid before the client repays (see
+   [banking](banking-and-credit.md)).
 5. Tax: VAT payable on the filing and payment date, and corporate tax
    nine months after the period end [S6701]. See
    [UAE agency tax](uae-agency-tax.md).

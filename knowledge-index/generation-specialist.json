@@ -2,19 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9f9b381cc7",
+   "hash":"9265782215",
    "tags":[
-   "playbooks","frameworks","examples","prompts","model","plan","picture",
+   "playbooks","frameworks","examples","plan","prompts","model","picture",
    "shot"
   ],"sections":[
    [14,1,"Generation Specialist"],
    [16,2,"Role in brief"],
-   [28,2,"Scope: UAE only"],
-   [33,2,"Operating principles"],
-   [56,2,"Definition of done"],
-   [62,2,"Acting alone"],
-   [76,2,"Escalate"],
-   [87,2,"Router"]
+   [32,2,"Operating principles"],
+   [55,2,"Definition of done"],
+   [61,2,"Acting alone"],
+   [75,2,"Escalate"],
+   [86,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -74,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"34600facb4",
+   "hash":"e59bfc52e9",
    "tags":[
    "model","plan","tools","request","file","ledger","made","muse"
   ],"sections":[
@@ -555,33 +554,33 @@
   ]},
   {"file":
    "cut-cues-and-carry-over.md",
-   "hash":"bbe94141c8",
+   "hash":"74a74b4d25",
    "tags":[
-   "shots","dust","frame","prompt","cues","first","last","reference"
+   "shots","dust","frame","prompt","cues","first","last","times"
   ],"sections":[
    [1,1,"Cut cues and carry-over elements in a multi-shot prompt"],
-   [14,2,"The method"],
-   [39,2,"Cues that read in the reference"],
-   [52,2,"Carry-over lines (copy and change)"],
-   [59,2,"The trap"]
+   [13,2,"The method"],
+   [38,2,"Cues that read in the reference"],
+   [51,2,"Carry-over lines (copy and change)"],
+   [58,2,"The trap"]
   ]},
   {"file":
    "emirates-dress-settings.md",
-   "hash":"c1825ba9b6",
+   "hash":"a8e9ab5ef7",
    "tags":[
-   "judgment","hand","dress","never","person","brief","scene","settings"
+   "judgment","hand","dress","person","brief","never","scene","settings"
   ],"sections":[
    [1,1,"Dress, settings and gestures right for the Emirates"],
    [14,2,"The principle"],
    [21,2,"Dress: what to write"],
-   [42,2,"Skin, hair and faces"],
-   [51,2,"Settings: what to write"],
-   [68,2,"Gestures and behaviour in frame"],
-   [91,2,"Ramadan: the daytime rule and who signs it"],
-   [103,2,"Dates, numbers and words in frame"],
-   [108,2,"Accept rows to reuse"],
-   [121,2,"Choosing"],
-   [137,2,"Decision rule"]
+   [41,2,"Skin, hair and faces"],
+   [50,2,"Settings: what to write"],
+   [67,2,"Gestures and behaviour in frame"],
+   [90,2,"Ramadan: the daytime rule and who signs it"],
+   [102,2,"Dates, numbers and words in frame"],
+   [107,2,"Accept rows to reuse"],
+   [120,2,"Choosing"],
+   [136,2,"Decision rule"]
   ]},
   {"file":
    "fault-catalogue.md",
@@ -770,9 +769,9 @@
   ]},
   {"file":
    "makers-video.md",
-   "hash":"5ebb313e92",
+   "hash":"0a70da8825",
    "tags":[
-   "video","prompt","happy","models","muse","film","frame","both"
+   "video","prompt","happy","models","muse","film","frame","checking"
   ],"sections":[
    [1,1,"Video makers: Muse Video 2.0 and Happy Wan"],
    [14,2,"Choosing"],
@@ -1542,18 +1541,18 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"4bafc4345b",
+   "hash":"a9dab83d97",
    "tags":[
-   "plan","piece","kind","done","prompt","signed","same","character"
+   "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[
    [1,1,"Playbook: plan a month's pieces of one kind in one run"],
    [5,2,"Trigger"],
-   [19,2,"Inputs"],
-   [28,2,"Steps"],
-   [57,2,"Decision points"],
-   [66,2,"Failure modes"],
-   [73,2,"Effort"],
-   [77,2,"Choosing"]
+   [18,2,"Inputs"],
+   [27,2,"Steps"],
+   [56,2,"Decision points"],
+   [64,2,"Failure modes"],
+   [71,2,"Effort"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "product-and-place-fidelity.md",
@@ -1669,7 +1668,7 @@
   ]},
   {"file":
    "shot-plan-from-reports.md",
-   "hash":"3b46e365ad",
+   "hash":"fcb9904d64",
    "tags":[
    "shot","plan","posts","reason","client's","reports","piece","rivals"
   ],"sections":[
@@ -1767,7 +1766,7 @@
   ]},
   {"file":
    "write-the-generation-plan.md",
-   "hash":"4f45cb4fe3",
+   "hash":"84a0cee7af",
    "tags":[
    "asset","plan","attempts","shot","done","first","film","model"
   ],"sections":[

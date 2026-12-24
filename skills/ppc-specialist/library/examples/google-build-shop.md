@@ -3,7 +3,7 @@
 Verified: 2026-12-13
 
 Fictional online home-decor shop in Dubai with a Merchant Center feed.
-Goal: online sales. Budget AED 9,000 a month. Average order AED 420;
+Goal: online sales. Budget AED 9,200 a month. Average order AED 420;
 break-even cost per sale AED 120; target AED 60.
 
 Destination: website checkout
@@ -19,7 +19,8 @@ Figures are invented for teaching, not benchmarks. Method:
   [S4259].
 - Bid: Maximise conversion value, no target, until values are trusted
   and 15 conversions in 30 days exist; then Target ROAS [S4256].
-- Budget: AED 300 a day; 300 >= 10 x 60.
+- Budget: AED 300 a day (9,120 over 30.4 days). That is under 10 x 60,
+  so no target at launch; size it again when a target starts [judgment].
 - Asset groups: one per category (lamps, rugs, mirrors); 8 headlines,
   2 long, 3 descriptions, 5 images at 1.91:1, 1:1 and 4:5, 2 videos
   [S4250][S4252]. Images keep content in the centre 80% [S4267].
@@ -30,7 +31,7 @@ Figures are invented for teaching, not benchmarks. Method:
 
 ```json
 { "platform": "google", "client": { "sector": "shop" },
-  "budget": { "daily": 300, "targetCpa": 60, "monthly": 9000 },
+  "budget": { "daily": 300, "monthly": 9200 },
   "google": { "bid": "max_value", "type": "pmax" },
   "conversions": { "primaryCount": 1, "enhanced": true },
   "lists": { "customerMatch": true, "consented": true },
@@ -53,7 +54,7 @@ One asset group for all products, no brand exclusion, Target ROAS of
 - A Target ROAS with no history stops spend [S4256].
 - Two images is under the four recommended [S4250].
 
-Cost to the client: AED 9,000 reports a good ROAS that Search brand
+Cost to the client: AED 9,200 reports a good ROAS that Search brand
 would have earned anyway.
 
 ## Traps in this case

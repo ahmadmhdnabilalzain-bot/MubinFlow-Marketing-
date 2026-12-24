@@ -83,8 +83,9 @@ The lesson is where the megabytes sat, and each has a rule.
 Median phone bytes were 0.97 of desktop: 19 of 41 sites sent the phone
 at least 10 per cent less, 12 the same, 10 more (one went from 5.9 to
 67.0 MB). [S724] Rule: write a phone column in the ledger and a smaller
-asset set chosen by `matchMedia` and device tier; test on the phone
-profile or a real phone. **Trap**: assuming responsive CSS lightens
+asset set chosen by `matchMedia` and device tier; test on the
+emulated phone profile and say it is emulated.
+**Trap**: assuming responsive CSS lightens
 assets; it does not.
 
 ## 5. Decoders and runtimes are ours to host
@@ -128,6 +129,7 @@ mode). [S724]
 ## Fits and does not fit
 
 Stages fit scene-heavy pages; a flat landing page uses the flat budget alone. A
-phone column fits every build; it does not replace a real handset check.
+phone column fits every build; it does not stand for a real handset,
+which we cannot test.
 Self-hosting fits any build with decoders or wasm; it does not fit a client page
 already on a managed host that forbids it, which is escalated instead.

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"aeecbf6d17",
+   "hash":"a30e8cb701",
    "tags":[
    "read","playbooks","plan","frameworks","client","tasks","manager",
    "dates"
@@ -256,7 +256,7 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"a1a628bc8e",
+   "hash":"6cd1d2b926",
    "tags":[
    "client","pages","site","approval","events","live","owner","qa-report"
   ],"sections":[
@@ -870,9 +870,9 @@
   ]},
   {"file":
    "website-delivery.md",
-   "hash":"0070d14b1b",
+   "hash":"d7dff117df",
    "tags":[
-   "tested","page","live","staging","forms","signed","site","tracking"
+   "tested","page","staging","client","forms","live","signed","site"
   ],"sections":[
    [1,1,"Website and app delivery"],
    [5,2,"Trigger"],
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"c25a657a48",
+   "hash":"10e79943d5",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1385,7 +1385,7 @@
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"cb60209757",
+   "hash":"960d00caa8",
    "tags":[
    "supplier","date","manager","brief","number","booking","quote",
    "operations"
@@ -1436,7 +1436,7 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"a76e188d28",
+   "hash":"97fc3b8b99",
    "tags":[
    "yyyy-mm-dd","client","date","next","items","paid","price","counts"
   ],"sections":[
@@ -1470,9 +1470,10 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"aa64abd236",
+   "hash":"d1640c8175",
    "tags":[
-   "yyyy-mm-dd","client","approval","live","site","first","hour","times"
+   "yyyy-mm-dd","client","check","approval","live","site","times",
+   "client's"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

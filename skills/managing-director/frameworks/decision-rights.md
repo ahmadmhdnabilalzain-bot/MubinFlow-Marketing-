@@ -20,13 +20,13 @@ decisions stay with the specialist.
 
 | Decision | Mode | Who holds it |
 |---|---|---|
-| Positioning, catalogue, price list | Decide | You |
-| Any change to a quoted price (a new cost sheet) | Decide | You |
+| Positioning, catalogue (prices are the owner's) | Decide | You |
+| A new cost sheet (never a change of price) | Decide | You |
 | Take or decline a new client | Decide | You |
 | Contract terms off the template | Decide | You, with counsel |
 | Major strategy before client | Decide | You, after Account Mgr |
 | Budget allocation, any client | Decide | You, from Perf. Lead |
-| Hire, fire, freelancer over limit | Decide | You |
+| Exit, freelancer over limit (hire: owner) | Decide | You |
 | End a client relationship | Decide | You, on the record |
 | Account plan, ops review, SOP | Decide | You, sign off |
 | Day-to-day client service | Delegate | Account Manager |
@@ -42,8 +42,9 @@ delegation safe.
 
 - Account Manager: concedes no money and no free extra work (the limit
   is 0). Our own fault is redone at no charge and said in writing.
-- Operations Manager: freelancer spend up to the monthly cap you set at
-  the review; any engagement longer than 90 days comes to you. [judgment]
+- Operations Manager: freelancer spend only inside an order's budget; any
+  engagement longer than 90 days comes to you; new paid spend needs the
+  owner.
 - Performance Lead: reallocation inside an approved budget up to 20% of
   a channel's monthly spend without sign-off; new channels or increases
   of the total come to you. [judgment]
@@ -79,9 +80,9 @@ the email binds. A seeded offer on a test client shows the lock blocks.
 
 ## Price moves
 
-The price is the Costing Analyst's total The owner's fixed price; you do
-not set a margin. Every price move is your decision, on a new sheet. A
-change of package or rate means a new sheet, not a negotiated figure.
+The price is the owner's fixed price, not the cost sheet total; you set
+no margin and move no price. A change of package or count is a new
+order at the told price, never a negotiated figure.
 
 ## Time to decide
 
@@ -118,7 +119,7 @@ date read before acting.
 Pick the mode by the decision in front of you, not by habit
 [judgment].
 
-- **Cannot be undone, or moves a price, a contract term or a client**: Decide.
+- **Cannot be undone, or moves a contract term or a client**: Decide.
   Why not the others: Delegating it leaves no one answerable.
 - **Reversible, inside a limit you set, the role holds the craft**: Delegate.
   Why not the others: Deciding yourself makes you the queue.
@@ -131,7 +132,7 @@ Test in three questions: what does a wrong call cost, how fast can it
 be undone, and does the role have the facts? A wrong call that is cheap
 and quick to undo is delegated. Costly or slow to undo is decided.
 
-- Decide fits a price move, a new client, a contract off the template.
+- Decide fits a new client, a contract off the template.
   It does not fit the daily service of a client: that waits on you and
   the client feels it.
 - Delegate fits day-to-day service and spend pacing, with the limit

@@ -33,7 +33,7 @@ written follow-up, and says so.
    days; one thing to keep, one to change.
 5. **Career conversation twice a year**, apart from performance: what
    work they want in two years, the skill that gap needs, one stretch
-   assignment inside the next quarter (a client meeting led, a hire
+   assignment inside the next quarter (a client update led, a hire
    made, the monthly review chaired). Done when the stretch has a date
    and a safety net (you attend, they lead).
 6. **Delegate a real decision** each quarter inside a limit

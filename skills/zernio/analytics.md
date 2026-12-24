@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## When to read
 
-When the service needs the account's own best hours after four weeks
+When the service needs the account's own best hours, from 40 posts
 (the peak-time method), the monthly posted-against-planned check, or
 the ads management service's before-and-after numbers.
 

@@ -107,8 +107,8 @@ Half a day to a day.
 - Repair: fits sound tracking and a structure near the volume rules.
   Rebuild: fits tracking that is wrong or more than half of spend on
   irrelevant terms.
-- Auto-apply off: fits every account until a person has read the
-  queue. On for one item: fits only a low-risk item the lead signed.
+- Auto-apply off: fits every account until the queue has been
+  read. On for one item: fits only a low-risk item the lead signed.
 - Partners off: fits thin volume. Partners kept: fits an account whose
   placement report shows converting sites.
 - Outside-in audit: fits a prospect with no access. Inside audit: fits
