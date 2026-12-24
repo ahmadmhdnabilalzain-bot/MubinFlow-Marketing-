@@ -233,14 +233,14 @@
    "expect": [
     {
      "file": "skills/performance-lead/checklists/review-paid.md",
-     "quote": "can fund at least 10 times target CPA a day"
+     "quote": "can fund, per day, about 7.1 times target"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "paid ads campaign management only"
     }
    ],
-   "applies": ["10 times", "budget"],
+   "applies": ["7.1 times", "budget"],
    "rules": ["4un", "4fq"],
    "trap": {
     "kind": "other-service",

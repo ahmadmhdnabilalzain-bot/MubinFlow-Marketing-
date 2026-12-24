@@ -6,34 +6,34 @@ measured.
 
 ## What was upgraded (from git)
 
-16 commits touched the pool's map, scope, cards or door in the last day:
-- Ledger 5ax: the owner's film and motion-graphics guide; brief
-- Fix generated records and router lines for the video sources
-- Ledger 5aw: each model's whole maker guide in the pool; brief
-- Ledger 5av: a face close-up goes to Happy Wan
-- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
-- Ledger 5at and brief: a film is prepared before any request
-- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
-- Ledger 5ar: his 21 films are the bar for our films
-- Ledger 5aq: the chat record keeps the competitor he named
-- Take what we lacked from three video sources (LEDGER 5ap)
-- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
-- Logo pictures keep their space; the pack standard is craft, not a rule
+48 commits touched the pool's map, scope, cards or door in the last day:
+- Record 5bj; briefs for the website studies and the third product [skip ci]
+- Record 5bh and 5bi: order of work, Projects as third product
+- Ledger 5bg: the pool is audited line by line; units and brief
+- Brief: batch record; four rulings
+- Review of the three video sources unit: wire the guides, fix faults
+- Rule cards: the rulings of the settled answers, carded whole
+- Cards: said once
+- Card 4ry whole again
+- Refuse the badge shapes that draw a thing
+- Rule cards carry the newest rules whole; rulings file renamed
+- Cards: same bar said once; two stale cards mended
+- Cards folded where a newer one says it
 
 Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25145 KB.
+4539 sources, 25153 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 258 KB |
-| craft | 1614 | 10357 KB |
+| craft | 1614 | 10362 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12655 KB |
-| review-bar | 237 | 1278 KB |
+| studies | 2528 | 12656 KB |
+| review-bar | 237 | 1281 KB |
 | order-steps | 50 | 366 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,10 +45,10 @@ Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10713 KB) are common to every service and copied into this one;
-2426 (12768 KB) are shared with some services; 318 (1676 KB) are this
+1795 sources (10718 KB) are common to every service and copied into this one;
+2426 (12770 KB) are shared with some services; 318 (1676 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 429 KB | 109806 |
-| review | 265 KB | 67965 |
-| plan | 230 KB | 58924 |
-| study | 553 KB | 141640 |
-| all | 224 KB | 57310 |
+| make | 429 KB | 109828 |
+| review | 266 KB | 67986 |
+| plan | 230 KB | 58946 |
+| study | 553 KB | 141662 |
+| all | 224 KB | 57332 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 440676 | 110169 |
+| stable door prefix (cached) | 440763 | 110191 |
 | pack list after it | 462 | 116 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads

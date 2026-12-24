@@ -5,34 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-16 commits touched the pool's map, scope, cards or door in the last day:
-- Ledger 5ax: the owner's film and motion-graphics guide; brief
-- Fix generated records and router lines for the video sources
-- Ledger 5aw: each model's whole maker guide in the pool; brief
-- Ledger 5av: a face close-up goes to Happy Wan
-- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
-- Ledger 5at and brief: a film is prepared before any request
-- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
-- Ledger 5ar: his 21 films are the bar for our films
-- Ledger 5aq: the chat record keeps the competitor he named
-- Take what we lacked from three video sources (LEDGER 5ap)
-- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
-- Logo pictures keep their space; the pack standard is craft, not a rule
+48 commits touched the pool's map, scope, cards or door in the last day:
+- Record 5bj; briefs for the website studies and the third product [skip ci]
+- Record 5bh and 5bi: order of work, Projects as third product
+- Ledger 5bg: the pool is audited line by line; units and brief
+- Brief: batch record; four rulings
+- Review of the three video sources unit: wire the guides, fix faults
+- Rule cards: the rulings of the settled answers, carded whole
+- Cards: said once
+- Card 4ry whole again
+- Refuse the badge shapes that draw a thing
+- Rule cards carry the newest rules whole; rulings file renamed
+- Cards: same bar said once; two stale cards mended
+- Cards folded where a newer one says it
 
 Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27773 KB.
+4941 sources, 27781 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
-| craft | 1745 | 11096 KB |
+| craft | 1745 | 11101 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14377 KB |
-| review-bar | 242 | 1291 KB |
+| studies | 2766 | 14378 KB |
+| review-bar | 242 | 1293 KB |
 | order-steps | 61 | 417 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,10 +44,10 @@ Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10713 KB) are common to every service and copied into this one;
-2384 (12453 KB) are shared with some services; 762 (4608 KB) are this
+1795 sources (10718 KB) are common to every service and copied into this one;
+2384 (12455 KB) are shared with some services; 762 (4608 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)

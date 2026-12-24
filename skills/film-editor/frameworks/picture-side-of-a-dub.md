@@ -11,7 +11,7 @@ Emirati dialect in an ad, 5az),
 direction, performance and mix, delivered as a `sound-pass`. You take its
 stems and phrase table; you do not direct, re-time or speed the voice.
 A line of Arabic on screen passes the Arabic gate with its Opus second
-check before release (4me, 4mn); the reader panel alone passes nothing.
+check before release (4me, 4mn); no panel of readers passes a line.
 
 ## When to use it, and when not
 

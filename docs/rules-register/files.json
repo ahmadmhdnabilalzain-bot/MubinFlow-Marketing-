@@ -10546,7 +10546,7 @@
   },
   {
    "id": "evals/pool-exam/social-campaigns/cases.json",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "\"quote\": \"Split money over platforms only when each slice ",
@@ -10564,8 +10564,8 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "\"quote\": \"Choose from the account's sizing; never plan ",
-    "more\" ⏎ \"quote\": \"Do not use a published \\\"best times\\\"\""
+    "\"quote\": \"Never plan more than the account's sizing gives\" ",
+    "⏎ \"quote\": \"Do not use a published \\\"best times\\\"\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10591,7 +10591,7 @@
   },
   {
    "id": "evals/pool-exam/website/cases.json",
-   "rules": 7,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "\"quote\": \"Target is WCAG 2.2 AA, never a claim of\" ⏎ ",
@@ -47470,9 +47470,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Register: msa by default; white-dialect, gulf or emirati ",
-    "only if the client ⏎ numbers, prices, years), so that one ",
-    "piece never mixes them. Written"
+    "- Register: msa by default; gulf or emirati only if the ",
+    "client ⏎ numbers, prices, years), so that one piece never ",
+    "mixes them. Written"
    ],
    "check": "review",
    "reasonKey": "guidance",

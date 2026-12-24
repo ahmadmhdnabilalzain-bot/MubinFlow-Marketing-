@@ -632,9 +632,9 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"1e08536335",
+   "hash":"7899c476ed",
    "tags":[
-   "frames","voice","arabic","mouth","starts","phrase","picture","line"
+   "frames","voice","arabic","mouth","starts","line","phrase","picture"
   ],"sections":[
    [1,1,"The picture side of a dub"],
    [16,2,"When to use it, and when not"],
@@ -1730,7 +1730,7 @@
   ]},
   {"file":
    "same-day-event-edit.md",
-   "hash":"0091cead56",
+   "hash":"9d7818d3e5",
    "tags":[
    "film","person","arabic","file","event","music","release","captions"
   ],"sections":[

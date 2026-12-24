@@ -40,7 +40,8 @@ const NEEDED = [
   ['4ry', /48 hours of silence approves, never for a regulated client/],
   ['4rg', /30 days of silence after payment closes the order/],
   ['4lq', /\(4lq, 4rq, 4pj\)/],
-  ['4qq', /Pricing is parked: never quote or hint at a\s+price,\s+fee/],
+  ['4qq', /never\s+quote\s+or\s+hint\s+at\s+any\s+other\s+price\s+or\s+a\s+discount/
+  ],
   ['4ru', /We charge no VAT \(4ru\)\./],
   ['4gh', /decline \(4gh\); the company stamp needs it \(4hw\)/],
   ['4kl', /never "AI", for our own work \(4kl\)/],
@@ -129,7 +130,7 @@ test('a hand edit of a generated block is caught', () => {
 
 test('owner terms say what each service gets, and no price', () => {
   const b = ownerTermsBlock();
-  for (const id of ['4qr', '4ry', '4rl', '4rq', '4rn', '4ru', '4rd']) {
+  for (const id of ['4qr', '4ry', '4rl', '4rq', '4yc', '4ru', '4rd']) {
     assert.ok(b.includes(id), id);
   }
   assert.ok(!/price list|set price|monthly/i.test(b));

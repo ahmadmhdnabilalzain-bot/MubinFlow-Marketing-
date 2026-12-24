@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "sentence-order-and-readability.md",
-   "hash":"1fe8e15a11",
+   "hash":"cf57a21ed1",
    "tags":[
    "word","sentence","verb","arabic","read","split","line","noun"
   ],"sections":[
@@ -1580,7 +1580,7 @@
  {"dir":"templates","files":[
   {"file":
    "arabic-brand-sheet.md",
-   "hash":"923b693fc2",
+   "hash":"5181d7a575",
    "tags":[
    "arabic","yyyy-mm-dd","client","name","lines","written","wording",
    "brand"
