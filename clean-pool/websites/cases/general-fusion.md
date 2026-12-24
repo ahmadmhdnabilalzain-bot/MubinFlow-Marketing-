@@ -35,18 +35,19 @@ shows its number and the second of its recording.
   and "Scroll down to explore".
 - Home scroll: a white model of a plant; a red handle at the foot swaps it
   for a city and changes the text; giant outlined "LM26" over the machine;
-  photographs; news cards; a footer with the name as wide as the page.
+  photographs; news cards; "Clean Energy. Everywhere.
+  Forever."; a footer with the name as wide as the page.
 - Technology page: "Our Fusion Technology", an "Energy
   Opportunity" block, then six steps marked at the
   right: plasma, the machine, the liquid metal wall, compression, the
   settled wall, the power plant. White dots open small cards.
 - A "Blueprint View" switch redraws the machine as red lines on black.
-- It closes on "Clean Energy. Everywhere. Forever."
+- It closes on the same "Clean Energy" line.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Headline words | load | 1.0 to 1.6 s | one by one | study |
-| "1 keV achieved!" | load | 2.0 to 2.4 s | one by one | study |
+| Headline words | load | 1.0 to 1.6 s | one by one | timed |
+| "1 keV achieved!" | load | 2.0 to 2.3 s | one by one | timed |
 | Film cuts | itself | 1.7 to 2 s | hard cuts | study |
 | Words gather | time | about 0.4 s | eases in | study |
 | Plant to city | handle | about 1.6 s | camera pulls out | timed |
@@ -75,6 +76,9 @@ not re-timed. Easing curves were not measured.
 - Colour: near black #000000 in film, pale greys #dedede to #f6f6f6, one
   red about #d51d25 for headings, tab, buttons and handle; a cyan slab.
 - Type: Funnel Display for headlines, Inter for text.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  "1 keV" capitals 72 px (5.0 percent of screen height), panel heading
+  27 px (1.9), body 16 px (1.1).
 - Layout: full-width film, a model beside a text panel, one screen per
   step with a card low in a corner, a tall footer.
 ## 8. Pointer, sound, phone, load

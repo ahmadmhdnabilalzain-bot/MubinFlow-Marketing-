@@ -52,6 +52,7 @@ second of its recording.
 | Menu panel | pointer | about 1 s | drops | study |
 | Page change | link | about 4 s | logo and slot | study |
 | Section words | scroll | with the hand | grey to lime | seen |
+| Name grows from the mark | load | about 0.7 s | after the mark | timed |
 'Timed' is from our recordings; 'study' is from our earlier study and
 not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
@@ -72,8 +73,10 @@ not re-timed. Easing curves were not measured.
 - Material: matte metal and containers; glass and chrome catch the sun.
 - Colour: sky #d3cbd2 to #e8b66e, ground #050303, scan #0e1012, page
   #f0f0f0 to #ffffff, card dark green #042523, lime #abff02.
-- Type: a neutral grotesque with a small spaced mono. At 1440 wide film
-  and section lines about 40 px, body 13 to 18 px.
+- Type: a neutral grotesque with a small spaced mono.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  section headline capitals 87 px (6.0 percent of screen height), body
+  18 px (1.25).
 - Layout: film full bleed with words in the dark lower half; then a centred
   column, three cards, inputs beside a dark result card.
 ## 8. Pointer, sound, phone, load

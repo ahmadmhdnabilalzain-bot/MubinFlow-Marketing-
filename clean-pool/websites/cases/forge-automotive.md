@@ -85,8 +85,9 @@ not re-timed. Easing curves were not measured.
 - Colour: home ground #0c0c0c, menu dark red #290204, contact #410306,
   white type, one red-orange letter in a fill.
 - Type: a tall tight serif, italic for car names; clean sans for body;
-  spaced capitals for labels. Capitals about 8 percent of screen height,
-  body about 2, labels about 1.
+  spaced capitals for labels, about 1 percent of screen height.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  headline capitals 115 px (8.0 percent), body 21 px (1.5 percent).
 - Layout: claims centred in black; halves for words and photo; mark at the
   top centre, social icons left, "Navigate" right (phone: a call button
   left, icons in the menu); full-screen cars.

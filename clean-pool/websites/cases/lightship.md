@@ -60,6 +60,7 @@ number and the second of its recording.
 | Canopy card turns | itself | about 10 s a round | steady | study |
 | Spec drawing darkens | scroll | about 1.1 s | with the hand | study |
 | Buttons on hover | pointer | 0.07 to 0.25 s | short | study |
+| Model page words rise | load, phone | about 0.5 s | from a mask | timed |
 'Timed' is from our recordings; 'study' is from our earlier study and
 not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
@@ -80,8 +81,10 @@ not re-timed. Easing curves were not measured.
 - Material: matt paint, black glass band, timber and fabric inside.
 - Colour: white #ffffff, cream #f2eee8, loader #f6f6f6, black type, one
   red-orange near #f95c3f for actions and dots, pale grey for body text.
-- Type: one grotesque. At desktop size, capitals: headings about
-  6 percent of screen height, split hero words 3, body 1.3.
+- Type: one grotesque.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  split hero headline capitals 77 px (5.3 percent of screen height),
+  body capitals 24 px (1.7 percent).
 - Layout: full-width rounded cards with a thin white margin, a floating
   thin header, the price bar pinned low; body lines about 60 characters.
 ## 8. Pointer, sound, phone, load

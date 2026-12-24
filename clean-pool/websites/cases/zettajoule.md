@@ -39,10 +39,11 @@ its number and the second of its recording.
 - Industry cards, a white model of sites, portraits, photographs.
 - "Connect With Us" lights letter by letter; footer with a dot band.
 - Every page change runs the blinds wipe.
+- The header's EN | JP switch changes language, the contact page included.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Arrival sheet to hero | load | about 3.5 s | blinds open | study |
+| Arrival sheet to hero | load | about 3.3 s | blinds open | timed |
 | Film cuts | itself | about 2 s | hard cuts | timed |
 | Film grows | scroll | about 4 s of hand | with hand | timed |
 | Reactor apart and back | scroll | with hand | stops with hand | seen |
@@ -52,6 +53,7 @@ its number and the second of its recording.
 | Link letters roll | pointer | about 0.15 s | up | study |
 | Fuel ring turns | itself | not measured | steady | seen |
 | Footer dots drift | itself | not measured | steady | seen |
+| Headline fade in | as blinds open | about 0.5 s | with the wipe | timed |
 'Timed' is from our recordings; 'study' is from our earlier study and
 not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
@@ -73,12 +75,16 @@ not re-timed. Easing curves were not measured.
 - Colour: blue #7495d3 falling to peach #fbede2, pale blue button #d3e8fe,
   bar blue #618ad1, pale sheet #f1f5f9, dark sheet #1b1b1b.
 - Type: one light grotesque; hero words very large and thin on two lines,
-  links small, tracked labels.
+  links small, tracked labels. An EN | JP switch sits in the header.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  hero capitals 190 px (13.2 percent of screen height), body 24 px (1.7).
 - Layout: wide margins, small label left and statement right, square
   pictures, portraits four to a row.
 ## 8. Pointer, sound, phone, load
-- Pointer: system cursor; drag and click on the reactor do nothing.
-- Sound: silent; only the team film speaks once its play button is pressed.
+- Pointer: system cursor; drag and click on the reactor do nothing
+  (study).
+- Sound: none on the recordings; the team film speaks once its play
+  button is pressed (study).
 - Phone (sheet 3): headline above the vessel, one column, chart and cards
   stack, the menu is a white sheet with a full-width "Get in Touch".
 - Load (study): home 3.95 MB, 123 requests, first picture 0.67 s; 60 frames

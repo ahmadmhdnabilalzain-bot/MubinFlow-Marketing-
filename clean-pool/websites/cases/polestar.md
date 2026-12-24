@@ -65,6 +65,7 @@ The end: three cards, a sign-up line and the footer.
 | Speed card grows | film, itself | about 0.8 s | grows from a bar | study |
 | Tail lamp line draws | film, pressed | about 0.9 s | left to right | study |
 | Grey steps, dark car | scroll | with the hand | no easing seen | seen |
+| Home headline | page load | no movement | with the page | timed |
 'Timed' is from our recordings; 'study' is from our earlier study and
 not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
@@ -92,9 +93,10 @@ not re-timed. Easing curves were not measured.
 - Colour: white ground, hero grey #e3e6e5, pale #f0f0f0; sand about
   #d2bd8e on contest pages; red only in lamps, yellow belts in the cabin,
   orange on arrows and chosen choices.
-- Type: one tight grotesque, regular weight. At 1280 x 720, capitals: row
-  words about 7.5 percent of screen height, headline 3, body 1.5, footnotes
-  0.9 and hard to read.
+- Type: one tight grotesque, regular weight; footnotes hard to read.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  large row headline capitals 107 px (7.4 percent of screen height),
+  offer body capitals 16 px (1.1 percent).
 - Layout: one strict left margin, huge empty grounds, small words beside a
   large car, thin rules under rows; contest pages use a label column left.
 ## 8. Pointer, sound, phone, load

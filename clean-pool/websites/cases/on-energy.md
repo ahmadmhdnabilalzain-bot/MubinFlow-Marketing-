@@ -2,7 +2,8 @@
 ## 1. What it is
 https://www.on.energy/ is the site of a maker of backup power units for AI
 data centres, for developers, utilities and lenders. It ends at "Get in
-touch", on every screen. Seen live on 23 December 2026; written from our
+touch": on desktop on every screen, on the phone in the menu.
+Seen live on 23 December 2026; written from our
 own recordings of it.
 ## 2. Why it is the standard
 One idea: show the machine installed, then up close, then by the hundred,
@@ -35,15 +36,18 @@ number and the second of its recording.
   line by line.
 - A chrome container wall, very close; the camera pulls back and squares
   up, then up and away until dozens of units stand on a lit floor.
-- Four claims on black, a customer's quote, performance, four figures,
+- Four claims on black, a customer's quote, a focus section,
+  performance, four figures,
   news, a yellow footer.
 - AI Workloads page: scroll walks four problems and four answers inside
   one isometric city: the hall roof lifts off, red pulses turn yellow,
   containers drop in, the old power room fills with racks.
+- Technology page (at 938 to 954 s of its recording): see-through units
+  under yellow tags that name the parts and open a panel.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Headline wipe | load | about 0.6 s | blur to sharp | study |
+| Headline wipe | load | about 0.5 s | blur to sharp | timed |
 | Film shot | itself | 8 to 10 s | hard cuts | study |
 | Yellow sheet rises | scroll | about 2.2 s | with hand | timed |
 | Statement darkens | scroll | about 1 s | line by line | timed |
@@ -74,8 +78,9 @@ not re-timed. Easing curves were not measured.
 - Material: brushed silver, glass see-through units, flat drawn city.
 - Colour: yellow #fff314, black #000000, panel grey #1f1f1f, light sheet
   #eeeeee, studio dark #343638; red only for the problem.
-- Type: one light grotesque with a mono face on buttons and tags. At 1920
-  wide the hero capitals are 62 px; body 17 to 24 px.
+- Type: one light grotesque with a mono face on buttons and tags.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  hero capitals 83 px (5.8 percent of screen height), body 17 px (1.2).
 - Layout: 12 px header margin, content 48 px in, hero words left, offer
   card bottom right, two-column chapters, large empty space.
 ## 8. Pointer, sound, phone, load
@@ -92,7 +97,7 @@ Take this:
 - Explain the problem and the cure in one scene with one colour each: the
   change is seen, not argued.
 - Spend one loud colour on whole sheets and on actions.
-- Keep contact in the header on every screen.
+- Keep contact in the desktop header on every screen.
 Go further: end the city story with the visitor's own site size and what
 it would need.
 Not ours:

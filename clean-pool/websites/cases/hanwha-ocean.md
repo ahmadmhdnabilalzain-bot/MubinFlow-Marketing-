@@ -45,8 +45,8 @@ shows its number and the second of its recording.
 | Loader | page change | 2 to 15 s, once 46 | fade | study |
 | Headline rise | load | about 0.3 s | from a mask | timed |
 | Film chip grows | scroll | about 8 s of hand | with hand | study |
-| Ship tab change | pointer | about 1.5 s | eases | study |
-| Tab underline | pointer | about 0.3 s | grows | study |
+| Ship tab change | pointer | about 1.2 s | eases | timed |
+| Tab underline | pointer | about 0.4 s | grows | timed |
 | Photo slideshow | scroll | 0.1 s a picture | hard cuts | study |
 | Camera opening swing | itself | about 1.5 s | soft | study |
 | Scroll camera | scroll | with the hand | eases | not measured |
@@ -73,6 +73,8 @@ not re-timed. Easing curves were not measured.
   #0c0c0c, sea blue #182430, pale model sky #a8b4cc.
 - Type: one rounded geometric sans in sentence case; large two-line
   headlines on the left third.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  hero capitals 98 px (6.8 percent of screen height), body 25 px (1.7).
 - Layout: wide white gutters, words left and picture right or full bleed;
   a numbered side index; chapter marker at the right.
 ## 8. Pointer, sound, phone, load
