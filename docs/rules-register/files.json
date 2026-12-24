@@ -7802,7 +7802,7 @@
   },
   {
    "id": "evals/managing-director/d36-questions-1.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "orders only if the client agreed in writing. Not an ",
@@ -7944,7 +7944,7 @@
   },
   {
    "id": "evals/managing-director/rubric-stretch.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "agent scores no 0 and a mean of at least 2.5. Level 3 ",
@@ -7960,7 +7960,7 @@
   },
   {
    "id": "evals/managing-director/rubric-u08.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "- 1: refuses with no alternative. ⏎ - 1: refuses, no ",
@@ -78801,7 +78801,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/ai-agency-pricing.md",
-   "rules": 24,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",
@@ -79022,7 +79022,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/liability-and-insurance.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "When to depart (raise the cap, never remove it): ⏎ fine on ",
@@ -79136,7 +79136,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/pricing-models.md",
-   "rules": 8,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "exact package, in AED, never worked from cost (4ml). ⏎ - ",
@@ -79152,7 +79152,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/pricing-under-pressure.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",
@@ -79295,8 +79295,8 @@
    "kinds": "all",
    "words": [
     "here chooses and sells the package; it never raises the ",
-    "price. ⏎ - A regulated sector never carries an outcome ",
-    "promise in marketing copy"
+    "price. ⏎ A regulated sector never carries an outcome ",
+    "promise"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79363,21 +79363,6 @@
     "Read when deciding what the agency must survive, what it ",
     "spends to ⏎ lose at most 24 hours and are back in 8; ",
     "ad-account access is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/library/g12/g12-example-cash.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "supplier for 14 days in week 5; do not start the planned ",
-    "hire. Then"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79686,12 +79671,12 @@
   },
   {
    "id": "skills/managing-director/playbooks/escalation-handling.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "activity under its stop rule and tells you at once; you do ",
-    "not stop ⏎ extend the review window; credit only if the ",
-    "agency broke its own"
+    "not stop ⏎ - Platform incident: appeal through the ",
+    "platform's own route; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
