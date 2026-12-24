@@ -18,9 +18,9 @@ links, each `scopes=posting`, `welcome=true`, `handoff=true` for
 Instagram and TikTok. Threads connects through the Instagram login.
 Facebook's picker shows the Page; the owner is an Admin [S2][S23].
 Google Business has no scope trim; a location picker follows
-[S2][S31]. Analytics were not asked for: the owner said no to the
-monthly report, so no own-hours method; the grid stays on starting
-hours [S2].
+[S2][S31]. The café refused read access to its numbers, so there is
+no own-hours method; the grid stays on starting hours and the period
+report is posted against planned only [S2].
 
 **Captions.** The reel caption is 640 characters in English, 590 in
 Arabic. Threads is over its 500 limit, so each Threads entry carries
@@ -123,7 +123,7 @@ hours 7 am to 11 pm daily, and the address.
   the client's WhatsApp link, once, and no more.
 - Not done: no private reply unless the client named it; no hide or
   delete without the owner's say; no reply to a complaint, which goes
-  to the owner's queue the same day.
+  to the client and the account manager the same day.
 - Why not a queue of replies to approve each day: the service answers
   within 15 minutes, any hour, from the confirmed reply sheet; a rule
   on two confirmed details is safer than free text.

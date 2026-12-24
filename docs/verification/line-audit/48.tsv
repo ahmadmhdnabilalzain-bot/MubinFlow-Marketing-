@@ -34,3 +34,29 @@ skills/website-guide/master-guide.md	206	5b68fe5a7351	ae804c791f6f	1	Sets colour
 skills/website-guide/minimum-bar.md	140	3bc255b7e7e9	-	0	Gives 21 pass or fail items against three showcases
 skills/website-guide/premium-brand-site.md	74	542b82e1a7b4	-	0	Checks a premium brand site from concept to speed gates
 skills/website-guide/sources.md	68	cbcbe2427b85	-	0	Records sources of the guide and benchmark
+skills/zernio/SKILL.md	128	a1adaab86ce9	-	0	routes a social agent to the right Zernio file before acting
+skills/zernio/account-model.md	89	7b7298a4a76e	-	0	one profile per client, its ids, API address, keys and billing
+skills/zernio/advanced-methods.md	95	22a0630853d4	aea0b127b60a	1	builds the integration so nothing posts twice or fails unseen
+skills/zernio/analytics.md	131	5cbc24499a70	16bff04990b8	1	reads post metrics and best hours without tripping analytics caps
+skills/zernio/captions-and-first-comment.md	85	14e3e74156cd	-	0	fits one caption per platform and places the link correctly
+skills/zernio/comments-api.md	207	a476cd729ab0	0a8b0307b93b	2	reads and answers comments and DMs on the ads service only
+skills/zernio/connect-flow.md	119	fd119ff75624	-	0	sends the client a one-click link and confirms the account works
+skills/zernio/connect-per-platform.md	114	2c02316688d2	d37e82c9e2be	1	checks each platform's account prerequisites before sending a connect link
+skills/zernio/errors-and-retries.md	123	5dfef419571f	-	0	retries a failed call or post without ever posting it twice
+skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	a052f1fcdcd8	2	copies worked scheduling months for a B2B firm and gym
+skills/zernio/examples-cafe-clinic.md	146	cce5397da15b	e3e1aa224d41	2	copies worked months for a cafe and a clinic, replies included
+skills/zernio/facebook-posting.md	77	606b3df31318	-	0	posts Page feeds, reels and stories within Facebook's limits
+skills/zernio/instagram-posting.md	104	8086462633db	-	0	posts Instagram feed, carousel, reel and story with allowed fields
+skills/zernio/limits-against-native.md	110	d238f864ea91	4a22d2e6f49d	1	refuses promises the publishing route cannot keep against native apps
+skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	-	0	uploads each asset once and checks size, format and ratio
+skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	posts to LinkedIn, YouTube, Threads, X and the rest correctly
+skills/zernio/playbook-schedule-a-month.md	135	4a5f84bd1a5e	d3ef744d237c	3	runs a client's scheduling month from connect to monthly note
+skills/zernio/posting-request.md	100	62f659df126d	-	0	builds the post call and reads the status it gets back
+skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	costs a client's accounts on the workspace ladder against price
+skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	-	0	waits out 429s and spreads catch-ups under the posting caps
+skills/zernio/scheduling-and-queues.md	105	486f80d70034	-	0	enters, approves, moves or stops the month's scheduled posts
+skills/zernio/scopes-and-access.md	107	94e2038b93c2	fd58661d4095	1	asks only for the access areas the client's service needs
+skills/zernio/sources.md	436	3dc1b3e66bcd	-	0	looks up which vendor page backs each tagged Zernio fact
+skills/zernio/tiktok-posting.md	108	abe3f9b838de	-	0	sends TikTok videos and carousels with required consent and dry run
+skills/zernio/time-zones-gulf.md	119	b73a8bb1d2f1	f3f0b965dd0a	2	schedules every post in Dubai time and verifies the stored instant
+skills/zernio/webhooks.md	160	1e51b45f3601	4810bf16b9ca	1	learns post and account outcomes from signed, deduplicated events

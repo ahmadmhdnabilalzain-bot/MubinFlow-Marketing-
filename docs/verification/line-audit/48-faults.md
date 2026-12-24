@@ -32,3 +32,43 @@ Line numbers are those of the text as read.
   not on the install allowlist; now an SPA router in the Vite build.
 - skills/website-guide/master-guide.md:165: the display size range read
   "3rem to 9rem to 10rem"; now a floor of 3rem and a top of 9 to 10rem.
+
+## Zernio
+
+- skills/zernio/advanced-methods.md:75: set next month's slots from best-time
+  after four weeks; settled (4wm) is from 40 posts, the overlay below that.
+- skills/zernio/analytics.md:7: best hours "after four weeks"; now from 40
+  posts.
+- skills/zernio/scopes-and-access.md:42: own-hours "after four weeks", and
+  numbers asked only if the client said yes to a monthly check; the period
+  report is settled, so ask at first connect, drop only on refusal.
+- skills/zernio/playbook-schedule-a-month.md:27: connected with posting
+  only; now posting and read-only numbers, posting alone on refusal.
+- skills/zernio/playbook-schedule-a-month.md:97: analytics added only on a
+  later yes; now asked at the first connect for the period report.
+- skills/zernio/playbook-schedule-a-month.md:112: the gate demanded posting
+  only; now posting and read-only numbers.
+- skills/zernio/examples-b2b-gym.md:16: numbers tied to a yes to a "monthly
+  report"; now to read-only numbers for the period report.
+- skills/zernio/examples-b2b-gym.md:73: gym connected posting only; now with
+  read-only numbers.
+- skills/zernio/examples-cafe-clinic.md:21: the client "said no to the
+  monthly report"; the report is sent either way, so now read access
+  refused and the report is posted against planned.
+- skills/zernio/examples-cafe-clinic.md:126: complaint to "the owner's
+  queue", readable as the agency's owner; now client and account manager.
+- skills/zernio/comments-api.md:80: said X comment events need the inbox on,
+  against the file's own "X does not fire it"; the two vendor pages differ;
+  now stated, and X is polled.
+- skills/zernio/comments-api.md:99: polled platforms "minutes late"; a quiet
+  YouTube or LinkedIn account can take hours (vendor page).
+- skills/zernio/webhooks.md:158: "X comments are not delivered at all";
+  now points to the comments file, where the clash is stated.
+- skills/zernio/connect-per-platform.md:87: a link post "costs more than a
+  month of a low-band account"; false ($0.20 against $6 or $3); reworded.
+- skills/zernio/limits-against-native.md:103: put a Story's link in the
+  first comment; a Story takes none; now the bio.
+- skills/zernio/time-zones-gulf.md:69: claimed the checker flags rows far
+  from the grid time; it does not; now compare by hand.
+- skills/zernio/time-zones-gulf.md:79: claimed the checker flags past dates;
+  it does not; now read every date before queueing.

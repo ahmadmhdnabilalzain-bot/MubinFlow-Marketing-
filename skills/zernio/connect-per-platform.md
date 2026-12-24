@@ -83,8 +83,8 @@ pickers.
   `twitter_passthrough` [S33]. X calls are passed through at X's
   rate: a post is $0.015, or $0.20 with a link [S5][S33].
 - Default for UAE SME clients: do not connect X unless the client
-  already posts there; a link post costs more than a month of a
-  low-band account [judgment].
+  already posts there; the account bills, and every post costs on
+  top, $0.20 with a link [S5] [judgment].
 
 ## Pinterest, Snapchat, Google Business Profile
 
