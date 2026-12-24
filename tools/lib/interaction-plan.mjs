@@ -12,6 +12,15 @@ export const TRIGGERS = ['pointer', 'press', 'back', 'scroll', 'key',
 export const EXPECT = ['change', 'address', 'still'];
 const NEEDED = ['pointer', 'press', 'back', 'key', 'phone', 'reduced'];
 
+/** The owner's rule: code never makes the picture itself. */
+export const CODE_PICTURE = new RegExp('\\b(liquid|fluid|smoke|aurora|blobs?|'
+  + 'particles?|procedural|generative|light patterns?)\\b', 'i');
+export const FROM = ['supplied', 'modelled', 'picture', 'film', 'lettering'];
+export const NO_CODE_PICTURE = 'Code never makes the picture itself '
+  + '(liquid, smoke, aurora, landscape, light patterns, blobs), grounds '
+  + 'and backgrounds included. A scene is built from supplied or properly '
+  + 'modelled objects, real or generated pictures and films, and '
+  + 'lettering; a shader only lights, bends or grades those.';
 const list = (v) => (Array.isArray(v) ? v : []);
 const said = (v, n = 15) => String(v ?? '').trim().length >= n;
 
@@ -27,7 +36,8 @@ export const SELECT_TASK = 'Choose by meaning what the planner must read '
   + 'Read the whole index; a matching word is no reason. Say why for each '
   + 'one you open, and name the nearest ones you did not take, with why. '
   + 'Answer JSON: {"open":[{"id","why"}],"passed":[{"id","why"}]}. Open 2-5 '
-  + 'studies, 2-6 techniques, 0-5 parts, 0-1 guide.';
+  + 'studies, 2-6 techniques, 0-5 parts, 0-1 guide. ' + NO_CODE_PICTURE
+  + ' Open nothing that exists to make a picture by code.';
 
 export const PLAN_TASK = 'Plan the live 3D opening. The client is not asked '
   + 'anything: you decide from the brief, the pick and what you were given. '
@@ -48,7 +58,10 @@ export const PLAN_TASK = 'Plan the live 3D opening. The client is not asked '
   + '"trigger":"' + TRIGGERS.join('|') + '","target":"<CSS selector>",'
   + '"expect":"change|address|still","what":"..."}],"parts":["<part ids '
   + 'used>"],"blender":["<models to render>"],"needsModule":[{"what",'
-  + '"why"}],"used":[{"id":"<opened id>","where":"..."}]}. GSAP, Lenis and '
+  + '"why"}],"used":[{"id":"<opened id>","where":"..."}],'
+  + '"materials":[{"what","from":"' + FROM.join('|') + '"}]}. '
+  + `${NO_CODE_PICTURE} List every object, ground and picture seen in `
+  + 'materials with where it comes from. GSAP, Lenis and '
   + 'OGL are not used. A ready part is placed as a div with '
   + 'data-mf-block="<id>", so a behaviour of that part targets '
   + '[data-mf-block="<id>"]. Whatever no ready part does goes in '
@@ -62,7 +75,9 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + 'scroll, when the three ideas are one '
   + 'act restyled, when a press leads nowhere or has no way back, or when '
   + 'the phone, keyboard or reduced-motion visitor gets a lesser story '
-  + 'with nothing said. Answer JSON: {"score":0,"adjustments":[{"what",'
+  + 'with nothing said. ' + NO_CODE_PICTURE + ' Score under 70 and name '
+  + 'it when any picture, ground or object is made by code or has no '
+  + 'stated source. Answer JSON: {"score":0,"adjustments":[{"what",'
   + '"where","rule"}]}';
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
@@ -115,12 +130,27 @@ function planFieldFaults(p) {
   return out;
 }
 
+function pictureFaults(p) {
+  const rows = list(p.materials);
+  const out = rows.length ? [] : ['no materials: say where each comes from'];
+  for (const m of rows) {
+    if (!said(m?.what, 3) || !FROM.includes(m?.from)) {
+      out.push(`material "${m?.what}": from ${FROM.join(', ')}`);
+    }
+  }
+  const seen = JSON.stringify([p.ideas?.find((i) => i?.id === p.picked),
+    p.plan, rows]);
+  const made = CODE_PICTURE.exec(seen);
+  if (made) out.push(`code would make the picture ("${made[0]}")`);
+  return out;
+}
+
 /** Every reason the plan does not stand. `open`: the opened ids; `own`:
  * { text, asked } when the client or owner had an idea of their own. */
 export function planFaults(p, { open, own }) {
   const ids = new Set(open);
   const out = [...ideaFaults(p ?? {}, ids), ...planFieldFaults(p ?? {}),
-    ...behaviourFaults(p ?? {})];
+    ...behaviourFaults(p ?? {}), ...pictureFaults(p ?? {})];
   if (!said(p?.tool?.why) || !p?.tool?.name) out.push('no tool with a reason');
   if (/\b(gsap|lenis|ogl)\b/i.test(p?.tool?.name ?? '')) {
     out.push('GSAP, Lenis and OGL stay out');

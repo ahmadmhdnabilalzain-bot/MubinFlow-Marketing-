@@ -84,6 +84,16 @@ test('planted: two ideas, unknown source, no way back, no pointer', () => {
   assert.equal(faults(p), '');
 });
 
+test('planted: a picture made by code, or with no source, is refused',
+  () => {
+    assert.match(faults(planOf({ materials: [] })), /no materials/);
+    assert.match(faults(planOf({ materials: [{ what: 'sky', from: 'code' }] })),
+      /from supplied/);
+    const made = planOf();
+    made.plan.rest = 'a liquid ground of light drifts behind the frame';
+    assert.match(faults(made), /code would make the picture \("liquid"\)/);
+  });
+
 test('planted: the client asked for their own idea and lost it', () => {
   const own = { text: 'walk into the shop', asked: true };
   assert.match(faults(planOf(), own), /own idea is not on the table/);

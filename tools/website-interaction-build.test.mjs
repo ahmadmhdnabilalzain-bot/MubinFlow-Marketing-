@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
+import { openingForDesign } from './lib/interaction-build.mjs';
+import { makersFor } from './lib/website-makers.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { scratch } from './lib/interaction-testkit.mjs';
 
@@ -54,3 +56,16 @@ test('planted: the plan reaches the builder and a failed live check is '
   assert.equal(got.ok, false);
   assert.match(got.message, /a press that does nothing/);
 });
+
+test('the design carries the plan and a refused plan stops it',
+  async (t) => {
+    const { ctx } = scratch(t);
+    const got = await openingForDesign(ctx, { live: true,
+      interaction: async () => planned });
+    assert.match(got.note, /press the frame/);
+    const refusal = { ok: false, code: 'refused', message: 'no plan' };
+    const made = await makersFor({ live: true, read, premake: openGate(),
+      ask: () => assert.fail('no call'), interaction: async () => refusal })[
+      'website-design']({ ...ctx, order: { ...ctx.order } });
+    assert.deepEqual(made, refusal);
+  });

@@ -41,7 +41,9 @@ export function planOf(extra = {}) {
     behaviour('b', 'back'), behaviour('k', 'key'), behaviour('m', 'phone'),
     behaviour('r', 'reduced', 'still')],
   parts: ['portal-scene'], blender: [], needsModule: [],
-  used: [{ id: 'study:monet-100', where: 'the way back' }], ...extra };
+  used: [{ id: 'study:monet-100', where: 'the way back' }],
+  materials: [{ what: 'the frame', from: 'modelled' },
+    { what: 'the sand ground', from: 'picture' }], ...extra };
 }
 
 /** A scratch order with a picked card, and its ctx. */

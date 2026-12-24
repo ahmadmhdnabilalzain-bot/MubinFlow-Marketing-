@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './actions.mjs';
 import { catalogue } from './own-module.mjs';
+import { CODE_PICTURE } from './interaction-plan.mjs';
 
 const STUDIES = 'skills/taste/library/websites';
 const LIBRARY = 'skills/web-library';
@@ -40,6 +41,7 @@ function studies(root) {
     });
 }
 
+// a technique that makes the picture by code is not offered (owner)
 function techniques(root) {
   return fs.readdirSync(path.join(root, LIBRARY))
     .filter((f) => /^open-(3d|motion)-.*\.md$/.test(f)).sort()
@@ -48,7 +50,8 @@ function techniques(root) {
         id: `tech:${f.slice(0, -3)}#${title
           .replace(/ \((https?:|github\.com)[^)]*\)$/, '')}`,
         line: `${bullet(body, 'Idea')}; for ${bullet(body, 'Use for')}`,
-        body, file: `${LIBRARY}/${f}` })));
+        body, file: `${LIBRARY}/${f}` })))
+    .filter((e) => !CODE_PICTURE.test(`${e.id} ${e.line}`));
 }
 
 function parts(root) {

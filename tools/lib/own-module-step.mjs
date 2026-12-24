@@ -6,7 +6,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
-import { PASS } from './interaction-plan.mjs';
+import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
 import { withUsage } from './usage.mjs';
 
 export const TRIES = 2;
@@ -19,7 +19,7 @@ export const WRITE_TASK = 'Write one TypeScript module for the built page. '
   + 'touch and keyboard, stands still under prefers-reduced-motion, stops '
   + 'drawing when idle or hidden, and calls no address. It forms no model '
   + 'by code: models are files the Blender road made. '
-  + `${SHARED} Answer with JSON: {"code": "..."}.`;
+  + `${NO_CODE_PICTURE} ${SHARED} Answer with JSON: {"code": "..."}.`;
 export const CODE_REVIEW_TASK = 'You did not write this module. Score it '
   + 'from 0 to 100 against the need, for safety, keyboard, reduced motion, '
   + 'phone and idle cost. Answer with JSON: {"score": n, "adjustments": '
