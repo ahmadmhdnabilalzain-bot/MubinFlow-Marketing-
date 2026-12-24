@@ -42,7 +42,8 @@ is marked Can today; only copy is.
 3. The client's real product and venue: a generated shoe or gym is not
    the product; the app needs a real-photo input path with checks.
 4. Talking heads with lip-sync for 20 to 85 s, in English and Arabic
-   dialects, and Arabic type on screen with native sign-off.
+   dialects, and Arabic type on screen passed by the Arabic
+   gate.
 5. Compositing looks: 3D screens, CGI in real footage, whip-pan and
    speed-ramp edits matched to the beat of licensed music (cleared
    music only).
