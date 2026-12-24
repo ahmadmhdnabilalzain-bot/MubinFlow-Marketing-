@@ -583,7 +583,14 @@
         "fell": "Down {change} ({pct}%)",
         "level": "About level",
         "not-compared": "Not compared",
-        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed.",
+        "season": {
+          "ramadan": "عدد الأيام الواقعة في رمضان: {days}.",
+          "eid": "عدد الأيام الواقعة في إجازة العيد: {days}.",
+          "summer": "عدد الأيام الواقعة في أشهر الصيف: {days}.",
+          "national-day": "عدد الأيام الواقعة حول اليوم الوطني: {days}."
+        },
+        "estimate": "هذا تقدير إلى حين الإعلان الرسمي في الإمارات."
       },
       "pacing": {
         "title": "Behind the previous period: what we added"

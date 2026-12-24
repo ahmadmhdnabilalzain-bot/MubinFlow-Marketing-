@@ -25712,21 +25712,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/period-report.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// taken). Where there is none, it says the cause is not ",
-    "known; it never"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/period-season.ts",
    "rules": 2,
    "kinds": "all",
