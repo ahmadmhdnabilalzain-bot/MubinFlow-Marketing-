@@ -50,10 +50,12 @@ function counted(dir, key) {
   const log = path.join(dir, "makes.jsonl");
   if (!fs.existsSync(log)) return 0;
   return fs.readFileSync(log, "utf8").split("\n").filter(Boolean)
-    .filter((l) => JSON.parse(l).key === key).length;
+    .map((l) => JSON.parse(l)).filter((e) => e.key === key)
+    .reduce((n, e) => n + (e.unsent ? -1 : 1), 0);
 }
 
-/** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
+/** The shelf of one job: { take, count(entry), last(), put(n, entry) }.
+ * An entry counted `unsent` takes back one that never left. */
 export function shelfOf(job) {
   const dir = folder(job);
   const take = Boolean(dir && job.shelf?.take);

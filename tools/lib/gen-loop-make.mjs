@@ -5,6 +5,7 @@
 // each call, and what is on file is judged or taken, never bought again.
 import { LoopRefusal } from "./gen-loop-config.mjs";
 import { shelfOf } from "./gen-loop-shelf.mjs";
+import { UsageRefusal } from "./usage.mjs";
 
 export const MOST_MAKES = 2;
 const ASK = "Judge the made thing below against the same segments and its "
@@ -49,7 +50,13 @@ async function buy(ctx, shelf, at, steps) {
   shelf.count(entry);
   ctx.record.makes.push(entry);
   ctx.ports.making?.(entry);
-  at.made = await steps.render(at.plan);
+  try {
+    at.made = await steps.render(at.plan);
+  } catch (e) {
+    // refused by the spend gate: nothing went, so it is not a make
+    if (e instanceof UsageRefusal) shelf.count({ ...entry, unsent: true });
+    throw e;
+  }
   at.faults = undefined;
   at.filed = at.n;
   shelf.put(at.filed, { plan: at.plan, made: at.made, status: "made" });
