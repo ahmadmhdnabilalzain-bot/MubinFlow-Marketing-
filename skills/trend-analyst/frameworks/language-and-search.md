@@ -31,9 +31,9 @@ routes: see [social search](social-search.md).
 
 - A viral caption in another dialect is a translation job, not a
   copy ([dialect checklist](dialect-checklist.md)): ask for the Arabic
-  editor's read. Gulf Arabic and standard
-  Arabic suit different jobs; the market pack's languages file has
-  the choice rules.
+  editor's read. Our Arabic is formal
+  standard Arabic unless the client asks for a dialect; see the market
+  pack's languages file.
 - Mixed Arabic and English is normal for the young audience; the
   trend's language mix is data for fit: write it in the row.
 - A sound with lyrics in Hindi, Urdu or Tagalog serves a community,

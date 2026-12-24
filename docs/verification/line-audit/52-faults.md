@@ -271,6 +271,15 @@
 - evals/crm-email-specialist/rubric-bar.md, line 48: said to mail, or to plan a
   mail to, people for consent they had not given; now no consent, no mail, and
   consent is asked at the form, till or page (org/settled/README.md).
+
+## Final sweep, part two
+
+- evals/copywriter/rubric-stretch.md line 101. Said: a trained actor reads the
+  radio spot. Now: generated voice or the client's own file. Why: no voice
+  actor is hired; no generated Emirati voice in an ad.
+- evals/copywriter/rubric-stretch.md line 103. Said: talent brief with an
+  Emirati or Gulf accent. Now: Emirati only as the client's own file. Why: no
+  voice actor is hired; no generated Emirati voice in an ad.
 - evals/community-manager/rubric-stretch.md
   line 6. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.

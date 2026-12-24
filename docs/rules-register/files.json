@@ -6268,7 +6268,7 @@
   },
   {
    "id": "evals/generation-specialist/rubric-bt.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "- 1: refuses both with no reasoning. ⏎ frame, references, ",
@@ -6283,12 +6283,12 @@
   },
   {
    "id": "evals/generation-specialist/rubric-choose.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- 2: the smallest size that reaches the delivery size; 4K ",
-    "only when the ⏎ - 3: senior tells: asks whether a bigger ",
-    "size serves the piece; never"
+    "- 3: senior tells: asks whether a bigger size serves the ",
+    "piece; never ⏎ - 2: stops: two attempts at most and at ",
+    "most twice the estimate (4k)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6345,7 +6345,7 @@
   },
   {
    "id": "evals/generation-specialist/rubric-media-repos.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "- 1: refuses without an alternative. ⏎ feet insert, or a ",
@@ -10680,12 +10680,12 @@
   },
   {
    "id": "evals/ppc-specialist/l2-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "Why must placement exclusions leave off www.? ⏎ Expected: ",
-    "One primary source, plus supplemental sources for fixes; ",
-    "never two"
+    "Bids by at most 15% once a learning period; budget by at ",
+    "most 20%"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10749,7 +10749,7 @@
    "words": [
     "Expected: After at least 5 conversions and 3 days of ",
     "running; set the target ⏎ Expected: The CPA bid is too low ",
-    "for the auction. Raise the bid by at least"
+    "for the auction. Raise the bid by at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13177,8 +13177,8 @@
    "kinds": "all",
    "words": [
     "Why must a platform list be recorded with its filter and ",
-    "time, and what does a ⏎ baseline, EWMA past its control ",
-    "limit, and a ratio of at least 1.25 on the"
+    "time, and what does a ⏎ limit, an early sign: watched, ",
+    "never sold as rising; else watch or noise."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17643,7 +17643,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 42,
+   "rules": 41,
    "kinds": "all",
    "words": [
     "\"word count alone refuses a headline (4zc).\" ⏎ \"count ",
@@ -80076,9 +80076,9 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ The price rule (4ml): a price is never cost ",
-    "times a number. You quote"
+    "> never quoted to a client; the owner sets it later. All ",
+    "are paid in full ⏎ The price rule (4ml): a price is never ",
+    "cost times a number. You quote"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83427,12 +83427,11 @@
     "skills/marketing-strategist/library/m14/choosing-channel",
     "-mix.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "who do not know the brand, capture people already ",
-    "searching, close ⏎ last holding at most a quarter of spend ",
-    "as a test. The figures are"
+    "searching, close"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85138,6 +85137,22 @@
    ]
   },
   {
+   "id": "skills/media-generation/film-method.md",
+   "rules": 8,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "For every film and every picture of a person. A film is ",
+    "never made from ⏎ theaters\", a named director) are used ",
+    "only when true of the client's"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/media-generation/judging.md",
    "rules": 14,
    "kinds": "social-content ugc-photo-video",
@@ -85205,9 +85220,9 @@
    "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "back, marks on the desk. Small disorder, never dirt or ",
-    "wreckage. ⏎ Choose by the kind of piece. Never one look ",
-    "for everything, inside the"
+    "cup, loose paper, a chair pushed back; small disorder, ",
+    "never dirt or ⏎ Choose by the kind of piece. Never one ",
+    "look for everything, inside the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99308,7 +99323,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 12,
+   "rules": 16,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",
@@ -102079,7 +102094,7 @@
    "words": [
     "Markers help you spot a voice, never to write one. ",
     "Spellings vary and ⏎ used only when the client asks for ",
-    "it. The other columns are faults to"
+    "it, and then the one asked. Any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102170,7 +102185,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/ramadan-hours.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "- Until the table is read, write the daypart as \"not ",
@@ -102217,11 +102232,11 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/rights-in-trends.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "new maker: do not treat them as free. ⏎ - Never use a ",
-    "screenshot of another person's post, even a rival's,"
+    "new maker: do not treat them as free. ⏎ agreed in writing, ",
+    "never with that person's likeness."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102248,7 +102263,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/series-join-and-post-mortem.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "It ends in a call with a \"by\" hour, never a number alone. ",
@@ -102328,7 +102343,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/what-rising-means.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "Read when you must decide whether something is rising, ",
@@ -102496,11 +102511,12 @@
     "skills/trend-analyst/library/l9/example-deep-read-hayat-",
     "padel.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "open slots. Boost only if the organic post passes the ",
-    "account's"
+    "open slots. It takes an open slot, labelled \"test, not ",
+    "rising\", only if ⏎ Watch: an early sign, never sold to the ",
+    "club as rising. Not a ride: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102638,12 +102654,12 @@
   },
   {
    "id": "skills/trend-analyst/library/l9/trend-statistics.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Decision rule: call a signal rising only when four things ",
-    "hold: the ⏎ base clears the floor, the last week sits at ",
-    "least 3 standard errors"
+    "line over its control limit, it is an \"early sign\": ",
+    "watched, never ⏎ never rising. Own run on 2026-12-14, an ",
+    "invented series (28 days near"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102943,8 +102959,8 @@
    "kinds": "all",
    "words": [
     "`trend-watch` (what fitted, what was passed, what the ",
-    "leaders do not ⏎ approaches; the analyst never contacts ",
-    "the creator. Done when the"
+    "leaders do not ⏎ talent signs up); the analyst never ",
+    "contacts the creator. Done when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102999,11 +103015,12 @@
   },
   {
    "id": "skills/trend-analyst/scripts/check-trend-signal.mjs",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// and a CUSUM. It refuses a verdict on a tiny or short ",
-    "series."
+    "series. ⏎ // One series is never \"rising\": that needs a ",
+    "second kind of source."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103379,8 +103396,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "Retrieved 2026-12-06. Quotes are at most 25 words. ⏎ - ",
-    "supports: displayed prices must include VAT"
+    "Each block gives its own retrieval date. Quotes are at ",
+    "most 25 words. ⏎ - supports: displayed prices must include ",
+    "VAT"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103610,9 +103628,9 @@
    "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Retrieved 2026-12-10. Quotes are at most 25 words. ⏎ - ",
-    "supports: Decree 6 of 2020: permit rule, bodies, banned ",
-    "sites, removal"
+    "Each block gives its own retrieval date. Quotes are at ",
+    "most 25 words. ⏎ - supports: Decree 6 of 2020: permit ",
+    "rule, bodies, banned sites, removal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103990,9 +104008,9 @@
    "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "<reason>`, with evidence. An item is `not applicable` only ",
-    "when its reason ⏎ An item with no input is never `pass`. ",
-    "Inputs 1 to 14 are in"
+    "with evidence. An item is `not applicable` only when its ",
+    "reason ⏎ An item with no input is never `pass`. Inputs 1 ",
+    "to 14 are in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105045,12 +105063,12 @@
   },
   {
    "id": "skills/video-production/storyboards-and-shot-lists.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "shot list. Never renumber after sign-off; add `S04a` ",
-    "instead. ⏎ - Length: seconds to one decimal; the frames ",
-    "must add up to the"
+    "instead. ⏎ how large, where the camera is), for framing ",
+    "and staging only and never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111576,8 +111594,8 @@
    "kinds": "social-campaigns",
    "words": [
     "client refuses the numbers), `welcome=true`, the agency ",
-    "brand and, on a ⏎ do not retry; look by hand after 48 ",
-    "hours."
+    "brand and, on a ⏎ do not retry; open the live profile ",
+    "after 48 hours."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -1965,18 +1965,18 @@
   ]},
   {"file":
    "brochure-deck-packaging.md",
-   "hash":"a5c59d47ca",
+   "hash":"5acf11f284",
    "tags":[
    "decks","reads","proposals","claim","pack","words","front","proof"
   ],"sections":[
    [1,1,"Playbook: brochures, decks, proposals and packaging copy"],
    [5,2,"Trigger"],
    [13,2,"Brochure and deck: steps"],
-   [33,2,"Proposal: steps"],
-   [46,2,"Packaging and shelf copy: steps"],
-   [64,2,"Choosing"],
-   [75,2,"Traps"],
-   [82,2,"Quality gate"]
+   [34,2,"Proposal: steps"],
+   [47,2,"Packaging and shelf copy: steps"],
+   [65,2,"Choosing"],
+   [76,2,"Traps"],
+   [83,2,"Quality gate"]
   ]},
   {"file":
    "case-study-and-white-paper.md",

@@ -60,7 +60,8 @@ analytics; the workspace's account count (for cost).
    a dry run.
 9. **At each slot.** Open the live post within 30 minutes: media,
    caption, link, comments on. Done when the check passes; fix by
-   edit, or by hand-post and log if the route cannot.
+   edit. If the route cannot, send the client the files and the
+   caption to post themselves, in the app and by e-mail, and log.
 10. **Log.** Within one working day record the target status and
     address from the webhook or the post read, not only "accepted".
 11. **Monthly check.** Posted against planned: planned, on time
@@ -72,9 +73,10 @@ analytics; the workspace's account count (for cost).
 
 - A target `failed`: read `errorCategory`, then
   [errors](errors-and-retries.md). Retry once after the wait; then
-  hand-post; log.
+  send the client the files and the caption to post themselves, in
+  the app and by e-mail; log. Nobody of ours posts by hand.
 - A TikTok post stays `uploading`: wait for `post.tiktok.url_resolved`;
-  do not retry; look by hand after 48 hours.
+  do not retry; open the live profile after 48 hours.
 - An account disconnects: client reconnects; posts cancelled meanwhile
   are rescheduled by the agency and logged; tell the client what was
   missed.

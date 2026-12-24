@@ -146,7 +146,7 @@
   ]},
   {"file":
    "errors-and-retries.md",
-   "hash":"7b72760572",
+   "hash":"bc6ada7773",
    "tags":[
    "post","retries","errors","platform","fails","account","read","codes"
   ],"sections":[
@@ -156,9 +156,9 @@
    [17,2,"Read the error"],
    [36,2,"Idempotency"],
    [66,2,"Retry a failed post"],
-   [94,2,"Codes worth knowing"],
-   [111,2,"Pre-flight"],
-   [117,2,"Failure modes"]
+   [95,2,"Codes worth knowing"],
+   [112,2,"Pre-flight"],
+   [118,2,"Failure modes"]
   ]},
   {"file":
    "examples-b2b-gym.md",
@@ -272,25 +272,26 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"17a09f4336",
+   "hash":"fc4f558dcf",
    "tags":[
-   "posts","client","platforms","done","accounts","time","first","hours"
+   "posts","client","platforms","done","accounts","time","caption",
+   "first"
   ],"sections":[
    [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [21,2,"Steps"],
-   [71,2,"Decision points"],
-   [87,2,"Choosing"],
-   [104,2,"Safe-stop"],
-   [110,2,"Quality gate"],
-   [120,2,"Output"],
-   [126,2,"Failure modes"],
-   [134,2,"Effort"]
+   [72,2,"Decision points"],
+   [89,2,"Choosing"],
+   [106,2,"Safe-stop"],
+   [112,2,"Quality gate"],
+   [122,2,"Output"],
+   [128,2,"Failure modes"],
+   [136,2,"Effort"]
   ]},
   {"file":
    "posting-request.md",
-   "hash":"b859fd624b",
+   "hash":"a1c84b99dc",
    "tags":[
    "post","publish","failed","platform","field","read","scheduledfor",
    "scheduling"
@@ -302,8 +303,8 @@
    [41,2,"The status you get"],
    [58,2,"Settings that win"],
    [66,2,"What you may do in each state"],
-   [84,2,"Bulk"],
-   [91,2,"Failure modes"]
+   [85,2,"Bulk"],
+   [92,2,"Failure modes"]
   ]},
   {"file":
    "pricing-and-cost.md",

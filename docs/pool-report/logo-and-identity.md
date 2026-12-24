@@ -32,7 +32,7 @@ Ingest journal: 397 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6110 KB |
+| craft | 919 | 6111 KB |
 | taste | 141 | 393 KB |
 | studies | 2261 | 11050 KB |
 | review-bar | 208 | 1102 KB |

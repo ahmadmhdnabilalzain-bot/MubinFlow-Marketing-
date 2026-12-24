@@ -55,7 +55,8 @@ they test nothing.
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
    layout, the clean area and the voice change. The Arabic is laid by the
    renderer ([rule](../frameworks/arabic-in-images.md)). For voice, make the
-   Arabic voice-over its own asset, paced 2.5 to 3 words a second, and re-run
+   Arabic voice-over its own asset, planned at about 2 words a second and
+   then timed, and re-run
    lip sync per language (the host's dubbing lists Arabic `ara`; its quality is
    not proven here) [S31][judgment]. The Arabic passes the attested-usage voice
    step.

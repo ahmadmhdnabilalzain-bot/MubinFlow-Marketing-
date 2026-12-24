@@ -28,7 +28,7 @@ skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf
 skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
 skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric
 skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	c5f7ec940a59	3	run a page's measured rows from brief to hand-in
-skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	0f7042949828	3	score speed, matrix, diff, access, links and data
+skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	8e9165bc48ea	3	score speed, matrix, diff, access, links and data
 skills/quality-reviewer/library/review-method/acceptance-sampling.md	141	2f6983327431	54399ba97a83	1	choose a sample plan from two risk points
 skills/quality-reviewer/library/review-method/approach-fit.md	108	42bb8de127e5	2c7b1337d7f6	1	test a plan's approach and its rejected alternatives
 skills/quality-reviewer/library/review-method/arabic-proof-rows.md	145	63e302b0bfd7	09240c74e84f	2	proofread Arabic in four passes before release
@@ -74,7 +74,7 @@ skills/quality-reviewer/templates/review-design-deliverable.md	73	964858d81c91	-
 skills/quality-reviewer/templates/review-finished-film.md	80	0b2ae18f0727	-	0	write a film audit by destination and timecode
 skills/quality-reviewer/templates/review-generation-plan.md	61	3b1a654b15f2	-	0	write the plan review with shares and fixes
 skills/quality-reviewer/tools.md	147	bdb570fb9c7c	a28b612662f8	2	know which tools and measures the reviewer may use
-skills/quality-reviewer/uae.md	169	aa8579ac0fb4	c6e4a2422a93	1	run the four cultural questions on each asset
+skills/quality-reviewer/uae.md	169	aa8579ac0fb4	671392d5871b	1	run the four cultural questions on each asset
 skills/scrapecreators/SKILL.md	122	43a99882e34d	063275595c5e	4	held pack: rules before any paid public-data call
 skills/scrapecreators/ad-libraries.md	98	b51bb058cf3c	09c37674db4e	3	read a rival's running ads and their limits
 skills/scrapecreators/adapter.md	137	5db8016c093f	-	0	the product's public-figures port, bounds and gaps

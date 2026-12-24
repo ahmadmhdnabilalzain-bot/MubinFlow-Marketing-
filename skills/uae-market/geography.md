@@ -74,7 +74,7 @@ Names from general knowledge; check them against the client's signage
 - District or radius around a branch: fits retail and clinics; name
   the district as the client's signage writes it, in Arabic and English.
 - Workplace targeting: fits Dubai, where the day population is about a
-  million larger than the night population; not a fit for residential
+  million larger than the night population [S61]; not a fit for residential
   services.
 - Address data: collect the Makani entrance number for Dubai branches
   and the Onwani number for Abu Dhabi, plus a pin on the map listing.
