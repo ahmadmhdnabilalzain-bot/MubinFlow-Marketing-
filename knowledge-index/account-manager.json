@@ -1159,15 +1159,14 @@
   ]},
   {"file":
    "remote-meetings.md",
-   "hash":"8d3a53e237",
+   "hash":"d7a6efcaaa",
    "tags":[
-   "meetings","client","record","calls","consent","decision","notes",
-   "whatsapp"
+   "records","meetings","calls","client","asks","hold","advice","agent"
   ],"sections":[
    [1,1,"Online and hybrid client meetings"],
-   [12,2,"Method"],
-   [35,2,"WhatsApp calls"],
-   [39,2,"Choosing"]
+   [11,2,"What a client's own practice may involve"],
+   [19,2,"Choosing"],
+   [29,2,"Record"]
   ]},
   {"file":
    "renewal.md",

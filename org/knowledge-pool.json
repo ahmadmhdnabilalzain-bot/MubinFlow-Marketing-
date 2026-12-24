@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677158
+   "bytes": 15676294
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200431
+   "bytes": 11199490
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887267
+   "bytes": 12886339
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849224
+   "bytes": 13848186
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249716
+   "bytes": 11250018
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130866
+   "bytes": 6131168
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525297
+   "bytes": 10525586
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571928
+   "bytes": 6572230
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168579
+   "bytes": 11168868
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174516
+   "bytes": 10174866
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434689
+   "bytes": 5433761
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492610
+   "bytes": 4491753
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527946
+   "bytes": 1528010
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410780
+   "bytes": 1410844
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1515182
+   "bytes": 1515246
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457562
+   "bytes": 1457626
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562297
+   "bytes": 1562361
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487983
+   "bytes": 1488047
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -12761,9 +12761,9 @@
       "remote-meetings.md": [
        "Online and hybrid client meetings",
        "Advice only: we hold no meetings or calls with...",
-       "47ea988a5ca3eec5",
+       "a216e9ac7fc52338",
        "studies",
-       2202
+       1317
       ],
       "renewal.md": [
        "Renewal and retention motion",
@@ -14416,9 +14416,9 @@
       "fire-smoke-explosions.md": [
        "Fire, smoke and explosions: Mantaflow, VDB and...",
        "Verified: 2026-12-14 (read in full; Blender 5.3...",
-       "f8e19fc9aaa7d0f5",
+       "3ac41a3d6e8fa36e",
        "studies",
-       9632
+       9583
       ],
       "index.md": [
        "Vehicles and action: index",
@@ -14451,9 +14451,9 @@
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
        "Verified: 2026-12-14 (read in full). Extension...",
-       "1a3e17d64b9fab76",
+       "85f45268b3093a6a",
        "studies",
-       8682
+       8660
       ],
       "shooter-style-action.md": [
        "Shooter-style action: flashes, tracers, sparks,...",
@@ -15948,9 +15948,9 @@
       "brand-audit.md": [
        "Brand audit: logo, voice, claims, gaps and lice...",
        "Use when a client brings existing brand materia...",
-       "5687dcad024454b3",
+       "57405c4f39a7217b",
        "studies",
-       2852
+       2834
       ],
       "client-due-diligence.md": [
        "Client due diligence: identity, ownership, sanc...",
@@ -15969,9 +15969,9 @@
       "competitor-baseline.md": [
        "Competitor and market baseline: share of search...",
        "Use at intake, once the client names rivals, to...",
-       "07518bb15b7498c1",
+       "71ef97ca62d2c3b0",
        "studies",
-       2558
+       2540
       ],
       "conflicts-log.md": [
        "Conflicts and exclusivity log at intake",
@@ -20199,9 +20199,9 @@
      "vendor-benchmarking.md": [
       "Vendor benchmarking, quote terms and savings ra...",
       "Verified: 2026-12-13. Read when a provider's pr...",
-      "00eb78d7cce77b3b",
+      "d74e6b56409188e8",
       "craft",
-      6453
+      6510
      ]
     },
     "g3-index.md": [
@@ -22120,9 +22120,9 @@
       "hubspot-reference.md": [
        "HubSpot reference: objects, properties, workflo...",
        "Verified: 2026-12-13",
-       "e6be002809563e87",
+       "70c7eea3e5c5db4f",
        "studies",
-       3730
+       3716
       ],
       "identity-and-cdp.md": [
        "Identity resolution and customer data platforms",
@@ -22148,9 +22148,9 @@
       "integrations.md": [
        "Integrations playbook: Zapier, Make, n8n and we...",
        "Verified: 2026-12-13",
-       "2b7d73b1f168eaf0",
+       "8991f8fe297f30bd",
        "studies",
-       3743
+       3703
       ],
       "mjml-build.md": [
        "MJML: build responsive email from a short markup",
@@ -22232,9 +22232,9 @@
       "zoho-reference.md": [
        "Zoho CRM reference: modules, API credits, workf...",
        "Verified: 2026-12-13; assignment, duplicate set...",
-       "0429552dca469baf",
+       "758d6c01c4af996d",
        "studies",
-       4876
+       4820
       ]
      }
     },
@@ -25592,9 +25592,9 @@
      "take-in-from-generation.md": [
       "Playbook: the hand-off from generation to the t...",
       "Verified: 2026-12-14",
-      "40b02cc1b0feaaf0",
+      "83826bb209276436",
       "craft",
-      4579
+      4627
      ],
      "take-in-the-assets.md": [
       "Playbook: take in the assets",
@@ -29458,9 +29458,9 @@
       "editable-masters-and-tools.md": [
        "Framework: editable masters and the outside tools",
        "Verified: 2026-12-14",
-       "672acae05cda65ab",
+       "d5d9551422235a0e",
        "studies",
-       4771
+       4705
       ],
       "gulf-identity-cases.md": [
        "Framework: Gulf government and heritage identit...",
@@ -29486,16 +29486,16 @@
       "index.md": [
        "Index: unit M15, words, pictures, history, Gulf...",
        "Verified: 2026-12-14",
-       "a3439f0eeda97e7d",
+       "ac5c9781ae7d4dc0",
        "studies",
-       2060
+       2054
       ],
       "playbook-edit-ready-master.md": [
        "Playbook: hand over an edit-ready master",
        "Verified: 2026-12-14",
-       "f85d046f46333fa4",
+       "a4e2aaef0c2792fa",
        "studies",
-       3965
+       3953
       ],
       "playbook-voice-and-image-rules.md": [
        "Playbook: write the voice card and the image rules",
@@ -33803,16 +33803,16 @@
      "bottleneck-tharwa.md": [
       "Example: bottleneck finding for Tharwa Advisory...",
       "Client: Tharwa Advisory (fixture client 4). Lin...",
-      "e52478bf132afe04",
+      "262c9d047bf186a1",
       "studies",
-      3985
+      4001
      ],
      "capacity-bias-abu-dhabi.md": [
       "Worked example: the estimating-bias check (Najm...",
       "Invented agency, invented figures. Use it with",
-      "90b0b847cc31fc31",
+      "0bba8bf0d1a2ffcc",
       "studies",
-      2303
+      2351
      ],
      "change-price-sharjah.md": [
       "Worked example: the price of the out-of-scope h...",
@@ -33931,7 +33931,7 @@
      "api-limits-and-errors.md": [
       "AI provider limits and errors (spend, ramp, size)",
       "Verified: 2026-12-14 (re-read against the Claud...",
-      "a0eec837374b1f01",
+      "a50b008da88a2002",
       "craft",
       6472
      ],
@@ -33966,9 +33966,9 @@
      "corporate-admin-calendar.md": [
       "UAE corporate administration calendar",
       "Verified: 2026-12-10",
-      "b5982e8cde402f7d",
+      "3ed6ce13ccbf46e4",
       "craft",
-      7157
+      7146
      ],
      "flow-metrics.md": [
       "Flow metrics",
@@ -34207,9 +34207,9 @@
      "capacity-planning.md": [
       "Workload and capacity planning",
       "campaign peak (Ramadan, Eid, December gifting,...",
-      "88c20ba6d7484f35",
+      "ec34767296504afc",
       "craft",
-      12030
+      12082
      ],
      "client-offboarding.md": [
       "Client offboarding and handback",
@@ -34249,9 +34249,9 @@
      "incident-response.md": [
       "Incident response",
       "suspended; a suspected data incident (wrong rec...",
-      "f2716c6880c4328c",
+      "74ddce43aeea238b",
       "craft",
-      13071
+      13059
      ],
      "meeting-retro.md": [
       "Playbook: chair a retrospective",
@@ -34326,9 +34326,9 @@
      "tool-governance.md": [
       "Tool stack governance",
       "Verified: 2026-12-14. Seats, data terms and exi...",
-      "8c8d7be8bc09a78d",
+      "46631a45c4e23ca0",
       "craft",
-      3157
+      3181
      ],
      "usage-recording.md": [
       "Playbook: usage recording",
@@ -34347,9 +34347,9 @@
      "watch-rules.md": [
       "Watch rules: what is watched, when it alerts, w...",
       "Verified: 2026-12-11",
-      "4d36e4187168bad2",
+      "0f7490b6eaac2627",
       "craft",
-      5370
+      5376
      ],
      "website-launch-signoff.md": [
       "Playbook: sign off a website launch",
@@ -36843,9 +36843,9 @@
      "budget-and-commercials.md": [
       "Budget, forecast and revenue recognition",
       "Role split: the Project Manager owns the projec...",
-      "f9a8ba58fa1fcbf4",
+      "632430b3aa6c7faa",
       "craft",
-      10100
+      10159
      ],
      "capacity-and-flow.md": [
       "Capacity and flow",
@@ -37322,9 +37322,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "4fa2831acf5e4192",
+      "29a13db055aa8689",
       "craft",
-      6586
+      6713
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
@@ -37766,9 +37766,9 @@
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
       "Read before you accept a sample size, agree to...",
-      "ddf2553e8990d10f",
+      "00589ca6ad037089",
       "review-bar",
-      7288
+      7335
      ],
      "severity-and-the-budget.md": [
       "Severity and the budget",
@@ -37834,9 +37834,9 @@
       "design-print-qa.md": [
        "Design and print QA: type, layout, preflight an...",
        "Read with the [design review checklist](../../c...",
-       "9c6600b16ca22b80",
+       "df7b63facfbe7d7e",
        "review-bar",
-       10308
+       10325
       ],
       "index.md": [
        "Measured QC: index",
@@ -47058,9 +47058,9 @@
       "3d-engine-choice.md": [
        "3D engine and renderer choice",
        "Use when a site needs real-time 3D and you must...",
-       "b34c7d97e5ee4597",
+       "acaab26b0cab0dc5",
        "studies",
-       9605
+       9637
       ],
       "3d-gltf-pipeline.md": [
        "glTF pipeline: Blender to a fast .glb",
@@ -47200,9 +47200,9 @@
       "repos-w2.md": [
        "Open-source libraries for motion, scroll and tr...",
        "Use when choosing a library for motion, smooth...",
-       "d3b046762b9a062f",
+       "997d9e26592975c9",
        "studies",
-       7052
+       7084
       ],
       "rive-lottie.md": [
        "Rive and Lottie: which, how heavy, and how to m...",
@@ -48405,9 +48405,9 @@
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",
      "Verified: 2026-12-14",
-     "89884de598bb96a1",
+     "eb76219a6ab53f42",
      "craft",
-     4595
+     4582
     ],
     "scheduling-and-queues.md": [
      "Scheduling and queues",

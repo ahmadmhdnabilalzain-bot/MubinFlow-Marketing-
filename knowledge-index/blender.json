@@ -1781,7 +1781,7 @@
   ]},
   {"file":
    "fire-smoke-explosions.md",
-   "hash":"db9f225e99",
+   "hash":"ae2cbb4eaf",
    "tags":[
    "smoke","fire","s600","bakes","domain","judgment","noise","time"
   ],"sections":[
@@ -1795,8 +1795,8 @@
    [132,2,"Shading and render"],
    [153,2,"Caches"],
    [167,2,"Alternatives"],
-   [183,2,"FFmpeg finish"],
-   [190,2,"Quality gate"]
+   [181,2,"FFmpeg finish"],
+   [188,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1867,7 +1867,7 @@
   ]},
   {"file":
    "repos-vehicles-action.md",
-   "hash":"6da306f57d",
+   "hash":"8dc880a44d",
    "tags":[
    "blender","licence","https","extension","gpl-3","verdicts","gives",
    "link"
@@ -1885,14 +1885,14 @@
    [97,3,"sketch3d FX (explosions)"],
    [104,3,"create-tracked-cameras"],
    [110,3,"FLIP Fluids demo"],
-   [118,3,"Poly Haven and ambientCG"],
-   [124,2,"Study only (method, no code copied)"],
-   [126,3,"BlastFX (OpenSimFX)"],
-   [134,3,"blender-cars (MrGipso)"],
-   [143,3,"Houdini destruction guide (SideFX)"],
-   [147,2,"Reject"],
-   [163,2,"Not read"],
-   [168,2,"Re-read and Choosing (2026-12-14)"]
+   [117,3,"Poly Haven and ambientCG"],
+   [123,2,"Study only (method, no code copied)"],
+   [125,3,"BlastFX (OpenSimFX)"],
+   [133,3,"blender-cars (MrGipso)"],
+   [142,3,"Houdini destruction guide (SideFX)"],
+   [146,2,"Reject"],
+   [162,2,"Not read"],
+   [167,2,"Re-read and Choosing (2026-12-14)"]
   ]},
   {"file":
    "shooter-style-action.md",

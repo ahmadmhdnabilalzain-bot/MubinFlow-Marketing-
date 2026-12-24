@@ -792,7 +792,7 @@
   ]},
   {"file":
    "vendor-benchmarking.md",
-   "hash":"74161b25fb",
+   "hash":"0e2d578bc0",
    "tags":[
    "price","cost","vendor","rate","quote","same","savings","terms"
   ],"sections":[
@@ -801,8 +801,8 @@
    [41,2,"Landed cost"],
    [59,2,"Quote terms"],
    [86,2,"Negotiating with vendors"],
-   [99,2,"Savings ranking"],
-   [119,2,"Choosing"]
+   [100,2,"Savings ranking"],
+   [120,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g5","files":[

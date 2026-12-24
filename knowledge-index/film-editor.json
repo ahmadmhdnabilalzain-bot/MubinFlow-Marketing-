@@ -1760,7 +1760,7 @@
   ]},
   {"file":
    "take-in-from-generation.md",
-   "hash":"109753e4ac",
+   "hash":"559821bef9",
    "tags":[
    "clip","frame","generation","attempt","return","director","fault",
    "accept"
@@ -1769,9 +1769,9 @@
    [15,2,"What you receive per clip"],
    [35,2,"What you check before cutting"],
    [55,2,"How a fault goes back"],
-   [72,2,"Quality gate"],
-   [77,2,"Failure modes"],
-   [84,2,"Choosing"]
+   [73,2,"Quality gate"],
+   [78,2,"Failure modes"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "take-in-the-assets.md",

@@ -306,7 +306,7 @@
   ]},
   {"file":
    "bottleneck-tharwa.md",
-   "hash":"56ad9f2787",
+   "hash":"4b64feb47d",
    "tags":[
    "weekly","review","drafts","output","queue","stage","agent","dates"
   ],"sections":[
@@ -320,7 +320,7 @@
   ]},
   {"file":
    "capacity-bias-abu-dhabi.md",
-   "hash":"97e0d5d7aa",
+   "hash":"437900adcc",
    "tags":[
    "hours","cent","load","estimate","mean","planning","ratios","step"
   ],"sections":[
@@ -586,9 +586,9 @@
   ]},
   {"file":
    "api-limits-and-errors.md",
-   "hash":"f809955e58",
+   "hash":"d4e358858a",
    "tags":[
-   "limits","codes","errors","spend","request","tier","rate","retries"
+   "limits","codes","errors","spend","tier","request","rate","retries"
   ],"sections":[
    [1,1,"AI provider limits and errors (spend, ramp, size)"],
    [9,2,"Spend-limit error: exact values [S38600][S38601]"],
@@ -662,7 +662,7 @@
   ]},
   {"file":
    "corporate-admin-calendar.md",
-   "hash":"a34dc84ccc",
+   "hash":"28e52f1d94",
    "tags":[
    "date","accountant","calendar","monthly","corporate","january",
    "agency","days"
@@ -677,7 +677,7 @@
    [95,3,"E-invoicing readiness"],
    [106,2,"Roles and tools"],
    [122,2,"Worked example (the agency's January)"],
-   [135,2,"Failure modes"]
+   [134,2,"Failure modes"]
   ]},
   {"file":
    "flow-metrics.md",
@@ -1109,7 +1109,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"046a0bdeed",
+   "hash":"2d5e5f740d",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"02aa24a751",
+   "hash":"f22586c17c",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1202,15 +1202,15 @@
    [29,2,"Roles"],
    [38,2,"First 30 minutes"],
    [54,2,"Order of recovery (fix, test, then outward) [judgment]"],
-   [94,2,"By type"],
-   [123,2,"Replay after an outage"],
-   [143,2,"Wrong post, step by step"],
-   [195,2,"Blameless review"],
-   [203,2,"Templates"],
-   [208,3,"Holding message (the account manager sends it)"],
-   [227,3,"Review record (within five working days)"],
-   [244,2,"Failure modes"],
-   [256,2,"Choosing"]
+   [93,2,"By type"],
+   [122,2,"Replay after an outage"],
+   [142,2,"Wrong post, step by step"],
+   [194,2,"Blameless review"],
+   [202,2,"Templates"],
+   [207,3,"Holding message (the account manager sends it)"],
+   [226,3,"Review record (within five working days)"],
+   [243,2,"Failure modes"],
+   [255,2,"Choosing"]
   ]},
   {"file":
    "meeting-retro.md",
@@ -1382,7 +1382,7 @@
   ]},
   {"file":
    "tool-governance.md",
-   "hash":"ca5d73b3df",
+   "hash":"d8d758a779",
    "tags":[
    "tool","data","access","done","inventory","every","terms","days"
   ],"sections":[
@@ -1423,7 +1423,7 @@
   ]},
   {"file":
    "watch-rules.md",
-   "hash":"3275dbe983",
+   "hash":"85d91a0df9",
    "tags":[
    "alerts","rules","budget","client","watch","cause","queue","spend"
   ],"sections":[
@@ -1431,10 +1431,10 @@
    [16,2,"What this is built on"],
    [28,2,"The default rules"],
    [44,2,"Who is told"],
-   [57,2,"What a senior does, in order"],
-   [81,2,"Hard stop and who is woken"],
-   [102,2,"Decision points"],
-   [110,2,"Limits"]
+   [56,2,"What a senior does, in order"],
+   [80,2,"Hard stop and who is woken"],
+   [101,2,"Decision points"],
+   [109,2,"Limits"]
   ]},
   {"file":
    "website-launch-signoff.md",

@@ -346,7 +346,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "budget-and-commercials.md",
-   "hash":"6b408fd570",
+   "hash":"5d5010196f",
    "tags":[
    "days","costs","cent","forecast","planned","budget","spend","manager"
   ],"sections":[
@@ -1385,9 +1385,9 @@
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"a6be18757f",
+   "hash":"397741179c",
    "tags":[
-   "supplier","date","manager","brief","number","booking","quote","needs"
+   "supplier","date","manager","brief","number","booking","needs","quote"
   ],"sections":[
    [1,1,"Supplier and vendor booking"],
    [31,2,"Steps"],

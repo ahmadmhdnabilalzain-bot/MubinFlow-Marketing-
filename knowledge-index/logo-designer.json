@@ -1269,17 +1269,17 @@
  {"dir":"library/m15","files":[
   {"file":
    "editable-masters-and-tools.md",
-   "hash":"4fa28ed457",
+   "hash":"9f9b01f6c5",
    "tags":[
    "masters","tools","file","exported","here","text","checks","colours"
   ],"sections":[
    [1,1,"Framework: editable masters and the outside tools"],
    [5,2,"When to use"],
    [14,2,"The method"],
-   [62,2,"Starting points"],
-   [68,2,"Depart"],
-   [74,2,"Traps"],
-   [81,2,"Choosing"]
+   [61,2,"Starting points"],
+   [67,2,"Depart"],
+   [73,2,"Traps"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "gulf-identity-cases.md",
@@ -1327,7 +1327,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f7b8cd005f",
+   "hash":"8a045f175e",
    "tags":[
    "masters","pages","sources","checks","here","test","voice","beside"
   ],"sections":[
@@ -1336,11 +1336,11 @@
    [24,2,"Playbooks"],
    [29,2,"Script, evals, sources"],
    [35,2,"What was run here, 14 Dec 2026"],
-   [43,2,"What could not be read"]
+   [42,2,"What could not be read"]
   ]},
   {"file":
    "playbook-edit-ready-master.md",
-   "hash":"fa7d14dc2e",
+   "hash":"6c39ff6db8",
    "tags":[
    "files","master","tool","mark","text","client","fonts","colour"
   ],"sections":[

@@ -8287,7 +8287,7 @@
       "id": "quality-reviewer",
       "path": "skills/quality-reviewer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 13,
         "frameworks": 28,

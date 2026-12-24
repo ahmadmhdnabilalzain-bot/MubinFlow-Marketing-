@@ -45921,8 +45921,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "Never used with clients. A client who wants one is sent to ",
-    "the app."
+    "The trap: a recording nobody asked about; do not keep it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87715,21 +87714,6 @@
     "Drafts do not carry a source and a date, so the reviewer ⏎ ",
     "Drafts must carry a facts box (each figure, its source, ",
     "the date"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/operations-manager/examples/capacity-bias-abu-dhabi.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "Director settles the spend. Without cover, say the new ",
-    "date and do not"
    ],
    "check": "review",
    "reasonKey": "guidance",

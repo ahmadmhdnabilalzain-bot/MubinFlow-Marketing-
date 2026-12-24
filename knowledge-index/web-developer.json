@@ -5024,7 +5024,7 @@
   ]},
   {"file":
    "3d-engine-choice.md",
-   "hash":"70b2528958",
+   "hash":"3cf23dc5f5",
    "tags":[
    "scene","engine","three","imports","canvas","const","asset","webgpu"
   ],"sections":[
@@ -5035,9 +5035,9 @@
    [68,2,"WebGL or WebGPU, today"],
    [97,2,"Engines beside three.js: minimal loaders that ran"],
    [156,2,"Spline and no-code scenes"],
-   [171,2,"Quality gate"],
-   [178,2,"Choosing"],
-   [192,2,"Fits and does not fit"]
+   [170,2,"Quality gate"],
+   [177,2,"Choosing"],
+   [191,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-gltf-pipeline.md",
@@ -5330,7 +5330,7 @@
   ]},
   {"file":
    "repos-w2.md",
-   "hash":"5b45b76d79",
+   "hash":"2c9eeb0d58",
    "tags":[
    "verdict","last","activity","gives","read","license","licence",
    "motion"
@@ -5342,7 +5342,7 @@
    [99,2,"Rive and Lottie"],
    [114,2,"Fonts used in the tests"],
    [119,2,"What to do before adding any package"],
-   [127,2,"Choosing"]
+   [128,2,"Choosing"]
   ]},
   {"file":
    "rive-lottie.md",
