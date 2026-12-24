@@ -1,0 +1,7 @@
+{
+ "at": "2026-12-24",
+ "talk": { "label": "mina-2", "agentReplies": 13, "watchReads": 13,
+  "watchNotices": 0, "usd": 2.25, "expectedUsd": 2.2 },
+ "mailReader": { "model": "real", "mails": "invented", "usd": 0.025,
+  "clientOwnBudget": "queued", "sameSumAsOurFee": "refused" }
+}

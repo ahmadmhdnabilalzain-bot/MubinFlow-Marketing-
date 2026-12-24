@@ -130,6 +130,8 @@ describe("the rules", () => {
         expect(rules).toMatch(/name, number, handle.*come after/);
         expect(rules).toMatch(/Never ask again/);
         expect(rules).toMatch(/ask nothing else in that message/);
+        expect(rules).toMatch(/what you need from them.*about the business/);
+        expect(rules).toMatch(/Do not name again a file/);
       }
     });
 

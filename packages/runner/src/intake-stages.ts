@@ -103,6 +103,9 @@ export function stagedChatRules(
     + "not go on without what we cannot give (a price, a date), answer "
     + "that honestly, say what they would get, ask nothing else in that "
     + "message, and say what is kept for them.",
+    "Asked what you need from them, name what the plan still lacks about "
+    + "the business and why, never what they will give later. Do not name "
+    + "again a file you have already answered for.",
     "Read the files and the site before you ask, and ask nothing they "
     + "answer. What can arrive after payment (photos, numbers, papers, "
     + "a domain, access) is not asked now: list it once in what they "
