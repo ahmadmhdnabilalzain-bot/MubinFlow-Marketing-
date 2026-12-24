@@ -229,3 +229,37 @@
   with creators; we sell none until talent signs up
 - `skills/platform-specs/ads/tiktok-snap-ads.md` line 87: named no one; nobody
   of ours answers
+- `skills/platform-specs/delivery-ceilings.md` line 166: waited for a person of
+  ours to open a page
+- `skills/platform-specs/email.md` line 96: told the agent to test in mail apps
+  it does not have
+- `skills/platform-specs/email.md` line 98: screenshots the agent cannot take
+- `skills/platform-specs/email.md` line 101: had the agent send mail; we send
+  none
+- `skills/platform-specs/email.md` line 102: follows line 101
+- `skills/platform-specs/encoding-settings.md` line 209: conform from 30 broke
+  the never-converted rule below it
+- `skills/platform-specs/encoding-settings.md` line 239: waited for a person of
+  ours to open a page
+- `skills/platform-specs/organic/creator-partnerships.md` line 10: read as if we
+  brief and book creators
+- `skills/platform-specs/organic/creator-partnerships.md` line 96: agent cannot
+  collect codes or switch permissions
+- `skills/platform-specs/organic/hashtags-and-handles.md` line 102: added Arabic
+  whatever the order names (5bf)
+- `skills/platform-specs/organic/hashtags-and-handles.md` line 120: waited for a
+  person of ours to open a page
+- `skills/platform-specs/organic/pinterest-threads.md` line 72: fixed both
+  languages (5bf)
+- `skills/platform-specs/organic/snapchat.md` line 29: agent cannot write into
+  the pack
+- `skills/platform-specs/organic/ceilings-organic.md` line 180: waited for a
+  person of ours to open a page
+- `skills/platform-specs/ads/audio-ads.md` line 56: told an agent to write into
+  the pack; now the order's notes
+- `skills/platform-specs/ads/noon-talabat-careem.md` line 65: told an agent to
+  write into the pack; now the order's notes
+- `skills/platform-specs/ads/noon-talabat-careem.md` line 94: told an agent to
+  write into the pack; now the order's notes
+- `skills/platform-specs/ads/broadcast-cinema-and-anghami.md` line 85: told an
+  agent to write into the pack; now the order's notes

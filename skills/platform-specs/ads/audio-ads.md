@@ -53,7 +53,7 @@ encoded file, not the WAV: lossy encoding can
   Anghami sales contact in writing.
 - Ask for: file type, maximum size, bit depth, sample rate, loudness
   target, true-peak limit, companion image size, Arabic copy rules
-  and approval time. Record the date and the person in this file.
+  and approval time. Record the date and the name in the order's notes.
 
 ## Amazon (Alexa, Twitch, Fire TV) [S92]
 

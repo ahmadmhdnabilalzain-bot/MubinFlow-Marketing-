@@ -82,7 +82,7 @@ house.
   companion image size and safe area; Arabic copy and
   approval rules; lead time; reporting (impressions, listen-
   through) and who sends it. Record the answer in
-  [audio ads](audio-ads.md) with the date and the name.
+  the order's notes with the date and the name.
 
 ## When the standard move is wrong
 
