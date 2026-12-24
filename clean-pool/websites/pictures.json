@@ -284,5 +284,39 @@
     "stored": "20261224-205121-a-artis-milky-way-3-phone.webp"
    }
   ]
+ },
+ "esa-eclipse-trio": {
+  "sheets": [
+   {
+    "file": "esa-eclipse-trio-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "8802d473e70a6070c836138dd3176ac1f5e17720a808e7ec0d7f52c744ce6684",
+    "bytes": 279104,
+    "stored": "20261224-205438-a-esa-eclipse-trio-1-visit.webp"
+   },
+   {
+    "file": "esa-eclipse-trio-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "ef28635506706128cc7deb79a7372dcd3c6e1ef35eadbe69bb86c96a4fbe3ba4",
+    "bytes": 145390,
+    "stored": "20261224-205446-a-esa-eclipse-trio-2-motion.webp"
+   },
+   {
+    "file": "esa-eclipse-trio-3-phone.webp",
+    "stills": [
+     31,
+     35
+    ],
+    "sha256": "7bb88057218394fd03dc9f9e0e2b85e9299db4abf6d2416187d9ee6c4230db8a",
+    "bytes": 213874,
+    "stored": "20261224-205447-a-esa-eclipse-trio-3-phone.webp"
+   }
+  ]
  }
 }
