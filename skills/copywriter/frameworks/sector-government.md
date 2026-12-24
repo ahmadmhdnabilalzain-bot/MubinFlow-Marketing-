@@ -74,9 +74,9 @@ Arabic and English at least. Write the languages the client chose for
 the order (5bf); Urdu, Hindi or another beyond English and Arabic is
 marked "not Arabic-checked" (4rk).
 
-- **Which leads:** Arabic leads. Write the Arabic first, from the
-  entity's legal or service text, then the English; do not translate
-  English into Arabic for official lines.
+- **Which leads:** where both are chosen, Arabic leads: write it first,
+  from the entity's legal or service text, then the English; do not
+  translate English into Arabic for official lines.
 - **Register:** formal MSA for notices, forms, laws, fees and
   awareness posts (warmer in tone, not in dialect); a dialect only when
   the entity asks ([Arabic craft](arabic-craft.md)).

@@ -24,6 +24,10 @@ const WRONG = {
   'ready-made': 'Install a ready-made theme and swap the logo.',
   'card-rows': 'Lay the services out as a row of three cards.',
   'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'language-default': 'Write the captions in English by default.',
+  'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'both-built': 'Build Arabic and English versions of each template.',
+  'package-count': 'We sell 12 posts a month to small shops.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

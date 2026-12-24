@@ -122,7 +122,7 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
     the website assessment
   - can start: after-connection
 - O3: If the client chooses Arabic, write each post's caption in
-  Arabic and English from the next calendar, for Dr Reem's review before
+  the chosen languages from the next calendar, for Dr Reem's review before
   release.
   - because: F2
   - effect: Arabic-speaking followers can read what the clinic posts

@@ -84,6 +84,14 @@ describe("a page's final approval needs the whole list", () => {
       w.env.evidence = full;
       expect((await approve(w, 1)).ok).toBe(true);
     });
+  it("our own site: the owner's pass of that version counts",
+    async () => {
+      const w = await world();
+      w.env.ownerPassed = 1;
+      expect(why(await approve(w, 2)))
+        .toContain("v2 has no passing verdict");
+      expect((await approve(w, 1)).ok).toBe(true);
+    });
   it("refuses a pass of another version of the build", async () => {
     const w = await world();
     await passVisual(w.env, C, "page", w.job, "v1");

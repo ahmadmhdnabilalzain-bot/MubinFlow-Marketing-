@@ -263,3 +263,22 @@ test that fails when it is broken.
   `espeak-ng` (`spawnSync espeak-ng ENOENT`), which CI installs
   (`.github/actions/checks-setup`). With it: 23 pass, 1 skipped (captions
   libraries absent).
+
+## Round five: 4zj as the lead decided it (24 December 2026)
+
+A refused shot is made once more on the same inputs. Refused again, nothing
+more is bought on them: the director's seat is told both takes' faults and
+rewrites the shot or picks the other model (5av), twice at most; then another
+planned shot of the same beat serves it; with none, the film is held. Every
+purchase and its reason is on the paid-calls record
+(`tools/lib/social-genfilm-mend.mjs`). "A silent shot refused twice is bought
+anew each time" is replaced in `tools/social-genfilm-refused.test.mjs`.
+Limits: the director mends the scene or the model, not the cast sheet; the
+director seat was run with stand-ins only (no paid or real model call).
+
+Live run (real join and probe, stand-in paid makers, judge and director;
+the real director seat counts as a paid call, so it was not asked):
+run 1 bought s1 and s2 and held; run 2 remade s2, asked the director once
+and delivered 1920x1080, 11029 ms; runs 3 to 8 bought nothing. The first
+such run found that a remade take with identical bytes was never counted as
+the second refusal, so it was bought on every run; fixed and tested.

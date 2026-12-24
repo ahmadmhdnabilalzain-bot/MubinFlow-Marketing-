@@ -126,7 +126,7 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
 /** The client's approval of the final version, written once. Only the
  * client gives it (4lo): an agent's record of it is refused. It is also
  * refused until the page has passed the floor beside the whole
- * reference list (4nt). */
+ * reference list (4nt), or, on our own site, the owner passed it. */
 export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   a: MarketingFinalApproval): A {
   if (by.kind !== "client") {
@@ -135,9 +135,10 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   }
   marketingEnsureReferences({ evidence: true });
   return onJob(env, a.client, a.jobNumber, async (tx) => {
-    const floor = await marketingVisualProblems(tx, a.client,
-      { kind: "page", subject: a.jobNumber, version: `v${a.version}` },
-      env.evidence, "put to the client for approval");
+    const floor = env.ownerPassed === a.version ? []
+      : await marketingVisualProblems(tx, a.client, { kind: "page",
+        subject: a.jobNumber, version: `v${a.version}` }, env.evidence,
+      "put to the client for approval");
     if (floor.length > 0) {
       return marketingRefuse("floor-gate", floor.join("; "));
     }

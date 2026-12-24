@@ -1058,6 +1058,15 @@ requester insists; the manager passes it to `managing-director`.
   starting "Alarm:". Answer it with `alarm_answer`, or hand it to
   `operations-manager` with `escalate`.
 
+## Owner rules on language and sending
+
+- Languages: asked of every client on every order, before work; none is assumed,
+  added or dropped. A page that says "both languages" or "English and Arabic"
+  means the ones this client chose (5bf).
+- We run no email or WhatsApp campaign and keep or send to no client list: our
+  words are advice the client sends itself. Never say such a service is coming
+  (4uf, 4ho).
+
 ## Core protocol
 
 The full digest and the owner rules are in your role file, `my-role/role.md`;
