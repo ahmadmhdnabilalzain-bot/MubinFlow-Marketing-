@@ -333,7 +333,7 @@
   ]},
   {"file":
    "light-design.md",
-   "hash":"8643307db2",
+   "hash":"e67e91bf38",
    "tags":[
    "light","faces","shadows","colour","ratio","source","warm","window"
   ],"sections":[
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"fab3468753",
+   "hash":"7516ffc503",
    "tags":[
    "item","list","script","date","film","fits","pass","terms"
   ],"sections":[
@@ -590,19 +590,19 @@
   ]},
   {"file":
    "concept-pitch-and-test.md",
-   "hash":"e52e64995e",
+   "hash":"a86e3c57e7",
    "tags":[
-   "testing","film","idea","rules","fits","question","five","reading"
+   "testing","film","idea","rules","fits","question","reading","cost"
   ],"sections":[
    [1,1,"Concept pitch and testing the concept before spend"],
    [8,2,"When to use, and when not"],
-   [14,2,"The pitch form (five pages or five minutes)"],
-   [28,2,"Cheap tests before generation"],
-   [43,2,"Rules"],
-   [57,2,"Trap"],
-   [62,2,"Choosing"],
-   [74,2,"Worked example (invented)"],
-   [82,2,"Not run"]
+   [14,2,"The pitch form (five pages)"],
+   [27,2,"Cheap tests before generation"],
+   [42,2,"Rules"],
+   [56,2,"Trap"],
+   [61,2,"Choosing"],
+   [73,2,"Worked example (invented)"],
+   [81,2,"Not run"]
   ]},
   {"file":
    "contingency-and-insurance.md",
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "series-bible.md",
-   "hash":"7972855544",
+   "hash":"1c7e4e6dcb",
    "tags":[
    "rules","block","episode","series","cast","episodes","grid",
    "recurring"
@@ -892,7 +892,7 @@
   ]},
   {"file":
    "design-coverage.md",
-   "hash":"9b89df9c23",
+   "hash":"8c8a970606",
    "tags":[
    "shot","close","scene","seconds","beats","film","every","line"
   ],"sections":[
@@ -907,8 +907,8 @@
    [122,2,"Failure modes"],
    [135,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
    [149,2,"Effort"],
-   [154,2,"Traps"],
-   [162,2,"Choosing"]
+   [153,2,"Traps"],
+   [161,2,"Choosing"]
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
@@ -1088,7 +1088,7 @@
   ]},
   {"file":
    "storage-and-disclosure.md",
-   "hash":"b0dbf40753",
+   "hash":"fef0ed31b7",
    "tags":[
    "files","label","ascmhl","brand","content","copies","generations",
    "hash"

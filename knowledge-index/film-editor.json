@@ -1701,9 +1701,9 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"139beb3798",
+   "hash":"32e67a4ece",
    "tags":[
-   "generated","real","clips","faults","film","shot","limits","every"
+   "generated","clips","real","faults","film","shot","limits","every"
   ],"sections":[
    [1,1,"Playbook: \"fully generated\" claims and limits from smal…"],
    [5,2,"Trigger"],
@@ -1716,18 +1716,18 @@
   ]},
   {"file":
    "sacred-script-in-frame.md",
-   "hash":"75ef5c3723",
+   "hash":"afa830adcb",
    "tags":[
-   "shot","script","lettering","reads","still","approves","arabic-editor",
-   "blur"
+   "shot","lettering","script","never","approves","blur","generated",
+   "reads"
   ],"sections":[
    [1,1,"Playbook: sacred script in frame"],
    [5,2,"Trigger"],
    [11,2,"The rule"],
    [17,2,"Steps"],
-   [45,2,"Failure modes"],
-   [52,2,"Effort"],
-   [56,2,"Choosing"]
+   [48,2,"Failure modes"],
+   [55,2,"Effort"],
+   [59,2,"Choosing"]
   ]},
   {"file":
    "same-day-event-edit.md",
@@ -1761,10 +1761,10 @@
   ]},
   {"file":
    "take-in-from-generation.md",
-   "hash":"bbeeef3787",
+   "hash":"5b14fc8cb9",
    "tags":[
-   "clip","generation","attempt","fault","frame","return","director",
-   "accept"
+   "clip","generation","attempt","fault","frame","return","accept",
+   "director"
   ],"sections":[
    [1,1,"Playbook: the hand-off from generation to the timeline"],
    [11,2,"What you receive per clip"],

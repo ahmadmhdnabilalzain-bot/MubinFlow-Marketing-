@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674551
+   "bytes": 15674506
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,39 +832,39 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12883736
+   "bytes": 12883691
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846321
+   "bytes": 13846276
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11242750
+   "bytes": 11242699
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129461
+   "bytes": 6129441
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10517030
+   "bytes": 10516979
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570500
+   "bytes": 6570480
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11160838
+   "bytes": 11160787
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10159197
+   "bytes": 10159214
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430790
+   "bytes": 430933
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378957
+   "bytes": 379100
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308663
+   "bytes": 308806
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260095
+   "bytes": 260238
   },
   "website/rules": {
    "files": 33,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432238
+   "bytes": 5432193
   },
   "seo-geo/studies": {
    "files": 814,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "93c50a75232e9b3a",
+   "b11510e7a6bdd760",
    "rules",
-   303068
+   303707
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "87a702e913539b6a",
+     "2c270b6118754aba",
      "order-steps",
-     31957
+     32100
     ]
    },
    "references": {
@@ -25564,16 +25564,16 @@
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
       "Verified: 2026-12-14",
-      "94edaa612325fd18",
+      "3d317008d0c70eb6",
       "craft",
-      6735
+      6724
      ],
      "sacred-script-in-frame.md": [
       "Playbook: sacred script in frame",
       "Verified: 2026-12-14",
-      "883926698820ace6",
+      "15d7edc5f8dcb084",
       "craft",
-      3005
+      3106
      ],
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
@@ -25592,9 +25592,9 @@
      "take-in-from-generation.md": [
       "Playbook: the hand-off from generation to the t...",
       "Verified: 2026-12-14",
-      "1b8a3f7300638c07",
+      "5144b9704bf5346e",
       "craft",
-      4471
+      4428
      ],
      "take-in-the-assets.md": [
       "Playbook: take in the assets",
@@ -25763,9 +25763,9 @@
      "light-design.md": [
       "Light design",
       "Read to set the key-to-fill ratio, colour tempe...",
-      "685aca7887cdb4b6",
+      "187e14552afeb9ab",
       "craft",
-      9564
+      9558
      ],
      "short-film-concepts.md": [
       "Short-film concepts that work in 15 to 60 seconds",
@@ -25808,9 +25808,9 @@
       "clearance-log.md": [
        "Clearance log: every third-party thing in the film",
        "Verified: 2026-12-14. Topic T65. Rules of clear...",
-       "faa6e6d84096b33a",
+       "6404727e49e0411a",
        "studies",
-       2814
+       2825
       ],
       "dcp-delivery.md": [
        "DCP delivery for cinema",
@@ -25887,9 +25887,9 @@
       "concept-pitch-and-test.md": [
        "Concept pitch and testing the concept before spend",
        "Verified: 2026-12-14. T05. Methods are common p...",
-       "499ae116e8d3426d",
+       "7e3362705a92b91d",
        "studies",
-       3398
+       3337
       ],
       "contingency-and-insurance.md": [
        "Contingency, insurance and completion cover",
@@ -25957,9 +25957,9 @@
       "series-bible.md": [
        "The series bible: episodes, cast, cadence and c...",
        "Verified: 2026-12-14. T09. For a branded series...",
-       "d5d02dfceb7aab96",
+       "61409813441fb771",
        "studies",
-       3296
+       3301
       ],
       "set-safety-and-offload.md": [
        "Playbook: set safety, risk assessment and data...",
@@ -26023,9 +26023,9 @@
      "design-coverage.md": [
       "Playbook: design coverage",
       "Verified: 2026-12-14",
-      "22dc7a619c4f98bd",
+      "04372d071ab2a49b",
       "craft",
-      8015
+      7965
      ],
      "dialogue-and-action-coverage.md": [
       "Playbook: dialogue and action coverage",
@@ -26093,9 +26093,9 @@
      "storage-and-disclosure.md": [
       "Storage budget and paid-partnership disclosure",
       "Read to size drives and the offload for client...",
-      "147bf2976964f40d",
+      "031b78a0f2073fc3",
       "craft",
-      7534
+      7510
      ],
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
@@ -26743,9 +26743,9 @@
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
       "Verified: 2026-12-10 (film study added)",
-      "18db6dbd3c892c42",
+      "a889b6f0f981f266",
       "craft",
-      7193
+      7192
      ],
      "audit-first-attempt.md": [
       "Playbook: audit the first-attempt rate",
@@ -28206,9 +28206,9 @@
      "scope-and-estimate-design.md": [
       "Playbook: scope, estimate and phase design work",
       "Verified: 2026-12-10",
-      "dc310ce78e367566",
+      "4eaeff23ea2e33b4",
       "craft",
-      10745
+      10725
      ],
      "self-check.md": [
       "Playbook: self-check before submission",
@@ -32880,9 +32880,9 @@
     "cgi-simulation-looks.md": [
      "Liquids, fabric, smoke and particles: how they...",
      "Verified: 2026-12-21",
-     "1823a1a9b09bd6c7",
+     "7ddd6c862a37215d",
      "craft",
-     9296
+     9229
     ],
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
@@ -33325,9 +33325,9 @@
     "faults-and-diagnosis.md": [
      "Faults and their diagnosis from notes and scores",
      "Read when a render looks wrong, or a check has...",
-     "c6c3e325635f793f",
+     "345e29ef9c590f15",
      "craft",
-     7715
+     7730
     ],
     "feedback-notes.md": [
      "Feedback notes on a motion piece",
@@ -33339,9 +33339,9 @@
     "film-titles.md": [
      "Film titles and cards: the owner's set",
      "Read when a film needs its studio mark, cards b...",
-     "06c6b999e3df67c6",
+     "637394207265179b",
      "craft",
-     3539
+     3580
     ],
     "holds-and-ambient-motion.md": [
      "Holds and ambient motion",
@@ -33367,16 +33367,16 @@
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Read when animating a walkthrough of an app, a...",
-     "85a5966d349922f8",
+     "a61678bd1c43e67a",
      "craft",
-     8520
+     8563
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
      "Verified: 2026-12-14",
-     "fac43dd4a9c9b8e1",
+     "29c8b979d70822ea",
      "craft",
-     8044
+     8040
     ],
     "kinetic-type.md": [
      "Kinetic typography",
@@ -33455,9 +33455,9 @@
     "method-routes-and-faults.md": [
      "Routes per element, and faults traced to their...",
      "Verified: 2026-12-14",
-     "28d49e7b6cdb14c6",
+     "ea554925ada624fc",
      "craft",
-     7953
+     7929
     ],
     "method-type.md": [
      "The method for kinetic type",
@@ -33567,9 +33567,9 @@
     "scoring-sheet.md": [
      "Scoring sheet for a motion specification or a r...",
      "Verified: 2026-12-14",
-     "7cfc120f453a4939",
+     "788a60c40525fbfe",
      "craft",
-     10048
+     10057
     ],
     "sources.md": [
      "Sources",
@@ -33686,9 +33686,9 @@
     "two-candidates.md": [
      "Choosing between two motion pieces",
      "Verified: 2026-12-14",
-     "d0952c750ca0bd9f",
+     "97ba8767fddb287b",
      "craft",
-     6239
+     6237
     ],
     "type-led-pieces.md": [
      "Type-led pieces and two languages as one system",
@@ -44593,16 +44593,16 @@
     "final-check.md": [
      "The final check",
      "Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R...",
-     "2e002c6890ca2b8a",
+     "37c56afdea400aec",
      "craft",
-     15168
+     15167
     ],
     "inputs.md": [
      "Inputs the agent needs",
      "Read first. An agent cannot hear a file or watc...",
-     "440d6436d6403bab",
+     "9d5421b9be55edb1",
      "craft",
-     10307
+     10352
     ],
     "library": {
      "h9": {
@@ -44730,9 +44730,9 @@
     "performance-failures.md": [
      "Performance failure signs: the review checks fo...",
      "Verified: 2026-12-21",
-     "8911683b013b7894",
+     "7afe1e6dd1309d19",
      "craft",
-     4682
+     4662
     ],
     "performance-prompts.md": [
      "Saying performance in a prompt: Muse Video 2.0...",
@@ -44751,9 +44751,9 @@
     "reframe-and-beat-cuts.md": [
      "Reframing a master edit and cutting on the beat",
      "Read when one master edit must leave as 9:16, 4...",
-     "cf26928826d4f824",
+     "b8c15b9ba3790a52",
      "craft",
-     3353
+     3373
     ],
     "rhythm-by-format.md": [
      "Rhythm by format",
@@ -44821,9 +44821,9 @@
     "variants-and-sound-off.md": [
      "Sound-off editing and test variants",
      "Read when editing a piece that must work with t...",
-     "14026ef14e4235b1",
+     "f4898a536f938b4c",
      "craft",
-     6676
+     6714
     ],
     "worked-decisions-2.md": [
      "Worked decisions (6 to 10)",
@@ -44963,9 +44963,9 @@
     "light.md": [
      "Cinematography: light",
      "Read when writing or judging the light of a sho...",
-     "1776cb6191fac607",
+     "573373a0fd934009",
      "craft",
-     11450
+     11428
     ],
     "live.md": [
      "Live video",
@@ -45096,7 +45096,7 @@
     "structure.md": [
      "Short-form structure: hook, hold, pay-off",
      "Read when writing a hook, planning pacing, or d...",
-     "5b317c1db9ad144e",
+     "8c1612f34ba81b2c",
      "craft",
      5756
     ],

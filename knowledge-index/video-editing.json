@@ -344,7 +344,7 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"12b98089d7",
+   "hash":"ba6c08a0a0",
    "tags":[
    "input","item","check","frame","viewer-or-check","every","evidence",
    "frames"
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "inputs.md",
-   "hash":"8761e6466d",
+   "hash":"b80a3b3609",
    "tags":[
    "checked","inputs","rate","loudness","report","measured","frame",
    "viewer-or-check"
@@ -375,12 +375,12 @@
    [8,2,"What the watching note gives and does not give"],
    [21,2,"The confirmation rule"],
    [45,2,"The fourteen inputs"],
-   [107,2,"Which decision needs which"],
-   [126,2,"When an input is missing"],
-   [149,2,"What the machine checks"],
-   [163,2,"Failure modes"],
-   [172,2,"Reading technical data with ffprobe, run here (2026-12-…"],
-   [188,2,"Choosing"]
+   [109,2,"Which decision needs which"],
+   [128,2,"When an input is missing"],
+   [151,2,"What the machine checks"],
+   [164,2,"Failure modes"],
+   [173,2,"Reading technical data with ffprobe, run here (2026-12-…"],
+   [189,2,"Choosing"]
   ]},
   {"file":
    "long-form.md",
@@ -592,7 +592,7 @@
   ]},
   {"file":
    "performance-failures.md",
-   "hash":"dc31d38eab",
+   "hash":"9fbfe52be4",
    "tags":[
    "checks","note","watching","shot","faces","names","person","move"
   ],"sections":[
@@ -644,15 +644,15 @@
   ]},
   {"file":
    "reframe-and-beat-cuts.md",
-   "hash":"46df6d07a0",
+   "hash":"9ed967f90b",
    "tags":[
-   "crops","beat","subject","read","order","cutting","files","seconds"
+   "crops","beat","subject","read","order","cutting","editor","files"
   ],"sections":[
    [1,1,"Reframing a master edit and cutting on the beat"],
    [9,2,"Reframe: the subject decides the crop"],
    [33,2,"What fails and how to see it"],
    [43,2,"Beats: cut where the music lands"],
-   [58,2,"Hand-off to a human editor"]
+   [58,2,"Hand-off to the client's editor"]
   ]},
   {"file":
    "rhythm-by-format.md",
@@ -892,14 +892,14 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"09c9333d8a",
+   "hash":"1ca24c634d",
    "tags":[
-   "variants","read","hook","test","text","times","caption","never"
+   "variants","read","hook","text","test","times","caption","never"
   ],"sections":[
    [1,1,"Sound-off editing and test variants"],
    [10,2,"Editing for a phone with the sound off"],
-   [65,2,"Hook and opening variants for a test"],
-   [103,2,"Choosing"]
+   [66,2,"Hook and opening variants for a test"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions-2.md",

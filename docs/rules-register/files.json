@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -35962,8 +35962,24 @@
    "kinds": "all",
    "words": [
     "/** Makes the piece the sheet was costed for. When the ",
-    "beat gate refuses ⏎ * through them, so the sheet's caps ",
-    "bind the whole. Never throws: a"
+    "beat gate refuses ⏎ * through them, so the sheet counts ",
+    "the whole. Never throws: a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/piece-make/src/ledger.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// the total is flagged, never stopped (4ys). A call for a ",
+    "line the ⏎ /** Refuses a line the sheet lacks; flags a ",
+    "spend past the sheet. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71653,7 +71669,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/sacred-script-in-frame.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "Replace, never blur. A blur or a crop still shows a holy ",
@@ -86789,7 +86805,7 @@
   },
   {
    "id": "skills/motion-design/film-titles.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "- Small words, cards, lower thirds and credits are made by ",
@@ -104820,7 +104836,7 @@
   },
   {
    "id": "skills/video-editing/inputs.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "step itself, with the timecode, never in a footnote. Two ",
@@ -105124,8 +105140,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "Read when one master edit must leave as 9:16, 4:5 and 1:1, ",
-    "when cuts ⏎ must sit on the music, or when a human editor ",
-    "will open the edit. The"
+    "when cuts ⏎ must sit on the music, or when the client's ",
+    "own editor will open the edit. The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105577,7 +105593,7 @@
   },
   {
    "id": "skills/video-production/light.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
     "rule: one colour per frame. Never mix a warm lamp with a ",

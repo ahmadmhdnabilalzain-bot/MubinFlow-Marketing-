@@ -252,7 +252,7 @@
   ]},
   {"file":
    "faults-and-diagnosis.md",
-   "hash":"156f431494",
+   "hash":"97bcf20adc",
    "tags":[
    "frame","change","move","symptom","faults","step","cause","flash"
   ],"sections":[
@@ -291,17 +291,17 @@
   ]},
   {"file":
    "film-titles.md",
-   "hash":"faec336627",
+   "hash":"f9163870af",
    "tags":[
-   "film","order","cards","title","words","arabic","letters","hero"
+   "film","order","cards","title","words","arabic","letters","never"
   ],"sections":[
    [1,1,"Film titles and cards: the owner's set"],
    [16,2,"The set and its lengths"],
    [26,2,"The rules"],
-   [52,2,"Letters"],
-   [67,2,"Marks that borrow American cinema"],
-   [72,2,"Ordering"],
-   [82,2,"Checks"]
+   [53,2,"Letters"],
+   [68,2,"Marks that borrow American cinema"],
+   [73,2,"Ordering"],
+   [83,2,"Checks"]
   ]},
   {"file":
    "holds-and-ambient-motion.md",
@@ -362,7 +362,7 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"0d2258328e",
+   "hash":"327bd1fd25",
    "tags":[
    "frames","screens","zooms","product","capture","cursor","real","time"
   ],"sections":[
@@ -376,12 +376,12 @@
    [117,2,"Notifications and toasts"],
    [122,2,"Checks"],
    [134,2,"Worked mini-example"],
-   [142,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [143,2,"Failure modes"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "keying-and-roto.md",
-   "hash":"20b82d5c90",
+   "hash":"c52ecd4828",
    "tags":[
    "screen","shot","subject","edge","green","hair","matte","hand"
   ],"sections":[
@@ -469,7 +469,7 @@
   ]},
   {"file":
    "method-routes-and-faults.md",
-   "hash":"193a4a8646",
+   "hash":"54b0f522f3",
    "tags":[
    "layer","faults","beats","frame","seen","code","spec","cause"
   ],"sections":[
@@ -750,7 +750,7 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"d8b0a8c95e",
+   "hash":"92ebcb6139",
    "tags":[
    "lines","inputs","scoring","frame","area","frames","measures","motion"
   ],"sections":[
@@ -764,16 +764,16 @@
    [92,2,"4. Legibility and reading time"],
    [102,2,"5. Brand and guardrails"],
    [111,2,"6. Composite and edge craft"],
-   [120,2,"7. Truth: data, screens, product"],
-   [128,2,"8. Technical delivery"],
-   [137,2,"9. Restraint and level"],
-   [145,2,"10. Platform and accessibility"],
-   [154,2,"11. Composition and richness"],
-   [168,2,"12. First frame, product and end card"],
-   [184,2,"Reading the measures"],
-   [190,2,"Not scored: feel"],
-   [198,2,"Totals"],
-   [205,2,"Choosing"]
+   [121,2,"7. Truth: data, screens, product"],
+   [129,2,"8. Technical delivery"],
+   [138,2,"9. Restraint and level"],
+   [146,2,"10. Platform and accessibility"],
+   [155,2,"11. Composition and richness"],
+   [169,2,"12. First frame, product and end card"],
+   [185,2,"Reading the measures"],
+   [191,2,"Not scored: feel"],
+   [199,2,"Totals"],
+   [206,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -1232,7 +1232,7 @@
   ]},
   {"file":
    "two-candidates.md",
-   "hash":"fdba0e39d2",
+   "hash":"e4a4f2a75b",
    "tags":[
    "piece","questions","price","verdict","beats","candidates","second",
    "still"

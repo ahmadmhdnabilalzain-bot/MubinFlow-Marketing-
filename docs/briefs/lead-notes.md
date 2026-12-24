@@ -784,3 +784,41 @@ He asked. The causes, so the next lead does not repeat them:
 
 - Never `git fetch --depth=N` into the lead checkout: it cuts the shared
   history and the audit count jumps. Mend: `git fetch --deepen=4000`.
+
+## 24 December, 17:14Z
+
+- "Final" from a worker: ask for the exact number done of the number asked
+  before accepting. Two finals today had whole lists untouched.
+
+## 24 December, 17:22Z
+
+- The rejected example pictures were made on a road the lead allowed by
+  brief: briefs by hand, no director, no study, one take, no judge. That
+  broke 4lc and 4nt. An example picture is an order like any other.
+
+## 24 December, 17:48Z
+
+- The spending stop ordered at 17:20Z for our own tests was wrong: 4ui and
+  4ys let no money limit stand before launch. Withdrawn. In its place the
+  true counted cost is printed before each paid call, then expected
+  beside actual. Whoever finds a stop turns it into a flag.
+- "659 pages" was a wrong reading by the lead: they are 659 flagged
+  lines, each judged (docs/verification/rule-hunt/pictures-659.md on
+  claude/w-hunt-visuals).
+- Audit stamps were measured over every open branch: 602 pages stay
+  without one after all of them join. 407 are given out now, 193 come
+  after the join. Stamps are measured again after every join.
+- The plate picture of the walk-in: its writer must see the picked
+  picture and the judge's reasons; the task no longer asks for hairlines.
+
+## 24 December, 18:16Z
+
+- A planted fault shows that a reader is awake, not that they know every
+  rule: 20 of 60 approved pages, drawn by lot, had a real fault. From now
+  a reading is accepted by a fresh sample drawn by lot, not by plants.
+- 4gc and 4hp stand (shooter's price plus 20 per cent once talent is
+  registered); 5ca unsets only our own packages and services.
+- We have no staff: pages on hiring, pay and team culture leave the pool.
+- The interview seat did too much in one call; it is split into a talker
+  and a silent recorder. Patching single replies did not converge.
+- Local rivals: real Google places read for 0.044 dollars a study.
