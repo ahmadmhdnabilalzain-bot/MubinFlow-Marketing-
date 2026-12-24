@@ -4,12 +4,15 @@ Set by a worker who did not build the block. Answers written before any
 run, from each picture seen at full size. The block's builder is not to
 read this folder.
 
-43 pieces: 14 pictures the owner rejected (`answers-rejected.json`, his
+47 pieces: 14 pictures the owner rejected (`answers-rejected.json`, his
 words beside each), 5 refused by the lead or a reviewer
 (`answers-refused.json`), 12 master sheets that must pass
 (`answers-masters.json`), 12 pages written by hand (`pages/`,
 `answers-pages.json`): 4 that must pass, 5 with one or two faults, a
-squeezed phone page, a wrong Arabic page and a theme-shop page.
+squeezed phone page, a wrong Arabic page and a theme-shop page. Four
+added at the lead's ask: a tilting lit panel, a pinned scroll scene and a
+twelve-card shop list (all must pass), and the cream, rust and serif
+template look (must stop). Their pictures are ones already in the repo.
 
 - `expect`: lines broken, and where. `doubt`: never counted. Any other
   line named is wrong; `wrong` notes traps.

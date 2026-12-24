@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background: #14100d; color: #efe6d6; }
+.scene { height: 300vh; }
+.stick { position: sticky; top: 0; height: 100vh; display: grid;
+  grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw;
+  padding: 0 6vw; box-sizing: border-box; }
+.shots { position: relative; aspect-ratio: 1; }
+.shots img, .lines div { position: absolute; inset: 0; width: 100%;
+  opacity: 0; transition: opacity .4s; }
+.shots img { height: 100%; object-fit: cover; }
+.lines { position: relative; height: 320px; }
+[data-on="0"] .s0, [data-on="1"] .s1, [data-on="2"] .s2 { opacity: 1; }
+@media (max-width: 700px) {
+  .stick { grid-template-columns: 1fr; align-content: center; } }
+</style>
+</head>
+<body>
+<header><b>Oud House Deira</b><nav><a href="#v">Visit</a></nav></header>
+<main>
+<section><h1>Oud, weighed in front of you</h1><p>Three things happen at our
+counter. Scroll and watch them.</p></section>
+<div class="scene"><div class="stick" data-on="0"><div class="shots">
+<img alt="Oud oil bottle and a box of chips" class="s0"
+ src="../../../../../lab/cap-map/web-c/cursor-image/pictures/oud.png">
+<img alt="A folded abaya beside jasmine" class="s1"
+ src="../../../../../lab/cap-map/web-c/cursor-image/pictures/abaya.png">
+<img alt="A green box of filled dates" class="s2"
+ src="../../../../../lab/cap-map/web-c/cursor-image/pictures/dates.png">
+</div><div class="lines">
+<div class="s0"><h2>We open the box</h2><p>Chips by the gram, oil by the
+tola. You smell before you pay.</p></div>
+<div class="s1"><h2>We scent the cloth</h2><p>Bring an abaya and we pass it
+over the smoke while you wait.</p></div>
+<div class="s2"><h2>We wrap the gift</h2><p>Dates in the green box go with
+every bottle at Eid.</p></div></div></div></div>
+<section id="v"><h2>Deira, by the spice souk</h2><p>Ten to ten, every day but
+Friday morning.</p></section>
+</main>
+<footer>Oud House, Deira, Dubai</footer>
+<script>
+const s = document.querySelector('.scene');
+const k = document.querySelector('.stick');
+addEventListener('scroll', () => {
+  const r = s.getBoundingClientRect();
+  const t = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight)));
+  k.dataset.on = Math.floor(t * 3);
+}, { passive: true });
+</script>
+</body>
+</html>

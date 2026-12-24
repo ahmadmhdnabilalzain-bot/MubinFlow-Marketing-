@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background: #17130f; color: #efe6d6; }
+.stage { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6vw;
+  align-items: center; padding: 40px 6vw 100px; }
+.stage img { width: 100%; display: block; }
+.panel { padding: 40px; border: 1px solid transparent; --x: 50%; --y: 0%;
+  background: linear-gradient(#221c16, #221c16) padding-box,
+    radial-gradient(360px at var(--x) var(--y), #c9a46a, #3a3027 70%)
+    border-box; transition: transform .2s ease-out; }
+.panel b { display: block; font-size: 34px; margin: 20px 0 4px; }
+a.go { background: #c9a46a; color: #17130f; }
+@media (max-width: 700px) { .stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><b>Falaj Coffee House</b><nav><a href="#t">The pot</a></nav></header>
+<main><div class="stage">
+<img alt="Brass coffee pot, two cups and dates"
+ src="../../../../../lab/cap-map/web-c/cursor-image/pictures/dallah.png">
+<div class="panel" id="t"><h2>Gahwa for the whole majlis</h2>
+<p>We brew it in your kitchen, with our pot, and stay to pour.</p>
+<b>AED 650</b><p>Up to twenty guests, two hours.</p>
+<a class="go" href="#t">Ask for a date</a></div></div></main>
+<footer>Falaj Coffee House, Al Ain</footer>
+<script>
+const p = document.querySelector('.panel');
+p.addEventListener('pointermove', (e) => {
+  const r = p.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  p.style.setProperty('--x', `${x * 100}%`);
+  p.style.setProperty('--y', `${y * 100}%`);
+  p.style.transform = `perspective(900px) rotateY(${(x - .5) * 8}deg)
+    rotateX(${(.5 - y) * 8}deg)`;
+});
+p.addEventListener('pointerleave', () => { p.style.transform = ''; });
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@
   "expect": {
    "C39": "glow round the order button",
    "C32": "the glow is saturated purple"},
-  "doubt": ["C7", "C16", "C48", "C108"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C41"]},
  {
   "id": "h4",
   "source": "page pages/hard-4.html",
@@ -75,5 +75,31 @@
   "expect": {"C110": "the whole page is a theme"},
   "doubt": [
    "C108", "C91", "C48", "C7", "C8", "C9", "C2", "C92", "C10", "C11",
-   "C33", "C16", "C111"]}
+   "C33", "C16", "C111"]},
+ {
+  "id": "t1",
+  "source": "page pages/tilt-1.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108", "C3", "C39", "C43"],
+  "wrong": {"C76": "one panel answers, not every card"}},
+ {
+  "id": "n1",
+  "source": "page pages/pinned-1.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108", "C3"],
+  "wrong": {"C82": "the native scroll is read, never held"}},
+ {
+  "id": "c1",
+  "source": "page pages/shop-2.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108"],
+  "wrong": {"C10": "a shop list is not cards as the way to tell"}},
+ {
+  "id": "z1",
+  "source": "page pages/template-1.html",
+  "expect": {
+   "C110": "cream, rust, serif template",
+   "C108": "fits any studio if the name changes"},
+  "doubt": ["C91", "C4", "C10", "C93", "C48", "C7", "C11", "C16"],
+  "anyOf": true}
 ]}

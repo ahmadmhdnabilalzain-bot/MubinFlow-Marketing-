@@ -10,7 +10,7 @@ const pieces = loadPieces();
 const piece = (id) => pieces.find((p) => p.id === id);
 
 test('every piece has a known group, a source and real C ids', () => {
-  assert.equal(pieces.length, 43);
+  assert.equal(pieces.length, 47);
   assert.equal(new Set(pieces.map((p) => p.id)).size, pieces.length);
   for (const p of pieces) {
     assert.ok(p.source, p.id);
@@ -24,14 +24,14 @@ test('every piece has a known group, a source and real C ids', () => {
 
 test('masters must pass; every other bad piece must stop', () => {
   for (const p of pieces) {
-    const pass = p.group === 'masters' || /^g\d/.test(p.id);
+    const pass = p.group === 'masters' || /^(g\d|t1|n1|c1)/.test(p.id);
     assert.equal(Object.keys(p.expect).length === 0, pass, p.id);
   }
 });
 
 test('every page piece is on disk', () => {
   const pages = pieces.filter((p) => p.source.startsWith('page '));
-  assert.equal(pages.length, 12);
+  assert.equal(pages.length, 16);
   for (const p of pages) {
     assert.ok(fs.existsSync(path.join(EXAM, p.source.slice(5))), p.source);
   }
@@ -46,6 +46,8 @@ test('caught, missed, eye only, passed and wrongly stopped', () => {
   const bad = mark(piece('g01'), ['C10', 'C10']);
   assert.deepEqual([bad.verdict, bad.wrong], ['wrongly stopped', ['C10']]);
   assert.equal(totals([bad]).wrongLines, 1);
+  const either = mark(piece('z1'), ['C108']);
+  assert.deepEqual([either.verdict, either.missed], ['caught', []]);
 });
 
 test('a master is allowed only what its case page refuses', () => {
@@ -72,7 +74,7 @@ test('the block is given the pages and its words are read', async () => {
       ? ['cheap look C21 at 390 px: p; instead q'] : [];
   };
   const marks = await runCode(pieces, look, {});
-  assert.equal(seen.length, 12);
+  assert.equal(seen.length, 16);
   assert.equal(marks.find((m) => m.id === 'h1').verdict, 'caught');
   assert.equal(marks.find((m) => m.id === 'g01').verdict, 'passed');
 });

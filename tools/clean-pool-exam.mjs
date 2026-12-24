@@ -57,7 +57,9 @@ export function mark(piece, named, { allow = [], tags = null } = {}) {
   const want = tags ? all.filter((id) => tags[id] !== 'eye') : all;
   const ok = new Set([...all, ...(piece.doubt ?? []), ...allow]);
   const caught = want.filter((id) => named.includes(id));
-  const missed = want.filter((id) => !named.includes(id));
+  // anyOf: one kind under two names; either one catches it
+  const missed = piece.anyOf && caught.length ? []
+    : want.filter((id) => !named.includes(id));
   const wrong = [...new Set(named.filter((id) => !ok.has(id)))];
   let verdict = caught.length ? 'caught' : 'missed';
   if (!all.length) verdict = wrong.length ? 'wrongly stopped' : 'passed';
