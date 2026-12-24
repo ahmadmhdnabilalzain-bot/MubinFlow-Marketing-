@@ -1,7 +1,8 @@
 // A turn that was stopped (hung, or overtaken by new words) may still
 // be running; whatever it tries to write after that is refused, so two
 // answers never pass each other (LEDGER 5bz).
-const WRITES = new Set<PropertyKey>(["create", "update"]);
+const WRITES = new Set<PropertyKey>(["create", "replace",
+  "transaction"]);
 const STOPPED = { ok: false, code: "stopped",
   message: "this turn was stopped" } as const;
 
