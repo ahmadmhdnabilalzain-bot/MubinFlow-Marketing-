@@ -113,7 +113,10 @@ export function liveProblems(c) {
   const floor = floorProblem(c.input);
   if (floor) out.push(floor);
   out.push(...c.preflight.map((p) => `input check: ${p}`));
-  out.push(...capProblem(c.worst, c.cap, c.held));
+  // 4ys: no money figure stops a client's job; our practice runs keep it
+  if (!/^C-\d{4}-J/.test(c.input.job ?? '')) {
+    out.push(...capProblem(c.worst, c.cap, c.held));
+  }
   out.push(...safetyProblems(c.opts));
   return out;
 }

@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675986
+   "bytes": 15675874
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -46006,9 +46006,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "d55e56ed9f88a5f3",
+       "d71ef21f206aba3e",
        "studies",
-       7525
+       7413
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",

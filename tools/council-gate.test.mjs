@@ -354,13 +354,13 @@ test('the live command refuses when the order changed after the rehearsal',
     assert.equal(r.code, 1);
     assert.deepEqual(r.asks, []);
   });
-test('the live command refuses when the cap is under the worst case',
+test('4ys: a client job runs with the cap under the worst case',
   async () => {
-    // Google seats keep their cap (LEDGER 4nd)
+    // was a refusal (4nd); 4ys: no money figure stops a client's job
     const r = await liveRun('live-cap', { cap: 0.05, vendor: 'google' },
       withStamp);
-    assert.equal(r.code, 1);
-    assert.deepEqual(r.asks, []);
+    assert.equal(r.code, 0);
+    assert.ok(r.asks.length > 0);
   });
 test('a council of Claude seats is not refused for a cap (LEDGER 4nd)',
   async () => {

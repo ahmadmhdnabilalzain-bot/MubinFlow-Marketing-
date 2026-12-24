@@ -290,3 +290,9 @@ Line numbers are those of the text as read.
   lines 21: mended to the owner's rules; see page-reading/reading-1.md.
 - skills/web-developer/library/craft/gpu-studio.md
   lines 59, 116: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/web-developer/library/craft/cap-layoutsys.md
+  lines 17, 113, 119, 140, 145: mended to the owner's rules; see page-
+  reading/reading-1.md.

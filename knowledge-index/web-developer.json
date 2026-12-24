@@ -2939,9 +2939,9 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"aab907b96e",
+   "hash":"c64f391636",
    "tags":[
-   "letter","line","glass","light","width","cursor","keep","first"
+   "letter","line","glass","light","width","keep","first","fragments"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
    [12,2,"What it is"],
@@ -2951,10 +2951,10 @@
    [58,2,"Backdrop"],
    [65,2,"The type"],
    [94,2,"Scroll flight"],
-   [113,2,"Bar and cursor"],
-   [123,2,"Intro (1.8 s, one clock)"],
-   [132,2,"Phone and reduced motion"],
-   [148,2,"Pitfalls hit"]
+   [113,2,"Bar"],
+   [122,2,"Intro (1.8 s, one clock)"],
+   [131,2,"Phone and reduced motion"],
+   [147,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",

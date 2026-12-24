@@ -9,7 +9,7 @@ import { claudeAsk as raw } from './claude-ask.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { orderAsk } from './order-context.mjs';
 import { seatAsk } from './approval-seats.mjs';
-import { withUsage, writeCap, writeOrderId } from './usage.mjs';
+import { withUsage, writeOrderId } from './usage.mjs';
 import { buildSystem } from '../media-review.mjs';
 import { roundMeter } from './logo-rounds.mjs';
 import { symbolPorts } from './logo-symbol-ports.mjs';
@@ -121,11 +121,11 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
 export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
   : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
 
-/** { ask, seatAsk, readBack, symbols } of one order's folder. */
-export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
+/** { ask, seatAsk, readBack, symbols } of one order's folder. No
+ * money figure stops a client's order (4ys): each spend is filed. */
+export function orderPorts({ dir, job, brief, sheet, signed }) {
   const jobDir = path.join(dir, 'job');
   fs.mkdirSync(jobDir, { recursive: true });
-  writeCap(jobDir, cap);
   writeOrderId(jobDir, job);
   const id = gateJob(job);
   if (signed) signBrief(jobDir, job, signed);
@@ -135,5 +135,6 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
   ask: routeWriter({ job: id, orderFile, dir: jobDir }),
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
-    symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }) };
+    symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: Infinity,
+      orderFile }) };
 }

@@ -53,10 +53,9 @@ rows apart by rule of the database.
   rate for ten minutes for each answer in that time (to a tenth) and
   pauses the key for the vendor's own `retry-after`. A shorter pause
   never cuts a longer one short.
-- **A budget** for each client and day (millionths of a US dollar). A run
-  reserves its ceiling before it starts; one that would pass the day is
-  held, and the unit says `budget: ... waits for the operator`.
-  `releaseHeld` lets it go after the operator raises the budget.
+- **A budget** for each client and day (millionths of a US dollar). It
+  counts what each run reserves and spends and stops nothing (LEDGER
+  4ys): a run past the figure still runs, and the spend is shown.
 - **Each client apart.** `applyIsolation` turns on row-level security
   on every client table (the host's and the queue's). A session in
   `marketing_app` sees and writes only the client it bound; the

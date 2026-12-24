@@ -14,7 +14,7 @@ solid is built from shapes or hulls in code (5ad).
 A glass letter turns toward the cursor; the headline fills the width
 and blends against the live scene; scrolling flies the camera past the
 letter into a field of glass fragments and light shafts. A hairline bar
-and a cursor follower sit on top. The Arabic version mirrors all of it.
+sits on top. Where Arabic is chosen, its version mirrors all of it.
 Fonts, both OFL and self-hosted: Bricolage Grotesque (weight, width,
 optical size) [S39527] and Noto Kufi Arabic (weight) [S39526].
 
@@ -110,15 +110,14 @@ from progress .03 to .23 by scaling, so the first screen stays clean.
 Keep point lights at depth faint: strong ones turned the shards into
 white paper.
 
-## Bar and cursor
+## Bar
 
 A hairline bottom border, `backdrop-filter: blur(14px)`; no pill, no
 box. Links are magnetic (radius 110 to 150px, pull .3 to .4, cap 12 to
 16px). The underline is a pseudo-element on `scaleX`, origin by
 direction. The action keeps a faint underline and an arrow that slides
-on hover (mirrored in Arabic). The follower: a 6px dot, exact, and a
-38px ring trailing .16, both blended by difference; the ring grows 2.6
-over links and words; none on touch or reduced motion.
+on hover (mirrored in Arabic). No custom cursor and no follower: code draws
+lettering only (5bc, 5bd).
 
 ## Intro (1.8 s, one clock)
 
@@ -137,12 +136,12 @@ headline or the main action.
   wordmark and the action. With no pointer on touch, the light wanders
   on its own.
 - Reduced motion: the clock jumps to the end, frames render on demand,
-  no spring, no cursor, no smooth scroll; the composed frame
+  no spring, no smooth scroll; the composed frame
   is the poster. A hidden tab stops rendering.
 - Pixel ratio 1 to 2; antialias off in the renderer (the composer does
   it); canvas paused when hidden.
 - Check the headline fits at 375, 390, 768, 1024, 1280, 1440, 1920 and
-  2560 in both languages: bar above, sub line below, nothing past the
+  2560 in each chosen language: bar above, sub line below, nothing past the
   sides.
 
 ## Pitfalls hit
